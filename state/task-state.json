@@ -3786,6 +3786,18 @@
         "state/notes/FIX-PACK-K65-001.md"
       ]
     },
+    "FIX-M2-BANDLEAK-RU-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-11-28",
+      "notes": "CLOSED 2026-11-28 and PUBLISHED (owner grant: \"Do what you need to. You're in charge.\"). RETROSPECTIVE BACKFILL by FIX-LEDGER-BANDLEAK-001: the lane shipped (code 630c685e band-appropriate required_concepts, 9c7efd97 RU 44-edge re-gate, ff6a3323 JA 3-edge mirror) and published (b0f205e0: RU 0.5.3 + JA 0.4.6, CI green 46175693944 on the catalog commit) with NO ROADMAP/task-state/notes record — the STANDARDS-axis ledger gap in REVIEW-FIX-M2-BANDLEAK-RU-001. Root cause: B2-entry ladder edges routed through recall-meaning auto-passed for a simulated mastered-B1 profile, so B2 lexicon seeded for B1 (claimed-orphan band leak). Fix re-gated the 44 RU + 3 JA hard B2/C1 edges onto comprehension-listening and band-swapped 22 RU + 1 JA B2+ goal required_concepts; pack data only, claimed_orphan nextest fixture untouched. Measured at HEAD: RU 22/22 + JA 27/27 B2+ goals locked for mastered-B1, claimed B1 words still seed; 0 wrongly-locked low-band edges. Close row fd024f6b. DEFECT-1 from the review (re-gated rung unearnable for real learners, same single-prompt-family cap as RUN 4) was fixed by FIX-M2-BANDLEAK-002 (4a9ae24e).",
+      "evidence": [
+        "state/evidence/RC-0.5.3-2026-11-29/SUMMARY.txt",
+        "state/evidence/RC-0.4.6-2026-11-29/SUMMARY.txt",
+        "state/evidence/REVIEW-FIX-M2-BANDLEAK-RU-001/verdicts.md",
+        "state/notes/FIX-M2-BANDLEAK-RU-001.md"
+      ]
+    },
     "FIX-M2-BANDLEAK-002": {
       "status": "done",
       "attempts": 2,

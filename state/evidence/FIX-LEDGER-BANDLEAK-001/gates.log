@@ -1,0 +1,24 @@
+# FIX-LEDGER-BANDLEAK-001 — ledger backfill gates (2026-11-28)
+
+Backfilled records for FIX-M2-BANDLEAK-RU-001 (lane shipped 630c685e/9c7efd97/
+ff6a3323, published b0f205e0, close row fd024f6b) into tasks/ROADMAP.yaml (+
+execution_scope.optional_tasks), state/task-state.json (done, attempts 1), and
+state/notes/FIX-M2-BANDLEAK-RU-001.md (labeled RETROSPECTIVE). No evidence or
+KANBAN.md rows touched. Verified facts sourced from git objects +
+state/evidence/REVIEW-FIX-M2-BANDLEAK-RU-001/verdicts.md + RC SUMMARY.txt files.
+
+Gate (only gate for a docs/ledger card): python3 tools/validate_handoff.py
+--require-explicit-ledger-records -> exit 0 (output below; the ADV-001/WEB-001/
+STORY-LISTEN-001 optional-record WARNs and the scope WARN are pre-existing at
+HEAD, not introduced here). yaml.safe_load + json.load parse cleanly; the
+ROADMAP card was inserted as surgical text (no safe_dump, plain scalars,
+required_for_desktop_1_0: false paired with the optional_tasks entry).
+
+1|WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+2|WARN task-state: optional task AI-001 has no explicit ledger record
+3|WARN task-state: optional task PLAT-002 has no explicit ledger record
+4|WARN task-state: optional task ADV-001 has no explicit ledger record
+5|WARN task-state: optional task WEB-001 has no explicit ledger record
+6|WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+7|WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+8|HANDOFF VALIDATION PASSED (2502 data files checked)
