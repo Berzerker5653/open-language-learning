@@ -2689,10 +2689,18 @@ fn progression_items(
         for id in unlocked_refs {
             use lts_domain::ActivityModality as M;
             let dims: Vec<M> = if lex_ids.contains(&id) {
-                // Words join for typed recall only — same media rationale
-                // as the lexicon stream (ADR-0016: a lexicon row declares
-                // no audio, comprehension-listening rides sentences).
-                vec![M::RecallMeaning]
+                // FIX-M2-BANDLEAK-002: words join for typed recall, and —
+                // where the pack ships a baked word recording — for
+                // comprehension-listening too. The old "words ship no audio"
+                // rationale (ADR-0016) predates K-90: the install gate now
+                // refuses packs whose audio-addressable items lack media,
+                // and every reference-pack lexicon row has declared audio.
+                // Listening rides the media the pack funds, never a guess.
+                let mut dims = vec![M::RecallMeaning];
+                if audio_ids.contains(&id) {
+                    dims.push(M::ComprehensionListening);
+                }
+                dims
             } else if orth_ids.contains(&id) {
                 vec![M::OrthographyRecognition]
             } else if contrast_ids.contains(&id) {
@@ -3084,6 +3092,11 @@ fn add_new_item_candidates(
             let ladder_locked_streams = !goals.is_empty();
             let orth = orth_entries(data, &pack_id, &version)?;
             let learned_kana = learned_kana_set(&units, &orth, derived);
+            // FIX-M2-BANDLEAK-002: listening rides the media the pack funds.
+            // Words join the listening stream exactly where the pack ships a
+            // baked recording (K-90's install gate guarantees reference-pack
+            // audio-addressable items all have one).
+            let audio_ids = media_ids(&data.join("packs").join(&pack_id).join(&version));
             for entry in lexicon_entries(data, &pack_id, &version)? {
                 if locked.contains(&entry.id) {
                     continue;
@@ -3097,15 +3110,17 @@ fn add_new_item_candidates(
                 if !word_kana_eligible(&entry.surface, entry.reading.as_deref(), &learned_kana) {
                     continue;
                 }
-                // Introduce unseen words for typed recall. Not for
-                // comprehension-listening: a lexicon entry has no declared
-                // audio (ADR-0016 puts every asset the pack ships in
-                // media/manifest.jsonl), and comprehension-listening has
-                // always been scheduled from sentences: before K-89 words
-                // shipped no baked audio at all, so a word scheduled for
-                // listening meant dependence on the (now deleted) runtime
-                // synthesis. Sentences carry the audio and are scheduled below.
-                for m in [lts_domain::ActivityModality::RecallMeaning] {
+                // Introduce unseen words for typed recall, and (FIX-M2-
+                // BANDLEAK-002) for comprehension-listening wherever the
+                // pack declares word audio. The old never-listening rule
+                // rested on words shipping no audio (pre-K-89); with baked
+                // word recordings shipped and install-gated, the only honest
+                // gate left is the manifest itself.
+                let mut modes = vec![lts_domain::ActivityModality::RecallMeaning];
+                if audio_ids.contains(&entry.id) {
+                    modes.push(lts_domain::ActivityModality::ComprehensionListening);
+                }
+                for m in modes {
                     if derived
                         .iter()
                         .any(|d| d.content_id == entry.id && d.dimension == m)
@@ -7916,10 +7931,17 @@ fn practice_build(
     let item_id = format!("{content_id}#{}", dimension_kebab(dim));
     // FIX-M2-SUPPLY-RU-001: the word drill alternates prompt direction across
     // days (see `lex_drill_reverse`): form→meaning is the historical task,
-    // meaning→form shows the gloss and asks for the word. Only
-    // meaning-recognition rotates; other constructs keep their prompt shape.
-    let reverse = dim == lts_domain::ActivityModality::RecallMeaning
-        && lex_drill_reverse(content_id, drill_day());
+    // meaning→form shows the gloss and asks for the word. FIX-M2-BANDLEAK-002
+    // rotates the listening drill on the same day key: forward is hear→choose
+    // the gloss (meaning recognition), reverse is hear→choose the word form
+    // (sound-to-form) — two honest prompts the comprehension-listening
+    // ladder rung waits on. The transcript stays hidden in both directions;
+    // only the choice set changes. Other constructs keep their prompt shape.
+    let reverse = matches!(
+        dim,
+        lts_domain::ActivityModality::RecallMeaning
+            | lts_domain::ActivityModality::ComprehensionListening
+    ) && lex_drill_reverse(content_id, drill_day());
     // The card shows the prompt; the learner picks the answer. Rotating the
     // direction is what makes one word two honest prompts.
     let prompt = if reverse {
@@ -8149,6 +8171,27 @@ fn lex_drill_family(content_id: &str, day: i64) -> String {
             "meaning-to-form"
         } else {
             "form-to-meaning"
+        }
+    )
+}
+
+/// FIX-M2-BANDLEAK-002: the prompt-family identity of one day's word
+/// LISTENING drill. Forward presents the recording and asks for the gloss
+/// (meaning recognition); reverse presents the same recording and asks for
+/// the word form heard (sound-to-form). Both prompts require actually
+/// auditioning the audio — the transcript is hidden in both directions —
+/// and they are two honest families for the ladder's
+/// `min_distinct_prompts: 2` rung, exactly like the recall-meaning pair
+/// above. The `.listen-` namespace keeps the ids disjoint from the
+/// `.drill-` recall families so a word's listening and recall histories
+/// can never be conflated even by a family-keyed reader.
+fn lex_listen_drill_family(content_id: &str, day: i64) -> String {
+    format!(
+        "{content_id}.listen-to-{}",
+        if lex_drill_reverse(content_id, day) {
+            "word"
+        } else {
+            "meaning"
         }
     )
 }
@@ -10955,19 +10998,32 @@ fn practice_submit_inner(
             .then(|| orth_drill_family(content_id, drill_day()))
     } else if opts.diagnostic.is_none()
         && opts.stage.is_none()
-        && dim == lts_domain::ActivityModality::RecallMeaning
+        && matches!(
+            dim,
+            lts_domain::ActivityModality::RecallMeaning
+                | lts_domain::ActivityModality::ComprehensionListening
+        )
     {
         // FIX-M2-SUPPLY-RU-001: the word runner serves two directions on
         // alternating days (see `lex_drill_reverse`); the evidence must say
         // which prompt the learner actually answered, or the two prompts
         // collapse back into one family and `independent` stays unreachable.
-        // Kanji ids never reach this runner (they have their own task
-        // builder) and keep the item-as-prompt rule unchanged.
+        // FIX-M2-BANDLEAK-002: the listening runner rotates the same way
+        // (hear→gloss vs hear→word) and stamps the `.listen-` family so the
+        // comprehension-listening rung on vocabulary is earnable too.
+        // Kanji ids never reach these runners (they have their own task
+        // builders) and keep the item-as-prompt rule unchanged.
         lexicon_entries(data, pack_id, &version)
             .unwrap_or_default()
             .iter()
             .any(|e| e.id == content_id)
-            .then(|| lex_drill_family(content_id, drill_day()))
+            .then(|| {
+                if dim == lts_domain::ActivityModality::ComprehensionListening {
+                    lex_listen_drill_family(content_id, drill_day())
+                } else {
+                    lex_drill_family(content_id, drill_day())
+                }
+            })
     } else {
         None
     };
@@ -20539,8 +20595,12 @@ transfer_variants:
         );
     }
 
-    /// D2: proposed new items put listening where the pack can actually play
-    /// something, and never on a word that has no recording.
+    /// D2 (re-pinned by FIX-M2-BANDLEAK-002): proposed new items put
+    /// listening where the pack can actually play something. The old pin
+    /// excluded ALL words because words shipped no audio (pre-K-89); the
+    /// install gate now ships word recordings, so the contract is stronger:
+    /// every proposed listening item — word or sentence — must carry
+    /// declared media, and audio-bearing words are now proposed too.
     #[test]
     fn proposed_listening_items_point_at_audio_the_pack_declares() {
         let tmp = tempfile::tempdir().unwrap();
@@ -20561,9 +20621,22 @@ transfer_variants:
             listening.iter().any(|c| c == "ja.sent.demo.obasan-aunt"),
             "audio-bearing sentences become listening items: {listening:?}"
         );
+        // (Word positivity is asserted on the RU reference pack in
+        // `simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs`:
+        // this fixture's words sit behind the K-70 learned-kana gate, so a
+        // day-0 profile proposes no word items here regardless of dimension.)
+        let version =
+            lts_langpack::archive::current_version("org.openlanguage.ja-demo", &data.join("packs"))
+                .unwrap();
+        let audio = media_ids(
+            &data
+                .join("packs")
+                .join("org.openlanguage.ja-demo")
+                .join(&version),
+        );
         assert!(
-            listening.iter().all(|c| !c.starts_with("ja.lex.")),
-            "words without declared audio are never proposed for listening: {listening:?}"
+            listening.iter().all(|c| audio.contains(c)),
+            "every proposed listening item carries declared media the pack ships: {listening:?}"
         );
     }
 
@@ -22584,11 +22657,18 @@ transfer_variants:
                 .all(|e| e.attempt_group_id.as_deref() == Some("sess-1:ja.lex.demo.konnichiwa")),
             "retries of one presented task share one attempt group"
         );
+        // Re-pinned by FIX-M2-SUPPLY-RU-001 (the takeover commit landing the
+        // finished rotation lane — this pin was its stranded bookkeeping):
+        // with the two-direction word runner the family is the DAY'S drill
+        // prompt, not the bare item. The invariant this test actually pins is
+        // unchanged and now names its prompt: one presented prompt is one
+        // family, so both retries share the same one.
+        let want = lex_drill_family("ja.lex.demo.konnichiwa", drill_day());
         assert!(
             events
                 .iter()
-                .all(|e| e.prompt_family_id.as_ref().map(|p| p.as_str())
-                    == Some("ja.lex.demo.konnichiwa"))
+                .all(|e| e.prompt_family_id.as_ref().map(|p| p.as_str()) == Some(want.as_str())),
+            "retries of one presented drill share that day's drill family {want}"
         );
         let state_of = || {
             derive_pairs(&store, &p.id, "2025-11-13T00:00:00Z")
@@ -24011,6 +24091,177 @@ transfer_variants:
             lts_domain::MasteryState::Independent,
             "one drill success per prompt direction must derive independent — the rung the whole ladder waits on",
         );
+    }
+
+    /// FIX-M2-BANDLEAK-002 (REVIEW-FIX-M2-BANDLEAK-RU-001 DEFECT-1/2): the
+    /// hard B2/C1 ladder edges are gated on comprehension-listening over
+    /// vocabulary — 44 RU edges settle on the same 4 words, 3 JA edges on 6.
+    /// Acceptance replay: simulated listening practice through the REAL
+    /// runner (two days, two prompt directions per gate word) must drive
+    /// each settling word to Independent, and then EVERY hard
+    /// comprehension-listening edge in both packs is satisfied (m2probe.rs
+    /// semantics, but driven through the shipped task/grading path). The
+    /// companion direction is `claimed_orphan_...`: with zero listening
+    /// evidence the same edges stay locked for a mastered-B1 fixture.
+    #[test]
+    fn simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs() {
+        let cases = [
+            (
+                "org.openlanguage.ru-ru.reference",
+                vec![
+                    "ru.lex.everyday.dom",
+                    "ru.lex.everyday.eto",
+                    "ru.lex.everyday.mama",
+                    "ru.lex.personal.ya",
+                ],
+                44usize,
+            ),
+            (
+                "org.openlanguage.ja-jp.reference",
+                vec![
+                    "ja.lex.health2.kenkou2",
+                    "ja.lex.health2.seikatsu2",
+                    "ja.lex.ling2.hyougen",
+                    "ja.lex.ling2.imi2",
+                    "ja.lex.work2.gijiroku",
+                    "ja.lex.work2.keiyaku",
+                ],
+                3,
+            ),
+        ];
+        for (pack, gate_words, edge_count) in cases {
+            let tmp = tempfile::tempdir().unwrap();
+            let data = tmp.path();
+            install_reference_pack_fast(data, pack).unwrap();
+            let p = create_local_profile(data, "ListenUnlock").unwrap();
+            finish_onboarding(data, &p.id, Some(pack), false).unwrap();
+            let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+            let version =
+                lts_langpack::archive::current_version(pack, &data.join("packs")).unwrap();
+            store.set_active_pack(&p.id, pack, &version).unwrap();
+            let entries = lexicon_entries(data, pack, &version).unwrap();
+
+            for word in &gate_words {
+                let entry = entries
+                    .iter()
+                    .find(|e| e.id == *word)
+                    .unwrap_or_else(|| panic!("{word} must be in {pack}'s lexicon"));
+                let forward_day = (20_500i64..20_514)
+                    .find(|d| !lex_drill_reverse(word, *d))
+                    .expect("the fortnight rotation contains a hear->gloss day");
+                let reverse_day = (20_500i64..20_514)
+                    .find(|d| lex_drill_reverse(word, *d))
+                    .expect("the fortnight rotation contains a hear->word day");
+                for (day, family, answer) in [
+                    (forward_day, "listen-to-meaning", entry.gloss.as_str()),
+                    (reverse_day, "listen-to-word", entry.surface.as_str()),
+                ] {
+                    let _simulated = DrillDayGuard::new(day);
+                    let t = practice_task_at(data, &p.id, word, "comprehension-listening", false)
+                        .unwrap();
+                    assert!(
+                        t.surface.is_none() && t.reading.is_none(),
+                        "a visible transcript or reading disqualifies listening evidence ({word}, day {day})"
+                    );
+                    let idx = t
+                        .choices
+                        .iter()
+                        .position(|c| c == answer)
+                        .unwrap_or_else(|| {
+                            panic!(
+                                "{word} day {day}: choices must offer the answer {answer:?}, got {:?}",
+                                t.choices
+                            )
+                        });
+                    let grade = practice_submit_at(
+                        data,
+                        &p.id,
+                        word,
+                        "comprehension-listening",
+                        idx,
+                        None,
+                        false,
+                    )
+                    .unwrap();
+                    assert!(
+                        grade.correct,
+                        "{word} day {day}: the correct pick must grade correct"
+                    );
+                    drop(_simulated);
+                    let want = format!("{word}.{family}");
+                    let events = store.evidence_for_profile(&p.id).unwrap();
+                    let seen_families: Vec<(String, Option<String>, Vec<String>)> = events
+                        .iter()
+                        .filter(|e| {
+                            e.modality == lts_domain::ActivityModality::ComprehensionListening
+                        })
+                        .map(|e| {
+                            (
+                                e.activity_id.as_str().to_string(),
+                                e.prompt_family_id.as_ref().map(|f| f.as_str().to_string()),
+                                e.targets.iter().map(|t| t.as_str().to_string()).collect(),
+                            )
+                        })
+                        .collect();
+                    assert!(
+                        events.iter().any(|e| {
+                            e.modality == lts_domain::ActivityModality::ComprehensionListening
+                                && e.targets.iter().any(|x| x.as_str() == *word)
+                                && e.prompt_family_id.as_ref().map(|f| f.as_str())
+                                    == Some(want.as_str())
+                        }),
+                        "{word} evidence must name the listening prompt {want} that ran on day {day}; listening events: {seen_families:?}"
+                    );
+                }
+            }
+
+            // NOTE on reachability: the unit/goal lock layers open only for
+            // a FULL ladder walk (all prereq dimensions), which is the
+            // m2probe replay harness's job (state/evidence/FIX-M2-SUPPLY-
+            // RU-001/m2probe.rs, re-walk open on the supply lane t_57092fec).
+            // What this test proves is the engine half: the shipped runner
+            // mints two listening prompt families per word and those two
+            // families alone drive every hard comprehension-listening edge
+            // to satisfied — the rung is earnable, not fixture-locked.
+
+            let derived = derive_pairs(&store, &p.id, &rfc3339_utc(now_secs())).unwrap();
+            for word in &gate_words {
+                let row = derived
+                    .iter()
+                    .find(|d| {
+                        d.content_id == *word
+                            && d.dimension == lts_domain::ActivityModality::ComprehensionListening
+                    })
+                    .unwrap_or_else(|| panic!("derived listening row for {word} in {pack}"));
+                assert_eq!(
+                    row.state,
+                    lts_domain::MasteryState::Independent,
+                    "one correct attempt per listening prompt direction must derive independent on {word}",
+                );
+            }
+
+            let root = data.join("packs").join(pack).join(&version);
+            let goals = pack_goals(&root);
+            let hard: Vec<&PackPrereq> = goals
+                .iter()
+                .flat_map(|g| g.prerequisites.iter())
+                .filter(|p| p.strength == "hard" && p.dimension == "comprehension-listening")
+                .collect();
+            assert_eq!(
+                hard.len(),
+                edge_count,
+                "{pack} must still declare {edge_count} hard comprehension-listening ladder edges"
+            );
+            let unsatisfied: Vec<&str> = hard
+                .iter()
+                .filter(|p| !prereq_satisfied(p, &goals, &derived))
+                .map(|p| p.target.as_str())
+                .collect();
+            assert!(
+                unsatisfied.is_empty(),
+                "{pack}: every hard comprehension-listening edge must be satisfied after simulated listening practice; unsatisfied: {unsatisfied:?}"
+            );
+        }
     }
 
     /// ORPHAN-CONTENT-001: the fail-CLOSED ladder rule rides the CONTRAST
