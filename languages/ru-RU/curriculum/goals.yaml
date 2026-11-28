@@ -1562,10 +1562,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.argue.utverzhdenie"
+  - "ru.lex.argue.otricanie"
+  - "ru.lex.argue.kritika"
+  - "ru.lex.argue.obosnovanie"
   assessment_ids:
   - ru.assess.b2.argumentation-reading
   - ru.assess.b2.argumentation-writing
@@ -1603,10 +1603,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.argue2.vyborka"
+  - "ru.lex.argue2.respondent"
+  - "ru.lex.argue2.razbros"
+  - "ru.lex.argue2.vybros"
   assessment_ids:
   - ru.assess.b2.argumentation-reading2
   - ru.assess.b2.argumentation-writing2
@@ -1644,10 +1644,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.argue3.ogovorka"
+  - "ru.lex.argue3.vozrazhat"
+  - "ru.lex.argue3.ogovarivat"
+  - "ru.lex.argue3.ogovorit"
   assessment_ids:
   - ru.assess.b2.argumentation-reading3
   - ru.assess.b2.argumentation-writing3
@@ -1685,10 +1685,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.argue4.recenzent"
+  - "ru.lex.argue4.motivirovka"
+  - "ru.lex.argue4.argumentirovannyy"
+  - "ru.lex.argue4.obosnovannyy"
   assessment_ids:
   - ru.assess.b2.argumentation-reading4
   - ru.assess.b2.argumentation-writing4
@@ -1726,10 +1726,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.critical.svyaz"
+  - "ru.lex.critical.vzaimosvyaz"
+  - "ru.lex.critical.zavisimost"
+  - "ru.lex.critical.ierarhiya"
   assessment_ids:
   - ru.assess.b2.critical-reading-reading
   - ru.assess.b2.critical-reading-writing
@@ -1767,10 +1767,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.critical2.retorika"
+  - "ru.lex.critical2.krasnorechie"
+  - "ru.lex.critical2.orator"
+  - "ru.lex.critical2.tribuna"
   assessment_ids:
   - ru.assess.b2.critical-reading-reading2
   - ru.assess.b2.critical-reading-writing2
@@ -1808,10 +1808,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.critical3.pervoistochnik"
+  - "ru.lex.critical3.arhiv"
+  - "ru.lex.critical3.anonimnyy"
+  - "ru.lex.critical3.fond"
   assessment_ids:
   - ru.assess.b2.critical-reading-reading3
   - ru.assess.b2.critical-reading-writing3
@@ -1849,10 +1849,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.critical4.umozakljuchenie"
+  - "ru.lex.critical4.indukciya"
+  - "ru.lex.critical4.dedukciya"
+  - "ru.lex.critical4.sillogizm"
   assessment_ids:
   - ru.assess.b2.critical-reading-reading4
   - ru.assess.b2.critical-reading-writing4
@@ -1890,10 +1890,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.synthesis.atribuciya"
+  - "ru.lex.synthesis.tsitirovanie"
+  - "ru.lex.synthesis.zaimstvovanie"
+  - "ru.lex.synthesis.avtor"
   assessment_ids:
   - ru.assess.b2.synthesis-reading
   - ru.assess.b2.synthesis-writing
@@ -1931,10 +1931,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.synthesis2.sverka"
+  - "ru.lex.synthesis2.fokus"
+  - "ru.lex.synthesis2.sloy"
+  - "ru.lex.synthesis2.plast"
   assessment_ids:
   - ru.assess.b2.synthesis-reading2
   - ru.assess.b2.synthesis-writing2
@@ -1972,10 +1972,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.synthesis3.raznoglasie"
+  - "ru.lex.synthesis3.konsensus"
+  - "ru.lex.synthesis3.edinodushie"
+  - "ru.lex.synthesis3.edinoglasie"
   assessment_ids:
   - ru.assess.b2.synthesis-reading3
   - ru.assess.b2.synthesis-writing3
@@ -2013,10 +2013,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.synthesis4.analitika"
+  - "ru.lex.synthesis4.monitoring"
+  - "ru.lex.synthesis4.diagnostika"
+  - "ru.lex.synthesis4.obsledovanie"
   assessment_ids:
   - ru.assess.b2.synthesis-reading4
   - ru.assess.b2.synthesis-writing4
@@ -2054,10 +2054,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.study.glossariy"
+  - "ru.lex.study.definiciya"
+  - "ru.lex.study.konnotaciya"
+  - "ru.lex.study.denotaciya"
   assessment_ids:
   - ru.assess.b2.academic-study-reading
   - ru.assess.b2.academic-study-writing
@@ -2095,10 +2095,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.study2.pometka"
+  - "ru.lex.study2.infografika"
+  - "ru.lex.study2.hronologiya"
+  - "ru.lex.study2.vzaimodeystvie"
   assessment_ids:
   - ru.assess.b2.academic-study-reading2
   - ru.assess.b2.academic-study-writing2
@@ -2136,10 +2136,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.study3.stadiya"
+  - "ru.lex.study3.algoritm"
+  - "ru.lex.study3.retsept"
+  - "ru.lex.study3.ukazanie"
   assessment_ids:
   - ru.assess.b2.academic-study-reading3
   - ru.assess.b2.academic-study-writing3
@@ -2177,10 +2177,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.study4.otkrytie"
+  - "ru.lex.study4.nahodka"
+  - "ru.lex.study4.obsuzhdenie"
+  - "ru.lex.study4.zvanie"
   assessment_ids:
   - ru.assess.b2.academic-study-reading4
   - ru.assess.b2.academic-study-writing4
@@ -2218,10 +2218,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.prof.otmena"
+  - "ru.lex.prof.izmenenie"
+  - "ru.lex.prof.soglasovanie"
+  - "ru.lex.prof.rezoljuciya"
   assessment_ids:
   - ru.assess.b2.professional-writing-reading
   - ru.assess.b2.professional-writing-writing
@@ -2259,10 +2259,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.neg.otkazyvat"
+  - "ru.lex.neg.otkazat"
+  - "ru.lex.neg.naotrez"
+  - "ru.lex.neg.kategoricheski"
   assessment_ids:
   - ru.assess.b2.negotiation-reading
   - ru.assess.b2.negotiation-writing
@@ -2300,10 +2300,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.soc.gosusluga"
+  - "ru.lex.soc.ministerskiy"
+  - "ru.lex.soc.pravitelstvennyy"
+  - "ru.lex.soc.zakonodatelnyy"
   assessment_ids:
   - ru.assess.b2.society-policy-reading
   - ru.assess.b2.society-policy-writing
@@ -2341,10 +2341,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.sci.peremennaya"
+  - "ru.lex.sci.postoyannaya"
+  - "ru.lex.sci.prichinnyy"
+  - "ru.lex.sci.korrelirovat"
   assessment_ids:
   - ru.assess.b2.science-environment-reading
   - ru.assess.b2.science-environment-writing
@@ -2382,10 +2382,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.cult.siuzhetnyy"
+  - "ru.lex.cult.povestvovatelnyy"
+  - "ru.lex.cult.protagonist"
+  - "ru.lex.cult.antigeroy"
   assessment_ids:
   - ru.assess.b2.culture-perspectives-reading
   - ru.assess.b2.culture-perspectives-writing
@@ -2423,10 +2423,10 @@ goals:
     required_state: independent
     strength: hard
   required_concepts:
-  - "ru.lex.everyday.eto"
-  - "ru.lex.everyday.dom"
-  - "ru.lex.everyday.mama"
-  - "ru.lex.personal.ya"
+  - "ru.lex.style.oznachat"
+  - "ru.lex.style.podrazumevat"
+  - "ru.lex.style.podrazumevatsya"
+  - "ru.lex.style.smyslovoj"
   assessment_ids:
   - ru.assess.b2.style-register-reading
   - ru.assess.b2.style-register-writing

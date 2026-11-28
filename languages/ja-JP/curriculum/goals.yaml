@@ -1547,7 +1547,7 @@ goals:
       strength: hard
     required_concepts:
     - ja.lex.ling2.hyougen
-    - ja.lex.ling2.imi2
+    - ja.sent.b2reg-ashita-itsudemo-gozaimasu
     assessment_ids:
     - ja.assess.b2-register-shift
     - ja.assess.b2-register-shift-retention
