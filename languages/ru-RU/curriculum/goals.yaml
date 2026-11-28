@@ -1550,15 +1550,15 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.opinions
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.b1.future-conditions2
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1595,11 +1595,11 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.b1.opinions
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1636,11 +1636,11 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.b1.opinions
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1677,11 +1677,11 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.b1.opinions
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1722,7 +1722,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1763,7 +1763,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1804,7 +1804,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1845,7 +1845,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1878,7 +1878,7 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.extended-writing2
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.b2.critical-reading
@@ -1886,7 +1886,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1923,11 +1923,11 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.b1.information-summary2
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -1968,7 +1968,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2005,11 +2005,11 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.b1.extended-writing
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2046,11 +2046,11 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.b1.learning-work
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2091,7 +2091,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2128,11 +2128,11 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.a2.instructions
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2173,7 +2173,7 @@ goals:
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2206,15 +2206,15 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.extended-writing
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.a2.services
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2247,15 +2247,15 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.opinions
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.a2.services
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2288,15 +2288,15 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.culture-media
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.a2.services
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2329,15 +2329,15 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.learning-work
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.a2.services
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2370,15 +2370,15 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.culture-media
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.a2.services
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
@@ -2411,15 +2411,15 @@ goals:
   - speaking
   prerequisites:
   - target: ru.goal.b1.extended-writing
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.a2.services
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   - target: ru.goal.on-ramp.everyday
-    dimension: recall-meaning
+    dimension: comprehension-listening
     required_state: independent
     strength: hard
   required_concepts:
