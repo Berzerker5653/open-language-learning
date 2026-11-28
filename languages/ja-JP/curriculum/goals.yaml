@@ -1542,7 +1542,7 @@ goals:
     - writing
     prerequisites:
     - target: ja.goal.b1.repair-clarification
-      dimension: recall-meaning
+      dimension: comprehension-listening
       required_state: independent
       strength: hard
     required_concepts:
@@ -1574,7 +1574,7 @@ goals:
     - writing
     prerequisites:
     - target: ja.goal.b1.health-wellness
-      dimension: recall-meaning
+      dimension: comprehension-listening
       required_state: independent
       strength: hard
     required_concepts:
@@ -1977,7 +1977,7 @@ goals:
     - writing
     prerequisites:
     - target: ja.goal.b1.work-professional
-      dimension: recall-meaning
+      dimension: comprehension-listening
       required_state: independent
       strength: hard
     required_concepts:
