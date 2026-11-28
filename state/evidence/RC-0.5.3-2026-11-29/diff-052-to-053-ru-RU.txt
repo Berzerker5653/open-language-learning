@@ -1,0 +1,17 @@
+--- ru-RU: PUBLISHED 0.5.2 (SUPERSEDED) -> CANDIDATE 0.5.3 (bytes + 12-hex hash + path) ---
+published 0.5.2 members = 5987   candidate 0.5.3 members = 5987
+identical (size+hash)   = 5985
+added in 0.5.3:
+67218 7d4b25e44b42 curriculum/goals.yaml
+946 45c883b85454 manifest.yaml
+removed in 0.5.3:
+66377 6c75003a997c curriculum/goals.yaml
+946 c09a4e28fc13 manifest.yaml
+present on both sides with different bytes:
+  curriculum/goals.yaml
+    0.5.3: 66377 6c75003a997c curriculum/goals.yaml
+    0.5.2: 67218 7d4b25e44b42 curriculum/goals.yaml
+  manifest.yaml
+    0.5.3: 946 c09a4e28fc13 manifest.yaml
+    0.5.2: 946 45c883b85454 manifest.yaml
+

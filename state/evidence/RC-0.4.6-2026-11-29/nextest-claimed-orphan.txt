@@ -1,0 +1,14 @@
+== nextest claimed_orphan ==
+
+  Cancelling due to test failure
+────────────
+     Summary [   0.902s] 1 test run: 0 passed, 1 failed, 266 skipped
+        FAIL [   0.891s] (1/1) lts-desktop tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile
+error: test run failed
+NEXTEST_EXIT=100
+
+== CORRECTED RE-RUN 2026-11-28 (after media restore) ==
+The first battery run of this gate failed spuriously: this worktree had been re-created and its gitignored
+languages media hardlinks were missing at nextest time (fixture unwraps -> 'no generated audio is present').
+After restoring media hardlinks from the main tree, standalone rerun:
+cargo nextest run -p lts-desktop claimed_orphan_lexicon_words -> 1 passed (78.4s) at HEAD=ff6a3323

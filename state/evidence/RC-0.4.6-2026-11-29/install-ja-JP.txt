@@ -1,0 +1,18 @@
+store layout: /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/0.4.6 /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/current 
+current pointer: 0.4.6
+media files in installed tree: 4935
+sidecar in installed tree: 1
+-- installed wav sha256 vs manifest rows --
+rows_checked=4935 installed_mismatches=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/0.4.6 /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/current 
+current pointer: 0.4.6
+media files in installed tree: 4935
+sidecar in installed tree: 1
+-- installed wav sha256 vs manifest rows --
+rows_checked=4935 installed_mismatches=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/0.4.6 /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/current 
+current pointer: 0.4.6
+media files in installed tree: 4935
+sidecar in installed tree: 1
+-- installed wav sha256 vs manifest rows --
+rows_checked=4935 installed_mismatches=0

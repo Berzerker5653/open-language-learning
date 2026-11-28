@@ -1,0 +1,48 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-ru053/work (detached at HEAD=ff6a332335d87601b5c814610740b2d20d2038a3; built from main HEAD)
+HEAD=ff6a332335d87601b5c814610740b2d20d2038a3
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifests as shipped ---
+45c883b8545409527de0f9a17e3eba92152d423e7018bae5c40eb39b0e67eef7  languages/ru-RU/manifest.yaml
+version: "0.5.3"
+  content_license: "CC0-1.0"
+rc-ru-RU-validate                            exit=0
+rc-ru-RU-lint                                exit=0
+rc-ru-RU-test                                exit=0
+rc-ru-RU-audit-curriculum                    exit=0
+rc-ru-RU-audit-lexicon                       exit=0
+rc-ru-RU-audit-licenses                      exit=0
+rc-ru-RU-audit-sources                       exit=0
+rc-build-ru-RU                               exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-ru053/work/dist/rc-0.5.3/ru-ru-reference-0.5.3.lpk
+bytes=293902323
+3e2565d1ab119442612df77460dcdbf7dfd5c285faae585d1326f000f99ea470  /home/hunter/.hermes/cache/scratch/lts-ru053/work/dist/rc-0.5.3/ru-ru-reference-0.5.3.lpk
+rc-inspect-ru-RU                             exit=0
+archive members=5987 media_members=5032
+manifest_rows=5032 media_members=5032 delta=0
+words_sidecar_member=1
+--- ru-RU: PUBLISHED 0.5.2 (SUPERSEDED) -> CANDIDATE 0.5.3 (bytes + 12-hex hash + path) ---
+published 0.5.2 members = 5987   candidate 0.5.3 members = 5987
+identical (size+hash)   = 5985
+added in 0.5.3:
+67218 7d4b25e44b42 curriculum/goals.yaml
+946 45c883b85454 manifest.yaml
+removed in 0.5.3:
+66377 6c75003a997c curriculum/goals.yaml
+rc-install-ru-RU                             exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-ru053/work/dist/rc-0.5.3/store-ru-RU/org.openlanguage.ru-ru.reference /home/hunter/.hermes/cache/scratch/lts-ru053/work/dist/rc-0.5.3/store-ru-RU/org.openlanguage.ru-ru.reference/0.5.3 /home/hunter/.hermes/cache/scratch/lts-ru053/work/dist/rc-0.5.3/store-ru-RU/org.openlanguage.ru-ru.reference/current 
+current pointer: 0.5.3
+media files in installed tree: 5032
+sidecar in installed tree: 1
+-- installed wav sha256 vs manifest rows --
+rows_checked=5032 installed_mismatches=0
+rows_checked=5032 installed_mismatches=0
+rc-draft-catalog                             exit=0
+      "license": "CC0-1.0",
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "sha256": "3e2565d1ab119442612df77460dcdbf7dfd5c285faae585d1326f000f99ea470",
+      "size_bytes": 293902323,
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ru-ru.reference-0.5.3/ru-ru-reference-0.5.3.lpk",
+      "version": "0.5.3"
+install-gate-proof(fetch-script)             exit=0
+nextest(claimed_orphan-band-gate)            exit=0
+RC_053_DONE

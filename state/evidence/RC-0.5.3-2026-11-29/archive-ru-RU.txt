@@ -1,0 +1,3 @@
+archive: /home/hunter/.hermes/cache/scratch/lts-ru053/work/dist/rc-0.5.3/ru-ru-reference-0.5.3.lpk
+bytes=293902323
+3e2565d1ab119442612df77460dcdbf7dfd5c285faae585d1326f000f99ea470  /home/hunter/.hermes/cache/scratch/lts-ru053/work/dist/rc-0.5.3/ru-ru-reference-0.5.3.lpk

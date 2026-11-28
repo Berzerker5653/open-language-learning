@@ -1,0 +1,8 @@
+== nextest claimed_orphan ==
+ Nextest run ID 6a587a5b-ad7a-4c22-b077-fd32de17a9cb with nextest profile: default
+    Starting 1 test across 2 binaries (266 tests skipped)
+        SLOW [> 60.000s] (───) lts-desktop tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile
+        PASS [  77.742s] (1/1) lts-desktop tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile
+────────────
+     Summary [  77.743s] 1 test run: 1 passed (1 slow), 266 skipped
+NEXTEST_EXIT=0

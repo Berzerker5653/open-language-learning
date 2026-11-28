@@ -1,0 +1,41 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-ja046/work (detached at HEAD=ff6a332335d87601b5c814610740b2d20d2038a3; built from main HEAD)
+HEAD=ff6a332335d87601b5c814610740b2d20d2038a3
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifests as shipped ---
+dd392d77f4199db050db2f29a0c576e400827bf457d55a7762a10827f822244e  languages/ja-JP/manifest.yaml
+version: "0.4.6"
+  content_license: "CC-BY-SA-4.0"
+rc-ja-JP-validate                            exit=0
+rc-ja-JP-lint                                exit=0
+rc-ja-JP-test                                exit=0
+rc-ja-JP-audit-curriculum                    exit=0
+rc-ja-JP-audit-lexicon                       exit=0
+rc-ja-JP-audit-licenses                      exit=0
+rc-ja-JP-audit-sources                       exit=0
+rc-build-ja-JP                               exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/ja-jp-reference-0.4.6.lpk
+bytes=298023552
+eb9972cd37094bebe3491c116ea5b6b822ffb75385eb3410d7aad79e1989687c  /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/ja-jp-reference-0.4.6.lpk
+rc-inspect-ja-JP                             exit=0
+archive members=5925 media_members=4935
+manifest_rows=4935 media_members=4935 delta=0
+words_sidecar_member=1
+accounting: no published 0.4.4 member list for ja-JP at /home/hunter/game-dev/LTS/state/evidence/RC-0.4.6-2026-11-28/members-ja-JP.txt
+rc-install-ja-JP                             exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/0.4.6 /home/hunter/.hermes/cache/scratch/lts-ja046/work/dist/rc-0.4.6/store-ja-JP/org.openlanguage.ja-jp.reference/current 
+current pointer: 0.4.6
+media files in installed tree: 4935
+sidecar in installed tree: 1
+-- installed wav sha256 vs manifest rows --
+rows_checked=4935 installed_mismatches=0
+rows_checked=4935 installed_mismatches=0
+rc-draft-catalog                             exit=0
+      "license": "CC-BY-SA-4.0",
+      "pack_id": "org.openlanguage.ja-jp.reference",
+      "sha256": "eb9972cd37094bebe3491c116ea5b6b822ffb75385eb3410d7aad79e1989687c",
+      "size_bytes": 298023552,
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.6/ja-jp-reference-0.4.6.lpk",
+      "version": "0.4.6"
+install-gate-proof(fetch-script)             exit=0
+nextest(claimed_orphan-band-gate)            exit=100
+RC_JA_046_DONE
