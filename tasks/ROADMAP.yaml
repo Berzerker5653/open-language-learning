@@ -4212,6 +4212,18 @@ tasks:
   - "still-locked-for-B1: the claimed_orphan band-gate test stays green unedited (zero listening evidence keeps B2 locked for a mastered-B1 profile)"
   - "no pack version bump is published as part of this fix (publish stays owner-gated)"
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-11-28
+  milestone: M11
+  priority: P3
+  title: "architecture hygiene pass: duplication scan of 14-day hot files, fix one pure-move hotspot or file a note"
+  dependencies: []
+  read_first:
+  - state/evidence/ARCH-HOTSPOT-2026-11-28/gates.log
+  acceptance:
+  - "the scan numbers (dup windows per file pair) are recorded in the evidence log"
+  - "one hotspot is fixed with a pure-move diff and lane gates green, or filed as a note with a follow-up card suggestion"
+  - "lib.rs stays untouched per the shared-tree note"
+  required_for_desktop_1_0: false
 - id: FIX-LETTER-DRILLS-001
   milestone: M11
   priority: P1
@@ -4582,6 +4594,7 @@ execution_scope:
   - LEARNER-REVIEW-M3-001
   - FIX-M2-SUPPLY-RU-001
   - FIX-M2-BANDLEAK-002
+  - ARCH-HOTSPOT-2026-11-28
   - FIX-LETTER-DRILLS-001
   - FIX-WRITE-PRACTICE-FORMS-001
   - FIX-PRETTIER-REPO-001

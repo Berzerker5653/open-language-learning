@@ -3,6 +3,15 @@
   "updated": "2026-11-27",
   "active_task": null,
   "tasks": {
+    "ARCH-HOTSPOT-2026-11-28": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-11-28",
+      "notes": "Hygiene pass: 14-day hot-file duplication scan (8-line window hashing). Hotspot fixed: the ~57-line default SettingsProps fixture was duplicated verbatim in settings/settings-feel/settings-speech-catalog tests plus a near-copy in loading-feel; extracted settingsTestBase to apps/desktop/src/settings-test-fixture.ts (pure move, variant deltas as per-file overrides; -120 lines net, 3 clones eliminated). tsc clean; vitest 85/735 green. Residual follow-ups noted (capture-wiring prop bundle, shared CSS rule-body pins); lib.rs untouched per shared-tree note.",
+      "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-11-28/gates.log"
+      ]
+    },
     "FIX-M1-CONTENT-RU-001": {
       "status": "blocked",
       "attempts": 3,

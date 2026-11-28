@@ -1,0 +1,65 @@
+ARCH-HOTSPOT-2026-11-28 — duplication scan of 14-day hot files
+================================================================
+
+Scan method
+-----------
+Window-hashed (8-line normalized windows) over every .ts/.tsx/.rs/.css file
+touched in `git log --name-only --since="14 days"`, counting windows that
+occur in 2+ distinct files.
+
+Top cross-file duplication pairs (dup 8-line windows):
+
+    50  settings-feel.test.tsx        <-> settings.test.tsx
+    42  settings-feel.test.tsx        <-> settings-speech-catalog.test.tsx
+    42  settings-speech-catalog.test.tsx <-> settings.test.tsx
+    23  App.tsx                       <-> app/capture-wiring.ts   (see note)
+    22  loading-feel.test.tsx         <-> each of the three settings tests
+    18  mywords-feel.test.tsx         <-> mywords-undo.test.tsx
+    13  onboard-feel.test.tsx         <-> onboarding.test.tsx
+
+Chosen hotspot (largest still-pure-move slice)
+----------------------------------------------
+The ~57-line default `SettingsProps` fixture block was duplicated VERBATIM in
+apps/desktop/src/settings.test.tsx, settings-feel.test.tsx and
+settings-speech-catalog.test.tsx, plus a near-copy (3 field differences + 2
+typed-handler no-ops) in loading-feel.test.tsx — four drifting clones of the
+same inert props object. Any SettingsProps change had to be edited in four
+files or the clones silently diverged (measured: they had already diverged on
+buildIdentity / packDeclares* / speechModels).
+
+Fix: extracted `settingsTestBase` to apps/desktop/src/settings-test-fixture.ts
+(copied verbatim from settings.test.tsx) and made all four call sites import
+it; the three variant deltas ride as explicit per-file overrides in
+loading-feel.test.tsx. Pure move — no assertion, no gate, no pin weakened;
+behavior identical by construction (tsc typechecks the fixture against
+SettingsProps).
+
+LOC delta (measured, `wc -l`):
+  before: settings.test 718 | settings-feel 216 | speech-catalog 183 | loading-feel 329  = 1446
+  after:  settings.test 659 | settings-feel 159 | speech-catalog 127 | loading-feel 315  = 1260
+  + fixture 66 (single home)  ->  net -120 lines, -3 duplicated copies
+
+Gates (LANE tier)
+-----------------
+- npx tsc --noEmit (apps/desktop): exit 0
+- npx vitest run (apps/desktop): 85 files / 735 tests passed (same counts as
+  the APP-SPLIT-003G lane log — no test lost or weakened)
+- python3 tools/validate_handoff.py --require-explicit-ledger-records:
+  PASSED (pre-existing WARNs only)
+No Rust touched; cargo gates not applicable.
+
+Note (not fixed, follow-up candidates)
+--------------------------------------
+1. App.tsx <-> app/capture-wiring.ts share 23 dup windows — an APP-SPLIT
+   seam where the extracted slice left near-identical prop bundles behind in
+   App(). Not this card's fix (entanglement, not pure move). Follow-up card
+   suggestion: APP-SPLIT-003H "collapse the residual capture-wiring prop
+   bundle in App.tsx into the extracted module's factory" — re-measure
+   windows first per the re-measure rule.
+2. settings.test.tsx + settings-feel.test.tsx (and loading-feel) re-read
+   packages/ui/src/styles.css and re-derive rule bodies with near-identical
+   helper code (topLevelRuleBody etc.). If a third CSS-rule-body pin suite
+   appears, extract a shared css-pins helper. Below threshold for a card now.
+3. apps/desktop/src-tauri/src/lib.rs (48 touches/14d, top Rust hotspot) was
+   OUT OF SCOPE per the shared-tree note (another lane's uncommitted engine
+   WIP); no scan-based verdict recorded there.
