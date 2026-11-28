@@ -12,12 +12,12 @@
       "min_sdk_version": "0.1.0",
       "pack_id": "org.openlanguage.ja-jp.reference",
       "review_status": "community",
-      "sha256": "a2e5f5bde62a861baf133098b77873163efece35b1511e20164260aa21ddc6c4",
-      "size_bytes": 298023520,
+      "sha256": "eb9972cd37094bebe3491c116ea5b6b822ffb75385eb3410d7aad79e1989687c",
+      "size_bytes": 298023552,
       "tested_platforms": ["linux"],
       "untested_platforms": ["windows", "macos"],
-      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.5/ja-jp-reference-0.4.5.lpk",
-      "version": "0.4.5"
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.6/ja-jp-reference-0.4.6.lpk",
+      "version": "0.4.6"
     },
     {
       "author": "Open Language Learning Platform contributors",
@@ -28,12 +28,12 @@
       "min_sdk_version": "0.1.0",
       "pack_id": "org.openlanguage.ru-ru.reference",
       "review_status": "community",
-      "sha256": "a3fd4de204bd1825cb6d8736f429d76d45c150a6500204fe8da149d817a0e113",
-      "size_bytes": 293901560,
+      "sha256": "3e2565d1ab119442612df77460dcdbf7dfd5c285faae585d1326f000f99ea470",
+      "size_bytes": 293902323,
       "tested_platforms": ["linux"],
       "untested_platforms": ["windows", "macos"],
-      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ru-ru.reference-0.5.2/ru-ru-reference-0.5.2.lpk",
-      "version": "0.5.2"
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ru-ru.reference-0.5.3/ru-ru-reference-0.5.3.lpk",
+      "version": "0.5.3"
     }
   ],
   "platform_note": "Three-way platform status (ADR-0015, docs/13 PLAT-001): tested_platforms is maintainer/owner-run runtime evidence (Linux only today); community_confirmed_platforms comes only from human runtime reports in docs/platform/PLATFORM_REPORTS.yaml bound to the exact app build and archive sha256; everything else is untested. Downloads for untested platforms may exist, but they are labeled untested. Any rebuild of the app or the pack invalidates a confirmation.",
