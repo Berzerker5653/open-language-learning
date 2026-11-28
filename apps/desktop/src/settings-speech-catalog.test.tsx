@@ -10,68 +10,11 @@ import { describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Settings, type SettingsProps, type SpeechPref } from "./settings";
+import { settingsTestBase } from "./settings-test-fixture";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
 const TINY = "org.openlanguage.speech.whisper-ggml-tiny";
-
-const base: SettingsProps = {
-  microphoneEnabled: false,
-  onSetMicrophone: () => {},
-  explainSettings: null,
-  onSetExplainEnabled: () => {},
-  onSetExplainEndpoint: () => {},
-  onSetExplainConsent: () => {},
-  microphoneDevice: null,
-  microphoneDevices: [],
-  onPickMicrophone: () => {},
-  onDetectMicrophones: () => {},
-  playbackDevice: null,
-  playbackOutputs: [],
-  canRouteOutput: false,
-  onPickPlaybackDevice: () => {},
-  romajiMode: "auto",
-  onSetRomajiMode: () => {},
-  kanaKeyboard: "off",
-  onSetKanaKeyboard: () => {},
-  packDeclaresKanaKeyboard: true,
-  packDeclaresRomanizationDisplay: true,
-  micDetectUnavailableReason: null,
-  speechModel: "off",
-  speechModels: [
-    {
-      id: TINY,
-      version: "1.0.0",
-      license_code: "MIT",
-      installed: false,
-      installable: true,
-      size_bytes: 77691713,
-    },
-  ],
-  onSelectSpeechModel: () => {},
-  onInstallModel: () => {},
-  onDeleteModel: () => {},
-  aligner: null,
-  deviceTier: null,
-  exportPath: null,
-  onExport: () => {},
-  restorePath: "",
-  restorePreview: null,
-  restoreOutcome: null,
-  onRestorePathChange: () => {},
-  onPreviewRestore: () => {},
-  onConfirmRestore: () => {},
-  deleteArmed: false,
-  onArmDelete: () => {},
-  onCancelDelete: () => {},
-  onConfirmDelete: () => {},
-  switchArmed: false,
-  onArmSwitch: () => {},
-  onCancelSwitch: () => {},
-  onConfirmSwitch: () => {},
-  error: null,
-  buildIdentity: { version: "0.4.0-alpha.1", commit: "172d2a2", dirty: false },
-};
 
 const pref = (over: Partial<SpeechPref> = {}): SpeechPref => ({
   schema_version: 2,
@@ -85,7 +28,7 @@ function mount(over: Partial<SettingsProps>): { host: HTMLElement; root: Root } 
   document.body.appendChild(host);
   const root = createRoot(host);
   act(() => {
-    root.render(<Settings {...base} {...over} />);
+    root.render(<Settings {...settingsTestBase} {...over} />);
   });
   return { host, root };
 }

@@ -22,10 +22,9 @@ import { MyWordsPanel, type MineDraft } from "./words";
 import {
   PairResult,
   Settings,
-  type RomajiMode,
-  type KanaKeyboardMode,
   type SettingsProps,
 } from "./settings";
+import { settingsTestBase } from "./settings-test-fixture";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const css = readFileSync(repoRoot + "packages/ui/src/styles.css", "utf8");
@@ -131,52 +130,11 @@ describe("FEEL-LOADING-001 My Words loading state", () => {
 });
 
 const settingsBase: SettingsProps = {
-  microphoneEnabled: false,
-  onSetMicrophone: () => {},
-  explainSettings: null,
-  onSetExplainEnabled: () => {},
-  onSetExplainEndpoint: () => {},
-  onSetExplainConsent: () => {},
-  microphoneDevice: null,
-  microphoneDevices: [],
-  onPickMicrophone: () => {},
-  onDetectMicrophones: () => {},
-  playbackDevice: null,
-  playbackOutputs: [],
-  canRouteOutput: false,
-  onPickPlaybackDevice: () => {},
-  romajiMode: "auto",
-  onSetRomajiMode: (_m: RomajiMode) => {},
-  kanaKeyboard: "off",
-  onSetKanaKeyboard: (_m: KanaKeyboardMode) => {},
+  ...settingsTestBase,
   packDeclaresKanaKeyboard: false,
   packDeclaresRomanizationDisplay: false,
-  micDetectUnavailableReason: null,
-  speechModel: "off",
   speechModels: [],
-  onSelectSpeechModel: () => {},
-  onInstallModel: () => {},
-  onDeleteModel: () => {},
-  aligner: null,
-  deviceTier: null,
-  exportPath: null,
-  onExport: () => {},
-  restorePath: "",
-  restorePreview: null,
-  restoreOutcome: null,
-  onRestorePathChange: () => {},
-  onPreviewRestore: () => {},
-  onConfirmRestore: () => {},
-  deleteArmed: false,
-  onArmDelete: () => {},
-  onCancelDelete: () => {},
-  onConfirmDelete: () => {},
-  switchArmed: false,
-  onArmSwitch: () => {},
-  onCancelSwitch: () => {},
-  onConfirmSwitch: () => {},
   buildIdentity: null,
-  error: null,
 };
 
 describe("FEEL-LOADING-001 Settings loading, saved tick, install pending", () => {

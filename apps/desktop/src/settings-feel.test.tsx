@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Settings, type SettingsProps } from "./settings";
+import { settingsTestBase as base } from "./settings-test-fixture";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const css = readFileSync(repoRoot + "packages/ui/src/styles.css", "utf8");
@@ -38,63 +39,6 @@ function topLevelRuleBody(selector: string): string {
   return (m![1] ?? "").replace(/\s+/g, " ").trim();
 }
 
-const base: SettingsProps = {
-  microphoneEnabled: false,
-  onSetMicrophone: () => {},
-  explainSettings: null,
-  onSetExplainEnabled: () => {},
-  onSetExplainEndpoint: () => {},
-  onSetExplainConsent: () => {},
-  microphoneDevice: null,
-  microphoneDevices: [],
-  onPickMicrophone: () => {},
-  onDetectMicrophones: () => {},
-  playbackDevice: null,
-  playbackOutputs: [],
-  canRouteOutput: false,
-  onPickPlaybackDevice: () => {},
-  romajiMode: "auto",
-  onSetRomajiMode: () => {},
-  kanaKeyboard: "off",
-  onSetKanaKeyboard: () => {},
-  packDeclaresKanaKeyboard: true,
-  packDeclaresRomanizationDisplay: true,
-  micDetectUnavailableReason: null,
-  speechModel: "off",
-  speechModels: [
-    {
-      id: "org.openlanguage.speech.whisper-ggml-tiny",
-      version: "1.0.0",
-      license_code: "MIT",
-      installed: false,
-      installable: true,
-      size_bytes: 77691713,
-    },
-  ],
-  onSelectSpeechModel: () => {},
-  onInstallModel: () => {},
-  onDeleteModel: () => {},
-  aligner: null,
-  deviceTier: null,
-  exportPath: null,
-  onExport: () => {},
-  restorePath: "",
-  restorePreview: null,
-  restoreOutcome: null,
-  onRestorePathChange: () => {},
-  onPreviewRestore: () => {},
-  onConfirmRestore: () => {},
-  deleteArmed: false,
-  onArmDelete: () => {},
-  onCancelDelete: () => {},
-  onConfirmDelete: () => {},
-  switchArmed: false,
-  onArmSwitch: () => {},
-  onCancelSwitch: () => {},
-  onConfirmSwitch: () => {},
-  error: null,
-  buildIdentity: { version: "0.4.0-alpha.1", commit: "172d2a2", dirty: false },
-};
 
 function render(over: Partial<SettingsProps> = {}): string {
   return renderToStaticMarkup(<Settings {...base} {...over} />);
