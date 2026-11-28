@@ -7913,22 +7913,49 @@ fn practice_build(
         .iter()
         .find(|e| e.id == content_id)
         .ok_or("unknown practice target")?;
+    let item_id = format!("{content_id}#{}", dimension_kebab(dim));
+    // FIX-M2-SUPPLY-RU-001: the word drill alternates prompt direction across
+    // days (see `lex_drill_reverse`): form→meaning is the historical task,
+    // meaning→form shows the gloss and asks for the word. Only
+    // meaning-recognition rotates; other constructs keep their prompt shape.
+    let reverse = dim == lts_domain::ActivityModality::RecallMeaning
+        && lex_drill_reverse(content_id, drill_day());
+    // The card shows the prompt; the learner picks the answer. Rotating the
+    // direction is what makes one word two honest prompts.
+    let prompt = if reverse {
+        entry.gloss.clone()
+    } else {
+        entry.surface.clone()
+    };
+    let answer = if reverse {
+        entry.surface.clone()
+    } else {
+        entry.gloss.clone()
+    };
+    let option = |e: &LexEntry| {
+        if reverse {
+            e.surface.clone()
+        } else {
+            e.gloss.clone()
+        }
+    };
+    let mut seen = std::collections::HashSet::from([answer.clone()]);
     let mut choices: Vec<String> = entries
         .iter()
-        .filter(|e| e.id != content_id && e.gloss != entry.gloss)
-        .map(|e| e.gloss.clone())
+        .filter(|e| e.id != content_id)
+        .map(option)
+        .filter(|c| !c.trim().is_empty() && seen.insert(c.clone()))
         .take(3)
         .collect();
     if choices.is_empty() {
         return Err("pack lexicon is too small for a choice task".to_string());
     }
-    let item_id = format!("{content_id}#{}", dimension_kebab(dim));
     let pos = (fnv1a(&item_id) % (choices.len() as u64 + 1)) as usize;
-    choices.insert(pos, entry.gloss.clone());
+    choices.insert(pos, answer.clone());
     // READ-001: Japanese-script items render through the adaptive
     // reader (furigana/romaji fade with per-item reading mastery and
     // user settings); other scripts keep the plain reading aid.
-    let display = (dim == lts_domain::ActivityModality::RecallMeaning)
+    let display = (!reverse && dim == lts_domain::ActivityModality::RecallMeaning)
         .then(|| reader_display(data, profile_id, entry, reveal_reading))
         .flatten();
     let reveals = display
@@ -7943,14 +7970,16 @@ fn practice_build(
     let slots = phrase_slot_views(&item_id, entry);
     let task = PracticeTask {
         item_id,
-        surface: (dim == lts_domain::ActivityModality::RecallMeaning)
-            .then(|| entry.surface.clone()),
+        // The prompt shown on the card: the word for form→meaning, the
+        // gloss for the rotated meaning→form direction, hidden for
+        // listening (a visible transcript disqualifies that evidence).
+        surface: (dim == lts_domain::ActivityModality::RecallMeaning).then(|| prompt.clone()),
         reading: if display.is_some() {
             None
+        } else if !reverse && dim == lts_domain::ActivityModality::RecallMeaning {
+            entry.reading.clone()
         } else {
-            (dim == lts_domain::ActivityModality::RecallMeaning)
-                .then(|| entry.reading.clone())
-                .flatten()
+            None
         },
         furigana: display.as_ref().and_then(|d| d.furigana.clone()),
         romaji: display.as_ref().and_then(|d| d.romaji.clone()),
@@ -7961,7 +7990,7 @@ fn practice_build(
         mode: None,
         status: entry.status.clone(),
     };
-    let correct = entry.gloss.clone();
+    let correct = answer;
     Ok((task, correct, reveals))
 }
 
@@ -8091,6 +8120,35 @@ fn orth_drill_family(content_id: &str, day: i64) -> String {
             "recognize"
         } else {
             "produce"
+        }
+    )
+}
+
+/// FIX-M2-SUPPLY-RU-001: the word runner teaches BOTH directions — form→
+/// meaning (word shown, choose the gloss; the historical task) and meaning→
+/// form (gloss shown, choose the word). Like the letter runner (K-04) the
+/// direction rotates per item across days so a word earns two honest prompt
+/// families. This is not a difficulty cosmetic: the frozen ladder grants
+/// `independent` only across `min_distinct_prompts: 2` families
+/// (MASTERY_POLICY.yaml, R04/R11), and every hard vocabulary edge in the RU
+/// and JA ladders requires `independent` on `recall-meaning`. With one
+/// prompt per word, `independent` was structurally unreachable for
+/// vocabulary — all 50 recall-meaning pairs in the 60-day walk capped at
+/// `supported`, no rung after the alphabet ever unlocked, and month 2 starved.
+fn lex_drill_reverse(content_id: &str, day: i64) -> bool {
+    fnv1a(&format!("{content_id}#{day}")) % 2 == 1
+}
+
+/// The prompt-family identity of one day's word drill, mirroring
+/// `orth_drill_family`: two directions are two prompts, and the evidence
+/// must say which one ran.
+fn lex_drill_family(content_id: &str, day: i64) -> String {
+    format!(
+        "{content_id}.drill-{}",
+        if lex_drill_reverse(content_id, day) {
+            "meaning-to-form"
+        } else {
+            "form-to-meaning"
         }
     )
 }
@@ -10895,6 +10953,21 @@ fn practice_submit_inner(
             .iter()
             .any(|e| e.id == content_id)
             .then(|| orth_drill_family(content_id, drill_day()))
+    } else if opts.diagnostic.is_none()
+        && opts.stage.is_none()
+        && dim == lts_domain::ActivityModality::RecallMeaning
+    {
+        // FIX-M2-SUPPLY-RU-001: the word runner serves two directions on
+        // alternating days (see `lex_drill_reverse`); the evidence must say
+        // which prompt the learner actually answered, or the two prompts
+        // collapse back into one family and `independent` stays unreachable.
+        // Kanji ids never reach this runner (they have their own task
+        // builder) and keep the item-as-prompt rule unchanged.
+        lexicon_entries(data, pack_id, &version)
+            .unwrap_or_default()
+            .iter()
+            .any(|e| e.id == content_id)
+            .then(|| lex_drill_family(content_id, drill_day()))
     } else {
         None
     };
@@ -23830,6 +23903,113 @@ transfer_variants:
             row.state,
             lts_domain::MasteryState::Independent,
             "two runner drill successes across the two prompt forms must derive independent",
+        );
+    }
+
+    /// FIX-M2-SUPPLY-RU-001 (the month-2 starvation RCA, run 4): the frozen
+    /// ladder grants `independent` only across `min_distinct_prompts: 2`
+    /// prompt families, and every hard RU/JA ladder edge on `recall-meaning`
+    /// requires it. With one word-drill prompt the vocabulary rung was
+    /// unreachable — the 60-day walk measured 50/50 recall-meaning pairs
+    /// capped at `supported` (each had 2+ clean low-support successes but
+    /// exactly one family), so no rung after the alphabet unlocked and
+    /// months 2 starved. This test is the invariant that keeps the word
+    /// runner honest: two directions across days, evidence that names the
+    /// direction that ran, and `independent` reachable from them.
+    #[test]
+    fn word_drills_span_two_prompt_families_and_reach_independent() {
+        let word = "ru.lex.everyday.dom";
+        let mut forms = std::collections::HashSet::new();
+        for day in 20_400..20_414 {
+            forms.insert(lex_drill_family(word, day));
+        }
+        assert_eq!(
+            forms,
+            std::collections::HashSet::from([
+                format!("{word}.drill-form-to-meaning"),
+                format!("{word}.drill-meaning-to-form"),
+            ]),
+            "two weeks of word drills must present both prompt directions"
+        );
+
+        let tmp = tempfile::tempdir().unwrap();
+        let data = tmp.path();
+        let pack = "org.openlanguage.ru-ru.reference";
+        install_reference_pack_fast(data, pack).unwrap();
+        let p = create_local_profile(data, "WordDrillFamily").unwrap();
+        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+        let version = lts_langpack::archive::current_version(pack, &data.join("packs")).unwrap();
+        store.set_active_pack(&p.id, pack, &version).unwrap();
+        let entry = lexicon_entries(data, pack, &version)
+            .unwrap()
+            .into_iter()
+            .find(|e| e.id == word)
+            .expect("the drilled word is in the pack lexicon");
+
+        let forward_day = (20_400i64..20_414)
+            .find(|d| !lex_drill_reverse(word, *d))
+            .expect("the fortnight rotation must contain a form->meaning day");
+        let reverse_day = (20_400i64..20_414)
+            .find(|d| lex_drill_reverse(word, *d))
+            .expect("the fortnight rotation must contain a meaning->form day");
+        for (day, prompt, answer) in [
+            (forward_day, entry.surface.as_str(), entry.gloss.as_str()),
+            (reverse_day, entry.gloss.as_str(), entry.surface.as_str()),
+        ] {
+            let _simulated = DrillDayGuard::new(day);
+            let t = practice_task_at(data, &p.id, word, "recall-meaning", false).unwrap();
+            assert_eq!(
+                t.surface.as_deref(),
+                Some(prompt),
+                "the word drill on simulated day {day} must show the {} prompt",
+                if lex_drill_reverse(word, day) {
+                    "gloss"
+                } else {
+                    "word"
+                }
+            );
+            let idx = t
+                .choices
+                .iter()
+                .position(|c| c == answer)
+                .unwrap_or_else(|| {
+                    panic!(
+                        "day {day} choices must offer the answer {answer:?}, got {:?}",
+                        t.choices
+                    )
+                });
+            let grade =
+                practice_submit_at(data, &p.id, word, "recall-meaning", idx, None, false).unwrap();
+            assert!(grade.correct, "the correct choice must grade correct");
+            drop(_simulated);
+            let family = lex_drill_family(word, day);
+            let events = store.evidence_for_profile(&p.id).unwrap();
+            assert!(
+                events.iter().any(|e| {
+                    e.modality == lts_domain::ActivityModality::RecallMeaning
+                        && e.targets.iter().any(|x| x.as_str() == word)
+                        && e.prompt_family_id.as_ref().map(|f| f.as_str()) == Some(family.as_str())
+                }),
+                "runner evidence must name the drill direction that ran on simulated day {day} ({family}); families present: {:?}",
+                events
+                    .iter()
+                    .filter_map(|e| e.prompt_family_id.as_ref())
+                    .map(|f| f.as_str())
+                    .collect::<Vec<_>>()
+            );
+        }
+
+        let derived = derive_pairs(&store, &p.id, &rfc3339_utc(now_secs())).unwrap();
+        let row = derived
+            .iter()
+            .find(|d| {
+                d.content_id == word && d.dimension == lts_domain::ActivityModality::RecallMeaning
+            })
+            .expect("derived row for the drilled word");
+        assert_eq!(
+            row.state,
+            lts_domain::MasteryState::Independent,
+            "one drill success per prompt direction must derive independent — the rung the whole ladder waits on",
         );
     }
 
