@@ -4199,6 +4199,19 @@ tasks:
   - "root cause written up (pool exhaustion vs progression gating vs frontier freeze) and fixed at that layer, not by lowering review load"
   - "re-run of the M2 mechanical pass over days 31-60 with the fix is 0 failures / 100% coverage; evidence under state/evidence/FIX-M2-SUPPLY-RU-001/"
   required_for_desktop_1_0: false
+- id: FIX-M2-BANDLEAK-002
+  milestone: M11
+  priority: P1
+  title: "re-gated B2 comprehension-listening rung is unearnable for real learners: word listening is never proposed and the word drill mints one prompt family (44 RU + 3 JA hard edges permanently locked)"
+  dependencies: []
+  read_first:
+  - state/evidence/REVIEW-FIX-M2-BANDLEAK-RU-001/verdicts.md
+  - state/notes/FIX-M2-BANDLEAK-002.md
+  acceptance:
+  - "earnable-for-real: a sim replay through the shipped runner shows the 44 RU + 3 JA hard comprehension-listening edges reach satisfied after simulated two-prompt listening practice on the settling words"
+  - "still-locked-for-B1: the claimed_orphan band-gate test stays green unedited (zero listening evidence keeps B2 locked for a mastered-B1 profile)"
+  - "no pack version bump is published as part of this fix (publish stays owner-gated)"
+  required_for_desktop_1_0: false
 - id: FIX-LETTER-DRILLS-001
   milestone: M11
   priority: P1
@@ -4568,6 +4581,7 @@ execution_scope:
   - LEARNER-REVIEW-M2-001
   - LEARNER-REVIEW-M3-001
   - FIX-M2-SUPPLY-RU-001
+  - FIX-M2-BANDLEAK-002
   - FIX-LETTER-DRILLS-001
   - FIX-WRITE-PRACTICE-FORMS-001
   - FIX-PRETTIER-REPO-001

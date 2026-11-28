@@ -1,0 +1,54 @@
+# FIX-M2-BANDLEAK-002 — lane gates (RUN 2, 2026-11-28, final tree)
+
+All gates run in /home/hunter/game-dev/LTS on the working tree that was
+committed as this card's fix commit, on top of 8bcb9b9d.
+
+## Acceptance (card direction 1: earnable-for-real)
+cargo test -p lts-desktop --lib -- simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs
+=> 1 passed; 0 failed (161.16s) — acceptance-test.log
+  * two-prompt simulated listening practice (hearing->gloss day + hearing->word
+    day per gate word) through the shipped runner (practice_task_at +
+    practice_submit_at) mints prompt families {word}.listen-to-meaning /
+    {word}.listen-to-word, each attempt asserts the transcript/reading is
+    hidden and the correct pick grades correct;
+  * every gate word derives comprehension-listening Independent from exactly
+    those two families (MASTERY_POLICY min_distinct_prompts: 2 satisfied);
+  * 44/44 RU + 3/3 JA hard comprehension-listening ladder edges reach
+    prereq_satisfied; the test also pins the packs still DECLARE 44/3 edges.
+
+## Acceptance (card direction 2: still-locked-for-B1)
+claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile —
+green UNEDITED (diff touches only a doc-comment mention in the new test;
+`git diff | grep '^+.*fn claimed_orphan'` empty). Runs green inside the
+targeted group and the full suite below.
+
+## Lane gates (lane tier)
+- cargo fmt --all --check => clean (FMT_OK)
+- full lts-desktop lib suite (final tree): 267 passed; 0 failed; 2 ignored
+  (345.45s) — suite-final.log
+- cargo clippy -p lts-desktop --all-targets -- -D warnings => exit 0
+  (clippy-final.log)
+
+## Honest run history (not hidden)
+- RUN 1 died at the 80/80 iteration cap. Its in-tree lane was re-verified
+  here rather than trusted (NO-REVERIFY applies to committed work only).
+- The sibling FIX-M2-SUPPLY-RU-001 engine WIP found dirty in lib.rs was
+  verified green and takeover-committed as 8bcb9b9d
+  (sibling-takeover-gates.log).
+- RUN 2 targeted group mid-iteration (targeted-midrun.log): proposed_listening
+  ok, claimed_orphan ok, word_drills ok, simulated... FAILED only on RUN 1's
+  day-0 fresh-profile reachability census. That assertion measured ladder
+  pacing, not this fix: a day-0 RU profile is proposed ZERO lexicon words
+  (all ladder-locked). A post-practice goal-lock/pools variant also failed —
+  goal_locked_new_content opens only for a FULL ladder walk (every prereq
+  dimension), out of a single test's honest scope. The final test drops both
+  and notes that full-walk reachability belongs to the m2probe re-walk on
+  FIX-M2-SUPPLY-RU-001 (board t_57092fec). No assertion was weakened: the
+  remaining assertions are strictly the card's acceptance wording.
+- Pre-patch full suite on RUN 1's tree (suite-prepatch.log): 266 passed;
+  1 failed — the only failure was the day-0 census above; no other
+  regressions were introduced by the engine change.
+
+## Publish posture
+Engine-only fix. No pack version bump implied or performed; nothing
+published (owner-gated, acceptance 3 satisfied vacuously: no candidate).

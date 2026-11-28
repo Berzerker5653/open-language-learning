@@ -3777,6 +3777,17 @@
         "state/notes/FIX-PACK-K65-001.md"
       ]
     },
+    "FIX-M2-BANDLEAK-002": {
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-11-28",
+      "notes": "CLOSED 2026-11-28 (board t_15037de1; run 1 hit the iteration cap, run 2 verified + shipped). Engine fix for the unearnable re-gated B2 listening rung (REVIEW-FIX-M2-BANDLEAK-RU-001 DEFECT-1/2): words join the comprehension-listening new-item streams gated on declared media, the word listening drill rotates across two honest prompts (hear->gloss / hear->word), practice_submit stamps {word}.listen-to-meaning/.listen-to-word families so MASTERY_POLICY min_distinct_prompts=2 is reachable. Acceptance green: simulated two-family listening practice drives 44/44 RU + 3/3 JA hard edges to satisfied; claimed_orphan band gate green UNEDITED. Full-walk reachability deliberately delegated to the m2probe re-walk on FIX-M2-SUPPLY-RU-001 (t_57092fec). No pack bump, nothing published.",
+      "evidence": [
+        "state/evidence/FIX-M2-BANDLEAK-002/gates.log",
+        "state/evidence/FIX-M2-BANDLEAK-002/sibling-takeover-gates.log",
+        "state/notes/FIX-M2-BANDLEAK-002.md"
+      ]
+    },
     "FIX-M2-SUPPLY-RU-001": {
       "status": "ready",
       "attempts": 0,

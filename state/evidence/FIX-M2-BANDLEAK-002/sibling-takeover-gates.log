@@ -1,0 +1,25 @@
+FMT_EXIT=0
+   Compiling tao v0.37.1
+   Compiling muda v0.20.0
+   Compiling tauri-runtime v2.12.1
+   Compiling tauri-runtime-wry v2.12.1
+   Compiling tauri v2.12.1
+   Compiling tauri-plugin-single-instance v2.5.2
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 49.62s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 1 test
+test tests::word_drills_span_two_prompt_families_and_reach_independent has been running for over 60 seconds
+test tests::word_drills_span_two_prompt_families_and_reach_independent ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 267 filtered out; finished in 77.93s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 1 test
+test tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile has been running for over 60 seconds
+test tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 267 filtered out; finished in 79.60s
+
+DONE
