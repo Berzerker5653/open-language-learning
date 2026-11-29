@@ -387,6 +387,10 @@ jobs:
       # settled rows instead of re-transcribing them (a killed hours-long audit
       # must resume, not restart). Stubbed recognizer; no model, no network.
       - run: python scripts/test_qa_asr.py
+      # FIX-M3-CONTENT-RU-001: RU reading-vs-paradigm stress gate (Zalizniak-2010
+      # vendored table): dictionary-valid strings with wrong lexical stress
+      # (M3-D-002 class) can no longer enter the corpus unnoticed.
+      - run: python scripts/test_check_ru_stress_paradigm.py
       # PACK-AI-001: the scaffold's own invariants (media coverage/hash, script
       # declaration, placeholder-audio honesty) without cargo, network or TTS.
       - run: python -m unittest discover -s scripts -p 'test_new_pack.py'
