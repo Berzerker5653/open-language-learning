@@ -292,6 +292,10 @@ def main():
     ap.add_argument("--pack", choices=list(PACKS))
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--from-day", type=int, default=1)
+    ap.add_argument("--profile-id", default=None,
+                    help="resume an existing profile id in the data dir "
+                         "(required with --from-day > 1: the default sim-<pack> "
+                         "id only exists after a day-1 create_profile)")
     ap.add_argument("--start-date", default="2026-01-05")
     ap.add_argument("--out", default=str(REPO / "state/evidence/LEARNER-REVIEW-M1-001/sim"))
     ap.add_argument("--build-worklist", action="store_true")
@@ -311,7 +315,7 @@ def main():
     data = Path(os.environ.get("LTS_SIM_DATA", REPO / ".sim-data" / args.pack))
     data.mkdir(parents=True, exist_ok=True)
     start = date.fromisoformat(args.start_date)
-    profile_id = f"sim-{args.pack}"
+    profile_id = args.profile_id or f"sim-{args.pack}"
     keys_path = out / f"answer-keys-{args.pack}.json"
     keys = json.loads(keys_path.read_text()) if keys_path.exists() else {}
 
