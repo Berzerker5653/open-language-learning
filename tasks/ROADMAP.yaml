@@ -1700,6 +1700,8 @@ tasks:
   - JA-A2-001
   - JA-KANJI-ATTRIBUTION-001
   - PATH-STUB-DIR-001
+  - REVIEW-COUNT-CONSISTENCY-001
+  - PROGRESS-DEPTH-001
   read_first:
   - docs/09_TESTING_AND_ACCEPTANCE.md
   - docs/13_RELEASE_AND_DISTRIBUTION.md
@@ -4430,13 +4432,63 @@ tasks:
     - "Today section keeps at most one compact status line (daily goal + streak) above the path; plan-card stack, Where-to-begin line, and the separate activity list are removed"
     - "WORLDS meter removed or demoted behind the world screen (0 of 7 on day 1 is meaningless)"
     - "path frontier remains the single continue affordance (no duplicate Continue CTAs)"
+    - "the Today worlds wall (Places you can go locked rows with grows-with strings) is removed or reduced to the meter; world detail stays on the world screen"
+    - "band headers state progress once (0/91 done XOR +91 later units, not both)"
+
     - "every removed surface grepped across App.tsx wiring, vitest journey/planRow assertions and the path-visual harness before deletion; gates green"
+- id: REVIEW-COUNT-CONSISTENCY-001
+  milestone: M11
+  priority: P1
+  required_for_desktop_1_0: true
+  title: "Today shows three different review counts at once (6 due / Review due (5) / node Review due (2)) - reconcile or label"
+  dependencies: []
+  read_first:
+    - state/evidence/APP-REVIEW-2026-11-29/REVIEW.md
+  acceptance:
+    - "documented what each count means (Keep-it-sticking scheduler total vs nextOffer.total_due vs per-node due_count) in a one-line note"
+    - "a learner reading Today cannot see two unexplained numbers for 'due'; either one number wins or each is labeled with its scope"
+    - "vitest assertion pins the chosen single visible total"
+- id: PROGRESS-DEPTH-001
+  milestone: M11
+  priority: P1
+  required_for_desktop_1_0: true
+  title: "Progress on an early learner is a wall of not-started B1/B2 goals - progressive disclosure by band"
+  dependencies: []
+  read_first:
+    - state/evidence/APP-REVIEW-2026-11-29/REVIEW.md
+  acceptance:
+    - "only bands with any started goal render expanded; untouched bands render as one-line collapsed headers"
+    - "day-1 phone-width Progress body text shrinks to under a third of current (measure via DOM innerText length in the harness)"
+    - "the two stat tiles adjacent rendering are checked at 390px for a visible separator (fix if they collide)"
+- id: SETTINGS-COLLAPSE-001
+  milestone: M11
+  priority: P2
+  required_for_desktop_1_0: false
+  title: "Settings pack-claims + license/provenance prose renders always-open - collapse behind details"
+  dependencies: []
+  read_first:
+    - state/evidence/APP-REVIEW-2026-11-29/REVIEW.md
+  acceptance:
+    - "claims counts stay visible; posture + license + provenance blocks default-closed in details, matching the page's existing 13 details elements"
+    - "language.test.tsx region assertions re-pinned in the same commit"
+- id: MYWORDS-ADD-COMPACT-001
+  milestone: M11
+  priority: P2
+  required_for_desktop_1_0: false
+  title: "My Words manual add form (4 inputs) always expanded above the list - compact to a disclosure"
+  dependencies: []
+  read_first:
+    - state/evidence/APP-REVIEW-2026-11-29/REVIEW.md
+  acceptance:
+    - "add form hidden behind an Add a word button until pressed; existing vitest add-flow tests green"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
   - TODAY-SLIM-001
+  - SETTINGS-COLLAPSE-001
+  - MYWORDS-ADD-COMPACT-001
   - MUTATION-PERF-001
   - MUTATION-PERF-CACHE-001
   - HOME-FLASH-001
