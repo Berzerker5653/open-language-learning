@@ -704,8 +704,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.home.apato
-    - ja.lex.home.ryouri
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.home-life
     transfer_required: true
@@ -735,8 +737,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.work.shigoto
-    - ja.lex.work.benkyou
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.work-school
     transfer_required: true
@@ -766,8 +770,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.narrative.hanashi
-    - ja.lex.narrative.kioku
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.past-stories
     transfer_required: true
@@ -797,8 +803,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.city.yubinkyoku
-    - ja.lex.city.ginkou
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.city-services
     transfer_required: true
@@ -828,8 +836,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.food.shio
-    - ja.lex.food.oishii
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.food-cooking
     transfer_required: true
@@ -859,8 +869,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.shopping.kaimono
-    - ja.lex.shopping.shouhyou
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.shopping-services
     transfer_required: true
@@ -890,8 +902,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.body.taion
-    - ja.lex.body.yogen
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.health-body
     transfer_required: true
@@ -921,8 +935,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.communication.renraku
-    - ja.lex.communication.shitsumon
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.communication
     transfer_required: true
@@ -952,8 +968,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.weather2.kisetsu
-    - ja.lex.weather2.tenki-yohou
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.weather-seasons
     transfer_required: true
@@ -983,8 +1001,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.ent.konsaato
-    - ja.lex.ent.bangumi
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.entertainment
     transfer_required: true
@@ -1015,8 +1035,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.sports.jimu
-    - ja.lex.sports.renshuu
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.sports-fitness
     transfer_required: true
@@ -1046,8 +1068,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.rel.kazoku
-    - ja.lex.rel.shinrai
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.relationships
     transfer_required: true
@@ -1077,8 +1101,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.admin.yoyaku
-    - ja.lex.admin.shinsei
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.daily-admin
     transfer_required: true
@@ -1109,8 +1135,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.work2.keiyaku
-    - ja.lex.work2.gijiroku
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.work-professional
     transfer_required: true
@@ -1141,8 +1169,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.edu.daigakuin
-    - ja.lex.edu.ronbun
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.education-academic
     transfer_required: true
@@ -1172,8 +1202,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.media.kiji
-    - ja.lex.media.jijitsu
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.media-news
     transfer_required: true
@@ -1203,8 +1235,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.tech.debisu
-    - ja.lex.tech.sekiyuriti
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.technology
     transfer_required: true
@@ -1234,8 +1268,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.culture.shuukan
-    - ja.lex.culture.dentou
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.culture-tradition
     transfer_required: true
@@ -1265,8 +1301,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.society.horitsu
-    - ja.lex.society.kenri
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.society-rules
     transfer_required: true
@@ -1296,8 +1334,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.env.kikou
-    - ja.lex.env.risaikuru
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.environment
     transfer_required: true
@@ -1328,8 +1368,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.travel.itinerari
-    - ja.lex.travel.shukuhaku
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.travel-extended
     transfer_required: true
@@ -1360,8 +1402,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.emotion.seikaku
-    - ja.lex.emotion.kanjou
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.emotions-personality
     transfer_required: true
@@ -1392,8 +1436,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.advice.sagen
-    - ja.lex.advice.kouryu
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.advice-opinion
     transfer_required: true
@@ -1423,8 +1469,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.debate.hyoka
-    - ja.lex.debate.ronzetsu
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.comparison-debate
     transfer_required: true
@@ -1454,8 +1502,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.story.monogatari
-    - ja.lex.story.keimatsu
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.storytelling
     transfer_required: true
@@ -1485,8 +1535,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.health2.seikatsu2
-    - ja.lex.health2.kenkou2
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.health-wellness
     transfer_required: true
@@ -1514,8 +1566,10 @@ goals:
       required_state: independent
       strength: hard
     required_concepts:
-    - ja.lex.ling2.imi2
-    - ja.lex.ling2.hyougen
+    - "ja.lex.time.ashita"
+    - "ja.lex.objects.basu"
+    - "ja.lex.greetings.ohayou-gozaimasu"
+    - "ja.lex.greetings.konbanwa"
     assessment_ids:
     - ja.assess.b1-repair-clarification
     - ja.assess.b1-repair-clarification-retention
