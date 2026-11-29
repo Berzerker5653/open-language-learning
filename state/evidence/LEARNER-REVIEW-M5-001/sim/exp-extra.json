@@ -1,0 +1,415 @@
+{
+ "window": "121-150",
+ "packs": {
+  "ru": {
+   "offer_days": 30,
+   "unique_offer_units": 16,
+   "offer_unit_ids": [
+    "ru.unit.a1.personal-details-07",
+    "ru.unit.a1.personal-details-09",
+    "ru.unit.a1.personal-details-10",
+    "ru.unit.on-ramp.classroom-01",
+    "ru.unit.on-ramp.cyrillic-a-o-m-t",
+    "ru.unit.on-ramp.cyrillic-b-p-d-g",
+    "ru.unit.on-ramp.cyrillic-l-z-zh-i",
+    "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+    "ru.unit.on-ramp.cyrillic-shch-soft-hard",
+    "ru.unit.on-ramp.cyrillic-stress-review",
+    "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+    "ru.unit.on-ramp.cyrillic-y-short-i-yo-yu",
+    "ru.unit.on-ramp.everyday-02",
+    "ru.unit.on-ramp.greetings-02",
+    "ru.unit.on-ramp.numbers-02",
+    "ru.unit.on-ramp.self-introduction-02"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+   "offer_total_due_first": 476,
+   "offer_total_due_last": 588,
+   "due_series_daily": [
+    [
+     121,
+     476
+    ],
+    [
+     122,
+     475
+    ],
+    [
+     123,
+     481
+    ],
+    [
+     124,
+     481
+    ],
+    [
+     125,
+     486
+    ],
+    [
+     126,
+     491
+    ],
+    [
+     127,
+     497
+    ],
+    [
+     128,
+     496
+    ],
+    [
+     129,
+     497
+    ],
+    [
+     130,
+     499
+    ],
+    [
+     131,
+     506
+    ],
+    [
+     132,
+     508
+    ],
+    [
+     133,
+     516
+    ],
+    [
+     134,
+     523
+    ],
+    [
+     135,
+     529
+    ],
+    [
+     136,
+     530
+    ],
+    [
+     137,
+     532
+    ],
+    [
+     138,
+     535
+    ],
+    [
+     139,
+     540
+    ],
+    [
+     140,
+     540
+    ],
+    [
+     141,
+     545
+    ],
+    [
+     142,
+     547
+    ],
+    [
+     143,
+     551
+    ],
+    [
+     144,
+     559
+    ],
+    [
+     145,
+     560
+    ],
+    [
+     146,
+     561
+    ],
+    [
+     147,
+     567
+    ],
+    [
+     148,
+     573
+    ],
+    [
+     149,
+     582
+    ],
+    [
+     150,
+     588
+    ]
+   ],
+   "plan_serves": 1204,
+   "plan_kinds": {
+    "review": 915,
+    "introduction": 289
+   },
+   "unique_practice_items_window": 711,
+   "unique_items_chain_1_150": 2081,
+   "top_repeated": [
+    [
+     "ru.contrast.palatalization.brat:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.palatalization.luk:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.stress.muka:phonologicaldiscrimination",
+     28
+    ],
+    [
+     "ru.orth.cyrillic.v#orthography-recognition",
+     19
+    ],
+    [
+     "ru.orth.cyrillic.ts#orthography-recognition",
+     14
+    ],
+    [
+     "ru.orth.cyrillic.m#orthography-recognition",
+     14
+    ],
+    [
+     "ru.orth.cyrillic.a#orthography-recognition",
+     11
+    ],
+    [
+     "ru.lex.home.muzey#comprehension-listening",
+     7
+    ],
+    [
+     "ru.lex.home.avtobus#comprehension-listening",
+     7
+    ],
+    [
+     "ru.lex.home.stanciya#comprehension-listening",
+     7
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 27,
+   "days_with_repeat_gt2": null
+  },
+  "ja": {
+   "offer_days": 30,
+   "unique_offer_units": 26,
+   "offer_unit_ids": [
+    "ja.unit.go-to-places",
+    "ja.unit.greetings-times",
+    "ja.unit.health-body-limbs",
+    "ja.unit.health-clinic-visit",
+    "ja.unit.health-medicine",
+    "ja.unit.health-sick-ok",
+    "ja.unit.health-symptoms",
+    "ja.unit.health-verbs-care",
+    "ja.unit.health-verbs-feel",
+    "ja.unit.home-rooms",
+    "ja.unit.introduce-yourself",
+    "ja.unit.kana-hiragana-stn",
+    "ja.unit.kana-hiragana-vowels-ko",
+    "ja.unit.kana-hiragana-youon",
+    "ja.unit.leisure-busy-time",
+    "ja.unit.leisure-like-dislike",
+    "ja.unit.leisure-play-listen",
+    "ja.unit.leisure-swim-sing",
+    "ja.unit.politeness-basics",
+    "ja.unit.shopping-prices",
+    "ja.unit.telling-time",
+    "ja.unit.this-and-that",
+    "ja.unit.transport-getting-on-off",
+    "ja.unit.transport-roads-crossings",
+    "ja.unit.weather-talk",
+    "ja.unit.where-is-it"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ja.unit.greetings-times",
+   "offer_total_due_first": 552,
+   "offer_total_due_last": 630,
+   "due_series_daily": [
+    [
+     121,
+     552
+    ],
+    [
+     122,
+     559
+    ],
+    [
+     123,
+     567
+    ],
+    [
+     124,
+     563
+    ],
+    [
+     125,
+     573
+    ],
+    [
+     126,
+     581
+    ],
+    [
+     127,
+     586
+    ],
+    [
+     128,
+     589
+    ],
+    [
+     129,
+     597
+    ],
+    [
+     130,
+     602
+    ],
+    [
+     131,
+     600
+    ],
+    [
+     132,
+     606
+    ],
+    [
+     133,
+     607
+    ],
+    [
+     134,
+     607
+    ],
+    [
+     135,
+     607
+    ],
+    [
+     136,
+     613
+    ],
+    [
+     137,
+     610
+    ],
+    [
+     138,
+     605
+    ],
+    [
+     139,
+     602
+    ],
+    [
+     140,
+     602
+    ],
+    [
+     141,
+     606
+    ],
+    [
+     142,
+     609
+    ],
+    [
+     143,
+     609
+    ],
+    [
+     144,
+     611
+    ],
+    [
+     145,
+     612
+    ],
+    [
+     146,
+     619
+    ],
+    [
+     147,
+     621
+    ],
+    [
+     148,
+     623
+    ],
+    [
+     149,
+     628
+    ],
+    [
+     150,
+     630
+    ]
+   ],
+   "plan_serves": 1200,
+   "plan_kinds": {
+    "review": 900,
+    "introduction": 300
+   },
+   "unique_practice_items_window": 877,
+   "unique_items_chain_1_150": 2046,
+   "top_repeated": [
+    [
+     "ja.orth.hira.ko#orthography-recognition",
+     12
+    ],
+    [
+     "ja.sent.after-meal:orthographicencoding",
+     9
+    ],
+    [
+     "ja.sent.after-meal:productionwriting",
+     6
+    ],
+    [
+     "ja.lex.health.okuremasu#comprehension-listening",
+     5
+    ],
+    [
+     "ja.lex.home.kirimasu#recall-meaning",
+     4
+    ],
+    [
+     "ja.lex.health.nemuri#recall-meaning",
+     4
+    ],
+    [
+     "ja.lex.health.tsukaremasu#comprehension-listening",
+     4
+    ],
+    [
+     "ja.lex.home.hiroi#comprehension-listening",
+     4
+    ],
+    [
+     "ja.lex.home.kurai#comprehension-listening",
+     4
+    ],
+    [
+     "ja.lex.home.shizuka#comprehension-listening",
+     4
+    ]
+   ],
+   "max_repeats": 12,
+   "repeat_items_gt2": 21,
+   "days_with_repeat_gt2": null
+  }
+ }
+}

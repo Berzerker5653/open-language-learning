@@ -1,0 +1,26 @@
+{
+ "ru": {
+  "failures": 287,
+  "warnings": 82,
+  "coverage": {
+   "unique_item_ids_served": 662,
+   "unique_texts_seen": 3133,
+   "worklist_items": 3010,
+   "worklist_items_unchecked": 0,
+   "coverage_pct": 100.0,
+   "sample_missing": []
+  }
+ },
+ "ja": {
+  "failures": 200,
+  "warnings": 39,
+  "coverage": {
+   "unique_item_ids_served": 772,
+   "unique_texts_seen": 2494,
+   "worklist_items": 2395,
+   "worklist_items_unchecked": 0,
+   "coverage_pct": 100.0,
+   "sample_missing": []
+  }
+ }
+}
