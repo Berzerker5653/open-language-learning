@@ -3944,11 +3944,13 @@
       ]
     },
     "TODAY-SLIM-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-28",
-      "notes": "PATH-REVIEW/APP-REVIEW follow-up: Today top-half restates the path 4x (WORLDS meter, plan-card stack, where-to-begin, activity list); collapse into the path. Sweep removed surfaces across wiring+tests before deletion. Contract in ROADMAP.",
+      "status": "done",
+      "attempts": 4,
+      "updated": "2026-11-29",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: Today top-half restates the path 4x (WORLDS meter, plan-card stack, where-to-begin, activity list); collapse into the path. Sweep removed surfaces across wiring+tests before deletion. Contract in ROADMAP. SHIPPED (3 board runs + close run): single compact status line (budget chips + My Words meter + gentle day-count clause + numberless Reviews-waiting chip) above the path; plan-card stack, Where-to-begin, solo-activity list, WORLDS meter and the Places-you-can-go wall all removed; band headers state progress once (done-count XOR counted tail); frontier pill is the single continue affordance; exit note rides below the path. Deletion-rule sweep re-pinned the whole test tree + App wiring + capture harnesses in the code commit. Gates: tsc 0 + vitest 742/742 (re-run independently at close) + today-slim-capture 14/14 at 390x844 (no-vision session - PNGs for the sighted pass).",
       "evidence": [
+        "state/evidence/TODAY-SLIM-001/gates.log",
+        "state/evidence/TODAY-SLIM-001/result.json",
         "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
       ]
     },
