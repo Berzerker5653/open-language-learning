@@ -1,0 +1,85 @@
+   Compiling aws-lc-sys v0.45.0
+   Compiling x11-dl v2.21.0
+   Compiling libdbus-sys v0.2.7
+   Compiling glib-sys v0.18.1
+   Compiling gobject-sys v0.18.0
+   Compiling gio-sys v0.18.1
+   Compiling gdk-sys v0.18.2
+   Compiling gdk-pixbuf-sys v0.18.0
+   Compiling pango-sys v0.18.0
+   Compiling cairo-sys-rs v0.18.2
+   Compiling atk-sys v0.18.2
+   Compiling soup3-sys v0.5.0
+   Compiling javascriptcore-rs-sys v1.1.1
+   Compiling lts-domain v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/domain)
+   Compiling gtk-sys v0.18.2
+   Compiling gdkx11-sys v0.18.2
+   Compiling lts-security v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/security)
+   Compiling lts-speech-api v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/speech-api)
+   Compiling gtk v0.18.2
+   Compiling webkit2gtk-sys v2.0.2
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/apps/desktop/src-tauri)
+   Compiling wry v0.57.0
+   Compiling dbus v0.9.12
+   Compiling lts-learner-model v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/learner-model)
+   Compiling lts-storage v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/storage)
+   Compiling lts-world v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/world)
+   Compiling lts-scheduler v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/scheduler)
+   Compiling lts-speech-runtime v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/speech-runtime)
+   Compiling glib v0.18.5
+   Compiling gdkwayland-sys v0.18.2
+   Compiling gio v0.18.4
+   Compiling cairo-rs v0.18.5
+   Compiling atk v0.18.2
+   Compiling javascriptcore-rs v1.1.2
+   Compiling aws-lc-rs v1.18.1
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.16
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling ureq v2.12.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling jsonschema v0.58.5
+   Compiling gdk-pixbuf v0.18.5
+   Compiling pango v0.18.3
+   Compiling soup3 v0.5.0
+   Compiling gdk v0.18.2
+   Compiling lts-langpack v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/langpack)
+   Compiling gdkx11 v0.18.2
+   Compiling lts-activity v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-review-bandleak002/crates/activity)
+   Compiling webkit2gtk v2.0.2
+   Compiling tao v0.37.1
+   Compiling muda v0.20.0
+   Compiling tauri-runtime v2.12.1
+   Compiling tauri-runtime-wry v2.12.1
+   Compiling tauri v2.12.1
+   Compiling tauri-plugin-single-instance v2.5.2
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 59.30s
+     Running unittests src/lib.rs (/home/hunter/game-dev/LTS/target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 5 tests
+test tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart ... FAILED
+test tests::proposed_listening_items_point_at_audio_the_pack_declares ... ok
+test tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile has been running for over 60 seconds
+test tests::simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs has been running for over 60 seconds
+test tests::word_drills_span_two_prompt_families_and_reach_independent has been running for over 60 seconds
+test tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile ... ok
+test tests::word_drills_span_two_prompt_families_and_reach_independent ... ok
+test tests::simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs ... ok
+
+failures:
+
+---- tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart stdout ----
+
+thread 'tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart' (29620) panicked at apps/desktop/src-tauri/src/lib.rs:22628:14:
+the correct gloss is among the choices
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 264 filtered out; finished in 165.42s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`
