@@ -4005,12 +4005,16 @@
       ]
     },
     "FIX-M3-REVIEW-QUEUE-001": {
-      "status": "ready",
-      "attempts": 1,
+      "status": "done",
+      "attempts": 3,
       "updated": "2026-11-29",
-      "notes": "Run 1 2026-11-29 (board t_b2abc273): classification shipped, no engine change (budget). Verdict: defect, NOT SRS pressure. PROVEN: total_due double-counts shared content across units (eto ref'd by 786/818 RU units; replica reproduces 1764 from 107 due rows). STRONG-UNCONFIRMED: evidence/scheduler writes halt at simulated day 30 in both .sim-data DBs (may be M1 leftovers - run 2 settles with a 35-day diagnostic re-sim). Run-2 recipe in state/notes/FIX-M3-REVIEW-QUEUE-001.md; acceptance N fixed at 3 consecutive days.",
+      "notes": "SHIPPED run 3 2026-11-29 (board t_b2abc273; run1 classification d85bba3b, run2 died at iteration cap mid-gates with diagnostic+dedupe+most-due-rows WIP, run3 measured out most-due-rows (max run 19/9) AND day-mod-n (max run 6 during queue growth), shipped floor(day*PHI) mod n golden-ratio rotation + distinct-content total_due dedupe with re-pinned/added tests. ACCEPT PASS: 30d resims both packs max same-unit run 2 (N=3); strip totals RU 4000->65 JA 803->191 max, residual growth is honest drainable SRS pressure (display-change branch of the contract ships, recorded). Mechanism-2 persistence halt DISPROVEN at current main (diagnostic.md). Pre-existing unrelated red found+attributed at clean HEAD: simulated_word_listening_practice... fails since be50dc21 re-anchored the b1 JA ladder edges -> follow-up FIX-JA-LADDER-TEST-001 (board t_a1bcca2f).",
       "evidence": [
-        "state/evidence/FIX-M3-REVIEW-QUEUE-001/classification.md"
+        "state/evidence/FIX-M3-REVIEW-QUEUE-001/acceptance.md",
+        "state/evidence/FIX-M3-REVIEW-QUEUE-001/classification.md",
+        "state/evidence/FIX-M3-REVIEW-QUEUE-001/classification.md",
+        "state/evidence/FIX-M3-REVIEW-QUEUE-001/diagnostic.md",
+        "state/evidence/FIX-M3-REVIEW-QUEUE-001/gates.log"
       ]
     },
     "LEARNER-REVIEW-M4-001": {
@@ -4048,5 +4052,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "org.openlanguage.ru-ru.reference 0.5.2 PUBLISHED 2026-11-28 (owner-approved, tag a3ed01e7); ja republish pending owner gate (catalog 0.4.4 vs repo pin 0.4.5)",
-  "updated_at": "2026-11-28T09:25:44-07:00"
+  "updated_at": "2026-11-29"
 }
