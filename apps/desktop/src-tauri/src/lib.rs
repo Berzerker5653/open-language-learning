@@ -24518,7 +24518,14 @@ transfer_variants:
 
     /// FIX-M2-BANDLEAK-002 (REVIEW-FIX-M2-BANDLEAK-RU-001 DEFECT-1/2): the
     /// hard B2/C1 ladder edges are gated on comprehension-listening over
-    /// vocabulary — 44 RU edges settle on the same 4 words, 3 JA edges on 6.
+    /// vocabulary — 44 RU edges settle on the same 4 everyday words, and
+    /// (since the FIX-M4-SUPPLY-JA-001 re-anchor, be50dc21) the 3 JA edges
+    /// settle on the 4 shared everyday anchor words named in each target
+    /// goal's required_concepts (ashita / basu / ohayou-gozaimasu /
+    /// konbanwa). FIX-JA-LADDER-TEST-001 re-pinned the JA gate_words from
+    /// the retired per-domain anchors to that new contract — a re-pin, not
+    /// a weakening: same two-prompt-family drill path, same edge-count
+    /// assertions, same derive->Independent assertions.
     /// Acceptance replay: simulated listening practice through the REAL
     /// runner (two days, two prompt directions per gate word) must drive
     /// each settling word to Independent, and then EVERY hard
@@ -24541,13 +24548,17 @@ transfer_variants:
             ),
             (
                 "org.openlanguage.ja-jp.reference",
+                // FIX-JA-LADDER-TEST-001: these are the required_concepts of
+                // all three hard comprehension-listening edges' target goals
+                // (b1 repair-clarification / health-wellness /
+                // work-professional) after the be50dc21 re-anchor; the old
+                // ja.lex.{health2,ling2,work2} anchors are no longer read by
+                // those goals.
                 vec![
-                    "ja.lex.health2.kenkou2",
-                    "ja.lex.health2.seikatsu2",
-                    "ja.lex.ling2.hyougen",
-                    "ja.lex.ling2.imi2",
-                    "ja.lex.work2.gijiroku",
-                    "ja.lex.work2.keiyaku",
+                    "ja.lex.time.ashita",
+                    "ja.lex.objects.basu",
+                    "ja.lex.greetings.ohayou-gozaimasu",
+                    "ja.lex.greetings.konbanwa",
                 ],
                 3,
             ),
