@@ -1,0 +1,60 @@
+# SETTINGS-COLLAPSE-001 — lane gates + visual capture
+
+Session note: shared main tree carried TODAY-SLIM-001 WIP (home.tsx, App.tsx,
+journeys, capture scripts) — never touched. Every gate below ran in an
+isolated worktree at HEAD (692f1cc2) with ONLY this lane's files copied in,
+so the numbers are HEAD+lane, uncontaminated by the sibling's 4 red journeys.
+
+## Worktree
+git worktree add ~/.hermes/cache/scratch/lts-scc001-gate --detach HEAD
+copied: apps/desktop/src/language.tsx, apps/desktop/src/language.test.tsx
+(node_modules symlinked; packages/ui resolves to clean HEAD sources)
+
+## Gates (lane tier — card names tsc + vitest)
+- `npx tsc --noEmit`            exit 0 (run 3x, incl. final bytes)
+- `npx vitest run`              run 1: 742/743 — one stale region pin surfaced
+                                in language.test.tsx itself ("says plainly when
+                                a pack declares no sources" sliced from the
+                                "Stated sources" heading the fold replaced);
+                                re-pinned to the folded truth in this lane,
+                                same commit. run 2: 743/743. run 3 (after
+                                prettier --write): 85 files / 743 tests green.
+- `npx prettier --check`        clean on language.tsx, language.test.tsx,
+                                scripts/settings-collapse-capture.mjs
+                                (repo fmt gate is `prettier --check .`).
+
+## Shared-file graft (scripts/copy-polish-capture.mjs)
+The C4 check pinned the standalone `h4 "Review posture (the pack's own
+labels)"` heading this card folds into a summary — a superseded pin. The file
+was dirty with TODAY-SLIM-001's WIP (C1/home region only, no overlap with
+C4/C5). Grafted per repo rule: hunk applied to the pristine HEAD copy in
+~/.hermes/cache/scratch/lts-scc001-graft, staged via
+`git hash-object -w` + `git update-index --cacheinfo`
+(blob 430822ed2936bdb6ac549420954728c087c2bb12), and the same hunk applied to
+the dirty working copy (patch -p1, offset 3) so the sibling lane keeps it.
+Sibling's C1 hunks are NOT in this commit.
+
+## Visual-inspection gate (390x844, mobile:true, deviceScaleFactor 2)
+SERVE_BIN=target/debug/lts-serve (prebuilt 2026-11-28 21:37), SERVE_DIST
+built from THIS lane's worktree dist (vite build, 71 modules).
+Harness: scripts/settings-collapse-capture.mjs (committed; same plumbing as
+disclosure-capture.mjs). RU reference pack installed via serve API, profile
+entered via chooser, stable-healthy home gate, Settings tab, claims rendered.
+
+- SCC-1 counts stay on the surface (visible without a tap)   PASS (9 rows)
+- SCC-2 posture/tally/sources fold closed by default          PASS (3 folds, 0 open)
+- SCC-3 folded prose not visible while closed                 PASS
+      (chromium note: closed <details> bodies are content-visibility:hidden,
+       not display:none — getBoundingClientRect still reports size; the honest
+       predicate is Element.checkVisibility(), which the harness uses)
+- SCC-4 opening a fold renders the full prose                 PASS (76.8px p)
+- SCC-5 review-posture rows keep label+value contract open    PASS (no run-on)
+- SCC-6 closed wall materially shorter than expanded          PASS
+      claims block @390px: 1406.2px fully expanded → 298.5px folded (21%)
+
+Screenshots: settings-first-fold.png (learner entry view), settings-claims-
+closed.png (captureBeyondViewport — counts + three chevron summaries only),
+settings-claims-open.png (full prose, posture tally, sources, NOTICE line).
+
+NO-VISION SESSION: the local engine has no image input; the PNGs are here for
+the owner's sighted pass, machine checks above are the objective gate.

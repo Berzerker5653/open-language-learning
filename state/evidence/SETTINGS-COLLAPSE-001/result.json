@@ -1,0 +1,113 @@
+{
+  "out": "/home/hunter/game-dev/LTS/state/evidence/SETTINGS-COLLAPSE-001",
+  "checks": [
+    {
+      "name": "SCC-1 counts stay on the surface (visible without a tap)",
+      "pass": true,
+      "measured": {
+        "countsVisible": true,
+        "n": 9,
+        "sample": [
+          "818 curriculum units",
+          "60 communicative goals",
+          "240 assessment definitions"
+        ]
+      }
+    },
+    {
+      "name": "SCC-2 posture/tally/sources fold closed by default",
+      "pass": true,
+      "measured": [
+        {
+          "summary": "The pack states these counts itself — they never change the install posture.",
+          "open": false
+        },
+        {
+          "summary": "Review posture as the pack labels its own content.",
+          "open": false
+        },
+        {
+          "summary": "Stated sources and licenses, as the pack reports them.",
+          "open": false
+        }
+      ]
+    },
+    {
+      "name": "SCC-3 folded prose is not visible to the learner while closed",
+      "pass": true,
+      "measured": {
+        "proseVisibleWhileClosed": false
+      }
+    },
+    {
+      "name": "SCC-4 opening a fold renders the full prose",
+      "pass": true,
+      "measured": {
+        "proseH": 76.78125
+      }
+    },
+    {
+      "name": "SCC-5 review-posture rows keep the label+value contract when open",
+      "pass": true,
+      "measured": {
+        "proseH": 76.78125,
+        "postureLabel": true,
+        "postureValue": true,
+        "runon": false,
+        "notice": true
+      }
+    },
+    {
+      "name": "SCC-6 closed wall is materially shorter than fully-expanded",
+      "pass": true,
+      "measured": {
+        "wallPx": {
+          "closed": 298.53125,
+          "opened": 1406.203125
+        }
+      }
+    }
+  ],
+  "failures": 0,
+  "errors": [],
+  "wallPx": {
+    "closed": 298.53125,
+    "opened": 1406.203125
+  },
+  "closed": {
+    "countsVisible": true,
+    "rows": [
+      "818 curriculum units",
+      "60 communicative goals",
+      "240 assessment definitions",
+      "4071 lexicon entries",
+      "945 example sentences",
+      "169 grammar concepts",
+      "34 writing-system symbols",
+      "8 sound contrasts",
+      "20 reading stories"
+    ],
+    "folds": [
+      {
+        "summary": "The pack states these counts itself — they never change the install posture.",
+        "open": false
+      },
+      {
+        "summary": "Review posture as the pack labels its own content.",
+        "open": false
+      },
+      {
+        "summary": "Stated sources and licenses, as the pack reports them.",
+        "open": false
+      }
+    ],
+    "proseVisibleWhileClosed": false
+  },
+  "opened": {
+    "proseH": 76.78125,
+    "postureLabel": true,
+    "postureValue": true,
+    "runon": false,
+    "notice": true
+  }
+}
