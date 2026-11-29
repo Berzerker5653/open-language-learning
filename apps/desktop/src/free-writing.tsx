@@ -255,7 +255,18 @@ export function WritingMetersStrip({ meters }: { meters: WritingMeters | null })
       <span data-testid="fw-meter-attempts">
         {meters.attempts_this_week} writing attempts this week
       </span>
+      {/* PROGRESS-DEPTH-001 (APP-REVIEW-2026-11-29 F4): the two tiles sat
+          flush — flattened text read "0 writing attempts this week0 unique
+          dictionary words". A real separator rides INSIDE the second
+          clause (aria-hidden): at phone width the two nowrap clauses
+          stack, and a top-level flex item could strand the dot alone on
+          a line of its own; inside the clause it always travels with its
+          count. The clause rule matches the gentle facts line — no clause
+          ever breaks mid-phrase. */}
       <span data-testid="fw-meter-words">
+        <span className="fw-meter-sep" aria-hidden="true">
+          ·{" "}
+        </span>
         {meters.unique_dictionary_words} unique dictionary words
       </span>
     </div>

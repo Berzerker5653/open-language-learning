@@ -10,6 +10,7 @@ import {
   FreeWritingPanel,
   WRITING_SOFT_FLOOR_WORDS,
   countWritingWords,
+  WritingMetersStrip,
   type WritingCheckResult,
   type WritingJournalEntry,
   type WritingPrompt,
@@ -150,5 +151,25 @@ describe("free-writing panel (WRITE-PRACTICE-001)", () => {
     expect(countWritingWords("я пью кофе утром")).toBe(4);
     expect(countWritingWords("кофе, кофе!")).toBe(2);
     expect(countWritingWords("  ")).toBe(0);
+  });
+});
+
+describe("writing meters strip (PROGRESS-DEPTH-001)", () => {
+  it("never renders the two counts flush — a separator sits between them", () => {
+    const html = renderToStaticMarkup(
+      <WritingMetersStrip meters={{ attempts_this_week: 0, unique_dictionary_words: 0 }} />,
+    );
+    // APP-REVIEW-2026-11-29 F4: the flattened strip read "0 writing
+    // attempts this week0 unique dictionary words" — the tiles had no
+    // separator at all. The sep is an aria-hidden element (screen readers
+    // get two labelled counts, not "dot"); layout spacing is pinned in
+    // the capture harness at 390px.
+    expect(html).toContain('class="fw-meter-sep"');
+    expect(html).not.toMatch(/this week\s*<\/span>\s*<span[^>]*>\s*0 unique/);
+    expect(html).not.toMatch(/this week0 unique/);
+  });
+
+  it("still abstains entirely when the meters read has not landed", () => {
+    expect(renderToStaticMarkup(<WritingMetersStrip meters={null} />)).toBe("");
   });
 });

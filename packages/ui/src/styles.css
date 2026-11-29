@@ -2743,6 +2743,59 @@ th:last-child {
   white-space: nowrap;
 }
 
+/* PROGRESS-DEPTH-001 (APP-REVIEW-2026-11-29 F4): the two free-writing meter
+   tiles on Progress had no styling at all and rendered flush ("...this
+   week0 unique dictionary words"). Same clause rule as the gentle facts
+   line: each count stays one unbreakable clause, the row wraps only
+   between clauses, and the separator makes the break visible. */
+.fw-meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.45rem;
+  margin: 0 0 1.1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.fw-meters > span[data-testid] {
+  white-space: nowrap;
+}
+
+.fw-meters .fw-meter-sep {
+  color: var(--ink-faint);
+}
+
+/* PROGRESS-DEPTH-001: an untouched band is one honest line until tapped.
+   The summary is the market's disclosure grammar (same affordance the
+   Settings page's 13 details elements use); the opened content rides the
+   existing goal-list styles untouched. */
+details.goal-band--collapsed {
+  margin: 0 0 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+details.goal-band--collapsed > summary {
+  cursor: pointer;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.98rem;
+  list-style-position: inside;
+}
+
+details.goal-band--collapsed[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+details.goal-band--collapsed > .band-gloss,
+details.goal-band--collapsed > .goal-list {
+  margin-left: 0.9rem;
+  margin-right: 0.9rem;
+}
+
 /* PATH-PIN-CONSISTENCY-001 (owner dogfood 2026-11-22 complaint 10): the
    next-up recommendation rides the path HEADER strip — the market
    pattern (position pin on the trail, action chip above it) — so the

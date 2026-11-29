@@ -8,6 +8,7 @@ import {
   Home,
   planMinutesLabel,
   ProgressView,
+  type GoalCard,
   type PlannedItem,
   type SessionPlan,
   type UnitPathNode,
@@ -726,6 +727,88 @@ describe("goal map", () => {
   it("is honest when no pack goals exist", () => {
     const html = renderToStaticMarkup(<GoalMap goals={[]} />);
     expect(html).toContain("No goals are available yet");
+  });
+
+  it("PROGRESS-DEPTH-001: untouched bands collapse to one line; any started goal expands the band", () => {
+    const goal = (id: string, band: string, state: string, bestState = state): GoalCard => ({
+      pack_id: "org.openlanguage.ru-ru.reference",
+      id,
+      description: `Goal ${id}.`,
+      band,
+      review_status: "draft",
+      modalities: ["reading"],
+      assessed: true,
+      locked: false,
+      prerequisites: [],
+      dimensions: [
+        {
+          modality: "reading",
+          state,
+          concepts_total: 1,
+          concepts_seen: 0,
+          exemplar: null,
+          best_state: bestState,
+          progress_pct: 0,
+        },
+      ],
+    });
+    const html = renderToStaticMarkup(
+      <GoalMap
+        goals={[
+          goal("touched", "a1", "introduced"),
+          goal("untouched-1", "b1", "unseen"),
+          goal("untouched-2", "b1", "unseen"),
+        ]}
+      />,
+    );
+    // A band whose goals are all `unseen` renders as a collapsed <details>
+    // naming what lives there — one honest line, not a wall of "not
+    // started" (APP-REVIEW-2026-11-29 F4).
+    expect(html).toContain('data-band="b1" data-band-state="collapsed"');
+    expect(html).toContain("<details");
+    expect(html).toContain("<summary");
+    expect(html).toContain("2 goals, not started");
+    // A band with any started goal keeps the full expanded section.
+    expect(html).toContain('data-band="a1" data-band-state="expanded"');
+    // K-47 survives the disclosure: nothing is deleted — the untouched
+    // band's goals stay in the DOM, one tap away.
+    expect(html).toContain("Goal untouched-1.");
+    expect(html).toContain("Goal untouched-2.");
+  });
+
+  it("PROGRESS-DEPTH-001: one touched concept (best_state past unseen) counts as started", () => {
+    const html = renderToStaticMarkup(
+      <GoalMap
+        goals={[
+          {
+            pack_id: "org.openlanguage.ru-ru.reference",
+            id: "ru.goal.a2.partial",
+            description: "Talk about yesterday.",
+            band: "a2",
+            review_status: "draft",
+            modalities: ["reading"],
+            assessed: true,
+            locked: false,
+            prerequisites: [],
+            dimensions: [
+              {
+                modality: "reading",
+                // The R09 shape: the aggregate headline is still unseen,
+                // but one concept holds evidence — the learner HAS started.
+                state: "unseen",
+                concepts_total: 4,
+                concepts_seen: 1,
+                exemplar: null,
+                best_state: "independent",
+                progress_pct: 15,
+              },
+            ],
+          },
+        ]}
+      />,
+    );
+    expect(html).toContain('data-band="a2" data-band-state="expanded"');
+    expect(html).not.toContain("<details");
   });
 });
 

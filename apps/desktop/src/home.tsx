@@ -2037,100 +2037,140 @@ export function GoalMap({ goals }: { goals: GoalCard[] }) {
       ) : (
         bands.map((band) => {
           const header = bandHeader(band);
+          const bandGoals = goals
+            .filter((g) => (g.band ?? "other") === band)
+            // K-79: open-before-locked within a band (stable, so the
+            // pack's own order otherwise stands). Adjacency must never
+            // imply a parent/child relation the pack data does not
+            // declare — every viewer reads a flat list as a tree.
+            .sort((a, b) => Number(a.locked) - Number(b.locked));
+          // PROGRESS-DEPTH-001 (APP-REVIEW-2026-11-29 F4): a from-zero
+          // learner's day-1 Progress was a 29 KB wall of "not started" —
+          // every B1/B2 goal expanded with dim bars at zero and "Grows
+          // with (0 of 3 met)" prose. Progressive disclosure by band: a
+          // band expands only once ANY goal in it has been started (any
+          // modality state past `unseen`, `best_state` included so one
+          // touched concept counts — the R09 rule's own evidence). An
+          // untouched band collapses to one honest line naming how much
+          // lives there; nothing is deleted — `<details>` keeps every goal
+          // in the DOM and one tap away, so a pack can still never hide a
+          // goal (K-47) and the future band stays a promise, not a wall.
+          const started = bandGoals.some((g) =>
+            g.dimensions.some((d) => d.state !== "unseen" || d.best_state !== "unseen"),
+          );
+          if (!started) {
+            const goalWord = bandGoals.length === 1 ? "goal" : "goals";
+            return (
+              <details
+                key={band}
+                className="goal-band goal-band--collapsed"
+                data-band={band}
+                data-band-state="collapsed"
+                aria-label={`Band ${header.label}`}
+              >
+                <summary>
+                  <span className="goal-band-title">{header.label}</span>{" "}
+                  <span className="meta">
+                    — {bandGoals.length} {goalWord}, not started
+                  </span>
+                </summary>
+                <p className="meta band-gloss">{header.gloss}</p>
+                <GoalBandList goals={bandGoals} allGoals={goals} />
+              </details>
+            );
+          }
           return (
-            <section key={band} data-band={band} aria-label={`Band ${header.label}`}>
+            <section
+              key={band}
+              className="goal-band"
+              data-band={band}
+              data-band-state="expanded"
+              aria-label={`Band ${header.label}`}
+            >
               <h2>{header.label}</h2>
               <p className="meta band-gloss">{header.gloss}</p>
-              <ul className="goal-list">
-                {goals
-                  .filter((g) => (g.band ?? "other") === band)
-                  // K-79: open-before-locked within a band (stable, so the
-                  // pack's own order otherwise stands). Adjacency must never
-                  // imply a parent/child relation the pack data does not
-                  // declare — every viewer reads a flat list as a tree.
-                  .sort((a, b) => Number(a.locked) - Number(b.locked))
-                  .map((g) => (
-                    <li key={g.id} data-locked={g.locked ? "yes" : "no"}>
-                      <strong>{g.description}</strong>
-                      {g.locked ? (
-                        <span className="badge">locked</span>
-                      ) : (
-                        <span className="badge badge--open">open</span>
-                      )}
-                      <ul className="goal-dims">
-                        {g.dimensions.map((d) => (
-                          <li
-                            key={d.modality}
-                            data-coverage={`${d.concepts_seen}/${d.concepts_total}`}
-                          >
-                            <span className="meta">{modalityLabel(d.modality)}</span>{" "}
-                            <span data-state={d.state}>{STATE_LABELS[d.state] ?? d.state}</span>
-                            {/* PROGRESS-STATS-001 (U14): the same derived
-                                state ladder, drawn as a bar toward the
-                                modality gate. Dependency-free SVG; the
-                                a11y contract matches SessionChrome's
-                                progressbar semantics. */}
-                            <DimProgress
-                              pct={d.progress_pct}
-                              keyId={`goal:${g.id}:${d.modality}`}
-                              ariaLabel={`${modalityLabel(d.modality)} toward “${g.description}”: ${d.progress_pct}% of the gate`}
-                            />
-                            {/* R09: the headline state is the weakest declared
-                                concept, so a goal with one strong concept and
-                                several untouched ones cannot read as achieved.
-                                The furthest concept is named as an exemplar
-                                and the remaining coverage is stated. */}
-                            {d.concepts_total > 1 && d.state !== d.best_state ? (
-                              // UI-HYGIENE-001: the furthest concept is
-                              // named by its readable word (R09 kept the
-                              // coverage honest); the raw pack id stays out
-                              // of the learner's view.
-                              <span className="meta">
-                                {" "}
-                                — {d.concepts_seen} of {d.concepts_total} parts have evidence; one
-                                part is already {STATE_LABELS[d.best_state] ?? d.best_state}
-                              </span>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                      {g.locked && (
-                        <p className="meta">
-                          {(() => {
-                            const hard = g.prerequisites.filter((p) => p.strength === "hard");
-                            const missing = hard.filter((p) => !p.satisfied);
-                            const done = hard.length - missing.length;
-                            return (
-                              <>
-                                Grows with ({done} of {hard.length} met):{" "}
-                                {missing
-                                  .map((pre) => {
-                                    // UI-HYGIENE-001: a prerequisite names
-                                    // a capability by its human description
-                                    // (goals carry every goal in this
-                                    // pack); never the raw goal or content
-                                    // id, and never a kebab dimension.
-                                    const named = goals.find((g) => g.id === pre.target);
-                                    const state =
-                                      STATE_LABELS[pre.required_state] ?? pre.required_state;
-                                    return `${named ? `“${named.description}”` : "another capability"} — ${state} in ${modalityLabel(pre.dimension)}`;
-                                  })
-                                  .join("; ")}
-                              </>
-                            );
-                          })()}
-                        </p>
-                      )}
-                      {!g.assessed && (
-                        <p className="meta">No assessment defined for this goal yet.</p>
-                      )}
-                    </li>
-                  ))}
-              </ul>
+              <GoalBandList goals={bandGoals} allGoals={goals} />
             </section>
           );
         })
       )}
     </section>
+  );
+}
+
+/** PROGRESS-DEPTH-001: the goal rows of one band, extracted so the expanded
+ * section and the collapsed `<details>` render byte-identical detail — the
+ * disclosure changes how much is VISIBLE, never what exists. */
+function GoalBandList({ goals, allGoals }: { goals: GoalCard[]; allGoals: GoalCard[] }) {
+  return (
+    <ul className="goal-list">
+      {goals.map((g) => (
+        <li key={g.id} data-locked={g.locked ? "yes" : "no"}>
+          <strong>{g.description}</strong>
+          {g.locked ? (
+            <span className="badge">locked</span>
+          ) : (
+            <span className="badge badge--open">open</span>
+          )}
+          <ul className="goal-dims">
+            {g.dimensions.map((d) => (
+              <li key={d.modality} data-coverage={`${d.concepts_seen}/${d.concepts_total}`}>
+                <span className="meta">{modalityLabel(d.modality)}</span>{" "}
+                <span data-state={d.state}>{STATE_LABELS[d.state] ?? d.state}</span>
+                {/* PROGRESS-STATS-001 (U14): the same derived state ladder,
+                    drawn as a bar toward the modality gate. Dependency-free
+                    SVG; the a11y contract matches SessionChrome's progressbar
+                    semantics. */}
+                <DimProgress
+                  pct={d.progress_pct}
+                  keyId={`goal:${g.id}:${d.modality}`}
+                  ariaLabel={`${modalityLabel(d.modality)} toward “${g.description}”: ${d.progress_pct}% of the gate`}
+                />
+                {/* R09: the headline state is the weakest declared concept,
+                    so a goal with one strong concept and several untouched
+                    ones cannot read as achieved. The furthest concept is
+                    named as an exemplar and the remaining coverage stated. */}
+                {d.concepts_total > 1 && d.state !== d.best_state ? (
+                  // UI-HYGIENE-001: the furthest concept is named by its
+                  // readable word (R09 kept the coverage honest); the raw
+                  // pack id stays out of the learner's view.
+                  <span className="meta">
+                    {" "}
+                    — {d.concepts_seen} of {d.concepts_total} parts have evidence; one part is
+                    already {STATE_LABELS[d.best_state] ?? d.best_state}
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          {g.locked && (
+            <p className="meta">
+              {(() => {
+                const hard = g.prerequisites.filter((p) => p.strength === "hard");
+                const missing = hard.filter((p) => !p.satisfied);
+                const done = hard.length - missing.length;
+                return (
+                  <>
+                    Grows with ({done} of {hard.length} met):{" "}
+                    {missing
+                      .map((pre) => {
+                        // UI-HYGIENE-001: a prerequisite names a capability
+                        // by its human description (goals carry every goal
+                        // in this pack); never the raw goal or content id,
+                        // and never a kebab dimension.
+                        const named = allGoals.find((g) => g.id === pre.target);
+                        const state = STATE_LABELS[pre.required_state] ?? pre.required_state;
+                        return `${named ? `“${named.description}”` : "another capability"} — ${state} in ${modalityLabel(pre.dimension)}`;
+                      })
+                      .join("; ")}
+                  </>
+                );
+              })()}
+            </p>
+          )}
+          {!g.assessed && <p className="meta">No assessment defined for this goal yet.</p>}
+        </li>
+      ))}
+    </ul>
   );
 }
