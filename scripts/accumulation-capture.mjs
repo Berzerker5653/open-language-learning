@@ -125,9 +125,7 @@ writeFileSync(join(OUT, "today-meters.audit.json"), JSON.stringify(parsed, null,
 // exists at all, and nothing forces a horizontal scroll at 390px.
 const noWorldsMeter = parsed.worlds === null;
 const noScroll = parsed.overflow.scrollWidth <= parsed.overflow.clientWidth;
-const stripOneLine =
-  parsed.stripHeight != null &&
-  parsed.stripScrollW <= parsed.stripClientW;
+const stripOneLine = parsed.stripHeight != null && parsed.stripScrollW <= parsed.stripClientW;
 
 console.log(JSON.stringify(parsed, null, 1));
 console.log(

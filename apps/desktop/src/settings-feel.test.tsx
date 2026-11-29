@@ -39,7 +39,6 @@ function topLevelRuleBody(selector: string): string {
   return (m![1] ?? "").replace(/\s+/g, " ").trim();
 }
 
-
 function render(over: Partial<SettingsProps> = {}): string {
   return renderToStaticMarkup(<Settings {...base} {...over} />);
 }

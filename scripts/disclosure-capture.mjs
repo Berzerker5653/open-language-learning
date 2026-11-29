@@ -42,7 +42,9 @@ for (const [name, p] of [
   }
 }
 const REPO = resolve(import.meta.dirname, "..");
-const OUT = resolve(process.env.OUT_DIR ?? join(REPO, `state/evidence/DISCLOSURE-RELOCATION-001/${MODE}`));
+const OUT = resolve(
+  process.env.OUT_DIR ?? join(REPO, `state/evidence/DISCLOSURE-RELOCATION-001/${MODE}`),
+);
 mkdirSync(OUT, { recursive: true });
 const PACK_ID = "org.openlanguage.ru-ru.reference";
 const PROFILE = "Disclosure Capture";

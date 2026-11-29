@@ -265,7 +265,11 @@ try {
   })()`);
   check("press: the disclosure opens the form", opened.formShown, opened.formShown);
   check("press: all four inputs render on the fold", opened.fourInputsOnFold, opened);
-  check("press: the cursor lands in the surface field", opened.focused === "mine-surface", opened.focused);
+  check(
+    "press: the cursor lands in the surface field",
+    opened.focused === "mine-surface",
+    opened.focused,
+  );
   check("press: the Add-to-my-words submit is visible", opened.addBtn, opened.addBtn);
   await shot("mywords-empty-open");
 
@@ -322,7 +326,11 @@ try {
     const t = document.querySelector('.add-word-toggle');
     return { expanded: t ? t.getAttribute('aria-expanded') : null, hidden: !!form && form.hasAttribute('hidden') };
   })()`);
-  check("toggle: a press collapses the form again (aria-expanded=false)", reopened.hidden && reopened.expanded === "false", reopened);
+  check(
+    "toggle: a press collapses the form again (aria-expanded=false)",
+    reopened.hidden && reopened.expanded === "false",
+    reopened,
+  );
   await shot("mywords-words-closed");
 
   result.errors = result.errors ?? [];

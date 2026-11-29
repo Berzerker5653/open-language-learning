@@ -19,11 +19,7 @@ import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { MyWordsPanel, type MineDraft } from "./words";
-import {
-  PairResult,
-  Settings,
-  type SettingsProps,
-} from "./settings";
+import { PairResult, Settings, type SettingsProps } from "./settings";
 import { settingsTestBase } from "./settings-test-fixture";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));

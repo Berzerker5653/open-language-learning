@@ -75,7 +75,10 @@ describe("focus lands on the heading of every new screen (F-01)", () => {
     await new Promise((r) => setTimeout(r, 1500));
     await app.settle();
     const cardHeading = focusedHeading();
-    expect(cardHeading, "no heading in #main had focus when the next card auto-opened").toBeTruthy();
+    expect(
+      cardHeading,
+      "no heading in #main had focus when the next card auto-opened",
+    ).toBeTruthy();
     expect(cardHeading?.textContent?.trim()).toBe("Fill in the blank");
 
     // Typed grading keeps the same contract: the verdict lands in the

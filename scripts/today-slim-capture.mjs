@@ -272,7 +272,11 @@ try {
     audit.startButtons.length === 1 && audit.pill !== null,
     { buttons: audit.startButtons, pill: audit.pill },
   );
-  check("one tap from app-open to Start: pill on the first fold", audit.pillOnFold, audit.pillOnFold);
+  check(
+    "one tap from app-open to Start: pill on the first fold",
+    audit.pillOnFold,
+    audit.pillOnFold,
+  );
   check("no plan-card stack rows", audit.planItems === 0, audit.planItems);
   check(
     "Where-to-begin / solo activity list / Places wall / Worlds meter all absent",

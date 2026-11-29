@@ -162,18 +162,8 @@ describe("home", () => {
     // Scrub the ONE sanctioned clause AND the word "today" itself (the
     // screen's own chrome — test ids and aria labels — is not attendance
     // copy), then the ban applies to everything else that renders.
-    const scrubbed = html
-      .replace(/3 days with learning so far/g, "")
-      .replace(/today/gi, "");
-    for (const banned of [
-      "streak",
-      "day",
-      "attendance",
-      "points",
-      "heart",
-      "league",
-      "freeze",
-    ]) {
+    const scrubbed = html.replace(/3 days with learning so far/g, "").replace(/today/gi, "");
+    for (const banned of ["streak", "day", "attendance", "points", "heart", "league", "freeze"]) {
       expect(scrubbed.toLowerCase()).not.toContain(banned);
     }
     // "xp" needs word boundaries: prose like "explain" is not a point system.
@@ -1104,15 +1094,11 @@ describe("the single Today status line carries the My Words meter (ACCUMULATION-
       { noPack: true },
       { packsUnknown: true },
     ] as const) {
-      const html = renderToStaticMarkup(
-        <Home {...base} {...partial} myWordsCount={7} />,
-      );
+      const html = renderToStaticMarkup(<Home {...base} {...partial} myWordsCount={7} />);
       expect(html).not.toContain('data-testid="meter-my-words"');
     }
     // no pack at all → no meter
-    const noPack = renderToStaticMarkup(
-      <Home {...base} activePack={null} myWordsCount={7} />,
-    );
+    const noPack = renderToStaticMarkup(<Home {...base} activePack={null} myWordsCount={7} />);
     expect(noPack).not.toContain('data-testid="meter-my-words"');
     // null read → abstain, never invent
     const pending = renderToStaticMarkup(<Home {...base} myWordsCount={null} />);

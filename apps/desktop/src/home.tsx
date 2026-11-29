@@ -748,8 +748,8 @@ export function CanDoSummary(p: {
         </p>
       ) : (
         <p className="meta next-goal" data-goal={p.nextGoal.goal_id}>
-          Next up: <PackText tag="strong">{p.nextGoal.description}</PackText> — the plan names the activities that
-          lead there.
+          Next up: <PackText tag="strong">{p.nextGoal.description}</PackText> — the plan names the
+          activities that lead there.
         </p>
       )}
     </section>

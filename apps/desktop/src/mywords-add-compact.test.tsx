@@ -39,7 +39,7 @@ const draft: MineDraft = { surface: "", reading: "", gloss: "", source: "" };
 
 const panel = (over: Record<string, unknown> = {}) => (
   <MyWordsPanel
-    {...({
+    {...{
       items: [item({ id: "a", due_at: new Date(Date.now() + 3 * DAY).toISOString() })],
       review: null,
       error: null,
@@ -54,7 +54,7 @@ const panel = (over: Record<string, unknown> = {}) => (
       onStartReview: () => undefined,
       onReveal: () => undefined,
       ...over,
-    })}
+    }}
   />
 );
 
