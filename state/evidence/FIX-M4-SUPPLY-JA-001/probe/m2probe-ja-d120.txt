@@ -1,0 +1,319 @@
+== M2ROTATE unset: replaying the raw walk evidence (OLD single-family stamping) ==
+== distinct shared required_concepts across hard-edge targets: 88
+== concept | total_served_events | per-dim state @t30 / @t60 (only dims with evidence) ==
+--- derived rows for shared concepts at day30 (2026-04-04T08:30:00Z) ---
+ja.lex.academic.bunko served=0 
+ja.lex.academic.ronsho served=0 
+ja.lex.admin.shinsei served=0 
+ja.lex.admin.yoyaku served=0 
+ja.lex.advice.kouryu served=0 
+ja.lex.advice.sagen served=0 
+ja.lex.body.taion served=0 
+ja.lex.body.yogen served=0 
+ja.lex.city.ginkou served=0 
+ja.lex.city.yubinkyoku served=0 
+ja.lex.communication.renraku served=0 
+ja.lex.communication.shitsumon served=0 
+ja.lex.cult.denkou served=0 
+ja.lex.cult.kaizoku served=0 
+ja.lex.culture.dentou served=0 
+ja.lex.culture.shuukan served=0 
+ja.lex.debate.hyoka served=0 
+ja.lex.debate.ronzetsu served=0 
+ja.lex.economy.kinyuu served=0 
+ja.lex.economy.shijou served=0 
+ja.lex.edu.daigakuin served=0 
+ja.lex.edu.ronbun served=0 
+ja.lex.emotion.kanjou served=0 
+ja.lex.emotion.seikaku served=0 
+ja.lex.ent.bangumi served=0 
+ja.lex.ent.konsaato served=0 
+ja.lex.env.kikou served=0 
+ja.lex.env.risaikuru served=0 
+ja.lex.film.eiga served=0 
+ja.lex.film.kantoku served=0 
+ja.lex.food.oishii served=0 
+ja.lex.food.shio served=0 
+ja.lex.global.boeki served=0 
+ja.lex.global.kokuren served=0 
+ja.lex.health.kusuri served=33 ComprehensionListening=Retained RecallMeaning=Retained
+ja.lex.health.netsu served=12 ComprehensionListening=Independent RecallMeaning=Retained
+ja.lex.health2.kenkou2 served=0 
+ja.lex.health2.seikatsu2 served=0 
+ja.lex.history.genbun served=0 
+ja.lex.history.shiryou served=0 
+ja.lex.home.apato served=0 
+ja.lex.home.ryouri served=10 
+ja.lex.law.houritsu served=0 
+ja.lex.law.saiban served=0 
+ja.lex.leisure.ongaku served=21 ComprehensionListening=Retained RecallMeaning=Retained
+ja.lex.leisure.shumi served=21 ComprehensionListening=Retained RecallMeaning=Retained
+ja.lex.ling.bunpou2 served=0 
+ja.lex.ling.gengogaku served=0 
+ja.lex.ling2.hyougen served=0 
+ja.lex.ling2.imi2 served=0 
+ja.lex.lit.bungaku served=0 
+ja.lex.lit.shousetsu served=0 
+ja.lex.media.jijitsu served=0 
+ja.lex.media.kiji served=0 
+ja.lex.narrative.hanashi served=0 
+ja.lex.narrative.kioku served=0 
+ja.lex.philosophy.rinen served=0 
+ja.lex.philosophy.tetsugaku served=0 
+ja.lex.politics.giin served=0 
+ja.lex.politics.gikai served=0 
+ja.lex.reg1.keigo served=0 
+ja.lex.reg1.teinei served=0 
+ja.lex.rel.kazoku served=0 
+ja.lex.rel.shinrai served=0 
+ja.lex.science.kagaku served=0 
+ja.lex.science.zouho served=0 
+ja.lex.shopping.kaimono served=0 
+ja.lex.shopping.shouhyou served=0 
+ja.lex.society.horitsu served=0 
+ja.lex.society.kenri served=0 
+ja.lex.society3.jinkou served=0 
+ja.lex.society3.koyou served=0 
+ja.lex.sports.jimu served=0 
+ja.lex.sports.renshuu served=0 
+ja.lex.story.keimatsu served=0 
+ja.lex.story.monogatari served=0 
+ja.lex.tech.debisu served=0 
+ja.lex.tech.sekiyuriti served=0 
+ja.lex.transport.norimasu served=7 RecallMeaning=Independent
+ja.lex.transport.orimasu served=20 RecallMeaning=Retained
+ja.lex.travel.itinerari served=0 
+ja.lex.travel.shukuhaku served=0 
+ja.lex.weather2.kisetsu served=0 
+ja.lex.weather2.tenki-yohou served=0 
+ja.lex.work.benkyou served=0 
+ja.lex.work.shigoto served=0 
+ja.lex.work2.gijiroku served=0 
+ja.lex.work2.keiyaku served=0 
+--- derived rows for shared concepts at day60 (2026-05-04T08:30:00Z) ---
+ja.lex.academic.bunko served=0 
+ja.lex.academic.ronsho served=0 
+ja.lex.admin.shinsei served=0 
+ja.lex.admin.yoyaku served=0 
+ja.lex.advice.kouryu served=0 
+ja.lex.advice.sagen served=0 
+ja.lex.body.taion served=0 
+ja.lex.body.yogen served=0 
+ja.lex.city.ginkou served=0 
+ja.lex.city.yubinkyoku served=0 
+ja.lex.communication.renraku served=0 
+ja.lex.communication.shitsumon served=0 
+ja.lex.cult.denkou served=0 
+ja.lex.cult.kaizoku served=0 
+ja.lex.culture.dentou served=0 
+ja.lex.culture.shuukan served=0 
+ja.lex.debate.hyoka served=0 
+ja.lex.debate.ronzetsu served=0 
+ja.lex.economy.kinyuu served=0 
+ja.lex.economy.shijou served=0 
+ja.lex.edu.daigakuin served=0 
+ja.lex.edu.ronbun served=0 
+ja.lex.emotion.kanjou served=0 
+ja.lex.emotion.seikaku served=0 
+ja.lex.ent.bangumi served=0 
+ja.lex.ent.konsaato served=0 
+ja.lex.env.kikou served=0 
+ja.lex.env.risaikuru served=0 
+ja.lex.film.eiga served=0 
+ja.lex.film.kantoku served=0 
+ja.lex.food.oishii served=0 
+ja.lex.food.shio served=0 
+ja.lex.global.boeki served=0 
+ja.lex.global.kokuren served=0 
+ja.lex.health.kusuri served=33 ComprehensionListening=Retained RecallMeaning=Retained
+ja.lex.health.netsu served=12 ComprehensionListening=Independent RecallMeaning=Retained
+ja.lex.health2.kenkou2 served=0 
+ja.lex.health2.seikatsu2 served=0 
+ja.lex.history.genbun served=0 
+ja.lex.history.shiryou served=0 
+ja.lex.home.apato served=0 
+ja.lex.home.ryouri served=10 ComprehensionListening=Retained RecallMeaning=Independent
+ja.lex.law.houritsu served=0 
+ja.lex.law.saiban served=0 
+ja.lex.leisure.ongaku served=21 ComprehensionListening=Retained RecallMeaning=Retained
+ja.lex.leisure.shumi served=21 ComprehensionListening=Retained RecallMeaning=Retained
+ja.lex.ling.bunpou2 served=0 
+ja.lex.ling.gengogaku served=0 
+ja.lex.ling2.hyougen served=0 
+ja.lex.ling2.imi2 served=0 
+ja.lex.lit.bungaku served=0 
+ja.lex.lit.shousetsu served=0 
+ja.lex.media.jijitsu served=0 
+ja.lex.media.kiji served=0 
+ja.lex.narrative.hanashi served=0 
+ja.lex.narrative.kioku served=0 
+ja.lex.philosophy.rinen served=0 
+ja.lex.philosophy.tetsugaku served=0 
+ja.lex.politics.giin served=0 
+ja.lex.politics.gikai served=0 
+ja.lex.reg1.keigo served=0 
+ja.lex.reg1.teinei served=0 
+ja.lex.rel.kazoku served=0 
+ja.lex.rel.shinrai served=0 
+ja.lex.science.kagaku served=0 
+ja.lex.science.zouho served=0 
+ja.lex.shopping.kaimono served=0 
+ja.lex.shopping.shouhyou served=0 
+ja.lex.society.horitsu served=0 
+ja.lex.society.kenri served=0 
+ja.lex.society3.jinkou served=0 
+ja.lex.society3.koyou served=0 
+ja.lex.sports.jimu served=0 
+ja.lex.sports.renshuu served=0 
+ja.lex.story.keimatsu served=0 
+ja.lex.story.monogatari served=0 
+ja.lex.tech.debisu served=0 
+ja.lex.tech.sekiyuriti served=0 
+ja.lex.transport.norimasu served=7 ComprehensionListening=Independent RecallMeaning=Independent
+ja.lex.transport.orimasu served=20 ComprehensionListening=Independent RecallMeaning=Retained
+ja.lex.travel.itinerari served=0 
+ja.lex.travel.shukuhaku served=0 
+ja.lex.weather2.kisetsu served=0 
+ja.lex.weather2.tenki-yohou served=0 
+ja.lex.work.benkyou served=0 
+ja.lex.work.shigoto served=0 
+ja.lex.work2.gijiroku served=0 
+ja.lex.work2.keiyaku served=0 
+== distinct RecallMeaning prompt families per shared concept @t60 ==
+ja.lex.academic.bunko distinct_families=0 
+ja.lex.academic.ronsho distinct_families=0 
+ja.lex.admin.shinsei distinct_families=0 
+ja.lex.admin.yoyaku distinct_families=0 
+ja.lex.advice.kouryu distinct_families=0 
+ja.lex.advice.sagen distinct_families=0 
+ja.lex.body.taion distinct_families=0 
+ja.lex.body.yogen distinct_families=0 
+ja.lex.city.ginkou distinct_families=0 
+ja.lex.city.yubinkyoku distinct_families=0 
+ja.lex.communication.renraku distinct_families=0 
+ja.lex.communication.shitsumon distinct_families=0 
+ja.lex.cult.denkou distinct_families=0 
+ja.lex.cult.kaizoku distinct_families=0 
+ja.lex.culture.dentou distinct_families=0 
+ja.lex.culture.shuukan distinct_families=0 
+ja.lex.debate.hyoka distinct_families=0 
+ja.lex.debate.ronzetsu distinct_families=0 
+ja.lex.economy.kinyuu distinct_families=0 
+ja.lex.economy.shijou distinct_families=0 
+ja.lex.edu.daigakuin distinct_families=0 
+ja.lex.edu.ronbun distinct_families=0 
+ja.lex.emotion.kanjou distinct_families=0 
+ja.lex.emotion.seikaku distinct_families=0 
+ja.lex.ent.bangumi distinct_families=0 
+ja.lex.ent.konsaato distinct_families=0 
+ja.lex.env.kikou distinct_families=0 
+ja.lex.env.risaikuru distinct_families=0 
+ja.lex.film.eiga distinct_families=0 
+ja.lex.film.kantoku distinct_families=0 
+ja.lex.food.oishii distinct_families=0 
+ja.lex.food.shio distinct_families=0 
+ja.lex.global.boeki distinct_families=0 
+ja.lex.global.kokuren distinct_families=0 
+ja.lex.health.kusuri distinct_families=2 ja.lex.health.kusuri.drill-form-to-meaning=11 ja.lex.health.kusuri.drill-meaning-to-form=13
+ja.lex.health.netsu distinct_families=2 ja.lex.health.netsu.drill-form-to-meaning=2 ja.lex.health.netsu.drill-meaning-to-form=4
+ja.lex.health2.kenkou2 distinct_families=0 
+ja.lex.health2.seikatsu2 distinct_families=0 
+ja.lex.history.genbun distinct_families=0 
+ja.lex.history.shiryou distinct_families=0 
+ja.lex.home.apato distinct_families=0 
+ja.lex.home.ryouri distinct_families=2 ja.lex.home.ryouri.drill-form-to-meaning=1 ja.lex.home.ryouri.drill-meaning-to-form=1
+ja.lex.law.houritsu distinct_families=0 
+ja.lex.law.saiban distinct_families=0 
+ja.lex.leisure.ongaku distinct_families=2 ja.lex.leisure.ongaku.drill-form-to-meaning=4 ja.lex.leisure.ongaku.drill-meaning-to-form=2
+ja.lex.leisure.shumi distinct_families=2 ja.lex.leisure.shumi.drill-form-to-meaning=7 ja.lex.leisure.shumi.drill-meaning-to-form=5
+ja.lex.ling.bunpou2 distinct_families=0 
+ja.lex.ling.gengogaku distinct_families=0 
+ja.lex.ling2.hyougen distinct_families=0 
+ja.lex.ling2.imi2 distinct_families=0 
+ja.lex.lit.bungaku distinct_families=0 
+ja.lex.lit.shousetsu distinct_families=0 
+ja.lex.media.jijitsu distinct_families=0 
+ja.lex.media.kiji distinct_families=0 
+ja.lex.narrative.hanashi distinct_families=0 
+ja.lex.narrative.kioku distinct_families=0 
+ja.lex.philosophy.rinen distinct_families=0 
+ja.lex.philosophy.tetsugaku distinct_families=0 
+ja.lex.politics.giin distinct_families=0 
+ja.lex.politics.gikai distinct_families=0 
+ja.lex.reg1.keigo distinct_families=0 
+ja.lex.reg1.teinei distinct_families=0 
+ja.lex.rel.kazoku distinct_families=0 
+ja.lex.rel.shinrai distinct_families=0 
+ja.lex.science.kagaku distinct_families=0 
+ja.lex.science.zouho distinct_families=0 
+ja.lex.shopping.kaimono distinct_families=0 
+ja.lex.shopping.shouhyou distinct_families=0 
+ja.lex.society.horitsu distinct_families=0 
+ja.lex.society.kenri distinct_families=0 
+ja.lex.society3.jinkou distinct_families=0 
+ja.lex.society3.koyou distinct_families=0 
+ja.lex.sports.jimu distinct_families=0 
+ja.lex.sports.renshuu distinct_families=0 
+ja.lex.story.keimatsu distinct_families=0 
+ja.lex.story.monogatari distinct_families=0 
+ja.lex.tech.debisu distinct_families=0 
+ja.lex.tech.sekiyuriti distinct_families=0 
+ja.lex.transport.norimasu distinct_families=2 ja.lex.transport.norimasu.drill-form-to-meaning=1 ja.lex.transport.norimasu.drill-meaning-to-form=1
+ja.lex.transport.orimasu distinct_families=2 ja.lex.transport.orimasu.drill-form-to-meaning=9 ja.lex.transport.orimasu.drill-meaning-to-form=6
+ja.lex.travel.itinerari distinct_families=0 
+ja.lex.travel.shukuhaku distinct_families=0 
+ja.lex.weather2.kisetsu distinct_families=0 
+ja.lex.weather2.tenki-yohou distinct_families=0 
+ja.lex.work.benkyou distinct_families=0 
+ja.lex.work.shigoto distinct_families=0 
+ja.lex.work2.gijiroku distinct_families=0 
+ja.lex.work2.keiyaku distinct_families=0 
+== hard-edge unlock evaluation (unit_goal_locked path: target is a GOAL) ==
+edge(target|dim|required_state) | goal_derived_state t30/t60 | satisfied t30/t60 | bottleneck concept(s) at t60
+ja.goal.a1.free-time|recall-meaning|independent | Retained/Retained | true/true, req Independent | min@t60: ja.lex.leisure.shumi,ja.lex.leisure.ongaku
+ja.goal.a1.health-basics|recall-meaning|independent | Retained/Retained | true/true, req Independent | min@t60: ja.lex.health.netsu,ja.lex.health.kusuri
+ja.goal.a1.home-life|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.home.apato
+ja.goal.a1.past-stories|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.narrative.hanashi,ja.lex.narrative.kioku
+ja.goal.a1.transport|recall-meaning|independent | Independent/Independent | true/true, req Independent | min@t60: ja.lex.transport.norimasu
+ja.goal.a1.work-school|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.work.shigoto,ja.lex.work.benkyou
+ja.goal.a2.city-services|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.city.yubinkyoku,ja.lex.city.ginkou
+ja.goal.a2.communication|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.communication.renraku,ja.lex.communication.shitsumon
+ja.goal.a2.daily-admin|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.admin.yoyaku,ja.lex.admin.shinsei
+ja.goal.a2.entertainment|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.ent.konsaato,ja.lex.ent.bangumi
+ja.goal.a2.food-cooking|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.food.shio,ja.lex.food.oishii
+ja.goal.a2.health-body|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.body.taion,ja.lex.body.yogen
+ja.goal.a2.relationships|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.rel.kazoku,ja.lex.rel.shinrai
+ja.goal.a2.shopping-services|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.shopping.kaimono,ja.lex.shopping.shouhyou
+ja.goal.a2.sports-fitness|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.sports.jimu,ja.lex.sports.renshuu
+ja.goal.a2.weather-seasons|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.weather2.kisetsu,ja.lex.weather2.tenki-yohou
+ja.goal.b1.advice-opinion|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.advice.sagen,ja.lex.advice.kouryu
+ja.goal.b1.comparison-debate|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.debate.hyoka,ja.lex.debate.ronzetsu
+ja.goal.b1.culture-tradition|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.culture.shuukan,ja.lex.culture.dentou
+ja.goal.b1.education-academic|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.edu.daigakuin,ja.lex.edu.ronbun
+ja.goal.b1.emotions-personality|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.emotion.seikaku,ja.lex.emotion.kanjou
+ja.goal.b1.environment|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.env.kikou,ja.lex.env.risaikuru
+ja.goal.b1.health-wellness|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.health2.seikatsu2,ja.lex.health2.kenkou2
+ja.goal.b1.health-wellness|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.health2.seikatsu2,ja.lex.health2.kenkou2
+ja.goal.b1.media-news|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.media.kiji,ja.lex.media.jijitsu
+ja.goal.b1.repair-clarification|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.ling2.imi2,ja.lex.ling2.hyougen
+ja.goal.b1.society-rules|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.society.horitsu,ja.lex.society.kenri
+ja.goal.b1.storytelling|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.story.monogatari,ja.lex.story.keimatsu
+ja.goal.b1.technology|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.tech.debisu,ja.lex.tech.sekiyuriti
+ja.goal.b1.travel-extended|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.travel.itinerari,ja.lex.travel.shukuhaku
+ja.goal.b1.work-professional|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.work2.keiyaku,ja.lex.work2.gijiroku
+ja.goal.b1.work-professional|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.work2.keiyaku,ja.lex.work2.gijiroku
+ja.goal.b2.academic-skills|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.academic.ronsho,ja.lex.academic.bunko
+ja.goal.b2.culture-identity|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.cult.denkou,ja.lex.cult.kaizoku
+ja.goal.b2.economics-work|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.economy.shijou,ja.lex.economy.kinyuu
+ja.goal.b2.film-analysis|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.film.eiga,ja.lex.film.kantoku
+ja.goal.b2.global-issues|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.global.boeki,ja.lex.global.kokuren
+ja.goal.b2.history-critical|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.history.shiryou,ja.lex.history.genbun
+ja.goal.b2.language-linguistics|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.ling.gengogaku,ja.lex.ling.bunpou2
+ja.goal.b2.law-justice|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.law.houritsu,ja.lex.law.saiban
+ja.goal.b2.literature-study|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.lit.bungaku,ja.lex.lit.shousetsu
+ja.goal.b2.nuance-register|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.reg1.keigo,ja.lex.reg1.teinei
+ja.goal.b2.philosophy-ethics|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.philosophy.tetsugaku,ja.lex.philosophy.rinen
+ja.goal.b2.politics-governance|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.politics.giin,ja.lex.politics.gikai
+ja.goal.b2.science-tech-ethics|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.science.kagaku,ja.lex.science.zouho
+ja.goal.b2.society-change|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ja.lex.society3.jinkou,ja.lex.society3.koyou
+== hard edges total=46 satisfied@t30=3 satisfied@t60=3

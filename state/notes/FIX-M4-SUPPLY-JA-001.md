@@ -33,12 +33,13 @@ gates under state/evidence/FIX-M4-SUPPLY-JA-001/.
 Evidence: `state/evidence/LEARNER-REVIEW-M4-001/` (exp-metrics.json,
 experience-review.md §1, defect-ledger.md M4-D-001, raw logs).
 
-## STATUS BLOCK (run 1, 2026-11-29) — walk running, do NOT duplicate
+## STATUS BLOCK — CLEARED (run 2, 2026-11-29): CARD CLOSED
 
-- Unit `lts-m4supplyja-walk` runs the 121-150 verification walk;
-  journal: `journalctl --user -u lts-m4supplyja-walk`; day logs land in
-  `state/evidence/FIX-M4-SUPPLY-JA-001/sim/raw/`. Do NOT re-run the walk;
-  read the journal and continue at step R4 below.
+Walk `lts-m4supplyja-walk` completed 30/30 days; measurement, gates, and
+evidence all landed (see state/evidence/FIX-M4-SUPPLY-JA-001/: gates.log,
+rca.md, sim/exp-metrics.json). ACCEPTANCE PASS: non-review new 10/day on
+30/30 days (8-10 band), textnew 576 total with 30/30 days >0, modality
+shape {(4,10)}, locked path 747->561 at d121. Nothing to resume.
 
 ## RCA findings (run 1, all measured, fidelity gate PASSED first)
 

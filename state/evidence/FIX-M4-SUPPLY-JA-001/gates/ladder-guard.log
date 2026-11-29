@@ -1,0 +1,9 @@
+=== self-test ===
+SELF-TEST PASS (dead rung detected; anchor clears it)
+exit=0
+=== ru-RU ===
+PASS languages/ru-RU: dead rungs <= b1: 0, warn (b2+, accepted locked-depth posture): 0
+exit=0
+=== ja-JP ===
+PASS languages/ja-JP: dead rungs <= b1: 0, warn (b2+, accepted locked-depth posture): 0
+exit=0

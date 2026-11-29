@@ -1,0 +1,61 @@
+FIX-M4-SUPPLY-JA-001 gates.log — run 2 (2026-11-29), completing run 1's lane (be50dc21)
+
+G1. PARSER FIDELITY (mandatory, first) — m4_helpers.py selfcheck vs M3
+    official window_61_90: PASS
+    ru: textnew exact=True sum=452 want=452 | newitems-nonreview exact=True sum=293 want=293
+    ja: textnew exact=True sum=246 want=246 | newitems-nonreview exact=True sum=262 want=262
+    FIDELITY GATE PASS
+
+G2. COPY-CHAIN FIDELITY — re-parsing days 91-120 through THIS chain layout
+    (raw-seed 1-120 copy + raw 121-150) reproduces official M4 ja
+    window_91_120 per-day arrays EXACTLY:
+    textnew exact=True sum=32 want=32 | non-review newitems exact=True sum=180 want=180
+
+G3. WALK SANITY (R3) — unit lts-m4supplyja-walk (inactive, complete; 12m15s
+    CPU, day logs sim/raw/ja-day121..150.json):
+    practice>0 all 30 days: PASS (40/day per journal; day-log practice_task counts all >=1)
+    errored calls: 0 days (PASS)
+    unit_path resp is a LIST (M4 helper handles dict-or-list — run 1's
+    crash avoided)
+    unlock jump d121: locked 747 -> 561 (186 units promoted at once from
+    existing evidence; walk dir = COPY of ~/.hermes/sim-chains/lts-m4/ja-data
+    with 0.4.7 snapshot — M4 chain dir never mutated)
+
+G4. ACCEPTANCE MEASUREMENT (R4) — python3 tools/measure.py (imports the
+    frozen m4_helpers; output sim/exp-metrics.json):
+    window 121-150 non-review new items/day: 10 on 30/30 days
+      (min=10 max=10 total=300) — 8-10 band: PASS
+    window 121-150 textnew: total 576, days_with_textnew 30/30 — >=25/30: PASS
+    modality shape (mods, new/day): {(4, 10)} 30/30 days — all four
+      modalities (recall-meaning, comprehension-listening,
+      orthographic-encoding, production-writing) present 30/30 days
+      (M4 shape was {(2, 6)})
+    cross-check: wrapper-aware extraction (session-planner-0.2.0 plan dict
+      wrapper) vs frozen-helper counts: EQUAL (wrapper_aware_matches_frozen_helper=true)
+    ACCEPTANCE: PASS
+
+G5. LADDER GUARD — scripts/check-goal-ladder-reachability.py (commit be50dc21):
+    --self-test: PASS (dead rung detected; anchor clears it)
+    --pack-dir languages/ru-RU: PASS (dead rungs <=b1: 0; b2+ warn: 0)
+    --pack-dir languages/ja-JP: PASS (dead rungs <=b1: 0; b2+ warn: 0)
+    full output: gates/ladder-guard.log
+
+G6. ASR NOT APPLICABLE — zero media rows touched. This lane changed only
+    languages/ja-JP/curriculum/goals.yaml (required_concepts re-anchoring to
+    existing lexicon ids), languages/ja-JP/manifest.yaml (0.4.6->0.4.7),
+    and scripts/check-goal-ladder-reachability.py. No text/surface/reading
+    rows, no audio re-bakes, so no ASR verification was possible or needed
+    (contract: "No ASR needed: zero media rows touched").
+
+G7. ENGINE UNTOUCHED — fix is pack data + tooling only (card boundary:
+    "engine touch only if the cap itself is the defect"; the 6/day was a
+    structural consequence of the frozen ladder, not a planner defect).
+
+Lane commits: be50dc21 (pack + guard, run 1). This evidence + ledger run 2.
+
+G8. EVIDENCE SIZE — sim/raw-seed/ (days 1-120, 87M) is NOT committed: all
+    120/120 files verified byte-identical to the already-committed
+    LEARNER-REVIEW-M4-001 logs (1-90 <- its raw-seed/, 91-120 <- its raw/;
+    full filecmp sweep at close). tools/measure.py
+    falls back to the M4 evidence dir when the copy is absent; re-verify:
+    `python3 tools/measure.py` (expect exit 0, ACCEPTANCE PASS).
