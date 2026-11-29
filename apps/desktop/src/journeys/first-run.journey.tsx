@@ -74,17 +74,21 @@ describe("first run (journey a)", () => {
     });
     expect(app.engine.appCalls().map((c) => c.cmd)).toContain("home_state");
 
-    // Home names the learner, states the plan in the learner's own terms, and
-    // offers the first session with the verb the runner actually performs.
+    // Home names the learner, states the ONE compact status line, and starts
+    // the plan from the single frontier affordance (TODAY-SLIM-001: the plan
+    // summary line and the "Where to begin" section are retired — the path
+    // owns "what next").
     expect(app.text('[aria-label="Practice"] h1')).toBe("Hi Alex");
-    expect(app.text(".plan-summary")).toBe("2 activities · about 3 minutes");
-    expect(app.text('[aria-label="First steps"]')).toContain("how do you do (first meeting)");
-    const planItem = app.button(app.section("Meet something new"), "how do you do (first meeting)");
-    expect(planItem.textContent).toContain("Recall");
+    expect(document.querySelector('[data-testid="today-status"]')).toBeTruthy();
+    expect(document.querySelector('[aria-label="First steps"]')).toBeNull();
+    expect(document.querySelectorAll(".plan-item")).toHaveLength(0);
+    const begin = app.button(app.section("Practice"), "Start");
+    expect(app.section("Practice").textContent).toContain("You can stop at any point");
 
     // The first session: the pack's authored encounter teaches the word before
     // anything is asked about it.
-    await app.click(planItem);
+    await app.click(begin);
+    await app.settle();
     const lesson = app.section("Lesson");
     expect(lesson.querySelector("h1")?.textContent).toBe("First meeting");
     expect(lesson.textContent).toContain("はじめまして");
@@ -106,7 +110,10 @@ describe("first run (journey a)", () => {
       choiceIndex: 0,
     });
     expect(app.text('[aria-label="Practice"] [aria-live="polite"]')).toBe("Correct");
-    expect(app.button(app.section("Practice"), "Back to plan")).toBeTruthy();
+    // TODAY-SLIM-001: the encounter ran as the session's first activity, so
+    // the next action names what comes next (no single-activity "Back to
+    // plan" exit — the session panel owns the way out).
+    expect(app.button(app.section("Practice"), "Continue to next activity")).toBeTruthy();
   });
 
   it("explains every disabled wizard control instead of dead buttons (sweep finding 22)", async () => {

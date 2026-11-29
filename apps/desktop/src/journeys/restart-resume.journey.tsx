@@ -100,7 +100,10 @@ describe("restarting resumes instead of re-onboarding (journey g)", () => {
     // Dana lands on a Home with the plan the store still holds.
     await app.click(app.button(app.section("Profiles"), "Dana"));
     expect(app.text('[aria-label="Practice"] h1')).toBe("Hi Dana");
-    expect(app.text(".plan-summary")).toBe("2 activities · about 3 minutes");
+    // TODAY-SLIM-001: no plan summary line — the status line plus a
+    // startable frontier pill prove the store still holds a plan.
+    expect(document.querySelector('[data-testid="today-status"]')).toBeTruthy();
+    expect(app.button(app.section("Practice"), "Start")).toBeTruthy();
   });
 
   it("a failed resume-list read names the failure and keeps the wizard usable (sweep finding 16)", async () => {

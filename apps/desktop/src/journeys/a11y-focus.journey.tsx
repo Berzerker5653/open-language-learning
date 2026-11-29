@@ -42,31 +42,44 @@ describe("focus lands on the heading of every new screen (F-01)", () => {
     await app.settle();
     expect(focusedHeading()?.textContent).toContain("Hi Katya");
 
-    // Opening a plan row lands on the lesson page: a fresh h1 inside
-    // #main has focus. (The plan card's own controls do not.)
-    const firstLook = app.section("Meet something new");
-    const row = [...firstLook.querySelectorAll("button")].find((b) =>
-      (b.textContent ?? "").includes("Write it"),
-    );
-    if (!row) throw new Error('"Meet something new" offers no "Write it" row');
-    await app.click(row);
+    // Starting the session at the frontier lands on the lesson page: a
+    // fresh h1 inside #main has focus. (The path and pill controls do not.)
+    await app.click(app.button(app.section("Practice"), "Start"));
     await app.settle();
     const lessonHeading = focusedHeading();
     expect(lessonHeading, "no heading in #main had focus on lesson arrival").toBeTruthy();
     expect(lessonHeading?.tagName).toBe("H1");
 
     // Start practicing: the activity card's question heading is now the
-    // focused landmark — either the content h1 or the runner h2, and not
-    // the Start button that was clicked.
+    // focused landmark — the runner h2, and not the Start button clicked.
     await app.click(app.button(app.section("Lesson"), "Start practicing"));
     await app.settle();
-    const cardHeading = focusedHeading();
-    expect(cardHeading, "no heading in #main had focus on card arrival").toBeTruthy();
-    expect(cardHeading?.textContent?.trim()).toBe("Fill in the blank");
+    const firstCard = focusedHeading();
+    expect(firstCard, "no heading in #main had focus on card arrival").toBeTruthy();
+    expect(firstCard?.textContent?.trim()).toBe("What did you hear?");
 
     // Grading must NOT steal focus: the verdict arrives in a status
     // region (F-05) while focus stays parked on the card heading, so the
     // answer controls stay reachable.
+    await app.click(
+      app.button(app.section("Choices"), "Please sign the last page and check the annotations."),
+    );
+    await app.settle();
+    expect(app.text('[aria-label="Practice"] [aria-live="polite"]')).toBe("Correct");
+    expect(document.activeElement).toBe(firstCard);
+
+    // The session's auto-advance is a navigation too: when the bridge
+    // ends and the writing runner opens without a click, its question h2
+    // takes focus — a screen reader announces the new card.
+    await app.click(app.button(app.section("Practice"), "Continue to next activity"));
+    await new Promise((r) => setTimeout(r, 1500));
+    await app.settle();
+    const cardHeading = focusedHeading();
+    expect(cardHeading, "no heading in #main had focus when the next card auto-opened").toBeTruthy();
+    expect(cardHeading?.textContent?.trim()).toBe("Fill in the blank");
+
+    // Typed grading keeps the same contract: the verdict lands in the
+    // status region while focus stays on the card heading.
     const answer = document.querySelector<HTMLInputElement>("#practice-answer");
     if (!answer) throw new Error("the writing stage rendered no typed input");
     await app.type(answer, "Подпишите");
@@ -75,9 +88,9 @@ describe("focus lands on the heading of every new screen (F-01)", () => {
     expect(app.text('[aria-label="Practice"] [aria-live="polite"]')).toBe("Correct");
     expect(document.activeElement).toBe(cardHeading);
 
-    // Back to plan is another navigation: focus returns to the Today
-    // heading, not the button just pressed.
-    await app.click(app.button(app.section("Practice"), "Back to plan"));
+    // Leaving the session is another navigation: focus returns to the
+    // Today heading, not the button just pressed.
+    await app.click(document.querySelector("[data-session-stop]")!);
     await app.settle();
     expect(focusedHeading()?.textContent).toContain("Hi Katya");
   });

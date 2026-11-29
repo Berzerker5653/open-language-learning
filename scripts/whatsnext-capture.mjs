@@ -422,45 +422,38 @@ try {
   if (healthyStreak < 3)
     throw new Error("navigation error: home never settled into a pack-loaded state");
 
-  // ---- the Today strip carries the offer + the earned review-due chip. ----
-  // The chip is a child of the strip <p>; the offer LABEL is the strip text
-  // with the chip subtree removed (the after-session card renders exactly
-  // that label, per home.tsx offerLabel).
+  // ---- TODAY-SLIM-001 re-pin: the standalone "Next:" strip is GONE from
+  // Today — the single offer lives on the path (the frontier pill, or the
+  // path-next-up chip when the offer differs from the pin). What survives
+  // on the status line is the numberless review-waiting chip. The capture
+  // now pins exactly that posture: no strip, chip present and number-free.
   const strip = await evaluate(`(() => {
     const el = document.querySelector('[data-testid="next-offer"]');
     const chip = document.querySelector('[data-testid="review-due-chip"]');
-    let label = '';
-    if (el) {
-      const clone = el.cloneNode(true);
-      clone.querySelectorAll('[data-testid="review-due-chip"]').forEach((n) => n.remove());
-      label = (clone.textContent ?? '').trim();
-    }
     return {
-      text: label,
+      text: (el?.textContent ?? '').trim(),
       chip: (chip?.textContent ?? '').trim(),
       chipRect: chip ? Math.round(chip.getBoundingClientRect().height) : 0,
     };
   })()`);
   check(
-    "Today top strip names the review-first offer",
-    strip.text.startsWith("Next: review"),
-    strip.text,
+    "Today has no standalone next-offer strip (path owns the single offer)",
+    strip.text === "",
+    strip,
   );
   check(
-    // REVIEW-COUNT-CONSISTENCY-001 re-pin: the badge used to name the
-    // engine's path due COUNT — that number competed with the plan strip's
-    // single visible total (6 vs 5 on one screen). The badge is still
-    // earned (it only renders when total_due > 0, asserted above) but now
-    // states the wait in words, number-free.
+    // REVIEW-COUNT-CONSISTENCY-001 re-pin, carried through TODAY-SLIM: the
+    // chip is still earned (it only renders when total_due > 0, asserted
+    // above) and states the wait in words, number-free — it now rides the
+    // single Today status line instead of a strip under it.
     "review-due chip states the wait without a competing number (informational badge, not a tap target)",
     strip.chip === "Reviews waiting" && !/\d/.test(strip.chip),
     strip,
   );
-  // The strip sits mid-page on Today; a viewport-only shot must scroll it
-  // into view or the evidence shows a page without the measured element.
+  // The status line sits at the top of Today; scroll it in for safety.
   await evaluate(`(() => {
-    const el = document.querySelector('[data-testid="next-offer"]');
-    if (el) el.scrollIntoView({ block: "center" });
+    const el = document.querySelector('[data-testid="today-status"]');
+    if (el) el.scrollIntoView({ block: "start" });
     return Boolean(el);
   })()`);
   await sleep(400);
@@ -579,10 +572,21 @@ try {
       /about \d+ minutes/.test(outcome.text),
     outcome.text,
   );
+  const noRival = await evaluate(`(() => {
+    const stripGone = !document.querySelector('[data-testid="next-offer"]');
+    const pathHasOffer = Boolean(
+      document.querySelector('[data-unit=${JSON.stringify(after.value.unit_id)}]'),
+    );
+    return { stripGone, pathHasOffer };
+  })()`);
   check(
-    "one answer, never two: the card and the strip show the SAME offer",
-    outcome.text === strip.text,
-    { card: outcome.text, strip: strip.text },
+    // TODAY-SLIM-001 re-pin of "one answer, never two": the standalone
+    // strip is gone, so "never two" means TODAY shows no rival strip while
+    // the path carries the offered unit — the card is the only place the
+    // offerLabel sentence renders, and it is the same offer.
+    "one answer, never two: no rival Today strip; the card's offer is the unit the path carries",
+    outcome.text.startsWith("Next:") && noRival.stripGone && noRival.pathHasOffer,
+    { card: outcome.text, ...noRival },
   );
 
   // ---- the path pinned to the offered node (measured, not asserted). ----

@@ -29,7 +29,7 @@ const ui = (
     onBudget={noop}
     activePack={{ name: "Japanese Reference Pack (Draft)" }}
     myWordsCount={7}
-    worlds={{ unlocked: 2, total: 5 }}
+    facts={{ days_active: 3, units_done: 1 }}
   />
 );
 
@@ -41,9 +41,13 @@ createRoot(host).render(ui);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 // Audit: overflow + the meters' geometry, after first paint.
+// TODAY-SLIM-001: the meters strip is now the single Today status line;
+// the Worlds meter is gone from Today for good (world detail lives on the
+// world screen). The audit proves both halves: the line + the one surviving
+// meter render, and `[data-testid=meter-worlds]` finds nothing.
 void (async () => {
   await sleep(700);
-  const strip = document.querySelector("[data-testid=accumulation-meters]");
+  const strip = document.querySelector("[data-testid=today-status]");
   const myWords = document.querySelector("[data-testid=meter-my-words]");
   const worlds = document.querySelector("[data-testid=meter-worlds]");
   const r = (el: Element | null) =>

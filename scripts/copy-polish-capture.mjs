@@ -237,7 +237,7 @@ try {
   }
   if (healthy < 3) throw new Error("navigation error: home never went stable-healthy");
 
-  // ---- home: first-run join + plan prompt casing ----
+  // ---- home: first-run retirement + plan prompt casing ----
   const homeMeasures = await evaluate(`(() => {
     const rows = [...document.querySelectorAll('.first-run-list li')].map((li) => ({
       text: li.innerText,
@@ -247,11 +247,14 @@ try {
     return { rows, prompts };
   })()`);
   await shot(`home-${TAG}`);
-  const joinOk =
-    homeMeasures.rows.length > 0 &&
-    homeMeasures.rows.every((r) => !r.glued) &&
-    homeMeasures.rows.some((r) => r.text.includes("Meet something new"));
-  check("C1 first-run rows never glue label to pack word", joinOk, homeMeasures.rows);
+  // TODAY-SLIM-001 retires the Today first-run section (it restated the
+  // frontier the path pins); C1 becomes the retirement pin — no first-run
+  // rows render on Home anymore, so nothing can glue.
+  check(
+    "C1 first-run rows are retired from Today (TODAY-SLIM-001)",
+    homeMeasures.rows.length === 0,
+    homeMeasures.rows,
+  );
   check(
     "C2 home plan prompt is sentence-cased",
     homeMeasures.prompts.includes("What to practice now"),

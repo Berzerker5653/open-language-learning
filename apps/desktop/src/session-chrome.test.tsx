@@ -182,12 +182,17 @@ describe("Home session summary card and dues budget (U3/U6)", () => {
     expect(unknown).not.toMatch(/on the activities/);
   });
 
-  it("the review group header prices the dues in minutes from the engine estimates", () => {
+  it("states no plan-priced review line or review count (TODAY-SLIM-001 retired the strip)", () => {
     const html = renderToStaticMarkup(
       <Home displayName="Hunter" plan={plan} activeBudget={10} onBudget={() => undefined} />,
     );
-    // Two review items at 20s each: the line states the count AND ~minutes.
-    expect(html).toContain("2 in your plan · about 1 min");
+    // TODAY-SLIM-001 removed the review-group header — and with it the
+    // "N in your plan · about X min" strip REVIEW-COUNT-CONSISTENCY-001
+    // had made the one visible review total. With the learner-checkable
+    // activity rows gone from Today, the count and its price retired with
+    // them: only the unit-scoped path chips name review counts now.
+    expect(html).not.toContain("in your plan");
+    expect(html).not.toContain("plan-due-budget");
   });
 
   it("summarizeForms caps the list honestly instead of silently truncating", () => {

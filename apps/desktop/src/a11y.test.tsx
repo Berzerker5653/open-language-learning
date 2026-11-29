@@ -145,13 +145,7 @@ const onboarding: OnboardingProps = {
 const surfaces: Record<string, string> = {
   shell: renderToStaticMarkup(
     <AppShell productName="OLP" nav={[{ id: "home", label: "Home" }]}>
-      <Home
-        displayName="Hunter"
-        plan={plan}
-        activeBudget={5}
-        onBudget={() => {}}
-        onStart={() => {}}
-      />
+      <Home displayName="Hunter" plan={plan} activeBudget={5} onBudget={() => {}} />
     </AppShell>,
   ),
   home: renderToStaticMarkup(
@@ -160,7 +154,6 @@ const surfaces: Record<string, string> = {
       plan={plan}
       activeBudget={5}
       onBudget={() => {}}
-      onStart={() => {}}
       onStartSession={() => {}}
     />,
   ),

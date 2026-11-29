@@ -2,7 +2,12 @@
  * RU-MODALITY-PRACTICE-001 — every declared RU modality is served by its
  * named runner, and speaking stays formative end to end.
  *
- * The learner works the RU style-register unit the way Home offers it: the
+ * The learner works the RU style-register unit through the ONE frontier
+ * start affordance (TODAY-SLIM-001): the pill opens a session whose first
+ * activity carries the authored lesson card, and the runner verbs that used
+ * to sit on the retired plan rows now ride the inter-activity bridges
+ * ("Next: Write it" — sessionBridgeLabel reads the same
+ * RUNNABLE_MODALITIES table). The
  * lesson names the runner behind each of unit 818's five declared stages —
  * the real set from languages/ru-RU/curriculum/units/
  * 818-b2j-style-revision.yaml, every one runnable — listening plays the
@@ -30,22 +35,20 @@ import {
 /** The sentence the speaking stage shows (ru.sent.b2.j3, unit 818). */
 const RU_SENTENCE = "Перед отправкой письма сверьте цифры: опечатка меняет смысл.";
 
-/** The startable plan row in `group` whose verb (the RUNNABLE_MODALITIES
- * label) names the runner that will serve it. */
-function planRow(app: Mounted, verb: string, group = "Meet something new"): HTMLButtonElement {
-  const scope = app.section(group);
-  const found = [...scope.querySelectorAll("button")].find((b) =>
-    (b.textContent ?? "").includes(verb),
-  );
-  if (!found) throw new Error(`"${group}" offers no row whose action is "${verb}"`);
-  return found as HTMLButtonElement;
-}
-
-/** Open the plan row's activity through the authored lesson. */
-async function startActivity(app: Mounted, verb: string): Promise<HTMLElement> {
-  await app.click(planRow(app, verb));
-  const lesson = app.section("Lesson");
-  await app.click(app.button(lesson, "Start practicing"));
+/** TODAY-SLIM-001: the per-activity plan rows are retired — the frontier
+ * pill is the one start affordance, and the session carries the learner
+ * through the plan in order. These are the session's own legs. */
+async function continueSession(app: Mounted, nextVerb: string): Promise<HTMLElement> {
+  await app.click(app.button(app.section("Practice"), "Continue to next activity"));
+  await app.settle();
+  const bridge = document.querySelector('[data-testid="session-bridge"]');
+  if (!bridge) throw new Error("the session advanced without showing a bridge");
+  expect(bridge.textContent).toContain(`Next: ${nextVerb}`);
+  // The bridge is a transition, not a gate: the runner opens on its own.
+  await new Promise((r) => setTimeout(r, 1500));
+  await app.settle();
+  expect(document.querySelector('[data-testid="session-bridge"]')).toBeNull();
+  expect(document.querySelector('[aria-label="Lesson"]')).toBeNull();
   return app.section("Practice");
 }
 
@@ -65,25 +68,24 @@ describe("RU modalities are served by their named runners (RU-MODALITY-PRACTICE-
     app = await mountApp(engine);
     await app.click(app.button(app.section("Profiles"), "Katya"));
 
-    // Home: every RU plan row is startable, and each row's verb names the
-    // runner that will serve it — including the review rows, which carry
-    // the only dimensions the scheduler can hold RU evidence for
-    // (production-writing, recall-meaning). RU declares no
-    // comprehension-reading evidence, so nothing here pretends otherwise:
-    // the inert "no practice runner" row stays a measured ja-JP fact.
+    // Home: the plan is startable through the ONE frontier affordance, and
+    // its scope names every scheduled activity — the review rows included,
+    // so every RU modality the plan schedules has a runner (the inert
+    // "no practice runner" row stays a measured ja-JP fact: the summary
+    // below says so out loud when the count is ever non-zero).
     expect(app.text('[aria-label="Practice"] h1')).toBe("Hi Katya");
-    expect(planRow(app, "Say it aloud")).toBeTruthy();
-    expect(planRow(app, "Listen")).toBeTruthy();
-    expect(planRow(app, "Write it")).toBeTruthy();
-    const review = app.section("Keep it sticking");
-    expect(planRow(app, "Write it", "Keep it sticking")).toBeTruthy();
-    expect(planRow(app, "Recall", "Keep it sticking")).toBeTruthy();
-    expect(review.textContent).not.toContain("no practice runner for this yet");
+    const pill = app.button(app.section("Practice"), "Start");
+    expect(pill.textContent).toContain("5 activities");
+    // The verb names of RUNNABLE_MODALITIES are pinned where the learner
+    // still reads them: the session's inter-activity bridges, asserted at
+    // each continue below ("Next: Write it" / "Next: Say it aloud").
 
     // The authored lesson names the runner that serves each of unit 818's
     // five declared stages — the pair-level coverage the lesson view reads
     // straight off the engine's `activity_runner` table.
-    await app.click(planRow(app, "Listen"));
+    await app.click(pill);
+    await app.settle();
+    expect(engine.lastArgsFor("lesson_plan")).toMatchObject({ contentId: "ru.sent.b2.j2" });
     const lesson = app.section("Lesson");
     expect(lesson.querySelector("h1")?.textContent).toBe("Повтор: правка и отправка");
     expect(lesson.textContent).toContain(
@@ -126,10 +128,11 @@ describe("RU modalities are served by their named runners (RU-MODALITY-PRACTICE-
       contentId: "ru.sent.b2.j2",
       modality: "comprehension-listening",
     });
-    await app.click(app.button(listening, "Back to plan"));
 
-    // The writing stage: the typed cloze, target blanked, choices absent.
-    const writing = await startActivity(app, "Write it");
+    // The writing stage: the session advances itself — the bridge names the
+    // runner verb that used to sit on the plan row — the typed cloze,
+    // target blanked, choices absent.
+    const writing = await continueSession(app, "Write it");
     expect(writing.querySelector("h2")?.textContent).toBe("Fill in the blank");
     expect(writing.textContent).toContain("______, пожалуйста, последнюю страницу");
     expect(writing.querySelector('[aria-label="Choices"]')).toBeNull();
@@ -142,12 +145,9 @@ describe("RU modalities are served by their named runners (RU-MODALITY-PRACTICE-
       contentId: "ru.sent.b2.j2",
       modality: "production-writing",
     });
-    await app.click(app.button(app.section("Practice"), "Back to plan"));
 
-    // The speaking stage: the guided-speaking card. Baseline the home text
-    // so the end of the stage can prove nothing about mastery moved.
-    const homeBefore = app.text('[aria-label="Practice"]');
-    const speaking = await startActivity(app, "Say it aloud");
+    // The speaking stage: the guided-speaking card, reached the same way.
+    const speaking = await continueSession(app, "Say it aloud");
 
     // The declared sentence, with the pack's own reference audio offered —
     // and no submit, no verdict, no score.
@@ -193,14 +193,23 @@ describe("RU modalities are served by their named runners (RU-MODALITY-PRACTICE-
     );
 
     // Across the whole speaking stage the app never sent a practice_submit
-    // for it, and the plan a learner reads back is word for word what it
-    // was — no score, no mastery movement.
+    // for it. TODAY-SLIM-001: the guided card is formative and owns no
+    // advance control — the learner leaves through the session's own exit,
+    // and the summary counts what actually ran: the speak activity was
+    // opened, never submitted, so it is honestly not a done activity.
     expect(
       engine
         .appCalls()
         .filter((c) => c.cmd === "practice_submit" && c.args.modality === "production-speaking"),
     ).toHaveLength(0);
-    await app.click(app.button(app.section("Routes"), "Today"));
-    expect(app.text('[aria-label="Practice"]')).toBe(homeBefore);
+    const stop = document.querySelector("[data-session-stop]");
+    if (!stop) throw new Error("a running session rendered no stop control");
+    await app.click(stop);
+    await app.settle();
+    const summary = app.section("Session summary");
+    expect(summary.textContent).toContain("Session stopped after 2 of 5 activities.");
+    // Every RU row this build can run — the two review rows included: the
+    // summary names none as missing a practice screen.
+    expect(summary.textContent).not.toContain("no practice screen");
   });
 });

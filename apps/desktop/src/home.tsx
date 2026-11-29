@@ -51,7 +51,9 @@ export interface NextGoalView {
  * K-66: one step of the first-run guidance, from the `first_run_steps`
  * command. Labels are pack display strings only — the engine never
  * names a script or writes an example (ADR-0021 rule 4). The engine
- * returns at most three; the section shows at most three.
+ * returns at most three. TODAY-SLIM-001: Today no longer renders a
+ * first-run section — the path owns "what next" — but the wire type
+ * stays: the onboarding walkthrough still consumes the command.
  */
 export interface FirstRunStep {
   kind: "introduction" | "review" | "practice";
@@ -109,37 +111,12 @@ export function planMinutesLabel(totalSeconds: number): string | null {
   return minutes === 1 ? "about 1 minute" : `about ${minutes} minutes`;
 }
 
-const REASON_LABELS: Record<PlannedItem["reason"], string> = {
-  "due-review": "Due for review",
-  // R02: a card the learner saved from a text, scheduled by its own
-  // (mined) scheduler. It never touches pack mastery.
-  "saved-review": "Review a saved word",
-  "weak-skill": "Strengthen a weak spot",
-  // UNIT-CAPSTONE-001: one item of the section checkpoint review.
-  capstone: "Section review",
-  progression: "New material",
-};
-
 /**
- * K-66: one plan, two different promises, so it is read in the order
- * ADR-0020 §2 describes — meet something new, then keep what you have.
- * The grouping comes from the engine's own `kind` field, never from a
- * guess made off the reason text.
+ * TODAY-SLIM-001: REASON_LABELS / KIND_LABELS / PLAN_KIND_ORDER /
+ * FIRST_RUN_MAX retired with the Today plan-card stack and first-run
+ * section. The engine still labels plan reasons where a runner card
+ * shows them; Home renders none.
  */
-const KIND_LABELS: Record<FirstRunStep["kind"], string> = {
-  // UX-PERSONA-001: "First look" read as a cryptic item title in the
-  // persona walk; the label now says what the group is, in the ADR-0020
-  // §2 words the grouping already follows.
-  introduction: "Meet something new",
-  review: "Keep it sticking",
-  practice: "Practice it",
-};
-
-/** ADR-0020 §2: introduce, then maintain. */
-const PLAN_KIND_ORDER: PlannedItem["kind"][] = ["introduction", "review"];
-
-/** ADR-0020 §4: first-run guidance is the first three steps, no more. */
-const FIRST_RUN_MAX = 3;
 
 /**
  * SESSION-CHROME-001: the end-of-session summary lists the forms the
@@ -261,8 +238,13 @@ export interface HomeProps {
   plan: SessionPlan;
   activeBudget: number;
   onBudget(minutes: number): void;
-  environments?: WorldEnvironment[];
-  onStart?(item: PlannedItem): void;
+  /// TODAY-SLIM-001 (PATH/APP-REVIEW-2026-11-29): the "Places you can go"
+  /// wall and the Worlds meter are removed from Today — locked rows with
+  /// "grows with:" strings restated gating the path already shows. The
+  /// WorldEnvironment wire type stays for the world screen's own read.
+  /// TODAY-SLIM-001: the per-activity "Or do one activity on its own" list
+  /// is GONE — the path's frontier pill is the single start affordance — so
+  /// Home no longer takes a per-item start handler.
   /// UNIT-CAPSTONE-001: open the section review behind a capstone node,
   /// and the facts of the review that just finished (rendered once).
   onStartCapstone?(node: UnitPathNode): void;
@@ -290,12 +272,14 @@ export interface HomeProps {
   /// in the learner's kept-words list (mine_list), exactly what the My Words
   /// surface shows; never a superset. Null while that read is pending or the
   /// list is unavailable: the meter abstains, it never shows a stale count.
+  /// TODAY-SLIM-001: it now rides inside the single Today status line.
   myWordsCount?: number | null;
-  /// ACCUMULATION-METERS-001 (U11): "Worlds" meter — unlocked/total from the
-  /// pack's own world_state (the GAME-001 capability-gated world layer).
-  /// Null while the world_state read is pending or the pack declares no
-  /// worlds: the meter abstains rather than fabricating a denominator.
-  worlds?: { unlocked: number; total: number } | null;
+  /// TODAY-SLIM-001: the Worlds meter is gone from Today ("0 of 7 unlocked"
+  /// on day 1 is zero signal — the bands ARE the progression meter).
+  /// WARM-MOMENTS-001: the gentle-facts read (days active, units done) —
+  /// Today's single status line carries the honest day-count clause; null
+  /// abstains, and zero days renders no clause rather than a fake-zero one.
+  facts?: LearningFacts | null;
   onChooseLanguage?(): void;
   /// EMPTY-STATES-001: the no-due empty state's affordance — jump to the
   /// self-directed practice hub. Absent renders no affordance.
@@ -309,11 +293,11 @@ export interface HomeProps {
   /// answered; `null` when the pack declares no goal map — Home then
   /// says so plainly rather than inventing a goal (ADR-0020 §4).
   nextGoal?: NextGoalView | null;
-  /// K-66: the first-run steps from `first_run_steps`: pack-declared
-  /// labels only. Empty, or not loaded yet, renders no section.
-  firstRunSteps?: FirstRunStep[];
-  /// One begin action for the whole plan; the per-activity buttons below it
-  /// stay available but secondary.
+  /// TODAY-SLIM-001: `first_run_steps` no longer has a Today surface — the
+  /// path owns "what next". The onboarding walkthrough still reads the
+  /// command through App; the FirstRunStep wire type stays for it.
+  /// One begin action for the whole plan; the path's frontier pill runs
+  /// the same session when a path renders.
   onStartSession?(): void;
   session?: SessionView | null;
   sessionOutcome?: SessionOutcomeView | null;
@@ -333,10 +317,6 @@ export interface HomeProps {
 }
 
 export function Home(p: HomeProps) {
-  // The engine returns at most three steps; the section caps them again
-  // so the promise ADR-0020 §4 makes — the first three steps — is a
-  // rendering guarantee, not a hope about the API.
-  const firstRun = (p.firstRunSteps ?? []).slice(0, FIRST_RUN_MAX);
   // TODAY-FIRSTSCREEN-001: when the path renders, the ONE plan CTA is the
   // pill on the frontier pin (moved there by PathView, exact same label) —
   // the mid-page begin block must not stand beside it. Without a declared
@@ -347,39 +327,32 @@ export function Home(p: HomeProps) {
   // no goal map at all.
   const declaredGoal = p.nextGoal ?? null;
   const goalBand = declaredGoal?.band ? bandHeader(declaredGoal.band) : null;
-  // ACCUMULATION-METERS-001 (U11): the header-strip accumulation meters.
-  // Honest by construction: they render only on the settled pack state
-  // (activePack && !packsPending), and each meter abstains on its own
-  // unsettled read — a pending counter never renders from stale pre-settle
-  // state (the HOME-FLASH-001 / FIX-HOME-POSTURE-PENDING-001 pattern).
+  // ACCUMULATION-METERS-001 (U11) honesty rules survive TODAY-SLIM-001 for
+  // the one meter that stays: it renders only on the settled pack state
+  // (activePack && !packsPending), and abstains on its own unsettled read —
+  // a pending counter never renders from stale pre-settle state
+  // (the HOME-FLASH-001 / FIX-HOME-POSTURE-PENDING-001 pattern).
   const metersVisible = Boolean(p.activePack) && !p.packsPending && !p.noPack && !p.packsUnknown;
   const meterMyWords = metersVisible && p.myWordsCount != null ? p.myWordsCount : null;
-  const meterWorlds = metersVisible && p.worlds != null && p.worlds.total > 0 ? p.worlds : null;
+  // TODAY-SLIM-001: TODAY is the path. Above the path there is at most one
+  // compact status line: the daily goal (the budget the plan is priced at,
+  // with its own preset buttons riding the line) and the gentle day-count
+  // clause (WARM-MOMENTS-001 voice — memory, never pressure; zero days
+  // renders no clause rather than a fake zero). The Worlds meter and the
+  // "Places you can go" wall are gone: the band ladder on the path IS the
+  // progression meter. "Reviews waiting" rides the same line, numberless
+  // (REVIEW-COUNT-CONSISTENCY-001 posture).
+  const streakClause =
+    p.facts && p.facts.days_active > 0
+      ? `${p.facts.days_active} ${p.facts.days_active === 1 ? "day" : "days"} with learning so far`
+      : null;
+  const reviewsWaiting = (p.nextOffer?.total_due ?? 0) > 0;
   return (
     <section aria-label="Practice">
       <h1>Hi {p.displayName}</h1>
-      {metersVisible && (meterMyWords !== null || meterWorlds !== null) ? (
-        <div
-          className="accumulation-strip"
-          role="group"
-          aria-label="Accumulation"
-          data-testid="accumulation-meters"
-        >
-          {meterMyWords !== null ? (
-            <span className="accumulation-meter" data-testid="meter-my-words">
-              <small>My Words</small> {meterMyWords} forms confirmed
-            </span>
-          ) : null}
-          {meterWorlds !== null ? (
-            <span className="accumulation-meter" data-testid="meter-worlds">
-              <small>Worlds</small> {meterWorlds.unlocked} of {meterWorlds.total} unlocked
-            </span>
-          ) : null}
-        </div>
-      ) : null}
       {p.packSwitching ? (
         <p className="notice" role="status">
-          Switching languages — the plan, goal and places below update as the new pack answers.
+          Switching languages — the plan, goal and path below update as the new pack answers.
         </p>
       ) : null}
       {p.noPack || p.packsUnknown ? null : <p className="prompt">What to practice now</p>}
@@ -422,34 +395,11 @@ export function Home(p: HomeProps) {
           ) : null}
         </div>
       ) : null}
-      {firstRun.length > 0 ? (
-        <section aria-label="First steps" className="first-run">
-          <h2>Where to begin</h2>
-          <p>
-            <small>
-              From the pack you are learning, in its order — the plan below carries the buttons.
-            </small>
-          </p>
-          <ol className="first-run-list">
-            {firstRun.map((step) => (
-              <li key={step.goal_id ?? step.content_id ?? step.label}>
-                <span className="plan-reason">{KIND_LABELS[step.kind]}</span>
-                {/* COPY-POLISH-001: the label and the pack word must never
-                    glue into one token ("Meet something newа") — the join
-                    dot keeps them two readable words at any width. */}
-                <span className="first-run-join" aria-hidden="true">
-                  {" · "}
-                </span>
-                <PackText tag="span" className="first-run-label">
-                  {step.label}
-                </PackText>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
+      {/* TODAY-SLIM-001: the "Where to begin" first-run section is removed —
+          it restated the first plan items the path shows at its frontier.
+          In its place, ONE compact status line above the path. */}
       {p.noPack ? null : (
-        <>
+        <div className="today-status" role="group" aria-label="Today" data-testid="today-status">
           <div role="group" aria-label="Time budget" className="seg">
             {BUDGET_PRESETS.map((m) => (
               <button
@@ -463,13 +413,29 @@ export function Home(p: HomeProps) {
               </button>
             ))}
           </div>
-          <p className="plan-summary">
-            {p.plan.items.length} activities
-            {planMinutesLabel(p.plan.total_seconds)
-              ? ` · ${planMinutesLabel(p.plan.total_seconds)}`
-              : ""}
-          </p>
-        </>
+          {meterMyWords !== null ? (
+            <span className="accumulation-meter" data-testid="meter-my-words">
+              <small>My Words</small> {meterMyWords} forms confirmed
+            </span>
+          ) : null}
+          {streakClause ? (
+            <span className="today-status-fact" data-testid="today-status-fact">
+              {streakClause}
+            </span>
+          ) : null}
+          {reviewsWaiting ? (
+            // REVIEW-COUNT-CONSISTENCY-001: numberless on purpose — the
+            // scheduler's due-row sum over finished path units is a second
+            // total that legitimately disagrees with today's plan count.
+            // (TODAY-SLIM-001 superseded the plan strip that used to carry
+            // the one visible review number; the activity rows that made it
+            // learner-checkable are gone, so the number retired with them —
+            // only unit-scoped path chips name counts now.)
+            <span className="review-due-chip" data-testid="review-due-chip">
+              Reviews waiting
+            </span>
+          ) : null}
+        </div>
       )}
       {p.sessionOutcome ? (
         <section aria-label="Session summary" className="session-summary">
@@ -549,127 +515,24 @@ export function Home(p: HomeProps) {
             rest stays on your plan.
           </p>
         </div>
-      ) : p.plan.items.length > 0 && p.onStartSession && hasPath ? (
-        // TODAY-FIRSTSCREEN-001: the begin BUTTON moved onto the frontier
-        // pin, but the honest exit note stays with the plan (journey e
-        // names scope + exit as one contract; the pill carries the scope,
-        // this line keeps the exit promise).
-        <p className="meta session-begin-note">
-          One activity at a time. You can stop at any point: what you finish is saved, and the rest
-          stays on your plan.
-        </p>
       ) : null}
-      {p.plan.items.length === 0 ? (
-        p.noPack ? null : (
-          <EmptyState
-            glyph="sprout"
-            title="Nothing is due right now."
-            copy="Come back when reviews are due, or explore new material."
-            actionLabel="Open practice modes"
-            onAction={p.onExplore}
-            dataTestId="no-due-empty"
-          />
-        )
-      ) : (
-        <>
-          <p className="meta plan-secondary">
-            <small>Or do one activity on its own:</small>
-          </p>
-          {PLAN_KIND_ORDER.map((kind) => {
-            const items = p.plan.items.filter((item) => item.kind === kind);
-            if (items.length === 0) return null;
-            return (
-              <section key={kind} className="plan-group" aria-label={KIND_LABELS[kind]}>
-                <h2>{KIND_LABELS[kind]}</h2>
-                {kind === "review" ? (
-                  // U6 (SESSION-CHROME-001): dues as a time budget, from the
-                  // engine's own per-item estimates — the same numbers the
-                  // session plan prices, not a new guess.
-                  // REVIEW-COUNT-CONSISTENCY-001: THE one review total Today
-                  // shows — the review items the scheduler priced into the
-                  // plan (exactly what this list and the Start CTA will run;
-                  // the count is learner-checkable against the rows below).
-                  // Scoped as "in your plan" so the unit-scoped path chips
-                  // ("Review due here (N)") can never read as a rival total;
-                  // the scheduler's whole-path sum (NextOffer.total_due) is
-                  // deliberately never rendered as a number. "today" is off
-                  // bounds here — the no-"day"-pressure pin (WARM-MOMENTS).
-                  <p className="meta plan-due-budget">
-                    {items.length} in your plan · about{" "}
-                    {Math.max(1, Math.round(items.reduce((s, it) => s + it.est_seconds, 0) / 60))}{" "}
-                    min
-                  </p>
-                ) : null}
-                {kind === "introduction" ? (
-                  <p>
-                    <small>Nothing is recorded until you do one of these.</small>
-                  </p>
-                ) : null}
-                <ul className="plan-list">
-                  {items.map((item) => {
-                    const verb = RUNNABLE_MODALITIES[item.modality];
-                    const label = (
-                      <>
-                        <span className="plan-reason">{REASON_LABELS[item.reason]}</span>
-                        {item.surface ? (
-                          <PackText tag="strong" className="plan-surface">
-                            {item.surface}
-                          </PackText>
-                        ) : (
-                          // UI-HYGIENE-001: a plan row with no surface word
-                          // still never shows the raw content id — the id's
-                          // readable name segment stands in.
-                          <span className="plan-surface">{humanizeToken(item.content_id)}</span>
-                        )}
-                        {item.gloss && <LatinText>{item.gloss}</LatinText>}
-                      </>
-                    );
-                    return (
-                      <li key={item.item_id}>
-                        {p.onStart && verb ? (
-                          <button
-                            type="button"
-                            className="plan-item"
-                            onClick={() => p.onStart!(item)}
-                          >
-                            {label}
-                            <span className="meta">
-                              {verb} · ~{item.est_seconds}s
-                            </span>
-                          </button>
-                        ) : (
-                          <>
-                            {label}
-                            <span className="meta">
-                              {modalityLabel(item.modality)} · ~{item.est_seconds}s
-                              {p.onStart ? " — nothing to practice here yet" : ""}
-                            </span>
-                          </>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
-        </>
-      )}
-      {p.nextOffer ? (
-        <p className="next-offer" data-testid="next-offer">
-          {offerLabel(p.nextOffer)}
-          {p.nextOffer.total_due > 0 ? (
-            // REVIEW-COUNT-CONSISTENCY-001: numberless on purpose.
-            // `total_due` is the scheduler's due-row sum over FINISHED path
-            // units — a second total that legitimately disagrees with
-            // today's plan count (6 vs 5 on one screen in the 2026-11-29
-            // review). The one visible number lives in the plan strip; this
-            // chip only signals that reviews wait beyond what today prices.
-            <span className="review-due-chip" data-testid="review-due-chip">
-              Reviews waiting
-            </span>
-          ) : null}
-        </p>
+      {/* TODAY-SLIM-001: the "Or do one activity on its own" list and its
+          introduction/review plan groups are removed — every row restated
+          the frontier the path already pins, and the separate per-activity
+          buttons were the second start affordance the market path pattern
+          abandons (blog.duolingo.com/new-duolingo-home-screen-design:
+          practice consolidated INTO the path). The one start affordance is
+          the frontier pill; the no-due empty state below still names the
+          self-directed hub for anything off-plan. */}
+      {p.plan.items.length === 0 && !p.noPack ? (
+        <EmptyState
+          glyph="sprout"
+          title="Nothing is due right now."
+          copy="Come back when reviews are due, or explore new material."
+          actionLabel="Open practice modes"
+          onAction={p.onExplore}
+          dataTestId="no-due-empty"
+        />
       ) : null}
       {p.pathNodes && p.pathNodes.length > 0 ? (
         <PathView
@@ -693,6 +556,18 @@ export function Home(p: HomeProps) {
           }
         />
       ) : null}
+      {/* TODAY-SLIM-001: the honest exit note rides directly under the path
+          (journey e: scope + exit is ONE contract — the pill on the
+          frontier carries the scope, this line keeps the exit promise).
+          It used to sit where the plan stack sat; TODAY-SLIM's rule is
+          nothing but the one status line above the path, so the note moved
+          below it, never deleted. */}
+      {p.pathNodes && p.pathNodes.length > 0 && p.plan.items.length > 0 && p.onStartSession ? (
+        <p className="meta session-begin-note">
+          One activity at a time. You can stop at any point: what you finish is saved, and the rest
+          stays on your plan.
+        </p>
+      ) : null}
       {p.nextGoal === undefined ? null : p.nextGoal === null ? (
         <EmptyState
           glyph="path"
@@ -704,7 +579,7 @@ export function Home(p: HomeProps) {
         />
       ) : (
         <p className="meta next-goal" data-goal={p.nextGoal.goal_id}>
-          Next up: <strong>{p.nextGoal.description}</strong>
+          Next up: <PackText tag="strong">{p.nextGoal.description}</PackText>
           {goalBand ? (
             <span className="meta band-gloss">
               {goalBand.label} — {goalBand.gloss}
@@ -712,40 +587,11 @@ export function Home(p: HomeProps) {
           ) : null}
         </p>
       )}
-      {p.environments && p.environments.length > 0 && (
-        <section aria-label="Environments">
-          <h2>Places you can go</h2>
-          <p>
-            <small>Places open as your capabilities grow — not from activity counts.</small>
-          </p>
-          <ul className="place-list">
-            {p.environments.map((e) => (
-              <li key={e.id} data-unlocked={e.unlocked ? "yes" : "no"}>
-                <span className="plan-reason">{e.display_name}</span>
-                {e.unlocked ? (
-                  <span className="badge badge--open">open</span>
-                ) : (
-                  <>
-                    <span className="badge">locked</span>
-                    <span className="meta">
-                      grows with:{" "}
-                      {e.missing
-                        .map(
-                          (m) =>
-                            // U14 acceptance 2: the note names the driving
-                            // item by its human label; the raw id lives on
-                            // the word/goal card lookup, never inline.
-                            `${modalityLabel(m.modality)} in “${m.label ?? humanizeToken(m.target)}”`,
-                        )
-                        .join(", ")}
-                    </span>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* TODAY-SLIM-001: the "Places you can go" environments wall is
+          removed — locked rows with "grows with:" strings restated, at
+          lower density, what the path's locked nodes and unlock hints
+          already say (PATH/APP-REVIEW-2026-11-29). World detail lives on
+          the world screen; the WorldEnvironment wire type stays for it. */}
     </section>
   );
 }
@@ -902,7 +748,7 @@ export function CanDoSummary(p: {
         </p>
       ) : (
         <p className="meta next-goal" data-goal={p.nextGoal.goal_id}>
-          Next up: <strong>{p.nextGoal.description}</strong> — the plan names the activities that
+          Next up: <PackText tag="strong">{p.nextGoal.description}</PackText> — the plan names the activities that
           lead there.
         </p>
       )}
@@ -1725,9 +1571,17 @@ export function PathView({
             >
               <span className="path-section-name">{header.friendly ?? header.label}</span>
               <small className="path-section-cefr">{header.cefr ?? header.gloss}</small>
-              <span className="path-section-count">
-                {doneCount}/{s.nodes.length} done
-              </span>
+              {/* TODAY-SLIM-001: a band states its progress ONCE. A band
+                  with a counted tail is stated by that counted row alone
+                  ("0/91 done" + "+ 91 later units" said the same band
+                  twice on day 1); only a band whose rows are all on
+                  screen gets the header's done-count, and a band with no
+                  proven-done units and nothing to count states none. */}
+              {doneCount > 0 && laterUnits === 0 ? (
+                <span className="path-section-count">
+                  {doneCount}/{s.nodes.length} done
+                </span>
+              ) : null}
             </button>
             {isOpen || closingBand === s.band ? (
               <ol

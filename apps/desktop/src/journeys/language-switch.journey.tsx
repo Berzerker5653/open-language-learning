@@ -33,16 +33,16 @@ describe("a language change refreshes the learner context (U02)", () => {
     app = await mountApp(engine);
     await app.click(app.button(app.section("Profiles"), "Sam"));
 
-    // Today answers from the Russian pack; open one of its plan rows so a
-    // live old-pack card exists before the switch.
+    // Today answers from the Russian pack; TODAY-SLIM-001's single frontier
+    // affordance opens the session so a live old-pack card exists before
+    // the switch.
     const home = app.section("Practice");
-    // UI-HYGIENE-001: plan rows carry human words, never raw ids.
+    // UI-HYGIENE-001: the learner-facing Today carries human words, never raw ids.
     expect(home.textContent).not.toMatch(/\bru\.(sent|lex|activity)\./);
-    const writeRow = [...home.querySelectorAll("button")].find((b) =>
-      (b.textContent ?? "").includes("Write it"),
-    );
-    if (!writeRow) throw new Error("Russian Today offers no writing row");
-    await app.click(writeRow);
+    const beginBtn = app.button(home, "Start");
+    if (!beginBtn) throw new Error("Russian Today offers no start affordance");
+    await app.click(beginBtn);
+    await app.settle();
     expect(engine.lastArgsFor("practice_task")?.contentId).toMatch(/^ru\./);
 
     // U04 leg: the dictation pool speaks the ACTIVE language. Under Russian
@@ -65,7 +65,18 @@ describe("a language change refreshes the learner context (U02)", () => {
     const today = app.section("Practice");
     expect(today.textContent).toContain("What to practice now");
     expect(app.text('[aria-label="Practice"] h1')).toBe("Hi Sam");
-    expect(today.textContent).toContain("はじめまして");
+    // TODAY-SLIM-001 re-pin: "はじめまして" rode the retired plan rows'
+    // pack surfaces. The surviving pack identity on Today is the single
+    // frontier affordance pricing the NEW pack's plan (the JA fixture
+    // schedules 2 activities, the RU one 5), and the session it opens
+    // asks the engine for a JA task. Actual language-content identity is
+    // pinned by the U04 dictation leg below.
+    expect(today.textContent).toContain("Start · 2 activities");
+    await app.click(app.button(today, "Start ·"));
+    await app.settle();
+    expect(engine.lastArgsFor("practice_task")?.contentId).toMatch(/^ja\./);
+    await app.click(document.querySelector("[data-session-stop]")!);
+    await app.settle();
     expect(today.textContent).not.toMatch(/\bru\.(sent|lex|activity)\./);
 
     // U04: no stale other-language target survives the switch. Re-entering
@@ -87,6 +98,9 @@ describe("a language change refreshes the learner context (U02)", () => {
     await app.click(app.button(app.section("Language packs"), "Learn this"));
     expect(engine.lastArgsFor("switch_pack")).toEqual({ profileId: "sam", packId: RU });
     expect(app.section("Practice").textContent).not.toMatch(/\bru\.(sent|lex|activity)\./);
+    // Back leg of the identity re-pin: the RU plan rides the frontier pill
+    // again — 5 activities, not the JA plan's 2.
+    expect(app.section("Practice").textContent).toContain("Start · 5 activities");
     expect(count("kanji_available")).toBe(3);
     expect(count("home_state")).toBe(3);
   });
@@ -147,8 +161,11 @@ describe("a language change refreshes the learner context (U02)", () => {
     // JA plan (kana surfaces) may never reappear over the new pack.
     await new Promise((r) => setTimeout(r, 150));
     await app.settle();
-    const items = [...document.querySelectorAll(".plan-item")].map((b) => b.textContent ?? "");
-    expect(items.length).toBeGreaterThan(0);
-    expect(items.join("\n")).not.toMatch(/[\u3040-\u30ff]/);
+    // TODAY-SLIM-001: the plan rows are retired; the path carries the pack.
+    // The guard stands: the old JA plan (kana surfaces) may never reappear
+    // over the new pack — nothing in the path may be kana.
+    const nodes = [...document.querySelectorAll(".path-node")].map((n) => n.textContent ?? "");
+    expect(nodes.length).toBeGreaterThan(0);
+    expect(nodes.join("\n")).not.toMatch(/[\u3040-\u30ff]/);
   });
 });

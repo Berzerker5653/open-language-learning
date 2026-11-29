@@ -29,10 +29,18 @@ async function doActivity(app: Mounted, gloss: string): Promise<void> {
   expect(app.text('[aria-label="Practice"] [aria-live="polite"]')).toBe("Correct");
 }
 
-function offerStrip(): string {
-  const el = document.querySelector('[data-testid="next-offer"]');
-  if (!el) throw new Error('no [data-testid="next-offer"] strip on the Today route');
-  return (el.textContent ?? "").trim();
+function preSessionOffer(): string {
+  // TODAY-SLIM-001: Today renders no standalone next-offer strip — the
+  // frontier pill on the path is the single pre-session offer (same posture
+  // as the whatsnext-capture harness re-pin). A surviving strip is a FAIL.
+  if (document.querySelector('[data-testid="next-offer"]')) {
+    throw new Error("Today still renders a standalone next-offer strip (TODAY-SLIM-001)");
+  }
+  const pill = [...document.querySelectorAll("button")].find((b) =>
+    (b.textContent ?? "").includes("Start"),
+  );
+  if (!pill) throw new Error("no frontier Start pill on the Today route");
+  return (pill.textContent ?? "").trim();
 }
 
 describe("never-lost loop (PATH-WHATSNEXT-001)", () => {
@@ -52,16 +60,13 @@ describe("never-lost loop (PATH-WHATSNEXT-001)", () => {
     await app.click(app.button(app.section("Profiles"), "Dana"));
     await app.settle();
 
-    // 1. One offer line, and it is the "what, roughly how long" sentence.
-    const strip = offerStrip();
-    expect(strip).toMatch(/^Next: /);
-    expect(strip).toMatch(/about \d+ minutes/);
-    // Nothing is due in this fixture world, so the honest answer is the
-    // next new-material unit — never a fabricated review nag.
-    expect(strip).toContain("new material");
-    expect(strip).toContain("greetings unit");
-
-    // 4. No due rows: no review-due chip.
+    // 1. One offer, and it is the frontier pill: start + scope (what the
+    // session runs, roughly how long). TODAY-SLIM-001: no strip.
+    const offer = preSessionOffer();
+    expect(offer).toMatch(/Start/);
+    expect(offer).toMatch(/~\d+ min/);
+    // Nothing is due in this fixture world, so no review nag rides the
+    // status line — never a fabricated review count.
     expect(document.querySelector('[data-testid="review-due-chip"]')).toBeNull();
 
     // 2. The offered unit's node is in the path — the scroll/pin target
@@ -79,13 +84,16 @@ describe("never-lost loop (PATH-WHATSNEXT-001)", () => {
     await app.click(app.button(app.section("Practice"), "Finish session"));
     await app.settle();
 
-    // 3. The after-session card answers the question the owner asked — and
-    // it is the SAME single answer the strip showed.
+    // 3. The after-session card answers the question the owner asked: what
+    // is next, in one sentence. TODAY-SLIM-001 retired the pre-session strip
+    // it used to mirror, so the card states the offer itself.
     const summary = app.section("Session summary");
     const card = summary.querySelector('[data-testid="next-offer-card"]');
     if (!card) throw new Error('the after-session card shows no [data-testid="next-offer-card"]');
     const after = (card.textContent ?? "").trim();
-    expect(after).toBe(strip);
+    expect(after).toMatch(/^Next: /);
+    expect(after).toContain("new material");
+    expect(after).toContain("greetings unit");
     // The path is still there, node for the offered unit included.
     expect(document.querySelector('[data-unit$=".unit.greetings"]')).toBeTruthy();
   });

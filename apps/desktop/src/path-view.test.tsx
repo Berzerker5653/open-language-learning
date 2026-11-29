@@ -98,7 +98,10 @@ describe("unit path (PATH-VIEW-001)", () => {
     expect(html).not.toContain('data-testid="path-node-ru.unit.a1.later"');
     expect(html).toContain("Beginner");
     expect(html).toContain(">A1<");
-    expect(html).toContain("0/1 done");
+    // TODAY-SLIM-001 supersedes the "0/1 done" header: a band with no
+    // proven-done units and nothing to count states no count — the nodes
+    // themselves show the learner where they stand.
+    expect(html).not.toContain("path-section-count");
   });
 
   it("locks win over every other state", () => {
@@ -132,8 +135,10 @@ describe("unit path (PATH-VIEW-001)", () => {
     expect(html).toContain('data-fill="0.75"');
     expect(html).toContain('stroke-dasharray="75 25"');
     expect(html).toContain("In progress (3/4 learned)");
-    // And the section counter still counts PROVEN-DONE only.
-    expect(html).toContain("0/2 done");
+    // TODAY-SLIM-001: the section states no done count — nothing is
+    // proven-done and nothing is hidden behind a counted row; the in-progress
+    // ring itself carries the honest 3/4.
+    expect(html).not.toContain("path-section-count");
   });
 
   it("PATH-FEEL-MOTION-001: nodes carry the entrance-cascade index for the CSS stagger", () => {
@@ -1092,7 +1097,13 @@ describe("the far-future catalog stays collapsed (FIX-M1-PATH-VIS-001)", () => {
     ];
     const html = renderToStaticMarkup(<PathView nodes={nodes} />);
     expect(html).toContain('data-band="b2"');
-    expect(html, "the b2 header counts the tail; it never titles it").toContain("0/403 done");
+    // TODAY-SLIM-001: with a counted tail, the "+ N later units" row is the
+    // band's ONE progress statement — the header states no done count
+    // (day 1's "0/403 done" beside "+ 403 later units" said it twice).
+    expect(html, "the header stays silent while the counted row speaks").not.toContain(
+      "path-section-count",
+    );
+    expect(html).toContain('data-testid="path-later-units-b2"');
     expect(html).not.toContain("Thesis defense");
   });
 });
@@ -1140,18 +1151,20 @@ describe("a closed band's counted row counts every unit (FIX-M1-PATH-VIS-1)", ()
     expect(b2Label.trim()).toBe("+ 403 later units in Upper-intermediate");
     expect(a1, "the count rides the control").toContain('data-hidden="91"');
     expect(b2, "the count rides the control").toContain('data-hidden="403"');
-    // Learner arithmetic closes per band: header total == rendered + counted.
+    // Learner arithmetic closes per band. TODAY-SLIM-001 retired the
+    // header's "N/total done" for tail bands (the counted row alone states
+    // the band), so closure is rows + counted == the band total, and the
+    // counted row must account for everything not rendered — exactly what
+    // FIX-M1-PATH-VIS-1 caught (units rendered nowhere AND counted nowhere).
     for (const [band, total] of [
       ["a1", 91],
       ["b2", 403],
     ] as const) {
       const section = html.slice(html.indexOf(`data-band="${band}"`));
-      const header = section.match(new RegExp(`(\\d+)/(\\d+) done`));
-      expect(header, `${band} header shows done/total`).not.toBeNull();
-      const rendered = (section.match(new RegExp(`data-unit="ru\\.unit\\.${band}\\.`, "g")) ?? [])
+      expect(section, `${band} header states no count`).not.toContain("path-section-count");
+      const rendered = (section.match(new RegExp(`data-unit="ru\\.unit\\.${band}\\."`, "g")) ?? [])
         .length;
       const counted = Number(section.match(/data-hidden="(\d+)"/)?.[1]);
-      expect(Number(header![2]), `${band} header total`).toBe(total);
       expect(rendered + counted, `${band}: rows + counted row closes`).toBe(total);
     }
   });

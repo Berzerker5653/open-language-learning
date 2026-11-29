@@ -12,11 +12,16 @@ import { afterEach, describe, expect, it } from "vitest";
 import { JA, LearnerEngine, mountApp, type Mounted } from "./harness";
 import { counted } from "../settings";
 
-/** The learner-facing plan statement, exactly as Home renders it. */
+/** The learner-facing plan statement, exactly as Home renders it.
+ * TODAY-SLIM-001: the plan stack is gone — what the learner reads as "their
+ * plan" is the start pill's scope, the path, and the next-goal sentence. */
 function planStatement(): string[] {
+  const pill = [...document.querySelectorAll("button")].find((b) =>
+    (b.textContent ?? "").includes("Start"),
+  );
   return [
-    document.querySelector(".plan-summary")?.textContent ?? "(no plan statement)",
-    ...[...document.querySelectorAll(".plan-item")].map((b) => b.textContent ?? ""),
+    pill?.textContent?.trim() ?? "(no start affordance)",
+    ...[...document.querySelectorAll(".path-node")].map((n) => n.textContent ?? ""),
     document.querySelector(".next-goal")?.textContent ?? "(no next goal)",
   ];
 }
@@ -49,8 +54,10 @@ describe("export then restore (journey d)", () => {
     await app.click(app.button(app.section("Profiles"), "Dana"));
 
     const before = planStatement();
-    expect(before[0]).toBe("2 activities · about 3 minutes");
-    expect(before.join("\n")).toContain("how do you do (first meeting)");
+    // TODAY-SLIM-001: no plan summary line — the frontier pill states the
+    // scope, and the path nodes plus the next-goal sentence carry the words.
+    expect(before[0]).toContain("2 activities");
+    expect(before.join("\n")).toContain("Greet someone and say who you are");
     expect(before.join("\n")).toContain("Next up: Greet someone and say who you are");
 
     // Export from Settings; the app shows where the backup landed.
@@ -114,9 +121,11 @@ describe("export then restore (journey d)", () => {
     expect(app.engine.lastArgsFor("home_state")).toEqual({ profileId: "profile-2" });
     expect(planStatement()).toEqual(before);
 
-    // And the restored plan is live, not a transcript: the first activity
-    // opens the pack's own encounter for the same content.
-    await app.click(app.button(app.section("Meet something new"), "how do you do (first meeting)"));
+    // The restored plan is live, not a transcript: TODAY-SLIM-001's single
+    // frontier affordance starts the session, whose first activity opens the
+    // pack's own encounter for the same content.
+    await app.click(app.button(app.section("Practice"), "Start"));
+    await app.settle();
     expect(app.section("Lesson").textContent).toContain("はじめまして");
     expect(app.engine.lastArgsFor("lesson_plan")).toEqual({
       profileId: "profile-2",

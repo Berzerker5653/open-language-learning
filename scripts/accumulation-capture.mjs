@@ -119,19 +119,21 @@ const shot = await send("Page.captureScreenshot", { format: "png" }, sessionId);
 writeFileSync(join(OUT, "today-meters.png"), Buffer.from(shot.data, "base64"));
 writeFileSync(join(OUT, "today-meters.audit.json"), JSON.stringify(parsed, null, 1));
 
-const oneLine = parsed.myWords && parsed.worlds && parsed.myWords.top === parsed.worlds.top;
+// TODAY-SLIM-001 re-pin: the Worlds meter left Today ("0 of 7 unlocked" on
+// day 1 is zero signal). The harness now asserts the OPPOSITE posture: the
+// single status line renders with the one surviving meter, no Worlds meter
+// exists at all, and nothing forces a horizontal scroll at 390px.
+const noWorldsMeter = parsed.worlds === null;
 const noScroll = parsed.overflow.scrollWidth <= parsed.overflow.clientWidth;
 const stripOneLine =
   parsed.stripHeight != null &&
-  parsed.stripHeight <= 28 &&
   parsed.stripScrollW <= parsed.stripClientW;
 
 console.log(JSON.stringify(parsed, null, 1));
 console.log(
-  `strip=${parsed.stripRendered ? "rendered" : "MISSING"} oneLine=${oneLine ? "ok" : "WRAPPED"} noScroll=${noScroll ? "ok" : "H-SCROLL!"} stripOneLine=${stripOneLine ? "ok" : "FAIL"}`,
+  `status=${parsed.stripRendered ? "rendered" : "MISSING"} worldsMeter=${noWorldsMeter ? "gone (expected)" : "STILL THERE!"} noScroll=${noScroll ? "ok" : "H-SCROLL!"} stripOverflow=${stripOneLine ? "ok" : "FAIL"}`,
 );
-const pass =
-  parsed.stripRendered && oneLine && noScroll && stripOneLine && parsed.myWords && parsed.worlds;
+const pass = parsed.stripRendered && noWorldsMeter && noScroll && stripOneLine && parsed.myWords;
 ws.close();
 chrome.kill();
 server.close();

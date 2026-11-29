@@ -87,22 +87,33 @@ describe("planMinutesLabel (SESSION-TIMER-001)", () => {
 });
 
 describe("home", () => {
-  it("shows next actions with learning reasons and budget presets", () => {
+  // TODAY-SLIM-001 (PATH/APP-REVIEW-2026-11-29): Today above the path is
+  // the greeting + ONE compact status line. The plan-card stack (reason
+  // labels, kind groups, per-activity rows), the "Where to begin" line and
+  // the separate activity list are GONE — every one of them restated what
+  // the path's frontier already shows.
+  it("shows the greeting and the budget presets, and restates no plan rows", () => {
     const html = renderToStaticMarkup(
       <Home displayName="Hunter" plan={plan} activeBudget={5} onBudget={() => {}} />,
     );
     expect(html).toContain("Hi Hunter");
-    // K-66 (ADR-0020 §1): items carry the engine's own kind, and Home
-    // groups under it; the per-item reason stays as the why.
-    expect(html).toContain("Meet something new");
-    expect(html).toContain("Keep it sticking");
-    expect(html).toContain("Nothing is recorded until you do one of these.");
-    expect(html).toContain("Due for review");
-    expect(html).toContain("Strengthen a weak spot");
-    expect(html).toContain("New material");
+    expect(html).toContain('data-testid="today-status"');
     expect(html).toContain("5 min");
     expect(html).toContain("30 min");
-    expect(html).toContain("about 2 minutes");
+    // Nothing above the path restates the plan: no reason labels, no kind
+    // groups, no per-activity rows, no plan-size line.
+    expect(html).not.toContain("Meet something new");
+    expect(html).not.toContain("Keep it sticking");
+    expect(html).not.toContain("Nothing is recorded until you do one of these.");
+    expect(html).not.toContain("Due for review");
+    expect(html).not.toContain("Strengthen a weak spot");
+    expect(html).not.toContain("activities · about");
+    expect(html).not.toContain("plan-item");
+    expect(html).not.toContain("Where to begin");
+    expect(html).not.toContain("Places you can go");
+    // Exactly one status line above the path (there is no path in this
+    // render, but the count invariant holds).
+    expect(html.match(/data-testid="today-status"/g)).toHaveLength(1);
   });
 
   it("states no pack posture line on Today (DISCLOSURE-RELOCATION-001)", () => {
@@ -131,21 +142,53 @@ describe("home", () => {
     expect(bare).not.toContain("AI-generated content");
   });
 
-  it("contains no streak or attendance mechanics", () => {
+  // TODAY-SLIM-001 RE-PIN of the WARM-MOMENTS "no day on Today" ban.
+  // The ban stays law — TODAY-SLIM's acceptance line "(daily goal +
+  // streak)" only legalises ONE clause: the exact gentle-facts phrase
+  // ("<N> day(s) with learning so far"), the identical memory-not-debt
+  // wording the Progress tab uses. Pressure vocabulary remains banned,
+  // and no other "day" may reach Today.
+  it("contains no streak or attendance mechanics (one sanctioned gentle clause)", () => {
     const html = renderToStaticMarkup(
-      <Home displayName="Hunter" plan={plan} activeBudget={5} onBudget={() => {}} />,
+      <Home
+        displayName="Hunter"
+        plan={plan}
+        activeBudget={5}
+        onBudget={() => {}}
+        facts={{ days_active: 3, units_done: 2 }}
+      />,
     );
-    // WARM-MOMENTS-001 re-scope (ADR-0002 amended 2026-11-23): the ban
-    // list grew — xp, league, and freeze join streak/attendance/points/
-    // heart. "day" stays banned HERE on purpose: gentle facts (days
-    // with learning) live on the Progress tab as memory, never on the
-    // Today screen as pressure. Unit-completion warmth lives on the
-    // path card inside Home, and its own test asserts it is token-free.
-    for (const banned of ["streak", "day", "attendance", "points", "heart", "league", "freeze"]) {
-      expect(html.toLowerCase()).not.toContain(banned);
+    expect(html).toContain("3 days with learning so far");
+    // Scrub the ONE sanctioned clause AND the word "today" itself (the
+    // screen's own chrome — test ids and aria labels — is not attendance
+    // copy), then the ban applies to everything else that renders.
+    const scrubbed = html
+      .replace(/3 days with learning so far/g, "")
+      .replace(/today/gi, "");
+    for (const banned of [
+      "streak",
+      "day",
+      "attendance",
+      "points",
+      "heart",
+      "league",
+      "freeze",
+    ]) {
+      expect(scrubbed.toLowerCase()).not.toContain(banned);
     }
     // "xp" needs word boundaries: prose like "explain" is not a point system.
-    expect(html).not.toMatch(/\bxp\b/i);
+    expect(scrubbed).not.toMatch(/\bxp\b/i);
+    // Zero days renders no clause at all — never a fake-zero count.
+    const fresh = renderToStaticMarkup(
+      <Home
+        displayName="Hunter"
+        plan={plan}
+        activeBudget={5}
+        onBudget={() => {}}
+        facts={{ days_active: 0, units_done: 0 }}
+      />,
+    );
+    expect(fresh.toLowerCase().replace(/today/g, "")).not.toContain("day");
   });
 
   it("handles empty plans honestly", () => {
@@ -240,134 +283,21 @@ describe("home", () => {
     expect(html).toContain("What to practice now");
   });
 
-  it("makes recall-meaning plan items runnable with the actual word", () => {
-    const html = renderToStaticMarkup(
-      <Home
-        displayName="Hunter"
-        plan={{
-          ...plan,
-          items: [
-            {
-              item_id: "ja.lex.demo.konnichiwa:recallmeaning",
-              content_id: "ja.lex.demo.konnichiwa",
-              modality: "recall-meaning",
-              reason: "progression",
-              kind: "introduction",
-              est_seconds: 60,
-              surface: "こんにちは",
-              gloss: "hello",
-            },
-          ],
-        }}
-        activeBudget={5}
-        onBudget={() => {}}
-        onStart={() => {}}
-      />,
-    );
-    expect(html).toContain('class="plan-item"');
-    expect(html).toContain("こんにちは");
-    expect(html).toContain("hello");
-  });
-
-  it("makes every runner-backed modality startable and labels what it does (D2)", () => {
-    const row = (modality: string) => ({
-      item_id: `ja.lex.demo.watashi#${modality}`,
-      content_id: "ja.lex.demo.watashi",
-      modality,
-      reason: "due-review" as const,
-      kind: "review" as const,
-      est_seconds: 20,
-      surface: "私",
-      gloss: "me",
-    });
-    const render = (modality: string, withHandler = true) =>
-      renderToStaticMarkup(
-        <Home
-          displayName="Hunter"
-          plan={{ ...plan, items: [row(modality)] }}
-          activeBudget={5}
-          onBudget={() => {}}
-          {...(withHandler ? { onStart: () => {} } : {})}
-        />,
-      );
-    // Mirrors the `matches!` guard in practice_build: each of these has a typed
-    // runner, so a plan row for it must be actionable, not decorative.
-    for (const modality of [
-      "recall-meaning",
-      "comprehension-listening",
-      "phonological-discrimination",
-      "orthography-recognition",
-      "production-writing",
-      "orthographic-encoding",
-      "production-speaking",
-    ]) {
-      const html = render(modality);
-      expect(html).toContain('class="plan-item"');
-      expect(html).not.toContain("nothing to practice here yet");
-    }
-    // A modality with no runner says so instead of offering a dead button.
-    // (LETTER-DRILL-TEXT-001: the label is learner language now.)
-    const inert = render("comprehension-reading");
-    expect(inert).not.toContain('class="plan-item"');
-    expect(inert).toContain("nothing to practice here yet");
-    // And no handler means no button at all.
-    expect(render("recall-meaning", false)).not.toContain('class="plan-item"');
-  });
-
-  it("shows capability-gated environments with unlock state", () => {
-    const html = renderToStaticMarkup(
-      <Home
-        displayName="Hunter"
-        plan={plan}
-        activeBudget={5}
-        onBudget={() => {}}
-        environments={[
-          { id: "greeting-desk", display_name: "Greeting desk", unlocked: true, missing: [] },
-          {
-            id: "cafe",
-            display_name: "Quiet cafe",
-            unlocked: false,
-            missing: [
-              {
-                target: "ja.lex.demo.konnichiwa",
-                modality: "comprehension-reading",
-                label: "konnichiwa greeting",
-              },
-              { target: "ja.grammar.demo.te-form", modality: "production-speaking", label: null },
-            ],
-          },
-        ]}
-      />,
-    );
-    expect(html).toContain("Greeting desk");
-    expect(html).toContain("Quiet cafe");
-    expect(html).toContain('data-unlocked="yes"');
-    expect(html).toContain('data-unlocked="no"');
-    expect(html).toContain("not from activity counts");
-    // PROGRESS-STATS-001 (U14 acceptance 2): the locked place names what
-    // it grows with in human words — the pack's own label, and the
-    // readable token segment only when the engine could not resolve one.
-    // The raw id never reaches the learner (it stays on the word card).
-    expect(html).toContain("Reading in “konnichiwa greeting”");
-    expect(html).toContain("Say it aloud in “Te form”");
-    expect(html).not.toContain("ja.lex.demo.konnichiwa");
-    expect(html).not.toContain("ja.grammar.demo.te-form");
-  });
-
-  it("groups the plan by the engine's kind regardless of item order", () => {
-    const shuffled: SessionPlan = {
-      ...plan,
-      items: [0, 2, 1].map((i) => plan.items[i] as PlannedItem),
-    };
-    const html = renderToStaticMarkup(
-      <Home displayName="Hunter" plan={shuffled} activeBudget={5} onBudget={() => {}} />,
-    );
-    // Introduction (the unseen half) always leads the page, even when
-    // the scheduler interleaves kinds in its own ordering.
-    expect(html.indexOf('aria-label="Meet something new"')).toBeLessThan(
-      html.indexOf('aria-label="Keep it sticking"'),
-    );
-  });
+  // TODAY-SLIM-001 SUPERSEDES three pins that lived here, in this commit:
+  // - "makes recall-meaning plan items runnable with the actual word" and
+  //   "makes every runner-backed modality startable and labels what it
+  //   does (D2)": the per-activity rows they pinned are gone. D2's promise
+  //   (every modality with a typed runner is reachable) moved a layer up —
+  //   the frontier pill runs the whole plan, and the hub offers per-mode
+  //   practice; the `matches!` guard in practice_build and its Rust-side
+  //   tests still own the runner set.
+  // - "shows capability-gated environments with unlock state": the "Places
+  //   you can go" wall is removed; the path's locked nodes + unlock hints
+  //   are the single gating surface (UI-HYGIENE-001/U14 honesty about raw
+  //   ids lives on with the word card and ProgressView).
+  // - "groups the plan by the engine's kind regardless of item order": the
+  //   ADR-0020 §2 introduction/review ordering on Today is retired with the
+  //   stack; the session runner still walks the plan in the engine's order.
 
   it("shows the pack's next declared goal, and abstains honestly without one", () => {
     const withGoal = renderToStaticMarkup(
@@ -408,35 +338,11 @@ describe("home", () => {
     expect(unknown).not.toContain("declares no learning path");
   });
 
-  it("renders at most three first-run steps, and nothing when the pack offers none", () => {
-    const steps = [1, 2, 3, 4, 5].map((n) => ({
-      kind: "introduction" as const,
-      label: `step ${n}`,
-      content_id: `ja.orth.hira.${n}`,
-      goal_id: null,
-    }));
-    const html = renderToStaticMarkup(
-      <Home
-        displayName="Hunter"
-        plan={plan}
-        activeBudget={5}
-        onBudget={() => {}}
-        firstRunSteps={steps}
-      />,
-    );
-    expect(html).toContain("Where to begin");
-    for (const n of [1, 2, 3]) expect(html).toContain(`step ${n}`);
-    // COPY-POLISH-001: the kind label and the pack word are joined by a
-    // visible dot so they never glue into one token ("Meet something newа").
-    expect(html).toContain('class="first-run-join"');
-    // ADR-0020 §4 caps first-run guidance at three steps.
-    expect(html).not.toContain("step 4");
-    expect(html).not.toContain("step 5");
-    const none = renderToStaticMarkup(
-      <Home displayName="Hunter" plan={plan} activeBudget={5} onBudget={() => {}} />,
-    );
-    expect(none).not.toContain("Where to begin");
-  });
+  // TODAY-SLIM-001 SUPERSEDES "renders at most three first-run steps, and
+  // nothing when the pack offers none": the "Where to begin" section is
+  // gone from Today (the path's frontier is the first step). The
+  // `first_run_steps` command itself stays — the onboarding walkthrough
+  // consumes it, pinned in onboard-feel.test.tsx and the walkthrough.
 
   // No DOM in this suite (see the header note in onboarding.test.tsx): a
   // "click" is the onClick prop on the element tree the component returned.
@@ -822,7 +728,6 @@ describe("one bounded session on Home", () => {
     plan,
     activeBudget: 5,
     onBudget: () => {},
-    onStart: () => {},
   };
 
   it("offers one begin action that names the scope and the exit", () => {
@@ -831,9 +736,11 @@ describe("one bounded session on Home", () => {
     expect(html).toContain("3 activities, about 2 minutes");
     expect(html).toContain("You can stop at any point");
     expect(html).toContain("what you finish is saved");
-    // The queue stays reachable, but as the alternative to the session.
-    expect(html).toContain("Or do one activity on its own:");
-    expect(html).toContain('class="plan-item"');
+    // TODAY-SLIM-001 re-pin: the alternative queue is GONE. The begin
+    // action (the mid-page block without a path, the frontier pill with
+    // one — pinned by TODAY-FIRSTSCREEN-001) is the single start.
+    expect(html).not.toContain("Or do one activity on its own:");
+    expect(html).not.toContain('class="plan-item"');
   });
 
   it("offers no begin action when there is nothing to begin", () => {
@@ -1040,7 +947,6 @@ describe("start CTA moves to the pin when the path renders (TODAY-FIRSTSCREEN-00
     plan,
     activeBudget: 5,
     onBudget: () => {},
-    onStart: () => {},
   };
 
   it("renders the start pill on the pin, not the mid-page begin block", () => {
@@ -1068,13 +974,15 @@ describe("start CTA moves to the pin when the path renders (TODAY-FIRSTSCREEN-00
   });
 });
 
-// REVIEW-COUNT-CONSISTENCY-001 (APP-REVIEW-2026-11-29 F2): Today once showed
-// three review counts at once — the plan strip ("6 due"), the offer chip
-// ("Review due (5)" from nextOffer.total_due, the scheduler's sum over
-// finished path units) and per-node chips ("Review due (2)", one unit's
-// due rows). The plan strip keeps THE single visible review total; the offer
-// chip is numberless; the node chips are unit-scoped by their label.
-describe("one review total on Today (REVIEW-COUNT-CONSISTENCY-001)", () => {
+// REVIEW-COUNT-CONSISTENCY-001 (APP-REVIEW-2026-11-29 F2), carried through
+// TODAY-SLIM-001: Today once showed three review counts at once — the plan
+// strip ("6 due"), the offer chip ("Review due (5)" from nextOffer.total_due,
+// the scheduler's sum over finished path units) and per-node chips
+// ("Review due (2)", one unit's due rows). TODAY-SLIM removed the plan
+// stack that hosted the strip's number, so TODAY-SLIM's re-pin tightens the
+// posture: the only visible review NUMBER on Today is a unit-scoped path
+// chip; the whole-path signal rides the status line numberless.
+describe("one review posture on Today (REVIEW-COUNT-CONSISTENCY-001 x TODAY-SLIM-001)", () => {
   const eatenUnit: UnitPathNode = {
     pack_id: "org.openlanguage.ru-ru.reference",
     unit_id: "ru.unit.eaten-before",
@@ -1095,7 +1003,7 @@ describe("one review total on Today (REVIEW-COUNT-CONSISTENCY-001)", () => {
     kind: "words",
   };
   // The finding's shape: the scheduler's path total (9) disagrees with the
-  // plan's two review items (20s + 40s = about 1 min).
+  // plan's two review items — no number of either may read as Today's total.
   const html = renderToStaticMarkup(
     <Home
       displayName="Hunter"
@@ -1114,10 +1022,16 @@ describe("one review total on Today (REVIEW-COUNT-CONSISTENCY-001)", () => {
     />,
   );
 
-  it("pins the plan's review count as the single visible review total", () => {
-    expect(html).toContain("2 in your plan · about 1 min");
-    // Exactly one review-total strip on the screen — the plan's own.
-    expect(html.match(/class="meta plan-due-budget"/g)).toHaveLength(1);
+  it("shows no plan-size or review-total number above the path", () => {
+    // TODAY-SLIM-001 superseded the plan strip ("2 in your plan · about 1
+    // min"): the activity rows that made that number learner-checkable are
+    // gone, so the number retired with them — no plan-due-budget renders.
+    expect(html).not.toContain("in your plan");
+    expect(html).not.toMatch(/class="meta plan-due-budget"/);
+    expect(html).not.toContain("activities · about");
+    // The standalone next-offer strip (its "Next:" sentence duplicated the
+    // path's own chip) is gone too.
+    expect(html).not.toContain('data-testid="next-offer"');
   });
 
   it("never renders the scheduler path total as a competing number", () => {
@@ -1132,9 +1046,38 @@ describe("one review total on Today (REVIEW-COUNT-CONSISTENCY-001)", () => {
   it("labels every remaining review number with its unit scope", () => {
     expect(html).toContain("Review due here (3)");
   });
+
+  it("offers no review-waiting signal when nothing waits", () => {
+    const none = renderToStaticMarkup(
+      <Home
+        displayName="Hunter"
+        plan={plan}
+        activeBudget={5}
+        onBudget={() => {}}
+        onStartSession={() => {}}
+        nextOffer={{
+          kind: "introduction",
+          unit_id: "ru.unit.new",
+          title: "Travel words",
+          minutes: 4,
+          total_due: 0,
+        }}
+        pathNodes={[eatenUnit]}
+      />,
+    );
+    expect(none).not.toContain('data-testid="review-due-chip"');
+    expect(none).not.toContain("Reviews waiting");
+  });
 });
 
-describe("accumulation meters (ACCUMULATION-METERS-001 / U11)", () => {
+// TODAY-SLIM-001 re-pin of ACCUMULATION-METERS-001 (U11): the standalone
+// meter strip is gone — the one surviving meter rides the single status
+// line. Honesty rules survive unchanged: meters render only on the settled
+// pack state and abstain on their own unsettled read. The Worlds meter is
+// removed from Today for good: "0 of 7 unlocked" on day 1 is zero signal,
+// and the path's band ladder IS the progression meter (world detail lives
+// on the world screen).
+describe("the single Today status line carries the My Words meter (ACCUMULATION-METERS-001 x TODAY-SLIM-001)", () => {
   const base = {
     displayName: "Hunter",
     plan,
@@ -1143,15 +1086,16 @@ describe("accumulation meters (ACCUMULATION-METERS-001 / U11)", () => {
     activePack: { name: "Japanese Reference Pack (Draft)" },
   };
 
-  it("renders both meters on the settled state", () => {
-    const html = renderToStaticMarkup(
-      <Home {...base} myWordsCount={7} worlds={{ unlocked: 2, total: 5 }} />,
-    );
-    expect(html).toContain('data-testid="accumulation-meters"');
+  it("renders the one surviving meter inside the status line, never a Worlds meter", () => {
+    const html = renderToStaticMarkup(<Home {...base} myWordsCount={7} />);
+    expect(html).toContain('data-testid="today-status"');
     expect(html).toContain('data-testid="meter-my-words"');
     expect(html).toContain("7 forms confirmed");
-    expect(html).toContain('data-testid="meter-worlds"');
-    expect(html).toContain("2 of 5 unlocked");
+    expect(html).not.toContain('data-testid="meter-worlds"');
+    expect(html).not.toContain("unlocked");
+    expect(html).not.toContain("Places you can go");
+    // Exactly one status line.
+    expect(html.match(/data-testid="today-status"/g)).toHaveLength(1);
   });
 
   it("abstains while pending or unsettled — never renders stale counts", () => {
@@ -1161,44 +1105,25 @@ describe("accumulation meters (ACCUMULATION-METERS-001 / U11)", () => {
       { packsUnknown: true },
     ] as const) {
       const html = renderToStaticMarkup(
-        <Home {...base} {...partial} myWordsCount={7} worlds={{ unlocked: 2, total: 5 }} />,
+        <Home {...base} {...partial} myWordsCount={7} />,
       );
-      expect(html).not.toContain("accumulation-meters");
+      expect(html).not.toContain('data-testid="meter-my-words"');
     }
-    const pending = renderToStaticMarkup(
-      <Home {...base} packsPending={true} myWordsCount={7} worlds={{ unlocked: 2, total: 5 }} />,
-    );
-    expect(pending).not.toContain('data-testid="meter-my-words"');
-    expect(pending).not.toContain('data-testid="meter-worlds"');
-    // no pack at all → no strip
+    // no pack at all → no meter
     const noPack = renderToStaticMarkup(
-      <Home {...base} activePack={null} myWordsCount={7} worlds={{ unlocked: 2, total: 5 }} />,
+      <Home {...base} activePack={null} myWordsCount={7} />,
     );
-    expect(noPack).not.toContain('data-testid="accumulation-meters"');
-    // one meter present → the other absent (abstain, never invent)
-    const onlyMyWords = renderToStaticMarkup(<Home {...base} myWordsCount={3} worlds={null} />);
-    expect(onlyMyWords).toContain('data-testid="meter-my-words"');
-    expect(onlyMyWords).not.toContain('data-testid="meter-worlds"');
-    const onlyWorlds = renderToStaticMarkup(
-      <Home {...base} myWordsCount={null} worlds={{ unlocked: 1, total: 4 }} />,
-    );
-    expect(onlyWorlds).toContain('data-testid="meter-worlds"');
-    expect(onlyWorlds).not.toContain('data-testid="meter-my-words"');
+    expect(noPack).not.toContain('data-testid="meter-my-words"');
+    // null read → abstain, never invent
+    const pending = renderToStaticMarkup(<Home {...base} myWordsCount={null} />);
+    expect(pending).not.toContain('data-testid="meter-my-words"');
+    // the status line itself still renders (the budget goal is a control,
+    // not a count) — abstention is per clause, not per block.
+    expect(pending).toContain('data-testid="today-status"');
   });
 
-  it("hides the worlds meter when the pack declares zero worlds", () => {
-    const html = renderToStaticMarkup(
-      <Home {...base} myWordsCount={2} worlds={{ unlocked: 0, total: 0 }} />,
-    );
-    expect(html).not.toContain('data-testid="meter-worlds"');
-    expect(html).toContain('data-testid="meter-my-words"');
-  });
-
-  it("uses honest labels, not inflated counts", () => {
-    const html = renderToStaticMarkup(
-      <Home {...base} myWordsCount={1} worlds={{ unlocked: 0, total: 3 }} />,
-    );
+  it("uses the honest count label, not an inflated one", () => {
+    const html = renderToStaticMarkup(<Home {...base} myWordsCount={1} />);
     expect(html).toContain("1 forms confirmed");
-    expect(html).toContain("0 of 3 unlocked");
   });
 });

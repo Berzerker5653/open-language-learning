@@ -81,12 +81,13 @@ describe("pack direction (RTL-001, ADR-0029)", () => {
         activeBudget={5}
         onBudget={() => {}}
         activePack={{ name: "Arabic (Morocco) Starter" }}
+        nextGoal={{ pack_id: "ar-ma", goal_id: "ar.greet", description: "السلام", band: null }}
       />,
     );
     // The pack-sourced run flips and carries the manifest locale.
-    expect(html).toContain('<strong dir="rtl" lang="ar-MA" class="plan-surface">السلام</strong>');
-    // The Latin gloss in the same row stays left-to-right.
-    expect(html).toContain('<span dir="ltr" lang="en">peace</span>');
+    // TODAY-SLIM-001 retired the plan rows; the next-goal sentence is now
+    // the pack-sourced surface that proves AppShell's direction wiring.
+    expect(html).toContain('<strong dir="rtl" lang="ar-MA">السلام</strong>');
   });
 
   it("keeps the shell itself left-to-right for an RTL pack", () => {
@@ -118,9 +119,12 @@ describe("pack direction (RTL-001, ADR-0029)", () => {
         activeBudget={5}
         onBudget={() => {}}
         activePack={{ name: "Japanese demo" }}
+        nextGoal={{ pack_id: "ja", goal_id: "ja.greet", description: "私", band: null }}
       />,
     );
-    expect(html).toContain('<strong lang="ja-JP" class="plan-surface">私</strong>');
+    // TODAY-SLIM-001 retired the plan rows; the next-goal sentence proves
+    // the LTR pack stays unflipped but language-tagged.
+    expect(html).toContain('<strong lang="ja-JP">私</strong>');
     expect(html).not.toContain('dir="rtl"');
   });
 

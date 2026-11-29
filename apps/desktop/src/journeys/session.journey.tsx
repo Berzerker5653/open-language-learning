@@ -3,8 +3,9 @@
  *
  * The learner is offered ONE action that starts the plan, and that action says
  * what the session covers ("2 activities, about 3 minutes") and how it can end
- * ("You can stop at any point"). The per-activity buttons stay, marked as the
- * alternative. Once the session is running, each graded answer is followed by an
+ * ("You can stop at any point"). TODAY-SLIM-001 retired the per-activity
+ * buttons: the frontier pill is the single start affordance. Once the session
+ * is running, each graded answer is followed by an
  * action that names what comes next; pausing leaves the runner and states what
  * is left; resuming returns to the same activity; and the end says what was
  * done in plain counts — no reward for attending, and no claim that an activity
@@ -59,9 +60,14 @@ describe("one bounded session (journey e)", () => {
     expect(app.section("Practice").textContent).toContain("You can stop at any point");
     expect(app.section("Practice").textContent).toContain("what you finish is saved");
 
-    // The queue is demoted, not removed: single activities remain available.
-    expect(app.section("Practice").textContent).toContain("Or do one activity on its own:");
-    expect(document.querySelectorAll(".plan-item")).toHaveLength(2);
+    // TODAY-SLIM-001: the per-activity queue is GONE — the frontier pill is
+    // the ONE start affordance on Today (market path-IA: one tap-current
+    // start; the "Or do one activity on its own" stack was the rival).
+    expect(document.querySelectorAll(".plan-item")).toHaveLength(0);
+    const startButtons = [...app.section("Practice").querySelectorAll("button")].filter((b) =>
+      (b.textContent ?? "").includes("Start"),
+    );
+    expect(startButtons).toHaveLength(1);
 
     await app.click(begin);
     await app.settle();
@@ -95,7 +101,9 @@ describe("one bounded session (journey e)", () => {
     await app.settle();
     const panel = app.section("Today's session");
     expect(panel.textContent).toContain("Session paused — 1 left to do.");
-    expect(document.querySelector('[aria-label="Practice"] .plan-item')).toBeTruthy();
+    // TODAY-SLIM-001: the paused view keeps the path visible (the plan rows
+    // it used to prove are retired — the path is the plan now).
+    expect(document.querySelector('[data-testid^="path-node-"]')).toBeTruthy();
 
     // Resuming returns to the activity that was interrupted, not a new one.
     await app.click(app.button(panel, "Resume session"));
@@ -119,7 +127,10 @@ describe("one bounded session (journey e)", () => {
     await app.click(app.button(summary, "Back to the plan"));
     await app.settle();
     expect(document.querySelector('[aria-label="Session summary"]')).toBeNull();
-    expect(document.querySelector(".plan-item")).toBeTruthy();
+    // TODAY-SLIM-001: back to a plan-less Today — the single status line and
+    // the path are the whole first screen.
+    expect(document.querySelector('[data-testid="today-status"]')).toBeTruthy();
+    expect(document.querySelector(".plan-item")).toBeNull();
   });
 
   it("stops honestly: nothing was done, and the plan says so", async () => {

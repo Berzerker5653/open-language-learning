@@ -418,6 +418,9 @@ export function App() {
   const [capstoneResult, setCapstoneResult] = useState<CapstoneResult | null>(null);
   // WARM-MOMENTS-001: gentle facts for the Progress tab; null until the
   // engine answers — GentleFacts then abstains rather than faking zeroes.
+  // TODAY-SLIM-001: Today's single status line also rides this read (the
+  // honest day-count clause), so it fetches on profile open, not only when
+  // Progress is visited. A failed read keeps it null and the clause abstains.
   const [learningFacts, setLearningFacts] = useState<LearningFacts | null>(null);
 
   function activeSessionId(): string {
@@ -825,6 +828,27 @@ export function App() {
     serveBadge,
     serveMicNamesAvailable,
   } = useServeProbe(inv);
+
+  // TODAY-SLIM-001: Today's single status line rides the gentle-facts read
+  // (WARM-MOMENTS voice), so it is fetched on profile open, not only when
+  // Progress is visited. Placed after `inv` (TDZ: boot effects may read the
+  // deps in their first microtask). A failed read keeps facts null and the
+  // clause abstains; openProgress re-reads on visit.
+  useEffect(() => {
+    if (!inv || !profileId) return;
+    let mine = true;
+    void (async () => {
+      try {
+        const f = (await inv("learning_facts", { profileId })) as LearningFacts;
+        if (mine) setLearningFacts(f);
+      } catch {
+        if (mine) setLearningFacts(null);
+      }
+    })();
+    return () => {
+      mine = false;
+    };
+  }, [inv, profileId]);
 
   // APP-SPLIT-003C: one props bundle (state + setters) for the
   // pack/session/claims refresh wiring slice in ./app/pack-wiring. Built
@@ -3829,23 +3853,15 @@ export function App() {
           packSwitching={packSwitching}
           activeBudget={budget}
           onBudget={(m) => void changeBudget(m)}
-          environments={environments ?? undefined}
+          // TODAY-SLIM-001: environments/Worlds and firstRunSteps no longer
+          // have a Today surface (path owns "what next" and gating);
+          // onStart left with the per-activity list — the frontier pill is
+          // the single start affordance. The gentle day-count rides `facts`.
           myWordsCount={mineCount}
-          worlds={
-            environments == null
-              ? null
-              : environments.length === 0
-                ? null
-                : {
-                    unlocked: environments.filter((e) => e.unlocked).length,
-                    total: environments.length,
-                  }
-          }
+          facts={learningFacts}
           nextGoal={nextGoal}
           pathNodes={pathNodes}
           nextOffer={nextOffer}
-          firstRunSteps={firstRunSteps}
-          onStart={(item) => void openPractice(item)}
           onStartSession={() => void runStartSession(sessionWiringDeps)}
           session={session}
           sessionOutcome={sessionOutcome}
