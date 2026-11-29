@@ -273,7 +273,7 @@ export function App() {
   // not answered; `null` = the pack declares no goal map. The app never
   // composes these strings itself (ADR-0020).
   const [nextGoal, setNextGoal] = useState<NextGoalView | null | undefined>(undefined);
-  const [firstRunSteps, setFirstRunSteps] = useState<FirstRunStep[]>([]);
+  const [, setFirstRunSteps] = useState<FirstRunStep[]>([]);
   // PATH-VIEW-001: the Today tab's unit path, straight from `unit_path`.
   const [pathNodes, setPathNodes] = useState<UnitPathNode[]>([]);
   // PATH-WHATSNEXT-001: the engine's single answer ("what do I do now?").
@@ -316,7 +316,7 @@ export function App() {
   const [attemptUrl, setAttemptUrl] = useState<string | null>(null);
   // ACCUMULATION-METERS-001 (U11): null until the world_state read lands —
   // the Today-header worlds meter abstains on a pending read.
-  const [environments, setEnvironments] = useState<WorldEnvironment[] | null>(null);
+  const [, setEnvironments] = useState<WorldEnvironment[] | null>(null);
   // ACCUMULATION-METERS-001 (U11): null until the mine_list read lands.
   const [mineCount, setMineCount] = useState<number | null>(null);
   // R14: a failed playback must be something the learner can see, not a

@@ -8,7 +8,7 @@
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { LatinText, PackText } from "@openlang/ui";
+import { PackText } from "@openlang/ui";
 import { DimProgress } from "./dim-progress";
 import { EmptyState } from "./empty-state";
 export interface PlannedItem {

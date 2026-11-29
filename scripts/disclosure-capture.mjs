@@ -93,7 +93,7 @@ async function api(command, body) {
 
 let serve = null;
 let chrome = null;
-let chromeDir = null;
+let chromeDir;
 let sessionId = null;
 let ws = null;
 let nextId = 1;

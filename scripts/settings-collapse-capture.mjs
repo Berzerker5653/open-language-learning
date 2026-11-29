@@ -297,13 +297,17 @@ try {
   result.errors.push(String(err?.message ?? err));
   try {
     writeFileSync(join(OUT, "result.json"), JSON.stringify(result, null, 2));
-  } catch {}
+  } catch {
+    /* best-effort: result.json may be unwritable after the failure path */
+  }
   console.error(`RESULT ERROR: ${err?.message ?? err}`);
   process.exitCode = 2;
 } finally {
   try {
     ws?.close();
-  } catch {}
+  } catch {
+    /* teardown: socket already gone */
+  }
   chrome?.kill("SIGKILL");
   serve?.kill("SIGKILL");
 }

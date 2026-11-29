@@ -17,6 +17,8 @@ export default tseslint.config(
       // artifacts (build outputs / recorded runs), not linted source.
       "apps/desktop/dist-mobile/**",
       "apps/desktop/dist-history/**",
+      "apps/desktop/dist-empty-states/**",
+      "apps/desktop/dist-accumulation/**",
       "state/evidence/**",
     ],
   },
