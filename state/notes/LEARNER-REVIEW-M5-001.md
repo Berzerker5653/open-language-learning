@@ -113,3 +113,37 @@ REMAINING RECIPE (run 2):
    R-9 owner visual pass); residual manifest; create LEARNER-REVIEW-M6-001
    (days 151-180, same contract chained from lts-m5); gates.log; ledger
    ceremony (ROADMAP/task-state/KANBAN); stage only explicit paths; commit.
+
+## RUN 2 STATUS BLOCK (2026-11-29 ~14:00-17:00, board t_851b43f5)
+
+DONE+COMMITTED:
+- PASS-2 (e3e7a13d): 89/89 verdict files gap-free (ru 1289 / ja 835 items;
+  ok 1693 / fix 40 / known-limit 391). `review/tally.json` +
+  `review/EXTERNAL-SPOTCHECK.md` carry the M4-D-012 controller adjudication.
+  HEADLINE: vendored `scripts/data/ru-stress-paradigm.json.gz` positions scheme
+  CONFIRMED CORRUPT (вода=[[4]] impossible) — do NOT use the table for any
+  adjudication until rebuilt (FIX-RU-STRESS-TABLE-001 candidate, ledger M5-D).
+  RU lane fix claims: 12 valid / 6 FALSE-POSITIVE / 12 annotation-only (rubric
+  label misclassifications) / 1 open-low-conf (обслуживать) — FP rate 18/31.
+  All served-flagged forms lesson_plan-only; zero audio overlap w/ asr-ids.
+- PASS-3: `experience-review.md` written; m5_exp_extra.py rerun (logs unchanged).
+- ASR PILOT: 20/20 ru pilot rows landed/passed on omarchy (md5-gate re-checked
+  9b02b51c vs repo HEAD; pykakasi verified in ~/lts-qa/.venv).
+RUNNING (do NOT duplicate): omarchy `~/lts-qa/lts-m5` chain
+`nohup bash -c qa-asr(ru 1008) then qa-asr(ja 916)` launched ~2026-11-29 16:5x
+local, CUDA_VISIBLE_DEVICES='' per gaming posture, expected logs asr-{ru,ja}-full.log,
+outputs ~/lts-qa/lts-m5/asr-{ru,ja}.jsonl, DONE marker `M5-ASR-DONE` in
+full-chain.log. Monitor: `ssh omarchy pgrep -f qa-asr.py` + jsonl line counts.
+REMAINING RECIPE (run 3 — short):
+1. Wait for M5-ASR-DONE (expect 1008 + 916 rows; audit summary line in each
+   *-full.log). scp asr-{ru,ja}.jsonl to state/evidence/LEARNER-REVIEW-M5-001/sim/.
+2. Residual manifest R-1..R-18 (R-15 pool horizon watch open, R-16 on-ramp
+   label mix, + table-corruption R-n); ledger M5-D-001.. with dispositions;
+   gates.log under state/evidence/LEARNER-REVIEW-M5-001/ (walk/mech/keys/
+   fidelity/pass2 numbers + ASR numbers).
+3. Create LEARNER-REVIEW-M6-001 (days 151-180, chain from ~/.hermes/sim-chains/
+   lts-m5/{ru,ja}-data, same contract shape, M5-informed first moves: table
+   rebuild card decision, RU pool horizon, JA sawtooth watch).
+4. Ledger ceremony: ROADMAP card + task-state done w/ evidence paths + KANBAN
+   row; `python3 tools/validate_handoff.py --require-explicit-ledger-records`;
+   commit; kanban_complete (no publish/tag — HARD STOP unchanged).
