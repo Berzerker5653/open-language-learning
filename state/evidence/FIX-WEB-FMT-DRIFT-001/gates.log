@@ -45,3 +45,32 @@ ledger: (this card's task-state flip commit, see git log)
    run whose headSha carries 2492373b (fmt was the sole red leg in that job per
    RU-REPUBLISH-054-001 attribution). gh run observation, if captured, appended
    below.
+
+============================================================
+ADDENDUM (same run) — acceptance step 4 verification + second red leg
+============================================================
+CI run 46318829844 @ 58784598 (push of code 2492373b + ledger):
+  web job: "Run pnpm fmt:check" -> SUCCESS   <-- acceptance step 1 CONFIRMED IN CI
+  web job: "Run pnpm lint"      -> FAILURE   <-- second pre-existing leg, never
+  previously observed because fmt:check failed first in every run since the
+  drift appeared (steps run in sequence; lint/typecheck/test/build were always skipped).
+
+Local repro (lint-local-repro.log): 2,277 errors, decomposed:
+  2,267  apps/desktop/dist-empty-states/ + dist-accumulation/ minified capture
+         bundles — gitignored (.gitignore:44-45), ABSENT from CI checkouts; local
+         noise only because eslint.config.js ignores had not been extended for
+         these two newer harness dirs (dist-mobile/dist-history were listed).
+     4  scripts/ux-adversarial-audit.mjs — UNTRACKED ADVERSARIAL-UX-lane WIP,
+         untouched; absent from CI.
+     6  TRACKED files = exactly CI's red set (pre-existing TODAY-SLIM/FEEL debris;
+         App.tsx:3856 comment names TODAY-SLIM-001 removing the readers).
+
+Fixed on the spot under this card (6 tracked errors + eslint ignores), commit
+48cecd58 fix(lint, FIX-WEB-FMT-DRIFT-001) — see commit message for the per-error
+rationale + gate-integrity note on the config change (gitignored dirs; CI lint
+coverage unchanged, local now matches CI).
+Gates re-run after the fix: eslint on the full TRACKED file set exit 0
+(eslint-tracked-set.log), tsc exit 0 + vitest 742/742 (re-appended to
+tsc.log/vitest.log), prettier --check green on all touched files.
+Remaining local-only lint red lives solely in the untracked sibling WIP file —
+that lane owns it; flagged for the planner.

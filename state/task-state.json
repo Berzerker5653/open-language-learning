@@ -4142,7 +4142,7 @@
       "dependencies": [],
       "attempts": 1,
       "updated": "2026-11-29",
-      "summary": "SHIPPED: prettier --write on the 10 TRACKED fmt-dirty files (code 2492373b), behavior-neutral (git diff pure re-flow; tsc exit 0, vitest 742/742). CI-equivalent prettier --check green at HEAD in a clean worktree (exit 0). Attribution correction: the card's '11 files' counted scripts/ux-adversarial-audit.mjs, which is UNTRACKED ADVERSARIAL-UX-lane WIP in the shared dir — untouched per race rule; CI sees tracked files only. Web CI green on the next push carrying 2492373b is the confirmation leg (expected; check gh run list).",
+      "summary": "SHIPPED: prettier --write on the 10 TRACKED fmt-dirty files (code 2492373b), behavior-neutral (git diff pure re-flow; tsc exit 0, vitest 742/742). CI CONFIRMED the fmt step green (run 46318829844). That surfaced the second pre-existing red leg the fmt failure had always masked: pnpm lint red on 6 tracked-file eslint errors (TODAY-SLIM/FEEL debris) — fixed on the spot (48cecd58), re-gated (eslint tracked-set exit 0, tsc 0, vitest 742/742); eslint.config ignores extended for 2 gitignored capture-bundle dirs (CI coverage unchanged). Attribution: card's '11 files' included untracked ADVERSARIAL-UX WIP (untouched; its 4 local lint errors stay that lane's). Final leg: web job green on the push carrying 48cecd58.",
       "notes": "Opened by RU-REPUBLISH-054-001 close-out (2026-11-29). Worked 2026-11-29 (board t_994bde1d).",
       "evidence": [
         "state/evidence/FIX-WEB-FMT-DRIFT-001/fmt-check-before.log",
@@ -4150,6 +4150,9 @@
         "state/evidence/FIX-WEB-FMT-DRIFT-001/prettier-write.log",
         "state/evidence/FIX-WEB-FMT-DRIFT-001/tsc.log",
         "state/evidence/FIX-WEB-FMT-DRIFT-001/vitest.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/lint-local-repro.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/lint-after.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/eslint-tracked-set.log",
         "state/evidence/FIX-WEB-FMT-DRIFT-001/gates.log"
       ]
     }
