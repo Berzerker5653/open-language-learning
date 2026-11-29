@@ -447,8 +447,13 @@ try {
     strip.text,
   );
   check(
-    "review-due chip names the engine's due count (informational badge, not a tap target)",
-    strip.chip === `Review due (${after.value.total_due})`,
+    // REVIEW-COUNT-CONSISTENCY-001 re-pin: the badge used to name the
+    // engine's path due COUNT — that number competed with the plan strip's
+    // single visible total (6 vs 5 on one screen). The badge is still
+    // earned (it only renders when total_due > 0, asserted above) but now
+    // states the wait in words, number-free.
+    "review-due chip states the wait without a competing number (informational badge, not a tap target)",
+    strip.chip === "Reviews waiting" && !/\d/.test(strip.chip),
     strip,
   );
   // The strip sits mid-page on Today; a viewport-only shot must scroll it

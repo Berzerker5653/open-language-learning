@@ -981,6 +981,72 @@ describe("start CTA moves to the pin when the path renders (TODAY-FIRSTSCREEN-00
   });
 });
 
+// REVIEW-COUNT-CONSISTENCY-001 (APP-REVIEW-2026-11-29 F2): Today once showed
+// three review counts at once — the plan strip ("6 due"), the offer chip
+// ("Review due (5)" from nextOffer.total_due, the scheduler's sum over
+// finished path units) and per-node chips ("Review due (2)", one unit's
+// due rows). The plan strip keeps THE single visible review total; the offer
+// chip is numberless; the node chips are unit-scoped by their label.
+describe("one review total on Today (REVIEW-COUNT-CONSISTENCY-001)", () => {
+  const eatenUnit: UnitPathNode = {
+    pack_id: "org.openlanguage.ru-ru.reference",
+    unit_id: "ru.unit.eaten-before",
+    title: "Food words",
+    summary: "",
+    band: "a1",
+    locked: false,
+    done: true,
+    current: false,
+    review_due: true,
+    // Intentionally NOT 2 (the plan count) and NOT 9 (the path total): the
+    // node chip counts only this unit's due rows.
+    due_count: 3,
+    in_progress: false,
+    refs_done: 4,
+    refs_total: 4,
+    unlock_hint: null,
+    kind: "words",
+  };
+  // The finding's shape: the scheduler's path total (9) disagrees with the
+  // plan's two review items (20s + 40s = about 1 min).
+  const html = renderToStaticMarkup(
+    <Home
+      displayName="Hunter"
+      plan={plan}
+      activeBudget={5}
+      onBudget={() => {}}
+      onStartSession={() => {}}
+      nextOffer={{
+        kind: "review",
+        unit_id: "ru.unit.eaten-before",
+        title: "Food words",
+        minutes: 5,
+        total_due: 9,
+      }}
+      pathNodes={[eatenUnit]}
+    />,
+  );
+
+  it("pins the plan's review count as the single visible review total", () => {
+    expect(html).toContain("2 in your plan · about 1 min");
+    // Exactly one review-total strip on the screen — the plan's own.
+    expect(html.match(/class="meta plan-due-budget"/g)).toHaveLength(1);
+  });
+
+  it("never renders the scheduler path total as a competing number", () => {
+    // The superseded chip read "Review due (9)" from nextOffer.total_due.
+    expect(html).not.toMatch(/Review due \(/);
+    expect(html).not.toContain("(9)");
+    // The chip still signals that reviews wait beyond today's plan — in words.
+    expect(html).toContain('data-testid="review-due-chip"');
+    expect(html).toContain("Reviews waiting");
+  });
+
+  it("labels every remaining review number with its unit scope", () => {
+    expect(html).toContain("Review due here (3)");
+  });
+});
+
 describe("accumulation meters (ACCUMULATION-METERS-001 / U11)", () => {
   const base = {
     displayName: "Hunter",

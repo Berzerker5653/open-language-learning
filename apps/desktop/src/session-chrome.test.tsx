@@ -187,7 +187,7 @@ describe("Home session summary card and dues budget (U3/U6)", () => {
       <Home displayName="Hunter" plan={plan} activeBudget={10} onBudget={() => undefined} />,
     );
     // Two review items at 20s each: the line states the count AND ~minutes.
-    expect(html).toContain("2 due · about 1 min");
+    expect(html).toContain("2 in your plan · about 1 min");
   });
 
   it("summarizeForms caps the list honestly instead of silently truncating", () => {

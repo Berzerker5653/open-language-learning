@@ -593,8 +593,17 @@ export function Home(p: HomeProps) {
                   // U6 (SESSION-CHROME-001): dues as a time budget, from the
                   // engine's own per-item estimates — the same numbers the
                   // session plan prices, not a new guess.
+                  // REVIEW-COUNT-CONSISTENCY-001: THE one review total Today
+                  // shows — the review items the scheduler priced into the
+                  // plan (exactly what this list and the Start CTA will run;
+                  // the count is learner-checkable against the rows below).
+                  // Scoped as "in your plan" so the unit-scoped path chips
+                  // ("Review due here (N)") can never read as a rival total;
+                  // the scheduler's whole-path sum (NextOffer.total_due) is
+                  // deliberately never rendered as a number. "today" is off
+                  // bounds here — the no-"day"-pressure pin (WARM-MOMENTS).
                   <p className="meta plan-due-budget">
-                    {items.length} due · about{" "}
+                    {items.length} in your plan · about{" "}
                     {Math.max(1, Math.round(items.reduce((s, it) => s + it.est_seconds, 0) / 60))}{" "}
                     min
                   </p>
@@ -658,8 +667,14 @@ export function Home(p: HomeProps) {
         <p className="next-offer" data-testid="next-offer">
           {offerLabel(p.nextOffer)}
           {p.nextOffer.total_due > 0 ? (
+            // REVIEW-COUNT-CONSISTENCY-001: numberless on purpose.
+            // `total_due` is the scheduler's due-row sum over FINISHED path
+            // units — a second total that legitimately disagrees with
+            // today's plan count (6 vs 5 on one screen in the 2026-11-29
+            // review). The one visible number lives in the plan strip; this
+            // chip only signals that reviews wait beyond what today prices.
             <span className="review-due-chip" data-testid="review-due-chip">
-              Review due ({p.nextOffer.total_due})
+              Reviews waiting
             </span>
           ) : null}
         </p>
@@ -1114,6 +1129,9 @@ export interface NextOffer {
   unit_id: string;
   title: string;
   minutes: number;
+  /** Scheduler due-row sum over finished path units (sum of the unit_path
+   * nodes' `due_count`) — NOT today's plan count; kept off-screen as a
+   * number since REVIEW-COUNT-CONSISTENCY-001 (see the plan-strip note). */
   total_due: number;
 }
 
@@ -1887,7 +1905,10 @@ export function PathView({
                             className="path-node-review"
                             data-testid={`path-review-${n.unit_id}`}
                           >
-                            Review due ({n.due_count})
+                            {/* REVIEW-COUNT-CONSISTENCY-001: unit-scoped chip
+                                — due rows for THIS unit's refs only
+                                (`due_count`), never Today's total. */}
+                            Review due here ({n.due_count})
                           </span>
                         ) : null}
                         {n.unit_id === pinTarget && pillMode ? (

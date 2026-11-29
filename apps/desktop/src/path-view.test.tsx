@@ -56,7 +56,7 @@ describe("unit path (PATH-VIEW-001)", () => {
       />,
     );
     expect(html).toContain('data-state="review-due"');
-    expect(html).toContain("Review due (4)");
+    expect(html).toContain("Review due here (4)");
     // PATH-NODE-TYPES-001: the text ⟳ gave way to the drawn refresh
     // pictogram — the caption still carries the signal in words.
     expect(html).toContain('data-glyph="review"');
@@ -593,7 +593,7 @@ describe("typed node glyphs by activity kind (PATH-NODE-TYPES-001)", () => {
       />,
     );
     expect(review).toContain('data-glyph="review"');
-    expect(review).toContain("Review due (2)");
+    expect(review).toContain("Review due here (2)");
     expect(review).toContain(">Listening<");
   });
 });
