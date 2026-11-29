@@ -72,15 +72,24 @@ def split_accent(tok):
     by +N for the Nth accent in multi-accent dictionary tokens (dual-stress
     headwords like `то́тча́с`, `йо́гу́рт`), so those never matched the
     legitimate single-stress forms they license.
+
+    RUN 2: the offset must subtract ALL preceding combining marks, not just
+    earlier acutes. Zalizniak marks pre-stress with a grave (`э̀косисте́ма`,
+    `за̀пча́сть` — thousands of heads), and a grave before the acute skewed
+    that head's placements by +1 — the "impossible table placement" anomaly
+    run 1 found for запчасть. The pack rows carry single acute, so a
+    grave-skewed table blamed CORRECT rows (экосистема/запчасть/
+    автобиография/законопроект/налогообложение/нонконформист/робототехника
+    class) with an off-by-one "violation".
     """
     t = nf(tok)
     ap = set()
-    seen = 0
+    marks = 0
     for i, c in enumerate(t):
-        if c == ACUTE:
-            if i >= 1:
-                ap.add(i - seen)
-            seen += 1
+        if c in (ACUTE, '\u0300'):
+            if c == ACUTE and i >= 1:
+                ap.add(i - marks)
+            marks += 1
     base = t.replace(ACUTE, '').replace('\u0300', '').lower()
     return base, frozenset(ap)
 
@@ -104,8 +113,13 @@ def lexeme_variants(an, head_base, lemma):
     those part-of-speech shifts are exactly the wrong-lexeme stresses this
     gate exists to catch, so PRTF/GRND/ADJS bridges are refused."""
     try:
-        lt = an.parse(lemma)
-        if not lt or lt[0].tag.POS not in ('NOUN', 'ADJF'):
+        # RUN 2: the lemma gate must be `some NOUN/ADJF parse`, not top-parse:
+        # `пеня` top-parses as the пенить gerund, so the plural-tantum pair
+        # пе́ни<->пеня (dictionary `1-2/пе́ни мн. _от_ ж` — штраф) was refused.
+        # The real constraint is the head loop below (normal_form == lemma
+        # with POS NOUN/ADJF), which keeps the доро́гой/устав/сдержанный
+        # classes refused: those heads never parse back to the taught lemma.
+        if not any(p.tag.POS in ('NOUN', 'ADJF') for p in an.parse(lemma)):
             return set()
         return {p.normal_form.lower()
                 for p in an.parse(head_base)
@@ -129,7 +143,14 @@ def build_table(checkout_dir, out_path):
             if not line:
                 continue
             lines += 1
-            _num = re.match(r'(?:\d+/\d*/?)?', line)
+            # FIX-M3-CONTENT-RU-002 RUN 2: homograph numbering comes in two
+            # shapes — `2/среда` AND range heads `1-2/па́па`, `1-3/по́лка`
+            # (~560 lines). The old `(?:\d+/\d*/?)?` matched neither hyphen
+            # form, so those heads parsed as head=None and their stressed
+            # surfaces registered under NO head — check_reading then blamed
+            # correct readings for placements quoted only by neighbours
+            # (па́па -> ['папка'], the same shape as run 1's `1/сло́во` bug).
+            _num = re.match(r'(?:\d+(?:-\d+)?/)?', line)
             m = TOK.match(line, _num.end() if _num else 0)
             # FIX-M3-CONTENT-RU-002: numbered homographs (`1/сло́во с 1c`)
             # failed TOK.match at the digit, leaving head=None so the entry's
@@ -148,7 +169,7 @@ def build_table(checkout_dir, out_path):
                     if head:
                         ph.setdefault(base, {}).setdefault(
                             ','.join(map(str, sorted(pv))), set()).add(head)
-    data = {'format': 'ru-stress-paradigm-v1',
+    data = {'format': 'ru-stress-paradigm-v1b',
             'source': 'Zalizniak-2010 grammatical dict (github gramdict/zalizniak-2010, checkout c39322c)',
             'license_posture': 'dictionary-derived data; licenses marked for human review, same posture as scripts/build-morphology-table.py',
             'lines': lines,

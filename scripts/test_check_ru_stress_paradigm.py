@@ -33,13 +33,20 @@ def unit_tests():
     assert frozenset({2}) in m.placement_variants(frozenset({2, 5}))
     assert frozenset({5}) in m.placement_variants(frozenset({2, 5}))
     assert m.placement_variants(frozenset({3})) == [frozenset({3})]
+    # RUN 2: a Zalizniak pre-stress GRAVE must not skew the acute placement
+    # (the `запчасть` impossible-placement anomaly: grave-marked dictionary
+    # heads registered their forms one vowel to the right of the pack rows)
+    assert m.split_accent('за̀пча́сть') == ('запчасть', frozenset({5}))
+    assert m.split_accent('э̀косисте́ма') == ('экосистема', frozenset({8}))
+    # grave must agree with the single-acute pack-row rendering of the same word
+    assert m.split_accent('э̀косисте́ма') == m.split_accent('экосисте́ма')
 
     # numbered homograph heads register; dual-stress singles land in ph
     with tempfile.TemporaryDirectory() as td:
         for d in ('Нарицательные', 'Глаголы'):
             os.mkdir(os.path.join(td, d))
         open(os.path.join(td, 'Нарицательные', 'Т.txt'), 'w', encoding='utf-8').write(
-            '1/сло́во с 1c ✧ ве́рить на́ слово\nто́тча́с н\n')
+            '1/сло́во с 1c ✧ ве́рить на́ слово\nто́тча́с н\nэ̀косисте́ма ж 1a\n1-2/па́па мо <жо 1a>\n')
         open(os.path.join(td, 'Собственные.txt'), 'w', encoding='utf-8').close()
         out = os.path.join(td, 'table.json.gz')
         m.build_table(td, out)
@@ -51,6 +58,11 @@ def unit_tests():
             'single stress of a dual-stress head must map to the head'
         assert data['placement_heads']['тотчас']['2'] == ['тотчас']
         assert data['placement_heads']['тотчас']['5'] == ['тотчас']
+        assert data['placement_heads'].get('экосистема', {}).get('8') == ['экосистема'], \
+            'grave-marked head must register its surface at the STRIPPED-base placement'
+        assert 'папа' in data['heads'], 'range-numbered head `1-2/па́па` must register'
+        assert data['placement_heads'].get('папа', {}).get('2') == ['папа'], \
+            'range-numbered head must own its own stressed surface'
 
     # the гонки/гонка relaxation and its guardrails, through the gate's own rule
     lexeme_variants = m.lexeme_variants
@@ -59,6 +71,9 @@ def unit_tests():
     assert lexeme_variants(an, 'гонки', 'гонка') == {'гонка'}
     assert lexeme_variants(an, 'кавычки', 'кавычка') == {'кавычка'}
     assert lexeme_variants(an, 'родословная', 'родословный') == {'родословный'}
+    # RUN 2: lemma POS gate must scan all parses (пеня top-parses as the
+    # пенить gerund, but IS a taught noun here) — пе́ни мн. _от_ пеня (штраф)
+    assert lexeme_variants(an, 'пени', 'пеня') == {'пеня'}
     # the wrong-lexeme classes this gate exists to catch must stay violations
     assert lexeme_variants(an, 'дорога', 'дорогой') == set()   # ADJS bridge
     assert lexeme_variants(an, 'устав', 'устать') == set()     # GRND bridge
