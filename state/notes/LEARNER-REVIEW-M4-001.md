@@ -62,3 +62,18 @@ PARSER FIDELITY: `state/evidence/LEARNER-REVIEW-M4-001/tools/m4_helpers.py
 selfcheck` PASSED exact-vs-M3-official (ru textnew 452 / non-review 293,
 ja 246 / 262, per-day arrays identical) BEFORE any M4 number.
 M3 chain seed copied to `sim/raw-seed/` (180 day logs, days 1-90 both packs).
+
+## RUN 2 STATUS BLOCK (2026-11-29 ~09:05-10:30, board t_d893d7f1) — CLOSED
+
+All units terminal at takeover (walks done+committed by run 1;
+`lts-m4-asr-{ru,ja}` finished full id lists 839/547 then the known
+summary-print KeyError exit; jsonls complete). Leaked lts-serve from closed
+22:11 lanes killed by PID. NO new walk/bake/ASR started — none needed.
+
+RUN 2 did: pass-2 verdicts (9 fresh lanes, 68 files, rubric
+`review/PASS2-RUBRIC.md`, gap-free merge + tally), controller stress-claim
+adjudication (M4-D-012 rule; Zalizniak table + MAS/Ozhegov — 7 confirmed /
+8 FP / 2 unresolved of 17 raw lane claims), pass-3 experience review, defect
+ledger M4-D-001..015, residual manifest R-1..R-14, gates.log, ledger
+ceremony (ROADMAP/task-state/KANBAN + FIX-M4-SUPPLY-JA-001 and
+LEARNER-REVIEW-M5-001 notes+board cards). No product code touched.
