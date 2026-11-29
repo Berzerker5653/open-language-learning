@@ -40,3 +40,16 @@ and curriculum/goals.yaml (the ladder re-anchor). Zero audio drift — content-f
 bytes=298023239
 sha256=884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb
 copy: dist/rc-0.4.7/ja-jp-reference-0.4.7.lpk
+
+## Post-publish verification (2026-11-29, appended)
+- Live catalog (raw.githubusercontent main) serves ja 0.4.7 + ru 0.5.3 (curl read-back).
+- scripts/fetch-pack-audio.sh against the LIVE catalog (no file:// trickery):
+  "summary languages/ja-JP: rows checked=4935 files valid=4935 files restored=4935 rows failing=0"
+  -> "installed org.openlanguage.ja-jp.reference v0.4.7" (unit lts-ja047-livefetch, FETCH_EXIT=0).
+- CI run 46306785632 (head 78c66b59, the ledger commit): the ja restore leg is GREEN
+  ("rows checked=4935 ... rows failing=0"). Remaining CI red is ENTIRELY the ru leg:
+  5 manifest rows (ru.lex.messages2.napisat, ru.lex.pastevents.pisat, ru.lex.routines.pisat,
+  ru.lex.shopping.dorogoy, ru.sent.cp.p39) re-baked by FIX-M3-CONTENT-RU-001 after the
+  0.5.3 archive was cut — out of this card's scope (no RU changes); owned by
+  FIX-M3-CONTENT-RU-002's owner-gated RU republish (carry recorded in tasks/KANBAN.md).
+- Release list read-back: 0.4.7 carries the Latest marker for the ja pack lineage.
