@@ -4648,6 +4648,19 @@ tasks:
     - "catalog/packs.json ru entry re-pinned surgically to 0.5.4 (version/url/sha256/size only; ja entry untouched) and README catalog sentence corrected"
     - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive and the CI audio-restore leg turns green on the catalog commit"
     - "gates.log under state/evidence/RU-REPUBLISH-054-001/"
+- id: FIX-RU-VOICE-LICENSE-001
+  milestone: M8
+  priority: P0
+  required_for_desktop_1_0: false
+  title: "Record piper + silero voice-model licenses (THIRD-PARTY-NOTICES, NOTICE.md, licenses.jsonl) from primary sources and escalate the non-commercial findings to the owner licensing gate"
+  dependencies: [RU-DELIVERY-REPAIR-001]
+  read_first:
+    - state/evidence/REVIEW-RU-DELIVERY-REPAIR-001/standards.md
+    - state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md
+  acceptance:
+    - "Both notices files name every repair runtime with spdx, upstream, and access date in the existing section shape"
+    - "languages/ru-RU/licenses.jsonl carries per-voice model-output inventory rows and audit-licenses stays green"
+    - "gates.log under state/evidence/FIX-RU-VOICE-LICENSE-001/ with per-source URLs and licenses as found; any non-redistributable or unknown license flagged for the owner gate, audio untouched"
 - id: FIX-RU-SIDECAR-DELIVERY-001
   milestone: M8
   priority: P2
@@ -4686,6 +4699,7 @@ execution_scope:
   - JA-REPUBLISH-047-001
   - RU-DELIVERY-REPAIR-001
   - RU-REPUBLISH-054-001
+  - FIX-RU-VOICE-LICENSE-001
   - LEARNER-REVIEW-M5-001
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001

@@ -4135,6 +4135,22 @@
       "notes": "Opened by RU-REPUBLISH-054-001 close-out (2026-11-29).",
       "evidence": []
     },
+    "FIX-RU-VOICE-LICENSE-001": {
+      "task_id": "FIX-RU-VOICE-LICENSE-001",
+      "title": "Record piper + silero voice-model licenses from primary sources; escalate non-commercial findings to the owner licensing gate",
+      "status": "done",
+      "dependencies": [
+        "RU-DELIVERY-REPAIR-001"
+      ],
+      "attempts": 1,
+      "updated": "2026-11-29",
+      "summary": "RECORDED 2026-11-29 (board t_7f1b377b). Loud finding first: piper ruslan (CC BY-NC-SA 4.0 per upstream MODEL_CARD, dataset ruslan-corpus.github.io) and silero v5_6_ru (repo LICENSE = full CC BY-NC-SA 4.0 text; README words it CC-NC-BY; not a cis_base MIT exception) carry NON-COMMERCIAL terms that conflict with the commercial-ready release intent, and piper irina's dataset license is declared Unknown upstream (NOASSERTION). 8 silero clips are inside the published ru 0.5.4 archive; ruslan 606 + irina 164 manifest rows are cumulative across campaigns. Owner decision pointer: state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md (options: re-bake via CC0 voices denis/dmitri, upstream relicensing contact, non-commercial terms, or accept as-is). Recorded, per card contract, WITHOUT touching audio/versions/catalog/publishes: THIRD-PARTY-NOTICES.md + third-party/notices/NOTICE.md gained piper/silero entries in the Qwen section shape (upstream URL + access date 2026-11-29 + spdx), languages/ru-RU/licenses.jsonl gained 5 per-voice model-output rows (ruslan/irina/denis/dmitri/silero; denis revision-pinned: local onnx md5 76c2f14e == upstream voices.json at revision e7229f7d 2026-11-02, MODEL_CARD CC0 at then and now). redistribution_allowed kept true + terms in notes: flipping it is the install kill-switch (pack.rs:1107) and an owner enforcement call, recorded as a schema limitation per the card's own escape hatch. Optional cleanup done: 8 byte-identical duplicate cand-silero wavs md5-verified then deleted (-baya copies kept). Gates: audit-licenses 0e/0w, audit-sources 0e/0w, validate 0e/0w (pre-existing Info only), jsonl parse 6/6 rows.",
+      "notes": "Boolean-only redistribution_allowed cannot express NC-only/unknown; rows record the terms verbatim in license.notes. ruslan/irina/denis onnx md5s match upstream voices.json digests exactly (file identity proven); dmitri predates an upstream retrain.",
+      "evidence": [
+        "state/evidence/FIX-RU-VOICE-LICENSE-001/gates.log",
+        "state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md"
+      ]
+    },
     "FIX-WEB-FMT-DRIFT-001": {
       "task_id": "FIX-WEB-FMT-DRIFT-001",
       "title": "Clear pre-existing pnpm fmt:check web CI red",
