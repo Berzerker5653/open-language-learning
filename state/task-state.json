@@ -4038,10 +4038,15 @@
       "notes": "Follow-up to FIX-M3-CONTENT-RU-001: the reading-vs-paradigm stress sweep found 156 pre-existing candidate violations parked in scripts/data/ru-stress-allowlist.jsonl (gate commit d6cd165c). Triage per entry: genuinely wrong stress (fix row + re-bake + delete entry) vs gate lexeme-mapping strictness (fix mapping with a test). Owner-gated leg: republish repaired pack archives (published archives predate repaired manifest hashes -> CI audio-restore fails). Contract state/notes/FIX-M3-CONTENT-RU-002.md."
     },
     "FIX-M4-SUPPLY-JA-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-11-29",
-      "notes": "Blocker from LEARNER-REVIEW-M4-001 M4-D-001: JA month-4 supply = flat 6/day on all 30 days with chained novelty 32 texts / 27 zero days (M3 taper 10->9->6 hit the pool wall; M2 starvation lesson on the JA side). RCA the 6/day mechanics, expand the JA pool (FIX-M2-SUPPLY-RU-001 recipe), verify 30-day chained walk 8-10/day + textnew>0 >=25/30. Also reports the RU pool horizon (tail-week decay 14->4..). Contract state/notes/FIX-M4-SUPPLY-JA-001.md."
+      "notes": "CLOSED run2 (run1 shipped be50dc21 ladder re-anchor + guard, died at cap post-walk; run2 measured the finished walk). RCA: 6/day = planner modality clamp (3 x 2 modalities); JA stream had 2 modalities because the goal ladder froze (43/46 hard edges Unseen-bottlenecked; 747/819 locked since d63). Fix: 27 low-band hard-edge targets re-anchored to 4 measured shared words (RU pattern), ja 0.4.6->0.4.7, scripts/check-goal-ladder-reachability.py guard. Verification walk 121-150 chained (fidelity-gated parser, copy of M4 chain): non-review new 10/day 30/30 (8-10 band), textnew 576 total 30/30 days>0, shape {(4,10)}, locked 747->561 at d121. RU watch: tail-week textnew decay 22.4->9.0/day avg, reservoir 665/823 unlocked — re-measure in M5 review. No media rows touched (no ASR applicable).",
+      "evidence": [
+        "state/evidence/FIX-M4-SUPPLY-JA-001/gates.log",
+        "state/evidence/FIX-M4-SUPPLY-JA-001/rca.md",
+        "state/evidence/FIX-M4-SUPPLY-JA-001/sim/exp-metrics.json"
+      ]
     },
     "LEARNER-REVIEW-M5-001": {
       "status": "ready",
