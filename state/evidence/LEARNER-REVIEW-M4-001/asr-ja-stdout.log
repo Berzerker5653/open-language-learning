@@ -1,0 +1,15 @@
+audit start: 547 rows x 8 workers -> state/evidence/LEARNER-REVIEW-M4-001/asr-ja.jsonl
+... 250/547 checked
+... 500/547 checked
+checked=547 passed=502 MISMATCH=45 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+Traceback (most recent call last):
+  File "/home/hunter/game-dev/LTS/scripts/qa-asr.py", line 336, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/hunter/game-dev/LTS/scripts/qa-asr.py", line 324, in main
+    for r in sorted(mismatches, key=lambda r: r["ratio"]):
+             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hunter/game-dev/LTS/scripts/qa-asr.py", line 324, in <lambda>
+    for r in sorted(mismatches, key=lambda r: r["ratio"]):
+                                              ~^^^^^^^^^
+KeyError: 'ratio'

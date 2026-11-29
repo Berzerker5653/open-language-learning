@@ -1,0 +1,547 @@
+{"id": "ja.expr.introduction.hajimemashite", "status": "ok", "ratio": 1.0, "text": "はじめまして", "heard": "初めまして"}
+{"id": "ja.contrast.gemination.matta-0", "status": "ok", "ratio": 1.0, "text": "また", "heard": "また。"}
+{"id": "ja.lex.academic.kensa", "status": "ok", "ratio": 1.0, "text": "けんさ", "heard": "検査"}
+{"id": "ja.lex.adjectives.atarashii", "status": "ok", "ratio": 1.0, "text": "あたらしい", "heard": "新しい"}
+{"id": "ja.contrast.palatalization.hyaku-0", "status": "MISMATCH", "ratio": 0.0, "text": "ひゃく", "heard": "100…"}
+{"id": "ja.contrast.moraic-nasal.sen-0", "status": "ok", "ratio": 0.8, "text": "せん", "heard": "せーん"}
+{"id": "ja.contrast.vowel-length.tooi-0", "status": "MISMATCH", "ratio": 0.6, "text": "とおい", "heard": "ふっふっ…遠い?"}
+{"id": "ja.lex.academic.junbi", "status": "ok", "ratio": 0.73, "text": "じゅんび", "heard": "へへへ 準備", "rescued": "jmdict"}
+{"id": "ja.lex.adjectives.chiisai", "status": "ok", "ratio": 0.86, "text": "ちいさい", "heard": "ちさい"}
+{"id": "ja.lex.adjectives.isogashii", "status": "ok", "ratio": 1.0, "text": "いそがしい", "heard": "忙しい…"}
+{"id": "ja.lex.adjectives.ii", "status": "ok", "ratio": 1.0, "text": "いい", "heard": "いい"}
+{"id": "ja.lex.adjectives.heta", "status": "ok", "ratio": 1.0, "text": "へた", "heard": "下手!"}
+{"id": "ja.lex.adjectives.atsui", "status": "ok", "ratio": 1.0, "text": "あつい", "heard": "熱い"}
+{"id": "ja.lex.adjectives.kirai", "status": "ok", "ratio": 1.0, "text": "きらい", "heard": "嫌い"}
+{"id": "ja.lex.adjectives.oishii", "status": "ok", "ratio": 1.0, "text": "おいしい", "heard": "おいしい。"}
+{"id": "ja.lex.adjectives.omoshiroi", "status": "ok", "ratio": 1.0, "text": "おもしろい", "heard": "面白い。"}
+{"id": "ja.lex.advice2.hashi2", "status": "MISMATCH", "text": "はし", "reasons": ["duration-suspect (2.24s > 2.20s cap)"]}
+{"id": "ja.lex.adjectives.takai", "status": "ok", "ratio": 1.0, "text": "たかい", "heard": "高い"}
+{"id": "ja.lex.adjectives.ookii", "status": "ok", "ratio": 1.0, "text": "おおきい", "heard": "大きい"}
+{"id": "ja.lex.adjectives.suki", "status": "ok", "ratio": 1.0, "text": "すき", "heard": "好き"}
+{"id": "ja.lex.adjectives.samui", "status": "ok", "ratio": 1.0, "text": "さむい", "heard": "寒い"}
+{"id": "ja.lex.adjectives.tanoshii", "status": "ok", "ratio": 1.0, "text": "たのしい", "heard": "楽しい"}
+{"id": "ja.lex.adjectives.yasui", "status": "ok", "ratio": 1.0, "text": "やすい", "heard": "安い"}
+{"id": "ja.lex.advice2.niwa2", "status": "MISMATCH", "text": "にわ", "reasons": ["duration-suspect (5.36s > 2.20s cap)"]}
+{"id": "ja.lex.advice2.hana2", "status": "ok", "ratio": 1.0, "text": "はな", "heard": "花!"}
+{"id": "ja.lex.advice2.hayai2", "status": "ok", "ratio": 1.0, "text": "はやい", "heard": "早い!"}
+{"id": "ja.lex.advice2.kabe2", "status": "ok", "ratio": 0.8, "text": "かべ", "heard": "く、壁。"}
+{"id": "ja.lex.advice2.tana2", "status": "ok", "ratio": 1.0, "text": "たな", "heard": "たな"}
+{"id": "ja.lex.advice2.isu2", "status": "ok", "ratio": 1.0, "text": "いす", "heard": "椅子…"}
+{"id": "ja.lex.advice2.mado2", "status": "ok", "ratio": 1.0, "text": "まど", "heard": "窓"}
+{"id": "ja.lex.advice2.michi2", "status": "MISMATCH", "ratio": 0.67, "text": "みち", "heard": "ミーチー"}
+{"id": "ja.lex.advice2.osoi2", "status": "ok", "ratio": 1.0, "text": "おそい", "heard": "遅い"}
+{"id": "ja.lex.advice2.nagai2", "status": "ok", "ratio": 1.0, "text": "ながい", "heard": "長い"}
+{"id": "ja.lex.advice2.tomodachi2", "status": "ok", "ratio": 1.0, "text": "ともだち", "heard": "友達…"}
+{"id": "ja.lex.advice2.tsukue2", "status": "ok", "ratio": 1.0, "text": "つくえ", "heard": "机"}
+{"id": "ja.lex.advice2.yuka2", "status": "ok", "ratio": 1.0, "text": "ゆか", "heard": "ゆか"}
+{"id": "ja.lex.art2.kagu", "status": "ok", "ratio": 1.0, "text": "かぐ", "heard": "かぐ"}
+{"id": "ja.lex.advice2.yane2", "status": "ok", "ratio": 1.0, "text": "やね", "heard": "やね。"}
+{"id": "ja.lex.art2.koen", "status": "MISMATCH", "ratio": 0.67, "text": "こうえん", "heard": "声…"}
+{"id": "ja.lex.art2.ongaku", "status": "ok", "ratio": 1.0, "text": "おんがく", "heard": "音楽"}
+{"id": "ja.lex.body.mainichi", "status": "ok", "ratio": 1.0, "text": "まいにち", "heard": "毎日…"}
+{"id": "ja.lex.city2.hako", "status": "ok", "ratio": 0.8, "text": "はこ", "heard": "箱は…"}
+{"id": "ja.lex.demonstratives.are", "status": "ok", "ratio": 1.0, "text": "あれ", "heard": "あれ?"}
+{"id": "ja.lex.demonstratives.kono", "status": "MISMATCH", "text": "この", "reasons": ["duration-suspect (4.56s > 2.20s cap)"]}
+{"id": "ja.lex.city2.kasa", "status": "ok", "ratio": 1.0, "text": "かさ", "heard": "傘"}
+{"id": "ja.lex.communication.kiku", "status": "ok", "ratio": 1.0, "text": "ききます", "heard": "聞きます"}
+{"id": "ja.lex.culture.kanko", "status": "ok", "ratio": 1.0, "text": "かんこう", "heard": "観光"}
+{"id": "ja.lex.communication.kuchi", "status": "MISMATCH", "ratio": 0.67, "text": "くち", "heard": "くっちぃ"}
+{"id": "ja.lex.debate.kenko", "status": "ok", "ratio": 1.0, "text": "けんこう", "heard": "健康。"}
+{"id": "ja.lex.demonstratives.asoko", "status": "ok", "ratio": 1.0, "text": "あそこ", "heard": "あ、そこ…"}
+{"id": "ja.lex.demonstratives.koko", "status": "ok", "ratio": 1.0, "text": "ここ", "heard": "ここ…"}
+{"id": "ja.lex.demonstratives.sore", "status": "ok", "ratio": 1.0, "text": "それ", "heard": "それ…"}
+{"id": "ja.lex.edu2.sentai", "status": "ok", "ratio": 1.0, "text": "せんたく", "heard": "選択"}
+{"id": "ja.lex.demonstratives.soko", "status": "ok", "ratio": 1.0, "text": "そこ", "heard": "そこ…"}
+{"id": "ja.lex.demonstratives.sono", "status": "ok", "ratio": 1.0, "text": "その", "heard": "その…"}
+{"id": "ja.lex.demonstratives.kore", "status": "ok", "ratio": 1.0, "text": "これ", "heard": "これ…"}
+{"id": "ja.lex.edu3.gakusei", "status": "ok", "ratio": 1.0, "text": "がくせい", "heard": "学生"}
+{"id": "ja.lex.emotion.ki-mochi", "status": "ok", "ratio": 1.0, "text": "きもち", "heard": "気持ち"}
+{"id": "ja.lex.emotion.tenko", "status": "MISMATCH", "ratio": 0.67, "text": "てんき", "heard": "電気…"}
+{"id": "ja.lex.env.jiten-sha", "status": "ok", "ratio": 1.0, "text": "じてんしゃ", "heard": "自転車"}
+{"id": "ja.lex.env.michi", "status": "ok", "ratio": 1.0, "text": "みち", "heard": "道…"}
+{"id": "ja.lex.film2.ame", "status": "ok", "ratio": 1.0, "text": "あめ", "heard": "雨"}
+{"id": "ja.lex.ent.coach", "status": "ok", "ratio": 1.0, "text": "こーち", "heard": "こーち"}
+{"id": "ja.lex.film.eiga", "status": "ok", "ratio": 1.0, "text": "えいが", "heard": "映画"}
+{"id": "ja.lex.film.anime", "status": "ok", "ratio": 1.0, "text": "あにめ", "heard": "アニメ…"}
+{"id": "ja.lex.film2.asa", "status": "ok", "ratio": 1.0, "text": "あさ", "heard": "朝…"}
+{"id": "ja.lex.film2.hana", "status": "ok", "ratio": 1.0, "text": "はな", "heard": "花"}
+{"id": "ja.lex.film2.ongaku", "status": "ok", "ratio": 1.0, "text": "おんがく", "heard": "音楽…"}
+{"id": "ja.lex.film2.mado", "status": "ok", "ratio": 1.0, "text": "まど", "heard": "窓…"}
+{"id": "ja.lex.food-drink.pan", "status": "MISMATCH", "text": "パン", "reasons": ["duration-suspect (6.16s > 2.20s cap)"]}
+{"id": "ja.lex.film2.shizuka", "status": "ok", "ratio": 1.0, "text": "しずか", "heard": "静か"}
+{"id": "ja.lex.film2.yoru", "status": "ok", "ratio": 1.0, "text": "よる", "heard": "夜"}
+{"id": "ja.lex.food-drink.gohan", "status": "ok", "ratio": 1.0, "text": "ごはん", "heard": "ごはん"}
+{"id": "ja.lex.film2.yuki", "status": "ok", "ratio": 1.0, "text": "ゆき", "heard": "ゆき"}
+{"id": "ja.lex.food-drink.mizu", "status": "ok", "ratio": 1.0, "text": "みず", "heard": "水"}
+{"id": "ja.lex.food-drink.kohi", "status": "ok", "ratio": 1.0, "text": "コーヒー", "heard": "コーヒー"}
+{"id": "ja.lex.food-drink.ocha", "status": "ok", "ratio": 0.86, "text": "おちゃ", "heard": "おちゃー!"}
+{"id": "ja.lex.food-drink.ringo", "status": "ok", "ratio": 1.0, "text": "りんご", "heard": "リンゴ"}
+{"id": "ja.lex.food-drink.ryouri", "status": "ok", "ratio": 1.0, "text": "りょうり", "heard": "料理"}
+{"id": "ja.lex.food2.atatakai", "status": "ok", "ratio": 1.0, "text": "あたたかい", "heard": "あたたかい"}
+{"id": "ja.lex.food.oishii", "status": "ok", "ratio": 1.0, "text": "おいしい", "heard": "おいしい"}
+{"id": "ja.lex.food2.kaeru", "status": "MISMATCH", "ratio": 0.67, "text": "かえる", "heard": "会える。"}
+{"id": "ja.lex.food2.ekimae", "status": "ok", "ratio": 1.0, "text": "えきまえ", "heard": "駅前…"}
+{"id": "ja.lex.food2.koohii", "status": "ok", "ratio": 1.0, "text": "コーヒー", "heard": "コーヒー"}
+{"id": "ja.lex.food2.tsumetai", "status": "ok", "ratio": 1.0, "text": "つめたい", "heard": "冷たい"}
+{"id": "ja.lex.food2.yoru", "status": "ok", "ratio": 1.0, "text": "よる", "heard": "夜~"}
+{"id": "ja.lex.global.kenkou2", "status": "ok", "ratio": 0.86, "text": "けんこう", "heard": "けんこ"}
+{"id": "ja.lex.greeting.konnichiwa", "status": "ok", "ratio": 1.0, "text": "こんにちは", "heard": "こんにちは。"}
+{"id": "ja.lex.formal2.sen", "status": "ok", "ratio": 1.0, "text": "せん", "heard": "千…"}
+{"id": "ja.lex.greetings.gochisousama", "status": "ok", "ratio": 1.0, "text": "ごちそうさま", "heard": "ごちそうさま"}
+{"id": "ja.lex.greetings.arigatou", "status": "ok", "ratio": 1.0, "text": "ありがとう", "heard": "ありがとう。"}
+{"id": "ja.lex.greetings.arigatou-gozaimasu", "status": "ok", "ratio": 1.0, "text": "ありがとうございます", "heard": "ありがとうございます。"}
+{"id": "ja.lex.greetings.konbanwa", "status": "ok", "ratio": 1.0, "text": "こんばんは", "heard": "こんばんは"}
+{"id": "ja.lex.greetings.itadakimasu", "status": "ok", "ratio": 1.0, "text": "いただきます", "heard": "いただきます"}
+{"id": "ja.lex.greetings.ja-ne", "status": "ok", "ratio": 0.89, "text": "じゃあね", "heard": "じゃあねー。"}
+{"id": "ja.lex.greetings.mata-ashita", "status": "ok", "ratio": 1.0, "text": "またあした", "heard": "また明日。"}
+{"id": "ja.lex.greetings.namae", "status": "ok", "ratio": 1.0, "text": "なまえ", "heard": "名前"}
+{"id": "ja.lex.greetings.ohayou-gozaimasu", "status": "ok", "ratio": 1.0, "text": "おはようございます", "heard": "おはようございます"}
+{"id": "ja.lex.greetings.oyasumi-nasai", "status": "ok", "ratio": 1.0, "text": "おやすみなさい", "heard": "おやすみなさい。"}
+{"id": "ja.lex.greetings.sayounara", "status": "ok", "ratio": 1.0, "text": "さようなら", "heard": "さようなら"}
+{"id": "ja.lex.health.araimasu", "status": "ok", "ratio": 0.8, "text": "あらいます", "heard": "払います"}
+{"id": "ja.lex.greetings.shitsurei-shimasu", "status": "ok", "ratio": 1.0, "text": "しつれいします", "heard": "失礼します"}
+{"id": "ja.lex.greetings.sumimasen", "status": "ok", "ratio": 1.0, "text": "すみません", "heard": "すみません"}
+{"id": "ja.lex.health.ashi", "status": "ok", "ratio": 1.0, "text": "あし", "heard": "足"}
+{"id": "ja.lex.health.atama", "status": "ok", "ratio": 1.0, "text": "あたま", "heard": "頭"}
+{"id": "ja.lex.health.atatakai", "status": "ok", "ratio": 1.0, "text": "あたたかい", "heard": "あたたかい"}
+{"id": "ja.lex.health.chanto", "status": "ok", "ratio": 0.8, "text": "ちゃんと", "heard": "はぁ…ちゃんと。"}
+{"id": "ja.lex.health.hana", "status": "ok", "ratio": 1.0, "text": "はな", "heard": "ハナ!"}
+{"id": "ja.lex.health.hara", "status": "ok", "ratio": 1.0, "text": "はら", "heard": "はら"}
+{"id": "ja.lex.health.hiza", "status": "ok", "ratio": 1.0, "text": "ひざ", "heard": "膝"}
+{"id": "ja.lex.health.hashirimasu", "status": "ok", "ratio": 0.91, "text": "はしります", "heard": "あ、走ります!"}
+{"id": "ja.lex.health.junbi", "status": "ok", "ratio": 1.0, "text": "じゅんび", "heard": "準備"}
+{"id": "ja.lex.health.kangofu", "status": "ok", "ratio": 0.75, "text": "かんごふ", "heard": "アンゴフ。"}
+{"id": "ja.lex.health.kata", "status": "ok", "ratio": 0.8, "text": "かた", "heard": "かった"}
+{"id": "ja.lex.health.kega", "status": "ok", "ratio": 1.0, "text": "けが", "heard": "ケガ"}
+{"id": "ja.lex.health.kenkou", "status": "ok", "ratio": 1.0, "text": "けんこう", "heard": "健康。"}
+{"id": "ja.lex.health.kensa", "status": "ok", "ratio": 1.0, "text": "けんさ", "heard": "検査"}
+{"id": "ja.lex.health.komaru", "status": "ok", "ratio": 1.0, "text": "こまります", "heard": "困ります…"}
+{"id": "ja.lex.health.kimochi", "status": "ok", "ratio": 0.75, "text": "きもち", "heard": "気持ちいい"}
+{"id": "ja.lex.health.kuchi", "status": "ok", "ratio": 1.0, "text": "くち", "heard": "くち"}
+{"id": "ja.lex.health.kusuri", "status": "ok", "ratio": 1.0, "text": "くすり", "heard": "薬…"}
+{"id": "ja.lex.health.kuukimasu", "status": "ok", "ratio": 1.0, "text": "すいます", "heard": "すいます"}
+{"id": "ja.lex.health.kyuukei", "status": "ok", "ratio": 1.0, "text": "きゅうけい", "heard": "休憩"}
+{"id": "ja.lex.health.mou", "status": "ok", "ratio": 1.0, "text": "もう", "heard": "もう…"}
+{"id": "ja.lex.health.naoshimasu", "status": "ok", "ratio": 1.0, "text": "なおす", "heard": "直す"}
+{"id": "ja.lex.health.nemuri", "status": "ok", "ratio": 1.0, "text": "ねむり", "heard": "眠り"}
+{"id": "ja.lex.health.nodo", "status": "ok", "ratio": 1.0, "text": "のど", "heard": "喉…"}
+{"id": "ja.lex.health.okuremasu", "status": "ok", "ratio": 1.0, "text": "おくれます", "heard": "遅れます"}
+{"id": "ja.lex.health.seikatsu", "status": "ok", "ratio": 1.0, "text": "せいかつ", "heard": "生活…"}
+{"id": "ja.lex.health.shinpai", "status": "ok", "ratio": 1.0, "text": "しんぱい", "heard": "心配"}
+{"id": "ja.lex.health.sukoshi", "status": "ok", "ratio": 1.0, "text": "すこし", "heard": "少し…"}
+{"id": "ja.lex.health.sugu", "status": "ok", "ratio": 1.0, "text": "すぐ", "heard": "すぐ…"}
+{"id": "ja.lex.health.tsumetai", "status": "ok", "ratio": 1.0, "text": "つめたい", "heard": "冷たい"}
+{"id": "ja.lex.health.tsukare", "status": "ok", "ratio": 1.0, "text": "つかれ", "heard": "疲れ"}
+{"id": "ja.lex.health.tsukaremasu", "status": "ok", "ratio": 1.0, "text": "つかれる", "heard": "疲れる"}
+{"id": "ja.lex.health.ugokimasu", "status": "ok", "ratio": 0.91, "text": "うごきます", "heard": "動きまーす"}
+{"id": "ja.lex.health.undou", "status": "ok", "ratio": 1.0, "text": "うんどう", "heard": "運動"}
+{"id": "ja.lex.health.yakkyoku", "status": "ok", "ratio": 1.0, "text": "やっきょく", "heard": "薬局"}
+{"id": "ja.lex.health.yoku", "status": "ok", "ratio": 1.0, "text": "よく", "heard": "よく"}
+{"id": "ja.lex.health.yasumasu", "status": "ok", "ratio": 1.0, "text": "やすみます", "heard": "休みます。"}
+{"id": "ja.lex.health2.kenkou2", "status": "ok", "ratio": 0.75, "text": "けんこう", "heard": "けんこー"}
+{"id": "ja.lex.health2.seikatsu2", "status": "ok", "ratio": 1.0, "text": "せいかつ", "heard": "生活…"}
+{"id": "ja.lex.health3.byouin2", "status": "ok", "ratio": 0.8, "text": "びょういん", "heard": "ビョーイン"}
+{"id": "ja.lex.health3.isya3", "status": "ok", "ratio": 0.75, "text": "いしゃ", "heard": "医者…うん"}
+{"id": "ja.lex.health3.kenkou3", "status": "ok", "ratio": 0.86, "text": "けんこう", "heard": "けんこ"}
+{"id": "ja.lex.health2.unsou", "status": "ok", "ratio": 0.89, "text": "うんどう", "heard": "うーん、どう?"}
+{"id": "ja.lex.health4.deru", "status": "ok", "ratio": 1.0, "text": "でる", "heard": "出る"}
+{"id": "ja.lex.home.beddo", "status": "ok", "ratio": 1.0, "text": "べっど", "heard": "ベッド…"}
+{"id": "ja.lex.home.apato", "status": "ok", "ratio": 0.89, "text": "あぱーと", "heard": "アッパート"}
+{"id": "ja.lex.home.daidokoro", "status": "ok", "ratio": 1.0, "text": "だいどころ", "heard": "台所"}
+{"id": "ja.lex.home.dasimasu", "status": "ok", "ratio": 1.0, "text": "だす", "heard": "出す"}
+{"id": "ja.lex.home.fukimasu", "status": "ok", "ratio": 0.8, "text": "ふきます", "heard": "ふういきます。"}
+{"id": "ja.lex.home.fuku", "status": "ok", "ratio": 1.0, "text": "ふく", "heard": "ふく"}
+{"id": "ja.lex.home.furo", "status": "ok", "ratio": 1.0, "text": "ふろ", "heard": "風呂。"}
+{"id": "ja.lex.home.genkan", "status": "ok", "ratio": 1.0, "text": "げんかん", "heard": "ゲンカン"}
+{"id": "ja.lex.home.gomi", "status": "ok", "ratio": 1.0, "text": "ごみ", "heard": "ゴミ"}
+{"id": "ja.lex.home.hako", "status": "ok", "ratio": 0.8, "text": "はこ", "heard": "箱を"}
+{"id": "ja.lex.home.hirakemasu", "status": "ok", "ratio": 1.0, "text": "ひらけます", "heard": "開けます。"}
+{"id": "ja.lex.home.hiroi", "status": "ok", "ratio": 1.0, "text": "ひろい", "heard": "広い"}
+{"id": "ja.lex.home.hikidashi", "status": "ok", "ratio": 1.0, "text": "ひきだし", "heard": "引き出し"}
+{"id": "ja.lex.home.kabe", "status": "ok", "ratio": 1.0, "text": "かべ", "heard": "壁"}
+{"id": "ja.lex.home.kaemasu", "status": "ok", "ratio": 1.0, "text": "かえる", "heard": "カエル…"}
+{"id": "ja.lex.home.kagu", "status": "ok", "ratio": 1.0, "text": "かぐ", "heard": "家具"}
+{"id": "ja.lex.home.katazukemasu", "status": "ok", "ratio": 1.0, "text": "かたづける", "heard": "片付ける"}
+{"id": "ja.lex.home.katazuke", "status": "ok", "ratio": 1.0, "text": "かたづけ", "heard": "片付け"}
+{"id": "ja.lex.home.kirimasu", "status": "ok", "ratio": 1.0, "text": "きります", "heard": "切ります"}
+{"id": "ja.lex.home.kitanai", "status": "ok", "ratio": 1.0, "text": "きたない", "heard": "汚い"}
+{"id": "ja.lex.home.kowaresu", "status": "ok", "ratio": 1.0, "text": "こわれます", "heard": "壊れます。"}
+{"id": "ja.lex.home.kurai", "status": "ok", "ratio": 1.0, "text": "くらい", "heard": "くらい"}
+{"id": "ja.lex.home.kutsu", "status": "ok", "ratio": 0.8, "text": "くつ", "heard": "くっつ"}
+{"id": "ja.lex.home.mada", "status": "ok", "ratio": 1.0, "text": "まだ", "heard": "まだ…"}
+{"id": "ja.lex.home.mado", "status": "ok", "ratio": 0.8, "text": "まど", "heard": "マード!"}
+{"id": "ja.lex.home.mochimasu", "status": "ok", "ratio": 1.0, "text": "もちます", "heard": "持ちます"}
+{"id": "ja.lex.home.naze", "status": "ok", "ratio": 1.0, "text": "なぜ", "heard": "なぜ?"}
+{"id": "ja.lex.home.motto", "status": "ok", "ratio": 1.0, "text": "もっと", "heard": "もっと"}
+{"id": "ja.lex.home.mata", "status": "ok", "ratio": 1.0, "text": "また", "heard": "また。"}
+{"id": "ja.lex.home.niwa", "status": "ok", "ratio": 1.0, "text": "にわ", "heard": "庭"}
+{"id": "ja.lex.home.reizouko", "status": "ok", "ratio": 1.0, "text": "れいぞうこ", "heard": "冷蔵庫…"}
+{"id": "ja.lex.home.semai", "status": "ok", "ratio": 1.0, "text": "せまい", "heard": "狭い"}
+{"id": "ja.lex.home.sentaku", "status": "ok", "ratio": 1.0, "text": "せんたく", "heard": "洗濯?"}
+{"id": "ja.lex.home.shizuka", "status": "ok", "ratio": 1.0, "text": "しずか", "heard": "静か"}
+{"id": "ja.lex.home.shimaimasu", "status": "ok", "ratio": 0.91, "text": "しまいます", "heard": "しまいますー"}
+{"id": "ja.lex.home.sentakuki", "status": "ok", "ratio": 1.0, "text": "せんたくき", "heard": "洗濯機"}
+{"id": "ja.lex.home.souji", "status": "ok", "ratio": 1.0, "text": "そうじ", "heard": "そうじ"}
+{"id": "ja.lex.home.tana", "status": "ok", "ratio": 1.0, "text": "たな", "heard": "たな"}
+{"id": "ja.lex.home.ryouri", "status": "ok", "ratio": 1.0, "text": "りょうり", "heard": "料理"}
+{"id": "ja.lex.home.tobira", "status": "ok", "ratio": 1.0, "text": "とびら", "heard": "とびら"}
+{"id": "ja.lex.home.tojimasu", "status": "ok", "ratio": 1.0, "text": "とじます", "heard": "閉じます"}
+{"id": "ja.lex.home.tokidoki", "status": "ok", "ratio": 1.0, "text": "ときどき", "heard": "時々…"}
+{"id": "ja.lex.home.urusai", "status": "ok", "ratio": 1.0, "text": "うるさい", "heard": "うるさい"}
+{"id": "ja.lex.home.yane", "status": "ok", "ratio": 0.8, "text": "やね", "heard": "嫌ね。"}
+{"id": "ja.lex.home.yuka", "status": "ok", "ratio": 1.0, "text": "ゆか", "heard": "ゆか…"}
+{"id": "ja.lex.humor2.ashi", "status": "ok", "ratio": 1.0, "text": "あし", "heard": "足…"}
+{"id": "ja.lex.humor2.atama", "status": "ok", "ratio": 1.0, "text": "あたま", "heard": "頭"}
+{"id": "ja.lex.humor2.kuchi", "status": "ok", "ratio": 1.0, "text": "くち", "heard": "くち"}
+{"id": "ja.lex.leisure.amari", "status": "ok", "ratio": 1.0, "text": "あまり", "heard": "あまり…"}
+{"id": "ja.lex.leisure.asobimasu", "status": "ok", "ratio": 1.0, "text": "あそびます", "heard": "遊びます。"}
+{"id": "ja.lex.leisure.basuketta", "status": "ok", "ratio": 1.0, "text": "ばすけっとぼーる", "heard": "バスケットボール"}
+{"id": "ja.lex.leisure.anime", "status": "ok", "ratio": 1.0, "text": "あにめ", "heard": "アニメ"}
+{"id": "ja.lex.leisure.dekakemasu", "status": "ok", "ratio": 1.0, "text": "でかけます", "heard": "で、書けます"}
+{"id": "ja.lex.leisure.e-hon", "status": "ok", "ratio": 0.86, "text": "えほん", "heard": "え、ほーん。"}
+{"id": "ja.lex.leisure.daisuki", "status": "ok", "ratio": 1.0, "text": "だいすき", "heard": "大好き"}
+{"id": "ja.lex.leisure.douga", "status": "ok", "ratio": 1.0, "text": "どうが", "heard": "動画…"}
+{"id": "ja.lex.leisure.eiga", "status": "ok", "ratio": 1.0, "text": "えいが", "heard": "えいが"}
+{"id": "ja.lex.leisure.geemu", "status": "ok", "ratio": 1.0, "text": "げーむ", "heard": "ゲーム…"}
+{"id": "ja.lex.leisure.hanashimasu", "status": "ok", "ratio": 1.0, "text": "はなす", "heard": "話す"}
+{"id": "ja.lex.leisure.heta", "status": "ok", "ratio": 1.0, "text": "へた", "heard": "下手。"}
+{"id": "ja.lex.leisure.hima", "status": "ok", "ratio": 1.0, "text": "ひま", "heard": "暇"}
+{"id": "ja.lex.leisure.isogashii", "status": "ok", "ratio": 1.0, "text": "いそがしい", "heard": "忙しい。"}
+{"id": "ja.lex.leisure.kampu", "status": "ok", "ratio": 1.0, "text": "きゃんぷ", "heard": "キャンプ"}
+{"id": "ja.lex.leisure.karate", "status": "ok", "ratio": 1.0, "text": "からて", "heard": "空手"}
+{"id": "ja.lex.leisure.kikiimasu", "status": "ok", "ratio": 0.75, "text": "ききます", "heard": "いきます"}
+{"id": "ja.lex.leisure.manga", "status": "ok", "ratio": 1.0, "text": "まんが", "heard": "マンガ"}
+{"id": "ja.lex.leisure.miimasu", "status": "ok", "ratio": 1.0, "text": "みます", "heard": "見ます"}
+{"id": "ja.lex.leisure.kibishii", "status": "ok", "ratio": 0.44, "text": "きびしい", "heard": "厳しい", "rescued": "jmdict"}
+{"id": "ja.lex.leisure.mattaku", "status": "ok", "ratio": 1.0, "text": "まったく", "heard": "まったく…"}
+{"id": "ja.lex.leisure.nyuusu", "status": "ok", "ratio": 1.0, "text": "にゅーす", "heard": "ニュース"}
+{"id": "ja.lex.leisure.oboemasu", "status": "ok", "ratio": 1.0, "text": "おぼえる", "heard": "覚える"}
+{"id": "ja.lex.leisure.odori", "status": "ok", "ratio": 1.0, "text": "おどり", "heard": "踊り"}
+{"id": "ja.lex.leisure.oyogimasu", "status": "ok", "ratio": 1.0, "text": "およぎます", "heard": "泳ぎます"}
+{"id": "ja.lex.leisure.odorimasu", "status": "ok", "ratio": 1.0, "text": "おどります", "heard": "踊ります。"}
+{"id": "ja.lex.leisure.ongaku", "status": "ok", "ratio": 1.0, "text": "おんがく", "heard": "音楽"}
+{"id": "ja.lex.leisure.omoshiroi", "status": "ok", "ratio": 1.0, "text": "おもしろい", "heard": "面白い…"}
+{"id": "ja.lex.leisure.pikunikku", "status": "ok", "ratio": 1.0, "text": "ぴくにっく", "heard": "ピクニック"}
+{"id": "ja.lex.leisure.ryoushuu", "status": "MISMATCH", "ratio": 0.0, "text": "りょこう", "heard": "いいですか?"}
+{"id": "ja.lex.leisure.saakaa", "status": "ok", "ratio": 0.86, "text": "さっかー", "heard": "さっか"}
+{"id": "ja.lex.leisure.shibaraku", "status": "ok", "ratio": 0.75, "text": "しばらく", "heard": "すばらく"}
+{"id": "ja.lex.leisure.suiei", "status": "ok", "ratio": 1.0, "text": "すいえい", "heard": "水泳…"}
+{"id": "ja.lex.leisure.tabehou", "status": "MISMATCH", "ratio": 0.73, "text": "たべあるき", "heard": "キャベ歩き"}
+{"id": "ja.lex.leisure.tenisu", "status": "ok", "ratio": 1.0, "text": "てにす", "heard": "テニス"}
+{"id": "ja.lex.leisure.tanoshimu", "status": "ok", "ratio": 1.0, "text": "たのしみます", "heard": "楽しみます。"}
+{"id": "ja.lex.leisure.totemo", "status": "ok", "ratio": 1.0, "text": "とても", "heard": "とても…"}
+{"id": "ja.lex.leisure.tsuzukeru", "status": "ok", "ratio": 1.0, "text": "つづける", "heard": "続ける…"}
+{"id": "ja.lex.leisure.tsukurimasu", "status": "ok", "ratio": 0.91, "text": "つくります", "heard": "作りまーす"}
+{"id": "ja.lex.leisure.umai", "status": "ok", "ratio": 1.0, "text": "うまい", "heard": "うまい。"}
+{"id": "ja.lex.leisure.utai", "status": "ok", "ratio": 1.0, "text": "うた", "heard": "歌"}
+{"id": "ja.lex.leisure.utaimasu", "status": "ok", "ratio": 1.0, "text": "うたいます", "heard": "歌います。"}
+{"id": "ja.lex.leisure.yakyuu", "status": "ok", "ratio": 1.0, "text": "やきゅう", "heard": "野球"}
+{"id": "ja.lex.leisure.zasshi", "status": "ok", "ratio": 1.0, "text": "ざっし", "heard": "雑誌…"}
+{"id": "ja.lex.leisure.zutto", "status": "ok", "ratio": 1.0, "text": "ずっと", "heard": "ずっと…"}
+{"id": "ja.lex.lit2.hen", "status": "MISMATCH", "ratio": 0.0, "text": "ほん", "heard": "お?"}
+{"id": "ja.lex.lit2.jo", "status": "MISMATCH", "ratio": 0.4, "text": "じょ", "heard": "じゃあ…"}
+{"id": "ja.lex.med.byouin", "status": "ok", "ratio": 1.0, "text": "びょういん", "heard": "病院"}
+{"id": "ja.lex.med.kusuri", "status": "ok", "ratio": 1.0, "text": "くすり", "heard": "くすり。"}
+{"id": "ja.lex.med.kenkou", "status": "ok", "ratio": 0.75, "text": "けんこう", "heard": "結構"}
+{"id": "ja.lex.med.seikatsu", "status": "ok", "ratio": 1.0, "text": "せいかつ", "heard": "生活…"}
+{"id": "ja.lex.med.sentaku", "status": "ok", "ratio": 1.0, "text": "せんたく", "heard": "洗濯"}
+{"id": "ja.lex.med.undou", "status": "ok", "ratio": 0.89, "text": "うんどう", "heard": "うーん、どう?"}
+{"id": "ja.lex.media.news", "status": "ok", "ratio": 1.0, "text": "にゅーす", "heard": "ニュース"}
+{"id": "ja.lex.media3.kata", "status": "ok", "ratio": 1.0, "text": "かた", "heard": "かた"}
+{"id": "ja.lex.narrative.yuki", "status": "ok", "ratio": 1.0, "text": "ゆき", "heard": "雪"}
+{"id": "ja.lex.narrative.omoimasu", "status": "ok", "ratio": 1.0, "text": "おもいます", "heard": "思います"}
+{"id": "ja.lex.media3.nyuusu", "status": "ok", "ratio": 1.0, "text": "にゅーす", "heard": "ニュース"}
+{"id": "ja.lex.numbers.go", "status": "MISMATCH", "ratio": 0.0, "text": "ご", "heard": "5"}
+{"id": "ja.lex.numbers.hon-counter", "status": "MISMATCH", "ratio": 0.0, "text": "ほん", "heard": "はぁ"}
+{"id": "ja.lex.numbers.hachi", "status": "ok", "ratio": 1.0, "text": "はち", "heard": "はち"}
+{"id": "ja.lex.numbers.hyaku", "status": "MISMATCH", "ratio": 0.33, "text": "ひゃく", "heard": "極"}
+{"id": "ja.lex.numbers.ichi", "status": "ok", "ratio": 1.0, "text": "いち", "heard": "一…"}
+{"id": "ja.lex.numbers.en", "status": "MISMATCH", "ratio": 0.4, "text": "えん", "heard": "うーん。"}
+{"id": "ja.lex.numbers.juu", "status": "MISMATCH", "ratio": 0.67, "text": "じゅう", "heard": "じゅー"}
+{"id": "ja.lex.numbers.kai-counter", "status": "ok", "ratio": 0.8, "text": "かい", "heard": "深い。"}
+{"id": "ja.lex.numbers.kyuu", "status": "ok", "ratio": 1.0, "text": "きゅう", "heard": "キュウ…"}
+{"id": "ja.lex.numbers.mai-mai", "status": "ok", "ratio": 0.8, "text": "まい", "heard": "うまい"}
+{"id": "ja.lex.numbers.nana", "status": "ok", "ratio": 1.0, "text": "なな", "heard": "な、な"}
+{"id": "ja.lex.numbers.ni", "status": "MISMATCH", "ratio": 0.67, "text": "に", "heard": "んに"}
+{"id": "ja.lex.numbers.roku", "status": "ok", "ratio": 0.8, "text": "ろく", "heard": "ロック。"}
+{"id": "ja.lex.objects.hikouki", "status": "MISMATCH", "text": "ひこうき", "reasons": ["duration-suspect (3.68s > 3.10s cap)"]}
+{"id": "ja.lex.numbers.nin", "status": "ok", "ratio": 0.8, "text": "にん", "heard": "にぃん"}
+{"id": "ja.lex.numbers.san", "status": "ok", "ratio": 1.0, "text": "さん", "heard": "さん"}
+{"id": "ja.lex.numbers.satsu", "status": "ok", "ratio": 1.0, "text": "さつ", "heard": "殺..."}
+{"id": "ja.lex.numbers.yon", "status": "MISMATCH", "ratio": 0.0, "text": "よん", "heard": "ひょー"}
+{"id": "ja.lex.numbers.sen", "status": "ok", "ratio": 0.8, "text": "せん", "heard": "せーん"}
+{"id": "ja.lex.objects.densha", "status": "ok", "ratio": 1.0, "text": "でんしゃ", "heard": "電車"}
+{"id": "ja.lex.objects.basu", "status": "ok", "ratio": 1.0, "text": "バス", "heard": "バス…"}
+{"id": "ja.lex.objects.isu", "status": "ok", "ratio": 1.0, "text": "いす", "heard": "椅子"}
+{"id": "ja.lex.objects.kasa", "status": "ok", "ratio": 1.0, "text": "かさ", "heard": "傘!"}
+{"id": "ja.lex.objects.kuruma", "status": "ok", "ratio": 1.0, "text": "くるま", "heard": "車"}
+{"id": "ja.lex.objects.terebi", "status": "ok", "ratio": 1.0, "text": "テレビ", "heard": "テレビ"}
+{"id": "ja.lex.objects.pen", "status": "MISMATCH", "ratio": 0.0, "text": "ペン", "heard": "えっ?"}
+{"id": "ja.lex.objects.tsukue", "status": "MISMATCH", "ratio": 0.67, "text": "つくえ", "heard": "救え"}
+{"id": "ja.lex.people.ani", "status": "ok", "ratio": 1.0, "text": "あに", "heard": "兄"}
+{"id": "ja.lex.people.gakusei", "status": "ok", "ratio": 1.0, "text": "がくせい", "heard": "学生"}
+{"id": "ja.lex.people.chichi", "status": "ok", "ratio": 1.0, "text": "ちち", "heard": "父。"}
+{"id": "ja.lex.people.haha", "status": "ok", "ratio": 0.8, "text": "はは", "heard": "ははは"}
+{"id": "ja.lex.people.imouto", "status": "ok", "ratio": 1.0, "text": "いもうと", "heard": "妹"}
+{"id": "ja.lex.people.isha", "status": "ok", "ratio": 1.0, "text": "いしゃ", "heard": "医者"}
+{"id": "ja.lex.objects.hon", "status": "MISMATCH", "ratio": 0.0, "text": "ほん", "heard": "はぁっ"}
+{"id": "ja.lex.places.byouin", "status": "ok", "ratio": 1.0, "text": "びょういん", "heard": "病院"}
+{"id": "ja.lex.people.kazoku", "status": "ok", "ratio": 1.0, "text": "かぞく", "heard": "家族!"}
+{"id": "ja.lex.places.eki", "status": "ok", "ratio": 0.8, "text": "えき", "heard": "えきぃ"}
+{"id": "ja.lex.places.heya", "status": "ok", "ratio": 0.8, "text": "へや", "heard": "へへや!"}
+{"id": "ja.lex.places.gakkou", "status": "ok", "ratio": 1.0, "text": "がっこう", "heard": "学校…"}
+{"id": "ja.lex.places.toire", "status": "ok", "ratio": 1.0, "text": "トイレ", "heard": "トイレ?"}
+{"id": "ja.lex.places.kouen", "status": "ok", "ratio": 0.86, "text": "こうえん", "heard": "こえん"}
+{"id": "ja.lex.play2.ame", "status": "ok", "ratio": 1.0, "text": "あめ", "heard": "雨…"}
+{"id": "ja.lex.play2.hana", "status": "MISMATCH", "ratio": 0.5, "text": "はな", "heard": "アナ"}
+{"id": "ja.lex.places.uchi", "status": "ok", "ratio": 0.8, "text": "うち", "heard": "うーち。"}
+{"id": "ja.lex.play2.hara", "status": "ok", "ratio": 1.0, "text": "はら", "heard": "はら。"}
+{"id": "ja.lex.play2.kabe", "status": "ok", "ratio": 1.0, "text": "かべ", "heard": "壁…"}
+{"id": "ja.lex.play2.hashi", "status": "ok", "ratio": 0.8, "text": "はし", "heard": "は、橋…"}
+{"id": "ja.lex.play2.mae", "status": "ok", "ratio": 0.8, "text": "まえ", "heard": "まーえ"}
+{"id": "ja.lex.play2.uchi", "status": "ok", "ratio": 1.0, "text": "うち", "heard": "うち…"}
+{"id": "ja.lex.play2.ushiro", "status": "ok", "ratio": 1.0, "text": "うしろ", "heard": "後ろ"}
+{"id": "ja.lex.play2.yuki", "status": "ok", "ratio": 1.0, "text": "ゆき", "heard": "雪。"}
+{"id": "ja.lex.play2.yane", "status": "MISMATCH", "ratio": 0.67, "text": "やね", "heard": "やーねー"}
+{"id": "ja.lex.pronouns.sensei", "status": "ok", "ratio": 1.0, "text": "せんせい", "heard": "先生。"}
+{"id": "ja.lex.pronouns.watashi", "status": "ok", "ratio": 1.0, "text": "わたし", "heard": "私…"}
+{"id": "ja.lex.psych.nemuri", "status": "ok", "ratio": 1.0, "text": "ねむり", "heard": "ね、無理。"}
+{"id": "ja.lex.pronouns.tomodachi", "status": "ok", "ratio": 0.8, "text": "ともだち", "heard": "友達ひや"}
+{"id": "ja.lex.psych.shinpai", "status": "ok", "ratio": 1.0, "text": "しんぱい", "heard": "心配。"}
+{"id": "ja.lex.psych.tanoshii", "status": "ok", "ratio": 1.0, "text": "たのしい", "heard": "楽しい"}
+{"id": "ja.lex.questions.dare", "status": "ok", "ratio": 1.0, "text": "だれ", "heard": "誰?"}
+{"id": "ja.lex.questions.doko", "status": "ok", "ratio": 1.0, "text": "どこ", "heard": "どこ?"}
+{"id": "ja.lex.rel.omoide-no-tabi", "status": "MISMATCH", "text": "たび", "reasons": ["duration-suspect (2.24s > 2.20s cap)"]}
+{"id": "ja.lex.questions.ikura", "status": "ok", "ratio": 1.0, "text": "いくら", "heard": "いくら?"}
+{"id": "ja.lex.questions.nani", "status": "ok", "ratio": 1.0, "text": "なに", "heard": "なに?"}
+{"id": "ja.lex.questions.naze", "status": "ok", "ratio": 1.0, "text": "なぜ", "heard": "なぜ?"}
+{"id": "ja.lex.questions2.mada", "status": "ok", "ratio": 1.0, "text": "まだ", "heard": "まだ…"}
+{"id": "ja.lex.questions2.mou", "status": "ok", "ratio": 1.0, "text": "もう", "heard": "もう…"}
+{"id": "ja.lex.reg2.omoshiroi", "status": "ok", "ratio": 1.0, "text": "おもしろい", "heard": "面白い!"}
+{"id": "ja.lex.rel.kazoku", "status": "ok", "ratio": 1.0, "text": "かぞく", "heard": "家族…"}
+{"id": "ja.lex.rel.omoide-no-uta", "status": "MISMATCH", "ratio": 0.5, "text": "うた", "heard": "出た"}
+{"id": "ja.lex.rel1.takai", "status": "ok", "ratio": 1.0, "text": "たかい", "heard": "高い。"}
+{"id": "ja.lex.rel2.ashi2", "status": "ok", "ratio": 1.0, "text": "あし", "heard": "足!"}
+{"id": "ja.lex.rel2.kimochi", "status": "ok", "ratio": 0.75, "text": "きもち", "heard": "気持ちいい"}
+{"id": "ja.lex.rel2.hayai", "status": "ok", "ratio": 0.75, "text": "はやい", "heard": "はぁ、早い。"}
+{"id": "ja.lex.rel2.mijikai", "status": "ok", "ratio": 1.0, "text": "みじかい", "heard": "短い"}
+{"id": "ja.lex.rel2.omoshiroi2", "status": "ok", "ratio": 1.0, "text": "おもしろい", "heard": "面白い!"}
+{"id": "ja.lex.rel2.nagai", "status": "ok", "ratio": 1.0, "text": "ながい", "heard": "長い。"}
+{"id": "ja.lex.rel2.osoi", "status": "ok", "ratio": 1.0, "text": "おそい", "heard": "遅い…"}
+{"id": "ja.lex.rel2.takai2", "status": "ok", "ratio": 1.0, "text": "たかい", "heard": "高い。"}
+{"id": "ja.lex.rel2.tanoshii", "status": "ok", "ratio": 1.0, "text": "たのしい", "heard": "楽しい"}
+{"id": "ja.lex.shopping.hyakuen", "status": "ok", "ratio": 0.89, "text": "ひゃくえん", "heard": "ひゃくん"}
+{"id": "ja.lex.shopping.en", "status": "MISMATCH", "ratio": 0.67, "text": "えん", "heard": "ん"}
+{"id": "ja.lex.shopping.kai", "status": "ok", "ratio": 1.0, "text": "かい", "heard": "かい"}
+{"id": "ja.lex.shopping2.annai", "status": "ok", "ratio": 1.0, "text": "あんない", "heard": "案内"}
+{"id": "ja.lex.shopping.mai", "status": "ok", "ratio": 0.8, "text": "まい", "heard": "うまい"}
+{"id": "ja.lex.shopping.satsu", "status": "ok", "ratio": 0.8, "text": "さつ", "heard": "さっつ"}
+{"id": "ja.lex.shopping2.yasui", "status": "ok", "ratio": 1.0, "text": "やすい", "heard": "安い"}
+{"id": "ja.lex.society2.kotsuu", "status": "MISMATCH", "ratio": 0.57, "text": "こうつう", "heard": "こっつ"}
+{"id": "ja.lex.society.soji", "status": "ok", "ratio": 1.0, "text": "そうじ", "heard": "掃除"}
+{"id": "ja.lex.society4.kaihyou", "status": "ok", "ratio": 1.0, "text": "きょう", "heard": "きょう…"}
+{"id": "ja.lex.society4.kakyu", "status": "ok", "ratio": 1.0, "text": "きゅう", "heard": "きゅう"}
+{"id": "ja.lex.sports.sen-taku", "status": "ok", "ratio": 1.0, "text": "せんたく", "heard": "洗濯…"}
+{"id": "ja.lex.story.hare2", "status": "MISMATCH", "ratio": 0.5, "text": "はれ", "heard": "あれ…"}
+{"id": "ja.lex.story.ame2", "status": "ok", "ratio": 1.0, "text": "あめ", "heard": "雨"}
+{"id": "ja.lex.story2.chiisai2", "status": "ok", "ratio": 1.0, "text": "ちいさい", "heard": "ちいさい"}
+{"id": "ja.lex.story.yuki2", "status": "ok", "ratio": 0.8, "text": "ゆき", "heard": "ゆっき"}
+{"id": "ja.lex.story2.ashi2", "status": "ok", "ratio": 1.0, "text": "あし", "heard": "足"}
+{"id": "ja.lex.story2.kuchi2", "status": "ok", "ratio": 0.8, "text": "くち", "heard": "くっち"}
+{"id": "ja.lex.story2.atama2", "status": "ok", "ratio": 1.0, "text": "あたま", "heard": "頭"}
+{"id": "ja.lex.story2.mijikai2", "status": "ok", "ratio": 1.0, "text": "みじかい", "heard": "短い"}
+{"id": "ja.lex.story2.odori2", "status": "ok", "ratio": 1.0, "text": "おどり", "heard": "踊り"}
+{"id": "ja.lex.story2.oishii2", "status": "ok", "ratio": 1.0, "text": "おいしい", "heard": "おいしい。"}
+{"id": "ja.lex.story2.ongaku2", "status": "ok", "ratio": 1.0, "text": "おんがく", "heard": "音楽"}
+{"id": "ja.lex.story2.ookii2", "status": "ok", "ratio": 0.86, "text": "おおきい", "heard": "おおき"}
+{"id": "ja.lex.story2.takai2", "status": "ok", "ratio": 1.0, "text": "たかい", "heard": "高い。"}
+{"id": "ja.lex.time.asa", "status": "ok", "ratio": 1.0, "text": "あさ", "heard": "朝…"}
+{"id": "ja.lex.time.ashita", "status": "ok", "ratio": 1.0, "text": "あした", "heard": "明日…"}
+{"id": "ja.lex.time.ban", "status": "ok", "ratio": 0.8, "text": "ばん", "heard": "バーン"}
+{"id": "ja.lex.time.getsuyoubi", "status": "ok", "ratio": 1.0, "text": "げつようび", "heard": "月曜日"}
+{"id": "ja.lex.story2.uta", "status": "ok", "ratio": 1.0, "text": "うた", "heard": "歌"}
+{"id": "ja.lex.time.hiru", "status": "ok", "ratio": 0.8, "text": "ひる", "heard": "ひるえ。"}
+{"id": "ja.lex.time.ima", "status": "ok", "ratio": 1.0, "text": "いま", "heard": "今"}
+{"id": "ja.lex.time.han", "status": "ok", "ratio": 0.8, "text": "はん", "heard": "あはん…"}
+{"id": "ja.lex.time.kayoubi", "status": "ok", "ratio": 1.0, "text": "かようび", "heard": "火曜日"}
+{"id": "ja.lex.time.kyou", "status": "ok", "ratio": 1.0, "text": "きょう", "heard": "今日…"}
+{"id": "ja.lex.time.mainichi", "status": "ok", "ratio": 1.0, "text": "まいにち", "heard": "毎日"}
+{"id": "ja.lex.time.nanji", "status": "ok", "ratio": 1.0, "text": "なんじ", "heard": "何時?"}
+{"id": "ja.lex.transport.chakubatsu", "status": "MISMATCH", "ratio": 0.73, "text": "とうちゃく", "heard": "と、空着…"}
+{"id": "ja.lex.time.yoru", "status": "ok", "ratio": 1.0, "text": "よる", "heard": "夜"}
+{"id": "ja.lex.transport.annai", "status": "ok", "ratio": 1.0, "text": "あんない", "heard": "案内"}
+{"id": "ja.lex.transport.chikai", "status": "ok", "ratio": 1.0, "text": "ちかい", "heard": "近い。"}
+{"id": "ja.lex.transport.chikatetsu", "status": "ok", "ratio": 1.0, "text": "ちかてつ", "heard": "地下鉄…"}
+{"id": "ja.lex.transport.demasu", "status": "ok", "ratio": 1.0, "text": "でる", "heard": "出る"}
+{"id": "ja.lex.transport.ekimae", "status": "ok", "ratio": 0.89, "text": "えきまえ", "heard": "えっ、きまえ。"}
+{"id": "ja.lex.transport.fune", "status": "ok", "ratio": 1.0, "text": "ふね", "heard": "船"}
+{"id": "ja.lex.transport.hairimasu", "status": "ok", "ratio": 0.91, "text": "はいります", "heard": "はぁ…入ります…"}
+{"id": "ja.lex.transport.hashi", "status": "ok", "ratio": 1.0, "text": "はし", "heard": "はし"}
+{"id": "ja.lex.transport.hayai", "status": "ok", "ratio": 1.0, "text": "はやい", "heard": "早い"}
+{"id": "ja.lex.transport.hoomu", "status": "ok", "ratio": 1.0, "text": "ホーム", "heard": "ホーム"}
+{"id": "ja.lex.transport.hidari", "status": "ok", "ratio": 1.0, "text": "ひだり", "heard": "左。"}
+{"id": "ja.lex.transport.jidousha", "status": "ok", "ratio": 1.0, "text": "じどうしゃ", "heard": "自動車"}
+{"id": "ja.lex.transport.jikan", "status": "ok", "ratio": 1.0, "text": "じかん", "heard": "時間"}
+{"id": "ja.lex.transport.jikokuhyou", "status": "ok", "ratio": 0.83, "text": "じこくひょう", "heard": "四国評"}
+{"id": "ja.lex.transport.jitensha", "status": "ok", "ratio": 1.0, "text": "じてんしゃ", "heard": "自転車?"}
+{"id": "ja.lex.transport.kankou", "status": "ok", "ratio": 1.0, "text": "かんこう", "heard": "観光…"}
+{"id": "ja.lex.transport.mae", "status": "MISMATCH", "text": "まえ", "reasons": ["duration-suspect (16.96s > 2.20s cap)"]}
+{"id": "ja.lex.transport.kaisatsu", "status": "ok", "ratio": 0.67, "text": "かいさつ", "heard": "はぁ…はぁ…改札…", "rescued": "jmdict"}
+{"id": "ja.lex.transport.kippu", "status": "ok", "ratio": 1.0, "text": "きっぷ", "heard": "切符"}
+{"id": "ja.lex.transport.kippuuriba", "status": "ok", "ratio": 0.91, "text": "きっぷうりば", "heard": "きっぷりば"}
+{"id": "ja.lex.transport.kousoku", "status": "ok", "ratio": 1.0, "text": "こうそく", "heard": "高速…"}
+{"id": "ja.lex.transport.koutsuu", "status": "ok", "ratio": 1.0, "text": "こうつう", "heard": "交通"}
+{"id": "ja.lex.transport.kuukou", "status": "ok", "ratio": 1.0, "text": "くうこう", "heard": "空港…"}
+{"id": "ja.lex.transport.machimasu", "status": "ok", "ratio": 1.0, "text": "まちます", "heard": "待ちます。"}
+{"id": "ja.lex.transport.michi", "status": "ok", "ratio": 0.8, "text": "みち", "heard": "ミッチ!"}
+{"id": "ja.lex.transport.massugu", "status": "ok", "ratio": 1.0, "text": "まっすぐ", "heard": "まっすぐ"}
+{"id": "ja.lex.transport.migi", "status": "ok", "ratio": 1.0, "text": "みぎ", "heard": "右"}
+{"id": "ja.lex.transport.mijikai", "status": "ok", "ratio": 1.0, "text": "みじかい", "heard": "短い"}
+{"id": "ja.lex.transport.nagai", "status": "ok", "ratio": 1.0, "text": "ながい", "heard": "長い。"}
+{"id": "ja.lex.transport.noriba", "status": "ok", "ratio": 0.86, "text": "のりば", "heard": "ノリバー"}
+{"id": "ja.lex.transport.norikaemasu", "status": "ok", "ratio": 1.0, "text": "のりかえます", "heard": "乗り換えます"}
+{"id": "ja.lex.transport.norimasu", "status": "ok", "ratio": 1.0, "text": "のりこむ", "heard": "乗り込む"}
+{"id": "ja.lex.transport.orimasu", "status": "ok", "ratio": 1.0, "text": "おります", "heard": "降ります。"}
+{"id": "ja.lex.transport.norimono", "status": "ok", "ratio": 0.75, "text": "のりもの", "heard": "無理物"}
+{"id": "ja.lex.transport.oudanhodou", "status": "ok", "ratio": 1.0, "text": "おうだんほどう", "heard": "横断歩道"}
+{"id": "ja.lex.transport.osoi", "status": "ok", "ratio": 1.0, "text": "おそい", "heard": "遅い。"}
+{"id": "ja.lex.transport.ryokou", "status": "ok", "ratio": 0.75, "text": "りょこう", "heard": "りょうこ"}
+{"id": "ja.lex.transport.shingou", "status": "ok", "ratio": 1.0, "text": "しんごう", "heard": "信号。"}
+{"id": "ja.lex.transport.shinkansen", "status": "ok", "ratio": 1.0, "text": "しんかんせん", "heard": "新幹線?"}
+{"id": "ja.lex.transport.shuppatsu", "status": "ok", "ratio": 1.0, "text": "しゅっぱつ", "heard": "出発"}
+{"id": "ja.lex.transport.tabi", "status": "ok", "ratio": 1.0, "text": "たび", "heard": "旅…"}
+{"id": "ja.lex.transport.takushii", "status": "ok", "ratio": 1.0, "text": "タクシー", "heard": "タクシー"}
+{"id": "ja.lex.transport.tobu", "status": "ok", "ratio": 0.8, "text": "とぶ", "heard": "頭部…"}
+{"id": "ja.lex.transport.tokkyu", "status": "ok", "ratio": 1.0, "text": "とっきゅう", "heard": "特急!"}
+{"id": "ja.lex.transport.tooi", "status": "ok", "ratio": 0.6, "text": "とおい", "heard": "てへへへ遠い", "rescued": "jmdict"}
+{"id": "ja.lex.transport.tsugi", "status": "ok", "ratio": 1.0, "text": "つぎ", "heard": "次"}
+{"id": "ja.lex.transport.yasumi", "status": "ok", "ratio": 1.0, "text": "やすみ", "heard": "休み"}
+{"id": "ja.lex.transport.tsukimasu", "status": "ok", "ratio": 0.89, "text": "つきます", "heard": "続きます"}
+{"id": "ja.lex.transport.ushiro", "status": "ok", "ratio": 1.0, "text": "うしろ", "heard": "後ろ"}
+{"id": "ja.lex.urban2.hana", "status": "ok", "ratio": 0.8, "text": "はな", "heard": "はなぁ。"}
+{"id": "ja.lex.urban.densha", "status": "ok", "ratio": 0.75, "text": "でんしゃ", "heard": "連射!"}
+{"id": "ja.lex.urban.koutsuu", "status": "ok", "ratio": 1.0, "text": "こうつう", "heard": "交通。"}
+{"id": "ja.lex.urban2.jidousha", "status": "ok", "ratio": 1.0, "text": "じどうしゃ", "heard": "自動車"}
+{"id": "ja.lex.verbs.arimasu", "status": "ok", "ratio": 1.0, "text": "あります", "heard": "あります。"}
+{"id": "ja.lex.urban2.shuppatsu", "status": "ok", "ratio": 1.0, "text": "しゅっぱつ", "heard": "出発!"}
+{"id": "ja.lex.urban3.kotsu", "status": "ok", "ratio": 1.0, "text": "こうつう", "heard": "交通…"}
+{"id": "ja.lex.urban2.touchaku", "status": "ok", "ratio": 0.8, "text": "とうちゃく", "heard": "封着"}
+{"id": "ja.lex.verbs.hanashimasu", "status": "ok", "ratio": 1.0, "text": "はなす", "heard": "話す"}
+{"id": "ja.lex.verbs.arukimasu", "status": "ok", "ratio": 1.0, "text": "あるきます", "heard": "歩きます"}
+{"id": "ja.lex.verbs.desu", "status": "ok", "ratio": 1.0, "text": "です", "heard": "です。"}
+{"id": "ja.lex.verbs.iimasu", "status": "ok", "ratio": 1.0, "text": "いいます", "heard": "言います"}
+{"id": "ja.lex.verbs.ikimasu", "status": "ok", "ratio": 1.0, "text": "いきます", "heard": "いきます。"}
+{"id": "ja.lex.verbs.imasu", "status": "ok", "ratio": 0.86, "text": "います", "heard": "言います。"}
+{"id": "ja.lex.verbs.kaerimasu", "status": "ok", "ratio": 1.0, "text": "かえります", "heard": "帰ります"}
+{"id": "ja.lex.verbs.kaimono-shimasu", "status": "ok", "ratio": 1.0, "text": "かいものします", "heard": "買い物します"}
+{"id": "ja.lex.verbs.okimasu", "status": "MISMATCH", "text": "おきる", "reasons": ["duration-suspect (2.88s > 2.65s cap)"]}
+{"id": "ja.lex.verbs.kaimasu", "status": "ok", "ratio": 1.0, "text": "かいます", "heard": "買います"}
+{"id": "ja.lex.verbs.kikimasu", "status": "ok", "ratio": 0.89, "text": "ききます", "heard": "聞きまーす"}
+{"id": "ja.lex.verbs.kimasu", "status": "MISMATCH", "ratio": 0.67, "text": "きます", "heard": "します"}
+{"id": "ja.lex.verbs.masu", "status": "ok", "ratio": 1.0, "text": "ます", "heard": "ます"}
+{"id": "ja.lex.verbs.nemasu", "status": "ok", "ratio": 1.0, "text": "ねます", "heard": "寝ます"}
+{"id": "ja.lex.verbs.nomimasu", "status": "ok", "ratio": 1.0, "text": "のみます", "heard": "飲みます"}
+{"id": "ja.lex.verbs.mimasu", "status": "ok", "ratio": 1.0, "text": "みます", "heard": "見ます"}
+{"id": "ja.lex.verbs.wakarimasu", "status": "ok", "ratio": 1.0, "text": "わかります", "heard": "わかります。"}
+{"id": "ja.lex.verbs.tabemasu", "status": "ok", "ratio": 1.0, "text": "たべます", "heard": "食べます"}
+{"id": "ja.lex.verbs.yomimasu", "status": "ok", "ratio": 1.0, "text": "よみます", "heard": "読みます"}
+{"id": "ja.lex.weather.hare", "status": "MISMATCH", "ratio": 0.5, "text": "はれ", "heard": "あれ?"}
+{"id": "ja.lex.weather.ame", "status": "MISMATCH", "ratio": 0.67, "text": "あめ", "heard": "アーメン"}
+{"id": "ja.lex.weather.tenki", "status": "ok", "ratio": 1.0, "text": "てんき", "heard": "天気!"}
+{"id": "ja.lex.weather.yuki", "status": "ok", "ratio": 1.0, "text": "ゆき", "heard": "ゆき"}
+{"id": "ja.lex.weather2.amu", "status": "ok", "ratio": 1.0, "text": "あめ", "heard": "雨"}
+{"id": "ja.lex.weather2.chiisai", "status": "ok", "ratio": 0.75, "text": "ちいさい", "heard": "小さい"}
+{"id": "ja.lex.weather2.hayai", "status": "ok", "ratio": 1.0, "text": "はやい", "heard": "早い"}
+{"id": "ja.lex.weather2.atarashii", "status": "ok", "ratio": 1.0, "text": "あたらしい", "heard": "新しい"}
+{"id": "ja.lex.weather2.kasa", "status": "ok", "ratio": 0.8, "text": "かさ", "heard": "カーサ"}
+{"id": "ja.lex.weather2.kitanai", "status": "ok", "ratio": 1.0, "text": "きたない", "heard": "汚い"}
+{"id": "ja.sent.again-please", "status": "ok", "ratio": 1.0, "text": "もういちど おねがいします", "heard": "もう一度お願いします"}
+{"id": "ja.lex.weather2.mijikai", "status": "ok", "ratio": 1.0, "text": "みじかい", "heard": "短い"}
+{"id": "ja.lex.weather2.ookii", "status": "ok", "ratio": 0.8, "text": "おおきい", "heard": "むっ大きい"}
+{"id": "ja.sent.after-meal", "status": "ok", "ratio": 1.0, "text": "ごちそうさまでした", "heard": "ごちそうさまでした。"}
+{"id": "ja.lex.weather2.osoi", "status": "ok", "ratio": 1.0, "text": "おそい", "heard": "遅い"}
+{"id": "ja.sent.apartment-roomy", "status": "ok", "ratio": 1.0, "text": "あの アパートは ひろいです。", "heard": "あのアパートは広いです"}
+{"id": "ja.sent.buy-bread", "status": "ok", "ratio": 1.0, "text": "パンを かいます", "heard": "パンを買います。"}
+{"id": "ja.sent.book-expensive", "status": "ok", "ratio": 1.0, "text": "この ほんは たかいです", "heard": "この本は高いです。"}
+{"id": "ja.sent.buy-ticket", "status": "ok", "ratio": 1.0, "text": "きっぷ を かいます。", "heard": "切符を買います"}
+{"id": "ja.sent.clean-room", "status": "ok", "ratio": 1.0, "text": "へやを そうじします。", "heard": "部屋を掃除します"}
+{"id": "ja.sent.coach-said", "status": "ok", "ratio": 1.0, "text": "こーちが 「じょうずに なった」と 言いました。", "heard": "コーチが上手になったと言いました"}
+{"id": "ja.sent.come-home", "status": "ok", "ratio": 0.75, "text": "うちへ かえります", "heard": "家へ帰ります。"}
+{"id": "ja.sent.cold-tomorrow", "status": "ok", "ratio": 1.0, "text": "あしたは さむいです", "heard": "明日は寒いです"}
+{"id": "ja.sent.cook-dinner", "status": "ok", "ratio": 0.95, "text": "りょうりを つくります。", "heard": "ん、料理を作ります。"}
+{"id": "ja.sent.concert-fun", "status": "ok", "ratio": 1.0, "text": "コンサートが たのしかったです。", "heard": "コンサートが楽しかったです"}
+{"id": "ja.sent.dislike-coffee", "status": "ok", "ratio": 1.0, "text": "コーヒーが きらいです", "heard": "コーヒーが嫌いです"}
+{"id": "ja.sent.do-laundry", "status": "ok", "ratio": 1.0, "text": "せんたくを します。", "heard": "洗濯をします"}
+{"id": "ja.sent.dont-understand", "status": "ok", "ratio": 0.91, "text": "すみません、わかりません", "heard": "すいません、わかりません。"}
+{"id": "ja.sent.eat-before-words", "status": "ok", "ratio": 1.0, "text": "いただきます", "heard": "いただきます"}
+{"id": "ja.sent.excuse-me", "status": "ok", "ratio": 1.0, "text": "すみません", "heard": "すみません。"}
+{"id": "ja.sent.drink-coffee", "status": "ok", "ratio": 1.0, "text": "コーヒーを のみます", "heard": "コーヒーを飲みます"}
+{"id": "ja.sent.eat-breakfast", "status": "ok", "ratio": 0.8, "text": "あさ、ごはんを たべます", "heard": "朝、ご飯を食べます"}
+{"id": "ja.sent.family-four", "status": "ok", "ratio": 0.95, "text": "かぞくは よにんいます", "heard": "家族は世にいます"}
+{"id": "ja.sent.friend-student", "status": "ok", "ratio": 0.9, "text": "ともだちは がくせいです", "heard": "友達は癖です"}
+{"id": "ja.sent.go-by-bike", "status": "ok", "ratio": 1.0, "text": "じてんしゃ で いきます。", "heard": "自転車で行きます"}
+{"id": "ja.sent.go-school", "status": "ok", "ratio": 1.0, "text": "がっこうへ いきます", "heard": "学校へ行きます"}
+{"id": "ja.sent.go-station", "status": "ok", "ratio": 1.0, "text": "えきへ いきます", "heard": "駅へ行きます。"}
+{"id": "ja.sent.greet-day", "status": "ok", "ratio": 1.0, "text": "こんにちは", "heard": "こんにちは"}
+{"id": "ja.sent.greet-evening", "status": "ok", "ratio": 1.0, "text": "こんばんは", "heard": "こんばんは"}
+{"id": "ja.sent.greet-morning", "status": "ok", "ratio": 1.0, "text": "おはようございます", "heard": "おはようございます"}
+{"id": "ja.sent.greet-night", "status": "ok", "ratio": 1.0, "text": "おやすみなさい", "heard": "おやすみなさい"}
+{"id": "ja.sent.half-past", "status": "ok", "ratio": 0.86, "text": "さんじはんです", "heard": "サンジワンです"}
+{"id": "ja.sent.head-hurts", "status": "ok", "ratio": 1.0, "text": "あたま が いたいです。", "heard": "頭が痛いです"}
+{"id": "ja.sent.here-it-is", "status": "ok", "ratio": 1.0, "text": "ここです", "heard": "ここです"}
+{"id": "ja.sent.how-much", "status": "ok", "ratio": 1.0, "text": "いくらですか", "heard": "いくらですか?"}
+{"id": "ja.sent.hundred-yen", "status": "MISMATCH", "ratio": 0.57, "text": "ひゃくえんです", "heard": "100円です。"}
+{"id": "ja.sent.i-drink-water", "status": "ok", "ratio": 1.0, "text": "わたしは みずを のみます", "heard": "私は水を飲みます"}
+{"id": "ja.sent.i-eat-rice", "status": "ok", "ratio": 0.83, "text": "わたしは ごはんを たべます", "heard": "私はご飯を食べます"}
+{"id": "ja.sent.japan-experience", "status": "ok", "ratio": 0.9, "text": "にほんに いった ことがあります。", "heard": "日本に行ったことがあります。"}
+{"id": "ja.sent.like-music", "status": "ok", "ratio": 1.0, "text": "おんがくが だいすきです。", "heard": "音楽が大好きです。"}
+{"id": "ja.sent.like-tea", "status": "ok", "ratio": 1.0, "text": "わたしは おちゃが すきです", "heard": "私はお茶が好きです"}
+{"id": "ja.sent.listen-news", "status": "ok", "ratio": 1.0, "text": "にゅーすを ききます。", "heard": "ニュースを聞きます"}
+{"id": "ja.sent.meeting-starts", "status": "ok", "ratio": 1.0, "text": "かいぎが はじまります。", "heard": "会議が始まります。"}
+{"id": "ja.sent.my-name-wa", "status": "ok", "ratio": 1.0, "text": "わたしの なまえは たなかです", "heard": "私の名前は田中です"}
+{"id": "ja.sent.my-father-teacher", "status": "ok", "ratio": 1.0, "text": "ちちは せんせいです", "heard": "父は先生です"}
+{"id": "ja.sent.name-desu", "status": "ok", "ratio": 1.0, "text": "たなかです", "heard": "田中です。"}
+{"id": "ja.sent.next-left", "status": "ok", "ratio": 1.0, "text": "つぎ は ひだり です。", "heard": "次は左です。"}
+{"id": "ja.sent.nice-meet", "status": "ok", "ratio": 1.0, "text": "はじめまして", "heard": "はじめまして"}
+{"id": "ja.sent.nice-to-meet", "status": "ok", "ratio": 1.0, "text": "どうぞ よろしく おねがいします", "heard": "どうぞよろしくお願いします"}
+{"id": "ja.sent.open-window", "status": "ok", "ratio": 0.8, "text": "まどを あけます。", "heard": "窓を開けます"}
+{"id": "ja.sent.plane-fly", "status": "ok", "ratio": 0.89, "text": "ひこうき が とびます。", "heard": "飛行機が飛べます"}
+{"id": "ja.sent.put-away", "status": "ok", "ratio": 1.0, "text": "ほんを たなに しまいます。", "heard": "本を棚にしまいます"}
+{"id": "ja.sent.play-soccer", "status": "ok", "ratio": 1.0, "text": "ともだちと さっかーを します。", "heard": "友達とサッカーをします"}
+{"id": "ja.sent.rain-today", "status": "MISMATCH", "ratio": 0.59, "text": "きょうは あめです", "heard": "今日は雨です。"}
+{"id": "ja.sent.rest-today", "status": "MISMATCH", "ratio": 0.63, "text": "きょうは やすみます。", "heard": "今日は休みます"}
+{"id": "ja.sent.rice-delicious", "status": "ok", "ratio": 0.8, "text": "ごはんは おいしいです", "heard": "ご飯は美味しいです"}
+{"id": "ja.sent.see-doctor", "status": "ok", "ratio": 1.0, "text": "いしゃに あいます。", "heard": "医者に会います"}
+{"id": "ja.sent.see-you-tomorrow", "status": "ok", "ratio": 1.0, "text": "またあした", "heard": "また明日"}
+{"id": "ja.sent.station-near", "status": "ok", "ratio": 1.0, "text": "えき は ちかいです。", "heard": "駅は近いです。"}
+{"id": "ja.sent.senpai-kouhai", "status": "ok", "ratio": 0.77, "text": "せんぱいと こうはいが きます。", "heard": "先輩と恋愛が来ます"}
+{"id": "ja.sent.siblings-get-along", "status": "ok", "ratio": 1.0, "text": "きょうだいと なかよく します。", "heard": "兄弟と仲良くします"}
+{"id": "ja.sent.sleep-night", "status": "ok", "ratio": 1.0, "text": "よる、ねます", "heard": "夜、寝ます。"}
+{"id": "ja.sent.slowly-please", "status": "ok", "ratio": 1.0, "text": "ゆっくり はなしてください", "heard": "ゆっくり話してください"}
+{"id": "ja.sent.take-out-trash", "status": "ok", "ratio": 1.0, "text": "ごみを だします。", "heard": "ゴミを出します"}
+{"id": "ja.sent.take-medicine", "status": "ok", "ratio": 1.0, "text": "くすりを のみます。", "heard": "薬を飲みます"}
+{"id": "ja.sent.teacher-teaches", "status": "ok", "ratio": 1.0, "text": "せんせいが おしえます。", "heard": "先生が教えます"}
+{"id": "ja.sent.thanks-polite", "status": "ok", "ratio": 0.87, "text": "ありがとうございます", "heard": "あはは、ありがとうございます。"}
+{"id": "ja.sent.there-is-cat", "status": "ok", "ratio": 1.0, "text": "ねこが います", "heard": "猫がいます"}
+{"id": "ja.sent.that-is-pen", "status": "ok", "ratio": 1.0, "text": "それは ペンです", "heard": "それはペンです。"}
+{"id": "ja.sent.there-is-bag", "status": "ok", "ratio": 1.0, "text": "つくえの うえに かばんが あります", "heard": "机の上にカバンがあります"}
+{"id": "ja.sent.this-is-book", "status": "ok", "ratio": 1.0, "text": "これは ほんです", "heard": "これは本です"}
+{"id": "ja.sent.three-books", "status": "ok", "ratio": 0.75, "text": "ほんを さんさつ かいます", "heard": "ウンオウさん、さつっかいます。"}
+{"id": "ja.sent.three-oclock", "status": "ok", "ratio": 0.86, "text": "いま さんじです", "heard": "暇三時です。"}
+{"id": "ja.sent.tomorrow-tuesday", "status": "ok", "ratio": 1.0, "text": "あしたは かようびです", "heard": "明日は火曜日です。"}
+{"id": "ja.sent.tidy-up", "status": "ok", "ratio": 1.0, "text": "ほんを かたづけます。", "heard": "本を片付けます"}
+{"id": "ja.sent.trip-long", "status": "ok", "ratio": 1.0, "text": "この たび は ながいです。", "heard": "この旅は長いです。"}
+{"id": "ja.sent.two-people", "status": "ok", "ratio": 1.0, "text": "ふたり います", "heard": "二人います。"}
+{"id": "ja.sent.today-monday", "status": "MISMATCH", "ratio": 0.7, "text": "きょうは げつようびです", "heard": "今日は月曜日です"}
+{"id": "ja.sent.train-fast", "status": "ok", "ratio": 1.0, "text": "この でんしゃ は はやいです。", "heard": "この電車は早いです。"}
+{"id": "ja.sent.umbrella-big", "status": "ok", "ratio": 1.0, "text": "その かさは おおきいです", "heard": "その傘は大きいです"}
+{"id": "ja.sent.understand", "status": "ok", "ratio": 1.0, "text": "わかります", "heard": "わかります。"}
+{"id": "ja.sent.wake-up", "status": "MISMATCH", "ratio": 0.69, "text": "まいにち じゅうじにおきます", "heard": "毎日10時に起きます。"}
+{"id": "ja.sent.want-sleep", "status": "ok", "ratio": 1.0, "text": "ねたいです。", "heard": "寝たいです。"}
+{"id": "ja.sent.walk-park", "status": "ok", "ratio": 1.0, "text": "こうえんを あるきます", "heard": "公園を歩きます"}
+{"id": "ja.sent.wash-hands", "status": "ok", "ratio": 1.0, "text": "てを あらいます。", "heard": "手を洗います"}
+{"id": "ja.sent.watch-movie", "status": "ok", "ratio": 1.0, "text": "えいがを みます。", "heard": "映画を見ます"}
+{"id": "ja.sent.weather-good", "status": "MISMATCH", "ratio": 0.72, "text": "きょうは てんきが いいです", "heard": "今日は天気がいいです"}
+{"id": "ja.sent.what-is-this", "status": "ok", "ratio": 1.0, "text": "これは なんですか", "heard": "これは何ですか?"}
+{"id": "ja.sent.where-station", "status": "ok", "ratio": 1.0, "text": "えきは どこですか", "heard": "駅はどこですか?"}
+{"id": "ja.sent.what-time", "status": "ok", "ratio": 1.0, "text": "いま なんじですか", "heard": "今何時ですか?"}

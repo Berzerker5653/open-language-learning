@@ -1,0 +1,143 @@
+{
+ "window": "91-120",
+ "packs": {
+  "ru": {
+   "offer_days": 30,
+   "unique_offer_units": 1,
+   "offer_unit_ids": [
+    "ru.unit.on-ramp.greetings-02"
+   ],
+   "offer_total_due_first": 4021,
+   "offer_total_due_last": 4472,
+   "due_series_sample": [
+    [
+     91,
+     4021
+    ],
+    [
+     92,
+     4050
+    ],
+    [
+     93,
+     4098
+    ],
+    [
+     118,
+     4459
+    ],
+    [
+     119,
+     4471
+    ],
+    [
+     120,
+     4472
+    ]
+   ],
+   "plan_serves": 1206,
+   "plan_kinds": {
+    "review": 910,
+    "introduction": 296
+   },
+   "unique_practice_items": 575,
+   "top_repeated": [
+    [
+     "ru.contrast.palatalization.brat#phonological-discrimination",
+     30
+    ],
+    [
+     "ru.contrast.palatalization.luk#phonological-discrimination",
+     30
+    ],
+    [
+     "ru.contrast.stress.muka#phonological-discrimination",
+     26
+    ],
+    [
+     "ru.orth.cyrillic.i#orthography-recognition",
+     11
+    ],
+    [
+     "ru.orth.cyrillic.kh#orthography-recognition",
+     10
+    ],
+    [
+     "ru.orth.cyrillic.f#orthography-recognition",
+     8
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt1": 407
+  },
+  "ja": {
+   "offer_days": 30,
+   "unique_offer_units": 1,
+   "offer_unit_ids": [
+    "ja.unit.onramp.greeting"
+   ],
+   "offer_total_due_first": 810,
+   "offer_total_due_last": 1038,
+   "due_series_sample": [
+    [
+     91,
+     810
+    ],
+    [
+     92,
+     820
+    ],
+    [
+     93,
+     826
+    ],
+    [
+     118,
+     1008
+    ],
+    [
+     119,
+     1022
+    ],
+    [
+     120,
+     1038
+    ]
+   ],
+   "plan_serves": 1055,
+   "plan_kinds": {
+    "review": 875,
+    "introduction": 180
+   },
+   "unique_practice_items": 641,
+   "top_repeated": [
+    [
+     "ja.sent.after-meal#production-writing",
+     13
+    ],
+    [
+     "ja.sent.after-meal#orthographic-encoding",
+     10
+    ],
+    [
+     "ja.sent.again-please#production-writing",
+     10
+    ],
+    [
+     "ja.orth.hira.ku#orthography-recognition",
+     9
+    ],
+    [
+     "ja.sent.apartment-roomy#production-writing",
+     8
+    ],
+    [
+     "ja.sent.again-please#orthographic-encoding",
+     8
+    ]
+   ],
+   "max_repeats": 13,
+   "repeat_items_gt1": 273
+  }
+ }
+}

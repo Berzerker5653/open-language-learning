@@ -1,0 +1,839 @@
+{"id": "ru.contrast.stress.muka-0", "status": "ok", "ratio": 1.0, "text": "му́ка", "heard": "Мука,"}
+{"id": "ru.contrast.stress.zamok-1", "status": "ok", "ratio": 1.0, "text": "замо́к", "heard": "Замок."}
+{"id": "ru.contrast.palatalization.luk-1", "status": "ok", "ratio": 1.0, "text": "люк", "heard": "Люк."}
+{"id": "ru.contrast.palatalization.brat-0", "status": "ok", "ratio": 1.0, "text": "брат", "heard": "Брат..."}
+{"id": "ru.contrast.stress.muka-1", "status": "ok", "ratio": 1.0, "text": "мука́", "heard": "Мука."}
+{"id": "ru.contrast.stress.zamok-0", "status": "ok", "ratio": 1.0, "text": "за́мок", "heard": "замок."}
+{"id": "ru.contrast.palatalization.brat-1", "status": "ok", "ratio": 1.0, "text": "брать", "heard": "Брать!"}
+{"id": "ru.contrast.palatalization.luk-0", "status": "ok", "ratio": 1.0, "text": "лук", "heard": "Лук."}
+{"id": "ru.contrast.voicing.bp-0", "status": "ok", "ratio": 1.0, "text": "бить", "heard": "Бить."}
+{"id": "ru.contrast.voicing.dt-0", "status": "ok", "ratio": 1.0, "text": "дом", "heard": "Дом."}
+{"id": "ru.contrast.voicing.bp-1", "status": "ok", "ratio": 0.8, "text": "пить", "heard": "Петь."}
+{"id": "ru.contrast.voicing.zhsh-0", "status": "ok", "ratio": 1.0, "text": "жить", "heard": "ЖИТЬ!"}
+{"id": "ru.contrast.voicing.gk-0", "status": "ok", "ratio": 0.86, "text": "год", "heard": "Гоот!"}
+{"id": "ru.contrast.voicing.gk-1", "status": "ok", "ratio": 1.0, "text": "кот", "heard": "Кот."}
+{"id": "ru.lex.argue.utverzhdenie", "status": "ok", "ratio": 1.0, "text": "утверждение", "heard": "Утверждение..."}
+{"id": "ru.contrast.voicing.dt-1", "status": "ok", "ratio": 1.0, "text": "том", "heard": "Том..."}
+{"id": "ru.lex.city.centr", "status": "ok", "ratio": 1.0, "text": "центр", "heard": "Центр!"}
+{"id": "ru.lex.argue.sporit", "status": "ok", "ratio": 1.0, "text": "спорить", "heard": "Спорить?"}
+{"id": "ru.lex.city.chemodan", "status": "ok", "ratio": 1.0, "text": "чемода́н", "heard": "Чемодан."}
+{"id": "ru.lex.city.daleko", "status": "ok", "ratio": 1.0, "text": "далеко́", "heard": "Далеко."}
+{"id": "ru.lex.city.biliet", "status": "ok", "ratio": 0.8, "text": "биле́т", "heard": "Билеут."}
+{"id": "ru.lex.city.biblioteka", "status": "ok", "ratio": 0.85, "text": "библиоте́ка", "heard": "Библиотюка!"}
+{"id": "ru.lex.city.derevo", "status": "ok", "ratio": 1.0, "text": "де́рево", "heard": "Дерево!"}
+{"id": "ru.lex.city.dokument", "status": "ok", "ratio": 1.0, "text": "докуме́нт", "heard": "ДОКУМЕНТ"}
+{"id": "ru.lex.city.fontan", "status": "ok", "ratio": 0.86, "text": "фонта́н", "heard": "Фонтайон!"}
+{"id": "ru.lex.city.ehat", "status": "ok", "ratio": 1.0, "text": "е́хать", "heard": "Ехать!"}
+{"id": "ru.lex.city.doroga", "status": "ok", "ratio": 1.0, "text": "доро́га", "heard": "Дорога."}
+{"id": "ru.lex.city.etazh", "status": "ok", "ratio": 1.0, "text": "эта́ж", "heard": "этаж."}
+{"id": "ru.lex.city.gostinitsa", "status": "ok", "ratio": 1.0, "text": "гости́ница", "heard": "Гостиница!"}
+{"id": "ru.lex.city.idti", "status": "ok", "ratio": 0.92, "text": "идти́", "heard": "Идти о..."}
+{"id": "ru.lex.city.kiosk", "status": "ok", "ratio": 1.0, "text": "кио́ск", "heard": "Киоск."}
+{"id": "ru.lex.city.konechno", "status": "ok", "ratio": 1.0, "text": "коне́чно", "heard": "Конечно!"}
+{"id": "ru.lex.city.koncert", "status": "ok", "ratio": 1.0, "text": "конце́рт", "heard": "концерт."}
+{"id": "ru.lex.city.marshrut", "status": "ok", "ratio": 1.0, "text": "маршру́т", "heard": "Маршрут!"}
+{"id": "ru.lex.city.metro", "status": "ok", "ratio": 0.75, "text": "метро́", "heard": "Метровые..."}
+{"id": "ru.lex.city.nalevo", "status": "ok", "ratio": 1.0, "text": "нале́во", "heard": "налево."}
+{"id": "ru.lex.city.nazad", "status": "ok", "ratio": 1.0, "text": "наза́д", "heard": "назад"}
+{"id": "ru.lex.city.napravo", "status": "ok", "ratio": 0.8, "text": "напра́во", "heard": "На правом."}
+{"id": "ru.lex.city.opozdat", "status": "ok", "ratio": 1.0, "text": "опа́здывать", "heard": "Опаздывать."}
+{"id": "ru.lex.city.passazhir", "status": "ok", "ratio": 1.0, "text": "пассажи́р", "heard": "Пассажир!"}
+{"id": "ru.lex.city.ostanovka", "status": "ok", "ratio": 1.0, "text": "остано́вка", "heard": "Остановка!"}
+{"id": "ru.lex.city.ploshchadka", "status": "ok", "ratio": 1.0, "text": "площа́дка", "heard": "площадка."}
+{"id": "ru.lex.city.perekhod", "status": "ok", "ratio": 0.8, "text": "перехо́д", "heard": "Перехаяд!"}
+{"id": "ru.lex.city.ploshchad", "status": "ok", "ratio": 1.0, "text": "пло́щадь", "heard": "Площадь!"}
+{"id": "ru.lex.city.poezd", "status": "ok", "ratio": 1.0, "text": "по́езд", "heard": "Поезд."}
+{"id": "ru.lex.city.pochti", "status": "ok", "ratio": 1.0, "text": "почти́", "heard": "Почти."}
+{"id": "ru.lex.city.podezd", "status": "ok", "ratio": 1.0, "text": "подъе́зд", "heard": "Подъезд."}
+{"id": "ru.lex.city.povorot", "status": "ok", "ratio": 1.0, "text": "поворо́т", "heard": "поворот"}
+{"id": "ru.lex.city.priyamo", "status": "ok", "ratio": 1.0, "text": "пря́мо", "heard": "Прямо!"}
+{"id": "ru.lex.city.samol", "status": "ok", "ratio": 1.0, "text": "самоле́т", "heard": "«Самолет»."}
+{"id": "ru.lex.city.rayon", "status": "ok", "ratio": 1.0, "text": "райо́н", "heard": "Район."}
+{"id": "ru.lex.city.probka", "status": "ok", "ratio": 1.0, "text": "про́бка", "heard": "Пробка!"}
+{"id": "ru.lex.city.skameyka", "status": "ok", "ratio": 0.84, "text": "скаме́йка", "heard": "скамейкам."}
+{"id": "ru.lex.city.skver", "status": "ok", "ratio": 1.0, "text": "сквер", "heard": "Сквер!"}
+{"id": "ru.lex.city.stadion", "status": "ok", "ratio": 1.0, "text": "стадио́н", "heard": "Стадион."}
+{"id": "ru.lex.city.svetofor", "status": "ok", "ratio": 1.0, "text": "светофо́р", "heard": "Светофор."}
+{"id": "ru.lex.city.tramvay", "status": "ok", "ratio": 1.0, "text": "трамва́й", "heard": "трамвай"}
+{"id": "ru.lex.city.taks", "status": "ok", "ratio": 1.0, "text": "такси́", "heard": "Такси."}
+{"id": "ru.lex.city.velosiped", "status": "ok", "ratio": 1.0, "text": "велосипе́д", "heard": "Велосипед"}
+{"id": "ru.lex.city.vykhod", "status": "ok", "ratio": 0.77, "text": "вы́ход", "heard": "Выехать..."}
+{"id": "ru.lex.city.voditel", "status": "ok", "ratio": 0.9, "text": "води́тель", "heard": "Водивотель."}
+{"id": "ru.lex.city.vystavka", "status": "ok", "ratio": 0.82, "text": "вы́ставка", "heard": "Выг... Ставка!"}
+{"id": "ru.lex.city.vkhod", "status": "ok", "ratio": 0.86, "text": "вход", "heard": "Фот..."}
+{"id": "ru.lex.classroom.chitayte", "status": "ok", "ratio": 1.0, "text": "чита́йте", "heard": "Читайте."}
+{"id": "ru.lex.classroom.bukva", "status": "ok", "ratio": 1.0, "text": "бу́ква", "heard": "Буква."}
+{"id": "ru.lex.classroom.eshchyo-raz", "status": "ok", "ratio": 0.93, "text": "ещё раз", "heard": "И ещё раз..."}
+{"id": "ru.lex.classroom.ne-ponimayu", "status": "ok", "ratio": 1.0, "text": "не понима́ю", "heard": "Не понимаю."}
+{"id": "ru.lex.classroom.pishite", "status": "ok", "ratio": 1.0, "text": "пиши́те", "heard": "Пишите."}
+{"id": "ru.lex.classroom.obyasnite", "status": "ok", "ratio": 1.0, "text": "объясни́те", "heard": "Объясните."}
+{"id": "ru.lex.classroom.pomogite", "status": "ok", "ratio": 1.0, "text": "помоги́те", "heard": "Помогите."}
+{"id": "ru.lex.classroom.povtorite", "status": "ok", "ratio": 1.0, "text": "повтори́те", "heard": "Повторите."}
+{"id": "ru.lex.classroom.slovo", "status": "ok", "ratio": 1.0, "text": "сло́во", "heard": "Слово."}
+{"id": "ru.lex.classroom.vyberite", "status": "ok", "ratio": 0.96, "text": "вы́берите", "heard": "Вы уберите."}
+{"id": "ru.lex.comparisons.blagodarya", "status": "ok", "ratio": 0.8, "text": "благодаря́", "heard": "Благодаря воде."}
+{"id": "ru.lex.comparisons.bolshe", "status": "ok", "ratio": 1.0, "text": "бо́льше", "heard": "Больше."}
+{"id": "ru.lex.comparisons.bystree", "status": "ok", "ratio": 1.0, "text": "быстре́е", "heard": "Быстрее!"}
+{"id": "ru.lex.comparisons.bystro", "status": "ok", "ratio": 1.0, "text": "бы́стро", "heard": "Быстро!"}
+{"id": "ru.lex.comparisons.deshevle", "status": "ok", "ratio": 1.0, "text": "деше́вле", "heard": "Дешевле!"}
+{"id": "ru.lex.comparisons.chem", "status": "ok", "ratio": 1.0, "text": "чем", "heard": "Чем..."}
+{"id": "ru.lex.comparisons.chtoby", "status": "ok", "ratio": 1.0, "text": "что́бы", "heard": "чтобы"}
+{"id": "ru.lex.comparisons.dlinnee", "status": "ok", "ratio": 1.0, "text": "длинне́е", "heard": "Длиннее!"}
+{"id": "ru.lex.comparisons.dorozhe", "status": "ok", "ratio": 1.0, "text": "доро́же", "heard": "дороже."}
+{"id": "ru.lex.comparisons.gonki", "status": "ok", "ratio": 0.8, "text": "го́нки", "heard": "Угоюнки."}
+{"id": "ru.lex.comparisons.huzhe", "status": "ok", "ratio": 1.0, "text": "ху́же", "heard": "Хуже..."}
+{"id": "ru.lex.comparisons.iz-za", "status": "ok", "ratio": 1.0, "text": "и́з-за", "heard": "Из-за..."}
+{"id": "ru.lex.comparisons.interesnee", "status": "ok", "ratio": 1.0, "text": "интересне́е", "heard": "Интереснее."}
+{"id": "ru.lex.comparisons.grustnee", "status": "ok", "ratio": 0.9, "text": "грустне́е", "heard": "Грустневое."}
+{"id": "ru.lex.comparisons.klassnyi", "status": "ok", "ratio": 1.0, "text": "кла́ссный", "heard": "Классный."}
+{"id": "ru.lex.comparisons.korotche", "status": "ok", "ratio": 1.0, "text": "короче́", "heard": "Короче."}
+{"id": "ru.lex.comparisons.legche", "status": "ok", "ratio": 0.75, "text": "ле́гче", "heard": "Лёгче."}
+{"id": "ru.lex.comparisons.medlennee", "status": "ok", "ratio": 1.0, "text": "медле́ннее", "heard": "Медленнее!"}
+{"id": "ru.lex.comparisons.lushche", "status": "ok", "ratio": 0.77, "text": "лу́чше", "heard": "Ааа, лучше!"}
+{"id": "ru.lex.comparisons.medlenno", "status": "ok", "ratio": 1.0, "text": "медле́нно", "heard": "Медленно."}
+{"id": "ru.lex.comparisons.menshe", "status": "ok", "ratio": 1.0, "text": "ме́ньше", "heard": "Меньше."}
+{"id": "ru.lex.comparisons.myagche", "status": "ok", "ratio": 1.0, "text": "мя́гче", "heard": "Мягче!"}
+{"id": "ru.lex.comparisons.otlichnyi", "status": "ok", "ratio": 1.0, "text": "отли́чный", "heard": "Отличный!"}
+{"id": "ru.lex.comparisons.plohoi", "status": "ok", "ratio": 1.0, "text": "плохо́й", "heard": "плохой."}
+{"id": "ru.lex.comparisons.pojetomu", "status": "ok", "ratio": 1.0, "text": "поэ́тому", "heard": "Поэтому..."}
+{"id": "ru.lex.comparisons.poleznee", "status": "ok", "ratio": 0.8, "text": "поле́знее", "heard": "Полезня."}
+{"id": "ru.lex.comparisons.potomu-cto", "status": "ok", "ratio": 1.0, "text": "потому́ что", "heard": "Потому что..."}
+{"id": "ru.lex.comparisons.prichina", "status": "ok", "ratio": 1.0, "text": "причи́на", "heard": "Причина!"}
+{"id": "ru.lex.comparisons.proshche", "status": "ok", "ratio": 1.0, "text": "про́ще", "heard": "Проще."}
+{"id": "ru.lex.comparisons.raznica", "status": "ok", "ratio": 0.8, "text": "ра́зница", "heard": "Раюзница!"}
+{"id": "ru.lex.comparisons.shire", "status": "ok", "ratio": 0.8, "text": "шире́", "heard": "Шири!"}
+{"id": "ru.lex.comparisons.slashche", "status": "ok", "ratio": 1.0, "text": "слаще́", "heard": "Слаще"}
+{"id": "ru.lex.comparisons.slozhnee", "status": "ok", "ratio": 1.0, "text": "сложне́е", "heard": "Сложнее!"}
+{"id": "ru.lex.comparisons.spokoinee", "status": "ok", "ratio": 0.85, "text": "спокойне́е", "heard": "Спокойнее её!"}
+{"id": "ru.lex.comparisons.sravnenie", "status": "ok", "ratio": 0.85, "text": "сравне́ние", "heard": "СРАВНЕЕНИЕ"}
+{"id": "ru.lex.comparisons.sravnit", "status": "ok", "ratio": 0.95, "text": "сравни́ть", "heard": "Сравните!"}
+{"id": "ru.lex.comparisons.svezhee", "status": "ok", "ratio": 0.75, "text": "свеже́е", "heard": "Свежие..."}
+{"id": "ru.lex.comparisons.schastlivee", "status": "ok", "ratio": 1.0, "text": "счастли́вее", "heard": "Счастливее!"}
+{"id": "ru.lex.comparisons.tak-kak", "status": "ok", "ratio": 1.0, "text": "та́к как", "heard": "Так как..."}
+{"id": "ru.lex.comparisons.trevozhnee", "status": "ok", "ratio": 1.0, "text": "трево́жнее", "heard": "тревожнее."}
+{"id": "ru.lex.comparisons.trudnee", "status": "ok", "ratio": 1.0, "text": "трудне́е", "heard": "Труднее!"}
+{"id": "ru.lex.comparisons.tyazhelee", "status": "ok", "ratio": 1.0, "text": "тяжелее́", "heard": "Тяжелее."}
+{"id": "ru.lex.comparisons.uzhe", "status": "ok", "ratio": 1.0, "text": "уже́", "heard": "Уже!"}
+{"id": "ru.lex.comparisons.vazhnee", "status": "ok", "ratio": 0.84, "text": "важне́е", "heard": "Вау, важнее."}
+{"id": "ru.lex.comparisons.veselee", "status": "ok", "ratio": 0.76, "text": "веселе́е", "heard": "Веселит!"}
+{"id": "ru.lex.comparisons.vkusnee", "status": "ok", "ratio": 1.0, "text": "вкусне́е", "heard": "Вкуснее."}
+{"id": "ru.lex.comparisons.vyshe", "status": "ok", "ratio": 0.8, "text": "вы́ше", "heard": "Высших."}
+{"id": "ru.lex.comparisons.yesli", "status": "ok", "ratio": 1.0, "text": "е́сли", "heard": "Если..."}
+{"id": "ru.lex.comparisons.zachem", "status": "ok", "ratio": 1.0, "text": "заче́м", "heard": "Зачем?"}
+{"id": "ru.lex.comparisons.zdorovee", "status": "ok", "ratio": 1.0, "text": "здорове́е", "heard": "Здоровее!"}
+{"id": "ru.lex.critical.rod", "status": "ok", "ratio": 1.0, "text": "род", "heard": "Рот."}
+{"id": "ru.lex.critical2.zal", "status": "ok", "ratio": 0.8, "text": "зал", "heard": "За..."}
+{"id": "ru.lex.culture.kartina", "status": "ok", "ratio": 1.0, "text": "картина", "heard": "Картина."}
+{"id": "ru.lex.everyday.drug", "status": "ok", "ratio": 1.0, "text": "друг", "heard": "Друг..."}
+{"id": "ru.lex.everyday.dom", "status": "ok", "ratio": 1.0, "text": "дом", "heard": "Дом."}
+{"id": "ru.lex.everyday.eto", "status": "ok", "ratio": 0.75, "text": "э́то", "heard": "Эээто..."}
+{"id": "ru.lex.everyday.papa", "status": "ok", "ratio": 0.89, "text": "па́па", "heard": "Пахпа!"}
+{"id": "ru.lex.everyday.mama", "status": "ok", "ratio": 1.0, "text": "ма́ма", "heard": "Мама."}
+{"id": "ru.lex.everyday.kniga", "status": "ok", "ratio": 0.86, "text": "кни́га", "heard": "К-книга!"}
+{"id": "ru.lex.everyday.podruga", "status": "ok", "ratio": 0.86, "text": "подру́га", "heard": "«Подрога...»"}
+{"id": "ru.lex.everyday.stol", "status": "ok", "ratio": 1.0, "text": "стол", "heard": "Стол."}
+{"id": "ru.lex.everyday.ruchka", "status": "ok", "ratio": 1.0, "text": "ру́чка", "heard": "Ручка."}
+{"id": "ru.lex.everyday.stul", "status": "ok", "ratio": 1.0, "text": "стул", "heard": "Стул."}
+{"id": "ru.lex.family.babushka", "status": "ok", "ratio": 0.75, "text": "ба́бушка", "heard": "Боёбушка."}
+{"id": "ru.lex.family.brat", "status": "ok", "ratio": 1.0, "text": "брат", "heard": "Брат..."}
+{"id": "ru.lex.family.chelovek", "status": "ok", "ratio": 1.0, "text": "челове́к", "heard": "Человек."}
+{"id": "ru.lex.family.dedushka", "status": "ok", "ratio": 1.0, "text": "де́душка", "heard": "Дедушка."}
+{"id": "ru.lex.family.delo", "status": "ok", "ratio": 0.91, "text": "де́ло", "heard": "делом."}
+{"id": "ru.lex.family.dengi", "status": "ok", "ratio": 0.75, "text": "де́ньги", "heard": "ДЕЮНЬГИ"}
+{"id": "ru.lex.family.deti", "status": "ok", "ratio": 1.0, "text": "де́ти", "heard": "Дети."}
+{"id": "ru.lex.family.devochka", "status": "ok", "ratio": 1.0, "text": "де́вочка", "heard": "Девочка!"}
+{"id": "ru.lex.family.doch", "status": "ok", "ratio": 1.0, "text": "дочь", "heard": "Дочь."}
+{"id": "ru.lex.family.domashniy", "status": "ok", "ratio": 1.0, "text": "дома́шний", "heard": "Домашний."}
+{"id": "ru.lex.family.druzya", "status": "ok", "ratio": 0.88, "text": "друзья́", "heard": "Друзья, я..."}
+{"id": "ru.lex.family.est", "status": "MISMATCH", "ratio": 0.56, "text": "есть", "heard": "Есть тюрьмы."}
+{"id": "ru.lex.family.klyuch", "status": "ok", "ratio": 1.0, "text": "ключ", "heard": "Ключ."}
+{"id": "ru.lex.family.koshka", "status": "ok", "ratio": 1.0, "text": "ко́шка", "heard": "кошка,"}
+{"id": "ru.lex.family.lyubit", "status": "ok", "ratio": 0.94, "text": "люби́ть", "heard": "Любите."}
+{"id": "ru.lex.family.lyudi", "status": "ok", "ratio": 1.0, "text": "лю́ди", "heard": "Люди"}
+{"id": "ru.lex.family.malchik", "status": "ok", "ratio": 0.78, "text": "ма́льчик", "heard": "Махольчик."}
+{"id": "ru.lex.family.mat", "status": "ok", "ratio": 1.0, "text": "мать", "heard": "Мать."}
+{"id": "ru.lex.family.malenkiy", "status": "ok", "ratio": 1.0, "text": "ма́ленький", "heard": "Маленький."}
+{"id": "ru.lex.family.menya", "status": "ok", "ratio": 0.86, "text": "меня́", "heard": "Меняю."}
+{"id": "ru.lex.family.moy", "status": "ok", "ratio": 1.0, "text": "мой", "heard": "Мой."}
+{"id": "ru.lex.family.muzh", "status": "ok", "ratio": 1.0, "text": "муж", "heard": "Муш."}
+{"id": "ru.lex.family.muzhchina", "status": "ok", "ratio": 0.77, "text": "мужчи́на", "heard": "мужчинам."}
+{"id": "ru.lex.family.nash", "status": "ok", "ratio": 1.0, "text": "наш", "heard": "наш"}
+{"id": "ru.lex.family.roditeli", "status": "ok", "ratio": 0.8, "text": "роди́тели", "heard": "Радиотелия!"}
+{"id": "ru.lex.family.nravitsya", "status": "ok", "ratio": 1.0, "text": "нра́вится", "heard": "Нравится."}
+{"id": "ru.lex.family.rebenok", "status": "ok", "ratio": 1.0, "text": "ребе́нок", "heard": "Ребенок"}
+{"id": "ru.lex.family.otec", "status": "ok", "ratio": 1.0, "text": "оте́ц", "heard": "Отец."}
+{"id": "ru.lex.family.rodstvennik", "status": "ok", "ratio": 1.0, "text": "ро́дственник", "heard": "Родственник."}
+{"id": "ru.lex.family.rodstvennitsa", "status": "ok", "ratio": 0.85, "text": "ро́дственница", "heard": "Проёдственница!"}
+{"id": "ru.lex.family.sem-ya", "status": "ok", "ratio": 1.0, "text": "семья́", "heard": "Семья!"}
+{"id": "ru.lex.family.semeynyy", "status": "ok", "ratio": 1.0, "text": "семе́йный", "heard": "Семейный"}
+{"id": "ru.lex.family.sobaka", "status": "ok", "ratio": 1.0, "text": "соба́ка", "heard": "Собака."}
+{"id": "ru.lex.family.sestra", "status": "ok", "ratio": 1.0, "text": "сестра́", "heard": "Сестра!"}
+{"id": "ru.lex.family.sosed", "status": "ok", "ratio": 1.0, "text": "сосе́д", "heard": "сосед."}
+{"id": "ru.lex.family.sumka", "status": "ok", "ratio": 1.0, "text": "су́мка", "heard": "Сумка."}
+{"id": "ru.lex.family.syn", "status": "ok", "ratio": 1.0, "text": "сын", "heard": "Сын..."}
+{"id": "ru.lex.family.tebya", "status": "ok", "ratio": 1.0, "text": "тебя́", "heard": "Тебя..."}
+{"id": "ru.lex.family.tvoy", "status": "ok", "ratio": 1.0, "text": "твой", "heard": "Твой!"}
+{"id": "ru.lex.family.u-menya", "status": "ok", "ratio": 0.92, "text": "у меня́", "heard": "меня."}
+{"id": "ru.lex.family.vremya", "status": "ok", "ratio": 1.0, "text": "вре́мя", "heard": "Время."}
+{"id": "ru.lex.family.veshch", "status": "ok", "ratio": 1.0, "text": "вещь", "heard": "ВЕЩ."}
+{"id": "ru.lex.family.vnuchka", "status": "ok", "ratio": 1.0, "text": "вну́чка", "heard": "Внучка"}
+{"id": "ru.lex.family.vnuk", "status": "ok", "ratio": 1.0, "text": "внук", "heard": "Внук."}
+{"id": "ru.lex.family.yego", "status": "ok", "ratio": 0.89, "text": "его́", "heard": "И его!"}
+{"id": "ru.lex.family.zhena", "status": "ok", "ratio": 0.89, "text": "жена́", "heard": "Жена у..."}
+{"id": "ru.lex.family.yey", "status": "ok", "ratio": 1.0, "text": "ее́", "heard": "ее."}
+{"id": "ru.lex.family.zhenshchina", "status": "ok", "ratio": 1.0, "text": "же́нщина", "heard": "Женщина!"}
+{"id": "ru.lex.family.zhivotnoe", "status": "ok", "ratio": 0.8, "text": "живо́тное", "heard": "ЖИВОЙ ОТНЫЕ"}
+{"id": "ru.lex.food.banan", "status": "ok", "ratio": 1.0, "text": "бана́н", "heard": "Банан."}
+{"id": "ru.lex.food.bliny", "status": "ok", "ratio": 1.0, "text": "блины́", "heard": "Блины."}
+{"id": "ru.lex.food.cena", "status": "ok", "ratio": 0.83, "text": "цена́", "heard": "Цена ю."}
+{"id": "ru.lex.food.desert", "status": "ok", "ratio": 1.0, "text": "десе́рт", "heard": "Десерт."}
+{"id": "ru.lex.food.butylka", "status": "ok", "ratio": 1.0, "text": "буты́лка", "heard": "Бутылка."}
+{"id": "ru.lex.food.frukty", "status": "ok", "ratio": 1.0, "text": "фру́кты", "heard": "Фрукты."}
+{"id": "ru.lex.family.znakomyy", "status": "ok", "ratio": 0.82, "text": "знако́мый", "heard": "Знака омый!"}
+{"id": "ru.lex.food.eda", "status": "ok", "ratio": 0.8, "text": "еда́", "heard": "Едаю."}
+{"id": "ru.lex.food.golodny", "status": "ok", "ratio": 0.78, "text": "голо́дный", "heard": "Голоёдный"}
+{"id": "ru.lex.food.hleb", "status": "ok", "ratio": 1.0, "text": "хлеб", "heard": "Хлеб."}
+{"id": "ru.lex.food.karta", "status": "ok", "ratio": 1.0, "text": "карто́фель", "heard": "Картофел."}
+{"id": "ru.lex.food.kafe", "status": "ok", "ratio": 1.0, "text": "кафе́", "heard": "Кафе!"}
+{"id": "ru.lex.food.jajco", "status": "ok", "ratio": 1.0, "text": "яйцо́", "heard": "Яйцо!"}
+{"id": "ru.lex.food.kefir", "status": "ok", "ratio": 1.0, "text": "кефи́р", "heard": "Кефир."}
+{"id": "ru.lex.food.kasha", "status": "ok", "ratio": 1.0, "text": "ка́ша", "heard": "каша."}
+{"id": "ru.lex.food.kholshch", "status": "ok", "ratio": 1.0, "text": "борщ", "heard": "Борщ."}
+{"id": "ru.lex.food.maslo", "status": "ok", "ratio": 0.8, "text": "ма́сло", "heard": "Масла."}
+{"id": "ru.lex.food.kolbasa", "status": "ok", "ratio": 0.82, "text": "колбаса́", "heard": "Колбаса это?"}
+{"id": "ru.lex.food.konfeta", "status": "ok", "ratio": 0.82, "text": "конфе́та", "heard": "Конфиота."}
+{"id": "ru.lex.food.kuritsa", "status": "ok", "ratio": 1.0, "text": "ку́рица", "heard": "Курица..."}
+{"id": "ru.lex.food.kushat", "status": "ok", "ratio": 1.0, "text": "ку́шать", "heard": "Кушать."}
+{"id": "ru.lex.food.menu", "status": "ok", "ratio": 1.0, "text": "меню́", "heard": "Меню!"}
+{"id": "ru.lex.food.muka", "status": "ok", "ratio": 1.0, "text": "му́ка", "heard": "Мука."}
+{"id": "ru.lex.food.med", "status": "ok", "ratio": 0.75, "text": "ме́д", "heard": "Нет!"}
+{"id": "ru.lex.food.pit", "status": "ok", "ratio": 1.0, "text": "пить", "heard": "Пить!"}
+{"id": "ru.lex.food.myaso", "status": "ok", "ratio": 0.8, "text": "мя́со", "heard": "Мяса."}
+{"id": "ru.lex.food.ovoshchi", "status": "ok", "ratio": 0.83, "text": "о́вощи", "heard": "Ой, овощи!"}
+{"id": "ru.lex.food.pelmeni", "status": "ok", "ratio": 0.86, "text": "пельме́ни", "heard": "Пельменье."}
+{"id": "ru.lex.food.porciya", "status": "ok", "ratio": 0.89, "text": "по́рция", "heard": "Пайорция!"}
+{"id": "ru.lex.food.povar", "status": "ok", "ratio": 1.0, "text": "по́вар", "heard": "Повар."}
+{"id": "ru.lex.food.moloko", "status": "ok", "ratio": 0.92, "text": "молоко́", "heard": "Молоко-и."}
+{"id": "ru.lex.food.restoran", "status": "ok", "ratio": 1.0, "text": "рестора́н", "heard": "ресторан"}
+{"id": "ru.lex.food.salat", "status": "ok", "ratio": 1.0, "text": "сала́т", "heard": "Салат."}
+{"id": "ru.lex.food.ryba", "status": "ok", "ratio": 1.0, "text": "ры́ба", "heard": "Рыба..."}
+{"id": "ru.lex.food.schet", "status": "ok", "ratio": 1.0, "text": "сче́т", "heard": "Счет."}
+{"id": "ru.lex.food.skolko", "status": "ok", "ratio": 0.83, "text": "ско́лько", "heard": "Сколка."}
+{"id": "ru.lex.food.sir", "status": "ok", "ratio": 1.0, "text": "сыр", "heard": "Сыр"}
+{"id": "ru.lex.food.smetana", "status": "ok", "ratio": 1.0, "text": "смета́на", "heard": "Сметана."}
+{"id": "ru.lex.food.sok", "status": "ok", "ratio": 1.0, "text": "сок", "heard": "Сок!"}
+{"id": "ru.lex.food.sahar", "status": "ok", "ratio": 0.77, "text": "са́хар", "heard": "Сау-хааар!"}
+{"id": "ru.lex.food.sol", "status": "ok", "ratio": 1.0, "text": "соль", "heard": "Соль."}
+{"id": "ru.lex.food.stakan", "status": "ok", "ratio": 1.0, "text": "стака́н", "heard": "Стакан."}
+{"id": "ru.lex.food.sup", "status": "ok", "ratio": 1.0, "text": "суп", "heard": "Суп."}
+{"id": "ru.lex.food.tort", "status": "ok", "ratio": 1.0, "text": "торт", "heard": "Торт!"}
+{"id": "ru.lex.food.tvarog", "status": "ok", "ratio": 0.83, "text": "творо́г", "heard": "Дворог."}
+{"id": "ru.lex.food.uzhin", "status": "ok", "ratio": 1.0, "text": "у́жин", "heard": "Ужин!"}
+{"id": "ru.lex.food.varene", "status": "ok", "ratio": 1.0, "text": "варе́нье", "heard": "Варенье."}
+{"id": "ru.lex.food.vkusno", "status": "ok", "ratio": 1.0, "text": "вку́сно", "heard": "Вкусно!"}
+{"id": "ru.lex.food.yabloko", "status": "ok", "ratio": 1.0, "text": "я́блоко", "heard": "Яблоко."}
+{"id": "ru.lex.food.voda", "status": "ok", "ratio": 1.0, "text": "вода́", "heard": "Вода."}
+{"id": "ru.lex.food.zakaz", "status": "ok", "ratio": 1.0, "text": "зака́з", "heard": "заказ."}
+{"id": "ru.lex.greetings.da", "status": "ok", "ratio": 1.0, "text": "да", "heard": "Да."}
+{"id": "ru.lex.greetings.do-svidaniya", "status": "ok", "ratio": 1.0, "text": "до свида́ния", "heard": "До свидания."}
+{"id": "ru.lex.greetings.dobroe-utro", "status": "ok", "ratio": 0.92, "text": "до́брое у́тро", "heard": "До ёбрае утро."}
+{"id": "ru.lex.greetings.dobryy-vecher", "status": "ok", "ratio": 1.0, "text": "до́брый ве́чер", "heard": "Добрый вечер!"}
+{"id": "ru.lex.greetings.dobryy-den", "status": "ok", "ratio": 1.0, "text": "до́брый день", "heard": "Добрый день!"}
+{"id": "ru.lex.greetings.izvinite", "status": "ok", "ratio": 1.0, "text": "извини́те", "heard": "Извинете..."}
+{"id": "ru.lex.greetings.net", "status": "ok", "ratio": 1.0, "text": "нет", "heard": "Нет."}
+{"id": "ru.lex.greetings.pozhaluysta", "status": "ok", "ratio": 1.0, "text": "пожа́луйста", "heard": "Пожалуйста."}
+{"id": "ru.lex.greetings.spasibo", "status": "ok", "ratio": 1.0, "text": "спаси́бо", "heard": "Спасибо."}
+{"id": "ru.lex.greetings.zdravstvuyte", "status": "ok", "ratio": 0.79, "text": "здра́вствуйте", "heard": "Здрааевствуйте!"}
+{"id": "ru.lex.home.apteka", "status": "ok", "ratio": 0.88, "text": "апте́ка", "heard": "Аптевока!"}
+{"id": "ru.lex.home.balkon", "status": "ok", "ratio": 1.0, "text": "балко́н", "heard": "Балкон."}
+{"id": "ru.lex.home.avtobus", "status": "ok", "ratio": 0.8, "text": "авто́бус", "heard": "Автогвуз..."}
+{"id": "ru.lex.home.bank", "status": "ok", "ratio": 1.0, "text": "банк", "heard": "Банк!"}
+{"id": "ru.lex.home.bolnitsa", "status": "ok", "ratio": 1.0, "text": "больни́ца", "heard": "больница."}
+{"id": "ru.lex.home.botinki", "status": "ok", "ratio": 1.0, "text": "боти́нки", "heard": "Ботинки."}
+{"id": "ru.lex.home.chashka", "status": "ok", "ratio": 0.93, "text": "ча́шка", "heard": "ЧАЙШКА"}
+{"id": "ru.lex.home.chaynik", "status": "ok", "ratio": 1.0, "text": "ча́йник", "heard": "Чайник."}
+{"id": "ru.lex.home.dver", "status": "ok", "ratio": 1.0, "text": "дверь", "heard": "Дверь."}
+{"id": "ru.lex.home.dvor", "status": "ok", "ratio": 1.0, "text": "двор", "heard": "Двор..."}
+{"id": "ru.lex.home.komnata", "status": "ok", "ratio": 0.75, "text": "ко́мната", "heard": "Каемната..."}
+{"id": "ru.lex.home.komod", "status": "ok", "ratio": 1.0, "text": "комо́д", "heard": "комод."}
+{"id": "ru.lex.home.holodilnik", "status": "ok", "ratio": 0.92, "text": "холоди́льник", "heard": "ХОЛОДЕЛЬНИК"}
+{"id": "ru.lex.home.kovyor", "status": "ok", "ratio": 0.83, "text": "кове́р", "heard": "Ковет."}
+{"id": "ru.lex.home.krovat", "status": "ok", "ratio": 0.75, "text": "крова́ть", "heard": "КРАВАЯТЬ"}
+{"id": "ru.lex.home.kuhnya", "status": "ok", "ratio": 1.0, "text": "ку́хня", "heard": "Кухня!"}
+{"id": "ru.lex.home.lampa", "status": "ok", "ratio": 1.0, "text": "ла́мпа", "heard": "Лампа."}
+{"id": "ru.lex.home.kurtka", "status": "ok", "ratio": 1.0, "text": "ку́ртка", "heard": "Куртка..."}
+{"id": "ru.lex.home.lestnica", "status": "ok", "ratio": 0.9, "text": "ле́стница", "heard": "Лёстница."}
+{"id": "ru.lex.home.les", "status": "ok", "ratio": 1.0, "text": "лес", "heard": "Лес."}
+{"id": "ru.lex.home.lozhka", "status": "ok", "ratio": 1.0, "text": "ло́жка", "heard": "Лошка."}
+{"id": "ru.lex.home.magazin", "status": "ok", "ratio": 1.0, "text": "магази́н", "heard": "Магазин."}
+{"id": "ru.lex.home.mashina", "status": "ok", "ratio": 1.0, "text": "маши́на", "heard": "Машина."}
+{"id": "ru.lex.home.more", "status": "ok", "ratio": 1.0, "text": "мо́ре", "heard": "Море."}
+{"id": "ru.lex.home.most", "status": "ok", "ratio": 1.0, "text": "мост", "heard": "мост"}
+{"id": "ru.lex.home.muzey", "status": "ok", "ratio": 1.0, "text": "музе́й", "heard": "Музей!"}
+{"id": "ru.lex.home.obuv", "status": "ok", "ratio": 0.8, "text": "о́бувь", "heard": "Ой, обувь!"}
+{"id": "ru.lex.home.palto", "status": "ok", "ratio": 0.83, "text": "пальто́", "heard": "Пальтою."}
+{"id": "ru.lex.home.okno", "status": "ok", "ratio": 1.0, "text": "окно́", "heard": "окно"}
+{"id": "ru.lex.home.peredaya", "status": "ok", "ratio": 0.82, "text": "прихо́жая", "heard": "Прихоёжая!"}
+{"id": "ru.lex.home.park", "status": "ok", "ratio": 1.0, "text": "парк", "heard": "ПАРК"}
+{"id": "ru.lex.home.plita", "status": "ok", "ratio": 1.0, "text": "плита́", "heard": "плита."}
+{"id": "ru.lex.home.pol", "status": "ok", "ratio": 0.8, "text": "пол", "heard": "Ол."}
+{"id": "ru.lex.home.reka", "status": "ok", "ratio": 0.8, "text": "река́", "heard": "Рика."}
+{"id": "ru.lex.home.rynok", "status": "ok", "ratio": 1.0, "text": "ры́нок", "heard": "Рынок."}
+{"id": "ru.lex.home.sad", "status": "ok", "ratio": 1.0, "text": "сад", "heard": "Сад."}
+{"id": "ru.lex.home.shkaf", "status": "ok", "ratio": 1.0, "text": "шкаф", "heard": "Шкаф."}
+{"id": "ru.lex.home.spalnya", "status": "ok", "ratio": 1.0, "text": "спа́льня", "heard": "Спальня!"}
+{"id": "ru.lex.home.stanciya", "status": "ok", "ratio": 1.0, "text": "ста́нция", "heard": "Станция"}
+{"id": "ru.lex.home.potolok", "status": "ok", "ratio": 0.88, "text": "потоло́к", "heard": "Потолойок..."}
+{"id": "ru.lex.home.stena", "status": "ok", "ratio": 0.88, "text": "стена́", "heard": "Стеная"}
+{"id": "ru.lex.home.tarelka", "status": "ok", "ratio": 1.0, "text": "таре́лка", "heard": "Тарелка."}
+{"id": "ru.lex.home.tapki", "status": "ok", "ratio": 0.77, "text": "та́пки", "heard": "Таупки."}
+{"id": "ru.lex.home.teatr", "status": "ok", "ratio": 1.0, "text": "теа́тр", "heard": "Театр."}
+{"id": "ru.lex.home.televizor", "status": "ok", "ratio": 0.77, "text": "телеви́зор", "heard": "ТЕЛЕВЕСАРЬ"}
+{"id": "ru.lex.home.vannaya", "status": "ok", "ratio": 0.86, "text": "ва́нная", "heard": "банная"}
+{"id": "ru.lex.home.veshalka", "status": "ok", "ratio": 1.0, "text": "ве́шалка", "heard": "Вешалка."}
+{"id": "ru.lex.home.vilka", "status": "ok", "ratio": 1.0, "text": "ви́лка", "heard": "Вилка."}
+{"id": "ru.lex.home.zanaveski", "status": "ok", "ratio": 1.0, "text": "занаве́ски", "heard": "занавески."}
+{"id": "ru.lex.housing.stul", "status": "ok", "ratio": 0.75, "text": "стул", "heard": "Стух."}
+{"id": "ru.lex.home.zerkalo", "status": "ok", "ratio": 0.78, "text": "зе́ркало", "heard": "Зеееркало!"}
+{"id": "ru.lex.instructions.akkuratno", "status": "ok", "ratio": 0.9, "text": "а́ккуратно", "heard": "Ай, аккуратно."}
+{"id": "ru.lex.instructions.bbumaga", "status": "ok", "ratio": 0.83, "text": "бума́га", "heard": "Бумуга."}
+{"id": "ru.lex.instructions.chast", "status": "ok", "ratio": 0.86, "text": "часть", "heard": "Честь!"}
+{"id": "ru.lex.instructions.dalee", "status": "ok", "ratio": 1.0, "text": "да́лее", "heard": "Далее."}
+{"id": "ru.lex.instructions.derzhat", "status": "ok", "ratio": 0.89, "text": "держа́ть", "heard": "Держайте!"}
+{"id": "ru.lex.instructions.detal", "status": "ok", "ratio": 0.83, "text": "дета́ль", "heard": "Диталь!"}
+{"id": "ru.lex.instructions.gotovo", "status": "ok", "ratio": 1.0, "text": "го́тово", "heard": "Готово."}
+{"id": "ru.lex.instructions.gubka", "status": "ok", "ratio": 1.0, "text": "гу́бка", "heard": "Губка!"}
+{"id": "ru.lex.instructions.instrukciya", "status": "ok", "ratio": 0.92, "text": "инстру́кция", "heard": "Инструюкция."}
+{"id": "ru.lex.instructions.gvozd", "status": "ok", "ratio": 1.0, "text": "гвоздь", "heard": "Гвоздь."}
+{"id": "ru.lex.instructions.instrument", "status": "ok", "ratio": 1.0, "text": "инструме́нт", "heard": "инструмент."}
+{"id": "ru.lex.instructions.itog", "status": "ok", "ratio": 1.0, "text": "ито́г", "heard": "Итог."}
+{"id": "ru.lex.instructions.lineika", "status": "ok", "ratio": 0.8, "text": "лине́йка", "heard": "Линияйка!"}
+{"id": "ru.lex.instructions.medlennyi", "status": "ok", "ratio": 0.83, "text": "ме́дленный", "heard": "Меёдленный."}
+{"id": "ru.lex.instructions.molotok", "status": "ok", "ratio": 0.75, "text": "молото́к", "heard": "МОЛОТАЯК!"}
+{"id": "ru.lex.instructions.narezat", "status": "ok", "ratio": 1.0, "text": "наре́зать", "heard": "Нарезать."}
+{"id": "ru.lex.instructions.ostorozhno", "status": "ok", "ratio": 1.0, "text": "осто́рожно", "heard": "Осторожно."}
+{"id": "ru.lex.instructions.nazhat", "status": "ok", "ratio": 1.0, "text": "нажа́ть", "heard": "Нажать!"}
+{"id": "ru.lex.instructions.nozhnicy", "status": "ok", "ratio": 1.0, "text": "но́жницы", "heard": "Ножницы."}
+{"id": "ru.lex.instructions.otkryt", "status": "ok", "ratio": 1.0, "text": "откры́ть", "heard": "Открыть."}
+{"id": "ru.lex.instructions.otvyortka", "status": "ok", "ratio": 0.94, "text": "отве́ртка", "heard": "Ответка!"}
+{"id": "ru.lex.instructions.peremeshat", "status": "ok", "ratio": 1.0, "text": "перемеша́ть", "heard": "перемешать."}
+{"id": "ru.lex.instructions.pochinit", "status": "ok", "ratio": 0.78, "text": "почини́ть", "heard": "Починь и отя."}
+{"id": "ru.lex.instructions.posolit", "status": "ok", "ratio": 0.95, "text": "посоли́ть", "heard": "Посолите."}
+{"id": "ru.lex.instructions.poperchit", "status": "ok", "ratio": 0.92, "text": "попе́рчить", "heard": "А попечить?"}
+{"id": "ru.lex.instructions.proverit", "status": "ok", "ratio": 1.0, "text": "прове́рить", "heard": "Проверить!"}
+{"id": "ru.lex.instructions.pravilo", "status": "ok", "ratio": 0.88, "text": "пра́вило", "heard": "Правила."}
+{"id": "ru.lex.instructions.pylesos", "status": "ok", "ratio": 1.0, "text": "пылесо́с", "heard": "Пылесос."}
+{"id": "ru.lex.instructions.razogret", "status": "ok", "ratio": 0.82, "text": "разогре́ть", "heard": "Разогрелось!"}
+{"id": "ru.lex.instructions.remont", "status": "ok", "ratio": 0.77, "text": "ремо́нт", "heard": "Римон!"}
+{"id": "ru.lex.instructions.rezat", "status": "ok", "ratio": 1.0, "text": "ре́зать", "heard": "резать."}
+{"id": "ru.lex.instructions.shag", "status": "ok", "ratio": 1.0, "text": "шаг", "heard": "Шаг!"}
+{"id": "ru.lex.instructions.skotch", "status": "ok", "ratio": 0.92, "text": "скотч", "heard": "Скочь."}
+{"id": "ru.lex.instructions.shema", "status": "ok", "ratio": 1.0, "text": "схе́ма", "heard": "Схема."}
+{"id": "ru.lex.instructions.sledovat", "status": "ok", "ratio": 1.0, "text": "сле́довать", "heard": "Следовать!"}
+{"id": "ru.lex.instructions.silno", "status": "ok", "ratio": 1.0, "text": "си́льно", "heard": "Сильно."}
+{"id": "ru.lex.instructions.slomannyi", "status": "ok", "ratio": 1.0, "text": "сло́манный", "heard": "Сломанный."}
+{"id": "ru.lex.instructions.sredstvo", "status": "ok", "ratio": 0.9, "text": "сре́дство", "heard": "Сряетство."}
+{"id": "ru.lex.instructions.sobrat", "status": "ok", "ratio": 1.0, "text": "собра́ть", "heard": "Собрать!"}
+{"id": "ru.lex.instructions.vint", "status": "ok", "ratio": 1.0, "text": "винт", "heard": "Винт!"}
+{"id": "ru.lex.instructions.vklyuchit", "status": "ok", "ratio": 0.8, "text": "включи́ть", "heard": "Включи!"}
+{"id": "ru.lex.instructions.vyklyuchit", "status": "ok", "ratio": 1.0, "text": "вы́ключить", "heard": "Выключить!"}
+{"id": "ru.lex.instructions.vnimatelno", "status": "ok", "ratio": 0.85, "text": "внима́тельно", "heard": "Внимаетельно."}
+{"id": "ru.lex.instructions.vymyt", "status": "ok", "ratio": 1.0, "text": "вы́мыть", "heard": "вымыть."}
+{"id": "ru.lex.instructions.zadanie", "status": "ok", "ratio": 1.0, "text": "зада́ние", "heard": "Задание"}
+{"id": "ru.lex.instructions.vyteret", "status": "ok", "ratio": 1.0, "text": "вы́тереть", "heard": "Вытереть."}
+{"id": "ru.lex.instructions.vypolnit", "status": "ok", "ratio": 0.9, "text": "вы́полнить", "heard": "Выпульнить."}
+{"id": "ru.lex.instructions.zakryt", "status": "ok", "ratio": 1.0, "text": "закры́ть", "heard": "закрыть"}
+{"id": "ru.lex.instructions.zamenit", "status": "ok", "ratio": 1.0, "text": "замени́ть", "heard": "заменить."}
+{"id": "ru.lex.instructions.zatem", "status": "ok", "ratio": 1.0, "text": "зате́м", "heard": "Затем..."}
+{"id": "ru.lex.messages.golos", "status": "ok", "ratio": 1.0, "text": "го́лос", "heard": "Голос."}
+{"id": "ru.lex.messages.govorit", "status": "ok", "ratio": 0.82, "text": "говори́ть", "heard": "Говорят."}
+{"id": "ru.lex.messages.kazhetsya", "status": "ok", "ratio": 0.8, "text": "каза́ться", "heard": "Казайца."}
+{"id": "ru.lex.messages.ideya", "status": "ok", "ratio": 0.83, "text": "иде́я", "heard": "Идяя!"}
+{"id": "ru.lex.messages.konvert", "status": "ok", "ratio": 0.78, "text": "конве́рт", "heard": "Конвейард"}
+{"id": "ru.lex.messages.nabirat", "status": "ok", "ratio": 1.0, "text": "набира́ть", "heard": "набирать."}
+{"id": "ru.lex.messages.otpravit", "status": "ok", "ratio": 0.92, "text": "отправля́ть", "heard": "отправляйте."}
+{"id": "ru.lex.messages.neudobno", "status": "ok", "ratio": 1.0, "text": "неудо́бно", "heard": "Неудобно."}
+{"id": "ru.lex.messages.otkaz", "status": "ok", "ratio": 1.0, "text": "отка́з", "heard": "Отказ."}
+{"id": "ru.lex.messages.otvechat", "status": "ok", "ratio": 0.87, "text": "отвеча́ть", "heard": "Отвечает!"}
+{"id": "ru.lex.messages.otvet", "status": "ok", "ratio": 0.86, "text": "отве́т", "heard": "Отвезет!"}
+{"id": "ru.lex.messages.ozhidaet", "status": "ok", "ratio": 0.88, "text": "ожида́ть", "heard": "ОЖИДАЮТЬ!"}
+{"id": "ru.lex.messages.pismo", "status": "ok", "ratio": 1.0, "text": "письмо́", "heard": "Письмо."}
+{"id": "ru.lex.messages.poluchat", "status": "ok", "ratio": 1.0, "text": "получа́ть", "heard": "Получать."}
+{"id": "ru.lex.messages.poka", "status": "ok", "ratio": 1.0, "text": "пока́", "heard": "Пока!"}
+{"id": "ru.lex.messages.povod", "status": "ok", "ratio": 1.0, "text": "по́вод", "heard": "Повод."}
+{"id": "ru.lex.messages.pozdravlenie", "status": "ok", "ratio": 1.0, "text": "поздравле́ние", "heard": "Поздравление!"}
+{"id": "ru.lex.messages.pravda", "status": "ok", "ratio": 1.0, "text": "пра́вда", "heard": "Правда."}
+{"id": "ru.lex.messages.predlozhenie", "status": "ok", "ratio": 1.0, "text": "предложе́ние", "heard": "Предложение."}
+{"id": "ru.lex.messages.priglasit", "status": "ok", "ratio": 0.83, "text": "приглаша́ть", "heard": "Приглашай под..."}
+{"id": "ru.lex.messages.privet", "status": "ok", "ratio": 1.0, "text": "приве́т", "heard": "Привет!"}
+{"id": "ru.lex.messages.razreshenie", "status": "ok", "ratio": 1.0, "text": "разреше́ние", "heard": "Разрешение!"}
+{"id": "ru.lex.messages.sluchay", "status": "ok", "ratio": 1.0, "text": "слу́чай", "heard": "случай."}
+{"id": "ru.lex.messages.skazat", "status": "ok", "ratio": 1.0, "text": "сказа́ть", "heard": "сказать"}
+{"id": "ru.lex.messages.slushat", "status": "ok", "ratio": 0.86, "text": "слу́шать", "heard": "Слышать!"}
+{"id": "ru.lex.messages.sms", "status": "ok", "ratio": 0.83, "text": "смс", "heard": "Эсэмос."}
+{"id": "ru.lex.messages.soglasen", "status": "ok", "ratio": 1.0, "text": "согла́сен", "heard": "Согласен..."}
+{"id": "ru.lex.messages.soobshchenie", "status": "ok", "ratio": 1.0, "text": "сообще́ние", "heard": "Сообщение!"}
+{"id": "ru.lex.messages.soglasie", "status": "ok", "ratio": 0.84, "text": "согла́сие", "heard": "Согласен!"}
+{"id": "ru.lex.messages.sozvon", "status": "ok", "ratio": 0.77, "text": "со́звон", "heard": "С озвом!"}
+{"id": "ru.lex.messages.sprosit", "status": "ok", "ratio": 0.8, "text": "спроси́ть", "heard": "Спроси, Ёть!"}
+{"id": "ru.lex.messages.svoboden", "status": "ok", "ratio": 1.0, "text": "свобо́ден", "heard": "Свободен."}
+{"id": "ru.lex.messages.tekst", "status": "ok", "ratio": 1.0, "text": "текст", "heard": "Текст."}
+{"id": "ru.lex.messages.tema", "status": "ok", "ratio": 1.0, "text": "те́ма", "heard": "Тема."}
+{"id": "ru.lex.messages.udobno", "status": "ok", "ratio": 0.8, "text": "удо́бно", "heard": "Мудоебно."}
+{"id": "ru.lex.messages.udachi", "status": "ok", "ratio": 1.0, "text": "уда́чи", "heard": "Удачи."}
+{"id": "ru.lex.messages.vopros", "status": "ok", "ratio": 1.0, "text": "вопро́с", "heard": "Вопрос."}
+{"id": "ru.lex.messages.zanyat", "status": "ok", "ratio": 0.86, "text": "заня́т", "heard": "Заня, вот."}
+{"id": "ru.lex.messages.zapiska", "status": "ok", "ratio": 1.0, "text": "запи́ска", "heard": "Записка."}
+{"id": "ru.lex.messages2.abzac", "status": "ok", "ratio": 1.0, "text": "абза́ц", "heard": "Абзац."}
+{"id": "ru.lex.messages2.dogadatsya", "status": "ok", "ratio": 1.0, "text": "догада́ться", "heard": "догадаться."}
+{"id": "ru.lex.messages.zvonok", "status": "ok", "ratio": 1.0, "text": "звоно́к", "heard": "Звонок."}
+{"id": "ru.lex.messages2.epizod", "status": "ok", "ratio": 1.0, "text": "эпизо́д", "heard": "эпизод"}
+{"id": "ru.lex.messages2.interesovatsya", "status": "ok", "ratio": 0.81, "text": "интересова́ться", "heard": "Интересовается..."}
+{"id": "ru.lex.messages2.kazhetsya", "status": "ok", "ratio": 1.0, "text": "ка́жется", "heard": "Кажется..."}
+{"id": "ru.lex.messages2.krome-togo", "status": "ok", "ratio": 1.0, "text": "кро́ме того́", "heard": "Кроме того..."}
+{"id": "ru.lex.messages2.moment", "status": "ok", "ratio": 1.0, "text": "моме́нт", "heard": "момент."}
+{"id": "ru.lex.messages2.mnenie", "status": "ok", "ratio": 1.0, "text": "мне́ние", "heard": "Мнение."}
+{"id": "ru.lex.messages2.mechtat", "status": "ok", "ratio": 0.87, "text": "мечта́ть", "heard": "Эээ, мечтать!"}
+{"id": "ru.lex.messages2.nachalo", "status": "ok", "ratio": 1.0, "text": "нача́ло", "heard": "Начало."}
+{"id": "ru.lex.messages2.napisat", "status": "ok", "ratio": 0.84, "text": "написа́ть", "heard": "Написают."}
+{"id": "ru.lex.messages2.nadejatsya", "status": "ok", "ratio": 1.0, "text": "наде́яться", "heard": "Надеяться."}
+{"id": "ru.lex.messages2.naizust", "status": "ok", "ratio": 0.82, "text": "наизу́сть", "heard": "Неизусть."}
+{"id": "ru.lex.messages2.navernoe", "status": "ok", "ratio": 1.0, "text": "наве́рное", "heard": "Наверное!"}
+{"id": "ru.lex.messages2.obeshchanie", "status": "ok", "ratio": 1.0, "text": "обеща́ние", "heard": "Обещание."}
+{"id": "ru.lex.messages2.obyazatelno", "status": "ok", "ratio": 1.0, "text": "обяза́тельно", "heard": "Обязательно!"}
+{"id": "ru.lex.messages2.navernyaka", "status": "ok", "ratio": 0.92, "text": "наверняка́", "heard": "Наверняка, Оу."}
+{"id": "ru.lex.messages2.odnako", "status": "ok", "ratio": 1.0, "text": "одна́ко", "heard": "Однако,"}
+{"id": "ru.lex.messages2.otpravit", "status": "ok", "ratio": 1.0, "text": "отпра́вить", "heard": "Отправить..."}
+{"id": "ru.lex.messages2.otvetit", "status": "ok", "ratio": 0.82, "text": "отве́тить", "heard": "Отвелотить."}
+{"id": "ru.lex.messages2.pamyat", "status": "ok", "ratio": 1.0, "text": "па́мять", "heard": "Память."}
+{"id": "ru.lex.messages2.pereslat", "status": "ok", "ratio": 1.0, "text": "пересла́ть", "heard": "Переслать."}
+{"id": "ru.lex.messages2.po-moemu", "status": "ok", "ratio": 1.0, "text": "по-мо́ему", "heard": "По-моему."}
+{"id": "ru.lex.messages2.priklyuchenie", "status": "ok", "ratio": 0.89, "text": "приключе́ние", "heard": "Приключевания."}
+{"id": "ru.lex.messages2.poluchit", "status": "ok", "ratio": 1.0, "text": "получи́ть", "heard": "Получить..."}
+{"id": "ru.lex.messages2.pozdno", "status": "ok", "ratio": 0.83, "text": "по́здно", "heard": "Пойоздно."}
+{"id": "ru.lex.messages2.podrobnost", "status": "ok", "ratio": 0.83, "text": "подро́бность", "heard": "Подроёбность!"}
+{"id": "ru.lex.messages2.primer", "status": "ok", "ratio": 1.0, "text": "приме́р", "heard": "пример."}
+{"id": "ru.lex.messages2.prochitat", "status": "ok", "ratio": 0.87, "text": "прочита́ть", "heard": "Прочитают!"}
+{"id": "ru.lex.messages2.radovatsya", "status": "ok", "ratio": 1.0, "text": "ра́доваться", "heard": "радоваться."}
+{"id": "ru.lex.messages2.rano", "status": "ok", "ratio": 1.0, "text": "ра́но", "heard": "рано."}
+{"id": "ru.lex.messages2.sderzhat", "status": "ok", "ratio": 0.86, "text": "сдержа́ть", "heard": "Сдержаете."}
+{"id": "ru.lex.messages2.skoro", "status": "ok", "ratio": 1.0, "text": "ско́ро", "heard": "Скоро."}
+{"id": "ru.lex.messages2.sejchas", "status": "ok", "ratio": 0.84, "text": "сейча́с", "heard": "СИЧАЙОС"}
+{"id": "ru.lex.messages2.rasskaz", "status": "ok", "ratio": 1.0, "text": "расска́з", "heard": "Рассказ."}
+{"id": "ru.lex.messages2.spros", "status": "ok", "ratio": 1.0, "text": "спрос", "heard": "Спрос."}
+{"id": "ru.lex.messages2.smeshnoi", "status": "ok", "ratio": 0.84, "text": "смешно́й", "heard": "Тань смешной."}
+{"id": "ru.lex.messages2.tochno", "status": "ok", "ratio": 1.0, "text": "то́чно", "heard": "Точно."}
+{"id": "ru.lex.messages2.vo-pervyh", "status": "ok", "ratio": 1.0, "text": "во-пе́рвых", "heard": "Во первых..."}
+{"id": "ru.lex.messages2.udivlyatsya", "status": "ok", "ratio": 0.92, "text": "удивля́ться", "heard": "Удивляется..."}
+{"id": "ru.lex.messages2.ves", "status": "ok", "ratio": 1.0, "text": "весь", "heard": "Весь"}
+{"id": "ru.lex.messages2.verno", "status": "ok", "ratio": 1.0, "text": "ве́рно", "heard": "Верно."}
+{"id": "ru.lex.messages2.utochit", "status": "ok", "ratio": 0.8, "text": "уточни́ть", "heard": "Уточни!"}
+{"id": "ru.lex.messages2.vspomnit", "status": "ok", "ratio": 0.87, "text": "вспо́мнить", "heard": "Эээ... вспомнить..."}
+{"id": "ru.lex.messages2.vyvod", "status": "ok", "ratio": 0.8, "text": "вы́вод", "heard": "Вы... вот..."}
+{"id": "ru.lex.messages2.vo-vtoryh", "status": "ok", "ratio": 1.0, "text": "во-вторы́х", "heard": "Во-вторых,"}
+{"id": "ru.lex.messages2.zagolovok", "status": "ok", "ratio": 1.0, "text": "заголо́вок", "heard": "Заголовок."}
+{"id": "ru.lex.messages2.zapomnit", "status": "ok", "ratio": 0.95, "text": "запо́мнить", "heard": "Запомните!"}
+{"id": "ru.lex.narration2.tishina", "status": "ok", "ratio": 1.0, "text": "тишина́", "heard": "Тишина."}
+{"id": "ru.lex.narration.dolgo", "status": "ok", "ratio": 1.0, "text": "до́лго", "heard": "Долго."}
+{"id": "ru.lex.messages2.zhelat", "status": "ok", "ratio": 0.75, "text": "жела́ть", "heard": "Желательно."}
+{"id": "ru.lex.messages2.znachit", "status": "ok", "ratio": 1.0, "text": "зна́чит", "heard": "Значит..."}
+{"id": "ru.lex.narration2.golos", "status": "ok", "ratio": 1.0, "text": "го́лос", "heard": "Голос."}
+{"id": "ru.lex.nature.derevo", "status": "ok", "ratio": 1.0, "text": "де́рево", "heard": "Дерево."}
+{"id": "ru.lex.nature.ryba", "status": "ok", "ratio": 1.0, "text": "ры́ба", "heard": "Рыба."}
+{"id": "ru.lex.nature.reka", "status": "ok", "ratio": 1.0, "text": "река́", "heard": "Река!"}
+{"id": "ru.lex.nature.les", "status": "ok", "ratio": 1.0, "text": "лес", "heard": "Лез."}
+{"id": "ru.lex.numbers-time.nol", "status": "ok", "ratio": 1.0, "text": "ноль", "heard": "Ноль."}
+{"id": "ru.lex.numbers-time.odin", "status": "ok", "ratio": 1.0, "text": "оди́н", "heard": "Один."}
+{"id": "ru.lex.numbers-time.devyat", "status": "ok", "ratio": 1.0, "text": "де́вять", "heard": "Девять."}
+{"id": "ru.lex.numbers-time.chetyre", "status": "ok", "ratio": 0.84, "text": "четы́ре", "heard": "Читире."}
+{"id": "ru.lex.numbers-time.dva", "status": "ok", "ratio": 1.0, "text": "два", "heard": "Два..."}
+{"id": "ru.lex.numbers-time.pyat", "status": "ok", "ratio": 1.0, "text": "пять", "heard": "ПЯТЬ!"}
+{"id": "ru.lex.numbers-time.sem", "status": "ok", "ratio": 1.0, "text": "семь", "heard": "Семь."}
+{"id": "ru.lex.numbers-time.shest", "status": "ok", "ratio": 1.0, "text": "шесть", "heard": "ШЕСТЬ"}
+{"id": "ru.lex.numbers-time.tri", "status": "ok", "ratio": 1.0, "text": "три", "heard": "Три."}
+{"id": "ru.lex.numbers-time.vosem", "status": "ok", "ratio": 1.0, "text": "во́семь", "heard": "Восемь."}
+{"id": "ru.lex.pastevents.byl", "status": "ok", "ratio": 1.0, "text": "был", "heard": "Был."}
+{"id": "ru.lex.pastevents.byli", "status": "ok", "ratio": 0.83, "text": "бы́ли", "heard": "Быё ли?"}
+{"id": "ru.lex.pastevents.chasto", "status": "ok", "ratio": 1.0, "text": "ча́сто", "heard": "Часто."}
+{"id": "ru.lex.pastevents.delal", "status": "ok", "ratio": 1.0, "text": "де́лал", "heard": "Делал..."}
+{"id": "ru.lex.pastevents.chitat", "status": "ok", "ratio": 0.82, "text": "чита́ть", "heard": "Читают."}
+{"id": "ru.lex.pastevents.pered", "status": "ok", "ratio": 0.88, "text": "пе́ред", "heard": "Песарет."}
+{"id": "ru.lex.pastevents.eshche", "status": "ok", "ratio": 0.89, "text": "еще́", "heard": "И еще..."}
+{"id": "ru.lex.pastevents.nikogda", "status": "ok", "ratio": 0.89, "text": "никогда́", "heard": "Никогда, Йо."}
+{"id": "ru.lex.pastevents.gulyat", "status": "ok", "ratio": 1.0, "text": "гуля́ть", "heard": "Гулять."}
+{"id": "ru.lex.pastevents.pisat", "status": "ok", "ratio": 0.75, "text": "писа́ть", "heard": "ПИСАЁТЬ!"}
+{"id": "ru.lex.pastevents.poka", "status": "ok", "ratio": 1.0, "text": "пока́", "heard": "Пока!"}
+{"id": "ru.lex.pastevents.potom", "status": "ok", "ratio": 1.0, "text": "пото́м", "heard": "Потом."}
+{"id": "ru.lex.pastevents.rabotal", "status": "ok", "ratio": 0.78, "text": "рабо́тать", "heard": "Рабою тать."}
+{"id": "ru.lex.pastevents.proshlyy", "status": "ok", "ratio": 1.0, "text": "про́шлый", "heard": "Прошлый..."}
+{"id": "ru.lex.pastevents.redko", "status": "ok", "ratio": 1.0, "text": "ре́дко", "heard": "Редко."}
+{"id": "ru.lex.pastevents.smotret", "status": "ok", "ratio": 1.0, "text": "смотре́ть", "heard": "Смотреть!"}
+{"id": "ru.lex.pastevents.segodnya", "status": "ok", "ratio": 0.84, "text": "сего́дня", "heard": "Всего дня!"}
+{"id": "ru.lex.pastevents.utrom", "status": "ok", "ratio": 1.0, "text": "у́тром", "heard": "Утром."}
+{"id": "ru.lex.pastevents.posle", "status": "ok", "ratio": 1.0, "text": "по́сле", "heard": "После..."}
+{"id": "ru.lex.pastevents.uz", "status": "ok", "ratio": 1.0, "text": "уже́", "heard": "Уже..."}
+{"id": "ru.lex.pastevents.vchera", "status": "ok", "ratio": 0.88, "text": "вчера́", "heard": "ВЧЕРАЯ!"}
+{"id": "ru.lex.pastevents.vecherom", "status": "ok", "ratio": 1.0, "text": "ве́чером", "heard": "Вечером."}
+{"id": "ru.lex.pastevents.vsegda", "status": "ok", "ratio": 0.88, "text": "всегда́", "heard": "Всегдаю."}
+{"id": "ru.lex.pastevents.vstrecha", "status": "ok", "ratio": 1.0, "text": "встре́ча", "heard": "Встреча!"}
+{"id": "ru.lex.pastevents.zavtra", "status": "ok", "ratio": 1.0, "text": "за́втра", "heard": "Завтра."}
+{"id": "ru.lex.pastevents.zhit", "status": "ok", "ratio": 1.0, "text": "жить", "heard": "ЖИТЬ!"}
+{"id": "ru.lex.personal.adres", "status": "ok", "ratio": 1.0, "text": "а́дрес", "heard": "Адрес..."}
+{"id": "ru.lex.personal.anton", "status": "ok", "ratio": 1.0, "text": "Анто́н", "heard": "Антон."}
+{"id": "ru.lex.personal.anna", "status": "ok", "ratio": 1.0, "text": "А́нна", "heard": "Анна."}
+{"id": "ru.lex.personal.angliya", "status": "ok", "ratio": 0.75, "text": "А́нглия", "heard": "Амглия."}
+{"id": "ru.lex.personal.chto", "status": "ok", "ratio": 1.0, "text": "что", "heard": "Что?"}
+{"id": "ru.lex.pastevents.znal", "status": "ok", "ratio": 0.89, "text": "зна́л", "heard": "ЗНАИЛ."}
+{"id": "ru.lex.personal.data-rozhdeniya", "status": "ok", "ratio": 0.85, "text": "да́та рожде́ния", "heard": "ДАЙТА! РАЖДИЮНИЯ!"}
+{"id": "ru.lex.personal.desyat", "status": "ok", "ratio": 1.0, "text": "де́сять", "heard": "Десять."}
+{"id": "ru.lex.personal.dvenadtsat", "status": "ok", "ratio": 0.83, "text": "двена́дцать", "heard": "Двина уцать."}
+{"id": "ru.lex.personal.elektronnaya-pochta", "status": "ok", "ratio": 0.88, "text": "электро́нная по́чта", "heard": "Электроугная подочта?"}
+{"id": "ru.lex.personal.gde", "status": "ok", "ratio": 1.0, "text": "где", "heard": "Где?"}
+{"id": "ru.lex.personal.familiya", "status": "ok", "ratio": 1.0, "text": "фами́лия", "heard": "Фамилия."}
+{"id": "ru.lex.personal.frantsiya", "status": "ok", "ratio": 0.84, "text": "Фра́нция", "heard": "Фра-йо-цы-я!"}
+{"id": "ru.lex.personal.germaniya", "status": "ok", "ratio": 1.0, "text": "Герма́ния", "heard": "ГЕРМАНИЯ."}
+{"id": "ru.lex.personal.god", "status": "ok", "ratio": 1.0, "text": "год", "heard": "Гот."}
+{"id": "ru.lex.personal.gorod", "status": "ok", "ratio": 1.0, "text": "го́род", "heard": "Город."}
+{"id": "ru.lex.personal.dvadtsat", "status": "ok", "ratio": 0.78, "text": "два́дцать", "heard": "ДВАДЦЕТЬ"}
+{"id": "ru.lex.personal.imya", "status": "ok", "ratio": 0.75, "text": "и́мя", "heard": "Име."}
+{"id": "ru.lex.personal.kak-vas-zovut", "status": "ok", "ratio": 1.0, "text": "как вас зову́т", "heard": "Как вас зовут?"}
+{"id": "ru.lex.personal.iz", "status": "ok", "ratio": 1.0, "text": "из", "heard": "Из?"}
+{"id": "ru.lex.personal.ivan", "status": "ok", "ratio": 0.89, "text": "Ива́н", "heard": "Ивану."}
+{"id": "ru.lex.personal.kanada", "status": "ok", "ratio": 1.0, "text": "Кана́да", "heard": "Канада."}
+{"id": "ru.lex.personal.kto", "status": "ok", "ratio": 1.0, "text": "кто", "heard": "Кто?"}
+{"id": "ru.lex.personal.menya-zovut", "status": "ok", "ratio": 0.88, "text": "меня́ зову́т", "heard": "Меня зовут Вод."}
+{"id": "ru.lex.personal.kak", "status": "ok", "ratio": 0.86, "text": "как", "heard": "А как?"}
+{"id": "ru.lex.personal.my", "status": "ok", "ratio": 1.0, "text": "мы", "heard": "Мы..."}
+{"id": "ru.lex.personal.on", "status": "ok", "ratio": 1.0, "text": "он", "heard": "Он..."}
+{"id": "ru.lex.personal.ona", "status": "ok", "ratio": 1.0, "text": "она́", "heard": "Она..."}
+{"id": "ru.lex.personal.ono", "status": "ok", "ratio": 1.0, "text": "оно́", "heard": "Оно!"}
+{"id": "ru.lex.personal.otkuda", "status": "ok", "ratio": 1.0, "text": "отку́да", "heard": "Откуда?"}
+{"id": "ru.lex.personal.otchestvo", "status": "ok", "ratio": 0.91, "text": "о́тчество", "heard": "Ой, отчество!"}
+{"id": "ru.lex.personal.rossiya", "status": "ok", "ratio": 1.0, "text": "Росси́я", "heard": "Россия!"}
+{"id": "ru.lex.personal.skolko", "status": "ok", "ratio": 0.86, "text": "ско́лько", "heard": "Ха! Сколько?"}
+{"id": "ru.lex.personal.pasport", "status": "ok", "ratio": 1.0, "text": "па́спорт", "heard": "паспорт."}
+{"id": "ru.lex.personal.oni", "status": "ok", "ratio": 1.0, "text": "они́", "heard": "Они..."}
+{"id": "ru.lex.personal.telefon", "status": "ok", "ratio": 0.86, "text": "телефо́н", "heard": "Телефорин."}
+{"id": "ru.lex.personal.strana", "status": "ok", "ratio": 0.77, "text": "страна́", "heard": "Станаю!"}
+{"id": "ru.lex.personal.tridtsat", "status": "ok", "ratio": 1.0, "text": "три́дцать", "heard": "30."}
+{"id": "ru.lex.personal.vy", "status": "ok", "ratio": 1.0, "text": "вы", "heard": "Вы..."}
+{"id": "ru.lex.personal.ty", "status": "ok", "ratio": 1.0, "text": "ты", "heard": "Ты..."}
+{"id": "ru.lex.problems.master", "status": "ok", "ratio": 1.0, "text": "ма́стер", "heard": "Мастер!"}
+{"id": "ru.lex.problems2.adres", "status": "ok", "ratio": 0.83, "text": "адрес", "heard": "Адряс!"}
+{"id": "ru.lex.rel.drug", "status": "ok", "ratio": 1.0, "text": "друг", "heard": "Друг."}
+{"id": "ru.lex.problems2.telefon", "status": "ok", "ratio": 1.0, "text": "телефон", "heard": "Телефон."}
+{"id": "ru.lex.rel.spor", "status": "ok", "ratio": 1.0, "text": "спор", "heard": "Спор"}
+{"id": "ru.lex.personal.vozrast", "status": "ok", "ratio": 0.93, "text": "во́зраст", "heard": "О, возраст!"}
+{"id": "ru.lex.routines.chasto", "status": "ok", "ratio": 0.75, "text": "ча́сто", "heard": "ЧАБУСТО!"}
+{"id": "ru.lex.routines.budilnik", "status": "ok", "ratio": 0.91, "text": "буди́льник", "heard": "Эх, будильник."}
+{"id": "ru.lex.routines.chas", "status": "ok", "ratio": 0.91, "text": "час", "heard": "Чаас!"}
+{"id": "ru.lex.routines.chay", "status": "ok", "ratio": 1.0, "text": "чай", "heard": "Чай!"}
+{"id": "ru.lex.routines.chitat", "status": "ok", "ratio": 1.0, "text": "чита́ть", "heard": "читать,"}
+{"id": "ru.lex.routines.den", "status": "ok", "ratio": 1.0, "text": "день", "heard": "День."}
+{"id": "ru.lex.routines.chistit", "status": "ok", "ratio": 1.0, "text": "чи́стить", "heard": "ЧИСТИТЬ"}
+{"id": "ru.lex.routines.domoy", "status": "ok", "ratio": 1.0, "text": "домо́й", "heard": "Домой."}
+{"id": "ru.lex.routines.god", "status": "ok", "ratio": 1.0, "text": "год", "heard": "Гот."}
+{"id": "ru.lex.routines.gulyat", "status": "ok", "ratio": 0.8, "text": "гуля́ть", "heard": "Гуляет."}
+{"id": "ru.lex.routines.inogda", "status": "ok", "ratio": 0.86, "text": "иногда́", "heard": "Иногда я..."}
+{"id": "ru.lex.routines.minut", "status": "ok", "ratio": 0.88, "text": "мину́та", "heard": "Минуйота."}
+{"id": "ru.lex.routines.mesyats", "status": "ok", "ratio": 1.0, "text": "ме́сяц", "heard": "Месяц."}
+{"id": "ru.lex.routines.nedelya", "status": "ok", "ratio": 1.0, "text": "неде́ля", "heard": "неделя"}
+{"id": "ru.lex.routines.nikogda", "status": "ok", "ratio": 0.8, "text": "никогда́", "heard": "Никогда её."}
+{"id": "ru.lex.routines.noch", "status": "ok", "ratio": 1.0, "text": "ночь", "heard": "Ночь..."}
+{"id": "ru.lex.routines.otdykhat", "status": "ok", "ratio": 0.82, "text": "отдыха́ть", "heard": "Отдыхают!"}
+{"id": "ru.lex.routines.pisat", "status": "ok", "ratio": 0.75, "text": "писа́ть", "heard": "ПИСАЁТЬ!"}
+{"id": "ru.lex.routines.rabotat", "status": "ok", "ratio": 1.0, "text": "рабо́тать", "heard": "Работать."}
+{"id": "ru.lex.routines.redko", "status": "ok", "ratio": 1.0, "text": "ре́дко", "heard": "Редко."}
+{"id": "ru.lex.routines.raspisanie", "status": "ok", "ratio": 1.0, "text": "расписа́ние", "heard": "Расписание."}
+{"id": "ru.lex.routines.segodnya", "status": "ok", "ratio": 1.0, "text": "сего́дня", "heard": "Сегодня"}
+{"id": "ru.lex.routines.smotret", "status": "ok", "ratio": 0.84, "text": "смотре́ть", "heard": "Смотрите!"}
+{"id": "ru.lex.routines.uchitsya", "status": "ok", "ratio": 1.0, "text": "учи́ться", "heard": "Учиться!"}
+{"id": "ru.lex.routines.utro", "status": "ok", "ratio": 1.0, "text": "у́тро", "heard": "Утро!"}
+{"id": "ru.lex.routines.utrom", "status": "ok", "ratio": 0.77, "text": "у́тром", "heard": "Пуятром."}
+{"id": "ru.lex.routines.vchera", "status": "ok", "ratio": 0.88, "text": "вчера́", "heard": "Вчераю"}
+{"id": "ru.lex.routines.vecherom", "status": "ok", "ratio": 1.0, "text": "ве́чером", "heard": "Вечером."}
+{"id": "ru.lex.routines.vecher", "status": "ok", "ratio": 1.0, "text": "ве́чер", "heard": "Вечер."}
+{"id": "ru.lex.routines.vykhodnye", "status": "ok", "ratio": 1.0, "text": "выхо́дные", "heard": "Выходные..."}
+{"id": "ru.lex.routines.vsegda", "status": "ok", "ratio": 0.88, "text": "всегда́", "heard": "Всегда-ю..."}
+{"id": "ru.lex.routines.zavtra", "status": "ok", "ratio": 1.0, "text": "за́втра", "heard": "Завтра."}
+{"id": "ru.lex.routines.zhit", "status": "ok", "ratio": 1.0, "text": "жить", "heard": "ЖИТЬ!"}
+{"id": "ru.lex.services.chek", "status": "ok", "ratio": 0.83, "text": "чек", "heard": "ЧЕЕК!"}
+{"id": "ru.lex.services.schet", "status": "ok", "ratio": 1.0, "text": "сче́т", "heard": "Счет."}
+{"id": "ru.lex.services.prodavec", "status": "ok", "ratio": 1.0, "text": "продаве́ц", "heard": "Продавец..."}
+{"id": "ru.lex.services.skidka", "status": "ok", "ratio": 0.75, "text": "ски́дка", "heard": "Ски-йотка!"}
+{"id": "ru.lex.services.tsena", "status": "ok", "ratio": 1.0, "text": "цена́", "heard": "Цена..."}
+{"id": "ru.lex.shopping.belyy", "status": "ok", "ratio": 1.0, "text": "бе́лый", "heard": "Белый."}
+{"id": "ru.lex.shopping.bolshoy", "status": "ok", "ratio": 1.0, "text": "большо́й", "heard": "Большой..."}
+{"id": "ru.lex.services.sdacha", "status": "ok", "ratio": 1.0, "text": "сда́ча", "heard": "Сдача!"}
+{"id": "ru.lex.shopping.bryuki", "status": "ok", "ratio": 0.93, "text": "брю́ки", "heard": "Брюйки."}
+{"id": "ru.lex.shopping.chek", "status": "ok", "ratio": 0.8, "text": "чек", "heard": "Чёк?"}
+{"id": "ru.lex.shopping.chernyy", "status": "ok", "ratio": 0.88, "text": "че́рный", "heard": "Чёрный."}
+{"id": "ru.lex.shopping.dorogoy", "status": "ok", "ratio": 1.0, "text": "дорого́й", "heard": "дорогой."}
+{"id": "ru.lex.shopping.deshevy", "status": "ok", "ratio": 1.0, "text": "деше́вый", "heard": "Дешевый."}
+{"id": "ru.lex.shopping.eshchyo", "status": "ok", "ratio": 1.0, "text": "еще́", "heard": "Еще..."}
+{"id": "ru.lex.shopping.etiketka", "status": "ok", "ratio": 0.9, "text": "этике́тка", "heard": "Этикютка."}
+{"id": "ru.lex.shopping.kassa", "status": "ok", "ratio": 1.0, "text": "ка́сса", "heard": "Касса!"}
+{"id": "ru.lex.shopping.korzina", "status": "ok", "ratio": 1.0, "text": "корзи́на", "heard": "Корзина."}
+{"id": "ru.lex.shopping.krasnyy", "status": "ok", "ratio": 0.82, "text": "кра́сный", "heard": "Край ясный!"}
+{"id": "ru.lex.shopping.krossovki", "status": "ok", "ratio": 0.82, "text": "кроссо́вки", "heard": "Кроссоёвки!"}
+{"id": "ru.lex.shopping.marka", "status": "ok", "ratio": 1.0, "text": "ма́рка", "heard": "Марка."}
+{"id": "ru.lex.shopping.nalichnye", "status": "ok", "ratio": 0.85, "text": "нали́чные", "heard": "Налиёчные."}
+{"id": "ru.lex.shopping.nichego", "status": "ok", "ratio": 1.0, "text": "ничего́", "heard": "Ничего."}
+{"id": "ru.lex.shopping.noski", "status": "ok", "ratio": 0.83, "text": "носки́", "heard": "Наски."}
+{"id": "ru.lex.shopping.paket", "status": "ok", "ratio": 1.0, "text": "паке́т", "heard": "пакет."}
+{"id": "ru.lex.shopping.perchatki", "status": "ok", "ratio": 0.79, "text": "перча́тки", "heard": "ПИРЧАЁТКИЕ!"}
+{"id": "ru.lex.shopping.podarok", "status": "ok", "ratio": 1.0, "text": "пода́рок", "heard": "Подарок."}
+{"id": "ru.lex.shopping.platye", "status": "ok", "ratio": 1.0, "text": "пла́тье", "heard": "Платье..."}
+{"id": "ru.lex.shopping.pokupat", "status": "ok", "ratio": 0.89, "text": "покупа́ть", "heard": "Покупайте."}
+{"id": "ru.lex.shopping.pokupatel", "status": "ok", "ratio": 0.91, "text": "покупа́тель", "heard": "покупателя."}
+{"id": "ru.lex.shopping.polka", "status": "ok", "ratio": 0.83, "text": "по́лка", "heard": "Пайолка."}
+{"id": "ru.lex.shopping.prodat", "status": "ok", "ratio": 0.84, "text": "продава́ть", "heard": "Продавают!"}
+{"id": "ru.lex.shopping.prodavec", "status": "ok", "ratio": 1.0, "text": "продаве́ц", "heard": "Продавец."}
+{"id": "ru.lex.shopping.pokupka", "status": "ok", "ratio": 0.86, "text": "поку́пка", "heard": "Покутка!"}
+{"id": "ru.lex.shopping.razmer", "status": "ok", "ratio": 1.0, "text": "разме́р", "heard": "Размер."}
+{"id": "ru.lex.shopping.prodazha", "status": "ok", "ratio": 0.8, "text": "прода́жа", "heard": "Продайза!"}
+{"id": "ru.lex.shopping.remen", "status": "ok", "ratio": 0.75, "text": "реме́нь", "heard": "элемент."}
+{"id": "ru.lex.shopping.rubashka", "status": "ok", "ratio": 1.0, "text": "руба́шка", "heard": "Рубашка."}
+{"id": "ru.lex.shopping.sdacha", "status": "ok", "ratio": 1.0, "text": "сда́ча", "heard": "Сдача!"}
+{"id": "ru.lex.shopping.shapka", "status": "ok", "ratio": 1.0, "text": "ша́пка", "heard": "Шапка."}
+{"id": "ru.lex.shopping.staryy", "status": "ok", "ratio": 0.8, "text": "ста́рый", "heard": "Стартовый!"}
+{"id": "ru.lex.shopping.skidka", "status": "ok", "ratio": 1.0, "text": "ски́дка", "heard": "Скидка!"}
+{"id": "ru.lex.shopping.stoit", "status": "ok", "ratio": 1.0, "text": "стои́т", "heard": "Стоит."}
+{"id": "ru.lex.shopping.sharf", "status": "ok", "ratio": 0.89, "text": "шарф", "heard": "Шаарф..."}
+{"id": "ru.lex.shopping.tolko", "status": "ok", "ratio": 1.0, "text": "то́лько", "heard": "Только..."}
+{"id": "ru.lex.shopping.tovar", "status": "ok", "ratio": 1.0, "text": "това́р", "heard": "товар."}
+{"id": "ru.lex.shopping.vybrat", "status": "ok", "ratio": 1.0, "text": "вы́брать", "heard": "Выбрать."}
+{"id": "ru.lex.shopping.yubka", "status": "ok", "ratio": 1.0, "text": "ю́бка", "heard": "Юбка!"}
+{"id": "ru.lex.shopping.zelenyy", "status": "ok", "ratio": 1.0, "text": "зеле́ный", "heard": "Зеленый."}
+{"id": "ru.lex.socialplans.muzyka2", "status": "ok", "ratio": 1.0, "text": "му́зыка", "heard": "Музыка."}
+{"id": "ru.lex.shopping.tsvet", "status": "ok", "ratio": 1.0, "text": "цвет", "heard": "Цвет!"}
+{"id": "ru.lex.socialplans.nazad", "status": "ok", "ratio": 1.0, "text": "наза́д", "heard": "Назад."}
+{"id": "ru.lex.socialplans.podarok", "status": "ok", "ratio": 1.0, "text": "пода́рок", "heard": "Подарок."}
+{"id": "ru.lex.socialplans.stol2", "status": "ok", "ratio": 1.0, "text": "стол", "heard": "СТОЛ"}
+{"id": "ru.lex.socialplans.tort", "status": "ok", "ratio": 1.0, "text": "торт", "heard": "Торт."}
+{"id": "ru.lex.socialplans.vstrecha2", "status": "ok", "ratio": 1.0, "text": "встре́ча", "heard": "встреча."}
+{"id": "ru.lex.socialplans.vyhod", "status": "ok", "ratio": 1.0, "text": "вы́ход", "heard": "выход."}
+{"id": "ru.lex.stories202611.baton", "status": "ok", "ratio": 1.0, "text": "бато́н", "heard": "Батон."}
+{"id": "ru.lex.stories202611.aukcion", "status": "ok", "ratio": 0.94, "text": "аукцио́н", "heard": "Аукции ОН"}
+{"id": "ru.lex.socialplans.zhdem", "status": "ok", "ratio": 1.0, "text": "ждать", "heard": "ЖДАТЬ!"}
+{"id": "ru.lex.stories202611.goryachiy", "status": "ok", "ratio": 0.95, "text": "горя́чий", "heard": "горячие."}
+{"id": "ru.lex.stories202611.fonar", "status": "ok", "ratio": 1.0, "text": "фона́рь", "heard": "Фонарь."}
+{"id": "ru.lex.stories202611.kollektsioner", "status": "ok", "ratio": 1.0, "text": "коллекционе́р", "heard": "коллекционер."}
+{"id": "ru.lex.stories202611.lot", "status": "ok", "ratio": 1.0, "text": "лот", "heard": "Лот."}
+{"id": "ru.lex.stories202611.nakupit", "status": "ok", "ratio": 1.0, "text": "накупи́ть", "heard": "накупить."}
+{"id": "ru.lex.stories202611.ogon", "status": "ok", "ratio": 1.0, "text": "ого́нь", "heard": "огонь."}
+{"id": "ru.lex.stories202611.tsvet", "status": "ok", "ratio": 1.0, "text": "цвет", "heard": "цвет."}
+{"id": "ru.lex.summary.kraska", "status": "ok", "ratio": 1.0, "text": "краска", "heard": "Краска"}
+{"id": "ru.lex.timeplans.aprel", "status": "ok", "ratio": 1.0, "text": "апре́ль", "heard": "Апрель."}
+{"id": "ru.lex.timeplans.aromat", "status": "ok", "ratio": 1.0, "text": "арома́т", "heard": "Аромат."}
+{"id": "ru.lex.timeplans.avgust", "status": "ok", "ratio": 0.86, "text": "а́вгуст", "heard": "Ааа, вгуст!"}
+{"id": "ru.lex.timeplans.chetverg", "status": "ok", "ratio": 0.82, "text": "четве́рг", "heard": "Читвиярк."}
+{"id": "ru.lex.timeplans.dekabr", "status": "ok", "ratio": 1.0, "text": "дека́брь", "heard": "Декабрь."}
+{"id": "ru.lex.timeplans.etot", "status": "ok", "ratio": 1.0, "text": "э́тот", "heard": "Этот..."}
+{"id": "ru.lex.timeplans.den-rozhdeniya", "status": "ok", "ratio": 1.0, "text": "день рожде́ния", "heard": "День рождения..."}
+{"id": "ru.lex.timeplans.fevral", "status": "ok", "ratio": 0.88, "text": "февра́ль", "heard": "Февраголь"}
+{"id": "ru.lex.timeplans.godovshchina", "status": "ok", "ratio": 1.0, "text": "годовщи́на", "heard": "годовщина."}
+{"id": "ru.lex.timeplans.iyul", "status": "ok", "ratio": 0.8, "text": "ию́ль", "heard": "Ильюль."}
+{"id": "ru.lex.timeplans.iyun", "status": "ok", "ratio": 1.0, "text": "ию́нь", "heard": "Июнь."}
+{"id": "ru.lex.timeplans.leto", "status": "ok", "ratio": 1.0, "text": "ле́то", "heard": "Лето."}
+{"id": "ru.lex.timeplans.mart", "status": "ok", "ratio": 0.75, "text": "март", "heard": "Морт."}
+{"id": "ru.lex.timeplans.may", "status": "ok", "ratio": 1.0, "text": "май", "heard": "Май."}
+{"id": "ru.lex.timeplans.muzyka", "status": "ok", "ratio": 1.0, "text": "му́зыка", "heard": "Музыка."}
+{"id": "ru.lex.timeplans.noyabr", "status": "ok", "ratio": 1.0, "text": "ноя́брь", "heard": "Ноябрь."}
+{"id": "ru.lex.timeplans.oktyabr", "status": "ok", "ratio": 1.0, "text": "октя́брь", "heard": "Октябрь."}
+{"id": "ru.lex.timeplans.osen", "status": "ok", "ratio": 1.0, "text": "о́сень", "heard": "Осень."}
+{"id": "ru.lex.timeplans.plan", "status": "ok", "ratio": 0.75, "text": "план", "heard": "Блан!"}
+{"id": "ru.lex.timeplans.ponedelnik", "status": "ok", "ratio": 1.0, "text": "понеде́льник", "heard": "понедельник"}
+{"id": "ru.lex.timeplans.pozdravit", "status": "ok", "ratio": 0.83, "text": "поздра́вить", "heard": "Поздроявить!"}
+{"id": "ru.lex.timeplans.prazdnik", "status": "ok", "ratio": 0.75, "text": "пра́здник", "heard": "Прадник!"}
+{"id": "ru.lex.timeplans.proshlyy", "status": "ok", "ratio": 0.88, "text": "про́шлый", "heard": "Преошлый."}
+{"id": "ru.lex.timeplans.pyatnica", "status": "ok", "ratio": 0.91, "text": "пя́тница", "heard": "ПЕТНИЦА"}
+{"id": "ru.lex.timeplans.segodnyshniy", "status": "ok", "ratio": 0.87, "text": "сего́дняшний", "heard": "Всего и дняшний."}
+{"id": "ru.lex.timeplans.sentyabr", "status": "ok", "ratio": 1.0, "text": "сентя́брь", "heard": "Сентябрь."}
+{"id": "ru.lex.timeplans.siurpriz", "status": "ok", "ratio": 0.9, "text": "сюрпри́з", "heard": "СЮРПРИВОЗ"}
+{"id": "ru.lex.timeplans.sleduyushchiy", "status": "ok", "ratio": 1.0, "text": "сле́дующий", "heard": "Следующий."}
+{"id": "ru.lex.timeplans.sreda", "status": "ok", "ratio": 0.92, "text": "среда́", "heard": "Средау."}
+{"id": "ru.lex.timeplans.subbota", "status": "ok", "ratio": 0.82, "text": "суббо́та", "heard": "Суббой йота"}
+{"id": "ru.lex.timeplans.svechi", "status": "ok", "ratio": 0.75, "text": "свечи́", "heard": "Свеча."}
+{"id": "ru.lex.timeplans.tost", "status": "ok", "ratio": 1.0, "text": "тост", "heard": "ТОСТ."}
+{"id": "ru.lex.timeplans.veselyy", "status": "ok", "ratio": 1.0, "text": "весе́лый", "heard": "Веселый."}
+{"id": "ru.lex.timeplans.vesna", "status": "ok", "ratio": 0.86, "text": "весна́", "heard": "Весная"}
+{"id": "ru.lex.timeplans.vstrecha", "status": "ok", "ratio": 1.0, "text": "встре́ча", "heard": "Встреча!"}
+{"id": "ru.lex.timeplans.voskresene", "status": "ok", "ratio": 1.0, "text": "воскресе́нье", "heard": "Воскресенье"}
+{"id": "ru.lex.timeplans.vtornik", "status": "ok", "ratio": 1.0, "text": "вто́рник", "heard": "Вторник."}
+{"id": "ru.lex.timeplans.zhdat", "status": "ok", "ratio": 1.0, "text": "ждать", "heard": "Ждать"}
+{"id": "ru.lex.timeplans.yanvar", "status": "ok", "ratio": 1.0, "text": "янва́рь", "heard": "Январь."}
+{"id": "ru.lex.timeplans.zima", "status": "ok", "ratio": 0.8, "text": "зима́", "heard": "Зимае!"}
+{"id": "ru.lex.travel.avtobus", "status": "ok", "ratio": 1.0, "text": "авто́бус", "heard": "Автобус."}
+{"id": "ru.lex.travel.bilety", "status": "ok", "ratio": 0.8, "text": "биле́т", "heard": "Билеут!"}
+{"id": "ru.lex.travel.chemodan", "status": "ok", "ratio": 1.0, "text": "чемода́н", "heard": "Чемодан."}
+{"id": "ru.lex.travel.dokument", "status": "ok", "ratio": 1.0, "text": "докуме́нт", "heard": "документ"}
+{"id": "ru.lex.travel.idti", "status": "ok", "ratio": 1.0, "text": "идти́", "heard": "Идти."}
+{"id": "ru.lex.travel.doroga", "status": "ok", "ratio": 1.0, "text": "доро́га", "heard": "Дорога."}
+{"id": "ru.lex.travel.kassa", "status": "ok", "ratio": 0.8, "text": "ка́сса", "heard": "Пасса."}
+{"id": "ru.lex.travel.ehat", "status": "ok", "ratio": 1.0, "text": "е́хать", "heard": "Ехать!"}
+{"id": "ru.lex.travel.marshrut", "status": "ok", "ratio": 1.0, "text": "маршру́т", "heard": "Маршрут."}
+{"id": "ru.lex.travel.metro", "status": "ok", "ratio": 1.0, "text": "метро́", "heard": "Метро."}
+{"id": "ru.lex.travel.ostanovka", "status": "ok", "ratio": 1.0, "text": "остано́вка", "heard": "Остановка."}
+{"id": "ru.lex.travel.pasazhir", "status": "ok", "ratio": 0.88, "text": "пассажи́р", "heard": "ПОСАЖИОР!"}
+{"id": "ru.lex.travel.passport", "status": "ok", "ratio": 0.75, "text": "па́спорт", "heard": "Пайт-спорт."}
+{"id": "ru.lex.travel.perekhod", "status": "ok", "ratio": 0.86, "text": "перехо́д", "heard": "Переходят."}
+{"id": "ru.lex.travel.raspisanie", "status": "ok", "ratio": 0.8, "text": "расписа́ние", "heard": "Пора в списание!"}
+{"id": "ru.lex.travel.poezd", "status": "ok", "ratio": 1.0, "text": "по́езд", "heard": "Поезд."}
+{"id": "ru.lex.travel.samolyot", "status": "ok", "ratio": 1.0, "text": "самоле́т", "heard": "Самолет."}
+{"id": "ru.lex.travel.ruchka2", "status": "ok", "ratio": 1.0, "text": "ру́чка", "heard": "Ручка."}
+{"id": "ru.lex.travel.svetofor", "status": "ok", "ratio": 1.0, "text": "светофо́р", "heard": "Светофор."}
+{"id": "ru.lex.travel.sumka", "status": "ok", "ratio": 1.0, "text": "су́мка", "heard": "Сумка!"}
+{"id": "ru.lex.travel.voditel", "status": "ok", "ratio": 1.0, "text": "води́тель", "heard": "ВОДИТЕЛЬ"}
+{"id": "ru.lex.travel2.spasibo2", "status": "ok", "ratio": 0.89, "text": "спаси́бо", "heard": "Спасибо бы!"}
+{"id": "ru.lex.travel.tramvay", "status": "ok", "ratio": 1.0, "text": "трамва́й", "heard": "Трамвай."}
+{"id": "ru.lex.travel.taksy", "status": "ok", "ratio": 1.0, "text": "такси́", "heard": "Такси."}
+{"id": "ru.sent.a1.kot-doma.u005", "status": "MISMATCH", "text": "Кошка — мой друг, правда.", "reasons": ["duration-suspect (4.40s > 4.00s cap)"]}
+{"id": "ru.lex.wellbeing.otdyhat", "status": "ok", "ratio": 0.82, "text": "отдыха́ть", "heard": "Отдыхают!"}
+{"id": "ru.lex.workstudy.plan2", "status": "ok", "ratio": 1.0, "text": "план", "heard": "План..."}
+{"id": "ru.sent.a1.podarok-dlya-mamy.u002", "status": "MISMATCH", "text": "Мария — наш друг.", "reasons": ["duration-suspect (4.32s > 3.55s cap)"]}
+{"id": "ru.lex.workstudy.vozrast", "status": "ok", "ratio": 0.8, "text": "во́зраст", "heard": "Во, взраст."}
+{"id": "ru.sent.a1.kot-doma.u001", "status": "ok", "ratio": 1.0, "text": "Утром кошка на окне.", "heard": "Утром кошка на окне!"}
+{"id": "ru.sent.a1.kot-doma.u004", "status": "ok", "ratio": 1.0, "text": "Это моя комната, это моя кошка.", "heard": "Это моя комната, это моя кошка."}
+{"id": "ru.sent.a1.kot-doma.u002", "status": "ok", "ratio": 1.0, "text": "Кошка в комнате, на кровати.", "heard": "Кошка в комнате, на кровати."}
+{"id": "ru.sent.a1.podarok-dlya-mamy.u001", "status": "ok", "ratio": 1.0, "text": "Завтра праздник.", "heard": "Завтра праздник!"}
+{"id": "ru.sent.a1.kot-doma.u003", "status": "ok", "ratio": 1.0, "text": "Чашка на полке, хлеб на столе.", "heard": "Чашка на полке, хлеб на столе."}
+{"id": "ru.sent.a1.kot-doma.u006", "status": "ok", "ratio": 0.88, "text": "Хорошее утро, наша кошка.", "heard": "Хорошее утро, наше окошко!"}
+{"id": "ru.sent.a1.podarok-dlya-mamy.u003", "status": "ok", "ratio": 1.0, "text": "Подарок — торт с цветами.", "heard": "Подарок! Торт с цветами!"}
+{"id": "ru.sent.a1.podarok-dlya-mamy.u004", "status": "ok", "ratio": 0.96, "text": "Чек на столе, подарок на полке.", "heard": "Чок на столе. Подарок на полке."}
+{"id": "ru.sent.a1.podarok-dlya-mamy.u005", "status": "ok", "ratio": 0.9, "text": "Мария всегда читает.", "heard": "Мария всегда читает. Амара!"}
+{"id": "ru.sent.a1.podarok-dlya-mamy.u006", "status": "ok", "ratio": 1.0, "text": "Хороший подарок, правда?", "heard": "Хороший подарок, правда?"}
+{"id": "ru.sent.a1.shapka-v-parke.u001", "status": "ok", "ratio": 1.0, "text": "Осень. Наш сад.", "heard": "Осень – наш сад!"}
+{"id": "ru.sent.a1.u035", "status": "ok", "ratio": 1.0, "text": "Это кошка.", "heard": "Это кошка."}
+{"id": "ru.sent.a1.u038", "status": "ok", "ratio": 1.0, "text": "Это наш друг.", "heard": "Это наш друг."}
+{"id": "ru.sent.a1.u034", "status": "ok", "ratio": 1.0, "text": "Это человек.", "heard": "Это человек."}
+{"id": "ru.sent.a1.u039", "status": "ok", "ratio": 1.0, "text": "Это наш брат.", "heard": "Это наш брат!"}
+{"id": "ru.sent.a1.u041", "status": "ok", "ratio": 1.0, "text": "Это окно.", "heard": "Это окно."}
+{"id": "ru.sent.a1.u040", "status": "ok", "ratio": 1.0, "text": "Это комната.", "heard": "Это комната."}
+{"id": "ru.sent.a1.u043", "status": "ok", "ratio": 1.0, "text": "Это чашка.", "heard": "Это чашка."}
+{"id": "ru.sent.a1.u042", "status": "ok", "ratio": 0.87, "text": "Это кровать.", "heard": "Э-э-э, это кровать!"}
+{"id": "ru.sent.a1.u046", "status": "ok", "ratio": 1.0, "text": "Это сад.", "heard": "Это сад."}
+{"id": "ru.sent.a1.u045", "status": "ok", "ratio": 1.0, "text": "Это пальто.", "heard": "Это пальто."}
+{"id": "ru.sent.a1.u044", "status": "ok", "ratio": 1.0, "text": "Это телевизор.", "heard": "Это телевизор."}
+{"id": "ru.sent.a1.u047", "status": "ok", "ratio": 1.0, "text": "Это магазин.", "heard": "Это магазин."}
+{"id": "ru.sent.a1.u050", "status": "ok", "ratio": 1.0, "text": "Я всегда читаю.", "heard": "Я всегда читаю."}
+{"id": "ru.sent.a1.u053", "status": "ok", "ratio": 0.84, "text": "Это расписание.", "heard": "Это... с писания..."}
+{"id": "ru.sent.a1.u055", "status": "ok", "ratio": 1.0, "text": "Это чай.", "heard": "Это... чай."}
+{"id": "ru.sent.a1.u060", "status": "ok", "ratio": 1.0, "text": "Это хлеб.", "heard": "Это хлеб."}
+{"id": "ru.sent.a1.u062", "status": "ok", "ratio": 1.0, "text": "Это рыба.", "heard": "Это рыба!"}
+{"id": "ru.sent.a1.u056", "status": "ok", "ratio": 1.0, "text": "Это неделя.", "heard": "Это неделя."}
+{"id": "ru.sent.a1.u061", "status": "ok", "ratio": 1.0, "text": "Это сок.", "heard": "Это сок."}
+{"id": "ru.sent.a1.u063", "status": "ok", "ratio": 0.83, "text": "Это суп.", "heard": "Это... Сук."}
+{"id": "ru.sent.a1.u065", "status": "ok", "ratio": 1.0, "text": "Это торт.", "heard": "Это торт!"}
+{"id": "ru.sent.a1.u064", "status": "ok", "ratio": 1.0, "text": "Это яблоко.", "heard": "Это яблоко."}
+{"id": "ru.sent.a1.u066", "status": "ok", "ratio": 1.0, "text": "Это яйцо.", "heard": "Это яйцо."}
+{"id": "ru.sent.a1.u070", "status": "ok", "ratio": 1.0, "text": "Это продавец.", "heard": "Это продавец."}
+{"id": "ru.sent.a1.u067", "status": "ok", "ratio": 1.0, "text": "Это каша.", "heard": "Это Каша."}
+{"id": "ru.sent.a1.u072", "status": "ok", "ratio": 1.0, "text": "Это чек.", "heard": "Это чек."}
+{"id": "ru.sent.a1.u071", "status": "ok", "ratio": 1.0, "text": "Это покупка.", "heard": "Это покупка!"}
+{"id": "ru.sent.a1.u073", "status": "ok", "ratio": 1.0, "text": "Это полка.", "heard": "Это полка."}
+{"id": "ru.sent.a1.u074", "status": "ok", "ratio": 1.0, "text": "Это рубашка.", "heard": "Это рубашка."}
+{"id": "ru.sent.a1.u080", "status": "ok", "ratio": 1.0, "text": "Это площадь.", "heard": "Это площадь."}
+{"id": "ru.sent.a1.u076", "status": "ok", "ratio": 1.0, "text": "Это цвет.", "heard": "Этот свет..."}
+{"id": "ru.sent.a1.u078", "status": "ok", "ratio": 1.0, "text": "Это подарок.", "heard": "Это подарок!"}
+{"id": "ru.sent.a1.u081", "status": "ok", "ratio": 1.0, "text": "Это стадион.", "heard": "Это стадион."}
+{"id": "ru.sent.a1.u083", "status": "ok", "ratio": 1.0, "text": "Это такси.", "heard": "Это такси."}
+{"id": "ru.sent.a1.u084", "status": "ok", "ratio": 1.0, "text": "Это вход.", "heard": "Это вход!"}
+{"id": "ru.sent.a1.u075", "status": "ok", "ratio": 0.84, "text": "Это шапка.", "heard": "Эээ, это шапка."}
+{"id": "ru.sent.a1.u085", "status": "ok", "ratio": 1.0, "text": "Это этаж.", "heard": "Это этаж."}
+{"id": "ru.sent.a1.u086", "status": "ok", "ratio": 1.0, "text": "Это поворот.", "heard": "Это поворот"}
+{"id": "ru.sent.a1.u090", "status": "ok", "ratio": 1.0, "text": "Это понедельник.", "heard": "Это понедельник."}
+{"id": "ru.sent.a1.u093", "status": "ok", "ratio": 1.0, "text": "Это июнь.", "heard": "Это июнь."}
+{"id": "ru.sent.a1.u092", "status": "ok", "ratio": 1.0, "text": "Это январь.", "heard": "Это январь."}
+{"id": "ru.sent.a1.u091", "status": "ok", "ratio": 0.95, "text": "Это суббота.", "heard": "Этот суббота..."}
+{"id": "ru.sent.a1.u088", "status": "ok", "ratio": 1.0, "text": "Это пассажир.", "heard": "Это пассажир."}
+{"id": "ru.sent.a1.u094", "status": "ok", "ratio": 1.0, "text": "Это зима.", "heard": "Это зима."}
+{"id": "ru.sent.a1.u095", "status": "ok", "ratio": 1.0, "text": "Это осень.", "heard": "Это осень."}
+{"id": "ru.sent.a1.u097", "status": "ok", "ratio": 1.0, "text": "Это праздник.", "heard": "Это праздник!"}
+{"id": "ru.sent.a1.u102", "status": "ok", "ratio": 1.0, "text": "Это ответ.", "heard": "Это ответ."}
+{"id": "ru.sent.a1.u098", "status": "ok", "ratio": 1.0, "text": "Это тост.", "heard": "Это тост."}
+{"id": "ru.sent.a1.u101", "status": "ok", "ratio": 1.0, "text": "Это сообщение.", "heard": "Это сообщение."}
+{"id": "ru.sent.a1.u100", "status": "ok", "ratio": 1.0, "text": "Это письмо.", "heard": "Это письмо..."}
+{"id": "ru.sent.a1.u103", "status": "ok", "ratio": 1.0, "text": "Это голос.", "heard": "Это голос."}
+{"id": "ru.sent.a1.u104", "status": "ok", "ratio": 1.0, "text": "Это идея.", "heard": "Это идея."}
+{"id": "ru.sent.a1.u105", "status": "ok", "ratio": 1.0, "text": "Это правда.", "heard": "Это правда."}
+{"id": "ru.sent.a1.u106", "status": "ok", "ratio": 1.0, "text": "Это текст.", "heard": "Это текст."}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u001", "status": "ok", "ratio": 1.0, "text": "Вчера я очень долго ждал автобус.", "heard": "Вчера я очень долго ждал автобус."}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u003", "status": "ok", "ratio": 1.0, "text": "Дома уже был ужин, но я был очень рад.", "heard": "Дома уже был ужин, но я был очень рад."}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u002", "status": "ok", "ratio": 1.0, "text": "Автобус не пришёл, и я поехал домой один.", "heard": "Автобус не пришёл, и я поехал домой один."}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u005", "status": "ok", "ratio": 0.99, "text": "Я ехал домой и смотрел в окно: огни, ночь.", "heard": "Я ехал домой и смотрел в окно. Огни и ночь."}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u004", "status": "ok", "ratio": 0.99, "text": "Вечером кругом были только фонари и тишина.", "heard": "А вечером кругом были только фонари и тишина."}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u006", "status": "ok", "ratio": 1.0, "text": "Потом я писал об этом маме: это был хороший вечер.", "heard": "Потом я писал об этом маме. Это был хороший вечер."}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u007", "status": "ok", "ratio": 1.0, "text": "Автобус не пришёл — и всё равно это был хороший вечер.", "heard": "Автобус не пришёл, и всё равно это был хороший вечер."}
+{"id": "ru.sent.a2.u110", "status": "ok", "ratio": 1.0, "text": "Вчера я читал.", "heard": "Вчера я читал"}
+{"id": "ru.sent.a2.u123", "status": "ok", "ratio": 1.0, "text": "Это расписание.", "heard": "Это расписание..."}
+{"id": "ru.sent.a2.u111", "status": "ok", "ratio": 1.0, "text": "Потом мы гуляли.", "heard": "Потом мы гуляли."}
+{"id": "ru.sent.a2.u132", "status": "ok", "ratio": 0.88, "text": "Это чек.", "heard": "Это Чок."}
+{"id": "ru.sent.a2.u163", "status": "ok", "ratio": 1.0, "text": "Это подарок.", "heard": "Это подарок!"}
+{"id": "ru.sent.a2.u170", "status": "ok", "ratio": 1.0, "text": "Кофе больше, чем чай.", "heard": "Кофе больше, чем чай."}
+{"id": "ru.sent.a2.u171", "status": "ok", "ratio": 1.0, "text": "Это лучше, чем раньше.", "heard": "Это лучше, чем раньше."}
+{"id": "ru.sent.a2.u172", "status": "ok", "ratio": 1.0, "text": "Поезд быстрее, чем автобус.", "heard": "Поезд быстрее, чем автобус!"}
+{"id": "ru.sent.a2.u174", "status": "ok", "ratio": 1.0, "text": "Это проще, чем кажется.", "heard": "Это проще, чем кажется."}
+{"id": "ru.sent.a2.u173", "status": "ok", "ratio": 1.0, "text": "Эта дорога длиннее.", "heard": "Эта дорога длиннее."}
+{"id": "ru.sent.a2.u175", "status": "ok", "ratio": 1.0, "text": "Это дороже, чем билет.", "heard": "Это дороже, чем билет."}
+{"id": "ru.sent.a2.u176", "status": "ok", "ratio": 1.0, "text": "Яблоко слаще, чем лимон.", "heard": "Яблоко слаще, чем лимон."}
+{"id": "ru.sent.a2.u177", "status": "ok", "ratio": 0.97, "text": "Сегодня спокойнее, чем вчера.", "heard": "Ты сегодня спокойнее, чем вчера."}
+{"id": "ru.sent.a2.u178", "status": "ok", "ratio": 1.0, "text": "Я отдыхаю, потому что устал.", "heard": "Я отдыхаю, потому что устал."}
+{"id": "ru.sent.a2.u179", "status": "ok", "ratio": 1.0, "text": "Я учусь, чтобы работать.", "heard": "Я учусь, чтобы работать."}
+{"id": "ru.sent.a2.u180", "status": "ok", "ratio": 1.0, "text": "Это инструкция.", "heard": "Это инструкция."}
+{"id": "ru.sent.a2.u182", "status": "ok", "ratio": 1.0, "text": "Это ремонт.", "heard": "Это ремонт."}
+{"id": "ru.sent.a2.u181", "status": "ok", "ratio": 1.0, "text": "Это инструмент.", "heard": "Это инструмент."}
+{"id": "ru.sent.a2.u183", "status": "ok", "ratio": 1.0, "text": "Это схема.", "heard": "Это схема!"}
+{"id": "ru.sent.a2.u184", "status": "ok", "ratio": 1.0, "text": "Это правило.", "heard": "Это правило..."}
+{"id": "ru.sent.a2.u185", "status": "ok", "ratio": 1.0, "text": "Это задание.", "heard": "Это задание."}
+{"id": "ru.sent.a2.u186", "status": "ok", "ratio": 1.0, "text": "Это шаг.", "heard": "Это шаг."}
+{"id": "ru.sent.a2.u187", "status": "ok", "ratio": 1.0, "text": "Это средство.", "heard": "Это средство!"}
+{"id": "ru.sent.a2.u188", "status": "ok", "ratio": 1.0, "text": "Это готово.", "heard": "Это готово!"}
+{"id": "ru.sent.a2.u189", "status": "ok", "ratio": 1.0, "text": "Это итог.", "heard": "Это итог."}
+{"id": "ru.sent.a2.u201", "status": "ok", "ratio": 1.0, "text": "Это мнение.", "heard": "Это мнение."}
+{"id": "ru.sent.a2.u202", "status": "ok", "ratio": 1.0, "text": "Это абзац.", "heard": "Это абзац!"}
+{"id": "ru.sent.a2.u200", "status": "ok", "ratio": 1.0, "text": "Это значит да.", "heard": "Это значит да."}
+{"id": "ru.sent.a2.u203", "status": "ok", "ratio": 1.0, "text": "Это пример.", "heard": "Это пример."}
+{"id": "ru.sent.a2.u204", "status": "ok", "ratio": 1.0, "text": "Это начало.", "heard": "Это начало?"}
+{"id": "ru.sent.a2.u205", "status": "ok", "ratio": 1.0, "text": "Это память.", "heard": "Это память."}
+{"id": "ru.sent.a2.u206", "status": "ok", "ratio": 1.0, "text": "Это обещание.", "heard": "Это... обещание..."}
+{"id": "ru.sent.a2.u207", "status": "ok", "ratio": 1.0, "text": "Это рассказ.", "heard": "Это рассказ?"}
+{"id": "ru.sent.a2.u208", "status": "ok", "ratio": 1.0, "text": "Это момент.", "heard": "Это момент."}
+{"id": "ru.sent.a2.u209", "status": "ok", "ratio": 1.0, "text": "Это вывод.", "heard": "Это вывод."}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u003", "status": "ok", "ratio": 1.0, "text": "На картине был только лес: ни людей, ни дорог.", "heard": "На картине был только лес, ни людей, ни дорог."}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u002", "status": "ok", "ratio": 1.0, "text": "Два коллекционера спорили, не слушая ни цен, ни друг друга.", "heard": "Два коллекционера спорили, не слушая ни цен, ни друг друга."}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u001", "status": "ok", "ratio": 1.0, "text": "На аукционе маленького города продавали один лот: картину с лесом, написанную местным мастером.", "heard": "На аукционе маленького города продавали один лот, картину с лесом, написанную местным мастером."}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u004", "status": "ok", "ratio": 1.0, "text": "Цена росла быстро, и продавец поднял молоток.", "heard": "Цена росла быстро, и продавец поднял молоток."}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u005", "status": "ok", "ratio": 1.0, "text": "Второй предложил не спорить и стал ждать.", "heard": "Второй предложил не спорить и стал ждать."}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u006", "status": "ok", "ratio": 1.0, "text": "Картину купил второй, а первый ушёл молча.", "heard": "Картину купил второй, а первый ушёл молча."}
+{"id": "ru.sent.cp.p01", "status": "ok", "ratio": 1.0, "text": "Я учу́ ру́сский язы́к.", "heard": "Я учу русский язык"}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u007", "status": "ok", "ratio": 1.0, "text": "Через день картину вернули продавцу: краска пахла вчерашним утром.", "heard": "Через день картину вернули продавцу. Краска пахла вчерашним утром."}
+{"id": "ru.sent.b2.aukcion-odnoy-kartiny.u008", "status": "ok", "ratio": 1.0, "text": "Художник из зала только сказал: «Я знал, что картина новая; я написал её сегодня утром».", "heard": "Художник из зала только сказал, я знал, что картина новая, я написал её сегодня утром."}
+{"id": "ru.sent.cp.p13", "status": "ok", "ratio": 0.88, "text": "Я пишу́ ручко́й на бума́ге.", "heard": "Я пишу граучкой на бума-йоге."}
+{"id": "ru.sent.cp.p04", "status": "ok", "ratio": 1.0, "text": "Добро́ пожа́ловать!", "heard": "Добро пожаловать!"}
+{"id": "ru.sent.cp.p14", "status": "ok", "ratio": 0.91, "text": "Сто́л стои́т в классной ко́мнате.", "heard": "Стоил, стоит в классной каюмнате."}
+{"id": "ru.sent.cp.p16", "status": "ok", "ratio": 0.92, "text": "Я люблю́ чай без са́хара.", "heard": "Я люблю чай без сахохора."}
+{"id": "ru.sent.cp.p17", "status": "ok", "ratio": 1.0, "text": "Хлеб све́жий и вку́сный.", "heard": "Хлеб свежий и вкусный."}
+{"id": "ru.sent.cp.p19", "status": "ok", "ratio": 0.83, "text": "Ябло́ко па́хло мёдом.", "heard": "Иблокко пахло мёдом!"}
+{"id": "ru.sent.cp.p18", "status": "MISMATCH", "ratio": 0.72, "text": "Мы еди́м су́п ло́жкой.", "heard": "Мы идея мсуя плаёшкой!"}
+{"id": "ru.sent.cp.p24", "status": "ok", "ratio": 0.87, "text": "Ле́том быва́ет гроза́.", "heard": "Лего там бывает гроза и"}
+{"id": "ru.sent.cp.p23", "status": "ok", "ratio": 1.0, "text": "За окно́м дождь и ве́тер.", "heard": "За окном дождь и ветер."}
+{"id": "ru.sent.cp.p22", "status": "ok", "ratio": 0.88, "text": "Се́годня хо́лодно и сне́г идёт.", "heard": "Сегодня хуюлодно и снегу идёт."}
+{"id": "ru.sent.cp.p25", "status": "ok", "ratio": 0.83, "text": "Се́годня хо́лодно, на́дену пальто́.", "heard": "Сегодня хойлодно на одену пальтое"}
+{"id": "ru.sent.cp.p27", "status": "ok", "ratio": 0.86, "text": "Пти́цы пою́т на заре́.", "heard": "Петелыцы поют на заре"}
+{"id": "ru.sent.cp.p28", "status": "ok", "ratio": 0.92, "text": "Река́ широ́кая и глубо́кая.", "heard": "Река её широкая и глубокая"}
+{"id": "ru.sent.cp.p29", "status": "ok", "ratio": 0.94, "text": "На ве́тке сиди́т ма́ленькая птичка.", "heard": "На ветке сиди, вот маленькая птичка!"}
+{"id": "ru.sent.cp.p30", "status": "ok", "ratio": 1.0, "text": "Ко́шка спит на дива́не.", "heard": "Кошка спит на диване."}
+{"id": "ru.sent.cp.p31", "status": "ok", "ratio": 0.89, "text": "Соба́ка гуля́ет в парке.", "heard": "Собияка гуляет в парке"}
+{"id": "ru.sent.cp.p32", "status": "ok", "ratio": 0.88, "text": "У на́шей ко́шки дли́нные усы́.", "heard": "У нас еще кошки длинные усы."}
+{"id": "ru.sent.cp.p33", "status": "ok", "ratio": 0.89, "text": "Ма́льчик купи́л мо́лочный йогу́рт.", "heard": "Майольчик купила майолочный йогурт."}
+{"id": "ru.sent.cp.p34", "status": "ok", "ratio": 0.91, "text": "Ско́лько сто́ит батон хле́ба?", "heard": "Сколько стоит батон Хливыба?"}
+{"id": "ru.sent.cp.p35", "status": "ok", "ratio": 0.84, "text": "Я пла́чу за проду́кты ка́рточкой.", "heard": "Я плая, отчу, за продуток ты короточкой."}
+{"id": "ru.sent.cp.p36", "status": "ok", "ratio": 0.96, "text": "Откры́тый рынок рабо́тает у́тром.", "heard": "Открытый рынок! Работает уютром!"}
+{"id": "ru.sent.cp.p37", "status": "ok", "ratio": 0.88, "text": "Ко́фе горя́чий, а молоко́ хо́лодное.", "heard": "Коёфе горячий, а молокоё холодное."}
+{"id": "ru.sent.cp.p38", "status": "ok", "ratio": 0.97, "text": "Де́вочка налива́ет сок в стака́н.", "heard": "Девочка наливает сок в стакао..."}
+{"id": "ru.sent.on-ramp.repeat-please", "status": "ok", "ratio": 1.0, "text": "Повторите, пожалуйста.", "heard": "Повторите, пожалуйста."}
+{"id": "ru.sent.cp.p39", "status": "ok", "ratio": 0.81, "text": "Накупи́м сыра́, ма́сла и я́иц.", "heard": "Накупи сыра и масла и яйца."}
+{"id": "ru.sent.on-ramp.this-is-book", "status": "ok", "ratio": 0.89, "text": "Это книга.", "heard": "Эта книга..."}
+{"id": "ru.sent.on-ramp.this-is-five", "status": "ok", "ratio": 1.0, "text": "Это пять.", "heard": "Это пять."}
+{"id": "ru.sent.on-ramp.this-is-zero", "status": "ok", "ratio": 1.0, "text": "Это ноль.", "heard": "Это ноль."}

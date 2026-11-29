@@ -1,0 +1,104 @@
+# LEARNER-REVIEW-M4-001 — gates.log
+
+Controller-run review card (no product code; ledger/notes/evidence only).
+RUN 1 = board t_d893d7f1 run 372 (2026-11-29 06:32-07:11, iteration-cap
+death 80/80 after committing pass 0+1 evidence `96eee2f1` + handoff comment).
+RUN 2 = run 373 (this run) executed the RUN 1 recipe verbatim. All gates are
+review-tooling gates — no lane gates apply (zero product-code files touched).
+
+## Trust gates (run BEFORE any number was trusted)
+
+- PARSER FIDELITY GATE: `tools/m4_helpers.py selfcheck` reproduced M3's
+  official window_61_90 per-day textnew AND non-review arrays EXACTLY
+  (ru 452/293, ja 246/262). PASSED (recorded in run 1 / 96eee2f1).
+- Walk integrity: 60 day logs 91-120 both packs, practice 31-40/day,
+  0 zero-practice days, 0 errored calls; RU installed-pack snapshot
+  rsync-refreshed to the fixed tree, smoke days 91-92 served Накупи́м /
+  no Наку́пим; engine binary == HEAD product code, zero engine commits since.
+
+## Mechanical pass (window days 91-120)
+
+- `scripts/month1_mech_pass.py` posture: **100% coverage both packs**
+  (ru 2639 / ja 1844 worklist items, 0 unchecked, `mech-pass/summary.json`).
+- Failures ONLY the paired drill-rotation class: `answer.key-conflict`
+  139 ru / 109 ja + paired `item.shape-drift`. Per-occurrence proof CLEAN:
+  1447/1447 graded choice submits (ru 727 + ja 720) with server
+  `correct_choice` in that serving's choices, all flagged items
+  occurrence-covered, 0 violations — M2-D-004/M3-D-007 tooling class
+  (`mech-pass/keyconflict-occurrence-proof.json`). month1_mech_pass.py NOT
+  modified (GATE INTEGRITY). Tooling pitfall: the md truncates failure rows
+  at 200 — class counts come from mech-{pack}.json.
+- Warnings ru 75 / ja 30 — M1-M3 reviewer-bound noise classes (M4-D-010).
+
+## Pass-2 merge (controller, RUN 2)
+
+- 68 fresh-context verdict files (ru 46 / ja 22; 9 disjoint child lanes, ja
+  and ru separate; rubric `review/PASS2-RUBRIC.md`). **Gap-free coverage
+  verified against `review/chunks/index.json`** (0 problems; chunk files
+  print globally-sequential item numbers per pack, verdicts match).
+- Raw lane tallies: ru 1081 items ok 750 / fix 17 / known-limit 314;
+  ja 522 items ok 472 / fix 0 / known-limit 50. `review/tally.json`.
+- CONTROLLER ADJUDICATION GATE (new this month, M4-D-012): every RU stress
+  fix claim re-checked against the vendored Zalizniak-2010 paradigm table
+  (`scripts/data/ru-stress-paradigm.json.gz`) + served-string grep + external
+  dictionaries (MAS/Ozhegov/Orfo, web 2026-11-29). Result: 5 CONFIRMED +
+  2 CONFIRMED-HIGH-CONF (derivation) / 8 REJECTED-FP / 2 UNRESOLVED. Full
+  per-item basis in `review/tally.json` `controller_adjudication`.
+- Paradigm gate re-run at close: `scripts/check-ru-stress-paradigm.py
+  --check` → 5243 tokens {'SUPPORTED': 4422, 'UNVERIFIED': 625,
+  'VIOLATION': 156, 'SUSPECT': 40}; **gate OK: 0 new violations (156
+  allowlisted)** — the 4 CONFIRMED served defects are all inside that
+  allowlist queue (FIX-M3-CONTENT-RU-002).
+
+## ASR subset (units lts-m4-asr-{ru,ja}, large-v3-turbo, CUDA_VISIBLE_DEVICES='')
+
+- ru **839/839 rows: 835 ok / 4 flagged**; ja **547/547: 502 ok / 45 flagged**.
+- Classification (M2-D-012 posture, advisory): ru 2 short/mishear
+  (есть→"Есть тюрьмы."; stress-garble cp.p18 ratio 0.72) + 2 duration/reason
+  rows; ja 15 kanji-orthography FPs (correct audio, whisper heard
+  今日は雨です/100円です-class kanji), 22 short-word/homophone mishears
+  (ひゃく→"100", に→"んに", あめ→"アーメン"), 8 duration/reason rows.
+  **ZERO confirmed audio defects**; no re-bake triggered by ASR itself — the
+  audio-baked wrong stresses ride M4-D-003 (allowlist queue).
+- Both units exited KeyError at the summary print AFTER full id-list
+  completion (row counts == requested) — KNOWN reporting artifact (M2/M3
+  precedent; rows lacking `ratio` break the print, not the jsonl).
+
+## Pass-3 standing metrics (offer strip, exp-extra)
+
+- unique_offer_units = 1 BOTH packs 30/30 days (pinned; third consecutive
+  window); raw total_due RU 4021→4472 (+451, accelerating), JA 810→1038
+  (+228) — bounded by the proven double-count (FIX-M3-REVIEW-QUEUE-001
+  replica 1764-from-107, commit d85bba3b): levels inflated, growth/rotation
+  findings stand.
+- Path locks RU 823/158, JA 819/747 — identical first→last and to M3.
+
+## Carries re-verified
+
+- FIX-M3-CONTENT-RU-001: done AND effective (5/5 re-baked wavs sha256 ==
+  manifest; served month-4 text carries the fixes) — run 1 + this run.
+- FIX-M3-REVIEW-QUEUE-001: still `ready` → honest carry M4-D-002.
+- D-013/M3-D-006 marked/unmarked pairs: 314 RU known-limit flags, 166
+  explicit pair lines (M4-D-007, owner intent).
+- R-6/R-10 JA surface sweep widened to SERVED 91-120 logs (counts in
+  M4-D-008; アパート 501 / あぱーと 304 same month; all-hiragana loanwords
+  48-288 occurrences each with katakana counterpart ABSENT or rare).
+- Leaked-serve hygiene: one lts-serve (22:11 prev day, closed-card lane)
+  found and killed by PID; walk/ASR units all inactive at close.
+
+## Ledger ceremony (this run)
+
+- ROADMAP.yaml: 2 new blocks (FIX-M4-SUPPLY-JA-001, LEARNER-REVIEW-M5-001)
+  + optional_tasks pairings; task-state: M4 done (evidence paths), new cards
+  ready; KANBAN.md rows; notes contracts `state/notes/FIX-M4-SUPPLY-JA-001.md`,
+  `state/notes/LEARNER-REVIEW-M5-001.md`; board cards via kanban_create
+  (ids in the ledger commit summary / board).
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records`:
+  result recorded in the ledger commit.
+
+## Commits (this card)
+
+- run 1: 96eee2f1 (walk evidence + fidelity + exp-metrics + mech + chunks).
+- run 2: evidence commit (verdicts, tally+adjudication, experience-review,
+  defect-ledger, residual manifest, asr jsonls, rubric) then ledger commit
+  (M4 done + M5/SUPPLY cards).
