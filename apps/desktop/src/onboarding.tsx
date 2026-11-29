@@ -499,6 +499,15 @@ export function Onboarding(p: OnboardingProps) {
       {p.step === "packs" && (
         <div className="card card--step">
           <h1>Choose a language pack</h1>
+          {/* DISCLOSURE-RELOCATION-001 (owner 2026-11-29): the app's single
+              plain-language AI disclosure before the first lesson — stated
+              once here, with the durable per-pack statement in Settings.
+              Today shows no posture badge by design. */}
+          <p className="meta pack-content-note" data-testid="pack-content-note">
+            Content note: these language packs were written with AI help, and a fluent human has not
+            reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly
+            what each installed pack declares about its content.
+          </p>
           {p.installedUnknown && (
             <p role="status" aria-live="polite" className="notice">
               The app could not check which packs are already installed. If a pack is already on

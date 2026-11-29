@@ -105,21 +105,25 @@ describe("home", () => {
     expect(html).toContain("about 2 minutes");
   });
 
-  it("names the active pack once with its posture statement", () => {
+  it("states no pack posture line on Today (DISCLOSURE-RELOCATION-001)", () => {
+    // Owner call 2026-11-29: the AI-generated / not-human-reviewed posture
+    // is disclosed at setup, README, and Settings — never as an always-on
+    // Today badge. Even a fully settled pack claims nothing about posture.
     const html = renderToStaticMarkup(
       <Home
         displayName="Hunter"
         plan={plan}
         activeBudget={5}
         onBudget={() => {}}
-        activePack={{
-          name: "Japanese Reference Pack (Draft)",
-          posture: "AI-generated content · not human-reviewed",
-        }}
+        activePack={{ name: "Japanese Reference Pack (Draft)" }}
       />,
     );
-    expect(html).toContain("Japanese Reference Pack (Draft)");
-    expect(html).toContain("AI-generated content · not human-reviewed");
+    expect(html).not.toContain("pack-posture");
+    expect(html).not.toContain("AI-generated");
+    expect(html).not.toContain("human-reviewed");
+    expect(html).not.toContain("Japanese Reference Pack (Draft)");
+    // The settled-pack state still renders its normal Today surface.
+    expect(html).toContain("What to practice now");
     // Without loaded pack data the header is absent: nothing is claimed.
     const bare = renderToStaticMarkup(
       <Home displayName="Hunter" plan={plan} activeBudget={5} onBudget={() => {}} />,
@@ -209,11 +213,12 @@ describe("home", () => {
     expect(html).toContain('aria-label="Time budget"');
   });
 
-  // REVIEW-HOME-FLASH-001 FIX: a stale activePack (previous profile's
-  // state, e.g. across the profile-open flow where the resume sets
-  // `packsPending` without clearing `activeIds`/`activeClaims`) must not
-  // render the pack-posture badge while the pack read is in flight —
-  // that badge is a pack-state claim.
+  // REVIEW-HOME-FLASH-001 FIX, re-pinned by DISCLOSURE-RELOCATION-001: a
+  // stale activePack (previous profile's state, e.g. across the
+  // profile-open flow where the resume sets `packsPending` without clearing
+  // `activeIds`/`activeClaims`) must not surface any pack surface while the
+  // read is in flight. Today renders no pack-posture line at all now, and
+  // this pin keeps that invariant honest for the in-flight state too.
   it("does not claim a pack while the read is in flight", () => {
     const html = renderToStaticMarkup(
       <Home
@@ -223,7 +228,6 @@ describe("home", () => {
         onBudget={() => {}}
         activePack={{
           name: "Previous Profile Pack",
-          posture: "AI-generated content · not human-reviewed",
         }}
         packsPending
         onChooseLanguage={() => {}}
@@ -1136,7 +1140,7 @@ describe("accumulation meters (ACCUMULATION-METERS-001 / U11)", () => {
     plan,
     activeBudget: 5,
     onBudget: () => {},
-    activePack: { name: "Japanese Reference Pack (Draft)", posture: "AI-generated" },
+    activePack: { name: "Japanese Reference Pack (Draft)" },
   };
 
   it("renders both meters on the settled state", () => {

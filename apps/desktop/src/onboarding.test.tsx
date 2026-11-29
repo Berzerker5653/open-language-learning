@@ -147,6 +147,19 @@ describe("onboarding", () => {
     expect(ready).not.toContain('disabled="">Continue');
   });
 
+  // DISCLOSURE-RELOCATION-001: the pack step is the app's single plain-
+  // language AI disclosure before the first lesson (Today's always-on badge
+  // is removed; Settings keeps the durable per-pack statement).
+  it("states the AI-drafted content posture once, in plain language, on the pack step", () => {
+    const html = render({ step: "packs" });
+    expect(html).toContain('data-testid="pack-content-note"');
+    expect(html).toContain("written with AI help");
+    expect(html).toContain("not reviewed all of them");
+    expect(html.match(/written with AI help/g)).toHaveLength(1);
+    // Plain learner words, not the raw policy string.
+    expect(html).not.toContain("review_status");
+  });
+
   it("makes microphone setup skippable", () => {
     const html = render({ step: "microphone" });
     expect(html).toContain("Enable microphone");

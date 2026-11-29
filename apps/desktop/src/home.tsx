@@ -267,11 +267,12 @@ export interface HomeProps {
   /// and the facts of the review that just finished (rendered once).
   onStartCapstone?(node: UnitPathNode): void;
   capstoneResult?: CapstoneResult | null;
-  /// Owner 2026-10-07: the active pack is named once on Home with its
-  /// pack-level posture statement (derived from the pack's own review
-  /// tallies by `packPosture` in language.tsx). Null when no pack is
-  /// active or claims have not loaded; nothing is claimed then.
-  activePack?: { name: string; posture: string } | null;
+  /// DISCLOSURE-RELOCATION-001 (owner 2026-11-29): Today no longer names the
+  /// pack with its posture statement — the AI-generated disclosure lives at
+  /// setup, README, and Settings, never as a standing badge. The prop stays
+  /// as the settled-pack signal: null while no pack is active or its claims
+  /// have not loaded, and the accumulation meters abstain while it is null.
+  activePack?: { name: string } | null;
   /// Owner 2026-10-12: the profile genuinely has no language chosen yet —
   /// the wizard's "Skip for now" path. Home then names the gap and points at
   /// the one control that fixes it, instead of showing an empty plan under a
@@ -282,8 +283,8 @@ export interface HomeProps {
   /// instead of claiming "no language is set" — an unknown is not a none.
   packsUnknown?: boolean;
   /// HOME-FLASH-001: the active-pack read is in flight. Home renders the
-  /// neutral state — no pack-absent warning, no posture claim, no pack
-  /// notice — until that read settles into one of the three states below.
+  /// neutral state — no pack-absent warning, no pack notice — until that
+  /// read settles into one of the three states below.
   packsPending?: boolean;
   /// ACCUMULATION-METERS-001 (U11): "My Words" meter — the count of forms
   /// in the learner's kept-words list (mine_list), exactly what the My Words
@@ -382,20 +383,11 @@ export function Home(p: HomeProps) {
         </p>
       ) : null}
       {p.noPack || p.packsUnknown ? null : <p className="prompt">What to practice now</p>}
-      {p.activePack && !p.packsPending ? (
-        // UI-HYGIENE-001 (U2): the AI-honesty line is a designed badge,
-        // not greeting prose — the posture is a standing fact about the
-        // material, and the tooltip carries the full policy in one line.
-        <p className="meta pack-posture">
-          <PackText tag="strong">{p.activePack.name}</PackText>{" "}
-          <span
-            className="badge badge--mono pack-posture-badge"
-            title="Content in this pack is machine-drafted. The posture states how far human review has actually gone; it never affects your practice or progress."
-          >
-            {p.activePack.posture}
-          </span>
-        </p>
-      ) : p.packsUnknown ? (
+      {/* DISCLOSURE-RELOCATION-001 (owner 2026-11-29): the always-on pack
+          posture line is removed from Today. The disclosure is stated once
+          at setup and durably in Settings; Today claims nothing about the
+          pack's review posture. */}
+      {p.packsUnknown ? (
         <p className="notice" role="status">
           The app could not read which language pack this profile uses, so it cannot say what to
           practice. Nothing was changed — this is a failed read, not a missing language.{" "}

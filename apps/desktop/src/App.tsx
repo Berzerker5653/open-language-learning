@@ -50,7 +50,6 @@ import {
 import {
   LanguagePanel,
   installedPacksDeclareSetting,
-  packPosture,
   readFileB64,
   ROMANIZATION_DISPLAY_SETTING,
   type CatalogEntry,
@@ -2898,9 +2897,10 @@ export function App() {
     );
   }
 
-  // Owner 2026-10-07: one pack-level posture statement, derived from
-  // the active pack's own review-posture tallies, shown wherever the
-  // pack is named. Null (no claim) until installed/claims data loads.
+  // DISCLOSURE-RELOCATION-001 (owner 2026-11-29): the pack-level posture
+  // statement is NOT surfaced on Today anymore — it lives at setup, README,
+  // and Settings. activeClaims stays as the settled-read gate: null (no
+  // settled pack) until installed/claims data loads.
   const activeClaims = claims?.find((c) => c.pack_id === activeIds[0]);
   // ADR-0029: the pack's own manifest declares whether its content is written
   // right-to-left (`capabilities.rtl`); the host reads it and ships it on the
@@ -2939,12 +2939,7 @@ export function App() {
       ? "Detect microphones is unavailable here: this context is not a secure context, so the browser reveals no microphone names. Recording from the system default still works."
       : null;
   const activePack =
-    activeIds[0] && activeClaims
-      ? {
-          name: activeRecord?.display_name ?? activeIds[0],
-          posture: packPosture(activeClaims.postures),
-        }
-      : null;
+    activeIds[0] && activeClaims ? { name: activeRecord?.display_name ?? activeIds[0] } : null;
 
   // APP-SPLIT-003B: one props bundle (state + setters) for the
   // settings/import wiring slice in ./app/settings-wiring. Built per

@@ -27,7 +27,7 @@ const ui = (
     plan={plan}
     activeBudget={5}
     onBudget={noop}
-    activePack={{ name: "Japanese Reference Pack (Draft)", posture: "AI-generated" }}
+    activePack={{ name: "Japanese Reference Pack (Draft)" }}
     myWordsCount={7}
     worlds={{ unlocked: 2, total: 5 }}
   />

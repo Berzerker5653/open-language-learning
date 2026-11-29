@@ -80,7 +80,7 @@ describe("pack direction (RTL-001, ADR-0029)", () => {
         plan={arabicPlan}
         activeBudget={5}
         onBudget={() => {}}
-        activePack={{ name: "Arabic (Morocco) Starter", posture: "community-reviewed" }}
+        activePack={{ name: "Arabic (Morocco) Starter" }}
       />,
     );
     // The pack-sourced run flips and carries the manifest locale.
@@ -98,7 +98,7 @@ describe("pack direction (RTL-001, ADR-0029)", () => {
         plan={arabicPlan}
         activeBudget={5}
         onBudget={() => {}}
-        activePack={{ name: "Arabic (Morocco) Starter", posture: "community-reviewed" }}
+        activePack={{ name: "Arabic (Morocco) Starter" }}
       />,
     );
     const banner = html.slice(0, html.indexOf("<main"));
@@ -117,7 +117,7 @@ describe("pack direction (RTL-001, ADR-0029)", () => {
         plan={japanesePlan}
         activeBudget={5}
         onBudget={() => {}}
-        activePack={{ name: "Japanese demo", posture: "community-reviewed" }}
+        activePack={{ name: "Japanese demo" }}
       />,
     );
     expect(html).toContain('<strong lang="ja-JP" class="plan-surface">私</strong>');

@@ -25,9 +25,9 @@ Start the app, then **Settings → Language packs → install** and pick Japanes
 The first launch walks you through a name, the pack, and a microphone choice. Installing a reference pack is not instant — it unpacks roughly 380 MB of audio, and how long that takes is a property of the machine, not of the app: on a 2-core CI runner the stage was still unfinished after 240 s, so give it time on a modest machine. The notice names the stage the engine is actually on, so a waiting screen is not a stuck one.
 
 
-![The Today view after installing the Japanese reference pack: a greeting, what to practise now, a time-budget choice, and a pack banner stating the content is not human-reviewed](docs/images/app-today.png)
+![The Today view for a fresh demo profile on the bundled Russian reference pack: what to practise now, a time-budget choice, and the learning path below](docs/images/app-today.png)
 
-That banner is deliberate. It is the app's own statement of the language pack's review posture, and it appears wherever content has not had a qualified human review — the app never implies review that did not happen.
+The app states its content honesty once where a learner can act on it — in plain language during setup, when packs are chosen, and under each installed pack in Settings (see [Content honesty](#content-honesty)) — rather than as a badge on every screen.
 
 ## What is in the app
 
