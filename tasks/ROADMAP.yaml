@@ -4480,7 +4480,21 @@ tasks:
   read_first:
     - state/evidence/APP-REVIEW-2026-11-29/REVIEW.md
   acceptance:
+
     - "add form hidden behind an Add a word button until pressed; existing vitest add-flow tests green"
+- id: DISCLOSURE-RELOCATION-001
+  milestone: M11
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Owner call: pack AI-generated disclosure lives at setup + README + Settings, not on every screen"
+  dependencies: []
+  read_first:
+    - state/evidence/APP-REVIEW-2026-11-29/REVIEW.md
+  acceptance:
+    - "the packs install step in onboarding states the AI-generated/not-human-reviewed posture once, in plain language, before first lesson"
+    - "Today's always-on posture badge/line (home.tsx pack-posture) is removed; Settings installed-pack posture stays as the durable home"
+    - "README Content honesty section (added with this card) remains the GitHub statement; README app-today caption and docs/images/app-today.png re-captured without the banner"
+    - "home.test.tsx / language.test.tsx posture assertions re-pinned in the same commit"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -4489,6 +4503,7 @@ execution_scope:
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001
   - MYWORDS-ADD-COMPACT-001
+  - DISCLOSURE-RELOCATION-001
   - MUTATION-PERF-001
   - MUTATION-PERF-CACHE-001
   - HOME-FLASH-001

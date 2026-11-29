@@ -110,6 +110,16 @@ These are non-negotiable project decisions, recorded as ADRs and enforced by the
 8. An offline core path: installed curriculum and downloaded speech capability work with no account and no connection.
 9. Accuracy over content velocity — wrong instruction is a critical defect.
 10. The repository is the durable memory: no project state lives in chat history.
+## Content honesty
+
+Language packs may contain AI-generated content that has not been reviewed
+by a fluent human speaker. LTS states this plainly, at install time (during
+setup) and under each installed pack in Settings — and nowhere else, by
+design: the disclosure is one clear statement where a learner can act on it,
+not a watermark on every screen. Each pack declares its own review posture
+and stated sources (see `docs/04_LANGUAGE_PACK_SPEC.md`); when a pack does
+not say, we say so.
+
 
 ## Where to read more
 
