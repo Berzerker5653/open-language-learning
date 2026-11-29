@@ -12,9 +12,63 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, 'scripts'))
+
+
+def unit_tests():
+    """FIX-M3-CONTENT-RU-002: gate-logic units (the allowlist-shrinking fixes)."""
+    import tempfile
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'crsp', os.path.join(REPO, 'scripts', 'check-ru-stress-paradigm.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    # single-accent metric unchanged (allowlist/ph keys stay stable)
+    assert m.split_accent('сло́во') == ('слово', frozenset({3}))
+    # dual-stress dict token: placements keyed to STRIPPED-base vowel index,
+    # so both legitimate single stresses of `то́тча́с` are licensable
+    assert m.split_accent('то́тча́с') == ('тотчас', frozenset({2, 5}))
+    assert m.split_accent('то́тчас') == ('тотчас', frozenset({2}))
+    assert frozenset({2}) in m.placement_variants(frozenset({2, 5}))
+    assert frozenset({5}) in m.placement_variants(frozenset({2, 5}))
+    assert m.placement_variants(frozenset({3})) == [frozenset({3})]
+
+    # numbered homograph heads register; dual-stress singles land in ph
+    with tempfile.TemporaryDirectory() as td:
+        for d in ('Нарицательные', 'Глаголы'):
+            os.mkdir(os.path.join(td, d))
+        open(os.path.join(td, 'Нарицательные', 'Т.txt'), 'w', encoding='utf-8').write(
+            '1/сло́во с 1c ✧ ве́рить на́ слово\nто́тча́с н\n')
+        open(os.path.join(td, 'Собственные.txt'), 'w', encoding='utf-8').close()
+        out = os.path.join(td, 'table.json.gz')
+        m.build_table(td, out)
+        import gzip
+        import json
+        data = json.load(gzip.open(out, 'rt', encoding='utf-8'))
+        assert 'слово' in data['heads'], 'numbered head `1/сло́во` must register'
+        assert '2' in data['placement_heads'].get('тотчас', {}), \
+            'single stress of a dual-stress head must map to the head'
+        assert data['placement_heads']['тотчас']['2'] == ['тотчас']
+        assert data['placement_heads']['тотчас']['5'] == ['тотчас']
+
+    # the гонки/гонка relaxation and its guardrails, through the gate's own rule
+    lexeme_variants = m.lexeme_variants
+    import pymorphy3
+    an = pymorphy3.MorphAnalyzer()
+    assert lexeme_variants(an, 'гонки', 'гонка') == {'гонка'}
+    assert lexeme_variants(an, 'кавычки', 'кавычка') == {'кавычка'}
+    assert lexeme_variants(an, 'родословная', 'родословный') == {'родословный'}
+    # the wrong-lexeme classes this gate exists to catch must stay violations
+    assert lexeme_variants(an, 'дорога', 'дорогой') == set()   # ADJS bridge
+    assert lexeme_variants(an, 'устав', 'устать') == set()     # GRND bridge
+    assert lexeme_variants(an, 'сдержанный', 'сдержать') == set()  # PRTF/VERB
+    print('unit tests OK')
+    return 0
 
 
 def main():
+    unit_tests()
     r = subprocess.run(
         [sys.executable, os.path.join(REPO, 'scripts', 'check-ru-stress-paradigm.py'), '--check'],
         cwd=REPO)

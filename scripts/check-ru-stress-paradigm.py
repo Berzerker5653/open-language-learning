@@ -15,10 +15,13 @@ Two modes:
     .venv/bin/python scripts/check-ru-stress-paradigm.py --build-table \
         --checkout /path/to/zalizniak-2010/dictionary
     Regenerates scripts/data/ru-stress-paradigm.json.gz — a vendored map
-    surface -> stress-position sets (position = index of the combining acute in
-    the NFC token, i.e. stressed-vowel index + 1) + entry heads. Provenance
-    posture for the derived table mirrors scripts/build-morphology-table.py:
-    the dictionary data licenses are marked for human review.
+    surface -> stress-position sets (position = index of the stressed vowel
+    in the accent-stripped NFC token, +1; FIX-M3-CONTENT-RU-002 — it used to
+    be the raw acute index, which skewed dual-stress headwords) + entry
+    heads. Zalizniak's dual-acute token convention (то́тча́с = either stress)
+    is expanded into single placements. Provenance posture for the derived
+    table mirrors scripts/build-morphology-table.py: the dictionary data
+    licenses are marked for human review.
 
   check (runs in the CI python battery via scripts/test_check_ru_stress_paradigm.py):
     .venv/bin/python scripts/check-ru-stress-paradigm.py --check
@@ -61,10 +64,54 @@ def nf(s):
 
 
 def split_accent(tok):
+    """-> (base_without_accents_lower, placement set).
+
+    Placement = index of the stressed vowel in the STRIPPED base, + 1
+    (FIX-M3-CONTENT-RU-002). It used to be the raw index of the combining
+    acute in the NFC token — identical for single-accent tokens, but skewed
+    by +N for the Nth accent in multi-accent dictionary tokens (dual-stress
+    headwords like `то́тча́с`, `йо́гу́рт`), so those never matched the
+    legitimate single-stress forms they license.
+    """
     t = nf(tok)
-    ap = frozenset(i for i, c in enumerate(t) if c == ACUTE)
+    ap = set()
+    seen = 0
+    for i, c in enumerate(t):
+        if c == ACUTE:
+            if i >= 1:
+                ap.add(i - seen)
+            seen += 1
     base = t.replace(ACUTE, '').replace('\u0300', '').lower()
-    return base, ap
+    return base, frozenset(ap)
+
+
+# Zalizniak convention: one token carrying two acutes lists two admissible
+# stresses (tóтчас//тотча́с). Register each as its own placement as well.
+def placement_variants(ap):
+    return [ap] + [frozenset({p}) for p in sorted(ap)] if len(ap) > 1 else [ap]
+
+
+def lexeme_variants(an, head_base, lemma):
+    """FIX-M3-CONTENT-RU-002: does dictionary head `head_base` belong to the
+    SAME taught lexeme (plural-tantum / gender-pair inflection classes:
+    гонки<->гонка, прения<->прение, родословная<->родословный)?
+
+    Deliberately narrow. Accepted only when the head parses as a plain
+    NOUN/ADJF form of `lemma` AND `lemma` is itself a plain NOUN/ADJF lemma.
+    This keeps the gate's core доро́гой class dead: `дорога` DOES parse as the
+    short-adjective homograph ADJS of дорогой, and `устав` as the converb
+    (GRND) of устать and `сдержанный` as the participle (PRTF) of сдержать —
+    those part-of-speech shifts are exactly the wrong-lexeme stresses this
+    gate exists to catch, so PRTF/GRND/ADJS bridges are refused."""
+    try:
+        lt = an.parse(lemma)
+        if not lt or lt[0].tag.POS not in ('NOUN', 'ADJF'):
+            return set()
+        return {p.normal_form.lower()
+                for p in an.parse(head_base)
+                if p.normal_form.lower() == lemma and p.tag.POS in ('NOUN', 'ADJF')}
+    except Exception:
+        return set()
 
 
 def build_table(checkout_dir, out_path):
@@ -82,7 +129,13 @@ def build_table(checkout_dir, out_path):
             if not line:
                 continue
             lines += 1
-            m = TOK.match(line)
+            _num = re.match(r'(?:\d+/\d*/?)?', line)
+            m = TOK.match(line, _num.end() if _num else 0)
+            # FIX-M3-CONTENT-RU-002: numbered homographs (`1/сло́во с 1c`)
+            # failed TOK.match at the digit, leaving head=None so the entry's
+            # stressed forms registered under NO head — check_reading then
+            # blamed innocent tokens for placements attested only under
+            # unrelated entries that merely quote them (сло́во -> ['полк']).
             head = split_accent(m.group(0))[0] if m else None
             if head:
                 heads[head] = heads.get(head, 0) + 1
@@ -90,9 +143,11 @@ def build_table(checkout_dir, out_path):
                 base, ap = split_accent(tok)
                 if not base or not ap:
                     continue
-                surface.setdefault(base, set()).add(ap)
-                if head:
-                    ph.setdefault(base, {}).setdefault(','.join(map(str, sorted(ap))), set()).add(head)
+                for pv in placement_variants(ap):
+                    surface.setdefault(base, set()).add(pv)
+                    if head:
+                        ph.setdefault(base, {}).setdefault(
+                            ','.join(map(str, sorted(pv))), set()).add(head)
     data = {'format': 'ru-stress-paradigm-v1',
             'source': 'Zalizniak-2010 grammatical dict (github gramdict/zalizniak-2010, checkout c39322c)',
             'license_posture': 'dictionary-derived data; licenses marked for human review, same posture as scripts/build-morphology-table.py',
@@ -137,9 +192,23 @@ def check(venv_python_note='run under the repo venv: .venv/bin/python'):
         for line in open(ALLOW, encoding='utf-8'):
             if line.strip():
                 r = json.loads(line)
-                allow[(r['where'].split(' ')[0], r['token'])] = r
+                # FIX-M3-CONTENT-RU-002: class-A token strings embed the
+                # place_heads rendering, which shifts when the table is
+                # rebuilt; match on the bare token so a re-rendered existing
+                # violation is not misread as a new one.
+                key_tok = re.sub(r' \(placement attested only under \[.*\], taught lexeme \'.*\'\)$',
+                                 '', r['token'])
+                allow[(r['where'].split(' ')[0], key_tok)] = r
 
     findings = []
+
+    _lexvar = {}
+
+    def lexvar_cached(head_base, lemma):
+        key = (head_base, lemma)
+        if key not in _lexvar:
+            _lexvar[key] = lexeme_variants(an, head_base, lemma)
+        return _lexvar[key]
 
     def check_token(where, tok):
         base, ap = split_accent(tok)
@@ -176,7 +245,8 @@ def check(venv_python_note='run under the repo venv: .venv/bin/python'):
             check_token(where, tok)
             return
         place_heads = ph.get(base, {}).get(key) or []
-        if lemma is not None and place_heads and lemma not in place_heads:
+        if lemma is not None and place_heads and lemma not in place_heads \
+                and not any(lemma in lexvar_cached(h, lemma) for h in place_heads):
             findings.append(('VIOLATION', where, f'{tok} (placement attested only under {place_heads}, taught lexeme {lemma!r})'))
         elif len(sset) > 1:
             # homograph head pair (e.g. писа́ть vs пи́сать): taught-lexeme
@@ -237,7 +307,10 @@ def check(venv_python_note='run under the repo venv: .venv/bin/python'):
     counts = Counter(s for s, *_ in findings)
     print(f'tokens checked: {len(findings)}  {dict(counts)}')
     hard = [row for row in findings if row[0] == 'VIOLATION']
-    fresh = [row for row in hard if (row[1].split(' ')[0], row[2]) not in allow]
+    fresh = [row for row in hard
+             if (row[1].split(' ')[0],
+                 re.sub(r' \(placement attested only under \[.*\], taught lexeme \'.*\'\)$', '', row[2]))
+             not in allow]
     for row in fresh:
         print('VIOLATION', row[1], '|', repr(row[2]))
     if EMIT.get('allowlist'):
