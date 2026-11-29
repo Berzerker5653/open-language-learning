@@ -64,3 +64,27 @@
 - catalog/packs.json: ru entry 4 fields (version/url/sha256/size_bytes); JSON-diff
   ASSERT_OK: pack-id set identical, ja entry byte-identical, top-level keys identical.
 - README: pin sentence -> ru-RU 0.5.4 (published 2026-11-29); download size ~294 MB -> ~282 MB.
+
+## CI-equivalent + CI verification (gh, measured)
+- Local CI-leg replica (wav-stripped tree, repo catalog, live GitHub download):
+  "rows checked=5032 files restored=5032 rows failing=0" exit=0.
+- CI run 46315824907 @ 2be24a0b (catalog commit): rust-test (1..4) + desktop-smoke +
+  all static legs SUCCESS — the audio-restore leg (red on main since ae3cf7b4/6bd4fa0d,
+  red through the entire RU-DELIVERY-REPAIR lane, also blocking FIX-M3-CONTENT-RU-002's
+  RU rows) is GREEN. Bump-commit run 46315108801 was red exactly as designed
+  ("catalog: no single entry for ... 0.5.4" — manifest bumped, catalog not yet repinned).
+- RESIDUAL, NOT THIS CARD: `web` job red at 2be24a0b — pre-existing `pnpm fmt:check`
+  drift: prettier flags 11 tracked files owned by other lanes (apps/desktop/src/home.tsx
+  +*.test.tsx, a11y-focus.journey.tsx, scripts/*capture.mjs). Red at 510b3be6 and earlier;
+  zero overlap with this lane's files (README/catalog only). Follow-up card
+  FIX-WEB-FMT-DRIFT-001 opened.
+
+## GamingPC app rebuild (owner usability today)
+- pnpm tauri build (apps/desktop, bg): exit=0, 15 min. Fresh bundles 15:09 local:
+  target/release/bundle/{deb,appimage}/...0.5.0-alpha.1 (deb 13,195,848 B;
+  AppImage 122,411,512 B) + target/release/lts-desktop (custom-protocol embedded).
+- Bundle inspection shows NO embedded media tree (base app; packs are runtime
+  downloads). Owner path to fixed audio: launch app -> catalog fetched at runtime
+  (raw main is already re-pinned — verified by push) -> update notice offers 0.5.4
+  one-time download -> PACK-UPDATE-REPIN-001 auto re-pins profile on launch.
+  Store state measured before this lane: 0.5.3 installed/current, Hunter pinned 0.5.3.

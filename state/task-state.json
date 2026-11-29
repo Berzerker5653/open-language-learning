@@ -4107,18 +4107,47 @@
     "RU-REPUBLISH-054-001": {
       "task_id": "RU-REPUBLISH-054-001",
       "title": "Freeze + publish ru-RU 0.5.4 (delivery-repair audio) + re-pin catalog",
-      "status": "ready",
+      "status": "done",
       "dependencies": [
         "RU-DELIVERY-REPAIR-001"
+      ],
+      "attempts": 1,
+      "updated": "2026-11-29",
+      "summary": "PUBLISHED 2026-11-29 (owner gate cleared in chat 2026-11-29: 'cut and publish 0.5.4 as soon as the manifest repair lands and gates are green, re-pin catalog. Owner wants the fixed audio usable on the GamingPC app today.'). Release org.openlanguage.ru-ru.reference-0.5.4 tag @ 96680da7 (bump commit pushed before gh release create; ls-remote tag==bump sha), archive 282,019,810 B sha256 cc3c63436e5fad65605dcd56fe655969127e902799f42c57570202ec8015656a; isImmutable=true read back; public re-download byte-identical. All seven gates exit=0 (isolated worktree @ pushed head; media hardlink glob, PREFLIGHT rows=wavs=5032) + install round-trip 5032/5032 sha-verified + fetch-pack-audio CI-leg vs fresh archive green. Member accounting vs published 0.5.3: 5987 members, 5673 byte-identical, 314 changed-bytes fully attributed (300 wavs+manifest rows 6bd4fa0d; 4 wavs+9 metadata ae3cf7b4 FIX-M3-CONTENT-RU-001; manifest.yaml bump), 0 added/0 removed — card's 'only 300+manifest' expectation undercounted the FIX-M3 set. Catalog re-pin surgical (ru entry 4 fields; ja+top-level JSON-diff asserted identical); README pins+size corrected. Live CI-equivalent proof: 5032/5032 restored from public archive rows failing=0. CI 46315824907 @ catalog commit: rust-test 1-4 + desktop-smoke GREEN — RU audio-restore leg GREEN (clears FIX-M3-CONTENT-RU-002 carry too); residual web red = pre-existing fmt drift -> FIX-WEB-FMT-DRIFT-001. GamingPC app rebuilt (tauri deb+AppImage 15:09 local); owner path = runtime catalog re-pin + PACK-UPDATE-REPIN-001 auto profile re-pin. 0.5.3 stays published (rollback). Sidecar staleness (288/300 ids stale karaoke spans) measured, freeze honored -> FIX-RU-SIDECAR-DELIVERY-001.",
+      "notes": "Sidecar drift detail: words.jsonl shipped in 0.5.4 carries pre-repair spans for 288/300 repaired ids — shadowing highlight drift only (story_word_audio slice is clamped; story clips untouched).",
+      "evidence": [
+        "state/evidence/RU-REPUBLISH-054-001/gates.log",
+        "state/evidence/RC-0.5.4-2026-11-29/SUMMARY.txt",
+        "state/evidence/RC-0.5.4-2026-11-29/diff-053-to-054-ru-RU.txt",
+        "state/evidence/RC-0.5.4-2026-11-29/install-gate-proof.txt"
+      ]
+    },
+    "FIX-RU-SIDECAR-DELIVERY-001": {
+      "task_id": "FIX-RU-SIDECAR-DELIVERY-001",
+      "title": "Reconcile words.jsonl karaoke spans for the 300 re-voiced ru clips",
+      "status": "ready",
+      "dependencies": [
+        "RU-REPUBLISH-054-001"
       ],
       "attempts": 0,
       "updated": "2026-11-29",
       "summary": null,
-      "notes": "OWNER PUBLISH GATE ALREADY CLEARED 2026-11-29 chat grant (recorded in board comment + RU-DELIVERY-REPAIR-001 gates.log): cut+publish 0.5.4 + re-pin catalog once RU-DELIVERY-REPAIR-001 manifest lands (it has — commit in same push cycle). Playbook: skill lts-pack-audio-qa references/pack-release-publication.md. Carried CI red (audio-restore vs 0.5.3) clears on this publish's catalog pin.",
+      "notes": "Opened by RU-REPUBLISH-054-001 close-out (2026-11-29).",
+      "evidence": []
+    },
+    "FIX-WEB-FMT-DRIFT-001": {
+      "task_id": "FIX-WEB-FMT-DRIFT-001",
+      "title": "Clear pre-existing pnpm fmt:check web CI red",
+      "status": "ready",
+      "dependencies": [],
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "summary": null,
+      "notes": "Opened by RU-REPUBLISH-054-001 close-out (2026-11-29).",
       "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
-  "current_release_candidate": "ja-JP 0.4.7 + ru-RU 0.5.3 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B; ru tag org.openlanguage.ru-ru.reference-0.5.3 sha256 3e2565d1... 293,902,323 B, published 2026-11-28); both pass the pinned-catalog install test",
+  "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
   "updated_at": "2026-11-29"
 }

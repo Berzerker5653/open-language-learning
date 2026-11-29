@@ -4648,6 +4648,30 @@ tasks:
     - "catalog/packs.json ru entry re-pinned surgically to 0.5.4 (version/url/sha256/size only; ja entry untouched) and README catalog sentence corrected"
     - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive and the CI audio-restore leg turns green on the catalog commit"
     - "gates.log under state/evidence/RU-REPUBLISH-054-001/"
+- id: FIX-RU-SIDECAR-DELIVERY-001
+  milestone: M8
+  priority: P2
+  required_for_desktop_1_0: false
+  title: "Reconcile media/words.jsonl karaoke spans for the 300 re-voiced ru word clips (0.5.4 shipped stale spans computed on the old stretched clips; 288 of 300 ids affected, cosmetic highlight drift only)"
+  dependencies: [RU-REPUBLISH-054-001]
+  read_first:
+    - state/evidence/RU-REPUBLISH-054-001/gates.log
+  acceptance:
+    - "For every id in state/evidence/RU-DELIVERY-REPAIR-001/applied-ids-all.txt the sidecar row either matches the shipped clip (spans within clip duration, monotonic) or is removed so the clip renders plain (the app-supported fallback)"
+    - "Change rides the NEXT owner-gated ru republish; no republish cut for this alone"
+    - "Evidence recorded under state/evidence/FIX-RU-SIDECAR-DELIVERY-001/"
+- id: FIX-WEB-FMT-DRIFT-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Clear the pre-existing pnpm fmt:check red on main (11 prettier-dirty files from the FEEL/TODAY-SLIM/ux-audit lanes keep the web CI job red on every push)"
+  dependencies: []
+  read_first:
+    - state/evidence/RU-REPUBLISH-054-001/gates.log
+  acceptance:
+    - "pnpm fmt:check green at HEAD (prettier --write on the flagged files, behavior-neutral formatting only)"
+    - "web CI job green on the next push"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -4874,4 +4898,6 @@ execution_scope:
   - FIX-M1-PATH-VIS-1
   - FIX-M1-PATH-VIS-2
   - FIX-DRILL-TEST-DATEFLAKES-001
+  - FIX-RU-SIDECAR-DELIVERY-001
+  - FIX-WEB-FMT-DRIFT-001
   public_publication_authorized: false
