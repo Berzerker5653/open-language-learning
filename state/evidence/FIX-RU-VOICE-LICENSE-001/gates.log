@@ -1,0 +1,104 @@
+# FIX-RU-VOICE-LICENSE-001 — gates.log (2026-11-29, board t_7f1b377b)
+
+## LOUD FLAG (card contract §4)
+
+*** NON-COMMERCIAL LICENSES FOUND — ruslan (piper, CC BY-NC-SA 4.0) and ***
+*** silero v5_6_ru (CC BY-NC-SA 4.0) conflict with the commercial-ready  ***
+*** release intent; irina's dataset license is declared Unknown upstream. ***
+*** 8 silero clips are inside the PUBLISHED ru 0.5.4 archive. Owner      ***
+*** licensing decision required (REL-001). See finding.md. No audio,     ***
+*** version bump, publish, or catalog change by this card.               ***
+
+## Primary-source lookups (all accessed 2026-11-29, via curl)
+
+Per card contract, licenses read from the upstream voice/model repo, not recall.
+Local model files pinned by md5 against upstream voices.json digests.
+
+1. Piper voices — repo https://huggingface.co/rhasspy/piper-voices
+   (HF repo license tag: license:mit; per-file MODEL_CARD carries dataset terms):
+   - ru/ru_RU/ruslan/medium/MODEL_CARD: dataset URL https://ruslan-corpus.github.io/,
+     License https://creativecommons.org/licenses/by-nc-sa/4.0/  => CC BY-NC-SA 4.0
+     local onnx md5 731eb188e63b4c57320e38047ba2d850 == voices.json md5 (same file today)
+   - ru/ru_RU/irina/medium/MODEL_CARD: dataset URL https://github.com/RHVoice/RHVoice,
+     License: Unknown  => NOASSERTION
+     local onnx md5 21fbe77fdc68bdc35d7adb6bf4f52199 == voices.json md5 (same file today)
+   - ru/ru_RU/denis/medium/MODEL_CARD: dataset https://github.com/OHF-Voice/voice-datasets,
+     License: CC0  => CC0
+     local onnx md5 76c2f14e521fef3ed574f97ad492728e == voices.json AT REVISION
+     e7229f7d (2026-11-02, the repo state we downloaded from ~2026-11-05); upstream
+     retrain cf910fb5 (2026-11-09) changed the file (md5 0fdddcfa...) but the
+     MODEL_CARD at BOTH revisions declares the same CC0 dataset. Revision-pinned.
+   - ru/ru_RU/dmitri/medium/MODEL_CARD (4 manifest clips, NOT in the review's D1
+     list — swept in because the defect is the same): dataset OHF-Voice/voice-datasets,
+     License: CC0. local onnx md5 589ccc91745a1e2353508ff62c5941b7 (upstream retrain
+     3f689148... postdates our file; not re-downloaded).
+   voices.json: https://huggingface.co/rhasspy/piper-voices/resolve/main/voices.json
+   (per-file md5_digests); MODEL_CARD path shape .../ru/ru_RU/<voice>/medium/MODEL_CARD
+
+2. Silero — repo https://github.com/snakers4/silero-models
+   - LICENSE file (GitHub contents API, sha cbe5ad1670406e4402217edfb82d2c56af7e8631,
+     20849 B): full text titled "Attribution-NonCommercial-ShareAlike 4.0
+     International"  => CC BY-NC-SA 4.0
+   - README.md Licence section: "All of the models are published under the main
+     repo license (i.e. CC-NC-BY) except for the `base` cis-tts models, which are
+     under MIT"; badge reads CC BY-NC 4.0. Upstream is internally inconsistent
+     (LICENSE file says BY-NC-SA, prose says BY-NC); recorded as found. The
+     NonCommercial clause is present under either reading. v5_6_ru is a main-list
+     model (README table row), not a cis_base MIT exception.
+   - LICENSE_CIS first line: MIT (only covers cis base models; not ours).
+   - Model bytes pinned by the lane already: model_sha256
+     04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e
+     (recorded in every silero manifest row).
+
+## Clip counts (measured from languages/ru-RU/media/manifest.jsonl, 2026-11-29)
+
+piper ruslan 606 | piper irina 164 | piper denis 4 | piper dmitri 4
+silero v5_6_ru 15 (baya 13 + xenia 2; includes 1 legacy-row-shape) — NOT just
+the 8 from RU-DELIVERY-REPAIR-001; the inventory covers every model-derived row.
+(qwen3-tts ono_anna 4238 + 1 baya-labelled row: existing Apache-2.0 coverage,
+unchanged.)
+
+## Gates (run at HEAD + this change)
+
+- python3 tools/validate_handoff.py --require-explicit-ledger-records: see tail of this file
+- cargo run -q -p lts-langpack-cli -- audit-licenses languages/ru-RU: BASELINE 0e/0w; post-change result appended below by the committing run
+- cargo run -q -p lts-langpack-cli -- audit-sources languages/ru-RU: baseline 0e/0w (1 pre-existing Info)
+- cargo run -q -p lts-langpack-cli -- validate languages/ru-RU: appended below
+- jsonl parse of licenses.jsonl: 6 rows, all valid JSON (post-fix of a
+  line-number-prefix corruption introduced and repaired inside this run —
+  caught by the parse gate, zero shipped impact)
+
+## Optional cleanup (done, in-card)
+
+Deleted 8 byte-identical duplicate wavs in
+state/evidence/RU-DELIVERY-REPAIR-001/cand-silero/ (X.wav == X-baya.wav, md5
+verified pairwise IN THIS RUN before deletion: 8/8 identical, 0 orphans). The
+-baya copies kept. Recovery: identical bytes remain in the kept copies and the
+published 0.5.4 archive.
+
+## Owner decision pointer
+
+finding.md in this directory. The board comment on t_7f1b377b repeats the flag.
+This card deliberately did NOT flip licenses.jsonl redistribution_allowed to
+false: that is the install kill-switch (pack.rs:1107) and an enforcement
+decision for the owner gate, not for the recording lane.
+## POST-CHANGE GATE RUNS (same run)
+2026-11-29T16:09:28-07:00
+--- audit-licenses:
+audit-licenses: 0 error(s), 0 warning(s)
+exit 0
+--- audit-sources:
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+audit-sources: 0 error(s), 0 warning(s)
+exit 0
+--- validate:
+info[media_item_without_reading] media/manifest.jsonl: 3757 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+validate(scaffold): 0 error(s), 0 warning(s)
+exit 0
+- install-path check: pack.rs install checks only redistribution_allowed==false and license.pending==true (grep: no unknown_license use in pack.rs); rows all true/no-pending and NOASSERTION is audit-resolvable -> desktop install path unaffected
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (10334 data files checked)

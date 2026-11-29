@@ -49,6 +49,27 @@ texts still kept in this directory.
   audio bake engine (ADR-0023). It runs only on a build machine; the pack ships
   its output as WAV clips, and `media/manifest.jsonl` credits the runtime, model
   fingerprint and speaker for every clip.
+- **Piper voices** `ru_RU-ruslan-medium`, `ru_RU-irina-medium`,
+  `ru_RU-denis-medium`, `ru_RU-dmitri-medium` (upstream
+  [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices), repo
+  license tag MIT; per-voice dataset licenses from each upstream MODEL_CARD,
+  accessed 2026-11-29: ruslan **CC BY-NC-SA 4.0** (dataset ruslan-corpus.github.io),
+  irina **Unknown** (dataset RHVoice), denis and dmitri **CC0** (dataset
+  OHF-Voice/voice-datasets)) — word-clip repair voices (RU-DELIVERY-REPAIR-001).
+  They run only on a build machine; their output ships as pack media named per
+  voice in `media/manifest.jsonl`, and the license layer each voice imposes on
+  those clips is inventoried in `languages/ru-RU/licenses.jsonl`. ruslan's
+  NonCommercial clause conflicts with the commercial-ready release intent —
+  an open owner licensing decision, recorded in
+  `state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md`.
+- **Silero TTS v5_6_ru** (voices baya, xenia; upstream
+  [snakers4/silero-models](https://github.com/snakers4/silero-models), repo
+  LICENSE = **CC BY-NC-SA 4.0**; the README words the terms CC-NC-BY — the
+  NonCommercial clause is present under either reading) — build-machine-only
+  repair runtime for the clips the piper ladder could not fix; model bytes
+  pinned in the manifest rows (`model_sha256
+  04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e`). Same
+  owner licensing decision applies.
 - **Retired TTS-bundled variant (ADR-0009, removed by ADR-0024):** espeak-ng
   (GPL-3.0, grapheme-to-phoneme data), Kokoro `kokoro-multi-lang-v1_0`
   (Apache-2.0, Japanese voice model), sherpa-onnx (Apache-2.0, speech runtime)
@@ -72,7 +93,7 @@ that the `audit-licenses` gate checks. The two reference packs as published at
 | Pack                               | `content_license` | Additional inventory records                                                                              |
 | ---------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
 | `org.openlanguage.ja-jp.reference` | CC-BY-4.0         | two `derived-from-source` records at **CC-BY-SA-4.0** for the dictionary-sourced lexicon and kanji layers |
-| `org.openlanguage.ru-RU.reference` | CC0-1.0           | original drafts and baked model output only                                                               |
+| `org.openlanguage.ru-RU.reference` | CC0-1.0           | original drafts and baked model output, plus a per-voice `model-output` inventory for the word-clip repair voices (piper ruslan **CC-BY-NC-SA-4.0**, irina **NOASSERTION/Unknown upstream**, denis+dmitri **CC0-1.0**; silero v5_6_ru **CC-BY-NC-SA-4.0**) — the NonCommercial layers are an open owner licensing decision (`state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md`) |
 
 The ja-JP ShareAlike records cover headword forms, kana/kanji forms and readings
 sourced or spot-checked against jmdict-simplified 3.6.2, which is JMdict/JMnedict

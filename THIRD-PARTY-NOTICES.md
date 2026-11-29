@@ -60,6 +60,29 @@ what past builds carried and what runs only on build machines (ADR-0024).
   its **output** ships as language-pack media, labeled `model-output` with
   engine, text and identity recorded in `media/manifest.jsonl`. The model
   itself is never distributed and never runs on a user's machine.
+- **Piper voices ru_RU-ruslan-medium, ru_RU-irina-medium, ru_RU-denis-medium,
+  ru_RU-dmitri-medium (piper runtime; upstream rhasspy/piper-voices,
+  https://huggingface.co/rhasspy/piper-voices, repo license tag MIT)** —
+  word-clip repair voices (FIX-RU-VOICE-LICENSE-001, licenses looked up from
+  each voice's upstream MODEL_CARD, accessed 2026-11-29): ruslan dataset
+  ruslan-corpus.github.io **CC BY-NC-SA 4.0**; irina dataset RHVoice license
+  **declared Unknown upstream**; denis and dmitri dataset
+  OHF-Voice/voice-datasets **CC0**. Like Qwen they run only on build
+  machines and their output ships as `model-output` pack media named in
+  `media/manifest.jsonl`; the per-file md5 digests, per-row clip counts and
+  the license consequences (ruslan's NonCommercial clause conflicts with the
+  commercial-ready release intent — owner decision pending) are recorded in
+  `languages/ru-RU/licenses.jsonl` and
+  `state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md`.
+- **Silero TTS v5_6_ru (voices baya, xenia; upstream snakers4/silero-models,
+  https://github.com/snakers4/silero-models)** — word-clip repair runtime
+  for clips the piper ladder could not fix. The repo LICENSE is the full
+  **CC BY-NC-SA 4.0** text (the README describes the terms as CC-NC-BY; both
+  readings carry the NonCommercial clause — flagged for the owner licensing
+  gate, see the finding above). Model bytes are pinned in the manifest rows
+  (`model_sha256 04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e`);
+  the runtime and model are never distributed and never run on a user's
+  machine.
 - **Kokoro TTS chain (historical)** — past dev and TTS-variant builds used
   `kokoro-multi-lang-v1_0` (Apache-2.0 model, verified from its shipped
   LICENSE) run by a sherpa-onnx binary that bundles **espeak-ng-data
@@ -90,8 +113,14 @@ what past builds carried and what runs only on build machines (ADR-0024).
   (the pack spec also accepts the older `LICENSES.yaml` / `SOURCES.yaml`
   spellings); provenance analysis is in `docs/provenance/ja-jp-draft-content.md`.
   Content licensing is chosen separately from the application code license.
-- `languages/ru-RU` (reference pack, unreviewed): CC0 1.0, recorded in
-  `languages/ru-RU/licenses.jsonl`.
+- `languages/ru-RU` (reference pack, unreviewed): CC0 1.0 for
+  project-original material, recorded in `languages/ru-RU/licenses.jsonl`.
+  The word-clip repair voices (Piper ruslan/irina/denis/dmitri, Silero
+  v5_6_ru) contribute a separate license layer over part of `media/*` —
+  ruslan and Silero carry NonCommercial terms, irina's upstream dataset
+  license is declared Unknown — inventoried per-voice in the same file and
+  escalated to the owner licensing gate in
+  `state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md`.
 - The JF Standard (The Japan Foundation) is cited as a reference-only
   framework; no text from it is copied into this repository.
 - Mozilla Common Voice Japanese: candidate evaluation corpus only; not
