@@ -3951,11 +3951,13 @@
       ]
     },
     "SETTINGS-COLLAPSE-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-28",
-      "notes": "APP-REVIEW-2026-11-29 follow-up: Settings claims/provenance prose always-open; collapse behind details matching the page 13 existing details; re-pin language.test.tsx regions. Contract in ROADMAP.",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-11-29",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: Settings claims/provenance prose always-open; collapse behind details matching the page 13 existing details; re-pin language.test.tsx regions. Contract in ROADMAP. SHIPPED: claims counts stay on the surface; posture caveat + review tally + sources/licenses + notices line fold into three default-closed details.prose-note disclosures (claims wall at 390px: 1406px expanded -> 298px folded, 21%); full prose verbatim in the DOM inside each fold; language.test.tsx regions re-pinned in the code commit (counts-outside/prose-inside/3 folds/none-open + no-sources statement pinned inside the closed sources fold); copy-polish-capture C4 re-pinned from the superseded h4 shape via pristine-HEAD graft. Gates tsc 0 + vitest 85/743 (isolated worktree at HEAD+lane; sibling TODAY-SLIM-001 WIP untouched) + settings-collapse-capture 6/6 at 390x844 (no-vision session - PNGs for the sighted pass).",
       "evidence": [
+        "state/evidence/SETTINGS-COLLAPSE-001/gates.log",
+        "state/evidence/SETTINGS-COLLAPSE-001/result.json",
         "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
       ]
     },
