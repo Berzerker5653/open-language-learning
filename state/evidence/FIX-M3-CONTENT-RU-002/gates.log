@@ -6,3 +6,12 @@ unit tests OK
 PASS: ru stress-vs-paradigm gate
 allowlist lines:
 93
+2026-11-29T15:53:11-07:00
+RUN 2 (t_fe3fdea1): gate defects A/B/C fixed (scripts/check-ru-stress-paradigm.py + scripts/test_check_ru_stress_paradigm.py); table rebuilt v1b from c39322c (104239 surfaces, 105401 heads, 109866 lines)
+before: tokens 5243 {SUPPORTED 4480 UNVERIFIED 625 SUSPECT 45 VIOLATION 93}  allowlist 93
+after:  tokens 5243 {SUPPORTED 4492 UNVERIFIED 625 SUSPECT 45 VIOLATION 81}  allowlist 81 (78 unique); 12 keys retired, 0 new violations
+external spot-checks: state/evidence/FIX-M3-CONTENT-RU-002/external-spotcheck-2026-11-29.md
+tokens checked: 5243  {'SUPPORTED': 4492, 'UNVERIFIED': 625, 'SUSPECT': 45, 'VIOLATION': 81}
+gate OK: 0 new violations (81 allowlisted)
+unit tests OK
+PASS: ru stress-vs-paradigm gate

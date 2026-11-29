@@ -47,6 +47,70 @@ new archive (see lts-pack-audio-qa pack-release-publication reference).
 
 ## Run log
 
+### Run 2 — 2026-11-29 (board t_fe3fdea1) — THREE GATE DEFECTS FIXED, allowlist 93 → 81 rows (78 unique)
+- **Defect A (RUN 2 headline): pre-stress GRAVE skewed every dictionary
+  placement.** Zalizniak marks pre-tonic syllables with a combining grave
+  (`э̀косисте́ма`, `за̀пча́сть`, `ро̀бототе́хника` — thousands of heads), and
+  `split_accent` subtracted only preceding ACUTES from the character index,
+  so every head with a grave registered its forms one position to the right.
+  This is the root cause of the "impossible table placement (запчасть)"
+  anomaly run 1 hit. The pack rows carry single acute, so the skewed table
+  blamed CORRECT rows. Fixed: the offset subtracts all preceding combining
+  marks; unit tests pin grave/acute parity. This alone retired the
+  экосистема/запчасть/автобиография/налогообложение/нонконформист/
+  робототехника class as gate artifacts (законопроект STAYS — the fixed
+  table shows Zalizniak stresses it законопрое́кт, the row says -про́ект).
+- **Defect B: range-numbered homograph heads `1-2/па́па`, `1-3/по́лка`**
+  (~560 dictionary lines) missed the `(?:\d+/\d*/?)?` numbering regex →
+  head=None → those heads owned none of their own surfaces → correct
+  readings were blamed for placements quoted only by neighbours (same shape
+  as run 1's `1/сло́во` bug). Regex now `(?:\d+(?:-\d+)?/)?`; unit-tested.
+  Retired па́па, по́лка, у́зел, найти́ (all dictionary-correct).
+- **Defect C: `lexeme_variants` gated the lemma on pymorphy TOP parse.**
+  `пеня` top-parses as the пенить gerund → POS≠NOUN → the plural-tantum
+  bridge пе́ни<->пеня was refused (dictionary `1-2/пе́ни мн. _от_ ж` — штраф).
+  Now any NOUN/ADJF parse of the lemma qualifies; the head loop still
+  refuses the доро́гой/устав/сдержанный classes (guardrail asserts kept).
+- Table rebuilt from the pinned checkout c39322c (104239 surfaces,
+  105401 heads); format bumped ru-stress-paradigm-v1b. Re-emit diff:
+  12 unique keys retired, ZERO new violations. Every retired token is
+  dictionary-attested at the row's placement; external spot-checks
+  (gramota.ru, M4-D-012) logged in state/evidence/FIX-M3-CONTENT-RU-002/
+  external-spotcheck-2026-11-29.md.
+- **RUN 3 REMAINING MAP (69 unique tokens / 81 rows).** Adjudication so far
+  (row=pack stress; Z=Zalizniak placement after the fixes; G=gramota):
+  * GENUINE ROW ERRORS (fix text+reading, re-align cloze, re-bake audio):
+    При́вет→приве́т, Се́годня→сего́дня, У́рок→уро́к, Ябло́ко→я́блоко,
+    го́рячий→горя́чий, мо́локо→молоко́, мо́лочный→моло́чный, Вечеро́м→ве́чером,
+    хо́лодное→холо́дное, са́хара→саха́ра(gen, check context!), постмо́дерн→постмодéрн(Z),
+    маловеро́ятный→маловероя́тный(Z), антиутопи́я→антиуто́пия(Z),
+    законопро́ект→законопрое́кт(Z), марке́р→ма́ркер(G! — media/words+
+    synthesis4), антиге́рой→антигеро́ем?(Z grep needed), уста́в
+    (critical3:39 context=tired → у́став?), я́иц→яи́ц(gen pl, Z `яи́ц`).
+    These are media/words.jsonl+labels.jsonl+sentences rows — bake lane.
+  * GATE ARTIFACTS, row CORRECT (need the verified-placement mechanism,
+    see below, NOT row edits): э́то(G), ну́жен, найду́-class done via B;
+    Р2/paradigm plurals+gen: хлеба́?, лесу́(G лесу́), ря́ды(G ря́ды/ряды́
+    context), голоса́(G), времена́(G), блины́ retired; variant-heads in
+    [//..] not registered as heads: флуктуа́ция; пе́тля(G пе́тля+петля́).
+  * COMPARATIVE DISPUTE class: короче́ (G=короче́ vs Z=коро́че!), слаще́
+    (G=слаще́ vs Z=сла́ще), шире́ (G both, Z=ши́ре). Modern norm follows G
+    (Avanesov/Russian orthoepic dict); Zalizniak-2010 headword differs.
+    These must NOT be row-fixed off Zalizniak alone — needs the external
+    dictionary sidecar mechanism to accept G-cited placements.
+- **PROPOSED MECHANISM (run 3, card-sanctioned "grow the gate"):** a small
+  curated sidecar scripts/data/ru-stress-verified.jsonl — one row per
+  {token, placement, lemma, source, url, checked_at}; check_token/
+  check_reading consult it after the table and report VERIFIED-BY-SIDECAR
+  (distinct class, never silent). Each row carries the M4-D-012 external
+  citation, so allowlist entries retire with provenance instead of table
+  surgery. Seed it with the G-supported class above.
+- NO audio re-bakes yet. NO row text changes yet. Gate --check green.
+- Republish owner gate: UNCHANGED posture — no repo media rows touched;
+  published ru archives still predate the repaired manifest (CI audio
+  restore fails on push until owner approves republish; reported honestly,
+  not hidden).
+
 ### Run 1 — 2026-11-29 (board t_2c9f51a4) — GATE LANE, partial progress
 - **Gate repaired (commit d6bb9f66), 3 defects, each unit-tested in
   scripts/test_check_ru_stress_paradigm.py:**
