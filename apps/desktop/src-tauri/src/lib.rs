@@ -13111,6 +13111,71 @@ mod tests {
     // through `OpenOptions` + `write_all` — Write must be in scope.
     use std::io::Write;
 
+    // FIX-DRILL-TEST-DATEFLAKES-001: the word-drill prompt DIRECTION is keyed on
+    // the UTC day (`lex_drill_reverse`), and the comprehension-listening choice
+    // set rotates on the same key. A lexicon-drill test that reads the wall
+    // clock and pins one direction is therefore a calendar coin-flip: five of
+    // them made the whole package suite red on every reverse-parity day (5
+    // failures at 455ea8c7 on UTC day 20786, green the day before). These
+    // helpers give a drill test the SIMULATED day of each parity and the
+    // pack-side strings that parity expects, so every pin is stated against a
+    // `DrillDayGuard` day and the fixture's own surface/gloss — never against a
+    // calendar-lucky literal. The engine rotation itself is unchanged: it was
+    // reviewed and passed (`REVIEW-FIX-M2-BANDLEAK-002`); the pins were wrong.
+
+    /// A deterministic simulated UTC day whose word drill for `content_id` runs
+    /// in the requested direction (`reverse` = meaning→form). Install it with
+    /// `DrillDayGuard::new` so the runner sees it instead of the wall clock.
+    fn lex_drill_day(content_id: &str, reverse: bool) -> i64 {
+        (20_400i64..20_432)
+            .find(|d| lex_drill_reverse(content_id, *d) == reverse)
+            .unwrap_or_else(|| {
+                panic!(
+                    "the 32-day rotation window must contain a {} day for {content_id}",
+                    if reverse {
+                        "meaning-to-form"
+                    } else {
+                        "form-to-meaning"
+                    }
+                )
+            })
+    }
+
+    /// One lexicon record by id. A day-aware drill pin compares the task against
+    /// the pack's own `surface`/`gloss` rather than a string the test re-derives
+    /// with the rotation helper under test, so the assertion stays independent.
+    fn lexicon_record(data: &Path, pack_id: &str, content_id: &str) -> LexEntry {
+        let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
+            .expect("the pack is installed");
+        lexicon_entries(data, pack_id, &version)
+            .expect("the pack lexicon reads")
+            .into_iter()
+            .find(|e| e.id == content_id)
+            .unwrap_or_else(|| panic!("{content_id} is in the {pack_id} lexicon"))
+    }
+
+    /// What the card shows as its prompt on one parity: the word on a
+    /// form→meaning day, the gloss on the rotated meaning→form day.
+    fn lex_drill_prompt(entry: &LexEntry, reverse: bool) -> String {
+        if reverse {
+            entry.gloss.clone()
+        } else {
+            entry.surface.clone()
+        }
+    }
+
+    /// What the learner must pick on one parity: the gloss on a form→meaning
+    /// day, the word on the rotated meaning→form day. The comprehension-
+    /// listening runner hides the prompt in BOTH directions (a visible
+    /// transcript disqualifies that evidence) but keeps the same choice polarity.
+    fn lex_drill_answer(entry: &LexEntry, reverse: bool) -> String {
+        if reverse {
+            entry.surface.clone()
+        } else {
+            entry.gloss.clone()
+        }
+    }
+
     /// UX-PERSONA-001: the welcome-step privacy bullets must name concrete
     /// learner things, not this repo's ledger terms. The claims stay: local
     /// storage only, microphone optional, local processing by default,
@@ -13567,79 +13632,95 @@ activities:
     /// prompts, and only then does Independent become reachable.
     #[test]
     fn running_the_authored_stages_makes_independent_reachable() {
-        let tmp = tempfile::tempdir().unwrap();
-        let data = tmp.path();
-        install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
-        let p = create_local_profile(data, "Mira").unwrap();
-        finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
-        let task = practice_task_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "recall-meaning",
-            false,
-        )
-        .unwrap();
-        let idx = task
-            .choices
-            .iter()
-            .position(|c| c == "hello")
-            .expect("the correct gloss is among the choices");
-        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
-        let state_of = || {
-            derive_pairs(&store, &p.id, "2025-11-13T00:00:00Z")
+        // FIX-DRILL-TEST-DATEFLAKES-001: which choice is correct here depends on
+        // the drill's prompt direction, and the engine keys that direction on the
+        // UTC day. Both rotation parities therefore run here, each on its own
+        // simulated day and its own fresh fixture, so the mastery bookkeeping of
+        // one parity can never leak into the other.
+        let word = "ja.lex.demo.konnichiwa";
+        for reverse in [false, true] {
+            let day = lex_drill_day(word, reverse);
+            let _simulated = DrillDayGuard::new(day);
+            let tmp = tempfile::tempdir().unwrap();
+            let data = tmp.path();
+            install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
+            let p = create_local_profile(data, "Mira").unwrap();
+            finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
+            let entry = lexicon_record(data, "org.openlanguage.ja-demo", word);
+            let answer = lex_drill_answer(&entry, reverse);
+            let task = practice_task_at(data, &p.id, word, "recall-meaning", false).unwrap();
+            assert_eq!(
+                task.surface.as_deref(),
+                Some(lex_drill_prompt(&entry, reverse).as_str()),
+                "the drill on simulated day {day} must show the {} prompt",
+                if reverse { "gloss" } else { "word" },
+            );
+            let idx = task
+                .choices
+                .iter()
+                .position(|c| c.as_str() == answer.as_str())
+                .unwrap_or_else(|| {
+                    panic!(
+                        "the drill on simulated day {day} must offer the correct answer {answer:?}, got {:?}",
+                        task.choices
+                    )
+                });
+            let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+            let state_of = || {
+                derive_pairs(&store, &p.id, "2025-11-13T00:00:00Z")
+                    .unwrap()
+                    .into_iter()
+                    .find(|d| d.content_id == word)
+                    .map(|d| d.state)
+            };
+            let run = |stage: &str| {
+                practice_submit_inner(
+                    data,
+                    &p.id,
+                    word,
+                    "recall-meaning",
+                    idx,
+                    SubmitOpts {
+                        answer: None,
+                        reveal_reading: false,
+                        diagnostic: None,
+                        session_id: None,
+                        stage: Some(stage),
+                    },
+                )
                 .unwrap()
-                .into_iter()
-                .find(|d| d.content_id == "ja.lex.demo.konnichiwa")
-                .map(|d| d.state)
-        };
-        let run = |stage: &str| {
-            practice_submit_inner(
-                data,
-                &p.id,
-                "ja.lex.demo.konnichiwa",
-                "recall-meaning",
-                idx,
-                SubmitOpts {
-                    answer: None,
-                    reveal_reading: false,
-                    diagnostic: None,
-                    session_id: None,
-                    stage: Some(stage),
-                },
-            )
-            .unwrap()
-        };
-        // One authored stage, run twice: the same prompt, so repetition
-        // still cannot buy Independent.
-        assert!(run("ja.activity.demo.encounter-greet").correct);
-        assert!(run("ja.activity.demo.encounter-greet").correct);
-        assert_ne!(
-            state_of(),
-            Some(lts_domain::MasteryState::Independent),
-            "two attempts at one stage are still one prompt"
-        );
-        // A different authored stage over the same word is a different
-        // prompt, and the identity recorded says which one it was.
-        assert!(run("ja.activity.demo.recall-greet").correct);
-        let events = store.evidence_for_profile(&p.id).unwrap();
-        let families: std::collections::BTreeSet<&str> = events
-            .iter()
-            .map(|e| e.prompt_family_id.as_ref().expect("stage prompt").as_str())
-            .collect();
-        assert_eq!(
-            families,
-            std::collections::BTreeSet::from([
-                "ja.activity.demo.encounter-greet",
-                "ja.activity.demo.recall-greet",
-            ]),
-            "the evidence names the stage that was actually run"
-        );
-        assert_eq!(
-            state_of(),
-            Some(lts_domain::MasteryState::Independent),
-            "distinct authored prompts are what unlock Independent"
-        );
+            };
+            // One authored stage, run twice: the same prompt, so repetition
+            // still cannot buy Independent.
+            assert!(run("ja.activity.demo.encounter-greet").correct);
+            assert!(run("ja.activity.demo.encounter-greet").correct);
+            assert_ne!(
+                state_of(),
+                Some(lts_domain::MasteryState::Independent),
+                "two attempts at one stage are still one prompt"
+            );
+            // A different authored stage over the same word is a different
+            // prompt, and the identity recorded says which one it was.
+            assert!(run("ja.activity.demo.recall-greet").correct);
+            let events = store.evidence_for_profile(&p.id).unwrap();
+            let families: std::collections::BTreeSet<&str> = events
+                .iter()
+                .map(|e| e.prompt_family_id.as_ref().expect("stage prompt").as_str())
+                .collect();
+            assert_eq!(
+                families,
+                std::collections::BTreeSet::from([
+                    "ja.activity.demo.encounter-greet",
+                    "ja.activity.demo.recall-greet",
+                ]),
+                "the evidence names the stage that was actually run"
+            );
+            assert_eq!(
+                state_of(),
+                Some(lts_domain::MasteryState::Independent),
+                "distinct authored prompts are what unlock Independent (simulated day {day})"
+            );
+        }
     }
 
     /// The fixture assessment table the R13/U05 placement tests share: two
@@ -19513,107 +19594,102 @@ activities:
 
     #[test]
     fn new_profile_gets_first_lessons_and_runner_records_evidence() {
-        let tmp = tempfile::tempdir().unwrap();
-        let data = tmp.path();
-        install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
-        let p = create_local_profile(data, "Hunter").unwrap();
-        finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
+        // FIX-DRILL-TEST-DATEFLAKES-001: the correct choice and the prompt the
+        // card shows both depend on the drill's rotation direction, which the
+        // engine keys on the UTC day. The whole walk runs on a simulated day of
+        // EACH parity (fresh fixture per parity) so no pin here is calendar
+        // luck — the version of this test that hard-coded the forward direction
+        // was red on every reverse-parity day.
+        let word = "ja.lex.demo.konnichiwa";
+        for reverse in [false, true] {
+            let day = lex_drill_day(word, reverse);
+            let _simulated = DrillDayGuard::new(day);
+            let tmp = tempfile::tempdir().unwrap();
+            let data = tmp.path();
+            install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
+            let p = create_local_profile(data, "Hunter").unwrap();
+            finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
 
-        // A brand-new profile must have something to learn: the
-        // unseen-lexicon stream fills the session even though every
-        // goal is gated behind prerequisites.
-        let plan = build_plan(data, &p.id, 5, 1_762_128_000).unwrap();
-        assert!(!plan.items.is_empty());
-        assert!(
-            plan.items
+            // A brand-new profile must have something to learn: the
+            // unseen-lexicon stream fills the session even though every
+            // goal is gated behind prerequisites.
+            let plan = build_plan(data, &p.id, 5, 1_762_128_000).unwrap();
+            assert!(!plan.items.is_empty());
+            assert!(
+                plan.items
+                    .iter()
+                    .all(|i| i.reason == lts_scheduler::PlanReason::Progression)
+            );
+
+            // The view carries the actual word + gloss, not just ids.
+            let view = build_plan_view(data, &p.id, 5, 1_762_128_000).unwrap();
+            let first = view.items.first().unwrap();
+            assert!(first.surface.is_some() && first.gloss.is_some());
+
+            // Runner task: deterministic four-choice, the day's correct answer
+            // present — the gloss on a form→meaning day, the word on the
+            // rotated meaning→form day.
+            let entry = lexicon_record(data, "org.openlanguage.ja-demo", word);
+            let answer = lex_drill_answer(&entry, reverse);
+            let prompt = lex_drill_prompt(&entry, reverse);
+            let t1 = practice_task_at(data, &p.id, word, "recall-meaning", false).unwrap();
+            let t2 = practice_task_at(data, &p.id, word, "recall-meaning", false).unwrap();
+            assert_eq!(t1.choices, t2.choices);
+            assert_eq!(t1.choices.len(), 4);
+            assert!(
+                t1.choices.contains(&answer),
+                "simulated day {day} ({} direction) must offer {answer:?}, got {:?}",
+                if reverse {
+                    "meaning-to-form"
+                } else {
+                    "form-to-meaning"
+                },
+                t1.choices
+            );
+            assert_eq!(t1.surface.as_deref(), Some(prompt.as_str()));
+
+            // Correct answer: scored evidence + a scheduler row appear.
+            let idx = t1
+                .choices
                 .iter()
-                .all(|i| i.reason == lts_scheduler::PlanReason::Progression)
-        );
+                .position(|c| c.as_str() == answer.as_str())
+                .unwrap();
+            let grade =
+                practice_submit_at(data, &p.id, word, "recall-meaning", idx, None, false).unwrap();
+            assert!(grade.correct);
+            let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+            assert!(
+                store
+                    .evidence_for_profile(&p.id)
+                    .unwrap()
+                    .iter()
+                    .any(
+                        |e| e.modality == lts_domain::ActivityModality::RecallMeaning
+                            && e.outcome == lts_domain::Outcome::Scored
+                    )
+            );
+            assert!(
+                store
+                    .scheduler_state(&p.id)
+                    .unwrap()
+                    .iter()
+                    .any(|r| r.item_id == "ja.lex.demo.konnichiwa#recall-meaning")
+            );
 
-        // The view carries the actual word + gloss, not just ids.
-        let view = build_plan_view(data, &p.id, 5, 1_762_128_000).unwrap();
-        let first = view.items.first().unwrap();
-        assert!(first.surface.is_some() && first.gloss.is_some());
-
-        // Runner task: deterministic four-choice, correct gloss present.
-        let t1 = practice_task_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "recall-meaning",
-            false,
-        )
-        .unwrap();
-        let t2 = practice_task_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "recall-meaning",
-            false,
-        )
-        .unwrap();
-        assert_eq!(t1.choices, t2.choices);
-        assert_eq!(t1.choices.len(), 4);
-        assert!(t1.choices.contains(&"hello".to_string()));
-        assert_eq!(t1.surface.as_deref(), Some("こんにちは"));
-
-        // Correct answer: scored evidence + a scheduler row appear.
-        let idx = t1.choices.iter().position(|c| c == "hello").unwrap();
-        let grade = practice_submit_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "recall-meaning",
-            idx,
-            None,
-            false,
-        )
-        .unwrap();
-        assert!(grade.correct);
-        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
-        assert!(
-            store
-                .evidence_for_profile(&p.id)
-                .unwrap()
+            // Wrong choice grades incorrect (maps to a scheduler lapse).
+            let wrong_idx = t1
+                .choices
                 .iter()
-                .any(
-                    |e| e.modality == lts_domain::ActivityModality::RecallMeaning
-                        && e.outcome == lts_domain::Outcome::Scored
-                )
-        );
-        assert!(
-            store
-                .scheduler_state(&p.id)
-                .unwrap()
-                .iter()
-                .any(|r| r.item_id == "ja.lex.demo.konnichiwa#recall-meaning")
-        );
+                .position(|c| c.as_str() != answer.as_str())
+                .unwrap();
+            let g2 =
+                practice_submit_at(data, &p.id, word, "recall-meaning", wrong_idx, None, false)
+                    .unwrap();
+            assert!(!g2.correct);
 
-        // Wrong choice grades incorrect (maps to a scheduler lapse).
-        let wrong_idx = t1.choices.iter().position(|c| c != "hello").unwrap();
-        let g2 = practice_submit_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "recall-meaning",
-            wrong_idx,
-            None,
-            false,
-        )
-        .unwrap();
-        assert!(!g2.correct);
-
-        // Modalities without a runner abstain honestly.
-        assert!(
-            practice_task_at(
-                data,
-                &p.id,
-                "ja.lex.demo.konnichiwa",
-                "production-writing",
-                false
-            )
-            .is_err(),
-        );
+            // Modalities without a runner abstain honestly.
+            assert!(practice_task_at(data, &p.id, word, "production-writing", false).is_err(),);
+        }
     }
 
     // K-66 (ADR-0020/0021): the guided first run. Everything below is
@@ -20448,79 +20524,90 @@ transfer_variants:
 
     #[test]
     fn listening_runner_hides_transcript_and_schedules_listening_row() {
-        let tmp = tempfile::tempdir().unwrap();
-        let data = tmp.path();
-        install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
-        let p = create_local_profile(data, "Hunter").unwrap();
-        finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
+        // FIX-DRILL-TEST-DATEFLAKES-001: the listening drill rotates on the same
+        // UTC-day key as the recall drill — forward asks for the gloss heard,
+        // reverse asks for the word form heard — so the correct choice is
+        // day-dependent while the hidden transcript is not. Both parities run on
+        // simulated days; grading the day's own answer is the pin that fails if
+        // the runner ever mints only one prompt family again.
+        let word = "ja.lex.demo.konnichiwa";
+        for reverse in [false, true] {
+            let day = lex_drill_day(word, reverse);
+            let _simulated = DrillDayGuard::new(day);
+            let tmp = tempfile::tempdir().unwrap();
+            let data = tmp.path();
+            install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
+            let p = create_local_profile(data, "Hunter").unwrap();
+            finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
 
-        // A listening task never carries the transcript: a visible
-        // surface would disqualify the evidence (MASTERY_POLICY).
-        let t = practice_task_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "comprehension-listening",
-            false,
-        )
-        .unwrap();
-        assert!(t.surface.is_none() && t.reading.is_none());
-        assert_eq!(t.item_id, "ja.lex.demo.konnichiwa#comprehension-listening");
-        assert_eq!(t.choices.len(), 4);
+            // A listening task never carries the transcript: a visible
+            // surface would disqualify the evidence (MASTERY_POLICY) — in
+            // BOTH rotation directions.
+            let t = practice_task_at(data, &p.id, word, "comprehension-listening", false).unwrap();
+            assert!(t.surface.is_none() && t.reading.is_none());
+            assert_eq!(t.item_id, "ja.lex.demo.konnichiwa#comprehension-listening");
+            assert_eq!(t.choices.len(), 4);
 
-        // Grading records comprehension-listening evidence and its own
-        // scheduler row (per-modality memory, docs/03 §7).
-        let idx = t.choices.iter().position(|c| c == "hello").unwrap();
-        let g = practice_submit_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "comprehension-listening",
-            idx,
-            None,
-            false,
-        )
-        .unwrap();
-        assert!(g.correct);
-        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
-        let events = store.evidence_for_profile(&p.id).unwrap();
-        let listen = events
-            .iter()
-            .find(|e| e.modality == lts_domain::ActivityModality::ComprehensionListening)
-            .expect("listening evidence recorded");
-        assert_eq!(listen.activity_id.as_str(), "ja.lex.demo.konnichiwa");
-        let rows = store.scheduler_state(&p.id).unwrap();
-        assert!(
-            rows.iter()
-                .any(|r| r.item_id == "ja.lex.demo.konnichiwa#comprehension-listening")
-        );
-
-        // Audio resolves natively from the pack media its manifest
-        // addresses, and the source is the provenance that manifest row
-        // declares — the fixture rows are model-output placeholders —
-        // never a transcript.
-        let a = listening_audio_at(data, &p.id, "ja.lex.demo.obasan").unwrap();
-        assert_eq!(a.source, "model-output");
-        // Content the pack ships no media for honestly reports an
-        // unplayable item: the audio path is manifest+wav only, and with
-        // synthesis deleted (ADR-0024) there is no stand-in to label.
-        assert_eq!(
-            listening_audio_at(data, &p.id, "ja.lex.demo.nonexistent").unwrap_err(),
-            "media-asset-missing: This pack does not ship audio for this item, and the app \
-             never synthesizes speech, so there is nothing to play."
-        );
-
-        // Modalities without a runner still abstain honestly.
-        assert!(
-            practice_task_at(
+            // Grading records comprehension-listening evidence and its own
+            // scheduler row (per-modality memory, docs/03 §7).
+            let entry = lexicon_record(data, "org.openlanguage.ja-demo", word);
+            let answer = lex_drill_answer(&entry, reverse);
+            let idx = t
+                .choices
+                .iter()
+                .position(|c| c.as_str() == answer.as_str())
+                .unwrap_or_else(|| {
+                    panic!(
+                        "the listening drill on simulated day {day} ({} choices) must offer {answer:?}, got {:?}",
+                        if reverse { "word forms" } else { "glosses" },
+                        t.choices
+                    )
+                });
+            let g = practice_submit_at(
                 data,
                 &p.id,
-                "ja.lex.demo.konnichiwa",
-                "production-speaking",
-                false
+                word,
+                "comprehension-listening",
+                idx,
+                None,
+                false,
             )
-            .is_err(),
-        );
+            .unwrap();
+            assert!(
+                g.correct,
+                "simulated day {day}: {answer:?} is the day's answer"
+            );
+            let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+            let events = store.evidence_for_profile(&p.id).unwrap();
+            let listen = events
+                .iter()
+                .find(|e| e.modality == lts_domain::ActivityModality::ComprehensionListening)
+                .expect("listening evidence recorded");
+            assert_eq!(listen.activity_id.as_str(), "ja.lex.demo.konnichiwa");
+            let rows = store.scheduler_state(&p.id).unwrap();
+            assert!(
+                rows.iter()
+                    .any(|r| r.item_id == "ja.lex.demo.konnichiwa#comprehension-listening")
+            );
+
+            // Audio resolves natively from the pack media its manifest
+            // addresses, and the source is the provenance that manifest row
+            // declares — the fixture rows are model-output placeholders —
+            // never a transcript.
+            let a = listening_audio_at(data, &p.id, "ja.lex.demo.obasan").unwrap();
+            assert_eq!(a.source, "model-output");
+            // Content the pack ships no media for honestly reports an
+            // unplayable item: the audio path is manifest+wav only, and with
+            // synthesis deleted (ADR-0024) there is no stand-in to label.
+            assert_eq!(
+                listening_audio_at(data, &p.id, "ja.lex.demo.nonexistent").unwrap_err(),
+                "media-asset-missing: This pack does not ship audio for this item, and the app \
+                 never synthesizes speech, so there is nothing to play."
+            );
+
+            // Modalities without a runner still abstain honestly.
+            assert!(practice_task_at(data, &p.id, word, "production-speaking", false).is_err(),);
+        }
     }
 
     /// D2: the media a pack funds has to be practicable. A sentence with
@@ -22607,97 +22694,108 @@ transfer_variants:
     /// never becomes `independent`, which requires more than one prompt.
     #[test]
     fn recorded_attempts_keep_retry_practice_and_genuine_variation_apart() {
-        let tmp = tempfile::tempdir().unwrap();
-        let data = tmp.path();
-        install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
-        let p = create_local_profile(data, "Hunter").unwrap();
-        finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
+        // FIX-DRILL-TEST-DATEFLAKES-001: the attempt-group and family bookkeeping
+        // this test pins is per DAY (the drill family carries the rotation
+        // direction), and the correct choice depends on that direction too. Every
+        // leg therefore runs inside one simulated day, replayed on a day of each
+        // parity — the walk is no longer a wall-clock race against midnight UTC
+        // or a calendar-lucky choice index.
+        let word = "ja.lex.demo.konnichiwa";
+        for reverse in [false, true] {
+            let day = lex_drill_day(word, reverse);
+            let _simulated = DrillDayGuard::new(day);
+            let tmp = tempfile::tempdir().unwrap();
+            let data = tmp.path();
+            install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
+            let p = create_local_profile(data, "Hunter").unwrap();
+            finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
 
-        let t = practice_task_at(
-            data,
-            &p.id,
-            "ja.lex.demo.konnichiwa",
-            "recall-meaning",
-            false,
-        )
-        .unwrap();
-        let idx = t
-            .choices
-            .iter()
-            .position(|c| c == "hello")
-            .expect("the correct gloss is among the choices");
-        let submit = |session: &str| {
-            practice_submit_inner(
-                data,
-                &p.id,
-                "ja.lex.demo.konnichiwa",
-                "recall-meaning",
-                idx,
-                SubmitOpts {
-                    answer: None,
-                    reveal_reading: false,
-                    diagnostic: None,
-                    session_id: Some(session),
-                    stage: None,
-                },
-            )
-            .unwrap()
-        };
-
-        // Same session, same presented task, immediate retry: one attempt
-        // group, therefore one observation, therefore only `introduced`.
-        assert!(submit("sess-1").correct);
-        assert!(submit("sess-1").correct);
-        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
-        let events = store.evidence_for_profile(&p.id).unwrap();
-        assert_eq!(events.len(), 2, "both attempts are recorded");
-        assert!(
-            events
+            let entry = lexicon_record(data, "org.openlanguage.ja-demo", word);
+            let answer = lex_drill_answer(&entry, reverse);
+            let t = practice_task_at(data, &p.id, word, "recall-meaning", false).unwrap();
+            let idx = t
+                .choices
                 .iter()
-                .all(|e| e.attempt_group_id.as_deref() == Some("sess-1:ja.lex.demo.konnichiwa")),
-            "retries of one presented task share one attempt group"
-        );
-        // Re-pinned by FIX-M2-SUPPLY-RU-001 (the takeover commit landing the
-        // finished rotation lane — this pin was its stranded bookkeeping):
-        // with the two-direction word runner the family is the DAY'S drill
-        // prompt, not the bare item. The invariant this test actually pins is
-        // unchanged and now names its prompt: one presented prompt is one
-        // family, so both retries share the same one.
-        let want = lex_drill_family("ja.lex.demo.konnichiwa", drill_day());
-        assert!(
-            events
-                .iter()
-                .all(|e| e.prompt_family_id.as_ref().map(|p| p.as_str()) == Some(want.as_str())),
-            "retries of one presented drill share that day's drill family {want}"
-        );
-        let state_of = || {
-            derive_pairs(&store, &p.id, "2025-11-13T00:00:00Z")
+                .position(|c| c.as_str() == answer.as_str())
+                .unwrap_or_else(|| {
+                    panic!(
+                        "the drill on simulated day {day} must offer the correct answer {answer:?}, got {:?}",
+                        t.choices
+                    )
+                });
+            let submit = |session: &str| {
+                practice_submit_inner(
+                    data,
+                    &p.id,
+                    word,
+                    "recall-meaning",
+                    idx,
+                    SubmitOpts {
+                        answer: None,
+                        reveal_reading: false,
+                        diagnostic: None,
+                        session_id: Some(session),
+                        stage: None,
+                    },
+                )
                 .unwrap()
-                .into_iter()
-                .find(|d| d.content_id == "ja.lex.demo.konnichiwa")
-                .map(|d| d.state)
-        };
-        assert_eq!(
-            state_of(),
-            Some(lts_domain::MasteryState::Introduced),
-            "an immediate retry is the same observation, not a second one"
-        );
+            };
 
-        // Two later sessions: three separate observations now, but every
-        // one is the same prompt, and `independent` requires more than one
-        // prompt (docs/03 §5). Repetition alone cannot buy it.
-        submit("sess-2");
-        submit("sess-3");
-        assert_eq!(
-            state_of(),
-            Some(lts_domain::MasteryState::Supported),
-            "scaffolded successes on one prompt cap at supported"
-        );
-        assert_eq!(
-            store.evidence_for_profile(&p.id).unwrap().len(),
-            4,
-            "the history is append-only: nothing was merged away"
-        );
+            // Same session, same presented task, immediate retry: one attempt
+            // group, therefore one observation, therefore only `introduced`.
+            assert!(submit("sess-1").correct);
+            assert!(submit("sess-1").correct);
+            let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+            let events = store.evidence_for_profile(&p.id).unwrap();
+            assert_eq!(events.len(), 2, "both attempts are recorded");
+            assert!(
+                events
+                    .iter()
+                    .all(|e| e.attempt_group_id.as_deref() == Some("sess-1:ja.lex.demo.konnichiwa")),
+                "retries of one presented task share one attempt group"
+            );
+            // Re-pinned by FIX-M2-SUPPLY-RU-001 (the takeover commit landing the
+            // finished rotation lane — this pin was its stranded bookkeeping):
+            // with the two-direction word runner the family is the DAY'S drill
+            // prompt, not the bare item. The invariant this test actually pins is
+            // unchanged and now names its prompt: one presented prompt is one
+            // family, so both retries share the same one.
+            let want = lex_drill_family(word, day);
+            assert!(
+                events
+                    .iter()
+                    .all(|e| e.prompt_family_id.as_ref().map(|p| p.as_str()) == Some(want.as_str())),
+                "retries of one presented drill share that day's drill family {want}"
+            );
+            let state_of = || {
+                derive_pairs(&store, &p.id, "2025-11-13T00:00:00Z")
+                    .unwrap()
+                    .into_iter()
+                    .find(|d| d.content_id == word)
+                    .map(|d| d.state)
+            };
+            assert_eq!(
+                state_of(),
+                Some(lts_domain::MasteryState::Introduced),
+                "an immediate retry is the same observation, not a second one"
+            );
+
+            // Two later sessions: three separate observations now, but every
+            // one is the same prompt, and `independent` requires more than one
+            // prompt (docs/03 §5). Repetition alone cannot buy it.
+            submit("sess-2");
+            submit("sess-3");
+            assert_eq!(
+                state_of(),
+                Some(lts_domain::MasteryState::Supported),
+                "scaffolded successes on one prompt cap at supported (simulated day {day})"
+            );
+            assert_eq!(
+                store.evidence_for_profile(&p.id).unwrap().len(),
+                4,
+                "the history is append-only: nothing was merged away"
+            );
+        }
     }
 
     #[test]
@@ -22752,25 +22850,36 @@ transfer_variants:
     }
     #[test]
     fn reader_fades_scaffolds_and_reveals_record_support() {
+        // FIX-DRILL-TEST-DATEFLAKES-001: this test's subject — the adaptive
+        // furigana/romaji reader — is served ONLY in the drill direction that
+        // shows the word, and the engine rotates that direction on the UTC day.
+        // The reader legs therefore run on a simulated FORM→MEANING day (they
+        // used to read the wall clock and went red on every meaning→form day),
+        // and the rotated direction gets its own explicit leg at the end.
+        let word = "ja.lex.demo.watashi";
+        let forward_day = lex_drill_day(word, false);
+        let _forward = DrillDayGuard::new(forward_day);
         let tmp = tempfile::tempdir().unwrap();
         let data = tmp.path();
         install_bundled_pack(data, "org.openlanguage.ja-demo").unwrap();
         let p = create_local_profile(data, "Hunter").unwrap();
         finish_onboarding(data, &p.id, Some("org.openlanguage.ja-demo"), false).unwrap();
+        let entry = lexicon_record(data, "org.openlanguage.ja-demo", word);
 
         // Kanji item, no reading history: furigana and romaji visible
         // as on-ramp scaffolds (READ-001 auto rules).
-        let t =
-            practice_task_at(data, &p.id, "ja.lex.demo.watashi", "recall-meaning", false).unwrap();
+        let t = practice_task_at(data, &p.id, word, "recall-meaning", false).unwrap();
+        assert_eq!(t.surface.as_deref(), Some(entry.surface.as_str()));
         assert_eq!(t.furigana.as_deref(), Some("わたし"));
         assert_eq!(t.romaji.as_deref(), Some("watashi"));
         assert!(!t.faded_by_mastery);
         // Reveal against already-auto scaffolds adds no support.
+        let answer = lex_drill_answer(&entry, false);
         let idx = t
             .choices
             .iter()
-            .position(|c| c == "I (neutral polite first person)")
-            .unwrap();
+            .position(|c| c.as_str() == answer.as_str())
+            .expect("the form-to-meaning drill offers the gloss");
         let g = practice_submit_at(
             data,
             &p.id,
@@ -22849,19 +22958,72 @@ transfer_variants:
             "auto scaffold reveal is not support"
         );
 
-        // Kana literacy (set once kana is learned) fades kana romaji.
+        // Kana literacy (set once kana is learned) fades kana romaji. The
+        // kana drill needs its OWN simulated form→meaning day: `lex_drill_reverse`
+        // is keyed per content id, so the watashi day above says nothing about
+        // which direction konnichiwa runs in, and a meaning→form day would make
+        // the romaji assertion vacuously true.
+        let kana_word = "ja.lex.demo.konnichiwa";
+        let kana_day = lex_drill_day(kana_word, false);
+        let _kana = DrillDayGuard::new(kana_day);
         store
             .set_setting(&p.id, "kana-literacy-established", &serde_json::json!(true))
             .unwrap();
-        let t3 = practice_task_at(
+        let t3 = practice_task_at(data, &p.id, kana_word, "recall-meaning", false).unwrap();
+        assert!(
+            t3.surface.is_some(),
+            "simulated day {kana_day} must run the kana drill word-shown, or this fade pin proves nothing"
+        );
+        assert!(t3.romaji.is_none(), "kana romaji fades with literacy");
+        drop(_kana);
+
+        // The rotated MEANING→FORM direction has no printed word to scaffold, so
+        // the reader is not in play at all: the card shows the gloss, offers the
+        // word forms, and reports no furigana/romaji and no fade flag. Pinning
+        // this here is what keeps the test honest on both halves of the calendar
+        // instead of red on every meaning→form day.
+        let reverse_day = lex_drill_day(word, true);
+        let _reverse = DrillDayGuard::new(reverse_day);
+        let t4 = practice_task_at(data, &p.id, word, "recall-meaning", false).unwrap();
+        assert_eq!(
+            t4.surface.as_deref(),
+            Some(entry.gloss.as_str()),
+            "the meaning→form drill on simulated day {reverse_day} shows the gloss"
+        );
+        assert!(
+            t4.furigana.is_none() && t4.romaji.is_none(),
+            "no word is shown on a meaning→form day, so the reader serves nothing: furigana {:?}, romaji {:?}",
+            t4.furigana,
+            t4.romaji
+        );
+        assert!(
+            !t4.faded_by_mastery,
+            "faded_by_mastery describes the reader, which is not in play on a meaning→form day"
+        );
+        let reverse_idx = t4
+            .choices
+            .iter()
+            .position(|c| c.as_str() == entry.surface.as_str())
+            .unwrap_or_else(|| {
+                panic!(
+                    "the meaning→form drill on simulated day {reverse_day} must offer the word {:?}, got {:?}",
+                    entry.surface, t4.choices
+                )
+            });
+        let g4 = practice_submit_at(
             data,
             &p.id,
-            "ja.lex.demo.konnichiwa",
+            word,
             "recall-meaning",
+            reverse_idx,
+            None,
             false,
         )
         .unwrap();
-        assert!(t3.romaji.is_none(), "kana romaji fades with literacy");
+        assert!(
+            g4.correct,
+            "on simulated day {reverse_day} the word form is the answer"
+        );
     }
 
     #[test]
