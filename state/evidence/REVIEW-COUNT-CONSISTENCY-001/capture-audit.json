@@ -1,0 +1,48 @@
+{
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "overflow": {
+  "scrollWidth": 390,
+  "clientWidth": 390
+ },
+ "planStripText": "2 in your plan · about 1 min",
+ "offerStripText": "Next: review Food words · about 5 minutesReviews waiting",
+ "chipText": "Reviews waiting",
+ "nodeChipText": "Review due here (3)",
+ "boxes": {
+  "planStrip": {
+   "x": 0,
+   "y": 59,
+   "w": 390,
+   "h": 22,
+   "clippedX": false,
+   "selfOverflow": false,
+   "lines": 1
+  },
+  "chip": {
+   "x": 272,
+   "y": 267,
+   "w": 118,
+   "h": 24,
+   "clippedX": false,
+   "selfOverflow": false,
+   "lines": 1
+  },
+  "nodeChip": {
+   "x": 126,
+   "y": 646,
+   "w": 252,
+   "h": 22,
+   "clippedX": false,
+   "selfOverflow": false,
+   "lines": 1
+  }
+ },
+ "numberDueStrings": [
+  "2 in your plan · about 1 min",
+  "WordsCompletedFood wordsReview due here (3)",
+  "Review due here (3)"
+ ]
+}

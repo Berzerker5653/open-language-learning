@@ -1,0 +1,62 @@
+# REVIEW-COUNT-CONSISTENCY-001 — gates & evidence log (2026-11-28)
+
+## The three counts (measured from the engine, not prose)
+
+- **Plan strip** (home.tsx `.plan-due-budget`): count of `kind == "review"`
+  items in today's plan — what the list shows and the Start CTA will run.
+  NOW the single visible review total ("N in your plan · about X min").
+- **Offer chip** (home.tsx `review-due-chip`): `NextOffer.total_due`, summed
+  engine-side (`lib.rs current_offer_at`: `nodes.iter().map(|n| n.due_count).sum()`)
+  over FINISHED path units. A second total that legitimately disagrees with
+  the plan count (the review's 6 vs 5). NOW numberless ("Reviews waiting").
+- **Path node chip** (home.tsx `path-node-review`): `UnitPathNode.due_count` —
+  one unit's own due rows (a slice of the path total). NOW scope-labeled
+  ("Review due here (N)").
+
+Scheduler semantics untouched (frontend-only, per card).
+
+## Lane-tier gates (frontend)
+
+- `npx tsc --noEmit` (apps/desktop) — **exit 0**, clean (run 22:07, re-run
+  after copy change to "in your plan" wording — exit 0).
+- `npx vitest run` (apps/desktop, full frontend lane) — **85 files / 738 tests
+  passed, exit 0**. First run red on ONE pin: home.test
+  "contains no streak or attendance mechanics" — the WARM-MOMENTS ban list
+  forbids the token "day" on Today, which the first copy candidate
+  ("6 due today") violated. Copy re-framed to "in your plan" (ties the number
+  to the learner-checkable list) instead of touching the pin; suite re-run green.
+- Superseded pins re-pinned in the same commit (contract deliberately changed):
+  session-chrome "N due · about" → "N in your plan · about";
+  path-view "Review due (4)/(2)" → "Review due here (4)/(2)";
+  scripts/whatsnext-capture.mjs chip check → "states the wait without a
+  competing number" (still earned: renders only when total_due > 0).
+- New pin (acceptance): home.test.tsx describe "one review total on Today
+  (REVIEW-COUNT-CONSISTENCY-001)" — plan total pinned to the plan count,
+  exactly one total strip, the superseded `Review due (N)` shape gone, every
+  remaining number unit-scoped.
+
+## Visual-inspection gate (390x844, mobile:true, real Chrome over CDP)
+
+No-vision session (local engine started without image input) — pixel/contrast
+claims UNVERIFIED, same posture as state/evidence/APP-REVIEW-2026-11-29/REVIEW.md;
+the three PNGs are committed for the sighted reviewer pass. Everything else is
+machine-checked on the SHIPPED <Home/> with the finding's disagreeing-numbers
+fixture (plan 2 / path total 9 / unit 3):
+
+- `capture-audit.json`: plan strip verbatim "2 in your plan · about 1 min";
+  chip verbatim "Reviews waiting"; node chip verbatim "Review due here (3)";
+  the list of every on-screen number+review-word string carries exactly one
+  total. `capture-result.json`: ok=true, zero fails.
+- Boxes: plan strip 390x22, chip 118x24 @x272, node chip 252x22 — all
+  single-line, `clippedX=false`, `selfOverflow=false`, document scrollWidth
+  == clientWidth == 390 (no h-scroll; element-internal clipping measured
+  separately per the MOBILE-UX-001 rule).
+- Screenshots: today-first-fold.png, today-offer-strip-chip.png,
+  today-path-node-chip.png.
+- Harness: temporary (fake-engine entry mounting the shipped component; the
+  real-engine whatsnext-capture.mjs could not drive this fixture — its
+  practice-answer seeding stopped earning done units at current RU pack HEAD,
+  pre-existing harness staleness unrelated to this FE-only diff; observed
+  failure "seeding produced at least one evidence-backed done unit — done:[]").
+  Harness files deleted after capture per the WIP-triage rule; this log + the
+  committed PNGs/JSONs are the record.
