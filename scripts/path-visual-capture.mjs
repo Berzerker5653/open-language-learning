@@ -508,6 +508,55 @@ try {
     { domPins: geom.pinCount, apiCurrentCount: pinned.length },
   );
 
+  // ---- PATH-STUB-DIR-001 gate: every dashed connector stub must point AT
+  // its neighbour ring. The owner saw dashed lines branching off completed
+  // checkmarks: the down stubs were rotated with a mirrored sign, so they
+  // leaned AWAY from the next ring while the up stubs leaned correctly —
+  // a V of stray dashes at every sway transition. Ring-center geometry
+  // (above) cannot catch this: only the stub's rendered direction can.
+  // Convention proof: CSS rotate(θ) about the ring-side origin sends the
+  // down stub's far end to (cx − L·sinθ, cy + L·cosθ) and the up stub's to
+  // (cx + L·sinθ, cy − L·cosθ); validated against measured stub bboxes.
+  const stubs = await evaluate(`(() => {
+    const L = 57.6; // 3.6rem
+    const nodes = [...document.querySelectorAll('.path-node')];
+    const rows = nodes.map((li) => {
+      const b = li.querySelector('.path-node-ring').getBoundingClientRect();
+      return { cx: b.x + b.width / 2, cy: b.y + b.height / 2, li };
+    });
+    const degBetween = (ax, ay, bx, by) => {
+      let d = (Math.atan2(ay, ax) - Math.atan2(by, bx)) * (180 / Math.PI);
+      d = Math.abs(d) % 360;
+      return d > 180 ? 360 - d : d;
+    };
+    const diffs = [];
+    rows.forEach((r, i) => {
+      for (const [kind, target, dir] of [
+        ["down", rows[i + 1], 1],
+        ["up", rows[i - 1], -1],
+      ]) {
+        const el = r.li.querySelector('.path-conn--' + kind);
+        if (!el || !target) continue;
+        const m = new DOMMatrix(getComputedStyle(el).transform);
+        const th = Math.atan2(m.b, m.a);
+        const fx = dir === 1 ? r.cx - L * Math.sin(th) : r.cx + L * Math.sin(th);
+        const fy = dir === 1 ? r.cy + L * Math.cos(th) : r.cy - L * Math.cos(th);
+        const deg = degBetween(target.cx - r.cx, target.cy - r.cy, fx - r.cx, fy - r.cy);
+        diffs.push({ i, kind, deg: +deg.toFixed(2) });
+      }
+    });
+    return {
+      stubCount: diffs.length,
+      worstDeg: diffs.length ? Math.max(...diffs.map((d) => d.deg)) : -1,
+      offenders: diffs.filter((d) => d.deg > 4).slice(0, 8),
+    };
+  })()`);
+  check(
+    "every dashed stub points AT its neighbour ring (no stray branches off checkmarks)",
+    stubs.stubCount > 0 && stubs.worstDeg >= 0 && stubs.worstDeg <= 4,
+    stubs,
+  );
+
   await shot("path-journey-pin-region", true);
   if (!(await homeHealthy())) {
     let streak2 = 0;

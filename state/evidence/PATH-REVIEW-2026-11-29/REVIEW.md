@@ -78,3 +78,15 @@ future unit name appears at most once above the path.
 - `phone-path.png` — "Your path" frontier, linear snake
 - `phone-band-beginner-open.png` — the 2-orphan-ring locked band state
 - `path-journey-full.png` — harness synthetic profile, full journey (geometry reference)
+
+## Resolution (same day) — the "branches off checkmarks" were REAL
+The owner's phone screenshot found a defect the ring-geometry audit missed: the
+**down** connector stubs were rotated with a mirrored sign (`atan2(sway_{i+1} −
+sway_i, pitch)` while CSS rotates them the opposite way), so at every sway
+transition a completed node grew a dashed line leaning AWAY from its
+neighbour — a V of stray branches off the checkmarks. The `up` stubs (fixed
+earlier under PATH-CONNECT-PILL-001) were already correct.
+Card **PATH-STUB-DIR-001**: one-line sign fix + a new harness gate
+("every dashed stub points AT its neighbour ring"). Red at HEAD: all 11 down
+stubs 41.77° off. Green after: 22 stubs, worst 0°. Live owner-profile check
+at 390px: worst 0°. Harness phone-path-AFTER-fix.png (owner-profile) and the harness frontier shots banked.

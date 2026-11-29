@@ -1736,9 +1736,14 @@ export function PathView({
                   // ring, so variable row heights never break the track.
                   const sway = pathSway(i);
                   const dy = PATH_ROW_PITCH_PX;
+                  // PATH-STUB-DIR-001: the DOWN stub must point AT the next ring.
+                  // The old sign mirrored the x-component: CSS rotate(θ) sends the
+                  // down stub's far end to (cx − L·sinθ, ·), so a positive atan2
+                  // toward a right-leaning neighbour rotated it LEFT — stray dashed
+                  // branches off the checkmarks, the owner's phone complaint.
                   const downDeg =
                     i + 1 < visibleNodes.length
-                      ? (Math.atan2(pathSway(i + 1) - sway, dy) * 180) / Math.PI
+                      ? (Math.atan2(sway - pathSway(i + 1), dy) * 180) / Math.PI
                       : 0;
                   // PATH-CONNECT-PILL-001: the UP stub must point AT the
                   // previous ring. The old sign mirrored the x-component,
