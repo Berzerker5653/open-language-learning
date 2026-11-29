@@ -3906,12 +3906,15 @@
       "updated": "2026-11-28"
     },
     "REVIEW-COUNT-CONSISTENCY-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-11-28",
-      "notes": "APP-REVIEW-2026-11-29 follow-up: Today shows three different review counts at once; reconcile or scope-label, pin the chosen total in vitest. Contract in ROADMAP; findings in the review evidence.",
+      "notes": "Shipped 2026-11-28 (code 223223fc, ledger +abdf6cbd evidence): plan strip 'N in your plan' is the single visible review total; offer chip numberless ('Reviews waiting'); node chips unit-scoped ('Review due here (N)'); counts documented at each site; vitest pins the total. Frontend only.",
       "evidence": [
-        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md",
+        "state/evidence/REVIEW-COUNT-CONSISTENCY-001/gates.log",
+        "state/evidence/REVIEW-COUNT-CONSISTENCY-001/capture-result.json",
+        "state/evidence/REVIEW-COUNT-CONSISTENCY-001/capture-audit.json"
       ]
     },
     "PROGRESS-DEPTH-001": {
