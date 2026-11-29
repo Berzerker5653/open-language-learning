@@ -3810,13 +3810,18 @@
       ]
     },
     "FIX-M2-SUPPLY-RU-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-27",
-      "notes": "BLOCKER from LEARNER-REVIEW-M2-001 (board t_57092fec, assigned default). RU days 31-60 new practice items = [3,2,0x28]: zero new content 28 straight days, cycling ~21 reviews/day; 3 units frozen at refs 5/6; frontier frozen 20 unlocked, 16->17 done days 31-60; current_offer kind:review every day 33-60. FIX-M1-CONTENT-RU-001's densify lifted inflow only WITHIN days 1-30. Root-cause candidates per M2 notes: pool exhaustion vs progression gating vs frontier freeze. Fix before the M3 content audit (M3 board card is parented on this).",
+      "status": "done",
+      "attempts": 5,
+      "updated": "2026-11-28",
+      "notes": "BLOCKER from LEARNER-REVIEW-M2-001 (board t_57092fec, assigned default). RU days 31-60 new practice items = [3,2,0x28]: zero new content 28 straight days, cycling ~21 reviews/day; 3 units frozen at refs 5/6; frontier frozen 20 unlocked, 16->17 done days 31-60; current_offer kind:review every day 33-60. FIX-M1-CONTENT-RU-001's densify lifted inflow only WITHIN days 1-30. Root-cause candidates per M2 notes: pool exhaustion vs progression gating vs frontier freeze. Fix before the M3 content audit (M3 board card is parented on this). CLOSED 2026-11-28 via takeover-3 (board t_b51ca6e7, RUN 5): shipped 8bcb9b9d (word drills rotate two prompt families) + 4a9ae24e (listening rotation) + 8a8b34c6 (ladder guard); m2probe re-check GREEN (36/60 hard edges, all evidenced recall-meaning edges cross Independent); clean-worktree 60-day re-walk MET acceptance: days 31-60 new non-review items 30/30 days (target >=25/30), 296 total (was 5), max starvation run 0 (was 28). Full RUN 3-5 history in state/notes/FIX-M2-SUPPLY-RU-001.md.",
       "evidence": [
         "state/evidence/LEARNER-REVIEW-M2-001/defect-ledger.md",
-        "state/notes/LEARNER-REVIEW-M2-001.md"
+        "state/notes/LEARNER-REVIEW-M2-001.md",
+        "state/evidence/FIX-M2-SUPPLY-RU-001/before-after-table.json",
+        "state/evidence/FIX-M2-SUPPLY-RU-001/gates.log",
+        "state/evidence/FIX-M2-SUPPLY-RU-001/m2probe-rotated-run5.txt",
+        "state/evidence/FIX-M2-SUPPLY-RU-001/run5-newitems.py",
+        "state/notes/FIX-M2-SUPPLY-RU-001.md"
       ]
     },
     "FIX-LETTER-DRILLS-001": {
