@@ -1,0 +1,148 @@
+{
+  "viewport": "390x844",
+  "out": "/home/hunter/game-dev/LTS/state/evidence/PROGRESS-DEPTH-001/after",
+  "checks": [
+    {
+      "name": "BANDS: every band is either expanded or a collapsed one-line header",
+      "pass": true,
+      "measured": {
+        "bands": [
+          "on-ramp:collapsed",
+          "A1:collapsed",
+          "A2:collapsed",
+          "B1:collapsed",
+          "B2:collapsed"
+        ]
+      }
+    },
+    {
+      "name": "BANDS: collapsed bands show no goal rows in the visible layout (one-line headers)",
+      "pass": true,
+      "measured": [
+        {
+          "band": "on-ramp",
+          "state": "collapsed",
+          "headerText": "Getting started — 6 goals, not started",
+          "headerLines": 44,
+          "goalsShown": 0,
+          "goalsInMarkup": 6
+        },
+        {
+          "band": "A1",
+          "state": "collapsed",
+          "headerText": "A1 — 9 goals, not started",
+          "headerLines": 44,
+          "goalsShown": 0,
+          "goalsInMarkup": 9
+        },
+        {
+          "band": "A2",
+          "state": "collapsed",
+          "headerText": "A2 — 10 goals, not started",
+          "headerLines": 44,
+          "goalsShown": 0,
+          "goalsInMarkup": 10
+        },
+        {
+          "band": "B1",
+          "state": "collapsed",
+          "headerText": "B1 — 13 goals, not started",
+          "headerLines": 44,
+          "goalsShown": 0,
+          "goalsInMarkup": 13
+        },
+        {
+          "band": "B2",
+          "state": "collapsed",
+          "headerText": "B2 — 22 goals, not started",
+          "headerLines": 44,
+          "goalsShown": 0,
+          "goalsInMarkup": 22
+        }
+      ]
+    },
+    {
+      "name": "BANDS: expanded bands render their goal rows",
+      "pass": true,
+      "measured": []
+    },
+    {
+      "name": "TILES: the two writing meters carry a visible separator (sep rides the second clause; no flush)",
+      "pass": true,
+      "measured": {
+        "present": true,
+        "gapPx": 2,
+        "sameLine": false,
+        "sepText": "·",
+        "flush": false,
+        "text": "0 writing attempts this week · 0 unique dictionary words"
+      }
+    },
+    {
+      "name": "BODY: Progress body rendered (length reported below)",
+      "pass": true,
+      "measured": {
+        "bodyTextLength": 1557,
+        "goalMapTextLength": 380
+      }
+    }
+  ],
+  "failures": 0,
+  "profileId": "prof-9aaad481-94b5-45ca-a7ea-daefff016649",
+  "bodyTextLength": 1557,
+  "bodyTextHead": "Skip to main content Open Language Learning Platform Today Practice My Words Progress Settings Your time here 0 days with learning so far · 0 units completed These are memories, not targets: nothing",
+  "goalMap": {
+    "present": true,
+    "textLength": 380,
+    "bands": [
+      {
+        "band": "on-ramp",
+        "state": "collapsed",
+        "headerText": "Getting started — 6 goals, not started",
+        "headerLines": 44,
+        "goalsShown": 0,
+        "goalsInMarkup": 6
+      },
+      {
+        "band": "A1",
+        "state": "collapsed",
+        "headerText": "A1 — 9 goals, not started",
+        "headerLines": 44,
+        "goalsShown": 0,
+        "goalsInMarkup": 9
+      },
+      {
+        "band": "A2",
+        "state": "collapsed",
+        "headerText": "A2 — 10 goals, not started",
+        "headerLines": 44,
+        "goalsShown": 0,
+        "goalsInMarkup": 10
+      },
+      {
+        "band": "B1",
+        "state": "collapsed",
+        "headerText": "B1 — 13 goals, not started",
+        "headerLines": 44,
+        "goalsShown": 0,
+        "goalsInMarkup": 13
+      },
+      {
+        "band": "B2",
+        "state": "collapsed",
+        "headerText": "B2 — 22 goals, not started",
+        "headerLines": 44,
+        "goalsShown": 0,
+        "goalsInMarkup": 22
+      }
+    ]
+  },
+  "tiles": {
+    "present": true,
+    "gapPx": 2,
+    "sameLine": false,
+    "sepText": "·",
+    "flush": false,
+    "text": "0 writing attempts this week · 0 unique dictionary words"
+  }
+}

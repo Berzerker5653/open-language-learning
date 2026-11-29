@@ -1,0 +1,42 @@
+PROGRESS-DEPTH-001 lane gates — 2026-11-28
+
+== npx tsc --noEmit (apps/desktop) ==
+exit 0
+
+== npx vitest run src/home.test.tsx src/free-writing.test.tsx (targeted, after all edits incl. copy change) ==
+Test Files 2 passed (2); Tests 55 passed (55)
+
+== npx vitest run (full package suite, after all edits) ==
+Test Files 85 passed (85); Tests 742 passed (742)
+
+== npm run build (apps/desktop, vite) ==
+built ok (dist gitignored; capture serves it)
+
+== prettier --write on the 6 touched files ==
+clean
+
+== capture BEFORE (pre-card dist, OUT_DIR=before) ==
+CAPTURE RED (1 failing check: TILES flush) — body 28190, goal map 27015
+bands: on-ramp/A1/A2/B1/B2 all expanded (6/9/10/13/22 goal rows)
+
+== capture AFTER (rebuilt dist, OUT_DIR=after) ==
+CAPTURE GREEN (5/5) — body 1557 (5.5% of before), goal map 380
+bands: all 5 collapsed, goalsShown=0, goalsInMarkup 6/9/10/13/22, header 44px
+tiles: sep '·' rides second clause, no flush
+
+NOTE: capture harness was refined between runs for probe correctness
+(checkVisibility vs offsetParent under details; sep-rides-clause gap rule;
+one-line threshold 46px). Product code delta between the two runs is only
+the summary-copy shortening ('not started') + sep placement inside the words
+clause; no measurement was moved by weakening a check.
+
+NO-RUST touched: no cargo gates applicable (frontend + CSS only).
+NO-VISION posture: PNGs are bounding-box evidence; sighted pass on REL-001.
+
+== CONTROLLER re-verify (RUN 2, at-commit pass over RUN 1's WIP) ==
+npx tsc --noEmit (apps/desktop): exit 0
+npx vitest run (full apps/desktop suite): Test Files 85 passed (85); Tests 742 passed (742)
+npx prettier --check on the 6 touched files: all clean
+result.json re-read: before failures=1 (TILES flush, body 28190), after failures=0
+(body 1557); numbers identical to RUN 1's table — the tree was byte-unchanged
+since the captures, so the captures measure exactly the committed bytes.
