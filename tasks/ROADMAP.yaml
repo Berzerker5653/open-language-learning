@@ -4495,6 +4495,19 @@ tasks:
     - "Today's always-on posture badge/line (home.tsx pack-posture) is removed; Settings installed-pack posture stays as the durable home"
     - "README Content honesty section (added with this card) remains the GitHub statement; README app-today caption and docs/images/app-today.png re-captured without the banner"
     - "home.test.tsx / language.test.tsx posture assertions re-pinned in the same commit"
+- id: FIX-DRILL-TEST-DATEFLAKES-001
+  milestone: M11
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "five lexicon-drill tests hard-code one prompt direction, so the lts-desktop lib suite goes red on every reverse-parity UTC day"
+  dependencies: [FIX-M2-SUPPLY-RU-001, FIX-M2-BANDLEAK-002]
+  read_first:
+    - state/evidence/REVIEW-FIX-M2-BANDLEAK-002/verdicts.md
+    - state/notes/FIX-DRILL-TEST-DATEFLAKES-001.md
+  acceptance:
+    - "the five named tests pin their drill_day on BOTH rotation parities via DrillDayGuard, so no assertion depends on the wall clock, and one run of them is green"
+    - "the same five tests stay green with the rotation parity inverted in a throwaway worktree (mutation check) — proof that no single-direction literal survived"
+    - "cargo test -p lts-desktop --lib is fully green at the commit, with the UTC day recorded in gates.log"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -4710,4 +4723,5 @@ execution_scope:
   - FIX-PRETTIER-REPO-001
   - FIX-M1-PATH-VIS-1
   - FIX-M1-PATH-VIS-2
+  - FIX-DRILL-TEST-DATEFLAKES-001
   public_publication_authorized: false

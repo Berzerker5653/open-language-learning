@@ -1,0 +1,102 @@
+BASELINE run at 2026-11-29T10:43:15Z — HEAD 455ea8c7, UTC day 20786 (reverse parity for ja.lex.demo.konnichiwa + ja.lex.demo.watashi)
+   Compiling aws-lc-sys v0.45.0
+   Compiling x11-dl v2.21.0
+   Compiling libdbus-sys v0.2.7
+   Compiling glib-sys v0.18.1
+   Compiling gobject-sys v0.18.0
+   Compiling gio-sys v0.18.1
+   Compiling gdk-sys v0.18.2
+   Compiling cairo-sys-rs v0.18.2
+   Compiling gdk-pixbuf-sys v0.18.0
+   Compiling pango-sys v0.18.0
+   Compiling atk-sys v0.18.2
+   Compiling soup3-sys v0.5.0
+   Compiling javascriptcore-rs-sys v1.1.1
+   Compiling gtk-sys v0.18.2
+   Compiling gdkx11-sys v0.18.2
+   Compiling gtk v0.18.2
+   Compiling webkit2gtk-sys v2.0.2
+   Compiling wry v0.57.0
+   Compiling dbus v0.9.12
+   Compiling glib v0.18.5
+   Compiling gdkwayland-sys v0.18.2
+   Compiling aws-lc-rs v1.18.1
+   Compiling rustls v0.23.46
+   Compiling gio v0.18.4
+   Compiling cairo-rs v0.18.5
+   Compiling atk v0.18.2
+   Compiling javascriptcore-rs v1.1.2
+   Compiling rustls-webpki v0.103.16
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling ureq v2.12.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling jsonschema v0.58.5
+   Compiling pango v0.18.3
+   Compiling gdk-pixbuf v0.18.5
+   Compiling soup3 v0.5.0
+   Compiling lts-langpack v0.1.0 (/home/hunter/game-dev/LTS/crates/langpack)
+   Compiling gdk v0.18.2
+   Compiling lts-activity v0.1.0 (/home/hunter/game-dev/LTS/crates/activity)
+   Compiling gdkx11 v0.18.2
+   Compiling webkit2gtk v2.0.2
+   Compiling tao v0.37.1
+   Compiling muda v0.20.0
+   Compiling tauri-runtime v2.12.1
+   Compiling tauri-runtime-wry v2.12.1
+   Compiling tauri v2.12.1
+   Compiling tauri-plugin-single-instance v2.5.2
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 39.65s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 5 tests
+test tests::listening_runner_hides_transcript_and_schedules_listening_row ... FAILED
+test tests::new_profile_gets_first_lessons_and_runner_records_evidence ... FAILED
+test tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart ... FAILED
+test tests::running_the_authored_stages_makes_independent_reachable ... FAILED
+test tests::reader_fades_scaffolds_and_reveals_record_support ... FAILED
+
+failures:
+
+---- tests::listening_runner_hides_transcript_and_schedules_listening_row stdout ----
+
+thread 'tests::listening_runner_hides_transcript_and_schedules_listening_row' (223265) panicked at apps/desktop/src-tauri/src/lib.rs:20473:63:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::new_profile_gets_first_lessons_and_runner_records_evidence stdout ----
+
+thread 'tests::new_profile_gets_first_lessons_and_runner_records_evidence' (223266) panicked at apps/desktop/src-tauri/src/lib.rs:19557:9:
+assertion failed: t1.choices.contains(&"hello".to_string())
+
+---- tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart stdout ----
+
+thread 'tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart' (223268) panicked at apps/desktop/src-tauri/src/lib.rs:22628:14:
+the correct gloss is among the choices
+
+---- tests::running_the_authored_stages_makes_independent_reachable stdout ----
+
+thread 'tests::running_the_authored_stages_makes_independent_reachable' (223269) panicked at apps/desktop/src-tauri/src/lib.rs:13587:14:
+the correct gloss is among the choices
+
+---- tests::reader_fades_scaffolds_and_reveals_record_support stdout ----
+
+thread 'tests::reader_fades_scaffolds_and_reveals_record_support' (223267) panicked at apps/desktop/src-tauri/src/lib.rs:22765:9:
+assertion `left == right` failed
+  left: None
+ right: Some("わたし")
+
+
+failures:
+    tests::listening_runner_hides_transcript_and_schedules_listening_row
+    tests::new_profile_gets_first_lessons_and_runner_records_evidence
+    tests::reader_fades_scaffolds_and_reveals_record_support
+    tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart
+    tests::running_the_authored_stages_makes_independent_reachable
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 264 filtered out; finished in 0.81s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`
+EXIT=101

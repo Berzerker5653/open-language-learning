@@ -1,8 +1,18 @@
 {
   "schema_version": "1.0",
   "updated": "2026-11-27",
-  "active_task": null,
+  "active_task": "FIX-DRILL-TEST-DATEFLAKES-001",
   "tasks": {
+    "FIX-DRILL-TEST-DATEFLAKES-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-11-29",
+      "notes": "FIX-DRILL-TEST-DATEFLAKES-001 (board t_87081473): DEFECT-1 of REVIEW-FIX-M2-BANDLEAK-002 — five lts-desktop lib tests hard-code the forward word-drill direction while 8bcb9b9d/4a9ae24e rotate the prompt direction on the UTC day, so the suite is red on reverse-parity days. Tests-only fix: both rotation parities pinned through DrillDayGuard; engine rotation semantics untouched. Contract + resume recipe in state/notes/FIX-DRILL-TEST-DATEFLAKES-001.md.",
+      "evidence": [
+        "state/notes/FIX-DRILL-TEST-DATEFLAKES-001.md",
+        "state/evidence/FIX-DRILL-TEST-DATEFLAKES-001/baseline-reverse-day.log"
+      ]
+    },
     "ARCH-HOTSPOT-2026-11-28": {
       "status": "done",
       "attempts": 1,
