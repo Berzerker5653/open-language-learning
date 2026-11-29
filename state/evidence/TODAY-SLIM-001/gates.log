@@ -1,0 +1,49 @@
+# TODAY-SLIM-001 — lane gates (close run 2026-11-29)
+
+## Lane-tier gates (re-run at close, working tree = code 455ea8c7 + final harness)
+- `npx tsc --noEmit` (apps/desktop): exit 0.
+- `npx vitest run` (apps/desktop): 86 files, 742/742 passed, exit 0.
+  Independently re-run at close by the completing worker (the code commit
+  reported the same numbers; re-verified, not trusted).
+- No cargo touched (pure desktop TS lane).
+
+## Visual-inspection gate (owner demand 2026-11-23)
+Harness: scripts/today-slim-capture.mjs — builds nothing at close (dist served
+by lts-serve real engine), CDP Emulation.setDeviceMetricsOverride 390x844
+mobile:true, screenshots the Today first fold + full page + the
+inline-meter state. result.json: 14/14 checks PASS, failures=0, errors=[].
+Learner-relevant measurements:
+- one compact status line above the path: count=1, onFold=true, 46px.
+- status line carries the daily goal budget chips (5/10/20/30 min).
+- the frontier pill is the ONE start affordance ("Start · 5 activities · ~5 min"),
+  on the first fold — one tap from app-open to Start.
+- retired surfaces measured absent: plan-card stack rows=0, Where-to-begin
+  false, solo-activity list false, Places wall false, Worlds meter false,
+  no inert "no practice runner" prose.
+- band header states progress once per band (count XOR counted tail) — audit
+  walked on-ramp/A1/A2/B1/B2, all single-asserted.
+- nothing locked renders above the frontier pin (pinTop 482 < minLockedTop 1183).
+- screen order greeting -> status line -> path; exit note rides below the path
+  exactly once; no horizontal overflow at 390px.
+- My Words meter rides INSIDE the single status line once its count is known
+  (present + insideStatus true, status 72px). Screenshot
+  today-status-inline-meter.png; the plain-day captures show the meter absent
+  because the serve-mode entry block aborts the world_state-primed read —
+  pre-existing behavior, unchanged by this card.
+
+NO-VISION SESSION: the local engine runs without --vision, so the PNG read was
+substituted by the geometry/DOM learner audits above (same substitution banked
+for FIX-M1-PATH-VIS-001, DISCLOSURE-RELOCATION-001, MYWORDS-ADD-COMPACT-001).
+today-fold1.png / today-full.png / today-status-inline-meter.png are committed
+for the sighted pass.
+
+## Run provenance (3 board runs)
+- Run 1 (timed_out 80/80): implementation complete in the dirty tree.
+- Run 2 (blocked with resume recipe 295258ee): whole-test-tree deletion-rule
+  sweep + re-pins; 734/738 with 4 journeys pending.
+- Run 3 (timed_out 80/80): finished the 4 journey rewires, ran gates, shipped
+  code commit 455ea8c7 at 03:38, ran the capture harness at 03:40, then died
+  before the evidence/ledger commits.
+- Close run (this one): verified 455ea8c7 in tree, re-ran tsc+vitest
+  independently, committed the final harness + captures + this log, flipped
+  the ledger.

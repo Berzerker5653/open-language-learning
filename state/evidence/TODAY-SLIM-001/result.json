@@ -1,0 +1,131 @@
+{
+  "out": "/home/hunter/game-dev/LTS/state/evidence/TODAY-SLIM-001",
+  "checks": [
+    {
+      "name": "one compact status line",
+      "pass": true,
+      "measured": {
+        "count": 1,
+        "onFold": true,
+        "heightPx": 46
+      }
+    },
+    {
+      "name": "status line carries the daily goal budget chips",
+      "pass": true,
+      "measured": {
+        "chips": [
+          "5 min",
+          "10 min",
+          "20 min",
+          "30 min"
+        ]
+      }
+    },
+    {
+      "name": "Reviews chip (when present) is numberless",
+      "pass": true,
+      "measured": null
+    },
+    {
+      "name": "the frontier pill is the ONE start affordance",
+      "pass": true,
+      "measured": {
+        "buttons": [
+          "Start · 5 activities · ~5 min"
+        ],
+        "pill": "Start · 5 activities · ~5 min"
+      }
+    },
+    {
+      "name": "one tap from app-open to Start: pill on the first fold",
+      "pass": true,
+      "measured": true
+    },
+    {
+      "name": "no plan-card stack rows",
+      "pass": true,
+      "measured": 0
+    },
+    {
+      "name": "Where-to-begin / solo activity list / Places wall / Worlds meter all absent",
+      "pass": true,
+      "measured": {
+        "whereToBegin": false,
+        "soloList": false,
+        "placesWall": false,
+        "worldsMeter": false
+      }
+    },
+    {
+      "name": "no inert 'no practice runner' prose",
+      "pass": true,
+      "measured": false
+    },
+    {
+      "name": "band header states progress once (count XOR counted tail)",
+      "pass": true,
+      "measured": [
+        {
+          "band": "on-ramp",
+          "headerCount": false,
+          "countedTail": true
+        },
+        {
+          "band": "A1",
+          "headerCount": false,
+          "countedTail": true
+        },
+        {
+          "band": "A2",
+          "headerCount": false,
+          "countedTail": true
+        },
+        {
+          "band": "B1",
+          "headerCount": false,
+          "countedTail": true
+        },
+        {
+          "band": "B2",
+          "headerCount": false,
+          "countedTail": true
+        }
+      ]
+    },
+    {
+      "name": "nothing locked renders above the pin",
+      "pass": true,
+      "measured": {
+        "pinTop": 482.390625,
+        "minLockedTop": 1183.484375
+      }
+    },
+    {
+      "name": "screen order: greeting, status line, path",
+      "pass": true,
+      "measured": true
+    },
+    {
+      "name": "exit note rides below the path exactly once",
+      "pass": true,
+      "measured": 1
+    },
+    {
+      "name": "no horizontal overflow at 390px",
+      "pass": true,
+      "measured": true
+    },
+    {
+      "name": "My Words meter rides inline in the single status line once its count is known",
+      "pass": true,
+      "measured": {
+        "present": true,
+        "insideStatus": true,
+        "statusHeight": 72
+      }
+    }
+  ],
+  "failures": 0,
+  "errors": []
+}
