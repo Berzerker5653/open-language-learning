@@ -1,0 +1,98 @@
+# LEARNER-REVIEW-M5-001 — gates.log
+
+Controller-run review card (no product code; ledger/notes/evidence only).
+Board t_851b43f5. RUN 1 (iteration-cap death 80/80) banked the walk + pass-1
+evidence (commits f04691aa + af3a9b1d). RUN 2 banked pass-2/pass-3
+(e3e7a13d + a103304f) and launched the omarchy ASR chain. RUN 3 (this) merges
+ASR and ships the ledger/ceremony. All gates are review-tooling gates — no lane
+gates apply (zero product-code files touched).
+
+## Trust gates (run BEFORE any number was trusted)
+
+- PARSER FIDELITY GATE: `tools/m5_helpers.py selfcheck` reproduced M4's
+  official window_91_120 per-day textnew AND non-review arrays EXACTLY
+  (ru 652/293, ja 32/180). PASSED in run 1, recorded in f04691aa, BEFORE any
+  M5 number was trusted.
+- Walk integrity: fresh chain `~/.hermes/sim-chains/lts-m5/{ru,ja}-data` (copy;
+  lts-m4 never mutated). 60 day logs 121-150 both packs, practice 39-40/day,
+  0 zero-practice days, 0 errored calls; smoke on a throwaway copy first; packs
+  refreshed to HEAD (ru 0.5.3-era then superseded by published 0.5.4 chain
+  bookkeeping; ja installed as new dir 0.4.7/ + `current` file); engine rebuilt
+  at HEAD `cargo build --bin lts-serve --features serve`. Walk units
+  `lts-m5-sim-{ru,ja}` COMPLETED.
+- Profile pins per contract: RU prof-1a922f83-a38e-4360-9936-05209a85d478, JA
+  prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0; `--from-day 121 --profile-id` used;
+  practice>0 sanity enforced.
+
+## Mechanical pass (window days 121-150)
+
+- `scripts/month1_mech_pass.py` posture: **100% coverage both packs**
+  (ru 3010 / ja 2395 worklist items, 0 unchecked, `mech-pass/summary.json`).
+- Failures ONLY the paired drill-rotation tooling classes: `answer.key-conflict`
+  142 ru / 96 ja + paired `item.shape-drift` 142/96 + `keys-file-mismatch` 3/8.
+  Per-occurrence proof CLEAN: **3946/3946 graded submits** with server-graded
+  outcomes occurrence-covered, v1 (never-ended-uncorrect) = 0, v2
+  (wrong-text-accepted) = 0 violations (`sim/keys-proof.json`). Tooling
+  pitfall recorded: keys_proof granularity MUST be (day, contentId, modality)
+  — sessions split within one attempt (first-pass grouping gave 594/508 false
+  violations). month1_mech_pass.py NOT modified (GATE INTEGRITY).
+- Warnings ru 82 / ja 39 — M1-M4 reviewer-bound noise classes (M5-D-016).
+
+## Pass-2 merge (controller, RUN 2 — e3e7a13d)
+
+- 89 fresh-context verdict files (ru 54 / ja 35 chunks; 10 disjoint child
+  lanes, ru and ja separate lanes never shared files; rubric
+  `review/PASS2-RUBRIC.md` = M4 rubric verbatim). **Gap-free coverage verified
+  against `review/chunks/index.json`** (verdict item sets == chunk item sets
+  for all 89 files).
+- Raw lane tallies: ru 1289 items ok 938 / fix 31 / known-limit 320;
+  ja 835 items ok 755 / fix 9 / known-limit 71 → ok 1693 / fix 40 / kl 391.
+  `review/tally.json`.
+- CONTROLLER ADJUDICATION GATE (M4-D-012, mandatory): every RU fix claim →
+  served-string grep over days 121-150 raw logs + external dictionary
+  spot-checks (Зализняк/gramota/МАС/Академос/orthography rules, web 2026-11-29)
+  + table check. Result: **12 VALID / 6 FALSE-POSITIVE / 12 ANNOTATION-ONLY /
+  1 OPEN — 18/31 (58%) not actionable as stated** (M4: 8/16). Full per-item
+  basis `review/EXTERNAL-SPOTCHECK.md` + `review/tally.json` adjudication
+  fields. Raw lane files preserved untouched.
+- TABLE GATE FAILURE (new this month): the vendored
+  `scripts/data/ru-stress-paradigm.json.gz` positions scheme is CORRUPT
+  (вода=[[4]], дом=[[2]], хлеб=[[3]] — placements outside vowel sets). The
+  table was pulled from the adjudication authority chain; no M5 row rests on
+  it. Ledger row M5-D-006 → FIX-RU-STRESS-TABLE-001. `check-ru-stress-paradigm.py
+  --check` outputs are INVALID until the table is rebuilt (historical M4
+  baseline 156 allowlisted violations is a table-derived number — suspect).
+- JA lane: 9 fix claims all passed the grammar-collocation controller check
+  (no JA stress adjudication applies); no JA false positives this month.
+- Served-flag grep: all 4 allowlist tokens (запча́сть/короче́/шире́/слаще́)
+  confirmed served lesson_plan-only; ZERO overlap with the ASR id set — no
+  audio carries any flagged token this month.
+
+## Pass-3 experience review (RUN 2 — a103304f)
+
+- `tools/m5_exp_extra.py` rerun after pass-2 (logs unchanged since walk).
+- Headlines in `experience-review.md`: JA supply fix verified 300/30-30-days
+  textnew 576; RU holds 287/30-30 textnew 507 with decay watch; strip 16 ru /
+  26 ja unique units max-run 1; drill RU ceiling 30 persists / JA 12; path
+  823/158 + 819/561 static; practice 1200/1197 opens.
+
+## ASR subset (omarchy ~/lts-qa/lts-m5, large-v3-turbo judge, CUDA_VISIBLE_DEVICES='')
+
+- md5 GATE: `scripts/qa-asr.py` on omarchy == repo HEAD before any run
+  (9b02b51c-era check, re-checked at repo 9b02b51c/HEAD 2026-11-29); pykakasi
+  verified in ~/lts-qa/.venv.
+- PILOT: 20/20 ru pilot rows landed and passed (`asr-ru-pilot.jsonl`, 2026-11-29
+  ~16:45 local) before the full chain.
+- FULL CHAIN (launched ~16:47 local): ru 1008 ids → ja 916 ids, 8 workers,
+  outputs `asr-{ru,ja}.jsonl`, DONE marker `M5-ASR-DONE` in full-chain.log.
+  ASR-LINE-PENDING
+
+## Residual + ceremony
+
+- Residual manifest R-1..R-18 shipped (`residual-uncertainty.md`); R-14 CLOSED
+  (supply), R-15/R-16/R-17/R-18 NEW.
+- LEARNER-REVIEW-M6-001 created (notes contract + ROADMAP + task-state + board)
+  chained from `~/.hermes/sim-chains/lts-m5/{ru,ja}-data`.
+- Fix dispositions named as board cards: FIX-M3-CONTENT-RU-002 addendum (RU 12
+  rows), FIX-M5-CONTENT-JA-001 (9 rows), FIX-RU-STRESS-TABLE-001 (table rebuild).
+- HARD STOPS honored: no publishing, no releases/tags/uploads, no reboots.

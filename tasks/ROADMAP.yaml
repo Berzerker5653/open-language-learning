@@ -4397,6 +4397,50 @@ tasks:
   - "residual-uncertainty manifest shipped; LEARNER-REVIEW-M6-001 created with this same contract"
   - "gates.log under state/evidence/LEARNER-REVIEW-M5-001/"
   required_for_desktop_1_0: false
+- id: LEARNER-REVIEW-M6-001
+  milestone: M11
+  priority: P2
+  title: Audit the full Month-6 learner experience (days 151-180 simulated daily use, RU + JA) - same frozen contract, scoped by M5 defect distribution (stress-table decision + RU pool horizon first)
+  dependencies: []
+  read_first:
+  - state/notes/LEARNER-REVIEW-M6-001.md
+  - state/notes/LEARNER-REVIEW-M1-001.md
+  acceptance:
+  - "journey-sim logs enumerate days 151-180 content for both packs and form the audit worklist, with novelty chained across the full 180-day walk"
+  - "mechanical pass (lexicon/stress/kanji/ASR/answer-key) at 100% coverage of the enumerated set with archived logs"
+  - "fresh-context reviewer verdicts per prose chunk, author and reviewer in separate lanes; ja and ru separate; every stress claim controller-adjudicated before the ledger (M4-D-012 rule; the vendored table is NOT authority until FIX-RU-STRESS-TABLE-001 ships)"
+  - "defects ledger with severity + disposition; every blocker fixed in-card or in a named follow-up card"
+  - "residual-uncertainty manifest shipped; LEARNER-REVIEW-M7-001 created with this same contract"
+  - "gates.log under state/evidence/LEARNER-REVIEW-M6-001/"
+  required_for_desktop_1_0: false
+- id: FIX-RU-STRESS-TABLE-001
+  milestone: M11
+  priority: P1
+  title: Vendored RU stress-paradigm table positions scheme is corrupt (вода=[[4]]) — the check-ru-stress-paradigm gate is unusable and every historical table-derived verdict is suspect
+  dependencies: []
+  read_first:
+  - state/notes/FIX-RU-STRESS-TABLE-001.md
+  - state/evidence/LEARNER-REVIEW-M5-001/review/EXTERNAL-SPOTCHECK.md
+  acceptance:
+  - "RCA: how the positions scheme diverged from 1-based stressed-vowel placement (build script vs source parse)"
+  - "table rebuilt from the Zalizniak source with an invariant test: for every entry, positions == 1-based index of the stressed vowel in the stripped base (ground-truth pairs water/city class); the test file itself validated against hand-checked rows"
+  - "check-ru-stress-paradigm.py --check re-run ONCE with the valid table; new allowlist violation baseline recorded in gates.log under state/evidence/FIX-RU-STRESS-TABLE-001/ (do not compare to the corrupt-table 156 baseline without re-deriving it)"
+  - "spot-audit that M4-D-003/M5-D-003 served-token confirmations still stand under the rebuilt table (they were externally confirmed; any flip must be flagged loudly)"
+  required_for_desktop_1_0: false
+- id: FIX-M5-CONTENT-JA-001
+  milestone: M11
+  priority: P2
+  title: Nine JA word/collocation defects served in month 5 (みばい reading, あっぷ/めっせー/いんとねーしょん non-words, ぎゃ bare-mora drill, post-office collocation, せいおん label, やくし stem form, きいてならいます te-form)
+  dependencies: []
+  read_first:
+  - state/notes/FIX-M5-CONTENT-JA-001.md
+  - state/evidence/LEARNER-REVIEW-M5-001/defect-ledger.md
+  acceptance:
+  - "all 9 rows fixed at the pack source (lexicon/labels/units) with the exact surfaces from the M5 verdict files"
+  - "media rows re-baked where the surface carries audio; audio gate green"
+  - "pack version bump + verification grep: zero of the 9 served strings in a fresh served-text sample; gates.log under state/evidence/FIX-M5-CONTENT-JA-001/"
+  - "publishing stays owner-gated (this card ships the fix lane only)"
+  required_for_desktop_1_0: false
 - id: PNPM-AUDIT-MINIMATCH-001
   milestone: M10
   priority: P3
