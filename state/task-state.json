@@ -3962,11 +3962,13 @@
       ]
     },
     "MYWORDS-ADD-COMPACT-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-28",
-      "notes": "APP-REVIEW-2026-11-29 follow-up: My Words 4-input add form always expanded; compact behind an Add a word disclosure; keep add-flow tests green. Contract in ROADMAP.",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-11-29",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: My Words 4-input add form always expanded; compact behind an Add a word disclosure; keep add-flow tests green. Contract in ROADMAP. SHIPPED: the form ships closed behind an aria-expanded Add a word toggle (hidden attribute, not conditional rendering, so the RTL-001 direction pins keep the inputs in SSR markup); while the list is empty the story's own action is the sole opener and the dead #mine-surface anchor is gone; press opens + focuses the surface field; form stays open with cleared draft after an add. Add-flow journeys re-wired to press the disclosure (assertions unchanged). Gates isolated (worktree HEAD+lane, sibling TODAY-SLIM-001 WIP untouched): tsc 0 + vitest 86/746 + mywords-add-compact-capture 14/14 at 390x844 (no-vision session - PNGs for the sighted pass).",
       "evidence": [
+        "state/evidence/MYWORDS-ADD-COMPACT-001/gates.log",
+        "state/evidence/MYWORDS-ADD-COMPACT-001/result.json",
         "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
       ]
     }
