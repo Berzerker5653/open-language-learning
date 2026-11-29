@@ -4669,16 +4669,73 @@ struct NextOfferView {
     /// Rough minutes for the shape being offered (the card's
     /// "roughly how long" half of "Next: <what, roughly how long>").
     minutes: u32,
-    /// Due reviews across the whole path — the Today chip's count.
+    /// Distinct due review CONTENTS across the path — the Today chip's
+    /// count. Deduped by content (FIX-M3-REVIEW-QUEUE-001): pack content
+    /// is shared across units, so a per-unit row sum counted one due row
+    /// once per referencing unit and could display thousands of "reviews"
+    /// the daily budget could never drain.
     total_due: usize,
+}
+
+/// FIX-M3-REVIEW-QUEUE-001: the offer strip's total is the number of
+/// DISTINCT due review contents for the profile, not the sum of per-unit
+/// `due_count` over path nodes. Reference packs share content heavily
+/// (`ru.lex.everyday.eto` is a content_ref of 786/818 RU units), so the
+/// old node sum multiplied one due row by every unit referencing it —
+/// the M3 sim strip grew to 4000 from ~107 real due rows. Per-node
+/// `due_count` stays per-unit for the path badge; only this total
+/// dedupes. Same row filter as `unit_path_at`'s due map (whole-second
+/// RFC 3339 compare; malformed item ids contribute nothing).
+fn distinct_due_content_count(data: &Path, profile_id: &str) -> Result<usize, String> {
+    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
+    let now_rfc = rfc3339_utc(now_secs());
+    let mut due_content: std::collections::HashSet<String> = Default::default();
+    for row in store
+        .scheduler_state(profile_id)
+        .map_err(|e| e.to_string())?
+    {
+        if row.due_at.as_str() <= now_rfc.as_str() {
+            if let Some((content, _)) = split_item_id(&row.item_id) {
+                due_content.insert(content);
+            }
+        }
+    }
+    Ok(due_content.len())
 }
 
 fn current_offer_at(data: &Path, profile_id: &str) -> Result<Option<NextOfferView>, String> {
     let nodes = unit_path_at(data, profile_id)?;
-    let total_due: usize = nodes.iter().map(|n| n.due_count).sum();
-    // Review-first: the first review-due node in curriculum order (the
-    // path's own order is the tie-break — no second priority system).
-    if let Some(n) = nodes.iter().find(|n| n.review_due) {
+    let total_due = distinct_due_content_count(data, profile_id)?;
+    // Review-first: the review-due units are walked as a DAILY,
+    // low-discrepancy GOLDEN-RATIO rotation (FIX-M3-REVIEW-QUEUE-001):
+    // curriculum order, index = floor(rotation_day * PHI) mod the
+    // due-queue length. The rotation day is `drill_day()` — wall clock in
+    // production, libfaketime in sim, `DrillDayGuard` in tests.
+    // Why this rule, recorded with the measurements: the old "first
+    // review-due node" rule pinned one on-ramp unit for 90 sim days; run
+    // 2's "most due rows wins" pinned WORSE (max run 19 RU / 9 JA — the
+    // biggest-backlog unit never loses a static ranking, and the sim's
+    // plan never practices the offer to drain it); plain `day mod n`
+    // collided 6 days running in resim2-ru days 4-9 while the queue grew
+    // n=2..6. `floor(D*PHI)` advances by 1 or 2 slots per day (Fibonacci
+    // word — two 2-steps never adjoin), so with a fixed queue length the
+    // SAME slot repeats at most 2 consecutive days (n=2) and never
+    // (n>=3) — acceptance N=3 met by construction, while the golden step
+    // still visits every door. A growing queue voids the fixed-n proof
+    // (that is exactly how `day mod n` broke), so the growth phase is
+    // measurement-covered instead: resim3-ru walks a queue growing
+    // n=0..16 with max run 2. A single due unit is offered daily by
+    // definition; no policy rotates a queue of one. Still exactly ONE
+    // offer (PATH-WHATSNEXT-001).
+    let due_units: Vec<&UnitPathNodeView> = nodes.iter().filter(|n| n.review_due).collect();
+    const PHI: f64 = 1.618_033_988_749_895;
+    let pick = (!due_units.is_empty()).then(|| {
+        let idx = ((drill_day() as f64) * PHI)
+            .floor()
+            .rem_euclid(due_units.len() as f64) as usize;
+        due_units[idx]
+    });
+    if let Some(n) = pick {
         return Ok(Some(NextOfferView {
             kind: "review",
             unit_id: n.unit_id.clone(),
@@ -18604,7 +18661,211 @@ activities:
             "one due row flips the single answer to review-first"
         );
         assert_eq!(offer.unit_id, "ru.unit.on-ramp.greetings-01");
-        assert!(offer.total_due >= 1, "the chip counts every due row");
+        // FIX-M3-REVIEW-QUEUE-001 RE-PIN (from `total_due >= 1`, "the chip
+        // counts every due row"): the strip total is DISTINCT due content.
+        // The old contract was rows x unit-memberships — a shared ref could
+        // add hundreds to this number; the new one counts the one due
+        // content here exactly once no matter how many units reference it.
+        assert_eq!(
+            offer.total_due, 1,
+            "the chip counts distinct due content, not rows x unit memberships"
+        );
+    }
+
+    /// FIX-M3-REVIEW-QUEUE-001: the strip total must not multiply one due
+    /// row by the units that share its content. `ru.lex.everyday.eto` is a
+    /// content_ref of ~780 RU units; ONE scheduler row for it used to add
+    /// that many to `total_due` (the M3 sim strip reached 4000 from ~107
+    /// real due rows). The deduped contract pins the total to exactly 1 —
+    /// stronger than the old `>= 1`, never weaker.
+    #[test]
+    fn current_offer_total_due_counts_shared_content_once_across_units() {
+        let ru = "org.openlanguage.ru-ru.reference";
+        let tmp = tempfile::tempdir().unwrap();
+        let data = tmp.path();
+        install_reference_pack_fast(data, ru).unwrap();
+        let p = create_local_profile(data, "Hunter").unwrap();
+        finish_onboarding(data, &p.id, Some(ru), false).unwrap();
+
+        // `review_due` is `done && due_here > 0` (PATH-VISUAL-001), so one
+        // DONE unit is needed: pick the smallest unit that references the
+        // wildly-shared `eto`, then prove every ref (the same introduced
+        // floor the offer flip test uses).
+        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+        let packs_root = data.join("packs");
+        let version = lts_langpack::archive::current_version(ru, &packs_root)
+            .expect("the installed pack has a current version");
+        let units = pack_units(&packs_root.join(ru).join(&version));
+        let shared = "ru.lex.everyday.eto";
+        fn refs_of(u: &PackUnit) -> std::collections::HashSet<&str> {
+            u.activities
+                .iter()
+                .flat_map(|a| a.content_refs.iter().map(|c| c.as_str()))
+                .collect()
+        }
+        let unit = units
+            .iter()
+            .filter(|u| refs_of(u).contains(shared))
+            .min_by_key(|u| refs_of(u).len())
+            .expect("the RU pack has an eto-referencing unit");
+        for (i, c) in refs_of(unit).iter().enumerate() {
+            let mut ev = attempt(
+                c,
+                lts_domain::ActivityModality::ComprehensionReading,
+                "ru.expr.offer-dedup",
+                0,
+                "2026-11-22T10:00:00Z",
+                &format!("dedup-ev-{i}"),
+                &p.id,
+            );
+            ev.pack_id = ru.into();
+            store.append_evidence(&ev).unwrap();
+        }
+        store
+            .save_scheduler_state(
+                &p.id,
+                &lts_storage::SchedulerRecord {
+                    item_id: format!("{shared}#comprehension-reading"),
+                    scheduler: lts_scheduler::SPIKE_VERSION.into(),
+                    params_json: serde_json::to_string(&lts_scheduler::ItemState {
+                        stability_days: 1.0,
+                        difficulty: 5.0,
+                        reps: 1,
+                        lapses: 0,
+                        last_review: now_secs() as i64 - 3_600,
+                    })
+                    .unwrap(),
+                    due_at: rfc3339_utc(now_secs() - 60),
+                },
+            )
+            .unwrap();
+
+        let offer = current_offer_at(data, &p.id).unwrap().expect("one offer");
+        assert_eq!(offer.kind, "review");
+        assert_eq!(offer.unit_id, unit.id, "the done+due unit is offered");
+        assert_eq!(
+            offer.total_due, 1,
+            "one due content shared by ~780 units reports ONE review, not ~780 (the old engine summed every unit's copy)"
+        );
+        // The per-unit path badge is untouched by the dedupe: every unit
+        // that references the content still shows it in ITS due_count.
+        let nodes = unit_path_at(data, &p.id).unwrap();
+        let shared_seen = nodes.iter().filter(|n| n.due_count >= 1).count();
+        assert!(
+            shared_seen > 100,
+            "the per-unit badge keeps its per-unit view ({shared_seen} units show the shared due ref)"
+        );
+    }
+
+    /// FIX-M3-REVIEW-QUEUE-001 (run 3): when 2+ units are review-due the
+    /// strip rotates DAILY (golden-ratio low-discrepancy walk over
+    /// curriculum order) — identical within one day, no 3-day same-unit
+    /// run, both doors visited. This is the acceptance rule the pinned-strip
+    /// defect (M3-D-001) died to: static rankings ("first due node", "most
+    /// due rows") were both measured pinning for 9->90 consecutive days.
+    #[test]
+    fn current_offer_rotates_daily_across_review_due_units() {
+        let ru = "org.openlanguage.ru-ru.reference";
+        let tmp = tempfile::tempdir().unwrap();
+        let data = tmp.path();
+        install_reference_pack_fast(data, ru).unwrap();
+        let p = create_local_profile(data, "Rotate").unwrap();
+        finish_onboarding(data, &p.id, Some(ru), false).unwrap();
+
+        // The two smallest units become the whole review-due set: DONE via
+        // one evidence row per content ref (the same introduced floor the
+        // offer-flip re-pin uses) plus one due scheduler row each. No other
+        // unit has evidence, so no other unit can be review_due.
+        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+        let packs_root = data.join("packs");
+        let version = lts_langpack::archive::current_version(ru, &packs_root)
+            .expect("the installed pack has a current version");
+        let units = pack_units(&packs_root.join(ru).join(&version));
+        fn sorted_refs(u: &PackUnit) -> Vec<&str> {
+            let mut r: Vec<&str> = u
+                .activities
+                .iter()
+                .flat_map(|a| a.content_refs.iter().map(|c| c.as_str()))
+                .collect();
+            r.sort_unstable();
+            r
+        }
+        let mut small: Vec<&PackUnit> = units
+            .iter()
+            .filter(|u| !sorted_refs(u).is_empty())
+            .collect();
+        small.sort_by_key(|u| (sorted_refs(u).len(), u.id.clone()));
+        small.truncate(2);
+        assert_eq!(
+            small.len(),
+            2,
+            "the RU pack has two reference-bearing units"
+        );
+        for u in &small {
+            for (i, c) in sorted_refs(u).iter().enumerate() {
+                let mut ev = attempt(
+                    c,
+                    lts_domain::ActivityModality::ComprehensionReading,
+                    "ru.expr.rotate",
+                    0,
+                    "2026-11-22T10:00:00Z",
+                    &format!("rotate-ev-{}-{i}", u.id),
+                    &p.id,
+                );
+                ev.pack_id = ru.into();
+                store.append_evidence(&ev).unwrap();
+            }
+            store
+                .save_scheduler_state(
+                    &p.id,
+                    &lts_storage::SchedulerRecord {
+                        item_id: format!("{}#comprehension-reading", sorted_refs(u)[0]),
+                        scheduler: lts_scheduler::SPIKE_VERSION.into(),
+                        params_json: serde_json::to_string(&lts_scheduler::ItemState {
+                            stability_days: 1.0,
+                            difficulty: 5.0,
+                            reps: 1,
+                            lapses: 0,
+                            last_review: now_secs() as i64 - 3_600,
+                        })
+                        .unwrap(),
+                        due_at: rfc3339_utc(now_secs() - 60),
+                    },
+                )
+                .unwrap();
+        }
+
+        let offer_on = |day: i64| -> String {
+            let _g = DrillDayGuard::new(day);
+            let o = current_offer_at(data, &p.id)
+                .unwrap()
+                .expect("one offer while two units are due");
+            assert_eq!(o.kind, "review", "two due units always answer review");
+            o.unit_id
+        };
+        let due_ids: Vec<String> = small.iter().map(|u| u.id.clone()).collect();
+        let d0 = offer_on(20_500);
+        let d0_again = offer_on(20_500);
+        let d1 = offer_on(20_501);
+        let d2 = offer_on(20_502);
+        let seen = [d0.clone(), d1.clone(), d2.clone()];
+        for u in &seen {
+            assert!(
+                due_ids.contains(u),
+                "only the two due units may be offered; got {u}"
+            );
+        }
+        assert_eq!(d0, d0_again, "the offer is stable within one rotation day");
+        assert!(
+            d0 != d1 || d1 != d2,
+            "three never-identical-days is a pin: the golden-step advances 1 or 2 slots daily and two 2-steps never adjoin, so no 3-day same-unit run exists"
+        );
+        let visited: std::collections::BTreeSet<&str> = seen.iter().map(String::as_str).collect();
+        assert_eq!(
+            visited.len(),
+            2,
+            "both due doors are visited within 3 days (was: pinned 9-90 days)"
+        );
     }
 
     /// K-47: goal-map bands follow the proficiency ladder, not ASCII order.
