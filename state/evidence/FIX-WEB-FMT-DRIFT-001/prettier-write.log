@@ -1,0 +1,12 @@
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --write apps/desktop/src/home.test.tsx apps/desktop/src/home.tsx apps/desktop/src/journeys/a11y-focus.journey.tsx apps/desktop/src/loading-feel.test.tsx apps/desktop/src/mywords-add-compact.test.tsx apps/desktop/src/settings-feel.test.tsx scripts/accumulation-capture.mjs scripts/disclosure-capture.mjs scripts/mywords-add-compact-capture.mjs scripts/today-slim-capture.mjs
+apps/desktop/src/home.test.tsx 130ms
+apps/desktop/src/home.tsx 156ms
+apps/desktop/src/journeys/a11y-focus.journey.tsx 9ms
+apps/desktop/src/loading-feel.test.tsx 18ms
+apps/desktop/src/mywords-add-compact.test.tsx 9ms
+apps/desktop/src/settings-feel.test.tsx 6ms
+scripts/accumulation-capture.mjs 22ms
+scripts/disclosure-capture.mjs 19ms
+scripts/mywords-add-compact-capture.mjs 11ms
+scripts/today-slim-capture.mjs 12ms

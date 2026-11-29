@@ -4138,13 +4138,20 @@
     "FIX-WEB-FMT-DRIFT-001": {
       "task_id": "FIX-WEB-FMT-DRIFT-001",
       "title": "Clear pre-existing pnpm fmt:check web CI red",
-      "status": "ready",
+      "status": "done",
       "dependencies": [],
-      "attempts": 0,
+      "attempts": 1,
       "updated": "2026-11-29",
-      "summary": null,
-      "notes": "Opened by RU-REPUBLISH-054-001 close-out (2026-11-29).",
-      "evidence": []
+      "summary": "SHIPPED: prettier --write on the 10 TRACKED fmt-dirty files (code 2492373b), behavior-neutral (git diff pure re-flow; tsc exit 0, vitest 742/742). CI-equivalent prettier --check green at HEAD in a clean worktree (exit 0). Attribution correction: the card's '11 files' counted scripts/ux-adversarial-audit.mjs, which is UNTRACKED ADVERSARIAL-UX-lane WIP in the shared dir — untouched per race rule; CI sees tracked files only. Web CI green on the next push carrying 2492373b is the confirmation leg (expected; check gh run list).",
+      "notes": "Opened by RU-REPUBLISH-054-001 close-out (2026-11-29). Worked 2026-11-29 (board t_994bde1d).",
+      "evidence": [
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/fmt-check-before.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/fmt-check-after.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/prettier-write.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/tsc.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/vitest.log",
+        "state/evidence/FIX-WEB-FMT-DRIFT-001/gates.log"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

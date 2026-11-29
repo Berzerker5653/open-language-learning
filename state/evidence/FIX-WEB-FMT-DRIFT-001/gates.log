@@ -1,0 +1,47 @@
+FIX-WEB-FMT-DRIFT-001 — gates + provenance (2026-11-29)
+
+== Baseline (fmt-check-before.log) ==
+$ pnpm fmt:check  -> exit 1, prettier flags 11 files:
+  apps/desktop/src/home.test.tsx, home.tsx, journeys/a11y-focus.journey.tsx,
+  loading-feel.test.tsx, mywords-add-compact.test.tsx, settings-feel.test.tsx,
+  scripts/accumulation-capture.mjs, disclosure-capture.mjs,
+  mywords-add-compact-capture.mjs, today-slim-capture.mjs, ux-adversarial-audit.mjs
+
+ATTRIBUTION FINDING: the card/ROADMAP said "11 files" but only 10 are TRACKED.
+The 11th (scripts/ux-adversarial-audit.mjs) is UNTRACKED working-tree WIP of the
+ADVERSARIAL-UX audit lane (present in this shared dir at run start). Per the
+shared-dir race rule it was NOT touched, NOT staged, NOT formatted. CI checkouts
+contain tracked files only, so CI's red set == the 10 tracked files, consistent
+with the run-by-run evidence in state/evidence/RU-REPUBLISH-054-001/gates.log.
+
+== Contract step 1 (prettier-write.log) ==
+npx prettier --write on the 10 flagged TRACKED files only.
+git diff: 10 files, +32/-36, all line-wrap/join changes per repo prettier
+config (git diff -w shows the same stat — pure re-flow); no logic edits;
+no other files reformatted.
+
+== Contract step 2 (behavior-neutral proof) ==
+$ npx tsc --noEmit   (apps/desktop)              -> exit 0            (tsc.log)
+$ npx vitest run     (apps/desktop)              -> exit 0            (vitest.log)
+    Test Files  86 passed (86) | Tests  742 passed (742)
+
+== Contract step 3 (fmt-check-after.log) ==
+CI-equivalent check at the committed tree: detached worktree at HEAD (2492373b),
+tracked files only, repo prettier binary:
+$ prettier --check .  -> exit 0
+  "All matched files use Prettier code style!"
+Local pnpm fmt:check in the shared working tree still lists
+scripts/ux-adversarial-audit.mjs (untracked sibling-lane WIP, deliberately
+untouched) — that file cannot affect CI. When that lane commits its file, its
+own lane should prettier it (flagged here for the planner).
+
+== Commits ==
+code:   2492373b chore(fmt, FIX-WEB-FMT-DRIFT-001): prettier --write the 10 tracked fmt-dirty files
+ledger: (this card's task-state flip commit, see git log)
+
+== Acceptance ==
+1. fmt:check green at HEAD: PASS (fmt-check-after.log, exit 0 in clean worktree).
+2. web CI green on next push: PUSHED after this commit; expected green on the
+   run whose headSha carries 2492373b (fmt was the sole red leg in that job per
+   RU-REPUBLISH-054-001 attribution). gh run observation, if captured, appended
+   below.

@@ -1,0 +1,15 @@
+$ prettier --check .
+Checking formatting...
+[warn] apps/desktop/src/home.test.tsx
+[warn] apps/desktop/src/home.tsx
+[warn] apps/desktop/src/journeys/a11y-focus.journey.tsx
+[warn] apps/desktop/src/loading-feel.test.tsx
+[warn] apps/desktop/src/mywords-add-compact.test.tsx
+[warn] apps/desktop/src/settings-feel.test.tsx
+[warn] scripts/accumulation-capture.mjs
+[warn] scripts/disclosure-capture.mjs
+[warn] scripts/mywords-add-compact-capture.mjs
+[warn] scripts/today-slim-capture.mjs
+[warn] scripts/ux-adversarial-audit.mjs
+[warn] Code style issues found in 11 files. Run Prettier with --write to fix.
+[ELIFECYCLE] Command failed with exit code 1.
