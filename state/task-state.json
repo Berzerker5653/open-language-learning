@@ -4048,6 +4048,15 @@
         "state/evidence/FIX-M4-SUPPLY-JA-001/sim/exp-metrics.json"
       ]
     },
+    "FIX-JA-LADDER-TEST-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-11-29",
+      "notes": "SHIPPED 2026-11-29 (board t_a1bcca2f). Pre-existing red since be50dc21: the b1 listening-ladder test drilled the retired per-domain JA anchors (ja.lex.health2/ling2/work2) after FIX-M4-SUPPLY-JA-001 re-anchored the three b1 hard-edge target goals to the 4 shared everyday words, so goal_derived_state (MIN over required_concepts) satisfied zero edges. Fix = test-only re-pin of gate_words to the goals.yaml required_concepts contract (ja.lex.time.ashita / ja.lex.objects.basu / ja.lex.greetings.ohayou-gozaimasu / ja.lex.greetings.konbanwa); hard-edge counts, two-prompt-family drill path and derive->Independent assertions unchanged; pack not reverted. LANE gates green incl. FULL cargo test -p lts-desktop 0 failures and check-goal-ladder-reachability.py exit 0 — see evidence.",
+      "evidence": [
+        "state/evidence/FIX-JA-LADDER-TEST-001/gates.log"
+      ]
+    },
     "LEARNER-REVIEW-M5-001": {
       "status": "ready",
       "attempts": 0,

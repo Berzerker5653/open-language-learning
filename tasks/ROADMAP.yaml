@@ -4595,6 +4595,18 @@ tasks:
     - "the five named tests pin their drill_day on BOTH rotation parities via DrillDayGuard, so no assertion depends on the wall clock, and one run of them is green"
     - "the same five tests stay green with the rotation parity inverted in a throwaway worktree (mutation check) — proof that no single-direction literal survived"
     - "cargo test -p lts-desktop --lib is fully green at the commit, with the UTC day recorded in gates.log"
+- id: FIX-JA-LADDER-TEST-001
+  milestone: M11
+  priority: P2
+  required_for_desktop_1_0: false
+  title: "b1 listening-ladder test still drills the pre-re-anchor JA gate words, so the lts-desktop suite reds 1 test since be50dc21"
+  dependencies: [FIX-M4-SUPPLY-JA-001]
+  read_first:
+    - state/notes/FIX-JA-LADDER-TEST-001.md
+  acceptance:
+    - "the JA gate_words of the listening-ladder test are re-pinned to the post-re-anchor contract named by goals.yaml required_concepts — a re-pin, not a weakening: same hard-edge counts, same two-prompt-family drill path, same derive->Independent assertions"
+    - "cargo test -p lts-desktop fully green (0 failures) with the run logged in gates.log"
+    - "scripts/check-goal-ladder-reachability.py stays green; pack not reverted"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -4605,6 +4617,7 @@ execution_scope:
   - FIX-M3-REVIEW-QUEUE-001
   - LEARNER-REVIEW-M4-001
   - FIX-M4-SUPPLY-JA-001
+  - FIX-JA-LADDER-TEST-001
   - LEARNER-REVIEW-M5-001
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001
