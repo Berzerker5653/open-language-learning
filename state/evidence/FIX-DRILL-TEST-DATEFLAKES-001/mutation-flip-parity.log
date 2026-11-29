@@ -1,0 +1,25 @@
+MUTATION CHECK at 2026-11-29T10:50:27Z — worktree at 95eb92b1 + lane lib.rs with lex_drill_reverse parity INVERTED (== 0); the same five tests, throwaway tree, never committed
+   Compiling lts-domain v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/domain)
+   Compiling lts-security v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/security)
+   Compiling lts-speech-api v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/speech-api)
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/apps/desktop/src-tauri)
+   Compiling lts-speech-runtime v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/speech-runtime)
+   Compiling lts-langpack v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/langpack)
+   Compiling lts-learner-model v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/learner-model)
+   Compiling lts-scheduler v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/scheduler)
+   Compiling lts-world v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/world)
+   Compiling lts-storage v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/storage)
+   Compiling lts-activity v0.1.0 (/home/hunter/.hermes/cache/scratch/wt-dateflakes/crates/activity)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.53s
+     Running unittests src/lib.rs (/home/hunter/game-dev/LTS/target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 5 tests
+test tests::reader_fades_scaffolds_and_reveals_record_support ... ok
+test tests::listening_runner_hides_transcript_and_schedules_listening_row ... ok
+test tests::running_the_authored_stages_makes_independent_reachable ... ok
+test tests::new_profile_gets_first_lessons_and_runner_records_evidence ... ok
+test tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 264 filtered out; finished in 1.69s
+
+EXIT=0

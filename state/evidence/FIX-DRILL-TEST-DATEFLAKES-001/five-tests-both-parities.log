@@ -1,0 +1,14 @@
+FIXED run at 2026-11-29T10:49:25Z — HEAD+lane (uncommitted), UTC day 20786 (reverse parity for the ja-demo fixtures); wall clock is reverse and the tests no longer read it
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.64s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 5 tests
+test tests::reader_fades_scaffolds_and_reveals_record_support ... ok
+test tests::listening_runner_hides_transcript_and_schedules_listening_row ... ok
+test tests::running_the_authored_stages_makes_independent_reachable ... ok
+test tests::new_profile_gets_first_lessons_and_runner_records_evidence ... ok
+test tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 264 filtered out; finished in 1.42s
+
