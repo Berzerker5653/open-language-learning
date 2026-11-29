@@ -1,0 +1,8 @@
+-- be50dc21 re-anchor spot-check against INSTALLED pack curriculum --
+goals anchored to shared everyday words: 27
+  sample: ja.goal.a1.home-life <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a1.work-school <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a1.past-stories <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a2.city-services <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a2.food-cooking <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+REANCHOR_SPOTCHECK_EXIT=0

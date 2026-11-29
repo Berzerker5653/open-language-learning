@@ -1,0 +1,54 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-ja047/work (detached at main HEAD=c2860e88eb35b5726c918a322be2e6c364c75f29; built from main HEAD)
+HEAD=c2860e88eb35b5726c918a322be2e6c364c75f29
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifests as shipped ---
+680b813091c648474ad8f15b25b8a9c47c3272753e08771081d0abe4ef522010  languages/ja-JP/manifest.yaml
+version: "0.4.7"
+  content_license: "CC-BY-SA-4.0"
+rc-ja-JP-validate                            exit=0
+rc-ja-JP-lint                                exit=0
+rc-ja-JP-test                                exit=0
+rc-ja-JP-audit-curriculum                    exit=0
+rc-ja-JP-audit-lexicon                       exit=0
+rc-ja-JP-audit-licenses                      exit=0
+rc-ja-JP-audit-sources                       exit=0
+rc-ja-JP-ladder-guard                        exit=0
+rc-build-ja-JP                               exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-ja047/work/dist/rc-0.4.7/ja-jp-reference-0.4.7.lpk
+bytes=298023239
+884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb  /home/hunter/.hermes/cache/scratch/lts-ja047/work/dist/rc-0.4.7/ja-jp-reference-0.4.7.lpk
+rc-inspect-ja-JP                             exit=0
+archive members=5925 media_members=4935
+manifest_rows=4935 media_members=4935 delta=0
+words_sidecar_member=1
+--- ja-JP: PUBLISHED 0.4.6 -> CANDIDATE 0.4.7 (bytes + 12-hex hash + path) ---
+published 0.4.6 members = 5925   candidate 0.4.7 members = 5925
+identical (size+hash)   = 5923
+added in 0.4.7:
+1461 680b813091c6 manifest.yaml
+62683 7acaa86a6810 curriculum/goals.yaml
+removed in 0.4.7:
+1461 dd392d77f419 manifest.yaml
+rc-install-ja-JP                             exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-ja047/work/dist/rc-0.4.7/store-ja-JP/org.openlanguage.ja-jp.reference /home/hunter/.hermes/cache/scratch/lts-ja047/work/dist/rc-0.4.7/store-ja-JP/org.openlanguage.ja-jp.reference/0.4.7 /home/hunter/.hermes/cache/scratch/lts-ja047/work/dist/rc-0.4.7/store-ja-JP/org.openlanguage.ja-jp.reference/current 
+current pointer: 0.4.7
+media files in installed tree: 4935
+sidecar in installed tree: 1
+rows_checked=4935 installed_mismatches=0
+reanchor-spotcheck(installed-archive)        exit=0
+goals anchored to shared everyday words: 27
+  sample: ja.goal.a1.home-life <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a1.work-school <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a1.past-stories <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a2.city-services <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+  sample: ja.goal.a2.food-cooking <- ['ja.lex.time.ashita', 'ja.lex.objects.basu', 'ja.lex.greetings.ohayou-gozaimasu', 'ja.lex.greetings.konbanwa']
+rc-draft-catalog                             exit=0
+      "license": "CC-BY-SA-4.0",
+      "pack_id": "org.openlanguage.ja-jp.reference",
+      "sha256": "884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb",
+      "size_bytes": 298023239,
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.7/ja-jp-reference-0.4.7.lpk",
+      "version": "0.4.7"
+install-gate-proof(fetch-script)             exit=0
+884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb  /home/hunter/game-dev/LTS/dist/rc-0.4.7/ja-jp-reference-0.4.7.lpk
+RC_JA_047_DONE

@@ -1,0 +1,4 @@
+$ cargo run -q -p lts-langpack-cli -- build languages/ja-JP -o /home/hunter/.hermes/cache/scratch/lts-ja047/work/dist/rc-0.4.7/ja-jp-reference-0.4.7.lpk
+built /home/hunter/.hermes/cache/scratch/lts-ja047/work/dist/rc-0.4.7/ja-jp-reference-0.4.7.lpk (298023239 bytes)
+sha256 884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb
+EXIT=0

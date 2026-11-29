@@ -1,0 +1,42 @@
+# JA-REPUBLISH-047-001 — pre-publish gates log (2026-11-29)
+
+Owner gate: CLEARED 2026-11-29 — owner answered "Yes, publish it" to the JA republish
+question in the owner session (kanban board `lts`, card t_03c23868). Recorded here per
+the immutable-publish audit-trail rule (docs/13 / pack-release playbook step 4).
+
+Base SHA (clean tracked tree at start): c2860e88eb35b5726c918a322be2e6c364c75f29 (main)
+Build recipe: state/evidence/RC-0.4.6-2026-11-29/build-rc-ja-0.4.6.sh adapted; script kept
+at dist-level scratch, full outputs in state/evidence/RC-0.4.7-2026-11-29/ (per-gate .txt).
+
+Isolated release build: detached git worktree at main HEAD c2860e88
+(/home/hunter/.hermes/cache/scratch/lts-ja047/work), gitignored media/*.wav hardlinked
+from the main tree (4935 rows == 4935 wavs preflight), apps/desktop/dist hardlinked.
+Run as systemd unit lts-rc-ja047 (MemoryMax=infinity). SUMMARY grep: 14x exit=0, 0x exit=127.
+
+## Gates (all exit 0 — full text in RC-0.4.7-2026-11-29/)
+- langpack validate  exit=0   (rc-ja-JP-validate.txt)
+- langpack lint      exit=0
+- langpack test      exit=0   (0 errors — contract gate)
+- audit-curriculum / audit-lexicon / audit-licenses / audit-sources  exit=0
+- ladder reachability guard (scripts/check-goal-ladder-reachability.py) exit=0 (contract gate)
+- langpack build ja-JP -> ja-jp-reference-0.4.7.lpk, manifest version "0.4.7" (no further bump)
+- install round-trip: 4935/4935 installed wavs sha-match manifest rows, sidecar present
+- CI-equivalent audio-restore leg: scripts/fetch-pack-audio.sh against the FRESH archive
+  via file:// catalog pin on a wav-stripped pack-tree copy — PROOF_EXIT=0 (contract gate)
+
+## be50dc21 ladder re-anchor verification (contract spot-check)
+Against the INSTALLED archive tree (not the source): 27 goals anchor to the 4 shared
+everyday words (ja.lex.time.ashita, ja.lex.objects.basu, ja.lex.greetings.ohayou-gozaimasu,
+ja.lex.greetings.konbanwa) — matches the be50dc21 "27 unsatisfied hard-edge TARGET goals"
+count. Sample low-band rows: ja.goal.a1.home-life, ja.goal.a1.work-school,
+ja.goal.a1.past-stories, ja.goal.a2.city-services, ja.goal.a2.food-cooking all <- the anchors.
+Details: reanchor-spotcheck.txt.
+
+## Member accounting vs published 0.4.6 (diff-046-to-047-ja-JP.txt)
+5925 members both sides; 5923 byte-identical; ONLY changes: manifest.yaml (version bump)
+and curriculum/goals.yaml (the ladder re-anchor). Zero audio drift — content-freeze honored.
+
+## Archive (rollback-safe: 0.4.6 release untouched)
+bytes=298023239
+sha256=884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb
+copy: dist/rc-0.4.7/ja-jp-reference-0.4.7.lpk

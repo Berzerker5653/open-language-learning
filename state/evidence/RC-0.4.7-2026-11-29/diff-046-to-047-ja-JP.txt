@@ -1,0 +1,17 @@
+--- ja-JP: PUBLISHED 0.4.6 -> CANDIDATE 0.4.7 (bytes + 12-hex hash + path) ---
+published 0.4.6 members = 5925   candidate 0.4.7 members = 5925
+identical (size+hash)   = 5923
+added in 0.4.7:
+1461 680b813091c6 manifest.yaml
+62683 7acaa86a6810 curriculum/goals.yaml
+removed in 0.4.7:
+1461 dd392d77f419 manifest.yaml
+60628 3b044995d62b curriculum/goals.yaml
+present on both sides with different bytes:
+  curriculum/goals.yaml
+    0.4.7: 60628 3b044995d62b curriculum/goals.yaml
+    0.4.6: 62683 7acaa86a6810 curriculum/goals.yaml
+  manifest.yaml
+    0.4.7: 1461 dd392d77f419 manifest.yaml
+    0.4.6: 1461 680b813091c6 manifest.yaml
+
