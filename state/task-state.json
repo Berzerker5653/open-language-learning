@@ -3939,11 +3939,14 @@
       ]
     },
     "DISCLOSURE-RELOCATION-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-11-28",
-      "notes": "Owner call 2026-11-29: AI-generated pack disclosure moves to onboarding + Settings + README; remove the always-on Today posture badge; re-capture README app-today image + re-pin posture tests. Contract in ROADMAP.",
+      "notes": "Owner call 2026-11-29: AI-generated pack disclosure moves to onboarding + Settings + README; remove the always-on Today posture badge; re-capture README app-today image + re-pin posture tests. Contract in ROADMAP. SHIPPED: onboarding pack step states the posture once in plain words before the first lesson (note measured at 183px inside the 390x844 first fold, 1 occurrence); Today's pack-posture line removed and activePack kept only as the settled-pack signal; Settings installed-pack posture unchanged by design; app-today.png re-captured WITHOUT the banner (byte-identical to evidence shot, sha256 c8777e66); posture tests re-pinned in the code commit 296a49bf. Gates tsc 0 + vitest 85/743 + capture harness 4/4 green (no-vision session — PNGs for the sighted pass on REL-001).",
       "evidence": [
+        "state/evidence/DISCLOSURE-RELOCATION-001/gates.log",
+        "state/evidence/DISCLOSURE-RELOCATION-001/onboarding/result.json",
+        "state/evidence/DISCLOSURE-RELOCATION-001/today/result.json",
         "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
       ]
     },
