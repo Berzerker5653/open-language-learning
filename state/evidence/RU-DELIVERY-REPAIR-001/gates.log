@@ -1,0 +1,63 @@
+RU-DELIVERY-REPAIR-001 gates log — 2026-11-29 (board t_282b50a2)
+
+OWNER GRANT (chat, recorded in board comment 2026-11-29 13:30):
+piper/irina word-clip repair voice APPROVED; proceed with all 300;
+RU-REPUBLISH-054-001 owner gate CLEARED (publish 0.5.4 when gates green).
+
+## Inputs
+- state/evidence/RU-DELIVERY-RESCAN-2026-11-29/suspect-ids.txt — 300 word clips
+  (tier A 1v>1.0s: 117 incl. кот; tier B 2v>1.45s: 183; all qwen3-tts ono_anna).
+- Kot pilot candidate (~/.hermes/cache/scratch/kot-repair, 0.38s gate-passed)
+  applied with the same atomic-row procedure.
+
+## Piper ladder (CPU, GamingPC, 4 parallel lanes, systemd-run ru-delivery-piper)
+- scripts/piper-bestof.py over 299 ids (kot excluded): piper-report.jsonl
+  299 rows; 291 pass@voice (first-voice wins dominant), 8 ALL VOICES FAILED.
+- HARD delivery cap (contract step 2, duration_cap in qa-asr.py) enforced at
+  apply: cap-rejected = 0 (piper never trips the tier budgets).
+
+## Apply (inline per skill; apply-piper-candidates.py NOT used)
+- 292 applied (291 piper + kot pilot): wav copy + atomic manifest rewrite,
+  sha256/bytes/sr/seconds from disk truth, synthesizer {runtime,model,voice}
+  only, provenance note "delivery repair RU-DELIVERY-REPAIR-001, was qwen3
+  ono_anna X.XXs" appended to notes; manifest line order preserved (5032).
+  Script: (scratch) ru-delivery-001-apply.py; plan in apply-plan.json.
+
+## Residuals (piper-exhausted, 8 ids) — silero lane on omarchy
+- silero-residual.py (baya/kseniya, 24 kHz, peak 0.70, repo qa-asr verdict +
+  hard tier cap, gate = omarchy CPU whisper wrapper): 8/8 pass@baya,
+  durs 0.44-0.63 s vs caps 1.0-1.45 s. silero-report.jsonl.
+- Applied inline (ru-delivery-001-apply-silero.py): synthesizer
+  {runtime: silero-tts, model: silero-tts-v5_6_ru, model_sha256 04cc9b1d...,
+  voice: baya}.
+- residuals.jsonl: EMPTY — all 300 ids repaired+gated+applied; nothing left
+  for owner audition.
+
+## Production re-gate (hardened gate, scripts/qa-asr.py --ids, GamingPC)
+- regate.jsonl: 292/292 settled, 0 bad.
+- regate-silero.jsonl: 8/8 ok (ratio 1.0).
+- TOTAL: 300/300 green on the gate that includes the new tier budgets.
+
+## Gate hardening (class can no longer escape)
+- scripts/qa-asr.py: duration_cap() — word-only RU texts (single Cyrillic
+  token) get tier budgets 1v: 1.0 s, 2v: 1.45 s, >=3v flat cap unchanged;
+  check() consumes it as duration-suspect.
+- scripts/test_qa_asr.py DurationTierBudgetTest: кот 1.36 s FAILS, 0.96 s
+  PASSES (+stress-mark, 2v tier, >=3v flat, multi-word flat, ja unchanged).
+  python3 scripts/test_qa_asr.py: 8/8 OK (CI runs this file, ci.yml:389).
+
+## Pack build
+- cargo test -p lts-desktop --lib russian_contrast: 1 passed (183 s under load).
+- cargo test -p lts-desktop --lib (unit ru-delivery-cargolib): 267 passed,
+  2 FAILED — calibration_record_qualified.../pronunciation_check_abstains...
+  both "abstained:sidecar-timeout" (whisper sidecar starved by the concurrent
+  8-worker regate; infra class, not audio). Re-run idle: 2/2 ok.
+
+## Git / CI posture
+- media/*.wav are GITIGNORED (.gitignore:26) — wavs are NOT committed; the
+  manifest rows (sha256 of new bytes) are the git artifact.
+- KNOWN COST, per lane contract: CI audio-restore vs the published 0.5.3
+  archive is RED while landed manifest rows carry hashes the archive lacks
+  (same mechanism as FIX-M3-CONTENT-RU-002). Green again when
+  RU-REPUBLISH-054-001 publishes ru 0.5.4 + catalog re-pin. Owner gate for
+  that publish was already cleared 2026-11-29 (chat grant).

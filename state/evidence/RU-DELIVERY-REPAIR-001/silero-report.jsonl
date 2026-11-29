@@ -1,0 +1,8 @@
+{"id": "ru.lex.critical2.zhanr", "text": "жанр", "cap": 1.0, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.55, "heard": "Жанр?", "ratio": 1.0, "reasons": []}]}
+{"id": "ru.lex.critical3.fejk", "text": "фейк", "cap": 1.0, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.525, "heard": "Фейк.", "ratio": 1.0, "reasons": []}]}
+{"id": "ru.lex.critical3.vbros", "text": "вброс", "cap": 1.0, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.6, "heard": "Вброс.", "ratio": 1.0, "reasons": []}]}
+{"id": "ru.lex.feelings.styd", "text": "стыд", "cap": 1.0, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.487, "heard": "Стыд.", "ratio": 1.0, "reasons": []}]}
+{"id": "ru.lex.personal.sorok", "text": "со́рок", "cap": 1.45, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.588, "heard": "Сорок.", "ratio": 1.0, "reasons": []}]}
+{"id": "ru.lex.rel.byt", "text": "быт", "cap": 1.0, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.438, "heard": "Быт.", "ratio": 1.0, "reasons": []}]}
+{"id": "ru.lex.workstudy.kursy", "text": "ку́рсы", "cap": 1.45, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.562, "heard": "курсы", "ratio": 1.0, "reasons": []}]}
+{"id": "ru.lex.writing.kursore", "text": "курсор", "cap": 1.45, "result": "pass@baya", "tried": [{"voice": "baya", "dur": 0.625, "heard": "Курсор.", "ratio": 1.0, "reasons": []}]}

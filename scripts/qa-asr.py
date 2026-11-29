@@ -194,31 +194,56 @@ def verdict(text: str, heard: str, lang: str):
     return ok, ratio, reasons, rescued
 
 
+_RU_VOWEL = re.compile(r"[аеёиоуыэюя]")
+_RU_WORD_ONLY = re.compile(r"[а-яё]+", re.IGNORECASE)
+
+
+def duration_cap(text: str, lang: str) -> float:
+    """Max wall-clock seconds a clip's declared text may take (v5 cap).
+
+    Owner audition 2026-11-06: a native reviewer failed every clip that was
+    stretched/whining/crying and passed all the short ones — ASR alone passes
+    garbage as long as the word is understood somewhere inside. Cap scales
+    with syllables (vowel graphemes).
+
+    RU-DELIVERY-REPAIR-001 gate hardening (owner report 2026-11-29, кот at
+    1.36 s): the flat cap 1.3+0.45*vowels is too permissive for SHORT words —
+    a one-vowel word at 1.36 s is a stretched delivery that the identity
+    scoring cannot see. Word-only RU texts (a single Cyrillic token) get tier
+    budgets: 1 vowel -> 1.0 s, 2 vowels -> 1.45 s, >=3 vowels keep the flat
+    cap (the tiers were measured on the pack: median 1-vowel clip 0.96 s,
+    piper repairs land 0.3-0.9 s; 3+ vowel words need the linear ramp).
+    """
+    if lang == "ja":
+        # FIX-M1-CONTENT-JA-001 gate change (NAMED per the GATE INTEGRITY
+        # rule): the cap counts syllables, but the Cyrillic-vowel regex
+        # matches no kana, so every Japanese clip fell to cap=1.3s and was
+        # flagged duration-suspect — the false-positive class recorded as
+        # D-011 (82 of 100 run-3 ja ASR flags). Mora count is the
+        # Japanese syllable unit: kana characters, long-vowel mark and
+        # sokuon counted, small kana (ゃゅょ etc.) absorbed into the mora
+        # before them.
+        n_syll = len(re.findall(r"[\u3041-\u309f\u30a1-\u30fb\u30fc]", text))
+    else:
+        stripped = text.replace("\u0301", "").replace("\u0300", "")
+        n_syll = len(_RU_VOWEL.findall(stripped))
+        if _RU_WORD_ONLY.fullmatch(stripped):
+            if n_syll == 1:
+                return 1.0
+            if n_syll == 2:
+                return 1.45
+    return 1.3 + 0.45 * n_syll
+
+
 def check(pack: Path, model: str, lang: str, whisper: str, row: dict) -> dict:
     wav = pack / row["file"]
     if not wav.exists():
         return {"id": row["id"], "status": "wav-missing", "text": row["text"]}
-    # Duration-vs-word-length gate (owner audition 2026-11-06): a native
-    # reviewer failed every clip that was stretched/whining/crying and passed
-    # all the short ones — ASR alone passes garbage as long as the word is
-    # understood somewhere inside. Cap scales with syllables (vowel graphemes).
+    # Duration-vs-word-length gate (owner audition 2026-11-06): see duration_cap.
     try:
         with wave.open(str(wav), "rb") as w:
             dur = w.getnframes() / float(w.getframerate())
-        if lang == "ja":
-            # FIX-M1-CONTENT-JA-001 gate change (NAMED per the GATE INTEGRITY
-            # rule): the cap counts syllables, but the Cyrillic-vowel regex
-            # matches no kana, so every Japanese clip fell to cap=1.3s and was
-            # flagged duration-suspect — the false-positive class recorded as
-            # D-011 (82 of 100 run-3 ja ASR flags). Mora count is the
-            # Japanese syllable unit: kana characters, long-vowel mark and
-            # sokuon counted, small kana (ゃゅょ etc.) absorbed into the mora
-            # before them.
-            n_syll = len(re.findall(r"[\u3041-\u309f\u30a1-\u30fb\u30fc]",
-                                    row["text"]))
-        else:
-            n_syll = len(re.findall(r"[аеёиоуыэюя]", row["text"]))
-        cap = 1.3 + 0.45 * n_syll
+        cap = duration_cap(row["text"], lang)
         if dur > cap:
             return {"id": row["id"], "status": "MISMATCH", "text": row["text"],
                     "reasons": [f"duration-suspect ({dur:.2f}s > {cap:.2f}s cap)"]}

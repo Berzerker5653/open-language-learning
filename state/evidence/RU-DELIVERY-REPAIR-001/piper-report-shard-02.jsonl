@@ -1,0 +1,75 @@
+{"id": "ru.lex.argue3.otnud", "text": "отнюдь", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Оттянутся.", "ratio": 0.63}, {"voice": "ru_RU-irina-medium", "heard": "Отнюдь.", "ratio": 1.0}]}
+{"id": "ru.lex.argue4.prochnyy", "text": "прочный", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "прочный.", "ratio": 1.0}]}
+{"id": "ru.lex.comparisons.lushche", "text": "лу́чше", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Лучше.", "ratio": 1.0}]}
+{"id": "ru.lex.critical.model", "text": "модель", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "модели.", "ratio": 0.83}]}
+{"id": "ru.lex.cult.lirizm", "text": "лиризм", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Еризм.", "ratio": 0.67}, {"voice": "ru_RU-irina-medium", "heard": "Лиризм.", "ratio": 1.0}]}
+{"id": "ru.lex.feelings.toska", "text": "тоска", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Тоска.", "ratio": 1.0}]}
+{"id": "ru.lex.messages2.mechtat", "text": "мечта́ть", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Мечтайте.", "ratio": 0.91}]}
+{"id": "ru.lex.messages2.vyvod", "text": "вы́вод", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "вывод", "ratio": 1.0}]}
+{"id": "ru.lex.prof.lgota", "text": "льгота", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "У ГОТА.", "ratio": 0.8}]}
+{"id": "ru.lex.soc.skvoznoy", "text": "сквозной", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Сказной.", "ratio": 0.67}]}
+{"id": "ru.lex.study2.moschnost", "text": "мощность", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Мощность.", "ratio": 1.0}]}
+{"id": "ru.lex.style.skobki", "text": "скобки", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Скобки.", "ratio": 1.0}]}
+{"id": "ru.lex.summary.obzor", "text": "обзор", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "А в зоне.", "ratio": 0.31}, {"voice": "ru_RU-irina-medium", "heard": "Обзор.", "ratio": 1.0}]}
+{"id": "ru.lex.timeplans.prazdnik", "text": "пра́здник", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "праздник.", "ratio": 1.0}]}
+{"id": "ru.lex.workstudy.dostich", "text": "дости́чь", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "достичь.", "ratio": 1.0}]}
+{"id": "ru.lex.workstudy.navyk", "text": "на́вык", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Навык.", "ratio": 1.0}]}
+{"id": "ru.lex.argue2.razbros", "text": "разброс", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Разброс.", "ratio": 1.0}]}
+{"id": "ru.lex.critical2.posyl", "text": "посыл", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "А ссыл.", "ratio": 0.6}, {"voice": "ru_RU-irina-medium", "heard": "Посыл.", "ratio": 1.0}]}
+{"id": "ru.lex.culture.tancor", "text": "танцор", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Анцок.", "ratio": 0.77}]}
+{"id": "ru.lex.food.sahar", "text": "са́хар", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Салем.", "ratio": 0.36}, {"voice": "ru_RU-irina-medium", "heard": "Сахар.", "ratio": 1.0}]}
+{"id": "ru.lex.future2.shodstvo", "text": "сходство", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Сходство.", "ratio": 1.0}]}
+{"id": "ru.lex.home.kurtka", "text": "ку́ртка", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Уродка.", "ratio": 0.83}]}
+{"id": "ru.lex.media.skandal", "text": "скандал", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Скандал.", "ratio": 1.0}]}
+{"id": "ru.lex.services.otdel", "text": "отде́л", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Отдел.", "ratio": 1.0}]}
+{"id": "ru.lex.shopping.shapka", "text": "ша́пка", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Шапка.", "ratio": 1.0}]}
+{"id": "ru.lex.socialplans.cvety", "text": "цветы́", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Святы.", "ratio": 0.77}]}
+{"id": "ru.lex.workstudy.kursy", "text": "ку́рсы", "result": null, "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Гурса.", "ratio": 0.6}, {"voice": "ru_RU-irina-medium", "heard": ".", "ratio": 0.0}, {"voice": "ru_RU-dmitri-medium", "heard": "Пока.", "ratio": 0.22}, {"voice": "ru_RU-denis-medium", "heard": "Косе.", "ratio": 0.4}, {"voice": "ru_RU-ruslan-medium", "heard": "Усэ.", "ratio": 0.5}, {"voice": "ru_RU-irina-medium", "heard": "Редактор субтитров А.Семкин Корректор А.Егорова", "ratio": 0.12}]}
+{"id": "ru.lex.workstudy.opyt", "text": "о́пыт", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Бога.", "ratio": 0.25}, {"voice": "ru_RU-irina-medium", "heard": "Опыт.", "ratio": 1.0}]}
+{"id": "ru.lex.narration2.stroiny", "text": "стро́йный", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Стройный.", "ratio": 1.0}]}
+{"id": "ru.lex.argue3.defis", "text": "дефис", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Дефис.", "ratio": 1.0}]}
+{"id": "ru.lex.culture.poet", "text": "поэт", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Поехали.", "ratio": 0.31}, {"voice": "ru_RU-irina-medium", "heard": "поэт.", "ratio": 1.0}]}
+{"id": "ru.lex.family.deti", "text": "де́ти", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Дети.", "ratio": 1.0}]}
+{"id": "ru.lex.family.lyudi", "text": "лю́ди", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Юдя.", "ratio": 0.55}, {"voice": "ru_RU-irina-medium", "heard": "Люди.", "ratio": 1.0}]}
+{"id": "ru.lex.family.vremya", "text": "вре́мя", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "время.", "ratio": 1.0}]}
+{"id": "ru.lex.feelings.plakat", "text": "плакать", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Блакать.", "ratio": 0.57}, {"voice": "ru_RU-irina-medium", "heard": "плакать.", "ratio": 1.0}]}
+{"id": "ru.lex.housing.leika", "text": "лейка", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Лейка.", "ratio": 1.0}]}
+{"id": "ru.lex.instructions.otkryt", "text": "откры́ть", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "открыть.", "ratio": 1.0}]}
+{"id": "ru.lex.messages2.pozdno", "text": "по́здно", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Бозна.", "ratio": 0.6}, {"voice": "ru_RU-irina-medium", "heard": "Поздно.", "ratio": 1.0}]}
+{"id": "ru.lex.narration2.ryadom", "text": "ря́дом", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Рядом.", "ratio": 1.0}]}
+{"id": "ru.lex.neg.boykot", "text": "бойкот", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "бойкот.", "ratio": 1.0}]}
+{"id": "ru.lex.neg.otpor", "text": "отпор", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "откор", "ratio": 0.4}, {"voice": "ru_RU-irina-medium", "heard": "Отпор.", "ratio": 1.0}]}
+{"id": "ru.lex.problems2.grafik", "text": "график", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "график.", "ratio": 1.0}]}
+{"id": "ru.lex.routines.chistit", "text": "чи́стить", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "чистить", "ratio": 1.0}]}
+{"id": "ru.lex.routines.zavtrak", "text": "за́втрак", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Завтрак.", "ratio": 1.0}]}
+{"id": "ru.lex.sci.kompost", "text": "компост", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Компост.", "ratio": 1.0}]}
+{"id": "ru.lex.sci.vnedryat", "text": "внедрять", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "внедрять.", "ratio": 1.0}]}
+{"id": "ru.lex.study2.kontur", "text": "контур", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Гонтом.", "ratio": 0.5}, {"voice": "ru_RU-irina-medium", "heard": "контур.", "ratio": 1.0}]}
+{"id": "ru.lex.study3.tochnyy", "text": "точный", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "точный.", "ratio": 1.0}]}
+{"id": "ru.lex.style.argo", "text": "арго", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Субтитры сделал DimaTorzok", "ratio": 0.2}, {"voice": "ru_RU-irina-medium", "heard": "Авгу.", "ratio": 0.25}, {"voice": "ru_RU-dmitri-medium", "heard": "Так вот.", "ratio": 0.2}, {"voice": "ru_RU-denis-medium", "heard": "А вот", "ratio": 0.25}, {"voice": "ru_RU-ruslan-medium", "heard": "Ольга.", "ratio": 0.25}, {"voice": "ru_RU-irina-medium", "heard": "Арго.", "ratio": 1.0}]}
+{"id": "ru.lex.summary.termin", "text": "термин", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "термин.", "ratio": 1.0}]}
+{"id": "ru.lex.travel.ruchka2", "text": "ру́чка", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Ручка.", "ratio": 1.0}]}
+{"id": "ru.lex.travel2.nayti", "text": "найти́", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "найти.", "ratio": 1.0}]}
+{"id": "ru.lex.stories202611.zontik", "text": "зо́нтик", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "зонтик", "ratio": 1.0}]}
+{"id": "ru.lex.argue.verit", "text": "верить", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "верить.", "ratio": 1.0}]}
+{"id": "ru.lex.comparisons.myagche", "text": "мя́гче", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "мягче.", "ratio": 1.0}]}
+{"id": "ru.lex.critical2.shkola", "text": "школа", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Школом.", "ratio": 0.73}]}
+{"id": "ru.lex.experiences.legko", "text": "легко́", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "легко", "ratio": 1.0}]}
+{"id": "ru.lex.experiences.skuchno", "text": "ску́чно", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Скучно.", "ratio": 1.0}]}
+{"id": "ru.lex.family.dengi", "text": "де́ньги", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Деньги.", "ratio": 1.0}]}
+{"id": "ru.lex.family.druzya", "text": "друзья́", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Друзья,", "ratio": 1.0}]}
+{"id": "ru.lex.home.chashka", "text": "ча́шка", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Щашка.", "ratio": 0.67}, {"voice": "ru_RU-irina-medium", "heard": "Чашка.", "ratio": 1.0}]}
+{"id": "ru.lex.home.krovat", "text": "крова́ть", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "кровать.", "ratio": 1.0}]}
+{"id": "ru.lex.home.okno", "text": "окно́", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "окном.", "ratio": 0.89}]}
+{"id": "ru.lex.housing.shvabra", "text": "швабра", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Слабра.", "ratio": 0.67}, {"voice": "ru_RU-irina-medium", "heard": "Швабра.", "ratio": 1.0}]}
+{"id": "ru.lex.nature.zvezda", "text": "звезда́", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Звезда.", "ratio": 1.0}]}
+{"id": "ru.lex.neg.slogan", "text": "слоган", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Слаган.", "ratio": 0.67}]}
+{"id": "ru.lex.pastevents.byli", "text": "бы́ли", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "были.", "ratio": 1.0}]}
+{"id": "ru.lex.pastevents.redko", "text": "ре́дко", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "редко", "ratio": 1.0}]}
+{"id": "ru.lex.problems.vernut", "text": "верну́ть", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "вернуть", "ratio": 1.0}]}
+{"id": "ru.lex.prof.ukaz", "text": "указ", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Упас.", "ratio": 0.75}]}
+{"id": "ru.lex.rel.suprug", "text": "супруг", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Субрук.", "ratio": 0.83}]}
+{"id": "ru.lex.sci.otliv", "text": "отлив", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Атлив.", "ratio": 0.83}]}
+{"id": "ru.lex.socialplans.doma", "text": "до́ма", "result": "pass@ru_RU-irina-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "До новых встреч!", "ratio": 0.2}, {"voice": "ru_RU-irina-medium", "heard": "Дома.", "ratio": 1.0}]}
+{"id": "ru.lex.study3.dostup", "text": "доступ", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Доступ.", "ratio": 1.0}]}
+{"id": "ru.lex.style.kuplet", "text": "куплет", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Куплет.", "ratio": 1.0}]}

@@ -1,0 +1,8 @@
+ru.lex.critical2.zhanr
+ru.lex.critical3.fejk
+ru.lex.critical3.vbros
+ru.lex.feelings.styd
+ru.lex.personal.sorok
+ru.lex.rel.byt
+ru.lex.workstudy.kursy
+ru.lex.writing.kursore

@@ -137,5 +137,46 @@ class QaAsrCheckpointTest(unittest.TestCase):
         self.assertIn("MISMATCH=1", second.stdout)
 
 
+class DurationTierBudgetTest(unittest.TestCase):
+    """RU-DELIVERY-REPAIR-001: word-only RU clips get tier budgets.
+
+    The owner-reported escape class: кот rendered at 1.36 s passed the flat
+    cap (1.3+0.45*1=1.75 s) — a native listener heard an elongated о. The
+    gate must now fail that clip and keep passing the pack median (0.96 s).
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("qa_asr", str(SCRIPT))
+        assert spec is not None and spec.loader is not None
+        cls.qa = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.qa)
+
+    def cap(self, text, lang="ru"):
+        return self.qa.duration_cap(text, lang)
+
+    def test_one_vowel_word_tier_fails_the_kot_class(self):
+        kot_cap = self.cap("кот")
+        self.assertAlmostEqual(kot_cap, 1.0)
+        self.assertGreater(1.36, kot_cap, "кот-class 1.36 s must exceed the cap")
+        self.assertLessEqual(0.96, kot_cap, "pack median 0.96 s must fit")
+        # stress-marked input is the same word class
+        self.assertAlmostEqual(self.cap("кот\u0301"), 1.0)
+
+    def test_two_vowel_word_tier(self):
+        self.assertAlmostEqual(self.cap("рука"), 1.45)
+
+    def test_three_plus_vowels_keep_the_flat_cap(self):
+        self.assertAlmostEqual(self.cap("молоко"), 1.3 + 0.45 * 3)
+
+    def test_multi_word_texts_keep_the_flat_cap(self):
+        # phrase/sentence texts must NOT be squeezed by word tiers
+        self.assertAlmostEqual(self.cap("кот спит"), 1.3 + 0.45 * 2)
+
+    def test_japanese_cap_unchanged(self):
+        self.assertAlmostEqual(self.cap("かんじ", "ja"), 1.3 + 0.45 * 3)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
