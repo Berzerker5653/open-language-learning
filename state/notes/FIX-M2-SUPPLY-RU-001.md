@@ -28,6 +28,14 @@
    -p lts-desktop --features serve). Walk: PATH=/usr/sbin:$PATH python3
    simscripts/sim_month1.py --pack ru --days 60 --out sim5 with
    LTS_SIM_DATA=$PWD/sim5-data. Measure: run5-newitems.py sim5/raw.
+7. RUN 5 RESULT (takeover-3 run 2, 2026-11-28): ACCEPTANCE MET. Walk 60/60 days
+   green (run 1 of takeover-3 died at the 80/80 cap after committing the probe
+   evidence 8a3bece7; run 2 reused the worktree + hardlinked the fresh main-tree
+   lts-serve debug binary - identical product code). Days 31-60 new non-review
+   items: days_with_new 30/30 (target >=25/30), total 296 (was 5),
+   max_starvation_run 0 (was 28). per-day [12,9,11,10x17,9x5,10,9,10x4].
+   Practice volume day 45+ 38-40 items/day vs ~21 all-review cycling pre-fix.
+   Card closed; parent t_57092fec + takeover-2 t_12a2dc67 close administratively.
 
 ## RUN 4 (takeover-2 t_12a2dc67, 2026-11-28): BRANCH (b) — engine-capped, STOP.
 Decision-tree result in full: state/evidence/FIX-M2-SUPPLY-RU-001/run4-findings.md
