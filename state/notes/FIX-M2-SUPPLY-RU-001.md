@@ -1,5 +1,34 @@
 # FIX-M2-SUPPLY-RU-001 — RUN 3 (takeover) NOTES: partial. Code shipped, acceptance NOT met.
 
+## RUN 5 (takeover-3 t_b51ca6e7, 2026-11-28): m2probe re-check — GREEN, walk authorized.
+1. Probe rebuilt against shipped rotation (8bcb9b9d): scratch crate m2probe gained
+   `M2ROTATE=1` which re-stamps every recall-meaning word-drill event's
+   prompt_family_id from the old `family == content_id` stamp to the shipped
+   `lex_drill_family(content, utc_day)` value (fnv1a mirror of lib.rs), then replays
+   the existing 60-day walk DB (scratch/m2supplysim/.sim-data/ru/profiles.db). No
+   engine edit, no serve, ~10 s. Validity: the rotation is a deterministic function
+   of (content, day) and family identity is the only derivation input the fix adds.
+2. Baseline (raw replay): satisfied 1/60 hard edges (cyrillic only) — reproduces RUN 4.
+3. Rotated replay: satisfied 36/60. ALL recall-meaning edges whose required_concepts
+   have walk evidence now cross Independent (was 0). 24 unsatisfied have ZERO
+   evidence in the old walk by construction: 10 comprehension-listening edges
+   (listening ladder edges added after the walk, RUN 4 predates FIX-M2-BANDLEAK-002;
+   walk served no comprehension-listening for them) + 14 deep-B2 recall edges whose
+   words were never served (those units never unlocked in the old walk).
+4. Edge-set drift since RUN 4: goals.yaml now has 60 hard edges (was 52; band-leak
+   re-gating added listening edges + B2 concept sets no longer collapse onto the
+   4 shared words). The RUN-4 "51 recall edges on eto/dom/mama/ya" set all pass.
+5. Acceptance-metric parser rebuilt (run5-newitems.py in evidence dir): the RUN-3
+   scratch parser was a DIFFERENT reading; this one chains first-seen over served
+   plan items and counts NON-REVIEW kinds (contract verbatim) and reproduces the
+   official LEARNER-REVIEW-M2-001 exp-metrics per-day table EXACTLY ([3,2,0x28],
+   sum 5). Fidelity gate passed before trusting any new walk number.
+6. VERDICT: predicate GREEN -> re-walk RU days 31-60 in clean detached worktree
+   (scratch/m2supply-run5/wt @ 7fc65536, media hardlinked, lts-serve built
+   -p lts-desktop --features serve). Walk: PATH=/usr/sbin:$PATH python3
+   simscripts/sim_month1.py --pack ru --days 60 --out sim5 with
+   LTS_SIM_DATA=$PWD/sim5-data. Measure: run5-newitems.py sim5/raw.
+
 ## RUN 4 (takeover-2 t_12a2dc67, 2026-11-28): BRANCH (b) — engine-capped, STOP.
 Decision-tree result in full: state/evidence/FIX-M2-SUPPLY-RU-001/run4-findings.md
 (+ derived-edge-dump-8a8b34c6.tsv, derived-rows-day60-8a8b34c6.tsv, m2probe.rs).

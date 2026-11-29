@@ -1,0 +1,351 @@
+== M2ROTATE unset: replaying the raw walk evidence (OLD single-family stamping) ==
+== distinct shared required_concepts across hard-edge targets: 94
+== concept | total_served_events | per-dim state @t30 / @t60 (only dims with evidence) ==
+--- derived rows for shared concepts at day30 (2026-02-03T15:31:20Z) ---
+ru.lex.argue.kritika served=0 
+ru.lex.argue.obosnovanie served=0 
+ru.lex.argue.otricanie served=0 
+ru.lex.argue.utverzhdenie served=0 
+ru.lex.argue2.razbros served=0 
+ru.lex.argue2.respondent served=0 
+ru.lex.argue2.vyborka served=0 
+ru.lex.argue2.vybros served=0 
+ru.lex.argue3.ogovarivat served=0 
+ru.lex.argue3.ogovorit served=0 
+ru.lex.argue3.ogovorka served=0 
+ru.lex.argue3.vozrazhat served=0 
+ru.lex.argue4.argumentirovannyy served=0 
+ru.lex.argue4.motivirovka served=0 
+ru.lex.argue4.obosnovannyy served=0 
+ru.lex.argue4.recenzent served=0 
+ru.lex.critical.ierarhiya served=0 
+ru.lex.critical.svyaz served=0 
+ru.lex.critical.vzaimosvyaz served=0 
+ru.lex.critical.zavisimost served=0 
+ru.lex.critical2.krasnorechie served=0 
+ru.lex.critical2.orator served=0 
+ru.lex.critical2.retorika served=0 
+ru.lex.critical2.tribuna served=0 
+ru.lex.critical3.anonimnyy served=0 
+ru.lex.critical3.arhiv served=0 
+ru.lex.critical3.fond served=0 
+ru.lex.critical3.pervoistochnik served=0 
+ru.lex.critical4.dedukciya served=0 
+ru.lex.critical4.indukciya served=0 
+ru.lex.critical4.sillogizm served=0 
+ru.lex.critical4.umozakljuchenie served=0 
+ru.lex.everyday.dom served=3 RecallMeaning=Supported
+ru.lex.everyday.eto served=5 RecallMeaning=Supported
+ru.lex.everyday.mama served=3 RecallMeaning=Supported
+ru.lex.personal.ya served=5 RecallMeaning=Supported
+ru.lex.study.definiciya served=0 
+ru.lex.study.denotaciya served=0 
+ru.lex.study.glossariy served=0 
+ru.lex.study.konnotaciya served=0 
+ru.lex.study2.hronologiya served=0 
+ru.lex.study2.infografika served=0 
+ru.lex.study2.pometka served=0 
+ru.lex.study2.vzaimodeystvie served=0 
+ru.lex.study3.algoritm served=0 
+ru.lex.study3.retsept served=0 
+ru.lex.study3.stadiya served=0 
+ru.lex.study3.ukazanie served=0 
+ru.lex.synthesis.atribuciya served=0 
+ru.lex.synthesis.avtor served=0 
+ru.lex.synthesis.tsitirovanie served=0 
+ru.lex.synthesis.zaimstvovanie served=0 
+ru.lex.synthesis2.fokus served=0 
+ru.lex.synthesis2.plast served=0 
+ru.lex.synthesis2.sloy served=0 
+ru.lex.synthesis2.sverka served=0 
+ru.lex.synthesis3.edinodushie served=0 
+ru.lex.synthesis3.edinoglasie served=0 
+ru.lex.synthesis3.konsensus served=0 
+ru.lex.synthesis3.raznoglasie served=0 
+ru.orth.cyrillic.a served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.b served=13 OrthographyRecognition=Independent
+ru.orth.cyrillic.ch served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.d served=3 OrthographyRecognition=Independent
+ru.orth.cyrillic.e served=41 OrthographyRecognition=Retained
+ru.orth.cyrillic.eh served=11 OrthographyRecognition=Independent
+ru.orth.cyrillic.f served=7 OrthographyRecognition=Independent
+ru.orth.cyrillic.g served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.hard-sign served=53 OrthographyRecognition=Retained
+ru.orth.cyrillic.i served=10 OrthographyRecognition=Retained
+ru.orth.cyrillic.k served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.kh served=11 OrthographyRecognition=Independent
+ru.orth.cyrillic.l served=3 OrthographyRecognition=Independent
+ru.orth.cyrillic.m served=14 OrthographyRecognition=Retained
+ru.orth.cyrillic.n served=26 OrthographyRecognition=Retained
+ru.orth.cyrillic.o served=21 OrthographyRecognition=Retained
+ru.orth.cyrillic.p served=3 OrthographyRecognition=Independent
+ru.orth.cyrillic.r served=26 OrthographyRecognition=Retained
+ru.orth.cyrillic.s served=66 OrthographyRecognition=Retained
+ru.orth.cyrillic.sh served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.shch served=3 OrthographyRecognition=Independent
+ru.orth.cyrillic.short-i served=3 OrthographyRecognition=Independent
+ru.orth.cyrillic.soft-sign served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.stress-mark served=8 OrthographyRecognition=Retained
+ru.orth.cyrillic.t served=4 OrthographyRecognition=Retained
+ru.orth.cyrillic.ts served=65 OrthographyRecognition=Retained
+ru.orth.cyrillic.u served=11 OrthographyRecognition=Independent
+ru.orth.cyrillic.v served=7 OrthographyRecognition=Independent
+ru.orth.cyrillic.y served=14 OrthographyRecognition=Retained
+ru.orth.cyrillic.ya served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.yo served=3 OrthographyRecognition=Independent
+ru.orth.cyrillic.yu served=17 OrthographyRecognition=Retained
+ru.orth.cyrillic.z served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.zh served=10 OrthographyRecognition=Retained
+--- derived rows for shared concepts at day60 (2026-03-05T15:30:05Z) ---
+ru.lex.argue.kritika served=0 
+ru.lex.argue.obosnovanie served=0 
+ru.lex.argue.otricanie served=0 
+ru.lex.argue.utverzhdenie served=0 
+ru.lex.argue2.razbros served=0 
+ru.lex.argue2.respondent served=0 
+ru.lex.argue2.vyborka served=0 
+ru.lex.argue2.vybros served=0 
+ru.lex.argue3.ogovarivat served=0 
+ru.lex.argue3.ogovorit served=0 
+ru.lex.argue3.ogovorka served=0 
+ru.lex.argue3.vozrazhat served=0 
+ru.lex.argue4.argumentirovannyy served=0 
+ru.lex.argue4.motivirovka served=0 
+ru.lex.argue4.obosnovannyy served=0 
+ru.lex.argue4.recenzent served=0 
+ru.lex.critical.ierarhiya served=0 
+ru.lex.critical.svyaz served=0 
+ru.lex.critical.vzaimosvyaz served=0 
+ru.lex.critical.zavisimost served=0 
+ru.lex.critical2.krasnorechie served=0 
+ru.lex.critical2.orator served=0 
+ru.lex.critical2.retorika served=0 
+ru.lex.critical2.tribuna served=0 
+ru.lex.critical3.anonimnyy served=0 
+ru.lex.critical3.arhiv served=0 
+ru.lex.critical3.fond served=0 
+ru.lex.critical3.pervoistochnik served=0 
+ru.lex.critical4.dedukciya served=0 
+ru.lex.critical4.indukciya served=0 
+ru.lex.critical4.sillogizm served=0 
+ru.lex.critical4.umozakljuchenie served=0 
+ru.lex.everyday.dom served=3 RecallMeaning=Supported
+ru.lex.everyday.eto served=5 RecallMeaning=Supported
+ru.lex.everyday.mama served=3 RecallMeaning=Supported
+ru.lex.personal.ya served=5 RecallMeaning=Supported
+ru.lex.study.definiciya served=0 
+ru.lex.study.denotaciya served=0 
+ru.lex.study.glossariy served=0 
+ru.lex.study.konnotaciya served=0 
+ru.lex.study2.hronologiya served=0 
+ru.lex.study2.infografika served=0 
+ru.lex.study2.pometka served=0 
+ru.lex.study2.vzaimodeystvie served=0 
+ru.lex.study3.algoritm served=0 
+ru.lex.study3.retsept served=0 
+ru.lex.study3.stadiya served=0 
+ru.lex.study3.ukazanie served=0 
+ru.lex.synthesis.atribuciya served=0 
+ru.lex.synthesis.avtor served=0 
+ru.lex.synthesis.tsitirovanie served=0 
+ru.lex.synthesis.zaimstvovanie served=0 
+ru.lex.synthesis2.fokus served=0 
+ru.lex.synthesis2.plast served=0 
+ru.lex.synthesis2.sloy served=0 
+ru.lex.synthesis2.sverka served=0 
+ru.lex.synthesis3.edinodushie served=0 
+ru.lex.synthesis3.edinoglasie served=0 
+ru.lex.synthesis3.konsensus served=0 
+ru.lex.synthesis3.raznoglasie served=0 
+ru.orth.cyrillic.a served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.b served=13 OrthographyRecognition=Retained
+ru.orth.cyrillic.ch served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.d served=3 OrthographyRecognition=Retained
+ru.orth.cyrillic.e served=41 OrthographyRecognition=Retained
+ru.orth.cyrillic.eh served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.f served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.g served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.hard-sign served=53 OrthographyRecognition=Retained
+ru.orth.cyrillic.i served=10 OrthographyRecognition=Retained
+ru.orth.cyrillic.k served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.kh served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.l served=3 OrthographyRecognition=Retained
+ru.orth.cyrillic.m served=14 OrthographyRecognition=Retained
+ru.orth.cyrillic.n served=26 OrthographyRecognition=Retained
+ru.orth.cyrillic.o served=21 OrthographyRecognition=Retained
+ru.orth.cyrillic.p served=3 OrthographyRecognition=Retained
+ru.orth.cyrillic.r served=26 OrthographyRecognition=Retained
+ru.orth.cyrillic.s served=66 OrthographyRecognition=Retained
+ru.orth.cyrillic.sh served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.shch served=3 OrthographyRecognition=Retained
+ru.orth.cyrillic.short-i served=3 OrthographyRecognition=Retained
+ru.orth.cyrillic.soft-sign served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.stress-mark served=8 OrthographyRecognition=Retained
+ru.orth.cyrillic.t served=4 OrthographyRecognition=Retained
+ru.orth.cyrillic.ts served=65 OrthographyRecognition=Retained
+ru.orth.cyrillic.u served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.v served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.y served=14 OrthographyRecognition=Retained
+ru.orth.cyrillic.ya served=7 OrthographyRecognition=Retained
+ru.orth.cyrillic.yo served=3 OrthographyRecognition=Retained
+ru.orth.cyrillic.yu served=17 OrthographyRecognition=Retained
+ru.orth.cyrillic.z served=11 OrthographyRecognition=Retained
+ru.orth.cyrillic.zh served=10 OrthographyRecognition=Retained
+== distinct RecallMeaning prompt families per shared concept @t60 ==
+ru.lex.argue.kritika distinct_families=0 
+ru.lex.argue.obosnovanie distinct_families=0 
+ru.lex.argue.otricanie distinct_families=0 
+ru.lex.argue.utverzhdenie distinct_families=0 
+ru.lex.argue2.razbros distinct_families=0 
+ru.lex.argue2.respondent distinct_families=0 
+ru.lex.argue2.vyborka distinct_families=0 
+ru.lex.argue2.vybros distinct_families=0 
+ru.lex.argue3.ogovarivat distinct_families=0 
+ru.lex.argue3.ogovorit distinct_families=0 
+ru.lex.argue3.ogovorka distinct_families=0 
+ru.lex.argue3.vozrazhat distinct_families=0 
+ru.lex.argue4.argumentirovannyy distinct_families=0 
+ru.lex.argue4.motivirovka distinct_families=0 
+ru.lex.argue4.obosnovannyy distinct_families=0 
+ru.lex.argue4.recenzent distinct_families=0 
+ru.lex.critical.ierarhiya distinct_families=0 
+ru.lex.critical.svyaz distinct_families=0 
+ru.lex.critical.vzaimosvyaz distinct_families=0 
+ru.lex.critical.zavisimost distinct_families=0 
+ru.lex.critical2.krasnorechie distinct_families=0 
+ru.lex.critical2.orator distinct_families=0 
+ru.lex.critical2.retorika distinct_families=0 
+ru.lex.critical2.tribuna distinct_families=0 
+ru.lex.critical3.anonimnyy distinct_families=0 
+ru.lex.critical3.arhiv distinct_families=0 
+ru.lex.critical3.fond distinct_families=0 
+ru.lex.critical3.pervoistochnik distinct_families=0 
+ru.lex.critical4.dedukciya distinct_families=0 
+ru.lex.critical4.indukciya distinct_families=0 
+ru.lex.critical4.sillogizm distinct_families=0 
+ru.lex.critical4.umozakljuchenie distinct_families=0 
+ru.lex.everyday.dom distinct_families=1 ru.lex.everyday.dom=3
+ru.lex.everyday.eto distinct_families=1 ru.lex.everyday.eto=5
+ru.lex.everyday.mama distinct_families=1 ru.lex.everyday.mama=3
+ru.lex.personal.ya distinct_families=1 ru.lex.personal.ya=5
+ru.lex.study.definiciya distinct_families=0 
+ru.lex.study.denotaciya distinct_families=0 
+ru.lex.study.glossariy distinct_families=0 
+ru.lex.study.konnotaciya distinct_families=0 
+ru.lex.study2.hronologiya distinct_families=0 
+ru.lex.study2.infografika distinct_families=0 
+ru.lex.study2.pometka distinct_families=0 
+ru.lex.study2.vzaimodeystvie distinct_families=0 
+ru.lex.study3.algoritm distinct_families=0 
+ru.lex.study3.retsept distinct_families=0 
+ru.lex.study3.stadiya distinct_families=0 
+ru.lex.study3.ukazanie distinct_families=0 
+ru.lex.synthesis.atribuciya distinct_families=0 
+ru.lex.synthesis.avtor distinct_families=0 
+ru.lex.synthesis.tsitirovanie distinct_families=0 
+ru.lex.synthesis.zaimstvovanie distinct_families=0 
+ru.lex.synthesis2.fokus distinct_families=0 
+ru.lex.synthesis2.plast distinct_families=0 
+ru.lex.synthesis2.sloy distinct_families=0 
+ru.lex.synthesis2.sverka distinct_families=0 
+ru.lex.synthesis3.edinodushie distinct_families=0 
+ru.lex.synthesis3.edinoglasie distinct_families=0 
+ru.lex.synthesis3.konsensus distinct_families=0 
+ru.lex.synthesis3.raznoglasie distinct_families=0 
+ru.orth.cyrillic.a distinct_families=0 
+ru.orth.cyrillic.b distinct_families=0 
+ru.orth.cyrillic.ch distinct_families=0 
+ru.orth.cyrillic.d distinct_families=0 
+ru.orth.cyrillic.e distinct_families=0 
+ru.orth.cyrillic.eh distinct_families=0 
+ru.orth.cyrillic.f distinct_families=0 
+ru.orth.cyrillic.g distinct_families=0 
+ru.orth.cyrillic.hard-sign distinct_families=0 
+ru.orth.cyrillic.i distinct_families=0 
+ru.orth.cyrillic.k distinct_families=0 
+ru.orth.cyrillic.kh distinct_families=0 
+ru.orth.cyrillic.l distinct_families=0 
+ru.orth.cyrillic.m distinct_families=0 
+ru.orth.cyrillic.n distinct_families=0 
+ru.orth.cyrillic.o distinct_families=0 
+ru.orth.cyrillic.p distinct_families=0 
+ru.orth.cyrillic.r distinct_families=0 
+ru.orth.cyrillic.s distinct_families=0 
+ru.orth.cyrillic.sh distinct_families=0 
+ru.orth.cyrillic.shch distinct_families=0 
+ru.orth.cyrillic.short-i distinct_families=0 
+ru.orth.cyrillic.soft-sign distinct_families=0 
+ru.orth.cyrillic.stress-mark distinct_families=0 
+ru.orth.cyrillic.t distinct_families=0 
+ru.orth.cyrillic.ts distinct_families=0 
+ru.orth.cyrillic.u distinct_families=0 
+ru.orth.cyrillic.v distinct_families=0 
+ru.orth.cyrillic.y distinct_families=0 
+ru.orth.cyrillic.ya distinct_families=0 
+ru.orth.cyrillic.yo distinct_families=0 
+ru.orth.cyrillic.yu distinct_families=0 
+ru.orth.cyrillic.z distinct_families=0 
+ru.orth.cyrillic.zh distinct_families=0 
+== hard-edge unlock evaluation (unit_goal_locked path: target is a GOAL) ==
+edge(target|dim|required_state) | goal_derived_state t30/t60 | satisfied t30/t60 | bottleneck concept(s) at t60
+ru.goal.a1.basic-messages|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.city|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.food|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.home|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.people-family|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.personal-details|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.routines|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.shopping|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a1.time-plans|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.comparisons|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.connected-messages|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.instructions|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.instructions|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.past-events|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.problems-solutions|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.services|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.services|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.social-plans|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.travel|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.wellbeing|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.a2.work-study|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.culture-media|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.culture-media|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.experiences|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.extended-writing2|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.extended-writing|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.extended-writing|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.future-conditions2|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.future-conditions|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.information-summary2|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.information-summary2|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.information-summary|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.learning-work|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.learning-work|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.narration|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.opinions|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.opinions|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.practical-problems|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b1.relationships|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.b2.academic-study2|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.study2.pometka,ru.lex.study2.infografika,ru.lex.study2.hronologiya,ru.lex.study2.vzaimodeystvie
+ru.goal.b2.academic-study3|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.study3.stadiya,ru.lex.study3.algoritm,ru.lex.study3.retsept,ru.lex.study3.ukazanie
+ru.goal.b2.academic-study|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.study.glossariy,ru.lex.study.definiciya,ru.lex.study.konnotaciya,ru.lex.study.denotaciya
+ru.goal.b2.argumentation2|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.argue2.vyborka,ru.lex.argue2.respondent,ru.lex.argue2.razbros,ru.lex.argue2.vybros
+ru.goal.b2.argumentation3|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.argue3.ogovorka,ru.lex.argue3.vozrazhat,ru.lex.argue3.ogovarivat,ru.lex.argue3.ogovorit
+ru.goal.b2.argumentation4|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.argue4.recenzent,ru.lex.argue4.motivirovka,ru.lex.argue4.argumentirovannyy,ru.lex.argue4.obosnovannyy
+ru.goal.b2.argumentation|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.argue.utverzhdenie,ru.lex.argue.otricanie,ru.lex.argue.kritika,ru.lex.argue.obosnovanie
+ru.goal.b2.critical-reading2|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.critical2.retorika,ru.lex.critical2.krasnorechie,ru.lex.critical2.orator,ru.lex.critical2.tribuna
+ru.goal.b2.critical-reading3|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.critical3.pervoistochnik,ru.lex.critical3.arhiv,ru.lex.critical3.anonimnyy,ru.lex.critical3.fond
+ru.goal.b2.critical-reading4|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.critical4.umozakljuchenie,ru.lex.critical4.indukciya,ru.lex.critical4.dedukciya,ru.lex.critical4.sillogizm
+ru.goal.b2.critical-reading|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.critical.svyaz,ru.lex.critical.vzaimosvyaz,ru.lex.critical.zavisimost,ru.lex.critical.ierarhiya
+ru.goal.b2.synthesis2|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.synthesis2.sverka,ru.lex.synthesis2.fokus,ru.lex.synthesis2.sloy,ru.lex.synthesis2.plast
+ru.goal.b2.synthesis3|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.synthesis3.raznoglasie,ru.lex.synthesis3.konsensus,ru.lex.synthesis3.edinodushie,ru.lex.synthesis3.edinoglasie
+ru.goal.b2.synthesis|recall-meaning|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.synthesis.atribuciya,ru.lex.synthesis.tsitirovanie,ru.lex.synthesis.zaimstvovanie,ru.lex.synthesis.avtor
+ru.goal.on-ramp.classroom|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.on-ramp.cyrillic|orthography-recognition|independent | Independent/Retained | true/true, req Independent | min@t60: 34 concepts (34 total)
+ru.goal.on-ramp.everyday|comprehension-listening|independent | Unseen/Unseen | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.on-ramp.everyday|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.on-ramp.greetings|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.on-ramp.numbers|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+ru.goal.on-ramp.self-introduction|recall-meaning|independent | Supported/Supported | false/false, req Independent | min@t60: ru.lex.everyday.eto,ru.lex.everyday.dom,ru.lex.everyday.mama,ru.lex.personal.ya
+== hard edges total=60 satisfied@t30=1 satisfied@t60=1
