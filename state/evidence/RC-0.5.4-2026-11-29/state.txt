@@ -1,0 +1,7 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-ru054/work (detached at 96680da78bf523de2a6f994c13d5fc3d0c581ea8; built from pushed main head 96680da7)
+HEAD=96680da78bf523de2a6f994c13d5fc3d0c581ea8
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifests as shipped ---
+65f89156908b793a7c47c4edc5cd6e0ce308dc79dc0ebd39dbd94cf5ca8dad7f  languages/ru-RU/manifest.yaml
+version: "0.5.4"
+  content_license: "CC0-1.0"

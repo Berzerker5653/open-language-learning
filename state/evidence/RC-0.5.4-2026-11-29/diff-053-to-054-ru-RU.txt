@@ -1,0 +1,1578 @@
+--- ru-RU: PUBLISHED 0.5.3 (KEEP as rollback) -> CANDIDATE 0.5.4 (bytes + 12-hex hash + path) ---
+published 0.5.3 members = 5987   candidate 0.5.4 members = 5987
+identical (size+hash)   = 5673
+added in 0.5.4:
+11308 bcbda3ffc50e media/ru.lex.personal.kak.wav
+11820 065819f916bc media/ru.lex.personal.my.wav
+11820 fc97ab70873b media/ru.lex.rel.mir.wav
+12332 7a11ce299d50 media/ru.lex.pastevents.byli.wav
+13356 84d8956547cd media/ru.lex.media.post.wav
+13356 d56e204bd4d7 media/ru.lex.workstudy.plan2.wav
+13356 db39ccc8b2f2 media/ru.lex.personal.ya.wav
+13868 06af9dbf35d4 media/ru.lex.services.schet.wav
+13868 1465f4af4230 media/ru.lex.synthesis2.blok.wav
+14380 2c9409c2ec33 media/ru.lex.housing.kran.wav
+14380 b764f02d2eae media/ru.contrast.palatalization.luk-0.wav
+14380 e47f361894cd media/ru.lex.style.tkan.wav
+14380 e5e060434656 media/ru.lex.comparisons.chem.wav
+14380 ee8c27baafbb media/ru.lex.study4.klej.wav
+14892 46d3edde52c3 media/ru.lex.study3.tayna.wav
+14892 612abc4baa9a media/ru.lex.city.tam.wav
+14892 cb03192aa950 media/ru.lex.home.bank.wav
+149804 e96e091624a2 media/ru.sent.cp.p39.wav
+15404 75a9c143177a media/ru.lex.critical3.isk.wav
+15404 d148d94b11a9 media/ru.lex.media.trend.wav
+15404 d7d6e1cebdcb media/ru.lex.study4.styk.wav
+15916 0af2d6021c3c media/ru.lex.messages2.vyvod.wav
+15916 44372ca3a22c media/ru.lex.housing.shum.wav
+15916 685a9790470c media/ru.lex.learning.keys.wav
+15916 72ac7748fb99 media/ru.lex.personal.ty.wav
+15916 99e9993defa7 media/ru.lex.media.klik.wav
+15916 c03203c0017d media/ru.lex.travel.ves.wav
+15916 c36fa909bd58 media/ru.lex.timeplans.mart.wav
+15916 f2626d9fe69b media/ru.lex.routines.noch.wav
+16428 0b446acfbb67 media/ru.lex.prof.grant.wav
+16428 b3b2fb092a8b media/ru.lex.instructions.vint.wav
+16428 c9782a089e5a media/ru.lex.work.norma.wav
+16428 efdfc415e0e8 media/ru.lex.family.nash.wav
+16428 fcc6f0fb04c0 media/ru.contrast.voicing.zhsh-0.wav
+16940 0ce187f4f49c media/ru.lex.summary2.proba.wav
+16940 19c461719cf5 media/ru.lex.routines.myt.wav
+16940 3a6262f58caf media/ru.lex.narration2.ryadom.wav
+16940 4f51bcb912d4 media/ru.lex.rel.dolg.wav
+16940 590207d8fcf2 media/ru.lex.cult.shlem.wav
+16940 e0f959442a5f media/ru.lex.media.blog.wav
+16940 e20aed275bb7 media/ru.contrast.voicing.gk-1.wav
+16940 f35486a86b2c media/ru.lex.argue.verit.wav
+17452 2657171317b6 media/ru.lex.family.syn.wav
+17452 5612995febd8 media/ru.contrast.voicing.dt-1.wav
+17452 60bb5cc8d57e media/ru.lex.summary2.kratko.wav
+17452 688f32119be5 media/ru.lex.study3.tochnyy.wav
+17452 7ec75493a729 media/ru.lex.summary2.list.wav
+17452 e36118d8b6b4 media/ru.lex.rel.spor.wav
+17452 e86aed1ed391 media/ru.lex.family.vremya.wav
+17452 f34f2a256514 media/ru.lex.media.layk.wav
+17456 c3b6897656aa sentences/content-parity-2026-10-12.jsonl
+17964 0e3c1bab80b0 media/ru.contrast.voicing.zhsh-1.wav
+17964 2035bb862839 media/ru.lex.synthesis2.klass.wav
+17964 6a408a7a8249 media/ru.lex.media.strim.wav
+17964 74af44c61404 media/ru.lex.home.most.wav
+17964 a5a6dbae4660 media/ru.lex.shopping.novyy.wav
+17964 a885f8411cbf media/ru.lex.summary.termin.wav
+17964 ac02b004c10f media/ru.lex.synthesis2.sloy.wav
+17964 d4f678298fd6 media/ru.lex.home.okno.wav
+17964 ebfe5b6337a9 media/ru.lex.argue4.prochnyy.wav
+17964 f50f4abf86aa media/ru.lex.messages.dolzhen.wav
+18476 125305997c9f media/ru.lex.wellbeing.son.wav
+18476 58932de14fec media/ru.lex.study2.duga.wav
+18476 8d850d25f629 media/ru.lex.shopping.shapka.wav
+18476 9501a1a8316a media/ru.lex.comparisons.lushche.wav
+18476 a55b2d0e7d2b media/ru.lex.respect.takt.wav
+18476 ce5daca03398 media/ru.lex.wellbeing.vrach.wav
+18476 de42499a0c1a media/ru.lex.timeplans.zhdat.wav
+18476 ee6a3c0441d1 media/ru.lex.pastevents.redko.wav
+18988 16f8ed7b0883 media/ru.lex.prof.spad.wav
+18988 3d4bc6295acb media/ru.lex.critical2.nakal.wav
+18988 438a6ec93eea media/ru.lex.food.schet.wav
+18988 67c7c4536600 media/ru.lex.shopping.dorogoy.wav
+18988 71dadc34705f media/ru.lex.wellbeing.travma.wav
+18988 dcdd8558c10c media/ru.lex.sci.otliv.wav
+18988 f546681183ed media/ru.lex.pastevents.kupit.wav
+18988 f9f5edd46b2b media/ru.lex.work.stazh.wav
+19500 08b1a8784569 media/ru.lex.problems2.blank.wav
+19500 1f72149e021e media/ru.lex.argue4.nazhim.wav
+19500 22b6644ae8c7 media/ru.lex.socialplans.stol2.wav
+19500 24cfc3924334 media/ru.lex.travel.ruchka2.wav
+19500 26530a6cb7a1 media/ru.lex.future.pozhe.wav
+19500 2d64376c7df6 media/ru.lex.shopping.tsvet.wav
+19500 3aa7aa345cb8 media/ru.lex.city.vkhod.wav
+19500 511354a93802 media/ru.lex.sci.vzlom.wav
+19500 52b607a5e79c media/ru.lex.problems2.adres.wav
+19500 53db1ef8952a media/ru.lex.synthesis2.plast.wav
+19500 65e94bdf7716 media/ru.lex.home.kurtka.wav
+19500 79cf75d0504f media/ru.lex.routines.pisat.wav
+19500 c790e6360114 media/ru.lex.style.kuplet.wav
+19500 c7ad10456ce5 media/ru.lex.workstudy.shans.wav
+19500 df2aa7f87e3e media/ru.lex.problems2.shtraf.wav
+19500 e601404e3730 media/ru.lex.critical.model.wav
+19500 e93dec52bd13 media/ru.lex.pastevents.znat.wav
+19500 fb28771c78fa media/ru.lex.critical.rod.wav
+20012 64e0bf4be8a6 media/ru.lex.synthesis.diktor.wav
+20012 7cbbe988bdfa media/ru.lex.family.yego.wav
+20012 8f1ecd924684 media/ru.lex.family.muzh.wav
+20012 9d9aa2b05bf6 media/ru.lex.pastevents.znal.wav
+20012 aa6f3d9b23da media/ru.lex.shopping.staryy.wav
+20012 ac7707fdec64 media/ru.lex.narration2.zont.wav
+20012 e077e52929cb media/ru.lex.experiences.legko.wav
+20012 ea0340d0166a media/ru.lex.soc.vznos.wav
+20012 ef2e0eb58d07 media/ru.lex.study4.izlom.wav
+20012 f3fbdfb58cbe media/ru.lex.work.vypusk.wav
+20524 04ba75743b3a media/ru.lex.culture.film.wav
+20524 1d2b32a260d1 media/ru.lex.services.sdacha.wav
+20524 38e3f16e7534 media/ru.lex.narration2.sled.wav
+20524 3ef7fc18b72e media/ru.lex.home.krovat.wav
+20524 4fc9e98318d2 media/ru.lex.family.dengi.wav
+20524 582753d8a767 media/ru.lex.travel.viza.wav
+20524 785ae5394ff7 media/ru.lex.critical2.shkola.wav
+20524 804c1a45078e media/ru.lex.services.otdel.wav
+20524 a7c43ea0c6c2 media/ru.lex.culture.priz.wav
+20524 a9f2cfe9cde4 media/ru.lex.summary2.masshtab.wav
+20524 d5ad886ad8dc media/ru.lex.prof.nalog.wav
+20524 d8d78b8aeae2 media/ru.lex.workstudy.srok.wav
+20524 e01854f8046f media/ru.lex.culture.tancor.wav
+20524 e78fb9fd9302 media/ru.lex.socialplans.zhdem.wav
+21036 052d48b99bfe media/ru.lex.family.deti.wav
+21036 7c31616bb936 media/ru.lex.narration2.vzglyad.wav
+21036 7ef20de5ffa3 media/ru.lex.prof.sbor.wav
+21036 86b2da466348 media/ru.lex.problems.master.wav
+21036 8d9f72e88824 media/ru.lex.pastevents.uiyti.wav
+21036 a36bca3a8473 media/ru.lex.problems.vernut.wav
+21036 af82eba3e35e media/ru.lex.synthesis2.mgla.wav
+21036 b0ea027b729f media/ru.lex.timeplans.prazdnik.wav
+21036 b605edfacb19 media/ru.lex.pastevents.delat.wav
+21036 ca880ed4b7f0 media/ru.lex.sci.smog.wav
+21036 d06cdc1d0d4d media/ru.lex.instructions.gvozd.wav
+21036 ed8a92caf9a1 media/ru.lex.problems.metod.wav
+21036 ff9ef06b3d69 media/ru.lex.family.tvoy.wav
+21044 0e49fe25b3d7 media/ru.lex.rel.byt.wav
+21548 060075bb1e64 media/ru.lex.city.centr.wav
+21548 1de2e2f051ac media/ru.lex.problems2.grafik.wav
+21548 23ea018d8700 media/ru.lex.shopping.sdacha.wav
+21548 6775a6f8c4ce media/ru.lex.socialplans.cvety.wav
+21548 71b895e328fa media/ru.lex.prof.ukaz.wav
+21548 90d41b012f5a media/ru.lex.comparisons.myagche.wav
+21548 92bfc8a60832 media/ru.lex.everyday.dom.wav
+21548 ab384ea9aef7 media/ru.lex.learning.printsip.wav
+21548 ae7ae944680e media/ru.lex.numbers-time.devyat.wav
+21548 c689e1c17ca7 media/ru.lex.prof.avans.wav
+21548 e349a6cc4da3 media/ru.lex.city.zdes.wav
+21548 e39f60e0144c media/ru.lex.workstudy.navyk.wav
+21548 f5e55546000c media/ru.lex.numbers-time.shest.wav
+22060 009cd0ce408f media/ru.lex.critical2.shifr.wav
+22060 4f01c98f747d media/ru.lex.writing.shrift.wav
+22060 6cc09f117d01 media/ru.lex.media.kanal.wav
+22060 8696207eb308 media/ru.lex.instructions.shag.wav
+22060 ccae0fa1890d media/ru.lex.writing.shtamp.wav
+22060 e0eea1f1e567 media/ru.lex.wellbeing.spat.wav
+22060 e8e5b0c7b0ac media/ru.lex.synthesis4.reestr.wav
+22060 ecb690a53955 media/ru.lex.pastevents.kogda.wav
+22572 13f3adfab585 media/ru.lex.stories202611.rasti.wav
+22572 1ba83e454fd7 media/ru.lex.summary2.ssylka.wav
+22572 1f30bd859210 media/ru.lex.future2.strast.wav
+22572 33b14db9f681 media/ru.lex.routines.god.wav
+22572 3786a4e2127b media/ru.lex.narration.sperva.wav
+22572 416f9082b7d0 media/ru.lex.workstudy.proekt.wav
+22572 6d3bbf1cbbe0 media/ru.lex.travel2.yazyk.wav
+22572 8800ee67e271 media/ru.lex.neg.boykot.wav
+22572 92e94dda15ff media/ru.lex.feelings.zhest.wav
+22572 a95ddaa762a3 media/ru.lex.argue3.defis.wav
+22572 e7dc2d75c86b media/ru.lex.prof.lgota.wav
+22572 f8d9686cc980 media/ru.lex.family.lyubit.wav
+23084 0ce61d3e497b media/ru.lex.work.stanok.wav
+23084 25181cda1b05 media/ru.lex.travel.passport.wav
+23084 3422c5334290 media/ru.lex.critical.svyaz.wav
+23084 42fb8b84f8a8 media/ru.lex.comparisons.klassnyi.wav
+23084 4332c95647d6 media/ru.lex.experiences.sovest.wav
+23084 6aae1d936e78 media/ru.lex.neg.slogan.wav
+23084 766d7993c760 media/ru.lex.comparisons.slashche.wav
+23084 78a2aaec8619 media/ru.lex.messages2.spros.wav
+23084 94b8cbc084c2 media/ru.lex.work.sroki.wav
+23084 9d6444b90571 media/ru.lex.sci.sbros.wav
+23084 b2f549840e9f media/ru.lex.critical4.bred.wav
+23084 ec34e2616463 media/ru.lex.culture.poet.wav
+23444 5f927e84d170 media/ru.lex.feelings.styd.wav
+23596 109c791b555c media/ru.lex.housing.svet.wav
+23596 153bea8b2650 media/ru.lex.synthesis3.arbitr.wav
+23596 2132cd80aebd media/ru.lex.sci.pusk.wav
+23596 35bd3fdc01bc media/ru.lex.shopping.skidka.wav
+23596 403efe321d72 media/ru.lex.housing.leika.wav
+23596 4619386a5535 media/ru.lex.work.defekt.wav
+23596 50c500888def media/ru.lex.workstudy.opyt.wav
+23596 7fb1ed1d88d3 media/ru.lex.travel2.nayti.wav
+23596 8d07937795d6 media/ru.lex.narration2.svetly.wav
+23596 a614f29cce97 media/ru.lex.synthesis4.fayl.wav
+23596 d998c9d77a82 media/ru.lex.study2.epos.wav
+23596 ed1b5cea9fe3 media/ru.lex.opinions.cifra.wav
+24108 452e4ebbdb11 media/ru.lex.argue4.slabyy.wav
+24108 6c211bb85e9c media/ru.lex.feelings.toska.wav
+24108 6f59bb14ab67 media/ru.lex.personal.skolko.wav
+24108 e14a0fe151f5 media/ru.lex.study4.splav.wav
+24620 0b0ad36430a6 media/ru.lex.cult.zalost.wav
+24620 0b4df8f2e004 media/ru.lex.personal.pochta.wav
+24620 66cf7ef88f58 media/ru.lex.problems.trudnost.wav
+24620 7526d9063b25 media/ru.lex.family.druzya.wav
+24620 9c2bad0a5f08 media/ru.lex.study2.moschnost.wav
+24620 a9cb23ba57f0 media/ru.lex.style.argo.wav
+24620 d3663fbcbc94 media/ru.lex.summary2.vmesto.wav
+24620 e2dcfa709265 media/ru.lex.messages.zanyat.wav
+24620 f8bee97bb536 media/ru.lex.study3.dostup.wav
+25132 35108f8212e8 media/ru.lex.rel.suprug.wav
+25132 5337d0044f24 media/ru.lex.messages2.mechtat.wav
+25132 58c05666de0b media/ru.lex.argue.sudite.wav
+25132 79e21a7edce6 media/ru.lex.sci.sensor.wav
+25132 81aa8f44fe71 media/ru.lex.respect.derzost.wav
+25132 dfdcb7cf3844 media/ru.lex.instructions.otkryt.wav
+25244 d8c667e70e0f media/ru.lex.critical3.fejk.wav
+25644 02b00a4048df media/ru.lex.sci.vnedryat.wav
+25644 16e794203c67 media/ru.lex.style.lstec.wav
+25644 212e20aacc25 media/ru.lex.messages2.vspomnit.wav
+25644 390424f395fb media/ru.lex.narration2.stroiny.wav
+25644 4e2e694575cd media/ru.lex.shopping.sharf.wav
+25644 9873a398d837 media/ru.lex.style.skobki.wav
+25644 a9be94e1dfb4 media/ru.lex.culture.zritel.wav
+25644 b7257ac06832 media/ru.lex.style.vstavlyat.wav
+25644 bca67b086ed0 media/ru.lex.future2.vzvesit.wav
+25644 c39eca8fda37 media/ru.lex.food.hleb.wav
+25644 c5609dcbfbba media/ru.lex.learning.slovar.wav
+25644 d4cc7864ccdd media/ru.lex.cult.obshchnost.wav
+25644 d5792012f32b media/ru.lex.personal.vozrast.wav
+25644 d7348dff4f55 media/ru.lex.learning.podkhod.wav
+26156 072758826c15 media/ru.contrast.palatalization.brat-0.wav
+26156 2d40935a6386 media/ru.lex.synthesis2.karkas.wav
+26156 39e91ce5042c media/ru.lex.housing.shlang.wav
+26156 49cec2f32e00 media/ru.lex.food.sahar.wav
+26156 707263b414e5 media/ru.lex.workstudy.dostich.wav
+26156 7720d10a372d media/ru.lex.numbers-time.pyat.wav
+26156 7fd8e6b4b8cc media/ru.lex.summary.akcent.wav
+26156 b00e87245430 media/ru.lex.experiences.skuchno.wav
+26156 d09d4693f71a media/ru.lex.feelings.razlad.wav
+26156 d5cfa7ebf132 media/ru.lex.synthesis2.sketch.wav
+26156 da47b43c5502 media/ru.lex.routines.zavtrak.wav
+26156 fd8a286e8f17 media/ru.lex.sci.montazh.wav
+26444 a4f56cc1673e media/ru.lex.critical2.zhanr.wav
+26668 1a1778ba1171 media/ru.lex.style.sveryat.wav
+26668 29045fb0e216 media/ru.lex.soc.skvoznoy.wav
+26668 2cd820f043af media/ru.lex.future2.shodstvo.wav
+26668 9ab459099b40 media/ru.lex.instructions.sredstvo.wav
+26668 d6c64377a057 media/ru.lex.critical2.posyl.wav
+26668 fd48f551c9d2 media/ru.lex.messages2.pozdno.wav
+27044 a4f69fa08c66 media/ru.lex.workstudy.kursy.wav
+27180 049501a05612 media/ru.lex.study2.kontur.wav
+27180 06f574d43726 media/ru.lex.neg.shantazh.wav
+27180 41eb2a8cc914 media/ru.lex.city.fontan.wav
+27180 50c304548c50 media/ru.lex.critical4.vzdor.wav
+27180 66a64e2dd2da media/ru.lex.critical2.konflikt.wav
+27180 6cd7d300d775 media/ru.lex.messages.poka.wav
+27180 7a28f98cde33 media/ru.lex.neg.otpor.wav
+27180 83dca242d917 media/ru.lex.socialplans.doma.wav
+27180 9854a55764a2 media/ru.lex.routines.vsegda.wav
+27180 a2aaa170ce30 media/ru.lex.summary.shtrih.wav
+27692 38059370c22b media/ru.lex.city.marshrut.wav
+27692 4b7de3b61746 media/ru.lex.instructions.derzhat.wav
+27692 7a19a37008f8 media/ru.lex.nature.zvezda.wav
+27692 7c1714391c3f media/ru.lex.messages.konvert.wav
+27692 95713080a212 media/ru.lex.stories202611.zontik.wav
+27692 9b04c2acce63 media/ru.lex.everyday.drug.wav
+27692 b67f2afd03ab media/ru.lex.home.palto.wav
+27692 d25bff961d98 media/ru.lex.services.spravka.wav
+27692 dd637cab616f media/ru.lex.pastevents.sdelat.wav
+27692 e19ec5a9543b media/ru.lex.summary.kratkost.wav
+28204 13354ad68374 media/ru.lex.family.lyudi.wav
+28204 42d85b58f466 media/ru.lex.media.skandal.wav
+28204 62180fd271d4 media/ru.lex.nature.les.wav
+28204 694886adb66e media/ru.lex.timeplans.vstrecha.wav
+28244 05edffd6eea0 media/ru.lex.personal.sorok.wav
+28716 145a14b2dc17 media/ru.lex.timeplans.siurpriz.wav
+28716 329cd93f4c06 media/ru.lex.feelings.sarkazm.wav
+28716 ba3b7aed374e media/ru.lex.family.vnuk.wav
+28716 bf0dfc6a86d2 media/ru.lex.experiences.smelyi.wav
+28716 cb485b7c4414 media/ru.lex.feelings.plakat.wav
+28844 8b34709c8ef2 media/ru.lex.critical3.vbros.wav
+29228 142d6c0dd8b4 media/ru.lex.sci.kompost.wav
+29228 e5069a8b31af media/ru.lex.argue2.razbros.wav
+29740 a821a0d0b5f6 media/ru.lex.synthesis2.etyud.wav
+29740 bad2f54c1df5 media/ru.lex.travel.taksy.wav
+30044 04703d2c6dd0 media/ru.lex.writing.kursore.wav
+30252 1effc1d11848 media/ru.lex.routines.chistit.wav
+30252 4006b85d4b43 media/ru.lex.study4.izgib.wav
+30252 f8f78b815e31 media/ru.lex.home.dver.wav
+30764 039905f7d9a1 media/ru.lex.summary.obzor.wav
+30764 8b501b16a3e8 media/ru.lex.synthesis2.traktat.wav
+31276 5ccf545cbd0a media/ru.lex.family.brat.wav
+31788 b84f8f257f2e media/ru.lex.argue3.otnud.wav
+32812 97b8c48a4e46 media/ru.lex.housing.skvoznyak.wav
+33324 2cefb6fb036c media/ru.lex.pastevents.proshlyy.wav
+33324 d9fec5d1361e media/ru.lex.home.chashka.wav
+33836 7bf40052a7da media/ru.lex.food.kholshch.wav
+34348 afa5c1932606 media/ru.lex.style.szhatost.wav
+34860 928464316de0 media/ru.lex.personal.dvadtsat.wav
+34860 cbf1288e6069 media/ru.lex.summary.podtekst.wav
+35884 9304bbb44b43 media/ru.lex.argue2.slichat.wav
+36396 5b4a9c2927f1 media/ru.lex.workstudy.vozrast.wav
+36396 9cc4d63f4e5f media/ru.lex.critical2.robkiy.wav
+36908 e383b798644d media/ru.lex.cult.komizm.wav
+36908 f4c659b47535 media/ru.lex.housing.shvabra.wav
+37420 82a232019b66 media/ru.lex.cult.lirizm.wav
+37932 08a56f49463f media/ru.lex.work.protsess.wav
+4067487 d6461525896a media/manifest.jsonl
+485789 0d76e7a06fa9 media/words.jsonl
+49964 718aeef3c836 media/ru.lex.messages2.napisat.wav
+69164 67e0682862ec media/ru.lex.pastevents.pisat.wav
+77074 4a939618934a lexicon/shopping.jsonl
+792 c61f5b481379 stories/podarok-dlya-mamy.yaml
+80915 2aa0a622709f lexicon/messages2.jsonl
+81268 0299201dd0d1 lexicon/pastevents.jsonl
+87892 f53508bfefdf lexicon/routines.jsonl
+946 65f89156908b manifest.yaml
+96433 8d31151ef73c media/labels.jsonl
+9772 b95fd5a85640 media/ru.lex.numbers-time.tri.wav
+removed in 0.5.4:
+103724 272eadadeec8 media/ru.lex.messages.dolzhen.wav
+103724 2ad2513c193f media/ru.lex.feelings.sarkazm.wav
+103724 54e9b67fdfc5 media/ru.lex.synthesis2.etyud.wav
+103724 59907d6f0d07 media/ru.lex.media.kanal.wav
+103724 5b928a6326b2 media/ru.lex.shopping.skidka.wav
+103724 5c71a944bd21 media/ru.lex.culture.zritel.wav
+103724 9aa9a42a5a35 media/ru.lex.argue.sudite.wav
+103724 a75d7ee76907 media/ru.lex.numbers-time.devyat.wav
+103724 c3593de4bfdf media/ru.lex.messages.zanyat.wav
+103724 ca7cc63caeef media/ru.lex.work.norma.wav
+103724 e57eab78683c media/ru.lex.prof.avans.wav
+138284 b0381dd39f80 media/ru.sent.cp.p39.wav
+17215 3a15a140c27a sentences/content-parity-2026-10-12.jsonl
+23596 7bb42522dc8b media/ru.lex.shopping.dorogoy.wav
+4072238 1dfe08f0610e media/manifest.jsonl
+485789 60dc8a9616f0 media/words.jsonl
+49964 2e45e58c3938 media/ru.lex.everyday.dom.wav
+49964 31cfac4d5b61 media/ru.lex.prof.sbor.wav
+49964 44ef3b975ccd media/ru.lex.study4.klej.wav
+49964 4b353d06b258 media/ru.lex.media.strim.wav
+49964 4c7dfce82ea0 media/ru.lex.nature.les.wav
+49964 50655cbbcac1 media/ru.lex.messages2.spros.wav
+49964 50ba45d07297 media/ru.lex.family.nash.wav
+49964 5b473cac7591 media/ru.contrast.palatalization.brat-0.wav
+49964 62f49a8345e0 media/ru.lex.media.layk.wav
+49964 6404dd98dcd5 media/ru.lex.wellbeing.vrach.wav
+49964 6f5e94ba2ad6 media/ru.lex.housing.shlang.wav
+49964 74fd11278a2b media/ru.lex.synthesis2.mgla.wav
+49964 75ae506006f0 media/ru.lex.socialplans.stol2.wav
+49964 789e8eb2f281 media/ru.lex.future2.strast.wav
+49964 84de79f8d252 media/ru.lex.sci.smog.wav
+49964 87b9e7799fbd media/ru.lex.food.schet.wav
+49964 98987484c8e2 media/ru.lex.personal.ty.wav
+49964 a4d1f5f6ed1f media/ru.lex.summary2.list.wav
+49964 aed5af6f3a79 media/ru.lex.instructions.vint.wav
+49964 afd1684a44ae media/ru.lex.workstudy.shans.wav
+49964 b026fc10e5ab media/ru.lex.study4.styk.wav
+49964 b40a005e8452 media/ru.contrast.voicing.dt-1.wav
+49964 d5d1e3ebaf80 media/ru.lex.writing.shtamp.wav
+49964 df21cadfdde8 media/ru.lex.sci.sbros.wav
+49964 ef7409625bd9 media/ru.lex.feelings.styd.wav
+49964 f4eaae5279d3 media/ru.lex.home.dver.wav
+49964 f625dd2348a8 media/ru.lex.family.muzh.wav
+53804 341c4e0dd121 media/ru.lex.rel.spor.wav
+53804 377aea0c45e3 media/ru.lex.routines.god.wav
+53804 576eae1cd768 media/ru.lex.learning.keys.wav
+53804 5be4314e8df4 media/ru.lex.housing.kran.wav
+53804 607e70537c16 media/ru.lex.critical3.vbros.wav
+53804 6997b2666b9b media/ru.lex.problems2.shtraf.wav
+53804 725af443f4cd media/ru.lex.sci.pusk.wav
+53804 7f5502b4f22f media/ru.lex.personal.ya.wav
+53804 899d360cb48d media/ru.lex.personal.my.wav
+53804 9355c7ede8d5 media/ru.lex.critical.svyaz.wav
+53804 96a0ce743d1e media/ru.lex.culture.film.wav
+53804 9872cd226805 media/ru.lex.synthesis2.sketch.wav
+53804 aaed3d579563 media/ru.lex.style.lstec.wav
+53804 b88475d6be65 media/ru.lex.family.tvoy.wav
+53804 c7364acda096 media/ru.lex.city.zdes.wav
+53804 c795536506a0 media/ru.lex.soc.vznos.wav
+53804 c80aab2dcd0c media/ru.lex.everyday.drug.wav
+53804 c9f0f027ab88 media/ru.lex.rel.mir.wav
+53804 cd46dc7419a2 media/ru.lex.wellbeing.spat.wav
+53804 d1780626370c media/ru.lex.critical4.bred.wav
+53804 dd30cb97cb7d media/ru.lex.numbers-time.tri.wav
+53804 f2382b030ddc media/ru.lex.instructions.shag.wav
+53804 f93f019f9433 media/ru.lex.routines.myt.wav
+55724 a5b551e5953a media/ru.lex.media.klik.wav
+57644 0c71aa8ea2de media/ru.lex.synthesis2.klass.wav
+57644 2457170f333a media/ru.lex.critical3.fejk.wav
+57644 32fbb8161be6 media/ru.lex.family.syn.wav
+57644 38b6a4acca64 media/ru.lex.respect.takt.wav
+57644 3ec4bc48736c media/ru.lex.pastevents.znat.wav
+57644 425a966f2c46 media/ru.lex.socialplans.zhdem.wav
+57644 4526fce4e582 media/ru.lex.home.most.wav
+57644 512db5ee08ec media/ru.lex.wellbeing.son.wav
+57644 54de6767c934 media/ru.lex.services.schet.wav
+57644 559e9e6e20f6 media/ru.lex.media.trend.wav
+57644 7f0395bf3de4 media/ru.lex.food.hleb.wav
+57644 8633d19b55dc media/ru.lex.messages2.napisat.wav
+57644 89446a44a56d media/ru.lex.narration2.zont.wav
+57644 af608706efa2 media/ru.lex.rel.dolg.wav
+57644 b8cdbdc59562 media/ru.lex.narration2.sled.wav
+57644 f18391f64acd media/ru.lex.critical2.zhanr.wav
+61484 15478b10b633 media/ru.lex.housing.svet.wav
+61484 5477982c5d7f media/ru.lex.synthesis4.fayl.wav
+61484 5f3811d14cde media/ru.lex.style.tkan.wav
+61484 607329a51ee4 media/ru.lex.timeplans.mart.wav
+61484 6f591fa5c06e media/ru.lex.personal.kak.wav
+61484 92e218f58281 media/ru.lex.feelings.zhest.wav
+61484 9715aba8f821 media/ru.lex.travel.ves.wav
+61484 da6e7ea11a0d media/ru.lex.cult.shlem.wav
+61484 f27989ed1753 media/ru.lex.numbers-time.shest.wav
+62924 eb22bb87ac88 media/ru.lex.home.bank.wav
+64844 e0b86fb670b6 media/ru.lex.narration2.vzglyad.wav
+65324 166626117ca4 media/ru.lex.city.centr.wav
+65324 229d59eee700 media/ru.lex.prof.grant.wav
+65324 569794f154fc media/ru.lex.work.stazh.wav
+65324 64b8d561a226 media/ru.lex.comparisons.chem.wav
+65324 6842c18b809f media/ru.lex.city.tam.wav
+65324 7e00e5fb9265 media/ru.lex.numbers-time.pyat.wav
+65324 b8135a9fa8d3 media/ru.contrast.voicing.gk-1.wav
+65324 c6bb7d437efc media/ru.lex.media.blog.wav
+65324 e7933b871e6e media/ru.lex.culture.priz.wav
+65324 ec495ddb5240 media/ru.lex.food.kholshch.wav
+67244 a0148d4bea65 media/ru.lex.summary.shtrih.wav
+69164 0840882dcbbe media/ru.lex.writing.shrift.wav
+69164 3f1419014246 media/ru.lex.family.brat.wav
+69164 51332e5d544a media/ru.lex.family.vnuk.wav
+69164 75e171c1cd38 media/ru.lex.synthesis2.plast.wav
+69164 9393727bcb44 media/ru.lex.workstudy.srok.wav
+69164 9f202b2c9835 media/ru.lex.housing.shum.wav
+69164 be720e49ba3b media/ru.lex.routines.noch.wav
+69164 c2b4cee794a6 media/ru.lex.prof.spad.wav
+69164 c4ed2be1e173 media/ru.lex.critical.rod.wav
+69164 d1a046a74f02 media/ru.lex.critical2.shifr.wav
+71084 8616461e109d media/ru.lex.feelings.razlad.wav
+71564 bf44a9d13982 media/ru.lex.prof.nalog.wav
+72524 d2b045b53fab media/ru.lex.critical3.isk.wav
+73004 07450c4c8e8f media/ru.lex.summary2.kratko.wav
+73004 15b4b5b344ce media/ru.lex.synthesis2.traktat.wav
+73004 173fa72d859a media/ru.lex.critical2.nakal.wav
+73004 2ed5c3d0efab media/ru.lex.workstudy.plan2.wav
+73004 3e52aa9e4050 media/ru.lex.learning.podkhod.wav
+73004 40832733a8e7 media/ru.lex.problems.master.wav
+73004 430a20c38025 media/ru.lex.shopping.sharf.wav
+73004 4cc9c1fef95b media/ru.lex.study3.tayna.wav
+73004 4e3e0b3ecd77 media/ru.lex.argue2.slichat.wav
+73004 55e6ca50b022 media/ru.lex.shopping.tsvet.wav
+73004 5cd4209c7190 media/ru.lex.family.yego.wav
+73004 89c193602604 media/ru.lex.personal.sorok.wav
+73004 9189e958e8b6 media/ru.contrast.voicing.zhsh-0.wav
+73004 94b512e71eb0 media/ru.lex.synthesis.diktor.wav
+73004 95be7862aec1 media/ru.lex.sci.montazh.wav
+73004 960d6ded19a4 media/ru.lex.study4.splav.wav
+73004 99bacd17eee8 media/ru.lex.summary.kratkost.wav
+73004 a40cffcc28ad media/ru.lex.study4.izlom.wav
+73004 a94e5c385e3b media/ru.lex.study2.duga.wav
+73004 aa9bf2343d2d media/ru.lex.experiences.sovest.wav
+73004 b43e12a5b6b7 media/ru.lex.instructions.sredstvo.wav
+73004 b97ad494d865 media/ru.lex.learning.printsip.wav
+73004 bdefd938d723 media/ru.lex.city.fontan.wav
+73004 c023359573ad media/ru.lex.experiences.smelyi.wav
+73004 c3077e10e54d media/ru.lex.work.vypusk.wav
+73004 cf1c42a2a6b3 media/ru.lex.style.sveryat.wav
+73004 e1d3d3b599e3 media/ru.lex.routines.pisat.wav
+73004 ea7835a6d923 media/ru.lex.pastevents.proshlyy.wav
+73004 f09cb081f7cd media/ru.lex.cult.obshchnost.wav
+73004 f51ab57c919c media/ru.lex.timeplans.zhdat.wav
+73004 f613ae99dcd7 media/ru.lex.critical2.robkiy.wav
+73004 f69661f9dd92 media/ru.lex.summary.podtekst.wav
+73004 fb3e8efd968c media/ru.lex.shopping.novyy.wav
+76804 77219998935e lexicon/shopping.jsonl
+76844 07ebc1ec978a media/ru.lex.synthesis2.blok.wav
+76844 0c6c6d8fee6f media/ru.lex.housing.skvoznyak.wav
+76844 10ce25527855 media/ru.lex.travel.viza.wav
+76844 10d3b2ef2bed media/ru.lex.media.post.wav
+76844 12e7969e5ca7 media/ru.lex.timeplans.siurpriz.wav
+76844 1aa15988b9ec media/ru.lex.travel.passport.wav
+76844 28eb0b775b20 media/ru.lex.synthesis3.arbitr.wav
+76844 2f21aa4f08ea media/ru.lex.style.vstavlyat.wav
+76844 337729a8f9a9 media/ru.lex.cult.komizm.wav
+76844 3a3603c6d193 media/ru.lex.pastevents.znal.wav
+76844 3baded51c0e6 media/ru.lex.pastevents.delat.wav
+76844 456f4501272b media/ru.lex.city.marshrut.wav
+76844 571cca4d6b2d media/ru.lex.shopping.staryy.wav
+76844 5891ef0bda53 media/ru.lex.travel2.yazyk.wav
+76844 5f41e72d0121 media/ru.lex.narration.sperva.wav
+76844 63882cafcd1f media/ru.lex.pastevents.kupit.wav
+76844 63caaccbf885 media/ru.lex.work.defekt.wav
+76844 6f5883f7e46b media/ru.lex.summary2.vmesto.wav
+76844 741679c6ef27 media/ru.lex.pastevents.kogda.wav
+76844 7aa21844e177 media/ru.lex.problems2.blank.wav
+76844 7c0506c51d4e media/ru.lex.work.stanok.wav
+76844 7edac2f1648d media/ru.lex.sci.vzlom.wav
+76844 8c24b0abf80e media/ru.lex.personal.pochta.wav
+76844 8de424bf4737 media/ru.lex.respect.derzost.wav
+76844 923767856dcc media/ru.lex.summary.akcent.wav
+76844 929cbbbb432b media/ru.lex.work.sroki.wav
+76844 9469f1f006c5 media/ru.lex.neg.shantazh.wav
+76844 950f41ba8655 media/ru.lex.style.szhatost.wav
+76844 a90b714bc21e media/ru.lex.personal.dvadtsat.wav
+76844 a9884ae4e054 media/ru.lex.instructions.derzhat.wav
+76844 ab284388df41 media/ru.contrast.palatalization.luk-0.wav
+76844 cb392e505d76 media/ru.lex.messages.konvert.wav
+76844 cdd11916b6d7 media/ru.lex.rel.byt.wav
+76844 ce7f3f10d65f media/ru.lex.messages.poka.wav
+76844 d7180380a27e media/ru.lex.work.protsess.wav
+76844 da6f1a8eec8a media/ru.lex.comparisons.slashche.wav
+76844 db2d962a1829 media/ru.lex.problems2.adres.wav
+76844 dc6dd9a29d74 media/ru.lex.learning.slovar.wav
+76844 ee7cdb493189 media/ru.lex.services.spravka.wav
+76844 fd51011b0636 media/ru.lex.critical4.vzdor.wav
+76844 fd7a82155112 media/ru.lex.comparisons.klassnyi.wav
+78764 09a9f3286095 media/ru.lex.home.palto.wav
+78764 abe1bd3f9805 media/ru.lex.pastevents.pisat.wav
+792 94db5068ab5a stories/podarok-dlya-mamy.yaml
+79244 b6accf6f9df4 media/ru.lex.sci.sensor.wav
+80628 1722ecc3aee5 lexicon/messages2.jsonl
+80684 02b04c747ae7 media/ru.lex.summary2.proba.wav
+80684 03c433cd2d01 media/ru.lex.family.druzya.wav
+80684 05dfa02327c3 media/ru.lex.comparisons.myagche.wav
+80684 05e9bcd56f0f media/ru.lex.pastevents.redko.wav
+80684 06c7433afb21 media/ru.lex.critical2.shkola.wav
+80684 173844c93760 media/ru.lex.housing.shvabra.wav
+80684 32a9df9d5a58 media/ru.lex.socialplans.doma.wav
+80684 35773a018a85 media/ru.lex.timeplans.vstrecha.wav
+80684 39a2c7d65ffe media/ru.lex.experiences.legko.wav
+80684 4e008054fd68 media/ru.lex.sci.otliv.wav
+80684 58aeabdb9886 media/ru.lex.workstudy.proekt.wav
+80684 6a42a7b87954 media/ru.lex.argue.verit.wav
+80684 6bf15dabb84f media/ru.lex.family.dengi.wav
+80684 751f825a171c media/ru.lex.home.okno.wav
+80684 82bd43bfa26d media/ru.lex.study3.dostup.wav
+80684 86eda5152a36 media/ru.lex.style.kuplet.wav
+80684 95eea5ae6266 media/ru.lex.city.vkhod.wav
+80684 9b48e9404ad2 media/ru.lex.neg.slogan.wav
+80684 a1889c4fd8d9 media/ru.lex.home.krovat.wav
+80684 a7b825cc68eb media/ru.lex.instructions.gvozd.wav
+80684 a93afdc2f8c2 media/ru.contrast.voicing.zhsh-1.wav
+80684 acb6884d3b1d media/ru.lex.writing.kursore.wav
+80684 b8c068e2b59e media/ru.lex.rel.suprug.wav
+80684 c93a37e47e34 media/ru.lex.synthesis2.sloy.wav
+80684 ce3582540904 media/ru.lex.home.chashka.wav
+80684 d25dc7d922ba media/ru.lex.nature.zvezda.wav
+80684 d5fe8518e30f media/ru.lex.problems.vernut.wav
+80684 d67de61d5093 media/ru.lex.prof.ukaz.wav
+80684 d8b598b1f64a media/ru.lex.synthesis4.reestr.wav
+80684 da3c55c0b2d6 media/ru.lex.summary2.masshtab.wav
+80684 e3876a563099 media/ru.lex.workstudy.vozrast.wav
+80684 f44153ee3c44 media/ru.lex.experiences.skuchno.wav
+80684 fb921720dc95 media/ru.lex.pastevents.byli.wav
+80982 b9b7530e1cc5 lexicon/pastevents.jsonl
+83564 2bc7dae1d5ff media/ru.lex.stories202611.zontik.wav
+84524 0a9c07e96210 media/ru.lex.family.vremya.wav
+84524 138accaea3dd media/ru.lex.housing.leika.wav
+84524 1a02eb89edec media/ru.lex.messages2.pozdno.wav
+84524 236307ae824f media/ru.lex.culture.poet.wav
+84524 245a06aeae13 media/ru.lex.family.deti.wav
+84524 2ad2048ad1f7 media/ru.lex.instructions.otkryt.wav
+84524 3dc7c3d4edca media/ru.lex.problems2.grafik.wav
+84524 40344246cfb7 media/ru.lex.study2.kontur.wav
+84524 4495a0df6e05 media/ru.lex.routines.chistit.wav
+84524 4721fd72c63a media/ru.lex.feelings.plakat.wav
+84524 5bc1b91a6ac5 media/ru.lex.travel.ruchka2.wav
+84524 68d865e2f8d8 media/ru.lex.family.lyudi.wav
+84524 788047e7fd2e media/ru.lex.neg.boykot.wav
+84524 b6acb9b2751e media/ru.lex.sci.vnedryat.wav
+84524 be144cd1614f media/ru.lex.style.argo.wav
+84524 c08e99204bbd media/ru.lex.study3.tochnyy.wav
+84524 c90e16d09fea media/ru.lex.sci.kompost.wav
+84524 d46becaab0d3 media/ru.lex.neg.otpor.wav
+84524 d8e82aac911b media/ru.lex.routines.zavtrak.wav
+84524 dad929d999a3 media/ru.lex.narration2.ryadom.wav
+84524 e1bf09b14b4a media/ru.lex.summary.termin.wav
+84524 f6d541dc2a12 media/ru.lex.travel2.nayti.wav
+84524 fe0749e2af66 media/ru.lex.argue3.defis.wav
+87606 ab2d8137d6f2 lexicon/routines.jsonl
+87884 eee010d20b5f media/ru.lex.narration2.stroiny.wav
+88364 3bf556a692bc media/ru.lex.home.kurtka.wav
+88364 6b8565143b55 media/ru.lex.critical2.posyl.wav
+88364 6d60e8e16f35 media/ru.lex.future2.shodstvo.wav
+88364 733514201b7c media/ru.lex.workstudy.opyt.wav
+88364 7d1edf7ef5c6 media/ru.lex.workstudy.kursy.wav
+88364 883415afd4be media/ru.lex.food.sahar.wav
+88364 8e2e8ec2ac3d media/ru.lex.culture.tancor.wav
+88364 ae78f4bc66cf media/ru.lex.socialplans.cvety.wav
+88364 c2f4682bdee4 media/ru.lex.media.skandal.wav
+88364 d2f8dfe7e5b1 media/ru.lex.services.otdel.wav
+88364 e67b386df81f media/ru.lex.argue2.razbros.wav
+88364 e73bd4839046 media/ru.lex.shopping.shapka.wav
+92204 05b314101b01 media/ru.lex.feelings.toska.wav
+92204 0c88509c0d3b media/ru.lex.messages2.mechtat.wav
+92204 5f0c82ce710c media/ru.lex.comparisons.lushche.wav
+92204 73e6aa66c0ed media/ru.lex.soc.skvoznoy.wav
+92204 82b8fbbd06b6 media/ru.lex.workstudy.dostich.wav
+92204 86b1c8306b9c media/ru.lex.study2.moschnost.wav
+92204 89aaed8b075d media/ru.lex.prof.lgota.wav
+92204 8db92dd4334f media/ru.lex.argue4.prochnyy.wav
+92204 af60938edb19 media/ru.lex.critical.model.wav
+92204 c42952075862 media/ru.lex.style.skobki.wav
+92204 cb344282b7a1 media/ru.lex.messages2.vyvod.wav
+92204 e2eb37248d2a media/ru.lex.cult.lirizm.wav
+92204 e48824f7d028 media/ru.lex.timeplans.prazdnik.wav
+92204 ee179d740f5b media/ru.lex.summary.obzor.wav
+92204 ef1611591eed media/ru.lex.argue3.otnud.wav
+92204 fd33e55dafbb media/ru.lex.workstudy.navyk.wav
+93164 cf6ec8ff4ab0 media/ru.lex.personal.vozrast.wav
+946 45c883b85454 manifest.yaml
+96044 0ce03d7f4d2e media/ru.lex.narration2.svetly.wav
+96044 1b6d67c57656 media/ru.lex.study4.izgib.wav
+96044 221e852b3405 media/ru.lex.critical2.konflikt.wav
+96044 24d4c3e5708a media/ru.lex.study2.epos.wav
+96044 336500a7c70b media/ru.lex.stories202611.rasti.wav
+96044 7697243482cc media/ru.lex.future2.vzvesit.wav
+96044 867cd2c7186f media/ru.lex.cult.zalost.wav
+96044 8847cc58de60 media/ru.lex.messages2.vspomnit.wav
+96044 8879711aee2f media/ru.lex.shopping.sdacha.wav
+96044 8b50cf239dcc media/ru.lex.pastevents.sdelat.wav
+96044 b2d3af381f08 media/ru.lex.pastevents.uiyti.wav
+96044 e5cb0a48abad media/ru.lex.routines.vsegda.wav
+96044 e600c1d74ff6 media/ru.lex.opinions.cifra.wav
+96044 f91034275d2b media/ru.lex.services.sdacha.wav
+96423 081ff323cf09 media/labels.jsonl
+99884 0836d2345248 media/ru.lex.problems.trudnost.wav
+99884 1ec00fec52f6 media/ru.lex.argue4.nazhim.wav
+99884 2042b1298d9e media/ru.lex.family.lyubit.wav
+99884 222a2e38d43c media/ru.lex.personal.skolko.wav
+99884 7c6c86ea0733 media/ru.lex.synthesis2.karkas.wav
+99884 9591178adbe8 media/ru.lex.wellbeing.travma.wav
+99884 95a9a88b844d media/ru.lex.future.pozhe.wav
+99884 a01d72baf034 media/ru.lex.problems.metod.wav
+99884 a9670dafa31f media/ru.lex.travel.taksy.wav
+99884 d7992cd27ff3 media/ru.lex.summary2.ssylka.wav
+99884 e01fb8677a07 media/ru.lex.argue4.slabyy.wav
+changed-bytes (present on both sides, different size/hash) count:
+changed_paths=314
+CHANGED lexicon/messages2.jsonl
+    0.5.4: 80915 2aa0a622709f lexicon/messages2.jsonl
+    0.5.3: 80628 1722ecc3aee5 lexicon/messages2.jsonl
+CHANGED lexicon/pastevents.jsonl
+    0.5.4: 81268 0299201dd0d1 lexicon/pastevents.jsonl
+    0.5.3: 80982 b9b7530e1cc5 lexicon/pastevents.jsonl
+CHANGED lexicon/routines.jsonl
+    0.5.4: 87892 f53508bfefdf lexicon/routines.jsonl
+    0.5.3: 87606 ab2d8137d6f2 lexicon/routines.jsonl
+CHANGED lexicon/shopping.jsonl
+    0.5.4: 77074 4a939618934a lexicon/shopping.jsonl
+    0.5.3: 76804 77219998935e lexicon/shopping.jsonl
+CHANGED manifest.yaml
+    0.5.4: 946 65f89156908b manifest.yaml
+    0.5.3: 946 45c883b85454 manifest.yaml
+CHANGED media/labels.jsonl
+    0.5.4: 96433 8d31151ef73c media/labels.jsonl
+    0.5.3: 96423 081ff323cf09 media/labels.jsonl
+CHANGED media/manifest.jsonl
+    0.5.4: 4067487 d6461525896a media/manifest.jsonl
+    0.5.3: 4072238 1dfe08f0610e media/manifest.jsonl
+CHANGED media/ru.contrast.palatalization.brat-0.wav
+    0.5.4: 26156 072758826c15 media/ru.contrast.palatalization.brat-0.wav
+    0.5.3: 49964 5b473cac7591 media/ru.contrast.palatalization.brat-0.wav
+CHANGED media/ru.contrast.palatalization.luk-0.wav
+    0.5.4: 14380 b764f02d2eae media/ru.contrast.palatalization.luk-0.wav
+    0.5.3: 76844 ab284388df41 media/ru.contrast.palatalization.luk-0.wav
+CHANGED media/ru.contrast.voicing.dt-1.wav
+    0.5.4: 17452 5612995febd8 media/ru.contrast.voicing.dt-1.wav
+    0.5.3: 49964 b40a005e8452 media/ru.contrast.voicing.dt-1.wav
+CHANGED media/ru.contrast.voicing.gk-1.wav
+    0.5.4: 16940 e20aed275bb7 media/ru.contrast.voicing.gk-1.wav
+    0.5.3: 65324 b8135a9fa8d3 media/ru.contrast.voicing.gk-1.wav
+CHANGED media/ru.contrast.voicing.zhsh-0.wav
+    0.5.4: 16428 fcc6f0fb04c0 media/ru.contrast.voicing.zhsh-0.wav
+    0.5.3: 73004 9189e958e8b6 media/ru.contrast.voicing.zhsh-0.wav
+CHANGED media/ru.contrast.voicing.zhsh-1.wav
+    0.5.4: 17964 0e3c1bab80b0 media/ru.contrast.voicing.zhsh-1.wav
+    0.5.3: 80684 a93afdc2f8c2 media/ru.contrast.voicing.zhsh-1.wav
+CHANGED media/ru.lex.argue.sudite.wav
+    0.5.4: 25132 58c05666de0b media/ru.lex.argue.sudite.wav
+    0.5.3: 103724 9aa9a42a5a35 media/ru.lex.argue.sudite.wav
+CHANGED media/ru.lex.argue.verit.wav
+    0.5.4: 16940 f35486a86b2c media/ru.lex.argue.verit.wav
+    0.5.3: 80684 6a42a7b87954 media/ru.lex.argue.verit.wav
+CHANGED media/ru.lex.argue2.razbros.wav
+    0.5.4: 29228 e5069a8b31af media/ru.lex.argue2.razbros.wav
+    0.5.3: 88364 e67b386df81f media/ru.lex.argue2.razbros.wav
+CHANGED media/ru.lex.argue2.slichat.wav
+    0.5.4: 35884 9304bbb44b43 media/ru.lex.argue2.slichat.wav
+    0.5.3: 73004 4e3e0b3ecd77 media/ru.lex.argue2.slichat.wav
+CHANGED media/ru.lex.argue3.defis.wav
+    0.5.4: 22572 a95ddaa762a3 media/ru.lex.argue3.defis.wav
+    0.5.3: 84524 fe0749e2af66 media/ru.lex.argue3.defis.wav
+CHANGED media/ru.lex.argue3.otnud.wav
+    0.5.4: 31788 b84f8f257f2e media/ru.lex.argue3.otnud.wav
+    0.5.3: 92204 ef1611591eed media/ru.lex.argue3.otnud.wav
+CHANGED media/ru.lex.argue4.nazhim.wav
+    0.5.4: 19500 1f72149e021e media/ru.lex.argue4.nazhim.wav
+    0.5.3: 99884 1ec00fec52f6 media/ru.lex.argue4.nazhim.wav
+CHANGED media/ru.lex.argue4.prochnyy.wav
+    0.5.4: 17964 ebfe5b6337a9 media/ru.lex.argue4.prochnyy.wav
+    0.5.3: 92204 8db92dd4334f media/ru.lex.argue4.prochnyy.wav
+CHANGED media/ru.lex.argue4.slabyy.wav
+    0.5.4: 24108 452e4ebbdb11 media/ru.lex.argue4.slabyy.wav
+    0.5.3: 99884 e01fb8677a07 media/ru.lex.argue4.slabyy.wav
+CHANGED media/ru.lex.city.centr.wav
+    0.5.4: 21548 060075bb1e64 media/ru.lex.city.centr.wav
+    0.5.3: 65324 166626117ca4 media/ru.lex.city.centr.wav
+CHANGED media/ru.lex.city.fontan.wav
+    0.5.4: 27180 41eb2a8cc914 media/ru.lex.city.fontan.wav
+    0.5.3: 73004 bdefd938d723 media/ru.lex.city.fontan.wav
+CHANGED media/ru.lex.city.marshrut.wav
+    0.5.4: 27692 38059370c22b media/ru.lex.city.marshrut.wav
+    0.5.3: 76844 456f4501272b media/ru.lex.city.marshrut.wav
+CHANGED media/ru.lex.city.tam.wav
+    0.5.4: 14892 612abc4baa9a media/ru.lex.city.tam.wav
+    0.5.3: 65324 6842c18b809f media/ru.lex.city.tam.wav
+CHANGED media/ru.lex.city.vkhod.wav
+    0.5.4: 19500 3aa7aa345cb8 media/ru.lex.city.vkhod.wav
+    0.5.3: 80684 95eea5ae6266 media/ru.lex.city.vkhod.wav
+CHANGED media/ru.lex.city.zdes.wav
+    0.5.4: 21548 e349a6cc4da3 media/ru.lex.city.zdes.wav
+    0.5.3: 53804 c7364acda096 media/ru.lex.city.zdes.wav
+CHANGED media/ru.lex.comparisons.chem.wav
+    0.5.4: 14380 e5e060434656 media/ru.lex.comparisons.chem.wav
+    0.5.3: 65324 64b8d561a226 media/ru.lex.comparisons.chem.wav
+CHANGED media/ru.lex.comparisons.klassnyi.wav
+    0.5.4: 23084 42fb8b84f8a8 media/ru.lex.comparisons.klassnyi.wav
+    0.5.3: 76844 fd7a82155112 media/ru.lex.comparisons.klassnyi.wav
+CHANGED media/ru.lex.comparisons.lushche.wav
+    0.5.4: 18476 9501a1a8316a media/ru.lex.comparisons.lushche.wav
+    0.5.3: 92204 5f0c82ce710c media/ru.lex.comparisons.lushche.wav
+CHANGED media/ru.lex.comparisons.myagche.wav
+    0.5.4: 21548 90d41b012f5a media/ru.lex.comparisons.myagche.wav
+    0.5.3: 80684 05dfa02327c3 media/ru.lex.comparisons.myagche.wav
+CHANGED media/ru.lex.comparisons.slashche.wav
+    0.5.4: 23084 766d7993c760 media/ru.lex.comparisons.slashche.wav
+    0.5.3: 76844 da6f1a8eec8a media/ru.lex.comparisons.slashche.wav
+CHANGED media/ru.lex.critical.model.wav
+    0.5.4: 19500 e601404e3730 media/ru.lex.critical.model.wav
+    0.5.3: 92204 af60938edb19 media/ru.lex.critical.model.wav
+CHANGED media/ru.lex.critical.rod.wav
+    0.5.4: 19500 fb28771c78fa media/ru.lex.critical.rod.wav
+    0.5.3: 69164 c4ed2be1e173 media/ru.lex.critical.rod.wav
+CHANGED media/ru.lex.critical.svyaz.wav
+    0.5.4: 23084 3422c5334290 media/ru.lex.critical.svyaz.wav
+    0.5.3: 53804 9355c7ede8d5 media/ru.lex.critical.svyaz.wav
+CHANGED media/ru.lex.critical2.konflikt.wav
+    0.5.4: 27180 66a64e2dd2da media/ru.lex.critical2.konflikt.wav
+    0.5.3: 96044 221e852b3405 media/ru.lex.critical2.konflikt.wav
+CHANGED media/ru.lex.critical2.nakal.wav
+    0.5.4: 18988 3d4bc6295acb media/ru.lex.critical2.nakal.wav
+    0.5.3: 73004 173fa72d859a media/ru.lex.critical2.nakal.wav
+CHANGED media/ru.lex.critical2.posyl.wav
+    0.5.4: 26668 d6c64377a057 media/ru.lex.critical2.posyl.wav
+    0.5.3: 88364 6b8565143b55 media/ru.lex.critical2.posyl.wav
+CHANGED media/ru.lex.critical2.robkiy.wav
+    0.5.4: 36396 9cc4d63f4e5f media/ru.lex.critical2.robkiy.wav
+    0.5.3: 73004 f613ae99dcd7 media/ru.lex.critical2.robkiy.wav
+CHANGED media/ru.lex.critical2.shifr.wav
+    0.5.4: 22060 009cd0ce408f media/ru.lex.critical2.shifr.wav
+    0.5.3: 69164 d1a046a74f02 media/ru.lex.critical2.shifr.wav
+CHANGED media/ru.lex.critical2.shkola.wav
+    0.5.4: 20524 785ae5394ff7 media/ru.lex.critical2.shkola.wav
+    0.5.3: 80684 06c7433afb21 media/ru.lex.critical2.shkola.wav
+CHANGED media/ru.lex.critical2.zhanr.wav
+    0.5.4: 26444 a4f56cc1673e media/ru.lex.critical2.zhanr.wav
+    0.5.3: 57644 f18391f64acd media/ru.lex.critical2.zhanr.wav
+CHANGED media/ru.lex.critical3.fejk.wav
+    0.5.4: 25244 d8c667e70e0f media/ru.lex.critical3.fejk.wav
+    0.5.3: 57644 2457170f333a media/ru.lex.critical3.fejk.wav
+CHANGED media/ru.lex.critical3.isk.wav
+    0.5.4: 15404 75a9c143177a media/ru.lex.critical3.isk.wav
+    0.5.3: 72524 d2b045b53fab media/ru.lex.critical3.isk.wav
+CHANGED media/ru.lex.critical3.vbros.wav
+    0.5.4: 28844 8b34709c8ef2 media/ru.lex.critical3.vbros.wav
+    0.5.3: 53804 607e70537c16 media/ru.lex.critical3.vbros.wav
+CHANGED media/ru.lex.critical4.bred.wav
+    0.5.4: 23084 b2f549840e9f media/ru.lex.critical4.bred.wav
+    0.5.3: 53804 d1780626370c media/ru.lex.critical4.bred.wav
+CHANGED media/ru.lex.critical4.vzdor.wav
+    0.5.4: 27180 50c304548c50 media/ru.lex.critical4.vzdor.wav
+    0.5.3: 76844 fd51011b0636 media/ru.lex.critical4.vzdor.wav
+CHANGED media/ru.lex.cult.komizm.wav
+    0.5.4: 36908 e383b798644d media/ru.lex.cult.komizm.wav
+    0.5.3: 76844 337729a8f9a9 media/ru.lex.cult.komizm.wav
+CHANGED media/ru.lex.cult.lirizm.wav
+    0.5.4: 37420 82a232019b66 media/ru.lex.cult.lirizm.wav
+    0.5.3: 92204 e2eb37248d2a media/ru.lex.cult.lirizm.wav
+CHANGED media/ru.lex.cult.obshchnost.wav
+    0.5.4: 25644 d4cc7864ccdd media/ru.lex.cult.obshchnost.wav
+    0.5.3: 73004 f09cb081f7cd media/ru.lex.cult.obshchnost.wav
+CHANGED media/ru.lex.cult.shlem.wav
+    0.5.4: 16940 590207d8fcf2 media/ru.lex.cult.shlem.wav
+    0.5.3: 61484 da6e7ea11a0d media/ru.lex.cult.shlem.wav
+CHANGED media/ru.lex.cult.zalost.wav
+    0.5.4: 24620 0b0ad36430a6 media/ru.lex.cult.zalost.wav
+    0.5.3: 96044 867cd2c7186f media/ru.lex.cult.zalost.wav
+CHANGED media/ru.lex.culture.film.wav
+    0.5.4: 20524 04ba75743b3a media/ru.lex.culture.film.wav
+    0.5.3: 53804 96a0ce743d1e media/ru.lex.culture.film.wav
+CHANGED media/ru.lex.culture.poet.wav
+    0.5.4: 23084 ec34e2616463 media/ru.lex.culture.poet.wav
+    0.5.3: 84524 236307ae824f media/ru.lex.culture.poet.wav
+CHANGED media/ru.lex.culture.priz.wav
+    0.5.4: 20524 a7c43ea0c6c2 media/ru.lex.culture.priz.wav
+    0.5.3: 65324 e7933b871e6e media/ru.lex.culture.priz.wav
+CHANGED media/ru.lex.culture.tancor.wav
+    0.5.4: 20524 e01854f8046f media/ru.lex.culture.tancor.wav
+    0.5.3: 88364 8e2e8ec2ac3d media/ru.lex.culture.tancor.wav
+CHANGED media/ru.lex.culture.zritel.wav
+    0.5.4: 25644 a9be94e1dfb4 media/ru.lex.culture.zritel.wav
+    0.5.3: 103724 5c71a944bd21 media/ru.lex.culture.zritel.wav
+CHANGED media/ru.lex.everyday.dom.wav
+    0.5.4: 21548 92bfc8a60832 media/ru.lex.everyday.dom.wav
+    0.5.3: 49964 2e45e58c3938 media/ru.lex.everyday.dom.wav
+CHANGED media/ru.lex.everyday.drug.wav
+    0.5.4: 27692 9b04c2acce63 media/ru.lex.everyday.drug.wav
+    0.5.3: 53804 c80aab2dcd0c media/ru.lex.everyday.drug.wav
+CHANGED media/ru.lex.experiences.legko.wav
+    0.5.4: 20012 e077e52929cb media/ru.lex.experiences.legko.wav
+    0.5.3: 80684 39a2c7d65ffe media/ru.lex.experiences.legko.wav
+CHANGED media/ru.lex.experiences.skuchno.wav
+    0.5.4: 26156 b00e87245430 media/ru.lex.experiences.skuchno.wav
+    0.5.3: 80684 f44153ee3c44 media/ru.lex.experiences.skuchno.wav
+CHANGED media/ru.lex.experiences.smelyi.wav
+    0.5.4: 28716 bf0dfc6a86d2 media/ru.lex.experiences.smelyi.wav
+    0.5.3: 73004 c023359573ad media/ru.lex.experiences.smelyi.wav
+CHANGED media/ru.lex.experiences.sovest.wav
+    0.5.4: 23084 4332c95647d6 media/ru.lex.experiences.sovest.wav
+    0.5.3: 73004 aa9bf2343d2d media/ru.lex.experiences.sovest.wav
+CHANGED media/ru.lex.family.brat.wav
+    0.5.4: 31276 5ccf545cbd0a media/ru.lex.family.brat.wav
+    0.5.3: 69164 3f1419014246 media/ru.lex.family.brat.wav
+CHANGED media/ru.lex.family.dengi.wav
+    0.5.4: 20524 4fc9e98318d2 media/ru.lex.family.dengi.wav
+    0.5.3: 80684 6bf15dabb84f media/ru.lex.family.dengi.wav
+CHANGED media/ru.lex.family.deti.wav
+    0.5.4: 21036 052d48b99bfe media/ru.lex.family.deti.wav
+    0.5.3: 84524 245a06aeae13 media/ru.lex.family.deti.wav
+CHANGED media/ru.lex.family.druzya.wav
+    0.5.4: 24620 7526d9063b25 media/ru.lex.family.druzya.wav
+    0.5.3: 80684 03c433cd2d01 media/ru.lex.family.druzya.wav
+CHANGED media/ru.lex.family.lyubit.wav
+    0.5.4: 22572 f8d9686cc980 media/ru.lex.family.lyubit.wav
+    0.5.3: 99884 2042b1298d9e media/ru.lex.family.lyubit.wav
+CHANGED media/ru.lex.family.lyudi.wav
+    0.5.4: 28204 13354ad68374 media/ru.lex.family.lyudi.wav
+    0.5.3: 84524 68d865e2f8d8 media/ru.lex.family.lyudi.wav
+CHANGED media/ru.lex.family.muzh.wav
+    0.5.4: 20012 8f1ecd924684 media/ru.lex.family.muzh.wav
+    0.5.3: 49964 f625dd2348a8 media/ru.lex.family.muzh.wav
+CHANGED media/ru.lex.family.nash.wav
+    0.5.4: 16428 efdfc415e0e8 media/ru.lex.family.nash.wav
+    0.5.3: 49964 50ba45d07297 media/ru.lex.family.nash.wav
+CHANGED media/ru.lex.family.syn.wav
+    0.5.4: 17452 2657171317b6 media/ru.lex.family.syn.wav
+    0.5.3: 57644 32fbb8161be6 media/ru.lex.family.syn.wav
+CHANGED media/ru.lex.family.tvoy.wav
+    0.5.4: 21036 ff9ef06b3d69 media/ru.lex.family.tvoy.wav
+    0.5.3: 53804 b88475d6be65 media/ru.lex.family.tvoy.wav
+CHANGED media/ru.lex.family.vnuk.wav
+    0.5.4: 28716 ba3b7aed374e media/ru.lex.family.vnuk.wav
+    0.5.3: 69164 51332e5d544a media/ru.lex.family.vnuk.wav
+CHANGED media/ru.lex.family.vremya.wav
+    0.5.4: 17452 e86aed1ed391 media/ru.lex.family.vremya.wav
+    0.5.3: 84524 0a9c07e96210 media/ru.lex.family.vremya.wav
+CHANGED media/ru.lex.family.yego.wav
+    0.5.4: 20012 7cbbe988bdfa media/ru.lex.family.yego.wav
+    0.5.3: 73004 5cd4209c7190 media/ru.lex.family.yego.wav
+CHANGED media/ru.lex.feelings.plakat.wav
+    0.5.4: 28716 cb485b7c4414 media/ru.lex.feelings.plakat.wav
+    0.5.3: 84524 4721fd72c63a media/ru.lex.feelings.plakat.wav
+CHANGED media/ru.lex.feelings.razlad.wav
+    0.5.4: 26156 d09d4693f71a media/ru.lex.feelings.razlad.wav
+    0.5.3: 71084 8616461e109d media/ru.lex.feelings.razlad.wav
+CHANGED media/ru.lex.feelings.sarkazm.wav
+    0.5.4: 28716 329cd93f4c06 media/ru.lex.feelings.sarkazm.wav
+    0.5.3: 103724 2ad2513c193f media/ru.lex.feelings.sarkazm.wav
+CHANGED media/ru.lex.feelings.styd.wav
+    0.5.4: 23444 5f927e84d170 media/ru.lex.feelings.styd.wav
+    0.5.3: 49964 ef7409625bd9 media/ru.lex.feelings.styd.wav
+CHANGED media/ru.lex.feelings.toska.wav
+    0.5.4: 24108 6c211bb85e9c media/ru.lex.feelings.toska.wav
+    0.5.3: 92204 05b314101b01 media/ru.lex.feelings.toska.wav
+CHANGED media/ru.lex.feelings.zhest.wav
+    0.5.4: 22572 92e94dda15ff media/ru.lex.feelings.zhest.wav
+    0.5.3: 61484 92e218f58281 media/ru.lex.feelings.zhest.wav
+CHANGED media/ru.lex.food.hleb.wav
+    0.5.4: 25644 c39eca8fda37 media/ru.lex.food.hleb.wav
+    0.5.3: 57644 7f0395bf3de4 media/ru.lex.food.hleb.wav
+CHANGED media/ru.lex.food.kholshch.wav
+    0.5.4: 33836 7bf40052a7da media/ru.lex.food.kholshch.wav
+    0.5.3: 65324 ec495ddb5240 media/ru.lex.food.kholshch.wav
+CHANGED media/ru.lex.food.sahar.wav
+    0.5.4: 26156 49cec2f32e00 media/ru.lex.food.sahar.wav
+    0.5.3: 88364 883415afd4be media/ru.lex.food.sahar.wav
+CHANGED media/ru.lex.food.schet.wav
+    0.5.4: 18988 438a6ec93eea media/ru.lex.food.schet.wav
+    0.5.3: 49964 87b9e7799fbd media/ru.lex.food.schet.wav
+CHANGED media/ru.lex.future.pozhe.wav
+    0.5.4: 19500 26530a6cb7a1 media/ru.lex.future.pozhe.wav
+    0.5.3: 99884 95a9a88b844d media/ru.lex.future.pozhe.wav
+CHANGED media/ru.lex.future2.shodstvo.wav
+    0.5.4: 26668 2cd820f043af media/ru.lex.future2.shodstvo.wav
+    0.5.3: 88364 6d60e8e16f35 media/ru.lex.future2.shodstvo.wav
+CHANGED media/ru.lex.future2.strast.wav
+    0.5.4: 22572 1f30bd859210 media/ru.lex.future2.strast.wav
+    0.5.3: 49964 789e8eb2f281 media/ru.lex.future2.strast.wav
+CHANGED media/ru.lex.future2.vzvesit.wav
+    0.5.4: 25644 bca67b086ed0 media/ru.lex.future2.vzvesit.wav
+    0.5.3: 96044 7697243482cc media/ru.lex.future2.vzvesit.wav
+CHANGED media/ru.lex.home.bank.wav
+    0.5.4: 14892 cb03192aa950 media/ru.lex.home.bank.wav
+    0.5.3: 62924 eb22bb87ac88 media/ru.lex.home.bank.wav
+CHANGED media/ru.lex.home.chashka.wav
+    0.5.4: 33324 d9fec5d1361e media/ru.lex.home.chashka.wav
+    0.5.3: 80684 ce3582540904 media/ru.lex.home.chashka.wav
+CHANGED media/ru.lex.home.dver.wav
+    0.5.4: 30252 f8f78b815e31 media/ru.lex.home.dver.wav
+    0.5.3: 49964 f4eaae5279d3 media/ru.lex.home.dver.wav
+CHANGED media/ru.lex.home.krovat.wav
+    0.5.4: 20524 3ef7fc18b72e media/ru.lex.home.krovat.wav
+    0.5.3: 80684 a1889c4fd8d9 media/ru.lex.home.krovat.wav
+CHANGED media/ru.lex.home.kurtka.wav
+    0.5.4: 19500 65e94bdf7716 media/ru.lex.home.kurtka.wav
+    0.5.3: 88364 3bf556a692bc media/ru.lex.home.kurtka.wav
+CHANGED media/ru.lex.home.most.wav
+    0.5.4: 17964 74af44c61404 media/ru.lex.home.most.wav
+    0.5.3: 57644 4526fce4e582 media/ru.lex.home.most.wav
+CHANGED media/ru.lex.home.okno.wav
+    0.5.4: 17964 d4f678298fd6 media/ru.lex.home.okno.wav
+    0.5.3: 80684 751f825a171c media/ru.lex.home.okno.wav
+CHANGED media/ru.lex.home.palto.wav
+    0.5.4: 27692 b67f2afd03ab media/ru.lex.home.palto.wav
+    0.5.3: 78764 09a9f3286095 media/ru.lex.home.palto.wav
+CHANGED media/ru.lex.housing.kran.wav
+    0.5.4: 14380 2c9409c2ec33 media/ru.lex.housing.kran.wav
+    0.5.3: 53804 5be4314e8df4 media/ru.lex.housing.kran.wav
+CHANGED media/ru.lex.housing.leika.wav
+    0.5.4: 23596 403efe321d72 media/ru.lex.housing.leika.wav
+    0.5.3: 84524 138accaea3dd media/ru.lex.housing.leika.wav
+CHANGED media/ru.lex.housing.shlang.wav
+    0.5.4: 26156 39e91ce5042c media/ru.lex.housing.shlang.wav
+    0.5.3: 49964 6f5e94ba2ad6 media/ru.lex.housing.shlang.wav
+CHANGED media/ru.lex.housing.shum.wav
+    0.5.4: 15916 44372ca3a22c media/ru.lex.housing.shum.wav
+    0.5.3: 69164 9f202b2c9835 media/ru.lex.housing.shum.wav
+CHANGED media/ru.lex.housing.shvabra.wav
+    0.5.4: 36908 f4c659b47535 media/ru.lex.housing.shvabra.wav
+    0.5.3: 80684 173844c93760 media/ru.lex.housing.shvabra.wav
+CHANGED media/ru.lex.housing.skvoznyak.wav
+    0.5.4: 32812 97b8c48a4e46 media/ru.lex.housing.skvoznyak.wav
+    0.5.3: 76844 0c6c6d8fee6f media/ru.lex.housing.skvoznyak.wav
+CHANGED media/ru.lex.housing.svet.wav
+    0.5.4: 23596 109c791b555c media/ru.lex.housing.svet.wav
+    0.5.3: 61484 15478b10b633 media/ru.lex.housing.svet.wav
+CHANGED media/ru.lex.instructions.derzhat.wav
+    0.5.4: 27692 4b7de3b61746 media/ru.lex.instructions.derzhat.wav
+    0.5.3: 76844 a9884ae4e054 media/ru.lex.instructions.derzhat.wav
+CHANGED media/ru.lex.instructions.gvozd.wav
+    0.5.4: 21036 d06cdc1d0d4d media/ru.lex.instructions.gvozd.wav
+    0.5.3: 80684 a7b825cc68eb media/ru.lex.instructions.gvozd.wav
+CHANGED media/ru.lex.instructions.otkryt.wav
+    0.5.4: 25132 dfdcb7cf3844 media/ru.lex.instructions.otkryt.wav
+    0.5.3: 84524 2ad2048ad1f7 media/ru.lex.instructions.otkryt.wav
+CHANGED media/ru.lex.instructions.shag.wav
+    0.5.4: 22060 8696207eb308 media/ru.lex.instructions.shag.wav
+    0.5.3: 53804 f2382b030ddc media/ru.lex.instructions.shag.wav
+CHANGED media/ru.lex.instructions.sredstvo.wav
+    0.5.4: 26668 9ab459099b40 media/ru.lex.instructions.sredstvo.wav
+    0.5.3: 73004 b43e12a5b6b7 media/ru.lex.instructions.sredstvo.wav
+CHANGED media/ru.lex.instructions.vint.wav
+    0.5.4: 16428 b3b2fb092a8b media/ru.lex.instructions.vint.wav
+    0.5.3: 49964 aed5af6f3a79 media/ru.lex.instructions.vint.wav
+CHANGED media/ru.lex.learning.keys.wav
+    0.5.4: 15916 685a9790470c media/ru.lex.learning.keys.wav
+    0.5.3: 53804 576eae1cd768 media/ru.lex.learning.keys.wav
+CHANGED media/ru.lex.learning.podkhod.wav
+    0.5.4: 25644 d7348dff4f55 media/ru.lex.learning.podkhod.wav
+    0.5.3: 73004 3e52aa9e4050 media/ru.lex.learning.podkhod.wav
+CHANGED media/ru.lex.learning.printsip.wav
+    0.5.4: 21548 ab384ea9aef7 media/ru.lex.learning.printsip.wav
+    0.5.3: 73004 b97ad494d865 media/ru.lex.learning.printsip.wav
+CHANGED media/ru.lex.learning.slovar.wav
+    0.5.4: 25644 c5609dcbfbba media/ru.lex.learning.slovar.wav
+    0.5.3: 76844 dc6dd9a29d74 media/ru.lex.learning.slovar.wav
+CHANGED media/ru.lex.media.blog.wav
+    0.5.4: 16940 e0f959442a5f media/ru.lex.media.blog.wav
+    0.5.3: 65324 c6bb7d437efc media/ru.lex.media.blog.wav
+CHANGED media/ru.lex.media.kanal.wav
+    0.5.4: 22060 6cc09f117d01 media/ru.lex.media.kanal.wav
+    0.5.3: 103724 59907d6f0d07 media/ru.lex.media.kanal.wav
+CHANGED media/ru.lex.media.klik.wav
+    0.5.4: 15916 99e9993defa7 media/ru.lex.media.klik.wav
+    0.5.3: 55724 a5b551e5953a media/ru.lex.media.klik.wav
+CHANGED media/ru.lex.media.layk.wav
+    0.5.4: 17452 f34f2a256514 media/ru.lex.media.layk.wav
+    0.5.3: 49964 62f49a8345e0 media/ru.lex.media.layk.wav
+CHANGED media/ru.lex.media.post.wav
+    0.5.4: 13356 84d8956547cd media/ru.lex.media.post.wav
+    0.5.3: 76844 10d3b2ef2bed media/ru.lex.media.post.wav
+CHANGED media/ru.lex.media.skandal.wav
+    0.5.4: 28204 42d85b58f466 media/ru.lex.media.skandal.wav
+    0.5.3: 88364 c2f4682bdee4 media/ru.lex.media.skandal.wav
+CHANGED media/ru.lex.media.strim.wav
+    0.5.4: 17964 6a408a7a8249 media/ru.lex.media.strim.wav
+    0.5.3: 49964 4b353d06b258 media/ru.lex.media.strim.wav
+CHANGED media/ru.lex.media.trend.wav
+    0.5.4: 15404 d148d94b11a9 media/ru.lex.media.trend.wav
+    0.5.3: 57644 559e9e6e20f6 media/ru.lex.media.trend.wav
+CHANGED media/ru.lex.messages.dolzhen.wav
+    0.5.4: 17964 f50f4abf86aa media/ru.lex.messages.dolzhen.wav
+    0.5.3: 103724 272eadadeec8 media/ru.lex.messages.dolzhen.wav
+CHANGED media/ru.lex.messages.konvert.wav
+    0.5.4: 27692 7c1714391c3f media/ru.lex.messages.konvert.wav
+    0.5.3: 76844 cb392e505d76 media/ru.lex.messages.konvert.wav
+CHANGED media/ru.lex.messages.poka.wav
+    0.5.4: 27180 6cd7d300d775 media/ru.lex.messages.poka.wav
+    0.5.3: 76844 ce7f3f10d65f media/ru.lex.messages.poka.wav
+CHANGED media/ru.lex.messages.zanyat.wav
+    0.5.4: 24620 e2dcfa709265 media/ru.lex.messages.zanyat.wav
+    0.5.3: 103724 c3593de4bfdf media/ru.lex.messages.zanyat.wav
+CHANGED media/ru.lex.messages2.mechtat.wav
+    0.5.4: 25132 5337d0044f24 media/ru.lex.messages2.mechtat.wav
+    0.5.3: 92204 0c88509c0d3b media/ru.lex.messages2.mechtat.wav
+CHANGED media/ru.lex.messages2.napisat.wav
+    0.5.4: 49964 718aeef3c836 media/ru.lex.messages2.napisat.wav
+    0.5.3: 57644 8633d19b55dc media/ru.lex.messages2.napisat.wav
+CHANGED media/ru.lex.messages2.pozdno.wav
+    0.5.4: 26668 fd48f551c9d2 media/ru.lex.messages2.pozdno.wav
+    0.5.3: 84524 1a02eb89edec media/ru.lex.messages2.pozdno.wav
+CHANGED media/ru.lex.messages2.spros.wav
+    0.5.4: 23084 78a2aaec8619 media/ru.lex.messages2.spros.wav
+    0.5.3: 49964 50655cbbcac1 media/ru.lex.messages2.spros.wav
+CHANGED media/ru.lex.messages2.vspomnit.wav
+    0.5.4: 25644 212e20aacc25 media/ru.lex.messages2.vspomnit.wav
+    0.5.3: 96044 8847cc58de60 media/ru.lex.messages2.vspomnit.wav
+CHANGED media/ru.lex.messages2.vyvod.wav
+    0.5.4: 15916 0af2d6021c3c media/ru.lex.messages2.vyvod.wav
+    0.5.3: 92204 cb344282b7a1 media/ru.lex.messages2.vyvod.wav
+CHANGED media/ru.lex.narration.sperva.wav
+    0.5.4: 22572 3786a4e2127b media/ru.lex.narration.sperva.wav
+    0.5.3: 76844 5f41e72d0121 media/ru.lex.narration.sperva.wav
+CHANGED media/ru.lex.narration2.ryadom.wav
+    0.5.4: 16940 3a6262f58caf media/ru.lex.narration2.ryadom.wav
+    0.5.3: 84524 dad929d999a3 media/ru.lex.narration2.ryadom.wav
+CHANGED media/ru.lex.narration2.sled.wav
+    0.5.4: 20524 38e3f16e7534 media/ru.lex.narration2.sled.wav
+    0.5.3: 57644 b8cdbdc59562 media/ru.lex.narration2.sled.wav
+CHANGED media/ru.lex.narration2.stroiny.wav
+    0.5.4: 25644 390424f395fb media/ru.lex.narration2.stroiny.wav
+    0.5.3: 87884 eee010d20b5f media/ru.lex.narration2.stroiny.wav
+CHANGED media/ru.lex.narration2.svetly.wav
+    0.5.4: 23596 8d07937795d6 media/ru.lex.narration2.svetly.wav
+    0.5.3: 96044 0ce03d7f4d2e media/ru.lex.narration2.svetly.wav
+CHANGED media/ru.lex.narration2.vzglyad.wav
+    0.5.4: 21036 7c31616bb936 media/ru.lex.narration2.vzglyad.wav
+    0.5.3: 64844 e0b86fb670b6 media/ru.lex.narration2.vzglyad.wav
+CHANGED media/ru.lex.narration2.zont.wav
+    0.5.4: 20012 ac7707fdec64 media/ru.lex.narration2.zont.wav
+    0.5.3: 57644 89446a44a56d media/ru.lex.narration2.zont.wav
+CHANGED media/ru.lex.nature.les.wav
+    0.5.4: 28204 62180fd271d4 media/ru.lex.nature.les.wav
+    0.5.3: 49964 4c7dfce82ea0 media/ru.lex.nature.les.wav
+CHANGED media/ru.lex.nature.zvezda.wav
+    0.5.4: 27692 7a19a37008f8 media/ru.lex.nature.zvezda.wav
+    0.5.3: 80684 d25dc7d922ba media/ru.lex.nature.zvezda.wav
+CHANGED media/ru.lex.neg.boykot.wav
+    0.5.4: 22572 8800ee67e271 media/ru.lex.neg.boykot.wav
+    0.5.3: 84524 788047e7fd2e media/ru.lex.neg.boykot.wav
+CHANGED media/ru.lex.neg.otpor.wav
+    0.5.4: 27180 7a28f98cde33 media/ru.lex.neg.otpor.wav
+    0.5.3: 84524 d46becaab0d3 media/ru.lex.neg.otpor.wav
+CHANGED media/ru.lex.neg.shantazh.wav
+    0.5.4: 27180 06f574d43726 media/ru.lex.neg.shantazh.wav
+    0.5.3: 76844 9469f1f006c5 media/ru.lex.neg.shantazh.wav
+CHANGED media/ru.lex.neg.slogan.wav
+    0.5.4: 23084 6aae1d936e78 media/ru.lex.neg.slogan.wav
+    0.5.3: 80684 9b48e9404ad2 media/ru.lex.neg.slogan.wav
+CHANGED media/ru.lex.numbers-time.devyat.wav
+    0.5.4: 21548 ae7ae944680e media/ru.lex.numbers-time.devyat.wav
+    0.5.3: 103724 a75d7ee76907 media/ru.lex.numbers-time.devyat.wav
+CHANGED media/ru.lex.numbers-time.pyat.wav
+    0.5.4: 26156 7720d10a372d media/ru.lex.numbers-time.pyat.wav
+    0.5.3: 65324 7e00e5fb9265 media/ru.lex.numbers-time.pyat.wav
+CHANGED media/ru.lex.numbers-time.shest.wav
+    0.5.4: 21548 f5e55546000c media/ru.lex.numbers-time.shest.wav
+    0.5.3: 61484 f27989ed1753 media/ru.lex.numbers-time.shest.wav
+CHANGED media/ru.lex.numbers-time.tri.wav
+    0.5.4: 9772 b95fd5a85640 media/ru.lex.numbers-time.tri.wav
+    0.5.3: 53804 dd30cb97cb7d media/ru.lex.numbers-time.tri.wav
+CHANGED media/ru.lex.opinions.cifra.wav
+    0.5.4: 23596 ed1b5cea9fe3 media/ru.lex.opinions.cifra.wav
+    0.5.3: 96044 e600c1d74ff6 media/ru.lex.opinions.cifra.wav
+CHANGED media/ru.lex.pastevents.byli.wav
+    0.5.4: 12332 7a11ce299d50 media/ru.lex.pastevents.byli.wav
+    0.5.3: 80684 fb921720dc95 media/ru.lex.pastevents.byli.wav
+CHANGED media/ru.lex.pastevents.delat.wav
+    0.5.4: 21036 b605edfacb19 media/ru.lex.pastevents.delat.wav
+    0.5.3: 76844 3baded51c0e6 media/ru.lex.pastevents.delat.wav
+CHANGED media/ru.lex.pastevents.kogda.wav
+    0.5.4: 22060 ecb690a53955 media/ru.lex.pastevents.kogda.wav
+    0.5.3: 76844 741679c6ef27 media/ru.lex.pastevents.kogda.wav
+CHANGED media/ru.lex.pastevents.kupit.wav
+    0.5.4: 18988 f546681183ed media/ru.lex.pastevents.kupit.wav
+    0.5.3: 76844 63882cafcd1f media/ru.lex.pastevents.kupit.wav
+CHANGED media/ru.lex.pastevents.pisat.wav
+    0.5.4: 69164 67e0682862ec media/ru.lex.pastevents.pisat.wav
+    0.5.3: 78764 abe1bd3f9805 media/ru.lex.pastevents.pisat.wav
+CHANGED media/ru.lex.pastevents.proshlyy.wav
+    0.5.4: 33324 2cefb6fb036c media/ru.lex.pastevents.proshlyy.wav
+    0.5.3: 73004 ea7835a6d923 media/ru.lex.pastevents.proshlyy.wav
+CHANGED media/ru.lex.pastevents.redko.wav
+    0.5.4: 18476 ee6a3c0441d1 media/ru.lex.pastevents.redko.wav
+    0.5.3: 80684 05e9bcd56f0f media/ru.lex.pastevents.redko.wav
+CHANGED media/ru.lex.pastevents.sdelat.wav
+    0.5.4: 27692 dd637cab616f media/ru.lex.pastevents.sdelat.wav
+    0.5.3: 96044 8b50cf239dcc media/ru.lex.pastevents.sdelat.wav
+CHANGED media/ru.lex.pastevents.uiyti.wav
+    0.5.4: 21036 8d9f72e88824 media/ru.lex.pastevents.uiyti.wav
+    0.5.3: 96044 b2d3af381f08 media/ru.lex.pastevents.uiyti.wav
+CHANGED media/ru.lex.pastevents.znal.wav
+    0.5.4: 20012 9d9aa2b05bf6 media/ru.lex.pastevents.znal.wav
+    0.5.3: 76844 3a3603c6d193 media/ru.lex.pastevents.znal.wav
+CHANGED media/ru.lex.pastevents.znat.wav
+    0.5.4: 19500 e93dec52bd13 media/ru.lex.pastevents.znat.wav
+    0.5.3: 57644 3ec4bc48736c media/ru.lex.pastevents.znat.wav
+CHANGED media/ru.lex.personal.dvadtsat.wav
+    0.5.4: 34860 928464316de0 media/ru.lex.personal.dvadtsat.wav
+    0.5.3: 76844 a90b714bc21e media/ru.lex.personal.dvadtsat.wav
+CHANGED media/ru.lex.personal.kak.wav
+    0.5.4: 11308 bcbda3ffc50e media/ru.lex.personal.kak.wav
+    0.5.3: 61484 6f591fa5c06e media/ru.lex.personal.kak.wav
+CHANGED media/ru.lex.personal.my.wav
+    0.5.4: 11820 065819f916bc media/ru.lex.personal.my.wav
+    0.5.3: 53804 899d360cb48d media/ru.lex.personal.my.wav
+CHANGED media/ru.lex.personal.pochta.wav
+    0.5.4: 24620 0b4df8f2e004 media/ru.lex.personal.pochta.wav
+    0.5.3: 76844 8c24b0abf80e media/ru.lex.personal.pochta.wav
+CHANGED media/ru.lex.personal.skolko.wav
+    0.5.4: 24108 6f59bb14ab67 media/ru.lex.personal.skolko.wav
+    0.5.3: 99884 222a2e38d43c media/ru.lex.personal.skolko.wav
+CHANGED media/ru.lex.personal.sorok.wav
+    0.5.4: 28244 05edffd6eea0 media/ru.lex.personal.sorok.wav
+    0.5.3: 73004 89c193602604 media/ru.lex.personal.sorok.wav
+CHANGED media/ru.lex.personal.ty.wav
+    0.5.4: 15916 72ac7748fb99 media/ru.lex.personal.ty.wav
+    0.5.3: 49964 98987484c8e2 media/ru.lex.personal.ty.wav
+CHANGED media/ru.lex.personal.vozrast.wav
+    0.5.4: 25644 d5792012f32b media/ru.lex.personal.vozrast.wav
+    0.5.3: 93164 cf6ec8ff4ab0 media/ru.lex.personal.vozrast.wav
+CHANGED media/ru.lex.personal.ya.wav
+    0.5.4: 13356 db39ccc8b2f2 media/ru.lex.personal.ya.wav
+    0.5.3: 53804 7f5502b4f22f media/ru.lex.personal.ya.wav
+CHANGED media/ru.lex.problems.master.wav
+    0.5.4: 21036 86b2da466348 media/ru.lex.problems.master.wav
+    0.5.3: 73004 40832733a8e7 media/ru.lex.problems.master.wav
+CHANGED media/ru.lex.problems.metod.wav
+    0.5.4: 21036 ed8a92caf9a1 media/ru.lex.problems.metod.wav
+    0.5.3: 99884 a01d72baf034 media/ru.lex.problems.metod.wav
+CHANGED media/ru.lex.problems.trudnost.wav
+    0.5.4: 24620 66cf7ef88f58 media/ru.lex.problems.trudnost.wav
+    0.5.3: 99884 0836d2345248 media/ru.lex.problems.trudnost.wav
+CHANGED media/ru.lex.problems.vernut.wav
+    0.5.4: 21036 a36bca3a8473 media/ru.lex.problems.vernut.wav
+    0.5.3: 80684 d5fe8518e30f media/ru.lex.problems.vernut.wav
+CHANGED media/ru.lex.problems2.adres.wav
+    0.5.4: 19500 52b607a5e79c media/ru.lex.problems2.adres.wav
+    0.5.3: 76844 db2d962a1829 media/ru.lex.problems2.adres.wav
+CHANGED media/ru.lex.problems2.blank.wav
+    0.5.4: 19500 08b1a8784569 media/ru.lex.problems2.blank.wav
+    0.5.3: 76844 7aa21844e177 media/ru.lex.problems2.blank.wav
+CHANGED media/ru.lex.problems2.grafik.wav
+    0.5.4: 21548 1de2e2f051ac media/ru.lex.problems2.grafik.wav
+    0.5.3: 84524 3dc7c3d4edca media/ru.lex.problems2.grafik.wav
+CHANGED media/ru.lex.problems2.shtraf.wav
+    0.5.4: 19500 df2aa7f87e3e media/ru.lex.problems2.shtraf.wav
+    0.5.3: 53804 6997b2666b9b media/ru.lex.problems2.shtraf.wav
+CHANGED media/ru.lex.prof.avans.wav
+    0.5.4: 21548 c689e1c17ca7 media/ru.lex.prof.avans.wav
+    0.5.3: 103724 e57eab78683c media/ru.lex.prof.avans.wav
+CHANGED media/ru.lex.prof.grant.wav
+    0.5.4: 16428 0b446acfbb67 media/ru.lex.prof.grant.wav
+    0.5.3: 65324 229d59eee700 media/ru.lex.prof.grant.wav
+CHANGED media/ru.lex.prof.lgota.wav
+    0.5.4: 22572 e7dc2d75c86b media/ru.lex.prof.lgota.wav
+    0.5.3: 92204 89aaed8b075d media/ru.lex.prof.lgota.wav
+CHANGED media/ru.lex.prof.nalog.wav
+    0.5.4: 20524 d5ad886ad8dc media/ru.lex.prof.nalog.wav
+    0.5.3: 71564 bf44a9d13982 media/ru.lex.prof.nalog.wav
+CHANGED media/ru.lex.prof.sbor.wav
+    0.5.4: 21036 7ef20de5ffa3 media/ru.lex.prof.sbor.wav
+    0.5.3: 49964 31cfac4d5b61 media/ru.lex.prof.sbor.wav
+CHANGED media/ru.lex.prof.spad.wav
+    0.5.4: 18988 16f8ed7b0883 media/ru.lex.prof.spad.wav
+    0.5.3: 69164 c2b4cee794a6 media/ru.lex.prof.spad.wav
+CHANGED media/ru.lex.prof.ukaz.wav
+    0.5.4: 21548 71b895e328fa media/ru.lex.prof.ukaz.wav
+    0.5.3: 80684 d67de61d5093 media/ru.lex.prof.ukaz.wav
+CHANGED media/ru.lex.rel.byt.wav
+    0.5.4: 21044 0e49fe25b3d7 media/ru.lex.rel.byt.wav
+    0.5.3: 76844 cdd11916b6d7 media/ru.lex.rel.byt.wav
+CHANGED media/ru.lex.rel.dolg.wav
+    0.5.4: 16940 4f51bcb912d4 media/ru.lex.rel.dolg.wav
+    0.5.3: 57644 af608706efa2 media/ru.lex.rel.dolg.wav
+CHANGED media/ru.lex.rel.mir.wav
+    0.5.4: 11820 fc97ab70873b media/ru.lex.rel.mir.wav
+    0.5.3: 53804 c9f0f027ab88 media/ru.lex.rel.mir.wav
+CHANGED media/ru.lex.rel.spor.wav
+    0.5.4: 17452 e36118d8b6b4 media/ru.lex.rel.spor.wav
+    0.5.3: 53804 341c4e0dd121 media/ru.lex.rel.spor.wav
+CHANGED media/ru.lex.rel.suprug.wav
+    0.5.4: 25132 35108f8212e8 media/ru.lex.rel.suprug.wav
+    0.5.3: 80684 b8c068e2b59e media/ru.lex.rel.suprug.wav
+CHANGED media/ru.lex.respect.derzost.wav
+    0.5.4: 25132 81aa8f44fe71 media/ru.lex.respect.derzost.wav
+    0.5.3: 76844 8de424bf4737 media/ru.lex.respect.derzost.wav
+CHANGED media/ru.lex.respect.takt.wav
+    0.5.4: 18476 a55b2d0e7d2b media/ru.lex.respect.takt.wav
+    0.5.3: 57644 38b6a4acca64 media/ru.lex.respect.takt.wav
+CHANGED media/ru.lex.routines.chistit.wav
+    0.5.4: 30252 1effc1d11848 media/ru.lex.routines.chistit.wav
+    0.5.3: 84524 4495a0df6e05 media/ru.lex.routines.chistit.wav
+CHANGED media/ru.lex.routines.god.wav
+    0.5.4: 22572 33b14db9f681 media/ru.lex.routines.god.wav
+    0.5.3: 53804 377aea0c45e3 media/ru.lex.routines.god.wav
+CHANGED media/ru.lex.routines.myt.wav
+    0.5.4: 16940 19c461719cf5 media/ru.lex.routines.myt.wav
+    0.5.3: 53804 f93f019f9433 media/ru.lex.routines.myt.wav
+CHANGED media/ru.lex.routines.noch.wav
+    0.5.4: 15916 f2626d9fe69b media/ru.lex.routines.noch.wav
+    0.5.3: 69164 be720e49ba3b media/ru.lex.routines.noch.wav
+CHANGED media/ru.lex.routines.pisat.wav
+    0.5.4: 19500 79cf75d0504f media/ru.lex.routines.pisat.wav
+    0.5.3: 73004 e1d3d3b599e3 media/ru.lex.routines.pisat.wav
+CHANGED media/ru.lex.routines.vsegda.wav
+    0.5.4: 27180 9854a55764a2 media/ru.lex.routines.vsegda.wav
+    0.5.3: 96044 e5cb0a48abad media/ru.lex.routines.vsegda.wav
+CHANGED media/ru.lex.routines.zavtrak.wav
+    0.5.4: 26156 da47b43c5502 media/ru.lex.routines.zavtrak.wav
+    0.5.3: 84524 d8e82aac911b media/ru.lex.routines.zavtrak.wav
+CHANGED media/ru.lex.sci.kompost.wav
+    0.5.4: 29228 142d6c0dd8b4 media/ru.lex.sci.kompost.wav
+    0.5.3: 84524 c90e16d09fea media/ru.lex.sci.kompost.wav
+CHANGED media/ru.lex.sci.montazh.wav
+    0.5.4: 26156 fd8a286e8f17 media/ru.lex.sci.montazh.wav
+    0.5.3: 73004 95be7862aec1 media/ru.lex.sci.montazh.wav
+CHANGED media/ru.lex.sci.otliv.wav
+    0.5.4: 18988 dcdd8558c10c media/ru.lex.sci.otliv.wav
+    0.5.3: 80684 4e008054fd68 media/ru.lex.sci.otliv.wav
+CHANGED media/ru.lex.sci.pusk.wav
+    0.5.4: 23596 2132cd80aebd media/ru.lex.sci.pusk.wav
+    0.5.3: 53804 725af443f4cd media/ru.lex.sci.pusk.wav
+CHANGED media/ru.lex.sci.sbros.wav
+    0.5.4: 23084 9d6444b90571 media/ru.lex.sci.sbros.wav
+    0.5.3: 49964 df21cadfdde8 media/ru.lex.sci.sbros.wav
+CHANGED media/ru.lex.sci.sensor.wav
+    0.5.4: 25132 79e21a7edce6 media/ru.lex.sci.sensor.wav
+    0.5.3: 79244 b6accf6f9df4 media/ru.lex.sci.sensor.wav
+CHANGED media/ru.lex.sci.smog.wav
+    0.5.4: 21036 ca880ed4b7f0 media/ru.lex.sci.smog.wav
+    0.5.3: 49964 84de79f8d252 media/ru.lex.sci.smog.wav
+CHANGED media/ru.lex.sci.vnedryat.wav
+    0.5.4: 25644 02b00a4048df media/ru.lex.sci.vnedryat.wav
+    0.5.3: 84524 b6acb9b2751e media/ru.lex.sci.vnedryat.wav
+CHANGED media/ru.lex.sci.vzlom.wav
+    0.5.4: 19500 511354a93802 media/ru.lex.sci.vzlom.wav
+    0.5.3: 76844 7edac2f1648d media/ru.lex.sci.vzlom.wav
+CHANGED media/ru.lex.services.otdel.wav
+    0.5.4: 20524 804c1a45078e media/ru.lex.services.otdel.wav
+    0.5.3: 88364 d2f8dfe7e5b1 media/ru.lex.services.otdel.wav
+CHANGED media/ru.lex.services.schet.wav
+    0.5.4: 13868 06af9dbf35d4 media/ru.lex.services.schet.wav
+    0.5.3: 57644 54de6767c934 media/ru.lex.services.schet.wav
+CHANGED media/ru.lex.services.sdacha.wav
+    0.5.4: 20524 1d2b32a260d1 media/ru.lex.services.sdacha.wav
+    0.5.3: 96044 f91034275d2b media/ru.lex.services.sdacha.wav
+CHANGED media/ru.lex.services.spravka.wav
+    0.5.4: 27692 d25bff961d98 media/ru.lex.services.spravka.wav
+    0.5.3: 76844 ee7cdb493189 media/ru.lex.services.spravka.wav
+CHANGED media/ru.lex.shopping.dorogoy.wav
+    0.5.4: 18988 67c7c4536600 media/ru.lex.shopping.dorogoy.wav
+    0.5.3: 23596 7bb42522dc8b media/ru.lex.shopping.dorogoy.wav
+CHANGED media/ru.lex.shopping.novyy.wav
+    0.5.4: 17964 a5a6dbae4660 media/ru.lex.shopping.novyy.wav
+    0.5.3: 73004 fb3e8efd968c media/ru.lex.shopping.novyy.wav
+CHANGED media/ru.lex.shopping.sdacha.wav
+    0.5.4: 21548 23ea018d8700 media/ru.lex.shopping.sdacha.wav
+    0.5.3: 96044 8879711aee2f media/ru.lex.shopping.sdacha.wav
+CHANGED media/ru.lex.shopping.shapka.wav
+    0.5.4: 18476 8d850d25f629 media/ru.lex.shopping.shapka.wav
+    0.5.3: 88364 e73bd4839046 media/ru.lex.shopping.shapka.wav
+CHANGED media/ru.lex.shopping.sharf.wav
+    0.5.4: 25644 4e2e694575cd media/ru.lex.shopping.sharf.wav
+    0.5.3: 73004 430a20c38025 media/ru.lex.shopping.sharf.wav
+CHANGED media/ru.lex.shopping.skidka.wav
+    0.5.4: 23596 35bd3fdc01bc media/ru.lex.shopping.skidka.wav
+    0.5.3: 103724 5b928a6326b2 media/ru.lex.shopping.skidka.wav
+CHANGED media/ru.lex.shopping.staryy.wav
+    0.5.4: 20012 aa6f3d9b23da media/ru.lex.shopping.staryy.wav
+    0.5.3: 76844 571cca4d6b2d media/ru.lex.shopping.staryy.wav
+CHANGED media/ru.lex.shopping.tsvet.wav
+    0.5.4: 19500 2d64376c7df6 media/ru.lex.shopping.tsvet.wav
+    0.5.3: 73004 55e6ca50b022 media/ru.lex.shopping.tsvet.wav
+CHANGED media/ru.lex.soc.skvoznoy.wav
+    0.5.4: 26668 29045fb0e216 media/ru.lex.soc.skvoznoy.wav
+    0.5.3: 92204 73e6aa66c0ed media/ru.lex.soc.skvoznoy.wav
+CHANGED media/ru.lex.soc.vznos.wav
+    0.5.4: 20012 ea0340d0166a media/ru.lex.soc.vznos.wav
+    0.5.3: 53804 c795536506a0 media/ru.lex.soc.vznos.wav
+CHANGED media/ru.lex.socialplans.cvety.wav
+    0.5.4: 21548 6775a6f8c4ce media/ru.lex.socialplans.cvety.wav
+    0.5.3: 88364 ae78f4bc66cf media/ru.lex.socialplans.cvety.wav
+CHANGED media/ru.lex.socialplans.doma.wav
+    0.5.4: 27180 83dca242d917 media/ru.lex.socialplans.doma.wav
+    0.5.3: 80684 32a9df9d5a58 media/ru.lex.socialplans.doma.wav
+CHANGED media/ru.lex.socialplans.stol2.wav
+    0.5.4: 19500 22b6644ae8c7 media/ru.lex.socialplans.stol2.wav
+    0.5.3: 49964 75ae506006f0 media/ru.lex.socialplans.stol2.wav
+CHANGED media/ru.lex.socialplans.zhdem.wav
+    0.5.4: 20524 e78fb9fd9302 media/ru.lex.socialplans.zhdem.wav
+    0.5.3: 57644 425a966f2c46 media/ru.lex.socialplans.zhdem.wav
+CHANGED media/ru.lex.stories202611.rasti.wav
+    0.5.4: 22572 13f3adfab585 media/ru.lex.stories202611.rasti.wav
+    0.5.3: 96044 336500a7c70b media/ru.lex.stories202611.rasti.wav
+CHANGED media/ru.lex.stories202611.zontik.wav
+    0.5.4: 27692 95713080a212 media/ru.lex.stories202611.zontik.wav
+    0.5.3: 83564 2bc7dae1d5ff media/ru.lex.stories202611.zontik.wav
+CHANGED media/ru.lex.study2.duga.wav
+    0.5.4: 18476 58932de14fec media/ru.lex.study2.duga.wav
+    0.5.3: 73004 a94e5c385e3b media/ru.lex.study2.duga.wav
+CHANGED media/ru.lex.study2.epos.wav
+    0.5.4: 23596 d998c9d77a82 media/ru.lex.study2.epos.wav
+    0.5.3: 96044 24d4c3e5708a media/ru.lex.study2.epos.wav
+CHANGED media/ru.lex.study2.kontur.wav
+    0.5.4: 27180 049501a05612 media/ru.lex.study2.kontur.wav
+    0.5.3: 84524 40344246cfb7 media/ru.lex.study2.kontur.wav
+CHANGED media/ru.lex.study2.moschnost.wav
+    0.5.4: 24620 9c2bad0a5f08 media/ru.lex.study2.moschnost.wav
+    0.5.3: 92204 86b1c8306b9c media/ru.lex.study2.moschnost.wav
+CHANGED media/ru.lex.study3.dostup.wav
+    0.5.4: 24620 f8bee97bb536 media/ru.lex.study3.dostup.wav
+    0.5.3: 80684 82bd43bfa26d media/ru.lex.study3.dostup.wav
+CHANGED media/ru.lex.study3.tayna.wav
+    0.5.4: 14892 46d3edde52c3 media/ru.lex.study3.tayna.wav
+    0.5.3: 73004 4cc9c1fef95b media/ru.lex.study3.tayna.wav
+CHANGED media/ru.lex.study3.tochnyy.wav
+    0.5.4: 17452 688f32119be5 media/ru.lex.study3.tochnyy.wav
+    0.5.3: 84524 c08e99204bbd media/ru.lex.study3.tochnyy.wav
+CHANGED media/ru.lex.study4.izgib.wav
+    0.5.4: 30252 4006b85d4b43 media/ru.lex.study4.izgib.wav
+    0.5.3: 96044 1b6d67c57656 media/ru.lex.study4.izgib.wav
+CHANGED media/ru.lex.study4.izlom.wav
+    0.5.4: 20012 ef2e0eb58d07 media/ru.lex.study4.izlom.wav
+    0.5.3: 73004 a40cffcc28ad media/ru.lex.study4.izlom.wav
+CHANGED media/ru.lex.study4.klej.wav
+    0.5.4: 14380 ee8c27baafbb media/ru.lex.study4.klej.wav
+    0.5.3: 49964 44ef3b975ccd media/ru.lex.study4.klej.wav
+CHANGED media/ru.lex.study4.splav.wav
+    0.5.4: 24108 e14a0fe151f5 media/ru.lex.study4.splav.wav
+    0.5.3: 73004 960d6ded19a4 media/ru.lex.study4.splav.wav
+CHANGED media/ru.lex.study4.styk.wav
+    0.5.4: 15404 d7d6e1cebdcb media/ru.lex.study4.styk.wav
+    0.5.3: 49964 b026fc10e5ab media/ru.lex.study4.styk.wav
+CHANGED media/ru.lex.style.argo.wav
+    0.5.4: 24620 a9cb23ba57f0 media/ru.lex.style.argo.wav
+    0.5.3: 84524 be144cd1614f media/ru.lex.style.argo.wav
+CHANGED media/ru.lex.style.kuplet.wav
+    0.5.4: 19500 c790e6360114 media/ru.lex.style.kuplet.wav
+    0.5.3: 80684 86eda5152a36 media/ru.lex.style.kuplet.wav
+CHANGED media/ru.lex.style.lstec.wav
+    0.5.4: 25644 16e794203c67 media/ru.lex.style.lstec.wav
+    0.5.3: 53804 aaed3d579563 media/ru.lex.style.lstec.wav
+CHANGED media/ru.lex.style.skobki.wav
+    0.5.4: 25644 9873a398d837 media/ru.lex.style.skobki.wav
+    0.5.3: 92204 c42952075862 media/ru.lex.style.skobki.wav
+CHANGED media/ru.lex.style.sveryat.wav
+    0.5.4: 26668 1a1778ba1171 media/ru.lex.style.sveryat.wav
+    0.5.3: 73004 cf1c42a2a6b3 media/ru.lex.style.sveryat.wav
+CHANGED media/ru.lex.style.szhatost.wav
+    0.5.4: 34348 afa5c1932606 media/ru.lex.style.szhatost.wav
+    0.5.3: 76844 950f41ba8655 media/ru.lex.style.szhatost.wav
+CHANGED media/ru.lex.style.tkan.wav
+    0.5.4: 14380 e47f361894cd media/ru.lex.style.tkan.wav
+    0.5.3: 61484 5f3811d14cde media/ru.lex.style.tkan.wav
+CHANGED media/ru.lex.style.vstavlyat.wav
+    0.5.4: 25644 b7257ac06832 media/ru.lex.style.vstavlyat.wav
+    0.5.3: 76844 2f21aa4f08ea media/ru.lex.style.vstavlyat.wav
+CHANGED media/ru.lex.summary.akcent.wav
+    0.5.4: 26156 7fd8e6b4b8cc media/ru.lex.summary.akcent.wav
+    0.5.3: 76844 923767856dcc media/ru.lex.summary.akcent.wav
+CHANGED media/ru.lex.summary.kratkost.wav
+    0.5.4: 27692 e19ec5a9543b media/ru.lex.summary.kratkost.wav
+    0.5.3: 73004 99bacd17eee8 media/ru.lex.summary.kratkost.wav
+CHANGED media/ru.lex.summary.obzor.wav
+    0.5.4: 30764 039905f7d9a1 media/ru.lex.summary.obzor.wav
+    0.5.3: 92204 ee179d740f5b media/ru.lex.summary.obzor.wav
+CHANGED media/ru.lex.summary.podtekst.wav
+    0.5.4: 34860 cbf1288e6069 media/ru.lex.summary.podtekst.wav
+    0.5.3: 73004 f69661f9dd92 media/ru.lex.summary.podtekst.wav
+CHANGED media/ru.lex.summary.shtrih.wav
+    0.5.4: 27180 a2aaa170ce30 media/ru.lex.summary.shtrih.wav
+    0.5.3: 67244 a0148d4bea65 media/ru.lex.summary.shtrih.wav
+CHANGED media/ru.lex.summary.termin.wav
+    0.5.4: 17964 a885f8411cbf media/ru.lex.summary.termin.wav
+    0.5.3: 84524 e1bf09b14b4a media/ru.lex.summary.termin.wav
+CHANGED media/ru.lex.summary2.kratko.wav
+    0.5.4: 17452 60bb5cc8d57e media/ru.lex.summary2.kratko.wav
+    0.5.3: 73004 07450c4c8e8f media/ru.lex.summary2.kratko.wav
+CHANGED media/ru.lex.summary2.list.wav
+    0.5.4: 17452 7ec75493a729 media/ru.lex.summary2.list.wav
+    0.5.3: 49964 a4d1f5f6ed1f media/ru.lex.summary2.list.wav
+CHANGED media/ru.lex.summary2.masshtab.wav
+    0.5.4: 20524 a9f2cfe9cde4 media/ru.lex.summary2.masshtab.wav
+    0.5.3: 80684 da3c55c0b2d6 media/ru.lex.summary2.masshtab.wav
+CHANGED media/ru.lex.summary2.proba.wav
+    0.5.4: 16940 0ce187f4f49c media/ru.lex.summary2.proba.wav
+    0.5.3: 80684 02b04c747ae7 media/ru.lex.summary2.proba.wav
+CHANGED media/ru.lex.summary2.ssylka.wav
+    0.5.4: 22572 1ba83e454fd7 media/ru.lex.summary2.ssylka.wav
+    0.5.3: 99884 d7992cd27ff3 media/ru.lex.summary2.ssylka.wav
+CHANGED media/ru.lex.summary2.vmesto.wav
+    0.5.4: 24620 d3663fbcbc94 media/ru.lex.summary2.vmesto.wav
+    0.5.3: 76844 6f5883f7e46b media/ru.lex.summary2.vmesto.wav
+CHANGED media/ru.lex.synthesis.diktor.wav
+    0.5.4: 20012 64e0bf4be8a6 media/ru.lex.synthesis.diktor.wav
+    0.5.3: 73004 94b512e71eb0 media/ru.lex.synthesis.diktor.wav
+CHANGED media/ru.lex.synthesis2.blok.wav
+    0.5.4: 13868 1465f4af4230 media/ru.lex.synthesis2.blok.wav
+    0.5.3: 76844 07ebc1ec978a media/ru.lex.synthesis2.blok.wav
+CHANGED media/ru.lex.synthesis2.etyud.wav
+    0.5.4: 29740 a821a0d0b5f6 media/ru.lex.synthesis2.etyud.wav
+    0.5.3: 103724 54e9b67fdfc5 media/ru.lex.synthesis2.etyud.wav
+CHANGED media/ru.lex.synthesis2.karkas.wav
+    0.5.4: 26156 2d40935a6386 media/ru.lex.synthesis2.karkas.wav
+    0.5.3: 99884 7c6c86ea0733 media/ru.lex.synthesis2.karkas.wav
+CHANGED media/ru.lex.synthesis2.klass.wav
+    0.5.4: 17964 2035bb862839 media/ru.lex.synthesis2.klass.wav
+    0.5.3: 57644 0c71aa8ea2de media/ru.lex.synthesis2.klass.wav
+CHANGED media/ru.lex.synthesis2.mgla.wav
+    0.5.4: 21036 af82eba3e35e media/ru.lex.synthesis2.mgla.wav
+    0.5.3: 49964 74fd11278a2b media/ru.lex.synthesis2.mgla.wav
+CHANGED media/ru.lex.synthesis2.plast.wav
+    0.5.4: 19500 53db1ef8952a media/ru.lex.synthesis2.plast.wav
+    0.5.3: 69164 75e171c1cd38 media/ru.lex.synthesis2.plast.wav
+CHANGED media/ru.lex.synthesis2.sketch.wav
+    0.5.4: 26156 d5cfa7ebf132 media/ru.lex.synthesis2.sketch.wav
+    0.5.3: 53804 9872cd226805 media/ru.lex.synthesis2.sketch.wav
+CHANGED media/ru.lex.synthesis2.sloy.wav
+    0.5.4: 17964 ac02b004c10f media/ru.lex.synthesis2.sloy.wav
+    0.5.3: 80684 c93a37e47e34 media/ru.lex.synthesis2.sloy.wav
+CHANGED media/ru.lex.synthesis2.traktat.wav
+    0.5.4: 30764 8b501b16a3e8 media/ru.lex.synthesis2.traktat.wav
+    0.5.3: 73004 15b4b5b344ce media/ru.lex.synthesis2.traktat.wav
+CHANGED media/ru.lex.synthesis3.arbitr.wav
+    0.5.4: 23596 153bea8b2650 media/ru.lex.synthesis3.arbitr.wav
+    0.5.3: 76844 28eb0b775b20 media/ru.lex.synthesis3.arbitr.wav
+CHANGED media/ru.lex.synthesis4.fayl.wav
+    0.5.4: 23596 a614f29cce97 media/ru.lex.synthesis4.fayl.wav
+    0.5.3: 61484 5477982c5d7f media/ru.lex.synthesis4.fayl.wav
+CHANGED media/ru.lex.synthesis4.reestr.wav
+    0.5.4: 22060 e8e5b0c7b0ac media/ru.lex.synthesis4.reestr.wav
+    0.5.3: 80684 d8b598b1f64a media/ru.lex.synthesis4.reestr.wav
+CHANGED media/ru.lex.timeplans.mart.wav
+    0.5.4: 15916 c36fa909bd58 media/ru.lex.timeplans.mart.wav
+    0.5.3: 61484 607329a51ee4 media/ru.lex.timeplans.mart.wav
+CHANGED media/ru.lex.timeplans.prazdnik.wav
+    0.5.4: 21036 b0ea027b729f media/ru.lex.timeplans.prazdnik.wav
+    0.5.3: 92204 e48824f7d028 media/ru.lex.timeplans.prazdnik.wav
+CHANGED media/ru.lex.timeplans.siurpriz.wav
+    0.5.4: 28716 145a14b2dc17 media/ru.lex.timeplans.siurpriz.wav
+    0.5.3: 76844 12e7969e5ca7 media/ru.lex.timeplans.siurpriz.wav
+CHANGED media/ru.lex.timeplans.vstrecha.wav
+    0.5.4: 28204 694886adb66e media/ru.lex.timeplans.vstrecha.wav
+    0.5.3: 80684 35773a018a85 media/ru.lex.timeplans.vstrecha.wav
+CHANGED media/ru.lex.timeplans.zhdat.wav
+    0.5.4: 18476 de42499a0c1a media/ru.lex.timeplans.zhdat.wav
+    0.5.3: 73004 f51ab57c919c media/ru.lex.timeplans.zhdat.wav
+CHANGED media/ru.lex.travel.passport.wav
+    0.5.4: 23084 25181cda1b05 media/ru.lex.travel.passport.wav
+    0.5.3: 76844 1aa15988b9ec media/ru.lex.travel.passport.wav
+CHANGED media/ru.lex.travel.ruchka2.wav
+    0.5.4: 19500 24cfc3924334 media/ru.lex.travel.ruchka2.wav
+    0.5.3: 84524 5bc1b91a6ac5 media/ru.lex.travel.ruchka2.wav
+CHANGED media/ru.lex.travel.taksy.wav
+    0.5.4: 29740 bad2f54c1df5 media/ru.lex.travel.taksy.wav
+    0.5.3: 99884 a9670dafa31f media/ru.lex.travel.taksy.wav
+CHANGED media/ru.lex.travel.ves.wav
+    0.5.4: 15916 c03203c0017d media/ru.lex.travel.ves.wav
+    0.5.3: 61484 9715aba8f821 media/ru.lex.travel.ves.wav
+CHANGED media/ru.lex.travel.viza.wav
+    0.5.4: 20524 582753d8a767 media/ru.lex.travel.viza.wav
+    0.5.3: 76844 10ce25527855 media/ru.lex.travel.viza.wav
+CHANGED media/ru.lex.travel2.nayti.wav
+    0.5.4: 23596 7fb1ed1d88d3 media/ru.lex.travel2.nayti.wav
+    0.5.3: 84524 f6d541dc2a12 media/ru.lex.travel2.nayti.wav
+CHANGED media/ru.lex.travel2.yazyk.wav
+    0.5.4: 22572 6d3bbf1cbbe0 media/ru.lex.travel2.yazyk.wav
+    0.5.3: 76844 5891ef0bda53 media/ru.lex.travel2.yazyk.wav
+CHANGED media/ru.lex.wellbeing.son.wav
+    0.5.4: 18476 125305997c9f media/ru.lex.wellbeing.son.wav
+    0.5.3: 57644 512db5ee08ec media/ru.lex.wellbeing.son.wav
+CHANGED media/ru.lex.wellbeing.spat.wav
+    0.5.4: 22060 e0eea1f1e567 media/ru.lex.wellbeing.spat.wav
+    0.5.3: 53804 cd46dc7419a2 media/ru.lex.wellbeing.spat.wav
+CHANGED media/ru.lex.wellbeing.travma.wav
+    0.5.4: 18988 71dadc34705f media/ru.lex.wellbeing.travma.wav
+    0.5.3: 99884 9591178adbe8 media/ru.lex.wellbeing.travma.wav
+CHANGED media/ru.lex.wellbeing.vrach.wav
+    0.5.4: 18476 ce5daca03398 media/ru.lex.wellbeing.vrach.wav
+    0.5.3: 49964 6404dd98dcd5 media/ru.lex.wellbeing.vrach.wav
+CHANGED media/ru.lex.work.defekt.wav
+    0.5.4: 23596 4619386a5535 media/ru.lex.work.defekt.wav
+    0.5.3: 76844 63caaccbf885 media/ru.lex.work.defekt.wav
+CHANGED media/ru.lex.work.norma.wav
+    0.5.4: 16428 c9782a089e5a media/ru.lex.work.norma.wav
+    0.5.3: 103724 ca7cc63caeef media/ru.lex.work.norma.wav
+CHANGED media/ru.lex.work.protsess.wav
+    0.5.4: 37932 08a56f49463f media/ru.lex.work.protsess.wav
+    0.5.3: 76844 d7180380a27e media/ru.lex.work.protsess.wav
+CHANGED media/ru.lex.work.sroki.wav
+    0.5.4: 23084 94b8cbc084c2 media/ru.lex.work.sroki.wav
+    0.5.3: 76844 929cbbbb432b media/ru.lex.work.sroki.wav
+CHANGED media/ru.lex.work.stanok.wav
+    0.5.4: 23084 0ce61d3e497b media/ru.lex.work.stanok.wav
+    0.5.3: 76844 7c0506c51d4e media/ru.lex.work.stanok.wav
+CHANGED media/ru.lex.work.stazh.wav
+    0.5.4: 18988 f9f5edd46b2b media/ru.lex.work.stazh.wav
+    0.5.3: 65324 569794f154fc media/ru.lex.work.stazh.wav
+CHANGED media/ru.lex.work.vypusk.wav
+    0.5.4: 20012 f3fbdfb58cbe media/ru.lex.work.vypusk.wav
+    0.5.3: 73004 c3077e10e54d media/ru.lex.work.vypusk.wav
+CHANGED media/ru.lex.workstudy.dostich.wav
+    0.5.4: 26156 707263b414e5 media/ru.lex.workstudy.dostich.wav
+    0.5.3: 92204 82b8fbbd06b6 media/ru.lex.workstudy.dostich.wav
+CHANGED media/ru.lex.workstudy.kursy.wav
+    0.5.4: 27044 a4f69fa08c66 media/ru.lex.workstudy.kursy.wav
+    0.5.3: 88364 7d1edf7ef5c6 media/ru.lex.workstudy.kursy.wav
+CHANGED media/ru.lex.workstudy.navyk.wav
+    0.5.4: 21548 e39f60e0144c media/ru.lex.workstudy.navyk.wav
+    0.5.3: 92204 fd33e55dafbb media/ru.lex.workstudy.navyk.wav
+CHANGED media/ru.lex.workstudy.opyt.wav
+    0.5.4: 23596 50c500888def media/ru.lex.workstudy.opyt.wav
+    0.5.3: 88364 733514201b7c media/ru.lex.workstudy.opyt.wav
+CHANGED media/ru.lex.workstudy.plan2.wav
+    0.5.4: 13356 d56e204bd4d7 media/ru.lex.workstudy.plan2.wav
+    0.5.3: 73004 2ed5c3d0efab media/ru.lex.workstudy.plan2.wav
+CHANGED media/ru.lex.workstudy.proekt.wav
+    0.5.4: 22572 416f9082b7d0 media/ru.lex.workstudy.proekt.wav
+    0.5.3: 80684 58aeabdb9886 media/ru.lex.workstudy.proekt.wav
+CHANGED media/ru.lex.workstudy.shans.wav
+    0.5.4: 19500 c7ad10456ce5 media/ru.lex.workstudy.shans.wav
+    0.5.3: 49964 afd1684a44ae media/ru.lex.workstudy.shans.wav
+CHANGED media/ru.lex.workstudy.srok.wav
+    0.5.4: 20524 d8d78b8aeae2 media/ru.lex.workstudy.srok.wav
+    0.5.3: 69164 9393727bcb44 media/ru.lex.workstudy.srok.wav
+CHANGED media/ru.lex.workstudy.vozrast.wav
+    0.5.4: 36396 5b4a9c2927f1 media/ru.lex.workstudy.vozrast.wav
+    0.5.3: 80684 e3876a563099 media/ru.lex.workstudy.vozrast.wav
+CHANGED media/ru.lex.writing.kursore.wav
+    0.5.4: 30044 04703d2c6dd0 media/ru.lex.writing.kursore.wav
+    0.5.3: 80684 acb6884d3b1d media/ru.lex.writing.kursore.wav
+CHANGED media/ru.lex.writing.shrift.wav
+    0.5.4: 22060 4f01c98f747d media/ru.lex.writing.shrift.wav
+    0.5.3: 69164 0840882dcbbe media/ru.lex.writing.shrift.wav
+CHANGED media/ru.lex.writing.shtamp.wav
+    0.5.4: 22060 ccae0fa1890d media/ru.lex.writing.shtamp.wav
+    0.5.3: 49964 d5d1e3ebaf80 media/ru.lex.writing.shtamp.wav
+CHANGED media/ru.sent.cp.p39.wav
+    0.5.4: 149804 e96e091624a2 media/ru.sent.cp.p39.wav
+    0.5.3: 138284 b0381dd39f80 media/ru.sent.cp.p39.wav
+CHANGED media/words.jsonl
+    0.5.4: 485789 0d76e7a06fa9 media/words.jsonl
+    0.5.3: 485789 60dc8a9616f0 media/words.jsonl
+CHANGED sentences/content-parity-2026-10-12.jsonl
+    0.5.4: 17456 c3b6897656aa sentences/content-parity-2026-10-12.jsonl
+    0.5.3: 17215 3a15a140c27a sentences/content-parity-2026-10-12.jsonl
+CHANGED stories/podarok-dlya-mamy.yaml
+    0.5.4: 792 c61f5b481379 stories/podarok-dlya-mamy.yaml
+    0.5.3: 792 94db5068ab5a stories/podarok-dlya-mamy.yaml
+

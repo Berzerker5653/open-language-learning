@@ -1,0 +1,66 @@
+# RU-REPUBLISH-054-001 — publish ru-RU 0.5.4 + re-pin catalog (board t_ad5c0931)
+
+## Owner publish grant (verbatim, chat 2026-11-29, recorded in board t_282b50a2 comment
+## and state/evidence/RU-DELIVERY-REPAIR-001/gates.log):
+## "cut and publish 0.5.4 as soon as the manifest repair lands and gates are
+## green, re-pin catalog. Owner wants the fixed audio usable on the GamingPC app
+## today."
+
+## Freeze preflight (GamingPC, before any write)
+- HEAD == origin/main == 22281d9f (repair commits 6bd4fa0d + 22281d9f landed).
+- Full manifest-vs-disk audit: 5032 rows, 0 missing, 0 sha/bytes mismatch
+  (scratch scan ru054-preflight-sha.py; wavs are gitignored bytes on this box —
+  the only place an RC can be built).
+- Words-sidecar staleness (measured, NOT changed — freeze contract honored):
+  288/300 applied ids carry word-timing rows in media/words.jsonl computed on
+  the OLD (stretched) clips. Consumers: shadowing karaoke highlight +
+  story_word_audio PCM slice (story clips untouched, slice clamped to clip) —
+  cosmetic drift on those 288 word clips at worst. Follow-up card opened for
+  sidecar re-timing/reconciliation in the next content cycle.
+- Published rollback target verified intact: org.openlanguage.ru-ru.reference-
+  0.5.3 isDraft=false isPrerelease=false isImmutable=true, asset digest
+  sha256:3e2565d1... == catalog pin. Kept published forever.
+
+## Version bump
+- 96680da7 chore(pack): ru-RU 0.5.3 -> 0.5.4, PUSHED before gh release create
+  (tag must land on remote head carrying the bumped manifest).
+
+## RC battery (state/evidence/RC-0.5.4-2026-11-29/, unit rc-ru054)
+- Isolated worktree detached at 96680da7; media hardlinked (glob, no nesting;
+  PREFLIGHT rows=wavs=5032). Gates: validate/lint/test/audit-curriculum/
+  audit-lexicon/audit-licenses/audit-sources all exit=0.
+
+## RC battery results (RC-0.5.4-2026-11-29/SUMMARY.txt)
+- Archive: ru-ru-reference-0.5.4.lpk bytes=282019810 sha256 cc3c63436e5fad65605dcd56fe655969127e902799f42c57570202ec8015656a
+  (-11.9 MB vs 0.5.3: consistent with 300 stretched qwen clips replaced by short piper/baya takes).
+- members=5987 media_members=5032 manifest_rows=5032 delta=0 words_sidecar_member=1.
+- Install round-trip: installed wavs 5032, sidecar present, rows_checked=5032 installed_mismatches=0.
+- install-gate proof (fetch-pack-audio.sh vs fresh archive, file:// catalog pin, wav-stripped tree): exit=0.
+- SUMMARY has no exit=127 rows, no ROW/MEMBER MISMATCH; RC_054_DONE present.
+
+## Member accounting vs published 0.5.3 (diff-053-to-054-ru-RU.txt)
+- 5987 -> 5987 members; 5673 byte-identical; 314 changed-bytes; 0 added; 0 removed.
+- Attribution (git log 0.5.3-tag..HEAD, complete):
+  * 300 word wavs + media/manifest.jsonl  <- 6bd4fa0d (RU-DELIVERY-REPAIR-001)
+  * 4 wavs (napisat, pisat, dorogoy, cp.p39) + 4 lexicon/*.jsonl + media/labels.jsonl
+    + sentences/content-parity-2026-10-12.jsonl + media/words.jsonl
+    + stories/podarok-dlya-mamy.yaml      <- ae3cf7b4 (FIX-M3-CONTENT-RU-001 stress fixes,
+    merged after the 0.5.3 archive was cut — the same drift that reddened CI audio-restore
+    before this lane, now carried by design)
+  * manifest.yaml                          <- 96680da7 (version bump, this lane)
+- Card expectation "only the 300 word wavs + manifest.jsonl" UNDERCOUNTS by the ae3cf7b4
+  set; every one of the 314 changed paths is attributed to an already-merged main commit.
+  Story/sentence AUDIO is identical except ru.sent.cp.p39.wav (owned by FIX-M3-CONTENT-RU-001).
+
+## Publish (immutable release)
+- gh release create org.openlanguage.ru-ru.reference-0.5.4 @ pushed head 96680da7 (carries bump).
+- Read-back: isDraft=false isPrerelease=false isImmutable=true;
+  asset digest sha256:cc3c6343... == local sha256; git ls-remote tag -> 96680da78bf5...
+- Public re-download (release URL): 282019810 B sha256 cc3c6343... byte-identical.
+- Rollback target org.openlanguage.ru-ru.reference-0.5.3 verified still published
+  (non-draft, non-pre, immutable) — kept forever per policy.
+
+## Catalog re-pin (surgical)
+- catalog/packs.json: ru entry 4 fields (version/url/sha256/size_bytes); JSON-diff
+  ASSERT_OK: pack-id set identical, ja entry byte-identical, top-level keys identical.
+- README: pin sentence -> ru-RU 0.5.4 (published 2026-11-29); download size ~294 MB -> ~282 MB.

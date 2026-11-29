@@ -1,0 +1,46 @@
+PREFLIGHT manifest_rows=5032 media_wav_files=5032
+worktree=/home/hunter/.hermes/cache/scratch/lts-ru054/work (detached at 96680da78bf523de2a6f994c13d5fc3d0c581ea8; built from pushed main head 96680da7)
+HEAD=96680da78bf523de2a6f994c13d5fc3d0c581ea8
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifests as shipped ---
+65f89156908b793a7c47c4edc5cd6e0ce308dc79dc0ebd39dbd94cf5ca8dad7f  languages/ru-RU/manifest.yaml
+version: "0.5.4"
+  content_license: "CC0-1.0"
+rc-ru-RU-validate                            exit=0
+rc-ru-RU-lint                                exit=0
+rc-ru-RU-test                                exit=0
+rc-ru-RU-audit-curriculum                    exit=0
+rc-ru-RU-audit-lexicon                       exit=0
+rc-ru-RU-audit-licenses                      exit=0
+rc-ru-RU-audit-sources                       exit=0
+rc-build-ru-RU                               exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-ru054/work/dist/rc-0.5.4/ru-ru-reference-0.5.4.lpk
+bytes=282019810
+cc3c63436e5fad65605dcd56fe655969127e902799f42c57570202ec8015656a  /home/hunter/.hermes/cache/scratch/lts-ru054/work/dist/rc-0.5.4/ru-ru-reference-0.5.4.lpk
+rc-inspect-ru-RU                             exit=0
+archive members=5987 media_members=5032
+manifest_rows=5032 media_members=5032 delta=0
+words_sidecar_member=1
+--- ru-RU: PUBLISHED 0.5.3 (KEEP as rollback) -> CANDIDATE 0.5.4 (bytes + 12-hex hash + path) ---
+published 0.5.3 members = 5987   candidate 0.5.4 members = 5987
+identical (size+hash)   = 5673
+added in 0.5.4:
+11308 bcbda3ffc50e media/ru.lex.personal.kak.wav
+11820 065819f916bc media/ru.lex.personal.my.wav
+11820 fc97ab70873b media/ru.lex.rel.mir.wav
+12332 7a11ce299d50 media/ru.lex.pastevents.byli.wav
+rc-install-ru-RU                             exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-ru054/work/dist/rc-0.5.4/store-ru-RU/org.openlanguage.ru-ru.reference /home/hunter/.hermes/cache/scratch/lts-ru054/work/dist/rc-0.5.4/store-ru-RU/org.openlanguage.ru-ru.reference/0.5.4 /home/hunter/.hermes/cache/scratch/lts-ru054/work/dist/rc-0.5.4/store-ru-RU/org.openlanguage.ru-ru.reference/current 
+current pointer: 0.5.4
+media files in installed tree: 5032
+sidecar in installed tree: 1
+rows_checked=5032 installed_mismatches=0
+rc-draft-catalog                             exit=0
+      "license": "CC0-1.0",
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "sha256": "cc3c63436e5fad65605dcd56fe655969127e902799f42c57570202ec8015656a",
+      "size_bytes": 282019810,
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ru-ru.reference-0.5.4/ru-ru-reference-0.5.4.lpk",
+      "version": "0.5.4"
+install-gate-proof(fetch-script)             exit=0
+RC_054_DONE
