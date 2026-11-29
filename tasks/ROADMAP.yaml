@@ -4416,12 +4416,27 @@ tasks:
   acceptance:
     - "down stub rotation = atan2(sway_i - sway_{i+1}, pitch) so every stub points AT its neighbour ring"
     - "harness gate 'every dashed stub points AT its neighbour ring' passes (worst <= 4 deg); red-at-head log banked"
+
     - "live owner-profile check at 390px worst misalignment 0 deg"
+- id: TODAY-SLIM-001
+  milestone: M11
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Today top-half redundancy: WORLDS meter, plan-card stack, Where-to-begin and the single-activity list all restate what the path already says - collapse into the path"
+  dependencies: [FIX-M1-PATH-VIS-001]
+  read_first:
+    - state/evidence/PATH-REVIEW-2026-11-29/REVIEW.md
+  acceptance:
+    - "Today section keeps at most one compact status line (daily goal + streak) above the path; plan-card stack, Where-to-begin line, and the separate activity list are removed"
+    - "WORLDS meter removed or demoted behind the world screen (0 of 7 on day 1 is meaningless)"
+    - "path frontier remains the single continue affordance (no duplicate Continue CTAs)"
+    - "every removed surface grepped across App.tsx wiring, vitest journey/planRow assertions and the path-visual harness before deletion; gates green"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - TODAY-SLIM-001
   - MUTATION-PERF-001
   - MUTATION-PERF-CACHE-001
   - HOME-FLASH-001
