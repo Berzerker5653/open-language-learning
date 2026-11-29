@@ -4171,6 +4171,35 @@
         "state/evidence/FIX-WEB-FMT-DRIFT-001/eslint-tracked-set.log",
         "state/evidence/FIX-WEB-FMT-DRIFT-001/gates.log"
       ]
+    },
+    "LEARNER-REVIEW-M6-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "Month-6 leg (days 151-180, both packs), same frozen contract, scoped by M5: stress-table decision first (FIX-RU-STRESS-TABLE-001 gate-integrity; external-dict-only adjudication until rebuilt), RU pool-horizon decay watch (744->652->507), JA sawtooth (R-18), re-verify FIX-M3-CONTENT-RU-002 / FIX-M5-CONTENT-JA-001 / review-queue 4th window. Chain from ~/.hermes/sim-chains/lts-m5. Created by LEARNER-REVIEW-M5-001.",
+      "evidence": [
+        "state/notes/LEARNER-REVIEW-M6-001.md"
+      ]
+    },
+    "FIX-RU-STRESS-TABLE-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "P1 from M5-D-006: vendored ru-stress-paradigm.json.gz positions scheme corrupt (вода=[[4]]); check-ru-stress-paradigm gate INVALID incl. historical 156-violation baseline. Rebuild from Zalizniak source w/ invariant test; re-baseline once; spot-audit M4/M5 confirmations.",
+      "evidence": [
+        "state/notes/FIX-RU-STRESS-TABLE-001.md",
+        "state/evidence/LEARNER-REVIEW-M5-001/review/EXTERNAL-SPOTCHECK.md"
+      ]
+    },
+    "FIX-M5-CONTENT-JA-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "P2 from M5-D-005: nine controller-passed JA word/collocation defects served days 121-150 (みばい reading, あっぷ/めっせー/いんとねーしょん non-words, ぎゃ bare-mora drill, post-office collocation, せいおん label, やくし stem, きいてならいます te-form). Fix at pack source + media re-bake where audio-bearing; publish owner-gated.",
+      "evidence": [
+        "state/notes/FIX-M5-CONTENT-JA-001.md",
+        "state/evidence/LEARNER-REVIEW-M5-001/defect-ledger.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
