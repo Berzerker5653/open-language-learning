@@ -4033,9 +4033,9 @@
     },
     "FIX-M3-CONTENT-RU-002": {
       "status": "ready",
-      "attempts": 0,
+      "attempts": 1,
       "updated": "2026-11-29",
-      "notes": "Follow-up to FIX-M3-CONTENT-RU-001: the reading-vs-paradigm stress sweep found 156 pre-existing candidate violations parked in scripts/data/ru-stress-allowlist.jsonl (gate commit d6cd165c). Triage per entry: genuinely wrong stress (fix row + re-bake + delete entry) vs gate lexeme-mapping strictness (fix mapping with a test). Owner-gated leg: republish repaired pack archives (published archives predate repaired manifest hashes -> CI audio-restore fails). Contract state/notes/FIX-M3-CONTENT-RU-002.md."
+      "notes": "Follow-up to FIX-M3-CONTENT-RU-001: work scripts/data/ru-stress-allowlist.jsonl to zero, then owner-gated pack republish (published archives predate repaired manifest hashes -> CI audio-restore fails). RUN 1 2026-11-29 (gate lane d6bb9f66): three gate defects repaired with unit tests (acute-index skew on dual-stress headwords; numbered-homograph heads unregistered; NOUN/ADJF-only lexeme-pair relaxation). Allowlist 156 -> 93 (63 removed dictionary-verified vs Zalizniak c39322c rebuild, +1 new caught: па́па). Remaining 93 entries / 60 unique tokens are mostly genuine row-fix candidates (При́вет, Се́годня, го́рячий, мо́локо, мо́лочный, я́иц...) needing row+sidecar+audio re-bake; some flagged-correct tokens (э́то, по́зже, ста́рше, хлеба́, лесу́, ря́ды) need dictionary-context triage before row edits. NO audio re-bakes run in run 1. Contract state/notes/FIX-M3-CONTENT-RU-002.md."
     },
     "FIX-M4-SUPPLY-JA-001": {
       "status": "done",

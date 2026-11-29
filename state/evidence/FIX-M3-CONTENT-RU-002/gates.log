@@ -1,0 +1,8 @@
+2026-11-29T11:27:45-07:00
+tokens checked: 5243  {'SUPPORTED': 4480, 'UNVERIFIED': 625, 'SUSPECT': 45, 'VIOLATION': 93}
+gate OK: 0 new violations (93 allowlisted)
+wrote /home/hunter/.hermes/cache/scratch/tmpmqv1ik6l/table.json.gz: 4 surfaces, 2 heads, 2 dict lines
+unit tests OK
+PASS: ru stress-vs-paradigm gate
+allowlist lines:
+93
