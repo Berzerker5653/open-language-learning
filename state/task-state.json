@@ -3899,6 +3899,60 @@
       ],
       "notes": "Desk dogfood fix 2026-11-28: owner phone screenshot showed dashed branches off the 2nd checkmark; down-stub sign mirrored (all 11 down stubs 41.77deg off, ups correct). One-line fix + new harness stub-direction gate (red-at-head 41.77 -> green 0.00).",
       "updated": "2026-11-28"
+    },
+    "REVIEW-COUNT-CONSISTENCY-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-28",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: Today shows three different review counts at once; reconcile or scope-label, pin the chosen total in vitest. Contract in ROADMAP; findings in the review evidence.",
+      "evidence": [
+        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+      ]
+    },
+    "PROGRESS-DEPTH-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-28",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: day-1 Progress is a wall of not-started B1/B2 goals; progressive disclosure by band, measure innerText shrink in the harness. Contract in ROADMAP.",
+      "evidence": [
+        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+      ]
+    },
+    "TODAY-SLIM-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-28",
+      "notes": "PATH-REVIEW/APP-REVIEW follow-up: Today top-half restates the path 4x (WORLDS meter, plan-card stack, where-to-begin, activity list); collapse into the path. Sweep removed surfaces across wiring+tests before deletion. Contract in ROADMAP.",
+      "evidence": [
+        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+      ]
+    },
+    "DISCLOSURE-RELOCATION-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-28",
+      "notes": "Owner call 2026-11-29: AI-generated pack disclosure moves to onboarding + Settings + README; remove the always-on Today posture badge; re-capture README app-today image + re-pin posture tests. Contract in ROADMAP.",
+      "evidence": [
+        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+      ]
+    },
+    "SETTINGS-COLLAPSE-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-28",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: Settings claims/provenance prose always-open; collapse behind details matching the page 13 existing details; re-pin language.test.tsx regions. Contract in ROADMAP.",
+      "evidence": [
+        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+      ]
+    },
+    "MYWORDS-ADD-COMPACT-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-28",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: My Words 4-input add form always expanded; compact behind an Add a word disclosure; keep add-flow tests green. Contract in ROADMAP.",
+      "evidence": [
+        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
