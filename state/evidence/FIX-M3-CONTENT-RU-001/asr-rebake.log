@@ -1,0 +1,2 @@
+audit start: 5 rows x 4 workers -> state/evidence/FIX-M3-CONTENT-RU-001/asr-rebake.jsonl
+checked=5 passed=5 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0

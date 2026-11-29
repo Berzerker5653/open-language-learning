@@ -1,0 +1,158 @@
+tokens checked: 5243  {'SUPPORTED': 4422, 'UNVERIFIED': 625, 'VIOLATION': 156, 'SUSPECT': 40}
+VIOLATION argue.jsonl:12 ru.lex.argue.preniya | "пре́ния (placement attested only under ['прения'], taught lexeme 'прение')"
+VIOLATION argue3.jsonl:43 ru.lex.argue3.kavychki | "кавы́чки (placement attested only under ['кавычки'], taught lexeme 'кавычка')"
+VIOLATION argue4.jsonl:28 ru.lex.argue4.produmannyy | "проду́манный (placement attested only under ['продуманный'], taught lexeme 'продумать')"
+VIOLATION argue4.jsonl:49 ru.lex.argue4.pryamaya | "пряма́я (placement attested only under ['прямая'], taught lexeme 'прямой')"
+VIOLATION classroom.jsonl:4 ru.lex.classroom.slovo | "сло́во (placement attested only under ['полк', 'разложить'], taught lexeme 'слово')"
+VIOLATION comparisons.jsonl:15 ru.lex.comparisons.gonki | "го́нки (placement attested only under ['гонки'], taught lexeme 'гонка')"
+VIOLATION comparisons.jsonl:17 ru.lex.comparisons.korotche | 'короче́'
+VIOLATION comparisons.jsonl:18 ru.lex.comparisons.shire | 'шире́'
+VIOLATION comparisons.jsonl:33 ru.lex.comparisons.slashche | 'слаще́'
+VIOLATION critical2.jsonl:16 ru.lex.critical2.sderzhannyy | "сде́ржанный (placement attested only under ['сдержанный'], taught lexeme 'сдержать')"
+VIOLATION critical2.jsonl:22 ru.lex.critical2.kulisy | "кули́сы (placement attested only under ['кулисы'], taught lexeme 'кулиса')"
+VIOLATION critical3.jsonl:12 ru.lex.critical3.utka | "у́тка (placement attested only under ['подсадной', 'уточка'], taught lexeme 'утка')"
+VIOLATION critical3.jsonl:32 ru.lex.critical3.podozrevaemyy | "подозрева́емый (placement attested only under ['подозреваемый'], taught lexeme 'подозревать')"
+VIOLATION critical3.jsonl:33 ru.lex.critical3.obvinyaemyy | "обвиня́емый (placement attested only under ['обвиняемый'], taught lexeme 'обвинять')"
+VIOLATION critical3.jsonl:40 ru.lex.critical3.ustav | "уста́в (placement attested only under ['устав'], taught lexeme 'устать')"
+VIOLATION cult.jsonl:11 ru.lex.cult.postmodern | 'постмо́дерн'
+VIOLATION cult.jsonl:15 ru.lex.cult.antigeroy | 'антиге́рой'
+VIOLATION cult.jsonl:25 ru.lex.cult.antiutopiya | 'антиутопи́я'
+VIOLATION cult.jsonl:46 ru.lex.cult.koda | "ко́да (placement attested only under ['кода'], taught lexeme 'код')"
+VIOLATION cult2.jsonl:49 ru.lex.cult.rodoslavnye | "родосло́вная (placement attested only under ['родословная'], taught lexeme 'родословный')"
+VIOLATION cult3.jsonl:15 ru.lex.cult.nonkonformist | 'нонконформи́ст'
+VIOLATION cult4.jsonl:3 ru.lex.cult.nravy | "нра́вы (placement attested only under ['нравы'], taught lexeme 'нрав')"
+VIOLATION everyday.jsonl:1 ru.lex.everyday.eto | "э́то (placement attested only under ['род', 'сердце', 'старый'], taught lexeme 'это')"
+VIOLATION family.jsonl:8 ru.lex.family.roditeli | "роди́тели (placement attested only under ['родители'], taught lexeme 'родитель')"
+VIOLATION family.jsonl:36 ru.lex.family.yego | "его́ (placement attested only under ['его', 'лихорадить', 'оно'], taught lexeme 'он')"
+VIOLATION family.jsonl:45 ru.lex.family.dengi | "де́ньги (placement attested only under ['деньги', 'обернуть', 'промотать'], taught lexeme 'деньга')"
+VIOLATION food.jsonl:13 ru.lex.food.pelmeni | "пельме́ни (placement attested only under ['пельмени'], taught lexeme 'пельмень')"
+VIOLATION food.jsonl:14 ru.lex.food.bliny | "блины́ (placement attested only under ['блины'], taught lexeme 'блин')"
+VIOLATION food.jsonl:17 ru.lex.food.ovoshchi | "о́вощи (placement attested only under ['овощи'], taught lexeme 'овощ')"
+VIOLATION food.jsonl:18 ru.lex.food.frukty | "фру́кты (placement attested only under ['фрукты'], taught lexeme 'фрукт')"
+VIOLATION food.jsonl:29 ru.lex.food.varene | "варе́нье (placement attested only under ['варенье'], taught lexeme 'варение')"
+VIOLATION future.jsonl:7 ru.lex.future.pozhe | "по́зже (placement attested only under ['позже'], taught lexeme 'поздний')"
+VIOLATION future.jsonl:29 ru.lex.future.svedeniya | "све́дения (placement attested only under ['сведения'], taught lexeme 'сведение')"
+VIOLATION home.jsonl:29 ru.lex.home.botinki | "боти́нки (placement attested only under ['ботинки'], taught lexeme 'ботинок')"
+VIOLATION home.jsonl:30 ru.lex.home.tapki | "та́пки (placement attested only under ['тапки'], taught lexeme 'тапка')"
+VIOLATION learning.jsonl:48 ru.lex.learning.pravo | "пра́во (placement attested only under ['лево'], taught lexeme 'право')"
+VIOLATION messages2.jsonl:9 ru.lex.messages2.kazhetsya | "ка́жется (placement attested only under ['кажется'], taught lexeme 'казаться')"
+VIOLATION narration.jsonl:4 ru.lex.narration.totchas | 'то́тчас'
+VIOLATION narration.jsonl:27 ru.lex.narration.ranjshe | "ра́ньше (placement attested only under ['раньше'], taught lexeme 'ранний')"
+VIOLATION narration.jsonl:47 ru.lex.narration.schaste | "сча́стье (placement attested only under ['счастье'], taught lexeme 'счастие')"
+VIOLATION narration2.jsonl:45 ru.lex.narration2.vremena | "времена́ (placement attested only under ['оный'], taught lexeme 'время')"
+VIOLATION opinions.jsonl:22 ru.lex.opinions.dannye | "да́нные (placement attested only under ['данные'], taught lexeme 'дать')"
+VIOLATION problems.jsonl:18 ru.lex.problems.zapchast | 'запча́сть'
+VIOLATION prof.jsonl:23 ru.lex.prof.skrepa | "скре́па (placement attested only under ['скрепа'], taught lexeme 'скреп')"
+VIOLATION prof.jsonl:50 ru.lex.prof.sluzhebka | "служе́бка (placement attested only under ['служебка'], taught lexeme 'служебок')"
+VIOLATION prof2.jsonl:41 ru.lex.prof.sberezheniya | "сбереже́ния (placement attested only under ['сбережения'], taught lexeme 'сбережение')"
+VIOLATION prof3.jsonl:1 ru.lex.prof.polnomochiya | "полномо́чия (placement attested only under ['сложить'], taught lexeme 'полномочие')"
+VIOLATION prof3.jsonl:7 ru.lex.prof.soglasovannyy | "согласо́ванный (placement attested only under ['согласованный'], taught lexeme 'согласовать')"
+VIOLATION prof4.jsonl:33 ru.lex.prof.trudoustroennyy | "трудоустро́енный (placement attested only under ['трудоустроенный'], taught lexeme 'трудоустроить')"
+VIOLATION rel.jsonl:12 ru.lex.rel.supruga | "супру́га (placement attested only under ['супруга'], taught lexeme 'супруг')"
+VIOLATION rel.jsonl:18 ru.lex.rel.vina | "вина́ (placement attested only under ['вина', 'разлив'], taught lexeme 'вино')"
+VIOLATION rel.jsonl:50 ru.lex.rel.pochita | "почита́ть (placement attested only under ['почесть'], taught lexeme 'почитать')"
+VIOLATION respect.jsonl:50 ru.lex.respect.golosa2 | 'голоса́'
+VIOLATION sci.jsonl:1 ru.lex.sci.peremennaya | "переме́нная (placement attested only under ['переменная'], taught lexeme 'переменный')"
+VIOLATION sci.jsonl:2 ru.lex.sci.postoyannaya | "постоя́нная (placement attested only under ['постоянная'], taught lexeme 'постоянный')"
+VIOLATION sci.jsonl:6 ru.lex.sci.ekosistema | 'экосисте́ма'
+VIOLATION sci2.jsonl:38 ru.lex.sci.robototehnika | 'робототе́хника'
+VIOLATION sci3.jsonl:45 ru.lex.sci.otliv | "отли́в (placement attested only under ['отлив', 'отливный'], taught lexeme 'отлить')"
+VIOLATION sci3.jsonl:46 ru.lex.sci.vetryanoy | "ветряно́й (placement attested only under ['ветряной'], taught lexeme 'ветряный')"
+VIOLATION sci4.jsonl:17 ru.lex.sci.fluaktuaciya | "флуктуа́ция (placement attested only under ['флюктуация'], taught lexeme 'флуктуация')"
+VIOLATION sci4.jsonl:27 ru.lex.sci.garantirovannyy | "гаранти́рованный (placement attested only under ['гарантированный'], taught lexeme 'гарантировать')"
+VIOLATION services.jsonl:29 ru.lex.services.usloviya | "усло́вия (placement attested only under ['условия'], taught lexeme 'условие')"
+VIOLATION shopping.jsonl:3 ru.lex.shopping.pokupat | "покупа́ть (placement attested only under ['купить'], taught lexeme 'покупать')"
+VIOLATION shopping.jsonl:9 ru.lex.shopping.dorogoy | "дорого́й (placement attested only under ['дорогой', 'недорогой'], taught lexeme 'дорога')"
+VIOLATION shopping.jsonl:24 ru.lex.shopping.nalichnye | "нали́чные (placement attested only under ['наличные'], taught lexeme 'наличный')"
+VIOLATION shopping.jsonl:26 ru.lex.shopping.polka | "по́лка (placement attested only under ['полочный'], taught lexeme 'полка')"
+VIOLATION shopping.jsonl:36 ru.lex.shopping.krossovki | "кроссо́вки (placement attested only under ['кроссовки'], taught lexeme 'кроссовок')"
+VIOLATION shopping.jsonl:37 ru.lex.shopping.perchatki | "перча́тки (placement attested only under ['перчатки'], taught lexeme 'перчатка')"
+VIOLATION shopping.jsonl:40 ru.lex.shopping.noski | "носки́ (placement attested only under ['носки', 'носочки'], taught lexeme 'носка')"
+VIOLATION soc.jsonl:5 ru.lex.soc.zakonoproekt | 'законопро́ект'
+VIOLATION soc.jsonl:14 ru.lex.soc.nuzhdayushchiysya | "нужда́ющийся (placement attested only under ['нуждающийся'], taught lexeme 'нуждаться')"
+VIOLATION soc.jsonl:25 ru.lex.soc.nalogooblozhenie | 'налогообложе́ние'
+VIOLATION soc2.jsonl:2 ru.lex.soc.izderzhki | "изде́ржки (placement attested only under ['издержки'], taught lexeme 'издержка')"
+VIOLATION soc2.jsonl:16 ru.lex.soc.obespechennyy | "обеспе́ченный (placement attested only under ['обеспеченный'], taught lexeme 'обеспечить')"
+VIOLATION soc2.jsonl:37 ru.lex.soc.centralizovannyy | "централизо́ванный (placement attested only under ['централизованный'], taught lexeme 'централизовать')"
+VIOLATION soc3.jsonl:16 ru.lex.soc.ryady | 'ря́ды'
+VIOLATION soc4.jsonl:20 ru.lex.soc.maloveryatnyy | 'маловеро́ятный'
+VIOLATION socialplans.jsonl:28 ru.lex.socialplans.perenesti | "переноси́ть (placement attested only under ['перенести'], taught lexeme 'переносить')"
+VIOLATION stories202611.jsonl:4 ru.lex.stories202611.sidene | "сиде́нье (placement attested only under ['сиденье'], taught lexeme 'сидение')"
+VIOLATION study2.jsonl:21 ru.lex.study2.petlya | "пе́тля (placement attested only under ['петля'], taught lexeme 'петлить')"
+VIOLATION study4.jsonl:21 ru.lex.study4.rastvor | "раство́р (placement attested only under ['соляной'], taught lexeme 'раствор')"
+VIOLATION study4.jsonl:40 ru.lex.study4.sistematika | "система́тика (placement attested only under ['систематика'], taught lexeme 'систематик')"
+VIOLATION style2.jsonl:11 ru.lex.style.manery | "мане́ры (placement attested only under ['манеры', 'принуждённый'], taught lexeme 'манера')"
+VIOLATION style3.jsonl:16 ru.lex.style.rema | "ре́ма (placement attested only under ['рема'], taught lexeme 'рем')"
+VIOLATION style4.jsonl:46 ru.lex.style.skobki | "ско́бки (placement attested only under ['скобки'], taught lexeme 'скобка')"
+VIOLATION summary.jsonl:15 ru.lex.summary.slovo | "сло́во (placement attested only under ['полк', 'разложить'], taught lexeme 'слово')"
+VIOLATION summary.jsonl:41 ru.lex.summary.obraz | "о́браз (placement attested only under ['образной'], taught lexeme 'образ')"
+VIOLATION synthesis2.jsonl:20 ru.lex.synthesis2.avtobiografiya | 'автобиогра́фия'
+VIOLATION synthesis2.jsonl:38 ru.lex.synthesis2.uzel | "у́зел (placement attested only under ['г', 'гордиев', 'радиоузел', 'санузел'], taught lexeme 'узел')"
+VIOLATION synthesis2.jsonl:39 ru.lex.synthesis2.mazok | "мазо́к (placement attested only under ['мазок'], taught lexeme 'мазка')"
+VIOLATION synthesis4.jsonl:5 ru.lex.synthesis4.zamer | "заме́р (placement attested only under ['замер'], taught lexeme 'замереть')"
+VIOLATION synthesis4.jsonl:24 ru.lex.synthesis4.marker | 'марке́р'
+VIOLATION timeplans.jsonl:7 ru.lex.timeplans.voskresene | "воскресе́нье (placement attested only under ['воскресенье'], taught lexeme 'воскресение')"
+VIOLATION timeplans.jsonl:37 ru.lex.timeplans.perenesti | "переноси́ть (placement attested only under ['перенести'], taught lexeme 'переносить')"
+VIOLATION travel.jsonl:43 ru.lex.travel.proizdat | "проезжа́ть (placement attested only under ['проезживать'], taught lexeme 'проезжать')"
+VIOLATION travel2.jsonl:12 ru.lex.travel2.nayti | "найти́ (placement attested only under ['пройти'], taught lexeme 'найти')"
+VIOLATION wellbeing.jsonl:5 ru.lex.wellbeing.zhivot | "живо́т (placement attested only under ['животина', 'смерть'], taught lexeme 'живот')"
+VIOLATION wellbeing.jsonl:13 ru.lex.wellbeing.vitaminy | "витами́ны (placement attested only under ['витамины'], taught lexeme 'витамин')"
+VIOLATION wellbeing.jsonl:36 ru.lex.wellbeing.nuzhen | "ну́жен (placement attested only under ['ненужный'], taught lexeme 'нужный')"
+VIOLATION wellbeing.jsonl:48 ru.lex.wellbeing.nervy | "не́рвы (placement attested only under ['нервы', 'раздражённый', 'утомлённый'], taught lexeme 'нерв')"
+VIOLATION workstudy.jsonl:34 ru.lex.workstudy.sredstva | "сре́дства (placement attested only under ['средства'], taught lexeme 'средство')"
+VIOLATION workstudy.jsonl:45 ru.lex.workstudy.starshe | "ста́рше (placement attested only under ['старше'], taught lexeme 'старший')"
+VIOLATION workstudy.jsonl:50 ru.lex.workstudy.kursy | "ку́рсы (placement attested only under ['курсы'], taught lexeme 'курс')"
+VIOLATION writing.jsonl:12 ru.lex.writing.grafa | "графа́ (placement attested only under ['графа'], taught lexeme 'граф')"
+VIOLATION writing.jsonl:47 ru.lex.writing.nakladnaya | "накладна́я (placement attested only under ['накладная'], taught lexeme 'накладный')"
+VIOLATION content-parity-2026-10-12.jsonl:3 ru.sent.cp.p03 | 'При́вет'
+VIOLATION content-parity-2026-10-12.jsonl:3 ru.sent.cp.p03 | 'При́вет'
+VIOLATION content-parity-2026-10-12.jsonl:16 ru.sent.cp.p16 | 'са́хара'
+VIOLATION content-parity-2026-10-12.jsonl:16 ru.sent.cp.p16 | 'са́хара'
+VIOLATION content-parity-2026-10-12.jsonl:19 ru.sent.cp.p19 | 'Ябло́ко'
+VIOLATION content-parity-2026-10-12.jsonl:22 ru.sent.cp.p22 | 'Се́годня'
+VIOLATION content-parity-2026-10-12.jsonl:25 ru.sent.cp.p25 | 'Се́годня'
+VIOLATION content-parity-2026-10-12.jsonl:26 ru.sent.cp.p26 | 'лесу́'
+VIOLATION content-parity-2026-10-12.jsonl:26 ru.sent.cp.p26 | 'зелено́'
+VIOLATION content-parity-2026-10-12.jsonl:26 ru.sent.cp.p26 | 'лесу́'
+VIOLATION content-parity-2026-10-12.jsonl:33 ru.sent.cp.p33 | 'мо́лочный'
+VIOLATION content-parity-2026-10-12.jsonl:33 ru.sent.cp.p33 | 'йогу́рт'
+VIOLATION content-parity-2026-10-12.jsonl:34 ru.sent.cp.p34 | 'хлеба́'
+VIOLATION content-parity-2026-10-12.jsonl:37 ru.sent.cp.p37 | 'хо́лодное'
+VIOLATION content-parity-2026-10-12.jsonl:39 ru.sent.cp.p39 | 'я́иц'
+VIOLATION content-parity-2026-10-12.jsonl:40 ru.sent.cp.p40 | 'Вечеро́м'
+VIOLATION walk-in-the-forest.yaml:3 | 'лесу́'
+VIOLATION media/labels.jsonl:894 ru.sent.cp.p03 | 'При́вет'
+VIOLATION media/labels.jsonl:902 ru.sent.cp.p11 | 'У́рок'
+VIOLATION media/labels.jsonl:907 ru.sent.cp.p16 | 'са́хара'
+VIOLATION media/labels.jsonl:910 ru.sent.cp.p19 | 'Ябло́ко'
+VIOLATION media/labels.jsonl:917 ru.sent.cp.p26 | 'лесу́'
+VIOLATION media/labels.jsonl:917 ru.sent.cp.p26 | 'зелено́'
+VIOLATION media/labels.jsonl:924 ru.sent.cp.p33 | 'мо́лочный'
+VIOLATION media/labels.jsonl:924 ru.sent.cp.p33 | 'йогу́рт'
+VIOLATION media/labels.jsonl:925 ru.sent.cp.p34 | 'хлеба́'
+VIOLATION media/labels.jsonl:928 ru.sent.cp.p37 | 'го́рячий'
+VIOLATION media/labels.jsonl:928 ru.sent.cp.p37 | 'мо́локо'
+VIOLATION media/labels.jsonl:928 ru.sent.cp.p37 | 'хо́лодное'
+VIOLATION media/labels.jsonl:930 ru.sent.cp.p39 | 'я́иц'
+VIOLATION media/words.jsonl:284 ru.lex.comparisons.korotche | 'короче́'
+VIOLATION media/words.jsonl:300 ru.lex.comparisons.shire | 'шире́'
+VIOLATION media/words.jsonl:301 ru.lex.comparisons.slashche | 'слаще́'
+VIOLATION media/words.jsonl:1429 ru.lex.narration.totchas | 'то́тчас'
+VIOLATION media/words.jsonl:1904 ru.lex.problems.zapchast | 'запча́сть'
+VIOLATION media/words.jsonl:4670 ru.sent.cp.p03 | 'При́вет'
+VIOLATION media/words.jsonl:4677 ru.sent.cp.p11 | 'У́рок'
+VIOLATION media/words.jsonl:4682 ru.sent.cp.p16 | 'са́хара'
+VIOLATION media/words.jsonl:4685 ru.sent.cp.p19 | 'Ябло́ко'
+VIOLATION media/words.jsonl:4688 ru.sent.cp.p22 | 'Се́годня'
+VIOLATION media/words.jsonl:4691 ru.sent.cp.p25 | 'Се́годня'
+VIOLATION media/words.jsonl:4692 ru.sent.cp.p26 | 'лесу́'
+VIOLATION media/words.jsonl:4692 ru.sent.cp.p26 | 'зелено́'
+VIOLATION media/words.jsonl:4698 ru.sent.cp.p33 | 'мо́лочный'
+VIOLATION media/words.jsonl:4698 ru.sent.cp.p33 | 'йогу́рт'
+VIOLATION media/words.jsonl:4699 ru.sent.cp.p34 | 'хлеба́'
+VIOLATION media/words.jsonl:4702 ru.sent.cp.p37 | 'го́рячий'
+VIOLATION media/words.jsonl:4702 ru.sent.cp.p37 | 'мо́локо'
+VIOLATION media/words.jsonl:4702 ru.sent.cp.p37 | 'хо́лодное'
+VIOLATION media/words.jsonl:4704 ru.sent.cp.p39 | 'я́иц'
+VIOLATION media/words.jsonl:4705 ru.sent.cp.p40 | 'Вечеро́м'
+156 new violations (allowlisted: 0)

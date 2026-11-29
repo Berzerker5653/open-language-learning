@@ -1,0 +1,73 @@
+FIX-M3-CONTENT-RU-001 — gate battery (run 2 CONTROLLER, 2026-11-29)
+====================================================================
+Context: board run 1 (t_e4f685e0) died at the iteration cap with the lane
+FINISHED but UNCOMMITTED (gate commit d6cd165c landed; content WIP dirty).
+Run 2 = takeover-close per lts-concurrent-lane-commits: row-by-row
+re-verification of the sweep diff, controller gate re-run, then commit.
+
+== 1. Row-by-row WIP verification (git diff HEAD, JSON round-trip) ==
+lexicon/messages2.jsonl   1 row  ru.lex.messages2.napisat   [readings, notes]
+lexicon/pastevents.jsonl  1 row  ru.lex.pastevents.pisat    [readings, notes]
+lexicon/routines.jsonl    1 row  ru.lex.routines.pisat      [readings, notes]
+lexicon/shopping.jsonl    1 row  ru.lex.shopping.dorogoy    [readings, notes]
+media/manifest.jsonl      5 rows napisat/pisat x2/dorogoy/cp.p39
+                          [sha256, bytes, seconds, text, generated, notes]
+media/words.jsonl         5 rows (same ids)                [words]
+media/labels.jsonl        1 row  ru.sent.cp.p39            [tokens]
+sentences/content-parity-2026-10-12.jsonl 1 row ru.sent.cp.p39 [text, generation]
+stories/podarok-dlya-mamy.yaml 1 line title: "Пода́рок для Ма́рии" -> "Пода́рок для Мари́и"
+No line-count changes in any shard; no rows outside the pinned set touched.
+
+== 2. Audio/manifest atomicity (rebake ids from bake/ids-all.txt) ==
+sha256 of every re-baked wav on disk == its manifest row sha256:
+  ru.lex.messages2.napisat OK
+  ru.lex.pastevents.pisat  OK
+  ru.lex.routines.pisat    OK
+  ru.lex.shopping.dorogoy  OK
+  ru.sent.cp.p39           OK
+5/5 OK, 0 bad. (Wav bytes are gitignored by design — CI restores audio from
+published archives; the atomic unit is manifest+content rows in this commit.
+Published-archive drift is scheduled on follow-up FIX-M3-CONTENT-RU-002.)
+
+== 3. Served-text re-grep (wrong marks GONE from languages/ru-RU/) ==
+grep -rn "Ма́рии|пи́сать|напи́сать|Наку́пим" languages/ru-RU/ (excl. notes/provenance) = 0
+grep -rn "доро́гой" languages/ru-RU/lexicon/ = 0
+дорого́й present in shopping.jsonl = 1; Мари́и in story yaml = 1;
+"Накупи́м сыра́" in cp shard = 1.
+
+== 4. ASR round-trip QA (run 1 bake, run 2 verified record) ==
+asr-rebake.log: checked=5 passed=5 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+piper-bestof.jsonl dorogoy: heard "дорогой." ratio 1.0 on marked input дорого́й.
+
+== 5. qa_stories.py (.venv/bin/python) ==
+20 stories, 0 FAIL: []   (WARN stress_unverified: ['сидит'] — pre-existing)
+QA_EXIT=0
+
+== 6. Reading-vs-paradigm stress gate (scripts/check-ru-stress-paradigm.py --check) ==
+tokens checked: 5243 {'SUPPORTED': 4422, 'UNVERIFIED': 625, 'VIOLATION': 156, 'SUSPECT': 40}
+gate OK: 0 new violations (156 allowlisted)
+CI wrapper scripts/test_check_ru_stress_paradigm.py: PASS (plain script; run
+directly — .venv has no pytest module, env artifact not a lane failure).
+
+== 7. Langpack suite languages/ru-RU ==
+validate: 0 error(s), 0 warning(s)
+lint:     0 error(s), 0 warning(s)
+test:     0 error(s), 0 warning(s)
+
+== 8. Desktop dev-pack install test (content-lane gate) ==
+cargo test -p lts-desktop --lib russian
+=> 4 passed; 0 failed; 265 filtered out; finished in 78.74s
+(includes tests::the_russian_reference_packs_first_placement_question_builds —
+the RU pack build/install validation path that runs the content_ref/allowed_vocab
+and media checks.)
+
+== RUN 2 CONTROLLER notes ==
+- Run 1's cargo-desktop-install.log and cargo-langpack.log show "running 0
+  tests" tails (filters matched nothing) — treated as NOT evidence; every gate
+  above was re-run by the controller with nonzero test counts. The two run-1
+  logs are retained unchanged as historical records.
+- Full-corpus sweep findings (156 candidate violations) are parked in
+  scripts/data/ru-stress-allowlist.jsonl (committed d6cd165c) with follow-up
+  ledger row FIX-M3-CONTENT-RU-002 — fix rows, re-bake, shrink allowlist,
+  republish archives (owner gate).
+- sweep-post-fix.txt = full sweep output (5243 tokens) archived here.

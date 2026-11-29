@@ -1,0 +1,11 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p39: first-request 178.0s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.messages2.napisat: first-request 10.4s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.pastevents.pisat: first-request 14.0s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.routines.pisat: first-request 17.7s ok=True
+pack=languages/ru-RU assets=5032 generated=4 reused=0 refused=0 bytes=355478592
+EXIT=0

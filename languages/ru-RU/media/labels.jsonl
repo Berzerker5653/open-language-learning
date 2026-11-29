@@ -927,7 +927,7 @@
 {"id":"ru.sent.cp.p36","tokens":[{"t":"Откры́тый","l":"nom.sg"},{"t":"рынок","l":"acc.sg"},{"t":"рабо́тает","l":"impf.pres"}]}
 {"id":"ru.sent.cp.p37","tokens":[{"t":"Ко́фе","l":"gen.sg"},{"t":"го́рячий,","l":"nom.sg"},{"t":"мо́локо","l":"nom.sg"},{"t":"хо́лодное.","l":"nom.sg"}]}
 {"id":"ru.sent.cp.p38","tokens":[{"t":"Де́вочка","l":"nom.sg"},{"t":"налива́ет","l":"impf.pres"},{"t":"сок","l":"acc.sg"},{"t":"стака́н.","l":"acc.sg"}]}
-{"id":"ru.sent.cp.p39","tokens":[{"t":"Наку́пим","l":"perf.fut"},{"t":"сыра́,","l":"gen.sg"},{"t":"ма́сла","l":"gen.sg"},{"t":"я́иц.","l":"gen.pl"}]}
+{"id": "ru.sent.cp.p39","tokens": [{"t": "Накупи́м","l": "perf.fut"},{"t": "сыра́,","l": "gen.sg"},{"t": "ма́сла","l": "gen.sg"},{"t": "я́иц.","l": "gen.pl"}]}
 {"id":"ru.sent.cp.p40","tokens":[{"t":"пи́ем","l":"ins.sg"},{"t":"чай","l":"nom.sg"},{"t":"пи́рогом.","l":"ins.sg"}]}
 {"id":"ru.sent.on-ramp.anna-introduction","tokens":[{"t":"Анна.","l":"nom.sg"}]}
 {"id":"ru.sent.on-ramp.farewell","tokens":[{"t":"свидания!","l":"gen.sg"}]}

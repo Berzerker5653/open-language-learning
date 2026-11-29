@@ -1359,7 +1359,7 @@
 {"id": "ru.lex.messages2.nachalo", "words": [{"w": "нача́ло", "s": 0.0, "e": 0.44}]}
 {"id": "ru.lex.messages2.nadejatsya", "words": [{"w": "наде́яться", "s": 0.0, "e": 1.22}]}
 {"id": "ru.lex.messages2.naizust", "words": [{"w": "наизу́сть", "s": 0.0, "e": 0.96}]}
-{"id": "ru.lex.messages2.napisat", "words": [{"w": "напи́сать", "s": 0.0, "e": 1.04}]}
+{"id": "ru.lex.messages2.napisat", "words": [{"w": "написа́ть", "s": 0.0, "e": 1.04}]}
 {"id": "ru.lex.messages2.navernoe", "words": [{"w": "наве́рное", "s": 0.0, "e": 1.42}]}
 {"id": "ru.lex.messages2.navernyaka", "words": [{"w": "наверняка́", "s": 0.0, "e": 1.04}]}
 {"id": "ru.lex.messages2.obeshchanie", "words": [{"w": "обеща́ние", "s": 0.0, "e": 0.98}]}
@@ -1770,7 +1770,7 @@
 {"id": "ru.lex.pastevents.kupit", "words": [{"w": "купи́ть", "s": 0.0, "e": 1.58}]}
 {"id": "ru.lex.pastevents.nikogda", "words": [{"w": "никогда́", "s": 0.0, "e": 1.24}]}
 {"id": "ru.lex.pastevents.nochyu", "words": [{"w": "но́чью", "s": 0.0, "e": 0.9}]}
-{"id": "ru.lex.pastevents.pisat", "words": [{"w": "пи́сать", "s": 0.0, "e": 1.46}]}
+{"id": "ru.lex.pastevents.pisat", "words": [{"w": "писа́ть", "s": 0.0, "e": 1.46}]}
 {"id": "ru.lex.pastevents.poehat", "words": [{"w": "пое́хать", "s": 0.0, "e": 1.16}]}
 {"id": "ru.lex.pastevents.poezdka", "words": [{"w": "пое́здка", "s": 0.0, "e": 1.02}]}
 {"id": "ru.lex.pastevents.poka", "words": [{"w": "пока́", "s": 0.0, "e": 0.6}]}
@@ -2269,7 +2269,7 @@
 {"id": "ru.lex.routines.obed", "words": [{"w": "обе́д", "s": 0.0, "e": 0.52}]}
 {"id": "ru.lex.routines.obedat", "words": [{"w": "обе́дать", "s": 0.0, "e": 0.42}]}
 {"id": "ru.lex.routines.otdykhat", "words": [{"w": "отдыха́ть", "s": 0.0, "e": 1.5}]}
-{"id": "ru.lex.routines.pisat", "words": [{"w": "пи́сать", "s": 0.0, "e": 1.34}]}
+{"id": "ru.lex.routines.pisat", "words": [{"w": "писа́ть", "s": 0.0, "e": 1.34}]}
 {"id": "ru.lex.routines.prosypatsya", "words": [{"w": "просы́паться", "s": 0.0, "e": 2.08}]}
 {"id": "ru.lex.routines.rabotat", "words": [{"w": "рабо́тать", "s": 0.0, "e": 0.6}]}
 {"id": "ru.lex.routines.raspisanie", "words": [{"w": "расписа́ние", "s": 0.0, "e": 0.76}]}
@@ -2544,7 +2544,7 @@
 {"id": "ru.lex.shopping.chek", "words": [{"w": "чек", "s": 0.0, "e": 0.66}]}
 {"id": "ru.lex.shopping.chernyy", "words": [{"w": "че́рный", "s": 0.0, "e": 1.02}]}
 {"id": "ru.lex.shopping.deshevy", "words": [{"w": "деше́вый", "s": 0.0, "e": 1.48}]}
-{"id": "ru.lex.shopping.dorogoy", "words": [{"w": "доро́гой", "s": 0.0, "e": 0.44}]}
+{"id": "ru.lex.shopping.dorogoy", "words": [{"w": "дорого́й", "s": 0.0, "e": 0.44}]}
 {"id": "ru.lex.shopping.eshchyo", "words": [{"w": "еще́", "s": 0.0, "e": 0.62}]}
 {"id": "ru.lex.shopping.etiketka", "words": [{"w": "этике́тка", "s": 0.0, "e": 1.02}]}
 {"id": "ru.lex.shopping.horosho", "words": [{"w": "хорошо́", "s": 0.0, "e": 0.3}]}
@@ -4701,7 +4701,7 @@
 {"id": "ru.sent.cp.p36", "words": [{"w": "Откры́тый", "s": 0.0, "e": 0.96}, {"w": "рынок", "s": 0.96, "e": 1.62}, {"w": "рабо́тает", "s": 1.62, "e": 2.42}, {"w": "у́тром.", "s": 2.42, "e": 3.42}]}
 {"id": "ru.sent.cp.p37", "words": [{"w": "Ко́фе", "s": 0.0, "e": 0.28}, {"w": "го́рячий,", "s": 0.28, "e": 0.76}, {"w": "а", "s": 0.86, "e": 1.0}, {"w": "мо́локо", "s": 1.0, "e": 1.32}, {"w": "хо́лодное.", "s": 1.32, "e": 1.9}]}
 {"id": "ru.sent.cp.p38", "words": [{"w": "Де́вочка", "s": 0.0, "e": 1.62}, {"w": "налива́ет", "s": 1.62, "e": 2.26}, {"w": "сок", "s": 2.26, "e": 2.58}, {"w": "в", "s": 2.58, "e": 2.78}, {"w": "стака́н.", "s": 2.78, "e": 3.44}]}
-{"id": "ru.sent.cp.p39", "words": [{"w": "Наку́пим", "s": 0.0, "e": 0.48}, {"w": "сыра́,", "s": 0.48, "e": 1.02}, {"w": "ма́сла", "s": 1.02, "e": 1.4}, {"w": "и", "s": 1.4, "e": 1.6}, {"w": "я́иц.", "s": 1.6, "e": 1.96}]}
+{"id": "ru.sent.cp.p39", "words": [{"w": "Накупи́м", "s": 0.0, "e": 0.48}, {"w": "сыра́,", "s": 0.48, "e": 1.02}, {"w": "ма́сла", "s": 1.02, "e": 1.4}, {"w": "и", "s": 1.4, "e": 1.6}, {"w": "я́иц.", "s": 1.6, "e": 1.96}]}
 {"id": "ru.sent.cp.p40", "words": [{"w": "Вечеро́м", "s": 0.0, "e": 0.98}, {"w": "мы", "s": 0.98, "e": 1.24}, {"w": "пи́ем", "s": 1.24, "e": 1.9}, {"w": "чай", "s": 1.9, "e": 2.34}, {"w": "с", "s": 2.34, "e": 2.44}, {"w": "пи́рогом.", "s": 2.44, "e": 3.14}]}
 {"id": "ru.sent.on-ramp.anna-introduction", "words": [{"w": "Я", "s": 0.0, "e": 0.2}, {"w": "Анна.", "s": 0.2, "e": 0.6}]}
 {"id": "ru.sent.on-ramp.farewell", "words": [{"w": "До", "s": 0.0, "e": 0.32}, {"w": "свидания!", "s": 0.32, "e": 1.04}]}
