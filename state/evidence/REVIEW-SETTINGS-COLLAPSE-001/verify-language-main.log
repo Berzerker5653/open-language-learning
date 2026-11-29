@@ -1,0 +1,11 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/language.test.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-rvw-scc/apps/desktop
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  04:09:29
+   Duration  174ms (transform 46%, tests 28%, import 23%, worker 3%)
+
