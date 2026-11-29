@@ -76,3 +76,44 @@ REMAINING RECIPE (run 2):
    (practice>0 per day, per the frozen --profile-id lesson).
 6. Staging: state/evidence/FIX-M3-REVIEW-QUEUE-001/** + your engine files +
    lib.rs tests + task-state row. NEVER git add -A.
+
+## RUN 2 RESULT + RUN 3 DECISION (2026-11-29, board t_b2abc273)
+
+Run 2 executed steps 1-4 then died at the iteration cap mid-gates. Its
+committed-unreviewed lane is carried by run 3 with one contract change
+(recording the decision, never implying it):
+
+- Step 1 DONE: mechanism 2 DISPROVEN on current main (`diagnostic.md`) —
+  35-day fresh walk persists evidence + scheduler rows past day 30. The
+  day-30 halt was M1-dir artifact. No write-path change ships.
+- Step 2 DONE (measured): aggregation dedupe works. 30-day re-sim totals:
+  RU max 65 (corpus 4000), JA max 191 (corpus 803).
+- Step 3 rotation rule REPLACES run 2's "most due rows wins": measured
+  acceptance FAILED on it — max same-unit consecutive run 19 (RU
+  stress-review) / 9 (JA hmyrw) in `resim-ru|ja/` (run-2 raw logs kept for
+  provenance; the sim's plan never practices the offer, so any static
+  ranking of the quasi-stable due set pins the biggest-backlog unit
+  forever). RUN 3 ROTATION, two measured iterations (both decisions
+  recorded):
+  1. `day mod n` round-robin FAILED acceptance too (`resim2-ru|ja/`,
+     raw logs kept): max run 6 (RU a-o-m-t, days 4-9) — while the due
+     queue grows daily (n=2..6), `D mod n` can hit the same slot 6 days
+     running. JA passed (max 2).
+  2. SHIPPED RULE: golden-ratio low-discrepancy daily rotation —
+     index = floor(rotation_day * PHI) mod queue length, rotation day =
+     `drill_day()` (faketime-following), curriculum order. The daily step
+     of floor(D*PHI) is 1 or 2 and two 2-steps never adjoin (Fibonacci
+     word), so a same-unit run is provably <= 2 days (n=2) / 1 day
+     (n>=3); a single due unit is offered daily by definition. Acceptance
+     re-sim `resim3-ru|ja/` (fresh data dirs). Targeted test
+     `current_offer_rotates_daily_across_review_due_units` pins
+     same-day-stable / no-3-day-run / both-doors-visited. N stays 3.
+- Step 4 DONE by run 3 as `resim2-ru/` + `resim2-ja/` (fresh data dirs;
+  run-2 dirs kept). Step 5 gates re-run into `gates.log` (run-2 gates.log
+  snapshot was mid-fix and stale: its 2 clippy hits were already fixed in
+  the WIP tree by run 2's author and re-ran clean under run 3; the
+  full-package test run carried one failure —
+  `simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs`,
+  JA goal-edge satisfaction, which no lane file touches —
+  verified-failing-at-clean-HEAD artifact of be50dc21's pack ladder-anchor
+  change; follow-up card created, NOT fixed on this lane).

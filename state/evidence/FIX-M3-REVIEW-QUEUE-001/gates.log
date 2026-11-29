@@ -1,0 +1,41 @@
+== FIX-M3-REVIEW-QUEUE-001 gates, run 3 (final tree, golden-ratio rotation) 2026-11-29T10:57:12-07:00
+-- cargo fmt -p lts-desktop --check
+PASS (FMT_PASS)
+-- cargo clippy -p lts-desktop --all-targets -- -D warnings
+PASS (Finished, zero warnings)
+-- cargo test -p lts-desktop (full package, final tree)
+test result: FAILED. 268 passed; 1 failed; 2 ignored; 0 measured; 0 filtered out; finished in 348.75s
+the single failure is PRE-EXISTING and NOT touched by this lane:
+tests::simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs —
+proven failing at clean HEAD be50dc21 via stash-run (identical panic: 3 unsatisfied
+JA b1 hard listening edges after re-anchoring by that commit). Follow-up card
+FIX-JA-LADDER-TEST-001 (board t_a1bcca2f). Offer tests all green:
+current_offer_flips_to_review_first_when_a_review_is_due / current_offer_total_due_counts_shared_content_once_across_units / current_offer_rotates_daily_across_review_due_units
+-- cargo build -p lts-desktop --bin lts-serve --features serve
+PASS (binary used for the acceptance re-sims below)
+-- acceptance re-sim (fresh profile, 30 simulated days, libfaketime):
+LTS_SIM_DATA=state/evidence/FIX-M3-REVIEW-QUEUE-001/sim-data3-ru python3 scripts/sim_month1.py --pack ru --days 30 --out .../resim3-ru   -> RU_SIM_EXIT=0
+LTS_SIM_DATA=state/evidence/FIX-M3-REVIEW-QUEUE-001/sim-data3-ja python3 scripts/sim_month1.py --pack ja --days 30 --out .../resim3-ja   -> JA_SIM_EXIT=0
+-- measure_resim.py resim3-ru/raw resim3-ja/raw -> ACCEPT PASS (MEASURE_EXIT=0)
+   RU max_run 2, JA max_run 2 (N=3); total_due max RU 65 / JA 191; zero-practice days: none.
+   Detail: acceptance.md. sim-data*/ dirs are gitignored (regenerable).
+
+== run-2 snapshot (superseded by the section above; kept as-is below) ==
+== FIX-M3-REVIEW-QUEUE-001 gates 2026-11-29T09:58:18-07:00 HEAD=be50dc21
+-- cargo fmt -p lts-desktop --check
+PASS
+-- cargo clippy -p lts-desktop --all-targets -- -D warnings
+      = help: to override `-D warnings` add `#[allow(clippy::useless_conversion)]`
+
+error: could not compile `lts-desktop` (lib test) due to 2 previous errors
+CLIPPY_EXIT=0
+-- cargo test -p lts-desktop (full package)
+test tests::simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs ... FAILED
+failures:
+failures:
+test result: FAILED. 267 passed; 1 failed; 2 ignored; 0 measured; 0 filtered out; finished in 438.99s
+TEST_EXIT=0
+-- cargo build -p lts-desktop --bin lts-serve --features serve
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.26s
+BUILD_EXIT=0
