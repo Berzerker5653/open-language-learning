@@ -4057,6 +4057,27 @@
         "state/evidence/FIX-JA-LADDER-TEST-001/gates.log"
       ]
     },
+    "JA-REPUBLISH-047-001": {
+      "task_id": "JA-REPUBLISH-047-001",
+      "title": "Publish ja-JP 0.4.7 carrying FIX-M4-SUPPLY-JA-001; re-pin catalog; live pinned-catalog install proof",
+      "status": "done",
+      "dependencies": [
+        "FIX-M4-SUPPLY-JA-001"
+      ],
+      "attempts": 1,
+      "updated": "2026-11-29",
+      "summary": "PUBLISHED 2026-11-29 (owner gate cleared in owner session: 'Yes, publish it'). Release org.openlanguage.ja-jp.reference-0.4.7 tag @ 510b3be6 (evidence commit; manifest 0.4.7 in-tree since be50dc21), archive 298,023,239 B sha256 884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb; isImmutable=true read back; public re-download byte-identical (size+sha). All gates exit=0 (validate/lint/test/4 audits, ladder-reachability guard, install round-trip 4935/4935, fetch-pack-audio CI-leg vs fresh archive). Member accounting vs published 0.4.6: 5925 members, 5923 identical, only manifest.yaml + curriculum/goals.yaml changed (be50dc21 re-anchor; zero audio drift; content-freeze honored). Re-anchor verified in the INSTALLED archive: 27 goals anchored to the 4 shared everyday words. Catalog re-pin surgical (ja entry 4 fields; ru 0.5.3 untouched; top-level identical — asserted in JSON-diff). Live proof: ignored both_pinned install test green against the re-pinned catalog (1 passed).",
+      "notes": "Board card t_03c23868. Contract state/notes/JA-REPUBLISH-047-001.md. 0.4.6 release untouched (rollback target). CI audio-restore legs go green on this push (fetch resolves 0.4.7 from the live catalog).",
+      "evidence": [
+        "state/evidence/JA-REPUBLISH-047-001/gates.log",
+        "state/evidence/RC-0.4.7-2026-11-29/SUMMARY.txt",
+        "state/evidence/RC-0.4.7-2026-11-29/archive-ja-JP.txt",
+        "state/evidence/RC-0.4.7-2026-11-29/install-ja-JP.txt",
+        "state/evidence/RC-0.4.7-2026-11-29/diff-046-to-047-ja-JP.txt",
+        "state/evidence/RC-0.4.7-2026-11-29/reanchor-spotcheck.txt",
+        "state/evidence/RC-0.4.7-2026-11-29/install-gate-proof.txt"
+      ]
+    },
     "LEARNER-REVIEW-M5-001": {
       "status": "ready",
       "attempts": 0,
@@ -4065,6 +4086,6 @@
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
-  "current_release_candidate": "org.openlanguage.ru-ru.reference 0.5.2 PUBLISHED 2026-11-28 (owner-approved, tag a3ed01e7); ja republish pending owner gate (catalog 0.4.4 vs repo pin 0.4.5)",
+  "current_release_candidate": "ja-JP 0.4.7 + ru-RU 0.5.3 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B; ru tag org.openlanguage.ru-ru.reference-0.5.3 sha256 3e2565d1... 293,902,323 B, published 2026-11-28); both pass the pinned-catalog install test",
   "updated_at": "2026-11-29"
 }

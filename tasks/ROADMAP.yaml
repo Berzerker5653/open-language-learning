@@ -4607,6 +4607,20 @@ tasks:
     - "the JA gate_words of the listening-ladder test are re-pinned to the post-re-anchor contract named by goals.yaml required_concepts — a re-pin, not a weakening: same hard-edge counts, same two-prompt-family drill path, same derive->Independent assertions"
     - "cargo test -p lts-desktop fully green (0 failures) with the run logged in gates.log"
     - "scripts/check-goal-ladder-reachability.py stays green; pack not reverted"
+- id: JA-REPUBLISH-047-001
+  milestone: M8
+  priority: P0
+  required_for_desktop_1_0: false
+  title: "Publish ja-JP 0.4.7 (carries FIX-M4-SUPPLY-JA-001) — the published 0.4.6 archive predates be50dc21 so learners still get the flat-6/day JA supply"
+  dependencies: [FIX-M4-SUPPLY-JA-001]
+  read_first:
+    - state/notes/JA-REPUBLISH-047-001.md
+    - state/evidence/JA-REPUBLISH-047-001/gates.log
+  acceptance:
+    - "GitHub release org.openlanguage.ja-jp.reference-0.4.7 is public non-draft non-prerelease and its asset digest equals the catalog pin (re-download byte-verified)"
+    - "catalog/packs.json ja entry re-pinned surgically to 0.4.7 (version/url/sha256/size only; ru entry untouched) and README catalog sentence updated"
+    - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive; member diff vs published 0.4.6 is manifest.yaml + curriculum/goals.yaml only (zero audio drift)"
+    - "the ignored both_pinned pinned-catalog install test runs green against the re-pinned catalog"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -4618,6 +4632,7 @@ execution_scope:
   - LEARNER-REVIEW-M4-001
   - FIX-M4-SUPPLY-JA-001
   - FIX-JA-LADDER-TEST-001
+  - JA-REPUBLISH-047-001
   - LEARNER-REVIEW-M5-001
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001
