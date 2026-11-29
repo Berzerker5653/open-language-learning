@@ -4006,9 +4006,12 @@
     },
     "FIX-M3-REVIEW-QUEUE-001": {
       "status": "ready",
-      "attempts": 0,
+      "attempts": 1,
       "updated": "2026-11-29",
-      "notes": "NEW defect from LEARNER-REVIEW-M3-001 M3-D-001: next-offer pinned to one review unit 30/30 days both packs; due backlog grows +365 RU / +242 JA per month. Classify SRS-pressure vs scheduler first. Board card created at M3 close."
+      "notes": "Run 1 2026-11-29 (board t_b2abc273): classification shipped, no engine change (budget). Verdict: defect, NOT SRS pressure. PROVEN: total_due double-counts shared content across units (eto ref'd by 786/818 RU units; replica reproduces 1764 from 107 due rows). STRONG-UNCONFIRMED: evidence/scheduler writes halt at simulated day 30 in both .sim-data DBs (may be M1 leftovers - run 2 settles with a 35-day diagnostic re-sim). Run-2 recipe in state/notes/FIX-M3-REVIEW-QUEUE-001.md; acceptance N fixed at 3 consecutive days.",
+      "evidence": [
+        "state/evidence/FIX-M3-REVIEW-QUEUE-001/classification.md"
+      ]
     },
     "LEARNER-REVIEW-M4-001": {
       "status": "ready",
