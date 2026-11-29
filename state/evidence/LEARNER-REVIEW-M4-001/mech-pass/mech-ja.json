@@ -1,0 +1,1343 @@
+{
+ "pack": "ja",
+ "days_loaded": 30,
+ "coverage": {
+  "unique_item_ids_served": 641,
+  "unique_texts_seen": 1944,
+  "worklist_items": 1844,
+  "worklist_items_unchecked": 0,
+  "coverage_pct": 100.0,
+  "sample_missing": []
+ },
+ "failures": [
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.douga#recall-meaning",
+   "detail": "[\"video\", \"どうが\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.douga#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.totemo#comprehension-listening",
+   "detail": "[\"very\", \"とても\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.totemo#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.mado#comprehension-listening",
+   "detail": "[\"window\", \"まど\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.mado#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.tobira#comprehension-listening",
+   "detail": "[\"door\", \"とびら\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.tobira#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kabe#comprehension-listening",
+   "detail": "[\"wall\", \"かべ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kabe#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.fuku#recall-meaning",
+   "detail": "[\"clothes\", \"ふく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.fuku#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.reizouko#recall-meaning",
+   "detail": "[\"refrigerator\", \"れいぞうこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.reizouko#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.sentakuki#recall-meaning",
+   "detail": "[\"washing machine\", \"せんたくき\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.sentakuki#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.umai#recall-meaning",
+   "detail": "[\"good at; skillful\", \"うまい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.umai#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.hima#recall-meaning",
+   "detail": "[\"free (time); bored\", \"ひま\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.hima#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.heta#comprehension-listening",
+   "detail": "[\"bad at; unskillful\", \"へた\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.heta#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.kibishii#comprehension-listening",
+   "detail": "[\"strict; tough\", \"きびしい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.kibishii#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.tana#comprehension-listening",
+   "detail": "[\"shelf\", \"たな\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.tana#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.beddo#comprehension-listening",
+   "detail": "[\"bed\", \"べっど\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.beddo#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.gomi#recall-meaning",
+   "detail": "[\"trash; garbage\", \"ごみ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.gomi#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.katazuke#recall-meaning",
+   "detail": "[\"tidying up\", \"かたづけ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.katazuke#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.ryouri#recall-meaning",
+   "detail": "[\"cooking; cuisine\", \"りょうり\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.ryouri#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.tsuzukeru#recall-meaning",
+   "detail": "[\"to continue\", \"つづける\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.tsuzukeru#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kagu#comprehension-listening",
+   "detail": "[\"furniture\", \"かぐ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kagu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.hikidashi#comprehension-listening",
+   "detail": "[\"drawer\", \"ひきだし\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.hikidashi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.hako#comprehension-listening",
+   "detail": "[\"box\", \"はこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.hako#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.katazukemasu#recall-meaning",
+   "detail": "[\"to tidy up; to put away\", \"かたづける\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.katazukemasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.fukimasu#recall-meaning",
+   "detail": "[\"to wipe\", \"ふきます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.fukimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.hirakemasu#recall-meaning",
+   "detail": "[\"to open\", \"ひらけます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.hirakemasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.verbs.yomimasu#recall-meaning",
+   "detail": "[\"to read\", \"よみます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.verbs.yomimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.pronouns.tomodachi#comprehension-listening",
+   "detail": "[\"friend\", \"ともだち\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.pronouns.tomodachi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.objects.isu#comprehension-listening",
+   "detail": "[\"chair\", \"いす\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.objects.isu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.fuku#comprehension-listening",
+   "detail": "[\"clothes\", \"ふく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.fuku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.tojimasu#recall-meaning",
+   "detail": "[\"to close\", \"とじます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.tojimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kirimasu#recall-meaning",
+   "detail": "[\"to cut\", \"きります\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kirimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.shimaimasu#recall-meaning",
+   "detail": "[\"to put away; to store\", \"しまいます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.shimaimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.oboemasu#recall-meaning",
+   "detail": "[\"to memorize; to remember\", \"おぼえる\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.oboemasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.kikiimasu#comprehension-listening",
+   "detail": "[\"to listen; to ask\", \"ききます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.kikiimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.reizouko#comprehension-listening",
+   "detail": "[\"refrigerator\", \"れいぞうこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.reizouko#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.sentakuki#comprehension-listening",
+   "detail": "[\"washing machine\", \"せんたくき\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.sentakuki#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kaemasu#comprehension-listening",
+   "detail": "[\"to change; to return\", \"かえる\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kaemasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.dasimasu#recall-meaning",
+   "detail": "[\"to take out; to put out\", \"だす\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.dasimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kowaresu#recall-meaning",
+   "detail": "[\"to break\", \"こわれます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kowaresu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.mochimasu#recall-meaning",
+   "detail": "[\"to carry; to hold\", \"もちます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.mochimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.miimasu#recall-meaning",
+   "detail": "[\"to watch; to look at\", \"みます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.miimasu#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.health.kega#recall-meaning",
+   "detail": "[\"injury; wound\", \"けが\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.health.kega#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.souji#comprehension-listening",
+   "detail": "[\"cleaning\", \"そうじ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.souji#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.sentaku#comprehension-listening",
+   "detail": "[\"laundry\", \"せんたく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.sentaku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.hiroi#recall-meaning",
+   "detail": "[\"spacious; wide\", \"ひろい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.hiroi#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.health.nemuri#recall-meaning",
+   "detail": "[\"sleep\", \"ねむり\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.health.nemuri#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.leisure.mattaku#comprehension-listening",
+   "detail": "[\"completely; not at all (with neg.)\", \"まったく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.leisure.mattaku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.health.kenkou#comprehension-listening",
+   "detail": "[\"health\", \"けんこう\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.health.kenkou#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.gomi#comprehension-listening",
+   "detail": "[\"trash; garbage\", \"ごみ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.gomi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.katazuke#comprehension-listening",
+   "detail": "[\"tidying up\", \"かたづけ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.katazuke#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.ryouri#comprehension-listening",
+   "detail": "[\"cooking; cuisine\", \"りょうり\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.ryouri#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kurai#recall-meaning",
+   "detail": "[\"dark\", \"くらい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kurai#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.health.kega#comprehension-listening",
+   "detail": "[\"injury; wound\", \"けが\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.health.kega#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.health.shinpai#comprehension-listening",
+   "detail": "[\"worry\", \"しんぱい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.health.shinpai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.katazukemasu#comprehension-listening",
+   "detail": "[\"to tidy up; to put away\", \"かたづける\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.katazukemasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.fukimasu#comprehension-listening",
+   "detail": "[\"to wipe\", \"ふきます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.fukimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.tokidoki#recall-meaning",
+   "detail": "[\"sometimes\", \"ときどき\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.tokidoki#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.hirakemasu#comprehension-listening",
+   "detail": "[\"to open\", \"ひらけます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.hirakemasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.tojimasu#comprehension-listening",
+   "detail": "[\"to close\", \"とじます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.tojimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kirimasu#comprehension-listening",
+   "detail": "[\"to cut\", \"きります\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kirimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.motto#recall-meaning",
+   "detail": "[\"more\", \"もっと\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.motto#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.naze#recall-meaning",
+   "detail": "[\"why\", \"なぜ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.naze#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.health.tsukare#comprehension-listening",
+   "detail": "[\"fatigue; tiredness\", \"つかれ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.health.tsukare#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.shimaimasu#comprehension-listening",
+   "detail": "[\"to put away; to store\", \"しまいます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.shimaimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.dasimasu#comprehension-listening",
+   "detail": "[\"to take out; to put out\", \"だす\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.dasimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.go#recall-meaning",
+   "detail": "[\"five\", \"ご\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.go#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.hiroi#comprehension-listening",
+   "detail": "[\"spacious; wide\", \"ひろい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.hiroi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.semai#comprehension-listening",
+   "detail": "[\"narrow; cramped\", \"せまい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.semai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.shizuka#comprehension-listening",
+   "detail": "[\"quiet\", \"しずか\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.shizuka#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kitanai#comprehension-listening",
+   "detail": "[\"dirty\", \"きたない\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kitanai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.kurai#comprehension-listening",
+   "detail": "[\"dark\", \"くらい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.kurai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.hon-counter#recall-meaning",
+   "detail": "[\"counter for long cylindrical objects (reading changes with numbers)\", \"ほん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.hon-counter#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.urusai#comprehension-listening",
+   "detail": "[\"noisy\", \"うるさい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.urusai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.tokidoki#comprehension-listening",
+   "detail": "[\"sometimes\", \"ときどき\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.tokidoki#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.mata#comprehension-listening",
+   "detail": "[\"again\", \"また\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.mata#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.motto#comprehension-listening",
+   "detail": "[\"more\", \"もっと\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.motto#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.home.naze#comprehension-listening",
+   "detail": "[\"why\", \"なぜ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.home.naze#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.ichi#comprehension-listening",
+   "detail": "[\"one\", \"いち\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.ichi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.ni#comprehension-listening",
+   "detail": "[\"two\", \"に\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.ni#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.yon#comprehension-listening",
+   "detail": "[\"four\", \"よん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.yon#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.go#comprehension-listening",
+   "detail": "[\"five\", \"ご\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.go#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.roku#comprehension-listening",
+   "detail": "[\"six\", \"ろく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.roku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.nana#comprehension-listening",
+   "detail": "[\"seven\", \"なな\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.nana#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.hachi#comprehension-listening",
+   "detail": "[\"eight\", \"はち\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.hachi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.kyuu#comprehension-listening",
+   "detail": "[\"nine\", \"きゅう\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.kyuu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.sen#comprehension-listening",
+   "detail": "[\"thousand\", \"せん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.sen#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.mai-mai#comprehension-listening",
+   "detail": "[\"counter for flat thin objects\", \"まい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.mai-mai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.hon-counter#comprehension-listening",
+   "detail": "[\"counter for long cylindrical objects (reading changes with numbers)\", \"ほん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.hon-counter#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.nin#comprehension-listening",
+   "detail": "[\"counter for people\", \"にん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.nin#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.numbers.kai-counter#comprehension-listening",
+   "detail": "[\"counter for times; floors\", \"かい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.numbers.kai-counter#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.kaisatsu#comprehension-listening",
+   "detail": "[\"ticket gate\", \"かいさつ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.kaisatsu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.noriba#comprehension-listening",
+   "detail": "[\"boarding area; platform\", \"のりば\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.noriba#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.machimasu#comprehension-listening",
+   "detail": "[\"to wait\", \"まちます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.machimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.shinkansen#comprehension-listening",
+   "detail": "[\"bullet train\", \"しんかんせん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.shinkansen#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.chikatetsu#comprehension-listening",
+   "detail": "[\"subway; metro\", \"ちかてつ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.chikatetsu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.tokkyu#comprehension-listening",
+   "detail": "[\"limited express train\", \"とっきゅう\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.tokkyu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.kousoku#comprehension-listening",
+   "detail": "[\"express (train)\", \"こうそく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.kousoku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.kippuuriba#comprehension-listening",
+   "detail": "[\"ticket counter\", \"きっぷうりば\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.kippuuriba#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.objects.densha#comprehension-listening",
+   "detail": "[\"train\", \"でんしゃ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.objects.densha#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.norimasu#comprehension-listening",
+   "detail": "[\"to get on; to board\", \"のりこむ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.norimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.orimasu#comprehension-listening",
+   "detail": "[\"to get off (a vehicle)\", \"おります\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.orimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.norikaemasu#comprehension-listening",
+   "detail": "[\"to transfer (trains)\", \"のりかえます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.norikaemasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.demasu#comprehension-listening",
+   "detail": "[\"to leave; to exit\", \"でる\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.demasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.tsukimasu#comprehension-listening",
+   "detail": "[\"to arrive\", \"つきます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.tsukimasu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.questions.doko#comprehension-listening",
+   "detail": "[\"where\", \"どこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.questions.doko#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.demonstratives.koko#comprehension-listening",
+   "detail": "[\"this place; here\", \"ここ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.demonstratives.koko#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.demonstratives.soko#recall-meaning",
+   "detail": "[\"that place; there\", \"そこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.demonstratives.soko#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.demonstratives.soko#comprehension-listening",
+   "detail": "[\"that place; there\", \"そこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.demonstratives.soko#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.demonstratives.asoko#recall-meaning",
+   "detail": "[\"over there\", \"あそこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.demonstratives.asoko#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.demonstratives.asoko#comprehension-listening",
+   "detail": "[\"over there\", \"あそこ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.demonstratives.asoko#comprehension-listening",
+   "detail": "choices changed across days"
+  }
+ ],
+ "warnings": [
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.leisure.kampu#recall-meaning",
+   "first_day": 91,
+   "surface": "きゃんぷ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.sa#orthography-recognition",
+   "first_day": 91,
+   "surface": "サ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.leisure.dekakemasu#recall-meaning",
+   "first_day": 92,
+   "surface": "でかけます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.leisure.tanoshimu#recall-meaning",
+   "first_day": 94,
+   "surface": "たのしみます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.home.hirakemasu#recall-meaning",
+   "first_day": 94,
+   "surface": "ひらけます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.leisure.pikunikku#recall-meaning",
+   "first_day": 95,
+   "surface": "ぴくにっく"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.verbs.yomimasu#recall-meaning",
+   "first_day": 95,
+   "surface": "よみます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.na#orthography-recognition",
+   "first_day": 95,
+   "surface": "ナ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.hi#orthography-recognition",
+   "first_day": 95,
+   "surface": "ヒ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.home.kirimasu#recall-meaning",
+   "first_day": 95,
+   "surface": "きります"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.home.shimaimasu#recall-meaning",
+   "first_day": 95,
+   "surface": "しまいます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.home.mochimasu#recall-meaning",
+   "first_day": 96,
+   "surface": "もちます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.leisure.odorimasu#recall-meaning",
+   "first_day": 97,
+   "surface": "おどります"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.leisure.miimasu#recall-meaning",
+   "first_day": 97,
+   "surface": "みます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.ru#orthography-recognition",
+   "first_day": 97,
+   "surface": "ル"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.health.hashirimasu#recall-meaning",
+   "first_day": 101,
+   "surface": "はしります"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.health.yasumasu#recall-meaning",
+   "first_day": 101,
+   "surface": "やすみます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.health.komaru#recall-meaning",
+   "first_day": 103,
+   "surface": "こまります"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.mo#orthography-recognition",
+   "first_day": 103,
+   "surface": "モ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.transport.tsukimasu#recall-meaning",
+   "first_day": 105,
+   "surface": "つきます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.zu2#orthography-recognition",
+   "first_day": 107,
+   "surface": "づ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.kiku#orthography-recognition",
+   "first_day": 109,
+   "surface": "聞"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.yomu#orthography-recognition",
+   "first_day": 109,
+   "surface": "読"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.chu#orthography-recognition",
+   "first_day": 110,
+   "surface": "ちゅ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.kaeru#orthography-recognition",
+   "first_day": 111,
+   "surface": "帰"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.transport.hairimasu#recall-meaning",
+   "first_day": 112,
+   "surface": "はいります"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.nyu#orthography-recognition",
+   "first_day": 113,
+   "surface": "にゅ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.hyo#orthography-recognition",
+   "first_day": 113,
+   "surface": "ひょ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.kiku#recall-meaning",
+   "first_day": 113,
+   "surface": "聞"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.yomu#recall-meaning",
+   "first_day": 114,
+   "surface": "読"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.kaeru#recall-meaning",
+   "first_day": 116,
+   "surface": "帰"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.ryu#orthography-recognition",
+   "first_day": 117,
+   "surface": "りゅ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.film.ei#orthography-recognition",
+   "first_day": 119,
+   "surface": "映"
+  }
+ ],
+ "rotating_letter_drills": {
+  "ja.orth.hira.de#orthography-recognition": [
+   "de",
+   "で"
+  ],
+  "ja.orth.hira.hi#orthography-recognition": [
+   "hi",
+   "ひ"
+  ],
+  "ja.orth.kata.he#orthography-recognition": [
+   "he",
+   "ヘ"
+  ],
+  "ja.orth.kata.tsu#orthography-recognition": [
+   "tsu",
+   "ツ"
+  ],
+  "ja.orth.hira.ku#orthography-recognition": [
+   "ku",
+   "く"
+  ],
+  "ja.orth.kata.ru#orthography-recognition": [
+   "ru",
+   "ル"
+  ],
+  "ja.orth.kata.re#orthography-recognition": [
+   "re",
+   "レ"
+  ],
+  "ja.orth.hira.ko#orthography-recognition": [
+   "ko",
+   "こ"
+  ]
+ },
+ "counts": {
+  "failures": 218,
+  "warnings": 33,
+  "rotating_letter_drills": 8
+ }
+}

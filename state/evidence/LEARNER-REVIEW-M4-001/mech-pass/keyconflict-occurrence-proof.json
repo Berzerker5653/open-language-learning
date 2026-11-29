@@ -1,0 +1,32 @@
+{
+ "method": "For every practice_task->practice_submit pair in sim/raw (days 91-120, both packs): assert the graded correct_choice is a member of that serving's practice_task.resp.choices. Choice-based modalities only (typed modalities serve choices:[] and are graded on answer text, out of the key-conflict scope). Same method as the M3 occurrence proof (state/evidence/LEARNER-REVIEW-M3-001/mech-pass/keyconflict-occurrence-proof.json): per-occurrence correctness is what the learner experiences; the mech-pass answer.key-conflict + item.shape-drift pair is an aggregation artifact — the answer-keys file keys one entry per item while the two-family drill rotation (8bcb9b9d) presents different correct surfaces per serving side.",
+ "packs": {
+  "ru": {
+   "choice_pairs_checked": 727,
+   "typed_submits_skipped": 473,
+   "unique_choice_items": 327,
+   "by_modality": {
+    "recall-meaning": 270,
+    "comprehension-listening": 270,
+    "orthography-recognition": 91,
+    "phonological-discrimination": 96
+   },
+   "flagged_key_conflict_items_in_report": 139,
+   "flagged_items_with_occurrences_checked": 139,
+   "occurrence_violations": []
+  },
+  "ja": {
+   "choice_pairs_checked": 720,
+   "typed_submits_skipped": 335,
+   "unique_choice_items": 488,
+   "by_modality": {
+    "recall-meaning": 270,
+    "comprehension-listening": 270,
+    "orthography-recognition": 180
+   },
+   "flagged_key_conflict_items_in_report": 109,
+   "flagged_items_with_occurrences_checked": 109,
+   "occurrence_violations": []
+  }
+ }
+}

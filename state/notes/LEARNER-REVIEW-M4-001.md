@@ -40,3 +40,25 @@ Same six bullets as M1/M2/M3 (sim logs 91-120 both packs; mech pass 100%;
 per-chunk fresh-context verdicts; defect ledger with dispositions; residual
 manifest + M5 card created; gates.log under
 state/evidence/LEARNER-REVIEW-M4-001/).
+
+## RUN 1 STATUS BLOCK (2026-11-29 ~07:00, board t_d893d7f1)
+
+WALK UNITS RUNNING — do NOT start a second walk. Units `lts-m4-sim-ru` /
+`lts-m4-sim-ja` (systemd --user), day logs land in
+`state/evidence/LEARNER-REVIEW-M4-001/sim/raw/` (resumable; existing
+day files are NEVER redone). Progress: `tail -3 .../walk-{ru,ja}-stdout.log`.
+Chain data dirs (persistent, NOT scratch):
+`~/.hermes/sim-chains/lts-m4/{ru,ja}-data` (copies of the M3 walk data;
+the RU installed-pack snapshot 0.5.3 was rsync-refreshed to the current
+tree so the FIX-M3-CONTENT-RU-001 stress fixes are what month 4 serves —
+smoke days 91-92 on a throwaway copy: practice 40/day, 0 errors, served
+text contains Накупи́м, no Наку́пим). Profiles: RU
+`prof-1a922f83-a38e-4360-9936-05209a85d478`, JA
+`prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0` (walk cmd with
+--profile-id already baked into the units).
+Engine binary: `target/debug/lts-serve` Nov 29 04:12 — product code
+identical to HEAD d85bba3b (no server/engine commits since).
+PARSER FIDELITY: `state/evidence/LEARNER-REVIEW-M4-001/tools/m4_helpers.py
+selfcheck` PASSED exact-vs-M3-official (ru textnew 452 / non-review 293,
+ja 246 / 262, per-day arrays identical) BEFORE any M4 number.
+M3 chain seed copied to `sim/raw-seed/` (180 day logs, days 1-90 both packs).
