@@ -3994,10 +3994,15 @@
       ]
     },
     "FIX-M3-CONTENT-RU-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-11-29",
-      "notes": "BLOCKER-adjacent content defect from LEARNER-REVIEW-M3-001 M3-D-002: wrong RU lexical stress in lexicon/sentence rows served in month 3, 3 of 4 also baked into audio. Four pinned sources in state/notes/FIX-M3-CONTENT-RU-001.md. Board card created at M3 close."
+      "notes": "BLOCKER-adjacent content defect from LEARNER-REVIEW-M3-001 M3-D-002: four wrong RU stresses SERVED in month 3 (story title Мари́и; lexeme дорогой glossed expensive; писать/написать readings; sentence Накупи́м), 3 of 4 baked into audio. SHIPPED board t_e4f685e0 run 2 takeover-close (run 1 died at iteration cap with the lane finished-uncommitted; gate commit d6cd165c). Rows fixed (readings/text/labels/words) + 5 audio rows re-baked with manifest rows atomic (M2-D-011); ASR round-trip 5/5; served-text re-grep zero wrong marks left. Class gated mechanically: scripts/check-ru-stress-paradigm.py reading-vs-paradigm sweep over the full corpus (5243 tokens) + CI wiring; 156 pre-existing candidates parked in scripts/data/ru-stress-allowlist.jsonl as FIX-M3-CONTENT-RU-002 (fix rows or lexeme mapping, shrink allowlist; owner-gated pack republish — published archives now predate repaired manifest hashes). Gates: qa_stories 20/0 FAIL, langpack validate/lint/test ru-RU 0/0, desktop russian tests 4/4 (install validation path), stress gate 0 new violations.",
+      "evidence": [
+        "state/evidence/FIX-M3-CONTENT-RU-001/gates.log",
+        "state/evidence/FIX-M3-CONTENT-RU-001/sweep-post-fix.txt",
+        "state/evidence/FIX-M3-CONTENT-RU-001/asr-rebake.log"
+      ]
     },
     "FIX-M3-REVIEW-QUEUE-001": {
       "status": "ready",
@@ -4010,6 +4015,12 @@
       "attempts": 0,
       "updated": "2026-11-29",
       "notes": "Month-4 leg (days 91-120, both packs), same frozen contract, scoped by M3's defect distribution: JA supply taper measured FIRST (10->9->6 in month 3), then re-verify FIX-M3-CONTENT-RU-001/FIX-M3-REVIEW-QUEUE-001 before the content audit; offer-strip metrics now standing pass-3 content. Must chain M5 on close. Contract state/notes/LEARNER-REVIEW-M4-001.md."
+    },
+    "FIX-M3-CONTENT-RU-002": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "Follow-up to FIX-M3-CONTENT-RU-001: the reading-vs-paradigm stress sweep found 156 pre-existing candidate violations parked in scripts/data/ru-stress-allowlist.jsonl (gate commit d6cd165c). Triage per entry: genuinely wrong stress (fix row + re-bake + delete entry) vs gate lexeme-mapping strictness (fix mapping with a test). Owner-gated leg: republish repaired pack archives (published archives predate repaired manifest hashes -> CI audio-restore fails). Contract state/notes/FIX-M3-CONTENT-RU-002.md."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

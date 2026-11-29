@@ -41,3 +41,24 @@ ride the re-bake list, not just the text swap).
   installs the dev pack must pass).
 - `qa_stories.py` + langpack suite + `python3 tools/validate_handoff.py
   --require-explicit-ledger-records` green; gates.log under the evidence dir.
+
+## Status (run 2, 2026-11-29) — SHIPPED
+
+No bake chain is running; do not start one (re-bake list = the 5 manifest
+rows, all applied and ASR-green 5/5 — see gates.log).
+
+Run 1 (board attempt) landed the stress gate (d6cd165c:
+scripts/check-ru-stress-paradigm.py + scripts/data/ru-stress-allowlist.jsonl
+parking 156 pre-existing candidates + CI wiring) and left the row fixes +
+audio re-bake finished but uncommitted. Run 2 takeover-closed: row-by-row
+diff verification, controller re-ran every gate with nonzero counts (run 1's
+cargo logs filtered 0 tests — kept as historical records, not evidence),
+desktop RU install test 4/4, committed atomically with the manifest rows.
+
+Sweep result (full corpus, 5243 tokens): the 4 pinned classes fixed; 156
+pre-existing candidate violations allowlisted + 40 SUSPECT / 625 UNVERIFIED
+reported honestly (verb-personal/proper forms; never silently passed).
+Follow-up: FIX-M3-CONTENT-RU-002 (fix the allowlist rows, re-bake affected
+audio, shrink allowlist; owner-gated pack republish — published archives
+now predate the repaired manifest hashes and CI audio-restore will fail
+until republish; see lts-pack-audio-qa pack-release-publication reference).
