@@ -3918,12 +3918,15 @@
       ]
     },
     "PROGRESS-DEPTH-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-11-28",
-      "notes": "APP-REVIEW-2026-11-29 follow-up: day-1 Progress is a wall of not-started B1/B2 goals; progressive disclosure by band, measure innerText shrink in the harness. Contract in ROADMAP.",
+      "notes": "APP-REVIEW-2026-11-29 follow-up: day-1 Progress is a wall of not-started B1/B2 goals; progressive disclosure by band, measure innerText shrink in the harness. Contract in ROADMAP. SHIPPED run 2: untouched bands collapse to one-line details headers; body 28190->1557 chars (5.5%); meter-tile separator fixed (flush verified RED pre-card). Prior run died at iteration cap with finished WIP; controller re-verified gates on the same tree.",
       "evidence": [
-        "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
+        "state/evidence/PROGRESS-DEPTH-001/measurement.md",
+        "state/evidence/PROGRESS-DEPTH-001/gates.log",
+        "state/evidence/PROGRESS-DEPTH-001/before/result.json",
+        "state/evidence/PROGRESS-DEPTH-001/after/result.json"
       ]
     },
     "TODAY-SLIM-001": {
