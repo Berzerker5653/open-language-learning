@@ -1,0 +1,4 @@
+{"id": "ja.contrast.gemination.matta-0", "status": "ok", "ratio": 1.0, "text": "また", "heard": "また。"}
+{"id": "ja.expr.introduction.hajimemashite", "status": "ok", "ratio": 1.0, "text": "はじめまして", "heard": "初めまして"}
+{"id": "ja.contrast.palatalization.hyaku-0", "status": "MISMATCH", "ratio": 0.0, "text": "ひゃく", "heard": "100…"}
+{"id": "ja.contrast.moraic-nasal.sen-0", "status": "ok", "ratio": 0.8, "text": "せん", "heard": "せーん"}

@@ -1,0 +1,1180 @@
+# JA Month-1 worklist — 1802 unique text items across 30 simulated days
+
+## Day 61 — 1183 new items
+- [story_view] (particle: marks a question)
+- [story_view] (particle: marks the direct object of a verb)
+- [story_view] (particle: marks the possessive; links a modifier to the noun it describes)
+- [story_view] (particle: marks the topic of the sentence)
+- [story_view] (particle: to, at, in — marks direction, target, time, or place)
+- [story_view] (particle: to, toward — marks the direction or goal of motion)
+- [story_list, story_view] A first day
+- [unit_path] AI and society
+- [unit_path] Accessories
+- [scenario_list] Answering and taking a message
+- [unit_path] Answering the phone
+- [lesson_plan, unit_path] Apartment and appliances
+- [unit_path] Applications
+- [unit_path] Appointments
+- [lesson_plan, unit_path] Arms, legs, hands
+- [unit_path] Asking for help in a shop
+- [lesson_plan, unit_path] Asking where things are
+- [lesson_plan, practice_plan, story_view] At night, I sleep.
+- [lesson_plan, unit_path] At the clinic
+- [unit_path] At the pharmacy
+- [scenario_list] At the pharmacy counter
+- [scenario_list] At the post office counter
+- [scenario_list, story_list, story_view] At the shop
+- [unit_path] At the shop, on time
+- [scenario_list] At the ward office window
+- [unit_path] At the workplace
+- [lesson_plan, unit_path] Ball sports
+- [unit_path] Bank
+- [unit_path] Banking
+- [lesson_plan, unit_path] Body and head
+- [unit_path] Bonds and love
+- [lesson_plan, unit_path] Busy and free
+- [scenario_list] Calling a client's office in polite register
+- [scenario_list] Calling a colleague about tomorrow's meeting
+- [unit_path] Calling the clinic
+- [scenario_list] Calling to make a doctor appointment
+- [lesson_plan, unit_path] Care verbs
+- [scenario_list] Changing plans by text
+- [unit_path] Check-ups
+- [lesson_plan, unit_path] Chore verbs
+- [lesson_plan, unit_path] Chores
+- [unit_path] City hall
+- [unit_path] Clothes
+- [unit_path] Combat sports
+- [unit_path] Competition
+- [unit_path] Confirming
+- [unit_path] Contact info
+- [unit_path] Cooking steps
+- [unit_path] Counters I
+- [unit_path] Counters II
+- [unit_path] Dairy and sweets
+- [unit_path] Degree adverbs
+- [unit_path] Departures and trips
+- [lesson_plan, unit_path] Describing a home
+- [unit_path] Dishes
+- [unit_path] Documents
+- [lesson_plan, unit_path] Eating and drinking sentences
+- [unit_path] Entertainment feelings
+- [unit_path] Entertainment venues
+- [unit_path] Every period
+- [lesson_plan, unit_path] Everyday adverbs
+- [scenario_list] Exchanging something at the counter
+- [unit_path] Explaining
+- [unit_path] Family
+- [lesson_plan, unit_path] Family and what they do
+- [unit_path] Family members
+- [unit_path] Feelings
+- [unit_path] Film opinion: concessive が and favor verbs
+- [unit_path] Film talk after the screening
+- [scenario_list] Finding something in a department store
+- [scenario_list] Finding the station
+- [scenario_list] First meeting
+- [unit_path] Fitness
+- [unit_path] Fitting room
+- [lesson_plan, unit_path] Food, meals, and table phrases
+- [unit_path] Forecast
+- [unit_path] Formal written style: notices and commentary
+- [unit_path] Four seasons
+- [lesson_plan, unit_path] Furniture and storage
+- [unit_path] Games
+- [unit_path] Gear
+- [unit_path] Getting along
+- [unit_path] Getting around town
+- [lesson_plan, unit_path] Getting on and off
+- [lesson_plan, unit_path] Going out
+- [lesson_plan, unit_path] Going places
+- [lesson_plan, practice_plan, story_view] Good morning.
+- [unit_path] Grandparents and relatives
+- [unit_path] Greetings and intros
+- [lesson_plan, unit_path] Greetings by time of day
+- [unit_path] Gym and training
+- [lesson_plan, unit_path] Healthy habits
+- [unit_path] Hearing the difference
+- [story_view] Hello (daytime).
+- [lesson_plan, unit_path] Hiragana: H, M, Y, R, W rows and ん
+- [lesson_plan, unit_path] Hiragana: S, T, N rows
+- [lesson_plan, unit_path] Hiragana: contracted sounds
+- [lesson_plan, unit_path] Hiragana: voiced and semi-voiced marks
+- [lesson_plan, unit_path] Hiragana: vowels and K-row
+- [lesson_plan, unit_path] Hobbies and routines
+- [unit_path] Holidays
+- [lesson_plan, unit_path] Home adverbs
+- [unit_path] Honorific awareness: reporting about superiors
+- [unit_path] Hospital
+- [unit_path] Hot and cold
+- [unit_path] Household
+- [lesson_plan, practice_plan, story_view] How much is it?
+- [lesson_plan, story_view] I (polite neutral)
+- [lesson_plan, practice_plan, story_view] I buy bread.
+- [lesson_plan, practice_plan] I buy three books.
+- [lesson_plan, practice_plan, story_view] I get up at ten every day.
+- [lesson_plan, practice_plan, story_view] I go back home.
+- [lesson_plan, practice_plan, story_view] I go to school.
+- [lesson_plan, practice_plan] I listen to the news.
+- [lesson_plan, practice_plan] I love music.
+- [lesson_plan, practice_plan] I play soccer.
+- [lesson_plan, practice_plan] I take medicine.
+- [lesson_plan, practice_plan] I watch a movie.
+- [lesson_plan, practice_plan] I'm Tanaka.
+- [lesson_plan, unit_path] In and out verbs
+- [unit_path] In the classroom
+- [lesson_plan, practice_plan, story_view] In the morning, I eat rice.
+- [unit_path] Insurance
+- [lesson_plan, unit_path] Introducing yourself
+- [lesson_plan, practice_plan, story_view] It's one hundred yen.
+- [lesson_plan, practice_plan, story_view] It's three o'clock.
+- [unit_path] Japanese flavors
+- [unit_path] Job hunting
+- [lesson_plan, unit_path] Kanji: numbers
+- [lesson_plan, unit_path] Kanji: people, body, basics
+- [lesson_plan, unit_path] Kanji: time, nature, verbs
+- [unit_path] Katakana loanwords in the wild
+- [lesson_plan, unit_path] Katakana: the full basic set
+- [unit_path] Keeping the line open: repair and confirmation
+- [unit_path] Kitchen tools
+- [unit_path] Language class
+- [lesson_plan, unit_path] Left, right, straight
+- [unit_path] Life events
+- [lesson_plan, unit_path] Likes and skills
+- [unit_path] Linking sentences: first, so, however, by-country
+- [unit_path] Losing and finding
+- [unit_path] Lost and found
+- [lesson_plan, unit_path] Making and talking
+- [unit_path] Martial arts
+- [unit_path] Meals
+- [lesson_plan, unit_path] Medicine and pharmacy
+- [current_offer, unit_path] Meeting and greeting
+- [unit_path] Meeting notice: informing the team
+- [unit_path] Meeting notice: the follow-up call
+- [unit_path] Meetings and introductions
+- [unit_path] Memories
+- [unit_path] Memory places
+- [unit_path] Mind and body
+- [unit_path] Minor ailments
+- [unit_path] Money
+- [unit_path] Money in
+- [unit_path] Money out
+- [unit_path] More body parts
+- [unit_path] Mountain, river, sea
+- [unit_path] Music events
+- [lesson_plan, unit_path] Music, movies, manga
+- [lesson_plan, story_list, story_view] My day
+- [lesson_plan, practice_plan] My head hurts.
+- [lesson_plan, practice_plan, story_view] My name is Tanaka.
+- [unit_path] Near and far
+- [lesson_plan, practice_plan, story_view] Nice to meet you (first meeting).
+- [lesson_plan, unit_path] Not ... and ... was: い-adjective endings
+- [lesson_plan, unit_path] Numbers and counters
+- [unit_path] Numbers at the shop
+- [unit_path] Office clarification: confirming details politely
+- [unit_path] Once upon a time
+- [unit_path] Online communication
+- [scenario_list, unit_path] Ordering at the cafe counter
+- [scenario_list] Ordering something to eat
+- [unit_path] Parties
+- [unit_path] Paying
+- [unit_path] Paying a bill
+- [scenario_list] Paying a bill at the counter
+- [unit_path] People and voices
+- [unit_path] Phone register: polite and hedged forms for clients
+- [unit_path] Plain-register opinions: ものだ, わけだ, ものか
+- [lesson_plan, unit_path] Play, watch, listen
+- [lesson_plan, practice_plan] Pleased to meet you (set phrase).
+- [unit_path] Police and fire
+- [unit_path] Post office
+- [unit_path] Prevention
+- [unit_path] Prices
+- [unit_path] Questions
+- [unit_path] Rainy season
+- [lesson_plan, unit_path] Reading and media
+- [unit_path] Reading short notices: typhoon and current situation
+- [unit_path] Recovery
+- [lesson_plan, unit_path] Repair phrases
+- [scenario_list] Reporting a lost item
+- [unit_path] Reserving a table by phone
+- [scenario_list] Reserving by telephone
+- [unit_path] Reshuffling plans by text
+- [unit_path] Results
+- [unit_path] Returning and exchanging
+- [unit_path] Review: advice opinion language
+- [unit_path] Review: comparison debate language
+- [unit_path] Review: culture tradition language
+- [unit_path] Review: education academic language
+- [unit_path] Review: emotions personality language
+- [unit_path] Review: environment language
+- [unit_path] Review: film evaluation language
+- [unit_path] Review: health wellness language
+- [unit_path] Review: media language
+- [unit_path] Review: office notice language
+- [unit_path] Review: paying a bill
+- [unit_path] Review: society rules language
+- [unit_path] Review: story language
+- [unit_path] Review: technology language
+- [unit_path] Review: travel extended language
+- [unit_path] Review: workplace language
+- [unit_path] Roads and crossings
+- [lesson_plan, unit_path] Rooms of the home
+- [unit_path] Running
+- [lesson_plan, practice_plan] Said after eating.
+- [lesson_plan, practice_plan] Said before eating.
+- [lesson_plan, unit_path] Saying goodbye
+- [lesson_plan, unit_path] Saying what things are like
+- [unit_path] School people
+- [unit_path] Seasonings
+- [unit_path] Section review
+- [lesson_plan, practice_plan, story_view] See you tomorrow.
+- [unit_path] Sending a parcel
+- [unit_path] Seniors and juniors
+- [unit_path] Sequencing adverbs
+- [lesson_plan, unit_path] Shopping and prices
+- [unit_path] Shops
+- [lesson_plan, unit_path] Sick or all right
+- [unit_path] Skills and shopping
+- [unit_path] Sleep
+- [unit_path] Small and new
+- [unit_path] Sounds
+- [unit_path] Sports
+- [lesson_plan, unit_path] Station and tickets
+- [unit_path] Storms
+- [unit_path] Story actions
+- [unit_path] Story feelings
+- [unit_path] Study and homework
+- [unit_path] Summer things
+- [lesson_plan, unit_path] Swimming and singing
+- [lesson_plan, unit_path] Symptoms
+- [unit_path] TV programs
+- [scenario_list] Talking about a film after watching it
+- [unit_path] Talking about food
+- [lesson_plan, unit_path] Talking about weather
+- [unit_path] Tastes
+- [unit_path] Telling the ward office you moved
+- [unit_path] Temperature
+- [lesson_plan, practice_plan, story_view] Thank you.
+- [lesson_plan, unit_path] Thanks and excuse me
+- [unit_path] The night sky
+- [unit_path] Theater
+- [lesson_plan, practice_plan] There are two (people).
+- [unit_path] Thinking and remembering
+- [unit_path] This and last
+- [lesson_plan, practice_plan, story_view] This book is expensive.
+- [lesson_plan, practice_plan, story_view] This is a book.
+- [lesson_plan, unit_path] This, that, and over there
+- [lesson_plan, unit_path] Time and days
+- [unit_path] Timetables and speed
+- [lesson_plan, unit_path] Tired, breathing, warm
+- [lesson_plan, unit_path] Together with, and what people said: と
+- [unit_path] Trains and lines
+- [unit_path] Translation
+- [unit_path] Travel and airport
+- [unit_path] Treats
+- [unit_path] Trust and responsibility
+- [lesson_plan, unit_path] Walls, windows, doors
+- [unit_path] Ward office
+- [unit_path] Ways of doing
+- [lesson_plan, unit_path] Ways to get around
+- [lesson_plan, practice_plan, story_view] What is this?
+- [lesson_plan, practice_plan, story_view] What time is it now?
+- [lesson_plan, unit_path] What you like and don't like
+- [lesson_plan, unit_path] Who and what: the subject marker が
+- [unit_path] Winter and water sports
+- [unit_path] Winter things
+- [unit_path] Work and social life
+- [unit_path] Work verbs
+- [unit_path] Writing systems
+- [practice_task] ______。
+- [practice_task] ______を ききます。
+- [practice_task] ______を みます。
+- [story_view] a daytime greeting; fits some hello uses but not every English 'hello' situation
+- [unit_path] abstract writing
+- [unit_path] abstraction ladders
+- [unit_path] absurd humor
+- [unit_path] academic email
+- [unit_path] academic hedging
+- [unit_path] academic presentation
+- [unit_path] accepting feedback
+- [unit_path] activism movements
+- [unit_path] adaptation study
+- [unit_path] advertising critique
+- [unit_path] aesthetics essay
+- [unit_path] aesthetics ideas
+- [lesson_plan, story_view] again
+- [unit_path] age register
+- [unit_path] aging medicine
+- [unit_path] aging society
+- [unit_path] ai tool talk
+- [unit_path] analogy critique
+- [unit_path] analysis essay
+- [unit_path] anecdote telling
+- [unit_path] animation arts
+- [home_state, lesson_plan, practice_plan] anime
+- [lesson_plan] apple
+- [unit_path] application essay
+- [unit_path] application letters
+- [unit_path] architecture talk
+- [unit_path] archives research
+- [unit_path] argument paragraphs
+- [unit_path] art and culture
+- [unit_path] art market
+- [unit_path] article summary
+- [unit_path] assessment debate
+- [unit_path] assumption hunting
+- [unit_path] attending ceremonies
+- [unit_path] audience studies
+- [unit_path] author context
+- [unit_path] automation impact
+- [lesson_plan] ba
+- [unit_path] background setting
+- [home_state, lesson_plan, practice_plan] bad at; unskillful
+- [unit_path] balanced nutrition
+- [home_state, lesson_plan, practice_plan] baseball
+- [lesson_plan] basketball
+- [lesson_plan] be
+- [unit_path] behavior change
+- [lesson_plan] bi
+- [unit_path] bilingual education
+- [unit_path] bilingualism
+- [unit_path] biodiversity
+- [unit_path] biotechnology
+- [home_state, lesson_plan, practice_plan] bo
+- [lesson_plan] book
+- [unit_path] booking problems
+- [unit_path] border documentation
+- [unit_path] boundary setting
+- [lesson_plan, story_view] bread
+- [unit_path] broadcast style
+- [lesson_plan] bu
+- [unit_path] budget comparison
+- [unit_path] building suspense
+- [unit_path] business letters
+- [unit_path] business register
+- [unit_path] camera meaning
+- [unit_path] campaign critique
+- [unit_path] cancel culture
+- [unit_path] carbon economics
+- [unit_path] care and aging
+- [unit_path] career change plans
+- [unit_path] career markets
+- [unit_path] caregiving talk
+- [unit_path] causation correlation
+- [unit_path] ceremony speech
+- [story_view] chapter
+- [story_view] character
+- [unit_path] character description
+- [unit_path] checking misinformation
+- [lesson_plan] chi
+- [unit_path] choosing a topic
+- [unit_path] circular economy
+- [unit_path] citation advanced
+- [unit_path] citation basics
+- [unit_path] city culture
+- [unit_path] city history
+- [unit_path] city planning
+- [unit_path] civic participation
+- [unit_path] civil rights
+- [unit_path] class debate
+- [unit_path] classroom methods
+- [unit_path] climate diplomacy
+- [unit_path] climate policy
+- [unit_path] climate science
+- [unit_path] close reading
+- [unit_path] coding basics
+- [unit_path] cognition basics
+- [unit_path] comedy timing
+- [unit_path] comic reading
+- [unit_path] community belonging
+- [unit_path] community bonds
+- [unit_path] community problems
+- [unit_path] comparing gadgets
+- [unit_path] compromise writing
+- [unit_path] conceding points
+- [unit_path] concept definition
+- [unit_path] conference talk
+- [unit_path] conflict feelings
+- [unit_path] conflict mediation
+- [unit_path] conflict resolution
+- [unit_path] connotation awareness
+- [unit_path] consistency checks
+- [unit_path] constitutional ideas
+- [unit_path] consumer behavior
+- [unit_path] consumer protection
+- [unit_path] consumption debate
+- [unit_path] contract law
+- [unit_path] contract terms
+- [unit_path] coping habits
+- [unit_path] corporate responsibility
+- [unit_path] corpus linguistics
+- [unit_path] correspondence portfolio
+- [unit_path] counter arguments
+- [unit_path] counter evidence
+- [home_state, lesson_plan, practice_plan] counter for books
+- [lesson_plan] counter for flat thin objects
+- [lesson_plan] counter for long cylindrical objects (reading changes with numbers)
+- [lesson_plan] counter for people
+- [lesson_plan] counter for times; floors
+- [unit_path] counterfactual thinking
+- [unit_path] court process
+- [unit_path] craft aesthetics
+- [unit_path] criminal justice
+- [unit_path] critique essay
+- [unit_path] cross-cultural friendship
+- [unit_path] cultural appropriation
+- [unit_path] cultural belonging
+- [unit_path] cultural exchange
+- [unit_path] cultural film
+- [unit_path] cultural pride
+- [unit_path] culture comparison
+- [unit_path] culture essay
+- [unit_path] culture shock
+- [unit_path] current events
+- [unit_path] curriculum design
+- [unit_path] customer escalation
+- [home_state, lesson_plan, practice_plan] da
+- [unit_path] daily devices
+- [unit_path] data ethics
+- [unit_path] data presentation
+- [home_state, lesson_plan, practice_plan] de
+- [unit_path] deadline negotiation
+- [unit_path] debate basics
+- [unit_path] decision essay
+- [unit_path] decision science
+- [unit_path] decision talk
+- [unit_path] deepened gratitude
+- [unit_path] definition debate
+- [unit_path] degree conversations
+- [unit_path] demographic shift
+- [unit_path] design ethics
+- [unit_path] design principles
+- [unit_path] development goals
+- [unit_path] development stages
+- [unit_path] dialect register
+- [unit_path] dialect variation
+- [unit_path] diet culture
+- [unit_path] digital detox
+- [unit_path] digital discourse
+- [unit_path] digital habits
+- [unit_path] digital medicine
+- [unit_path] diplomacy language
+- [unit_path] diplomatic style
+- [unit_path] director style
+- [unit_path] disaster preparation
+- [unit_path] discourse analysis
+- [unit_path] discussing news
+- [lesson_plan] do
+- [unit_path] documentary critique
+- [home_state, practice_plan] due-review
+- [unit_path] duty versus good
+- [unit_path] early childhood
+- [unit_path] eco transport
+- [unit_path] economic debate
+- [unit_path] economic history
+- [unit_path] editorial letters
+- [unit_path] education essay
+- [unit_path] education reform
+- [lesson_plan] eight
+- [unit_path] electoral systems
+- [unit_path] emotion theory
+- [unit_path] emotion vocabulary
+- [unit_path] emotional advice
+- [unit_path] emotional story
+- [unit_path] emphasis devices
+- [unit_path] employment trends
+- [unit_path] encouragement words
+- [unit_path] energy and crisis
+- [unit_path] energy choices
+- [unit_path] energy technology
+- [unit_path] energy transition
+- [unit_path] environmental ethics
+- [unit_path] environmental justice
+- [unit_path] environmental law
+- [unit_path] environmental policy
+- [unit_path] epidemiology basics
+- [unit_path] equality and gap
+- [unit_path] equity in schools
+- [unit_path] essay on novel
+- [unit_path] essay structure
+- [unit_path] ethical frameworks
+- [unit_path] ethics debate
+- [unit_path] ethics essay
+- [unit_path] ethics of law
+- [unit_path] etiquette rules
+
+## Day 62 — 84 new items
+- [lesson_plan, practice_plan] I am resting today.
+- [home_state, lesson_plan, practice_plan] I have been to Japan.
+- [lesson_plan, practice_plan] That is a pen.
+- [lesson_plan, practice_plan] The airplane flies.
+- [lesson_plan] The meeting begins.
+- [lesson_plan, practice_plan] The teacher teaches.
+- [lesson_plan, practice_plan] There is a bag on the desk.
+- [lesson_plan, practice_plan] There is a cat.
+- [lesson_plan, practice_plan] Today it's rainy.
+- [lesson_plan, practice_plan] Today the weather is good.
+- [lesson_plan, practice_plan] Tomorrow will be cold.
+- [lesson_plan] clear weather; sunny
+- [lesson_plan] cold (weather)
+- [lesson_plan, practice_plan, practice_task] completely; not at all (with neg.)
+- [lesson_plan, practice_plan, practice_task] daily life; lifestyle
+- [home_state, lesson_plan, practice_plan] fever; temperature
+- [lesson_plan] hot (weather)
+- [home_state, lesson_plan, practice_plan] pain
+- [home_state, lesson_plan, practice_plan] painful; hurt
+- [home_state, lesson_plan, practice_plan] painful; suffocating
+- [home_state, lesson_plan, practice_plan] pen
+- [lesson_plan, practice_plan, practice_task] preparation
+- [lesson_plan] rain
+- [home_state, lesson_plan, practice_plan] rest break
+- [lesson_plan] snow
+- [lesson_plan] that (before a noun)
+- [lesson_plan] that (thing away from both)
+- [lesson_plan] that (thing near listener)
+- [lesson_plan] there is / are (people, animals)
+- [home_state, lesson_plan, practice_plan] there is / are (things); to exist
+- [lesson_plan, practice_plan, practice_task] to dance
+- [home_state, lesson_plan, practice_plan] to listen; to ask
+- [lesson_plan, practice_plan, practice_task] to play
+- [lesson_plan, practice_plan, practice_task] to run
+- [lesson_plan, practice_plan, practice_task] to watch; to look at
+- [home_state, lesson_plan, practice_plan] tough; hard to bear
+- [lesson_plan] umbrella
+- [lesson_plan] weather
+- [lesson_plan] what
+- [lesson_plan] who
+- [lesson_plan] あしたは さむいです
+- [lesson_plan, practice_plan, practice_task] あそびます
+- [lesson_plan] あつい
+- [lesson_plan] あめ
+- [home_state, lesson_plan, practice_plan] あります
+- [lesson_plan] あれ
+- [home_state, lesson_plan, practice_plan] いたい
+- [home_state, lesson_plan, practice_plan] いたみ
+- [lesson_plan] います
+- [lesson_plan, practice_plan, practice_task] おどります
+- [lesson_plan] かいぎが はじまります。
+- [lesson_plan] かさ
+- [home_state, lesson_plan, practice_plan] ききます
+- [home_state, lesson_plan, practice_plan] きゅうけい
+- [lesson_plan] きょうは あめです
+- [practice_plan] きょうは あめです。
+- [lesson_plan] きょうは てんきが いいです
+- [lesson_plan, practice_plan] きょうは やすみます。
+- [home_state, lesson_plan, practice_plan] くるしい
+- [lesson_plan] これは なんですか
+- [lesson_plan] これは ほんです
+- [lesson_plan] さむい
+- [lesson_plan, practice_plan, practice_task] じゅんび
+- [lesson_plan, practice_plan, practice_task] せいかつ
+- [lesson_plan, practice_plan] せんせいが おしえます。
+- [lesson_plan] その
+- [lesson_plan] それ
+- [lesson_plan] それは ペンです
+- [lesson_plan] だれ
+- [lesson_plan] つくえの うえに かばんが あります
+- [home_state, lesson_plan, practice_plan] つらい
+- [lesson_plan] てんき
+- [lesson_plan] なに
+- [practice_task] にほんに いった ______。
+- [home_state, lesson_plan, practice_plan] にほんに いった ことがあります。
+- [lesson_plan] ねこが います
+- [home_state, lesson_plan, practice_plan] ねつ
+- [lesson_plan, practice_plan, practice_task] はしります
+- [lesson_plan] はれ
+- [lesson_plan, practice_plan] ひこうき が とびます。
+- [lesson_plan, practice_plan, practice_task] まったく
+- [lesson_plan, practice_plan, practice_task] みます
+- [lesson_plan] ゆき
+- [home_state, lesson_plan, practice_plan] ペン
+
+## Day 63 — 74 new items
+- [lesson_plan, practice_plan] I clean the room.
+- [lesson_plan, practice_plan] I open the window.
+- [lesson_plan, practice_plan] I understand.
+- [lesson_plan, practice_plan] One more time, please.
+- [lesson_plan, practice_plan] Please speak slowly.
+- [lesson_plan, practice_plan] Sorry, I don't understand.
+- [lesson_plan, practice_plan] That umbrella is big.
+- [lesson_plan, practice_plan] The concert was fun.
+- [lesson_plan, practice_plan] The next turn is left.
+- [lesson_plan, practice_plan] The station is near.
+- [practice_task] ______ おねがいします。
+- [practice_task] ______を あけます。
+- [lesson_plan] back; behind
+- [home_state, lesson_plan, practice_plan] bath
+- [lesson_plan] big
+- [lesson_plan] cheap
+- [lesson_plan, practice_plan, practice_task] desk
+- [lesson_plan, practice_plan, practice_task] door
+- [lesson_plan, practice_plan, practice_task] entryway
+- [lesson_plan, practice_plan, practice_task] floor
+- [lesson_plan] front; in front of
+- [lesson_plan] fun; enjoyable
+- [lesson_plan, practice_plan, practice_task] garden; yard
+- [lesson_plan] good
+- [home_state, lesson_plan, practice_plan] kitchen
+- [lesson_plan] left (direction)
+- [lesson_plan] next
+- [lesson_plan] right (direction)
+- [lesson_plan, practice_plan, practice_task] roof
+- [lesson_plan, practice_plan, practice_task] room
+- [home_state, lesson_plan, practice_plan] shoes
+- [lesson_plan] small
+- [lesson_plan] this place; here
+- [lesson_plan] to understand
+- [lesson_plan] toilet; restroom
+- [lesson_plan, practice_plan, practice_task] wall
+- [lesson_plan, practice_plan, practice_task] window
+- [lesson_plan] いい
+- [lesson_plan] うしろ
+- [lesson_plan, practice_plan] えき は ちかいです。
+- [lesson_plan] おおきい
+- [lesson_plan, practice_plan, practice_task] かべ
+- [home_state, lesson_plan, practice_plan] くつ
+- [lesson_plan, practice_plan, practice_task] げんかん
+- [lesson_plan] ここ
+- [lesson_plan] この ほんは たかいです
+- [lesson_plan] すみません、わかりません
+- [lesson_plan] その かさは おおきいです
+- [lesson_plan] たのしい
+- [home_state, lesson_plan, practice_plan] だいどころ
+- [lesson_plan] ちいさい
+- [lesson_plan] つぎ
+- [lesson_plan, practice_plan] つぎ は ひだり です。
+- [lesson_plan, practice_plan, practice_task] つくえ
+- [lesson_plan, practice_plan, practice_task] とびら
+- [lesson_plan, practice_plan, practice_task] にわ
+- [lesson_plan] ひだり
+- [home_state, lesson_plan, practice_plan] ふろ
+- [lesson_plan, practice_plan, practice_task] へや
+- [practice_task] へやを ______します。
+- [lesson_plan, practice_plan] へやを そうじします。
+- [lesson_plan] まえ
+- [lesson_plan, practice_plan, practice_task] まど
+- [lesson_plan, practice_plan] まどを あけます。
+- [lesson_plan] みぎ
+- [lesson_plan] もういちど おねがいします
+- [practice_plan] もういちど おねがいします。
+- [lesson_plan] やすい
+- [lesson_plan, practice_plan, practice_task] やね
+- [lesson_plan, practice_plan, practice_task] ゆか
+- [lesson_plan] ゆっくり はなしてください
+- [lesson_plan] わかります
+- [lesson_plan, practice_plan] コンサートが たのしかったです。
+- [lesson_plan] トイレ
+
+## Day 64 — 85 new items
+- [lesson_plan, practice_plan] I put the book on the shelf.
+- [lesson_plan, practice_plan] That apartment is spacious.
+- [home_state, lesson_plan, practice_plan] all right; OK
+- [lesson_plan] apartment
+- [home_state, lesson_plan, practice_plan] bed
+- [lesson_plan, practice_plan] box
+- [lesson_plan, practice_plan] bya
+- [lesson_plan] byo
+- [lesson_plan] byu
+- [home_state, lesson_plan, practice_plan] cha
+- [lesson_plan, practice_plan, practice_task] chair
+- [home_state, lesson_plan, practice_plan] cho
+- [lesson_plan] chu
+- [lesson_plan] clothes
+- [home_state, lesson_plan, practice_plan] dance
+- [lesson_plan, practice_plan, practice_task] drawer
+- [lesson_plan, practice_plan, practice_task] furniture
+- [lesson_plan] gya
+- [lesson_plan] gyo
+- [lesson_plan] gyu
+- [home_state, lesson_plan, practice_plan] heavy
+- [home_state, lesson_plan, practice_plan] hospital
+- [home_state, lesson_plan, practice_plan] hya
+- [lesson_plan] hyo
+- [home_state, lesson_plan, practice_plan] hyu
+- [lesson_plan] ja
+- [lesson_plan, practice_plan, practice_task] jo
+- [lesson_plan, practice_plan, practice_task] ju
+- [lesson_plan] kya
+- [home_state, lesson_plan, practice_plan] kyo
+- [lesson_plan] kyu
+- [home_state, lesson_plan, practice_plan] light
+- [home_state, lesson_plan, practice_plan] mya
+- [lesson_plan] myo
+- [lesson_plan] myu
+- [home_state, lesson_plan, practice_plan] nya
+- [home_state, lesson_plan, practice_plan] nyo
+- [lesson_plan] nyu
+- [lesson_plan] refrigerator
+- [lesson_plan] rya
+- [lesson_plan, practice_plan] ryo
+- [lesson_plan] ryu
+- [home_state, lesson_plan, practice_plan] scary; frightening
+- [lesson_plan] sha
+- [lesson_plan, practice_plan, practice_task] shelf
+- [lesson_plan] sho
+- [home_state, lesson_plan, practice_plan] shu
+- [home_state, lesson_plan, practice_plan] sick; ill
+- [home_state, lesson_plan, practice_plan] singing
+- [home_state, lesson_plan, practice_plan] swimming
+- [lesson_plan] to change; to return
+- [home_state, lesson_plan, practice_plan] to move; to exercise
+- [home_state, lesson_plan, practice_plan] to sing
+- [home_state, lesson_plan, practice_plan] to swim
+- [lesson_plan] washing machine
+- [practice_task] あの アパートは ______です。
+- [lesson_plan, practice_plan] あの アパートは ひろいです。
+- [lesson_plan] あぱーと
+- [lesson_plan, practice_plan] いす
+- [home_state, lesson_plan, practice_plan] うごきます
+- [home_state, lesson_plan, practice_plan] うた
+- [home_state, lesson_plan, practice_plan] うたいます
+- [home_state, lesson_plan, practice_plan] おどり
+- [home_state, lesson_plan, practice_plan] おもい
+- [home_state, lesson_plan, practice_plan] およぎます
+- [lesson_plan] かえる
+- [lesson_plan, practice_plan, practice_task] かぐ
+- [home_state, lesson_plan, practice_plan] かるい
+- [home_state, lesson_plan, practice_plan] こわい
+- [practice_plan] じゅ
+- [practice_plan] じょ
+- [home_state, lesson_plan, practice_plan] すいえい
+- [lesson_plan] せんたくき
+- [lesson_plan, practice_plan, practice_task] たな
+- [home_state, lesson_plan, practice_plan] だいじょうぶ
+- [lesson_plan, practice_plan, practice_task] はこ
+- [lesson_plan, practice_plan] ひきだし
+- [practice_plan, practice_task] びゃ
+- [home_state, lesson_plan, practice_plan] びょういん
+- [home_state, lesson_plan, practice_plan] びょうき
+- [lesson_plan] ふく
+- [home_state, lesson_plan, practice_plan] べっど
+- [practice_task] ほんを たなに ______。
+- [lesson_plan, practice_plan] ほんを たなに しまいます。
+- [lesson_plan] れいぞうこ
+
+## Day 65 — 34 new items
+- [lesson_plan, practice_plan] I do the laundry.
+- [lesson_plan, practice_plan] I tidy up the books.
+- [practice_task] ______を します。
+- [lesson_plan] cleaning
+- [lesson_plan] cooking; cuisine
+- [lesson_plan] laundry
+- [lesson_plan] tidying up
+- [home_state, lesson_plan, practice_plan] to be late
+- [lesson_plan] to close
+- [lesson_plan] to cut
+- [lesson_plan, practice_plan, practice_task] to fix; to cure
+- [lesson_plan] to open
+- [home_state, lesson_plan, practice_plan] to rest
+- [lesson_plan] to tidy up; to put away
+- [lesson_plan, practice_plan, practice_task] to wash
+- [lesson_plan] to wipe
+- [lesson_plan] trash; garbage
+- [lesson_plan, practice_plan, practice_task] あらいます
+- [home_state, lesson_plan, practice_plan] おくれます
+- [lesson_plan] かたづけ
+- [lesson_plan] かたづける
+- [lesson_plan] きります
+- [lesson_plan] ごみ
+- [lesson_plan] せんたく
+- [lesson_plan, practice_plan] せんたくを します。
+- [lesson_plan] そうじ
+- [lesson_plan] とじます
+- [lesson_plan, practice_plan, practice_task] なおす
+- [lesson_plan] ひらけます
+- [lesson_plan] ふきます
+- [practice_task] ほんを ______。
+- [lesson_plan, practice_plan] ほんを かたづけます。
+- [home_state, lesson_plan, practice_plan] やすみます
+- [lesson_plan] りょうり
+
+## Day 66 — 26 new items
+- [lesson_plan, practice_plan] I take out the trash.
+- [lesson_plan, practice_plan] I wash my hands.
+- [practice_task] ______を あらいます。
+- [practice_task] ______を だします。
+- [lesson_plan] dark
+- [lesson_plan] dirty
+- [lesson_plan] narrow; cramped
+- [lesson_plan] quiet
+- [lesson_plan] spacious; wide
+- [lesson_plan] still; not yet
+- [lesson_plan] to break
+- [lesson_plan] to carry; to hold
+- [lesson_plan] to put away; to store
+- [lesson_plan] to take out; to put out
+- [lesson_plan] きたない
+- [lesson_plan] くらい
+- [lesson_plan] こわれます
+- [lesson_plan, practice_plan] ごみを だします。
+- [lesson_plan] しずか
+- [lesson_plan] しまいます
+- [lesson_plan] せまい
+- [lesson_plan] だす
+- [lesson_plan, practice_plan] てを あらいます。
+- [lesson_plan] ひろい
+- [lesson_plan] まだ
+- [lesson_plan] もちます
+
+## Day 67 — 36 new items
+- [lesson_plan, practice_plan] I make dinner.
+- [practice_task] ______を つくります。
+- [home_state, lesson_plan, practice_plan] camping
+- [home_state, lesson_plan, practice_plan] doctor
+- [home_state, lesson_plan, practice_plan] gourmet eating; food tour
+- [lesson_plan, practice_plan] health
+- [home_state, lesson_plan, practice_plan] medical check-up; test
+- [home_state, lesson_plan, practice_plan] medicine
+- [lesson_plan] more
+- [lesson_plan] noisy
+- [lesson_plan, practice_plan] nurse
+- [home_state, lesson_plan, practice_plan] pharmacy
+- [home_state, lesson_plan, practice_plan] picnic
+- [lesson_plan] sometimes
+- [home_state, lesson_plan, practice_plan] to go out
+- [lesson_plan, practice_plan] to make
+- [home_state, lesson_plan, practice_plan] travel; sightseeing tour
+- [lesson_plan] why
+- [home_state, lesson_plan, practice_plan] いしゃ
+- [lesson_plan] うるさい
+- [lesson_plan, practice_plan] かんごふ
+- [home_state, lesson_plan, practice_plan] きゃんぷ
+- [home_state, lesson_plan, practice_plan] くすり
+- [lesson_plan, practice_plan] けんこう
+- [home_state, lesson_plan, practice_plan] けんさ
+- [home_state, lesson_plan, practice_plan] たべあるき
+- [lesson_plan, practice_plan, practice_task] つくります
+- [home_state, lesson_plan, practice_plan] でかけます
+- [lesson_plan] ときどき
+- [lesson_plan] なぜ
+- [home_state, lesson_plan, practice_plan] ぴくにっく
+- [lesson_plan] もっと
+- [home_state, lesson_plan, practice_plan] やっきょく
+- [practice_task] よみ
+- [lesson_plan, practice_plan] りょうりを つくります。
+- [home_state, lesson_plan, practice_plan] りょこう
+
+## Day 68 — 3 new items
+- [practice_task] これは ______です。
+- [practice_task] どうぞ ______ おねがいします。
+- [practice_plan] どうぞ よろしく おねがいします。
+
+## Day 69 — 10 new items
+- [lesson_plan, practice_plan] I dislike coffee.
+- [lesson_plan, practice_plan] I like tea.
+- [lesson_plan] coffee
+- [lesson_plan] dislike; disliked (na-adjective)
+- [lesson_plan] きらい
+- [lesson_plan] わたしは おちゃが すきです
+- [lesson_plan] コーヒー
+- [practice_task] コーヒーが ______です。
+- [lesson_plan] コーヒーが きらいです
+- [practice_plan] コーヒーが きらいです。
+
+## Day 70 — 3 new items
+- [practice_task] ______を のみます。
+- [practice_task] それは ______です。
+- [practice_plan] それは ペンです。
+
+## Day 71 — 12 new items
+- [practice_task] ______ が いたいです。
+- [home_state, lesson_plan, practice_plan] all the time; far
+- [lesson_plan, practice_plan, practice_task] busy
+- [home_state, lesson_plan, practice_plan] for a while
+- [home_state, lesson_plan, practice_plan] not very (with neg.)
+- [lesson_plan] tomorrow
+- [home_state, lesson_plan, practice_plan] very
+- [home_state, lesson_plan, practice_plan] あまり
+- [lesson_plan, practice_plan, practice_task] いそがしい
+- [home_state, lesson_plan, practice_plan] しばらく
+- [home_state, lesson_plan, practice_plan] ずっと
+- [home_state, lesson_plan, practice_plan] とても
+
+## Day 72 — 25 new items
+- [home_state, lesson_plan, practice_plan] I see the doctor.
+- [practice_task] ______に あいます。
+- [home_state, lesson_plan, practice_plan] fatigue; tiredness
+- [lesson_plan, practice_plan, practice_task] feeling; sensation
+- [home_state, lesson_plan, practice_plan] friend
+- [lesson_plan, practice_plan, practice_task] injury; wound
+- [lesson_plan, practice_plan, practice_task] sleep
+- [lesson_plan, practice_plan, practice_task] to continue
+- [home_state, lesson_plan, practice_plan] to enjoy
+- [lesson_plan, practice_plan, practice_task] to memorize; to remember
+- [home_state, lesson_plan, practice_plan] to speak; to talk
+- [lesson_plan, practice_plan, practice_task] worry
+- [home_state, lesson_plan, practice_plan] いしゃに あいます。
+- [lesson_plan, practice_plan, practice_task] おぼえる
+- [lesson_plan, practice_plan, practice_task] きもち
+- [practice_task] きょうは ______。
+- [lesson_plan, practice_plan, practice_task] けが
+- [lesson_plan, practice_plan, practice_task] しんぱい
+- [home_state, lesson_plan, practice_plan] たのしみます
+- [home_state, lesson_plan, practice_plan] つかれ
+- [lesson_plan, practice_plan, practice_task] つづける
+- [home_state, lesson_plan, practice_plan] ともだち
+- [lesson_plan, practice_plan, practice_task] ねむり
+- [home_state, lesson_plan, practice_plan] はなす
+- [practice_plan] タナカです。
+
+## Day 73 — 22 new items
+- [lesson_plan, practice_plan] I drink coffee.
+- [lesson_plan, practice_plan] I drink water.
+- [lesson_plan, practice_plan] I eat rice.
+- [lesson_plan, practice_plan] I want to sleep.
+- [practice_task] ______です。
+- [lesson_plan, practice_plan, practice_task] cold (to the touch)
+- [home_state, lesson_plan, practice_plan] to be troubled; to be in a fix
+- [lesson_plan, practice_plan, practice_task] to breathe
+- [lesson_plan, practice_plan, practice_task] to get tired
+- [lesson_plan, practice_plan, practice_task] warm
+- [lesson_plan, practice_plan] あたたかい
+- [home_state, lesson_plan, practice_plan] こまります
+- [practice_task] これは ______ですか。
+- [lesson_plan, practice_plan, practice_task] すいます
+- [lesson_plan, practice_plan, practice_task] つかれる
+- [lesson_plan, practice_plan] つめたい
+- [lesson_plan, practice_plan] ねたいです。
+- [practice_task] わたしは ごはんを ______。
+- [lesson_plan] わたしは ごはんを たべます
+- [practice_plan] わたしは ごはんを たべます。
+- [lesson_plan] わたしは みずを のみます
+- [lesson_plan] コーヒーを のみます
+
+## Day 74 — 31 new items
+- [lesson_plan, practice_plan] Excuse me. / I'm sorry.
+- [lesson_plan, practice_plan] Good evening.
+- [lesson_plan, practice_plan] Good night.
+- [lesson_plan] I get along with my siblings.
+- [lesson_plan] The coach said I improved.
+- [lesson_plan, practice_plan] The rice is delicious.
+- [lesson_plan] The senior and junior come.
+- [lesson_plan] coach
+- [lesson_plan] delicious
+- [lesson_plan] excuse me (polite; leaving or intruding)
+- [lesson_plan] excuse me / I'm sorry (polite)
+- [lesson_plan] good evening (polite)
+- [lesson_plan] good night (polite)
+- [lesson_plan] new
+- [lesson_plan] thanks (casual)
+- [lesson_plan] to say
+- [lesson_plan] to think
+- [lesson_plan] あたらしい
+- [lesson_plan] いいます
+- [lesson_plan] おもいます
+- [lesson_plan] おやすみなさい
+- [lesson_plan] きょうだいと なかよく します。
+- [lesson_plan] こんばんは
+- [lesson_plan] こーち
+- [lesson_plan] こーちが 「じょうずに なった」と 言いました。
+- [practice_task] ごはんは ______です。
+- [lesson_plan] ごはんは おいしいです
+- [practice_plan] ごはんは おいしいです。
+- [lesson_plan] しつれいします
+- [lesson_plan] すみません
+- [lesson_plan] せんぱいと こうはいが きます。
+
+## Day 75 — 7 new items
+- [lesson_plan] goodbye (formal; softer everyday forms exist)
+- [lesson_plan] see you (casual)
+- [lesson_plan] さようなら
+- [home_state, practice_plan, practice_task] しゅ
+- [lesson_plan] じゃあね
+- [practice_plan] その かさは おおきいです。
+- [home_state, practice_plan, practice_task] ちゃ
+
+## Day 76 — 27 new items
+- [lesson_plan, practice_plan] My family has four people.
+- [lesson_plan, practice_plan] My father is a teacher.
+- [lesson_plan, practice_plan] My friend is a student.
+- [lesson_plan] family
+- [lesson_plan] my father (own-family term)
+- [lesson_plan] my mother (own-family term)
+- [lesson_plan] my older brother
+- [lesson_plan] my younger sister
+- [lesson_plan] student
+- [lesson_plan] teacher (also used to address teachers)
+- [lesson_plan] あに
+- [practice_plan] いただきます。
+- [lesson_plan] いもうと
+- [practice_plan] おやすみなさい。
+- [lesson_plan] かぞく
+- [lesson_plan] かぞくは よにんいます
+- [lesson_plan] がくせい
+- [lesson_plan] せんせい
+- [practice_task] その かさは ______です。
+- [lesson_plan] ちち
+- [lesson_plan] ちちは せんせいです
+- [home_state, practice_plan, practice_task] ちょ
+- [lesson_plan] ともだちは がくせいです
+- [lesson_plan] はは
+- [practice_plan] わたしは おちゃが すきです。
+- [practice_task] わたしは みずを ______。
+- [practice_plan] わたしは みずを のみます。
+
+## Day 77 — 15 new items
+- [lesson_plan, practice_plan] I go to the station.
+- [lesson_plan, practice_plan] I walk in the park.
+- [practice_task] ______へ いきます。
+- [lesson_plan] park
+- [lesson_plan] to walk
+- [lesson_plan] あるきます
+- [lesson_plan] うちへ かえります
+- [lesson_plan] えきへ いきます
+- [lesson_plan] がっこうへ いきます
+- [lesson_plan] こうえん
+- [lesson_plan] こうえんを あるきます
+- [home_state, practice_plan, practice_task] にゃ
+- [home_state, practice_plan, practice_task] にょ
+- [practice_task] わたしは おちゃが ______です。
+- [practice_plan] コーヒーを のみます。
+
+## Day 78 — 19 new items
+- [lesson_plan, practice_plan] It's half past three.
+- [lesson_plan] Monday
+- [lesson_plan, practice_plan] Today is Monday.
+- [lesson_plan, practice_plan] Tomorrow is Tuesday.
+- [lesson_plan] Tuesday
+- [practice_task] ______へ かえります。
+- [practice_task] ______を あるきます。
+- [lesson_plan] half past
+- [lesson_plan] あしたは かようびです
+- [lesson_plan] いま さんじです
+- [lesson_plan] いま なんじですか
+- [practice_plan] えきへ いきます。
+- [lesson_plan] かようび
+- [lesson_plan] きょうは げつようびです
+- [lesson_plan] げつようび
+- [practice_plan] こうえんを あるきます。
+- [lesson_plan] さんじはんです
+- [lesson_plan] はん
+- [home_state, practice_plan] ひゃ
+
+## Day 79 — 18 new items
+- [lesson_plan, practice_plan] It's here.
+- [lesson_plan, practice_plan] Where is the station?
+- [practice_task] ______ですか。
+- [lesson_plan] over there
+- [lesson_plan] that place; there
+- [lesson_plan] where
+- [lesson_plan] あそこ
+- [lesson_plan] えきは どこですか
+- [practice_plan] きょうは げつようびです。
+- [lesson_plan] ここです
+- [practice_plan] ここです。
+- [practice_plan] さんじはんです。
+- [lesson_plan] そこ
+- [lesson_plan] どこ
+- [practice_task] ひゃく______です。
+- [home_state, practice_plan, practice_task] ひゅ
+- [home_state, practice_plan] みゃ
+- [practice_task] パンを ______。
+
+## Day 80 — 15 new items
+- [practice_task] ______、ごはんを たべます。
+- [lesson_plan] daytime; noon
+- [lesson_plan] evening
+- [lesson_plan] to get up; to wake up
+- [lesson_plan] あさ、ごはんを たべます
+- [practice_plan] あしたは かようびです。
+- [lesson_plan] おきる
+- [practice_task] きょうは ______です。
+- [practice_plan] きょうは てんきが いいです。
+- [lesson_plan] ばん
+- [lesson_plan] ひる
+- [practice_task] ほんを ______ かいます。
+- [practice_plan] ほんを さんさつ かいます。
+- [lesson_plan] まいにち じゅうじにおきます
+- [lesson_plan] よる、ねます
+
+## Day 81 — 5 new items
+- [practice_task] えきは ______ですか。
+- [practice_plan] えきは どこですか。
+- [practice_plan] こんばんは。
+- [practice_task] まいにち じゅうじに______。
+- [practice_plan, practice_task] りょ
+
+## Day 82 — 6 new items
+- [practice_task] ______は よにんいます。
+- [practice_task] あしたは ______です。
+- [practice_plan] あしたは さむいです。
+- [practice_plan] かぞくは よにんいます。
+- [home_state, practice_plan, practice_task] きょ
+- [practice_task] よる、______。
+
+## Day 83 — 14 new items
+- [home_state, lesson_plan, practice_plan] a little
+- [home_state, lesson_plan, practice_plan] already
+- [home_state, lesson_plan, practice_plan] properly
+- [home_state, lesson_plan, practice_plan] right away
+- [home_state, lesson_plan, practice_plan] well; often
+- [practice_task] いま ______です。
+- [practice_task] いま ______ですか。
+- [home_state, lesson_plan, practice_plan] すぐ
+- [home_state, lesson_plan, practice_plan] すこし
+- [practice_task] すみません、______。
+- [practice_plan] すみません、わかりません。
+- [home_state, lesson_plan, practice_plan] ちゃんと
+- [home_state, lesson_plan, practice_plan] もう
+- [home_state, lesson_plan, practice_plan] よく
+
+## Day 84 — 3 new items
+- [practice_plan] すみません。
+- [practice_task] ちちは ______ です。
+- [practice_plan] ちちは せんせい です。
+
+## Day 85 — 5 new items
+- [practice_task] ______ はなしてください。
+- [practice_task] ともだちは ______です。
+- [practice_plan] ともだちは がくせいです。
+- [practice_plan] ゆっくり はなしてください。
+- [practice_plan] わかります。
+
+## Day 86 — 4 new items
+- [practice_task] ______が います。
+- [practice_task] つくえの 上に ______が あります。
+- [practice_plan] つくえの 上に かばんが あります。
+- [practice_plan] ねこが います。
+
+## Day 87 — 1 new items
+- [practice_task] さんじ______です。
+
+## Day 88 — 2 new items
+- [practice_task] ______ います。
+- [practice_task] タナカ______。
+
+## Day 89 — 3 new items
+- [practice_task] ______が たのしかったです。
+- [practice_task] きょうは ______が いいです。
+- [practice_task] この ほんは ______です。
+
+## Day 90 — 30 new items
+- [lesson_plan, practice_plan] I buy a ticket.
+- [lesson_plan, practice_plan] I go by bicycle.
+- [lesson_plan] bicycle
+- [lesson_plan] boarding area; platform
+- [lesson_plan] boat; ship
+- [lesson_plan] bus
+- [lesson_plan] car
+- [lesson_plan] car; automobile
+- [lesson_plan] platform (train)
+- [lesson_plan] taxi
+- [lesson_plan] ticket (train)
+- [lesson_plan] ticket gate
+- [lesson_plan] to wait
+- [lesson_plan] vehicle; means of transport
+- [lesson_plan] かいさつ
+- [lesson_plan] きっぷ
+- [lesson_plan, practice_plan] きっぷ を かいます。
+- [lesson_plan] くるま
+- [lesson_plan] じてんしゃ
+- [lesson_plan, practice_plan] じてんしゃ で いきます。
+- [lesson_plan] じどうしゃ
+- [practice_task] せんせいが ______。
+- [lesson_plan] のりば
+- [lesson_plan] のりもの
+- [practice_task] ひこうき が ______。
+- [lesson_plan] ふね
+- [lesson_plan] まちます
+- [lesson_plan] タクシー
+- [lesson_plan] バス
+- [lesson_plan] ホーム
