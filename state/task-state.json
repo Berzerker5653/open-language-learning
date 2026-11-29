@@ -76,12 +76,17 @@
       ]
     },
     "LEARNER-REVIEW-M3-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-27",
-      "notes": "Month-3 leg of the owner's per-month learner-experience program (days 61-90, both packs), same frozen contract, scoped by M2's defect distribution (RU supply-blocker follow-up FIRST: month-2 RU received 5 new items vs JA 117; re-verify FIX-M2-SUPPLY-RU-001 before content-quality audit; re-verify the never-shipped FIX-M1 cards honestly). Must chain LEARNER-REVIEW-M4-001 on close - never drop the chain. Contract: state/notes/LEARNER-REVIEW-M3-001.md. Created by LEARNER-REVIEW-M2-001 run 2 2026-11-27.",
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-11-29",
+      "notes": "Month-3 leg CLOSED run 2 2026-11-29 (board t_0e8e3c29; run 1 died at iteration cap after pass 0+1, run 2 executed its banked recipe). PARENT GATE PASSED: RU days 61-90 non-review new 293 total 9-10/day 30/30 days max_starvation_run 0 (FIX-M2-SUPPLY-RU-001 held); JA 262/30/30 but tapering 10->9->6 (M4 measures first). 90-day chained walk; parser fidelity exact vs M2 official; mech pass 100% coverage; key-conflict class occurrence-proven clean 1506/1506 (tooling artifact M2-D-004 class, proof committed); pass-2 56 fresh-context verdicts gap-free (ru fix 4 wrong stresses / ja 0); pass-3 NEW defect next-offer pinned one review unit 30/30 days with growing due backlog; D-009 carry RESOLVED in served content; path wall GONE post FIX-M1-PATH-VIS-001 (RU 823/158 JA 819/747); ASR ru 617/621 ja 472/510 all-advisory M2-D-012 classes. Ledger M3-D-001..010 (2 fix/8 known-limit). Chains LEARNER-REVIEW-M4-001 (ready); FIX-M3-CONTENT-RU-001 + FIX-M3-REVIEW-QUEUE-001 created from defects.",
       "evidence": [
-        "state/evidence/LEARNER-REVIEW-M1-001/residual-uncertainty.md"
+        "state/evidence/LEARNER-REVIEW-M3-001/gates.log",
+        "state/evidence/LEARNER-REVIEW-M3-001/defect-ledger.md",
+        "state/evidence/LEARNER-REVIEW-M3-001/residual-uncertainty.md",
+        "state/evidence/LEARNER-REVIEW-M3-001/experience-review.md",
+        "state/evidence/LEARNER-REVIEW-M3-001/mech-pass/keyconflict-occurrence-proof.json",
+        "state/evidence/LEARNER-REVIEW-M3-001/review/tally.json"
       ]
     },
     "APP-SPLIT-003E": {
@@ -3987,6 +3992,24 @@
         "state/evidence/MYWORDS-ADD-COMPACT-001/result.json",
         "state/evidence/APP-REVIEW-2026-11-29/REVIEW.md"
       ]
+    },
+    "FIX-M3-CONTENT-RU-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "BLOCKER-adjacent content defect from LEARNER-REVIEW-M3-001 M3-D-002: wrong RU lexical stress in lexicon/sentence rows served in month 3, 3 of 4 also baked into audio. Four pinned sources in state/notes/FIX-M3-CONTENT-RU-001.md. Board card created at M3 close."
+    },
+    "FIX-M3-REVIEW-QUEUE-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "NEW defect from LEARNER-REVIEW-M3-001 M3-D-001: next-offer pinned to one review unit 30/30 days both packs; due backlog grows +365 RU / +242 JA per month. Classify SRS-pressure vs scheduler first. Board card created at M3 close."
+    },
+    "LEARNER-REVIEW-M4-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "Month-4 leg (days 91-120, both packs), same frozen contract, scoped by M3's defect distribution: JA supply taper measured FIRST (10->9->6 in month 3), then re-verify FIX-M3-CONTENT-RU-001/FIX-M3-REVIEW-QUEUE-001 before the content audit; offer-strip metrics now standing pass-3 content. Must chain M5 on close. Contract state/notes/LEARNER-REVIEW-M4-001.md."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

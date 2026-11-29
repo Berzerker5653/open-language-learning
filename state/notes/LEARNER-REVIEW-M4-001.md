@@ -1,0 +1,42 @@
+# LEARNER-REVIEW-M4-001 — audit the Month-4 learner experience (days 91-120, RU + JA)
+
+Same frozen contract as LEARNER-REVIEW-M1/M2/M3-001 (read
+state/notes/LEARNER-REVIEW-M1-001.md first; it is the contract). Chained from
+the M3 card per the owner's per-month program.
+
+## M3-informed focus (defect distribution carried forward, 2026-11-29)
+
+- **JA supply taper is the first mechanical measurement**: JA new non-review
+  per-day decayed 10→9→6 across month 3 (from day 86 at 6/day) and JA chained
+  textnew was 0 on 14/30 days. If month 4 opens at sub-6/day, open a JA pool
+  card before auditing quality (a starved month cannot show pool defects it
+  never served — the M2 lesson, now on the JA side). RU held 9-10/day.
+- **Re-verify the M3 fix cards before the content audit**: FIX-M3-CONTENT-RU-001
+  (wrong RU stresses baked into lexicon readings + audio) and
+  FIX-M3-REVIEW-QUEUE-001 (offer strip pinned to one review unit; due backlog
+  RU 3635→4000 / JA 561→803). If either is still `ready`, ledger the carry
+  honestly — do not count their absence as fixed.
+- Carries still open: D-013/M3-D-006 marked/unmarked RU pairs (owner-intent
+  decision), R-6/R-10 JA mixed-script + all-hiragana loanword style (owner
+  surface policy), R-9 owner visual pass on the shipped path view.
+- ASR posture unchanged (large-v3-turbo judge; ALWAYS `export
+  CUDA_VISIBLE_DEVICES=''` when the local engine holds the GPU).
+
+## Method
+
+Sim days 91-120 from the month-3 state (`scripts/sim_month1.py
+--from-day 91 --profile-id <id>` — the profile-id flag and the
+practice>0 sanity check are mandatory, see sim-changelog 2026-11-29), raw
+logs chained 1-120; worklist days 91-120 exactly; days 1-90 are seed.
+Mechanical pass (tools/m3_helpers.py fidelity selfcheck first) before
+reviewer lanes. Fresh-eyeball per-chunk verdicts, ja and ru separate.
+Experience review from per-day metrics with novelty chained across the whole
+120-day chain. Offer-strip metrics (unit rotation, total_due trend) are now
+a standing part of pass 3.
+
+## Acceptance
+
+Same six bullets as M1/M2/M3 (sim logs 91-120 both packs; mech pass 100%;
+per-chunk fresh-context verdicts; defect ledger with dispositions; residual
+manifest + M5 card created; gates.log under
+state/evidence/LEARNER-REVIEW-M4-001/).
