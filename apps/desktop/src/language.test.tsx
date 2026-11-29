@@ -257,6 +257,30 @@ describe("language panel", () => {
     expect(html).toContain("community");
     // A pack with no claims data renders no panel.
     expect(render({ claims: null })).not.toContain("What this pack claims");
+
+    // SETTINGS-COLLAPSE-001 region pin: the claims counts stay on the
+    // surface; the posture caveat, the review tally, the sources/licenses
+    // list, and the notice line fold behind the Settings page's native
+    // prose-note disclosures — three of them, default-closed, full prose
+    // inside. This replaces the old inline-prose shape pin, same commit.
+    const region = html.slice(
+      html.indexOf('aria-label="Content claims for'),
+      html.indexOf("Display settings"),
+    );
+    const firstFold = region.indexOf('<details class="prose-note">');
+    expect(firstFold).toBeGreaterThan(-1);
+    // Counts are OUTSIDE every expander — readable without a tap.
+    expect(region.indexOf("30 curriculum units")).toBeLessThan(firstFold);
+    expect(region.indexOf("75 communicative goals")).toBeLessThan(firstFold);
+    // Every prose block is INSIDE one.
+    expect(region.indexOf("not our verification")).toBeGreaterThan(firstFold);
+    expect(region.indexOf('class="posture-label"')).toBeGreaterThan(firstFold);
+    expect(region.indexOf("JF Standard")).toBeGreaterThan(firstFold);
+    expect(region.indexOf("NOTICE.md")).toBeGreaterThan(firstFold);
+    // Three disclosures, three faithful summaries, none shipping open.
+    expect(region.match(/<details class="prose-note">/g) ?? []).toHaveLength(3);
+    expect(region.match(/<summary>/g) ?? []).toHaveLength(3);
+    expect(region).not.toMatch(/<details[^>]*\sopen/);
   });
 
   it("states one pack-level posture line for an all-unreviewed pack (owner 2026-10-07)", () => {
@@ -480,14 +504,23 @@ describe("language panel", () => {
     const html = render({
       claims: jaSourcedClaims.map((c) => ({ ...c, provenance: [] })),
     });
-    // The section stays, stating the unattributed state.
+    // The section stays, stating the unattributed state — SETTINGS-COLLAPSE-001
+    // re-pin: the statement now lives inside the default-closed sources fold;
+    // the fold promises it in the summary and ships it, fabricating nothing.
     expect(html).toContain("Stated sources");
     expect(html).toContain("This pack declares no sources");
-    const region = html.slice(html.indexOf("Stated sources"), html.indexOf("Display settings"));
-    expect(region).not.toMatch(/<li/);
-    expect(region).not.toContain("http");
+    const claimsStart = html.indexOf('aria-label="Content claims for');
+    const region = html.slice(claimsStart, html.indexOf("Display settings"));
+    const sourcesFold = region.indexOf("<summary>Stated sources");
+    expect(sourcesFold).toBeGreaterThan(-1);
+    expect(html.indexOf("This pack declares no sources")).toBeGreaterThan(
+      claimsStart + sourcesFold,
+    );
+    const foldRegion = html.slice(html.indexOf("Stated sources"), html.indexOf("Display settings"));
+    expect(foldRegion).not.toMatch(/<li/);
+    expect(foldRegion).not.toContain("http");
     // The pointer to the full notice list is unconditional.
-    expect(region).toContain("third-party/notices/NOTICE.md");
+    expect(foldRegion).toContain("third-party/notices/NOTICE.md");
   });
 
   it("offers one global grammar-label toggle, on by default (GRAMMAR-LABELS-001)", () => {

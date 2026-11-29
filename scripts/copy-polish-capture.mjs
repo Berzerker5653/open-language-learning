@@ -276,12 +276,32 @@ try {
   }
   if (!onSettings) throw new Error("navigation error: settings language panel never rendered");
   await shot(`settings-${TAG}`);
+  // SETTINGS-COLLAPSE-001 re-pin: the review-posture block folded into a
+  // default-closed details disclosure. Open it before measuring so the
+  // run-on check reads real text, not the empty innerText of closed nodes.
+  await evaluate(`(() => {
+    [...document.querySelectorAll('details.prose-note')]
+      .filter((d) => (d.querySelector(':scope > summary')?.textContent ?? '').includes('Review posture'))
+      .forEach((d) => {
+        d.open = true;
+      });
+    return true;
+  })()`);
   const settingsMeasures = await evaluate(`(() => {
     const badges = [...document.querySelectorAll('.badge--active')].map((b) => b.innerText.trim());
-    const heads = [...document.querySelectorAll('h4')].filter((h) =>
-      (h.textContent ?? '').includes('Review posture'));
+    // SETTINGS-COLLAPSE-001: "Review posture" is now the summary of the
+    // fold as well as (legacy) a standalone h4; the label+value row
+    // contract itself is unchanged.
+    const heads = [...document.querySelectorAll('h4, details.prose-note')].filter((h) => {
+      const t =
+        h.tagName === 'H4'
+          ? (h.textContent ?? '')
+          : (h.querySelector(':scope > summary')?.textContent ?? '');
+      return t.includes('Review posture');
+    });
     const postureRows = heads.flatMap((h) => {
-      const ul = h.nextElementSibling;
+      const anchor = h.tagName === 'H4' ? h : (h.querySelector(':scope > summary') ?? h);
+      const ul = anchor.nextElementSibling;
       if (!ul || ul.tagName !== 'UL') return [];
       return [...ul.querySelectorAll('li')].map((li) => ({
         text: li.innerText,

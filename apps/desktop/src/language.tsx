@@ -386,13 +386,13 @@ export function LanguagePanel(p: LanguagePanelProps) {
       {p.claims?.map((c) => (
         <div key={c.pack_id} className="claims" aria-label={`Content claims for ${c.pack_id}`}>
           <h3>What this pack claims ({c.version})</h3>
-          <p>
-            <small>
-              These numbers are read from the pack&apos;s own files — they are the pack&apos;s
-              claims, not our verification. Install posture stays &ldquo;{c.trust_state}&rdquo;
-              regardless of these counts.
-            </small>
-          </p>
+          {/* SETTINGS-COLLAPSE-001: the counts are this block's scannable
+              payload, so they stay on the surface; the posture caveat, the
+              review tally, and the sources/licenses prose fold behind the
+              Settings page's existing native <details class="prose-note">
+              disclosures, default-closed. Folding hides length, never
+              information: each block's full prose stays verbatim in the DOM
+              inside its expander (docs/18 mirror unaffected). */}
           <ul className="meta-list">
             <li>{c.counts.units} curriculum units</li>
             <li>{c.counts.goals} communicative goals</li>
@@ -410,9 +410,21 @@ export function LanguagePanel(p: LanguagePanelProps) {
             <li>{c.counts.phonological_contrasts} sound contrasts</li>
             <li>{c.counts.stories} reading stories</li>
           </ul>
+          <details className="prose-note">
+            <summary>
+              The pack states these counts itself — they never change the install posture.
+            </summary>
+            <p>
+              <small>
+                These numbers are read from the pack&apos;s own files — they are the pack&apos;s
+                claims, not our verification. Install posture stays &ldquo;{c.trust_state}&rdquo;
+                regardless of these counts.
+              </small>
+            </p>
+          </details>
           {c.postures.length > 0 && (
-            <>
-              <h4>Review posture (the pack&apos;s own labels)</h4>
+            <details className="prose-note">
+              <summary>Review posture as the pack labels its own content.</summary>
               <ul className="meta-list">
                 {c.postures.map((r) => (
                   <li key={`${r.kind}:${r.posture}`} className="posture-row">
@@ -425,42 +437,45 @@ export function LanguagePanel(p: LanguagePanelProps) {
                   </li>
                 ))}
               </ul>
-            </>
+            </details>
           )}
-          <h4>Stated sources</h4>
-          {c.provenance.length === 0 ? (
-            <p className="empty">
-              This pack declares no sources — its shipped content carries no attribution.
+          <details className="prose-note">
+            <summary>Stated sources and licenses, as the pack reports them.</summary>
+            {c.provenance.length === 0 ? (
+              <p className="empty">
+                This pack declares no sources — its shipped content carries no attribution.
+              </p>
+            ) : (
+              <ul className="meta-list">
+                {c.provenance.map((s) => (
+                  <li key={s.id} data-content-hash={s.content_hash || undefined}>
+                    {s.attribution_text || s.title}
+                    {s.license && !s.license_text_url ? ` — ${s.license}` : ""}
+                    {s.license_text_url ? (
+                      <>
+                        {" — "}
+                        <a href={s.license_text_url}>
+                          {s.license ? `${s.license} license text` : "license text"}
+                        </a>
+                      </>
+                    ) : s.url ? (
+                      <>
+                        {" — "}
+                        <a href={s.url}>source</a>
+                      </>
+                    ) : null}
+                    {s.access ? ` (${s.access})` : ""}
+                    {s.access_notes ? <span className="meta"> · {s.access_notes}</span> : null}
+                    {s.retrieved ? <span className="meta"> retrieved {s.retrieved}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="meta">
+              The complete pack-level notice list ships in{" "}
+              <code>third-party/notices/NOTICE.md</code>.
             </p>
-          ) : (
-            <ul className="meta-list">
-              {c.provenance.map((s) => (
-                <li key={s.id} data-content-hash={s.content_hash || undefined}>
-                  {s.attribution_text || s.title}
-                  {s.license && !s.license_text_url ? ` — ${s.license}` : ""}
-                  {s.license_text_url ? (
-                    <>
-                      {" — "}
-                      <a href={s.license_text_url}>
-                        {s.license ? `${s.license} license text` : "license text"}
-                      </a>
-                    </>
-                  ) : s.url ? (
-                    <>
-                      {" — "}
-                      <a href={s.url}>source</a>
-                    </>
-                  ) : null}
-                  {s.access ? ` (${s.access})` : ""}
-                  {s.access_notes ? <span className="meta"> · {s.access_notes}</span> : null}
-                  {s.retrieved ? <span className="meta"> retrieved {s.retrieved}</span> : null}
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="meta">
-            The complete pack-level notice list ships in <code>third-party/notices/NOTICE.md</code>.
-          </p>
+          </details>
         </div>
       ))}
 
