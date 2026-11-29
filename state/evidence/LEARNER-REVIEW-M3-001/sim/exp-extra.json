@@ -1,0 +1,79 @@
+{
+ "ru": {
+  "total_plan_serves": 330,
+  "kinds": {
+   "review": 300,
+   "introduction": 30
+  },
+  "unique_items": 183,
+  "repeat_items": 73,
+  "max_repeats": 22,
+  "top_repeated": [
+   [
+    "ru.orth.cyrillic.b#orthography-recognition",
+    22
+   ],
+   [
+    "ru.orth.cyrillic.e#orthography-recognition",
+    13
+   ],
+   [
+    "ru.orth.cyrillic.s#orthography-recognition",
+    9
+   ],
+   [
+    "ru.lex.messages.poluchat#recall-meaning",
+    5
+   ],
+   [
+    "ru.lex.messages.govorit#recall-meaning",
+    5
+   ]
+  ],
+  "modality_mix": {
+   "recall-meaning": 108,
+   "comprehension-listening": 162,
+   "orthography-recognition": 59,
+   "orthographic-encoding": 1
+  },
+  "offer_payload_days": 0
+ },
+ "ja": {
+  "total_plan_serves": 330,
+  "kinds": {
+   "review": 300,
+   "introduction": 30
+  },
+  "unique_items": 209,
+  "repeat_items": 67,
+  "max_repeats": 7,
+  "top_repeated": [
+   [
+    "ja.lex.health.kusuri#recall-meaning",
+    7
+   ],
+   [
+    "ja.lex.places.byouin#recall-meaning",
+    7
+   ],
+   [
+    "ja.lex.health.kensa#recall-meaning",
+    6
+   ],
+   [
+    "ja.lex.leisure.utaimasu#comprehension-listening",
+    5
+   ],
+   [
+    "ja.orth.kata.re#orthography-recognition",
+    4
+   ]
+  ],
+  "modality_mix": {
+   "orthography-recognition": 114,
+   "recall-meaning": 99,
+   "comprehension-listening": 117
+  },
+  "offer_payload_days": 0
+ }
+}

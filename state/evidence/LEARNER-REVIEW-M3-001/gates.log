@@ -1,0 +1,106 @@
+# LEARNER-REVIEW-M3-001 — gates.log
+
+Controller-run review card (no product code). RUN 1 = board run 367
+(2026-11-29 03:50-04:45, iteration-cap death, handoff comments 149/150 on
+the board card). RUN 2 = board run 368 (this run) executed the RUN 2 recipe
+verbatim. All gates are review-tooling gates — no lane gates apply (zero
+product-code files touched).
+
+## RUN 1 (recorded from the board handoff + committed evidence)
+
+- Harness fix + sim-changelog entry: `e1b2ee18` (`scripts/sim_month1.py`
+  `--profile-id`; FROZEN BUG found: `--from-day>1` silently used the default
+  `sim-<pack>` id -> 47 garbage practice-0 day logs; sanity-check practice>0
+  after any resumed walk).
+- 90-day chained walk committed `f59954c8`: RU seed = FIX-M2-SUPPLY-RU-001
+  RUN5 fixed-engine days 1-60 (from scratch/m2supply-run5/wt/sim5/raw) +
+  fresh 61-90 on the main binary (product code identical to 7fc65536; only
+  test-only commits between); JA fresh 1-90. systemd units; media/manifest
+  installs clean (no 422).
+- PARSER FIDELITY GATE (trust gate, run BEFORE any M3 number):
+  `tools/m3_helpers.py selfcheck` on M2's OWN walk logs reproduced the
+  official M2 exp-metrics EXACTLY (RU textnew 5, JA textnew 117, newitems
+  non-review 5). PASSED.
+- Mechanical pass (`scripts/month1_mech_pass.py` posture, window days
+  61-90): 100% worklist coverage both packs (ru 2163 / ja 1802 items, 0
+  unchecked; `mech-pass/summary.json`). Failures: 100+100 paired
+  `answer.key-conflict`+`item.shape-drift` (ru) / 99+99 (ja) — proven
+  tooling artifact in RUN 2 below; 5 `answer.keys-file-mismatch` (M2-D-004
+  class); warnings ru 69 / ja 26 (M3-D-008 noise classes).
+- Experience metrics `sim/exp-metrics.json` (chained novelty from day 1).
+- ASR subset units started 04:38 (lts-m3-asr-{ru,ja}-a, CPU-forced
+  large-v3-turbo, CUDA_VISIBLE_DEVICES='' — gaming posture).
+
+## RUN 2 (this run, 2026-11-29 05:20-06:20)
+
+- Leaked-serve check: only PID 4102761 (`lts-serve` :17873, Nov-28, NOT
+  ours) — left alone. No leaked sim serves.
+- KEY-CONFLICT OCCURRENCE PROOF (RUN-2 step 3; first occurrence-proof
+  attempt by run 1 used a WRONG probe and was deleted — redone per the
+  handoff): parsed every `practice_task -> practice_submit` pair in the
+  days 61-90 raw logs; the graded correct answer is in the SUBMIT response
+  (`correct_choice`), the serving choices in the task response. Result:
+  **1506/1506 choice-based graded submits have their `correct_choice` as a
+  member of that serving's choices (ru 728, ja 778; typed modalities —
+  production-writing/orthographic-encoding — serve `choices: []` and are out
+  of the key-conflict scope: 472+274 skipped)**. All 199 items flagged by
+  the mech pass (ru 100, ja 99) have their occurrences covered, 0
+  violations. Evidence: `mech-pass/keyconflict-occurrence-proof.json`.
+  => the key-conflict/shape-drift failure PAIR is a keys-file AGGREGATION
+  artifact vs the two-family drill rotation (8bcb9b9d). `month1_mech_pass.py`
+  NOT modified (GATE INTEGRITY). Ledger M3-D-007.
+- PASS 2 (fresh-context reviewer lanes via delegate_task, children write
+  verdict files directly; ja and ru separate children per contract):
+  5 RU children (ru-001..035) + 3 JA children (ja-008..014 groupings; 56
+  chunks total). Controller merge from disk (child self-reported counts
+  cross-checked): **ru 830/830 items verdicted, gap-free; ja 499/499,
+  gap-free** (items are globally sequential per pack — the first merge pass
+  wrongly assumed per-chunk numbering and was corrected in place).
+  Tallies: ru fix 4 / known-limit 177; ja fix 0 / known-limit 15
+  (`review/tally.json`, verdicts in `review/verdicts/`). The 4 RU fixes were
+  verified by the controller against the pack SOURCE (worse than served:
+  the wrong marks live in lexicon readings, 3 of 4 also baked into audio) ->
+  FIX-M3-CONTENT-RU-001.
+- PASS 3 (experience review): `experience-review.md` findings 1-7, computed
+  as programs over the raw logs + `sim/exp-extra.json` (offer kinds, due
+  trend, plan kinds, repeat census). Headline: supply fix HELD (293/30/30,
+  run 0); NEW defect: next-offer pinned one review unit 30/30 days both
+  packs, total_due RU 3635→4000 / JA 561→803 -> FIX-M3-REVIEW-QUEUE-001;
+  JA taper 10→9→6 (M4 watch); path RU 823/158-locked JA 819/747 (M1
+  far-future wall GONE post FIX-M1-PATH-VIS-001).
+- D-009 re-verify (RUN 1 addendum, re-run here): 0/30 month-3 JA logs
+  contain かえりざく|あるきだす|ねかす|こんさーと — carry RESOLVED
+  (M3-D-003). D-005 sweep: month 3 WIDENS (上に/うえに on the あります
+  surfaces, アパート/あぱーと same-day, タナカ/たなか, new all-hiragana
+  loanword cluster べっど/きゃんぷ/ぴくにっく/こーち) — owner surface-policy
+  carry (R-6/R-10). D-013 persists (M3-D-006, owner intent).
+- ASR subset (units lts-m3-asr-{ru,ja}-a, large-v3-turbo,
+  CUDA_VISIBLE_DEVICES=''): RU **621/621 checked: 617 ok / 4 flagged** (2
+  duration-suspect advisory rows incl. ru.sent.a1.podarok-dlya-mamy.u002; 2
+  ratio flags 0.72/0.74 — classic CPU-turbo garbling on stress-marked
+  simple sentences, `Мы еди́м су́п ло́жкой` / `Со́лнце све́тит я́рко`) — best
+  RU audio month yet (99.4%). JA **510/510: 472 ok / 38 flagged**, ALL
+  advisory, classified per the M2-D-012 posture: 6 kanji-orthography false
+  positives (correct audio, whisper transcribes 100円です/今日は雨です-class
+  kanji), the rest the 1-3-mora short-word / homophone orthography profile
+  (にわ, パン, ほん×3, えん×2, ひゃく×2, 会える/救え/電気-class); ZERO
+  confirmed audio defects; no re-bake triggered. Both units exited
+  KeyError:'ratio' at the summary print AFTER completing the full id list
+  (row counts = requested counts) — KNOWN reporting artifact (M2 precedent;
+  duration-suspect rows carry no ratio). Tooling note: one subset row id
+  mismatch (`ja.lex.leisure.ryoushuu` logged text りょこう) — subset-id
+  join artifact, advisory posture unaffected.
+- Ledger ceremony: ROADMAP.yaml 3 new blocks + optional_tasks pairings
+  (FIX-M3-CONTENT-RU-001, FIX-M3-REVIEW-QUEUE-001, LEARNER-REVIEW-M4-001);
+  task-state records for all three (ready) + this card flipped done;
+  KANBAN.md rows updated; notes contracts in state/notes/. Board cards
+  created via kanban_create (see ledger commit summary for board ids).
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records`:
+  (run at close — result recorded in the ledger commit message).
+
+## Commits (this card)
+
+- run 1: e1b2ee18 (harness), f59954c8 (walk evidence).
+- run 2: evidence commit (pass-2 verdicts+tally, occurrence proof,
+  experience-review, defect ledger, residual manifest, asr jsonls,
+  exp-extra, tally), then ledger commit (M3 done + M4/FIX cards).

@@ -1,0 +1,45 @@
+{
+ "method": "controller merge of review/verdicts/<chunk>.md from fresh-context child lanes (5 RU + 3 JA children); counts parsed from verdict lines on disk",
+ "numbering": "items are globally sequential per pack (ru 1-830, ja 1-499); coverage verified gap-free",
+ "summary": {
+  "ru": {
+   "chunks": 35,
+   "items": 830,
+   "fix": 4,
+   "known_limit": 177
+  },
+  "ja": {
+   "chunks": 21,
+   "items": 499,
+   "fix": 0,
+   "known_limit": 15
+  }
+ },
+ "fix_items": [
+  {
+   "chunk": "ru-004",
+   "item": 79,
+   "note": "wrong stress mark: 'Ма́рии' has stress on the a, but the standard form is Мари́я with persistent stress on и (dat. Мари́и); should be 'Пода́рок для Мари́и' — misleads learner on name pronunciation"
+  },
+  {
+   "chunk": "ru-018",
+   "item": 410,
+   "note": "wrong stress mark: 'доро́гой' stresses the second syllable; the standard stress of the adjective дорогой is on the final syllable — 'дорого́й' (compare the noun 'доро́га', a different word). Suggest re-marking as 'дорого́й'."
+  },
+  {
+   "chunk": "ru-029",
+   "item": 683,
+   "note": "wrong stress mark — standard is \"писа́ть\" (stress on а, [pʲɪˈsatʲ]); \"пи́сать\" does not exist and teaches a wrong pronunciation. Move the stress to а."
+  },
+  {
+   "chunk": "ru-033",
+   "item": 777,
+   "note": "wrong stress mark — future of накупи́ть (Zaliznyak type 4c, infinitive [nəkʊˈpʲitʲ]) is \"накупи́м\" with stress on и, like купи́ть→купи́м; \"Наку́пим\" teaches a wrong form. Move stress to и: \"Накупи́м\"."
+  }
+ ],
+ "known_limit_classes": "RU: predominantly M2-D-013 marked/unmarked stress twins; 2 above-A2 grammar items. JA: M2-D-005 class mixed-script (タナカ/たなか, アパート/あぱーと, 上に/うえに) + all-hiragana loanword style questions (べっど/きゃんぷ/ぴくにっく/こーち) + 4 unjudgeable-without-context fragments",
+ "coverage_gaps": {
+  "ru": [],
+  "ja": []
+ }
+}
