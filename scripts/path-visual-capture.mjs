@@ -115,7 +115,8 @@ let chrome = null;
 let chromeDir = null;
 try {
   serve = await startServe();
-  const imp = await api("install_pack", { packId: PACK_ID });
+  await api("catalog_packs", {}); // warm the live catalog into the isolated data dir
+  const imp = await api("install_catalog_pack", { packId: PACK_ID });
   if (imp.status !== 200) throw new Error(`install_pack failed: ${JSON.stringify(imp)}`);
   const prof = await api("create_profile", { displayName: PROFILE });
   if (prof.status !== 200) throw new Error(`create_profile failed: ${JSON.stringify(prof)}`);
