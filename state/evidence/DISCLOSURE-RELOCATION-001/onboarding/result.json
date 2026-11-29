@@ -1,0 +1,28 @@
+{
+  "mode": "onboarding",
+  "out": "/home/hunter/game-dev/LTS/state/evidence/DISCLOSURE-RELOCATION-001/onboarding",
+  "checks": [
+    {
+      "name": "ONBOARDING-NOTE (present once, plain words, inside first fold)",
+      "pass": true,
+      "measured": {
+        "present": true,
+        "top": 183,
+        "insideFirstFold": true,
+        "text": "Content note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.",
+        "occurrences": 1,
+        "mentionsSettings": true
+      }
+    }
+  ],
+  "failures": 0,
+  "errors": [],
+  "onboardingNote": {
+    "present": true,
+    "top": 183,
+    "insideFirstFold": true,
+    "text": "Content note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.",
+    "occurrences": 1,
+    "mentionsSettings": true
+  }
+}

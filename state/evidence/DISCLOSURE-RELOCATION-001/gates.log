@@ -1,0 +1,54 @@
+# DISCLOSURE-RELOCATION-001 lane gates — 2026-11-28
+
+== npx tsc --noEmit (apps/desktop) ==
+exit 0 (also re-run after prettier --write on App.tsx/onboarding.tsx: exit 0)
+
+== npx vitest run (full apps/desktop suite) ==
+Test Files 85 passed (85); Tests 743 passed (743) — 742 baseline + 1 new
+(onboarding pack-step disclosure pin). Posture pins re-pinned IN THE SAME
+commit as the surface removal: home.test.tsx "names the active pack once
+with its posture statement" -> "states no pack posture line on Today";
+stale-activePack fixture + comment reworded; accumulation fixture and
+rtl-direction fixtures dropped the dead posture field. language.test.tsx
+(Settings installed-pack posture) is unchanged BY DESIGN — that surface
+stays, its pins stay green untouched.
+
+== npx prettier --check (7 touched tsx) ==
+clean after --write on App.tsx + onboarding.tsx (format-only: ternary fold
++ note wrap; rendered copy identical)
+
+== npm run build (apps/desktop, vite) ==
+built ok (dist gitignored; captures serve it)
+
+== capture ONBOARDING (scripts/disclosure-capture.mjs MODE=onboarding, final dist) ==
+GREEN — [data-testid="pack-content-note"] present at top 183px (inside the
+390x844 first fold), exactly 1 occurrence, plain words:
+"Content note: these language packs were written with AI help, and a fluent
+human has not reviewed all of them. …" — before any install/first lesson.
+
+== capture TODAY (MODE=today, final dist, stable-healthy RU home) ==
+GREEN 3/3 —
+  TODAY-NO-POSTURE: .pack-posture/.pack-posture-badge elements 0; body text
+  has no "AI-generated"/"human-reviewed" string.
+  TODAY-SURFACE-INTACT: "What to practice now" prompt + 12 path nodes.
+  README-SHOT-NO-BANNER: desktop 1280x800 Today, postureEls 0, no banner
+  prose -> that exact shot is committed as docs/images/app-today.png.
+result.json files beside the PNGs carry the measured values.
+
+== visual-inspection posture ==
+The 390x844 mobile:true CDP captures (Today first fold + onboarding pack
+step) were taken, but the local engine runs WITHOUT --vision, so the
+screenshots were NOT read by a sighted/vision pass this run. Structural
+substitutes measured instead: element counts, first-fold bounding boxes,
+body-text absence/presence gates above. NO-VISION posture — sighted pass
+lives on REL-001, same as PROGRESS-DEPTH-001 / REVIEW-COUNT-CONSISTENCY-001.
+
+== capture-vs-commit honesty ==
+Captures were re-run AFTER the last source touch (prettier) against a fresh
+vite build of the exact tree being committed; docs/images/app-today.png is
+byte-copied from the final today-desktop-1280x800.png.
+
+NO-RUST touched: no cargo gates applicable (frontend + docs only).
+Wave note: TODAY-SLIM-001 territory (plan/path wiring) untouched — edits are
+the posture surface only: the pack-posture paragraph, the activePack
+posture field, the onboarding note, README caption/image, and test re-pins.

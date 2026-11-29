@@ -1,0 +1,51 @@
+{
+  "mode": "today",
+  "out": "/home/hunter/game-dev/LTS/state/evidence/DISCLOSURE-RELOCATION-001/today",
+  "checks": [
+    {
+      "name": "TODAY-NO-POSTURE (no .pack-posture el, no posture prose)",
+      "pass": true,
+      "measured": {
+        "postureEls": 0,
+        "textHasAiGenerated": false,
+        "textHasHumanReviewed": false,
+        "textHasPostureNote": false,
+        "dataUnits": 12,
+        "hasPrompt": true
+      }
+    },
+    {
+      "name": "TODAY-SURFACE-INTACT (plan prompt + path nodes render)",
+      "pass": true,
+      "measured": {
+        "hasPrompt": true,
+        "dataUnits": 12
+      }
+    },
+    {
+      "name": "README-SHOT-NO-BANNER (desktop Today carries no posture surface)",
+      "pass": true,
+      "measured": {
+        "postureEls": 0,
+        "hasBannerText": false,
+        "hasPrompt": true
+      }
+    }
+  ],
+  "failures": 0,
+  "errors": [],
+  "profileId": "prof-72d11c50-6812-4eaf-957e-8dda0d5b66de",
+  "todayMobile": {
+    "postureEls": 0,
+    "textHasAiGenerated": false,
+    "textHasHumanReviewed": false,
+    "textHasPostureNote": false,
+    "dataUnits": 12,
+    "hasPrompt": true
+  },
+  "todayDesktop": {
+    "postureEls": 0,
+    "hasBannerText": false,
+    "hasPrompt": true
+  }
+}
