@@ -42,6 +42,11 @@ describe("in-app kana keyboard on the My Words form", () => {
     app = await mountApp(engine);
     await app.click(app.button(app.section("Profiles"), "Sam"));
     await app.click(app.button(app.section("Routes"), "My Words"));
+    // MYWORDS-ADD-COMPACT-001: the add form waits behind the "Add a word"
+    // disclosure (here it is the empty state's action) — press it before
+    // touching the inputs, exactly as a learner does.
+    await app.click(app.button(app.section("My words"), "Add a word"));
+    await app.settle();
     return engine;
   }
 

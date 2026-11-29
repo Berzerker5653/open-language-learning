@@ -91,6 +91,10 @@ describe("input-mode bubble and shortcut follow the active pack's declared scrip
     // field lands as kana with no settings screen in sight.
     await app.click(app.button(app.section("Routes"), "My Words"));
     await app.settle();
+    // MYWORDS-ADD-COMPACT-001: the form hides behind the disclosure — press
+    // it before the field exists to the learner.
+    await app.click(app.button(app.section("My words"), "Add a word"));
+    await app.settle();
     const surface = document.querySelector("#mine-surface") as HTMLInputElement;
     surface.focus();
     for (const ch of "kyou") {

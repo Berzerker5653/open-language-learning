@@ -33,8 +33,11 @@ describe("a saved word reaches its first review (U03)", () => {
     await app.click(app.button(app.section("Routes"), "My Words"));
 
     // Save the word from the panel itself — the story-save leg is the same
-    // engine command, covered by the Rust tests.
+    // engine command, covered by the Rust tests. MYWORDS-ADD-COMPACT-001:
+    // first press the "Add a word" disclosure (the empty state's action
+    // opens it) — the four inputs start hidden.
     const panel = app.section("My words");
+    await app.click(app.button(panel, "Add a word"));
     await app.type(panel.querySelector("#mine-surface") as HTMLInputElement, "ねこ");
     await app.type(panel.querySelector("#mine-gloss") as HTMLInputElement, "cat");
     await app.type(panel.querySelector("#mine-source") as HTMLInputElement, "A first day");

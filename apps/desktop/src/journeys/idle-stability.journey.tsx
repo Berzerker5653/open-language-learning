@@ -48,6 +48,8 @@ describe("idle time and interaction issue no repeated native reads (U01)", () =>
     // identity read and no capability probe either.
     await app.click(app.button(app.section("Routes"), "My Words"));
     const panel = app.section("My words");
+    // MYWORDS-ADD-COMPACT-001: open the hidden add form first.
+    await app.click(app.button(panel, "Add a word"));
     await app.type(panel.querySelector("#mine-surface") as HTMLInputElement, "ねこ");
     await app.settle();
     expect(app.engine.appCalls().filter((c) => c.cmd === "build_identity").length).toBe(1);

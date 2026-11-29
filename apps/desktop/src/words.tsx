@@ -165,6 +165,22 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
     },
     [],
   );
+  // MYWORDS-ADD-COMPACT-001 (APP-REVIEW-2026-11-29 F6): the four-input add
+  // form claimed the whole first screen of My Words for the rare manual
+  // add. It now lives behind an "Add a word" disclosure until pressed.
+  // Hidden means the `hidden` attribute on the container — NOT conditional
+  // rendering: the RTL-001 direction pins assert the add inputs against
+  // server-rendered markup, and `hidden` keeps them out of the tab order
+  // and the a11y tree in the browser while staying queryable in SSR.
+  const [addOpen, setAddOpen] = useState(false);
+  const surfaceRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (addOpen) surfaceRef.current?.focus();
+  }, [addOpen]);
+  // When the "nothing mined yet" story is on screen it carries the only
+  // "Add a word" affordance and opens this same form — never a duplicate
+  // toggle next to it.
+  const emptyStoryShowing = p.loading !== true && p.items.length === 0;
   const kanaSurface = useKanaIME({
     enabled: p.kanaInput === true,
     value: p.draft.surface,
@@ -269,10 +285,22 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
           )}
         </div>
       )}
-      <div className="field">
+      {!emptyStoryShowing && (
+        <button
+          type="button"
+          className="btn btn--quiet add-word-toggle"
+          aria-expanded={addOpen}
+          aria-controls="mine-add-form"
+          onClick={() => setAddOpen((open) => !open)}
+        >
+          Add a word
+        </button>
+      )}
+      <div className="field" id="mine-add-form" hidden={!addOpen}>
         <label htmlFor="mine-surface">Word or phrase</label>
         <input
           id="mine-surface"
+          ref={surfaceRef}
           type="text"
           value={p.draft.surface}
           onKeyDown={kanaSurface.onKeyDown}
@@ -332,9 +360,9 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
         <EmptyState
           glyph="book"
           title="Nothing mined yet."
-          copy="Add a word above or from a story lookup."
+          copy="Add a word here, or keep one you met in a story."
           actionLabel="Add a word"
-          actionHref="#mine-surface"
+          onAction={() => setAddOpen(true)}
           dataTestId="mywords-empty"
         />
       ) : (

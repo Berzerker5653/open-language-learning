@@ -87,7 +87,7 @@ describe("Practice hub (no pack installed)", () => {
 
 describe("My words (nothing mined yet)", () => {
   const items: never[] = [];
-  it("renders the designed empty state with an anchor to the add form", () => {
+  it("renders the designed empty state whose action opens the hidden add form", () => {
     const html = renderToStaticMarkup(
       <MyWordsPanel
         items={items}
@@ -110,7 +110,15 @@ describe("My words (nothing mined yet)", () => {
     );
     expect(html).toContain("mywords-empty");
     expect(html).toContain("Nothing mined yet.");
-    expect(html).toContain('href="#mine-surface"');
+    // MYWORDS-ADD-COMPACT-001: the add form hides behind a disclosure, so an
+    // anchor into it would be dead — the action is now a real button that
+    // opens the form (the interactive open is pinned in
+    // mywords-add-compact.test.tsx), and the form ships closed.
+    expect(html).toContain("empty-state-action");
+    expect(html).toContain("Add a word");
+    expect(html).not.toContain('href="#mine-surface"');
+    expect(html).toMatch(/id="mine-add-form"[^>]*hidden/);
+    expect(html).not.toContain("add-word-toggle");
   });
 });
 
