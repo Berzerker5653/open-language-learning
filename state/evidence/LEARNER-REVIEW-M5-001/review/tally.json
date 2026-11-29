@@ -1,0 +1,360 @@
+{
+ "card": "LEARNER-REVIEW-M5-001",
+ "pass": "pass-2",
+ "date": "2026-11-29",
+ "rubric": "PASS2-RUBRIC.md (M4 rubric verbatim, paths retargeted to M5)",
+ "method": "10 fresh-context delegate lanes, ru/ja disjoint chunk sets",
+ "coverage": {
+  "ru_chunks": 54,
+  "ja_chunks": 35,
+  "ru_items": 1289,
+  "ja_items": 835,
+  "gap_free": "verified: verdict item sets == chunk item sets for all 89 files"
+ },
+ "tally": {
+  "ru": {
+   "ok": 938,
+   "fix": 31,
+   "known-limit": 320
+  },
+  "ja": {
+   "ok": 755,
+   "known-limit": 71,
+   "fix": 9
+  }
+ },
+ "fix_claims": [
+  {
+   "chunk": "ru-002",
+   "pack": "ru",
+   "item": 46,
+   "text": "wrong stress on the welcome formula — stress is on the first syllable: 'До́бро ______!' (не Добро́)",
+   "adjudication": "VALID",
+   "adjudication_note": "gramota/Zalizniak: dobro with stress on o1; served Dobro-stress-o2 wrong"
+  },
+  {
+   "chunk": "ru-002",
+   "pack": "ru",
+   "item": 47,
+   "text": "'Добро́ пожа́ловать' — wrong stress on first word; standard is 'До́бро пожа́ловать'",
+   "adjudication": "VALID",
+   "adjudication_note": "ru.wikt pozHALOVAT; served first-word stress wrong"
+  },
+  {
+   "chunk": "ru-002",
+   "pack": "ru",
+   "item": 48,
+   "text": "'но' implies a false contrast after 'Дома уже был ужин'; the natural connector is 'и': 'Дома уже был ужин, и я был очень рад.'",
+   "adjudication": "VALID-CONJUNCTION",
+   "adjudication_note": "not stress; conjunction naturalness"
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 295,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 296,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 297,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 298,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": "rubric: lesson_plan sound-name lines are labels; level claim lane over-reach"
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 299,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 300,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 301,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 302,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 303,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 304,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 305,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ru-013",
+   "pack": "ru",
+   "item": 306,
+   "text": "clearly too trivial for day 122 — a Cyrillic letter-name drill is first-week alphabet material; move to the alphabet unit or re-scope it as explicit spaced review",
+   "adjudication": "ANNOTATION-ONLY",
+   "adjudication_note": "rubric: lesson_plan sound-name lines are labels; level claim lane over-reach"
+  },
+  {
+   "chunk": "ru-021",
+   "pack": "ru",
+   "item": 504,
+   "text": "stress sign on wrong letter — comparative of тяжёлый is 'тяжелéе' (stress [э́] sits on the first е of -ее-, as in здоровéе/быстре́е); current 'тяжелее́' marks a nonexistent final vowel — write 'тяжелéе'",
+   "adjudication": "VALID-CORRECTION-IMPRECISE",
+   "adjudication_note": "norm tyazheLEE (2021 Rules para.19, rus-gos dict); lane suggested text inconsistent; corrected target = norm"
+  },
+  {
+   "chunk": "ru-029",
+   "pack": "ru",
+   "item": 674,
+   "text": "\"Хорошее утро\" is a calque of English \"Good morning\" and not used as a greeting; suggest \"Доброе утро, наша кошка.\"",
+   "adjudication": "VALID-NATURALNESS",
+   "adjudication_note": "EN calque greeting; norm Dobroe utro"
+  },
+  {
+   "chunk": "ru-034",
+   "pack": "ru",
+   "item": 793,
+   "text": "wrong stress — \"трина́дцать\" should be \"три́надцать\" (stress on the first и)",
+   "adjudication": "VALID",
+   "adjudication_note": "Zalizniak+dicts TRI-nadtsat; served tri-NAD-tsat wrong"
+  },
+  {
+   "chunk": "ru-036",
+   "pack": "ru",
+   "item": 847,
+   "text": "wrong stress — \"выходны́е\" should be \"вы́ходные\" (stress on the о in хо-)",
+   "adjudication": "FALSE-POSITIVE",
+   "adjudication_note": "gramota: vyxodNOj/vyxodNYe - served correct"
+  },
+  {
+   "chunk": "ru-045",
+   "pack": "ru",
+   "item": 1060,
+   "text": "wrong stress — infinitive is 'кончи́ться' (stress on и), not 'ко́нчиться'",
+   "adjudication": "FALSE-POSITIVE",
+   "adjudication_note": "gramota meta + ru.wikt transcription KON-chitsya - served correct; lane fix wrong"
+  },
+  {
+   "chunk": "ru-045",
+   "pack": "ru",
+   "item": 1066,
+   "text": "wrong stress — noun is 'о́бед' (stress on о), not 'обе́д'",
+   "adjudication": "VALID",
+   "adjudication_note": "Zalizniak+ru.wikt OB-yed; served o-BYED wrong"
+  },
+  {
+   "chunk": "ru-046",
+   "pack": "ru",
+   "item": 1101,
+   "text": "wrong preposition — the idiom is 'на кухне' not 'в кухне'; suggested: 'Мы завтрака́ем на ку́хне.'",
+   "adjudication": "VALID",
+   "adjudication_note": "preposition idiom na-kuhne (external); stress itself fine"
+  },
+  {
+   "chunk": "ru-047",
+   "pack": "ru",
+   "item": 1113,
+   "text": "'федера́нт' is not a Russian word — likely typo for 'феода́нт'; confirm intended lexeme and correct the spelling",
+   "adjudication": "FALSE-POSITIVE-TYPO",
+   "adjudication_note": "served string is oficialiant (correct); lane mis-transcribed federiant"
+  },
+  {
+   "chunk": "ru-047",
+   "pack": "ru",
+   "item": 1123,
+   "text": "wrong preposition — the idiom is 'на ку́хне' not 'в ку́хне'; suggested fragment: 'Мы ______ на ку́хне.'",
+   "adjudication": "VALID",
+   "adjudication_note": "same as 1101 (cloze fragment)"
+  },
+  {
+   "chunk": "ru-048",
+   "pack": "ru",
+   "item": 1131,
+   "text": "missing 'ё' — stressed letter must be 'платёж' (ё required in this ending); stress placement itself is correct",
+   "adjudication": "VALID-YO",
+   "adjudication_note": "AkademMos/MAS: platezh with yo required; stress fine"
+  },
+  {
+   "chunk": "ru-048",
+   "pack": "ru",
+   "item": 1137,
+   "text": "missing 'ё' — stressed letter must be 'счёт'; stress placement itself is correct",
+   "adjudication": "VALID-YO",
+   "adjudication_note": "AkademMos/MAS: schyot with yo required"
+  },
+  {
+   "chunk": "ru-050",
+   "pack": "ru",
+   "item": 1177,
+   "text": "wrong stress — the noun is 'вы́ходные' (stress on first syllable, cf. 'вы́ходных'), not 'выхо́дные'",
+   "adjudication": "FALSE-POSITIVE",
+   "adjudication_note": "literary norm vyxodNYe (gramota); VYxodnye = spoken variant - served correct"
+  },
+  {
+   "chunk": "ru-051",
+   "pack": "ru",
+   "item": 1204,
+   "text": "wrong stress — the norm is 'на́личные' (stress on а), not 'нали́чные'",
+   "adjudication": "FALSE-POSITIVE",
+   "adjudication_note": "dictionaries naLIch-nye; served correct; lane fix wrong"
+  },
+  {
+   "chunk": "ru-051",
+   "pack": "ru",
+   "item": 1206,
+   "text": "wrong stress — the norm is 'обслужи́вать' (stress on и), not 'обслу́живать'",
+   "adjudication": "TABLE-ONLY-LOW-CONF",
+   "adjudication_note": "no decisive external 2nd source; LEAVE OPEN, do not act"
+  },
+  {
+   "chunk": "ru-051",
+   "pack": "ru",
+   "item": 1211,
+   "text": "missing 'ё' — the word is 'приёмная' (ё in root, stressed); 'прие́мная' should be corrected to 'приёмная'",
+   "adjudication": "VALID-YO",
+   "adjudication_note": "priyomnaya with yo stressed, standard external"
+  },
+  {
+   "chunk": "ru-052",
+   "pack": "ru",
+   "item": 1228,
+   "text": "wrong stress — the norm is 'оплачи́вать' (stress on и), not 'опла́чивать'",
+   "adjudication": "FALSE-POSITIVE",
+   "adjudication_note": "gramota/orth dicts oPLAchivat; served correct; lane fix wrong"
+  },
+  {
+   "chunk": "ja-018",
+   "pack": "ja",
+   "item": 409,
+   "text": "「きいて ならいます」 is not a natural combination — 習う does not combine with a te-form this way; suggest 「きいて おぼえます。」 or recast as 「聞きながら べんきょうします。」",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-021",
+   "pack": "ja",
+   "item": 504,
+   "text": "bare mora 「ぎゃ」 as a practice_plan/practice_task item is broken/meaningless for a day-131 learner (looks like a leaked orthography-chart entry); replace with a full word/sentence (e.g. 「ぎゃく」) or remove",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-022",
+   "pack": "ja",
+   "item": 513,
+   "text": "wrong reading — 見舞い is read みまい (usually おみまい); みばい is not a valid reading. Replace with みまい",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-022",
+   "pack": "ja",
+   "item": 517,
+   "text": "misleading collocation — at the post office you write an address, not deliver it; suggest やくばで じゅうしょを かきます。 or change the object: やくばで ねんがき(荷物)を とどけます。",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-031",
+   "pack": "ja",
+   "item": 734,
+   "text": "あっぷ is not a Japanese word for \"app\" (it renders \"up\"); use アプリ for app.",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-031",
+   "pack": "ja",
+   "item": 744,
+   "text": "めっせー is a truncated non-word (message = メッセージ, cf. item 747 メッセージを おくります。); use メッセージ (or full hiragana めっせーじ if cluster style is kept).",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-033",
+   "pack": "ja",
+   "item": 783,
+   "text": "いんとねーしょん matches no standard word (international = インターナショナル/いんとねーしょなる; internationalization = インターナショナライゼーション); use インターナショナル or the common 国際化.",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-033",
+   "pack": "ja",
+   "item": 788,
+   "text": "せいおん (正音, \"correct pronunciation\") is an obscure/ambiguous label for late beginners; use はつおん if \"pronunciation\" is meant.",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  },
+  {
+   "chunk": "ja-034",
+   "pack": "ja",
+   "item": 799,
+   "text": "やくし is a verb stem of 訳す, not a standalone vocabulary item; use the dictionary form やくす (or the noun 翻訳) as the label.",
+   "adjudication": "UNADJUDICATED",
+   "adjudication_note": ""
+  }
+ ],
+ "controller_adjudication": {
+  "rule": "M4-D-012: table + served grep + external dict spot-check before ledger",
+  "table_status": "UNTRUSTED THIS RUN - vendored scripts/data/ru-stress-paradigm.json.gz positions are NOT 1-based stress placements (voda=[[4]], dom=[[2]], khleb=[[3]] impossible). The recipe validation pair (voda[[4]]/gorod[[2]]) does not hold: gorod=[[2]] matches its 2nd vowel, voda=[[4]] is out of range. Confirms the run-1 zapchast suspicion at table level. All ledger claims rest on external dictionaries (gramota/AkademMos/MAS/ru.wiktionary/2021 Orthography Rules) + served-form grep.",
+  "served_grep": "all flagged forms confirmed served in days 121-150 raw logs, ALL lesson_plan surface (plus a few practice_plan/task/submit); ZERO audio-bearing nodes; zero overlap with asr-ids-ru.txt",
+  "ru_fix_claims": 31,
+  "valid": 12,
+  "false_positive": 6,
+  "annotation_only": 12,
+  "open_low_conf": 1,
+  "fp_rate": "10/21 (48%) - worse than M4 8/16; fresh-lane RU stress claims remain unreliable",
+  "defect_found": "FIX-RU-STRESS-TABLE-001 required: vendored paradigm table positions scheme corrupt/misbuilt - do not use for adjudication until rebuilt (M5-D finding)"
+ }
+}
