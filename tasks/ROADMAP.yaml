@@ -4621,6 +4621,33 @@ tasks:
     - "catalog/packs.json ja entry re-pinned surgically to 0.4.7 (version/url/sha256/size only; ru entry untouched) and README catalog sentence updated"
     - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive; member diff vs published 0.4.6 is manifest.yaml + curriculum/goals.yaml only (zero audio drift)"
     - "the ignored both_pinned pinned-catalog install test runs green against the re-pinned catalog"
+- id: RU-DELIVERY-REPAIR-001
+  milestone: M11
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Repair the 300 stretched-delivery RU word clips (owner report: elongated о in кот) via piper/silero ladder + tier delivery budgets in the ASR gate"
+  dependencies: []
+  read_first:
+    - state/notes/RU-DELIVERY-REPAIR-001.md
+    - state/evidence/RU-DELIVERY-REPAIR-001/gates.log
+  acceptance:
+    - "all 300 suspect ids repaired+gated+applied or listed in residuals.jsonl for owner audition"
+    - "word-only RU tier budgets (1v 1.0s, 2v 1.45s) enforced in scripts/qa-asr.py duration_cap with a кот-class unit test (1.36s fails, 0.96s passes)"
+    - "production qa-asr re-gate green over every applied id; cargo test -p lts-desktop --lib russian_contrast green"
+    - "gates.log under state/evidence/RU-DELIVERY-REPAIR-001/"
+- id: RU-REPUBLISH-054-001
+  milestone: M8
+  priority: P0
+  required_for_desktop_1_0: false
+  title: "Freeze + publish ru-RU 0.5.4 (carries RU-DELIVERY-REPAIR-001 audio) and re-pin the catalog — published 0.5.3 predates the 300 repaired word clips; CI audio-restore stays red until this lands"
+  dependencies: [RU-DELIVERY-REPAIR-001]
+  read_first:
+    - state/evidence/RU-DELIVERY-REPAIR-001/gates.log
+  acceptance:
+    - "GitHub release org.openlanguage.ru-ru.reference-0.5.4 public non-draft non-prerelease immutable and its asset digest equals the catalog pin (re-download byte-verified)"
+    - "catalog/packs.json ru entry re-pinned surgically to 0.5.4 (version/url/sha256/size only; ja entry untouched) and README catalog sentence corrected"
+    - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive and the CI audio-restore leg turns green on the catalog commit"
+    - "gates.log under state/evidence/RU-REPUBLISH-054-001/"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -4633,6 +4660,8 @@ execution_scope:
   - FIX-M4-SUPPLY-JA-001
   - FIX-JA-LADDER-TEST-001
   - JA-REPUBLISH-047-001
+  - RU-DELIVERY-REPAIR-001
+  - RU-REPUBLISH-054-001
   - LEARNER-REVIEW-M5-001
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001
