@@ -1,0 +1,106 @@
+{
+  "out": "/home/hunter/.hermes/cache/scratch/mac001-capture",
+  "checks": [
+    {
+      "name": "empty: add form ships hidden",
+      "pass": true,
+      "measured": true
+    },
+    {
+      "name": "empty: no duplicate toggle while the story carries the action",
+      "pass": true,
+      "measured": false
+    },
+    {
+      "name": "empty: dead #mine-surface anchor removed",
+      "pass": true,
+      "measured": 0
+    },
+    {
+      "name": "empty: the single Add a word control is the story action",
+      "pass": true,
+      "measured": 1
+    },
+    {
+      "name": "empty: story + action resolve on the first fold",
+      "pass": true,
+      "measured": {
+        "formHidden": true,
+        "toggle": false,
+        "anchors": 0,
+        "storyVisible": true,
+        "storyOnFold": true,
+        "noHScroll": true
+      }
+    },
+    {
+      "name": "empty: no horizontal overflow at 390px",
+      "pass": true,
+      "measured": true
+    },
+    {
+      "name": "press: the disclosure opens the form",
+      "pass": true,
+      "measured": true
+    },
+    {
+      "name": "press: all four inputs render on the fold",
+      "pass": true,
+      "measured": {
+        "formShown": true,
+        "fourInputsOnFold": true,
+        "focused": "mine-surface",
+        "addBtn": true
+      }
+    },
+    {
+      "name": "press: the cursor lands in the surface field",
+      "pass": true,
+      "measured": "mine-surface"
+    },
+    {
+      "name": "press: the Add-to-my-words submit is visible",
+      "pass": true,
+      "measured": true
+    },
+    {
+      "name": "added: the word row rendered",
+      "pass": true,
+      "measured": {
+        "card": true,
+        "surfaceInList": true,
+        "toggle": true,
+        "expanded": "true",
+        "formShown": true,
+        "draftCleared": true
+      }
+    },
+    {
+      "name": "added: the standalone toggle owns the disclosure; form stays open for a back-to-back add with a cleared draft",
+      "pass": true,
+      "measured": {
+        "card": true,
+        "surfaceInList": true,
+        "toggle": true,
+        "expanded": "true",
+        "formShown": true,
+        "draftCleared": true
+      }
+    },
+    {
+      "name": "added: still exactly one Add a word control",
+      "pass": true,
+      "measured": 1
+    },
+    {
+      "name": "toggle: a press collapses the form again (aria-expanded=false)",
+      "pass": true,
+      "measured": {
+        "expanded": "false",
+        "hidden": true
+      }
+    }
+  ],
+  "failures": 0,
+  "errors": []
+}

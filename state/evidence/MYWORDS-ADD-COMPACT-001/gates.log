@@ -1,0 +1,61 @@
+MYWORDS-ADD-COMPACT-001 — lane gates (2026-11-29, board t_16eabcc7)
+
+Tree state: main HEAD was dirty with sibling TODAY-SLIM-001 WIP (App.tsx,
+home.tsx, accumulation-screens.tsx, a11y/journey tests). That WIP was NOT
+touched, reverted, or committed. All gates ran in an isolated worktree:
+
+  git worktree add --detach ~/.hermes/cache/scratch/lts-mywords-add-work HEAD
+  cp <lane files> + symlink node_modules   (tree == commit 5aeeb99b contents)
+
+LANE TIER (card-named gates):
+
+1. npx tsc --noEmit            -> exit 0, 0 errors            (tsc 7.0.2)
+2. npx vitest run (targeted)   -> 10 files / 69 tests passed   1.10s
+   (words tests incl. new mywords-add-compact.test.tsx 3/3, the 4 rewired
+   journeys, rtl-direction + mywords-feel/undo/loading-feel unchanged pins)
+3. npx vitest run (full)       -> Test Files 86 passed (86)
+                                  Tests       746 passed (746)  9.60s
+   (743 pre-existing + 3 new disclosure pins; no test edited away or skipped)
+
+Lane files (code commit 5aeeb99b):
+  apps/desktop/src/words.tsx                       disclosure + hidden form
+  apps/desktop/src/mywords-add-compact.test.tsx    new acceptance pins (3)
+  apps/desktop/src/empty-states.test.tsx           re-pin: action button
+                                                   replaces dead #mine-surface
+                                                   anchor (strengthened: closed
+                                                   form + no-toggle-when-empty
+                                                   now also pinned)
+  apps/desktop/src/journeys/{new-word-review,kana-kbd,ime-mode-bubble,
+                             idle-stability}.journey.tsx
+      add-flow steps re-wired to press "Add a word" before typing;
+      assertions unchanged (NOT weakened — they now run through the
+      disclosure a real learner uses).
+
+VISUAL-INSPECTION GATE (UI card, owner rule 2026-11-23):
+  scripts/mywords-add-compact-capture.mjs (new, committed) — lts-serve of the
+  worktree dist (the committed frontend bytes) + headless Chrome CDP,
+  Emulation.setDeviceMetricsOverride 390x844 deviceScaleFactor=2 mobile:true.
+  14/14 checks PASS (result.json here, PNGs here):
+   1. empty list: #mine-add-form ships hidden (attr + computed visibility)
+   2. empty list: no duplicate toggle (story action is the sole opener)
+   3. dead a[href="#mine-surface"] removed (0 found)
+   4. exactly one "Add a word" control while empty (measured: 1)
+   5. story + action resolve on the first fold (top>=0, bottom<=844)
+   6. no horizontal overflow at 390px (scrollWidth<=390)
+   7. press opens the form
+   8. all four inputs render inside the first fold
+   9. cursor lands in the surface field (activeElement == #mine-surface)
+  10. "Add to my words" submit visible
+  11. word row renders after add (кошка in .mine-card)
+  12. standalone toggle takes over, aria-expanded=true, form stays open for a
+      back-to-back add with the draft cleared
+  13. still exactly one "Add a word" control after the list is non-empty
+  14. pressing the toggle collapses the form (aria-expanded=false, hidden)
+
+  Learner-eye read of the folds was done PROGRAMMATICALLY (element rects +
+  computed styles above) because this run's local engine serves without
+  --vision, so vision_analyze refuses images. The four PNGs here are for the
+  owner's sighted pass; the DOM measurements are the machine record.
+
+NOT run (lane-tier rule): cargo fmt/clippy/test (no Rust touched), full
+workspace sweeps. No test or gate script was weakened to pass.
