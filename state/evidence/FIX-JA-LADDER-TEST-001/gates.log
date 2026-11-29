@@ -1,0 +1,35 @@
+# FIX-JA-LADDER-TEST-001 — lane gates (2026-11-29, board t_a1bcca2f)
+
+Base HEAD before lane: af3a9b1d (tree clean at start; git status --short empty).
+
+## RED baseline (pre-existing, prior lanes' evidence)
+- FIX-M3-REVIEW-QUEUE-001 lane: full `cargo test -p lts-desktop` = 268 passed / 1 failed
+  (`simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs`), identical
+  panic proven by stash-run at clean be50dc21. Unsatisfied: [ja.goal.b1.repair-clarification,
+  ja.goal.b1.health-wellness, ja.goal.b1.work-professional].
+
+## Contract verification (re-pin target, before patch)
+- `languages/ja-JP/curriculum/goals.yaml`: the only 3 hard comprehension-listening
+  edges target the b1 goals; each target goal's `required_concepts` =
+  ja.lex.time.ashita / ja.lex.objects.basu / ja.lex.greetings.ohayou-gozaimasu /
+  ja.lex.greetings.konbanwa (all four verified present in languages/ja-JP/lexicon/).
+- `goal_derived_state` settles goal-targeted edges as MIN over required_concepts —
+  drilling the 4 anchors in both listening prompt families satisfies all 3 edges.
+
+## Change
+- Test-only: JA `gate_words` re-pinned (6 old per-domain anchors -> 4 new shared
+  anchors) + doc comments updated in apps/desktop/src-tauri/src/lib.rs.
+- NOT weakened: hard-edge count assertions (44 RU / 3 JA) kept; two-prompt-family
+  per-direction drill path kept; no-visible-transcript assertions kept;
+  derive->Independent assertions kept. Pack data untouched (git diff proves it).
+
+## Gates (all on the patched tree)
+- `cargo fmt --all --check` -> PASS (FMT_PASS)
+- `cargo test -p lts-desktop simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs`
+  -> `test result: ok. 1 passed; 0 failed ... 270 filtered out; finished in 162.30s`
+- `cargo clippy -p lts-desktop --all-targets -- -D warnings` -> CLIPPY_EXIT=0, zero error/warning lines
+- FULL `cargo test -p lts-desktop` -> `test result: ok. 269 passed; 0 failed; 2 ignored` (SUITE_EXIT=0)
+  — package suite back to 0 failures (was 268/1; +1 is this test flipping to pass).
+- `.venv/bin/python scripts/check-goal-ladder-reachability.py` -> exit 0, silent-green (no dead rungs)
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records` -> see ledger commit (this
+  file's existence was the only pending FAIL before the evidence commit).
