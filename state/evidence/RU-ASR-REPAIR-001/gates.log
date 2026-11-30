@@ -1,0 +1,14 @@
+=== RU-ASR-REPAIR-001 lane gates @ 2026-11-30T00:55:13-07:00, HEAD cc653380 ===
+--- verification grep: on-disk sha256 of repaired clips vs manifest rows ---
+ru.lex.family.est: VERIFIED sha=cd2a352667a9792c bytes=24044 seconds=0.5
+ru.sent.cp.p18: VERIFIED sha=7bd5896c31096419 bytes=134444 seconds=2.8
+ru.sent.cp.p20: VERIFIED sha=25d51d0af58785ed bytes=134444 seconds=2.8
+ru.sent.cp.p21: VERIFIED sha=47d7a002a8dd5b4f bytes=119084 seconds=2.48
+grep_rc=0
+--- cargo fmt --all --check ---
+fmt_rc=0
+--- cargo test -p lts-desktop --lib russian_contrast ---
+running 1 test
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 270 filtered out; finished in 72.25s
+test_rc=0
+GATES-DONE

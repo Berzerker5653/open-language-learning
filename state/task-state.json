@@ -4249,13 +4249,16 @@
       ]
     },
     "RU-ASR-REPAIR-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-29",
-      "notes": "P2 from LEARNER-REVIEW-M6-001 M6-D-014: two double-audit-stable garbled ru sentence clips (ru.sent.cp.p18 ratio 0.72, p21 ratio 0.74) served in month 6 + duration-suspect p20 + est short-clip hallucination. Bestof ladder repair, native audition fallback, owner-gated publish. Board t_08628a54.",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-11-30",
+      "notes": "P2 from LEARNER-REVIEW-M6-001 M6-D-014 SHIPPED (fix lane, publish owner-gated): p18/p20/p21 repaired via bake-bestof K=8 on pack narrator (pass@3/@4/@2, ratios 0.76/0.86/0.80; LD_LIBRARY_PATH infra void + offline rescore documented), est kept as native-approved r18 take per contract condition. 3/3 re-gated green with production qa-asr. Board t_08628a54.",
       "evidence": [
         "state/notes/RU-ASR-REPAIR-001.md",
-        "state/evidence/LEARNER-REVIEW-M6-001/sim/asr-ru-recheck.jsonl"
+        "state/evidence/RU-ASR-REPAIR-001/repair-record.md",
+        "state/evidence/RU-ASR-REPAIR-001/gates.log",
+        "state/evidence/RU-ASR-REPAIR-001/rescore.jsonl",
+        "state/evidence/RU-ASR-REPAIR-001/final-gate.jsonl"
       ]
     },
     "JA-INTONATION-LESSON-001": {
