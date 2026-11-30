@@ -6,6 +6,28 @@ summary: "Answering, identifying the caller, taking a message, calling back."
 estimated_minutes: 8
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-comm.chikoku
+  - ja.lex.supply.a2-comm.gaisen
+  - ja.lex.supply.a2-comm.hen-shin
+  - ja.lex.supply.a2-comm.hon-ban
+  - ja.lex.supply.a2-comm.kakenaosu
+  - ja.lex.supply.a2-comm.kidoku
+  - ja.lex.supply.a2-comm.kikikaesu
+  - ja.lex.supply.a2-comm.kikoeru
+  - ja.lex.supply.a2-comm.naisen
+  - ja.lex.supply.a2-comm.orikaeshi
+  - ja.lex.supply.a2-comm.rusu
+  - ja.lex.supply.a2-comm.shi-tome-seeji
+  - ja.lex.supply.a2-comm.shiugo
+  - ja.lex.supply.a2-comm.souchiu
+  - ja.lex.supply.a2-comm.toritsugi
+  - ja.lex.supply.a2-comm.toujitsu
+  - ja.lex.supply.a2-comm.tsugou
+  - ja.lex.supply.a2-comm.tsuujiru
+  - ja.lex.supply.a2-comm.yobidashi
+  - ja.lex.supply.a2-comm.yokujitsu
+  - ja.lex.supply.a2-comm.yonaka
+  - ja.lex.supply.a2-comm.zen-jitsu
   - ja.lex.communication2.moshi-moshi
   - ja.lex.communication2.dengon
   - ja.lex.communication2.orikaesu
@@ -49,6 +71,22 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.comm.01
+  - ja.sent.a2sup.comm.02
+  - ja.sent.a2sup.comm.03
+  - ja.sent.a2sup.comm.04
+  - ja.sent.a2sup.comm.05
+  - ja.sent.a2sup.comm.06
+  - ja.sent.a2sup.comm.07
+  - ja.sent.a2sup.comm.08
+  - ja.sent.a2sup.comm.09
+  - ja.sent.a2sup.comm.10
+  - ja.sent.a2sup.comm.11
+  - ja.sent.a2sup.comm.12
+  - ja.sent.a2sup.comm.13
+  - ja.sent.a2sup.comm.14
+  - ja.sent.a2sup.comm.15
+  - ja.sent.a2sup.comm.16
   - ja.lex.communication2.moshi-moshi
   - ja.lex.communication2.dengon
   - ja.lex.communication2.orikaesu

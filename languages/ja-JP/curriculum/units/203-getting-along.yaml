@@ -6,6 +6,34 @@ summary: Get along, quarrel, reconcile, wish.
 estimated_minutes: 6
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-rel.amaeru
+  - ja.lex.supply.a2-rel.atsumari
+  - ja.lex.supply.a2-rel.ayamaru
+  - ja.lex.supply.a2-rel.gokai
+  - ja.lex.supply.a2-rel.hagemashi
+  - ja.lex.supply.a2-rel.hagemasu
+  - ja.lex.supply.a2-rel.haragatatsu
+  - ja.lex.supply.a2-rel.iiai
+  - ja.lex.supply.a2-rel.iiwake
+  - ja.lex.supply.a2-rel.iwau
+  - ja.lex.supply.a2-rel.kan-geikai
+  - ja.lex.supply.a2-rel.kaoawase
+  - ja.lex.supply.a2-rel.kin-ji
+  - ja.lex.supply.a2-rel.miokuri
+  - ja.lex.supply.a2-rel.nagusameru
+  - ja.lex.supply.a2-rel.nijikai
+  - ja.lex.supply.a2-rel.nomikai
+  - ja.lex.supply.a2-rel.oiwai
+  - ja.lex.supply.a2-rel.owabi
+  - ja.lex.supply.a2-rel.sapura-zu
+  - ja.lex.supply.a2-rel.sasou
+  - ja.lex.supply.a2-rel.sewa
+  - ja.lex.supply.a2-rel.shikufuku
+  - ja.lex.supply.a2-rel.tanomi
+  - ja.lex.supply.a2-rel.tanomu
+  - ja.lex.supply.a2-rel.temiyage
+  - ja.lex.supply.a2-rel.tsukiau
+  - ja.lex.supply.a2-rel.yowami
   - ja.lex.rel.nakayoku
   - ja.lex.rel.kenka
   - ja.lex.rel.yori-modosu
@@ -22,6 +50,31 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.rel.01
+  - ja.sent.a2sup.rel.02
+  - ja.sent.a2sup.rel.03
+  - ja.sent.a2sup.rel.04
+  - ja.sent.a2sup.rel.05
+  - ja.sent.a2sup.rel.06
+  - ja.sent.a2sup.rel.07
+  - ja.sent.a2sup.rel.08
+  - ja.sent.a2sup.rel.09
+  - ja.sent.a2sup.rel.10
+  - ja.sent.a2sup.rel.11
+  - ja.sent.a2sup.rel.12
+  - ja.sent.a2sup.rel.13
+  - ja.sent.a2sup.rel.14
+  - ja.sent.a2sup.rel.15
+  - ja.sent.a2sup.rel.16
+  - ja.sent.a2sup.rel.17
+  - ja.sent.a2sup.rel.18
+  - ja.sent.a2sup.rel.19
+  - ja.sent.a2sup.rel.20
+  - ja.sent.a2sup.rel.21
+  - ja.sent.a2sup.rel.22
+  - ja.sent.a2sup.rel.23
+  - ja.sent.a2sup.rel.24
+  - ja.sent.a2sup.rel.25
   - ja.lex.rel.nakayoku
   - ja.lex.rel.kenka
   - ja.lex.rel.yori-modosu

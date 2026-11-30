@@ -6,6 +6,30 @@ summary: "Calling a restaurant: party size, time, name, confirmation."
 estimated_minutes: 8
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-food.ageru
+  - ja.lex.supply.a2-food.atsurikunabe
+  - ja.lex.supply.a2-food.awadateki
+  - ja.lex.supply.a2-food.bataa2
+  - ja.lex.supply.a2-food.bo-ru
+  - ja.lex.supply.a2-food.bun2
+  - ja.lex.supply.a2-food.chiukanabe
+  - ja.lex.supply.a2-food.chiukariuri
+  - ja.lex.supply.a2-food.hakkou2
+  - ja.lex.supply.a2-food.itameru
+  - ja.lex.supply.a2-food.kizamu
+  - ja.lex.supply.a2-food.komugiko
+  - ja.lex.supply.a2-food.manaita
+  - ja.lex.supply.a2-food.mazeru
+  - ja.lex.supply.a2-food.niru
+  - ja.lex.supply.a2-food.on-dokei
+  - ja.lex.supply.a2-food.otama
+  - ja.lex.supply.a2-food.sara
+  - ja.lex.supply.a2-food.shiru
+  - ja.lex.supply.a2-food.shitagoshirae
+  - ja.lex.supply.a2-food.suihan-ki
+  - ja.lex.supply.a2-food.washiku
+  - ja.lex.supply.a2-food.yakiniku
+  - ja.lex.supply.a2-food.zaru
   - ja.lex.food2.ninzuu
   - ja.lex.food2.nanmei
   - ja.lex.food2.seki
@@ -49,6 +73,19 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.food.01
+  - ja.sent.a2sup.food.02
+  - ja.sent.a2sup.food.03
+  - ja.sent.a2sup.food.04
+  - ja.sent.a2sup.food.05
+  - ja.sent.a2sup.food.06
+  - ja.sent.a2sup.food.07
+  - ja.sent.a2sup.food.08
+  - ja.sent.a2sup.food.09
+  - ja.sent.a2sup.food.10
+  - ja.sent.a2sup.food.11
+  - ja.sent.a2sup.food.12
+  - ja.sent.a2sup.food.13
   - ja.lex.food2.ninzuu
   - ja.lex.food2.nanmei
   - ja.lex.food2.seki

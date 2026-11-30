@@ -6,6 +6,23 @@ summary: "Getting a clerk's help to find goods and compare kinds."
 estimated_minutes: 8
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-shop.fuyumono
+  - ja.lex.supply.a2-shop.haku
+  - ja.lex.supply.a2-shop.han-gaku
+  - ja.lex.supply.a2-shop.heiten
+  - ja.lex.supply.a2-shop.irui
+  - ja.lex.supply.a2-shop.kaiten
+  - ja.lex.supply.a2-shop.kikuhiki
+  - ja.lex.supply.a2-shop.misesaki
+  - ja.lex.supply.a2-shop.nebiki
+  - ja.lex.supply.a2-shop.nesage
+  - ja.lex.supply.a2-shop.otsuri
+  - ja.lex.supply.a2-shop.reji
+  - ja.lex.supply.a2-shop.rejibukuro
+  - ja.lex.supply.a2-shop.reshiito2
+  - ja.lex.supply.a2-shop.shichiku
+  - ja.lex.supply.a2-shop.shin-ya
+  - ja.lex.supply.a2-shop.shinagire
   - ja.lex.shopping2.uriba
   - ja.lex.shopping2.shouhin
   - ja.lex.shopping2.shurui
@@ -56,6 +73,22 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.shop.01
+  - ja.sent.a2sup.shop.02
+  - ja.sent.a2sup.shop.03
+  - ja.sent.a2sup.shop.04
+  - ja.sent.a2sup.shop.05
+  - ja.sent.a2sup.shop.06
+  - ja.sent.a2sup.shop.07
+  - ja.sent.a2sup.shop.08
+  - ja.sent.a2sup.shop.09
+  - ja.sent.a2sup.shop.10
+  - ja.sent.a2sup.shop.11
+  - ja.sent.a2sup.shop.12
+  - ja.sent.a2sup.shop.13
+  - ja.sent.a2sup.shop.14
+  - ja.sent.a2sup.shop.15
+  - ja.sent.a2sup.shop.16
   - ja.lex.shopping2.uriba
   - ja.lex.shopping2.shouhin
   - ja.lex.shopping2.shurui

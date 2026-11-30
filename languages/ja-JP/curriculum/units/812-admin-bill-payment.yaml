@@ -13,6 +13,33 @@ task_sequence:
   reuse: ja.activity.admin-bill-payment-rev-write
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-admin.an-shiuban-gou
+  - ja.lex.supply.a2-admin.chien
+  - ja.lex.supply.a2-admin.en-tai
+  - ja.lex.supply.a2-admin.gen-jiukaifuku
+  - ja.lex.supply.a2-admin.gen-sen-chiushiu
+  - ja.lex.supply.a2-admin.hikae
+  - ja.lex.supply.a2-admin.hikiotoshi
+  - ja.lex.supply.a2-admin.jiriu
+  - ja.lex.supply.a2-admin.kakuteishin-koku
+  - ja.lex.supply.a2-admin.kounetsuhi
+  - ja.lex.supply.a2-admin.koushin-riu
+  - ja.lex.supply.a2-admin.kouza
+  - ja.lex.supply.a2-admin.madoguchi
+  - ja.lex.supply.a2-admin.mitsumorishi
+  - ja.lex.supply.a2-admin.niuki
+  - ja.lex.supply.a2-admin.nobiru
+  - ja.lex.supply.a2-admin.nouzei
+  - ja.lex.supply.a2-admin.reikin
+  - ja.lex.supply.a2-admin.shikikin
+  - ja.lex.supply.a2-admin.shin-koku
+  - ja.lex.supply.a2-admin.shin-sa
+  - ja.lex.supply.a2-admin.tachiai
+  - ja.lex.supply.a2-admin.taiki
+  - ja.lex.supply.a2-admin.teishitsukigen
+  - ja.lex.supply.a2-admin.tokusoku
+  - ja.lex.supply.a2-admin.yachin
+  - ja.lex.supply.a2-admin.yuukoukigen
   - ja.lex.admin2.tesuuryou
   - ja.lex.admin2.shimekiri
   - ja.lex.admin2.kingaku
@@ -60,6 +87,31 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.admin.01
+  - ja.sent.a2sup.admin.02
+  - ja.sent.a2sup.admin.03
+  - ja.sent.a2sup.admin.04
+  - ja.sent.a2sup.admin.05
+  - ja.sent.a2sup.admin.06
+  - ja.sent.a2sup.admin.07
+  - ja.sent.a2sup.admin.08
+  - ja.sent.a2sup.admin.09
+  - ja.sent.a2sup.admin.10
+  - ja.sent.a2sup.admin.11
+  - ja.sent.a2sup.admin.12
+  - ja.sent.a2sup.admin.13
+  - ja.sent.a2sup.admin.14
+  - ja.sent.a2sup.admin.15
+  - ja.sent.a2sup.admin.16
+  - ja.sent.a2sup.admin.17
+  - ja.sent.a2sup.admin.18
+  - ja.sent.a2sup.admin.19
+  - ja.sent.a2sup.admin.20
+  - ja.sent.a2sup.admin.21
+  - ja.sent.a2sup.admin.22
+  - ja.sent.a2sup.admin.23
+  - ja.sent.a2sup.admin.24
+  - ja.sent.a2sup.admin.25
   - ja.lex.admin2.tesuuryou
   - ja.lex.admin2.shimekiri
   - ja.lex.admin2.kingaku

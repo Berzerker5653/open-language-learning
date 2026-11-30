@@ -6,6 +6,24 @@ summary: "Posting a box: contents, wrapping, speed, cost."
 estimated_minutes: 8
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-city.ekiin
+  - ja.lex.supply.a2-city.gomibako
+  - ja.lex.supply.a2-city.hinan-ji
+  - ja.lex.supply.a2-city.hinan-kun-ren
+  - ja.lex.supply.a2-city.jin-kai
+  - ja.lex.supply.a2-city.jiukiku
+  - ja.lex.supply.a2-city.jiushiken
+  - ja.lex.supply.a2-city.keisatsukan
+  - ja.lex.supply.a2-city.ken-min
+  - ja.lex.supply.a2-city.keshiin
+  - ja.lex.supply.a2-city.kuyakushi
+  - ja.lex.supply.a2-city.mochinushi
+  - ja.lex.supply.a2-city.shin-gouki
+  - ja.lex.supply.a2-city.shiuboushi
+  - ja.lex.supply.a2-city.shiukaki
+  - ja.lex.supply.a2-city.shiukasen
+  - ja.lex.supply.a2-city.uketorinin
+  - ja.lex.supply.a2-city.un-kou
   - ja.lex.city2.nimotsu
   - ja.lex.city2.tsutsumu
   - ja.lex.city2.danbooru
@@ -57,6 +75,19 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.city.01
+  - ja.sent.a2sup.city.02
+  - ja.sent.a2sup.city.03
+  - ja.sent.a2sup.city.04
+  - ja.sent.a2sup.city.05
+  - ja.sent.a2sup.city.06
+  - ja.sent.a2sup.city.07
+  - ja.sent.a2sup.city.08
+  - ja.sent.a2sup.city.09
+  - ja.sent.a2sup.city.10
+  - ja.sent.a2sup.city.11
+  - ja.sent.a2sup.city.12
+  - ja.sent.a2sup.city.13
   - ja.lex.city2.nimotsu
   - ja.lex.city2.tsutsumu
   - ja.lex.city2.danbooru

@@ -6,6 +6,27 @@ summary: "Phone appointments: symptoms briefly, morning slots, first visits."
 estimated_minutes: 8
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-health.an-sei
+  - ja.lex.supply.a2-health.chin-tsuuzai
+  - ja.lex.supply.a2-health.fukisoku
+  - ja.lex.supply.a2-health.fukutsuu
+  - ja.lex.supply.a2-health.gaaze
+  - ja.lex.supply.a2-health.haishi
+  - ja.lex.supply.a2-health.houtai
+  - ja.lex.supply.a2-health.ken-koushin-dan
+  - ja.lex.supply.a2-health.ketsuatsu
+  - ja.lex.supply.a2-health.ketsuekiken-sa
+  - ja.lex.supply.a2-health.mon-shin
+  - ja.lex.supply.a2-health.rentogen
+  - ja.lex.supply.a2-health.rihabiri
+  - ja.lex.supply.a2-health.shihou
+  - ja.lex.supply.a2-health.shippu
+  - ja.lex.supply.a2-health.shiudokueki
+  - ja.lex.supply.a2-health.taiin
+  - ja.lex.supply.a2-health.ten-teki
+  - ja.lex.supply.a2-health.tsukisoi
+  - ja.lex.supply.a2-health.tsuuin
+  - ja.lex.supply.a2-health.zutsuu
   - ja.lex.health4.kaze
   - ja.lex.health4.gozen
   - ja.lex.health4.gogo
@@ -53,6 +74,21 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.health.01
+  - ja.sent.a2sup.health.02
+  - ja.sent.a2sup.health.03
+  - ja.sent.a2sup.health.04
+  - ja.sent.a2sup.health.05
+  - ja.sent.a2sup.health.06
+  - ja.sent.a2sup.health.07
+  - ja.sent.a2sup.health.08
+  - ja.sent.a2sup.health.09
+  - ja.sent.a2sup.health.10
+  - ja.sent.a2sup.health.11
+  - ja.sent.a2sup.health.12
+  - ja.sent.a2sup.health.13
+  - ja.sent.a2sup.health.14
+  - ja.sent.a2sup.health.15
   - ja.lex.health4.kaze
   - ja.lex.health4.gozen
   - ja.lex.health4.gogo

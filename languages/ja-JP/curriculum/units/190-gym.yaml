@@ -6,6 +6,40 @@ summary: Gym, training, weight training, dumbbell, barbell.
 estimated_minutes: 6
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-sport.bareebooru
+  - ja.lex.supply.a2-sport.besuto-to
+  - ja.lex.supply.a2-sport.ekiden
+  - ja.lex.supply.a2-sport.en-chiusen
+  - ja.lex.supply.a2-sport.gikuten
+  - ja.lex.supply.a2-sport.han-soku
+  - ja.lex.supply.a2-sport.hiraoyogi
+  - ja.lex.supply.a2-sport.ji-gingu
+  - ja.lex.supply.a2-sport.jikiu
+  - ja.lex.supply.a2-sport.jin-bitaisou
+  - ja.lex.supply.a2-sport.jin-yuushiu
+  - ja.lex.supply.a2-sport.jiyuugata
+  - ja.lex.supply.a2-sport.kan-puu
+  - ja.lex.supply.a2-sport.kiuei
+  - ja.lex.supply.a2-sport.kouhan
+  - ja.lex.supply.a2-sport.marason2
+  - ja.lex.supply.a2-sport.mutokuten
+  - ja.lex.supply.a2-sport.nawatobi
+  - ja.lex.supply.a2-sport.ouen
+  - ja.lex.supply.a2-sport.ouen-dan
+  - ja.lex.supply.a2-sport.rikujiu
+  - ja.lex.supply.a2-sport.riree
+  - ja.lex.supply.a2-sport.sayonara
+  - ja.lex.supply.a2-sport.sessen
+  - ja.lex.supply.a2-sport.shii
+  - ja.lex.supply.a2-sport.shissaku
+  - ja.lex.supply.a2-sport.shiushi
+  - ja.lex.supply.a2-sport.sukeeto
+  - ja.lex.supply.a2-sport.taisen
+  - ja.lex.supply.a2-sport.taisou
+  - ja.lex.supply.a2-sport.takiu
+  - ja.lex.supply.a2-sport.tan-kiri
+  - ja.lex.supply.a2-sport.tokuten
+  - ja.lex.supply.a2-sport.yuushiu
   - ja.lex.sports.jimu
   - ja.lex.sports.training
   - ja.lex.sports.tanso-undo
@@ -22,6 +56,29 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.sport.01
+  - ja.sent.a2sup.sport.02
+  - ja.sent.a2sup.sport.03
+  - ja.sent.a2sup.sport.04
+  - ja.sent.a2sup.sport.05
+  - ja.sent.a2sup.sport.06
+  - ja.sent.a2sup.sport.07
+  - ja.sent.a2sup.sport.08
+  - ja.sent.a2sup.sport.09
+  - ja.sent.a2sup.sport.10
+  - ja.sent.a2sup.sport.11
+  - ja.sent.a2sup.sport.12
+  - ja.sent.a2sup.sport.13
+  - ja.sent.a2sup.sport.14
+  - ja.sent.a2sup.sport.15
+  - ja.sent.a2sup.sport.16
+  - ja.sent.a2sup.sport.17
+  - ja.sent.a2sup.sport.18
+  - ja.sent.a2sup.sport.19
+  - ja.sent.a2sup.sport.20
+  - ja.sent.a2sup.sport.21
+  - ja.sent.a2sup.sport.22
+  - ja.sent.a2sup.sport.23
   - ja.lex.sports.jimu
   - ja.lex.sports.training
   - ja.lex.sports.tanso-undo

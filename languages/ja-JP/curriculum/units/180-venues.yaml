@@ -6,6 +6,28 @@ summary: Movie theater, theater, museum, zoo, park.
 estimated_minutes: 6
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-fun.chike-to
+  - ja.lex.supply.a2-fun.chiukoku
+  - ja.lex.supply.a2-fun.eigasai
+  - ja.lex.supply.a2-fun.en-soukai
+  - ja.lex.supply.a2-fun.garou
+  - ja.lex.supply.a2-fun.jiuei
+  - ja.lex.supply.a2-fun.jiunai
+  - ja.lex.supply.a2-fun.jiyuuseki
+  - ja.lex.supply.a2-fun.kan-nai
+  - ja.lex.supply.a2-fun.kessaku2
+  - ja.lex.supply.a2-fun.kikuseki
+  - ja.lex.supply.a2-fun.nkooru
+  - ja.lex.supply.a2-fun.on-gakukai
+  - ja.lex.supply.a2-fun.posutaa
+  - ja.lex.supply.a2-fun.rihaasaru
+  - ja.lex.supply.a2-fun.shidou
+  - ja.lex.supply.a2-fun.shin-saku
+  - ja.lex.supply.a2-fun.shishin-ten
+  - ja.lex.supply.a2-fun.shiteiseki
+  - ja.lex.supply.a2-fun.ten-ran-kai
+  - ja.lex.supply.a2-fun.yoin
+  - ja.lex.supply.a2-fun.zaseki
   - ja.lex.ent.eiga-kan
   - ja.lex.ent.gekijou
   - ja.lex.ent.hakubutsukan
@@ -23,6 +45,24 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.fun.01
+  - ja.sent.a2sup.fun.02
+  - ja.sent.a2sup.fun.03
+  - ja.sent.a2sup.fun.04
+  - ja.sent.a2sup.fun.05
+  - ja.sent.a2sup.fun.06
+  - ja.sent.a2sup.fun.07
+  - ja.sent.a2sup.fun.08
+  - ja.sent.a2sup.fun.09
+  - ja.sent.a2sup.fun.10
+  - ja.sent.a2sup.fun.11
+  - ja.sent.a2sup.fun.12
+  - ja.sent.a2sup.fun.13
+  - ja.sent.a2sup.fun.14
+  - ja.sent.a2sup.fun.15
+  - ja.sent.a2sup.fun.16
+  - ja.sent.a2sup.fun.17
+  - ja.sent.a2sup.fun.18
   - ja.lex.ent.eiga-kan
   - ja.lex.ent.gekijou
   - ja.lex.ent.hakubutsukan

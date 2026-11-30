@@ -6,6 +6,33 @@ summary: Spring, summer, autumn, winter, season.
 estimated_minutes: 6
 generation_contract:
   allowed_vocab:
+  - ja.lex.supply.a2-weather.chiuihou
+  - ja.lex.supply.a2-weather.doshiburi
+  - ja.lex.supply.a2-weather.fubuki
+  - ja.lex.supply.a2-weather.fukikomu
+  - ja.lex.supply.a2-weather.hadasamui
+  - ja.lex.supply.a2-weather.harema
+  - ja.lex.supply.a2-weather.hatsuyuki
+  - ja.lex.supply.a2-weather.heinen-nami
+  - ja.lex.supply.a2-weather.hideri
+  - ja.lex.supply.a2-weather.kaminari
+  - ja.lex.supply.a2-weather.kan-soku
+  - ja.lex.supply.a2-weather.kan-sou
+  - ja.lex.supply.a2-weather.kogarashi
+  - ja.lex.supply.a2-weather.kouon2
+  - ja.lex.supply.a2-weather.kumoru
+  - ja.lex.supply.a2-weather.mushiatsui
+  - ja.lex.supply.a2-weather.nagaame
+  - ja.lex.supply.a2-weather.namaatatakai
+  - ja.lex.supply.a2-weather.sekisetsu
+  - ja.lex.supply.a2-weather.shigure
+  - ja.lex.supply.a2-weather.suzushii
+  - ja.lex.supply.a2-weather.teion
+  - ja.lex.supply.a2-weather.tsumoru
+  - ja.lex.supply.a2-weather.usugumori
+  - ja.lex.supply.a2-weather.yamu2
+  - ja.lex.supply.a2-weather.yosou
+  - ja.lex.supply.a2-weather.youki
   - ja.lex.weather2.haru
   - ja.lex.weather2.natsu
   - ja.lex.weather2.aki
@@ -25,6 +52,27 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
+  - ja.sent.a2sup.weather.01
+  - ja.sent.a2sup.weather.02
+  - ja.sent.a2sup.weather.03
+  - ja.sent.a2sup.weather.04
+  - ja.sent.a2sup.weather.05
+  - ja.sent.a2sup.weather.06
+  - ja.sent.a2sup.weather.07
+  - ja.sent.a2sup.weather.08
+  - ja.sent.a2sup.weather.09
+  - ja.sent.a2sup.weather.10
+  - ja.sent.a2sup.weather.11
+  - ja.sent.a2sup.weather.12
+  - ja.sent.a2sup.weather.13
+  - ja.sent.a2sup.weather.14
+  - ja.sent.a2sup.weather.15
+  - ja.sent.a2sup.weather.16
+  - ja.sent.a2sup.weather.17
+  - ja.sent.a2sup.weather.18
+  - ja.sent.a2sup.weather.19
+  - ja.sent.a2sup.weather.20
+  - ja.sent.a2sup.weather.21
   - ja.lex.weather2.haru
   - ja.lex.weather2.natsu
   - ja.lex.weather2.aki
