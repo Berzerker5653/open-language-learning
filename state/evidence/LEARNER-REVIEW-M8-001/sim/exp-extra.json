@@ -1,0 +1,412 @@
+{
+ "window": "211-240",
+ "packs": {
+  "ru": {
+   "offer_days": 30,
+   "unique_offer_units": 14,
+   "offer_unit_ids": [
+    "ru.unit.a1.personal-details-07",
+    "ru.unit.a1.personal-details-09",
+    "ru.unit.a1.personal-details-10",
+    "ru.unit.on-ramp.classroom-02",
+    "ru.unit.on-ramp.cyrillic-a-o-m-t",
+    "ru.unit.on-ramp.cyrillic-l-z-zh-i",
+    "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+    "ru.unit.on-ramp.cyrillic-shch-soft-hard",
+    "ru.unit.on-ramp.cyrillic-stress-review",
+    "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+    "ru.unit.on-ramp.cyrillic-y-short-i-yo-yu",
+    "ru.unit.on-ramp.everyday-02",
+    "ru.unit.on-ramp.numbers-02",
+    "ru.unit.on-ramp.self-introduction-02"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ru.unit.on-ramp.self-introduction-02",
+   "offer_total_due_first": 921,
+   "offer_total_due_last": 1068,
+   "due_series_daily": [
+    [
+     211,
+     921
+    ],
+    [
+     212,
+     932
+    ],
+    [
+     213,
+     938
+    ],
+    [
+     214,
+     939
+    ],
+    [
+     215,
+     949
+    ],
+    [
+     216,
+     955
+    ],
+    [
+     217,
+     957
+    ],
+    [
+     218,
+     961
+    ],
+    [
+     219,
+     967
+    ],
+    [
+     220,
+     968
+    ],
+    [
+     221,
+     972
+    ],
+    [
+     222,
+     980
+    ],
+    [
+     223,
+     986
+    ],
+    [
+     224,
+     986
+    ],
+    [
+     225,
+     991
+    ],
+    [
+     226,
+     992
+    ],
+    [
+     227,
+     995
+    ],
+    [
+     228,
+     1002
+    ],
+    [
+     229,
+     1008
+    ],
+    [
+     230,
+     1018
+    ],
+    [
+     231,
+     1024
+    ],
+    [
+     232,
+     1028
+    ],
+    [
+     233,
+     1034
+    ],
+    [
+     234,
+     1037
+    ],
+    [
+     235,
+     1039
+    ],
+    [
+     236,
+     1050
+    ],
+    [
+     237,
+     1056
+    ],
+    [
+     238,
+     1061
+    ],
+    [
+     239,
+     1063
+    ],
+    [
+     240,
+     1068
+    ]
+   ],
+   "plan_serves": 1208,
+   "plan_kinds": {
+    "review": 912,
+    "introduction": 296
+   },
+   "unique_practice_items_window": 848,
+   "unique_items_chain_1_240": 3327,
+   "top_repeated": [
+    [
+     "ru.contrast.palatalization.brat:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.palatalization.luk:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.stress.muka:phonologicaldiscrimination",
+     28
+    ],
+    [
+     "ru.orth.cyrillic.r#orthography-recognition",
+     20
+    ],
+    [
+     "ru.orth.cyrillic.z#orthography-recognition",
+     18
+    ],
+    [
+     "ru.orth.cyrillic.n#orthography-recognition",
+     13
+    ],
+    [
+     "ru.orth.cyrillic.soft-sign#orthography-recognition",
+     9
+    ],
+    [
+     "ru.lex.food.butylka#recall-meaning",
+     4
+    ],
+    [
+     "ru.lex.family.lyudi#recall-meaning",
+     4
+    ],
+    [
+     "ru.lex.personal.yazyk#comprehension-listening",
+     4
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 18,
+   "days_with_repeat_gt2": null
+  },
+  "ja": {
+   "offer_days": 30,
+   "unique_offer_units": 25,
+   "offer_unit_ids": [
+    "ja.unit.admin-money-in",
+    "ja.unit.city-bank",
+    "ja.unit.city-city-hall",
+    "ja.unit.city-clock",
+    "ja.unit.city-police-fire",
+    "ja.unit.city-time-every",
+    "ja.unit.comm-explain",
+    "ja.unit.describe-things",
+    "ja.unit.go-to-places",
+    "ja.unit.greetings-times",
+    "ja.unit.home-adverbs-home",
+    "ja.unit.home-chores",
+    "ja.unit.home-in-out-verbs",
+    "ja.unit.home-structure",
+    "ja.unit.introduce-yourself",
+    "ja.unit.kana-hiragana-dakuten",
+    "ja.unit.kana-katakana",
+    "ja.unit.this-and-that",
+    "ja.unit.transport-near-far",
+    "ja.unit.transport-timetable-speed",
+    "ja.unit.transport-travel-airport",
+    "ja.unit.weather-talk",
+    "ja.unit.where-is-it",
+    "ja.unit.work-adverbs-time",
+    "ja.unit.work-classroom"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ja.unit.city-bank",
+   "offer_total_due_first": 960,
+   "offer_total_due_last": 1130,
+   "due_series_daily": [
+    [
+     211,
+     960
+    ],
+    [
+     212,
+     964
+    ],
+    [
+     213,
+     972
+    ],
+    [
+     214,
+     982
+    ],
+    [
+     215,
+     985
+    ],
+    [
+     216,
+     1004
+    ],
+    [
+     217,
+     1004
+    ],
+    [
+     218,
+     1014
+    ],
+    [
+     219,
+     1023
+    ],
+    [
+     220,
+     1034
+    ],
+    [
+     221,
+     1040
+    ],
+    [
+     222,
+     1047
+    ],
+    [
+     223,
+     1048
+    ],
+    [
+     224,
+     1056
+    ],
+    [
+     225,
+     1059
+    ],
+    [
+     226,
+     1060
+    ],
+    [
+     227,
+     1067
+    ],
+    [
+     228,
+     1071
+    ],
+    [
+     229,
+     1082
+    ],
+    [
+     230,
+     1087
+    ],
+    [
+     231,
+     1088
+    ],
+    [
+     232,
+     1097
+    ],
+    [
+     233,
+     1108
+    ],
+    [
+     234,
+     1114
+    ],
+    [
+     235,
+     1114
+    ],
+    [
+     236,
+     1118
+    ],
+    [
+     237,
+     1121
+    ],
+    [
+     238,
+     1124
+    ],
+    [
+     239,
+     1129
+    ],
+    [
+     240,
+     1130
+    ]
+   ],
+   "plan_serves": 1200,
+   "plan_kinds": {
+    "review": 900,
+    "introduction": 300
+   },
+   "unique_practice_items_window": 916,
+   "unique_items_chain_1_240": 3365,
+   "top_repeated": [
+    [
+     "ja.lex.city.shina#comprehension-listening",
+     22
+    ],
+    [
+     "ja.orth.hira.rya#orthography-recognition",
+     14
+    ],
+    [
+     "ja.lex.admin.yoyaku-jima:recallmeaning",
+     14
+    ],
+    [
+     "ja.kanji.admin.hen:orthographyrecognition",
+     12
+    ],
+    [
+     "ja.lex.admin.maichi:recallmeaning",
+     11
+    ],
+    [
+     "ja.kanji.admin.kai:orthographyrecognition",
+     8
+    ],
+    [
+     "ja.kanji.admin.ki:orthographyrecognition",
+     5
+    ],
+    [
+     "ja.lex.transport.ryokou#recall-meaning",
+     4
+    ],
+    [
+     "ja.lex.transport.tabi#recall-meaning",
+     4
+    ],
+    [
+     "ja.lex.transport.kankou#recall-meaning",
+     2
+    ]
+   ],
+   "max_repeats": 22,
+   "repeat_items_gt2": 9,
+   "days_with_repeat_gt2": null
+  }
+ }
+}

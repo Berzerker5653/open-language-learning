@@ -1,0 +1,705 @@
+{
+ "pack": "ja",
+ "days_loaded": 30,
+ "coverage": {
+  "unique_item_ids_served": 902,
+  "unique_texts_seen": 3594,
+  "worklist_items": 3472,
+  "worklist_items_unchecked": 0,
+  "coverage_pct": 100.0,
+  "sample_missing": []
+ },
+ "failures": [
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.renraku-saki#comprehension-listening",
+   "detail": "[\"contact info\", \"れんらくさき\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.renraku-saki#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.henji#comprehension-listening",
+   "detail": "[\"reply\", \"へんじ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.henji#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.objects.hikouki#recall-meaning",
+   "detail": "[\"airplane\", \"ひこうき\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.objects.hikouki#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.jiko-shoukai#comprehension-listening",
+   "detail": "[\"self-introduction\", \"じこしょうかい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.jiko-shoukai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.setsumei-suru#comprehension-listening",
+   "detail": "[\"to explain\", \"せつめいします\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.setsumei-suru#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.tsutaeru#comprehension-listening",
+   "detail": "[\"to convey\", \"つたえる\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.tsutaeru#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.kiku#comprehension-listening",
+   "detail": "[\"to ask; to listen\", \"ききます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.kiku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.renraku-suru#comprehension-listening",
+   "detail": "[\"to contact\", \"れんらくします\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.renraku-suru#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.okuru#comprehension-listening",
+   "detail": "[\"to send\", \"おくる\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.okuru#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.aisatsu#comprehension-listening",
+   "detail": "[\"greeting\", \"あいさつ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.aisatsu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.ryokou#recall-meaning",
+   "detail": "[\"travel; outing\", \"りょこう\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.ryokou#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.yotei#comprehension-listening",
+   "detail": "[\"plan; schedule\", \"よてい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.yotei#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.denwa-wo-kakeru#comprehension-listening",
+   "detail": "[\"to call\", \"でんわを かけます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.denwa-wo-kakeru#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.denwa-wo-ukeru#comprehension-listening",
+   "detail": "[\"to answer the phone\", \"でんわを うけます\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.denwa-wo-ukeru#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.transport.tabi#recall-meaning",
+   "detail": "[\"journey; trip\", \"たび\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.transport.tabi#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.ji#comprehension-listening",
+   "detail": "[\"character\", \"じ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.ji#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.kanji#comprehension-listening",
+   "detail": "[\"kanji\", \"かんじ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.kanji#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.hiragana#comprehension-listening",
+   "detail": "[\"hiragana\", \"ひらがな\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.hiragana#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.katakana#comprehension-listening",
+   "detail": "[\"katakana\", \"かたかな\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.katakana#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.hatsuon#comprehension-listening",
+   "detail": "[\"pronunciation\", \"はつおん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.hatsuon#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.akusento#comprehension-listening",
+   "detail": "[\"accent\", \"あくせんと\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.akusento#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.kuchi#comprehension-listening",
+   "detail": "[\"mouth\", \"くち\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.kuchi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.kikikata#comprehension-listening",
+   "detail": "[\"way of listening\", \"ききかた\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.kikikata#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.yomikata#comprehension-listening",
+   "detail": "[\"way of reading\", \"よみかた\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.yomikata#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.kakikata#comprehension-listening",
+   "detail": "[\"way of writing\", \"かきかた\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.kakikata#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.hanashikata#comprehension-listening",
+   "detail": "[\"way of speaking\", \"はなしかた\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.hanashikata#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.kuchikomi#comprehension-listening",
+   "detail": "[\"word of mouth\", \"くちこみ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.kuchikomi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.tsuuyaku#comprehension-listening",
+   "detail": "[\"interpretation\", \"つうやく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.tsuuyaku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.bunpou#comprehension-listening",
+   "detail": "[\"grammar\", \"ぶんぽう\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.bunpou#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.goi#comprehension-listening",
+   "detail": "[\"vocabulary\", \"ごい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.goi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.taigi#comprehension-listening",
+   "detail": "[\"dialogue\", \"たいわ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.taigi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.mokuji#comprehension-listening",
+   "detail": "[\"table of contents\", \"もくじ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.mokuji#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication.hyouki#comprehension-listening",
+   "detail": "[\"notation\", \"ひょうき\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication.hyouki#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.moshi-moshi#comprehension-listening",
+   "detail": "[\"hello? (phone answer set phrase)\", \"もしもし\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.moshi-moshi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.dengon#comprehension-listening",
+   "detail": "[\"message (taken for someone)\", \"でんごん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.dengon#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.orikaesu#comprehension-listening",
+   "detail": "[\"to call back\", \"おりかえす\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.orikaesu#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.machigai-denwa#comprehension-listening",
+   "detail": "[\"wrong-number call\", \"まちがいでんわ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.machigai-denwa#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.rusuban-denwa#comprehension-listening",
+   "detail": "[\"voicemail\", \"るすばんでんわ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.rusuban-denwa#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.mou-ichido#comprehension-listening",
+   "detail": "[\"one more time\", \"もういちど\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.mou-ichido#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.tsutaeru#comprehension-listening",
+   "detail": "[\"to tell; to pass on\", \"つたえる\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.tsutaeru#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.wakarimashita#comprehension-listening",
+   "detail": "[\"understood (polite)\", \"わかりました\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.wakarimashita#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.deguchi#comprehension-listening",
+   "detail": "[\"exit\", \"でぐち\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.deguchi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.henji#comprehension-listening",
+   "detail": "[\"reply\", \"へんじ\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.henji#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.chikaku#comprehension-listening",
+   "detail": "[\"near; neighborhood\", \"ちかく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.chikaku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.ryousai#comprehension-listening",
+   "detail": "[\"got it (casual text reply)\", \"りょうかい\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.ryousai#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.torikeshi#comprehension-listening",
+   "detail": "[\"cancel; cancellation\", \"とりけし\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.torikeshi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.communication2.kyuu-you#comprehension-listening",
+   "detail": "[\"urgent matter\", \"きゅうよう\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.communication2.kyuu-you#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.admin.yoyaku#comprehension-listening",
+   "detail": "[\"reservation; appointment\", \"よやく\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.admin.yoyaku#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ja.lex.admin.yoyaku-jikan#comprehension-listening",
+   "detail": "[\"reservation time\", \"よやくじかん\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ja.lex.admin.yoyaku-jikan#comprehension-listening",
+   "detail": "choices changed across days"
+  }
+ ],
+ "warnings": [
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.leisure.utaimasu#recall-meaning",
+   "first_day": 211,
+   "surface": "うたいます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.rya#orthography-recognition",
+   "first_day": 211,
+   "surface": "りゃ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.film.ei#orthography-recognition",
+   "first_day": 211,
+   "surface": "映"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.communication.kiku#recall-meaning",
+   "first_day": 211,
+   "surface": "ききます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.health.komaru#recall-meaning",
+   "first_day": 215,
+   "surface": "こまります"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.tsu#orthography-recognition",
+   "first_day": 215,
+   "surface": "ツ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.e#orthography-recognition",
+   "first_day": 218,
+   "surface": "エ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.te#orthography-recognition",
+   "first_day": 223,
+   "surface": "テ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.ta#orthography-recognition",
+   "first_day": 223,
+   "surface": "タ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.communication2.wakarimashita#recall-meaning",
+   "first_day": 223,
+   "surface": "わかりました"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.ent.raibu#recall-meaning",
+   "first_day": 223,
+   "surface": "らいぶ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.ent.ballet#recall-meaning",
+   "first_day": 224,
+   "surface": "ばれえ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.wa#orthography-recognition",
+   "first_day": 226,
+   "surface": "ワ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.ent.channeru#recall-meaning",
+   "first_day": 226,
+   "surface": "ちゃんねる"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.ent.debyuu#recall-meaning",
+   "first_day": 228,
+   "surface": "でびゅう"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.kata.nu#orthography-recognition",
+   "first_day": 229,
+   "surface": "ヌ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.verbs.tabemasu#recall-meaning",
+   "first_day": 231,
+   "surface": "たべます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.pu#orthography-recognition",
+   "first_day": 232,
+   "surface": "ぷ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.orth.hira.pi#orthography-recognition",
+   "first_day": 232,
+   "surface": "ぴ"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.admin.hiharai#recall-meaning",
+   "first_day": 232,
+   "surface": "ひはらい"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.verbs.ikimasu#recall-meaning",
+   "first_day": 233,
+   "surface": "いきます"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.admin.shutsu-harai#recall-meaning",
+   "first_day": 233,
+   "surface": "しゅつはらい"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.food.bowl#recall-meaning",
+   "first_day": 234,
+   "surface": "ぼうる"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.admin.kyoufu-kin#recall-meaning",
+   "first_day": 235,
+   "surface": "きょうふきん"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.lex.narrative.shirimasu#recall-meaning",
+   "first_day": 237,
+   "surface": "しります"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.kiku#orthography-recognition",
+   "first_day": 237,
+   "surface": "聞"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.yomu#orthography-recognition",
+   "first_day": 238,
+   "surface": "読"
+  },
+  {
+   "check": "ja.lexicon.not-in-jmdict",
+   "item": "ja.kanji.kaeru#orthography-recognition",
+   "first_day": 240,
+   "surface": "帰"
+  }
+ ],
+ "rotating_letter_drills": {
+  "ja.orth.hira.rya#orthography-recognition": [
+   "rya",
+   "りゃ"
+  ],
+  "ja.orth.kata.u#orthography-recognition": [
+   "u",
+   "ウ"
+  ],
+  "ja.orth.kata.tsu#orthography-recognition": [
+   "tsu",
+   "ツ"
+  ],
+  "ja.orth.hira.ke#orthography-recognition": [
+   "ke",
+   "け"
+  ],
+  "ja.orth.hira.chu#orthography-recognition": [
+   "chu",
+   "ちゅ"
+  ],
+  "ja.orth.kata.o#orthography-recognition": [
+   "o",
+   "オ"
+  ]
+ },
+ "counts": {
+  "failures": 98,
+  "warnings": 28,
+  "rotating_letter_drills": 6
+ }
+}

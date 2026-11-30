@@ -1,0 +1,18 @@
+{
+ "ぎゃ": {
+  "orthography_tile_hits": 69,
+  "non_tile_occurrences": [],
+  "non_tile_total": 0
+ },
+ "にょ": {
+  "orthography_tile_hits": 70,
+  "non_tile_occurrences": [
+   [
+    227,
+    "practice_task",
+    "NO-CID"
+   ]
+  ],
+  "non_tile_total": 1
+ }
+}
