@@ -68,7 +68,7 @@ texts still kept in this directory.
   NonCommercial clause is present under either reading) — build-machine-only
   repair runtime for the clips the piper ladder could not fix; model bytes
   pinned in the manifest rows (`model_sha256
-  04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e`). Same
+04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e`). Same
   owner licensing decision applies.
 - **Retired TTS-bundled variant (ADR-0009, removed by ADR-0024):** espeak-ng
   (GPL-3.0, grapheme-to-phoneme data), Kokoro `kokoro-multi-lang-v1_0`
@@ -90,9 +90,9 @@ and travels with the pack: `manifest.yaml` declares a pack-level
 that the `audit-licenses` gate checks. The two reference packs as published at
 0.4.0 declare:
 
-| Pack                               | `content_license` | Additional inventory records                                                                              |
-| ---------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
-| `org.openlanguage.ja-jp.reference` | CC-BY-4.0         | two `derived-from-source` records at **CC-BY-SA-4.0** for the dictionary-sourced lexicon and kanji layers |
+| Pack                               | `content_license` | Additional inventory records                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `org.openlanguage.ja-jp.reference` | CC-BY-4.0         | two `derived-from-source` records at **CC-BY-SA-4.0** for the dictionary-sourced lexicon and kanji layers                                                                                                                                                                                                                                                                         |
 | `org.openlanguage.ru-RU.reference` | CC0-1.0           | original drafts and baked model output, plus a per-voice `model-output` inventory for the word-clip repair voices (piper ruslan **CC-BY-NC-SA-4.0**, irina **NOASSERTION/Unknown upstream**, denis+dmitri **CC0-1.0**; silero v5_6_ru **CC-BY-NC-SA-4.0**) — the NonCommercial layers are an open owner licensing decision (`state/evidence/FIX-RU-VOICE-LICENSE-001/finding.md`) |
 
 The ja-JP ShareAlike records cover headword forms, kana/kanji forms and readings
