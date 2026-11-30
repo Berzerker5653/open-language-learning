@@ -1,0 +1,8 @@
+{"id": "ja.lex.communication.app", "status": "ok", "ratio": 1.0, "text": "アプリ", "heard": "アプリ"}
+{"id": "ja.lex.communication.hatsuon", "status": "ok", "ratio": 1.0, "text": "はつおん", "heard": "はつおん"}
+{"id": "ja.lex.communication.hatsuon", "status": "ok", "ratio": 1.0, "text": "はつおん", "heard": "はつおん"}
+{"id": "ja.lex.communication.intoneeshon", "status": "ok", "ratio": 0.84, "text": "インターナショナル", "heard": "インターテーショナル"}
+{"id": "ja.lex.admin.yakusu", "status": "ok", "ratio": 1.0, "text": "やくす", "heard": "訳す"}
+{"id": "ja.lex.city.mibai", "status": "MISMATCH", "ratio": 0.33, "text": "みまい", "heard": "見栄え"}
+{"id": "ja.sent.learn-by-listening", "status": "ok", "ratio": 1.0, "text": "きいて おぼえます。", "heard": "聞いて覚えます"}
+{"id": "ja.sent.report-address", "status": "ok", "ratio": 0.9, "text": "やくばで じゅうしょを かきます。", "heard": "役場で重傷をかけます"}

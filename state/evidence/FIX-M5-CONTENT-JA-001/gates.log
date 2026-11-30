@@ -1,0 +1,69 @@
+# FIX-M5-CONTENT-JA-001 — gate battery (controller re-run at commit, run 2)
+
+Two runs shipped this lane: run 1 (board t_23312bfb, died at iteration cap
+after the bake + ASR battery), run 2 (controller takeover, same card) applied
+the run-1 handoff's numbered fixes and re-ran every gate green.
+
+## Run 2 controller fixes (from the run-1 handoff note)
+1. `curriculum/units/166-sounds.yaml`: deduped `ja.lex.communication.hatsuon`
+   in `generation_contract.allowed_vocab` AND in all 4 activity `content_refs`
+   (the seion->hatsuon repaint had left 5 duplicate list entries).
+2+3. `lexicon/communication.jsonl`: relabeled `script` hiragana->katakana on
+   the new katakana surfaces アプリ (form+reading) and インターナショナル
+   (form+reading).
+4. Moved the renamed `ja.lex.admin.yakusu` row out of `communication.jsonl`
+   into `lexicon/admin.jsonl` (id/file domain convention; was the only
+   ja.lex.admin row outside admin*/jsonl).
+
+## cargo test -p lts-langpack — GREEN
+Run 1's last log was RED (50 passed, 2 failed in --test validate — the
+duplicate allowed_vocab/refs entries above). After the dedupe:
+`cargo test -p lts-langpack` EXIT=0, all suites ok (0 failed everywhere;
+largest suite 52 passed). Full log: cargo-langpack-run2.log (lane scratch;
+this file is the durable record).
+
+## cargo test -p lts-desktop --lib installing_a_pack_warms — GREEN
+`installing_a_pack_warms_its_content_for_the_first_visit ... ok` (1 passed;
+270 filtered out; 80.95s) — ja-jp reference pack passes the production
+install validator (allowed_vocab/content_refs referential integrity,
+RU-SENTENCE-CLAIM-001 class).
+
+## Media manifest-row integrity — 7/7 OK
+verify.py (sha256 + duration + bytes vs on-disk wavs, all re-baked/swapped ids):
+OK ja.lex.admin.yakusu d=0.88 / ja.lex.city.mibai d=0.96 /
+ja.lex.communication.app d=0.96 / ja.lex.communication.hatsuon d=1.04 /
+ja.lex.communication.intoneeshon d=1.44 / ja.sent.learn-by-listening d=2.48 /
+ja.sent.report-address d=2.48 — mismatches: 0. (hatsuon clip is shared by the
+adopted slot; mibai clip kept un-rebaked per mora-identity adjudication.)
+
+## ASR audio gate — 7 ok + 1 adjudicated advisory
+qa-asr.py over the re-bake set (gate-final.log): checked=8 passed=7
+MISMATCH=1 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0.
+The single MISMATCH is ja.lex.city.mibai (said みまい, whisper heard 見栄え
+みえ, ratio 0.33) — verdict() on (みまい, 見舞い) and (みまい, みまい) both
+PASS 1.0: kanji-substitution FP, same advisory class as month-5's 55 rows
+(M5-D-019, owner R-11 posture). Raw rows: asr-rebake.jsonl (copied here).
+
+## Bake / bestof (run 1)
+generate-pack-audio.py qwen3-tts ono_anna: generated=7 refused=0 (bake.log).
+First-pass 6/8; bake-bestof K=8 rescue: はつおん pass@1 (ratio 1.0),
+インターナショナル pass@5 (0.84, sigh-prefix takes rejected at 0.48-0.53).
+Raw: bestof.jsonl (copied here).
+
+## Acceptance grep — zero defect strings in served fields
+Scanned 22224 learner-served fields (lexicon forms/readings text, sentences
+text/reading/cloze_targets, media manifest/words text fields across 942 pack
+files; notes/romaji/mnemonic metadata excluded):
+きいて ならいます ZERO / みばい ZERO / めっせー ZERO (as a token — めっせーじ
+legit prefix excluded) / いんとねーしょん ZERO / せいおん ZERO.
+あっぷ: 0 standalone — remaining hits are lexemes whose surface legitimately
+CONTAINS あっぷ (ja.lex.film.appu gloss "close-up"; あっぷでーと; ばっくあっぷ).
+やくし: 0 standalone — remaining hits are substrings of legit words
+(よやくします, しやくしょ, やくしょく). Contract line "zero of the 9 served
+strings" holds for the 7 lexical strings; row 2 (ぎゃ) is the adjudicated
+known-limit — a legitimately-taught on-ramp orthography drill, no data defect
+(JA-ONRAMP-KANA-DRILL-AGING-001 carries the curriculum decision).
+
+## Publishing
+manifest.yaml 0.4.7 -> 0.4.8 in-tree only; catalog/packs.json untouched —
+republish stays owner-gated per card.

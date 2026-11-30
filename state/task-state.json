@@ -4217,12 +4217,14 @@
       ]
     },
     "FIX-M5-CONTENT-JA-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-11-29",
-      "notes": "P2 from M5-D-005: nine controller-passed JA word/collocation defects served days 121-150 (みばい reading, あっぷ/めっせー/いんとねーしょん non-words, ぎゃ bare-mora drill, post-office collocation, せいおん label, やくし stem, きいてならいます te-form). Fix at pack source + media re-bake where audio-bearing; publish owner-gated.",
+      "notes": "SHIPPED 2026-11-29 (board t_23312bfb, 2 runs): 7/9 rows fixed at pack source, row 6 already-clean, row 2 (bare-mora ぎゃ) shipped as adjudicated known-limit (legit on-ramp drill; JA-ONRAMP-KANA-DRILL-AGING-001 owns the curriculum decision). Pack 0.4.7->0.4.8 in-tree; republish owner-gated. Two follow-up cards created (intonation lesson gap + kana-drill aging decision).",
       "evidence": [
         "state/notes/FIX-M5-CONTENT-JA-001.md",
+        "state/evidence/FIX-M5-CONTENT-JA-001/gates.log",
+        "state/evidence/FIX-M5-CONTENT-JA-001/lane-report.md",
         "state/evidence/LEARNER-REVIEW-M5-001/defect-ledger.md"
       ]
     },
@@ -4253,6 +4255,24 @@
       "evidence": [
         "state/notes/RU-ASR-REPAIR-001.md",
         "state/evidence/LEARNER-REVIEW-M6-001/sim/asr-ru-recheck.jsonl"
+      ]
+    },
+    "JA-INTONATION-LESSON-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "Follow-up from FIX-M5-CONTENT-JA-001 (M5-D-005 row 7): the contract-prescribed surface left a teaching gap — pack lost its only intonation vocab row; pick one of the two options in the notes file.",
+      "evidence": [
+        "state/notes/JA-INTONATION-LESSON-001.md"
+      ]
+    },
+    "JA-ONRAMP-KANA-DRILL-AGING-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "Follow-up from FIX-M5-CONTENT-JA-001 (M5-D-005 row 2) + LEARNER-REVIEW-M5-001 M5-D-011: on-ramp kana/letter drills age into late-curriculum practice review; curriculum-owner decision with a separate follow-through card, per notes file.",
+      "evidence": [
+        "state/notes/JA-ONRAMP-KANA-DRILL-AGING-001.md"
       ]
     }
   },

@@ -4455,6 +4455,29 @@ tasks:
   - "pack version bump + verification grep: zero of the flagged strings in a fresh served-text sample; gates.log under state/evidence/FIX-M6-CONTENT-JA-001/"
   - "publishing stays owner-gated (this card ships the fix lane only)"
   required_for_desktop_1_0: false
+- id: JA-INTONATION-LESSON-001
+  milestone: M11
+  priority: P3
+  title: Restore intonation teaching to unit 166-sounds (surface from jmdict headword verbatim, or recast the lesson and move the international row)
+  dependencies: []
+  read_first:
+  - state/notes/JA-INTONATION-LESSON-001.md
+  acceptance:
+  - "one of the two options in state/notes/JA-INTONATION-LESSON-001.md is picked and recorded in that file"
+  - "the chosen shape lands with lexicon/unit yaml edits plus one media bake where audio is added"
+  - "cargo test -p lts-langpack green plus the desktop pack-install test green"
+  required_for_desktop_1_0: false
+- id: JA-ONRAMP-KANA-DRILL-AGING-001
+  milestone: M11
+  priority: P3
+  title: Decide whether on-ramp kana/letter drills age out of the weak-skill review rotation (curriculum decision, engine or rubric follow-through)
+  dependencies: []
+  read_first:
+  - state/notes/JA-ONRAMP-KANA-DRILL-AGING-001.md
+  acceptance:
+  - "the curriculum-owner decision is recorded in state/notes/JA-ONRAMP-KANA-DRILL-AGING-001.md"
+  - "the follow-through for the chosen option is created as its own card (engine gate or rubric re-pin), never done silently"
+  required_for_desktop_1_0: false
 - id: LEARNER-REVIEW-M7-001
   milestone: M11
   priority: P2
@@ -4790,6 +4813,8 @@ execution_scope:
   - LEARNER-REVIEW-M6-001
   - FIX-RU-STRESS-TABLE-001
   - FIX-M5-CONTENT-JA-001
+  - JA-INTONATION-LESSON-001
+  - JA-ONRAMP-KANA-DRILL-AGING-001
   - FIX-M6-CONTENT-JA-001
   - LEARNER-REVIEW-M7-001
   - RU-ASR-REPAIR-001
