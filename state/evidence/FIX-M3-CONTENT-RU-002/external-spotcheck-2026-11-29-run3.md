@@ -97,3 +97,25 @@ each row carries its own citation; class `VERIFIED`, never silent `SUPPORTED`)
 'VERIFIED': 23, 'VIOLATION': 58}` → `gate OK: 0 new violations (58 allowlisted)`;
 unit tests OK; table invariant OK (104239 surfaces, 11 ground-truth rows exact).
 Allowlist 81 → **58 rows / 33 unique tokens** (was 156 at run 1, 93 at run 2).
+
+## APPENDED at run close — the paced gramota batch finished (all HTTP 200)
+
+Re-running the RUN 4 retry list through the paced reader returned marked
+headwords for three of the deferred tokens, and confirmed one retirement:
+
+| word queried | gramota marked form(s) | consequence for RUN 4 |
+|---|---|---|
+| гарантированный | `гаранти́рованный` | row CORRECT → retire via a lemma-scoped sidecar row (`гарантировать`) |
+| флуктуация | `флуктуа́ция` | row CORRECT → retire via a lemma-scoped row (`флуктуация`); the variant head `флюктуация` was never the problem |
+| полномочия | `полномо́чие` **and** `полномóчия` | BOTH variants attested; the row is a licensed variant → retire as variant norm, note it |
+| петля | `пе́тля` + `петля́` (+ `пе́тлям`) | re-confirms the пе́тля licence shipped this run |
+| голоса / времена | `голоса́` / `времена́` | re-confirm both licences shipped this run |
+| антигерой | `антигеро́й` | confirms the RUN 2 row-error call (`антиге́рой` row is wrong; the instrument form must follow `антигеро́ем`) |
+| отлив / замер | `отлива́ть` / `замере́ть` | INCONCLUSIVE — the pages resolved to the VERB, not the noun the pack teaches. RUN 4 must query the noun headword (or read the noun's own dictionary page), not the infinitive. |
+| сдержанный, раньше, старше, кажется, данные, нужен, устав, это, короче, слаще, шире, маркер | `NO-MARKED-FORM` | reader got no marked headword from these pages; that is a reader/target miss, **not** evidence of absence (the same reader did extract `ЭТО́`-class and `ЗАКОНОПРОЕКТ`-class headwords elsewhere). Treat as still-unverified. |
+
+Re-audit of my own `ря́ды` licence (integrity check before RUN 4 consumes it):
+the `ряды` query page marks only `ряды́`, while the `ряд` page marks
+stem-stressed `ря́да`. Both observations are now recorded in the sidecar row's
+`note` so a reviewer sees exactly which lookups back the licence; the
+military-only reading of `ряды́` is unchanged.
