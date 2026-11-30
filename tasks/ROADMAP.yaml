@@ -4564,6 +4564,37 @@ tasks:
   - "residual-uncertainty manifest shipped; LEARNER-REVIEW-M10-001 created with this same contract"
   - "gates.log under state/evidence/LEARNER-REVIEW-M9-001/"
   required_for_desktop_1_0: false
+- id: LEARNER-REVIEW-M10-001
+  milestone: M11
+  priority: P2
+  title: Audit the full Month-10 learner experience (days 271-300 simulated daily use, RU + JA) - same frozen contract, scoped by M9 defect distribution (republish-window confirmations + pool-escalation follow-through)
+  dependencies: []
+  read_first:
+  - state/notes/LEARNER-REVIEW-M10-001.md
+  - state/notes/LEARNER-REVIEW-M1-001.md
+  acceptance:
+  - "journey-sim logs enumerate days 271-300 content for both packs and form the audit worklist, with novelty chained across the full 300-day walk"
+  - "mechanical pass (lexicon/stress/kanji/ASR/answer-key) at 100% coverage of the enumerated set with archived logs"
+  - "fresh-context reviewer verdicts per prose chunk, author and reviewer in separate lanes; ja and ru separate; every stress claim controller-adjudicated before the ledger (M4-D-012 rule + M8 rubric citing table placements and jmdict entries)"
+  - "defects ledger with severity + disposition; every blocker fixed in-card or in a named follow-up card"
+  - "residual-uncertainty manifest shipped; LEARNER-REVIEW-M11-001 created with this same contract"
+  - "gates.log under state/evidence/LEARNER-REVIEW-M10-001/"
+  required_for_desktop_1_0: false
+- id: POOL-DEPTH-AUDIT-001
+  milestone: M11
+  priority: P1
+  title: Diagnose RU/JA content-supply depth after the month-9 escalations (RU textnew 533 below the 550 floor, JA novelty troughs 0/0/1/1 below band plus nonreview queue throttling)
+  dependencies: []
+  read_first:
+  - state/notes/POOL-DEPTH-AUDIT-001.md
+  - state/evidence/LEARNER-REVIEW-M9-001/experience-review.md
+  - state/evidence/LEARNER-REVIEW-M9-001/residual-uncertainty.md
+  acceptance:
+  - "pool census json + runway projection table for both packs under state/evidence/POOL-DEPTH-AUDIT-001/"
+  - "root-cause writeup for the ja nonreview throttle with sim-log evidence citations"
+  - "supply-cadence memo stating minimum monthly new-row counts to keep RU textnew above 550 and JA troughs inside the 2-3 band"
+  - "follow-up content-supply cards created (not authored) only if measured runway is under two months for either pack; gates.log shipped; no publish or tag"
+  required_for_desktop_1_0: false
 - id: FIX-M7-CONTENT-JA-001
   milestone: M11
   priority: P2
@@ -4920,6 +4951,8 @@ execution_scope:
   - LEARNER-REVIEW-M8-001
   - FIX-M7-CONTENT-JA-001
   - LEARNER-REVIEW-M9-001
+  - LEARNER-REVIEW-M10-001
+  - POOL-DEPTH-AUDIT-001
   - FIX-M8-CONTENT-JA-001
   - RU-ASR-REPAIR-001
   - TODAY-SLIM-001
