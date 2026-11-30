@@ -1,0 +1,231 @@
+{
+ "run": "M8",
+ "adjudicated_by": "controller (default profile)",
+ "raw_fix_claims": 25,
+ "valid_new": 23,
+ "existing_queue": 1,
+ "controller_reclass_known_limit": 1,
+ "fp": 0,
+ "quote_integrity": "25/25 lane-quoted strings FOUND verbatim in served raw bytes (vs M7 14/36 fp); rubric hardening + mandatory lookup-paste worked",
+ "counts_by_pack": {
+  "ru": {
+   "ok": 1522,
+   "fix_raw": 8,
+   "known_limit_lane": 268,
+   "valid_new": 7,
+   "existing_queue": 1,
+   "reclass": 0
+  },
+  "ja": {
+   "ok": 1385,
+   "fix_raw": 17,
+   "known_limit_lane": 16,
+   "valid_new": 16,
+   "existing_queue": 0,
+   "reclass": 1
+  }
+ },
+ "m7_correction": "EXTERNAL-SPOTCHECK M7 \"jmdict: のうほうしょ is a variant\" contradicted by direct jmdict scan (納付書 kana [のうふしょ] only); M8 lane flag upheld",
+ "rows": [
+  {
+   "pack": "ja",
+   "item": 150,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "とうか glossed 'the tenth (day)': jmdict とうか 12 entries none 'tenth'; 十日→とおか (quoted in lane verdict)",
+   "class": "wrong-reading"
+  },
+  {
+   "pack": "ja",
+   "item": 224,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "来月十日に引っ越します read as とうか (same defect, second surface)",
+   "class": "wrong-reading"
+  },
+  {
+   "pack": "ja",
+   "item": 334,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "ほけんじょう jmdict-0; 保険証→ほけんしょう",
+   "class": "wrong-reading"
+  },
+  {
+   "pack": "ja",
+   "item": 369,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "のうほうしょ — CONTROLLER CORRECTION of M7 spotcheck ('variant' claim): jmdict 納付書 kana [のうふしょ] ONLY, no variant kana; surface unattested",
+   "class": "wrong-reading"
+  },
+  {
+   "pack": "ja",
+   "item": 392,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "same pack reading row as 369 (second item)",
+   "class": "wrong-reading"
+  },
+  {
+   "pack": "ja",
+   "item": 445,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "とらいおん jmdict-0; lion=らいおん",
+   "class": "nonword/typo"
+  },
+  {
+   "pack": "ja",
+   "item": 641,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "ちゅ standalone tile jmdict-0; home_state set にわ/だいどころ/みず → つち",
+   "class": "nonword/tile"
+  },
+  {
+   "pack": "ja",
+   "item": 680,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "コーヒーは国がありますか broken coinage (imported?) — controller native-judgement class",
+   "class": "foreigner-talk"
+  },
+  {
+   "pack": "ja",
+   "item": 960,
+   "text": "",
+   "verdict": "known-limit",
+   "evidence": "お金を戻す for refund borderline-colloquial; unsure→known-limit; surfaced as owner note",
+   "class": "collocation"
+  },
+  {
+   "pack": "ja",
+   "item": 1072,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "____で気を中止します frame — 中止 object must be an event (jmdict gloss quoted)",
+   "class": "collocation"
+  },
+  {
+   "pack": "ja",
+   "item": 1096,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "ぱてん 'roller skates' jmdict-0; pack src lexicon/sports.jsonl ja.lex.sports.paten verified",
+   "class": "nonword"
+  },
+  {
+   "pack": "ja",
+   "item": 1104,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "よがで気を中止します — same frame, full sentence",
+   "class": "collocation"
+  },
+  {
+   "pack": "ja",
+   "item": 1173,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "ますーじ jmdict-0; pack src primary form literally ますーじ (ai-drafted). DISTINCT from R-10 katakana-policy class: correct rendering まっさーじ; めっせーじ family unaffected",
+   "class": "nonword"
+  },
+  {
+   "pack": "ja",
+   "item": 1192,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "きょうふきん 'tuition' jmdict-0; 授業料→じゅぎょうりょう",
+   "class": "nonword"
+  },
+  {
+   "pack": "ja",
+   "item": 1305,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "さげんを はなしました 'advice' — jmdict さげん only 左舷; pack itself serves くげん elsewhere",
+   "class": "wrong-reading"
+  },
+  {
+   "pack": "ja",
+   "item": 1390,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "'…きお が あがりました' jmdict きお-0; 気温→きおん (ja.sent.climate-lowest; audio manifest baked)",
+   "class": "truncation/nonword"
+  },
+  {
+   "pack": "ja",
+   "item": 1391,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "さいてい きお — 最低気温→さいていきおん (same source row)",
+   "class": "truncation/nonword"
+  },
+  {
+   "pack": "ru",
+   "item": 161,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "выхо́дные as 'weekend' → nominal выходны́е (base not in Zalizniak heads; dictionary fallback allowed by tool note; homograph вы́ходные данные exists — fix lane must re-stress the lexeme)",
+   "class": "stress"
+  },
+  {
+   "pack": "ru",
+   "item": 357,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "'Это ______ да.' template ungrammatical as served (tag да needs comma+?) — controller native-judgement class",
+   "class": "template"
+  },
+  {
+   "pack": "ru",
+   "item": 552,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "крова́ть = transposition of кровать",
+   "class": "nonword/typo"
+  },
+  {
+   "pack": "ru",
+   "item": 610,
+   "text": "",
+   "verdict": "existing-queue",
+   "evidence": "'Хорошее утро, наша кошка.' — Хорошее утро calque already a FIX-M3-RU-002 addendum-3 row (26 hits/16d M8 exposure)",
+   "class": "register"
+  },
+  {
+   "pack": "ru",
+   "item": 901,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "Се́годня claimed placement 2 vs table [[4]] (сего́дня); raw-bytes verified; today-check passed because LEXICON row is correct — sentence-template marking wrong; recommend extending check coverage to sentences",
+   "class": "stress"
+  },
+  {
+   "pack": "ru",
+   "item": 927,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "same served string second item (same ruling)",
+   "class": "stress"
+  },
+  {
+   "pack": "ru",
+   "item": 1565,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "обяза́нности: base not in table; ru.wiktionary paradigm обя́занности + gramota",
+   "class": "stress"
+  },
+  {
+   "pack": "ru",
+   "item": 1588,
+   "text": "",
+   "verdict": "valid",
+   "evidence": "де́длайн: post-2010 loanword, not in Zalizniak; gramota дедла́йн",
+   "class": "stress"
+  }
+ ]
+}

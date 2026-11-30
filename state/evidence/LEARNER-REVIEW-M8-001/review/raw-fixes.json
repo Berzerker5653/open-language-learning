@@ -1,0 +1,127 @@
+[
+ {
+  "file": "ja-007",
+  "item": 150,
+  "text": "item 150: fix: \"とうか\" glossed \"the tenth (day)\" is a wrong reading — the tenth of the month is とおか; lookup `m8_lookup.py jmdict \"とうか\"` returns 12 entries (刀下/等価/透過/投下/糖化/灯下/桃花/登科/糖菓/頭花/等化…), none \"tenth (day)\"; lookup `m8_lookup.py jmdict \"十日\"` returns kanji [\"１０日\",\"十日\",\"一〇日\"] kana [\"とおか\"] gloss [\"10th day of the month\",\"ten days\"] — correct the surface/reading to とおか"
+ },
+ {
+  "file": "ja-010",
+  "item": 224,
+  "text": "item 224: fix: \"らいげつとうかにひっこします。\" misreads 十日 (kanji display 来月十日に引っ越します) as とうか; lookup `m8_lookup.py jmdict \"とうか\"` returns 12 entries (刀下/等価/透過/投下/糖化/灯下/桃花/登科/糖菓/頭花/等化…), none \"tenth (day)\"; lookup `m8_lookup.py jmdict \"十日\"` returns kanji [\"１０日\",\"十日\",\"一〇日\"] kana [\"とおか\"] gloss [\"10th day of the month\",\"ten days\"] — reading must be らいげつとおかにひっこします。"
+ },
+ {
+  "file": "ja-014",
+  "item": 334,
+  "text": "item 334: fix: \"ほけんじょう\" is a wrong reading — lookup `m8_lookup.py jmdict \"ほけんじょう\"` returns entries: 0, hits: []; lookup `m8_lookup.py jmdict \"保険証\"` returns kanji [\"保険証\"] kana [\"ほけんしょう\"] gloss [\"insurance card\"] — correct the surface to ほけんしょう (the pack itself uses ほけんしょう in item 333 and in ja.sent.insurance-card)"
+ },
+ {
+  "file": "ja-016",
+  "item": 369,
+  "text": "item 369: fix: served reading \"のうほうしょ\" (in \"こののうほうしょはここではらえますか。\") is unattested — jmdict query \"のうほうしょ\" prints entries=0 and query \"農法書\" prints entries=0 (so it is NOT a compound-variant reading); the d213 pay-bills context (cf. item 393 \"はい、りょうしゅうしょです。\") shows the word is 納付書 — jmdict: 納付書／のうふしょ gloss \"statement of payment (delivery)\"; suggest \"のうふしょ\""
+ },
+ {
+  "file": "ja-017",
+  "item": 392,
+  "text": "item 392: fix: served \"のうほうしょ\" is an unattested reading — jmdict \"のうほうしょ\" prints entries=0 and \"農法書\" prints entries=0 (no compound carries this reading); d213 is a pay-bills unit (cf. 領収書, 請求書-style items), the payment slip is 納付書 — jmdict: 納付書／のうふしょ gloss \"statement of payment (delivery)\"; suggest \"のうふしょ\""
+ },
+ {
+  "file": "ja-019",
+  "item": 445,
+  "text": "item 445: fix: served \"とらいおん\" is not a word — jmdict \"とらいおん\" prints entries=0; the vocabulary-level item is \"lion\", jmdict headword (kana-only) ライオン gloss \"lion (Panthera leo)\", whose all-hiragana loanword form in this pack's style is \"らいおん\"; suggest \"らいおん\""
+ },
+ {
+  "file": "ja-027",
+  "item": 641,
+  "text": "item 641: fix: served \"ちゅ\" is not a Japanese word — jmdict \"ちゅ\" prints entries=0; it cannot be a surface of any word; most plausible intended item given the d217 home_state set (にわ/だいどころ/みず) is dirt/soil — jmdict: 土、地／つち、つし gloss \"earth, soil, dirt\"; suggest \"つち\" (intent not 100% certain, but the served form is certainly wrong)"
+ },
+ {
+  "file": "ja-029",
+  "item": 680,
+  "text": "item 680: fix: served \"こーひーはこくがありますか。\" is a broken coinage a learner will reproduce — \"国\" is read くに for country (jmdict: 国、邦／くに gloss \"country, state, region\"), and \"コーヒーは国がありますか\" (\"coffees have countries?\") is never said by a native; the natural question asks the producing area — jmdict: 産地／さんち gloss \"producing area, place of origin, growing district\"; suggest \"こーひーの さんち(産地)は どこですか。\""
+ },
+ {
+  "file": "ja-040",
+  "item": 960,
+  "text": "item 960: fix: served line \"お金を戻してもらえますか。\" uses 戻す for a refund; jmdict 戻す/もどす glosses \"to put back; to return; to give back; to restore (to a previous state...); to vomit\" — no money-refund sense; refund needs 返す: \"お金を返してもらえますか。\" — jmdict 返す/かえす sense 3 gloss \"to pay back\" — refund collocation evidenced"
+ },
+ {
+  "file": "ja-045",
+  "item": 1072,
+  "text": "item 1072: fix: served frame \"______で きを ちゅうしします。\" pairs 気 with 中止, not a valid collocation — jmdict 中止/ちゅうし glosses \"interruption; discontinuance; suspension; stoppage; cancellation (of a planned event); calling off\" (vt), whose object is a planned event, never 気; suggest filling the slot so the object of 中止 is an event, e.g. \"______で けいかくを ちゅうしします。\""
+ },
+ {
+  "file": "ja-046",
+  "item": 1096,
+  "text": "item 1096: fix: served \"ぱてん\" (pack entry ja.lex.sports.paten, gloss \"roller skates\") is not a word — lookup `m8_lookup.py jmdict \"ぱてん\"` prints entries=0; \"roller skates\" is attested — jmdict: []／ローラースケート, ローラー・スケート gloss [\"roller skating\",\"roller skates\"]; suggest \"ろーらーすけーと\" (all-hiragana loanword style of this chunk) or katakana \"ローラースケート\""
+ },
+ {
+  "file": "ja-046",
+  "item": 1104,
+  "text": "item 1104: fix: served \"よがで きを ちゅうしします。\" pairs 気 with 中止, not a valid collocation — jmdict 中止／ちゅうし glosses \"interruption; discontinuance; suspension; stoppage\" and \"cancellation (of a planned event); calling off\" (n/vs/vt), whose object is an event/activity, never 気; suggest making the activity itself the object, e.g. \"よがを ちゅうしします。\""
+ },
+ {
+  "file": "ja-049",
+  "item": 1173,
+  "text": "item 1173: fix: served \"ますーじ\" (pack entry ja.lex.sports.massaji, gloss \"massage\") places the long vowel in the wrong syllable and is unattested — lookup `m8_lookup.py jmdict \"ますーじ\"` prints entries=0; the dictionary headword is jmdict: []／マッサージ, マサージュ gloss [\"massage\"] (n/vs/vt), i.e. the long vowel sits before ジ, not after マ; suggest \"ますさーじ\" (all-hiragana loanword style of this chunk; jmdict surface マッサージ)"
+ },
+ {
+  "file": "ja-050",
+  "item": 1192,
+  "text": "item 1192: fix: served \"きょうふきん\" (pack entry ja.lex.admin.kyoufu-kin, gloss \"tuition\") is not a word — lookup `m8_lookup.py jmdict \"きょうふきん\"` prints entries=0; \"tuition\" is attested — jmdict: 授業料／じゅぎょうりょう gloss [\"tuition fee\",\"course fee\"]; suggest \"じゅぎょうりょう\""
+ },
+ {
+  "file": "ja-055",
+  "item": 1305,
+  "text": "item 1305: fix: served \"ともだち に さげん を はなしました。\" (pack entry ja.sent.give-advice, gloss \"I spoke advice to my friend\") uses さげん, which carries no \"advice\" reading — lookup `m8_lookup.py jmdict \"さげん\"` returns only 左舷／さげん gloss [\"port (left side of vessel)\"]; the intended word is 苦言 — jmdict: 苦言／くげん gloss [\"candid advice\",\"frank advice\",\"honest opinion\"] (the pack's own vocabulary item 1300 in this same chunk serves くげん); suggest \"ともだち に くげん を はなしました。\""
+ },
+ {
+  "file": "ja-058",
+  "item": 1390,
+  "text": "item 1390: fix: cloze fragment \"きこう の へんか で ______ きお が あがりました。\" carries \"きお が あがりました\", and きお is not a temperature word — lookup `m8_lookup.py jmdict \"きお\"` prints entries=0; the word is 気温 and requires the final ん — jmdict: 気温／きおん gloss [\"(air) temperature\"]; suggest the fragment as \"きこう の へんか で ______ きおん が あがりました。\""
+ },
+ {
+  "file": "ja-058",
+  "item": 1391,
+  "text": "item 1391: fix: served \"きこう の へんか で さいてい きお が あがりました。\" contains \"さいてい きお\" — lookup `m8_lookup.py jmdict \"きお\"` prints entries=0 (no temperature word きお); jmdict: 気温／きおん gloss [\"(air) temperature\"] and 最低気温／さいていきおん gloss [\"minimum temperature\",\"lowest temperature\",\"(today's) low\"] — the final ん is required; suggest \"きこう の へんか で さいてい きおん が あがりました。\""
+ },
+ {
+  "file": "ru-007",
+  "item": 161,
+  "text": "item 161: fix: served \"выхо́дные\" (stress on -хо-) has no attested support — the only recorded plural stress is выходны́е; lookup stress \"выхо́дные\" printed table_placements_for_base: [] — base \"выходные\" is not in the table so the table cannot corroborate; used ru.wiktionary instead (page \"выходной\", section \"(существительное)\"): \"{{transcriptions-ru|выходно́й|выходны́е}}\" — contradiction: served stress on -хо- appears in neither the dictionary headword nor any variant; correct form: \"выходны́е\""
+ },
+ {
+  "file": "ru-015",
+  "item": 357,
+  "text": "item 357: fix: served cloze fragment \"Это ______ да.\" is not well-formed around the blank — a sentence-final tag \"да\" requires a preceding comma (and normally a \"?\"), and the conjunction reading of \"да\" would need a following predicate after the blank; suggest \"Это ______, да?\""
+ },
+ {
+  "file": "ru-023",
+  "item": 552,
+  "text": "item 552: fix: served \"крова́ть\" is not a Russian word — letters transposed; the noun is \"кровать\" (bed); correct form: \"кровать\" (its stress mark on -ва- was itself correct)"
+ },
+ {
+  "file": "ru-026",
+  "item": 610,
+  "text": "item 610: fix: served \"Хорошее утро, наша кошка.\" is not natural Russian — the morning greeting is \"Доброе утро\", and a fronted evaluative \"Хорошее утро, ...\" cannot take the trailing noun tag \"наша кошка\" as a well-formed sentence; suggest \"Доброе утро, наша кошка!\""
+ },
+ {
+  "file": "ru-038",
+  "item": 901,
+  "text": "item 901: fix: served sentence stresses \"Се́годня\" on -е-; lookup stress \"Се́годня\" printed table_placements_for_base: [[4]] for the served base \"сегодня\" — placement 4 is the -о- (\"сего́дня\") so the served claimed placement 2 contradicts the table; proposed-form lookup \"сего́дня\" prints table_placements_for_base: [[4]] corroborating; suggest \"Сего́дня хо́лодно и сне́г идёт.\""
+ },
+ {
+  "file": "ru-039",
+  "item": 927,
+  "text": "item 927: fix: served sentence stresses \"Се́годня\" on -е-; lookup stress \"Се́годня\" printed table_placements_for_base: [[4]] for the served base \"сегодня\" — placement 4 is the -о- (\"сего́дня\") so the served claimed placement 2 contradicts the table; proposed-form lookup \"сего́дня\" prints table_placements_for_base: [[4]] corroborating; suggest \"Сего́дня хо́лодно, на́дену пальто́.\""
+ },
+ {
+  "file": "ru-066",
+  "item": 1565,
+  "text": "item 1565: fix: served \"обяза́нности\" puts stress on -за́- (lookup stress \"обяза́нности\" printed \"claimed_placements\": [5], \"base\": \"обязанности\", \"table_placements_for_base\": [] — base not in the Zalizniak table so it cannot corroborate; used ru.wiktionary instead: page \"обязанности\" inflection table, именительный / множественное число = \"обя́занности\" (placement 3), corroborated by gramota.ru (gramota.ru/meta/obyazannost headword \"обя́занност...\") — the noun обя́занность is stressed on -зя- in every form, so the served placement 5 contradicts both dictionaries; correct form: \"обя́занности\""
+ },
+ {
+  "file": "ru-067",
+  "item": 1588,
+  "text": "item 1588: fix: served \"де́длайн\" puts stress on the first syllable (lookup stress \"де́длайн\" printed \"claimed_placements\": [2], \"base\": \"дедлайн\", \"table_placements_for_base\": [] — base not in the Zalizniak table so it cannot corroborate; used gramota.ru instead: https://gramota.ru/meta/dedlayn paradigm \"дедла́йн / дедла́йна / дедла́йны\" and словарная статья \"ДЕДЛА́ЙН, дедла́йна, мн. дедла́йны\" (placement 5 = the -лай-), corroborated by ru.wiktionary page \"дедлайн\" headword \"дедла́йн\" — the served placement 2 contradicts both; correct form: \"дедла́йн\""
+ }
+]
