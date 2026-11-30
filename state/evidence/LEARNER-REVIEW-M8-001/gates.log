@@ -98,3 +98,24 @@ touched).
   FIX-M8-CONTENT-JA-001 (idempotency keys lts-<CARD>); FIX-M3-CONTENT-RU-002
   addendum-4 posted as a comment on t_fe3fdea1.
 - No product code touched; no publish; no tag.
+
+## ASR served-audio gate (RUN 3, 2026-11-30)
+
+- Chain `omarchy ~/lts-qa/lts-m8/m8_run_full.sh` completed overnight behind
+  the M7 queue: markers PILOT_OK 20 -> RU_DONE 1211 -> JA_DONE 1552 ->
+  CHAIN_DONE_M8 in run-full.log (row counts live-verified before collection;
+  launch-trap recipe from M7 respected).
+- md5 gate: scripts/qa-asr.py == repo working tree == repo HEAD == omarchy
+  copy = 9b02b51c33bdcf0afedb3a929f30766f. CUDA_VISIBLE_DEVICES='' lane
+  (pure CPU, whisper-gate.sh).
+- Pilot gate: 20/20 passed, 0 mismatch/timeout/wav-missing/check-error.
+- RU (1211 ids): 1208 ok / 3 MISMATCH (0.2%). Double-audit via live
+  verdict() re-score + deterministic duration recompute; dispositions in
+  defect-ledger.md M8-D-025. No stable garbles.
+- JA (1552 ids): 1438 ok / 114 flagged (7.3%; M7 band 7.2% — stable,
+  advisory-only per owner JA-audio policy). defect-ledger.md M8-D-026.
+- Artifacts collected to sim/: asr-ru.jsonl (md5 1996a03cfdafc948a3fd7bb4b3a56619),
+  asr-ja.jsonl (md5 e333409e33414069f52b32c023b980f8), asr-ru-pilot.jsonl
+  (+ pilot/full/run logs). md5s match omarchy sources byte-for-byte.
+- Follow-ups: RU-ASR-REPAIR-001 comment with the two duration-suspect ids;
+  native spot-review queue += школа/лес (rescued rows). No publish; no tag.

@@ -31,6 +31,8 @@ recorded in experience-review as non-comparable, no residual; (b) legacy
 item-id `ja.lex.city.shina` naming after the しな→チャーハン fix is an id
 hygiene trivia, not a learner-facing residual.
 
-ASR subset results ride defect-ledger.md + gates.log (chain in flight at
-bank time — see gates.log ASR section). Known-limit severities in
+ASR subset results ride defect-ledger.md M8-D-025/026 + gates.log ASR
+section (chain COMPLETED 2026-11-30: ru 1208/1211 ok, ja 1438/1552 ok; no
+stable garbles; two duration-suspect RU sentences queued to RU-ASR-REPAIR-001;
+two ru_reduce_rescue rows awaiting native spot-review). Known-limit severities in
 `review/verdicts/` are this manifest's backing detail, NOT resolutions.

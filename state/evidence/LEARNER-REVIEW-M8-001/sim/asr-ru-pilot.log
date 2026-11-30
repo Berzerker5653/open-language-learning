@@ -1,0 +1,2 @@
+audit start: 20 rows x 8 workers -> asr-ru-pilot.jsonl
+checked=20 passed=20 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0

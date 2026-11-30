@@ -1,0 +1,83 @@
++ cd /home/aih/lts-qa/lts-m8
++ export CUDA_VISIBLE_DEVICES=
++ CUDA_VISIBLE_DEVICES=
++ M7LOG=/home/aih/lts-qa/lts-m7/run-full.log
+++ seq 1 170
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 1 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 2 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 3 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 4 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 5 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 6 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 7 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 8 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 9 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 10 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 11 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 12 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ sleep 300
++ '[' 13 -eq 170 ']'
++ for i in $(seq 1 170)
++ grep -q CHAIN_DONE /home/aih/lts-qa/lts-m7/run-full.log
++ break
++ sleep 30
++ P=/home/aih/lts-qa/.venv/bin/python
++ S=/home/aih/lts-qa/scripts/qa-asr.py
++ M=/home/aih/.cache/lts-bench/ggml-large-v3-turbo.bin
++ W=/home/aih/lts-qa/whisper-gate.sh
++ head -20 asr-ids-ru.txt
++ /home/aih/lts-qa/.venv/bin/python -u /home/aih/lts-qa/scripts/qa-asr.py --pack ru-RU --model /home/aih/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper /home/aih/lts-qa/whisper-gate.sh --lang ru --workers 8 --ids asr-ids-ru.pilot.txt --out asr-ru-pilot.jsonl
++ grep -qE 'CHECK-ERROR=0$' asr-ru-pilot.log
++ grep -qE 'TIMEOUT=0 ' asr-ru-pilot.log
++ grep -qE 'WAV-MISSING=0 ' asr-ru-pilot.log
+++ wc -l
++ echo 'PILOT_OK 20'
+PILOT_OK 20
++ /home/aih/lts-qa/.venv/bin/python -u /home/aih/lts-qa/scripts/qa-asr.py --pack ru-RU --model /home/aih/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper /home/aih/lts-qa/whisper-gate.sh --lang ru --workers 8 --ids asr-ids-ru.txt --out asr-ru.jsonl
+++ wc -l
++ echo 'RU_DONE 1211'
+RU_DONE 1211
++ /home/aih/lts-qa/.venv/bin/python -u /home/aih/lts-qa/scripts/qa-asr.py --pack ja-JP --model /home/aih/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper /home/aih/lts-qa/whisper-gate.sh --lang ja --workers 8 --ids asr-ids-ja.txt --out asr-ja.jsonl
+++ wc -l
++ echo 'JA_DONE 1552'
+JA_DONE 1552
++ echo CHAIN_DONE_M8
+CHAIN_DONE_M8

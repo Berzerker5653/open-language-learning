@@ -40,6 +40,12 @@ Controller-adjudicated rows from pass-2 (days 211-240, packs ru 0.5.5 / ja 0.4.1
 - **M7 correction** M7 EXTERNAL-SPOTCHECK dismissed のうほうしょ as 'variant reading' citing jmdict; direct jmdict scan of 納付書 shows kana [のうふしょ] only — no variant kana exists. The M8 independent lane re-flagged the same surface with lookup output pasted; flag upheld. Rows M8-D-015/016 reference pack row ja.lex.admin2.nauhousho.
 
 
+## ASR served-audio audit (omarchy CPU lane, large-v3-turbo judge, md5-gate 9b02b51c both sides, pilot 20/20 CLEAN)
+
+- **M8-D-025** [ru] served-audio subset (month-8 ids, **1211**): **1208 ok / 3 flagged (0.2%)** — M7 was 6/1167 (0.5%), improving. Double-audit done (live verdict() re-score of stored pairs + deterministic duration recompute): `ru.lex.family.est` 0.56 heard "Есть тюрьмы." = ALREADY-DISPOSITIONED gate blind-spot class (RU-ASR-REPAIR-001 rung 2: clip stays on original silero-baya take, native «Есть ✓») — recurrence, no new lane. `ru.sent.a1.kot-doma.u005` duration-suspect 4.40s > 4.00s cap (+10%) and `ru.sent.a1.podarok-dlya-mamy.u002` 4.32s > 3.55s cap (+21%) = deterministic stretched-delivery class, pronunciation side clean, no garble — follow-up comment posted to RU-ASR-REPAIR-001. 2 rows ok-via-ru_reduce_rescue (`школа`→"Школом." 0.73, `лес`→"Лиас." 0.67) — flagged for native spot-review per rescue policy. **No stable garbles this month.**
+- **M8-D-026** [ja] served-clip subset (**1552**): **1438 ok / 114 flagged (7.3%)** — M7 97/1351 = 7.2%, stable band, no escalation. Class split: 90 phonetic-mismatch (dominant = known turbo unfit classes: kanji-converted heard vs kana expected, e.g. ほけんじょう→"保健所。" ratio 0.73; long-vowel/geminate mis-hears でんき→"ねんき", きょうふきん→"キャーフキン"; short-kana hallucinations ひゃく→"100…"), 23 duration-suspect, 1 vocalization-run; 16 jmdict-rescued. Owner policy: ja audio accepted on trust — recorded, NO ja repair lane.
+- Gate logging quirk (tooling note, verdict logic unaffected): `qa-asr.py` `check()` stamps EVERY rescued row `rescued:"jmdict"` regardless of rescue path — the two RU rows above passed via `ru_reduce_rescue`, not jmdict. Also the known end-of-run `KeyError:'ratio'` summary crash recurred on both packs; per-row jsonl is fsynced before the summary and is the authoritative aggregate (parsed programmatically).
+
 ## Carry-forward notes for fix lanes
 
 - M8-D-001 (выхо́дные): homograph — re-stress the WEEKEND lexeme to выходны́е; do not blind-replace the string (adjectival вы́ходные данные is legitimate elsewhere).

@@ -4283,12 +4283,18 @@
       ]
     },
     "LEARNER-REVIEW-M8-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 3,
       "updated": "2026-11-30",
-      "notes": "Month-8 leg (days 211-240, both packs), same frozen contract, scoped by M7. Runs 1-2: chain walk+fidelity gate+mech 100%+keys-proof clean+exposure+metrics banked (c9f0ec4e); pass-2 9 lanes/135 chunks/0 FP/23 new rows (6fb9b89a); experience review + residual manifest + M9/FIX-M8-JA ceremony this run. REMAINING: ASR chain rows (queued behind M7 chain on omarchy; wake-cron lts-m8-asr-ready unblocks). No publish/tag.",
+      "notes": "Month-8 leg (days 211-240, both packs), same frozen contract as M1-M7. Runs 1-2 banked: chain walk+fidelity gate exact+mech 100%+keys-proof clean (ru 2223/ja 2080)+exposure+metrics (c9f0ec4e, a6364329); pass-2 9 lanes/135 chunks/23 new rows (6fb9b89a); pass-3 experience review + residual manifest R-1..R-18 + M9/FIX-M8-JA ceremony. Run 3 closed the ASR tail (omarchy CPU lane, md5-gate 9b02b51c 3-way, pilot 20/20): RU 1208/1211 ok (0.2% flagged, improving vs M7 0.5%) — no stable garbles; est recurrence stays prior disposition; 2 duration-suspect sentences -> RU-ASR-REPAIR-001 comment 187; 2 rescued rows to native spot-review. JA 1438/1552 ok (7.3%, stable band, advisory per owner JA-audio policy). Ledger M8-D-025/026, gates.log ASR section. Key findings carried to M9: pool 663 two-month decline, JA troughs min 2, drill ceilings ru 30x/ja 22x. No publish/tag.",
       "evidence": [
-        "state/notes/LEARNER-REVIEW-M8-001.md"
+        "state/notes/LEARNER-REVIEW-M8-001.md",
+        "state/evidence/LEARNER-REVIEW-M8-001/defect-ledger.md",
+        "state/evidence/LEARNER-REVIEW-M8-001/gates.log",
+        "state/evidence/LEARNER-REVIEW-M8-001/residual-uncertainty.md",
+        "state/evidence/LEARNER-REVIEW-M8-001/experience-review.md",
+        "state/evidence/LEARNER-REVIEW-M8-001/sim/asr-ru.jsonl",
+        "state/evidence/LEARNER-REVIEW-M8-001/sim/asr-ja.jsonl"
       ]
     },
     "FIX-M7-CONTENT-JA-001": {
