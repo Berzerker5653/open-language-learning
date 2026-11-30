@@ -1,0 +1,52 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work (detached at a2e7bca8b96233cfd42f5d31973da27fda9374cf; built from pushed main head a2e7bca8b96233cfd42f5d31973da27fda9374cf)
+HEAD=a2e7bca8b96233cfd42f5d31973da27fda9374cf
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifests as shipped ---
+2bcf7a517198cad44f293f80501fd04420b562db737cbfd751347118da65edf1  languages/ru-RU/manifest.yaml
+version: "0.5.5"
+  content_license: "CC0-1.0"
+VERSION_STAMP_OK 0.5.5
+rc-ru-RU-validate                            exit=0
+rc-ru-RU-lint                                exit=0
+rc-ru-RU-test                                exit=0
+rc-ru-RU-audit-curriculum                    exit=0
+rc-ru-RU-audit-lexicon                       exit=0
+rc-ru-RU-audit-licenses                      exit=0
+rc-ru-RU-audit-sources                       exit=0
+rc-build-ru-RU                               exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/ru-ru-reference-0.5.5.lpk
+bytes=281924872
+ca104123d3d7216ddd6f004f4e883695b3a21126e473bacf043b64d42ea21cd2  /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/ru-ru-reference-0.5.5.lpk
+rc-inspect-ru-RU                             exit=0
+archive members=5987 media_members=5032
+manifest_rows=5032 media_members=5032 delta=0
+words_sidecar_member=1
+--- ru-RU: PUBLISHED 054 (KEEP as rollback) -> CANDIDATE 0.5.5 (bytes + 12-hex hash + path) ---
+published 054 members = 5987   candidate 0.5.5 members = 5987
+identical (size+hash)   = 5980
+added in 0.5.5:
+119084 47d7a002a8dd media/ru.sent.cp.p21.wav
+134444 25d51d0af587 media/ru.sent.cp.p20.wav
+134444 7bd5896c3109 media/ru.sent.cp.p18.wav
+4068082 dd77388446ad media/manifest.jsonl
+rc-install-ru-RU                             exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/store-ru-RU/org.openlanguage.ru-ru.reference /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/store-ru-RU/org.openlanguage.ru-ru.reference/0.5.5 /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/store-ru-RU/org.openlanguage.ru-ru.reference/current 
+current pointer: 0.5.5
+media files in installed tree: 5032
+sidecar in installed tree: 1
+rows_checked=5032 installed_mismatches=0
+REPAIRED_ROWS_SPOTCHECK VERIFIED
+rc-draft-catalog                             exit=0
+      "pack_id": "org.openlanguage.ja-jp.reference",
+      "sha256": "9df33e8c548e29381c76bd2cc6a2b80d329d15f0f8cb173dc64cdde719903645",
+      "size_bytes": 297885933,
+      "version": "0.4.10"
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "sha256": "ca104123d3d7216ddd6f004f4e883695b3a21126e473bacf043b64d42ea21cd2",
+      "size_bytes": 281924872,
+      "version": "0.5.5"
+install-gate-proof(fetch-script)             exit=1 (SUPERSEDED: build-script argv-order bug, see RERUN block below)
+ca104123d3d7216ddd6f004f4e883695b3a21126e473bacf043b64d42ea21cd2  /home/hunter/game-dev/LTS/dist/rc-0.5.5/ru-ru-reference-0.5.5.lpk
+9df33e8c548e29381c76bd2cc6a2b80d329d15f0f8cb173dc64cdde719903645  /home/hunter/game-dev/LTS/dist/rc-0.4.10/ja-jp-reference-0.4.10.lpk
+RC_BOTH_DONE
+install-gate-proof(fetch-script) RERUN       exit=0

@@ -1,0 +1,12 @@
+== install-gate proof: fetch-pack-audio.sh against RC archive (ja-JP) ==
+$ scripts/fetch-pack-audio.sh --pack-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP/pack/ja-JP --catalog /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP/catalog.json --work-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP/dl
+fetch-pack-audio: catalog: no single /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP/catalog.json entry for org.openlanguage.ja-jp.reference 0.4.10 — the pack archive must be published (owner gate O-05) before its audio can be restored into a checkout
+PROOF_EXIT=1
+
+== install-gate proof RERUN (argv-order fix, same archive) ==
+$ scripts/fetch-pack-audio.sh --pack-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP-2/pack/ja-JP --catalog /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP-2/catalog.json --work-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP-2/dl
+fetch-pack-audio: restoring org.openlanguage.ja-jp.reference 0.4.10 audio into /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP-2/pack/ja-JP (archive ja-jp-reference-0.4.10.lpk)
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ja-jp.reference v0.4.10 at /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP-2/dl/store/org.openlanguage.ja-jp.reference/0.4.10
+fetch-pack-audio: summary /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ja-JP-2/pack/ja-JP: rows checked=4932 files valid=4932 files restored=4932 files already valid=0 rows failing=0
+PROOF_EXIT=0

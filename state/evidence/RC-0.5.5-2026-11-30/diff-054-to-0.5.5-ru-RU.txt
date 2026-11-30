@@ -1,0 +1,43 @@
+--- ru-RU: PUBLISHED 054 (KEEP as rollback) -> CANDIDATE 0.5.5 (bytes + 12-hex hash + path) ---
+published 054 members = 5987   candidate 0.5.5 members = 5987
+identical (size+hash)   = 5980
+added in 0.5.5:
+119084 47d7a002a8dd media/ru.sent.cp.p21.wav
+134444 25d51d0af587 media/ru.sent.cp.p20.wav
+134444 7bd5896c3109 media/ru.sent.cp.p18.wav
+4068082 dd77388446ad media/manifest.jsonl
+486093 6138283a562d media/words.jsonl
+6030 076c4d1312be licenses.jsonl
+946 2bcf7a517198 manifest.yaml
+removed in 0.5.5:
+117 5548458a0de4 licenses.jsonl
+145964 ee3f7c719a0e media/ru.sent.cp.p21.wav
+249644 72ce9a5918c8 media/ru.sent.cp.p20.wav
+4067487 d6461525896a media/manifest.jsonl
+485789 0d76e7a06fa9 media/words.jsonl
+946 65f89156908b manifest.yaml
+96044 da342e984321 media/ru.sent.cp.p18.wav
+changed-bytes (present on both sides, different size/hash):
+changed_paths=7
+CHANGED licenses.jsonl
+    0.5.5: 6030 076c4d1312be licenses.jsonl
+    054: 117 5548458a0de4 licenses.jsonl
+CHANGED manifest.yaml
+    0.5.5: 946 2bcf7a517198 manifest.yaml
+    054: 946 65f89156908b manifest.yaml
+CHANGED media/manifest.jsonl
+    0.5.5: 4068082 dd77388446ad media/manifest.jsonl
+    054: 4067487 d6461525896a media/manifest.jsonl
+CHANGED media/ru.sent.cp.p18.wav
+    0.5.5: 134444 7bd5896c3109 media/ru.sent.cp.p18.wav
+    054: 96044 da342e984321 media/ru.sent.cp.p18.wav
+CHANGED media/ru.sent.cp.p20.wav
+    0.5.5: 134444 25d51d0af587 media/ru.sent.cp.p20.wav
+    054: 249644 72ce9a5918c8 media/ru.sent.cp.p20.wav
+CHANGED media/ru.sent.cp.p21.wav
+    0.5.5: 119084 47d7a002a8dd media/ru.sent.cp.p21.wav
+    054: 145964 ee3f7c719a0e media/ru.sent.cp.p21.wav
+CHANGED media/words.jsonl
+    0.5.5: 486093 6138283a562d media/words.jsonl
+    054: 485789 0d76e7a06fa9 media/words.jsonl
+

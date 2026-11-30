@@ -1,0 +1,87 @@
+CHANGED curriculum/units/047-adjective-not-and-was.yaml
+    0.4.10: 1974 6fbd963286ef curriculum/units/047-adjective-not-and-was.yaml
+    047: 1948 0a6f8e2606cb curriculum/units/047-adjective-not-and-was.yaml
+CHANGED curriculum/units/126-shops.yaml
+    0.4.10: 1700 1bb08339f67f curriculum/units/126-shops.yaml
+    047: 1685 3b7d377542ba curriculum/units/126-shops.yaml
+CHANGED curriculum/units/166-sounds.yaml
+    0.4.10: 1853 c66cffd5ef01 curriculum/units/166-sounds.yaml
+    047: 2013 a430e6ba3318 curriculum/units/166-sounds.yaml
+CHANGED curriculum/units/168-translation.yaml
+    0.4.10: 2017 26fd3ea20e3b curriculum/units/168-translation.yaml
+    047: 2062 1a8caa3c0adb curriculum/units/168-translation.yaml
+CHANGED curriculum/units/182-games.yaml
+    0.4.10: 1700 744984f8c8a4 curriculum/units/182-games.yaml
+    047: 1700 b9662ce36ea6 curriculum/units/182-games.yaml
+CHANGED curriculum/units/186-theater.yaml
+    0.4.10: 1419 5a5500ed7271 curriculum/units/186-theater.yaml
+    047: 1409 e10cf1adae35 curriculum/units/186-theater.yaml
+CHANGED curriculum/units/188-parties.yaml
+    0.4.10: 1718 d8c6118e3e4d curriculum/units/188-parties.yaml
+    047: 1708 db49ad3d75c9 curriculum/units/188-parties.yaml
+CHANGED curriculum/units/210-appointments.yaml
+    0.4.10: 2043 935555d4572a curriculum/units/210-appointments.yaml
+    047: 2188 ff85aae7c264 curriculum/units/210-appointments.yaml
+CHANGED curriculum/units/211-holidays.yaml
+    0.4.10: 1793 0b9245a6937b curriculum/units/211-holidays.yaml
+    047: 1793 cde4125ce59f curriculum/units/211-holidays.yaml
+CHANGED lexicon/admin.jsonl
+    0.4.10: 52138 25e37c90b22b lexicon/admin.jsonl
+    047: 50577 61a03bb5b250 lexicon/admin.jsonl
+CHANGED lexicon/city.jsonl
+    0.4.10: 53961 3df5a641d327 lexicon/city.jsonl
+    047: 54335 d260620ba67c lexicon/city.jsonl
+CHANGED lexicon/communication.jsonl
+    0.4.10: 52323 2e87f4ec7922 lexicon/communication.jsonl
+    047: 51334 245dd0e3b2a8 lexicon/communication.jsonl
+CHANGED lexicon/entertainment.jsonl
+    0.4.10: 50114 39737cf0b39f lexicon/entertainment.jsonl
+    047: 50763 ca98c8b08b64 lexicon/entertainment.jsonl
+CHANGED lexicon/verbs.jsonl
+    0.4.10: 30000 e7ad6220edd6 lexicon/verbs.jsonl
+    047: 29688 b6c274924780 lexicon/verbs.jsonl
+CHANGED manifest.yaml
+    0.4.10: 1462 ca1a50562769 manifest.yaml
+    047: 1461 680b813091c6 manifest.yaml
+CHANGED media/ja.lex.communication.app.wav
+    0.4.10: 46124 3e8ba1e33f7b media/ja.lex.communication.app.wav
+    047: 34604 d61bec756739 media/ja.lex.communication.app.wav
+CHANGED media/ja.lex.communication.hatsuon.wav
+    0.4.10: 49964 2c9c47a43fa0 media/ja.lex.communication.hatsuon.wav
+    047: 76844 3170a9d80335 media/ja.lex.communication.hatsuon.wav
+CHANGED media/ja.lex.communication.intoneeshon.wav
+    0.4.10: 69164 1af63b147b30 media/ja.lex.communication.intoneeshon.wav
+    047: 57644 496cc24492b5 media/ja.lex.communication.intoneeshon.wav
+CHANGED media/ja.sent.a2.move.takes-ten-minutes.wav
+    0.4.10: 130604 790a83636aa2 media/ja.sent.a2.move.takes-ten-minutes.wav
+    047: 111404 4d86e5b39127 media/ja.sent.a2.move.takes-ten-minutes.wav
+CHANGED media/ja.sent.daily-schedule.wav
+    0.4.10: 130604 3db63b17502a media/ja.sent.daily-schedule.wav
+    047: 107564 8764d722fc59 media/ja.sent.daily-schedule.wav
+CHANGED media/ja.sent.learn-by-listening.wav
+    0.4.10: 119084 e895b4d4ee62 media/ja.sent.learn-by-listening.wav
+    047: 99884 27f9bd924aa3 media/ja.sent.learn-by-listening.wav
+CHANGED media/ja.sent.movie-cinema.wav
+    0.4.10: 157484 9c7373080235 media/ja.sent.movie-cinema.wav
+    047: 84524 934e2d9289e4 media/ja.sent.movie-cinema.wav
+CHANGED media/ja.sent.report-address.wav
+    0.4.10: 119084 bc27b0a10887 media/ja.sent.report-address.wav
+    047: 142124 584637097463 media/ja.sent.report-address.wav
+CHANGED media/ja.sent.team-match.wav
+    0.4.10: 103724 36488cf04672 media/ja.sent.team-match.wav
+    047: 142124 f03cb0438aa9 media/ja.sent.team-match.wav
+CHANGED media/manifest.jsonl
+    0.4.10: 3546684 b94624fafa6d media/manifest.jsonl
+    047: 3546980 4d80768406f6 media/manifest.jsonl
+CHANGED media/words.jsonl
+    0.4.10: 508634 cc3aea694f57 media/words.jsonl
+    047: 508581 05f1f512c745 media/words.jsonl
+CHANGED reviews.jsonl
+    0.4.10: 1518070 fc8310f6888e reviews.jsonl
+    047: 1512535 41f954341fa3 reviews.jsonl
+CHANGED sentences/a2-transactions.jsonl
+    0.4.10: 91139 b5ec757a5e2c sentences/a2-transactions.jsonl
+    047: 90963 ea21749efc72 sentences/a2-transactions.jsonl
+CHANGED sentences/entries.jsonl
+    0.4.10: 422417 8d6dfd382737 sentences/entries.jsonl
+    047: 421534 a9699e654a40 sentences/entries.jsonl

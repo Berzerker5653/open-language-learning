@@ -1,0 +1,6 @@
+-- ee01f4b5 repaired-row spot check (installed 0.5.5 archive vs HEAD manifest rows) --
+manifest-unchanged-since-ee01f4b5: VERIFIED
+ru.sent.cp.p18: installed sha 7bd5896c31096419… size 134444 -> OK; CHANGED vs published (0.5.4 members hash da342e984321)
+ru.sent.cp.p20: installed sha 25d51d0af58785ed… size 134444 -> OK; CHANGED vs published (0.5.4 members hash 72ce9a5918c8)
+ru.sent.cp.p21: installed sha 47d7a002a8dd5b4f… size 119084 -> OK; CHANGED vs published (0.5.4 members hash ee3f7c719a0e)
+REPAIRED_ROWS_SPOTCHECK VERIFIED

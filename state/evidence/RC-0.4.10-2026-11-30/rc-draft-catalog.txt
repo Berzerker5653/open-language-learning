@@ -1,0 +1,5 @@
+$ cargo run -q -p lts-langpack-cli -- catalog <ru-0.5.5.lpk> <ja-0.4.10.lpk> --file /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/packs.json ...
+catalog: /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/ru-ru-reference-0.5.5.lpk -> org.openlanguage.ru-ru.reference v0.5.5
+catalog: /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/ja-jp-reference-0.4.10.lpk -> org.openlanguage.ja-jp.reference v0.4.10
+wrote /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/packs.json (2 entries)
+EXIT=0

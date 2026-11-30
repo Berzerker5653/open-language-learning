@@ -1,0 +1,3 @@
+$ cargo run -q -p lts-langpack-cli -- install /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/ja-jp-reference-0.4.10.lpk --store /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/store-ja-JP
+installed org.openlanguage.ja-jp.reference v0.4.10 at /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/dist/rc-both/store-ja-JP/org.openlanguage.ja-jp.reference/0.4.10
+EXIT=0

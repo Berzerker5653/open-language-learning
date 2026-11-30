@@ -1,0 +1,12 @@
+== install-gate proof: fetch-pack-audio.sh against RC archive (ru-RU) ==
+$ scripts/fetch-pack-audio.sh --pack-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU/pack/ru-RU --catalog /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU/catalog.json --work-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU/dl
+fetch-pack-audio: catalog: no single /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU/catalog.json entry for org.openlanguage.ru-ru.reference 0.5.5 — the pack archive must be published (owner gate O-05) before its audio can be restored into a checkout
+PROOF_EXIT=1
+
+== install-gate proof RERUN (argv-order fix, same archive) ==
+$ scripts/fetch-pack-audio.sh --pack-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU-2/pack/ru-RU --catalog /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU-2/catalog.json --work-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU-2/dl
+fetch-pack-audio: restoring org.openlanguage.ru-ru.reference 0.5.5 audio into /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU-2/pack/ru-RU (archive ru-ru-reference-0.5.5.lpk)
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ru-ru.reference v0.5.5 at /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU-2/dl/store/org.openlanguage.ru-ru.reference/0.5.5
+fetch-pack-audio: summary /home/hunter/.hermes/cache/scratch/lts-pub-ru055-ja0410/work/tmp/proof-ru-RU-2/pack/ru-RU: rows checked=5032 files valid=5032 files restored=5032 files already valid=0 rows failing=0
+PROOF_EXIT=0
