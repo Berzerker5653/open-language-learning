@@ -4397,15 +4397,38 @@
       ]
     },
     "POOL-DEPTH-AUDIT-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-30",
-      "notes": "R-15/R-18 escalation from M9 (RU textnew 533 below 550 floor, third decline; JA troughs 0,0,1,1 below 2-3 band + nonreview queue throttle 6-8/day days 266-270). Census + runway + ja throttle root cause + supply-cadence memo; scope per notes contract. Created by LEARNER-REVIEW-M9-001 (board t_e8b2437d).",
-      "evidence": [
-        "state/notes/POOL-DEPTH-AUDIT-001.md"
-      ]
+     "status": "done",
+     "attempts": 1,
+     "updated": "2026-11-30",
+     "notes": "R-15/R-18 escalation from M9 (RU textnew 533 below 550 floor, third decline; JA troughs 0,0,1,1 below 2-3 band + nonreview queue throttle 6-8/day days 266-270). Census + runway + ja throttle root cause + supply-cadence memo; scope per notes contract. Created by LEARNER-REVIEW-M9-001 (board t_e8b2437d).",
+     "evidence": [
+       "state/notes/POOL-DEPTH-AUDIT-001.md",
+       "state/evidence/POOL-DEPTH-AUDIT-001/census.json",
+       "state/evidence/POOL-DEPTH-AUDIT-001/runway-table.md",
+       "state/evidence/POOL-DEPTH-AUDIT-001/ja-throttle-root-cause.md",
+       "docs/design/SUPPLY-CADENCE-2026-11.md",
+       "state/evidence/POOL-DEPTH-AUDIT-001/gates.log"
+     ]
+    },
+    "CONTENT-SUPPLY-RU-001": {
+     "status": "ready",
+     "attempts": 0,
+     "updated": "2026-11-30",
+     "notes": "Opened by POOL-DEPTH-AUDIT-001: RU frontier runway ~1.0 month (296 A1+A2 rows), eligible NEW slice 12 at day-270 probe. ~250 A2/B1 rows sentence-heavy, claimed by unit activities. Contract in state/notes/CONTENT-SUPPLY-RU-001.md.",
+     "evidence": [
+       "state/notes/CONTENT-SUPPLY-RU-001.md"
+     ]
+    },
+    "CONTENT-SUPPLY-JA-001": {
+     "status": "ready",
+     "attempts": 0,
+     "updated": "2026-11-30",
+     "notes": "Opened by POOL-DEPTH-AUDIT-001: JA serial A2 chain throttles supply to 6/day (engine probe). ~250 A2-first rows + owner-gated ladder softening stamp (needs owner grant in card comments or block needs_input). Contract in state/notes/CONTENT-SUPPLY-JA-001.md.",
+     "evidence": [
+       "state/notes/CONTENT-SUPPLY-JA-001.md"
+     ]
     }
-  },
+    },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
   "updated_at": "2026-11-29"

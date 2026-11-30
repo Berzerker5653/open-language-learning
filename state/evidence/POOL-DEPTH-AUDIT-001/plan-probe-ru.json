@@ -1,0 +1,71 @@
+{
+ "card": "POOL-DEPTH-AUDIT-001",
+ "pack": "ru",
+ "method": "lts-serve @HEAD on hardlink copy of lts-m9 chain data; practice_plan minutes=120 (progression cap >> returned count, so introduction count == engine eligible-NEW cardinality)",
+ "kinds": {
+  "review": 33,
+  "introduction": 12
+ },
+ "introductions": [
+  {
+   "content_id": "ru.lex.messages2.obeshchanie",
+   "modality": "comprehension-listening",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.lex.messages2.sderzhat",
+   "modality": "comprehension-listening",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.lex.messages2.verno",
+   "modality": "comprehension-listening",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.lex.problems.dostatochno",
+   "modality": "recall-meaning",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.lex.problems.polnyi",
+   "modality": "recall-meaning",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.lex.problems.pustoi",
+   "modality": "recall-meaning",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.sent.b1.u345",
+   "modality": "orthographic-encoding",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.sent.b1.u346",
+   "modality": "production-writing",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.sent.b1.u346",
+   "modality": "orthographic-encoding",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.sent.b1.u347",
+   "modality": "production-writing",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.sent.b1.u347",
+   "modality": "orthographic-encoding",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ru.sent.b1.u348",
+   "modality": "production-writing",
+   "reason": "progression"
+  }
+ ]
+}

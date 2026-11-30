@@ -1,0 +1,24 @@
+# POOL-DEPTH-AUDIT-001 gates.log (2026-11-30, diagnosis card)
+
+Lane-tier gates for a docs/evidence/ledger-only change:
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records`:
+  result recorded at ledger commit time (see ledger commit message / board
+  result). No code, tests, or pack data touched — cargo/tsc/vitest N/A
+  (worker protocol: FE/BE gates scoped to touched packages; none touched).
+- JSON/YAML validity: state/task-state.json parsed (308 tasks);
+  tasks/ROADMAP.yaml parsed via yaml.safe_load in the census/shape probes.
+
+Method evidence (all reproducible):
+- census.json / census-raw.json: program over languages/{ru-RU,ja-JP}
+  stores + lts-m9 chain profiles.db scheduler_state (introduced set).
+- Live serve probes (target/debug/lts-serve @HEAD on hardlink chain
+  copies, practice_plan minutes=120):
+  RU -> {review:33, introduction:12}; JA -> {review:30, introduction:6}.
+  Raw filtered outputs: plan-probe-ru.json, plan-probe-ja.json.
+- Ladder shape counts (goals.yaml, hard prerequisites): JA same-band
+  predecessors A2 9/10, B1 13/14, B2 24/27; RU A2 9/10, B1 12/13,
+  B2 15/22. Printed verbatim in-session.
+
+Safety notes: probe serves were bound to scratch ports 45731/45732 and
+killed; chain dirs were hardlink copies (lts-m9 chain mutated by nothing).
+No publish, no tag, no push (push per standing rule at lane end).

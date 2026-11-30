@@ -1,0 +1,41 @@
+{
+ "card": "POOL-DEPTH-AUDIT-001",
+ "pack": "ja",
+ "method": "lts-serve @HEAD on hardlink copy of lts-m9 chain data; practice_plan minutes=120 (progression cap >> returned count, so introduction count == engine eligible-NEW cardinality)",
+ "kinds": {
+  "review": 30,
+  "introduction": 6
+ },
+ "introductions": [
+  {
+   "content_id": "ja.sent.a2.move.sign-here",
+   "modality": "comprehension-listening",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ja.sent.a2.move.need-mynumber",
+   "modality": "comprehension-listening",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ja.sent.a2.move.also-certificate",
+   "modality": "comprehension-listening",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ja.lex.body.mawari",
+   "modality": "recall-meaning",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ja.lex.body.hoken",
+   "modality": "recall-meaning",
+   "reason": "progression"
+  },
+  {
+   "content_id": "ja.lex.health4.kaze",
+   "modality": "recall-meaning",
+   "reason": "progression"
+  }
+ ]
+}

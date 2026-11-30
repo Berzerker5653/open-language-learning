@@ -4595,6 +4595,37 @@ tasks:
   - "supply-cadence memo stating minimum monthly new-row counts to keep RU textnew above 550 and JA troughs inside the 2-3 band"
   - "follow-up content-supply cards created (not authored) only if measured runway is under two months for either pack; gates.log shipped; no publish or tag"
   required_for_desktop_1_0: false
+- id: CONTENT-SUPPLY-RU-001
+  milestone: M11
+  priority: P1
+  title: RU frontier supply batch, ~250 A2/B1 rows sentence-heavy to restore the 10/day supply margin (audit runway under two months)
+  dependencies: [POOL-DEPTH-AUDIT-001]
+  read_first:
+  - state/notes/CONTENT-SUPPLY-RU-001.md
+  - docs/design/SUPPLY-CADENCE-2026-11.md
+  - state/evidence/POOL-DEPTH-AUDIT-001/runway-table.md
+  acceptance:
+  - "at least 100 new ru.sent rows plus about 150 ru.lex rows, claimed by A2 or B1 unit activities, audio baked and ASR-gated"
+  - "pack qa gates green (qa_stories, langpack build, desktop pack-install test)"
+  - "frontier A1 plus A2 unintroduced pool at or above 550 rows after the batch, logged by a census re-run"
+  - "no publish or tag"
+  required_for_desktop_1_0: false
+- id: CONTENT-SUPPLY-JA-001
+  milestone: M11
+  priority: P1
+  title: JA frontier supply batch, ~250 A2-first rows plus the owner-gated ladder softening stamp (audit found the serial chain throttling supply to six per day)
+  dependencies: [POOL-DEPTH-AUDIT-001]
+  read_first:
+  - state/notes/CONTENT-SUPPLY-JA-001.md
+  - docs/design/SUPPLY-CADENCE-2026-11.md
+  - state/evidence/POOL-DEPTH-AUDIT-001/ja-throttle-root-cause.md
+  acceptance:
+  - "at least 100 new ja.sent rows plus about 150 ja.lex rows, claimed by A2 or B1 unit activities, jmdict-verified, audio baked and ASR-gated"
+  - "pack qa gates green (qa_stories, langpack build, desktop pack-install test)"
+  - "frontier A1 plus A2 unintroduced pool at or above 550 rows after the batch, logged by a census re-run"
+  - "ladder sub-step shipped only with an owner grant quoted in card comments, otherwise blocked needs_input"
+  - "no publish or tag"
+  required_for_desktop_1_0: false
 - id: FIX-M7-CONTENT-JA-001
   milestone: M11
   priority: P2
@@ -4953,6 +4984,8 @@ execution_scope:
   - LEARNER-REVIEW-M9-001
   - LEARNER-REVIEW-M10-001
   - POOL-DEPTH-AUDIT-001
+  - CONTENT-SUPPLY-RU-001
+  - CONTENT-SUPPLY-JA-001
   - FIX-M8-CONTENT-JA-001
   - RU-ASR-REPAIR-001
   - TODAY-SLIM-001
