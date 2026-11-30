@@ -1,0 +1,7 @@
+LINE-LEVEL FLAGGED STRING HITS (served files, excl reviews.jsonl + provenance notes):
+  none
+
+FIELD-LEVEL BAD (served bytes): NONE
+POSITIVE PRESENCE: {"lex.form": "かいふく", "lex.reading": "かいふく", "media.text": "かいふく", "media.seconds": 0.8, "karaoke": [{"w": "かいふく", "s": 0.0, "e": 0.8}]}
+
+VERDICT: PASS — zero served かふく hits, fixed surface live

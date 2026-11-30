@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-11-30",
-  "active_task": "FIX-M7-CONTENT-JA-001",
+  "active_task": null,
   "tasks": {
     "FIX-DRILL-TEST-DATEFLAKES-001": {
       "status": "done",
@@ -4292,13 +4292,15 @@
       ]
     },
     "FIX-M7-CONTENT-JA-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-11-30",
-      "notes": "Working: row fixed at pack source (form/reading かふく→かいふく, translit unchanged), audio re-baked on ono_anna ASR-gated PASS 1.0, karaoke sidecar re-timed, pack 0.4.11→0.4.12. Board t_233bedf4. Fix lane only — publish owner-gated.",
+      "notes": "SHIPPED 2026-11-30: row fixed at pack source (form/reading かふく→かいふく, translit already correct), audio surface-changing re-bake on ono_anna ASR-gated PASS 1.0 (bestof pass@1 after turbo-hallucination first take), karaoke re-timed, zero served かふく hits (verify_m7ja.py). Data e4997dd7; pack 0.4.11→0.4.12, publish owner-gated.",
       "evidence": [
-        "state/evidence/LEARNER-REVIEW-M7-001/defect-ledger.md",
-        "state/evidence/LEARNER-REVIEW-M7-001/review/EXTERNAL-SPOTCHECK.md"
+        "state/evidence/FIX-M7-CONTENT-JA-001/fix-records.md",
+        "state/evidence/FIX-M7-CONTENT-JA-001/gates.log",
+        "state/evidence/FIX-M7-CONTENT-JA-001/verify-grep.txt",
+        "state/evidence/LEARNER-REVIEW-M7-001/defect-ledger.md"
       ]
     },
     "RU-ASR-REPAIR-001": {
