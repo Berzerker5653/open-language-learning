@@ -4268,12 +4268,13 @@
       ]
     },
     "JA-ONRAMP-KANA-DRILL-AGING-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-11-29",
-      "notes": "Follow-up from FIX-M5-CONTENT-JA-001 (M5-D-005 row 2) + LEARNER-REVIEW-M5-001 M5-D-011: on-ramp kana/letter drills age into late-curriculum practice review; curriculum-owner decision with a separate follow-through card, per notes file.",
+      "notes": "DECIDED 2026-11-29 (board t_4772e729): OPTION 1 — on-ramp orthography rows age out of the weak-skill rotation at Independent mastery; due-review lane untouched. Option 2 (rubric re-pin) rejected: 8/9 M5 drills passed review (items not weak; weak lane budget squatted) and annotate-only would only hide the learner-facing defect. Implementation follow-through = board ORTH-ONRAMP-WEAK-AGING-GATE-001, with measurement-first check on confidence derivation. Card body's reading.rs pointer corrected: gate belongs in apps/desktop/src-tauri/src/lib.rs weak_skills route.",
       "evidence": [
-        "state/notes/JA-ONRAMP-KANA-DRILL-AGING-001.md"
+        "state/notes/JA-ONRAMP-KANA-DRILL-AGING-001.md",
+        "state/evidence/JA-ONRAMP-KANA-DRILL-AGING-001/decision.md"
       ]
     }
   },
