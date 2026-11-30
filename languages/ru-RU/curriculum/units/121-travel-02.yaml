@@ -9,6 +9,32 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.travel.tablo
+  - ru.lex.supply.travel.dosmotr
+  - ru.lex.supply.travel.terminal
+  - ru.lex.supply.travel.posadka
+  - ru.lex.supply.travel.ryukzak
+  - ru.lex.supply.travel.nosilshchik
+  - ru.lex.supply.travel.platskartnyy
+  - ru.lex.supply.travel.ekspress
+  - ru.lex.supply.travel.shlagbaum
+  - ru.lex.supply.travel.bagazhnik
+  - ru.lex.supply.travel.marshrutka
+  - ru.lex.supply.travel.strakhovka
+  - ru.lex.supply.travel.otel
+  - ru.lex.supply.travel.platskarta
+  - ru.sent.sup.travel.01
+  - ru.sent.sup.travel.02
+  - ru.sent.sup.travel.03
+  - ru.sent.sup.travel.04
+  - ru.sent.sup.travel.05
+  - ru.sent.sup.travel.06
+  - ru.sent.sup.travel.07
+  - ru.sent.sup.travel.08
+  - ru.sent.sup.travel.09
+  - ru.sent.sup.travel.10
+  - ru.sent.sup.travel.11
+  - ru.sent.sup.travel.12
   - ru.lex.travel.poezd
   - ru.lex.travel.vagon
   - ru.lex.travel.platforma
@@ -45,6 +71,32 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.travel.tablo
+  - ru.lex.supply.travel.dosmotr
+  - ru.lex.supply.travel.terminal
+  - ru.lex.supply.travel.posadka
+  - ru.lex.supply.travel.ryukzak
+  - ru.lex.supply.travel.nosilshchik
+  - ru.lex.supply.travel.platskartnyy
+  - ru.lex.supply.travel.ekspress
+  - ru.lex.supply.travel.shlagbaum
+  - ru.lex.supply.travel.bagazhnik
+  - ru.lex.supply.travel.marshrutka
+  - ru.lex.supply.travel.strakhovka
+  - ru.lex.supply.travel.otel
+  - ru.lex.supply.travel.platskarta
+  - ru.sent.sup.travel.01
+  - ru.sent.sup.travel.02
+  - ru.sent.sup.travel.03
+  - ru.sent.sup.travel.04
+  - ru.sent.sup.travel.05
+  - ru.sent.sup.travel.06
+  - ru.sent.sup.travel.07
+  - ru.sent.sup.travel.08
+  - ru.sent.sup.travel.09
+  - ru.sent.sup.travel.10
+  - ru.sent.sup.travel.11
+  - ru.sent.sup.travel.12
   - ru.lex.travel.poezd
   - ru.lex.travel.vagon
   - ru.lex.travel.platforma

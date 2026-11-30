@@ -1,0 +1,189 @@
+{
+ "ru": {
+  "pack": "ru",
+  "n_units": 818,
+  "n_introduced_rows": 1216,
+  "frontier_A1_A2_content_singleband": 556,
+  "bands": {
+   "A1": {
+    "lex": {
+     "total": 477,
+     "introduced": 477,
+     "pool": 0
+    },
+    "sent": {
+     "total": 132,
+     "introduced": 132,
+     "pool": 0
+    },
+    "gram": {
+     "total": 22,
+     "introduced": 0,
+     "pool": 22
+    }
+   },
+   "A1+A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    },
+    "gram": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "A1+B1": {
+    "lex": {
+     "total": 3,
+     "introduced": 3,
+     "pool": 0
+    }
+   },
+   "A1+ON-RAMP": {
+    "lex": {
+     "total": 23,
+     "introduced": 23,
+     "pool": 0
+    },
+    "sent": {
+     "total": 2,
+     "introduced": 2,
+     "pool": 0
+    }
+   },
+   "A2": {
+    "lex": {
+     "total": 641,
+     "introduced": 233,
+     "pool": 408
+    },
+    "sent": {
+     "total": 249,
+     "introduced": 126,
+     "pool": 123
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "A2+B1": {
+    "lex": {
+     "total": 4,
+     "introduced": 2,
+     "pool": 2
+    }
+   },
+   "A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    }
+   },
+   "B1": {
+    "lex": {
+     "total": 1011,
+     "introduced": 0,
+     "pool": 1011
+    },
+    "sent": {
+     "total": 233,
+     "introduced": 186,
+     "pool": 47
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "B2": {
+    "lex": {
+     "total": 2025,
+     "introduced": 0,
+     "pool": 2025
+    },
+    "sent": {
+     "total": 444,
+     "introduced": 0,
+     "pool": 444
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "ON-RAMP": {
+    "lex": {
+     "total": 25,
+     "introduced": 25,
+     "pool": 0
+    },
+    "sent": {
+     "total": 5,
+     "introduced": 5,
+     "pool": 0
+    },
+    "gram": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "UNREACHABLE": {
+    "gram": {
+     "total": 135,
+     "introduced": 0,
+     "pool": 135
+    }
+   }
+  }
+ },
+ "ja": {
+  "pack": "ja",
+  "n_units": 814,
+  "n_introduced_rows": 0,
+  "frontier_A1_A2_content_singleband": 0,
+  "bands": {
+   "UNKNOWN": {
+    "lex": {
+     "total": 3943,
+     "introduced": 0,
+     "pool": 3943
+    },
+    "sent": {
+     "total": 1002,
+     "introduced": 0,
+     "pool": 1002
+    },
+    "gram": {
+     "total": 95,
+     "introduced": 0,
+     "pool": 95
+    }
+   },
+   "UNREACHABLE": {
+    "lex": {
+     "total": 360,
+     "introduced": 0,
+     "pool": 360
+    },
+    "sent": {
+     "total": 38,
+     "introduced": 0,
+     "pool": 38
+    },
+    "gram": {
+     "total": 73,
+     "introduced": 0,
+     "pool": 73
+    }
+   }
+  }
+ }
+}

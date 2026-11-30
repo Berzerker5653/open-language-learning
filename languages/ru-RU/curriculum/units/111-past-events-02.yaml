@@ -9,6 +9,30 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.past.semestr
+  - ru.lex.supply.past.vspominat
+  - ru.lex.supply.past.zabyvat
+  - ru.lex.supply.past.nedavno
+  - ru.lex.supply.past.albom
+  - ru.lex.supply.past.nastroenie
+  - ru.lex.supply.past.yubiley
+  - ru.lex.supply.past.medal
+  - ru.lex.supply.past.repetitsiya
+  - ru.lex.supply.past.spravochnyy
+  - ru.lex.supply.past.avtobusnyy
+  - ru.lex.supply.past.zakrepit
+  - ru.sent.sup.past.01
+  - ru.sent.sup.past.02
+  - ru.sent.sup.past.03
+  - ru.sent.sup.past.04
+  - ru.sent.sup.past.05
+  - ru.sent.sup.past.06
+  - ru.sent.sup.past.07
+  - ru.sent.sup.past.08
+  - ru.sent.sup.past.09
+  - ru.sent.sup.past.10
+  - ru.sent.sup.past.11
+  - ru.sent.sup.past.12
   - ru.lex.pastevents.potom
   - ru.lex.pastevents.posle
   - ru.lex.pastevents.pered
@@ -51,6 +75,30 @@ activities:
   - ru.lex.pastevents.smotret
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.past.semestr
+  - ru.lex.supply.past.vspominat
+  - ru.lex.supply.past.zabyvat
+  - ru.lex.supply.past.nedavno
+  - ru.lex.supply.past.albom
+  - ru.lex.supply.past.nastroenie
+  - ru.lex.supply.past.yubiley
+  - ru.lex.supply.past.medal
+  - ru.lex.supply.past.repetitsiya
+  - ru.lex.supply.past.spravochnyy
+  - ru.lex.supply.past.avtobusnyy
+  - ru.lex.supply.past.zakrepit
+  - ru.sent.sup.past.01
+  - ru.sent.sup.past.02
+  - ru.sent.sup.past.03
+  - ru.sent.sup.past.04
+  - ru.sent.sup.past.05
+  - ru.sent.sup.past.06
+  - ru.sent.sup.past.07
+  - ru.sent.sup.past.08
+  - ru.sent.sup.past.09
+  - ru.sent.sup.past.10
+  - ru.sent.sup.past.11
+  - ru.sent.sup.past.12
   - ru.lex.pastevents.potom
   - ru.lex.pastevents.posle
   - ru.lex.pastevents.pered

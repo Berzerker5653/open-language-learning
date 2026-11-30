@@ -9,6 +9,43 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.cook.teret
+  - ru.lex.supply.cook.zharit
+  - ru.lex.supply.cook.tushit
+  - ru.lex.supply.cook.razogrevat
+  - ru.lex.supply.cook.vyklyuchat
+  - ru.lex.supply.cook.vklyuchat
+  - ru.lex.supply.cook.izmeryat
+  - ru.lex.supply.cook.skladyvat
+  - ru.lex.supply.cook.nazhimat
+  - ru.lex.supply.cook.soblyudat
+  - ru.lex.supply.cook.strelka
+  - ru.lex.supply.cook.ingredient
+  - ru.lex.supply.cook.kastryulya
+  - ru.lex.supply.cook.skovoroda
+  - ru.lex.supply.cook.dukhovka
+  - ru.lex.supply.cook.parol
+  - ru.lex.supply.cook.obnovlenie
+  - ru.lex.supply.cook.shnur
+  - ru.lex.supply.cook.nastroyka
+  - ru.lex.supply.cook.blyudo
+  - ru.lex.supply.cook.perets
+  - ru.lex.supply.cook.spetsiya
+  - ru.lex.supply.cook.priprava
+  - ru.lex.supply.cook.salfetka
+  - ru.lex.supply.cook.miska
+  - ru.sent.sup.cook.01
+  - ru.sent.sup.cook.02
+  - ru.sent.sup.cook.03
+  - ru.sent.sup.cook.04
+  - ru.sent.sup.cook.05
+  - ru.sent.sup.cook.06
+  - ru.sent.sup.cook.07
+  - ru.sent.sup.cook.08
+  - ru.sent.sup.cook.09
+  - ru.sent.sup.cook.10
+  - ru.sent.sup.cook.11
+  - ru.sent.sup.cook.12
   - ru.lex.instructions.instrument
   - ru.lex.instructions.otvyortka
   - ru.lex.instructions.molotok
@@ -45,6 +82,43 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.cook.teret
+  - ru.lex.supply.cook.zharit
+  - ru.lex.supply.cook.tushit
+  - ru.lex.supply.cook.razogrevat
+  - ru.lex.supply.cook.vyklyuchat
+  - ru.lex.supply.cook.vklyuchat
+  - ru.lex.supply.cook.izmeryat
+  - ru.lex.supply.cook.skladyvat
+  - ru.lex.supply.cook.nazhimat
+  - ru.lex.supply.cook.soblyudat
+  - ru.lex.supply.cook.strelka
+  - ru.lex.supply.cook.ingredient
+  - ru.lex.supply.cook.kastryulya
+  - ru.lex.supply.cook.skovoroda
+  - ru.lex.supply.cook.dukhovka
+  - ru.lex.supply.cook.parol
+  - ru.lex.supply.cook.obnovlenie
+  - ru.lex.supply.cook.shnur
+  - ru.lex.supply.cook.nastroyka
+  - ru.lex.supply.cook.blyudo
+  - ru.lex.supply.cook.perets
+  - ru.lex.supply.cook.spetsiya
+  - ru.lex.supply.cook.priprava
+  - ru.lex.supply.cook.salfetka
+  - ru.lex.supply.cook.miska
+  - ru.sent.sup.cook.01
+  - ru.sent.sup.cook.02
+  - ru.sent.sup.cook.03
+  - ru.sent.sup.cook.04
+  - ru.sent.sup.cook.05
+  - ru.sent.sup.cook.06
+  - ru.sent.sup.cook.07
+  - ru.sent.sup.cook.08
+  - ru.sent.sup.cook.09
+  - ru.sent.sup.cook.10
+  - ru.sent.sup.cook.11
+  - ru.sent.sup.cook.12
   - ru.lex.instructions.instrument
   - ru.lex.instructions.otvyortka
   - ru.lex.instructions.molotok

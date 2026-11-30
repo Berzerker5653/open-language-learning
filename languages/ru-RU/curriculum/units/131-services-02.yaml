@@ -9,6 +9,23 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.services.ochered
+  - ru.lex.supply.services.aptechka
+  - ru.lex.supply.services.vyveska
+  - ru.lex.supply.services.konsultant
+  - ru.lex.supply.services.tsennik
+  - ru.sent.sup.services.01
+  - ru.sent.sup.services.02
+  - ru.sent.sup.services.03
+  - ru.sent.sup.services.04
+  - ru.sent.sup.services.05
+  - ru.sent.sup.services.06
+  - ru.sent.sup.services.07
+  - ru.sent.sup.services.08
+  - ru.sent.sup.services.09
+  - ru.sent.sup.services.10
+  - ru.sent.sup.services.11
+  - ru.sent.sup.services.12
   - ru.lex.services.chek
   - ru.lex.services.schet
   - ru.lex.services.sdavat
@@ -45,6 +62,23 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.services.ochered
+  - ru.lex.supply.services.aptechka
+  - ru.lex.supply.services.vyveska
+  - ru.lex.supply.services.konsultant
+  - ru.lex.supply.services.tsennik
+  - ru.sent.sup.services.01
+  - ru.sent.sup.services.02
+  - ru.sent.sup.services.03
+  - ru.sent.sup.services.04
+  - ru.sent.sup.services.05
+  - ru.sent.sup.services.06
+  - ru.sent.sup.services.07
+  - ru.sent.sup.services.08
+  - ru.sent.sup.services.09
+  - ru.sent.sup.services.10
+  - ru.sent.sup.services.11
+  - ru.sent.sup.services.12
   - ru.lex.services.chek
   - ru.lex.services.schet
   - ru.lex.services.sdavat

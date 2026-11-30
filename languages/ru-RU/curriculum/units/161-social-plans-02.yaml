@@ -9,6 +9,29 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.social.buket
+  - ru.lex.supply.social.stolik
+  - ru.lex.supply.social.pozhelanie
+  - ru.lex.supply.social.kompaniya
+  - ru.lex.supply.social.tolpa
+  - ru.lex.supply.social.khozyayushka
+  - ru.lex.supply.social.dogovarivatsya
+  - ru.lex.supply.social.rybalka
+  - ru.lex.supply.social.dezhurstvo
+  - ru.lex.supply.social.kompliment
+  - ru.lex.supply.social.povedenie
+  - ru.sent.sup.social.01
+  - ru.sent.sup.social.02
+  - ru.sent.sup.social.03
+  - ru.sent.sup.social.04
+  - ru.sent.sup.social.05
+  - ru.sent.sup.social.06
+  - ru.sent.sup.social.07
+  - ru.sent.sup.social.08
+  - ru.sent.sup.social.09
+  - ru.sent.sup.social.10
+  - ru.sent.sup.social.11
+  - ru.sent.sup.social.12
   - ru.lex.socialplans.vstrecha2
   - ru.lex.socialplans.svidanie
   - ru.lex.socialplans.vecherinka
@@ -45,6 +68,29 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.social.buket
+  - ru.lex.supply.social.stolik
+  - ru.lex.supply.social.pozhelanie
+  - ru.lex.supply.social.kompaniya
+  - ru.lex.supply.social.tolpa
+  - ru.lex.supply.social.khozyayushka
+  - ru.lex.supply.social.dogovarivatsya
+  - ru.lex.supply.social.rybalka
+  - ru.lex.supply.social.dezhurstvo
+  - ru.lex.supply.social.kompliment
+  - ru.lex.supply.social.povedenie
+  - ru.sent.sup.social.01
+  - ru.sent.sup.social.02
+  - ru.sent.sup.social.03
+  - ru.sent.sup.social.04
+  - ru.sent.sup.social.05
+  - ru.sent.sup.social.06
+  - ru.sent.sup.social.07
+  - ru.sent.sup.social.08
+  - ru.sent.sup.social.09
+  - ru.sent.sup.social.10
+  - ru.sent.sup.social.11
+  - ru.sent.sup.social.12
   - ru.lex.socialplans.vstrecha2
   - ru.lex.socialplans.svidanie
   - ru.lex.socialplans.vecherinka

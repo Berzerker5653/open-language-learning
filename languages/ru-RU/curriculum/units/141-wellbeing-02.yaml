@@ -9,6 +9,41 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.health.zaryadka
+  - ru.lex.supply.health.samochuvstvie
+  - ru.lex.supply.health.povyazka
+  - ru.lex.supply.health.ozhog
+  - ru.lex.supply.health.poliklinika
+  - ru.lex.supply.health.bolnoy
+  - ru.lex.supply.health.vyzdorovlenie
+  - ru.lex.supply.health.terapevt
+  - ru.lex.supply.health.allergiya
+  - ru.lex.supply.health.simptom
+  - ru.lex.supply.health.operatsiya
+  - ru.lex.supply.health.rana
+  - ru.lex.supply.health.otravlenie
+  - ru.lex.supply.health.infektsiya
+  - ru.lex.supply.health.virus
+  - ru.lex.supply.health.privivka
+  - ru.lex.supply.health.rentgen
+  - ru.lex.supply.health.rezhim
+  - ru.lex.supply.health.gigiena
+  - ru.lex.supply.health.osanka
+  - ru.lex.supply.health.sustav
+  - ru.lex.supply.health.myshtsa
+  - ru.lex.supply.health.nateret
+  - ru.sent.sup.health.01
+  - ru.sent.sup.health.02
+  - ru.sent.sup.health.03
+  - ru.sent.sup.health.04
+  - ru.sent.sup.health.05
+  - ru.sent.sup.health.06
+  - ru.sent.sup.health.07
+  - ru.sent.sup.health.08
+  - ru.sent.sup.health.09
+  - ru.sent.sup.health.10
+  - ru.sent.sup.health.11
+  - ru.sent.sup.health.12
   - ru.lex.wellbeing.temperatura
   - ru.lex.wellbeing.kasel
   - ru.lex.wellbeing.nasmork
@@ -45,6 +80,41 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.health.zaryadka
+  - ru.lex.supply.health.samochuvstvie
+  - ru.lex.supply.health.povyazka
+  - ru.lex.supply.health.ozhog
+  - ru.lex.supply.health.poliklinika
+  - ru.lex.supply.health.bolnoy
+  - ru.lex.supply.health.vyzdorovlenie
+  - ru.lex.supply.health.terapevt
+  - ru.lex.supply.health.allergiya
+  - ru.lex.supply.health.simptom
+  - ru.lex.supply.health.operatsiya
+  - ru.lex.supply.health.rana
+  - ru.lex.supply.health.otravlenie
+  - ru.lex.supply.health.infektsiya
+  - ru.lex.supply.health.virus
+  - ru.lex.supply.health.privivka
+  - ru.lex.supply.health.rentgen
+  - ru.lex.supply.health.rezhim
+  - ru.lex.supply.health.gigiena
+  - ru.lex.supply.health.osanka
+  - ru.lex.supply.health.sustav
+  - ru.lex.supply.health.myshtsa
+  - ru.lex.supply.health.nateret
+  - ru.sent.sup.health.01
+  - ru.sent.sup.health.02
+  - ru.sent.sup.health.03
+  - ru.sent.sup.health.04
+  - ru.sent.sup.health.05
+  - ru.sent.sup.health.06
+  - ru.sent.sup.health.07
+  - ru.sent.sup.health.08
+  - ru.sent.sup.health.09
+  - ru.sent.sup.health.10
+  - ru.sent.sup.health.11
+  - ru.sent.sup.health.12
   - ru.lex.wellbeing.temperatura
   - ru.lex.wellbeing.kasel
   - ru.lex.wellbeing.nasmork

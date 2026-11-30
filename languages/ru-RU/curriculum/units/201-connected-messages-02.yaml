@@ -9,6 +9,33 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.messages.peresylat
+  - ru.lex.supply.messages.sokhranyat
+  - ru.lex.supply.messages.udalyat
+  - ru.lex.supply.messages.perepiska
+  - ru.lex.supply.messages.gruppovoy
+  - ru.lex.supply.messages.prochityvat
+  - ru.lex.supply.messages.otmetka
+  - ru.lex.supply.messages.upominanie
+  - ru.lex.supply.messages.napominanie
+  - ru.lex.supply.messages.formulyar
+  - ru.lex.supply.messages.kontakt
+  - ru.lex.supply.messages.kartinka
+  - ru.lex.supply.messages.izobrazhenie
+  - ru.lex.supply.messages.zagruzka
+  - ru.lex.supply.messages.udalenie
+  - ru.sent.sup.messages.01
+  - ru.sent.sup.messages.02
+  - ru.sent.sup.messages.03
+  - ru.sent.sup.messages.04
+  - ru.sent.sup.messages.05
+  - ru.sent.sup.messages.06
+  - ru.sent.sup.messages.07
+  - ru.sent.sup.messages.08
+  - ru.sent.sup.messages.09
+  - ru.sent.sup.messages.10
+  - ru.sent.sup.messages.11
+  - ru.sent.sup.messages.12
   - ru.lex.messages2.mnenie
   - ru.lex.messages2.navernoe
   - ru.lex.messages2.po-moemu
@@ -45,6 +72,33 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.messages.peresylat
+  - ru.lex.supply.messages.sokhranyat
+  - ru.lex.supply.messages.udalyat
+  - ru.lex.supply.messages.perepiska
+  - ru.lex.supply.messages.gruppovoy
+  - ru.lex.supply.messages.prochityvat
+  - ru.lex.supply.messages.otmetka
+  - ru.lex.supply.messages.upominanie
+  - ru.lex.supply.messages.napominanie
+  - ru.lex.supply.messages.formulyar
+  - ru.lex.supply.messages.kontakt
+  - ru.lex.supply.messages.kartinka
+  - ru.lex.supply.messages.izobrazhenie
+  - ru.lex.supply.messages.zagruzka
+  - ru.lex.supply.messages.udalenie
+  - ru.sent.sup.messages.01
+  - ru.sent.sup.messages.02
+  - ru.sent.sup.messages.03
+  - ru.sent.sup.messages.04
+  - ru.sent.sup.messages.05
+  - ru.sent.sup.messages.06
+  - ru.sent.sup.messages.07
+  - ru.sent.sup.messages.08
+  - ru.sent.sup.messages.09
+  - ru.sent.sup.messages.10
+  - ru.sent.sup.messages.11
+  - ru.sent.sup.messages.12
   - ru.lex.messages2.mnenie
   - ru.lex.messages2.navernoe
   - ru.lex.messages2.po-moemu

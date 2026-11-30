@@ -9,6 +9,33 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.problems.polomka
+  - ru.lex.supply.problems.remontirovat
+  - ru.lex.supply.problems.shumet
+  - ru.lex.supply.problems.elektrichestvo
+  - ru.lex.supply.problems.otklyuchenie
+  - ru.lex.supply.problems.ustranyat
+  - ru.lex.supply.problems.neispravnost
+  - ru.lex.supply.problems.rozetka
+  - ru.lex.supply.problems.lampochka
+  - ru.lex.supply.problems.shurup
+  - ru.lex.supply.problems.dvigatel
+  - ru.lex.supply.problems.tormoz
+  - ru.lex.supply.problems.koleso
+  - ru.lex.supply.problems.shina
+  - ru.lex.supply.problems.prokol
+  - ru.sent.sup.problems.01
+  - ru.sent.sup.problems.02
+  - ru.sent.sup.problems.03
+  - ru.sent.sup.problems.04
+  - ru.sent.sup.problems.05
+  - ru.sent.sup.problems.06
+  - ru.sent.sup.problems.07
+  - ru.sent.sup.problems.08
+  - ru.sent.sup.problems.09
+  - ru.sent.sup.problems.10
+  - ru.sent.sup.problems.11
+  - ru.sent.sup.problems.12
   - ru.lex.problems.prosba
   - ru.lex.problems.poprosit
   - ru.lex.problems.obratitsya
@@ -45,6 +72,33 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.problems.polomka
+  - ru.lex.supply.problems.remontirovat
+  - ru.lex.supply.problems.shumet
+  - ru.lex.supply.problems.elektrichestvo
+  - ru.lex.supply.problems.otklyuchenie
+  - ru.lex.supply.problems.ustranyat
+  - ru.lex.supply.problems.neispravnost
+  - ru.lex.supply.problems.rozetka
+  - ru.lex.supply.problems.lampochka
+  - ru.lex.supply.problems.shurup
+  - ru.lex.supply.problems.dvigatel
+  - ru.lex.supply.problems.tormoz
+  - ru.lex.supply.problems.koleso
+  - ru.lex.supply.problems.shina
+  - ru.lex.supply.problems.prokol
+  - ru.sent.sup.problems.01
+  - ru.sent.sup.problems.02
+  - ru.sent.sup.problems.03
+  - ru.sent.sup.problems.04
+  - ru.sent.sup.problems.05
+  - ru.sent.sup.problems.06
+  - ru.sent.sup.problems.07
+  - ru.sent.sup.problems.08
+  - ru.sent.sup.problems.09
+  - ru.sent.sup.problems.10
+  - ru.sent.sup.problems.11
+  - ru.sent.sup.problems.12
   - ru.lex.problems.prosba
   - ru.lex.problems.poprosit
   - ru.lex.problems.obratitsya

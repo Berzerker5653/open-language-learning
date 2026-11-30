@@ -1,0 +1,52 @@
+# CONTENT-SUPPLY-RU-001 gates.log (run 2, 2026-11-30)
+
+Run 1 (timed_out at 80/80) authored the 260-row batch (140 lex + 120 sent,
+verify-report.json: 617 drafted -> 441 pack dups / 22 ambiguous stress / 20
+batch dups / 12 other dropped) and left it uncommitted. Run 2 (this log)
+repaired, gated, and shipped it.
+
+## Run-2 repairs to run-1 WIP (both were hard defects, not polish)
+1. All 140 lexicon ids carried a Cyrillic tail (ru.lex.supply.past.семестр)
+   -> rejected by `^[a-z0-9]+(?:[._-][a-z0-9]+)*$` (schemas/v0.2/common
+   contentId). Renamed to romanized tails (id map in commit diff; e.g.
+   ru.lex.supply.past.semestr). Sentence ids were already romanized.
+2. The 140 lexicon rows were in the units' generation_contract.allowed_vocab
+   but NOT in any activity content_refs -> UNCLAIMED = fail closed for NEW
+   seeding = not supply. Inserted into the first (encounter-read) activity's
+   content_refs of each hosting unit. Post-fix claim check:
+   unclaimed 0/260, missing-from-allowed_vocab 0/260.
+
+## Data-lane gates (all run at run 2, this tree)
+- jsonschema vs schemas/v0.2 (local registry): lex 0/140 bad, sent 0/120 bad.
+- tools/qa_stories.py: exit 0, "20 stories, 0 FAIL" (pre- and post-rename).
+- cargo test -p lts-desktop --lib the_russian_reference_packs_first_placement
+  _question_builds ... ok (1 passed; installs the RU reference pack through
+  the install-mode validator = the allowed_vocab rule gate).
+  Full log tail: "test result: ok. 1 passed; 0 failed; ... 273 filtered out".
+- python3 tools/validate_handoff.py --require-explicit-ledger-records:
+  HANDOFF VALIDATION PASSED (12295 data files checked, pre-existing WARNs).
+
+## Census re-run (frontier pool acceptance; census program now committed at
+## tools/pool_census.py — the POOL-DEPTH-AUDIT-001 program, rebuilt and
+## validated to reproduce the audit exactly)
+- PRE  (worktree at HEAD 624505ab): ru frontier A1+A2 = 296 — byte-reproduces
+  state/evidence/POOL-DEPTH-AUDIT-001/runway-table.md (incl. per-band cells:
+  A1 lex 0/477, A2 lex 268/501, A2 sent 3/129, B1 lex 1011/1011).
+- POST (this batch):           ru frontier A1+A2 = 556  -> acceptance >=550 PASS.
+  A2 lex pool 268->408 (+140), A2 sent pool 3->123 (+120); +2 rows land in the
+  A2+B1 composite band (hosted by two units, counted once in frontier).
+- Files: census-pre.json / census-post.json (this dir).
+- Note: the ja frontier field reads 0 in this script (ja unit ids are not
+  ru.unit.* shaped); the RU acceptance is what this card claims.
+
+## Deferred to the audio lane (this commit is the DATA lane; no completed-
+## tense claim for audio)
+- 120 ru.sent.sup.* clips: qwen3-TTS ono_anna on omarchy (pack narrator),
+  ASR-gated (qa-asr v5 + duration cap).
+- 140 ru.lex.supply.* word clips: Piper ladder lane + ASR re-gate.
+- Manifest rows + wavs land as the audio commit on top of this one.
+
+## Known CI posture (rides the next owner-gated republish, per card)
+- Media manifest rows for these ids will not exist in the published archives
+  until republish: fetch-pack-audio.sh restore legs in CI stay red/drifted
+  for these ids until then (same posture as CONTENT-SUPPLY-JA-001).

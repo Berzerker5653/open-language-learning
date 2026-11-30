@@ -9,6 +9,28 @@ activities:
   modality: reading
   support_level: 1
   content_refs:
+  - ru.lex.supply.compare.sravnivat
+  - ru.lex.supply.compare.otlichatsya
+  - ru.lex.supply.compare.prochnost
+  - ru.lex.supply.compare.sredniy
+  - ru.lex.supply.compare.dorogo
+  - ru.lex.supply.compare.udobstvo
+  - ru.lex.supply.compare.ekonomiya
+  - ru.lex.supply.compare.padenie
+  - ru.lex.supply.compare.uluchshenie
+  - ru.lex.supply.compare.razvitie
+  - ru.sent.sup.compare.01
+  - ru.sent.sup.compare.02
+  - ru.sent.sup.compare.03
+  - ru.sent.sup.compare.04
+  - ru.sent.sup.compare.05
+  - ru.sent.sup.compare.06
+  - ru.sent.sup.compare.07
+  - ru.sent.sup.compare.08
+  - ru.sent.sup.compare.09
+  - ru.sent.sup.compare.10
+  - ru.sent.sup.compare.11
+  - ru.sent.sup.compare.12
   - ru.lex.comparisons.lushche
   - ru.lex.comparisons.huzhe
   - ru.lex.comparisons.otlichnyi
@@ -45,6 +67,28 @@ activities:
   - ru.lex.everyday.dom
 generation_contract:
   allowed_vocab:
+  - ru.lex.supply.compare.sravnivat
+  - ru.lex.supply.compare.otlichatsya
+  - ru.lex.supply.compare.prochnost
+  - ru.lex.supply.compare.sredniy
+  - ru.lex.supply.compare.dorogo
+  - ru.lex.supply.compare.udobstvo
+  - ru.lex.supply.compare.ekonomiya
+  - ru.lex.supply.compare.padenie
+  - ru.lex.supply.compare.uluchshenie
+  - ru.lex.supply.compare.razvitie
+  - ru.sent.sup.compare.01
+  - ru.sent.sup.compare.02
+  - ru.sent.sup.compare.03
+  - ru.sent.sup.compare.04
+  - ru.sent.sup.compare.05
+  - ru.sent.sup.compare.06
+  - ru.sent.sup.compare.07
+  - ru.sent.sup.compare.08
+  - ru.sent.sup.compare.09
+  - ru.sent.sup.compare.10
+  - ru.sent.sup.compare.11
+  - ru.sent.sup.compare.12
   - ru.lex.comparisons.lushche
   - ru.lex.comparisons.huzhe
   - ru.lex.comparisons.otlichnyi
