@@ -1,7 +1,7 @@
 # ai-assisted draft unit (K-49 grammar-hole close); content refs are pack data; qualified review pending.
 id: ja.unit.adjective-not-and-was
 goal_id: ja.goal.a1.describe-qualities
-title: 'Not ... and ... was: い-adjective endings'
+title: 'い-adjectives: negative and past (〜くない, 〜くなかった)'
 summary: 〜くない, 〜くないです, 〜かった, 〜くなかった, and the いい→よかった exception.
 estimated_minutes: 8
 generation_contract:

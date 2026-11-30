@@ -6,11 +6,11 @@ summary: Shop, convenience store, workplace, ads, goods.
 estimated_minutes: 6
 generation_contract:
   allowed_vocab:
-  - ja.lex.city.tenpo
+  - ja.lex.food.tempura
   - ja.lex.city.konbini
   - ja.lex.city.shokuba
   - ja.lex.city.koukoku
-  - ja.lex.city.shina
+  - ja.lex.city.chahan
   - ja.sent.pay-bill
   allowed_grammar:
   - ja.grammar.particle.object-wo
@@ -22,11 +22,11 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
-  - ja.lex.city.tenpo
+  - ja.lex.food.tempura
   - ja.lex.city.konbini
   - ja.lex.city.shokuba
   - ja.lex.city.koukoku
-  - ja.lex.city.shina
+  - ja.lex.city.chahan
   - ja.sent.pay-bill
   - ja.sent.pay-bill
 - id: ja.activity.city-shops-listen
@@ -34,33 +34,33 @@ activities:
   modality: listening
   support_level: 3
   content_refs:
-  - ja.lex.city.tenpo
+  - ja.lex.food.tempura
   - ja.lex.city.konbini
   - ja.lex.city.shokuba
   - ja.lex.city.koukoku
-  - ja.lex.city.shina
+  - ja.lex.city.chahan
   - ja.sent.pay-bill
 - id: ja.activity.city-shops-match
   type: match
   modality: reading
   support_level: 2
   content_refs:
-  - ja.lex.city.tenpo
+  - ja.lex.food.tempura
   - ja.lex.city.konbini
   - ja.lex.city.shokuba
   - ja.lex.city.koukoku
-  - ja.lex.city.shina
+  - ja.lex.city.chahan
   - ja.sent.pay-bill
 - id: ja.activity.city-shops-speak
   type: recall-choice
   modality: speaking
   support_level: 2
   content_refs:
-  - ja.lex.city.tenpo
+  - ja.lex.food.tempura
   - ja.lex.city.konbini
   - ja.lex.city.shokuba
   - ja.lex.city.koukoku
-  - ja.lex.city.shina
+  - ja.lex.city.chahan
   - ja.sent.pay-bill
 - id: ja.activity.city-shops-cloze0
   type: cloze

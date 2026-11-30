@@ -7,10 +7,9 @@ estimated_minutes: 6
 generation_contract:
   allowed_vocab:
   - ja.lex.admin.yoyaku
-  - ja.lex.admin.yoyaku-jima
+  - ja.lex.admin.yoyaku-jikan
   - ja.lex.admin.yotei-hyou
   - ja.lex.admin.nittei
-  - ja.lex.admin.katei-nittei
   - ja.sent.make-appointment
   - ja.sent.daily-schedule
   allowed_grammar:
@@ -24,10 +23,9 @@ activities:
   support_level: 5
   content_refs:
   - ja.lex.admin.yoyaku
-  - ja.lex.admin.yoyaku-jima
+  - ja.lex.admin.yoyaku-jikan
   - ja.lex.admin.yotei-hyou
   - ja.lex.admin.nittei
-  - ja.lex.admin.katei-nittei
   - ja.sent.make-appointment
   - ja.sent.daily-schedule
   - ja.sent.make-appointment
@@ -38,10 +36,9 @@ activities:
   support_level: 3
   content_refs:
   - ja.lex.admin.yoyaku
-  - ja.lex.admin.yoyaku-jima
+  - ja.lex.admin.yoyaku-jikan
   - ja.lex.admin.yotei-hyou
   - ja.lex.admin.nittei
-  - ja.lex.admin.katei-nittei
   - ja.sent.make-appointment
   - ja.sent.daily-schedule
 - id: ja.activity.admin-appointments-match
@@ -50,10 +47,9 @@ activities:
   support_level: 2
   content_refs:
   - ja.lex.admin.yoyaku
-  - ja.lex.admin.yoyaku-jima
+  - ja.lex.admin.yoyaku-jikan
   - ja.lex.admin.yotei-hyou
   - ja.lex.admin.nittei
-  - ja.lex.admin.katei-nittei
   - ja.sent.make-appointment
   - ja.sent.daily-schedule
 - id: ja.activity.admin-appointments-speak
@@ -62,10 +58,9 @@ activities:
   support_level: 2
   content_refs:
   - ja.lex.admin.yoyaku
-  - ja.lex.admin.yoyaku-jima
+  - ja.lex.admin.yoyaku-jikan
   - ja.lex.admin.yotei-hyou
   - ja.lex.admin.nittei
-  - ja.lex.admin.katei-nittei
   - ja.sent.make-appointment
   - ja.sent.daily-schedule
 - id: ja.activity.admin-appointments-cloze0

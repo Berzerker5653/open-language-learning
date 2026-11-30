@@ -4229,13 +4229,14 @@
       ]
     },
     "FIX-M6-CONTENT-JA-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-29",
-      "notes": "P2 from LEARNER-REVIEW-M6-001 M6-D-003: 14 controller-adjudicated JA defect rows served days 151-180 (P1-register しな food cluster; non-word/truncation drills; 分钟 Chinese; たいむ/ちーむ swap; えいかん typo). Fix at pack source, owner-gated publish. Board t_2c243164.",
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-11-30",
+      "notes": "SHIPPED (fix lane; publish owner-gated). Attempt 1 banked pack edits+bake+ASR at the iteration cap; attempt 2 verified all 15 contract rows, repointed 3 reviews.jsonl refs off retired ids, double-audit confirmed a real audio defect on takes-ten-minutes (heard 20分 stable on turbo + reference large-v3) and re-baked pass@3, final ASR battery 8/8 PASS, langpack+desktop-install gates green, pack 0.4.9->0.4.10. Board t_2c243164.",
       "evidence": [
-        "state/notes/FIX-M6-CONTENT-JA-001.md",
-        "state/evidence/LEARNER-REVIEW-M6-001/review/EXTERNAL-SPOTCHECK.md"
+        "state/evidence/FIX-M6-CONTENT-JA-001/gates.log",
+        "state/evidence/FIX-M6-CONTENT-JA-001/fix-records.md",
+        "state/evidence/FIX-M6-CONTENT-JA-001/verify-grep.txt"
       ]
     },
     "LEARNER-REVIEW-M7-001": {

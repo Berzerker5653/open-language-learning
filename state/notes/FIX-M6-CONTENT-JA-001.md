@@ -37,3 +37,20 @@ media rows where the surface carries audio; pack version bump; verification
 grep: zero of the strings in a fresh served-text sample; gates.log under
 state/evidence/FIX-M6-CONTENT-JA-001/. Publishing owner-gated (fix lane only).
 Worker protocol per skill lts-concurrent-lane-commits; no publish/tag.
+
+## Execution record (2026-11-30, attempt 2 controller takeover)
+
+- Attempt 1 (run 406) died at the 80-iteration cap with the whole lane
+  uncommitted; attempt 2 verified every row against this contract and shipped.
+- Contract deviations adjudicated (full text in the pack-row notes +
+  fix-records.md): row 7 まいち → いちば (market intent from gloss/unit, not
+  the suggested まいにち — dedupe clash); row 13 ぷりー → プレミア (premiere
+  intent from gloss/units, not the suggested food words); row 2 retired
+  without coining a replacement (no verified word to substitute); row 14 had
+  no standalone にょ lexicon row — the orthography youon drill is legitimate.
+- Rows 8-9 were one pack row served twice (single 分钟 occurrence fixed).
+- Row 15 label reword applied exactly as prescribed.
+- Controller additions beyond the pack edits: reviews.jsonl repoint of 3
+  rows off retired ids (gate-red fix) and audio double-audit → re-bake of
+  ja.sent.a2.move.takes-ten-minutes (reference model confirmed the attempt-1
+  take said にじゅっぷん). Gates + final ASR battery: gates.log.

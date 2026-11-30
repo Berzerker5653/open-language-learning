@@ -8,7 +8,7 @@ generation_contract:
   allowed_vocab:
   - ja.lex.admin.shukujitsu
   - ja.lex.admin.kinen-bi
-  - ja.lex.admin.maichi
+  - ja.lex.admin.ichiba
   - ja.lex.admin.omawari
   - ja.lex.admin.tetsudai
   - ja.sent.holiday-plan
@@ -24,7 +24,7 @@ activities:
   content_refs:
   - ja.lex.admin.shukujitsu
   - ja.lex.admin.kinen-bi
-  - ja.lex.admin.maichi
+  - ja.lex.admin.ichiba
   - ja.lex.admin.omawari
   - ja.lex.admin.tetsudai
   - ja.sent.holiday-plan
@@ -36,7 +36,7 @@ activities:
   content_refs:
   - ja.lex.admin.shukujitsu
   - ja.lex.admin.kinen-bi
-  - ja.lex.admin.maichi
+  - ja.lex.admin.ichiba
   - ja.lex.admin.omawari
   - ja.lex.admin.tetsudai
   - ja.sent.holiday-plan
@@ -47,7 +47,7 @@ activities:
   content_refs:
   - ja.lex.admin.shukujitsu
   - ja.lex.admin.kinen-bi
-  - ja.lex.admin.maichi
+  - ja.lex.admin.ichiba
   - ja.lex.admin.omawari
   - ja.lex.admin.tetsudai
   - ja.sent.holiday-plan
@@ -58,7 +58,7 @@ activities:
   content_refs:
   - ja.lex.admin.shukujitsu
   - ja.lex.admin.kinen-bi
-  - ja.lex.admin.maichi
+  - ja.lex.admin.ichiba
   - ja.lex.admin.omawari
   - ja.lex.admin.tetsudai
   - ja.sent.holiday-plan

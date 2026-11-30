@@ -10,7 +10,7 @@ generation_contract:
   - ja.lex.ent.kangeki
   - ja.lex.ent.yakuwari
   - ja.lex.ent.serifu
-  - ja.lex.ent.purii
+  - ja.lex.ent.puremia
   allowed_grammar:
   - ja.grammar.syntax.relative-clauses
   new_item_budget: 6
@@ -25,7 +25,7 @@ activities:
   - ja.lex.ent.kangeki
   - ja.lex.ent.yakuwari
   - ja.lex.ent.serifu
-  - ja.lex.ent.purii
+  - ja.lex.ent.puremia
 - id: ja.activity.ent-theater-listen
   type: listen-and-choose
   modality: listening
@@ -35,7 +35,7 @@ activities:
   - ja.lex.ent.kangeki
   - ja.lex.ent.yakuwari
   - ja.lex.ent.serifu
-  - ja.lex.ent.purii
+  - ja.lex.ent.puremia
 - id: ja.activity.ent-theater-match
   type: match
   modality: reading
@@ -45,7 +45,7 @@ activities:
   - ja.lex.ent.kangeki
   - ja.lex.ent.yakuwari
   - ja.lex.ent.serifu
-  - ja.lex.ent.purii
+  - ja.lex.ent.puremia
 - id: ja.activity.ent-theater-speak
   type: recall-choice
   modality: speaking
@@ -55,4 +55,4 @@ activities:
   - ja.lex.ent.kangeki
   - ja.lex.ent.yakuwari
   - ja.lex.ent.serifu
-  - ja.lex.ent.purii
+  - ja.lex.ent.puremia

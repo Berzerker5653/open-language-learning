@@ -9,7 +9,7 @@ generation_contract:
   - ja.lex.ent.geemu-senta
   - ja.lex.ent.pachinko
   - ja.lex.ent.geemu-soft
-  - ja.lex.ent.taimu
+  - ja.lex.work.team
   - ja.lex.ent.matchi
   - ja.sent.team-match
   allowed_grammar:
@@ -25,7 +25,7 @@ activities:
   - ja.lex.ent.geemu-senta
   - ja.lex.ent.pachinko
   - ja.lex.ent.geemu-soft
-  - ja.lex.ent.taimu
+  - ja.lex.work.team
   - ja.lex.ent.matchi
   - ja.sent.team-match
   - ja.sent.team-match
@@ -37,7 +37,7 @@ activities:
   - ja.lex.ent.geemu-senta
   - ja.lex.ent.pachinko
   - ja.lex.ent.geemu-soft
-  - ja.lex.ent.taimu
+  - ja.lex.work.team
   - ja.lex.ent.matchi
   - ja.sent.team-match
 - id: ja.activity.ent-games-match
@@ -48,7 +48,7 @@ activities:
   - ja.lex.ent.geemu-senta
   - ja.lex.ent.pachinko
   - ja.lex.ent.geemu-soft
-  - ja.lex.ent.taimu
+  - ja.lex.work.team
   - ja.lex.ent.matchi
   - ja.sent.team-match
 - id: ja.activity.ent-games-speak
@@ -59,7 +59,7 @@ activities:
   - ja.lex.ent.geemu-senta
   - ja.lex.ent.pachinko
   - ja.lex.ent.geemu-soft
-  - ja.lex.ent.taimu
+  - ja.lex.work.team
   - ja.lex.ent.matchi
   - ja.sent.team-match
 - id: ja.activity.ent-games-cloze0
