@@ -4420,13 +4420,15 @@
      ]
     },
     "CONTENT-SUPPLY-JA-001": {
-     "status": "ready",
-     "attempts": 0,
-     "updated": "2026-11-30",
-     "notes": "Opened by POOL-DEPTH-AUDIT-001: JA serial A2 chain throttles supply to 6/day (engine probe). ~250 A2-first rows + owner-gated ladder softening stamp (needs owner grant in card comments or block needs_input). Contract in state/notes/CONTENT-SUPPLY-JA-001.md.",
-     "evidence": [
-       "state/notes/CONTENT-SUPPLY-JA-001.md"
-     ]
+      "status": "blocked",
+      "attempts": 2,
+      "updated": "2026-11-30",
+      "blocker": "Row lane shipped (data a36acd44, 425 jmdict-verified A2-first rows); audio bake running detached on omarchy (unit lts-supja-bake, marker ~/LTS/supja/CHAIN.done). Ladder-softening sub-step blocked needs_input: no owner grant in card t_3d973de3 comments. MERGE RECIPE (run 3) in state/notes/CONTENT-SUPPLY-JA-001.md.",
+      "notes": "RUN 2 (2026-11-30): 240 lex + 185 sent rows claimed by the 10 frontier units, langpack suite + learner-copy audit + qa_stories green pre-audio. Board t_3d973de3.",
+      "evidence": [
+        "state/notes/CONTENT-SUPPLY-JA-001.md",
+        "state/evidence/CONTENT-SUPPLY-JA-001/verify-report.json"
+      ]
     }
     },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
