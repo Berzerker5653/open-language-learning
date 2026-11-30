@@ -4280,6 +4280,17 @@
         "state/notes/JA-ONRAMP-KANA-DRILL-AGING-001.md",
         "state/evidence/JA-ONRAMP-KANA-DRILL-AGING-001/decision.md"
       ]
+    },
+    "ORTH-ONRAMP-WEAK-AGING-GATE-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-11-30",
+      "notes": "SHIPPED (board t_a656ef0f): third weak_skills retain gate in build_plan (apps/desktop/src-tauri/src/lib.rs::orth_aging_withheld) — ja.orth.*/ru.orth.* rows with derived orthography-recognition mastery at Independent+ withheld from the weak lane, withhold-and-restore (never deleted; mastery drop returns the row). Due-review/progression lanes untouched. Measurement-first done: no confidence-derivation defect (fresh Independent conf 0.563 >= 0.5); incident mechanism = confidence recency decay (under 0.5 by ~58d) on a healthy ladder state, so the gate keys on ladder STATE. Tests: onramp_orthography_rows_age_out_of_the_weak_lane_at_independent, ru_orthography_mirrors_the_gate_and_other_rows_are_untouched, an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review (RED at HEAD: routed [DueReview, WeakSkill]), 4-test measurement harness in crates/learner-model/tests/orth_aging_measurement.rs. Gates: desktop lib 272/0, learner-model all green, lts-storage green, vitest 742/86 files, typecheck, clippy -D warnings, fmt, copy audit 0, validator passed.",
+      "evidence": [
+        "state/notes/ORTH-ONRAMP-WEAK-AGING-GATE-001.md",
+        "state/evidence/ORTH-ONRAMP-WEAK-AGING-GATE-001/measurement.md",
+        "state/evidence/ORTH-ONRAMP-WEAK-AGING-GATE-001/gates.log"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

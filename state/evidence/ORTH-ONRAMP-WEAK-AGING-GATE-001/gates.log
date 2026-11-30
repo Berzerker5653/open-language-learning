@@ -1,0 +1,53 @@
+# ORTH-ONRAMP-WEAK-AGING-GATE-001 gate evidence
+# red-at-HEAD: the e2e test run against HEAD + a #[cfg(test)] no-op stub
+# predicate (no production gate) — the incident reproduces: the aged
+# Independent letter is routed [DueReview, WeakSkill]. Green runs follow.
+
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+warning: function `orth_aging_withheld` is never used
+    --> apps/desktop/src-tauri/src/lib.rs:2608:4
+     |
+2608 | fn orth_aging_withheld(
+     |    ^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lts-desktop` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.86s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 1 test
+test tests::an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review ... FAILED
+
+failures:
+
+---- tests::an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review stdout ----
+
+thread 'tests::an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review' (2059893) panicked at apps/desktop/src-tauri/src/lib.rs:15229:9:
+an Independent-mastery letter was served as a weak skill: [DueReview, WeakSkill]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.26s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`
+
+== GREEN (with gate) — desktop lib, new tests ==
+test tests::an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.21s
+
+
+== GREEN — full desktop lib suite ==
+test result: ok. 272 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 344.07s
+
+
+== GREEN — measurement harness (cargo test -p lts-learner-model) ==
+test m4_weak_by_age_row_returns_with_fresh_success ... ok
+test m3_single_family_rows_cap_at_supported_and_stay_weak ... ok
+test m2_passing_row_reenters_weak_lane_by_age_alone ... ok
+test m1_confidence_rises_with_correct_drill_answers ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
