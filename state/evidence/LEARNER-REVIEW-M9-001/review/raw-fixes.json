@@ -1,0 +1,201 @@
+{
+ "month": "M9",
+ "claims": [
+  {
+   "chunk": "ru-035",
+   "item": 818,
+   "lane_claim": "served line \"Потом мы долго писали об этом письма.\" uses genitive/nom-plural \"письма\" where the prepositional frame \"об этом\" requires prepositional singular; correct to \"Потом мы долго писали об этом письме.\" Evidence (ru.wiktionary, письмо, declension table, accessed 2026-11-30): \"Пр. | письмо́ … | письме́ | пи́сьмах\" — prepositional singular is письме́, письма́ is the genitive singular cell.",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "DISMISSED-FP: invoked grammar rule wrong (об этом attaches to писать; acc-pl письма formally valid) — naturalness note only"
+  },
+  {
+   "chunk": "ru-040",
+   "item": 951,
+   "lane_claim": "served \"слаще́\" stresses the wrong syllable; standard comparative of сладкий is \"сла́ще\". Evidence: `m9_lookup.py stress \"слаще́\"` → base слаще, claimed_placements [5], table_placements_for_base [[3]] (contradicts served placement 5); `m9_lookup.py stress \"сла́ще\"` → claimed_placements [3] matches table [[3]]",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-QUEUE-DUP: table [[3]] vs claimed [5] valid; NON-ROW — слаще́ already a FIX-M3-CONTENT-RU-002 row (shipped repo-side 2026-11-30)"
+  },
+  {
+   "chunk": "ru-053",
+   "item": 1251,
+   "lane_claim": "wrong stress \"Вечерóм\" in \"Вечеро́м мы пи́ем чай с пи́рогом.\" — the adverb is ве́чером; correct to \"Вéчером мы пи́ем чай с пи́рогом.\" Evidence (lookup helper): .venv/bin/python state/evidence/LEARNER-REVIEW-M9-001/tools/m9_lookup.py stress \"вечерóм\" -> {\"surface\": \"вечерóм\", \"base\": \"вечером\", \"claimed_placements\": [6], \"table_placements_for_base\": [[2]], \"in_heads\": true}; table corroborates ве́чером placement [[2]], contradicting the served вечерóм [[6]]; corroborated by ru.wiktionary «вечером» {{transcription-ru|ве́чером|...}}.",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-001 (table [[2]] vs claimed [6], controller byte-exact re-verified)"
+  },
+  {
+   "chunk": "ru-060",
+   "item": 1424,
+   "lane_claim": "wrong stress \"со́звон\" — the noun is созво́н (stress on the second о); correct to \"созво́н\". Evidence: .venv/bin/python state/evidence/LEARNER-REVIEW-M9-001/tools/m9_lookup.py stress \"со́звон\" -> {\"surface\": \"со́звон\", \"base\": \"созвон\", \"claimed_placements\": [2], \"table_placements_for_base\": [], \"in_heads\": false}; table has no base, so citing ru.wiktionary «созвон»: {{сущ-ru|созво́н|м 1a}} and {{transcription-ru|созво́н|LL-Q7737 (rus)-Cinemantique-созвон.wav}}.",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-002 (base not in table; ru.wiktionary созво́н fallback)"
+  },
+  {
+   "chunk": "ru-071",
+   "item": 1693,
+   "lane_claim": "wrong preposition in \"Мы завтрака́ем в ку́хне.\" — with завтракать the standard collocation is «завтракать на кухне»; correct to \"Мы завтрака́ем на ку́хне.\" (grammar/preposition claim only — no stress claim made about \"завтрака́ем\"/\"ку́хне\").",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-QUEUE-DUP: NON-ROW — в ку́хне already a FIX-M3 row; grammar-vs-register framing weak"
+  },
+  {
+   "chunk": "ja-021",
+   "item": 485,
+   "lane_claim": "served line `ともだち に さげん を はなしました。` uses `さげん` as \"speech\", but the only jmdict entry for さげん is 左舷 「port (left side of vessel)」 (pos n, adj-no) — nonsensical with ともだち…はなす; \"speech\" is 演説 = えんぜつ, jmdict entry kanji 演説/演舌, kana えんぜつ, glosses speech, address, pos n, vs, vi. Suggest `ともだち に えんぜつ を しました。` (evince: `m9_lookup.py jmdict \"さげん\"` → 左舷 only; `m9_lookup.py jmdict \"演説\"` → えんぜつ speech/address).",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-QUEUE-DUP: NON-ROW — shipped M8-D-021 (FIX-M8-CONTENT-JA-001, repo fixed, pending republish)"
+  },
+  {
+   "chunk": "ja-024",
+   "item": 574,
+   "lane_claim": "served `ぐちょう` has no jmdict entry (`m9_lookup.py jmdict \"ぐちょう\"` → entries: 0); the un-voiced form is attested — jmdict 口調 kana くちょう gloss 「tone (of voice), manner of talking」 and 区長 kana くちょう 「head of a ward」 — so the voicing is wrong. Suggest `くちょう`.",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-003"
+  },
+  {
+   "chunk": "ja-025",
+   "item": 600,
+   "lane_claim": "served `れいしゅうしょを とっておきます。` has no jmdict entry (`m9_lookup.py jmdict \"れいしゅうしょ\"` → entries: 0); 領収書 is kana りょうしゅうしょ gloss 「formal receipt (of payment)」. Suggest `りょうしゅうしょを とっておきます。`",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-004"
+  },
+  {
+   "chunk": "ja-029",
+   "item": 684,
+   "lane_claim": "served `がんこう` matches only literary/rare jmdict entries (眼光 「sparkle of one's eyes」, 雁行 「flight formation of geese」) — implausible for this everyday vocab list (siblings include きゅうそく rest, げんいん cause, しょうひん goods); the everyday word sightseeing is 観光, jmdict kana かんこう gloss 「sightseeing, tourism」 — the serving voicing the initial k→g is a wrong reading. Suggest `かんこう`.",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-005"
+  },
+  {
+   "chunk": "ja-030",
+   "item": 699,
+   "lane_claim": "served `ねんじ の みまい を しました。` combines \"annual\" with a get-well visit — jmdict 年次 kana ねんじ gloss 「annual, yearly」 but jmdict 見舞い kana みまい gloss 「visit (to someone affected by illness or misfortune), inquiry (about someone's health)」: a 見舞い is not an annual occurrence, so the collocation is clearly misleading to a learner (bad auto-fill of the item 698 template). Suggest `ねんじ の かい を しました。` (jmdict 会 gloss: meeting, gathering, party).",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-006"
+  },
+  {
+   "chunk": "ja-030",
+   "item": 711,
+   "lane_claim": "served `ゆびんきょくで てがみを だします。` drops the long vowel — `m9_lookup.py jmdict \"ゆびんきょく\"` → entries: 0; correct form is ゆうびんきょく, jmdict 郵便局 kana ゆうびんきょく gloss 「post office」 (and item 709 in this same chunk serves it correctly). Suggest `ゆうびんきょくで てがみを だします。`",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-007"
+  },
+  {
+   "chunk": "ja-033",
+   "item": 780,
+   "lane_claim": "\"あんしょ を だしました。\" is not a meaningful collocation — jmdict served form: 暗所 / あんしょ, gloss \"dark place, unlit spot, darkness\" (n), and 暗所を出す means nothing; if \"submitted a proposal\" was intended, correct to \"ていあん を だしました。\" — jmdict proposed form: 提案 / ていあん, gloss \"proposal, proposition, suggestion\" (n, vs, vt)",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-008"
+  },
+  {
+   "chunk": "ja-034",
+   "item": 806,
+   "lane_claim": "\"ほうもんしょ\" has no jmdict entry (lookup for served form \"ほうもんしょ\" returns 0 entries), so it is not a recognized word; the chunk's letter-type series (紹介状 793, 見舞い状 809, 請求書 798) suggests 質問状 was intended — jmdict proposed form: 質問状 / しつもんじょう, gloss \"written question\" (n); correct to \"しつもんじょう\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-009"
+  },
+  {
+   "chunk": "ja-035",
+   "item": 830,
+   "lane_claim": "\"いんかんしょう\" returns 0 jmdict entries (no such word); the certificate word in this municipal-documents unit is 印鑑証明書 — jmdict proposed form: 印鑑証明書 / いんかんしょうめいしょ, gloss \"registered seal certificate\" (n); correct to \"いんかんしょうめいしょ\" (served form appears truncated)",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-011"
+  },
+  {
+   "chunk": "ja-035",
+   "item": 834,
+   "lane_claim": "\"がんかじょう\" returns 0 jmdict entries (no such word); in this municipal-documents unit (戸籍, 印鑑証明書) the intended word is almost certainly 願書 — jmdict proposed form: 願書 / がんしょ, gloss \"(written) application\" (n); served form has an inserted \"か\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-012"
+  },
+  {
+   "chunk": "ja-035",
+   "item": 839,
+   "lane_claim": "\"この ほんは たかいです\" lacks sentence-final punctuation (every other sentence item in the chunk ends with 。); correct to \"この ほんは たかいです。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-015 (class row)"
+  },
+  {
+   "chunk": "ja-036",
+   "item": 842,
+   "lane_claim": "\"ごはんは おいしいです\" lacks sentence-final punctuation (item 843 shows the same sentence with 。); correct to \"ごはんは おいしいです。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-015 (class row)"
+  },
+  {
+   "chunk": "ja-036",
+   "item": 849,
+   "lane_claim": "\"その かさは おおきいです\" lacks sentence-final punctuation; correct to \"その かさは おおきいです。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-015 (class row)"
+  },
+  {
+   "chunk": "ja-036",
+   "item": 853,
+   "lane_claim": "\"ちゅうおみまい\" returns 0 jmdict entries (no such word); the greeting-card word of this season-letter unit is 暑中お見舞い — jmdict proposed form: 暑中お見舞い / しょちゅうおみまい, gloss \"summer greeting card\" (n); served form is missing the leading \"しょ\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-013"
+  },
+  {
+   "chunk": "ja-036",
+   "item": 854,
+   "lane_claim": "\"つくえの うえに かばんが あります\" lacks sentence-final punctuation; correct to \"つくえの うえに かばんが あります。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-015 (class row)"
+  },
+  {
+   "chunk": "ja-036",
+   "item": 861,
+   "lane_claim": "\"ほうもんしょ を おくりました。\" uses \"ほうもんしょ\" which has no jmdict entry (0 entries for both \"ほうもんしょ\" and kanji \"訪問状\"), i.e. not an attested word; in the send-a-letter context correct to \"あんないじょう を おくりました。\" — jmdict proposed form: 案内状 / あんないじょう, gloss \"letter of invitation\" (n)",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-010"
+  },
+  {
+   "chunk": "ja-037",
+   "item": 870,
+   "lane_claim": "\"あさ、ごはんを たべます\" lacks sentence-final punctuation (all other sentence items in the chunk end with 。); correct to \"あさ、ごはんを たべます。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-015 (class row)"
+  },
+  {
+   "chunk": "ja-038",
+   "item": 891,
+   "lane_claim": "\"まいにち じゅうじにおきます\" lacks sentence-final punctuation; correct to \"まいにち じゅうじにおきます。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-015 (class row)"
+  },
+  {
+   "chunk": "ja-038",
+   "item": 892,
+   "lane_claim": "\"よる、ねます\" lacks sentence-final punctuation; correct to \"よる、ねます。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-015 (class row)"
+  },
+  {
+   "chunk": "ja-038",
+   "item": 906,
+   "lane_claim": "\"しょうかいしょ を かきました。\" — \"しょうかいしょ\" returns 0 jmdict entries (and 紹介書 also 0), so it is not a word; correct to \"しょうかいじょう を かきました。\" — jmdict proposed form: 紹介状 / しょうかいじょう, gloss \"letter of introduction\" (n)",
+   "verbatim_check": "QUOTE-MISMATCH (claim text) -> controller re-authored on served bytes しょうかいじょ",
+   "adjudication": "REAUTHORED-NEW: M9-D-014 — lane quoted しょうかいしょ (absent = auto-FP as written); served しょうかいじょ IS jmdict 紹介所 but collocation-broken with かきました; row upheld on controller re-authored evidence (紹介状)"
+  },
+  {
+   "chunk": "ja-043",
+   "item": 1013,
+   "lane_claim": "served card \"とうきょとどけ\" is not a Japanese word — m9_lookup jmdict \"とうきょ\" -> entries=0; intended compound is 転居届: m9_lookup jmdict \"転居届\" -> entries=1, kanji=[転居届] kana=[てんきょとどけ] gloss \"notification of one's change of address\" (matches this plan's move-in-report theme, cf. items 1362/1443 「ひっこしのとどけをしたいのですが」); correct the card to \"てんきょとどけ\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-016"
+  },
+  {
+   "chunk": "ja-043",
+   "item": 1014,
+   "lane_claim": "served \"とうきょとどけ を だします。\" uses the non-word \"とうきょとどけ\" (m9_lookup jmdict \"とうきょ\" -> entries=0); intended: 転居届 — m9_lookup jmdict \"転居届\" -> entries=1, kanji=[転居届] kana=[てんきょとどけ] gloss \"notification of one's change of address\"; 「届を出す」is the standard collocation (m9_lookup jmdict \"とどけ\" -> 届/届け|とどけ|[\"report\",\"notification\",\"registration\"]); correct to \"てんきょとどけ を だします。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-017"
+  },
+  {
+   "chunk": "ja-044",
+   "item": 1034,
+   "lane_claim": "served \"よろん の ぶんこう を べんきょう しました。\" — \"ぶんこう\" only yields readings incompatible with 世論…を勉強する (m9_lookup jmdict \"ぶんこう\" -> entries=4: 分光|\"separation of light into its spectral components\"、分校|\"branch school\"、文匣、聞香); intended word is 文献: m9_lookup jmdict \"ぶんけん\" -> entries=4 incl. 文献|ぶんけん|[\"literature\",\"books (reference)\",\"document\"]; correct to \"よろん の ぶんけん を べんきょう しました。\"",
+   "verbatim_check": "QUOTE-VERBATIM-OK",
+   "adjudication": "UPHELD-NEW: M9-D-018"
+  }
+ ]
+}

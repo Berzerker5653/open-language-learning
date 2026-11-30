@@ -1,0 +1,79 @@
+# LEARNER-REVIEW-M10-001 — audit the Month-10 learner experience (days 271-300, RU + JA)
+
+Same frozen contract as LEARNER-REVIEW-M1..M9-001 (read
+state/notes/LEARNER-REVIEW-M1-001.md first; it is the contract). Chained
+from the M9 card per the owner's per-month program.
+
+## M9-informed focus (defect distribution carried forward, 2026-11-30)
+
+- **REPUBLISH-WINDOW CONFIRMATION is the headline if the owner-gated
+  republish has landed by then**: FIX-M3-CONTENT-RU-002 (allowlist program
+  complete, repo 9be22007), FIX-M7-CONTENT-JA-001 (repo e4997dd7) and
+  FIX-M8-CONTENT-JA-001 (repo 95026717) all shipped repo-side on
+  2026-11-30 — if the published archives carry them, PROVE the exact
+  strings gone from served bytes (all rows individually: хо́лодное, короче́,
+  слаще́, тяжелее́, еще́, в ку́хне, хорошее утро + addendum-4 surfaces;
+  かふく; のうほうしょ/とうか/ほけんじょう/きょうふきん/さげん/きお
+  truncations + the M9-D-003..018 surfaces). If NOT yet republished,
+  re-count exposure as a 7th month and re-assert the queue position.
+- **New M9 row batches to re-count if unshipped**: the M9 defect-ledger
+  RU stress rows (M9-D-001/002) + 16 JA rows (M9-D-003..018 — reading/
+  non-word/collocation + the missing-。 generator class M9-D-015).
+  Fix lanes follow the usual FIX-M10 content card ceremony (may already
+  exist as children — check the board first).
+- **Pool-depth audit follow-through (R-15/R-18 ESCALATED at M9)**: RU
+  textnew 533 < 550 floor; JA troughs 0/0/1/1 below the 2-3 band with the
+  nonreview queue itself throttling 6-8/day days 266-270. POOL-DEPTH-
+  AUDIT-001 owns the diagnosis; M10 reports supply numbers against its
+  outcome (fresh supply landed? does textnew recover above 550?).
+- **ja strip first max_run 2** (politeness-basics) — confirm still ≤2 and
+  not a repeat class. RU strip 8th window.
+- **R-16 RU side**: ru.orth.cyrillic.z repeated 27x (rising); M10 records
+  the trend + the gate-vs-RU-tile-mastery read if POOL/curriculum lane
+  produced one. JA gate confirmed working (max 2x) — keep the number
+  reported monthly.
+- **R-6/R-10 owner ruling still pending** — served-unit share four times
+  quantified: 0.9/0.8/1.1/0.6%.
+- **MANDATORY adjudication rule unchanged (M4-D-012/M5-D-007)** with the
+  M8 rubric (M9: 1/28 FP, and the one FP was a grammar claim with a wrong
+  government rule — re-check case-government claims against ru.wiktionary
+  declension tables before the ledger): (1) RU stress claims cite the
+  table placement number for the served surface (lookup on the EXACT served
+  bytes — NFD vs NFC matters); (2) JA claims quote the jmdict entry for
+  BOTH surfaces; (3) absent-string claims auto-FP.
+- Carries: R-1..R-18 manifest updates (R-15/R-18 in ESCALATED state),
+  R-12 owner judgment, owner-intent pairs (D-013/M3-D-006/M4-D-007).
+
+## Method
+
+Sim days 271-300 chained from `~/.hermes/sim-chains/lts-m9/{ru,ja}-data`
+(copy to fresh lts-m10 dir, never mutate lts-m9; `scripts/sim_month1.py
+--from-day 271 --profile-id <id>` MANDATORY flags; practice>0 sanity).
+Profiles: RU `prof-1a922f83-a38e-4360-9936-05209a85d478`, JA
+`prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0`. Fidelity selfcheck of the
+month's helper on the M9 official logs (state/evidence/LEARNER-REVIEW-
+M9-001/sim/raw window_241_270 per-day arrays) before trusting any number.
+Pack verification vs HEAD byte-identity acceptable INSTEAD of reinstall
+(see M9 RUN 1 note) ONLY if the tree shows no pack-content commits after
+the chain refresh — otherwise reinstall per M1-M8 method. Mech pass 100%,
+per-chunk fresh-context verdicts (ja/ru disjoint lanes, INCREMENTAL
+per-chunk verdict writes — a 21-chunk lane that batched its writes died
+mid-loop in M9 RUN 2), keys_proof granularity (day, contentId, modality),
+offer-strip + drill metrics pass-3.
+
+## Acceptance
+
+Same six bullets as M1-M9 (sim logs 271-300 both packs; mech pass 100%;
+per-chunk verdicts; defect ledger with dispositions; residual manifest +
+LEARNER-REVIEW-M11-001 created with this contract; gates.log under
+state/evidence/LEARNER-REVIEW-M10-001/). ASR tail on omarchy CPU lane
+~/lts-qa per M9 recipe (md5-gate qa-asr.py vs repo HEAD, pilot-20 first,
+verify landed-row count within minutes — never wait on a CHAIN_DONE
+marker alone).
+
+## Budget note (M9 lesson)
+
+RUN 1 hit the 80-iteration cap after banking walk+metrics+exposure+ASR-
+queue; RUN 2 finished adjudication+pass-3+cards+tail. If running
+single-run: budget the six pass-2 delegate lanes ~35 iterations and do
+card ceremony via kanban_create tool (no CLI archaeology).

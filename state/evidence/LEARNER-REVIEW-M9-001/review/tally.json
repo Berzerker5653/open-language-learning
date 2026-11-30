@@ -1,0 +1,27 @@
+{
+ "month": "M9 days 241-270",
+ "chunks": 133,
+ "items": 3184,
+ "lane_verdicts": {
+  "ok": 2767,
+  "fix": 28,
+  "known_limit": 389
+ },
+ "adjudication": {
+  "fix_claims": 28,
+  "upheld_new_rows_claims": 24,
+  "queue_dup_claims": 3,
+  "dismissed_fp": 1,
+  "fp_rate": "1/28 = 3.6% (M8 0/25, M7 39%)",
+  "controller_reauthored_rows": 1,
+  "new_rows_ru": 2,
+  "new_rows_ja": 16,
+  "note": "punctuation class collapsed 7 claims -> 1 row (M9-D-015)"
+ },
+ "known_limit_classes": [
+  "D-013 marked/unmarked pairs (RU dominant)",
+  "R-6/R-10 all-hiragana loanwords (JA)",
+  "duplicates",
+  "bare yoon/mora drill tiles"
+ ]
+}

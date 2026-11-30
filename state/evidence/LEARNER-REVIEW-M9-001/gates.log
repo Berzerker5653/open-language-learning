@@ -1,0 +1,118 @@
+# LEARNER-REVIEW-M9-001 — gates.log
+
+Controller-run review card (no product code; ledger/notes/evidence only).
+Board t_e8b2437d. Parent: LEARNER-REVIEW-M8-001 (t_dd0f9cb6). Attempt 1
+(RUN 1) died on the 80-iteration cap after banking the walk, fidelity gate,
+mech pass, keys-proof, exposure, metrics, ASR launch and pass-2 chunking
+(zero work lost, e8882bce). RUN 2 (2026-11-30 ~11:20 MST) runs pass-2
+lanes, controller adjudication, pass-3, residual manifest, escalation-card
+ceremony + M10, ASR tail, and closes. All gates are review-tooling gates —
+no lane gates apply (zero product-code files touched).
+
+## Trust gates (run BEFORE any number was trusted)
+
+- PARSER FIDELITY GATE (run 1): tools/m9_helpers.py selfcheck reproduced
+  M8's official window_211_240 per-day arrays EXACTLY (ru 663/292,
+  ja 596/300) before any M9 number was trusted. PASSED.
+- PACK TRUST without reinstall: installed packs byte-identical to HEAD dev
+  tree (diff -rq excluding media = empty; repaired p18/p20 wavs md5-match
+  repo). Chain already carries ru 0.5.5 / ja 0.4.10 == HEAD from the M8
+  refresh, so the M9 walk is on the same bytes the M8 walk certified.
+  NOTE: FIX-M3/M7/M8-JA pack rows changed repo-side (9be22007/e4997dd7/
+  95026717) AFTER this walk — every exposure/defect number below is the
+  pre-fix served state BY DESIGN (the audit measures what was served);
+  re-verification of fixed bytes is the republish-window job (M10
+  contract).
+- Adjudication rule M4-D-012/M5-D-007 enforced with the M8 rubric
+  (quote-verbatim; Zalizniak placement citation; pasted jmdict for both
+  surfaces; absent-string = auto-FP). Enforcement tooling
+  tools/m9_lookup.py; controller independently re-ran every RU stress
+  claim on the EXACT served bytes (NFD pitfall: typing the surface by hand
+  gives claimed_placements [] — must extract from the chunk file) plus
+  jmdict spot-checks (とうきょ 0, ぶんこう 4 incompatible, くちょう
+  valid, しょうかいじょ = 紹介所 EXISTS).
+- Walk integrity: fresh chain `~/.hermes/sim-chains/lts-m9/{ru,ja}-data`
+  (copy of lts-m8; lts-m8 never mutated). Profile pins per contract
+  (RU prof-1a922f83…, JA prof-eb071f16…); `--from-day 241 --profile-id`
+  used; practice>0 all 60 days; 60 raw logs in sim/raw/.
+
+## Mechanical pass (window days 241-270) — run 1
+
+- Coverage 100% both packs: ru worklist 3842 (140 fail / 114 warn), ja
+  3590 (94 / 35) — paired-tooling classes unchanged (M5-M8 posture, no
+  new class).
+- keys-proof (day,contentId,modality granularity): ru **2135** / ja
+  **1923** graded submits; v1 exhausted / v2 wrong-text-accepted / v3
+  key-flip classes all EMPTY. Grading clean.
+
+## Pass-2 + controller adjudication — run 2
+
+- 133 gap-free verdict files (72 ru + 61 ja), 3184 items:
+  ok **2767** / fix **28** / known-limit **389** (tally.json,
+  re-counted programmatically from verdicts/; item numbering is chunk-
+  global and matches each chunk file exactly).
+- LANE OPERATIONS (honest record): wave 1 dispatched 5 lanes —
+  ja-021..041 died in a model repetition loop with ZERO files written;
+  ru-025..048 was accidentally omitted from wave 1 (caught by the
+  completeness checker, not by a child). Both ranges relaunched as
+  4 smaller lanes with mandatory incremental per-chunk writes — 21/21 +
+  24/24 verdict files landed, all verified. M10 contract now pins the
+  incremental-write rule.
+- Adjudication outcome (raw-fixes.json): 28 claims → **18 new rows**
+  (2 ru, 16 ja; the 7-item missing-。 class collapsed to M9-D-015 with
+  controller verbatim verification of all 7 surfaces) + **3 queue dups**
+  (слаще́ + в ку́хне → FIX-M3 rows; さげん → shipped M8-D-021) +
+  **1 dismissed FP** (item 818 grammar claim with a wrong case-government
+  rule) + **1 controller-reauthored row** (M9-D-014: lane quoted an
+  absent string — auto-FP as written — but the served しょうかいじょ is
+  jmdict 紹介所 with a broken collocation; row upheld on re-authored
+  evidence). **FP rate 1/28 = 3.6%** (M8 0/25, M7 39%) — stress-table
+  discipline held 100%; the single FP is a grammar-rule claim class, new
+  note added to the M10 contract.
+
+## Metrics/escalation gates (experience-review.md)
+
+- RU textnew **533 < 550 FLOOR** → pool-depth audit escalation EXECUTED
+  (POOL-DEPTH-AUDIT-001, board t_fb4928e1, P1).
+- JA troughs **0,0,1,1 below the 2-3 band** + nonreview throttle 6-8/day
+  (days 266-270) → R-18 escalation EXECUTED (folded into the same audit
+  card per the notes contract).
+- Strip 7th window: ru green (max_run 1, 7th consecutive); ja first-ever
+  max_run 2 (politeness-basics) — WATCH in M10.
+- ORTH-aging-gate first deterministic window: ja.orth.* OFF the top
+  (max 2x vs M8 hira.rya 14x, same 0.4.10 pack) — gate visible;
+  ru.orth.cyrillic.z 27x and rising recorded as the open R-16 question.
+- R-6/R-10 4th quantification 21/3590 = 0.6% (lowest yet; owner ruling
+  still pending). Drill ceilings: ru 30x class persists; ja 30x (M8 22x,
+  now comparable same-pack).
+
+## ASR tail (RUN 2)
+
+- Chain pre-launched RUN 1 (md5-gate: scripts.md5 9b02b51c33bdcf0afedb3a9
+  29f30766f == repo HEAD verified both sides; media + tmp/jmdict rsynced;
+  CUDA_VISIBLE_DEVICES='' verified in launch log). LAUNCH-TRAP rule
+  applied: landed-row counts verified from the jsonl files, not a marker.
+- Landed rows: **ru 1183/1183 ids, ja 1684/1684 ids** (sim/asr-ru.jsonl,
+  sim/asr-ja.jsonl this run). Chain log tail shows RU_DONE 1183 /
+  JA_DONE 1684 / CHAIN_DONE_M9; the post-processor's summary print raised
+  a KeyError('ratio') on the 23 duration-suspect rows that carry no
+  heard/ratio keys — cosmetic (omarchy-side summary AFTER the rows
+  landed), data intact; M10 tail can patch the summary or ignore.
+- RU: 1182 ok / 1 flag (0.08%, best of four months). Double-audit: live
+  qa-asr.verdict() re-score + duration recompute (0.50s ≤ 1.00s cap);
+  single flag = already-dispositioned gate blind-spot class (M8-D-025
+  recurrence). No new lane.
+- JA: 1556 ok / 128 flagged (7.6% — stable band 7.2/7.3; 105 phonetic-
+  mismatch + 23 duration-suspect; 0 jmdict-rescued). Several flags are
+  audio of the FIX-M8 wrong-reading rows — corroborates the defect and
+  the need for the re-bake takes. Owner policy: no ja repair lane.
+
+## Ledger gates
+
+- validate_handoff.py --require-explicit-ledger-records: see bottom stamp.
+- Cards created this run: POOL-DEPTH-AUDIT-001 (t_fb4928e1),
+  LEARNER-REVIEW-M10-001 (t_c6bf0d25). Queue comments: FIX-M7 (t_233bedf4),
+  FIX-M8 (t_605dfa05), FIX-M3 (t_fe3fdea1) — all three shipped repo-side
+  2026-11-30 mid-card; learner-side exposure clears at the owner-gated
+  republish re-pin (RU-REPUBLISH-055-001 / JA-REPUBLISH-0410-001).
+- No publish/tag.
