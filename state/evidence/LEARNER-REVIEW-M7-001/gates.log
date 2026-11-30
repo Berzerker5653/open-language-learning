@@ -1,0 +1,98 @@
+# LEARNER-REVIEW-M7-001 — gates.log
+
+Controller-run review card (no product code; ledger/notes/evidence only).
+Board t_c7e3cf45. Parent: LEARNER-REVIEW-M6-001 (t_d9022425). Attempt 1 died
+on a context-compression infra fault (zero work lost). Run 2 banked the walk,
+mech pass, pass-2, adjudication, exposure + metrics (commit e9a47515). Run 3
+(2026-11-30 ~03:40 MST) relaunched the failed ASR chain and banks the
+controller-side artifacts. All gates are review-tooling gates — no lane gates
+apply (zero product-code files touched).
+
+## Trust gates (run BEFORE any number was trusted)
+
+- PARSER FIDELITY GATE (run 2): helper selfcheck reproduced M6's official
+  window_151_180 per-day textnew arrays EXACTLY (ru 729, ja 476). PASSED
+  before any M7 number was trusted.
+- Table posture unchanged: FIX-RU-STRESS-TABLE-001 shipped; table =
+  corroboration only; M4-D-012/M5-D-007 adjudication rule enforced (raw
+  served bytes + Zalizniak placements + ru.wiktionary/jmdict per claim —
+  review/EXTERNAL-SPOTCHECK.md).
+- Walk integrity: fresh chain `~/.hermes/sim-chains/lts-m7/{ru,ja}-data`
+  (copy of lts-m6; lts-m6 never mutated). Packs: ru 0.5.4 / ja 0.4.9 at walk
+  time (run 2); NOTE: ja pack advanced to 0.4.10 mid-audit (FIX-M6-CONTENT-
+  JA-001 13495364 shipped 00:40 2026-11-30) — the WALK and its served-text
+  numbers are the frozen 0.4.9 state, which is exactly the state the learner
+  experienced during days 181-210 of this audit; the 0.4.10 pack is used only
+  for the post-ship zero-exposure grep below.
+- Profile pins per contract: RU prof-1a922f83-a38e-4360-9936-05209a85d478, JA
+  prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0; `--from-day 181 --profile-id`
+  used; practice>0 sanity enforced.
+- Seed: `sim/raw-seed/` = 360 day logs (days 1-180 both packs, copied from
+  LEARNER-REVIEW-M6-001 evidence). M7 walk logs in `sim/raw/`.
+
+## Mechanical pass (window days 181-210) — run 2
+
+- Coverage 100% both packs: ru worklist 3669 items / 0 unchecked
+  (761 unique item ids, 3799 unique texts), ja 3139 / 0 unchecked (887 ids,
+  3282 texts). Failure classes paired-tooling (ru 196/81 warn, ja 96/28) —
+  unchanged M5/M6 posture (M7-D-012).
+- keys-proof (day,contentId,modality granularity): ru 2125 / ja 2091 graded
+  submits occurrence-covered; v1 exhausted / v2 wrong-text-accepted /
+  v3 key-flip rotation classes all EMPTY. Grading clean.
+
+## Pass-2 + controller adjudication — run 2
+
+- 121 gap-free verdict files, 12 fresh-context lanes, ja/ru disjoint:
+  ru 1634 + ja 1238 = 2872 items; ok 2412 / fix 36 raw / known-limit 424.
+- Adjudication (EXTERNAL-SPOTCHECK.md, per-item external evidence): 10 valid
+  + 2 controller-found / 14 FP (39%) / 10 known-limit reclassified. FP
+  classes + M8 rubric recorded in tally.json.
+
+## Fix-queue exposure proofs — run 3 (this commit)
+
+- FIX-M5-CONTENT-JA-001 (SHIPPED 490471f9): re-grepped live pack — all
+  flagged surfaces 0 hits (ぎゃ = adjudicated known-limit row excepted).
+  VERIFIED RESOLVED.
+- FIX-M6-CONTENT-JA-001 (SHIPPED mid-audit 13495364): live-pack grep of all
+  11 checked surfaces (`しな てんぽ のみ かていにってい よやくじま まいち
+  十分钟 えいかんで たいむ ぷりー にょ`) = **0 hits each**. VERIFIED RESOLVED
+  going forward; served-day exposure during the audit window is historical
+  record (exposure.json).
+- FIX-M3-CONTENT-RU-002 (ready, 4th month): live-pack grep confirms all
+  addendum-2 row surfaces still present in source (в ку́хне/обе́д/плате́ж/
+  сче́т/прие́мная/я́иц/врачи́ха/вы́берите/а́кция/непри́вычно/calque); M7
+  served-day exposure per string in sim/exposure.json. Addendum-3 rows posted
+  to board t_fe3fdea1 (comment 179).
+
+## ASR chain — LAUNCH FAILURE + RELAUNCH (run 3)
+
+- 00:03 MST launch FAILED: chain invoked `run-full.sh`, on-disk script is
+  `m7_run_full.sh` -> run-full.log held only `bash: run-full.sh: No such file
+  or directory` (45 bytes); run 2 blocked on a CHAIN_DONE marker that could
+  never arrive. Planner caught it 03:40; attempt died on iteration cap.
+- RELAUNCH 03:41 MST (run 3): `CUDA_VISIBLE_DEVICES=''` exported, md5 gate
+  qa-asr.py == repo HEAD BOTH SIDES (`9b02b51c33bdcf0afedb3a929f30766f`),
+  jmdict sidecar present (`tmp/jmdict/jmdict-eng-3.6.2.json`), whisper-gate.sh
+  + model present; pilot evidence carried from run 2: 20/20 ok, 0 check-errors
+  (asr-ru-pilot.jsonl/.log unchanged). Launched via the REAL filename
+  (`bash m7_run_full.sh`, setsid nohup).
+- LANDED-ROW VERIFICATION (the M7 launch-trap lesson): 32 rows within 60s of
+  launch, 104 rows by +28min; 8 whisper-cli workers live, each ~350% CPU
+  (~28 of 32 cores — strata failover engine 8% idle load). Throughput
+  ~280 rows/h consistent with M6's measured rate.
+- DEFERRED (deferred: append rows + totals to M7-D-014/015 when
+  CHAIN_DONE lands in ~/lts-qa/lts-m7/run-full.log; ru 1167 ids ETA ~08:20
+  MST, ja 1351 ids ETA ~15:15 MST 2026-11-30): scp asr-ru.jsonl +
+  asr-ja.jsonl into state/evidence/LEARNER-REVIEW-M7-001/sim/, double-audit
+  RU flags into asr-ru-recheck.jsonl, stable garbles -> RU-ASR-REPAIR-001
+  follow-up if new.
+
+## Ledger ceremony gates
+
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records`:
+  PASSED (pre-existing optional-record WARNs only: ADV-001/WEB-001/
+  STORY-LISTEN-001) — covers the LEARNER-REVIEW-M8-001 +
+  FIX-M7-CONTENT-JA-001 ROADMAP/task-state/optional_tasks inserts.
+- Board cards created this card: LEARNER-REVIEW-M8-001 t_dd0f9cb6,
+  FIX-M7-CONTENT-JA-001 t_233bedf4 (idempotency keys lts-<CARD>).
+- No product code touched; no publish; no tag.

@@ -74,3 +74,17 @@ state/evidence/LEARNER-REVIEW-M7-001/).
 3. Write defect-ledger.md (M7-D-001..N) from: adjudication (10+2 RU/JA content defects -> FIX cards or FIX-M3-CONTENT-RU-002 addendum-3; the かふく row + cold/вечер stresses join it), exposure table (above), metrics rows (pool 703 no-escalation, sawtooth stable, strip 5th green, drill ceilings), ASR rows, R-6/R-10 quantification (sim/r6-quantification.json), запчасть-class re-confirmations, lane-FP row.
 4. residual-uncertainty.md R-1..R-18 updates; experience-review.md; LEARNER-REVIEW-M8-001.md contract + board card + ROADMAP/task-state entries (validator: optional_tasks pairing, active_task rules); gates.log.
 5. `python3 tools/validate_handoff.py --require-explicit-ledger-records`, commit evidence (data-free), ledger commit, push, kanban_complete with tallies.
+
+### Run 3 — 2026-11-30 (board t_c7e3cf45, attempt 3) — ASR RELAUNCHED + CONTROLLER ARTIFACTS BANKED
+- Planner found run 2's ASR launch had FAILED at 00:03 (`run-full.sh` vs on-disk `m7_run_full.sh` — run-full.log held only 'No such file'; no whisper procs). Relaunched 03:41 with md5-gate re-verified (qa-asr.py 9b02b51c… both sides), `CUDA_VISIBLE_DEVICES=''`, pilot carried (20/20); LANDED-ROW verified immediately (32 rows/60s, 104/28min, 8 workers ~350% CPU). Throughput ~280/h matches M6. ETA ru ~08:20, ja ~15:15 MST.
+- Banked THIS run (commit alongside): defect-ledger.md M7-D-001..015 (ASR rows M7-D-014/015 pending chain), residual-uncertainty.md R-1..R-18, experience-review.md, gates.log (launch-failure record + landed-row proof).
+- Post-ship exposure RE-VERIFIED live: FIX-M6-CONTENT-JA-001 shipped mid-audit (13495364) — all 14 surfaces 0 live pack hits; てんぽ retirement comment posted (t_2c243164); addendum-3 rows posted to FIX-M3-CONTENT-RU-002 (t_fe3fdea1 comment 179).
+- Ceremony: LEARNER-REVIEW-M8-001 contract (this file's successor) + board t_dd0f9cb6; FIX-M7-CONTENT-JA-001 (かふく/回復) board t_233bedf4; ROADMAP/task-state/optional_tasks inserts; validate_handoff --require-explicit-ledger-records PASSED.
+
+### RESUME RECIPE (run 4 — ASR collect + close)
+1. `ssh omarchy "bash -lc 'tail -3 ~/lts-qa/lts-m7/run-full.log; wc -l ~/lts-qa/lts-m7/asr-ru.jsonl ~/lts-qa/lts-m7/asr-ja.jsonl'"` — expect `RU_DONE <n>` (ETA ~08:20 MST) then `CHAIN_DONE` (ETA ~15:15). If a leg stalled (row count unchanged >30min, no whisper-cli procs): re-run the SAME qa-asr.py command leg (it RESUMES from the existing --out; settled rows skipped).
+2. scp ~/lts-qa/lts-m7/asr-ru.jsonl + asr-ja.jsonl (+ pilot) into state/evidence/LEARNER-REVIEW-M7-001/sim/; sha256 both sides before/after.
+3. Double-audit any RU flags (re-gate flagged ids -> asr-ru-recheck.jsonl; stable ratios = real garble candidates; new stable garbles -> RU-ASR-REPAIR-001-style follow-up card; advisory classes for ja per R-11). Recompute verdicts from stored {text,heard} before believing the flags.
+4. Fill M7-D-014/015 rows in defect-ledger.md with real counts + sha256s; update the ledger totals header + gates.log ASR block (remove the deferred marker).
+5. task-state: LEARNER-REVIEW-M7-001 -> done (attempts 3, notes with run summary, evidence = defect-ledger.md, residual-uncertainty.md, experience-review.md, gates.log, review/EXTERNAL-SPOTCHECK.md, sim/keys-proof.json); active_task stays null. Commit the task-state flip as a SEPARATE `ledger(LEARNER-REVIEW-M7-001)` commit; validate first.
+6. Push (standing push-after-commit rule; gh auth via keyring caveat), kanban_complete t_c7e3cf45 with tallies + created_cards [t_dd0f9cb6, t_233bedf4].
