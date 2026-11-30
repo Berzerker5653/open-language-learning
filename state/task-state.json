@@ -4079,10 +4079,21 @@
       ]
     },
     "LEARNER-REVIEW-M5-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 5,
       "updated": "2026-11-29",
-      "notes": "Month-5 leg (days 121-150, both packs), same frozen contract, scoped by M4: JA supply first (starved by construction unless FIX-M4-SUPPLY-JA-001 shipped; R-14 coverage bound), RU pool-horizon measurement second, re-verify the three open fix cards before content audit; stress-claim controller adjudication MANDATORY (M4-D-012: lane FP rate was 8/16). Chains M6 on close. Contract state/notes/LEARNER-REVIEW-M5-001.md."
+      "notes": "Month-5 leg CLOSED (board t_851b43f5: run1 cap-death banked walk/pass-1 f04691aa+af3a9b1d; run2 pass-2/3 e3e7a13d+a103304f; run3 finish 667660b7+8380d90e+final). RESOLVED-on-measurement x2: JA supply (300/10-day/30-30 textnew 576, FIX-M4-SUPPLY-JA-001 verified) and pinned offer strip (3rd window 16 ru/26 ja units max-run 1, FIX-M3-REVIEW-QUEUE-001 verified). HEADLINE NEW DEFECT: vendored ru-stress-paradigm.json.gz positions scheme CORRUPT (вода=[[4]]) - stress gate invalid, table-derived history suspect -> FIX-RU-STRESS-TABLE-001 (P1, t_35012b8b); M5 RU ledger rests on external dictionaries only. Controller adjudication: 12 valid RU fix rows -> FIX-M3-CONTENT-RU-002 addendum; lane FP 18/31. JA 9 defects -> FIX-M5-CONTENT-JA-001 (t_23312bfb). RU pool horizon R-15 (textnew 744->652->507, locks 823/158 static). Allowlist tokens served lesson_plan-only, zero audio. ASR 1924 rows 0 confirmed defects. Ledger M5-D-001..019; residual R-1..R-18 (R-14 CLOSED); LEARNER-REVIEW-M6-001 created ready (t_d9022425).",
+      "evidence": [
+        "state/evidence/LEARNER-REVIEW-M5-001/gates.log",
+        "state/evidence/LEARNER-REVIEW-M5-001/defect-ledger.md",
+        "state/evidence/LEARNER-REVIEW-M5-001/residual-uncertainty.md",
+        "state/evidence/LEARNER-REVIEW-M5-001/experience-review.md",
+        "state/evidence/LEARNER-REVIEW-M5-001/review/EXTERNAL-SPOTCHECK.md",
+        "state/evidence/LEARNER-REVIEW-M5-001/review/tally.json",
+        "state/evidence/LEARNER-REVIEW-M5-001/sim/asr-ru.jsonl",
+        "state/evidence/LEARNER-REVIEW-M5-001/sim/asr-ja.jsonl",
+        "state/notes/LEARNER-REVIEW-M6-001.md"
+      ]
     },
     "RU-DELIVERY-REPAIR-001": {
       "task_id": "RU-DELIVERY-REPAIR-001",

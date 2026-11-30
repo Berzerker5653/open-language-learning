@@ -29,11 +29,11 @@ authority for any row below.
 | M5-D-016 | mech-pass reviewer-bound warnings (ru 82 / ja 39) | 121-150 | known-limit (tooling/lexicon scope) | Same M1-M4 lexwarn noise classes: RU alphabet/phonetics metadata rows, JA kanji-orthography drill lines outside jmdict headword scope (`mech-pass/mech-{ru,ja}.md`). | none; advisory noise class. |
 | M5-D-017 | Path-locked counts static both packs (M4-D-015 carry) | 121-150 | known-limit (observation) | RU 823/158 and JA 819/561 identical first→last window AND to M3/M4 windows; no new locks. Related risk: unlock pressure vs the RU pool horizon (M5-D-009). | none; R-9 owner visual pass remains. |
 | M5-D-018 | No phonological-discrimination modality in the JA chain (M2-D-013/M4-D-014 carry) | 1-150 | known-limit (observation) | `sim/exp-metrics.json` first_modality_day: JA chain still zero phonological-discrimination through day 150 (RU chain serves it from day 1). | curriculum/pack decision (unchanged from M3). |
-| M5-D-019 | ASR audio↔transcript subset, days 121-150 (advisory) | 121-150 | known-limit | ASR-LINE-PENDING | posture unchanged (R-11); flags advisory. |
+| M5-D-019 | ASR audio↔transcript subset, days 121-150 (advisory) | 121-150 | known-limit | 1924 rows: ru **1005 ok / 3 flagged**, ja **838 ok / 78 flagged** (incl. 1 row re-checked GREEN after syncing the jmdict sidecar — tooling, not audio). ALL flags in known advisory classes (M2-D-012 posture, `sim/asr-{ru,ja}.jsonl`): ru 1 short-word mishear (есть→"Есть тюрьмы." — same row as M4) + 2 duration-suspect; ja 15 duration-suspect + 63 heard-mismatch of which ~55 are ≤4-kana short-word lines (~28 of those heard the SAME word in kanji/homophone spelling: ひと→"人", きびしい→"厳しい", かえる→"会える", つき→"月" — orthography-FP class) and the rest short-word garbles (に→"んに", よん→"ひょー"). **0 confirmed audio↔transcript defects**; flag rate 4.1% vs M4 3.5% — same scale. Corroboration bonus: ja.lex.city.mibai audio→"見栄え" and ja.lex.communication.seion audio→"せーおう" — the ASR independently cannot map these sounds to standard words, external support for the M5-D-005 reading/label rows. Both units exited with the known qa print KeyError AFTER full jsonl completion (M4 class). | posture unchanged (R-11, ja-JP human audio QA retired by owner 2026-11-06); flags advisory. |
 
 ## Totals
 
-**0 blocker / 4 fix (1 downgraded carry, 2 new-surface rows, 1 gate-integrity) / 2 verified resolutions / rest known-limit** — ASR row finalizes the count.
+**0 blocker / 4 fix (1 downgraded carry, 2 new-surface rows, 1 gate-integrity) / 2 verified resolutions / 13 known-limit** (19 rows total).
 
 The month's headline is the two RESOLVED rows: the M4 JA-starvation blocker and
 the three-month pinned-strip defect both died on measurement, not on claims.
