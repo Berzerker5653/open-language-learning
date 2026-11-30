@@ -1,0 +1,10 @@
+== reconcile (dry-run) 2026-11-29T18:25:35-07:00
+applied=300 dispositions={'recomputed-already-within': 6, 'recomputed-stale': 282, 'absent-ok': 12} sidecar_rows_before=4819 after=4819 dry_run=True
+
+== reconcile (apply) 2026-11-29T18:25:35-07:00
+applied=300 dispositions={'recomputed-already-within': 6, 'recomputed-stale': 282, 'absent-ok': 12} sidecar_rows_before=4819 after=4819 dry_run=False
+
+== validate_sidecar 2026-11-29T18:25:35-07:00
+sidecar_rows=4819 applied=300 owned_rows_before=288 owned_rows_after=288 absent_ok=12
+PASS: every applied id satisfies the invariant (present-and-matching or absent-fallback); manifest seconds match wav headers; whole sidecar schema-valid, monotonic, id-unique; unowned rows byte-identical to HEAD
+VALIDATOR_EXIT=0

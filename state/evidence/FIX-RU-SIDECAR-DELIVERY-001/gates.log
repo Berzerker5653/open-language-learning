@@ -1,0 +1,56 @@
+# FIX-RU-SIDECAR-DELIVERY-001 — gates log
+
+Card: reconcile media/words.jsonl karaoke spans for the 300 re-voiced ru word
+clips (0.5.4 shipped stale spans computed on the old stretched clips).
+Repo tree only — NO republish cut (rides the next owner-gated ru republish, per card).
+
+## Measurement (before fix, vs SHIPPED clips)
+- applied-ids-all.txt: 300 ids, all present in media/manifest.jsonl, all single-token word clips.
+- local wavs vs manifest `seconds`: 300/300 agree within 10 ms (0 mismatches).
+- sidecar disposition (invariant = spans within clip duration, monotonic, judged
+  against the TRUE wav-header duration frames/rate):
+  - absent-ok (no row; clip renders plain): 12
+  - present and violating (stale span past clip end): 282
+  - present and coincidentally within bounds (still computed on the old clip): 6
+  - total present = 288 = the card's stated affected count.
+- Pitfall found: manifest `seconds` is ROUNDED and can exceed the true clip by
+  tenths of a ms — spans set to manifest seconds failed a strict `e <= wav_dur`
+  check on 121 ids. Fix: span end = floor(wav_header_seconds * 1000) / 1000
+  (millisecond floor; <= 1 ms highlight loss, zero overshoot).
+
+## Fix applied
+- scripts here: reconcile_sidecar.py (dry-run + apply, writes disposition.csv)
+  -> validate_sidecar.py (read-only gate). Applied 2026-11-29.
+- All 288 present rows recomputed to the WORD-TIMING-001 single-word contract
+  (`[0.0, clip_duration]`, w = manifest text token) from the shipped wav
+  duration, never the old stretched clips. 12 absent rows left absent
+  (app-supported plain-render fallback). 0 removals needed (all clips single-token).
+- words.jsonl diff: 288 insertions / 288 deletions (line count unchanged 4819);
+  every changed line is an applied id; unowned rows byte-identical to HEAD (validator check 5).
+
+## Validation (state/evidence/FIX-RU-SIDECAR-DELIVERY-001/validation.log)
+- validate_sidecar.py exit=0: every applied id satisfies the invariant
+  (present-and-matching-or-absent); manifest seconds match wav headers; whole
+  sidecar schema-valid + monotonic + id-unique; unowned rows byte-identical vs HEAD.
+
+## Lane gates (run at the edited tree)
+- cargo fmt --all --check -> exit 0 (no .rs touched by this lane).
+- cargo test -p lts-langpack -> all test-result lines ok, 0 failed
+  (includes sidecar parse posture: malformed_sidecar_line_surfaces_a_clear_error).
+- cargo test -p lts-desktop --lib (targeted, sidecar-consuming + ru pack-install paths):
+  - story_word_audio_slices_the_word_span_from_the_sentence_clip -> 1 passed
+  - shadowing_items (timings attach only when the sidecar ships) -> 1 passed
+  - writing_prompt_gives_targets_and_a_cue_and_rotates (installs ru reference pack
+    through real install validation against the edited sidecar) -> 1 passed
+  - unit_path_names_each_node_kind_on_the_real_pack (ru pack install) -> 1 passed
+
+## Scope / honesty notes
+- No new automated test authored: this is a data reconciliation; the card names
+  the evidence validator script as the gate, and pack-install validation has no
+  spans-vs-duration rule by design (sidecar is advisory; app clamps spans to the
+  clip anyway, lib.rs story_word_audio_at). The invariant is re-checkable any
+  time by re-running validate_sidecar.py.
+- The 12 absent ids need no row: shadowing renders plain, story_word_audio fails
+  cleanly naming the word (existing app-supported fallbacks).
+- Live installed 0.5.4 keeps the stale sidecar until the NEXT owner-gated republish;
+  the drift is cosmetic (highlight only) and app-clamped until then.

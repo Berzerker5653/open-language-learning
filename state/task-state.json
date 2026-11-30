@@ -4136,15 +4136,21 @@
     "FIX-RU-SIDECAR-DELIVERY-001": {
       "task_id": "FIX-RU-SIDECAR-DELIVERY-001",
       "title": "Reconcile words.jsonl karaoke spans for the 300 re-voiced ru clips",
-      "status": "ready",
+      "status": "done",
       "dependencies": [
         "RU-REPUBLISH-054-001"
       ],
-      "attempts": 0,
+      "attempts": 1,
       "updated": "2026-11-29",
-      "summary": null,
-      "notes": "Opened by RU-REPUBLISH-054-001 close-out (2026-11-29).",
-      "evidence": []
+      "summary": "RECONCILED 2026-11-29 (board t_3c5cca64). words.jsonl: all 288 present rows for the 300 repair ids recomputed to [0.0, wav-header duration ms-floored] (single-word WORD-TIMING-001 contract) from the SHIPPED clips; 12 absent rows left absent (plain-render fallback); 0 removals (all clips single-token); diff 288+/288- lines, sidecar 4819 rows, unowned rows byte-identical. Pitfall: manifest seconds is rounded and overshoots true wav duration on 121/300 ids -> spans set from wav header floored to ms. validate_sidecar.py exit=0 (invariant vs wav headers + schema/monotonic/unique over whole sidecar + HEAD byte-identity of unowned rows). Lanes: fmt 0e; lts-langpack all suites ok; desktop targeted: story_word_audio slice, shadowing_items timings, 2 ru reference-pack installs through real install validation — 1 passed each. Repo tree only; rides the next owner-gated ru republish, nothing cut.",
+      "notes": "Closed by FIX-RU-SIDECAR-DELIVERY-001 run 1. Live 0.5.4 keeps stale spans until the next republish (cosmetic, app-clamped); until then the next republish should note this fix's sha in its spot-check like JA-REPUBLISH did.",
+      "evidence": [
+        "state/evidence/FIX-RU-SIDECAR-DELIVERY-001/gates.log",
+        "state/evidence/FIX-RU-SIDECAR-DELIVERY-001/disposition.csv",
+        "state/evidence/FIX-RU-SIDECAR-DELIVERY-001/validation.log",
+        "state/evidence/FIX-RU-SIDECAR-DELIVERY-001/reconcile_sidecar.py",
+        "state/evidence/FIX-RU-SIDECAR-DELIVERY-001/validate_sidecar.py"
+      ]
     },
     "FIX-RU-VOICE-LICENSE-001": {
       "task_id": "FIX-RU-VOICE-LICENSE-001",
