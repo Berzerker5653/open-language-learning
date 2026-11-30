@@ -2604,6 +2604,50 @@ fn derive_pairs(
         .collect()
 }
 
+/// ORTH-ONRAMP-WEAK-AGING-GATE-001 (JA-ONRAMP-KANA-DRILL-AGING-001,
+/// option 1): does the on-ramp orthography aging gate withhold this
+/// weak-skill candidate?
+///
+/// A weak-skill row is withheld iff ALL of:
+/// - its content id is an on-ramp orthography row — the `ja.orth.` /
+///   `ru.orth.` prefix family (both packs' letter/kana on-ramp content;
+///   RU cyrillic letter names share the mechanism, M5-D-011). Later-pack
+///   orthography content (e.g. kanji `ja.orth.kanji.*`) would match the
+///   prefix too — deliberate: reaching `Independent` on any orthography
+///   row means it is not a weak skill;
+/// - the learner's per-item DERIVED mastery for that (content,
+///   orthography-recognition) dimension is at or above
+///   `MasteryState::Independent`. The ladder state, not the confidence
+///   number, is the proficiency signal: confidence is an uncalibrated
+///   heuristic whose recency factor drags even a passed drill back under
+///   `WEAK_CONFIDENCE` after ~58 days (measurement in
+///   `state/evidence/ORTH-ONRAMP-WEAK-AGING-GATE-001/measurement.md`).
+///
+/// Withhold only — the derived rows and scheduler rows are never deleted
+/// (same shape as the band-lock and encounter gates). If mastery drops
+/// back below Independent (regression, correction), the row returns to
+/// the weak rotation on its own next plan. Rows with no derived pair
+/// (should be impossible below the weak filter) fall through to the
+/// rotation: fail-open, a weak candidate is never fabricated or lost.
+fn orth_aging_withheld(
+    derived: &[lts_learner_model::DerivedMastery],
+    weak: &lts_scheduler::WeakSkillItem,
+) -> bool {
+    if !(weak.content_id.starts_with("ja.orth.") || weak.content_id.starts_with("ru.orth.")) {
+        return false;
+    }
+    derived.iter().any(|d| {
+        d.content_id == weak.content_id
+            && d.dimension == lts_domain::ActivityModality::OrthographyRecognition
+            && matches!(
+                d.state,
+                lts_domain::MasteryState::Independent
+                    | lts_domain::MasteryState::Flexible
+                    | lts_domain::MasteryState::Retained
+            )
+    })
+}
+
 /// New-material candidates: every content_ref a UNLOCKED unit schedules that
 /// the learner has no evidence for yet, on the dimension its drills grade
 /// (FIX-M1-PROGRESSION-001, replacing the untouched-goals funnel).
@@ -3609,6 +3653,20 @@ fn build_plan(
     let unencountered = encounter_test_allowance(data, &store, profile_id)?;
     due_reviews.retain(|r| r.saved || !unencountered.contains(&r.content_id));
     weak_skills.retain(|w| !unencountered.contains(&w.content_id));
+
+    // ORTH-ONRAMP-WEAK-AGING-GATE-001: an on-ramp orthography row the
+    // learner has reached `Independent` on is not a weak skill. Month-5/6
+    // data: kana/letter drills that pass review (8/9 passed learner
+    // review) kept squatting the scarce weak budget — the ladder holds
+    // Independent while confidence decays under WEAK_CONFIDENCE with age
+    // (measurement: state/evidence/ORTH-ONRAMP-WEAK-AGING-GATE-001/).
+    // The SAME layer, the SAME shape as the lock-set retains above: the
+    // derived evidence is WITHHELD from the weak route, never deleted —
+    // drop back below Independent (regression, correction) and the row
+    // re-enters the rotation on its own. The due-review route is
+    // deliberately untouched: genuinely decaying kana must still
+    // resurface via spaced review.
+    weak_skills.retain(|w| !orth_aging_withheld(&derived, w));
 
     let config = lts_scheduler::PlannerConfig {
         budget_minutes: minutes,
@@ -15168,6 +15226,181 @@ activities:
         personalize_progression(&mut fresh, &[], &std::collections::HashMap::new());
         let fresh_order: Vec<&str> = fresh.iter().map(|p| p.content_id.as_str()).collect();
         assert_eq!(fresh_order, vec!["rA", "dA"]);
+    }
+
+    /// ORTH-ONRAMP-WEAK-AGING-GATE-001: the weak-lane aging gate on the
+    /// JA side — withheld at Independent, kept at Supported/below, and
+    /// returned when mastery drops.
+    #[test]
+    fn onramp_orthography_rows_age_out_of_the_weak_lane_at_independent() {
+        use lts_domain::{ActivityModality as M, MasteryState as S};
+        let dm = |c: &str, state: S| lts_learner_model::DerivedMastery {
+            content_id: c.into(),
+            dimension: M::OrthographyRecognition,
+            state,
+            confidence: 0.42,
+            needs_refresh: true,
+            policy_version: "0.2.0".into(),
+            algorithm_version: "a".into(),
+        };
+        let wi = |c: &str| lts_scheduler::WeakSkillItem {
+            content_id: c.into(),
+            dimension: M::OrthographyRecognition,
+            confidence: 0.42,
+        };
+
+        // Independent: withheld. The month-5 incident shape — the ladder
+        // holds Independent while age drags confidence under
+        // WEAK_CONFIDENCE (measurement.md M2).
+        let derived = vec![dm("ja.orth.hira.gya", S::Independent)];
+        assert!(
+            orth_aging_withheld(&derived, &wi("ja.orth.hira.gya")),
+            "an Independent-mastery on-ramp orthography row is not a weak skill"
+        );
+
+        // Supported/below: NOT withheld — still developing, stays in the
+        // rotation (this is also the single-prompt-family cap, M3).
+        for state in [S::Unseen, S::Introduced, S::Supported] {
+            let derived = vec![dm("ja.orth.hira.gya", state)];
+            assert!(
+                !orth_aging_withheld(&derived, &wi("ja.orth.hira.gya")),
+                "a {state:?} on-ramp row must stay in the weak rotation"
+            );
+        }
+
+        // Withheld, never deleted: the row RETURNS the moment the derived
+        // mastery drops back below Independent (regression, correction).
+        let decayed = vec![dm("ja.orth.hira.gya", S::Supported)];
+        assert!(
+            !orth_aging_withheld(&decayed, &wi("ja.orth.hira.gya")),
+            "a decayed Independent row returns to the weak rotation"
+        );
+
+        // Above Independent is withheld too (Flexible/Retained).
+        for state in [S::Flexible, S::Retained] {
+            let derived = vec![dm("ja.orth.hira.gya", state)];
+            assert!(
+                orth_aging_withheld(&derived, &wi("ja.orth.hira.gya")),
+                "a {state:?} row is at least as proficient as Independent"
+            );
+        }
+    }
+
+    /// ORTH-ONRAMP-WEAK-AGING-GATE-001: RU mirror (M5-D-011 cyrillic
+    /// letter names) plus the scoping rails — non-orthography rows and
+    /// non-matching dimensions are never withheld.
+    #[test]
+    fn ru_orthography_mirrors_the_gate_and_other_rows_are_untouched() {
+        use lts_domain::{ActivityModality as M, MasteryState as S};
+        let dm = |c: &str, dim: M, state: S| lts_learner_model::DerivedMastery {
+            content_id: c.into(),
+            dimension: dim,
+            state,
+            confidence: 0.42,
+            needs_refresh: false,
+            policy_version: "0.2.0".into(),
+            algorithm_version: "a".into(),
+        };
+        let wi = |c: &str, dim: M| lts_scheduler::WeakSkillItem {
+            content_id: c.into(),
+            dimension: dim,
+            confidence: 0.42,
+        };
+
+        // RU symmetric: an Independent ru.orth.* row is withheld.
+        let derived = vec![dm(
+            "ru.orth.cyr.m",
+            M::OrthographyRecognition,
+            S::Independent,
+        )];
+        assert!(orth_aging_withheld(
+            &derived,
+            &wi("ru.orth.cyr.m", M::OrthographyRecognition)
+        ));
+
+        // Vocabulary is out of scope: an Independent lexicon row (or an
+        // orthography row mastered on some OTHER dimension only) keeps
+        // its weak rotation.
+        let derived = vec![
+            dm("ru.lex.food.hleb", M::RecallMeaning, S::Independent),
+            dm("ja.orth.kanji.one", M::ComprehensionReading, S::Independent),
+        ];
+        assert!(!orth_aging_withheld(
+            &derived,
+            &wi("ru.lex.food.hleb", M::RecallMeaning)
+        ));
+        assert!(!orth_aging_withheld(
+            &derived,
+            &wi("ja.orth.kanji.one", M::OrthographyRecognition)
+        ));
+
+        // No derived pair at all: fail-open into the rotation.
+        assert!(!orth_aging_withheld(
+            &[],
+            &wi("ja.orth.hira.gya", M::OrthographyRecognition)
+        ));
+    }
+
+    /// ORTH-ONRAMP-WEAK-AGING-GATE-001 (red-first at HEAD): the full
+    /// planner surface. A letter the learner met and passed twice (two
+    /// prompt families) 60+ days ago is ladder-`Independent` with aged
+    /// confidence under `WEAK_CONFIDENCE` — the month-5 incident shape.
+    /// Before this card it surfaced as WEAK SKILL (the red run is logged
+    /// in state/evidence/ORTH-ONRAMP-WEAK-AGING-GATE-001/gates.log); now
+    /// the aging gate withholds it from that lane ONLY — the due-review
+    /// lane is untouched, so the genuinely decaying letter still returns
+    /// through spaced review.
+    #[test]
+    fn an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review() {
+        let tmp = tempfile::tempdir().unwrap();
+        let data = tmp.path();
+        let (store, pid) = install_letter_encounter_pack(data);
+        let now_secs: u64 = 1_795_000_000;
+        let day: u64 = 86_400;
+
+        // The learner met the letter honestly (the unit's encounter).
+        assert_eq!(
+            encounter_complete_at(data, &pid, "ru.unit.enc.aomt").unwrap(),
+            4
+        );
+
+        // Two clean passes on two prompt families (recognize + produce),
+        // 65 and 60 days old: ladder-Independent, aged confidence ≈0.42
+        // (measurement.md M2) — under the weak threshold.
+        for (i, family) in ["recognize", "produce"].iter().enumerate() {
+            let mut ev = attempt(
+                "ru.orth.enc.t",
+                lts_domain::ActivityModality::OrthographyRecognition,
+                &format!("ru.orth.enc.t.drill-{family}"),
+                0,
+                &rfc3339_utc(now_secs - (65 - i as u64 * 5) * day),
+                &format!("orth-age-{i}"),
+                &pid,
+            );
+            ev.pack_id = "org.openlanguage.enc-fixture".into();
+            ev.pack_version = "0.1.0".into();
+            store.append_evidence(&ev).unwrap();
+        }
+        // The scheduler also thinks the letter is overdue — the lane the
+        // decision record insists stays live for genuinely decaying kana.
+        seed_due_letter_row(&store, &pid, now_secs);
+
+        let plan = build_plan(data, &pid, 5, now_secs).unwrap();
+        let routed: Vec<_> = plan
+            .items
+            .iter()
+            .filter(|i| i.content_id == "ru.orth.enc.t")
+            .map(|i| i.reason)
+            .collect();
+        assert!(
+            !routed.contains(&lts_scheduler::PlanReason::WeakSkill),
+            "an Independent-mastery letter was served as a weak skill: {routed:?}"
+        );
+        assert!(
+            routed.contains(&lts_scheduler::PlanReason::DueReview),
+            "the due-review lane must be untouched — decaying kana still \
+             resurfaces via spaced review: {routed:?}"
+        );
     }
 
     /// ERR-SRS-LOOP-001: recurrence feeds the ordering as an input only —
