@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-29",
-  "active_task": "RU-REPUBLISH-055-001",
+  "updated": "2026-11-30",
+  "active_task": null,
   "tasks": {
     "FIX-DRILL-TEST-DATEFLAKES-001": {
       "status": "done",
@@ -4118,7 +4118,7 @@
     "RU-REPUBLISH-055-001": {
       "task_id": "RU-REPUBLISH-055-001",
       "title": "Publish ru-RU 0.5.5 (RU-ASR-REPAIR-001 re-takes) + re-pin catalog",
-      "status": "in_progress",
+      "status": "blocked",
       "dependencies": [
         "RU-ASR-REPAIR-001"
       ],
@@ -4130,7 +4130,8 @@
         "state/evidence/RC-0.5.5-2026-11-30/diff-054-to-0.5.5-ru-RU.txt",
         "state/evidence/RC-0.5.5-2026-11-30/repaired-rows-spotcheck.txt",
         "state/evidence/RC-0.5.5-2026-11-30/install-gate-proof.txt"
-      ]
+      ],
+      "blocker": "Owner publish gate O-05: verbatim publish grant must be stamped as a comment on board card t_b9628f10. RC fully green (see evidence commit 178ec8bf); publish act prepped to run in one pass on grant."
     },
     "JA-REPUBLISH-0410-001": {
       "task_id": "JA-REPUBLISH-0410-001",
