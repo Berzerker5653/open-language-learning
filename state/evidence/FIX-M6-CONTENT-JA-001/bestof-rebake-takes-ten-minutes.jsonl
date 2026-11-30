@@ -1,0 +1,1 @@
+{"id": "ja.sent.a2.move.takes-ten-minutes", "attempts": 3, "result": "pass@3", "takes": [{"take": 1, "ratio": 0.73, "reasons": [], "rescued": false, "heard": "手続き20分くらいかかります"}, {"take": 2, "ratio": 0.67, "reasons": [], "rescued": false, "heard": "で、続き20分くらいかかります。"}, {"take": 3, "ratio": 0.76, "reasons": [], "rescued": false, "heard": "手続きに10分くらいかかります"}]}

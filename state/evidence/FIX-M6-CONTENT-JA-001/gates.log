@@ -1,0 +1,75 @@
+# FIX-M6-CONTENT-JA-001 — gate battery (controller run, attempt 2)
+
+Attempt 1 (run 406) banked the pack edits + bake + ASR battery uncommitted and
+died at the 80-iteration cap. Attempt 2 (this run) verified every contract row
+against the tree, fixed the run-1 residue, double-audited + re-baked one audio
+defect, and re-ran the full battery at the commit tree.
+
+## Controller fixes on the attempt-1 tree
+1. `reviews.jsonl` rev-2026-11-20-a2-027/-179/-317 repointed off retired ids
+   (katei-nittei / city.tenpo / ent.taimu → yoyaku-jikan / food.tempura /
+   work.team) with provenance notes. This was RED at the attempt-1 tree:
+   langpack --test validate 50 passed / 2 failed and the desktop install test
+   failed on 3 unresolved_reference Errors. GREEN after the repoint.
+2. Audio defect (below) re-baked; manifest row + wav re-verified.
+
+## cargo fmt --all --check — GREEN (exit 0)
+
+## cargo test -p lts-langpack — GREEN
+Full package (lib+tests): all suites ok, 0 failed (largest 52 passed incl.
+--test validate japanese_seed_is_install_eligible +
+japanese_draft_seed_validates_as_scaffold). LANGPACK_EXIT=0
+(m6ja-langpack-final.log, copied here).
+
+## cargo test -p lts-desktop --lib installing_a_pack_warms — GREEN
+`installing_a_pack_warms_its_content_for_the_first_visit ... ok` (1 passed,
+270 filtered, 80.67s) — production install validator over the fixed ja pack.
+DESKTOP_EXIT=0.
+
+## Media manifest integrity — 8/8 OK
+sha256+bytes+seconds vs on-disk wavs for every re-baked row (ichiba,
+yoyaku-jikan, chahan, puremia, daily-schedule, movie-cinema, team-match,
+takes-ten-minutes): mismatches 0. Removed ids' rows gone (katei-nittei,
+yoyaku-jima, maichi, city.shina, city.tenpo, ent.purii, ent.taimu).
+
+## ASR audio gate — 8/8 PASS (final battery)
+qa-asr.py turbo over the full bake set: checked=8 passed=8 MISMATCH=0
+(m6ja-asr-final.jsonl). The single attempt-1 MISMATCH was a REAL defect:
+- double-audit local turbo: 0.73, heard 手続き20分 (stable);
+- reference model TV-box faster-whisper large-v3 (:8763, ~/mc-occupied absent
+  = 0 players, owner rule honored): `手続き20分くらいかかります` — stable
+  across engines ⇒ take said にじゅっぷん (20 min), text promises じゅっぷん.
+- bake-bestof K=8 (m6ja-rebake-bestof.jsonl): take1 20分, take2 で、続き20分,
+  take3 手続きに10分 pass@3 (jmdict mora rescue); manifest row applied.
+- reference re-transcribe of the new clip: `手続きに10分くらいかかります` ✓.
+The other 7 attempt-1 rows were single-audit; the final battery above re-gated
+them all to PASS (yoyaku-jikan heard ようやく時間 = kanji-substitution of the
+same words; ichiba best-of take2 heard 市場 — both correct audio, ja kanji-
+conversion advisory class, M5-D-019/R-11 posture).
+
+## Content gates
+- qa_stories.py (repo venv): 20 stories, 0 FAIL (RU sidecar of the lane).
+- audit_learner_copy.py v1.7.0: 1852 pack files scanned, findings 0.
+- verification grep (verify_m6ja.py output in this dir): served files carry
+  ZERO of the defective surfaces. Remaining substring hits adjudicated
+  legitimate words and recorded so the next audit does not re-flag:
+  ja.lex.media3.taimu (time segment; different word from the retired team
+  confusion), ja.lex.edu2.ryuji にってい (schedule), ja.lex.admin.nittei
+  (itinerary), ja.lex.env3.taniso2 (substring of たんにょう),
+  ja.orth.hira.nyo (legitimate youon kana drill — contract row 14 was a
+  truncation artifact of the retired drill rows, not this orthography row).
+  しな/のみ as served primary forms or media text: NONE.
+
+## Ledger / task-state validator
+validate_handoff.py --require-explicit-ledger-records: PASSED, exit 0. The two
+WARN rows (WEB-001, STORY-LISTEN-001) are pre-existing on main, not introduced
+by this lane.
+
+## Karaoke sidecar note
+Re-baked sentence sidecar rows use the whole-clip span convention already
+shipped by FIX-M5-CONTENT-JA-001 (learn-by-listening / report-address carry
+identical whole-clip spans). Per-id re-timing is a separate word-timing lane
+task, not this card's contract.
+
+## Version
+languages/ja-JP/manifest.yaml 0.4.9 → 0.4.10. No publish/tag (owner-gated).

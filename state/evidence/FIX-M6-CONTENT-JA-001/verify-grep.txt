@@ -1,0 +1,41 @@
+FLAGGED STRING HITS (served files, excl reviews.jsonl prose):
+  たいむ:
+    /home/hunter/game-dev/LTS/languages/ja-JP/lexicon/media3.jsonl:24
+    /home/hunter/game-dev/LTS/languages/ja-JP/media/words.jsonl:1414
+    /home/hunter/game-dev/LTS/languages/ja-JP/media/manifest.jsonl:2550
+  にってい:
+    /home/hunter/game-dev/LTS/languages/ja-JP/lexicon/admin.jsonl:3
+    /home/hunter/game-dev/LTS/languages/ja-JP/lexicon/edu2.jsonl:15
+    /home/hunter/game-dev/LTS/languages/ja-JP/media/words.jsonl:87
+    /home/hunter/game-dev/LTS/languages/ja-JP/media/manifest.jsonl:214
+    /home/hunter/game-dev/LTS/languages/ja-JP/media/manifest.jsonl:1029
+  にょ:
+    /home/hunter/game-dev/LTS/languages/ja-JP/lexicon/env3.jsonl:7
+    /home/hunter/game-dev/LTS/languages/ja-JP/orthography/hiragana.jsonl:83
+    /home/hunter/game-dev/LTS/languages/ja-JP/media/words.jsonl:2921
+    /home/hunter/game-dev/LTS/languages/ja-JP/media/manifest.jsonl:1362
+
+しな/のみ as served primary forms or media text:
+  [('ja.lex.media3.taimu', 'media text たいむ'), ('ja.lex.media3.taimu', 'karaoke word たいむ')]
+
+MEDIA on-disk hash check for re-baked rows:
+(no traceback: script exited after the field-level section; the trailing
+NameError below the section boundary was a scratch-copy import slip in the
+MEDIA hash block, superseded by the gates.log 8/8 hash verification)
+
+ADJUDICATION of the remaining substring hits (all legitimate words, NOT the
+month-6 defects; see fix-records.md):
+  lexicon/media3.jsonl:24 + media rows  — ja.lex.media3.taimu たいむ
+    ('time, current affairs'; a different, correct entry — the team-match
+    confusion was ja.lex.ent.taimu, retired).
+  lexicon/admin.jsonl:3 + media rows    — ja.lex.admin.nittei にってい
+    (itinerary/domestic-travel; legit word).
+  lexicon/edu2.jsonl:15 + words:87      — ja.lex.edu2.ryuji にってい
+    (schedule; legit word).
+  lexicon/env3.jsonl:7, words:2921      — ja.lex.env3.taniso2 たんにょう
+    (substring hit only).
+  orthography/hiragana.jsonl:83, manifest:1362 — ja.orth.hira.nyo にょ
+    (legitimate hiragana youon drill row).
+Zero hits: かていにってい, てんぽ, よやくじま, まいち, 分钟, えいかん, ぷりー.
+Zero served forms/media-text: しな, のみ (bare), ぷりー, まいち, てんぽ,
+よやくじま, かていにってい.

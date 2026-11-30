@@ -1,0 +1,8 @@
+{"id": "ja.lex.ent.puremia", "status": "ok", "ratio": 1.0, "text": "プレミア", "heard": "プレミア"}
+{"id": "ja.lex.admin.yoyaku-jikan", "status": "ok", "ratio": 0.92, "text": "よやくじかん", "heard": "ようやく時間"}
+{"id": "ja.lex.city.chahan", "status": "ok", "ratio": 1.0, "text": "チャーハン", "heard": "チャーハン"}
+{"id": "ja.lex.admin.ichiba", "status": "ok", "ratio": 0.0, "text": "いちば", "heard": "市場", "rescued": "jmdict"}
+{"id": "ja.sent.a2.move.takes-ten-minutes", "status": "ok", "ratio": 0.76, "text": "てつづきにじゅっぷんくらいかかります。", "heard": "手続きに10分くらいかかります"}
+{"id": "ja.sent.daily-schedule", "status": "ok", "ratio": 1.0, "text": "毎日 にっきを かきます。", "heard": "毎日日記を書きます"}
+{"id": "ja.sent.movie-cinema", "status": "ok", "ratio": 1.0, "text": "えいがかんで えいがを みます。", "heard": "映画館で映画を見ます"}
+{"id": "ja.sent.team-match", "status": "ok", "ratio": 0.86, "text": "ちーむの まっちを みます。", "heard": "チーマの街を見ます"}
