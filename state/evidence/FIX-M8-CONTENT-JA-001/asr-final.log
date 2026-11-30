@@ -1,0 +1,3 @@
+audit start: 13 rows x 8 workers -> state/evidence/FIX-M8-CONTENT-JA-001/asr-final.jsonl
+checked=13 passed=12 MISMATCH=1 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+FAIL ja.lex.admin2.nauhousho ratio=0.73 said='のうふしょ' heard='のう、ふしおう?'

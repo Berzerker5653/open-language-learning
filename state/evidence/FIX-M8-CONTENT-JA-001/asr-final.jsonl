@@ -1,0 +1,13 @@
+{"id": "ja.lex.admin2.tooka", "status": "ok", "ratio": 1.0, "text": "とうか", "heard": "とうか?"}
+{"id": "ja.lex.sports.massaji", "status": "ok", "ratio": 0.91, "text": "まっさーじ", "heard": "マッサージー"}
+{"id": "ja.lex.shopping.tryon", "status": "ok", "ratio": 1.0, "text": "しちゃくしつ", "heard": "試着室"}
+{"id": "ja.sent.a2.cafe.strong-or-weak", "status": "ok", "ratio": 0.93, "text": "このこーひーは、こくがありますか。", "heard": "コーヒーはコクがありますか?"}
+{"id": "ja.lex.admin.kyoufu-kin", "status": "ok", "ratio": 1.0, "text": "じゅぎょうりょう", "heard": "授業料!"}
+{"id": "ja.lex.sports.paten", "status": "ok", "ratio": 0.88, "text": "ろーらーすけーと", "heard": "ノーラースケート"}
+{"id": "ja.lex.admin.hoken-jo", "status": "ok", "ratio": 1.0, "text": "ほけんしょう", "heard": "保険証"}
+{"id": "ja.sent.a2.move.move-next-month", "status": "ok", "ratio": 0.76, "text": "らいげつとおかにひっこします。", "heard": "来月10日に引っ越します"}
+{"id": "ja.sent.yoga-relax", "status": "ok", "ratio": 1.0, "text": "よがを ちゅうしします。", "heard": "ヨガを中止します"}
+{"id": "ja.sent.a2.pay.pay-here-possible", "status": "ok", "ratio": 1.0, "text": "こののうふしょはここではらえますか。", "heard": "この納付書はここで払えますか?"}
+{"id": "ja.sent.give-advice", "status": "ok", "ratio": 0.94, "text": "ともだち に くげん を はなしました。", "heard": "うん、友達に苦言を話しました。"}
+{"id": "ja.sent.climate-lowest", "status": "ok", "ratio": 0.93, "text": "きこう の へんか で さいてい きおん が あがりました。", "heard": "気候の変化で冴えて気温が上がりました"}
+{"id": "ja.lex.admin2.nauhousho", "status": "ok", "ratio": 0.8, "text": "のうふしょ", "heard": "ノウショウ"}

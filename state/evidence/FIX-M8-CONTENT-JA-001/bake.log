@@ -1,0 +1,33 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.a2.pay.pay-here-possible: first-request 61.2s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.a2.move.move-next-month: first-request 44.0s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.a2.cafe.strong-or-weak: first-request 29.4s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.yoga-relax: first-request 14.8s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.climate-lowest: first-request 27.7s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.give-advice: first-request 36.7s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.admin.kyoufu-kin: first-request 64.4s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.admin.hoken-jo: first-request 16.7s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.admin2.nauhousho: first-request 67.2s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.admin2.tooka: first-request 29.9s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.shopping.tryon: first-request 14.6s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.sports.massaji: first-request 18.0s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.sports.paten: first-request 44.6s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+pack=languages/ja-JP assets=4932 generated=12 reused=0 refused=0 bytes=379322700
+FAILED ja.lex.admin2.tooka: 5.1 s still exceeds 3.0 s cap after retries (runaway output)

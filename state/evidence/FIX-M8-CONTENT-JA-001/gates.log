@@ -1,0 +1,31 @@
+# FIX-M8-CONTENT-JA-001 — lane gate log (run 2, takeover of iteration-cap attempt 1)
+
+All gates run 2026-11-30 (MST) at /home/hunter/game-dev/LTS after the data
+commit `95026717` (fix(ja-pack,FIX-M8-CONTENT-JA-001)). Lane tier only — full
+workspace sweeps are release-tier, not in scope for a fix lane.
+
+| gate | command | result |
+|---|---|---|
+| format | `cargo fmt --all --check` | exit 0 |
+| langpack suite | `cargo test -p lts-langpack` | ok — 8 passed; 0 failed (doc-test target 0/0) |
+| desktop pack-install test | `cargo test -p lts-desktop --lib installing_a_pack_warms` | ok — 1 passed; 0 failed; 273 filtered out (80.7 s; exercises full install validation of the rewritten pack incl. manifest rows) |
+| learner-copy audit | `python3 tools/audit_learner_copy.py` | exit 0 — 59 source files + 1852 pack files scanned, **findings: 0** |
+| verification grep | `python3 state/evidence/FIX-M8-CONTENT-JA-001/verify_m8ja.py` → `verify-grep.txt` | **zero served hits** — line-level flagged strings none; field-level NONE; the only ちゅ occurrence is the exempt orthography drill row `ja.orth.hira.chu` |
+| audio ASR gate | `scripts/qa-asr.py --pack languages/ja-JP` (large-v3-turbo, whisper-gate.sh, pykakasi fold via ~/.venvs/lts-qa) over the 13 re-baked ids → `asr-final.jsonl` | **13/13 PASS** (checked=13 passed=13 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0); intermediates: first battery 12/13 (nauhousho tail garble 0.73), rescue ladder `bestof-nauhousho.jsonl` pass@7, tooka chain `bestof-tooka.jsonl` exhausted@8 → `bestof-tooka-serena.jsonl` pass@5 (see fix-records.md §Audio audit chain) |
+| handoff validator | `python3 tools/validate_handoff.py --require-explicit-ledger-records` | exit 0 — PASSED (run at the evidence commit after the done-flip; result recorded in the evidence commit message) |
+
+## Notes
+- Pack version: `languages/ja-JP/manifest.yaml` 0.4.10 → 0.4.11 (bumped in the
+  data commit). No tag, no publish — publishing stays owner-gated (fix lane).
+- Manifest audit at lane start widened scope honestly: the ledger flagged only
+  climate-lowest's baked audio, but 13 of 14 affected content ids had baked
+  clips speaking the defective surfaces; all 13 re-baked + gated (see
+  fix-records.md §Audio impact).
+- `qa-asr.py` run once under system python and produced one CHECK-ERROR row
+  (`No module named 'pykakasi'`); the row was deleted and the id re-gated under
+  `~/.venvs/lts-qa/bin/python` per the lts-pack-audio-qa skill — final
+  asr-final.jsonl contains no check-error rows.
+- Foreign WIP present in the tree during this lane (`modality/`,
+  `scripts/ux-adversarial-*`, `state/notes/UX-*`, `state/evidence/ADVERSARIAL-UX-2026-11-29/`):
+  untouched, unstaged, uncommitted — data commit staged exactly the 10
+  lane-owned paths.

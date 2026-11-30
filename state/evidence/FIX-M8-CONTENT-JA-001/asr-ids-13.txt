@@ -1,0 +1,13 @@
+ja.sent.a2.move.move-next-month
+ja.lex.admin.hoken-jo
+ja.lex.admin2.nauhousho
+ja.sent.a2.pay.pay-here-possible
+ja.sent.a2.cafe.strong-or-weak
+ja.sent.yoga-relax
+ja.lex.sports.paten
+ja.lex.sports.massaji
+ja.lex.admin.kyoufu-kin
+ja.sent.give-advice
+ja.sent.climate-lowest
+ja.lex.shopping.tryon
+ja.lex.admin2.tooka
