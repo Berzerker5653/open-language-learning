@@ -1,0 +1,409 @@
+{
+ "window": "241-270",
+ "packs": {
+  "ru": {
+   "offer_days": 30,
+   "unique_offer_units": 14,
+   "offer_unit_ids": [
+    "ru.unit.a1.personal-details-07",
+    "ru.unit.a1.personal-details-09",
+    "ru.unit.a1.personal-details-10",
+    "ru.unit.on-ramp.classroom-02",
+    "ru.unit.on-ramp.cyrillic-a-o-m-t",
+    "ru.unit.on-ramp.cyrillic-k-e-n-s",
+    "ru.unit.on-ramp.cyrillic-l-z-zh-i",
+    "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+    "ru.unit.on-ramp.cyrillic-stress-review",
+    "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+    "ru.unit.on-ramp.cyrillic-y-short-i-yo-yu",
+    "ru.unit.on-ramp.everyday-02",
+    "ru.unit.on-ramp.numbers-02",
+    "ru.unit.on-ramp.self-introduction-02"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ru.unit.on-ramp.cyrillic-stress-review",
+   "offer_total_due_first": 1072,
+   "offer_total_due_last": 1194,
+   "due_series_daily": [
+    [
+     241,
+     1072
+    ],
+    [
+     242,
+     1074
+    ],
+    [
+     243,
+     1081
+    ],
+    [
+     244,
+     1084
+    ],
+    [
+     245,
+     1090
+    ],
+    [
+     246,
+     1092
+    ],
+    [
+     247,
+     1097
+    ],
+    [
+     248,
+     1107
+    ],
+    [
+     249,
+     1112
+    ],
+    [
+     250,
+     1119
+    ],
+    [
+     251,
+     1129
+    ],
+    [
+     252,
+     1130
+    ],
+    [
+     253,
+     1131
+    ],
+    [
+     254,
+     1134
+    ],
+    [
+     255,
+     1137
+    ],
+    [
+     256,
+     1143
+    ],
+    [
+     257,
+     1151
+    ],
+    [
+     258,
+     1151
+    ],
+    [
+     259,
+     1151
+    ],
+    [
+     260,
+     1154
+    ],
+    [
+     261,
+     1157
+    ],
+    [
+     262,
+     1164
+    ],
+    [
+     263,
+     1164
+    ],
+    [
+     264,
+     1169
+    ],
+    [
+     265,
+     1165
+    ],
+    [
+     266,
+     1168
+    ],
+    [
+     267,
+     1175
+    ],
+    [
+     268,
+     1183
+    ],
+    [
+     269,
+     1187
+    ],
+    [
+     270,
+     1194
+    ]
+   ],
+   "plan_serves": 1210,
+   "plan_kinds": {
+    "review": 915,
+    "introduction": 295
+   },
+   "unique_practice_items_window": 797,
+   "unique_items_chain_1_270": 3737,
+   "top_repeated": [
+    [
+     "ru.contrast.palatalization.brat:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.palatalization.luk:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.stress.muka:phonologicaldiscrimination",
+     28
+    ],
+    [
+     "ru.orth.cyrillic.z#orthography-recognition",
+     27
+    ],
+    [
+     "ru.orth.cyrillic.n#orthography-recognition",
+     16
+    ],
+    [
+     "ru.orth.cyrillic.r#orthography-recognition",
+     14
+    ],
+    [
+     "ru.orth.cyrillic.zh#orthography-recognition",
+     14
+    ],
+    [
+     "ru.contrast.voicing.gk#phonological-discrimination",
+     5
+    ],
+    [
+     "ru.contrast.voicing.dt#phonological-discrimination",
+     5
+    ],
+    [
+     "ru.contrast.voicing.bp#phonological-discrimination",
+     5
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 21,
+   "days_with_repeat_gt2": null
+  },
+  "ja": {
+   "offer_days": 30,
+   "unique_offer_units": 22,
+   "offer_unit_ids": [
+    "ja.unit.body-symptoms",
+    "ja.unit.city-bank",
+    "ja.unit.daily-routine",
+    "ja.unit.food-and-meals",
+    "ja.unit.food-meals",
+    "ja.unit.health-body-limbs",
+    "ja.unit.health-habits",
+    "ja.unit.health-medicine",
+    "ja.unit.health-verbs-care",
+    "ja.unit.kana-hiragana-dakuten",
+    "ja.unit.kana-hiragana-hmyrw",
+    "ja.unit.kana-hiragana-youon",
+    "ja.unit.kana-katakana",
+    "ja.unit.partings",
+    "ja.unit.politeness-basics",
+    "ja.unit.shopping-prices",
+    "ja.unit.sound-contrasts",
+    "ja.unit.telling-time",
+    "ja.unit.this-and-that",
+    "ja.unit.weather-talk",
+    "ja.unit.where-is-it",
+    "ja.unit.work-classroom"
+   ],
+   "offer_max_consecutive_same_unit": 2,
+   "offer_max_run_unit": "ja.unit.politeness-basics",
+   "offer_total_due_first": 1137,
+   "offer_total_due_last": 1298,
+   "due_series_daily": [
+    [
+     241,
+     1137
+    ],
+    [
+     242,
+     1138
+    ],
+    [
+     243,
+     1141
+    ],
+    [
+     244,
+     1146
+    ],
+    [
+     245,
+     1160
+    ],
+    [
+     246,
+     1169
+    ],
+    [
+     247,
+     1178
+    ],
+    [
+     248,
+     1184
+    ],
+    [
+     249,
+     1193
+    ],
+    [
+     250,
+     1199
+    ],
+    [
+     251,
+     1204
+    ],
+    [
+     252,
+     1206
+    ],
+    [
+     253,
+     1216
+    ],
+    [
+     254,
+     1226
+    ],
+    [
+     255,
+     1229
+    ],
+    [
+     256,
+     1235
+    ],
+    [
+     257,
+     1234
+    ],
+    [
+     258,
+     1248
+    ],
+    [
+     259,
+     1253
+    ],
+    [
+     260,
+     1259
+    ],
+    [
+     261,
+     1265
+    ],
+    [
+     262,
+     1268
+    ],
+    [
+     263,
+     1277
+    ],
+    [
+     264,
+     1288
+    ],
+    [
+     265,
+     1296
+    ],
+    [
+     266,
+     1305
+    ],
+    [
+     267,
+     1306
+    ],
+    [
+     268,
+     1299
+    ],
+    [
+     269,
+     1296
+    ],
+    [
+     270,
+     1298
+    ]
+   ],
+   "plan_serves": 1182,
+   "plan_kinds": {
+    "review": 900,
+    "introduction": 282
+   },
+   "unique_practice_items_window": 894,
+   "unique_items_chain_1_270": 3777,
+   "top_repeated": [
+    [
+     "ja.lex.city.shina#comprehension-listening",
+     30
+    ],
+    [
+     "ja.lex.admin.yoyaku-jima:recallmeaning",
+     30
+    ],
+    [
+     "ja.lex.admin.maichi:recallmeaning",
+     30
+    ],
+    [
+     "ja.kanji.admin.hen:orthographyrecognition",
+     9
+    ],
+    [
+     "ja.kanji.admin.kai:orthographyrecognition",
+     7
+    ],
+    [
+     "ja.lex.objects.hikouki#recall-meaning",
+     5
+    ],
+    [
+     "ja.kanji.admin.ki:orthographyrecognition",
+     3
+    ],
+    [
+     "ja.orth.kata.u#orthography-recognition",
+     2
+    ],
+    [
+     "ja.orth.kata.e#orthography-recognition",
+     2
+    ],
+    [
+     "ja.sent.spring-sakura#orthographic-encoding",
+     2
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 7,
+   "days_with_repeat_gt2": null
+  }
+ }
+}

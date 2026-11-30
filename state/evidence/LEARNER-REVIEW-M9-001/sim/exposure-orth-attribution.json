@@ -1,0 +1,66 @@
+{
+ "ぎゃ": {
+  "total_exact_hits": 36,
+  "by_cmd_lesson_or_item": {
+   "lesson_plan:ja.orth.hira.chu": 6,
+   "lesson_plan:ja.orth.hira.myu": 6,
+   "lesson_plan:ja.orth.hira.rya": 6,
+   "lesson_plan:ja.orth.hira.nyo": 3,
+   "lesson_plan:ja.orth.hira.hya": 3,
+   "lesson_plan:ja.orth.hira.nya": 3,
+   "lesson_plan:ja.orth.hira.hyu": 3,
+   "lesson_plan:ja.orth.hira.mya": 3,
+   "lesson_plan:ja.orth.hira.ryo": 3
+  },
+  "all_under_orth_tiles": true,
+  "plan_list_entries": [],
+  "all_occurrences_under_orth_tile_or_own_plan_entry": true
+ },
+ "にょ": {
+  "total_exact_hits": 39,
+  "by_cmd_lesson_or_item": {
+   "lesson_plan:ja.orth.hira.chu": 6,
+   "lesson_plan:ja.orth.hira.myu": 6,
+   "lesson_plan:ja.orth.hira.rya": 6,
+   "home_state:-": 1,
+   "practice_plan:-": 1,
+   "lesson_plan:ja.orth.hira.nyo": 3,
+   "practice_task:ja.orth.hira.nyo#orthography-recognition": 1,
+   "lesson_plan:ja.orth.hira.hya": 3,
+   "lesson_plan:ja.orth.hira.nya": 3,
+   "lesson_plan:ja.orth.hira.hyu": 3,
+   "lesson_plan:ja.orth.hira.mya": 3,
+   "lesson_plan:ja.orth.hira.ryo": 3
+  },
+  "all_under_orth_tiles": false,
+  "plan_list_entries": [
+   "home_state:-",
+   "practice_plan:-"
+  ],
+  "all_occurrences_under_orth_tile_or_own_plan_entry": true
+ },
+ "ちゅ": {
+  "total_exact_hits": 42,
+  "by_cmd_lesson_or_item": {
+   "home_state:-": 2,
+   "practice_plan:-": 2,
+   "lesson_plan:ja.orth.hira.chu": 6,
+   "practice_task:ja.orth.hira.chu#orthography-recognition": 2,
+   "lesson_plan:ja.orth.hira.myu": 6,
+   "lesson_plan:ja.orth.hira.rya": 6,
+   "lesson_plan:ja.orth.hira.nyo": 3,
+   "lesson_plan:ja.orth.hira.hya": 3,
+   "lesson_plan:ja.orth.hira.nya": 3,
+   "lesson_plan:ja.orth.hira.hyu": 3,
+   "lesson_plan:ja.orth.hira.mya": 3,
+   "lesson_plan:ja.orth.hira.ryo": 3
+  },
+  "all_under_orth_tiles": false,
+  "plan_list_entries": [
+   "home_state:-",
+   "practice_plan:-"
+  ],
+  "all_occurrences_under_orth_tile_or_own_plan_entry": true
+ },
+ "_note": "CONTEXT (verified against raw bytes, this run): every exact hit sits in a\nja.orth.hira.* lesson tile payload (the yoon lessons teach the whole table, so a\nlesson_plan for chu/rya/myu also contains ぎゃ/にょ/ちゅ) OR is the tile item's own\nplan entry (home_state/practice_plan items with\nitem_id=ja.orth.hira.<x>#orthography-recognition, gloss = romanization). Lexicon\ngrep for standalone defect-row surfaces ぎゃ/にょ/ちゅ in languages/ja-JP/lexicon/:\nZERO hits. No served occurrence matches the M8-D-014 defect shape (tile gloss\ntsuchi/dirt) or the shipped FIX-M5/FIX-M6 defect rows."
+}
