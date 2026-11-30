@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-11-29",
-  "active_task": null,
+  "active_task": "RU-REPUBLISH-055-001",
   "tasks": {
     "FIX-DRILL-TEST-DATEFLAKES-001": {
       "status": "done",
@@ -4113,6 +4113,39 @@
         "state/evidence/RU-DELIVERY-REPAIR-001/residuals.jsonl",
         "state/evidence/RU-DELIVERY-REPAIR-001/apply-plan.json",
         "state/evidence/RU-DELIVERY-REPAIR-001/cargo-lib.log"
+      ]
+    },
+    "RU-REPUBLISH-055-001": {
+      "task_id": "RU-REPUBLISH-055-001",
+      "title": "Publish ru-RU 0.5.5 (RU-ASR-REPAIR-001 re-takes) + re-pin catalog",
+      "status": "in_progress",
+      "dependencies": [
+        "RU-ASR-REPAIR-001"
+      ],
+      "attempts": 1,
+      "updated": "2026-11-30",
+      "summary": "RC GREEN, PUBLISH PENDING OWNER GRANT (board t_b9628f10). Isolated worktree build @ pushed head a2e7bca8 (media hardlink glob, PREFLIGHT rows=wavs=5032); seven gates exit=0; archive 281,924,872 B sha256 ca104123d3d7216ddd6f004f4e883695b3a21126e473bacf043b64d42ea21cd2; member accounting vs published 0.5.4: 5987 members, 5980 identical, 7 changed-bytes fully attributed (3 repaired wavs + manifest.jsonl rows ee01f4b5; manifest.yaml bump 0.5.4->0.5.5; words.jsonl 6f18d54d FIX-RU-SIDECAR-DELIVERY-001 spans; licenses.jsonl d8f94d9f FIX-RU-VOICE-LICENSE-001), 0 added/0 removed; install round-trip 5032/5032 sha-verified; ee01f4b5 repaired-row spot check VERIFIED vs installed archive (all 3 CHANGED vs published 0.5.4 bytes); fetch-pack-audio CI-leg vs fresh archive green. Owner grant NOT YET stamped on the board card - publish (gh release create + tag + catalog re-pin) stays gated.",
+      "evidence": [
+        "state/evidence/RC-0.5.5-2026-11-30/SUMMARY.txt",
+        "state/evidence/RC-0.5.5-2026-11-30/diff-054-to-0.5.5-ru-RU.txt",
+        "state/evidence/RC-0.5.5-2026-11-30/repaired-rows-spotcheck.txt",
+        "state/evidence/RC-0.5.5-2026-11-30/install-gate-proof.txt"
+      ]
+    },
+    "JA-REPUBLISH-0410-001": {
+      "task_id": "JA-REPUBLISH-0410-001",
+      "title": "Publish ja-JP 0.4.10 (FIX-M5/JA-INTONATION/FIX-M6) + re-pin catalog",
+      "status": "ready",
+      "dependencies": [
+        "FIX-M6-CONTENT-JA-001"
+      ],
+      "attempts": 1,
+      "updated": "2026-11-30",
+      "summary": "RC GREEN, PUBLISH PENDING OWNER GRANT (folded into the RU-REPUBLISH-055-001 board window t_b9628f10 - the CI audio-restore red has been on THIS ja leg since cc653380: repo 0.4.10 vs catalog pin 0.4.7). Isolated worktree build @ pushed head a2e7bca8 (PREFLIGHT rows=wavs=4932); seven gates + ladder-reachability guard exit=0; archive sha256 9df33e8c548e29381c76bd2cc6a2b80d329d15f0f8cb173dc64cdde719903645; member accounting vs published 0.4.7: 5922 members (0.4.7: 5925), 5887 identical, 35 added / 38 removed / 29 changed-bytes - all attributed to 490471f9 FIX-M5-CONTENT-JA-001 + 9078796f JA-INTONATION-LESSON-001 + 13495364 FIX-M6-CONTENT-JA-001; install round-trip 4932/4932 sha-verified; fetch-pack-audio CI-leg vs fresh archive green.",
+      "evidence": [
+        "state/evidence/RC-0.4.10-2026-11-30/SUMMARY.txt",
+        "state/evidence/RC-0.4.10-2026-11-30/diff-047-to-0.4.10-ja-JP.txt",
+        "state/evidence/RC-0.4.10-2026-11-30/install-gate-proof.txt"
       ]
     },
     "RU-REPUBLISH-054-001": {

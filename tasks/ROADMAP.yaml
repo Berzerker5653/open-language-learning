@@ -4478,6 +4478,44 @@ tasks:
   - "the curriculum-owner decision is recorded in state/notes/JA-ONRAMP-KANA-DRILL-AGING-001.md"
   - "the follow-through for the chosen option is created as its own card (engine gate or rubric re-pin), never done silently"
   required_for_desktop_1_0: false
+- id: ORTH-ONRAMP-WEAK-AGING-GATE-001
+  milestone: M11
+  priority: P2
+  title: Implement the orthography weak-skill aging gate (follow-through of JA-ONRAMP-KANA-DRILL-AGING-001 option 1)
+  dependencies: [JA-ONRAMP-KANA-DRILL-AGING-001]
+  read_first:
+  - state/notes/ORTH-ONRAMP-WEAK-AGING-GATE-001.md
+  acceptance:
+  - "on-ramp orthography rows at Independent ladder mastery are withheld from the weak-skill lane (withhold-and-restore, due-review and progression lanes untouched) with engine tests pinning RU and JA behavior"
+  - "measurement-first verdict on the confidence-derivation question is recorded in state/evidence/ORTH-ONRAMP-WEAK-AGING-GATE-001/measurement.md"
+  required_for_desktop_1_0: false
+- id: RU-REPUBLISH-055-001
+  milestone: M8
+  priority: P0
+  title: Publish ru-RU 0.5.5 (carries RU-ASR-REPAIR-001 re-takes cp.p18/p20/p21) and re-pin the catalog - published 0.5.4 predates the repaired rows; CI audio-restore red until this lands (owner publish gate O-05)
+  dependencies: [RU-ASR-REPAIR-001]
+  read_first:
+  - state/notes/RU-ASR-REPAIR-001.md
+  - state/evidence/RC-0.5.5-2026-11-30/SUMMARY.txt
+  acceptance:
+  - "GitHub release org.openlanguage.ru-ru.reference-0.5.5 public non-draft non-prerelease immutable and its asset digest equals the catalog pin (re-download byte-verified)"
+  - "catalog/packs.json ru entry re-pinned surgically to 0.5.5 (version/url/sha256/size only; ja entry handled by JA-REPUBLISH-0410-001) and README catalog sentence corrected"
+  - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive and the CI audio-restore leg turns green on the catalog commit"
+  - "gates.log under state/evidence/RU-REPUBLISH-055-001/ recording the verbatim owner publish grant"
+  required_for_desktop_1_0: false
+- id: JA-REPUBLISH-0410-001
+  milestone: M8
+  priority: P0
+  title: Publish ja-JP 0.4.10 (carries FIX-M5-CONTENT-JA-001 + JA-INTONATION-LESSON-001 + FIX-M6-CONTENT-JA-001) and re-pin the catalog - published 0.4.7 predates them; the CI audio-restore failure has been on the ja leg since cc653380 (owner publish gate O-05)
+  dependencies: [FIX-M6-CONTENT-JA-001]
+  read_first:
+  - state/evidence/RC-0.4.10-2026-11-30/SUMMARY.txt
+  acceptance:
+  - "GitHub release org.openlanguage.ja-jp.reference-0.4.10 public non-draft non-prerelease immutable and its asset digest equals the catalog pin (re-download byte-verified)"
+  - "catalog/packs.json ja entry re-pinned surgically to 0.4.10 (version/url/sha256/size only) and README catalog sentence corrected"
+  - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive and the CI audio-restore leg turns green on the catalog commit"
+  - "gates.log under state/evidence/JA-REPUBLISH-0410-001/ recording the verbatim owner publish grant"
+  required_for_desktop_1_0: false
 - id: LEARNER-REVIEW-M7-001
   milestone: M11
   priority: P2
@@ -4815,6 +4853,9 @@ execution_scope:
   - FIX-M5-CONTENT-JA-001
   - JA-INTONATION-LESSON-001
   - JA-ONRAMP-KANA-DRILL-AGING-001
+  - ORTH-ONRAMP-WEAK-AGING-GATE-001
+  - RU-REPUBLISH-055-001
+  - JA-REPUBLISH-0410-001
   - FIX-M6-CONTENT-JA-001
   - LEARNER-REVIEW-M7-001
   - RU-ASR-REPAIR-001
