@@ -1,0 +1,728 @@
+[
+ {
+  "chunk": "ru-001",
+  "pack": "ru",
+  "first_item": 1,
+  "count": 24
+ },
+ {
+  "chunk": "ru-002",
+  "pack": "ru",
+  "first_item": 25,
+  "count": 24
+ },
+ {
+  "chunk": "ru-003",
+  "pack": "ru",
+  "first_item": 49,
+  "count": 24
+ },
+ {
+  "chunk": "ru-004",
+  "pack": "ru",
+  "first_item": 73,
+  "count": 24
+ },
+ {
+  "chunk": "ru-005",
+  "pack": "ru",
+  "first_item": 97,
+  "count": 24
+ },
+ {
+  "chunk": "ru-006",
+  "pack": "ru",
+  "first_item": 121,
+  "count": 24
+ },
+ {
+  "chunk": "ru-007",
+  "pack": "ru",
+  "first_item": 145,
+  "count": 24
+ },
+ {
+  "chunk": "ru-008",
+  "pack": "ru",
+  "first_item": 169,
+  "count": 24
+ },
+ {
+  "chunk": "ru-009",
+  "pack": "ru",
+  "first_item": 193,
+  "count": 24
+ },
+ {
+  "chunk": "ru-010",
+  "pack": "ru",
+  "first_item": 217,
+  "count": 24
+ },
+ {
+  "chunk": "ru-011",
+  "pack": "ru",
+  "first_item": 241,
+  "count": 24
+ },
+ {
+  "chunk": "ru-012",
+  "pack": "ru",
+  "first_item": 265,
+  "count": 24
+ },
+ {
+  "chunk": "ru-013",
+  "pack": "ru",
+  "first_item": 289,
+  "count": 24
+ },
+ {
+  "chunk": "ru-014",
+  "pack": "ru",
+  "first_item": 313,
+  "count": 24
+ },
+ {
+  "chunk": "ru-015",
+  "pack": "ru",
+  "first_item": 337,
+  "count": 24
+ },
+ {
+  "chunk": "ru-016",
+  "pack": "ru",
+  "first_item": 361,
+  "count": 24
+ },
+ {
+  "chunk": "ru-017",
+  "pack": "ru",
+  "first_item": 385,
+  "count": 24
+ },
+ {
+  "chunk": "ru-018",
+  "pack": "ru",
+  "first_item": 409,
+  "count": 24
+ },
+ {
+  "chunk": "ru-019",
+  "pack": "ru",
+  "first_item": 433,
+  "count": 24
+ },
+ {
+  "chunk": "ru-020",
+  "pack": "ru",
+  "first_item": 457,
+  "count": 24
+ },
+ {
+  "chunk": "ru-021",
+  "pack": "ru",
+  "first_item": 481,
+  "count": 24
+ },
+ {
+  "chunk": "ru-022",
+  "pack": "ru",
+  "first_item": 505,
+  "count": 24
+ },
+ {
+  "chunk": "ru-023",
+  "pack": "ru",
+  "first_item": 529,
+  "count": 24
+ },
+ {
+  "chunk": "ru-024",
+  "pack": "ru",
+  "first_item": 553,
+  "count": 24
+ },
+ {
+  "chunk": "ru-025",
+  "pack": "ru",
+  "first_item": 577,
+  "count": 24
+ },
+ {
+  "chunk": "ru-026",
+  "pack": "ru",
+  "first_item": 601,
+  "count": 24
+ },
+ {
+  "chunk": "ru-027",
+  "pack": "ru",
+  "first_item": 625,
+  "count": 24
+ },
+ {
+  "chunk": "ru-028",
+  "pack": "ru",
+  "first_item": 649,
+  "count": 24
+ },
+ {
+  "chunk": "ru-029",
+  "pack": "ru",
+  "first_item": 673,
+  "count": 24
+ },
+ {
+  "chunk": "ru-030",
+  "pack": "ru",
+  "first_item": 697,
+  "count": 24
+ },
+ {
+  "chunk": "ru-031",
+  "pack": "ru",
+  "first_item": 721,
+  "count": 24
+ },
+ {
+  "chunk": "ru-032",
+  "pack": "ru",
+  "first_item": 745,
+  "count": 24
+ },
+ {
+  "chunk": "ru-033",
+  "pack": "ru",
+  "first_item": 769,
+  "count": 24
+ },
+ {
+  "chunk": "ru-034",
+  "pack": "ru",
+  "first_item": 793,
+  "count": 24
+ },
+ {
+  "chunk": "ru-035",
+  "pack": "ru",
+  "first_item": 817,
+  "count": 24
+ },
+ {
+  "chunk": "ru-036",
+  "pack": "ru",
+  "first_item": 841,
+  "count": 24
+ },
+ {
+  "chunk": "ru-037",
+  "pack": "ru",
+  "first_item": 865,
+  "count": 24
+ },
+ {
+  "chunk": "ru-038",
+  "pack": "ru",
+  "first_item": 889,
+  "count": 24
+ },
+ {
+  "chunk": "ru-039",
+  "pack": "ru",
+  "first_item": 913,
+  "count": 24
+ },
+ {
+  "chunk": "ru-040",
+  "pack": "ru",
+  "first_item": 937,
+  "count": 24
+ },
+ {
+  "chunk": "ru-041",
+  "pack": "ru",
+  "first_item": 961,
+  "count": 24
+ },
+ {
+  "chunk": "ru-042",
+  "pack": "ru",
+  "first_item": 985,
+  "count": 24
+ },
+ {
+  "chunk": "ru-043",
+  "pack": "ru",
+  "first_item": 1009,
+  "count": 24
+ },
+ {
+  "chunk": "ru-044",
+  "pack": "ru",
+  "first_item": 1033,
+  "count": 24
+ },
+ {
+  "chunk": "ru-045",
+  "pack": "ru",
+  "first_item": 1057,
+  "count": 24
+ },
+ {
+  "chunk": "ru-046",
+  "pack": "ru",
+  "first_item": 1081,
+  "count": 24
+ },
+ {
+  "chunk": "ru-047",
+  "pack": "ru",
+  "first_item": 1105,
+  "count": 24
+ },
+ {
+  "chunk": "ru-048",
+  "pack": "ru",
+  "first_item": 1129,
+  "count": 24
+ },
+ {
+  "chunk": "ru-049",
+  "pack": "ru",
+  "first_item": 1153,
+  "count": 24
+ },
+ {
+  "chunk": "ru-050",
+  "pack": "ru",
+  "first_item": 1177,
+  "count": 24
+ },
+ {
+  "chunk": "ru-051",
+  "pack": "ru",
+  "first_item": 1201,
+  "count": 24
+ },
+ {
+  "chunk": "ru-052",
+  "pack": "ru",
+  "first_item": 1225,
+  "count": 24
+ },
+ {
+  "chunk": "ru-053",
+  "pack": "ru",
+  "first_item": 1249,
+  "count": 24
+ },
+ {
+  "chunk": "ru-054",
+  "pack": "ru",
+  "first_item": 1273,
+  "count": 24
+ },
+ {
+  "chunk": "ru-055",
+  "pack": "ru",
+  "first_item": 1297,
+  "count": 24
+ },
+ {
+  "chunk": "ru-056",
+  "pack": "ru",
+  "first_item": 1321,
+  "count": 24
+ },
+ {
+  "chunk": "ru-057",
+  "pack": "ru",
+  "first_item": 1345,
+  "count": 24
+ },
+ {
+  "chunk": "ru-058",
+  "pack": "ru",
+  "first_item": 1369,
+  "count": 24
+ },
+ {
+  "chunk": "ru-059",
+  "pack": "ru",
+  "first_item": 1393,
+  "count": 24
+ },
+ {
+  "chunk": "ru-060",
+  "pack": "ru",
+  "first_item": 1417,
+  "count": 24
+ },
+ {
+  "chunk": "ru-061",
+  "pack": "ru",
+  "first_item": 1441,
+  "count": 24
+ },
+ {
+  "chunk": "ru-062",
+  "pack": "ru",
+  "first_item": 1465,
+  "count": 24
+ },
+ {
+  "chunk": "ru-063",
+  "pack": "ru",
+  "first_item": 1489,
+  "count": 24
+ },
+ {
+  "chunk": "ru-064",
+  "pack": "ru",
+  "first_item": 1513,
+  "count": 24
+ },
+ {
+  "chunk": "ru-065",
+  "pack": "ru",
+  "first_item": 1537,
+  "count": 24
+ },
+ {
+  "chunk": "ru-066",
+  "pack": "ru",
+  "first_item": 1561,
+  "count": 24
+ },
+ {
+  "chunk": "ru-067",
+  "pack": "ru",
+  "first_item": 1585,
+  "count": 24
+ },
+ {
+  "chunk": "ru-068",
+  "pack": "ru",
+  "first_item": 1609,
+  "count": 24
+ },
+ {
+  "chunk": "ru-069",
+  "pack": "ru",
+  "first_item": 1633,
+  "count": 2
+ },
+ {
+  "chunk": "ja-001",
+  "pack": "ja",
+  "first_item": 1,
+  "count": 24
+ },
+ {
+  "chunk": "ja-002",
+  "pack": "ja",
+  "first_item": 25,
+  "count": 24
+ },
+ {
+  "chunk": "ja-003",
+  "pack": "ja",
+  "first_item": 49,
+  "count": 24
+ },
+ {
+  "chunk": "ja-004",
+  "pack": "ja",
+  "first_item": 73,
+  "count": 24
+ },
+ {
+  "chunk": "ja-005",
+  "pack": "ja",
+  "first_item": 97,
+  "count": 24
+ },
+ {
+  "chunk": "ja-006",
+  "pack": "ja",
+  "first_item": 121,
+  "count": 24
+ },
+ {
+  "chunk": "ja-007",
+  "pack": "ja",
+  "first_item": 145,
+  "count": 24
+ },
+ {
+  "chunk": "ja-008",
+  "pack": "ja",
+  "first_item": 169,
+  "count": 24
+ },
+ {
+  "chunk": "ja-009",
+  "pack": "ja",
+  "first_item": 193,
+  "count": 24
+ },
+ {
+  "chunk": "ja-010",
+  "pack": "ja",
+  "first_item": 217,
+  "count": 24
+ },
+ {
+  "chunk": "ja-011",
+  "pack": "ja",
+  "first_item": 241,
+  "count": 24
+ },
+ {
+  "chunk": "ja-012",
+  "pack": "ja",
+  "first_item": 265,
+  "count": 24
+ },
+ {
+  "chunk": "ja-013",
+  "pack": "ja",
+  "first_item": 289,
+  "count": 24
+ },
+ {
+  "chunk": "ja-014",
+  "pack": "ja",
+  "first_item": 313,
+  "count": 24
+ },
+ {
+  "chunk": "ja-015",
+  "pack": "ja",
+  "first_item": 337,
+  "count": 24
+ },
+ {
+  "chunk": "ja-016",
+  "pack": "ja",
+  "first_item": 361,
+  "count": 24
+ },
+ {
+  "chunk": "ja-017",
+  "pack": "ja",
+  "first_item": 385,
+  "count": 24
+ },
+ {
+  "chunk": "ja-018",
+  "pack": "ja",
+  "first_item": 409,
+  "count": 24
+ },
+ {
+  "chunk": "ja-019",
+  "pack": "ja",
+  "first_item": 433,
+  "count": 24
+ },
+ {
+  "chunk": "ja-020",
+  "pack": "ja",
+  "first_item": 457,
+  "count": 24
+ },
+ {
+  "chunk": "ja-021",
+  "pack": "ja",
+  "first_item": 481,
+  "count": 24
+ },
+ {
+  "chunk": "ja-022",
+  "pack": "ja",
+  "first_item": 505,
+  "count": 24
+ },
+ {
+  "chunk": "ja-023",
+  "pack": "ja",
+  "first_item": 529,
+  "count": 24
+ },
+ {
+  "chunk": "ja-024",
+  "pack": "ja",
+  "first_item": 553,
+  "count": 24
+ },
+ {
+  "chunk": "ja-025",
+  "pack": "ja",
+  "first_item": 577,
+  "count": 24
+ },
+ {
+  "chunk": "ja-026",
+  "pack": "ja",
+  "first_item": 601,
+  "count": 24
+ },
+ {
+  "chunk": "ja-027",
+  "pack": "ja",
+  "first_item": 625,
+  "count": 24
+ },
+ {
+  "chunk": "ja-028",
+  "pack": "ja",
+  "first_item": 649,
+  "count": 24
+ },
+ {
+  "chunk": "ja-029",
+  "pack": "ja",
+  "first_item": 673,
+  "count": 24
+ },
+ {
+  "chunk": "ja-030",
+  "pack": "ja",
+  "first_item": 697,
+  "count": 24
+ },
+ {
+  "chunk": "ja-031",
+  "pack": "ja",
+  "first_item": 721,
+  "count": 24
+ },
+ {
+  "chunk": "ja-032",
+  "pack": "ja",
+  "first_item": 745,
+  "count": 24
+ },
+ {
+  "chunk": "ja-033",
+  "pack": "ja",
+  "first_item": 769,
+  "count": 24
+ },
+ {
+  "chunk": "ja-034",
+  "pack": "ja",
+  "first_item": 793,
+  "count": 24
+ },
+ {
+  "chunk": "ja-035",
+  "pack": "ja",
+  "first_item": 817,
+  "count": 24
+ },
+ {
+  "chunk": "ja-036",
+  "pack": "ja",
+  "first_item": 841,
+  "count": 24
+ },
+ {
+  "chunk": "ja-037",
+  "pack": "ja",
+  "first_item": 865,
+  "count": 24
+ },
+ {
+  "chunk": "ja-038",
+  "pack": "ja",
+  "first_item": 889,
+  "count": 24
+ },
+ {
+  "chunk": "ja-039",
+  "pack": "ja",
+  "first_item": 913,
+  "count": 24
+ },
+ {
+  "chunk": "ja-040",
+  "pack": "ja",
+  "first_item": 937,
+  "count": 24
+ },
+ {
+  "chunk": "ja-041",
+  "pack": "ja",
+  "first_item": 961,
+  "count": 24
+ },
+ {
+  "chunk": "ja-042",
+  "pack": "ja",
+  "first_item": 985,
+  "count": 24
+ },
+ {
+  "chunk": "ja-043",
+  "pack": "ja",
+  "first_item": 1009,
+  "count": 24
+ },
+ {
+  "chunk": "ja-044",
+  "pack": "ja",
+  "first_item": 1033,
+  "count": 24
+ },
+ {
+  "chunk": "ja-045",
+  "pack": "ja",
+  "first_item": 1057,
+  "count": 24
+ },
+ {
+  "chunk": "ja-046",
+  "pack": "ja",
+  "first_item": 1081,
+  "count": 24
+ },
+ {
+  "chunk": "ja-047",
+  "pack": "ja",
+  "first_item": 1105,
+  "count": 24
+ },
+ {
+  "chunk": "ja-048",
+  "pack": "ja",
+  "first_item": 1129,
+  "count": 24
+ },
+ {
+  "chunk": "ja-049",
+  "pack": "ja",
+  "first_item": 1153,
+  "count": 24
+ },
+ {
+  "chunk": "ja-050",
+  "pack": "ja",
+  "first_item": 1177,
+  "count": 24
+ },
+ {
+  "chunk": "ja-051",
+  "pack": "ja",
+  "first_item": 1201,
+  "count": 24
+ },
+ {
+  "chunk": "ja-052",
+  "pack": "ja",
+  "first_item": 1225,
+  "count": 14
+ }
+]

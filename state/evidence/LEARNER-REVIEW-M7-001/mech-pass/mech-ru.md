@@ -1,0 +1,289 @@
+# Mechanical pass — RU Month-1 subset
+
+- days loaded: 30
+- unique item ids served: 761
+- unique texts checked: 3799
+- worklist coverage: 100.0% (3669 items, 0 unchecked)
+- mechanical failures: 196
+- reviewer-bound warnings: 81 (deduped)
+
+## Failures
+- {"check": "answer.key-conflict", "item": "ru.lex.personal.shkola#comprehension-listening", "detail": "[\"school\", \"школа\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.personal.shkola#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.personal.universitet#comprehension-listening", "detail": "[\"university\", \"университет\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.personal.universitet#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.family.semeynyy#comprehension-listening", "detail": "[\"family (adjective)\", \"семейный\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.family.semeynyy#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.god#comprehension-listening", "detail": "[\"year\", \"год\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.god#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.vykhodnye#comprehension-listening", "detail": "[\"weekend\", \"выходные\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.vykhodnye#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.iyul#recall-meaning", "detail": "[\"July\", \"июль\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.iyul#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.avgust#recall-meaning", "detail": "[\"August\", \"август\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.avgust#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.family.druzya#comprehension-listening", "detail": "[\"friends\", \"друзья\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.family.druzya#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.personal.rabota#comprehension-listening", "detail": "[\"work; job\", \"работа\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.personal.rabota#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.oktyabr#recall-meaning", "detail": "[\"October\", \"октябрь\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.oktyabr#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.personal.studentka#comprehension-listening", "detail": "[\"university student (female)\", \"студентка\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.personal.studentka#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.vecherom#comprehension-listening", "detail": "[\"in the evening\", \"вечером\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.vecherom#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.personal.yazyk#comprehension-listening", "detail": "[\"language\", \"язык\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.personal.yazyk#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.vsegda#comprehension-listening", "detail": "[\"always\", \"всегда\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.vsegda#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.redko#comprehension-listening", "detail": "[\"rarely\", \"редко\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.redko#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.nikogda#comprehension-listening", "detail": "[\"never\", \"никогда\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.nikogda#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.osen#recall-meaning", "detail": "[\"autumn\", \"осень\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.osen#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.personal.mariya#comprehension-listening", "detail": "[\"Maria (given name)\", \"Мария\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.personal.mariya#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.family.nash#comprehension-listening", "detail": "[\"our\", \"наш\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.family.nash#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.inogda#comprehension-listening", "detail": "[\"sometimes\", \"иногда\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.inogda#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.ubirat#comprehension-listening", "detail": "[\"to tidy\", \"убирать\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.ubirat#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.etot#recall-meaning", "detail": "[\"this\", \"этот\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.etot#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.segodnyshniy#recall-meaning", "detail": "[\"today's\", \"сегодняшний\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.segodnyshniy#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.myt#comprehension-listening", "detail": "[\"to wash\", \"мыть\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.myt#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.vstrechat#comprehension-listening", "detail": "[\"to meet\", \"встречать\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.vstrechat#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.food.butylka#recall-meaning", "detail": "[\"bottle\", \"бутылка\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.food.butylka#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.domoy#comprehension-listening", "detail": "[\"homeward\", \"домой\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.domoy#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.spat#comprehension-listening", "detail": "[\"to sleep\", \"спать\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.spat#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.gulyat#comprehension-listening", "detail": "[\"to walk, to stroll\", \"гулять\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.gulyat#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.dogovorit#recall-meaning", "detail": "[\"to agree\", \"договориться\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.dogovorit#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.den-rozhdeniya#recall-meaning", "detail": "[\"birthday\", \"день рождения\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.den-rozhdeniya#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.family.lyudi#recall-meaning", "detail": "[\"people\", \"люди\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.family.lyudi#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.otdykh#comprehension-listening", "detail": "[\"rest\", \"отдых\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.otdykh#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.dus#comprehension-listening", "detail": "[\"shower\", \"душ\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.dus#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.routines.zavtrak#comprehension-listening", "detail": "[\"breakfast\", \"завтрак\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.routines.zavtrak#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.prazdnik#recall-meaning", "detail": "[\"holiday\", \"праздник\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.prazdnik#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.godovshchina#recall-meaning", "detail": "[\"anniversary\", \"годовщина\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.godovshchina#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.stories202611.pet#comprehension-listening", "detail": "[\"to sing\", \"петь\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.stories202611.pet#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.stories202611.ptichka#comprehension-listening", "detail": "[\"small bird\", \"птичка\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.stories202611.ptichka#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.pozdravit#recall-meaning", "detail": "[\"to congratulate\", \"поздравить\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.pozdravit#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.stories202611.vetka#comprehension-listening", "detail": "[\"branch\", \"ветка\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.stories202611.vetka#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.stories202611.yarko#comprehension-listening", "detail": "[\"brightly\", \"ярко\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.stories202611.yarko#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.aromat#recall-meaning", "detail": "[\"aroma\", \"аромат\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.aromat#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.muzyka#recall-meaning", "detail": "[\"music\", \"музыка\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.muzyka#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.nature.cvetok#comprehension-listening", "detail": "[\"flower\", \"цветок\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.nature.cvetok#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.nature.derevo#comprehension-listening", "detail": "[\"tree\", \"дерево\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.nature.derevo#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.nature.dozhd#comprehension-listening", "detail": "[\"rain\", \"дождь\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.nature.dozhd#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.pominut#recall-meaning", "detail": "[\"to mention\", \"упоминать\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.pominut#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.timeplans.napomnit#recall-meaning", "detail": "[\"to remind\", \"напомнить\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.timeplans.napomnit#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.menshe#recall-meaning", "detail": "[\"less, smaller\", \"меньше\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.menshe#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.chem#recall-meaning", "detail": "[\"than\", \"чем\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.chem#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.sravnenie#recall-meaning", "detail": "[\"comparison\", \"сравнение\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.sravnenie#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.raznica#recall-meaning", "detail": "[\"difference\", \"разница\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.raznica#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.lushche#recall-meaning", "detail": "[\"better\", \"лучше\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.lushche#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.huzhe#recall-meaning", "detail": "[\"worse\", \"хуже\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.huzhe#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.nature.zvezda#comprehension-listening", "detail": "[\"star\", \"звезда\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.nature.zvezda#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.otlichnyi#recall-meaning", "detail": "[\"excellent, great\", \"отличный\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.otlichnyi#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.plohoi#recall-meaning", "detail": "[\"bad\", \"плохой\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.plohoi#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.klassnyi#recall-meaning", "detail": "[\"cool, great\", \"классный\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.klassnyi#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.shopping.tovar#comprehension-listening", "detail": "[\"goods\", \"товар\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.shopping.tovar#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.bystree#recall-meaning", "detail": "[\"faster\", \"быстрее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.bystree#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.medlennee#recall-meaning", "detail": "[\"slower\", \"медленнее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.medlennee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.bystro#recall-meaning", "detail": "[\"quickly\", \"быстро\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.bystro#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.medlenno#recall-meaning", "detail": "[\"slowly\", \"медленно\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.medlenno#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.gonki#recall-meaning", "detail": "[\"race, racing\", \"гонки\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.gonki#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.dlinnee#recall-meaning", "detail": "[\"longer\", \"длиннее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.dlinnee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.korotche#recall-meaning", "detail": "[\"shorter\", \"короче\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.korotche#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.shire#recall-meaning", "detail": "[\"wider\", \"шире\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.shire#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.uzhe#recall-meaning", "detail": "[\"narrower; already\", \"уже\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.uzhe#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.vyshe#recall-meaning", "detail": "[\"higher\", \"выше\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.vyshe#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.trudnee#recall-meaning", "detail": "[\"harder\", \"труднее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.trudnee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.proshche#recall-meaning", "detail": "[\"easier\", \"проще\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.proshche#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.slozhnee#recall-meaning", "detail": "[\"more complicated\", \"сложнее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.slozhnee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.legche#recall-meaning", "detail": "[\"easier, lighter\", \"легче\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.legche#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.tyazhelee#recall-meaning", "detail": "[\"heavier, harder\", \"тяжелее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.tyazhelee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.dorozhe#recall-meaning", "detail": "[\"more expensive\", \"дороже\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.dorozhe#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.deshevle#recall-meaning", "detail": "[\"cheaper\", \"дешевле\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.deshevle#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.vazhnee#recall-meaning", "detail": "[\"more important\", \"важнее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.vazhnee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.zdorovee#recall-meaning", "detail": "[\"healthier\", \"здоровее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.zdorovee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.slashche#recall-meaning", "detail": "[\"sweeter\", \"слаще\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.slashche#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.svezhee#recall-meaning", "detail": "[\"fresher\", \"свежее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.svezhee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.shopping.pokupka#comprehension-listening", "detail": "[\"purchase\", \"покупка\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.shopping.pokupka#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.myagche#recall-meaning", "detail": "[\"softer\", \"мягче\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.myagche#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.schastlivee#recall-meaning", "detail": "[\"happier\", \"счастливее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.schastlivee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.spokoinee#recall-meaning", "detail": "[\"calmer\", \"спокойнее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.spokoinee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.shopping.kassa#comprehension-listening", "detail": "[\"checkout\", \"касса\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.shopping.kassa#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.veselee#recall-meaning", "detail": "[\"more fun\", \"веселее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.veselee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.grustnee#recall-meaning", "detail": "[\"sadder\", \"грустнее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.grustnee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.trevozhnee#recall-meaning", "detail": "[\"more anxious\", \"тревожнее\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.trevozhnee#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.shopping.eshchyo#comprehension-listening", "detail": "[\"more, also\", \"ещё\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.shopping.eshchyo#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.pojetomu#recall-meaning", "detail": "[\"therefore, that's why\", \"поэтому\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.pojetomu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.shopping.etiketka#comprehension-listening", "detail": "[\"price tag\", \"этикетка\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.shopping.etiketka#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.chtoby#recall-meaning", "detail": "[\"in order to, so that\", \"чтобы\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.chtoby#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ru.lex.comparisons.blagodarya#recall-meaning", "detail": "[\"thanks to\", \"благодаря\"]"}
+- {"check": "item.shape-drift", "item": "ru.lex.comparisons.blagodarya#recall-meaning", "detail": "choices changed across days"}
+- {"check": "ru.stress.multiple", "day": 204, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+- {"check": "ru.stress.multiple", "day": 204, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+- {"check": "ru.stress.multiple", "day": 204, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+- {"check": "ru.stress.multiple", "day": 204, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+- {"check": "ru.stress.multiple", "day": 205, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+- {"check": "ru.stress.multiple", "day": 205, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+- {"check": "ru.stress.multiple", "day": 205, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+- {"check": "ru.stress.multiple", "day": 205, "surface": "lesson_plan", "text": "и́на́че", "word": "и́на́че", "detail": "2 stress marks"}
+
+## Warnings (deduped, reviewer triage)
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "unit_path", "text": "Письмо о неисправности", "word": "неисправности", "guess": ["неисправность", "неисправность"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "unit_path", "text": "Правка по-деловому", "word": "по", "guess": ["по", "по"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "unit_path", "text": "Правка по-деловому", "word": "деловому", "guess": ["деловой", "деловой"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "unit_path", "text": "Перед отправкой", "word": "отправкой", "guess": ["отправка"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "unit_path", "text": "Повтор: правка и отправка", "word": "отправка", "guess": ["отправка"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "practice_plan", "text": "sound m — name эм", "word": "эм", "guess": ["эм", "эм"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "practice_plan", "text": "За окно́м дождь и ве́тер.", "word": "За", "guess": ["за"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "practice_plan", "text": "лук", "word": "лук", "guess": ["лук", "лука"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound k — name ка", "word": "ка", "guess": ["ка"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound n — name эн", "word": "эн", "guess": ["эн", "эн"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound s — name эс", "word": "эс", "guess": ["эс", "эс"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound t — name тэ", "word": "тэ", "guess": ["тэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound v — name вэ", "word": "вэ", "guess": ["вэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound kh — name ха", "word": "ха", "guess": ["ха"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound b — name бэ", "word": "бэ", "guess": ["бэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound p — name пэ", "word": "пэ", "guess": ["пэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound d — name дэ", "word": "дэ", "guess": ["дэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound g — name гэ", "word": "гэ", "guess": ["гэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound l — name эл", "word": "эл", "guess": ["эл"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound z — name зэ", "word": "зэ", "guess": ["зэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound zh — name жэ", "word": "жэ", "guess": ["жэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound a quick y — name и краткое", "word": "краткое", "guess": ["краткий", "краткий"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound f — name эф", "word": "эф", "guess": ["эф", "эф"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound ts — name цэ", "word": "цэ", "guess": ["цэ"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "lesson_plan", "text": "sound sh — name ша", "word": "ша", "guess": ["ша"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "practice_submit", "text": "люк", "word": "люк", "guess": ["люк", "люк"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_list", "text": "На ры́нке", "word": "На", "guess": ["на", "на"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_list", "text": "Автобус не пришёл", "word": "не", "guess": ["не"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_list", "text": "Город без карты", "word": "без", "guess": ["без"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_list", "text": "Ключ от дачи", "word": "от", "guess": ["от"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_list", "text": "Переводчик всё перепутал", "word": "перепутал", "guess": ["перепутать"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_list", "text": "Пода́рок для Мари́и", "word": "для", "guess": ["для", "длить"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_list", "text": "Рыбалка зимой", "word": "Рыбалка", "guess": ["рыбалка"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Ко́фе горя́чий, а молоко́ хо́лодное.", "word": "хо́лодное", "guess": ["хо́лодный", "хо́лодный"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Два коллекционера спорили, не слушая ни цен, ни друг друга.", "word": "ни", "guess": ["ни", "ни"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Цена росла быстро, и продавец поднял молоток.", "word": "поднял", "guess": ["поднять"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Второй предложил не спорить и стал ждать.", "word": "Второй", "guess": ["второй", "второй"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Второй предложил не спорить и стал ждать.", "word": "предложил", "guess": ["предложить"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Картину купил второй, а первый ушёл молча.", "word": "первый", "guess": ["первый", "первый"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Картину купил второй, а первый ушёл молча.", "word": "молча", "guess": ["молча", "молчать"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Через день картину вернули продавцу: краска пахла вчерашним утром.", "word": "Через", "guess": ["через"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Вчера я очень долго ждал автобус.", "word": "очень", "guess": ["очень"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Дома уже был ужин, но я был очень рад.", "word": "но", "guess": ["но", "но"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Дома уже был ужин, но я был очень рад.", "word": "рад", "guess": ["рад", "рада"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Вечером кругом были только фонари и тишина.", "word": "кругом", "guess": ["кругом", "круг"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Потом я писал об этом маме: это был хороший вечер.", "word": "об", "guess": ["о", "об"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 181, "surface": "story_view", "text": "Автобус не пришёл — и всё равно это был хороший вечер.", "word": "равно", "guess": ["равно", "равный"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 182, "surface": "practice_plan", "text": "бить", "word": "бить", "guess": ["бить"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 182, "surface": "practice_submit", "text": "кот", "word": "кот", "guess": ["кот"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 182, "surface": "lesson_plan", "text": "да́та рожде́ния", "word": "рожде́ния", "guess": ["рожде́ние", "рожде́ние"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 183, "surface": "practice_plan", "text": "Однажды зимой мы с другом ехали на реку.", "word": "Однажды", "guess": ["однажды"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 183, "surface": "practice_plan", "text": "Ябло́ко па́хло мёдом.", "word": "па́хло", "guess": ["па́хнуть", "па́хлый"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 185, "surface": "practice_plan", "text": "Ле́том быва́ет гроза́.", "word": "быва́ет", "guess": ["быва́ть", "быва́ет"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 185, "surface": "practice_plan", "text": "Ле́том быва́ет гроза́.", "word": "гроза́", "guess": ["гроза́"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 185, "surface": "practice_plan", "text": "Се́годня хо́лодно, на́дену пальто́.", "word": "хо́лодно", "guess": ["хо́лодно", "хо́лодно"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 185, "surface": "practice_plan", "text": "Се́годня хо́лодно, на́дену пальто́.", "word": "на́дену", "guess": ["на́ден", "на́деть"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 186, "surface": "practice_plan", "text": "На ве́тке сиди́т ма́ленькая птичка.", "word": "сиди́т", "guess": ["сиди́т", "сиди́т"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 187, "surface": "home_state", "text": "Это была не проблема: мы много говорили и смеялись.", "word": "много", "guess": ["много", "много"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 187, "surface": "practice_plan", "text": "Потом была дорога домой: холодная, но очень весёлая.", "word": "холодная", "guess": ["холодный"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 188, "surface": "lesson_plan", "text": "мо́жет бы́ть", "word": "мо́жет", "guess": ["мо́зать", "мо́жет"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 189, "surface": "practice_plan", "text": "Это был лучший день в моей жизни.", "word": "жизни", "guess": ["жизнь", "жизнь"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 189, "surface": "lesson_plan", "text": "до свида́ния", "word": "до", "guess": ["до"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 190, "surface": "practice_plan", "text": "Ма́льчик купи́л мо́лочный йогу́рт.", "word": "мо́лочный", "guess": ["мо́лочный", "мо́лочный"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 190, "surface": "practice_plan", "text": "Ма́льчик купи́л мо́лочный йогу́рт.", "word": "йогу́рт", "guess": ["йогу́рт", "йогу́рт"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 194, "surface": "lesson_plan", "text": "не хвата́ть", "word": "хвата́ть", "guess": ["хвата́ть", "хвата́ть"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 196, "surface": "practice_plan", "text": "Добро́ пожа́ловать!", "word": "пожа́ловать", "guess": ["пожа́ловать", "пожа́ловать"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 196, "surface": "lesson_plan", "text": "ещё раз", "word": "раз", "guess": ["раз", "раз"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 198, "surface": "home_state", "text": "Я чищу́ зу́бы.", "word": "зу́бы", "guess": ["зу́б", "зу́б"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 199, "surface": "home_state", "text": "Она́ принима́ет душ у́тром.", "word": "принима́ет", "guess": ["принима́ть", "принима́ет"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 203, "surface": "home_state", "text": "Вечеро́м мы пи́ем чай с пи́рогом.", "word": "пи́ем", "guess": ["пи́ть", "пи́ть"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 203, "surface": "home_state", "text": "Вечеро́м мы пи́ем чай с пи́рогом.", "word": "пи́рогом", "guess": ["пи́рог", "пи́рогий"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 204, "surface": "practice_plan", "text": "Яблоко слаще, чем лимон.", "word": "лимон", "guess": ["лимон", "лимон"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 206, "surface": "home_state", "text": "Учи́тель открыва́ет кни́гу.", "word": "Учи́тель", "guess": ["учи́тель", "учи́тель"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 206, "surface": "home_state", "text": "Учи́тель открыва́ет кни́гу.", "word": "открыва́ет", "guess": ["открыва́ть", "открыва́ет"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 206, "surface": "practice_plan", "text": "потому что", "word": "потому", "guess": ["потому"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 206, "surface": "practice_plan", "text": "так как", "word": "так", "guess": ["так", "так"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 207, "surface": "home_state", "text": "В лесу́ тихо и зелено́.", "word": "тихо", "guess": ["тихо", "тихий"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 209, "surface": "practice_plan", "text": "кроме того", "word": "кроме", "guess": ["кроме"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 209, "surface": "lesson_plan", "text": "во-пе́рвых", "word": "во", "guess": ["в"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 209, "surface": "lesson_plan", "text": "во-пе́рвых", "word": "пе́рвых", "guess": ["пе́рвое", "пе́рвое"]}
+- {"check": "ru.lexicon.unknown-lemma", "day": 209, "surface": "lesson_plan", "text": "во-вторы́х", "word": "вторы́х", "guess": ["вторы́ха", "вторы́ха"]}

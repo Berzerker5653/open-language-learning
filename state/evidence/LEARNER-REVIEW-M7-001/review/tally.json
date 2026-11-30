@@ -1,0 +1,46 @@
+{
+ "pass2": {
+  "chunks": 121,
+  "ru_items": 1634,
+  "ja_items": 1238,
+  "items_total": 2872,
+  "ok": 2412,
+  "fix_raw": 36,
+  "known_limit": 424
+ },
+ "adjudication": {
+  "valid_defect": 10,
+  "controller_found": 2,
+  "fp": 14,
+  "known_limit_reclassified": 10,
+  "fp_rate": "14/36 = 39%"
+ },
+ "fp_classes": {
+  "stress_contradicts_table": 7,
+  "jmdict_variant_missed": 4,
+  "quote_contradicts_raw": 1,
+  "calibration_ignored": 2
+ },
+ "new_defects_ru": [
+  "ru-003#63 холодное stress",
+  "ru-018#415 яблоко stress",
+  "ru-038#891 гостья-as-гость",
+  "ru-055#1319 пиём",
+  "ru-058#1370 dual-accent иначе",
+  "ru-058-sent Вечером stress (controller-found)",
+  "ru-059#1405 еще stress",
+  "ru-059#1406 зависит stress",
+  "ru-063#1503 поможет stress",
+  "ru-063#1504 помешает stress"
+ ],
+ "new_defects_ja": [
+  "ja-034#807 かふく/回復 reading mismatch"
+ ],
+ "carried_exposure": [
+  "FIX-M3-CONTENT-RU-002 addendum rows (see ledger)",
+  "FIX-M6-CONTENT-JA-001 13/14 rows re-served"
+ ],
+ "rejections": [
+  "FIX-M6-CONTENT-JA-001 row 4 てんぽ RETIRED — norm-correct 店舗 (jmdict)"
+ ]
+}

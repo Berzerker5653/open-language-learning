@@ -56,3 +56,21 @@ Same six bullets as M1-M6 (sim logs 181-210 both packs; mech pass 100%;
 per-chunk verdicts; defect ledger with dispositions; residual manifest +
 LEARNER-REVIEW-M8-001 created with this contract; gates.log under
 state/evidence/LEARNER-REVIEW-M7-001/).
+
+
+## Run log
+
+### Run 2 — 2026-11-29/30 (board t_c7e3cf45, attempt 2) — WALK+MECH+PASS-2+ADJUDICATION BANKED, ASR in flight
+- Run-1 (compression death) banked: walk 181-210 both packs (raw logs + sim chain ~/.hermes/sim-chains/lts-m7), mech pass 100% coverage (ru 196/81, ja 96/28 classes = paired tooling noise), keys-proof, exposure/R-6 artifacts, 121 chunks. Fidelity selfcheck re-run THIS run: PASS (ru textnew 729 == M6 official, ja 476).
+- Pass-2: 121 gap-free verdict files (12 fresh-context lanes, ru/ja disjoint): ru 1634 + ja 1238 = 2872 items; ok 2412 / fix 36 raw / known-limit 424.
+- Controller adjudication COMPLETE: state/evidence/LEARNER-REVIEW-M7-001/review/EXTERNAL-SPOTCHECK.md + tally.json. 10 valid + 2 controller-found (холо́дное, ве́чером) / 14 FP (39%; stress claims contradicting the Zalizniak table = 7) / 10 known-limit. FIX-M6-CONTENT-JA-001 row `てんぽ` REJECTED as norm-correct 店舗 (jmdict) — that card's body must retire the row.
+- Exposure (M7 served days): FIX-M5-CONTENT-JA-001 ALL 9 rows GONE (card shipped 490471f9; served-text proof; one residue: media/manifest row `ja.lex.film.appu` text `あっぷ` — repair note). FIX-M6-CONTENT-JA-001 (ready): 13/14 strings still served (しな P1-register 5 days). FIX-M3-CONTENT-RU-002: addendum-2 7/8 served; 6/12 M5 rows served; запчасть/короче́/шире́/слаще́ tokens served (R-7 class).
+- Metrics: RU pool horizon textnew 703 (floor 550 HOLD, min-day 12, no zero runs — no escalation); JA sawtooth troughs min 3 (stable vs M6, no escalation); strip 5th window GREEN (ru 15 units/ja 27, max-consec 1); drills: ru 30x ceiling persists, JA max 6 (was 15) — JA-ONRAMP-KANA-DRILL-AGING-001 shipped mid-window.
+- ASR: omarchy ~/lts-qa/lts-m7 md5-gated (qa-asr.py 9b02b51c… both sides), jmdict synced, PILOT 20/20 ok 0 check-errors, FULL CHAIN LAUNCHED (ru 1167 ids -> ja 1351 ids sequential, `run-full.sh`, setsid nohup, logs asr-ru-full.log / asr-ja-full.log; completion marker `CHAIN_DONE` in run-full.log).
+
+### RESUME RECIPE (run 3)
+1. `ssh omarchy "bash -lc 'tail -3 ~/lts-qa/lts-m7/run-full.log'"` — wait for `CHAIN_DONE` (ru ~1h, ja ~1.5h from 2026-11-30 00:2x MST). scp asr-ru.jsonl + asr-ja.jsonl into state/evidence/LEARNER-REVIEW-M7-001/sim/.
+2. Double-audit any ru flags (re-gate the flagged ids into asr-ru-recheck.jsonl; stable = repair candidate, feed RU-ASR-REPAIR-001 if new stable garbles; advisory classes for ja per R-11).
+3. Write defect-ledger.md (M7-D-001..N) from: adjudication (10+2 RU/JA content defects -> FIX cards or FIX-M3-CONTENT-RU-002 addendum-3; the かふく row + cold/вечер stresses join it), exposure table (above), metrics rows (pool 703 no-escalation, sawtooth stable, strip 5th green, drill ceilings), ASR rows, R-6/R-10 quantification (sim/r6-quantification.json), запчасть-class re-confirmations, lane-FP row.
+4. residual-uncertainty.md R-1..R-18 updates; experience-review.md; LEARNER-REVIEW-M8-001.md contract + board card + ROADMAP/task-state entries (validator: optional_tasks pairing, active_task rules); gates.log.
+5. `python3 tools/validate_handoff.py --require-explicit-ledger-records`, commit evidence (data-free), ledger commit, push, kanban_complete with tallies.

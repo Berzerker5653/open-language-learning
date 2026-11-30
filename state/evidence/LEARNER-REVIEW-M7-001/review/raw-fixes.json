@@ -1,0 +1,254 @@
+[
+ {
+  "pack": "ru",
+  "chunk": "ru-003",
+  "item": 63,
+  "note": "«Ко́фе горя́чий, а молоко́ хо́лодное.» teaches non-standard gender agreement — кофе is neuter in the literary norm taught to learners; suggest «Ко́фе горя́чее, а молоко́ хо́лодное.»",
+  "raw": "[practice_plan,story_view d181] Ко́фе горя́чий, а молоко́ хо́лодное."
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-016",
+  "item": 379,
+  "note": "wrong stress — served string \"проры́в\" places stress on ы; literary norm is \"про́рыв\" (stress on the first о). Correct to \"про́рыв\".",
+  "raw": "[lesson_plan d182] проры́в"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-016",
+  "item": 380,
+  "note": "wrong stress — served string \"просы́паться\" places stress on the second ы; the wake-up verb (context: daily-routine vocabulary with встава́ть/умыва́ться/одева́ться) is \"просыпа́ться\" (stress on а). Correct to \"просыпа́ться\".",
+  "raw": "[lesson_plan,practice_task d182] просы́паться"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-018",
+  "item": 415,
+  "note": "wrong stress — served string \"Ябло́ко\" places stress on о; correct stress is on the first syllable, \"Я́блоко\". Correct to \"Я́блоко па́хло мёдом.\"",
+  "raw": "[practice_plan d183] Ябло́ко па́хло мёдом."
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-032",
+  "item": 752,
+  "note": "wrong stress mark in \"впеча́тления\" (acute placed on а); the norm is stress on the е of -тле-: \"впечатле́ния\" (Грамота/Академос: впечатлениé, мн. впечатлени́я) — move the acute from \"а\" to the \"е\" after \"л\"",
+  "raw": "[lesson_plan d189] впеча́тления"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-038",
+  "item": 891,
+  "note": "`го́стья` is not a valid form — plural of `гость` is `го́сти` (the word `гостья` has plural `гостьи́`); suggest replacing with `го́сти`",
+  "raw": "[lesson_plan d192] го́стья"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-040",
+  "item": 949,
+  "note": "wrong preposition — `Мы завтрака́ем в ку́хне.`; with `кухня` the locative place takes `на`: suggest `Мы завтрака́ем на ку́хне.`",
+  "raw": "[home_state,practice_plan d194] Мы завтрака́ем в ку́хне."
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-044",
+  "item": 1038,
+  "note": "wrong stress: served 'быстре́е' — comparative of быстрый is stressed on the first syllable: бы́стрее",
+  "raw": "[lesson_plan,practice_task d196] быстре́е"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-055",
+  "item": 1316,
+  "note": "served 'слаще́' has stress on the final syllable, but the comparative of сладкий is stressed on the stem — should be 'сла́ще'",
+  "raw": "[lesson_plan,practice_task d202] слаще́"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-055",
+  "item": 1319,
+  "note": "served 'Вечеро́м мы пи́ем чай с пи́рогом.' — 'пи́ем' is not a valid form of пить; the 1pl present is 'пьём' (at least 'пьем' if ё is avoided); suggest 'Вечеро́м мы пьём чай с пи́рогом.'",
+  "raw": "[home_state,practice_plan d203] Вечеро́м мы пи́ем чай с пи́рогом."
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-058",
+  "item": 1370,
+  "note": "served 'и́на́че' carries two stress marks (on и and а); ина́че has only one — correct form is 'и́наче' with stress on the first и",
+  "raw": "[lesson_plan d204] и́на́че"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-059",
+  "item": 1405,
+  "note": "served 'еще́' has stress on the final е, but the word is stressed on the first syllable — should be 'е́щё'",
+  "raw": "[lesson_plan d205] еще́"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-059",
+  "item": 1406,
+  "note": "served 'за́висит' has stress on the first а, but the verb зависи́т is stressed on и — should be 'зависи́т'",
+  "raw": "[lesson_plan d205] за́висит"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-059",
+  "item": 1411,
+  "note": "served 'нали́чные' has stress on и, but на́личные is stressed on the first а — should be 'на́личные'",
+  "raw": "[lesson_plan d205] нали́чные"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-061",
+  "item": 1458,
+  "note": "unmarked duplicate of marked по́лка (1455) served in same unit (d206) — pair inconsistency per D-013; unify with marked form по́лка",
+  "raw": "[practice_plan d206] полка"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-061",
+  "item": 1464,
+  "note": "unmarked duplicate of marked поэ́тому (1463) served in same unit (d206) — pair inconsistency per D-013; unify with marked form поэ́тому",
+  "raw": "[practice_plan,practice_task d206] поэтому"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-063",
+  "item": 1503,
+  "note": "wrong stress — served «по́может», norm is помо́жет (stress on second о)",
+  "raw": "[lesson_plan d207] по́может"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-063",
+  "item": 1504,
+  "note": "wrong stress — served «поме́шает», norm is помеша́ет (stress on -ша-; cf. меша́ть → меша́ет)",
+  "raw": "[lesson_plan d207] поме́шает"
+ },
+ {
+  "pack": "ru",
+  "chunk": "ru-068",
+  "item": 1621,
+  "note": "wrong stress — served «пропо́рция», norm is про́порция (stress on first о)",
+  "raw": "[lesson_plan d210] пропо́рция"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-004",
+  "item": 81,
+  "note": "`こののうほうしょはここではらえますか。` — `のうほうしょ` is not an established Japanese word; in this pay-at-counter context the intended term is almost certainly 納付書 `のうふしょ`; suggest `こののうふしょはここではらえますか。`",
+  "raw": "[lesson_plan d181] こののうほうしょはここではらえますか。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-006",
+  "item": 136,
+  "note": "`とうきょとどけ` is not an established Japanese compound; in this life-administration context the intended word is almost certainly 転居届 `てんきょとどけ`; suggest replacing with `てんきょとどけ`",
+  "raw": "[lesson_plan d181] とうきょとどけ"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-006",
+  "item": 137,
+  "note": "`とうきょとどけ を だします。` — `とうきょとどけ` is not an established compound (see item 136); suggest `てんきょとどけ を だします。` (転居届を出します)",
+  "raw": "[lesson_plan,practice_plan d181] とうきょとどけ を だします。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-007",
+  "item": 149,
+  "note": "`のうほうしょ` (vocab entry) is not an established Japanese word; likely intended 納付書 `のうふしょ` (cf. item 81 sentence using the same string); suggest `のうふしょ`",
+  "raw": "[lesson_plan d181] のうほうしょ"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-008",
+  "item": 172,
+  "note": "`ほけんじょう` is a wrong reading — the word 保険証 is `ほけんしょう` (correctly spelled in item 171 `ほけんしょうを みせます。`); suggest `ほけんしょう`",
+  "raw": "[lesson_plan d181] ほけんじょう"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-011",
+  "item": 264,
+  "note": "served text is the bare fragment \"ちょ\" — it is not a valid Japanese word (truncated/broken entry); restore the intended full word, e.g. \"ちょっと\".",
+  "raw": "[home_state,practice_plan d182] ちょ"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-012",
+  "item": 282,
+  "note": "served text is the bare fragment \"りゃ\" — a standalone small-kana ya-combination is not a valid Japanese word (truncated/broken entry); restore the intended full word, e.g. \"りょこう\".",
+  "raw": "[home_state,practice_plan d182] りゃ"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-018",
+  "item": 418,
+  "note": "served vocab item is \"てんぽ\" — this is 天保 (historical era name), not tempura; if the intended word is tempura it should be \"てんぷら\".",
+  "raw": "[lesson_plan,practice_plan d185] てんぽ"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-024",
+  "item": 566,
+  "note": "served \"______に十分钟くらいかかります。\" uses simplified-Chinese 钟 (U+949F, 分钟) not used in Japanese; replace with \"______にじゅっぷん（10分）くらいかかります。\"",
+  "raw": "[practice_task d188] ______に十分钟くらいかかります。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-025",
+  "item": 599,
+  "note": "served string \"やまからでんわがありました。\" — the caller name is the running Yamada of the same lesson (cf. \"もしもし、やまだです。\" and \"やまださんはいますか。\"); \"やま\" is missing \"だ\". Suggest \"やまだからでんわがありました。\"",
+  "raw": "[lesson_plan d188] やまだからでんわがありました。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-033",
+  "item": 775,
+  "note": "served '______のために たいくを します。' — 'たいく' is not a Japanese word (lexicon pairs it with kanji 体育, whose reading is 'たいいく'; gloss 'I exercise for prevention' means exercise); suggest '______のために うんどうを します。' (or 'たいいくを します。')",
+  "raw": "[practice_task d194] ______のために たいくを します。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-033",
+  "item": 790,
+  "note": "served vocab 'たいく' is not a Japanese word — 体育 reads 'たいいく' (long vowel い missing); suggest 'たいいく', or better 'うんどう' to match the 'exercise' gloss",
+  "raw": "[lesson_plan d194] たいく"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-034",
+  "item": 802,
+  "note": "served 'よげんのために たいくを します。' — 'たいく' is not a Japanese word (体育 reads 'たいいく'; gloss means 'I exercise for prevention'); suggest 'よげんのために うんどうを します。' (or 'たいいくを します。')",
+  "raw": "[lesson_plan,practice_plan d194] よげんのために たいくを します。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-034",
+  "item": 807,
+  "note": "served vocab 'かふく' is a wrong reading — the word 回復 ('recovery (from illness)') is 'かいふく'; suggest 'かいふく'",
+  "raw": "[lesson_plan d195] かふく"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-039",
+  "item": 917,
+  "note": "「えいかんで えいがを みます。」 — 「映画館」 reads えいがかん (small か missing, giving a wrong word えいかん); suggest 「えいがかんで えいがを みます。」",
+  "raw": "[lesson_plan,practice_plan d199] えいかんで えいがを みます。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-043",
+  "item": 1023,
+  "note": "\"たいむの まっちを みます。\" — the modifier たいむ in 「たいむの まっち」 is a nonsensical collocation (a learner cannot parse \"time's match\"); suggest a concrete modifier, e.g. 「サッカーの まっちを みます。」 or 「テレビの まっちを みます。」, or restore the cloze form 「______の まっちを みます。」 as used at item 1037",
+  "raw": "[lesson_plan,practice_plan d202] たいむの まっちを みます。"
+ },
+ {
+  "pack": "ja",
+  "chunk": "ja-045",
+  "item": 1071,
+  "note": "\"つうちょう\" is not a word — the long vowel is on the wrong mora; intended 通帳 must be spelled \"つうちょう\"",
+  "raw": "[lesson_plan,practice_plan d203] つうちょう"
+ }
+]
