@@ -8,7 +8,7 @@ generation_contract:
   allowed_vocab:
   - ja.lex.communication.hatsuon
   - ja.lex.communication.akusento
-  - ja.lex.communication.intoneeshon
+  - ja.lex.communication.intonation
   - ja.lex.communication.kuchi
   - ja.sent.learn-pronunciation
   allowed_grammar:
@@ -23,7 +23,7 @@ activities:
   content_refs:
   - ja.lex.communication.hatsuon
   - ja.lex.communication.akusento
-  - ja.lex.communication.intoneeshon
+  - ja.lex.communication.intonation
   - ja.lex.communication.kuchi
   - ja.sent.learn-pronunciation
   - ja.sent.learn-pronunciation
@@ -34,7 +34,7 @@ activities:
   content_refs:
   - ja.lex.communication.hatsuon
   - ja.lex.communication.akusento
-  - ja.lex.communication.intoneeshon
+  - ja.lex.communication.intonation
   - ja.lex.communication.kuchi
   - ja.sent.learn-pronunciation
 - id: ja.activity.comm-sounds-match
@@ -44,7 +44,7 @@ activities:
   content_refs:
   - ja.lex.communication.hatsuon
   - ja.lex.communication.akusento
-  - ja.lex.communication.intoneeshon
+  - ja.lex.communication.intonation
   - ja.lex.communication.kuchi
   - ja.sent.learn-pronunciation
 - id: ja.activity.comm-sounds-speak
@@ -54,7 +54,7 @@ activities:
   content_refs:
   - ja.lex.communication.hatsuon
   - ja.lex.communication.akusento
-  - ja.lex.communication.intoneeshon
+  - ja.lex.communication.intonation
   - ja.lex.communication.kuchi
   - ja.sent.learn-pronunciation
 - id: ja.activity.comm-sounds-cloze0

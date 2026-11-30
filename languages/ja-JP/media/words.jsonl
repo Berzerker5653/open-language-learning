@@ -2703,6 +2703,7 @@
 {"id": "ja.lex.communication.hanashikata", "words": [{"w": "はなしかた", "s": 0.62, "e": 1.5}]}
 {"id": "ja.lex.communication.honyaku", "words": [{"w": "ほんやく", "s": 0.78, "e": 0.94}]}
 {"id": "ja.lex.communication.intoneeshon", "words": [{"w": "インターナショナル", "s": 0.0, "e": 1.44}]}
+{"id": "ja.lex.communication.intonation", "words": [{"w": "イントネーション", "s": 0.0, "e": 1.2}]}
 {"id": "ja.lex.communication.kiku", "words": [{"w": "ききます", "s": 0.08, "e": 0.94}]}
 {"id": "ja.lex.communication.messeji", "words": [{"w": "めっせーじ", "s": 0.24, "e": 1.42}]}
 {"id": "ja.lex.communication.okuru", "words": [{"w": "おくる", "s": 0.48, "e": 0.86}]}
