@@ -1,0 +1,414 @@
+{
+ "window": "151-180",
+ "packs": {
+  "ru": {
+   "offer_days": 30,
+   "unique_offer_units": 15,
+   "offer_unit_ids": [
+    "ru.unit.a1.personal-details-07",
+    "ru.unit.a1.personal-details-09",
+    "ru.unit.a1.personal-details-10",
+    "ru.unit.on-ramp.classroom-01",
+    "ru.unit.on-ramp.cyrillic-a-o-m-t",
+    "ru.unit.on-ramp.cyrillic-k-e-n-s",
+    "ru.unit.on-ramp.cyrillic-l-z-zh-i",
+    "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+    "ru.unit.on-ramp.cyrillic-shch-soft-hard",
+    "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+    "ru.unit.on-ramp.cyrillic-y-short-i-yo-yu",
+    "ru.unit.on-ramp.everyday-02",
+    "ru.unit.on-ramp.numbers-01",
+    "ru.unit.on-ramp.numbers-02",
+    "ru.unit.on-ramp.self-introduction-02"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ru.unit.a1.personal-details-07",
+   "offer_total_due_first": 594,
+   "offer_total_due_last": 770,
+   "due_series_daily": [
+    [
+     151,
+     594
+    ],
+    [
+     152,
+     602
+    ],
+    [
+     153,
+     609
+    ],
+    [
+     154,
+     615
+    ],
+    [
+     155,
+     617
+    ],
+    [
+     156,
+     624
+    ],
+    [
+     157,
+     632
+    ],
+    [
+     158,
+     641
+    ],
+    [
+     159,
+     649
+    ],
+    [
+     160,
+     659
+    ],
+    [
+     161,
+     666
+    ],
+    [
+     162,
+     670
+    ],
+    [
+     163,
+     674
+    ],
+    [
+     164,
+     683
+    ],
+    [
+     165,
+     687
+    ],
+    [
+     166,
+     692
+    ],
+    [
+     167,
+     701
+    ],
+    [
+     168,
+     707
+    ],
+    [
+     169,
+     711
+    ],
+    [
+     170,
+     719
+    ],
+    [
+     171,
+     726
+    ],
+    [
+     172,
+     730
+    ],
+    [
+     173,
+     738
+    ],
+    [
+     174,
+     745
+    ],
+    [
+     175,
+     749
+    ],
+    [
+     176,
+     749
+    ],
+    [
+     177,
+     754
+    ],
+    [
+     178,
+     757
+    ],
+    [
+     179,
+     765
+    ],
+    [
+     180,
+     770
+    ]
+   ],
+   "plan_serves": 1206,
+   "plan_kinds": {
+    "review": 910,
+    "introduction": 296
+   },
+   "unique_practice_items_window": 709,
+   "unique_items_chain_1_180": 2516,
+   "top_repeated": [
+    [
+     "ru.contrast.palatalization.brat:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.palatalization.luk:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.stress.muka:phonologicaldiscrimination",
+     28
+    ],
+    [
+     "ru.orth.cyrillic.o#orthography-recognition",
+     18
+    ],
+    [
+     "ru.orth.cyrillic.e#orthography-recognition",
+     15
+    ],
+    [
+     "ru.orth.cyrillic.b#orthography-recognition",
+     10
+    ],
+    [
+     "ru.orth.cyrillic.stress-mark#orthography-recognition",
+     7
+    ],
+    [
+     "ru.orth.cyrillic.a#orthography-recognition",
+     5
+    ],
+    [
+     "ru.orth.cyrillic.v#orthography-recognition",
+     5
+    ],
+    [
+     "ru.orth.cyrillic.zh#orthography-recognition",
+     5
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 29,
+   "days_with_repeat_gt2": null
+  },
+  "ja": {
+   "offer_days": 30,
+   "unique_offer_units": 26,
+   "offer_unit_ids": [
+    "ja.unit.city-ward-office",
+    "ja.unit.daily-routine",
+    "ja.unit.food-and-meals",
+    "ja.unit.go-to-places",
+    "ja.unit.home-house-adjectives",
+    "ja.unit.home-in-out-verbs",
+    "ja.unit.home-structure",
+    "ja.unit.kanji-numbers",
+    "ja.unit.kanji-people-body",
+    "ja.unit.kanji-time-verbs",
+    "ja.unit.leisure-play-listen",
+    "ja.unit.narrative-land-sea",
+    "ja.unit.numbers-counters",
+    "ja.unit.partings",
+    "ja.unit.shopping-prices",
+    "ja.unit.sound-contrasts",
+    "ja.unit.telling-time",
+    "ja.unit.this-and-that",
+    "ja.unit.transport-directions",
+    "ja.unit.transport-getting-on-off",
+    "ja.unit.transport-timetable-speed",
+    "ja.unit.weather-talk",
+    "ja.unit.where-is-it",
+    "ja.unit.work-adverbs-time",
+    "ja.unit.work-classroom",
+    "ja.unit.work-work-social"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ja.unit.sound-contrasts",
+   "offer_total_due_first": 635,
+   "offer_total_due_last": 796,
+   "due_series_daily": [
+    [
+     151,
+     635
+    ],
+    [
+     152,
+     645
+    ],
+    [
+     153,
+     651
+    ],
+    [
+     154,
+     656
+    ],
+    [
+     155,
+     666
+    ],
+    [
+     156,
+     674
+    ],
+    [
+     157,
+     685
+    ],
+    [
+     158,
+     693
+    ],
+    [
+     159,
+     697
+    ],
+    [
+     160,
+     703
+    ],
+    [
+     161,
+     708
+    ],
+    [
+     162,
+     718
+    ],
+    [
+     163,
+     725
+    ],
+    [
+     164,
+     736
+    ],
+    [
+     165,
+     744
+    ],
+    [
+     166,
+     746
+    ],
+    [
+     167,
+     746
+    ],
+    [
+     168,
+     751
+    ],
+    [
+     169,
+     755
+    ],
+    [
+     170,
+     761
+    ],
+    [
+     171,
+     768
+    ],
+    [
+     172,
+     772
+    ],
+    [
+     173,
+     780
+    ],
+    [
+     174,
+     782
+    ],
+    [
+     175,
+     789
+    ],
+    [
+     176,
+     788
+    ],
+    [
+     177,
+     793
+    ],
+    [
+     178,
+     794
+    ],
+    [
+     179,
+     796
+    ],
+    [
+     180,
+     796
+    ]
+   ],
+   "plan_serves": 1200,
+   "plan_kinds": {
+    "review": 900,
+    "introduction": 300
+   },
+   "unique_practice_items_window": 840,
+   "unique_items_chain_1_180": 2528,
+   "top_repeated": [
+    [
+     "ja.orth.hira.me#orthography-recognition",
+     15
+    ],
+    [
+     "ja.orth.hira.gu#orthography-recognition",
+     10
+    ],
+    [
+     "ja.lex.health.tsukaremasu#comprehension-listening",
+     5
+    ],
+    [
+     "ja.lex.home.hiroi#comprehension-listening",
+     5
+    ],
+    [
+     "ja.lex.numbers.juu#comprehension-listening",
+     5
+    ],
+    [
+     "ja.lex.numbers.hon-counter#comprehension-listening",
+     5
+    ],
+    [
+     "ja.lex.health.yoku#comprehension-listening",
+     5
+    ],
+    [
+     "ja.orth.hira.wa#orthography-recognition",
+     3
+    ],
+    [
+     "ja.sent.a2.lostfound.what-was-it#orthographic-encoding",
+     3
+    ],
+    [
+     "ja.sent.a2.lostfound.what-was-it#production-writing",
+     3
+    ]
+   ],
+   "max_repeats": 15,
+   "repeat_items_gt2": 20,
+   "days_with_repeat_gt2": null
+  }
+ }
+}

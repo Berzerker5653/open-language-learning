@@ -4190,12 +4190,18 @@
       ]
     },
     "LEARNER-REVIEW-M6-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-11-29",
-      "notes": "Month-6 leg (days 151-180, both packs), same frozen contract, scoped by M5: stress-table decision first (FIX-RU-STRESS-TABLE-001 gate-integrity; external-dict-only adjudication until rebuilt), RU pool-horizon decay watch (744->652->507), JA sawtooth (R-18), re-verify FIX-M3-CONTENT-RU-002 / FIX-M5-CONTENT-JA-001 / review-queue 4th window. Chain from ~/.hermes/sim-chains/lts-m5. Created by LEARNER-REVIEW-M5-001.",
+      "notes": "Month-6 leg SHIPPED (board t_d9022425; run1 cap-death at 80/80 banked walk/mech/pass-2; run2 finish). Trust gates: fidelity selfcheck reproduced M5 official window EXACTLY (ru 507/287, ja 576/300); stress-table decision: FIX-RU-STRESS-TABLE-001 SHIPPED -> --check ONCE re-baseline 81 allowlisted/0 new, table = corroboration only. Walk 151-180 both packs, mech 100% (keys-proof 4163 graded submits v1/v2/v3=0). Controller adjudication 26/31 valid (FP 5/31=16%, down from 58%). RU 8 new stress/register rows -> FIX-M3-CONTENT-RU-002 addendum-2; запчасть RETIRED norm-correct (M5-D-003 token exposure now zero-real). JA 14 new rows -> FIX-M6-CONTENT-JA-001 (P1-register しな); M5 9/9 JA strings still served (card ready). R-15 RECOVERED: textnew 507->729 (146 new contentIds), no pool-audit escalation; R-18 troughs stable; strip 4th green window; R-6/R-10 quantified 2.7% (20/738). ASR omarchy lts-m6 lane md5-gated+pilot-20. Ledger M6-D-001..016; residual R-1..R-18 updated; LEARNER-REVIEW-M7-001 created ready (t_c7e3cf45); FIX-M6-CONTENT-JA-001 created ready (t_2c243164)..",
       "evidence": [
-        "state/notes/LEARNER-REVIEW-M6-001.md"
+        "state/notes/LEARNER-REVIEW-M6-001.md",
+        "state/evidence/LEARNER-REVIEW-M6-001/gates.log",
+        "state/evidence/LEARNER-REVIEW-M6-001/defect-ledger.md",
+        "state/evidence/LEARNER-REVIEW-M6-001/experience-review.md",
+        "state/evidence/LEARNER-REVIEW-M6-001/residual-uncertainty.md",
+        "state/evidence/LEARNER-REVIEW-M6-001/review/EXTERNAL-SPOTCHECK.md",
+        "state/evidence/LEARNER-REVIEW-M6-001/review/tally.json"
       ]
     },
     "FIX-RU-STRESS-TABLE-001": {
@@ -4218,6 +4224,25 @@
       "evidence": [
         "state/notes/FIX-M5-CONTENT-JA-001.md",
         "state/evidence/LEARNER-REVIEW-M5-001/defect-ledger.md"
+      ]
+    },
+    "FIX-M6-CONTENT-JA-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "P2 from LEARNER-REVIEW-M6-001 M6-D-003: 14 controller-adjudicated JA defect rows served days 151-180 (P1-register しな food cluster; non-word/truncation drills; 分钟 Chinese; たいむ/ちーむ swap; えいかん typo). Fix at pack source, owner-gated publish. Board t_2c243164.",
+      "evidence": [
+        "state/notes/FIX-M6-CONTENT-JA-001.md",
+        "state/evidence/LEARNER-REVIEW-M6-001/review/EXTERNAL-SPOTCHECK.md"
+      ]
+    },
+    "LEARNER-REVIEW-M7-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "Month-7 leg (days 181-210, both packs), same frozen contract, scoped by M6: fix-queue exposure counting (RU addendum-2 + JA 9/14 rows unshipped), pool horizon rebaseline 729 (escalate <550), JA sawtooth stable, strip 5th window, R-6/R-10 owner ruling gate. Chain from ~/.hermes/sim-chains/lts-m6. Created by LEARNER-REVIEW-M6-001 (board t_c7e3cf45).",
+      "evidence": [
+        "state/notes/LEARNER-REVIEW-M7-001.md"
       ]
     }
   },

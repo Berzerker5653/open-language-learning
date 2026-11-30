@@ -1,0 +1,103 @@
+# LEARNER-REVIEW-M6-001 — gates.log
+
+Controller-run review card (no product code; ledger/notes/evidence only).
+Board t_d9022425. Parent: LEARNER-REVIEW-M5-001 (t_851b43f5). Repo HEAD at
+start: a18f78bc. All gates are review-tooling gates — no lane gates apply
+(zero product-code files touched).
+
+## Trust gates (run BEFORE any number was trusted)
+
+- PARSER FIDELITY GATE: `tools/m6_helpers.py selfcheck` reproduced M5's
+  official window_121_150 per-day textnew AND non-review arrays EXACTLY
+  (ru 507/287, ja 576/300). PASSED before any M6 number was trusted.
+- TABLE DECISION (contract first move): FIX-RU-STRESS-TABLE-001 HAS SHIPPED
+  (code+tests 65503a2e, ledger e1b552cf; RCA proves the corruption was real
+  for both historical tables and the vendored table is now the placement-
+  scheme-valid rebuild from the pinned Zalizniak source). Per contract,
+  `check-ru-stress-paradigm.py --check` re-run once at this card's HEAD:
+  `tokens checked: 5243 {SUPPORTED 4492 / UNVERIFIED 625 / SUSPECT 45 /
+  VIOLATION 81}; gate OK: 0 new violations (81 allowlisted); exit=0` —
+  EQUALS the fix card's new baseline 81/0. The corrupt-table "156" historical
+  number is retired; no M6 comparison uses it. The table re-enters the
+  authority chain as CORROBORATION only — the M4-D-012/M5-D-007 adjudication
+  rule stands: every RU fix claim still passes served-string grep + external
+  dictionaries before the ledger.
+- Walk integrity: fresh chain `~/.hermes/sim-chains/lts-m6/{ru,ja}-data`
+  (copy of lts-m5; lts-m5 never mutated). Packs refreshed byte-identical to
+  HEAD: ru installed as NEW dir 0.5.4/ (carries the 300 re-voiced clips +
+  reconciled words.jsonl karaoke spans from FIX-RU-SIDECAR-DELIVERY-001
+  6f18d54d) + `current` file updated; ja 0.4.7/ rsync-refreshed in place
+  (same version). diff -rq vs languages/{ru-RU,ja-JP} = 0 content diffs both.
+  Engine rebuilt at HEAD `cargo build --bin lts-serve --features serve`.
+  Smoke on the chain copy first (day 151 single-day, inspect, then full walk).
+- Profile pins per contract: RU prof-1a922f83-a38e-4360-9936-05209a85d478, JA
+  prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0; `--from-day 151 --profile-id`
+  used; practice>0 sanity enforced.
+- Seed: `sim/raw-seed/` = 300 day logs (days 1-150 both packs, copied from
+  LEARNER-REVIEW-M5-001 raw-seed + raw). M6 walk logs land in `sim/raw/`.
+
+## Mechanical pass (window days 151-180) — RUN 1 (attempt 1)
+
+- `scripts/month1_mech_pass.py` posture: **100% coverage both packs**
+  (ru 3283 / ja 2712 worklist items, 0 unchecked, `mech-pass/summary.json`).
+- Failures ru 208 / ja 170 — ONLY the same paired drill-rotation tooling
+  classes as M5 (answer.key-conflict ↔ item.shape-drift, keys-file-mismatch);
+  month1_mech_pass.py NOT modified (GATE INTEGRITY).
+- keys_proof granularity (day, contentId, modality) enforced per M5 pitfall:
+  **ru 2081 + ja 2082 = 4163 graded submits** occurrence-covered,
+  v1 = 0, v2 = 0, v3-rotation-class = 0 (`sim/keys-proof.json` clean=true).
+- Warnings ru 79 / ja 27 — reviewer-bound noise (M5-D-016 class, M6-D-012).
+
+## Pass-2 merge + controller adjudication (RUN 2)
+
+- 102 fresh-context verdict files (chunks index 102; ru 60 / ja 42 chunks,
+  ja and ru disjoint file sets; rubric `review/PASS2-RUBRIC.md` = M4 verbatim).
+  **Gap-free coverage verified** against `review/chunks/index.json`
+  (`review/tally-raw.json` gap_free=true, 2414 items).
+- Raw lane verdicts: ru ok 979 / fix 9 / known-limit 434;
+  ja ok 903 / fix 22 / known-limit 67.
+- CONTROLLER ADJUDICATION (M4-D-012 rule; mandatory — M5 FP was 18/31):
+  every fix claim re-derived from RAW SERVED STRINGS (sim/raw logs) +
+  external dictionaries (ru.wiktionary.org raw wikitext incl. Зализняк accent
+  classes; jmdict/standard-JA reference for ja), rebuilt stress table used as
+  CORROBORATION only. **Result 26/31 VALID; FP 5/31 = 16%** (classes + per-row
+  evidence in `review/EXTERNAL-SPOTCHECK.md`; final dispositions
+  `review/tally.json`). Lane raw files untouched.
+
+## Pass-3 experience review (RUN 2)
+
+- `tools/m6_exp_extra.py` on the walk logs (unchanged since walk).
+- Headlines (`experience-review.md`): RU textnew RECOVERED 507→**729**
+  (attribution: 146 new contentIds — families ru.lex.shopping 43 /
+  ru.sent.a2 33 / ru.sent.b1 23 / timeplans 15 / nature 15 /
+  stories202611 10 / routines 7; supply EVENT not supply LANE → R-15 watch
+  rebaselined, NO pool-audit escalation); JA sawtooth troughs stable 2-4/day
+  (R-18 no trigger); strip 15 ru / 26 ja unique units max-run 1, due
+  594→770 / 635→796 (FIX-M3-REVIEW-QUEUE-001 4th green window); drill RU 30
+  persists / JA 15; path 823/158 + 819/561 static 4th month; practice
+  1199/1197.
+- R-6/R-10 quantification: served-ja text units with all-hiragana loanword
+  surface (regex [ぁ-ん]ー over resp display/surface strings of all 30 ja day
+  logs): **20/738 = 2.7%** — recorded for the owner policy decision.
+
+## Exposure re-verifications (RUN 2)
+
+- FIX-M3-CONTENT-RU-002 (`ready`): M6 served ONLY запча́сть (d167) of the 4
+  M5-surfaced tokens — and that string is now RETIRED as norm-correct
+  (FIX-RU-STRESS-TABLE-001 RCA); короче́/шире́/слаще́ = 0 days. 8 NEW
+  controller-confirmed stress/register rows added to the same queue.
+- FIX-M5-CONTENT-JA-001 (`ready`): 9/9 strings still served (day counts in
+  EXTERNAL-SPOTCHECK.md). Conflict adjudicated: いんとねーしょん stays
+  DEFECT (M5-D-005 ruling beats lane downgrade).
+- FIX-M3-REVIEW-QUEUE-001: CONFIRMED 4th window (see pass-3).
+
+## ASR subset (omarchy ~/lts-qa/lts-m6, large-v3-turbo judge, CUDA_VISIBLE_DEVICES='')
+
+- md5 GATE: scripts/qa-asr.py on omarchy == repo (`9b02b51c33bdcf0afedb3a929f30766f`
+  both sides) before any row; pack copy rsync-verified byte-identical to repo
+  working tree (dry-run itemize = 0 diffs at 20:0x MST); `tmp/jmdict/` sidecar
+  synced into the lane (M5 pitfall retired).
+- PILOT: 20/20 ru pilot rows landed and passed (`asr-ru-pilot.jsonl`) before
+  the full chain; `CUDA_VISIBLE_DEVICES=''` set in the runner.
+- FULL CHAIN (run-full.sh; ru → ja sequential, 8 workers): (fill at finish:
+  ru rows/ok/flag, ja rows/ok/flag, sha256s, flag classification → M6-D-014..016)

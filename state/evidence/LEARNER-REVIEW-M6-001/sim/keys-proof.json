@@ -1,0 +1,19 @@
+{
+ "window": "151-180",
+ "packs": {
+  "ru": {
+   "submit_occurrences": 2081,
+   "v1_exhausted_occurrences": [],
+   "v2_wrong_text_accepted": [],
+   "v3_within_occurrence_key_flip_rotation_class": [],
+   "clean": true
+  },
+  "ja": {
+   "submit_occurrences": 2082,
+   "v1_exhausted_occurrences": [],
+   "v2_wrong_text_accepted": [],
+   "v3_within_occurrence_key_flip_rotation_class": [],
+   "clean": true
+  }
+ }
+}

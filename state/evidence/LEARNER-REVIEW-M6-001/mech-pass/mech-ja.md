@@ -1,0 +1,209 @@
+# Mechanical pass — JA Month-1 subset
+
+- days loaded: 30
+- unique item ids served: 736
+- unique texts checked: 2825
+- worklist coverage: 100.0% (2712 items, 0 unchecked)
+- mechanical failures: 170
+- reviewer-bound warnings: 27 (deduped)
+
+## Failures
+- {"check": "answer.key-conflict", "item": "ja.lex.health.tsukaremasu#comprehension-listening", "detail": "[\"to get tired\", \"つかれる\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.health.tsukaremasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.home.hiroi#comprehension-listening", "detail": "[\"spacious; wide\", \"ひろい\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.home.hiroi#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.numbers.juu#comprehension-listening", "detail": "[\"ten\", \"じゅう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.numbers.juu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.verbs.okimasu#comprehension-listening", "detail": "[\"to get up; to wake up\", \"おきる\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.verbs.okimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.time.mainichi#comprehension-listening", "detail": "[\"every day\", \"まいにち\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.time.mainichi#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.time.asa#comprehension-listening", "detail": "[\"morning\", \"あさ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.time.asa#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.yubinkyoku#recall-meaning", "detail": "[\"post office\", \"ゆうびんきょく\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.yubinkyoku#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.yuubin#recall-meaning", "detail": "[\"mail; postal service\", \"ゆうびん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.yuubin#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.numbers.hon-counter#comprehension-listening", "detail": "[\"counter for long cylindrical objects (reading changes with numbers)\", \"ほん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.numbers.hon-counter#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.health.yoku#comprehension-listening", "detail": "[\"well; often\", \"よく\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.health.yoku#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.transport.tsukimasu#comprehension-listening", "detail": "[\"to arrive\", \"つきます\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.transport.tsukimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.narrative.kao#recall-meaning", "detail": "[\"face\", \"かお\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.narrative.kao#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.questions.doko#comprehension-listening", "detail": "[\"where\", \"どこ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.questions.doko#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.narrative.noborimasu#recall-meaning", "detail": "[\"to climb; to go up\", \"のぼります\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.narrative.noborimasu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.narrative.hanashi#recall-meaning", "detail": "[\"story; talk\", \"はなし\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.narrative.hanashi#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.ginkou#recall-meaning", "detail": "[\"bank\", \"ぎんこう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.ginkou#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.genkin#recall-meaning", "detail": "[\"cash\", \"げんきん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.genkin#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.tsuuka#recall-meaning", "detail": "[\"currency\", \"つうか\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.tsuuka#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.narrative.hoshi#recall-meaning", "detail": "[\"star\", \"ほし\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.narrative.hoshi#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.objects.hikouki#comprehension-listening", "detail": "[\"airplane\", \"ひこうき\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.objects.hikouki#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.shigoto#comprehension-listening", "detail": "[\"work; job\", \"しごと\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.shigoto#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.haraimasu#recall-meaning", "detail": "[\"to pay\", \"はらいます\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.haraimasu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.oroshimasu#recall-meaning", "detail": "[\"to withdraw (money)\", \"おろす\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.oroshimasu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.shigyou#comprehension-listening", "detail": "[\"start of the work day\", \"しぎょう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.shigyou#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.yaku#comprehension-listening", "detail": "[\"role; duty\", \"やく\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.yaku#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kyuuka#comprehension-listening", "detail": "[\"day off; holiday from work/school\", \"きゅうか\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kyuuka#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.inkan#recall-meaning", "detail": "[\"personal seal\", \"いんかん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.inkan#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.menkyo#recall-meaning", "detail": "[\"license; permit\", \"めんきょ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.menkyo#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.places.kaisha#comprehension-listening", "detail": "[\"company; workplace\", \"かいしゃ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.places.kaisha#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.meishi#comprehension-listening", "detail": "[\"business card\", \"めいし\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.meishi#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kouban#recall-meaning", "detail": "[\"police box\", \"こうばん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kouban#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.shoukai-shimasu#comprehension-listening", "detail": "[\"to introduce\", \"しょうかいします\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.shoukai-shimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kizukimasu#comprehension-listening", "detail": "[\"to notice\", \"きづきます\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kizukimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kanryou-shimasu#comprehension-listening", "detail": "[\"to finish\", \"かんりょうします\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kanryou-shimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.mibai#recall-meaning", "detail": "[\"surveillance camera\", \"みばい\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.mibai#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kyoushi#comprehension-listening", "detail": "[\"teacher\", \"きょうし\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kyoushi#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.seito#comprehension-listening", "detail": "[\"student (school)\", \"せいと\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.seito#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.jugyou#comprehension-listening", "detail": "[\"class; lesson\", \"じゅぎょう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.jugyou#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.chizu#recall-meaning", "detail": "[\"map\", \"ちず\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.chizu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.douro#recall-meaning", "detail": "[\"road\", \"どうろ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.douro#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.juku#comprehension-listening", "detail": "[\"cram school\", \"じゅく\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.juku#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.pronouns.sensei#comprehension-listening", "detail": "[\"teacher (also used to address teachers)\", \"せんせい\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.pronouns.sensei#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.people.gakusei#comprehension-listening", "detail": "[\"student\", \"がくせい\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.people.gakusei#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kounyuu-shimasu#recall-meaning", "detail": "[\"to purchase\", \"こうにゅうします\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kounyuu-shimasu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.benkyou#comprehension-listening", "detail": "[\"study\", \"べんきょう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.benkyou#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.annaijo#recall-meaning", "detail": "[\"information desk\", \"あんないじょ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.annaijo#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.mawarimasu#recall-meaning", "detail": "[\"to go around; to patrol\", \"まわります\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.mawarimasu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.tesuto#comprehension-listening", "detail": "[\"test; exam\", \"てすと\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.tesuto#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kyoukasho#comprehension-listening", "detail": "[\"textbook\", \"きょうかしょ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kyoukasho#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.konbini#recall-meaning", "detail": "[\"convenience store\", \"こんびに\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.konbini#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.hatarakimasu#comprehension-listening", "detail": "[\"to work\", \"はたらきます\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.hatarakimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kanen#recall-meaning", "detail": "[\"this year\", \"ことし\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kanen#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kyonen#recall-meaning", "detail": "[\"last year\", \"きょねん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kyonen#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.chuumoku-shimasu#comprehension-listening", "detail": "[\"to pay attention\", \"ちゅうもくします\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.chuumoku-shimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kongetsu#recall-meaning", "detail": "[\"this month\", \"こんげつ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kongetsu#recall-meaning", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kesshin-shimasu#comprehension-listening", "detail": "[\"to decide; to make up one's mind\", \"けっしんします\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kesshin-shimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.boshu#comprehension-listening", "detail": "[\"job opening; recruitment\", \"ぼしゅう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.boshu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.chousa#comprehension-listening", "detail": "[\"research; investigation\", \"ちょうさ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.chousa#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.hakkou#comprehension-listening", "detail": "[\"mailing; posting\", \"はっそう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.hakkou#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.saisho#comprehension-listening", "detail": "[\"first\", \"さいしょ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.saisho#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.saigo#comprehension-listening", "detail": "[\"last; finally\", \"さいご\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.saigo#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.ippai#comprehension-listening", "detail": "[\"a lot; full\", \"いっぱい\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.ippai#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.sukoshi-zutsu#comprehension-listening", "detail": "[\"little by little\", \"すこしずつ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.sukoshi-zutsu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.isshou#comprehension-listening", "detail": "[\"whole life\", \"いっしょう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.isshou#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kanzen-ni#comprehension-listening", "detail": "[\"completely\", \"かんぜんに\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kanzen-ni#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.sorezore#comprehension-listening", "detail": "[\"each\", \"それぞれ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.sorezore#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.kitto#comprehension-listening", "detail": "[\"surely\", \"きっと\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.kitto#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.work.tabun#comprehension-listening", "detail": "[\"probably\", \"たぶん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.work.tabun#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.yubinkyoku#comprehension-listening", "detail": "[\"post office\", \"ゆうびんきょく\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.yubinkyoku#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.yuubin#comprehension-listening", "detail": "[\"mail; postal service\", \"ゆうびん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.yuubin#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kitte#comprehension-listening", "detail": "[\"stamp\", \"きって\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kitte#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.hyou#comprehension-listening", "detail": "[\"sign; label\", \"ひょう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.hyou#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kyaku#comprehension-listening", "detail": "[\"customer\", \"きゃく\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kyaku#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.ginkou#comprehension-listening", "detail": "[\"bank\", \"ぎんこう\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.ginkou#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.genkin#comprehension-listening", "detail": "[\"cash\", \"げんきん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.genkin#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.tsuuka#comprehension-listening", "detail": "[\"currency\", \"つうか\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.tsuuka#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.haraimasu#comprehension-listening", "detail": "[\"to pay\", \"はらいます\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.haraimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.oroshimasu#comprehension-listening", "detail": "[\"to withdraw (money)\", \"おろす\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.oroshimasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.yakuba#comprehension-listening", "detail": "[\"neighborhood office\", \"やくば\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.yakuba#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.jusho#comprehension-listening", "detail": "[\"address\", \"じゅうしょ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.jusho#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.inkan#comprehension-listening", "detail": "[\"personal seal\", \"いんかん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.inkan#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.menkyo#comprehension-listening", "detail": "[\"license; permit\", \"めんきょ\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.menkyo#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.todokedemasu#comprehension-listening", "detail": "[\"to deliver; to register\", \"とどける\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.todokedemasu#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.kouban#comprehension-listening", "detail": "[\"police box\", \"こうばん\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.kouban#comprehension-listening", "detail": "choices changed across days"}
+- {"check": "answer.key-conflict", "item": "ja.lex.city.shouboutai#comprehension-listening", "detail": "[\"fire brigade\", \"しょうぼうたい\"]"}
+- {"check": "item.shape-drift", "item": "ja.lex.city.shouboutai#comprehension-listening", "detail": "choices changed across days"}
+
+## Warnings (deduped, reviewer triage)
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.hira.rya#orthography-recognition", "first_day": 151, "surface": "りゃ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.narrative.noborimasu#recall-meaning", "first_day": 153, "surface": "のぼります"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.city.haraimasu#recall-meaning", "first_day": 154, "surface": "はらいます"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.kanji.film.ei#orthography-recognition", "first_day": 154, "surface": "映"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.kata.fu#orthography-recognition", "first_day": 156, "surface": "フ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.city.mibai#recall-meaning", "first_day": 157, "surface": "みばい"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.hira.chu#orthography-recognition", "first_day": 158, "surface": "ちゅ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.hira.ryu#orthography-recognition", "first_day": 158, "surface": "りゅ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.home.tojimasu#recall-meaning", "first_day": 159, "surface": "とじます"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.kata.wo#orthography-recognition", "first_day": 159, "surface": "ヲ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.hira.hyo#orthography-recognition", "first_day": 160, "surface": "ひょ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.city.mawarimasu#recall-meaning", "first_day": 160, "surface": "まわります"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.city.ukeru#recall-meaning", "first_day": 161, "surface": "うけます"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.city.konbini#recall-meaning", "first_day": 161, "surface": "こんびに"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.narrative.watarimasu#recall-meaning", "first_day": 165, "surface": "わたります"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.kata.yu#orthography-recognition", "first_day": 166, "surface": "ユ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.kata.o#orthography-recognition", "first_day": 169, "surface": "オ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.work.kizukimasu#recall-meaning", "first_day": 169, "surface": "きづきます"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.work.tesuto#recall-meaning", "first_day": 172, "surface": "てすと"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.work.hatarakimasu#recall-meaning", "first_day": 174, "surface": "はたらきます"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.work.chuumoku-shimasu#recall-meaning", "first_day": 175, "surface": "ちゅうもくします"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.work.kesshin-shimasu#recall-meaning", "first_day": 175, "surface": "けっしんします"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.kanji.kiku#orthography-recognition", "first_day": 175, "surface": "聞"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.kanji.yomu#orthography-recognition", "first_day": 175, "surface": "読"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.orth.kata.ne#orthography-recognition", "first_day": 176, "surface": "ネ"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.kanji.kaeru#orthography-recognition", "first_day": 177, "surface": "帰"}
+- {"check": "ja.lexicon.not-in-jmdict", "item": "ja.lex.communication.kiku#recall-meaning", "first_day": 180, "surface": "ききます"}

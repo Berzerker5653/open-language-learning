@@ -1,0 +1,62 @@
+{
+ "method": "controller adjudication of all non-ok verdicts per M4-D-012/M5-D-007; see EXTERNAL-SPOTCHECK.md",
+ "gap_free": true,
+ "total_items": 2414,
+ "lane_counts": {
+  "ru": {
+   "ok": 979,
+   "known-limit": 434,
+   "fix": 9
+  },
+  "ja": {
+   "ok": 903,
+   "fix": 22,
+   "known-limit": 67
+  }
+ },
+ "controller": {
+  "ru": {
+   "fix_raw": 9,
+   "fp": 1,
+   "fix_final": 8
+  },
+  "ja": {
+   "fix_raw": 22,
+   "fp": 4,
+   "fix_final": 18
+  }
+ },
+ "adjudicated": {
+  "ru-003#62": "fp-not-actionable: auction-context ni…ni ellipsis defensible (EXTERNAL-SPOTCHECK)",
+  "ja-015#341": "fp-not-actionable: served string has no long vowel (raw grep d154)",
+  "ja-018#414": "fp-not-actionable: めっせーじ is exact kana rendering of メッセージ",
+  "ja-035#823": "fp-not-actionable: served らいしゅう already correct",
+  "ja-037#870": "fp-not-actionable: labeled cloze stem slot (drill context)",
+  "ja-001#3": "confirmed-fix",
+  "ja-016#371": "confirmed-fix",
+  "ja-019#441": "confirmed-fix",
+  "ja-023#543": "confirmed-fix",
+  "ja-023#552": "confirmed-fix",
+  "ja-024#560": "confirmed-fix",
+  "ja-024#564": "confirmed-fix",
+  "ja-024#568": "confirmed-fix",
+  "ja-025#578": "confirmed-fix",
+  "ja-025#580": "confirmed-fix",
+  "ja-026#604": "confirmed-fix",
+  "ja-035#829": "confirmed-fix",
+  "ja-035#838": "confirmed-fix",
+  "ja-037#886": "confirmed-fix",
+  "ja-039#914": "confirmed-fix",
+  "ja-039#915": "confirmed-fix",
+  "ja-040#949": "confirmed-fix",
+  "ja-042#987": "confirmed-fix",
+  "ru-004#82": "confirmed-fix",
+  "ru-030#706": "confirmed-fix",
+  "ru-031#739": "confirmed-fix",
+  "ru-038#901": "confirmed-fix",
+  "ru-041#965": "confirmed-fix",
+  "ru-050#1185": "confirmed-fix",
+  "ru-059#1410": "confirmed-fix",
+  "ru-059#1414": "confirmed-fix"
+ }
+}
