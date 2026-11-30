@@ -4548,6 +4548,22 @@ tasks:
   - "residual-uncertainty manifest shipped; LEARNER-REVIEW-M9-001 created with this same contract"
   - "gates.log under state/evidence/LEARNER-REVIEW-M8-001/"
   required_for_desktop_1_0: false
+- id: LEARNER-REVIEW-M9-001
+  milestone: M11
+  priority: P2
+  title: Audit the full Month-9 learner experience (days 241-270 simulated daily use, RU + JA) - same frozen contract, scoped by M8 defect distribution (addendum-4 fix-queue exposure + first deterministic drill-aging window)
+  dependencies: []
+  read_first:
+  - state/notes/LEARNER-REVIEW-M9-001.md
+  - state/notes/LEARNER-REVIEW-M1-001.md
+  acceptance:
+  - "journey-sim logs enumerate days 241-270 content for both packs and form the audit worklist, with novelty chained across the full 270-day walk"
+  - "mechanical pass (lexicon/stress/kanji/ASR/answer-key) at 100% coverage of the enumerated set with archived logs"
+  - "fresh-context reviewer verdicts per prose chunk, author and reviewer in separate lanes; ja and ru separate; every stress claim controller-adjudicated before the ledger (M4-D-012 rule + M8 rubric citing table placements and jmdict entries)"
+  - "defects ledger with severity + disposition; every blocker fixed in-card or in a named follow-up card"
+  - "residual-uncertainty manifest shipped; LEARNER-REVIEW-M10-001 created with this same contract"
+  - "gates.log under state/evidence/LEARNER-REVIEW-M9-001/"
+  required_for_desktop_1_0: false
 - id: FIX-M7-CONTENT-JA-001
   milestone: M11
   priority: P2
@@ -4560,6 +4576,20 @@ tasks:
   - "row fixed at the pack source (reading or lexeme corrected per teaching intent; cloze/sentence refs swept)"
   - "media re-baked where the surface changes; audio gate green"
   - "verification grep zero served hits; pack version owner-gated publish posture unchanged (fix lane only); gates.log under state/evidence/FIX-M7-CONTENT-JA-001/"
+  required_for_desktop_1_0: false
+- id: FIX-M8-CONTENT-JA-001
+  milestone: M11
+  priority: P2
+  title: Sixteen JA defects served in month 8 (wrong-reading とうか/ほけんじょう/のうほうしょ/さげん, non-words とらいおん/ちゅ/ぱてん/ますーじ/きょうふきん, 気を中止します collocation frame x2, きお/さいてい きお truncations with baked audio, コーヒーは国がありますか coinage)
+  dependencies: []
+  read_first:
+  - state/evidence/LEARNER-REVIEW-M8-001/defect-ledger.md
+  - state/evidence/LEARNER-REVIEW-M8-001/review/tally.json
+  acceptance:
+  - "all 16 rows (M8-D-008..023) fixed at the pack source with the exact surfaces from the ledger; 気を中止します frame re-cast so the object is an event"
+  - "ja.sent.climate-lowest (きお/さいてい きお) fixed in pack source AND its baked audio manifest re-baked; audio gate green (lts-pack-audio-qa recipe)"
+  - "pack version bump + verification grep: zero of the flagged strings in a fresh served-text sample; gates.log under state/evidence/FIX-M8-CONTENT-JA-001/"
+  - "publishing stays owner-gated (this card ships the fix lane only)"
   required_for_desktop_1_0: false
 - id: RU-ASR-REPAIR-001
   milestone: M11
@@ -4889,6 +4919,8 @@ execution_scope:
   - LEARNER-REVIEW-M7-001
   - LEARNER-REVIEW-M8-001
   - FIX-M7-CONTENT-JA-001
+  - LEARNER-REVIEW-M9-001
+  - FIX-M8-CONTENT-JA-001
   - RU-ASR-REPAIR-001
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001

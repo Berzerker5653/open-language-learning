@@ -1,0 +1,100 @@
+# LEARNER-REVIEW-M8-001 — gates.log
+
+Controller-run review card (no product code; ledger/notes/evidence only).
+Board t_dd0f9cb6. Parent: LEARNER-REVIEW-M7-001 (t_c7e3cf45). Attempt 1 died
+on the 80-iteration cap after banking the walk, mech pass, pass-2
+adjudication, exposure + metrics AND the ASR launch (zero work lost). Run 2
+(2026-11-30 ~05:30 MST) banks pass-3 + residual manifest + M9/FIX-M8
+ceremony and blocks on the ASR chain for the wake-cron. All gates are
+review-tooling gates — no lane gates apply (zero product-code files
+touched).
+
+## Trust gates (run BEFORE any number was trusted)
+
+- PARSER FIDELITY GATE (run 1): helper selfcheck reproduced M7's official
+  window_181_210 per-day textnew arrays EXACTLY (ru 703/282, ja 435/300).
+  PASSED before any M8 number was trusted.
+- Adjudication rule M4-D-012/M5-D-007 enforced with the HARDENED M8 rubric
+  (raw served bytes + Zalizniak placement citation + pasted jmdict entry;
+  string-not-in-raw-bytes = auto-FP). Enforcement tooling:
+  tools/m8_lookup.py (stress/jmdict). No lane claim entered the ledger
+  without its citation.
+- Walk integrity: fresh chain `~/.hermes/sim-chains/lts-m8/{ru,ja}-data`
+  (copy of lts-m7; lts-m7 never mutated). Packs refreshed to HEAD dev packs
+  ru **0.5.5** / ja **0.4.10** via install_pack with the HEAD-rebuilt
+  `lts-serve --features serve`. This walk is therefore the first month
+  walked on the republished-candidate ja content — post-ship zero-exposure
+  proofs (FIX-M5/M6-JA) come out of the WALK itself, not a side grep.
+- Profile pins per contract: RU prof-1a922f83-a38e-4360-9936-05209a85d478,
+  JA prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0; `--from-day 211
+  --profile-id` used; practice>0 sanity enforced (practice=40/day,
+  0 skipped days, 60 raw logs in sim/raw/).
+
+## Mechanical pass (window days 211-240) — run 1
+
+- Coverage 100% both packs: ru worklist 3983 items / 0 unchecked, ja 3472 /
+  0 unchecked. Failure classes paired-tooling (ru 184 fail/81 warn, ja
+  98/28) — unchanged M5-M7 posture (M7-D-012 carry).
+- keys-proof (day,contentId,modality granularity): ru **2223** / ja **2080**
+  graded submits occurrence-covered; v1 exhausted / v2 wrong-text-accepted /
+  v3 key-flip rotation classes all EMPTY. Grading clean.
+
+## Pass-2 + controller adjudication — run 1/2 (commit 6fb9b89a)
+
+- 135 gap-free verdict files, 9 fresh-context lanes, ja/ru disjoint:
+  ru 1798 + ja 1418 = 3216 items (re-counted from verdicts/ this run);
+  ok 2907 / fix 25 raw / known-limit 284.
+- Adjudication per the hardened M8 rubric: **23 valid new rows (7 ru, 16
+  ja) / 0 FP / 1 existing-queue dup / 1 controller reclass**; quote
+  integrity 25/25 verbatim-in-raw-bytes. M7 FP rate 39% → M8 0%: the
+  rubric hardening (cite table placement / paste jmdict / auto-FP on absent
+  strings) is credited, one month only (R-13). One CONTROLLER CORRECTION of
+  an M7 spotcheck upheld (のうほうしょ; jmdict 納付書 kana [のうふしょ] only).
+
+## Fix-queue exposure proofs — run 1 (commit c9f0ec4e)
+
+- FIX-M5-CONTENT-JA-001 (SHIPPED 490471f9): WALK-GRADE proof on the 0.4.10
+  pack — all flagged surfaces 0 served hits (ぎゃ = legit ja.orth.hira.gya
+  lesson tile, attribution sim/exposure-orth-attribution.json). VERIFIED
+  RESOLVED.
+- FIX-M6-CONTENT-JA-001 (SHIPPED 13495364): all 13 defect surfaces 0 served
+  hits (にょ = ja.orth.hira.nyo tile + 1 drill occurrence; lexicon grep 0).
+  VERIFIED RESOLVED.
+- FIX-M3-CONTENT-RU-002 (ready, 5th month): served-day exposure per string
+  in sim/exposure.json (worst хо́лодное 94/30d; короче́/слаще́ back to ZERO).
+  M8 addendum-4 (7 rows) posted to board t_fe3fdea1 this run.
+- FIX-M7-CONTENT-JA-001 (ready): かふく 16 hits / 2 days (230-231) —
+  counted; card stays in queue.
+- Republish-window confirmation is REPO-SIDE ONLY (O-05 catalog re-pin
+  owner-gated via RU-REPUBLISH-055-001 / JA-REPUBLISH-0410-001 — cited,
+  NOT published).
+
+## ASR chain — QUEUED BEHIND M7 CHAIN (run 1 launch, verified)
+
+- Launch 2026-11-30 ~04:38 MST on omarchy `~/lts-qa/lts-m8/m8_run_full.sh`
+  — launched via the REAL filename (M7 launch-trap lesson), `set -x` log
+  live in run-full.log, wait-loop grepping M7 CHAIN_DONE every 300s.
+  LAUNCH-TRAP CHECK performed: script identity + live loop output verified
+  in the first minutes (no 'No such file' class failure).
+- Posture gates before launch: `CUDA_VISIBLE_DEVICES=''` exported in the
+  script; qa-asr.py md5 gate vs repo HEAD PASS **both sides**
+  (9b02b51c33bdcf0afedb3a929f30766f); media trees rsynced from HEAD;
+  tmp/jmdict/ synced alongside; judge = large-v3-turbo on omarchy CPU lane
+  (whisper-gate.sh), never GPU, never GamingPC.
+- Queue plan: M7 chain CHAIN_DONE → pilot-20 gate → ru 1211 ids → ja 1552
+  ids. ETA depends on the M7 ja chain (~1351 ids, measured ~280 rows/h).
+- DEFERRED (wake-cron `lts-m8-asr-ready` unblocks this card on
+  CHAIN_DONE_M8 / PILOT_FAIL / QUEUE_TIMEOUT_M7_NOT_DONE): scp
+  asr-ru.jsonl + asr-ja.jsonl (+ pilot rows/log) into sim/, append rows to
+  defect-ledger.md (M7-D-014/015 shape), double-audit RU flags into
+  asr-ru-recheck.jsonl, stable garbles -> RU-ASR-REPAIR-001-style follow-up
+  comment/card.
+
+## Ledger ceremony gates
+
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records`:
+  run this card (result recorded in the ledger-evidence commit message).
+- Board cards created this card: LEARNER-REVIEW-M9-001,
+  FIX-M8-CONTENT-JA-001 (idempotency keys lts-<CARD>); FIX-M3-CONTENT-RU-002
+  addendum-4 posted as a comment on t_fe3fdea1.
+- No product code touched; no publish; no tag.

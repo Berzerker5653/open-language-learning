@@ -109,31 +109,24 @@ DONE + banked this run:
   M7 chain: ru DONE 1167 rows, ja running. Wake-cron `lts-m8-asr-ready`
   (every 2h) unblocks this card on CHAIN_DONE_M8 / failure markers.
 
-REMAINING (RUN 2 recipe):
-1. If this card was unblocked by the wake-cron: collect `asr-ru.jsonl`,
-   `asr-ja.jsonl`, `asr-ru-pilot.jsonl(+.log)` from omarchy `~/lts-qa/lts-m8/`
-   into sim/; append rows to the ledger (M8-D-014/015 shape); double-audit RU
-   flags into asr-ru-recheck.jsonl; stable garbles -> RU-ASR-REPAIR-001-style
-   follow-up comment/card. If PILOT_FAIL/QUEUE_TIMEOUT: read markers, relaunch
-   per script comments, record in gates.log.
-2. Pass-2: chunks exist under review/chunks/ (ru 75, ja 60). Lanes per
-   review/PASS2-RUBRIC.md (M8 hardening). Controller adjudication per
-   M4-D-012/M5-D-007 + rubric: RU stress claims must cite table placement
-   (verify with tools/m8_lookup.py stress), JA claims must quote jmdict
-   (tools/m8_lookup.py jmdict), string-not-in-raw-bytes = auto-FP.
-3. Pass-3 experience review writeup (inputs: exp-metrics/exp-extra/
-   exposure/attribution jsons + per-day logs).
-4. defect-ledger.md + residual-uncertainty.md (carry R-1..R-18; R-15 no
-   escalation this month; R-18 band note; R-6/R-10 0.8%->1.1% re-quantified
-   for owner ruling; R-16 strip aging still unjudged — 6th green window;
-   drill ceilings ru 30x class + ja 22x new measurement).
-5. Create LEARNER-REVIEW-M9-001 (days 241-270): notes contract + ROADMAP
-   surgical insert + optional_tasks + task-state + board card
-   `hermes kanban --board lts create --idempotency-key lts-LEARNER-REVIEW-M9-001
-   --workspace dir:/home/hunter/game-dev/LTS --priority 2 --body-file ...`.
-6. gates.log (trust gates, mech, pass-2 tallies, ASR posture, validate_handoff
-   --require-explicit-ledger-records), task-state flip, ledger commit, push,
-   kanban_complete. No publish/tag. Republish window confirmations (O-05
-   owner-gated): repo-side proofs already in this bank — cite them, do NOT
-   publish.
+- Board cards created this run: LEARNER-REVIEW-M9-001 **t_e8b2437d**,
+  FIX-M8-CONTENT-JA-001 **t_605dfa05**; FIX-M3-CONTENT-RU-002 addendum-4
+  posted as comment 182 on t_fe3fdea1.
+
+REMAINING (RUN 3 recipe — only ASR tail left):
+1. When the wake-cron unblocks this card (CHAIN_DONE_M8 / PILOT_FAIL /
+   QUEUE_TIMEOUT_M7_NOT_DONE marker in omarchy ~/lts-qa/lts-m8/run-full.log):
+   collect `asr-ru.jsonl`, `asr-ja.jsonl`, `asr-ru-pilot.jsonl(+.log)` into
+   sim/; append rows to the ledger (M7-D-014/015 shape — next free row ids
+   M8-D-025+); double-audit RU flags into asr-ru-recheck.jsonl; stable
+   garbles -> RU-ASR-REPAIR-001-style follow-up comment/card. If
+   PILOT_FAIL/QUEUE_TIMEOUT: read markers, relaunch per script comments,
+   record in gates.log.
+2. Append ASR totals to gates.log ASR section + update defect-ledger +
+   residual-uncertainty ASR line if anything changes.
+3. Re-run `python3 tools/validate_handoff.py
+   --require-explicit-ledger-records` (PASSED at run-2 bank, only
+   pre-existing optional-record WARNs), flip task-state
+   LEARNER-REVIEW-M8-001 -> done with evidence paths, ledger commit, push,
+   `kanban_complete` (summary naming all shas). No publish/tag.
 

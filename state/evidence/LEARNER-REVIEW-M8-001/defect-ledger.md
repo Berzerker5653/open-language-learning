@@ -42,11 +42,13 @@ Controller-adjudicated rows from pass-2 (days 211-240, packs ru 0.5.5 / ja 0.4.1
 
 ## Carry-forward notes for fix lanes
 
-- M8-D-013 (выхо́дные): homograph — re-stress the WEEKEND lexeme to выходны́е; do not blind-replace the string (adjectival вы́ходные данные is legitimate elsewhere).
+- M8-D-001 (выхо́дные): homograph — re-stress the WEEKEND lexeme to выходны́е; do not blind-replace the string (adjectival вы́ходные данные is legitimate elsewhere).
 
-- M8-D-016/017 (Се́годня): lexicon today row is correct; the wrong accent lives in sentence templates — scripts/check-ru-stress-paradigm.py today-check coverage should be extended from lexicon to sentence surfaces (tooling follow-up).
+- M8-D-004/005 (Се́годня): lexicon today row is correct; the wrong accent lives in sentence templates — scripts/check-ru-stress-paradigm.py today-check coverage should be extended from lexicon to sentence surfaces (tooling follow-up).
 
 - M8-D-022/023 (きお/さいてい きお): defect is in pack source ja.sent.climate-lowest AND its baked audio manifest — fix requires re-bake/re-audio check (lts-pack-audio-qa).
 
-- ますーじ (M8-D-018) is a pack-source misspelling (lexicon/sports.jsonl primary hiragana form), NOT the R-10 katakana-rendering policy class; めっせーじ family stays parked pending owner ruling.
+- ますーじ (M8-D-019) is a pack-source misspelling (lexicon/sports.jsonl primary hiragana form), NOT the R-10 katakana-rendering policy class; めっせーじ family stays parked pending owner ruling.
+
+- Note on numbering: the M7 のうほうしょ correction paragraph's row refs (M8-D-015/016) predate the final row numbering — the affected rows are **M8-D-011/M8-D-012** (pack row ja.lex.admin2.nauhousho).
 
