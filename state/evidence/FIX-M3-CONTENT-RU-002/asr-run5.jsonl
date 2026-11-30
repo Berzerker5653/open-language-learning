@@ -1,0 +1,25 @@
+{"id": "ru.lex.comparisons.korotche", "status": "MISMATCH", "ratio": 0.59, "text": "коро́че", "heard": "Караичи."}
+{"id": "ru.lex.future.zavisit", "status": "MISMATCH", "text": "зависи́т", "reasons": ["duration-suspect (3.02s > 2.65s cap)"]}
+{"id": "ru.lex.pastevents.eshche", "status": "MISMATCH", "text": "е́щё", "reasons": ["duration-suspect (2.48s > 1.45s cap)"]}
+{"id": "ru.lex.shopping.eshchyo", "status": "MISMATCH", "text": "е́щё", "reasons": ["duration-suspect (1.60s > 1.45s cap)"]}
+{"id": "ru.lex.soc.maloveryatnyy", "status": "MISMATCH", "text": "маловероя́тный", "reasons": ["duration-suspect (5.04s > 4.00s cap)"]}
+{"id": "ru.lex.soc.zakonoproekt", "status": "MISMATCH", "text": "законопрое́кт", "reasons": ["duration-suspect (5.28s > 3.55s cap)"]}
+{"id": "ru.lex.synthesis4.marker", "status": "MISMATCH", "text": "ма́ркер", "reasons": ["duration-suspect (1.52s > 1.45s cap)"]}
+{"id": "ru.lex.future.pomeshaet", "status": "ok", "ratio": 1.0, "text": "помеша́ет", "heard": "Помешает?"}
+{"id": "ru.sent.cp.p03", "status": "MISMATCH", "text": "Приве́т! Как твои́ де́ла?", "reasons": ["duration-suspect (4.72s > 4.45s cap)"]}
+{"id": "ru.lex.comparisons.slashche", "status": "MISMATCH", "ratio": 0.6, "text": "сла́ще", "heard": "Сласа."}
+{"id": "ru.lex.future.pomozhet", "status": "MISMATCH", "ratio": 0.57, "text": "помо́жет", "heard": "Моя, Жад!"}
+{"id": "ru.sent.cp.p22", "status": "MISMATCH", "text": "Сего́дня хо́лодно и сне́г идёт.", "reasons": ["duration-suspect (6.24s > 5.80s cap)"]}
+{"id": "ru.sent.cp.p25", "status": "MISMATCH", "text": "Сего́дня хо́лодно, на́дену пальто́.", "reasons": ["duration-suspect (6.72s > 6.25s cap)"]}
+{"id": "ru.lex.critical3.ustav", "status": "ok", "ratio": 0.89, "text": "у́став", "heard": "У-ста."}
+{"id": "ru.lex.cult.antigeroy", "status": "ok", "ratio": 0.83, "text": "антигеро́й", "heard": "Антигероёй!"}
+{"id": "ru.lex.cult.postmodern", "status": "ok", "ratio": 0.75, "text": "постмоде́рн", "heard": "Посты мариурн."}
+{"id": "ru.lex.cult.antiutopiya", "status": "ok", "ratio": 0.79, "text": "антиуто́пия", "heard": "Аньтеуты, Йопия."}
+{"id": "ru.lex.synthesis4.zamer", "status": "MISMATCH", "ratio": 0.59, "text": "замере́", "heard": "Замерев."}
+{"id": "ru.sent.cp.p16", "status": "ok", "ratio": 1.0, "text": "Я люблю́ чай без сахара́.", "heard": "Я люблю чай без сахара."}
+{"id": "ru.sent.cp.p37", "status": "MISMATCH", "ratio": 0.74, "text": "Ко́фе горя́чий, а молоко́ холо́дное.", "heard": "Куя фигаря я чей, а молоко я холоёдное."}
+{"id": "ru.sent.cp.p19", "status": "ok", "ratio": 0.77, "text": "Я́блоко па́хло мёдом.", "heard": "Хе-хе-хе, яблоко паяхло мёдом!"}
+{"id": "ru.sent.cp.p40", "status": "ok", "ratio": 0.95, "text": "Ве́чером мы пьём чай с пи́рогом.", "heard": "Вечером мы пьем чай с пирогом."}
+{"id": "ru.sent.cp.p33", "status": "ok", "ratio": 0.89, "text": "Ма́льчик купи́л моло́чный йогу́рт.", "heard": "Мальчик упёл... Малуючный йогурт."}
+{"id": "ru.sent.cp.p39", "status": "MISMATCH", "ratio": 0.72, "text": "Накупи́м сыра́, ма́сла и яи́ц.", "heard": "Накупиом сырай, моосла и яи!"}
+{"id": "ru.sent.cp.p26", "status": "ok", "ratio": 1.0, "text": "В лесу́ тихо и зе́лено.", "heard": "В лесу тихо и зелено..."}

@@ -1,0 +1,15 @@
+ru.lex.comparisons.korotche
+ru.lex.comparisons.slashche
+ru.lex.future.pomozhet
+ru.lex.future.zavisit
+ru.lex.pastevents.eshche
+ru.lex.shopping.eshchyo
+ru.lex.soc.maloveryatnyy
+ru.lex.soc.zakonoproekt
+ru.lex.synthesis4.marker
+ru.lex.synthesis4.zamer
+ru.sent.cp.p03
+ru.sent.cp.p22
+ru.sent.cp.p25
+ru.sent.cp.p37
+ru.sent.cp.p39

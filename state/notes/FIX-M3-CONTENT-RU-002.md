@@ -231,6 +231,54 @@ new archive (see lts-pack-audio-qa pack-release-publication reference).
      RC must be rebuilt before publish (one deterministic step), so it is
      strictly cheaper to land the bake lane BEFORE the publish window clears.
 
+### Run 5 — 2026-11-30 (board t_fe3fdea1) — ROW+BAKE LANE, allowlist 49 → 0
+
+Row+bake lane executed per the RUN 5 ORDER OF WORK above (attempt 4 of
+t_fe3fdea1 died at the 80-iteration cap right after the bake finished;
+attempt 5 closed verification + commits).
+
+- **Rows fixed at pack source** (10 sentence rows in
+  `sentences/content-parity-2026-10-12.jsonl` incl. cloze re-align verbatim,
+  15 lexicon rows across comparisons/critical3/cult/future/pastevents/
+  shopping/soc/soc4/synthesis4, sidecar `media/words.jsonl`+`labels.jsonl`,
+  two scenario yaml files, cp.p11 У́рок→Уро́к token-only drift). Full table
+  with before→after + citations: `state/evidence/FIX-M3-CONTENT-RU-002/fix-records-run5.md`.
+  10 lex rows gained `script:"cyrillic"` on the marked reading so the bake
+  lane feeds MARKED text (they had been fed unmarked).
+- **25 wavs re-baked** on the pack narrator (qwen3-tts ono_anna) via
+  `generate-pack-audio.py --force --only` (`bake-run5.log`, 25/25 ok).
+- **ASR gate**: 10/25 pass first pass; 15 failures triaged by class —
+  4 garbles + 11 duration-suspect (no false-verdict class found; every
+  failure was genuine audio). The 15 went through the
+  `bake-bestof.py --k 8` ladder (results `bestof-run5.jsonl`) before
+  final re-gate.
+- **Hash verification**: all 25 re-baked wavs sha256+bytes-verified against
+  their manifest rows (0 mismatch), synthesizer tally = qwen3-tts/ono_anna
+  on all 25.
+- **Gate battery green**: `scripts/test_check_ru_stress_paradigm.py` direct
+  run → unit tests OK / table invariant OK (104239 surfaces, 11 ground-truth
+  rows) / `check-ru-stress-paradigm.py --check` →
+  `tokens 5249 {SUPPORTED 4537 UNVERIFIED 626 SUSPECT 45 VERIFIED 41}`,
+  **0 violations, 0 allowlisted** — the allowlist file is EMPTY
+  (pre-run copy preserved at
+  `state/evidence/FIX-M3-CONTENT-RU-002/ru-stress-allowlist.pre-run5.jsonl`).
+- **Sidecar licences added** (rows CORRECT, no audio change): по́зже and
+  полномо́чия — see fix-records.
+- Program ledger: 156 → 93 → 81 → 58 → 49 → **0**.
+- **Not in this lane's tree** (M7 addendum-3 sweep findings): го́стья is a
+  legitimate separate row (`ru.lex.socialplans.gostya`, gloss "hostess (f)")
+  — the M7-D-003 defect was the *guest* row surfacing that surface; no such
+  row exists in the lexicon now. и́наче no longer appears anywhere under
+  `languages/ru-RU/`. If the learner ledger still shows them served, that is
+  a pack-version exposure (0.5.5 predates these fixes), not a repo defect.
+- **Republish posture**: this lane changes pack rows AND media hashes →
+  the RU-REPUBLISH-055-001 RC built @ a2e7bca8 is now stale and MUST be
+  rebuilt before any O-05 publish (one deterministic step, RC recipe in
+  lts-pack-audio-qa references/pack-release-publication.md). Until a
+  republish lands, published archives still predate the repaired manifest
+  hashes (CI `Restore reference-pack audio` drift unchanged from
+  FIX-M3-CONTENT-RU-001 posture).
+
 ### Run 1 — 2026-11-29 (board t_2c9f51a4) — GATE LANE, partial progress
 - **Gate repaired (commit d6bb9f66), 3 defects, each unit-tested in
   scripts/test_check_ru_stress_paradigm.py:**

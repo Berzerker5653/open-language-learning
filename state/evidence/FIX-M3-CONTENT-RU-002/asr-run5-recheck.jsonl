@@ -1,0 +1,25 @@
+{"id": "ru.lex.comparisons.korotche", "status": "ok", "ratio": 0.94, "text": "коро́че", "heard": "Коройче..."}
+{"id": "ru.lex.cult.antigeroy", "status": "ok", "ratio": 0.83, "text": "антигеро́й", "heard": "Антигероёй!"}
+{"id": "ru.lex.cult.postmodern", "status": "ok", "ratio": 0.75, "text": "постмоде́рн", "heard": "Посты мариурн."}
+{"id": "ru.lex.future.pomozhet", "status": "ok", "ratio": 0.75, "text": "помо́жет", "heard": "Помоюжит."}
+{"id": "ru.lex.comparisons.slashche", "status": "ok", "ratio": 1.0, "text": "сла́ще", "heard": "Слаще!"}
+{"id": "ru.lex.critical3.ustav", "status": "ok", "ratio": 0.89, "text": "у́став", "heard": "У-ста."}
+{"id": "ru.lex.future.pomeshaet", "status": "ok", "ratio": 1.0, "text": "помеша́ет", "heard": "Помешает?"}
+{"id": "ru.lex.cult.antiutopiya", "status": "ok", "ratio": 0.79, "text": "антиуто́пия", "heard": "Аньтеуты, Йопия."}
+{"id": "ru.lex.pastevents.eshche", "status": "ok", "ratio": 0.89, "text": "е́щё", "heard": "И ещё."}
+{"id": "ru.lex.synthesis4.marker", "status": "ok", "ratio": 0.75, "text": "ма́ркер", "heard": "Майоркер."}
+{"id": "ru.lex.shopping.eshchyo", "status": "ok", "ratio": 0.75, "text": "е́щё", "heard": "Еще."}
+{"id": "ru.lex.synthesis4.zamer", "status": "ok", "ratio": 0.88, "text": "замере́", "heard": "Замери!"}
+{"id": "ru.lex.future.zavisit", "status": "ok", "ratio": 0.82, "text": "зависи́т", "heard": "Зависи."}
+{"id": "ru.lex.soc.maloveryatnyy", "status": "ok", "ratio": 1.0, "text": "маловероя́тный", "heard": "Маловероятный."}
+{"id": "ru.lex.soc.zakonoproekt", "status": "ok", "ratio": 1.0, "text": "законопрое́кт", "heard": "Законопроект."}
+{"id": "ru.sent.cp.p03", "status": "ok", "ratio": 0.84, "text": "Приве́т! Как твои́ де́ла?", "heard": "Привет! Как ты вас делала?"}
+{"id": "ru.sent.cp.p16", "status": "ok", "ratio": 1.0, "text": "Я люблю́ чай без сахара́.", "heard": "Я люблю чай без сахара."}
+{"id": "ru.sent.cp.p22", "status": "ok", "ratio": 0.91, "text": "Сего́дня хо́лодно и сне́г идёт.", "heard": "Сегодня хона и снег идёт"}
+{"id": "ru.sent.cp.p19", "status": "ok", "ratio": 0.77, "text": "Я́блоко па́хло мёдом.", "heard": "Хе-хе-хе, яблоко паяхло мёдом!"}
+{"id": "ru.sent.cp.p33", "status": "ok", "ratio": 0.89, "text": "Ма́льчик купи́л моло́чный йогу́рт.", "heard": "Мальчик упёл... Малуючный йогурт."}
+{"id": "ru.sent.cp.p26", "status": "ok", "ratio": 1.0, "text": "В лесу́ тихо и зе́лено.", "heard": "В лесу тихо и зелено..."}
+{"id": "ru.sent.cp.p25", "status": "ok", "ratio": 0.75, "text": "Сего́дня хо́лодно, на́дену пальто́.", "heard": "Сегодня вы дня холодно, на вино пальтое."}
+{"id": "ru.sent.cp.p37", "status": "ok", "ratio": 0.97, "text": "Ко́фе горя́чий, а молоко́ холо́дное.", "heard": "Койофе горячий, а молоко холодное."}
+{"id": "ru.sent.cp.p39", "status": "ok", "ratio": 0.81, "text": "Накупи́м сыра́, ма́сла и яи́ц.", "heard": "Накупил им сырая маусла и я и Уц."}
+{"id": "ru.sent.cp.p40", "status": "ok", "ratio": 0.95, "text": "Ве́чером мы пьём чай с пи́рогом.", "heard": "Вечером мы пьем чай с пирогом."}

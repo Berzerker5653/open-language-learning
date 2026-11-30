@@ -1,0 +1,53 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p03: first-request 77.3s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p16: first-request 50.2s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p19: first-request 27.1s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p22: first-request 50.5s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p25: first-request 54.7s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p26: first-request 35.4s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p33: first-request 62.5s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p37: first-request 70.5s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p39: first-request 64.6s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.sent.cp.p40: first-request 46.5s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.comparisons.korotche: first-request 11.1s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.comparisons.slashche: first-request 14.1s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.critical3.ustav: first-request 12.5s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.cult.postmodern: first-request 9.1s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.cult.antigeroy: first-request 12.4s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.cult.antiutopiya: first-request 42.9s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.future.zavisit: first-request 28.2s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.future.pomozhet: first-request 11.4s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.future.pomeshaet: first-request 9.6s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.pastevents.eshche: first-request 20.0s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.shopping.eshchyo: first-request 90.2s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.soc.zakonoproekt: first-request 51.5s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.soc.maloveryatnyy: first-request 40.7s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.synthesis4.zamer: first-request 9.0s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ru.lex.synthesis4.marker: first-request 18.0s ok=True
+pack=languages/ru-RU assets=5032 generated=25 reused=0 refused=0 bytes=340677296
