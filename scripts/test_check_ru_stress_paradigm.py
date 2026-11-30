@@ -82,8 +82,116 @@ def unit_tests():
     return 0
 
 
+VOWELS = set('аеёиоуыэюя')
+
+
+def _stripped(base):
+    import unicodedata as ud
+    return ''.join(c for c in ud.normalize('NFD', ud.normalize('NFC', base)) if not ud.combining(c))
+
+
+def scan_table_invariants(positions, placement_heads):
+    """FIX-RU-STRESS-TABLE-001: mechanical placement-scheme invariants over a
+    stress-table `positions` map (-> list of anomalies; empty == scheme valid).
+
+    The table scheme (FIX-M3-CONTENT-RU-002 RUN 2, ru-stress-paradigm-v1b):
+    a placement is the 1-BASED INDEX OF THE STRESSED VOWEL (its character
+    position, not its index among vowels) in the accent-stripped base;
+    Zalizniak's dual-acute tokens register the combined placement PLUS its
+    singleton expansions. A grave (`за̀пча́сть`, `э̀косисте́ма`) marks an
+    optional/secondary stress and is NOT a placement (gramota: `ЭКОСИСТÉМА
+    ... может произноситься с дополнительным ударением: э̀косисте́ма`;
+    ru.wikt `за̀п-ча́сть` IPA [ˌzapˈt͡ɕæsʲtʲ]).
+
+    This scanner is the detector for every historical corruption shape:
+    the raw-NFC-acute-index tables carried 3997 (d6cd165c) / 3234 (d6bb9f66)
+    placements landing on CONSONANTS (e.g. запчасть [[6]] = с, экосистема
+    [[9]] = м) — invariant (1) below fails them mechanically, no linguistic
+    judgment required.
+    """
+    bad = []
+    for base, psets in positions.items():
+        b = _stripped(base)
+        vow = {i + 1 for i, c in enumerate(b) if c in VOWELS}
+        singles = {tuple(sorted(ps)) for ps in psets}
+        for ps in psets:
+            for p in ps:
+                # (1) every placement must land on a vowel of the stripped base
+                if p not in vow:
+                    bad.append(('not-a-vowel', base, tuple(sorted(ps)), p))
+            # (2) a combined dual-stress placement implies its singletons
+            if len(ps) > 1:
+                for p in ps:
+                    if (p,) not in singles:
+                        bad.append(('missing-singleton', base, tuple(sorted(ps)), p))
+    # (3) every placement_heads key must be a registered placement of its base
+    for base, m in placement_heads.items():
+        allowed = {tuple(sorted(ps)) for ps in positions.get(base, [])}
+        for key in m:
+            if tuple(int(x) for x in key.split(',')) not in allowed:
+                bad.append(('orphan-placement-heads', base, key, None))
+    return bad
+
+
+# hand-checked ground truth (FIX-RU-STRESS-TABLE-001): word -> exact full
+# placement list as the scheme must render it. Provenance per row; each was
+# verified against an external authority (gramota.ru metaslovar / ru.wikt IPA)
+# INDEPENDENTLY of the Zalizniak source the table is built from.
+GROUND_TRUTH = [
+    ('вода', [[4]], 'вода́; в1о2д3а4 (also resolves the M5 misread: [[4]] is the '
+                     'char position of а, NOT an impossible 4th vowel)'),
+    ('город', [[2]], 'го́род; г1о2 (the historical recipe-pair half; [[2]] means '
+                     'the 1st of two о\'s at char 2 — NOT the 2nd vowel)'),
+    ('дом', [[2]], 'дом (dom, stress on о)'),
+    ('хлеб', [[3]], 'хлеб (stress on е, х1л2е3б4)'),
+    ('молоко', [[6]], 'молоко́; gramota paradigm, final о = 6th char'),
+    ('яиц', [[2]], 'яи́ц (GEN pl of яйцо; й drops: я1и2ц3) — the M4-D-003 served '
+                   'form я́иц=[[1]] stays a violation'),
+    ('запчасть', [[5]], 'запча́сть; gramota paradigm + ru.wikt IPA [ˌzapˈt͡ɕæsʲtʲ] '
+                        '— the grave-marked head за̀пча́сть puts MAIN stress on а5'),
+    ('экосистема', [[8]], 'экосисте́ма; gramota Большой орфоэпический (main é, '
+                          'optional secondary è) == source э̀косисте́ма'),
+    ('папа', [[2]], 'па́па; range-numbered head `1-2/па́па` (RUN 2 fix B)'),
+    ('слово', [[3]], 'сло́во; numbered homograph head `1/сло́во` (RUN 1 fix)'),
+    ('тотчас', [[2], [2, 5], [5]], 'то́тчас//тотча́с both norm; dual-acute expansion'),
+]
+
+
+def table_invariant():
+    """FIX-RU-STRESS-TABLE-001: the vendored table must satisfy the scheme
+    invariants and render the hand-checked ground truth exactly."""
+    import gzip
+    import json
+    with gzip.open(os.path.join(REPO, 'scripts', 'data', 'ru-stress-paradigm.json.gz'),
+                   'rt', encoding='utf-8') as fh:
+        d = json.load(fh)
+    pos, ph = d['positions'], d['placement_heads']
+    bad = scan_table_invariants(pos, ph)
+    assert not bad, f'{len(bad)} placement-scheme anomalies, first: {bad[0]}'
+    for word, expected, _why in GROUND_TRUTH:
+        assert pos.get(word) == expected, \
+            f'ground truth {word}: table {pos.get(word)} != expected {expected}'
+
+    # teeth: the scanner must reject the historical corruption shapes
+    # (raw-NFC-acute-index placements landing on consonants) and the
+    # un-expanded dual-stress registration — the table of d6bb9f66/d6cd165c
+    # would fail this CI lane, which is the point of the invariant.
+    assert scan_table_invariants({'запчасть': [[6]], 'экосистема': [[9]]}, {}) == [
+        ('not-a-vowel', 'запчасть', (6,), 6),
+        ('not-a-vowel', 'экосистема', (9,), 9)]
+    assert scan_table_invariants({'тотчас': [[2, 5]]}, {}) == [
+        ('missing-singleton', 'тотчас', (2, 5), 2),
+        ('missing-singleton', 'тотчас', (2, 5), 5)]
+    assert scan_table_invariants({'вода': [[4]]}, {'вода': {'9': ['вода']}}) == [
+        ('orphan-placement-heads', 'вода', '9', None)]
+    print(f'table invariant OK ({len(pos)} surfaces, scheme-valid; '
+          f'{len(GROUND_TRUTH)} hand-checked ground-truth rows exact)')
+    return 0
+
+
 def main():
     unit_tests()
+    table_invariant()
     r = subprocess.run(
         [sys.executable, os.path.join(REPO, 'scripts', 'check-ru-stress-paradigm.py'), '--check'],
         cwd=REPO)
