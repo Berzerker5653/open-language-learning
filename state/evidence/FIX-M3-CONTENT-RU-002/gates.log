@@ -22,3 +22,10 @@ after:  tokens 5243 {SUPPORTED 4492 UNVERIFIED 625 SUSPECT 45 VERIFIED 23 VIOLAT
 external spot-checks: state/evidence/FIX-M3-CONTENT-RU-002/external-spotcheck-2026-11-29-run3.md (gramota paced fetches; wiktionary useless for inflected forms; законопроект/маловероятный 429 retries RESOLVED as row errors)
 lane gates: scripts/test_check_ru_stress_paradigm.py -> unit tests OK / table invariant OK (104239 surfaces, 11 ground-truth rows) / gate OK 0 new violations (58 allowlisted)
 pack rows/audio: NOT touched this run (no pack content change -> no dev-pack install test required, no bake, no republish posture change)
+2026-11-30T04:20:00-07:00
+RUN 4 (t_fe3fdea1): paced gramota batch (15 fetches, zero 429) + ru.wiktionary MediaWiki-API second source — 9 new sidecar licences, allowlist shrunk, comparative source-dispute RESOLVED as row errors
+before: tokens 5243 {SUPPORTED 4492 UNVERIFIED 625 SUSPECT 45 VERIFIED 23 VIOLATION 58}  allowlist 58 (33 unique)
+after:  tokens 5243 {SUPPORTED 4492 UNVERIFIED 625 SUSPECT 45 VERIFIED 32 VIOLATION 49}  allowlist 49 (24 unique); 9 rows retired, 0 new violations
+external spot-checks: state/evidence/FIX-M3-CONTENT-RU-002/external-spotcheck-2026-11-30-run4.md (new: короче/слаще row-error verdict via wiktionary; зелено́→зе́лено row error; у́став gloss-vs-forms verdict; замер HOMOGRAPH за́мер-verb//замере́-noun)
+lane gates: scripts/test_check_ru_stress_paradigm.py -> unit tests OK / table invariant OK (104239 surfaces, 11 ground-truth rows) / gate OK 0 new violations (49 allowlisted)
+pack rows/audio: NOT touched this run (no bake, no republish posture change; bake queue updated in state/notes)

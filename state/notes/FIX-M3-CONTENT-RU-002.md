@@ -180,6 +180,57 @@ new archive (see lts-pack-audio-qa pack-release-publication reference).
 - No pack rows, media, or audio were touched in run 3 → no bake, no dev-pack
   install test needed, republish posture unchanged (unchanged from run 2).
 
+### Run 4 — 2026-11-30 (board t_fe3fdea1) — LEDGER LANE, adjudication complete
+
+- Allowlist **58 → 49 rows / 33 → 24 unique tokens** (156 → 93 → 81 → 58 → 49
+  across runs 1–4). 9 rows retired under 9 new sidecar licences (флуктуа́ция,
+  гаранти́рованный, сде́ржанный, да́нные, ну́жен, отли́в, ра́ньше, ста́рше,
+  ка́жется), each gramota-cited, most two-source. ZERO new violations;
+  VERIFIED 23 → 32. Evidence: external-spotcheck-2026-11-30-run4.md + gates.log.
+- **The короче/слаще SOURCE DISPUTE IS RESOLVED as ROW ERRORS**: ru.wiktionary
+  (MediaWiki API, `action=raw`/`action=parse&prop=wikitext` — stress marks
+  live in `основа=`/`степень=`/`transcription-ru`; the API is reachable even
+  when plain HTML fetches 429) marks `ко-ро́-че`/`transcription-ru|коро́че` and
+  `степень=[[слаще|сла́ще]]`. 2 sources vs gramota → fix rows to
+  `коро́че`/`сла́ще` in the bake lane.
+- **NEW row errors found this run:** `зелено́`→`зе́лено` (gramota orthoepic
+  AND orthographic both FRONT); `уста́в`→noun `у́став` (gloss says charter,
+  forms are the устать participle — replace forms+noun paradigm); `замер`
+  **homograph**: gramota marks the NOUN `замере́`, ru.wiktionary the VERB
+  `за́мер` — row conflates both; the bake lane must pick ONE sense and re-bake
+  either way.
+- **cp.p37 drift found:** sentences shard already says `горя́чий/молоко́`
+  (earlier repair) but labels/words/manifest/audio still say
+  `го́рячий/мо́локо/хо́лодное` — audio contradicts served text today.
+- Paced-fetch recipe that got 0×429: curl+Chrome UA, 12 s between words,
+  20 s backoff on short pages, retry ≤3; scan marked forms with a
+  combining-mark-aware index map (scratch/gramota_run4_fetch.py +
+  gramota_scan.py pattern).
+- **RUN 5 ORDER OF WORK = the ROW+BAKE LANE ONLY** (adjudication is done;
+  every remaining allowlisted token is a CONFIRMED row error or sense-mix,
+  nothing left to look up):
+  1. Sentence text+reading+cloze fixes (sweep sentences/content-parity-*.jsonl
+     + media labels.jsonl/words.jsonl + manifest re-key): При́вет→приве́т,
+     Се́годня→сего́дня, У́рок→уро́к, Ябло́ко→я́блоко, Вечеро́м→ве́чером,
+     са́хара→сахара́, я́иц→яи́ц, зелено́→зе́лено, короче́→коро́че (lex row),
+     слаще́→сла́ще (lex row). cp.p37 text already carries горя́чий/молоко́ —
+     only labels/words/audio need it (хо́лодное→холо́дное too).
+  2. Lexicon-row fixes (re-read audio words): законопро́ект→законопрое́кт,
+     маловеро́ятный→маловероя́тный, марке́р→ма́ркер, антиутопи́я→антиуто́пия,
+     постмо́дерн→постмодéрн, антиге́рой→антигеро́ем, уста́в→у́став (noun
+     paradigm), замер sense pick.
+  3. M7 addendum-3 tokens (controller-adjudicated, same bake lane):
+     гость/го́стья, пи́ем→пьём, и́наче dual-accent recast, еще́→е́щё,
+     за́висит→зависи́т, по́может/поме́шает→помо́жет/помеша́ет.
+  4. Re-bake every touched wav (lts-pack-audio-qa bake lane, manifest
+     atomicity M2-D-011, ASR + hash verify), desktop dev-pack install test
+     (allowed_vocab rule), drop retired tokens from the allowlist in the SAME
+     lane commit, task-state stays open until allowlist=0.
+  5. NOTE for the orchestrator: RU-REPUBLISH-055-001 RC archives were built
+     @ a2e7bca8 — if the row+bake lane lands AFTER the owner grants O-05, the
+     RC must be rebuilt before publish (one deterministic step), so it is
+     strictly cheaper to land the bake lane BEFORE the publish window clears.
+
 ### Run 1 — 2026-11-29 (board t_2c9f51a4) — GATE LANE, partial progress
 - **Gate repaired (commit d6bb9f66), 3 defects, each unit-tested in
   scripts/test_check_ru_stress_paradigm.py:**
