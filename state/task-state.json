@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-11-30",
-  "active_task": null,
+  "active_task": "FIX-M8-CONTENT-JA-001",
   "tasks": {
     "FIX-DRILL-TEST-DATEFLAKES-001": {
       "status": "done",
@@ -4355,10 +4355,10 @@
       ]
     },
     "FIX-M8-CONTENT-JA-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "in_progress",
+      "attempts": 2,
       "updated": "2026-11-30",
-      "notes": "P2 from LEARNER-REVIEW-M8-001 M8-D-008..023: sixteen served JA defects (wrong-reading とうか/ほけんじょう/のうほうしょ/さげん, non-words とらいおん/ちゅ/ぱてん/ますーじ/きょうふきん, 気を中止します frame x2, きお/さいてい きお truncations WITH baked audio manifest, コーヒーは国がありますか coinage). Fix lane only, publish owner-gated. Board t_605dfa05.",
+      "notes": "P2 from LEARNER-REVIEW-M8-001 M8-D-008..023: sixteen served JA defects (wrong-reading とうか/ほけんじょう/のうほうしょ/さげん, non-words とらいおん/ちゅ/ぱてん/ますーじ/きょうふきん, 気を中止します frame x2, きお/さいてい きお truncations WITH baked audio manifest, コーヒーは国がありますか coinage). Fix lane only, publish owner-gated. Board t_605dfa05. | Run 2 in flight (attempt-1 hit iteration cap at WIP-comment; takeover executing frozen recipe): 16 rows fixed at pack source, 13 clips re-baked + ASR gate 13/13 PASS, tooka rescued via serena pass@5 (owner drill-clip voice-mix allowance), words.jsonl re-timed, pack 0.4.10->0.4.11.",
       "evidence": [
         "state/evidence/LEARNER-REVIEW-M8-001/defect-ledger.md",
         "state/evidence/LEARNER-REVIEW-M8-001/review/tally.json"

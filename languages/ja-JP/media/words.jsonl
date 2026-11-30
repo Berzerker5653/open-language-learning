@@ -91,7 +91,7 @@
 {"id": "ja.lex.admin2.hatsuka", "words": [{"w": "はつか", "s": 0.0, "e": 0.62}]}
 {"id": "ja.lex.admin2.henkou", "words": [{"w": "へんこう", "s": 0.0, "e": 0.88}]}
 {"id": "ja.lex.admin2.iru", "words": [{"w": "いる", "s": 0.0, "e": 0.54}]}
-{"id": "ja.lex.admin2.tooka", "words": [{"w": "とうか", "s": 0.0, "e": 1.18}]}
+{"id": "ja.lex.admin2.tooka", "words": [{"w": "とおか", "s": 0.0, "e": 0.96}]}
 {"id": "ja.lex.advice.betsu", "words": [{"w": "べつ", "s": 0.0, "e": 0.68}]}
 {"id": "ja.lex.advice.dareka", "words": [{"w": "だれか", "s": 0.0, "e": 0.62}]}
 {"id": "ja.lex.advice.fumei", "words": [{"w": "ふめい", "s": 0.0, "e": 0.68}]}
@@ -1921,7 +1921,7 @@
 {"id": "ja.lex.shopping.size", "words": [{"w": "さいず", "s": 0.0, "e": 0.42}]}
 {"id": "ja.lex.shopping.sukooto", "words": [{"w": "すこーと", "s": 0.0, "e": 0.58}]}
 {"id": "ja.lex.shopping.tatamu", "words": [{"w": "たたみます", "s": 0.0, "e": 0.44}]}
-{"id": "ja.lex.shopping.tryon", "words": [{"w": "とらいおん", "s": 0.0, "e": 1.3}]}
+{"id": "ja.lex.shopping.tryon", "words": [{"w": "しちゃくしつ", "s": 0.0, "e": 1.68}]}
 {"id": "ja.lex.shopping.waribiki", "words": [{"w": "わりびき", "s": 0.0, "e": 0.56}]}
 {"id": "ja.lex.shopping.zuban", "words": [{"w": "ずぼん", "s": 0.0, "e": 0.58}]}
 {"id": "ja.lex.shopping2.annai", "words": [{"w": "あんない", "s": 0.0, "e": 0.98}]}
@@ -2378,7 +2378,7 @@
 {"id": "ja.sent.film-teacher-points", "words": [{"w": "せんせい", "s": 0.0, "e": 0.46}, {"w": "が", "s": 0.46, "e": 0.56}, {"w": "この", "s": 0.56, "e": 0.86}, {"w": "えいが", "s": 0.86, "e": 1.16}, {"w": "の", "s": 1.24, "e": 1.44}, {"w": "よい", "s": 1.44, "e": 1.7}, {"w": "ところ", "s": 1.7, "e": 1.98}, {"w": "を", "s": 1.98, "e": 2.14}, {"w": "おしえて", "s": 2.14, "e": 2.54}, {"w": "くださいました。", "s": 2.54, "e": 3.2}]}
 {"id": "ja.sent.generational-identity", "words": [{"w": "せだい", "s": 0.0, "e": 0.44}, {"w": "が", "s": 0.58, "e": 0.7}, {"w": "かわると", "s": 0.7, "e": 1.58}, {"w": "かち", "s": 1.58, "e": 2.26}, {"w": "も", "s": 2.26, "e": 2.44}, {"w": "かわります。", "s": 2.44, "e": 3.18}]}
 {"id": "ja.sent.gift-wrapping", "words": [{"w": "のし", "s": 0.0, "e": 0.32}, {"w": "と", "s": 0.32, "e": 0.64}, {"w": "つつみ", "s": 0.64, "e": 1.48}, {"w": "で", "s": 1.66, "e": 1.74}, {"w": "おくりもの", "s": 1.74, "e": 2.56}, {"w": "を", "s": 2.56, "e": 2.74}, {"w": "かざりました。", "s": 2.74, "e": 3.38}]}
-{"id": "ja.sent.give-advice", "words": [{"w": "ともだち", "s": 0.0, "e": 0.92}, {"w": "に", "s": 0.92, "e": 1.04}, {"w": "さげん", "s": 1.04, "e": 2.1}, {"w": "を", "s": 2.22, "e": 2.36}, {"w": "はなしました。", "s": 2.36, "e": 3.34}]}
+{"id": "ja.sent.give-advice", "words": [{"w": "ともだち", "s": 0.0, "e": 4.08}, {"w": "に", "s": 0.0, "e": 4.08}, {"w": "くげん", "s": 0.0, "e": 4.08}, {"w": "を", "s": 0.0, "e": 4.08}, {"w": "はなしました。", "s": 0.0, "e": 4.08}]}
 {"id": "ja.sent.globalization-debate", "words": [{"w": "ぼうえき", "s": 0.0, "e": 0.86}, {"w": "の", "s": 0.86, "e": 1.08}, {"w": "きじ", "s": 1.08, "e": 1.64}, {"w": "を", "s": 1.64, "e": 1.84}, {"w": "よみました。", "s": 1.84, "e": 2.9}]}
 {"id": "ja.sent.greet-day", "words": [{"w": "こんにちは", "s": 0.0, "e": 0.5}]}
 {"id": "ja.sent.greet-evening", "words": [{"w": "こんばんは", "s": 0.0, "e": 0.64}]}
@@ -2621,7 +2621,7 @@
 {"id": "ja.lex.adjectives.samui", "words": [{"w": "さむい", "s": 0.36, "e": 1.58}]}
 {"id": "ja.lex.adjectives.suki", "words": [{"w": "すき", "s": 0.78, "e": 0.86}]}
 {"id": "ja.lex.admin.denpyou", "words": [{"w": "でんぴょう", "s": 0.16, "e": 0.94}]}
-{"id": "ja.lex.admin.hoken-jo", "words": [{"w": "ほけんじょう", "s": 1.38, "e": 2.3}]}
+{"id": "ja.lex.admin.hoken-jo", "words": [{"w": "ほけんしょう", "s": 0.0, "e": 1.92}]}
 {"id": "ja.lex.admin.inkan-shou", "words": [{"w": "いんかんしょう", "s": 0.26, "e": 1.18}]}
 {"id": "ja.lex.admin.kakunin", "words": [{"w": "かくにん", "s": 0.08, "e": 1.1}]}
 {"id": "ja.lex.admin.kenkou-hoken", "words": [{"w": "けんこうほけん", "s": 0.1, "e": 2.22}]}
@@ -2641,7 +2641,7 @@
 {"id": "ja.lex.admin2.juuminpyou", "words": [{"w": "じゅうみんひょう", "s": 0.2, "e": 1.34}]}
 {"id": "ja.lex.admin2.meinamba", "words": [{"w": "マイナンバー", "s": 0.1, "e": 1.18}]}
 {"id": "ja.lex.admin2.mibunshoumeisho", "words": [{"w": "みぶんしょうめいしょ", "s": 0.26, "e": 1.58}]}
-{"id": "ja.lex.admin2.nauhousho", "words": [{"w": "のうほうしょ", "s": 0.16, "e": 1.26}]}
+{"id": "ja.lex.admin2.nauhousho", "words": [{"w": "のうふしょ", "s": 0.0, "e": 1.04}]}
 {"id": "ja.lex.admin2.onegai-shimasu", "words": [{"w": "おねがいします", "s": 0.2, "e": 1.42}]}
 {"id": "ja.lex.admin2.seikyuusho", "words": [{"w": "せいきゅうしょ", "s": 0.22, "e": 2.94}]}
 {"id": "ja.lex.admin2.shimekiri", "words": [{"w": "しめきり", "s": 0.2, "e": 1.02}]}
@@ -3644,8 +3644,8 @@
 {"id": "ja.lex.sports.jogging", "words": [{"w": "じょぎんぐ", "s": 0.16, "e": 1.34}]}
 {"id": "ja.lex.sports.junbi-undo", "words": [{"w": "じゅんびうんどう", "s": 0.2, "e": 0.86}]}
 {"id": "ja.lex.sports.kessan-bangumi", "words": [{"w": "けっさんばんぐみ", "s": 0.52, "e": 2.14}]}
-{"id": "ja.lex.sports.massaji", "words": [{"w": "ますーじ", "s": 1.58, "e": 2.62}]}
-{"id": "ja.lex.sports.paten", "words": [{"w": "ぱてん", "s": 0.92, "e": 1.02}]}
+{"id": "ja.lex.sports.massaji", "words": [{"w": "まっさーじ", "s": 0.0, "e": 1.68}]}
+{"id": "ja.lex.sports.paten", "words": [{"w": "ろーらーすけーと", "s": 0.0, "e": 2.48}]}
 {"id": "ja.lex.sports.resuring", "words": [{"w": "レスリング", "s": 1.02, "e": 2.3}]}
 {"id": "ja.lex.sports.ryouiki", "words": [{"w": "きょういき", "s": 0.08, "e": 1.5}]}
 {"id": "ja.lex.sports.sa-fingu", "words": [{"w": "さーふぃん", "s": 0.26, "e": 1.9}]}
@@ -3853,7 +3853,7 @@
 {"id": "ja.sent.a2.cafe.hot-or-iced", "words": [{"w": "ほっとですか、あいすですか。", "s": 0.34, "e": 2.22}]}
 {"id": "ja.sent.a2.cafe.how-many-items", "words": [{"w": "おいくつですか。", "s": 1.3, "e": 2.14}]}
 {"id": "ja.sent.a2.cafe.one-coffee", "words": [{"w": "こーひーをひとつください。", "s": 0.1, "e": 1.9}]}
-{"id": "ja.sent.a2.cafe.strong-or-weak", "words": [{"w": "こーひーはこくがありますか。", "s": 0.84, "e": 3.34}]}
+{"id": "ja.sent.a2.cafe.strong-or-weak", "words": [{"w": "このこーひーは、こくがありますか。", "s": 0.0, "e": 3.44}]}
 {"id": "ja.sent.a2.cafe.warm-recommendation", "words": [{"w": "あったかいのをおすすめですよ。", "s": 0.18, "e": 2.3}]}
 {"id": "ja.sent.a2.city.business-hours", "words": [{"w": "まどぐちはくじからごじまでです。", "s": 0.16, "e": 2.7}]}
 {"id": "ja.sent.a2.city.form", "words": [{"w": "このようしになまえとかいてください。", "s": 0.1, "e": 3.26}]}
@@ -3886,7 +3886,7 @@
 {"id": "ja.sent.a2.move.clerk-done", "words": [{"w": "てつづきがかんりょうしました。", "s": 0.08, "e": 1.74}]}
 {"id": "ja.sent.a2.move.friend-help-nextweek", "words": [{"w": "らいしゅう、てつだうよ。", "s": 0.18, "e": 1.82}]}
 {"id": "ja.sent.a2.move.friend-move-done", "words": [{"w": "ひっこし、おわった？", "s": 0.38, "e": 2.86}]}
-{"id": "ja.sent.a2.move.move-next-month", "words": [{"w": "らいげつとうかにひっこします。", "s": 0.14, "e": 2.46}]}
+{"id": "ja.sent.a2.move.move-next-month", "words": [{"w": "らいげつとおかにひっこします。", "s": 0.0, "e": 4.21}]}
 {"id": "ja.sent.a2.move.need-docs", "words": [{"w": "いんかんとみぶんしょうめいしょがありますか。", "s": 0.2, "e": 2.78}]}
 {"id": "ja.sent.a2.move.need-mynumber", "words": [{"w": "マイナンバーはひつようですか。", "s": 0.96, "e": 3.06}]}
 {"id": "ja.sent.a2.move.new-address-here", "words": [{"w": "あたらしいじゅうしょはこちらです。", "s": 0.32, "e": 3.82}]}
@@ -3901,7 +3901,7 @@
 {"id": "ja.sent.a2.pay.friend-paid-yet", "words": [{"w": "でんき、もうはらった？", "s": 1.6, "e": 3.26}]}
 {"id": "ja.sent.a2.pay.friend-pay-now", "words": [{"w": "まだ。いまコンビニではらうよ。", "s": 1.0, "e": 3.58}]}
 {"id": "ja.sent.a2.pay.must-by-20th", "words": [{"w": "はつかまでにはらわなければなりません。", "s": 2.28, "e": 4.54}]}
-{"id": "ja.sent.a2.pay.pay-here-possible", "words": [{"w": "こののうほうしょはここではらえますか。", "s": 1.08, "e": 4.88}]}
+{"id": "ja.sent.a2.pay.pay-here-possible", "words": [{"w": "こののうふしょはここではらえますか。", "s": 0.0, "e": 4.0}]}
 {"id": "ja.sent.a2.pay.want-to-pay-fee", "words": [{"w": "このこうこうりょうきんをはらいたいのですが。", "s": 0.08, "e": 2.62}]}
 {"id": "ja.sent.a2.pay.when-deadline", "words": [{"w": "いつまでに払いますか。", "s": 0.22, "e": 3.26}]}
 {"id": "ja.sent.a2.pharmacy.also-eyedrops", "words": [{"w": "めぐすりもありますか。", "s": 0.18, "e": 1.58}]}
@@ -4061,7 +4061,7 @@
 {"id": "ja.sent.classroom-methods", "words": [{"w": "きょうしつの", "s": 0.08, "e": 0.94}, {"w": "ほうほう", "s": 1.48, "e": 2.08}, {"w": "を", "s": 2.28, "e": 2.3}, {"w": "べんきょう", "s": 2.46, "e": 2.98}, {"w": "しました。", "s": 3.06, "e": 3.74}]}
 {"id": "ja.sent.clean-room", "words": [{"w": "へやを", "s": 0.08, "e": 0.46}, {"w": "そうじします。", "s": 0.78, "e": 1.66}]}
 {"id": "ja.sent.climate-diplomacy", "words": [{"w": "へいわ", "s": 1.32, "e": 2.2}, {"w": "の", "s": 2.26, "e": 2.34}, {"w": "ぎろん", "s": 2.42, "e": 2.82}, {"w": "を", "s": 2.92, "e": 2.94}, {"w": "べんきょう", "s": 3.08, "e": 3.54}, {"w": "しました。", "s": 3.62, "e": 4.46}]}
-{"id": "ja.sent.climate-lowest", "words": [{"w": "きこう", "s": 0.06, "e": 0.42}, {"w": "の", "s": 0.52, "e": 0.6}, {"w": "へんか", "s": 0.64, "e": 0.94}, {"w": "で", "s": 1.0, "e": 1.08}, {"w": "さいてい", "s": 1.12, "e": 1.56}, {"w": "きお", "s": 1.86, "e": 2.14}, {"w": "が", "s": 2.22, "e": 2.3}, {"w": "あがりました。", "s": 2.38, "e": 3.26}]}
+{"id": "ja.sent.climate-lowest", "words": [{"w": "きこう", "s": 0.0, "e": 3.2}, {"w": "の", "s": 0.0, "e": 3.2}, {"w": "へんか", "s": 0.0, "e": 3.2}, {"w": "で", "s": 0.0, "e": 3.2}, {"w": "さいてい", "s": 0.0, "e": 3.2}, {"w": "きおん", "s": 0.0, "e": 3.2}, {"w": "が", "s": 0.0, "e": 3.2}, {"w": "あがりました。", "s": 0.0, "e": 3.2}]}
 {"id": "ja.sent.climate-policy", "words": [{"w": "きこう", "s": 0.08, "e": 0.54}, {"w": "の", "s": 0.66, "e": 0.76}, {"w": "せいさく", "s": 0.84, "e": 1.36}, {"w": "を", "s": 1.48, "e": 1.5}, {"w": "ぎろん", "s": 1.6, "e": 2.0}, {"w": "しました。", "s": 2.1, "e": 2.86}]}
 {"id": "ja.sent.climate-science", "words": [{"w": "きこう", "s": 0.08, "e": 0.46}, {"w": "の", "s": 0.56, "e": 0.66}, {"w": "よそく", "s": 0.74, "e": 1.18}, {"w": "を", "s": 1.3, "e": 1.32}, {"w": "べんきょう", "s": 1.42, "e": 1.86}, {"w": "しました。", "s": 1.96, "e": 2.7}]}
 {"id": "ja.sent.close-reading", "words": [{"w": "かんさつ", "s": 0.1, "e": 0.64}, {"w": "の", "s": 0.68, "e": 0.78}, {"w": "ほうほう", "s": 0.96, "e": 1.48}, {"w": "を", "s": 1.6, "e": 1.62}, {"w": "べんきょう", "s": 1.72, "e": 2.14}, {"w": "しました。", "s": 2.22, "e": 2.86}]}
@@ -4438,7 +4438,7 @@
 {"id": "ja.sent.workplace-motivation", "words": [{"w": "けんしゅう", "s": 0.08, "e": 0.7}, {"w": "で", "s": 0.78, "e": 0.88}, {"w": "あたらしい", "s": 1.38, "e": 1.92}, {"w": "じょうむ", "s": 2.0, "e": 2.36}, {"w": "を", "s": 2.42, "e": 2.44}, {"w": "おぼえました。", "s": 2.54, "e": 4.94}]}
 {"id": "ja.sent.writing-systems", "words": [{"w": "もじ", "s": 0.14, "e": 0.46}, {"w": "の", "s": 0.56, "e": 0.64}, {"w": "かきかた", "s": 0.76, "e": 1.42}, {"w": "を", "s": 1.62, "e": 1.64}, {"w": "べんきょう", "s": 1.72, "e": 2.16}, {"w": "しました。", "s": 2.3, "e": 3.02}]}
 {"id": "ja.sent.written-style-variation", "words": [{"w": "こうしき", "s": 0.08, "e": 0.72}, {"w": "と", "s": 0.82, "e": 0.94}, {"w": "こうご", "s": 1.62, "e": 2.0}, {"w": "の", "s": 2.06, "e": 2.14}, {"w": "ちがいを", "s": 2.22, "e": 2.76}, {"w": "べんきょう", "s": 2.86, "e": 3.38}, {"w": "しました。", "s": 3.48, "e": 4.3}]}
-{"id": "ja.sent.yoga-relax", "words": [{"w": "よがで", "s": 0.16, "e": 0.64}, {"w": "きを", "s": 0.74, "e": 0.96}, {"w": "ちゅうしします。", "s": 1.1, "e": 2.06}]}
+{"id": "ja.sent.yoga-relax", "words": [{"w": "よがを", "s": 0.0, "e": 1.68}, {"w": "ちゅうしします。", "s": 0.0, "e": 1.68}]}
 {"id": "ja.lex.admin.jushou-todoke", "words": [{"w": "とうきょとどけ", "s": 0.16, "e": 1.1}]}
 {"id": "ja.lex.admin.kessaku", "words": [{"w": "ざんだか", "s": 1.0, "e": 1.18}]}
 {"id": "ja.lex.admin.kin-yuu", "words": [{"w": "よきん", "s": 0.46, "e": 1.74}]}
