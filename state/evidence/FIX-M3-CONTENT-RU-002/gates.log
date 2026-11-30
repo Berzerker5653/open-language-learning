@@ -15,3 +15,10 @@ tokens checked: 5243  {'SUPPORTED': 4492, 'UNVERIFIED': 625, 'SUSPECT': 45, 'VIO
 gate OK: 0 new violations (81 allowlisted)
 unit tests OK
 PASS: ru stress-vs-paradigm gate
+2026-11-29T21:48:41-07:00
+RUN 3 (t_fe3fdea1): verified-placement sidecar mechanism (scripts/data/ru-stress-verified.jsonl + gate consult + unit tests) — 16 externally-cited licences, class VERIFIED (distinct from SUPPORTED), lemma-scoped rows refuse a wrong taught lexeme
+before: tokens 5243 {SUPPORTED 4492 UNVERIFIED 625 SUSPECT 45 VIOLATION 81}  allowlist 81 (78 unique)
+after:  tokens 5243 {SUPPORTED 4492 UNVERIFIED 625 SUSPECT 45 VERIFIED 23 VIOLATION 58}  allowlist 58 (33 unique); 23 rows retired, 0 new violations
+external spot-checks: state/evidence/FIX-M3-CONTENT-RU-002/external-spotcheck-2026-11-29-run3.md (gramota paced fetches; wiktionary useless for inflected forms; законопроект/маловероятный 429 retries RESOLVED as row errors)
+lane gates: scripts/test_check_ru_stress_paradigm.py -> unit tests OK / table invariant OK (104239 surfaces, 11 ground-truth rows) / gate OK 0 new violations (58 allowlisted)
+pack rows/audio: NOT touched this run (no pack content change -> no dev-pack install test required, no bake, no republish posture change)

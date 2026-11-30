@@ -111,6 +111,75 @@ new archive (see lts-pack-audio-qa pack-release-publication reference).
   restore fails on push until owner approves republish; reported honestly,
   not hidden).
 
+### Run 3 — 2026-11-29 (board t_fe3fdea1) — VERIFIED-PLACEMENT SIDECAR, allowlist 81→58
+
+- **Mechanism shipped** (card-sanctioned "grow the gate"):
+  `scripts/data/ru-stress-verified.jsonl` — one curated row per adjudicated
+  surface `{token, lemma, source, url, checked_at, note}`.
+  `load_verified()`/`verified_hit()` key it by the SAME metric as the table
+  (`split_accent`), so no hand-computed placement index can enter the file.
+  The gate consults it only on the two paths that used to go VIOLATION
+  (unattested placement in `check_token`; wrong-head attribution in
+  `check_reading`) and reports a **fourth class `VERIFIED`** — never folded
+  into `SUPPORTED`, never silent. A row with an explicit `lemma` licenses
+  ONLY that taught lexeme in the reading path (a wrong-lexeme reading of the
+  same surface still goes VIOLATION, and the row can never fire in the token
+  path where the lexeme is unknown); `"lemma": "*"` licenses the surface
+  anywhere. Load FAILs on a row missing `source`/`url`/`checked_at` — an
+  uncited licence cannot be committed (M4-D-012 enforced in code, unit-tested).
+- Allowlist **81 → 58 rows / 33 unique tokens** (was 156 → 93 → 81 in runs
+  1–2). 23 rows retired under 16 licences, each with its external citation;
+  ZERO new violations; UNVERIFIED 625 / SUSPECT 45 unchanged and still visible.
+  Evidence: state/evidence/FIX-M3-CONTENT-RU-002/
+  external-spotcheck-2026-11-29-run3.md + gates.log RUN 3 block.
+- **Source-reliability findings (save a future run the dead end):** gramota
+  paced fetches (curl + browser UA + 8–20 s backoff) are the working external
+  source; its marked headword needs the `законопро / е́ / кт` fragment-join
+  before matching. **ru.wiktionary.org has NO stress for inflected forms**
+  («необходимо указать ударение» / cat `Словоформы без ударения/ru`) — it is
+  lemma-only; do not spend a run probing it for.participle/Case forms.
+- **RUN 2's three 429 retries RESOLVED:** `хлеба́` = row CORRECT (gramota
+  marked hit + GEN-sg context `бато́н хлеба́`) → retired; `законопрое́кт` and
+  `маловероя́тный` = **ROW ERRORS confirmed by gramota paradigms**, still
+  allowlisted because the bake lane owns row+audio changes.
+- **NOT retired on a guess (RUN 4 list).**
+  1. Paced-gramota retries (expected artifacts of the two families already
+     licensed — participle-head-vs-pymorphy-lemma and paradigm/predicative):
+     `флуктуа́ция` (lemma `флуктуация`), `гаранти́рованный` (`гарантировать`),
+     `сде́ржанный` (`сдержать`), `зелено́`*, `да́нные` (`дать`), `ну́жен`
+     (`нужный`), `отли́в` (`отлить`), `заме́р` (`замереть`), `по́зже`
+     (`поздний`), `ра́ньше` (`ранний`), `ста́рше` (`старший`), `ка́жется`
+     (`казаться`), `полномóчия` (`полномочие`).  (*`зелено́` is a
+     content-parity SENTENCE token → needs a `"lemma": "*"` row, not a
+     lemma-scoped one.)
+  2. **SOURCE DISPUTES held back on purpose:** `короче́`, `слаще́` — gramota
+     backs the rows, Zalizniak-2010 quotes `коро́че`/`сла́ще`. The RUN 2
+     handoff demanded a SECOND orthoepic source before licensing one norm
+     over the other; two mirrors were unreachable this run. Licensing off one
+     dictionary is exactly what M4-D-012 forbids → still allowlisted.
+     (`шире́` retired: gramota itself cites BOTH variants — a variant licence,
+     not a dispute call.)
+  3. **`уста́в` needs a teaching-context decision, not a dictionary**: the
+     entry `ru.lex.critical3.ustav` has no gloss and unit 476-critical3-07
+     gives no hint, so charter (у́став) vs the устать converb is undetermined.
+     Probably a ROW ERROR → `у́став`, but confirm the intended sense first.
+- **RUN 4 ORDER OF WORK** (unchanged shape, minus what this run consumed):
+  (a) the paced-gramota retry list above → sidecar rows; (b) resolve the two
+  comparative disputes with a second orthoepic authority; (c) the ROW+bake
+  lane for the confirmed row errors — При́вет→приве́т, Се́годня→сего́дня,
+  У́рок→уро́к, Ябло́ко→я́блоко, го́рячий→горя́чий, мо́локо→молоко́,
+  мо́лочный→моло́чный, Вечеро́м→ве́чером, хо́лодное→холо́дное, са́хара→сахара́
+  (GEN-sg context now confirmed), постмо́дерн→постмодéрн,
+  маловеро́ятный→маловероя́тный (gramota-confirmed), антиутопи́я→антиуто́пия,
+  законопро́ект→законопрое́кт (gramota-confirmed), марке́р→ма́ркер,
+  антиге́рой→антигеро́й-form, `уста́в`→(after (3)), `я́иц`→`яи́ц` — sweep
+  sentences/entries.jsonl + content-parity-*/journeys-*.jsonl + media
+  words/labels, re-align cloze_targets verbatim, re-bake with manifest
+  atomicity (M2-D-011) + ASR + hash verify + desktop dev-pack install test
+  (allowed_vocab rule); (d) task-state stays open until the allowlist is 0.
+- No pack rows, media, or audio were touched in run 3 → no bake, no dev-pack
+  install test needed, republish posture unchanged (unchanged from run 2).
+
 ### Run 1 — 2026-11-29 (board t_2c9f51a4) — GATE LANE, partial progress
 - **Gate repaired (commit d6bb9f66), 3 defects, each unit-tested in
   scripts/test_check_ru_stress_paradigm.py:**
