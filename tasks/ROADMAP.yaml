@@ -4471,6 +4471,18 @@ tasks:
   - "residual-uncertainty manifest shipped; LEARNER-REVIEW-M8-001 created with this same contract"
   - "gates.log under state/evidence/LEARNER-REVIEW-M7-001/"
   required_for_desktop_1_0: false
+- id: RU-ASR-REPAIR-001
+  milestone: M11
+  priority: P2
+  title: Two stable-garbled ru sentence clips served in month 6 (ru.sent.cp.p18/p21, double-audit stable ratios 0.72/0.74) + duration-suspect p20 + short-clip hallucination est
+  dependencies: []
+  read_first:
+  - state/notes/RU-ASR-REPAIR-001.md
+  acceptance:
+  - "p18 and p21 pass the production ASR gate on a fresh take (bestof ladder; no atempo); stubborn-at-K stays original and lands in the native-audition queue"
+  - "manifest rows updated per schema law; russian_contrast pack-build test green; version bump + verification grep"
+  - "publishing owner-gated (fix lane only); gates.log under state/evidence/RU-ASR-REPAIR-001/"
+  required_for_desktop_1_0: false
 - id: PNPM-AUDIT-MINIMATCH-001
   milestone: M10
   priority: P3
@@ -4780,6 +4792,7 @@ execution_scope:
   - FIX-M5-CONTENT-JA-001
   - FIX-M6-CONTENT-JA-001
   - LEARNER-REVIEW-M7-001
+  - RU-ASR-REPAIR-001
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001
   - MYWORDS-ADD-COMPACT-001

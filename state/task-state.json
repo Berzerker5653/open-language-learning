@@ -4244,6 +4244,16 @@
       "evidence": [
         "state/notes/LEARNER-REVIEW-M7-001.md"
       ]
+    },
+    "RU-ASR-REPAIR-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-29",
+      "notes": "P2 from LEARNER-REVIEW-M6-001 M6-D-014: two double-audit-stable garbled ru sentence clips (ru.sent.cp.p18 ratio 0.72, p21 ratio 0.74) served in month 6 + duration-suspect p20 + est short-clip hallucination. Bestof ladder repair, native audition fallback, owner-gated publish. Board t_08628a54.",
+      "evidence": [
+        "state/notes/RU-ASR-REPAIR-001.md",
+        "state/evidence/LEARNER-REVIEW-M6-001/sim/asr-ru-recheck.jsonl"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

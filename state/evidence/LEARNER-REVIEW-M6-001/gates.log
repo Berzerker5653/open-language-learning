@@ -99,5 +99,17 @@ start: a18f78bc. All gates are review-tooling gates — no lane gates apply
   synced into the lane (M5 pitfall retired).
 - PILOT: 20/20 ru pilot rows landed and passed (`asr-ru-pilot.jsonl`) before
   the full chain; `CUDA_VISIBLE_DEVICES=''` set in the runner.
-- FULL CHAIN (run-full.sh; ru → ja sequential, 8 workers): (fill at finish:
-  ru rows/ok/flag, ja rows/ok/flag, sha256s, flag classification → M6-D-014..016)
+- FULL CHAIN (run-full.sh; ru → ja sequential, 8 workers; ru DONE ~20:4x,
+  ja DONE ~22:3x local): ru **1060/1060 rows: 1056 ok / 4 flagged** (sha256
+  8bc88b878e2f…, 2 rescued); ja **1124/1124 rows: 1037 ok / 87 flagged**
+  (69 MISMATCH + 18 duration-suspect, 7.7% vs M5 8.5%; sha256 7bdb45d7c678…,
+  11 rescued, 0 check-errors — jmdict sidecar synced, M5 pitfall retired).
+- DOUBLE AUDIT (skill rule): the 4 ru flags re-gated (`asr-ru-recheck.jsonl`)
+  — 3 reproduced STABLE (not jitter): ru.sent.cp.p18 0.72 + p21 0.74 = genuine
+  garble candidates → **RU-ASR-REPAIR-001 (t_08628a54)**; ru.lex.family.est =
+  known short-clip hallucination class (advisory). p20 duration-suspect rides
+  the repair card. JA flags = advisory classes only (human JA audio QA retired
+  by owner, R-11 posture): kanji-orthography folding, loanword vowel folds,
+  short-kana hallucinations, stretched single words.
+- CONFIRMED audio↔transcript defects this month: **2** (both RU, both named-
+  carded). Totals + classification in defect-ledger.md M6-D-014..016.
