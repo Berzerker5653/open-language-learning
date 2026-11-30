@@ -4199,13 +4199,15 @@
       ]
     },
     "FIX-RU-STRESS-TABLE-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-11-29",
-      "notes": "P1 from M5-D-006: vendored ru-stress-paradigm.json.gz positions scheme corrupt (вода=[[4]]); check-ru-stress-paradigm gate INVALID incl. historical 156-violation baseline. Rebuild from Zalizniak source w/ invariant test; re-baseline once; spot-audit M4/M5 confirmations.",
+      "notes": "P1 from M5-D-006 SHIPPED (board t_35012b8b). RCA: the corruption was REAL for both historical tables (RUN-0 d6cd165c: 3997 placements landing on consonants incl. запчасть [[6]], экосистема [[9]] — the M4 156-violation baseline era; RUN-1 d6bb9f66: 3234 remaining) and was ALREADY fixed+rebuilt by FIX-M3-CONTENT-RU-002 RUN 2 (d7de48f7) ~2.5h before this card opened; the card premise вода=[[4]] \"impossible\" was a scheme misread — placements are 1-based CHAR indexes of the stressed vowel in the stripped base (вода́ -> а at char 4), never vowel-count indexes. Verified: fresh --build-table from pinned c39322c is BYTE-IDENTICAL to the vendored table (payload sha256 eac18e38...) -> the vendored table IS the rebuild; zero content change. Permanent guard: table_invariant() in the CI battery test (vowel-landing + dual-stress expansion + placement_heads-subset invariants; 11 externally hand-checked ground-truth rows; teeth-asserts reject the historical corruption shapes). --check ONCE: NEW BASELINE 81 allowlisted / 0 new / 5243 tokens (was 156 on the corrupt table; do not compare). SPOT AUDIT: LOUD FLIP — запчасть was a GATE ARTIFACT, served запча́сть norm-correct (gramota paradigm + wikt IPA [ˌzapˈt͡ɕæsʲtʲ]); я́иц confirmation stands; короче́/шире́/слаще́ stand as gate violations vs the pinned source (SOURCE DISPUTE/variant-norm vs modern norms, RUN 2 posture unchanged). Table is authority again for RU stress adjudication alongside external dicts; M6 gate condition satisfied.",
       "evidence": [
         "state/notes/FIX-RU-STRESS-TABLE-001.md",
-        "state/evidence/LEARNER-REVIEW-M5-001/review/EXTERNAL-SPOTCHECK.md"
+        "state/evidence/FIX-RU-STRESS-TABLE-001/rca.md",
+        "state/evidence/FIX-RU-STRESS-TABLE-001/gates.log",
+        "state/evidence/FIX-RU-STRESS-TABLE-001/spot-audit.md"
       ]
     },
     "FIX-M5-CONTENT-JA-001": {

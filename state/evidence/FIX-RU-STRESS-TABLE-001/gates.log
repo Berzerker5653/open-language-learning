@@ -1,0 +1,69 @@
+# FIX-RU-STRESS-TABLE-001 — gates.log (single --check run per contract)
+
+Worker: board t_35012b8b, 2026-11-29 (MST). Repo HEAD at start: ced79082.
+Environment: /home/hunter/game-dev/LTS/.venv/bin/python = Python 3.14.10.
+
+## 1. Rebuild from the pinned Zalizniak source (provenance verification)
+
+    $ git clone https://github.com/gramdict/zalizniak-2010.git   # checkout c39322c ("Второе ударение в И́шта́р")
+    $ .venv/bin/python scripts/check-ru-stress-paradigm.py --build-table \
+        --checkout <clone>/dictionary --out <scratch>/table-rebuilt.json.gz
+    wrote <scratch>/table-rebuilt.json.gz: 104239 surfaces, 105401 heads, 109866 dict lines
+
+Decompressed JSON payload sha256 — committed vs rebuilt:
+
+    eac18e3835450efbcf4fbc7a3c00a3a5b86e5503a57b89348a6f8ed506551a05  scripts/data/ru-stress-paradigm.json.gz (payload)
+    eac18e3835450efbcf4fbc7a3c00a3a5b86e5503a57b89348a6f8ed506551a05  table-rebuilt.json.gz (payload)
+
+IDENTICAL. (The gzip *container* hashes differ only via embedded mtime:
+vendored file sha256 33eace22684d… vs rebuilt container 64e1447b4ed9….)
+All semantic keys (format/source/license_posture/lines/positions/placement_heads/heads)
+compared EQUAL. => The vendored table IS the rebuild from source; zero content
+change, so no data commit on this card.
+
+## 2. Mechanical invariant scan (the teeth of scripts/test_check_ru_stress_paradigm.py::table_invariant)
+
+Placements landing on a NON-VOWEL of the stripped base, per table generation:
+
+    RUN 0  d6cd165c  (raw NFC-acute index)      : 3997 anomalies / 104239 surfaces
+             запчасть [[6]] (=с)  экосистема [[9]] (=м)  тотчас [[2,6]] (no singletons)
+    RUN 1  d6bb9f66  (minus preceding acutes)   : 3234 anomalies
+             запчасть [[6]]  экосистема [[9]]   (dual-stress expansion fixed)
+    RUN 2  d7de48f7  (minus all marks; vendored): 0 anomalies
+             запчасть [[5]]  экосистема [[8]]   тотчас [[2],[2,5],[5]]
+
+=> M4-era table provably corrupt; current table provably scheme-valid.
+
+## 3. Full battery, ONE run (includes the --check baseline re-run per contract)
+
+    $ .venv/bin/python scripts/test_check_ru_stress_paradigm.py
+    unit tests OK
+    table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+    wrote <tmp>/table.json.gz: 6 surfaces, 4 heads, 4 dict lines   (unit fixture, tempdir)
+    tokens checked: 5243  {'SUPPORTED': 4492, 'UNVERIFIED': 625, 'SUSPECT': 45, 'VIOLATION': 81}
+    gate OK: 0 new violations (81 allowlisted)
+    PASS: ru stress-vs-paradigm gate
+    exit=0
+
+NEW BASELINE (valid table): **81 allowlisted violations, 0 new**, over 5,243
+checked tokens (4,492 SUPPORTED / 625 UNVERIFIED / 45 SUSPECT). This replaces
+the corrupt-table "156 allowlisted violations" (RUN 0) baseline — the walk
+156 → 93 → 81 is the FIX-M3-CONTENT-RU-002 fix ladder with external spot-checks
+(state/evidence/FIX-M3-CONTENT-RU-002/external-spotcheck-2026-11-29.md).
+
+## 4. Spot audit (M4-D-003 / M5-D-003 served tokens)
+
+See spot-audit.md. Headline: one LOUD FLIP — запча́сть was a gate artifact
+(served form norm-correct per gramota/ru.wikt/Зализняк; the corrupt tables
+placed it at [[6]]); я́иц stands as a real violation; короче́/шире́/слаще́
+stand as gate violations vs the pinned source, already adjudicated SOURCE
+DISPUTE / variant-norm vs modern external norms (RUN 2 posture unchanged).
+
+## LANE GATES for this card's diff (scripts/test_check_ru_stress_paradigm.py)
+
+- python compile / lint: clean (patch lint hook, no errors)
+- the battery itself is the gate for this file: run 3 above, exit=0 (green)
+- CI wiring pre-existing: .github/workflows python battery line
+  `python scripts/test_check_ru_stress_paradigm.py` — no workflow change needed
+- no Rust / no frontend files touched → cargo/tsc/vitest lane gates N/A
+- tools/validate_handoff.py --require-explicit-ledger-records: see ledger commit
