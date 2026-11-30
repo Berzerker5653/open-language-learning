@@ -78,6 +78,41 @@ def unit_tests():
     assert lexeme_variants(an, 'дорога', 'дорогой') == set()   # ADJS bridge
     assert lexeme_variants(an, 'устав', 'устать') == set()     # GRND bridge
     assert lexeme_variants(an, 'сдержанный', 'сдержать') == set()  # PRTF/VERB
+
+    # RUN 3: the verified-placement sidecar (scripts/data/ru-stress-verified.jsonl)
+    import json
+    assert m.load_verified(os.path.join(td, 'nope.jsonl')) == {}, \
+        'the sidecar is optional; absent must not break the gate'
+    assert m.split_accent('ря́ды') == ('ряды', frozenset({2}))
+    with tempfile.TemporaryDirectory() as td2:
+        vp = os.path.join(td2, 'verified.jsonl')
+        # M4-D-012: an uncited licence row is refused at load, not silently used
+        open(vp, 'w', encoding='utf-8').write(json.dumps(
+            {'token': 'ря́ды', 'lemma': 'ряд', 'source': 'gramota.ru'}) + '\n')
+        try:
+            m.load_verified(vp)
+            raise AssertionError('sidecar row missing url/checked_at must be refused')
+        except ValueError:
+            pass
+        open(vp, 'w', encoding='utf-8').write(json.dumps(
+            {'token': 'ря́ды', 'lemma': 'ряд', 'source': 'gramota.ru',
+             'url': 'https://gramota.ru/poisk?query=ряды&mode=all', 'checked_at': '2026-11-29'},
+            ensure_ascii=False) + '\n' + json.dumps(
+            {'token': 'пе́тля', 'lemma': '*', 'source': 'gramota.ru',
+             'url': 'https://gramota.ru/poisk?query=петля&mode=all', 'checked_at': '2026-11-29'},
+            ensure_ascii=False) + '\n')
+        vm = m.load_verified(vp)
+        assert ('ряды', '2') in vm and ('петля', '2') in vm
+        # lemma-scoped row: licences ONLY its exact taught lexeme, in the
+        # reading path only (a wrong-lexeme reading stays a VIOLATION)
+        assert m.verified_hit(vm, 'ряды', frozenset({2}), 'ряд')
+        assert m.verified_hit(vm, 'ряды', frozenset({2}), 'рядовый') is None
+        assert m.verified_hit(vm, 'ряды', frozenset({2}), None) is None, \
+            'a lemma-scoped licence must not fire where the lexeme is unknown'
+        # universal row: fires in both paths; a different placement never does
+        assert m.verified_hit(vm, 'петля', frozenset({2}), None)
+        assert m.verified_hit(vm, 'петля', frozenset({2}), 'петля')
+        assert m.verified_hit(vm, 'петля', frozenset({3}), None) is None
     print('unit tests OK')
     return 0
 

@@ -47,6 +47,19 @@ Two modes:
   scripts/data/ru-stress-allowlist.jsonl lists pre-existing violations awaiting
   their own fix lane (each row: {"where","token","note"}). Fix the row, remove
   the allowlist entry; new violations cannot slip in.
+
+  VERIFIED (FIX-M3-CONTENT-RU-002 RUN 3) is a fourth, distinct class — never a
+  silent SUPPORTED. scripts/data/ru-stress-verified.jsonl is a curated,
+  externally-cited allow-LICENSE for placements the vendored Zalizniak table
+  cannot attest or attributes to the wrong head (variant heads not registered
+  as heads, paradigm-class plurals, predicatives/comparatives, and SOURCE
+  DISPUTES where modern orthoepic norm and Zalizniak-2010 differ). Per
+  M4-D-012 the table alone is never adjudication: every sidecar row carries
+  {"token","lemma","source","url","checked_at","note"} and a human/agent
+  spot-check decision, so an allowlist entry retires with provenance instead
+  of table surgery. Rows with an explicit "lemma" license ONLY that taught
+  lexeme in the reading path (a wrong-lexeme reading still goes VIOLATION);
+  rows with "lemma": "*" license the surface anywhere.
 """
 from __future__ import annotations
 import argparse, gzip, json, os, re, sys, unicodedata as ud
@@ -54,6 +67,7 @@ import argparse, gzip, json, os, re, sys, unicodedata as ud
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLE = os.path.join(ROOT, 'scripts', 'data', 'ru-stress-paradigm.json.gz')
 ALLOW = os.path.join(ROOT, 'scripts', 'data', 'ru-stress-allowlist.jsonl')
+VERIFIED = os.path.join(ROOT, 'scripts', 'data', 'ru-stress-verified.jsonl')
 PACK = os.path.join(ROOT, 'languages', 'ru-RU')
 ACUTE = '\u0301'
 TOK = re.compile(r'[а-яёА-ЯЁ\u0301\u0300-]+')
@@ -182,6 +196,46 @@ def build_table(checkout_dir, out_path):
     print(f'wrote {out_path}: {len(surface)} surfaces, {len(heads)} heads, {lines} dict lines')
 
 
+def load_verified(path=VERIFIED):
+    """FIX-M3-CONTENT-RU-002 RUN 3: curated verified-placement sidecar ->
+    {(base, placement-key): {'lemma': str|'*', 'row': dict}}.
+
+    Keyed by the SAME metric as the table (split_accent on the sidecar token),
+    so no hand-computed indices enter the file. Optional file: absent -> {}."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        base, ap = split_accent(r['token'])
+        if not base or not ap:
+            raise ValueError(f'ru-stress-verified row without stress: {r}')
+        for src in ('source', 'url', 'checked_at'):
+            if not r.get(src):
+                raise ValueError(f'ru-stress-verified row missing {src} (M4-D-012): {r}')
+        key = (base, ','.join(map(str, sorted(ap))))
+        out[key] = {'lemma': r.get('lemma', '*'), 'row': r}
+    return out
+
+
+def verified_hit(vmap, base, ap, lemma):
+    """Sidecar licence for (base, placement).
+
+    `lemma` is the taught lexeme in the reading path and None in the token
+    path. A row-scoped lemma licences ONLY its exact taught lexeme — so a
+    wrong-lexeme reading of the same surface stays a VIOLATION — and can never
+    fire from the token path where the lexeme is unknown."""
+    hit = vmap.get((base, ','.join(map(str, sorted(ap)))))
+    if hit is None:
+        return None
+    lm = hit['lemma']
+    if lm != '*' and (lemma is None or lm != lemma):
+        return None
+    return hit
+
+
 def load_table():
     with gzip.open(TABLE, 'rt', encoding='utf-8') as fh:
         d = json.load(fh)
@@ -192,6 +246,7 @@ def load_table():
 def check(venv_python_note='run under the repo venv: .venv/bin/python'):
     import pymorphy3
     surface, heads, ph = load_table()
+    vmap = load_verified()
     an = pymorphy3.MorphAnalyzer()
 
     def top_parse(base):
@@ -254,6 +309,12 @@ def check(venv_python_note='run under the repo venv: .venv/bin/python'):
         if p is not None and unverifiable_verb(p):
             findings.append(('UNVERIFIED', where, tok))
             return
+        if verified_hit(vmap, base, ap, None):
+            # RUN 3: externally-cited placement the table cannot attest
+            # (variant head, phrase stress, comparative dispute) — reported as
+            # its own class, never folded into SUPPORTED.
+            findings.append(('VERIFIED', where, tok))
+            return
         findings.append(('VIOLATION', where, tok))
 
     def check_reading(where, tok, lemma):
@@ -268,6 +329,12 @@ def check(venv_python_note='run under the repo venv: .venv/bin/python'):
         place_heads = ph.get(base, {}).get(key) or []
         if lemma is not None and place_heads and lemma not in place_heads \
                 and not any(lemma in lexvar_cached(h, lemma) for h in place_heads):
+            if verified_hit(vmap, base, ap, lemma):
+                # RUN 3: taught lexeme externally confirmed for this placement
+                # (paradigm-class plurals, predicatives, variant heads) — a
+                # distinct class, and only ever for the sidecar's exact lemma.
+                findings.append(('VERIFIED', where, f'{tok} [lemma {lemma!r}]'))
+                return
             findings.append(('VIOLATION', where, f'{tok} (placement attested only under {place_heads}, taught lexeme {lemma!r})'))
         elif len(sset) > 1:
             # homograph head pair (e.g. писа́ть vs пи́сать): taught-lexeme
