@@ -4446,7 +4446,7 @@
 {"id": "ja.lex.admin.nyuusatsu", "words": [{"w": "しゅうにゅう", "s": 2.4, "e": 2.62}]}
 {"id": "ja.lex.admin.taishu-kin", "words": [{"w": "しゅっきん", "s": 0.18, "e": 0.7}]}
 {"id": "ja.lex.body.fukatsu", "words": [{"w": "べんぴ", "s": 1.88, "e": 1.98}]}
-{"id": "ja.lex.body.fukkyuu", "words": [{"w": "かふく", "s": 1.36, "e": 2.62}]}
+{"id": "ja.lex.body.fukkyuu", "words": [{"w": "かいふく", "s": 0.0, "e": 0.8}]}
 {"id": "ja.lex.body.kaffa", "words": [{"w": "せき", "s": 0.24, "e": 0.7}]}
 {"id": "ja.lex.body.shoumyou", "words": [{"w": "しょうじょう", "s": 1.16, "e": 2.06}]}
 {"id": "ja.lex.body.taisha", "words": [{"w": "けっせき", "s": 0.08, "e": 0.86}]}

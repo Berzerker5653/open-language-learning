@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-11-30",
-  "active_task": null,
+  "active_task": "FIX-M7-CONTENT-JA-001",
   "tasks": {
     "FIX-DRILL-TEST-DATEFLAKES-001": {
       "status": "done",
@@ -4292,10 +4292,10 @@
       ]
     },
     "FIX-M7-CONTENT-JA-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "in_progress",
+      "attempts": 1,
       "updated": "2026-11-30",
-      "notes": "P2 from LEARNER-REVIEW-M7-001 M7-D-002: served row ja.lex.body.fukkyuu reads かふく for 回復 (jmdict 回復=かいふく; かふく=下腹). Fix lane only, publish owner-gated. Board t_233bedf4.",
+      "notes": "Working: row fixed at pack source (form/reading かふく→かいふく, translit unchanged), audio re-baked on ono_anna ASR-gated PASS 1.0, karaoke sidecar re-timed, pack 0.4.11→0.4.12. Board t_233bedf4. Fix lane only — publish owner-gated.",
       "evidence": [
         "state/evidence/LEARNER-REVIEW-M7-001/defect-ledger.md",
         "state/evidence/LEARNER-REVIEW-M7-001/review/EXTERNAL-SPOTCHECK.md"
