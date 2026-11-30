@@ -34,10 +34,10 @@ nodes:
   support:
     - level: 3
       kind: model
-      text: "Я хочу́ чай без са́хара. (Ya khochu chay bez sakhara.)"
+      text: "Я хочу́ чай без сахара́. (Ya khochu chay bez sakhara.)"
     - level: 5
       kind: gloss
-      text: "Say what you want with Я хочу́ … (Ya khochu ...) — 'I want …'. Reuse the pack chunk без са́хара (bez sakhara) — 'without sugar': Я хочу́ чай без са́хара — 'I want tea without sugar.'"
+      text: "Say what you want with Я хочу́ … (Ya khochu ...) — 'I want …'. Reuse the pack chunk без сахара́ (bez sakhara) — 'without sugar': Я хочу́ чай без сахара́ — 'I want tea without sugar.'"
   next:
   - ru.scenario.everyday.needs.thanks
 - id: ru.scenario.everyday.needs.thanks

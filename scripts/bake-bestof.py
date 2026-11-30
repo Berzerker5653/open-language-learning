@@ -100,11 +100,38 @@ class TtsSession:
                 return bool(ans.get("ok"))
 
 
+def take_within_duration_cap(wav: Path, text: str, lang_code: str):
+    """Duration cap must fire in take selection, not only in the audit.
+
+    Gate-defect fix (FIX-M3-CONTENT-RU-002 RUN 5, named per the GATE
+    INTEGRITY rule): bake-bestof.grade() ran segments+ASR verdict but not
+    qa-asr's duration cap, so stretched takes passed at K then failed the
+    production re-gate (observed 2026-11-30: 3 of 14 ladder passes flipped
+    to duration-suspect on re-audit). qa-asr.check() enforces the cap
+    before ASR; take selection inherits it here. Returns None on pass,
+    else a reject dict.
+    """
+    try:
+        import wave
+        with wave.open(str(wav), "rb") as w:
+            dur = w.getnframes() / float(w.getframerate())
+        cap = gate.duration_cap(text, lang_code)
+        if dur > cap:
+            return {"stage": "duration",
+                    "reasons": [f"duration-suspect ({dur:.2f}s > {cap:.2f}s cap)"]}
+    except Exception:
+        pass  # unreadable header: let segments/ASR judge, mirror check()
+    return None
+
+
 def grade(wav: Path, cid: str, text: str, lang_code: str, asr_model: str, whisper: str):
-    """Full gate: structure first (cheap, stdlib), then whisper round-trip v3."""
+    """Full gate: structure first (cheap, stdlib), then duration cap, then whisper round-trip v3."""
     srow = segmod.analyze(wav, cid, text, lang_code, 0.8, -45.0)
     if srow.get("flags"):
         return False, {"stage": "segments", "flags": srow.get("flags")}
+    rej = take_within_duration_cap(wav, text, lang_code)
+    if rej:
+        return False, rej
     p = subprocess.run([whisper, "-m", asr_model, "-l", lang_code, "-np", "-nt", str(wav)],
                        capture_output=True, text=True, timeout=300)
     heard = p.stdout.strip()

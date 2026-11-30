@@ -15,10 +15,10 @@ nodes:
   support:
     - level: 3
       kind: model
-      text: "При́вет! Как твои́ де́ла? (Privet! Kak tvoi dela?)"
+      text: "Приве́т! Как твои́ де́ла? (Privet! Kak tvoi dela?)"
     - level: 5
       kind: gloss
-      text: "Greet with the pack greetings: При́вет (Privet) — informal 'hi', or здра́вствуйте (Zdravstvuyte) — polite 'hello'. Ask with the pack line Как твои́ де́ла? (kak tvoi dela?) — 'how are you doing?'"
+      text: "Greet with the pack greetings: Приве́т (Privet) — informal 'hi', or здра́вствуйте (Zdravstvuyte) — polite 'hello'. Ask with the pack line Как твои́ де́ла? (kak tvoi dela?) — 'how are you doing?'"
   next:
   - ru.scenario.greetings.meeting.respond
   recovery:
