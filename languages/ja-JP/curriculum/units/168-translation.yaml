@@ -8,7 +8,7 @@ generation_contract:
   allowed_vocab:
   - ja.lex.communication.tsuuyaku
   - ja.lex.communication.honyaku
-  - ja.lex.communication.yakushi
+  - ja.lex.admin.yakusu
   - ja.lex.communication.translator
   - ja.lex.communication.bunkai
   - ja.sent.translate-sentence
@@ -24,7 +24,7 @@ activities:
   content_refs:
   - ja.lex.communication.tsuuyaku
   - ja.lex.communication.honyaku
-  - ja.lex.communication.yakushi
+  - ja.lex.admin.yakusu
   - ja.lex.communication.translator
   - ja.lex.communication.bunkai
   - ja.sent.translate-sentence
@@ -36,7 +36,7 @@ activities:
   content_refs:
   - ja.lex.communication.tsuuyaku
   - ja.lex.communication.honyaku
-  - ja.lex.communication.yakushi
+  - ja.lex.admin.yakusu
   - ja.lex.communication.translator
   - ja.lex.communication.bunkai
   - ja.sent.translate-sentence
@@ -47,7 +47,7 @@ activities:
   content_refs:
   - ja.lex.communication.tsuuyaku
   - ja.lex.communication.honyaku
-  - ja.lex.communication.yakushi
+  - ja.lex.admin.yakusu
   - ja.lex.communication.translator
   - ja.lex.communication.bunkai
   - ja.sent.translate-sentence
@@ -58,7 +58,7 @@ activities:
   content_refs:
   - ja.lex.communication.tsuuyaku
   - ja.lex.communication.honyaku
-  - ja.lex.communication.yakushi
+  - ja.lex.admin.yakusu
   - ja.lex.communication.translator
   - ja.lex.communication.bunkai
   - ja.sent.translate-sentence

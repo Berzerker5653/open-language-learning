@@ -7,7 +7,6 @@ estimated_minutes: 6
 generation_contract:
   allowed_vocab:
   - ja.lex.communication.hatsuon
-  - ja.lex.communication.seion
   - ja.lex.communication.akusento
   - ja.lex.communication.intoneeshon
   - ja.lex.communication.kuchi
@@ -23,7 +22,6 @@ activities:
   support_level: 5
   content_refs:
   - ja.lex.communication.hatsuon
-  - ja.lex.communication.seion
   - ja.lex.communication.akusento
   - ja.lex.communication.intoneeshon
   - ja.lex.communication.kuchi
@@ -35,7 +33,6 @@ activities:
   support_level: 3
   content_refs:
   - ja.lex.communication.hatsuon
-  - ja.lex.communication.seion
   - ja.lex.communication.akusento
   - ja.lex.communication.intoneeshon
   - ja.lex.communication.kuchi
@@ -46,7 +43,6 @@ activities:
   support_level: 2
   content_refs:
   - ja.lex.communication.hatsuon
-  - ja.lex.communication.seion
   - ja.lex.communication.akusento
   - ja.lex.communication.intoneeshon
   - ja.lex.communication.kuchi
@@ -57,7 +53,6 @@ activities:
   support_level: 2
   content_refs:
   - ja.lex.communication.hatsuon
-  - ja.lex.communication.seion
   - ja.lex.communication.akusento
   - ja.lex.communication.intoneeshon
   - ja.lex.communication.kuchi

@@ -243,7 +243,7 @@
 {"id": "ja.lex.city2.omosa", "words": [{"w": "おもさ", "s": 0.0, "e": 0.6}]}
 {"id": "ja.lex.city2.todoku", "words": [{"w": "とどく", "s": 0.0, "e": 0.42}]}
 {"id": "ja.lex.city2.tsutsumu", "words": [{"w": "つつむ", "s": 0.0, "e": 0.88}]}
-{"id": "ja.lex.communication.app", "words": [{"w": "あっぷ", "s": 0.0, "e": 0.34}]}
+{"id": "ja.lex.communication.app", "words": [{"w": "アプリ", "s": 0.0, "e": 0.96}]}
 {"id": "ja.lex.communication.goi", "words": [{"w": "ごい", "s": 0.0, "e": 0.62}]}
 {"id": "ja.lex.communication.ji", "words": [{"w": "じ", "s": 0.0, "e": 0.26}]}
 {"id": "ja.lex.communication.jiko-shoukai", "words": [{"w": "じこしょうかい", "s": 0.0, "e": 0.66}]}
@@ -2686,7 +2686,7 @@
 {"id": "ja.lex.city.kouban", "words": [{"w": "こうばん", "s": 0.08, "e": 1.42}]}
 {"id": "ja.lex.city.mainen", "words": [{"w": "まいねん", "s": 0.2, "e": 1.26}]}
 {"id": "ja.lex.city.maishuu", "words": [{"w": "まいしゅう", "s": 2.64, "e": 2.86}]}
-{"id": "ja.lex.city.mibai", "words": [{"w": "みばい", "s": 0.22, "e": 0.94}]}
+{"id": "ja.lex.city.mibai", "words": [{"w": "みまい", "s": 0.22, "e": 0.94}]}
 {"id": "ja.lex.city.shichiji", "words": [{"w": "しちじ", "s": 0.42, "e": 0.86}]}
 {"id": "ja.lex.city.yubinkyoku", "words": [{"w": "ゆうびんきょく", "s": 0.12, "e": 2.94}]}
 {"id": "ja.lex.city2.danbooru", "words": [{"w": "ダンボール", "s": 0.08, "e": 1.56}]}
@@ -2702,16 +2702,16 @@
 {"id": "ja.lex.communication.denwaban-go", "words": [{"w": "でんわばんごう", "s": 0.14, "e": 1.5}]}
 {"id": "ja.lex.communication.hanashikata", "words": [{"w": "はなしかた", "s": 0.62, "e": 1.5}]}
 {"id": "ja.lex.communication.honyaku", "words": [{"w": "ほんやく", "s": 0.78, "e": 0.94}]}
-{"id": "ja.lex.communication.intoneeshon", "words": [{"w": "いんとねーしょん", "s": 0.2, "e": 1.18}]}
+{"id": "ja.lex.communication.intoneeshon", "words": [{"w": "インターナショナル", "s": 0.0, "e": 1.44}]}
 {"id": "ja.lex.communication.kiku", "words": [{"w": "ききます", "s": 0.08, "e": 0.94}]}
 {"id": "ja.lex.communication.messeji", "words": [{"w": "めっせーじ", "s": 0.24, "e": 1.42}]}
 {"id": "ja.lex.communication.okuru", "words": [{"w": "おくる", "s": 0.48, "e": 0.86}]}
 {"id": "ja.lex.communication.renraku", "words": [{"w": "れんらく", "s": 0.28, "e": 1.1}]}
 {"id": "ja.lex.communication.renraku-saki", "words": [{"w": "れんらくさき", "s": 0.3, "e": 1.82}]}
-{"id": "ja.lex.communication.seion", "words": [{"w": "せいおん", "s": 2.12, "e": 2.22}]}
+{"id": "ja.lex.communication.hatsuon", "words": [{"w": "はつおん", "s": 0.0, "e": 1.04}]}
 {"id": "ja.lex.communication.sns", "words": [{"w": "えすえぬえす", "s": 0.58, "e": 2.86}]}
 {"id": "ja.lex.communication.translator", "words": [{"w": "とらんすれーたー", "s": 0.08, "e": 2.54}]}
-{"id": "ja.lex.communication.yakushi", "words": [{"w": "やくし", "s": 0.2, "e": 1.26}]}
+{"id": "ja.lex.admin.yakusu", "words": [{"w": "やくす", "s": 0.0, "e": 0.88}]}
 {"id": "ja.lex.communication.yomikata", "words": [{"w": "よみかた", "s": 0.24, "e": 1.1}]}
 {"id": "ja.lex.communication2.henji", "words": [{"w": "へんじ", "s": 0.38, "e": 1.58}]}
 {"id": "ja.lex.communication2.kondo", "words": [{"w": "こんど", "s": 0.1, "e": 1.42}]}
@@ -4222,7 +4222,7 @@
 {"id": "ja.sent.language-change", "words": [{"w": "ことば", "s": 0.08, "e": 0.5}, {"w": "の", "s": 0.58, "e": 0.66}, {"w": "へんか", "s": 0.74, "e": 1.1}, {"w": "を", "s": 1.2, "e": 1.22}, {"w": "べんきょう", "s": 1.32, "e": 1.92}, {"w": "しました。", "s": 2.02, "e": 2.7}]}
 {"id": "ja.sent.language-structure", "words": [{"w": "ぶんぽう", "s": 0.06, "e": 0.52}, {"w": "の", "s": 0.58, "e": 0.7}, {"w": "べんきょう", "s": 0.9, "e": 1.38}, {"w": "を", "s": 1.5, "e": 1.52}, {"w": "しました。", "s": 1.6, "e": 2.3}]}
 {"id": "ja.sent.law-everyday", "words": [{"w": "ほうりつ", "s": 0.46, "e": 1.08}, {"w": "と", "s": 1.14, "e": 1.22}, {"w": "ほうれい", "s": 1.3, "e": 1.72}, {"w": "で", "s": 1.78, "e": 1.86}, {"w": "しゃかい", "s": 1.92, "e": 2.26}, {"w": "が", "s": 2.3, "e": 2.38}, {"w": "まもられます。", "s": 2.44, "e": 3.34}]}
-{"id": "ja.sent.learn-by-listening", "words": [{"w": "きいて", "s": 0.1, "e": 0.54}, {"w": "ならいます。", "s": 1.26, "e": 2.06}]}
+{"id": "ja.sent.learn-by-listening", "words": [{"w": "きいて", "s": 0.0, "e": 2.48}, {"w": "おぼえます。", "s": 0.0, "e": 2.48}]}
 {"id": "ja.sent.learn-pronunciation", "words": [{"w": "はつおんを", "s": 0.54, "e": 1.8}, {"w": "れんしゅうします。", "s": 2.1, "e": 3.9}]}
 {"id": "ja.sent.learning-theory", "words": [{"w": "にんしき", "s": 0.12, "e": 0.56}, {"w": "の", "s": 0.6, "e": 0.68}, {"w": "じっけん", "s": 0.74, "e": 1.14}, {"w": "を", "s": 1.26, "e": 1.28}, {"w": "べんきょう", "s": 1.34, "e": 1.74}, {"w": "しました。", "s": 1.8, "e": 2.46}]}
 {"id": "ja.sent.legal-correspondence", "words": [{"w": "あんしょ", "s": 0.18, "e": 0.5}, {"w": "を", "s": 0.54, "e": 0.56}, {"w": "だしました。", "s": 0.64, "e": 1.42}]}
@@ -4336,7 +4336,7 @@
 {"id": "ja.sent.relationship-transitions", "words": [{"w": "いのち", "s": 0.14, "e": 0.56}, {"w": "の", "s": 0.62, "e": 0.7}, {"w": "なか", "s": 0.78, "e": 1.06}, {"w": "で", "s": 1.12, "e": 1.22}, {"w": "かんけい", "s": 1.32, "e": 1.84}, {"w": "が", "s": 1.92, "e": 2.02}, {"w": "かわります。", "s": 2.1, "e": 2.94}]}
 {"id": "ja.sent.remember-trip", "words": [{"w": "りょこうの", "s": 2.84, "e": 3.42}, {"w": "きおくを", "s": 3.52, "e": 4.1}, {"w": "おもいだします。", "s": 4.24, "e": 5.18}]}
 {"id": "ja.sent.reply-email", "words": [{"w": "メールの", "s": 0.14, "e": 0.66}, {"w": "へんじを", "s": 0.74, "e": 1.2}, {"w": "かきます。", "s": 1.28, "e": 1.82}]}
-{"id": "ja.sent.report-address", "words": [{"w": "やくばで", "s": 0.12, "e": 0.98}, {"w": "じゅうしょを", "s": 1.12, "e": 1.72}, {"w": "とどけます。", "s": 1.86, "e": 2.94}]}
+{"id": "ja.sent.report-address", "words": [{"w": "やくばで", "s": 0.0, "e": 2.48}, {"w": "じゅうしょを", "s": 0.0, "e": 2.48}, {"w": "かきます。", "s": 0.0, "e": 2.48}]}
 {"id": "ja.sent.rest-today", "words": [{"w": "きょうは", "s": 0.08, "e": 0.62}, {"w": "やすみます。", "s": 1.08, "e": 2.14}]}
 {"id": "ja.sent.restorative-justice", "words": [{"w": "こうさい", "s": 0.06, "e": 0.56}, {"w": "の", "s": 0.62, "e": 0.68}, {"w": "ため", "s": 0.74, "e": 0.98}, {"w": "の", "s": 1.04, "e": 1.14}, {"w": "ちてき", "s": 1.34, "e": 1.7}, {"w": "を", "s": 1.82, "e": 1.84}, {"w": "べんきょう", "s": 2.02, "e": 2.52}, {"w": "しました。", "s": 2.68, "e": 3.5}]}
 {"id": "ja.sent.resume-experience", "words": [{"w": "3ねん", "s": 0.48, "e": 0.68}, {"w": "しょくむ", "s": 1.52, "e": 1.94}, {"w": "けいけんが", "s": 2.3, "e": 2.88}, {"w": "あります。", "s": 2.98, "e": 3.5}]}
