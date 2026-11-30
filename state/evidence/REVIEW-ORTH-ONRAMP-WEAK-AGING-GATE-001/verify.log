@@ -1,0 +1,51 @@
+# REVIEW-ORTH-ONRAMP-WEAK-AGING-GATE-001 — independent gate re-runs by the reviewer
+# Date: 2026-11-30 (MST). Tree: main @ 215593b3 (clean for tracked files; lane
+# commits cc63163a/a2e7bca8 are ancestors). Reviewer re-runs, lane's own gate
+# battery NOT re-executed in full (NO-REVERIFY); targeted verification only.
+
+$ cargo fmt --all --check                          -> exit 0
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+    -> HANDOFF VALIDATION PASSED (11209 data files checked)
+       (pre-existing WARN: STORY-LISTEN-001 no explicit ledger record — unrelated)
+
+$ cargo test -p lts-desktop --lib -- onramp_orthography ru_orthography an_aged_independent
+    -> 3 passed; 0 failed; 271 filtered out   (matches gates.log counts exactly)
+
+$ cargo test -p lts-learner-model --test orth_aging_measurement -- --nocapture
+    -> 4 passed; 0 failed. All nine measurement rows reproduce the values
+       transcribed in state/evidence/ORTH-ONRAMP-WEAK-AGING-GATE-001/measurement.md
+       byte-identically (M1a 0.1467/Introduced .. M4b 0.7367/Retained).
+
+== raw output (compilation lines elided) ==
+Finished `test` profile [unoptimized + debuginfo] target(s) in 36.08s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-1caef568b73e5b79)
+
+running 3 tests
+test tests::ru_orthography_mirrors_the_gate_and_other_rows_are_untouched ... ok
+test tests::onramp_orthography_rows_age_out_of_the_weak_lane_at_independent ... ok
+test tests::an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.28s
+
+EXIT1=0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running tests/orth_aging_measurement.rs (target/debug/deps/orth_aging_measurement-6d8e1a73a3d43ce6)
+
+running 4 tests
+M3 single family, 0 days old                               state=Supported    conf=0.2933  weak_lane=true
+M2a taught+passed, 0 days old                              state=Independent  conf=0.5633  weak_lane=false
+M1a 1 correct (recognize)                                  state=Introduced   conf=0.1467  weak_lane=true
+M4a two family-spread successes, 65/60 days old            state=Independent  conf=0.4225  weak_lane=true
+M3 single family, 90 days old                              state=Supported    conf=0.1467  weak_lane=true
+test m3_single_family_rows_cap_at_supported_and_stay_weak ... ok
+M1b 2 correct, same family                                 state=Supported    conf=0.2933  weak_lane=true
+M2b same row, 53 days later                                state=Independent  conf=0.4272  weak_lane=true
+test m2_passing_row_reenters_weak_lane_by_age_alone ... ok
+M4b + one success 5 days ago                               state=Retained     conf=0.7367  weak_lane=false
+test m4_weak_by_age_row_returns_with_fresh_success ... ok
+M1c 2 correct, 2 families                                  state=Independent  conf=0.5633  weak_lane=false
+test m1_confidence_rises_with_correct_drill_answers ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+EXIT2=0
