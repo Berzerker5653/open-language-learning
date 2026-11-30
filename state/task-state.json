@@ -4258,12 +4258,13 @@
       ]
     },
     "JA-INTONATION-LESSON-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-11-29",
-      "notes": "Follow-up from FIX-M5-CONTENT-JA-001 (M5-D-005 row 7): the contract-prescribed surface left a teaching gap — pack lost its only intonation vocab row; pick one of the two options in the notes file.",
+      "notes": "Option 1 shipped 2026-11-29: ja.lex.communication.intonation added (surface verbatim from jmdict-simplified 3.6.2 entry 1023810), unit 166-sounds refs re-pointed, one media bake + karaoke row, pack 0.4.9. International row kept unreferenced. Gates green (see gates.log).",
       "evidence": [
-        "state/notes/JA-INTONATION-LESSON-001.md"
+        "state/notes/JA-INTONATION-LESSON-001.md",
+        "state/evidence/JA-INTONATION-LESSON-001/gates.log"
       ]
     },
     "JA-ONRAMP-KANA-DRILL-AGING-001": {

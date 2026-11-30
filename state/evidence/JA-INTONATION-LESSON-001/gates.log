@@ -1,0 +1,34 @@
+JA-INTONATION-LESSON-001 — lane gates (2026-11-29, run on main at base 28ea75ad)
+
+LANE GATES (all run pre-commit on the working tree with this lane's changes)
+- cargo fmt --all --check                       exit 0
+- cargo test -p lts-langpack                    exit 0 (suite totals: 162 passed / 0 failed / 1 ignored)
+- cargo test -p lts-desktop --lib installing_a_pack_warms
+                                                exit 0 (tests::installing_a_pack_warms_its_content_for_the_first_visit ... ok; 1 passed / 270 filtered; 80.96 s — pack-build validator exercised incl. allowed_vocab coverage + media manifest hashes)
+- tools/qa_stories.py                           exit 0 (20 stories, 0 FAIL; WARN stress_unverified: ['сидит'] is a pre-existing RU-side warning, unrelated to this ja lane)
+- tools/validate_handoff.py --require-explicit-ledger-records
+                                                exit 0 ("HANDOFF VALIDATION PASSED", 10718 data files checked)
+
+AUDIO EVIDENCE (one new clip: ja.lex.communication.intonation)
+- bake: scripts/generate-pack-audio.py --pack languages/ja-JP --force
+  --language japanese --speaker ono_anna --jobs 1 --only
+  ja.lex.communication.intonation → first-request 11.6 s ok=True, take 1
+- dry-run first: fed text = readings(script) field = "イントネーション"
+- manifest row: sha256 34226d437e0ad79cf60624f1cc99ca215bc05f358796fd237aea3295d20bb13c,
+  57644 bytes, 24000 Hz mono, 1.20 s (measured from wav header: 1.200 s),
+  synthesizer qwen3-tts / qwen3-tts-customvoice-1.7b / ono_anna (pack narrator match)
+- verification: reference faster-whisper large-v3 transcription via TV-box
+  service http://100.101.179.46:8763/transcribe (owner gate respected:
+  ~/mc-occupied == 0 at check time) heard EXACTLY "イントネーション"
+  (duration 1.2 s, language ja). Single spot-check only — per owner audio
+  policy 2026-11-06 ja pack audio is accepted on trust: no full ja ASR
+  audit, no best-of ladder run.
+- karaoke: media/words.jsonl row {w: "イントネーション", s: 0.0, e: 1.2}
+  (aligned to [0.0, clip-duration] per FIX-RU-SIDECAR-DELIVERY-001 pattern)
+- wav bytes are gitignored (manifest row hash is the git artifact, as usual)
+
+DECISION: Option 1 recorded in state/notes/JA-INTONATION-LESSON-001.md.
+
+CI/REPUBLISH NOTE: the new manifest row has no clip in the published 0.4.8
+archive, so fetch-pack-audio.sh restore legs will flag it until the next
+owner-gated republish (JA-REPUBLISH lane carries this).
