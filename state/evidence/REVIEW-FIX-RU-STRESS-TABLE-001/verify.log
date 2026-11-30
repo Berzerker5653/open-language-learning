@@ -1,0 +1,48 @@
+# REVIEW-FIX-RU-STRESS-TABLE-001 — verify.log (independent re-measures by the reviewer)
+
+Reviewer run 2026-11-29 (MST), from main at be7c73c8. All lanes' claims re-derived
+independently; the lane's own numbers were never trusted. Scratch: ~/.hermes/cache/scratch/review-rst/.
+
+1. Battery at the shipped ledger commit (detached worktree @ e1b552cf, repo venv):
+   $ ~/game-dev/LTS/.venv/bin/python scripts/test_check_ru_stress_paradigm.py
+   unit tests OK / table invariant OK (104239 surfaces; 11 ground-truth rows exact)
+   tokens checked: 5243 {'SUPPORTED': 4492, 'UNVERIFIED': 625, 'SUSPECT': 45, 'VIOLATION': 81}
+   gate OK: 0 new violations (81 allowlisted) / PASS / EXIT=0
+   => byte-matches the lane's gates.log §3. (battery-at-e1b552cf.log)
+
+2. RCA anomaly counts re-derived from git blobs (vowel-landing scan of my own):
+   RUN 0  d6cd165c  anomalies=3997  запчасть=[[6]] экосистема=[[9]] тотчас=[[2,6]]
+   RUN 1  d6bb9f66  anomalies=3234  запчасть=[[6]] экосистема=[[9]]
+   RUN 2  d7de48f7  anomalies=0     запчасть=[[5]] экосистема=[[8]] тотчас=[[2],[2,5],[5]]
+   => matches rca.md / gates.log §2 exactly.
+
+3. Determinism re-verified independently:
+   $ git clone https://github.com/gramdict/zalizniak-2010 && git checkout c39322c
+     (resolved: c39322cb50aec024dd46aa182796520f77bf3dab)
+   $ .venv/bin/python scripts/check-ru-stress-paradigm.py --build-table --checkout zal/dictionary --out rebuilt.json.gz
+     wrote rebuilt.json.gz: 104239 surfaces, 105401 heads, 109866 dict lines
+   semantic deep-compare vendored vs rebuilt: True
+   NOTE: the RCA's payload sha256 eac18e38... is NOT reproducible by natural methods
+   (sha256(json.dumps(obj, ensure_ascii=False)) = d4592a4a...) — method unrecorded,
+   substance holds. See DEFECT-2.
+
+4. License check (DEFECT-1):
+   $ git -C zal show HEAD:README.md  -> §Лицензирование: CC BY-NC, non-commercial free,
+     commercial license REQUIRED for derivatives (pymorphy2/mystem named), human@gramdict.ru.
+   $ grep -i zalizniak languages/ru-RU/licenses.jsonl -> no match (exit 1)
+   $ grep -ril zalizniak docs/SOURCES.md THIRD-PARTY-NOTICES* -> no license hit
+   Table meta: license_posture = "dictionary-derived data; licenses marked for human
+   review, same posture as scripts/build-morphology-table.py".
+
+5. Packaging exposure check: `grep -rn ru-stress-paradigm` across *.rs/*.py/*.ts/
+   *.toml/*.yml — table referenced ONLY by scripts/check-ru-stress-paradigm.py,
+   scripts/test_check_ru_stress_paradigm.py, two review-tool copies under
+   state/evidence/, and ROADMAP. No pack/app build ships the table.
+
+6. validate_handoff at e1b552cf (clean worktree):
+   $ .venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+   HANDOFF VALIDATION PASSED (3373 data files checked) — 2 pre-existing optional-task WARNs.
+
+7. Commit hygiene: 65503a2e touches ONLY scripts/test_check_ru_stress_paradigm.py;
+   e1b552cf touches only the 3 evidence files + notes + task-state. Both shas are
+   ancestors of main. CI wiring pre-existing (ci.yml:393, file born at d6cd165c).
