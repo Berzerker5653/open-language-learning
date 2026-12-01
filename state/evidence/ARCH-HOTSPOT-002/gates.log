@@ -1,0 +1,60 @@
+== ARCH-HOTSPOT-002 gates 2026-11-30T18:18:19-07:00 ==
+
+--- line counts ---
+before: 3405 lines
+after:  3406 lines
+
+--- apps/desktop: npx tsc --noEmit ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+exit=0
+
+--- packages/ui: npx tsc --noEmit ---
+npm notice run @openlang/ui@0.1.0 npx
+npm notice run 'tsc' --noEmit
+exit=0
+--- apps/desktop: npx vitest run ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  86 passed (86)
+      Tests  742 passed (742)
+   Start at  18:18:41
+   Duration  9.49s (tests 43%, transform 24%, environment 21%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 4.93s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+exit=0
+
+--- duplicate-selector census (exact selector declared 2+ times; keyframes excluded) ---
+before: 414 rules, 10 exact-duplicate groups
+  2x [top] .field > label @ [(511, 513), (519, 524)]
+  2x [media] .input-mode-bubble__button @ [(1662, 1665), (1791, 1793)]
+  2x [top] .memory-cal-cell:focus-visible @ [(2051, 2055), (2057, 2060)]
+  2x [top] .path-node @ [(2304, 2330), (2971, 2974)]
+  2x [top] .path-node--done .path-node-marker @ [(2472, 2474), (2981, 2984)]
+  2x [top] .stepper li @ [(987, 998), (1021, 1023)]
+  2x [media] .tab @ [(1613, 1623), (1750, 1753)]
+  2x [top] h1 @ [(130, 136), (138, 141)]
+  2x [top] h2 @ [(130, 136), (186, 190)]
+  2x [top] h3 @ [(130, 136), (192, 195)]
+
+after:  413 rules, 9 exact-duplicate groups
+  2x [media] .input-mode-bubble__button @ [(1659, 1662), (1788, 1790)]
+  2x [top] .memory-cal-cell:focus-visible @ [(2048, 2052), (2054, 2057)]
+  2x [top] .path-node @ [(2301, 2327), (2970, 2973)]
+  2x [top] .path-node--done .path-node-marker @ [(2469, 2471), (2982, 2985)]
+  2x [top] .stepper li @ [(984, 995), (1018, 1020)]
+  2x [media] .tab @ [(1610, 1620), (1747, 1750)]
+  2x [top] h1 @ [(130, 136), (138, 141)]
+  2x [top] h2 @ [(130, 136), (186, 190)]
+  2x [top] h3 @ [(130, 136), (192, 195)]
+
+note: the card's named groups (.stepper 11x, .path-node 7x, .btn 7x, .seg-btn 5x,
+.path-jump-to-pin 5x) are VARIANT selectors (.btn:disabled, .seg-btn:hover, ...),
+not exact duplicates — measured correction to the card premise.

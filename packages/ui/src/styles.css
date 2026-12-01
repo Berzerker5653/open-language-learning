@@ -509,18 +509,15 @@ main {
 }
 
 .field > label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
   margin-top: 0.85rem;
+  margin-bottom: 0.25rem;
 }
 
 .field > label:first-of-type {
   margin-top: 0;
-}
-
-.field > label {
-  display: block;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  margin-bottom: 0.25rem;
 }
 
 input[type="text"] {
@@ -2968,6 +2965,8 @@ details.goal-band--collapsed > .goal-list {
   }
 }
 
+/* ARCH-HOTSPOT-002 keep: motion-lane addition — entrance stagger that
+   complements (does not override) the .path-node layout rule above. */
 .path-node {
   animation: path-node-in 240ms ease-out backwards;
   animation-delay: calc(min(var(--path-i, 0), 10) * 30ms);
@@ -2978,6 +2977,8 @@ details.goal-band--collapsed > .goal-list {
   pointer-events: none;
 }
 
+/* ARCH-HOTSPOT-002 keep: motion-lane addition — marker pop animation that
+   complements (does not override) the marker color rule for this selector. */
 .path-node--done .path-node-marker {
   animation: path-marker-pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
   animation-delay: calc(min(var(--path-i, 0), 10) * 30ms + 120ms);
