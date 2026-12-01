@@ -18,7 +18,6 @@ generation_contract:
   - ja.lex.supply.a2-health.ketsuekiken-sa
   - ja.lex.supply.a2-health.mon-shin
   - ja.lex.supply.a2-health.rentogen
-  - ja.lex.supply.a2-health.rihabiri
   - ja.lex.supply.a2-health.shihou
   - ja.lex.supply.a2-health.shippu
   - ja.lex.supply.a2-health.shiudokueki
@@ -26,7 +25,6 @@ generation_contract:
   - ja.lex.supply.a2-health.ten-teki
   - ja.lex.supply.a2-health.tsukisoi
   - ja.lex.supply.a2-health.tsuuin
-  - ja.lex.supply.a2-health.zutsuu
   - ja.lex.health4.kaze
   - ja.lex.health4.gozen
   - ja.lex.health4.gogo

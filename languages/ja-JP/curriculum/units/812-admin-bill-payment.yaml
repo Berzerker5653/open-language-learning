@@ -14,7 +14,6 @@ task_sequence:
 generation_contract:
   allowed_vocab:
   - ja.lex.supply.a2-admin.an-shiuban-gou
-  - ja.lex.supply.a2-admin.chien
   - ja.lex.supply.a2-admin.en-tai
   - ja.lex.supply.a2-admin.gen-jiukaifuku
   - ja.lex.supply.a2-admin.gen-sen-chiushiu
