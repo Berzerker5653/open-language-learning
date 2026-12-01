@@ -12,12 +12,12 @@
       "min_sdk_version": "0.1.0",
       "pack_id": "org.openlanguage.ja-jp.reference",
       "review_status": "community",
-      "sha256": "884411d61b7f549adcffb3ec7f09da8ef4426c66e5d40b384b1da9c74787c0eb",
-      "size_bytes": 298023239,
+      "sha256": "a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3",
+      "size_bytes": 334124249,
       "tested_platforms": ["linux"],
       "untested_platforms": ["windows", "macos"],
-      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.7/ja-jp-reference-0.4.7.lpk",
-      "version": "0.4.7"
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.13/ja-jp-reference-0.4.13.lpk",
+      "version": "0.4.13"
     },
     {
       "author": "Open Language Learning Platform contributors",

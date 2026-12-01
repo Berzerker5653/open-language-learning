@@ -768,6 +768,49 @@ comment superseded it before publish. The 0.5.4/0.5.3/0.5.2 ru archives stay
 published as rollback targets; the ja-JP 0.4.7 pin is unchanged (its 0.4.13
 republish is owned by board t_42794c24).
 
+**ja-JP 0.4.13 published 2026-12-01** (JA-REPUBLISH-013-001, board t_42794c24;
+owner grant 2026-12-01 "Publish both now", recorded verbatim on the board card
+and in `state/evidence/RC-0.4.13-2026-12-01/publish-summary.md`). The catalog
+was pinned at 0.4.7 while `main` had moved through 0.4.8–0.4.12 to 0.4.13
+(FIX-M5/JA-INTONATION/FIX-M6/FIX-M8/FIX-M7 defect lanes +
+CONTENT-SUPPLY-JA-001), so every CI `Restore reference-pack audio` ja leg was
+red on manifest-row/archive drift since cc653380. (docs honesty: the interim
+version bumps 0.4.8–0.4.12 were never published as separate archives — 0.4.13
+is the first archive since 0.4.7 and carries the whole chain.) Built by
+`state/evidence/RC-0.4.13-2026-12-01/build-rc-ja-0.4.13.sh` from HEAD 7d9e1ab6
+in an isolated detached worktree (gitignored `.wav` bytes hardlinked from the
+main tree). Seven gates + ladder-reachability guard exit 0; archive 334,124,249
+bytes, sha256 `a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3`;
+manifest rows 5,350 == media members 5,350 delta 0; `words.jsonl` sidecar
+present; install round-trip verified — 5,350/5,350 installed rows sha-match the
+manifest, 0 mismatches. Accounting vs published 0.4.7
+(`diff-047-to-0.4.13-ja-JP.txt`; added/removed/changed counted by path-set
+semantics because the raw comm blocks double-list changed paths): 5,925 → 6,342
+members, 5,858 byte-identical, 426 paths added — 418 supply-clip wavs (233
+`ja.lex.supply.*` + 185 `ja.sent.a2sup.*`, `17ef6ee4` baked + ASR-gated) + 2
+supply shards (`a36acd44`) + 6 re-anchored replacement drill wavs, 58 paths
+changed-bytes — 23 re-baked/repair wavs + `media/manifest.jsonl` +
+`media/words.jsonl` + `curriculum/goals.yaml` (`27d91274` ladder softening) +
+19 curriculum units + 9 lexicon shards + 2 sentence shards + `reviews.jsonl` +
+`manifest.yaml` (0.4.10 → 0.4.13 bump chain), 9 paths removed — retired lexicon
+wavs whose ids were re-anchored by the defect/supply lanes. Spot checks vs the
+INSTALLED archive (`supply-and-ladder-spotcheck.txt`): supply-row spot check
+VERIFIED (all 234 `ja.lex.supply.*` rows sha-match; note the board card named
+`ja.lex.supply.a2-sport.ekdek` — a typo, the real id is `…a2-sport.ekiden`);
+ladder-softening check VERIFIED against the archive's `curriculum/goals.yaml`
+(zero same-band goal→goal hard recall-meaning edges, 3 cross-band
+comprehension-listening anchors + 2 cross-band recall hard gates remain) — the
+first run of that check FAILed on a checker-expectation error and the corrected
+RERUN block is labeled in-file. Post-publish proof (`publish-redownload.txt`):
+GitHub asset digest equals the local sha and the catalog pin, release non-draft,
+non-prerelease, `isImmutable: true`, tag `org.openlanguage.ja-jp.reference-0.4.13`
+on remote main head 7d9e1ab6, public re-download byte-identical; the
+CI-equivalent `scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP` against
+the *published* 0.4.13 archive is green (`publish-fetch-proof.txt`). The
+superseded ja 0.4.10 archive built at a2e7bca8 on 2026-11-30 was NEVER
+published. The 0.4.7/0.4.6/0.4.4 ja archives stay published as rollback
+targets; the ru-RU 0.5.6 pin is untouched by this publish.
+
 **Licensing paper corrected after publication.** The published ja-JP 0.4.0
 archive carries three `licenses.jsonl` records. The tree now carries five: the
 baked-audio record was corrected to name the Qwen3-TTS bake engine (ADR-0023; the
