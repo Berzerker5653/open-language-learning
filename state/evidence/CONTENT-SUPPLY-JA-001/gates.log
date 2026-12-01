@@ -66,3 +66,46 @@ census-postmerge-2026-11-30.log (census-recheck-2026-11-30.* = run-5 pre-drop sn
 NOT SHIPPED, not self-certified: goals.yaml serial same-band hard-prereq
 softening requires an owner grant quoted in card t_3d973de3 comments. No
 grant exists as of run 6. Card blocked --kind needs_input for the ladder ONLY.
+
+---
+
+## RUN 7 (2026-12-01) — LADDER SOFTENING SHIPPED UNDER OWNER GRANT
+
+Grant (quoted in card t_3d973de3 comments, 2026-12-01): asked "Approve the
+Japanese lesson-order softening so the new JA content fully ships?" -> owner
+chose "Yes, soften it".
+
+Edit: languages/ja-JP/curriculum/goals.yaml — every same-band goal->goal
+prerequisite at strength hard flipped to strength helpful (51 edges:
+A1 5, A2 9, B1 13, B2 24; all dimension recall-meaning). Preserved unchanged:
+all 14 content-targeting hard prereqs, the 5 cross-band goal->goal hard gates
+(A2->A1 x1, B1->A2 x1, B2->B1 x3 — the latter are the comprehension-listening
+anchors the FIX-M2-BANDLEAK-002 test pins), band gating semantics, graph shape
+(strength-only; no edge added/removed, cycles unchanged).
+Surgical diff: 51 insertions / 51 deletions; semantic verification script
+asserted only those 51 strength values differ from HEAD (all other prereq
+fields byte-identical, 77 goals in order).
+
+Static fan-out effect (measured, not simulated): goals with a hard same-band
+serial prereq A1 5->0, A2 9->0 (B1 13->0, B2 24->0). Per
+unit_goal_locked (lib.rs:2230 — only unsatisfied HARD goal->goal prereqs
+lock NEW seeding), the topic rungs inside every band now open in parallel
+once the cross-band entry gate is met; the root-cause probe's slice of 6
+items was the strict single-rung A2 chain exhausting its claimed families.
+
+Gates at the flipped tree (unit lts-supja7-gates, log supja7-cargo.log):
+- cargo test -p lts-langpack --all-targets: EXIT 0 (incl. scaffold validator
+  52/52 target).
+- cargo test -p lts-desktop --lib: 272 passed / 0 failed / 2 ignored, EXIT 0.
+  Ladder-critical pins all ran green: installing_a_pack_warms...,
+  simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs
+  (the 3 JA comprehension-listening hard edges survive),
+  beginner_plan_never_serves_a_locked_units_content,
+  capstone_node_runs_the_full_ladder_on_the_reference_pack,
+  katakana_and_kana_words_unlock_with_the_letters_they_need.
+- tools/qa_stories.py: 20 stories, 0 FAIL (pre-existing RU stress WARN).
+- tools/audit_learner_copy.py: 0 findings.
+
+Pack version NOT bumped (stays 0.4.13): the 0.4.13 archive has never been
+published — republish lane t_42794c24 builds from pushed head, which now
+carries this edit, so the single 0.4.13 publish carries rows + audio + ladder.

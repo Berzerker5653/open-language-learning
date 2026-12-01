@@ -199,3 +199,16 @@ REMAINING = LADDER ONLY (owner gate, NOT self-certifiable):
   needs_input-blocked — that is its intended final state.
 - Related follow-up (owner-gated, separate card t_42794c24): JA-REPUBLISH-013
   republish so published archives carry the repaired media manifest.
+
+## RUN 7 (2026-12-01) — LADDER SHIPPED, CARD CLOSED
+
+Owner grant landed in card comments 2026-12-01 ("Yes, soften it"). Executed
+the grant-scoped edit: 51 same-band goal->goal hard prereqs flipped to
+helpful in languages/ja-JP/curriculum/goals.yaml (A1 5 / A2 9 / B1 13 /
+B2 24, all recall-meaning). Cross-band band-gates and the 3 pinned
+comprehension-listening anchors untouched; content-target prereqs untouched.
+All lane gates green at the flipped tree (full langpack suite, full desktop
+--lib 272/272, qa_stories, audit_learner_copy) — table in
+state/evidence/CONTENT-SUPPLY-JA-001/gates.log RUN 7 section. Card closed:
+both sub-steps of the frozen contract are now shipped (rows+audio: 5a30e2a3
+/ 17ef6ee4; ladder: the goals.yaml data commit named in the ledger record).
