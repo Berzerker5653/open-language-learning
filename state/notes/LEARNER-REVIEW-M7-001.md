@@ -88,3 +88,9 @@ state/evidence/LEARNER-REVIEW-M7-001/).
 4. Fill M7-D-014/015 rows in defect-ledger.md with real counts + sha256s; update the ledger totals header + gates.log ASR block (remove the deferred marker).
 5. task-state: LEARNER-REVIEW-M7-001 -> done (attempts 3, notes with run summary, evidence = defect-ledger.md, residual-uncertainty.md, experience-review.md, gates.log, review/EXTERNAL-SPOTCHECK.md, sim/keys-proof.json); active_task stays null. Commit the task-state flip as a SEPARATE `ledger(LEARNER-REVIEW-M7-001)` commit; validate first.
 6. Push (standing push-after-commit rule; gh auth via keyring caveat), kanban_complete t_c7e3cf45 with tallies + created_cards [t_dd0f9cb6, t_233bedf4].
+
+### Run 4 — 2026-11-30 (board t_c7e3cf45, attempt 4) — CARD CLOSED
+- ASR chain verified CHAIN_DONE live (RU_DONE 1167 / JA_DONE 1351); collected asr-ru/asr-ja/pilot jsonl+logs with sha256 byte-identity both sides; md5 gate re-verified (qa-asr.py 9b02b51c… == HEAD).
+- Double-audit 6/6 RU flags STABLE (asr-ru-recheck.jsonl). Byte-identity proof: p18/p20/p21 omarchy wavs == manifest rows at ee01f4b5^ (chain snapshot predates RU-ASR-REPAIR-001 ship) -> explained recurrences (M7-D-016 verified-resolution), est prior disposition stands. NEW work: ru.sent.b1.u247 (garble 0.71 x2 — month-7's only new stable garble) + podarok-dlya-mamy.u002 (duration, same bytes M8 flagged) -> **RU-ASR-REPAIR-002** (t_791032be, board ready).
+- JA advisory band 7.2% (97/1351, 0 check-errors) recorded M7-D-015 per owner JA-audio policy; ledger totals 0 blocker / 7 fix / 4 verified-resolution / 7 known-limit-or-watch.
+- Ceremony: task-state flip done (attempts 3), RU-ASR-REPAIR-002 ROADMAP/task-state/optional_tasks + board card; validator --require-explicit-ledger-records PASSED; no publish, no tag.

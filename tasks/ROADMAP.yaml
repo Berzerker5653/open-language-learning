@@ -4678,6 +4678,19 @@ tasks:
   - "manifest rows updated per schema law; russian_contrast pack-build test green; version bump + verification grep"
   - "publishing owner-gated (fix lane only); gates.log under state/evidence/RU-ASR-REPAIR-001/"
   required_for_desktop_1_0: false
+- id: RU-ASR-REPAIR-002
+  milestone: M11
+  priority: P2
+  title: One new stable-garbled ru sentence clip served in month 7 (ru.sent.b1.u247 double-audit stable 0.71) + podarok-dlya-mamy.u002 duration-suspect row (also flagged in M8, never repaired)
+  dependencies: []
+  read_first:
+  - state/notes/RU-ASR-REPAIR-002.md
+  acceptance:
+  - "u247 passes the production ASR gate on a fresh take (bestof ladder; no atempo); stubborn-at-K stays original and lands in the native-audition queue"
+  - "podarok-dlya-mamy.u002 re-take lands under the duration cap with pronunciation side clean (delivery class; pack narrator kept)"
+  - "manifest rows updated per schema law; russian_contrast pack-build test green; version bump + verification grep"
+  - "publishing owner-gated (fix lane only, rides the RU-REPUBLISH window); gates.log under state/evidence/RU-ASR-REPAIR-002/"
+  required_for_desktop_1_0: false
 - id: PNPM-AUDIT-MINIMATCH-001
   milestone: M10
   priority: P3
@@ -5002,6 +5015,7 @@ execution_scope:
   - CONTENT-SUPPLY-JA-001
   - FIX-M8-CONTENT-JA-001
   - RU-ASR-REPAIR-001
+  - RU-ASR-REPAIR-002
   - TODAY-SLIM-001
   - SETTINGS-COLLAPSE-001
   - MYWORDS-ADD-COMPACT-001

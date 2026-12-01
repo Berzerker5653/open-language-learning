@@ -4280,11 +4280,17 @@
       ]
     },
     "LEARNER-REVIEW-M7-001": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-11-29",
-      "notes": "Month-7 leg (days 181-210, both packs), same frozen contract, scoped by M6: fix-queue exposure counting (RU addendum-2 + JA 9/14 rows unshipped), pool horizon rebaseline 729 (escalate <550), JA sawtooth stable, strip 5th window, R-6/R-10 owner ruling gate. Chain from ~/.hermes/sim-chains/lts-m6. Created by LEARNER-REVIEW-M6-001 (board t_c7e3cf45).",
+      "status": "done",
+      "attempts": 3,
+      "updated": "2026-11-30",
+      "notes": "Month-7 leg (days 181-210, both packs) CLOSED on attempt 4 (runs 1-3 banked e9a47515/a8778ae6). Walk 181-210 fidelity-PASS (ru textnew 729==M6 official, ja 476); pass-2 121 gap-free chunks (2872 items; 36 raw fix); adjudication 10 valid + 2 controller-found / 14 lane FP 39% (stress-vs-Zalizniak-table class 7). Exposure: FIX-M5-JA 9/9 GONE, FIX-M6-JA shipped mid-window 14/14 surfaces 0 live hits (てん포 retired norm-correct), FIX-M3-RU addendum-2 7/8 served (4th month bleeding, addendum-3 posted). Metrics: RU pool 703 floor-550 HOLD no escalation; JA sawtooth min 3 stable; strip 5th window GREEN; ru drill 30x persists, ja 15->6. ASR (CHAIN_DONE verified): RU 1161/1167 ok, 6 flags all double-audit stable, 4 = prior-card recurrences (p18/p20/p21 PRE-REPAIR snapshot bytes PROVEN + est known class), 2 new -> RU-ASR-REPAIR-002 (t_791032be); JA 1254/1351 advisory band 7.2% per owner policy, 0 check-errors. Board t_c7e3cf45.",
       "evidence": [
+        "state/evidence/LEARNER-REVIEW-M7-001/defect-ledger.md",
+        "state/evidence/LEARNER-REVIEW-M7-001/residual-uncertainty.md",
+        "state/evidence/LEARNER-REVIEW-M7-001/experience-review.md",
+        "state/evidence/LEARNER-REVIEW-M7-001/gates.log",
+        "state/evidence/LEARNER-REVIEW-M7-001/review/EXTERNAL-SPOTCHECK.md",
+        "state/evidence/LEARNER-REVIEW-M7-001/sim/keys-proof.json",
         "state/notes/LEARNER-REVIEW-M7-001.md"
       ]
     },
@@ -4326,6 +4332,15 @@
         "state/evidence/RU-ASR-REPAIR-001/gates.log",
         "state/evidence/RU-ASR-REPAIR-001/rescore.jsonl",
         "state/evidence/RU-ASR-REPAIR-001/final-gate.jsonl"
+      ]
+    },
+    "RU-ASR-REPAIR-002": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-30",
+      "notes": "P2 from LEARNER-REVIEW-M7-001 M7-D-014: ru.sent.b1.u247 new stable garble (0.71 x2, Это язык -> Оте язык) + podarok-dlya-mamy.u002 duration row (M8-flagged, unrepaired). Contract state/notes/RU-ASR-REPAIR-002.md. Board t_791032be.",
+      "evidence": [
+        "state/notes/RU-ASR-REPAIR-002.md"
       ]
     },
     "JA-INTONATION-LESSON-001": {
