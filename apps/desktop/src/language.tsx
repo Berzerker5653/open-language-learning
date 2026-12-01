@@ -412,19 +412,20 @@ export function LanguagePanel(p: LanguagePanelProps) {
           </ul>
           <details className="prose-note">
             <summary>
-              The pack states these counts itself — they never change the install posture.
+              The pack states these counts itself — they never change what the app does with the
+              pack.
             </summary>
             <p>
               <small>
                 These numbers are read from the pack&apos;s own files — they are the pack&apos;s
-                claims, not our verification. Install posture stays &ldquo;{c.trust_state}&rdquo;
-                regardless of these counts.
+                claims, not our verification.{" "}
+                {`What the app does with the pack stays “${c.trust_state}” regardless of these counts.`}
               </small>
             </p>
           </details>
           {c.postures.length > 0 && (
             <details className="prose-note">
-              <summary>Review posture as the pack labels its own content.</summary>
+              <summary>How reviewed the pack says its own content is.</summary>
               <ul className="meta-list">
                 {c.postures.map((r) => (
                   <li key={`${r.kind}:${r.posture}`} className="posture-row">

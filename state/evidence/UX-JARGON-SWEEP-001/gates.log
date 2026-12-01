@@ -1,0 +1,70 @@
+UX-JARGON-SWEEP-001 — lane gates (2026-12-01, board t_daf14e34, base b017c514)
+
+Contract: state/notes/UX-JARGON-SWEEP-001.md (frozen). Copy-only, behavior-identical.
+
+## Replacement rows as shipped (6/6)
+
+1. home.tsx band gloss (Unlabeled): "this pack does not set levels for these goals"
+2. home.tsx capability diary sentence: "This is what your recorded practice shows
+   today. It is not a verdict — what you can do comes from the practice itself, and
+   the counts here are a rough memory estimate, not a measurement."
+3. memory-stats.tsx: "one learner's worth." (n=1 parenthetical dropped)
+4. memory-stats.tsx: "How well what's up for review is holding" +
+   "— nothing up for review at this level yet" (band noun -> level)
+5. language.tsx: "...they never change what the app does with the pack." +
+   "What the app does with the pack stays "community" regardless of these counts." +
+   "How reviewed the pack says its own content is." (contract phrasing used verbatim)
+6. words.tsx: "Nothing here yet."
+
+## In-map extensions (same string slots the contract rows name; copy-only)
+
+- home.tsx bandHeader() unknown-band fallback gloss rendered "banded {band} by the
+  pack" — band-as-verb through the exact function row 1 patches. Shipped as
+  "labeled "{band}" by this pack". home.test.tsx:574 pin re-pinned same commit.
+- memory-stats.tsx retention section aria-labels: "Retention by band" ->
+  "Retention by level" and the DimProgress bar label "Band X: ... N scheduled
+  items are still retrievable" -> "Level X: ... N items up for review are still
+  retrievable" (same map slots: band noun -> level, scheduled -> up for review).
+
+## Follow-up candidates found, deliberately NOT in this frozen scope
+
+- home.tsx goal-band group aria-labels `Band {label}` (x2) and the per-goal detail
+  sentence "Goal for band {token}." (band noun, Today goal map) — not among the six
+  rows; file as UX-JARGON-SWEEP-002 with onboarding.tsx bandShort() "unbanded".
+- tools/audit_learner_copy.py glossary gap (the finding's root cause): the words
+  band/n=1/scheduled material/posture/mined are invisible to the gate. A glossary
+  widening card is warranted so future passes catch these mechanically.
+
+## Gates (all run 2026-12-01 after the final edit; exit codes recorded)
+
+- npx tsc --noEmit ......................... exit 0
+- npx vitest run (scoped, 9 files: home, memory-stats, language, empty-states,
+  loading-feel, mywords-add-compact, mywords-add-hint, mywords-feel, mywords-undo)
+  ......................................... 120 passed / 120 (exit 0)
+  Full log: scratch ux-jargon-vitest-final.log (counts above re-verified by rerun)
+- temporary SSR rendered-copy check (src/__ux-jargon-render-check.test.tsx, 5/5
+  passed, harness deleted per policy — evidence is this log): rendered HTML shows
+  "one learner&#x27;s worth." with no n=1; "How well what&#x27;s up for review is
+  holding"; "— nothing up for review at this level yet"; aria-label="Retention by
+  level"; "Level Getting started: about 62% of 4 items up for review are";
+  bandHeader("other").gloss and fallback gloss exact; CanDoSummary renders "It is
+  not a verdict" + "rough memory estimate, not a measurement"; MyWordsPanel renders
+  "Nothing here yet." with no /mined/i.
+- python3 tools/audit_learner_copy.py ....... "findings: 0" (59 source files scanned)
+- prettier --check (8 changed files) ........ "All matched files use Prettier code style!"
+- eslint (8 changed files) ................... exit 0
+- No test weakened: all re-pins re-pin to the shipped copy, none removed or loosened
+  (loading-feel not.toContain updated to the new story string, still asserting the
+  stale-list invariant; honesty pins "local data from your own practice" /
+  "not a grade or a certificate" / "not our verification" untouched and green).
+- Honesty invariants: self-graded / on-device / never-mastery-evidence copy survives
+  (pinned above + "It is not a verdict" in row 2).
+
+## Process notes
+
+- Lane found 5 of 6 rows as uncommitted WIP on main at claim time (comments in the
+  WIP named UX-JARGON-SWEEP-001); this run completed row 6 + language.tsx exact
+  contract phrasing, swept test consumers per the test-tree rule, and gated.
+- Prettier pitfall hit and fixed: wrapping `stays &ldquo;` at end of line inserts a
+  JSX-rendered space inside the quote; the sentence ships as a template-literal
+  child so quote spacing is whitespace-proof.

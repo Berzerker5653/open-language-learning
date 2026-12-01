@@ -736,8 +736,9 @@ export function CanDoSummary(p: {
       )}
       <p className="meta">
         <small>
-          This is what the recorded evidence says today; capability state stays the authority, and
-          the gentle counts on this page are memory, not measurement.
+          This is what your recorded practice shows today. It is not a verdict — what you can do
+          comes from the practice itself, and the counts here are a rough memory estimate, not a
+          measurement.
         </small>
       </p>
       <h2>What to do next</h2>
@@ -905,7 +906,7 @@ const BAND_HEADERS: Record<
     cefr: "C1",
   },
   c2: { label: "C2", gloss: "precise, nuanced, near-native use", friendly: "Mastery", cefr: "C2" },
-  other: { label: "Unlabeled", gloss: "this pack does not band these goals" },
+  other: { label: "Unlabeled", gloss: "this pack does not set levels for these goals" },
 };
 
 export function bandHeader(band: string): {
@@ -915,7 +916,10 @@ export function bandHeader(band: string): {
   cefr?: string;
 } {
   return (
-    BAND_HEADERS[band.trim().toLowerCase()] ?? { label: band, gloss: `banded ${band} by the pack` }
+    BAND_HEADERS[band.trim().toLowerCase()] ?? {
+      label: band,
+      gloss: `labeled “${band}” by this pack`,
+    }
   );
 }
 

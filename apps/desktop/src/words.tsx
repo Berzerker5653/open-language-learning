@@ -85,7 +85,7 @@ export interface MyWordsPanelProps {
   items: MineItem[];
   /// FEEL-LOADING-001: the `mine_list` read is in flight. The panel then
   /// shows breathing skeleton rows — NOT the previous list (the stale-list
-  /// bug the audit named) and not the "nothing mined yet" story either.
+  /// bug the audit named) and not the "nothing here yet" story either.
   loading?: boolean;
   review: { item: MineItem; revealed: boolean } | null;
   error: string | null;
@@ -182,7 +182,7 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
   useEffect(() => {
     if (addOpen) surfaceRef.current?.focus();
   }, [addOpen]);
-  // When the "nothing mined yet" story is on screen it carries the only
+  // When the "nothing here yet" story is on screen it carries the only
   // "Add a word" affordance and opens this same form — never a duplicate
   // toggle next to it.
   const emptyStoryShowing = p.loading !== true && p.items.length === 0;
@@ -391,7 +391,7 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
       ) : p.items.length === 0 ? (
         <EmptyState
           glyph="book"
-          title="Nothing mined yet."
+          title="Nothing here yet."
           copy="Add a word here, or keep one you met in a story."
           actionLabel="Add a word"
           onAction={() => setAddOpen(true)}

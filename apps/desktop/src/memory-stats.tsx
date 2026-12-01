@@ -204,7 +204,7 @@ export function MemoryStatsStrip({ stats, today }: { stats: MemoryStats; today?:
       <h2>Your memory, by the numbers</h2>
       <p className="meta">
         <small>
-          All of it is local data from your own practice — one learner&apos;s worth (n=1). These are
+          All of it is local data from your own practice — one learner&apos;s worth. These are
           instruments for reading your memory, not a grade or a certificate.
         </small>
       </p>
@@ -219,8 +219,8 @@ export function MemoryStatsStrip({ stats, today }: { stats: MemoryStats; today?:
         </li>
       </ul>
       {stats.band_retention.length > 0 && (
-        <div className="memory-retention" role="group" aria-label="Retention by band">
-          <h3>How well your scheduled material is holding</h3>
+        <div className="memory-retention" role="group" aria-label="Retention by level">
+          <h3>How well what&apos;s up for review is holding</h3>
           <ul>
             {stats.band_retention.map((b) => {
               const header = bandHeader(b.band);
@@ -228,12 +228,12 @@ export function MemoryStatsStrip({ stats, today }: { stats: MemoryStats; today?:
                 <li key={b.band} data-band={b.band}>
                   <span className="meta">{header.label}</span>{" "}
                   {b.retention_pct === null ? (
-                    <span className="meta">— no scheduled material in this band yet</span>
+                    <span className="meta">— nothing up for review at this level yet</span>
                   ) : (
                     <DimProgress
                       pct={b.retention_pct}
                       keyId={`retention:${b.band}`}
-                      ariaLabel={`Band ${header.label}: about ${b.retention_pct}% of ${b.scheduled_items} scheduled ${b.scheduled_items === 1 ? "item is" : "items are"} still retrievable right now`}
+                      ariaLabel={`Level ${header.label}: about ${b.retention_pct}% of ${b.scheduled_items} ${b.scheduled_items === 1 ? "item up for review is" : "items up for review are"} still retrievable right now`}
                     />
                   )}
                 </li>

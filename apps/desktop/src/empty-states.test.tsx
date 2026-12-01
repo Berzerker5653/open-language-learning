@@ -57,7 +57,7 @@ describe("EmptyState shared contract", () => {
     const html = renderToStaticMarkup(
       <EmptyState
         glyph="book"
-        title="Nothing mined yet."
+        title="Nothing here yet."
         actionLabel="Add a word"
         actionHref="#mine-surface"
       />,
@@ -85,7 +85,7 @@ describe("Practice hub (no pack installed)", () => {
   });
 });
 
-describe("My words (nothing mined yet)", () => {
+describe("My words (nothing here yet)", () => {
   const items: never[] = [];
   it("renders the designed empty state whose action opens the hidden add form", () => {
     const html = renderToStaticMarkup(
@@ -109,7 +109,7 @@ describe("My words (nothing mined yet)", () => {
       />,
     );
     expect(html).toContain("mywords-empty");
-    expect(html).toContain("Nothing mined yet.");
+    expect(html).toContain("Nothing here yet.");
     // MYWORDS-ADD-COMPACT-001: the add form hides behind a disclosure, so an
     // anchor into it would be dead — the action is now a real button that
     // opens the form (the interactive open is pinned in

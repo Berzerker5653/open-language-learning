@@ -113,9 +113,9 @@ describe("FEEL-LOADING-001 My Words loading state", () => {
     expect(html).toContain("skeleton-row");
     expect(html).toContain('aria-label="Loading saved words"');
     // The stale-list bug is the whole point: no old entries, and no false
-    // "nothing mined yet" story while data is merely in flight.
+    // "nothing here yet" story while data is merely in flight.
     expect(html).not.toContain("молоко");
-    expect(html).not.toContain("Nothing mined yet");
+    expect(html).not.toContain("Nothing here yet");
   });
 
   it("when not loading, the real list renders as before", () => {

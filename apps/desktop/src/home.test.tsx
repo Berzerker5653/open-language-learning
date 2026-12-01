@@ -571,7 +571,7 @@ describe("goal map", () => {
     const html = renderToStaticMarkup(<GoalMap goals={[goal("novice"), goal(null), goal("A2")]} />);
     // Unknown tokens are the pack's vocabulary: shown verbatim, not hidden.
     expect(html).toContain('data-band="novice"');
-    expect(html).toContain("banded novice by the pack");
+    expect(html).toContain("labeled “novice” by this pack");
     expect(html).toContain("Goal for band novice.");
     // Case-insensitive ladder lookup, and bandless goals still render.
     expect(html).toContain('data-band="A2"');
@@ -848,9 +848,9 @@ describe("what you can do now", () => {
     expect(html).toContain("1 skill is getting old");
     expect(html).toContain("Next up: ");
     expect(html).toContain("<strong>Greet someone and say who you are</strong>");
-    // WARM-MOMENTS-001 re-scope: the diary sentence grew — capability
-    // stays the authority, and the gentle counts are named as memory.
-    expect(html).toContain("memory, not measurement");
+    // WARM-MOMENTS-001 re-scope + UX-JARGON-SWEEP-001: the diary sentence
+    // states plainly that the counts are an estimate, not a measurement.
+    expect(html).toContain("not a measurement");
     // The headline answer is the pack's text; ids stay in the detail table.
     expect(html).not.toContain("<h1>org.openlanguage");
   });

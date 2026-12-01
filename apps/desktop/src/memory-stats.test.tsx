@@ -42,8 +42,8 @@ describe("MemoryStatsStrip", () => {
     expect(html).toContain('role="progressbar"');
     expect(html).toContain('aria-valuenow="62"');
     expect(html).toContain('data-progress-pct="62"');
-    // A band with nothing scheduled gets no bar and no invented 0%.
-    expect(html).toContain("no scheduled material in this band yet");
+    // A band with nothing up for review gets no bar and no invented 0%.
+    expect(html).toContain("nothing up for review at this level yet");
     expect(html).not.toContain('aria-valuenow="0"');
   });
 
@@ -62,7 +62,7 @@ describe("MemoryStatsStrip", () => {
     expect(html).toContain("local data from your own practice");
     expect(html).toContain("not a grade or a certificate");
     expect(html).toContain('aria-label="Memory instruments"');
-    // The n=1 framing stays; comparison and reward language stays out.
+    // The one-learner framing stays; comparison and reward language stays out.
     expect(html).not.toMatch(/streak|xp|points|rank|league|top \d/i);
   });
 
