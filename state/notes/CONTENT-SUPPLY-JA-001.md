@@ -171,3 +171,31 @@ RUN 5 = finish here:
    state; run-2's block is still live so this run may just comment + let
    the planner/owner route it — prefer the explicit re-block only after
    checking `kanban show` status is NOT already blocked).
+
+## RUN 6 STATUS (2026-11-30) — ROW+AUDIO LANES CLOSED; ladder-only block remains
+
+DONE (do NOT redo):
+- Applied run-5 finals: working-tree manifest already carried the 418 shipped
+  rows (350 pass-1 + 68 repair/alt-spk finals), sha-swept 418/418 vs wavs.
+- Dropped the 7 authoritative-ASR-exhausted ids (chien rusu tsugou bo-ru garou
+  zutsuu rihabiri): 7 lexicon rows + 7 allowed_vocab refs (units 180/812/814/
+  816/818; no content_refs existed for them) -> commit 5a30e2a3.
+- Removed 72 orphan wavs from media/ (the 7 exhausted finals + 65 leaked
+  __tN take files from the repair transfer) — these tripped the warning-clean
+  scaffold validator (japanese_draft_seed_validates_as_scaffold, media_unlisted).
+- All lane gates green at the committed tree (see gates.log table).
+- Census post-merge: JA A1 102 + A2 582 = 684 >= 550 (ACCEPTANCE MET). The 7
+  dropped ids sat in UNREACHABLE (allowed_vocab-only), so the headline number
+  is unchanged from run-5's snapshot; UNREACHABLE lex 360 -> 353 confirms the drop.
+- Commits: data 5a30e2a3, media 17ef6ee4 (message says 418, not the recipe's
+  425 — honest count post-drops), evidence 58c630af, ledger <this commit>.
+- task-state: status blocked (ladder only), attempts 3, evidence paths refreshed.
+
+REMAINING = LADDER ONLY (owner gate, NOT self-certifiable):
+- Needs an owner grant quoted in card t_3d973de3 comments softening the serial
+  same-band hard prereqs in languages/ja-JP/curriculum/goals.yaml; on grant:
+  edit goals.yaml fan-out, re-run langpack suite + desktop install test, ship
+  as data commit + ledger, then complete the card. Until then the card sits
+  needs_input-blocked — that is its intended final state.
+- Related follow-up (owner-gated, separate card t_42794c24): JA-REPUBLISH-013
+  republish so published archives carry the repaired media manifest.
