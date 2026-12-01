@@ -55,6 +55,22 @@ generation_contract:
   - ja.sent.a2.shop.friend-which-casual
   - ja.sent.a2.shop.friend-this-color
   - ja.sent.a2.shop.sold-out
+  - ja.sent.a2sup.shop.01
+  - ja.sent.a2sup.shop.02
+  - ja.sent.a2sup.shop.03
+  - ja.sent.a2sup.shop.04
+  - ja.sent.a2sup.shop.05
+  - ja.sent.a2sup.shop.06
+  - ja.sent.a2sup.shop.07
+  - ja.sent.a2sup.shop.08
+  - ja.sent.a2sup.shop.09
+  - ja.sent.a2sup.shop.10
+  - ja.sent.a2sup.shop.11
+  - ja.sent.a2sup.shop.12
+  - ja.sent.a2sup.shop.13
+  - ja.sent.a2sup.shop.14
+  - ja.sent.a2sup.shop.15
+  - ja.sent.a2sup.shop.16
   allowed_grammar:
   - ja.grammar.copula.polite-desu
   - ja.grammar.verb.polite-masu

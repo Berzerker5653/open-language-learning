@@ -56,6 +56,19 @@ generation_contract:
   - ja.sent.a2.post.included-price
   - ja.sent.a2.post.friend-send-plain
   - ja.sent.a2.post.friend-arrived
+  - ja.sent.a2sup.city.01
+  - ja.sent.a2sup.city.02
+  - ja.sent.a2sup.city.03
+  - ja.sent.a2sup.city.04
+  - ja.sent.a2sup.city.05
+  - ja.sent.a2sup.city.06
+  - ja.sent.a2sup.city.07
+  - ja.sent.a2sup.city.08
+  - ja.sent.a2sup.city.09
+  - ja.sent.a2sup.city.10
+  - ja.sent.a2sup.city.11
+  - ja.sent.a2sup.city.12
+  - ja.sent.a2sup.city.13
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu

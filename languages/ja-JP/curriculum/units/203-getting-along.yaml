@@ -40,6 +40,31 @@ generation_contract:
   - ja.lex.rel.negai
   - ja.lex.rel.fushi
   - ja.sent.quarrel-reconcile
+  - ja.sent.a2sup.rel.01
+  - ja.sent.a2sup.rel.02
+  - ja.sent.a2sup.rel.03
+  - ja.sent.a2sup.rel.04
+  - ja.sent.a2sup.rel.05
+  - ja.sent.a2sup.rel.06
+  - ja.sent.a2sup.rel.07
+  - ja.sent.a2sup.rel.08
+  - ja.sent.a2sup.rel.09
+  - ja.sent.a2sup.rel.10
+  - ja.sent.a2sup.rel.11
+  - ja.sent.a2sup.rel.12
+  - ja.sent.a2sup.rel.13
+  - ja.sent.a2sup.rel.14
+  - ja.sent.a2sup.rel.15
+  - ja.sent.a2sup.rel.16
+  - ja.sent.a2sup.rel.17
+  - ja.sent.a2sup.rel.18
+  - ja.sent.a2sup.rel.19
+  - ja.sent.a2sup.rel.20
+  - ja.sent.a2sup.rel.21
+  - ja.sent.a2sup.rel.22
+  - ja.sent.a2sup.rel.23
+  - ja.sent.a2sup.rel.24
+  - ja.sent.a2sup.rel.25
   allowed_grammar:
   - ja.grammar.verb.te-form-sequence
   new_item_budget: 6

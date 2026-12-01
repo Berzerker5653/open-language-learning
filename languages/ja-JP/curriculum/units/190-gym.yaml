@@ -46,6 +46,29 @@ generation_contract:
   - ja.lex.sports.danburu
   - ja.lex.sports.ba-beru
   - ja.sent.gym-training
+  - ja.sent.a2sup.sport.01
+  - ja.sent.a2sup.sport.02
+  - ja.sent.a2sup.sport.03
+  - ja.sent.a2sup.sport.04
+  - ja.sent.a2sup.sport.05
+  - ja.sent.a2sup.sport.06
+  - ja.sent.a2sup.sport.07
+  - ja.sent.a2sup.sport.08
+  - ja.sent.a2sup.sport.09
+  - ja.sent.a2sup.sport.10
+  - ja.sent.a2sup.sport.11
+  - ja.sent.a2sup.sport.12
+  - ja.sent.a2sup.sport.13
+  - ja.sent.a2sup.sport.14
+  - ja.sent.a2sup.sport.15
+  - ja.sent.a2sup.sport.16
+  - ja.sent.a2sup.sport.17
+  - ja.sent.a2sup.sport.18
+  - ja.sent.a2sup.sport.19
+  - ja.sent.a2sup.sport.20
+  - ja.sent.a2sup.sport.21
+  - ja.sent.a2sup.sport.22
+  - ja.sent.a2sup.sport.23
   allowed_grammar:
   - ja.grammar.particle.de-means
   new_item_budget: 6

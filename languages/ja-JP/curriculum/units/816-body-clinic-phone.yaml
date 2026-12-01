@@ -55,6 +55,21 @@ generation_contract:
   - ja.sent.a2.clinic.cannot-come-so-change
   - ja.sent.a2.clinic.friend-plain-went
   - ja.sent.a2.clinic.friend-plain-ok
+  - ja.sent.a2sup.health.01
+  - ja.sent.a2sup.health.02
+  - ja.sent.a2sup.health.03
+  - ja.sent.a2sup.health.04
+  - ja.sent.a2sup.health.05
+  - ja.sent.a2sup.health.06
+  - ja.sent.a2sup.health.07
+  - ja.sent.a2sup.health.08
+  - ja.sent.a2sup.health.09
+  - ja.sent.a2sup.health.10
+  - ja.sent.a2sup.health.11
+  - ja.sent.a2sup.health.12
+  - ja.sent.a2sup.health.13
+  - ja.sent.a2sup.health.14
+  - ja.sent.a2sup.health.15
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.copula.polite-desu

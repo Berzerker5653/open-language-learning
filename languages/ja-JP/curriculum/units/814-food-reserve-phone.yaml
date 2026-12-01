@@ -54,6 +54,19 @@ generation_contract:
   - ja.sent.a2.reserve.to-six-tomorrow
   - ja.sent.a2.reserve.friend-plain-booked
   - ja.sent.a2.reserve.friend-plain-see-you
+  - ja.sent.a2sup.food.01
+  - ja.sent.a2sup.food.02
+  - ja.sent.a2sup.food.03
+  - ja.sent.a2sup.food.04
+  - ja.sent.a2sup.food.05
+  - ja.sent.a2sup.food.06
+  - ja.sent.a2sup.food.07
+  - ja.sent.a2sup.food.08
+  - ja.sent.a2sup.food.09
+  - ja.sent.a2sup.food.10
+  - ja.sent.a2sup.food.11
+  - ja.sent.a2sup.food.12
+  - ja.sent.a2sup.food.13
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu

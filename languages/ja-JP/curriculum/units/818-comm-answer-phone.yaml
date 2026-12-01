@@ -53,6 +53,22 @@ generation_contract:
   - ja.sent.a2.phone.voicemail-gone
   - ja.sent.a2.phone.friend-plain-call
   - ja.sent.a2.phone.friend-plain-again
+  - ja.sent.a2sup.comm.01
+  - ja.sent.a2sup.comm.02
+  - ja.sent.a2sup.comm.03
+  - ja.sent.a2sup.comm.04
+  - ja.sent.a2sup.comm.05
+  - ja.sent.a2sup.comm.06
+  - ja.sent.a2sup.comm.07
+  - ja.sent.a2sup.comm.08
+  - ja.sent.a2sup.comm.09
+  - ja.sent.a2sup.comm.10
+  - ja.sent.a2sup.comm.11
+  - ja.sent.a2sup.comm.12
+  - ja.sent.a2sup.comm.13
+  - ja.sent.a2sup.comm.14
+  - ja.sent.a2sup.comm.15
+  - ja.sent.a2sup.comm.16
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.copula.polite-desu

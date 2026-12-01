@@ -35,6 +35,24 @@ generation_contract:
   - ja.lex.ent.yuenchi
   - ja.sent.movie-cinema
   - ja.sent.go-zoo
+  - ja.sent.a2sup.fun.01
+  - ja.sent.a2sup.fun.02
+  - ja.sent.a2sup.fun.03
+  - ja.sent.a2sup.fun.04
+  - ja.sent.a2sup.fun.05
+  - ja.sent.a2sup.fun.06
+  - ja.sent.a2sup.fun.07
+  - ja.sent.a2sup.fun.08
+  - ja.sent.a2sup.fun.09
+  - ja.sent.a2sup.fun.10
+  - ja.sent.a2sup.fun.11
+  - ja.sent.a2sup.fun.12
+  - ja.sent.a2sup.fun.13
+  - ja.sent.a2sup.fun.14
+  - ja.sent.a2sup.fun.15
+  - ja.sent.a2sup.fun.16
+  - ja.sent.a2sup.fun.17
+  - ja.sent.a2sup.fun.18
   allowed_grammar:
   - ja.grammar.particle.de-means
   new_item_budget: 6

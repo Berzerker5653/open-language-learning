@@ -68,6 +68,31 @@ generation_contract:
   - ja.sent.a2.pay.must-by-20th
   - ja.sent.a2.pay.friend-paid-yet
   - ja.sent.a2.pay.friend-pay-now
+  - ja.sent.a2sup.admin.01
+  - ja.sent.a2sup.admin.02
+  - ja.sent.a2sup.admin.03
+  - ja.sent.a2sup.admin.04
+  - ja.sent.a2sup.admin.05
+  - ja.sent.a2sup.admin.06
+  - ja.sent.a2sup.admin.07
+  - ja.sent.a2sup.admin.08
+  - ja.sent.a2sup.admin.09
+  - ja.sent.a2sup.admin.10
+  - ja.sent.a2sup.admin.11
+  - ja.sent.a2sup.admin.12
+  - ja.sent.a2sup.admin.13
+  - ja.sent.a2sup.admin.14
+  - ja.sent.a2sup.admin.15
+  - ja.sent.a2sup.admin.16
+  - ja.sent.a2sup.admin.17
+  - ja.sent.a2sup.admin.18
+  - ja.sent.a2sup.admin.19
+  - ja.sent.a2sup.admin.20
+  - ja.sent.a2sup.admin.21
+  - ja.sent.a2sup.admin.22
+  - ja.sent.a2sup.admin.23
+  - ja.sent.a2sup.admin.24
+  - ja.sent.a2sup.admin.25
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu

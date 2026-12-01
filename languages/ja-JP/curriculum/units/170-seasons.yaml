@@ -42,6 +42,27 @@ generation_contract:
   - ja.sent.summer-hanabi
   - ja.sent.autumn-momiji
   - ja.sent.winter-yuki
+  - ja.sent.a2sup.weather.01
+  - ja.sent.a2sup.weather.02
+  - ja.sent.a2sup.weather.03
+  - ja.sent.a2sup.weather.04
+  - ja.sent.a2sup.weather.05
+  - ja.sent.a2sup.weather.06
+  - ja.sent.a2sup.weather.07
+  - ja.sent.a2sup.weather.08
+  - ja.sent.a2sup.weather.09
+  - ja.sent.a2sup.weather.10
+  - ja.sent.a2sup.weather.11
+  - ja.sent.a2sup.weather.12
+  - ja.sent.a2sup.weather.13
+  - ja.sent.a2sup.weather.14
+  - ja.sent.a2sup.weather.15
+  - ja.sent.a2sup.weather.16
+  - ja.sent.a2sup.weather.17
+  - ja.sent.a2sup.weather.18
+  - ja.sent.a2sup.weather.19
+  - ja.sent.a2sup.weather.20
+  - ja.sent.a2sup.weather.21
   allowed_grammar:
   - ja.grammar.particle.ni-destination
   new_item_budget: 6
