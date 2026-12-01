@@ -28,12 +28,12 @@
       "min_sdk_version": "0.1.0",
       "pack_id": "org.openlanguage.ru-ru.reference",
       "review_status": "community",
-      "sha256": "cc3c63436e5fad65605dcd56fe655969127e902799f42c57570202ec8015656a",
-      "size_bytes": 282019810,
+      "sha256": "73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf",
+      "size_bytes": 306410093,
       "tested_platforms": ["linux"],
       "untested_platforms": ["windows", "macos"],
-      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ru-ru.reference-0.5.4/ru-ru-reference-0.5.4.lpk",
-      "version": "0.5.4"
+      "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ru-ru.reference-0.5.6/ru-ru-reference-0.5.6.lpk",
+      "version": "0.5.6"
     }
   ],
   "platform_note": "Three-way platform status (ADR-0015, docs/13 PLAT-001): tested_platforms is maintainer/owner-run runtime evidence (Linux only today); community_confirmed_platforms comes only from human runtime reports in docs/platform/PLATFORM_REPORTS.yaml bound to the exact app build and archive sha256; everything else is untested. Downloads for untested platforms may exist, but they are labeled untested. Any rebuild of the app or the pack invalidates a confirmation.",

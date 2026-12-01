@@ -731,6 +731,43 @@ published with its body prepended "SUPERSEDED — failed install validation
 deleted. The 0.4.7/0.4.6/0.4.5/0.4.4/0.4.3 ru archives stay published as
 rollback targets; the ja-JP 0.4.4 pin is unchanged.
 
+**ru-RU 0.5.6 published 2026-12-01** (RU-REPUBLISH-055-001, board t_b9628f10;
+owner grant O-05 2026-12-01, recorded verbatim on the board card and in
+`state/evidence/RC-0.5.6-2026-12-01/publish-summary.md`). The catalog was pinned
+at 0.5.4 while `main` had moved to 0.5.5 (ee01f4b5 RU-ASR-REPAIR-001) and 0.5.6
+(7d599bf3 RU-ASR-REPAIR-002), so every CI `Restore reference-pack audio` ru leg
+was red on manifest-row/archive-hash drift. (docs honesty: the interim published
+versions 0.4.9–0.5.4 were recorded in the `tasks/KANBAN.md` ledger rows with
+evidence dirs, not as paragraphs here; this paragraph resumes the convention.)
+Built by `state/evidence/RC-0.5.6-2026-12-01/build-rc-ru-0.5.6.sh` from HEAD
+6c4e2f43 in an isolated detached worktree (gitignored `.wav` bytes hardlinked
+from the main tree). Seven gates exit 0; archive 306,410,093 bytes, sha256
+`73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf`; manifest
+rows 5,291 == media members 5,291 delta 0; `words.jsonl` sidecar present;
+install round-trip verified — 5,291/5,291 installed rows sha-match the manifest,
+0 mismatches. Accounting vs published 0.5.4 (`diff-054-to-0.5.6-ru-RU.txt`,
+re-run of the accounting block by `repair-accounting.py` after a baseline
+filename slip): 5,987 → 6,248 members, 5,930 byte-identical, 57 paths
+changed-bytes, 261 net added, 0 net removed — fully attributed: 30 changed wavs
+(`ee01f4b5` cp.p18/p20/p21 + `9be22007` FIX-M3-CONTENT-RU-002 25 stress
+re-bakes + `7d599bf3` RU-ASR-REPAIR-002 u247/podarok), 261 new wavs + 2 new
+supply shards (`c806b37f` + `edb6f9e0` CONTENT-SUPPLY-RU-001), 25 curriculum
+lexicon/unit/scenario files (`9be22007`/`c806b37f`), `media/manifest.jsonl`,
+`media/labels.jsonl`, `media/words.jsonl` (`6f18d54d` karaoke-span repair),
+`licenses.jsonl` (`d8f94d9f` voice licenses), `manifest.yaml` (0.5.4 → 0.5.6).
+`ee01f4b5` repaired-row spot check against the INSTALLED archive: VERIFIED (all
+three ids CHANGED vs the published 0.5.4 bytes; `repaired-rows-spotcheck.txt`).
+Post-publish proof (`publish-redownload.txt`): GitHub asset digest equals the
+local sha and the catalog pin, release non-draft, non-prerelease,
+`isImmutable: true`, tag `org.openlanguage.ru-ru.reference-0.5.6` on remote main
+head 6c4e2f43, public re-download byte-identical; and the CI-equivalent
+`scripts/fetch-pack-audio.sh --pack-dir languages/ru-RU` against the *published*
+0.5.6 archive is green (`publish-fetch-proof.txt`). The 0.5.5 archive built at
+a2e7bca8 on 2026-11-30 was NEVER published — the scope reconcile in the grant
+comment superseded it before publish. The 0.5.4/0.5.3/0.5.2 ru archives stay
+published as rollback targets; the ja-JP 0.4.7 pin is unchanged (its 0.4.13
+republish is owned by board t_42794c24).
+
 **Licensing paper corrected after publication.** The published ja-JP 0.4.0
 archive carries three `licenses.jsonl` records. The tree now carries five: the
 baked-audio record was corrected to name the Qwen3-TTS bake engine (ADR-0023; the
