@@ -1,0 +1,171 @@
+CHANGED activities/scenarios/everyday.yaml
+    0.5.6: 2629 4a3ad5c2acc2 activities/scenarios/everyday.yaml
+    0.5.4: 2629 bc15802a2037 activities/scenarios/everyday.yaml
+CHANGED activities/scenarios/greetings.yaml
+    0.5.6: 2713 62cc7e1df2c9 activities/scenarios/greetings.yaml
+    0.5.4: 2713 a71f853387ae activities/scenarios/greetings.yaml
+CHANGED curriculum/units/111-past-events-02.yaml
+    0.5.6: 3296 8c404b8d5f5a curriculum/units/111-past-events-02.yaml
+    0.5.4: 1950 9d2431496e24 curriculum/units/111-past-events-02.yaml
+CHANGED curriculum/units/121-travel-02.yaml
+    0.5.6: 3222 007e4d7b0b6c curriculum/units/121-travel-02.yaml
+    0.5.4: 1696 5d7f66df76b4 curriculum/units/121-travel-02.yaml
+CHANGED curriculum/units/131-services-02.yaml
+    0.5.6: 2744 112d2f7da541 curriculum/units/131-services-02.yaml
+    0.5.4: 1714 76d2f24b6f1e curriculum/units/131-services-02.yaml
+CHANGED curriculum/units/141-wellbeing-02.yaml
+    0.5.6: 3957 60d31978b0e0 curriculum/units/141-wellbeing-02.yaml
+    0.5.4: 1775 9709e8724187 curriculum/units/141-wellbeing-02.yaml
+CHANGED curriculum/units/151-work-study-02.yaml
+    0.5.6: 2986 80ba5c416b69 curriculum/units/151-work-study-02.yaml
+    0.5.4: 1780 08520434f217 curriculum/units/151-work-study-02.yaml
+CHANGED curriculum/units/161-social-plans-02.yaml
+    0.5.6: 3249 d61426eefb53 curriculum/units/161-social-plans-02.yaml
+    0.5.4: 1859 ee81f0a52bf8 curriculum/units/161-social-plans-02.yaml
+CHANGED curriculum/units/171-comparisons-02.yaml
+    0.5.6: 3164 b661163cf956 curriculum/units/171-comparisons-02.yaml
+    0.5.4: 1806 d82880834b9c curriculum/units/171-comparisons-02.yaml
+CHANGED curriculum/units/181-instructions-02.yaml
+    0.5.6: 4007 ee9a84c9a667 curriculum/units/181-instructions-02.yaml
+    0.5.4: 1843 08269183dbc8 curriculum/units/181-instructions-02.yaml
+CHANGED curriculum/units/191-problems-solutions-02.yaml
+    0.5.6: 3563 d56ae6fa9faa curriculum/units/191-problems-solutions-02.yaml
+    0.5.4: 1801 625db7671066 curriculum/units/191-problems-solutions-02.yaml
+CHANGED curriculum/units/201-connected-messages-02.yaml
+    0.5.6: 3605 826f98c9730d curriculum/units/201-connected-messages-02.yaml
+    0.5.4: 1823 0bbdd98e9fe2 curriculum/units/201-connected-messages-02.yaml
+CHANGED lexicon/comparisons.jsonl
+    0.5.6: 82492 5faa1cfb7fef lexicon/comparisons.jsonl
+    0.5.4: 82280 40220e95546c lexicon/comparisons.jsonl
+CHANGED lexicon/critical3.jsonl
+    0.5.6: 72435 5f28a0385f53 lexicon/critical3.jsonl
+    0.5.4: 72662 61500b43ec66 lexicon/critical3.jsonl
+CHANGED lexicon/cult.jsonl
+    0.5.6: 71954 c99de6953410 lexicon/cult.jsonl
+    0.5.4: 71570 bd5b99725d9f lexicon/cult.jsonl
+CHANGED lexicon/future.jsonl
+    0.5.6: 82430 4bdd1105e098 lexicon/future.jsonl
+    0.5.4: 82046 f536e8115ad1 lexicon/future.jsonl
+CHANGED lexicon/pastevents.jsonl
+    0.5.6: 81374 58db761d95f6 lexicon/pastevents.jsonl
+    0.5.4: 81268 0299201dd0d1 lexicon/pastevents.jsonl
+CHANGED lexicon/shopping.jsonl
+    0.5.6: 77180 6fe2f7007d3a lexicon/shopping.jsonl
+    0.5.4: 77074 4a939618934a lexicon/shopping.jsonl
+CHANGED lexicon/soc.jsonl
+    0.5.6: 81597 66d64650a3a8 lexicon/soc.jsonl
+    0.5.4: 81469 8ec4534d13b3 lexicon/soc.jsonl
+CHANGED lexicon/soc4.jsonl
+    0.5.6: 88498 685ec1557e3c lexicon/soc4.jsonl
+    0.5.4: 88370 2abcad5e1893 lexicon/soc4.jsonl
+CHANGED lexicon/synthesis4.jsonl
+    0.5.6: 68127 4c4dceab07b7 lexicon/synthesis4.jsonl
+    0.5.4: 68220 1d5065964fa4 lexicon/synthesis4.jsonl
+CHANGED licenses.jsonl
+    0.5.6: 6030 076c4d1312be licenses.jsonl
+    0.5.4: 117 5548458a0de4 licenses.jsonl
+CHANGED manifest.yaml
+    0.5.6: 946 9c9362caf857 manifest.yaml
+    0.5.4: 946 65f89156908b manifest.yaml
+CHANGED media/labels.jsonl
+    0.5.6: 96553 5e21a176cf07 media/labels.jsonl
+    0.5.4: 96433 8d31151ef73c media/labels.jsonl
+CHANGED media/manifest.jsonl
+    0.5.6: 4265942 02b84c8d6332 media/manifest.jsonl
+    0.5.4: 4067487 d6461525896a media/manifest.jsonl
+CHANGED media/ru.lex.comparisons.korotche.wav
+    0.5.6: 61484 b42e011acf9b media/ru.lex.comparisons.korotche.wav
+    0.5.4: 38444 2830230eec24 media/ru.lex.comparisons.korotche.wav
+CHANGED media/ru.lex.comparisons.slashche.wav
+    0.5.6: 46124 d7f0ae6e5843 media/ru.lex.comparisons.slashche.wav
+    0.5.4: 23084 766d7993c760 media/ru.lex.comparisons.slashche.wav
+CHANGED media/ru.lex.critical3.ustav.wav
+    0.5.6: 69164 9b63a502a671 media/ru.lex.critical3.ustav.wav
+    0.5.4: 61484 c0b7d3098b53 media/ru.lex.critical3.ustav.wav
+CHANGED media/ru.lex.cult.antigeroy.wav
+    0.5.6: 69164 19585b29459e media/ru.lex.cult.antigeroy.wav
+    0.5.4: 46124 52356a0ae347 media/ru.lex.cult.antigeroy.wav
+CHANGED media/ru.lex.cult.antiutopiya.wav
+    0.5.6: 149804 5587fd3bde3d media/ru.lex.cult.antiutopiya.wav
+    0.5.4: 53804 c6764943ac14 media/ru.lex.cult.antiutopiya.wav
+CHANGED media/ru.lex.cult.postmodern.wav
+    0.5.6: 49964 d673dbd827e2 media/ru.lex.cult.postmodern.wav
+    0.5.4: 57644 27ad6c05d0f1 media/ru.lex.cult.postmodern.wav
+CHANGED media/ru.lex.future.pomeshaet.wav
+    0.5.6: 53804 727314734231 media/ru.lex.future.pomeshaet.wav
+    0.5.4: 57644 1804c8eb3952 media/ru.lex.future.pomeshaet.wav
+CHANGED media/ru.lex.future.pomozhet.wav
+    0.5.6: 84524 bdb98c145e91 media/ru.lex.future.pomozhet.wav
+    0.5.4: 42284 62956895414a media/ru.lex.future.pomozhet.wav
+CHANGED media/ru.lex.future.zavisit.wav
+    0.5.6: 53804 8d51038c7064 media/ru.lex.future.zavisit.wav
+    0.5.4: 49964 03c3a97adf6e media/ru.lex.future.zavisit.wav
+CHANGED media/ru.lex.pastevents.eshche.wav
+    0.5.6: 34604 6b954f19ea11 media/ru.lex.pastevents.eshche.wav
+    0.5.4: 65324 07997c468379 media/ru.lex.pastevents.eshche.wav
+CHANGED media/ru.lex.shopping.eshchyo.wav
+    0.5.6: 30764 1223e56fbccf media/ru.lex.shopping.eshchyo.wav
+    0.5.4: 30764 e20ae4c860c5 media/ru.lex.shopping.eshchyo.wav
+CHANGED media/ru.lex.soc.maloveryatnyy.wav
+    0.5.6: 73004 f1abaefc5b4c media/ru.lex.soc.maloveryatnyy.wav
+    0.5.4: 161324 db61943686d5 media/ru.lex.soc.maloveryatnyy.wav
+CHANGED media/ru.lex.soc.zakonoproekt.wav
+    0.5.6: 53804 c9e3c8787842 media/ru.lex.soc.zakonoproekt.wav
+    0.5.4: 130604 f9d3bf382aff media/ru.lex.soc.zakonoproekt.wav
+CHANGED media/ru.lex.synthesis4.marker.wav
+    0.5.6: 53804 cf1e063e1f46 media/ru.lex.synthesis4.marker.wav
+    0.5.4: 49964 386833d2c678 media/ru.lex.synthesis4.marker.wav
+CHANGED media/ru.lex.synthesis4.zamer.wav
+    0.5.6: 96044 19df44d81131 media/ru.lex.synthesis4.zamer.wav
+    0.5.4: 34604 b83e44001b94 media/ru.lex.synthesis4.zamer.wav
+CHANGED media/ru.sent.a1.podarok-dlya-mamy.u002.wav
+    0.5.6: 69164 389ceb24f915 media/ru.sent.a1.podarok-dlya-mamy.u002.wav
+    0.5.4: 207404 62035c7f7279 media/ru.sent.a1.podarok-dlya-mamy.u002.wav
+CHANGED media/ru.sent.b1.u247.wav
+    0.5.6: 111404 3dec017a1ec1 media/ru.sent.b1.u247.wav
+    0.5.4: 76844 8d6943b7d102 media/ru.sent.b1.u247.wav
+CHANGED media/ru.sent.cp.p03.wav
+    0.5.6: 153644 8c368d2780a8 media/ru.sent.cp.p03.wav
+    0.5.4: 130604 244178e5d7b1 media/ru.sent.cp.p03.wav
+CHANGED media/ru.sent.cp.p16.wav
+    0.5.6: 134444 f1cf514fed4c media/ru.sent.cp.p16.wav
+    0.5.4: 184364 513b6966ee38 media/ru.sent.cp.p16.wav
+CHANGED media/ru.sent.cp.p18.wav
+    0.5.6: 134444 7bd5896c3109 media/ru.sent.cp.p18.wav
+    0.5.4: 96044 da342e984321 media/ru.sent.cp.p18.wav
+CHANGED media/ru.sent.cp.p19.wav
+    0.5.6: 161324 dcf17588b982 media/ru.sent.cp.p19.wav
+    0.5.4: 134444 dcf64005b5e4 media/ru.sent.cp.p19.wav
+CHANGED media/ru.sent.cp.p20.wav
+    0.5.6: 134444 25d51d0af587 media/ru.sent.cp.p20.wav
+    0.5.4: 249644 72ce9a5918c8 media/ru.sent.cp.p20.wav
+CHANGED media/ru.sent.cp.p21.wav
+    0.5.6: 119084 47d7a002a8dd media/ru.sent.cp.p21.wav
+    0.5.4: 145964 ee3f7c719a0e media/ru.sent.cp.p21.wav
+CHANGED media/ru.sent.cp.p22.wav
+    0.5.6: 218924 ab506acf77a1 media/ru.sent.cp.p22.wav
+    0.5.4: 199724 b8278a066231 media/ru.sent.cp.p22.wav
+CHANGED media/ru.sent.cp.p25.wav
+    0.5.6: 199724 ec50134b607c media/ru.sent.cp.p25.wav
+    0.5.4: 195884 245545683e63 media/ru.sent.cp.p25.wav
+CHANGED media/ru.sent.cp.p26.wav
+    0.5.6: 188204 611968ee6595 media/ru.sent.cp.p26.wav
+    0.5.4: 218924 a120a217e315 media/ru.sent.cp.p26.wav
+CHANGED media/ru.sent.cp.p33.wav
+    0.5.6: 203564 6c8968c70da6 media/ru.sent.cp.p33.wav
+    0.5.4: 142124 e2fbde541671 media/ru.sent.cp.p33.wav
+CHANGED media/ru.sent.cp.p37.wav
+    0.5.6: 234284 dc9a611ed248 media/ru.sent.cp.p37.wav
+    0.5.4: 138284 49e73593e517 media/ru.sent.cp.p37.wav
+CHANGED media/ru.sent.cp.p39.wav
+    0.5.6: 211244 14cb5ab83de1 media/ru.sent.cp.p39.wav
+    0.5.4: 149804 e96e091624a2 media/ru.sent.cp.p39.wav
+CHANGED media/ru.sent.cp.p40.wav
+    0.5.6: 153644 9e10befef4f3 media/ru.sent.cp.p40.wav
+    0.5.4: 157484 5a3ec26db4d4 media/ru.sent.cp.p40.wav
+CHANGED media/words.jsonl
+    0.5.6: 486087 da93d3f59096 media/words.jsonl
+    0.5.4: 485789 0d76e7a06fa9 media/words.jsonl
+CHANGED sentences/content-parity-2026-10-12.jsonl
+    0.5.6: 18632 f7000c0ae68e sentences/content-parity-2026-10-12.jsonl
+    0.5.4: 17456 c3b6897656aa sentences/content-parity-2026-10-12.jsonl

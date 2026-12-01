@@ -1,0 +1,7 @@
+== install-gate proof: fetch-pack-audio.sh against RC archive (ru-RU) ==
+$ scripts/fetch-pack-audio.sh --pack-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/tmp/proof-ru/pack/ru-RU --catalog /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/tmp/proof-ru/catalog.json --work-dir /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/tmp/proof-ru/dl
+fetch-pack-audio: restoring org.openlanguage.ru-ru.reference 0.5.6 audio into /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/tmp/proof-ru/pack/ru-RU (archive ru-ru-reference-0.5.6.lpk)
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ru-ru.reference v0.5.6 at /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/tmp/proof-ru/dl/store/org.openlanguage.ru-ru.reference/0.5.6
+fetch-pack-audio: summary /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/tmp/proof-ru/pack/ru-RU: rows checked=5291 files valid=5291 files restored=5291 files already valid=0 rows failing=0
+PROOF_EXIT=0

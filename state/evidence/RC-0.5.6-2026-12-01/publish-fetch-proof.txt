@@ -1,0 +1,5 @@
+fetch-pack-audio: restoring org.openlanguage.ru-ru.reference 0.5.6 audio into languages/ru-RU (archive ru-ru-reference-0.5.6.lpk)
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ru-ru.reference v0.5.6 at /home/hunter/.hermes/cache/scratch/pack-audio-Osd1go/store/org.openlanguage.ru-ru.reference/0.5.6
+fetch-pack-audio: summary languages/ru-RU: rows checked=5291 files valid=5291 files restored=0 files already valid=5291 rows failing=0
+EXIT=0

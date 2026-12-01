@@ -1,0 +1,6 @@
+store layout: /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/store-ru/org.openlanguage.ru-ru.reference /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/store-ru/org.openlanguage.ru-ru.reference/0.5.6 /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/store-ru/org.openlanguage.ru-ru.reference/current 
+current pointer: 0.5.6
+media files in installed tree: 5291
+sidecar in installed tree: 1
+-- installed wav sha256 vs manifest rows --
+rows_checked=5291 installed_mismatches=0

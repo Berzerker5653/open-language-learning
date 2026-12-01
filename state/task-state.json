@@ -4143,21 +4143,25 @@
     },
     "RU-REPUBLISH-055-001": {
       "task_id": "RU-REPUBLISH-055-001",
-      "title": "Publish ru-RU 0.5.5 (RU-ASR-REPAIR-001 re-takes) + re-pin catalog",
-      "status": "blocked",
+      "title": "Publish ru-RU 0.5.6 (ASR repairs + supply audio + sidecar/license ride-alongs) + re-pin catalog",
+      "status": "done",
       "dependencies": [
         "RU-ASR-REPAIR-001"
       ],
-      "attempts": 1,
-      "updated": "2026-11-30",
-      "summary": "RC GREEN, PUBLISH PENDING OWNER GRANT (board t_b9628f10). Isolated worktree build @ pushed head a2e7bca8 (media hardlink glob, PREFLIGHT rows=wavs=5032); seven gates exit=0; archive 281,924,872 B sha256 ca104123d3d7216ddd6f004f4e883695b3a21126e473bacf043b64d42ea21cd2; member accounting vs published 0.5.4: 5987 members, 5980 identical, 7 changed-bytes fully attributed (3 repaired wavs + manifest.jsonl rows ee01f4b5; manifest.yaml bump 0.5.4->0.5.5; words.jsonl 6f18d54d FIX-RU-SIDECAR-DELIVERY-001 spans; licenses.jsonl d8f94d9f FIX-RU-VOICE-LICENSE-001), 0 added/0 removed; install round-trip 5032/5032 sha-verified; ee01f4b5 repaired-row spot check VERIFIED vs installed archive (all 3 CHANGED vs published 0.5.4 bytes); fetch-pack-audio CI-leg vs fresh archive green. Owner grant NOT YET stamped on the board card - publish (gh release create + tag + catalog re-pin) stays gated.",
+      "attempts": 2,
+      "updated": "2026-12-01",
+      "summary": "PUBLISHED 2026-12-01 under owner grant O-05 (verbatim on board t_b9628f10). Scope reconcile in the grant comment: publish ru at CURRENT repo version 0.5.6 (the RC-prepped 0.5.5 archive @ a2e7bca8 superseded, never published); ja leg publishes as 0.4.13 on its own card t_42794c24. Isolated worktree build @ pushed main head 6c4e2f43 (media hardlink glob, PREFLIGHT rows=wavs=5291); seven gates exit=0; archive 306,410,093 B sha256 73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf; member accounting vs published 0.5.4: 6248 members, 5930 identical, 57 changed-bytes + 261 net-added fully attributed (30 wavs ee01f4b5+9be22007+7d599bf3; 261 supply wavs + 2 shards c806b37f+edb6f9e0; 25 curriculum files; words.jsonl 6f18d54d; licenses.jsonl d8f94d9f; manifest.yaml bump), 0 net removed; install round-trip 5291/5291 sha-verified; ee01f4b5 repaired-row spot check VERIFIED vs installed archive; fetch-pack-audio proofs green vs fresh archive AND vs the published archive after re-pin. Release read-back: non-draft, non-prerelease, isImmutable, GitHub digest == catalog pin, tag on remote main head, public re-download byte-identical. Catalog re-pin surgical (ru 4 fields, ja asserted byte-identical).",
       "evidence": [
-        "state/evidence/RC-0.5.5-2026-11-30/SUMMARY.txt",
-        "state/evidence/RC-0.5.5-2026-11-30/diff-054-to-0.5.5-ru-RU.txt",
-        "state/evidence/RC-0.5.5-2026-11-30/repaired-rows-spotcheck.txt",
-        "state/evidence/RC-0.5.5-2026-11-30/install-gate-proof.txt"
+        "state/evidence/RC-0.5.6-2026-12-01/SUMMARY.txt",
+        "state/evidence/RC-0.5.6-2026-12-01/diff-054-to-0.5.6-ru-RU.txt",
+        "state/evidence/RC-0.5.6-2026-12-01/repaired-rows-spotcheck.txt",
+        "state/evidence/RC-0.5.6-2026-12-01/install-gate-proof.txt",
+        "state/evidence/RC-0.5.6-2026-12-01/publish-summary.md",
+        "state/evidence/RC-0.5.6-2026-12-01/publish-redownload.txt",
+        "state/evidence/RC-0.5.6-2026-12-01/publish-fetch-proof.txt",
+        "state/evidence/RC-0.5.6-2026-12-01/ci-restore-proof.txt"
       ],
-      "blocker": "Owner publish gate O-05: verbatim publish grant must be stamped as a comment on board card t_b9628f10. RC fully green (see evidence commit 178ec8bf); publish act prepped to run in one pass on grant."
+      "notes": "Owner grant O-05 2026-12-01 (\"Publish both now\"), verbatim recorded in publish-summary.md. Precedent chain: RU-REPUBLISH-054-001 (ru 0.5.4) + RC-0.5.5-2026-11-30 (superseded dual-RC). CI attribution after this publish: ru audio-restore leg goes green at the re-pin push; the ja leg stays red until t_42794c24 publishes 0.4.13 — measured in ci-restore-proof.txt."
     },
     "JA-REPUBLISH-0410-001": {
       "task_id": "JA-REPUBLISH-0410-001",

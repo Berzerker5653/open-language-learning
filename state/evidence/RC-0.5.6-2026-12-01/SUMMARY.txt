@@ -1,0 +1,39 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-pub-ru056/work (detached at 6c4e2f433385cd0fc11090d857664b78d4bff5c5; built from pushed main head 6c4e2f433385cd0fc11090d857664b78d4bff5c5)
+HEAD=6c4e2f433385cd0fc11090d857664b78d4bff5c5
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifest as shipped ---
+9c9362caf85760d51c65947ecd3cfd17228efd0d3dccf7218b18a86b34a34b09  languages/ru-RU/manifest.yaml
+version: "0.5.6"
+  content_license: "CC0-1.0"
+VERSION_STAMP_OK 0.5.6
+rc-ru-validate                               exit=0
+rc-ru-lint                                   exit=0
+rc-ru-test                                   exit=0
+rc-ru-audit-curriculum                       exit=0
+rc-ru-audit-lexicon                          exit=0
+rc-ru-audit-licenses                         exit=0
+rc-ru-audit-sources                          exit=0
+rc-build-ru                                  exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/ru-ru-reference-0.5.6.lpk
+bytes=306410093
+73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf  /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/ru-ru-reference-0.5.6.lpk
+rc-inspect-ru                                exit=0
+archive members=6248 media_members=5291
+manifest_rows=5291 media_members=5291 delta=0
+words_sidecar_member=1
+accounting: no published 0.5.4 member list at /home/hunter/game-dev/LTS/state/evidence/RC-0.5.4-2026-11-29/members-ru.txt
+rc-install-ru                                exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/store-ru/org.openlanguage.ru-ru.reference /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/store-ru/org.openlanguage.ru-ru.reference/0.5.6 /home/hunter/.hermes/cache/scratch/lts-pub-ru056/work/dist/rc-ru056/store-ru/org.openlanguage.ru-ru.reference/current 
+current pointer: 0.5.6
+media files in installed tree: 5291
+sidecar in installed tree: 1
+rows_checked=5291 installed_mismatches=0
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hunter/game-dev/LTS/state/evidence/RC-0.5.4-2026-11-29/members-ru.txt'
+rc-draft-catalog                             exit=0
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "sha256": "73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf",
+      "size_bytes": 306410093,
+      "version": "0.5.6"
+install-gate-proof(fetch-script)             exit=0
+73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf  /home/hunter/game-dev/LTS/dist/rc-0.5.6/ru-ru-reference-0.5.6.lpk
+RC_RU_DONE

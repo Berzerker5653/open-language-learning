@@ -1,0 +1,2 @@
+73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf  /home/hunter/.hermes/cache/scratch/ru056-publish-proof/ru-ru-reference-0.5.6.lpk
+bytes=306410093

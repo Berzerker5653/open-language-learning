@@ -1,0 +1,19 @@
+== CI audio-restore leg-by-leg attribution @ publish commit fcdce320 (run 46674049628, 2026-12-01) ==
+
+run jobs: rust-static success, web success, platform-compile(win) success, platform-compile(macos) cancelled (superseded);
+rust-test 1-4 + rust-conformance + desktop-smoke FAILURE; schemas FAILURE; security FAILURE; platform-bundles skipped.
+
+--- Restore reference-pack audio leg (identical in every red audio job): ---
+fetch-pack-audio: catalog: no single catalog/packs.json entry for org.openlanguage.ja-jp.reference 0.4.13 — the pack archive must be published (owner gate O-05) before its audio can be restored into a checkout
+=> the leg fails at the JA step FIRST (script runs with bash -e: ja restore, then ru restore); the ru step is never reached.
+=> residual CI audio red is OWNED by the ja manifest drift (repo 0.4.13 vs catalog pin 0.4.7) = board t_42794c24. Not this card's, not a lane bug.
+
+--- ru leg proof (CI-equivalent command, live-pinned catalog, post-publish): ---
+fetch-pack-audio: summary languages/ru-RU: rows checked=5291 files valid=5291 files restored=0 files already valid=5291 rows failing=0  (EXIT=0)
+full log: publish-fetch-proof.txt
+catalog propagation check: raw main catalog/packs.json reads ru 0.5.6 / 306410093 / 73da897b..., ja untouched 0.4.7.
+
+--- schemas failure attribution (pre-existing, NOT this lane): ---
+FAIL: new RU stress-vs-paradigm violations — reproduced at run 46666983757 @ 6c4e2f43 (pre-dates fcdce320; this publish touched only catalog/packs.json, README.md, docs/13).
+validate_handoff PASSED at 6c4e2f43 (no FAIL lines in that run's schemas log) — the stress-paradigm battery is the only red step there.
+security + platform-compile(macos cancelled): not re-investigated here; both were also red/absent at 6c4e2f43 — outside this card's scope (publish act touched no code).
