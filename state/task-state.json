@@ -4335,12 +4335,16 @@
       ]
     },
     "RU-ASR-REPAIR-002": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-11-30",
-      "notes": "P2 from LEARNER-REVIEW-M7-001 M7-D-014: ru.sent.b1.u247 new stable garble (0.71 x2, Это язык -> Оте язык) + podarok-dlya-mamy.u002 duration row (M8-flagged, unrepaired). Contract state/notes/RU-ASR-REPAIR-002.md. Board t_791032be.",
+      "notes": "SHIPPED (board t_791032be): both M7-flagged ru clips repaired via certified ladder on omarchy — bake-bestof K=8 pack narrator ono_anna, both pass@1 ratio 1.00 (u247 garble gone, heard «Это язык.» 2.32 s; podarok-dlya-mamy.u002 delivery 4.32 s -> 1.44 s under cap), 0 exhausted so piper rung unused and native-audition queue empty, no atempo. Final production qa-asr gate 2/2 ok. Wavs sha-verified back, 2 manifest rows replaced in place (5032 rows, only the 2 differ), full-pack sha audit 0 mismatches, pack 0.5.5 -> 0.5.6. russian_contrast red at HEAD from the in-flight CONTENT-SUPPLY-RU-001 260-row bake gap; lane-delta isolated green (HEAD minus c806b37f + lane manifest PASS) in gates.log. Publishing owner-gated: land rides t_b9628f10 republish.",
       "evidence": [
-        "state/notes/RU-ASR-REPAIR-002.md"
+        "state/notes/RU-ASR-REPAIR-002.md",
+        "state/evidence/RU-ASR-REPAIR-002/gates.log",
+        "state/evidence/RU-ASR-REPAIR-002/repair-record.md",
+        "state/evidence/RU-ASR-REPAIR-002/bestof-ru002.jsonl",
+        "state/evidence/RU-ASR-REPAIR-002/final-gate.jsonl"
       ]
     },
     "JA-INTONATION-LESSON-001": {
