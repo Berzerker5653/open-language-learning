@@ -4978,6 +4978,30 @@ tasks:
   acceptance:
     - "pnpm fmt:check green at HEAD (prettier --write on the flagged files, behavior-neutral formatting only)"
     - "web CI job green on the next push"
+- id: UX-ADDFORM-FEEDBACK-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "My Words add form: pressing the disabled submit is a silent dead end (no inline hint, no status announcement) — first-timers stall"
+  dependencies: []
+  read_first:
+    - state/notes/UX-ADDFORM-FEEDBACK-001.md
+  acceptance:
+    - "a press on the disabled submit area with an empty required field shows an inline role=status hint naming the missing field"
+    - "typing a word clears the hint and the add completes, pinned by a new vitest; existing add-form tests stay green"
+    - "gates.log under state/evidence/UX-ADDFORM-FEEDBACK-001/"
+- id: UX-JARGON-SWEEP-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Replace learner-invisible engine-speak in shipped UI copy (band-as-verb, n=1, scheduled material, install/review posture, mined) with plain language, honesty invariants intact"
+  dependencies: []
+  read_first:
+    - state/notes/UX-JARGON-SWEEP-001.md
+  acceptance:
+    - "all six listed copy rows read plainly at both 1920x1080 and 1366x768 and superseded string pins are re-pinned to the shipped copy in the same commit"
+    - "no honesty invariant weakened (self-graded, on-device, never-mastery-evidence language survives) and tools/audit_learner_copy.py stays 0 findings"
+    - "gates.log under state/evidence/UX-JARGON-SWEEP-001/"
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -5079,6 +5103,8 @@ execution_scope:
   - K-06
   - K-10
   - K-11
+  - UX-ADDFORM-FEEDBACK-001
+  - UX-JARGON-SWEEP-001
   - K-12
   - K-13
   - K-14
