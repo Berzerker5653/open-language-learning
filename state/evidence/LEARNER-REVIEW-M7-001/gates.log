@@ -87,6 +87,44 @@ apply (zero product-code files touched).
   RU flags into asr-ru-recheck.jsonl, stable garbles -> RU-ASR-REPAIR-001
   follow-up if new.
 
+## ASR chain — COMPLETION + COLLECTION (run 4, 2026-11-30)
+
+- CHAIN_DONE verified live on omarchy (`RU_DONE 1167`, `JA_DONE 1351`,
+  `CHAIN_DONE` in run-full.log). Row counts exact vs id lists (ru 1167,
+  ja 1351), 0 check-error rows both legs.
+- Collected with sha256 verification both sides (omarchy == local, all
+  byte-identical): asr-ru.jsonl `fa9362537b003b244ac7c2c83ebee16b3d2a748589
+  5a020c664a8776c4ef8d91`, asr-ja.jsonl `57801eb226ee7f081fd87da97b3129dec6
+  04e86f85b29701ac380336fc59c392`, asr-ru-pilot.jsonl `9ef367addec46d1e2251
+  c9e2782918a9a5fa154399a09648d7ad5b25d9d61357` (+ asr-ru/full logs).
+- md5 gate RE-VERIFIED at collection: qa-asr.py `9b02b51c33bdcf0afedb3a929f
+  30766f` repo == omarchy (unchanged since run 3 launch).
+- DOUBLE AUDIT (ru 6 flags -> asr-ru-recheck.jsonl sha256 `cd26126c74a6a50
+  582fc5af8b5b51a663b0aef7b9ef635b4b7d287e50e3c4ddb`, same production cmd
+  shape, CUDA_VISIBLE_DEVICES='', 6/6 landed): ALL SIX STABLE — ratios
+  identical to the full run (0.56/0.71/0.72/0.74) and duration cap values
+  deterministic-recompute (4.32/5.20 s) => not whisper jitter. (qa-asr.py
+  summary-print KeyError:'ratio' crash on duration rows is the known
+  reporting artifact; per-row jsonl fsynced and complete.)
+- PRE-REPAIR BYTE-IDENTITY PROOF (why p18/p20/p21 re-appear): omarchy
+  snapshot `ru-RU/media/{ru.sent.cp.p18,ru.sent.cp.p20,ru.sent.cp.p21}.wav`
+  sha256 = `da342e98432126e1c609fccdfa1e342a26f53ebe6b7d9e0e527518fa437d610
+  8` / `72ce9a5918c8039eeca425badf8f69e3c485d19f08ecef221ea51aa7d7c17dd6` /
+  `ee3f7c719a0e291225ec0e33252eba514fadbf6a6e3cd7a73623a00925690c8f` — each
+  EQUALS the manifest row at `ee01f4b5^` (pre-RU-ASR-REPAIR-001); HEAD
+  carries the repaired rows (`7bd5896c…`/`25d51d0a…`/`47d7a002…`). The M7
+  chain snapshot predates the repair ship; recurrences fully explained, no
+  fault, prior repair stands (M7-D-016).
+- Dispositions: `ru.sent.b1.u247` (0.71 x2, garble `Оте язык...`) = the
+  month's ONLY new stable garble -> **RU-ASR-REPAIR-002** (new follow-up
+  card); `ru.sent.a1.podarok-dlya-mamy.u002` duration row joins that card
+  (M8 flagged the same row, still unrepaired — same clip bytes both months);
+  `ru.lex.family.est` = prior-card disposition (native-approved take),
+  recorded as recurrence, NOT re-opened; p18/p20/p21 = explained pre-repair
+  recurrences, NOT re-opened.
+- JA 97 flags = advisory band 7.2% (M6 7.7%, M8 7.3%) per owner JA-audio
+  policy — classes in M7-D-015, no ja repair lane.
+
 ## Ledger ceremony gates
 
 - `python3 tools/validate_handoff.py --require-explicit-ledger-records`:

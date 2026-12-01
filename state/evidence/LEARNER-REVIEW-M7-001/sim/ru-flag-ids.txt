@@ -1,0 +1,6 @@
+ru.lex.family.est
+ru.sent.a1.podarok-dlya-mamy.u002
+ru.sent.b1.u247
+ru.sent.cp.p20
+ru.sent.cp.p18
+ru.sent.cp.p21

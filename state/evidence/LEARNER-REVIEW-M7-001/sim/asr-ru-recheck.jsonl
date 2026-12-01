@@ -1,0 +1,6 @@
+{"id": "ru.sent.a1.podarok-dlya-mamy.u002", "status": "MISMATCH", "text": "Мария — наш друг.", "reasons": ["duration-suspect (4.32s > 3.55s cap)"]}
+{"id": "ru.sent.cp.p20", "status": "MISMATCH", "text": "Ма́ма вари́т ка́шу у́тром.", "reasons": ["duration-suspect (5.20s > 4.90s cap)"]}
+{"id": "ru.lex.family.est", "status": "MISMATCH", "ratio": 0.56, "text": "есть", "heard": "Есть тюрьмы."}
+{"id": "ru.sent.cp.p21", "status": "MISMATCH", "ratio": 0.74, "text": "Со́лнце све́тит я́рко.", "heard": "Сойлын се свеу цит ярко."}
+{"id": "ru.sent.b1.u247", "status": "MISMATCH", "ratio": 0.71, "text": "Это язык.", "heard": "Оте язык..."}
+{"id": "ru.sent.cp.p18", "status": "MISMATCH", "ratio": 0.72, "text": "Мы еди́м су́п ло́жкой.", "heard": "Мы идея мсуя плаёшкой!"}
