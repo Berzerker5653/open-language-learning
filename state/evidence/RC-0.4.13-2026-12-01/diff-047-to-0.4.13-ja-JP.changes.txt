@@ -1,0 +1,174 @@
+CHANGED curriculum/goals.yaml
+    0.4.13: 62836 d5d105186005 curriculum/goals.yaml
+    0.4.7: 62683 7acaa86a6810 curriculum/goals.yaml
+CHANGED curriculum/units/047-adjective-not-and-was.yaml
+    0.4.13: 1974 6fbd963286ef curriculum/units/047-adjective-not-and-was.yaml
+    0.4.7: 1948 0a6f8e2606cb curriculum/units/047-adjective-not-and-was.yaml
+CHANGED curriculum/units/126-shops.yaml
+    0.4.13: 1700 1bb08339f67f curriculum/units/126-shops.yaml
+    0.4.7: 1685 3b7d377542ba curriculum/units/126-shops.yaml
+CHANGED curriculum/units/166-sounds.yaml
+    0.4.13: 1853 c66cffd5ef01 curriculum/units/166-sounds.yaml
+    0.4.7: 2013 a430e6ba3318 curriculum/units/166-sounds.yaml
+CHANGED curriculum/units/168-translation.yaml
+    0.4.13: 2017 26fd3ea20e3b curriculum/units/168-translation.yaml
+    0.4.7: 2062 1a8caa3c0adb curriculum/units/168-translation.yaml
+CHANGED curriculum/units/170-seasons.yaml
+    0.4.13: 4913 c2672f982bda curriculum/units/170-seasons.yaml
+    0.4.7: 2680 395c6f78e945 curriculum/units/170-seasons.yaml
+CHANGED curriculum/units/180-venues.yaml
+    0.4.13: 3610 60d917918791 curriculum/units/180-venues.yaml
+    0.4.7: 2000 3d728a687725 curriculum/units/180-venues.yaml
+CHANGED curriculum/units/182-games.yaml
+    0.4.13: 1700 744984f8c8a4 curriculum/units/182-games.yaml
+    0.4.7: 1700 b9662ce36ea6 curriculum/units/182-games.yaml
+CHANGED curriculum/units/186-theater.yaml
+    0.4.13: 1419 5a5500ed7271 curriculum/units/186-theater.yaml
+    0.4.7: 1409 e10cf1adae35 curriculum/units/186-theater.yaml
+CHANGED curriculum/units/188-parties.yaml
+    0.4.13: 1718 d8c6118e3e4d curriculum/units/188-parties.yaml
+    0.4.7: 1708 db49ad3d75c9 curriculum/units/188-parties.yaml
+CHANGED curriculum/units/190-gym.yaml
+    0.4.13: 4247 a58a4a0c8106 curriculum/units/190-gym.yaml
+    0.4.7: 1803 9c20b09f3bed curriculum/units/190-gym.yaml
+CHANGED curriculum/units/203-getting-along.yaml
+    0.4.13: 3951 0a6ac7a598c8 curriculum/units/203-getting-along.yaml
+    0.4.7: 1780 e59e5943f504 curriculum/units/203-getting-along.yaml
+CHANGED curriculum/units/210-appointments.yaml
+    0.4.13: 2043 935555d4572a curriculum/units/210-appointments.yaml
+    0.4.7: 2188 ff85aae7c264 curriculum/units/210-appointments.yaml
+CHANGED curriculum/units/211-holidays.yaml
+    0.4.13: 1793 0b9245a6937b curriculum/units/211-holidays.yaml
+    0.4.7: 1793 cde4125ce59f curriculum/units/211-holidays.yaml
+CHANGED curriculum/units/808-shop-find-item.yaml
+    0.4.13: 9961 b8732458ae79 curriculum/units/808-shop-find-item.yaml
+    0.4.7: 8553 15a4d4c48cd5 curriculum/units/808-shop-find-item.yaml
+CHANGED curriculum/units/810-city-send-parcel.yaml
+    0.4.13: 9470 21e66a2dca9f curriculum/units/810-city-send-parcel.yaml
+    0.4.7: 8154 a7fa2a555181 curriculum/units/810-city-send-parcel.yaml
+CHANGED curriculum/units/812-admin-bill-payment.yaml
+    0.4.13: 10930 2e2ad3e560c3 curriculum/units/812-admin-bill-payment.yaml
+    0.4.7: 8621 a86453e2d918 curriculum/units/812-admin-bill-payment.yaml
+CHANGED curriculum/units/814-food-reserve-phone.yaml
+    0.4.13: 9032 ff83a44b7f57 curriculum/units/814-food-reserve-phone.yaml
+    0.4.7: 7570 a9c2341c1996 curriculum/units/814-food-reserve-phone.yaml
+CHANGED curriculum/units/816-body-clinic-phone.yaml
+    0.4.13: 9468 095b7dcd7de4 curriculum/units/816-body-clinic-phone.yaml
+    0.4.7: 7922 a1fab7169367 curriculum/units/816-body-clinic-phone.yaml
+CHANGED curriculum/units/818-comm-answer-phone.yaml
+    0.4.13: 9437 a8f80c9ef0da curriculum/units/818-comm-answer-phone.yaml
+    0.4.7: 7906 56deba1cece4 curriculum/units/818-comm-answer-phone.yaml
+CHANGED lexicon/admin.jsonl
+    0.4.13: 52569 3d0dbc90329c lexicon/admin.jsonl
+    0.4.7: 50577 61a03bb5b250 lexicon/admin.jsonl
+CHANGED lexicon/admin2.jsonl
+    0.4.13: 23280 d2238dbf8189 lexicon/admin2.jsonl
+    0.4.7: 22790 2c0145647e80 lexicon/admin2.jsonl
+CHANGED lexicon/body.jsonl
+    0.4.13: 52509 d620123a8bdd lexicon/body.jsonl
+    0.4.7: 51981 1fb6d80f7787 lexicon/body.jsonl
+CHANGED lexicon/city.jsonl
+    0.4.13: 53961 3df5a641d327 lexicon/city.jsonl
+    0.4.7: 54335 d260620ba67c lexicon/city.jsonl
+CHANGED lexicon/communication.jsonl
+    0.4.13: 52323 2e87f4ec7922 lexicon/communication.jsonl
+    0.4.7: 51334 245dd0e3b2a8 lexicon/communication.jsonl
+CHANGED lexicon/entertainment.jsonl
+    0.4.13: 50114 39737cf0b39f lexicon/entertainment.jsonl
+    0.4.7: 50763 ca98c8b08b64 lexicon/entertainment.jsonl
+CHANGED lexicon/shopping.jsonl
+    0.4.13: 50875 f907de798203 lexicon/shopping.jsonl
+    0.4.7: 50393 79f9dba66807 lexicon/shopping.jsonl
+CHANGED lexicon/sports.jsonl
+    0.4.13: 49264 0c5f4940e913 lexicon/sports.jsonl
+    0.4.7: 48762 5946aaa829fb lexicon/sports.jsonl
+CHANGED lexicon/verbs.jsonl
+    0.4.13: 30000 e7ad6220edd6 lexicon/verbs.jsonl
+    0.4.7: 29688 b6c274924780 lexicon/verbs.jsonl
+CHANGED manifest.yaml
+    0.4.13: 1462 3d8245899d88 manifest.yaml
+    0.4.7: 1461 680b813091c6 manifest.yaml
+CHANGED media/ja.lex.admin.hoken-jo.wav
+    0.4.13: 92204 4541e7672be6 media/ja.lex.admin.hoken-jo.wav
+    0.4.7: 111404 4e0cf1a2bf3d media/ja.lex.admin.hoken-jo.wav
+CHANGED media/ja.lex.admin.kyoufu-kin.wav
+    0.4.13: 73004 b696b6efa94e media/ja.lex.admin.kyoufu-kin.wav
+    0.4.7: 65324 2dea6c9d8ddb media/ja.lex.admin.kyoufu-kin.wav
+CHANGED media/ja.lex.admin2.nauhousho.wav
+    0.4.13: 49964 f11cbfb2a024 media/ja.lex.admin2.nauhousho.wav
+    0.4.7: 61484 736aab5a84db media/ja.lex.admin2.nauhousho.wav
+CHANGED media/ja.lex.admin2.tooka.wav
+    0.4.13: 46124 91e41172e19a media/ja.lex.admin2.tooka.wav
+    0.4.7: 87404 9b7fbc421b4c media/ja.lex.admin2.tooka.wav
+CHANGED media/ja.lex.body.fukkyuu.wav
+    0.4.13: 38444 96369c2c64bb media/ja.lex.body.fukkyuu.wav
+    0.4.7: 126764 8fbd401f5cc1 media/ja.lex.body.fukkyuu.wav
+CHANGED media/ja.lex.communication.app.wav
+    0.4.13: 46124 3e8ba1e33f7b media/ja.lex.communication.app.wav
+    0.4.7: 34604 d61bec756739 media/ja.lex.communication.app.wav
+CHANGED media/ja.lex.communication.hatsuon.wav
+    0.4.13: 49964 2c9c47a43fa0 media/ja.lex.communication.hatsuon.wav
+    0.4.7: 76844 3170a9d80335 media/ja.lex.communication.hatsuon.wav
+CHANGED media/ja.lex.communication.intoneeshon.wav
+    0.4.13: 69164 1af63b147b30 media/ja.lex.communication.intoneeshon.wav
+    0.4.7: 57644 496cc24492b5 media/ja.lex.communication.intoneeshon.wav
+CHANGED media/ja.lex.shopping.tryon.wav
+    0.4.13: 80684 25c208c82d43 media/ja.lex.shopping.tryon.wav
+    0.4.7: 80684 2088d2c172bf media/ja.lex.shopping.tryon.wav
+CHANGED media/ja.lex.sports.massaji.wav
+    0.4.13: 80684 5aa8b02789c0 media/ja.lex.sports.massaji.wav
+    0.4.7: 126764 7f4e871187be media/ja.lex.sports.massaji.wav
+CHANGED media/ja.lex.sports.paten.wav
+    0.4.13: 119084 da0b159dc757 media/ja.lex.sports.paten.wav
+    0.4.7: 49964 65bce8e0a8da media/ja.lex.sports.paten.wav
+CHANGED media/ja.sent.a2.cafe.strong-or-weak.wav
+    0.4.13: 165164 f7ca788afd89 media/ja.sent.a2.cafe.strong-or-weak.wav
+    0.4.7: 161324 f9799bea89b9 media/ja.sent.a2.cafe.strong-or-weak.wav
+CHANGED media/ja.sent.a2.move.move-next-month.wav
+    0.4.13: 202124 691e2d1f3b20 media/ja.sent.a2.move.move-next-month.wav
+    0.4.7: 119084 bf882ca640a2 media/ja.sent.a2.move.move-next-month.wav
+CHANGED media/ja.sent.a2.move.takes-ten-minutes.wav
+    0.4.13: 130604 790a83636aa2 media/ja.sent.a2.move.takes-ten-minutes.wav
+    0.4.7: 111404 4d86e5b39127 media/ja.sent.a2.move.takes-ten-minutes.wav
+CHANGED media/ja.sent.a2.pay.pay-here-possible.wav
+    0.4.13: 192044 4d8b9d2518ad media/ja.sent.a2.pay.pay-here-possible.wav
+    0.4.7: 234764 868c599acd66 media/ja.sent.a2.pay.pay-here-possible.wav
+CHANGED media/ja.sent.climate-lowest.wav
+    0.4.13: 153644 1aa2e7c2b763 media/ja.sent.climate-lowest.wav
+    0.4.7: 157484 ec98b434ef7c media/ja.sent.climate-lowest.wav
+CHANGED media/ja.sent.daily-schedule.wav
+    0.4.13: 130604 3db63b17502a media/ja.sent.daily-schedule.wav
+    0.4.7: 107564 8764d722fc59 media/ja.sent.daily-schedule.wav
+CHANGED media/ja.sent.give-advice.wav
+    0.4.13: 195884 d7c6081d37ef media/ja.sent.give-advice.wav
+    0.4.7: 192044 30f23406a4f3 media/ja.sent.give-advice.wav
+CHANGED media/ja.sent.learn-by-listening.wav
+    0.4.13: 119084 e895b4d4ee62 media/ja.sent.learn-by-listening.wav
+    0.4.7: 99884 27f9bd924aa3 media/ja.sent.learn-by-listening.wav
+CHANGED media/ja.sent.movie-cinema.wav
+    0.4.13: 157484 9c7373080235 media/ja.sent.movie-cinema.wav
+    0.4.7: 84524 934e2d9289e4 media/ja.sent.movie-cinema.wav
+CHANGED media/ja.sent.report-address.wav
+    0.4.13: 119084 bc27b0a10887 media/ja.sent.report-address.wav
+    0.4.7: 142124 584637097463 media/ja.sent.report-address.wav
+CHANGED media/ja.sent.team-match.wav
+    0.4.13: 103724 36488cf04672 media/ja.sent.team-match.wav
+    0.4.7: 142124 f03cb0438aa9 media/ja.sent.team-match.wav
+CHANGED media/ja.sent.yoga-relax.wav
+    0.4.13: 80684 1457cf92b26f media/ja.sent.yoga-relax.wav
+    0.4.7: 99884 11076289a1af media/ja.sent.yoga-relax.wav
+CHANGED media/manifest.jsonl
+    0.4.13: 3941388 0f333d4f0307 media/manifest.jsonl
+    0.4.7: 3546980 4d80768406f6 media/manifest.jsonl
+CHANGED media/words.jsonl
+    0.4.13: 508600 79ea5c5f01ca media/words.jsonl
+    0.4.7: 508581 05f1f512c745 media/words.jsonl
+CHANGED reviews.jsonl
+    0.4.13: 1518887 5209040ddfc0 reviews.jsonl
+    0.4.7: 1512535 41f954341fa3 reviews.jsonl
+CHANGED sentences/a2-transactions.jsonl
+    0.4.13: 91837 50eefd60e5f9 sentences/a2-transactions.jsonl
+    0.4.7: 90963 ea21749efc72 sentences/a2-transactions.jsonl
+CHANGED sentences/entries.jsonl
+    0.4.13: 423005 6899248c2b25 sentences/entries.jsonl
+    0.4.7: 421534 a9699e654a40 sentences/entries.jsonl

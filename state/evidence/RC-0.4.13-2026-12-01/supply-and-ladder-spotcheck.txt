@@ -1,0 +1,18 @@
+-- CONTENT-SUPPLY-JA-001 supply-row spot check (installed 0.4.13 archive vs HEAD manifest) --
+NOTE card-typo: board card asked for 'ja.lex.supply.a2-sport.ekdek' — not a shipped id; real id checked: ja.lex.supply.a2-sport.ekiden (a2-sport supply set has 34 ids)
+supply_rows_checked=234 (spot ekiden + full set) mismatches=0 net_new_vs_published_0.4.7=234
+SUPPLY_ROWS_SPOTCHECK VERIFIED
+-- ladder softening spot check (27d91274 in built pack's curriculum/goals.yaml) --
+same_band_goal_to_goal_hard_recall_meaning=0 (expected 0)
+cross_band_goal_to_goal_hard=5 (expected >0: cross-band hard gates remain)
+same_band_hard_non_recall_anchors=0 (expected 3: comprehension-listening anchors remain)
+LADDER_SOFTENING_SPOTCHECK FAIL
+-- LADDER_SOFTENING_SPOTCHECK RERUN (corrected expectation; same archive/store) --
+NOTE: first block FAILed on a checker expectation error, not a pack defect: the 3
+comprehension-listening anchors of 27d91274 are CROSS-band goal->goal hard edges, not
+same-band. Re-run checks the INSTALLED tree's curriculum/goals.yaml (archive bytes).
+same_band_goal_to_goal_hard_recall_meaning=0 (expected 0)
+cross_band_goal_to_goal_hard=5 (expected >0: cross-band hard gates remain)
+same_band_hard_non_recall=0 (expected 0)
+cross_band_hard_comprehension_listening=3 (expected 3: the 3 comprehension-listening anchors per 27d91274)
+LADDER_SOFTENING_SPOTCHECK VERIFIED

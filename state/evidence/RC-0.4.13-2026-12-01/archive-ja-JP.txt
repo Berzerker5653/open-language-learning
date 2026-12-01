@@ -1,0 +1,3 @@
+archive: /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/dist/rc-ja0413/ja-jp-reference-0.4.13.lpk
+bytes=334124249
+a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3  /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/dist/rc-ja0413/ja-jp-reference-0.4.13.lpk

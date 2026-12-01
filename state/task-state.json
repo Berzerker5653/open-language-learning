@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "active_task": null,
   "tasks": {
     "UX-ADDFORM-FEEDBACK-001": {
@@ -4165,18 +4165,21 @@
     },
     "JA-REPUBLISH-0410-001": {
       "task_id": "JA-REPUBLISH-0410-001",
-      "title": "Publish ja-JP 0.4.10 (FIX-M5/JA-INTONATION/FIX-M6) + re-pin catalog",
-      "status": "ready",
+      "title": "Publish ja-JP 0.4.13 (FIX-M5/M6/M7/M8 + intonation + CONTENT-SUPPLY-JA-001 supply audio + ladder softening) + re-pin catalog",
+      "status": "done",
       "dependencies": [
         "FIX-M6-CONTENT-JA-001"
       ],
-      "attempts": 1,
-      "updated": "2026-11-30",
-      "summary": "RC GREEN, PUBLISH PENDING OWNER GRANT (folded into the RU-REPUBLISH-055-001 board window t_b9628f10 - the CI audio-restore red has been on THIS ja leg since cc653380: repo 0.4.10 vs catalog pin 0.4.7). Isolated worktree build @ pushed head a2e7bca8 (PREFLIGHT rows=wavs=4932); seven gates + ladder-reachability guard exit=0; archive sha256 9df33e8c548e29381c76bd2cc6a2b80d329d15f0f8cb173dc64cdde719903645; member accounting vs published 0.4.7: 5922 members (0.4.7: 5925), 5887 identical, 35 added / 38 removed / 29 changed-bytes - all attributed to 490471f9 FIX-M5-CONTENT-JA-001 + 9078796f JA-INTONATION-LESSON-001 + 13495364 FIX-M6-CONTENT-JA-001; install round-trip 4932/4932 sha-verified; fetch-pack-audio CI-leg vs fresh archive green.",
+      "attempts": 2,
+      "updated": "2026-12-01",
+      "summary": "PUBLISHED 2026-12-01 under owner grant 2026-12-01 'Publish both now' (verbatim on board t_42794c24; roadmap card repurposed from the superseded 0.4.10 plan — publish at CURRENT repo version 0.4.13, the a2e7bca8 0.4.10 archive never uploaded). Isolated worktree build @ pushed main head 7d9e1ab6 (media hardlink glob, PREFLIGHT rows=wavs=5350); seven gates + ladder-reachability guard exit=0; archive 334,124,249 B sha256 a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3; member accounting vs published 0.4.7 (path-set semantics): 6342 members, 5858 identical, 426 added (418 supply wavs 17ef6ee4 + 2 supply shards a36acd44 + 6 re-anchored drill wavs), 58 changed-bytes (23 wavs + goals.yaml ladder 27d91274 + manifest bump chain + sidecar), 9 removed (re-anchored lexicon ids); install round-trip 5350/5350 sha-verified; supply-row spot check VERIFIED vs INSTALLED archive (234 ja.lex.supply rows; card id 'ekdek' is a typo — real id a2-sport.ekiden); ladder-softening spot check VERIFIED vs installed goals.yaml (0 same-band goal->goal hard recall edges; 3 cross-band comprehension-listening anchors remain) after one labeled checker-expectation FAIL+RERUN; fetch-pack-audio proofs green vs fresh archive AND vs the published archive after re-pin (rows checked 5350, failing 0). Release read-back: non-draft, non-prerelease, isImmutable, GitHub digest == catalog pin, tag on remote main head 7d9e1ab6, public re-download byte-identical. Catalog re-pin surgical (ja 4 fields, ru asserted byte-identical).",
       "evidence": [
-        "state/evidence/RC-0.4.10-2026-11-30/SUMMARY.txt",
-        "state/evidence/RC-0.4.10-2026-11-30/diff-047-to-0.4.10-ja-JP.txt",
-        "state/evidence/RC-0.4.10-2026-11-30/install-gate-proof.txt"
+        "state/evidence/RC-0.4.13-2026-12-01/SUMMARY.txt",
+        "state/evidence/RC-0.4.13-2026-12-01/diff-047-to-0.4.13-ja-JP.txt",
+        "state/evidence/RC-0.4.13-2026-12-01/supply-and-ladder-spotcheck.txt",
+        "state/evidence/RC-0.4.13-2026-12-01/install-gate-proof.txt",
+        "state/evidence/RC-0.4.13-2026-12-01/publish-summary.md",
+        "state/evidence/RC-0.4.13-2026-12-01/publish-fetch-proof.txt"
       ]
     },
     "RU-REPUBLISH-054-001": {

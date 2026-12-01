@@ -1,0 +1,7 @@
+== publish-fetch-proof: scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP (live published catalog, wav-stripped pack tree) ==
+run 2026-12-01T08:45:26-07:00 on repo head bae429504bc3b7a86567d183ba4d5fbc56f41ace; pack dir = wav-stripped hardlink copy (fresh-checkout sim)
+fetch-pack-audio: restoring org.openlanguage.ja-jp.reference 0.4.13 audio into tmp/ja0413-fetchproof/pack/ja-JP (archive ja-jp-reference-0.4.13.lpk)
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ja-jp.reference v0.4.13 at tmp/ja0413-fetchproof/dl/store/org.openlanguage.ja-jp.reference/0.4.13
+fetch-pack-audio: summary tmp/ja0413-fetchproof/pack/ja-JP: rows checked=5350 files valid=5350 files restored=5350 files already valid=0 rows failing=0
+PROOF_EXIT=0

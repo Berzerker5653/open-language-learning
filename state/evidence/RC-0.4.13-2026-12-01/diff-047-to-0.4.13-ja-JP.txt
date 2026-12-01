@@ -1,0 +1,732 @@
+--- ja-JP: PUBLISHED 047 (KEEP as rollback) -> CANDIDATE 0.4.13 (bytes + 12-hex hash + path) ---
+published 047 members = 5925   candidate 0.4.13 members = 6342
+identical (size+hash)   = 5858
+added in 0.4.13:
+103724 22cc0abf9599 media/ja.lex.supply.a2-admin.koushin-riu.wav
+103724 2820d4dc4481 media/ja.lex.supply.a2-fun.rihaasaru.wav
+103724 36488cf04672 media/ja.sent.team-match.wav
+103724 7e6ea899c57c media/ja.sent.a2sup.fun.13.wav
+103724 99d91c7a229a media/ja.lex.supply.a2-sport.ouen-dan.wav
+103724 ae4356265446 media/ja.sent.a2sup.rel.05.wav
+107564 19607de16510 media/ja.lex.supply.a2-rel.iiai.wav
+107564 2ac54b12c29d media/ja.sent.a2sup.admin.17.wav
+107564 5026851864b7 media/ja.sent.a2sup.sport.05.wav
+107564 84830ba3c8e2 media/ja.sent.a2sup.admin.05.wav
+107564 95fb8952380e media/ja.sent.a2sup.rel.09.wav
+107564 b3e8c7cfd7de media/ja.sent.a2sup.shop.12.wav
+10930 2e2ad3e560c3 curriculum/units/812-admin-bill-payment.yaml
+111404 186edf38b5a8 media/ja.lex.supply.a2-sport.tokuten.wav
+111404 3afa542c2320 media/ja.sent.a2sup.fun.10.wav
+111404 7cb4764a0fe1 media/ja.sent.a2sup.admin.15.wav
+111404 ab57a9bba9e6 media/ja.sent.a2sup.admin.10.wav
+111404 b84b11a2e6e3 media/ja.lex.supply.a2-rel.nomikai.wav
+111404 b89129671c8e media/ja.sent.a2sup.sport.15.wav
+111404 c3196f965445 media/ja.sent.a2sup.rel.18.wav
+111404 ff4a0d9771d3 media/ja.sent.a2sup.fun.01.wav
+115244 28342a617d26 media/ja.sent.a2sup.comm.14.wav
+115244 57ce32e378be media/ja.sent.a2sup.food.01.wav
+115244 6499f643db85 media/ja.sent.a2sup.rel.16.wav
+115244 73d97f55e730 media/ja.sent.a2sup.admin.12.wav
+115244 810fc06fe13a media/ja.sent.a2sup.food.10.wav
+119084 10ce3a8d9183 media/ja.sent.a2sup.sport.16.wav
+119084 28a6b431cefe media/ja.sent.a2sup.comm.11.wav
+119084 87965d4be3b1 media/ja.sent.a2sup.rel.03.wav
+119084 918e9e78c1c5 media/ja.lex.supply.a2-fun.chiukoku.wav
+119084 bc27b0a10887 media/ja.sent.report-address.wav
+119084 d56b61b505e1 media/ja.sent.a2sup.shop.04.wav
+119084 da0b159dc757 media/ja.lex.sports.paten.wav
+119084 e2f82ace2754 media/ja.lex.supply.a2-admin.yuukoukigen.wav
+119084 e895b4d4ee62 media/ja.sent.learn-by-listening.wav
+119084 f122ebfd292e media/ja.lex.supply.a2-fun.en-soukai.wav
+119084 f564798b60ed media/ja.sent.a2sup.food.09.wav
+119084 f5933ad73a90 media/ja.sent.a2sup.food.13.wav
+119084 f96473250a77 media/ja.sent.a2sup.weather.15.wav
+122924 7d0e340170d9 media/ja.lex.supply.a2-admin.teishitsukigen.wav
+122924 8f0d792171ed media/ja.sent.a2sup.weather.16.wav
+122924 be5a4edf2786 media/ja.lex.supply.a2-admin.an-shiuban-gou.wav
+122924 cba94a085108 media/ja.sent.a2sup.admin.14.wav
+122924 dd5c29963e46 media/ja.sent.a2sup.city.03.wav
+122924 eb309a319ae2 media/ja.sent.a2sup.rel.06.wav
+122924 f13128e6d8a9 media/ja.lex.supply.a2-sport.shiushi.wav
+122924 f38f73074eb1 media/ja.lex.supply.a2-fun.kikuseki.wav
+122924 f9a36aad34fa media/ja.sent.a2sup.health.04.wav
+126764 15734619804b media/ja.lex.supply.a2-admin.niuki.wav
+126764 7065b40bbb2a media/ja.sent.a2sup.shop.10.wav
+126764 917e59bb2d91 media/ja.sent.a2sup.rel.15.wav
+126764 9dda159d431e media/ja.sent.a2sup.sport.20.wav
+126764 d7fa417e69d5 media/ja.sent.a2sup.fun.16.wav
+126764 ed13c853dc50 media/ja.sent.a2sup.fun.14.wav
+130604 39b488901b49 media/ja.sent.a2sup.comm.15.wav
+130604 3db63b17502a media/ja.sent.daily-schedule.wav
+130604 4022a73e37a6 media/ja.sent.a2sup.rel.08.wav
+130604 450aacfe24b5 media/ja.sent.a2sup.rel.22.wav
+130604 4f62dc45958f media/ja.sent.a2sup.weather.12.wav
+130604 608ff52e74cb media/ja.sent.a2sup.rel.17.wav
+130604 790a83636aa2 media/ja.sent.a2.move.takes-ten-minutes.wav
+130604 8c8feefa24f7 media/ja.sent.a2sup.city.12.wav
+130604 a38d7ac8e496 media/ja.lex.supply.a2-admin.madoguchi.wav
+130604 aa21b0380ab4 media/ja.sent.a2sup.comm.04.wav
+130604 c6ba2c3627f1 media/ja.sent.a2sup.health.09.wav
+130604 cc78fa9dba01 media/ja.sent.a2sup.admin.11.wav
+130604 cdadeb9a29a9 media/ja.sent.a2sup.admin.25.wav
+130604 d582fe1b69c4 media/ja.sent.a2sup.rel.04.wav
+130604 febdde3a6bbe media/ja.sent.a2sup.admin.03.wav
+134444 12958b5f244f media/ja.sent.a2sup.fun.12.wav
+134444 515480dd1337 media/ja.sent.a2sup.weather.05.wav
+134444 5b52f2bf9b99 media/ja.sent.a2sup.fun.09.wav
+134444 95a2376e8aef media/ja.sent.a2sup.sport.06.wav
+134444 9745348a876f media/ja.sent.a2sup.sport.03.wav
+134444 ba6eba254853 media/ja.sent.a2sup.health.10.wav
+134444 db33a95a6717 media/ja.sent.a2sup.shop.01.wav
+134444 e1ece9128782 media/ja.sent.a2sup.health.01.wav
+134444 e44462d0868d media/ja.sent.a2sup.city.04.wav
+134444 e48563941b38 media/ja.lex.supply.a2-health.ketsuekiken-sa.wav
+134444 ef8f677e2b36 media/ja.lex.supply.a2-fun.nkooru.wav
+134444 f0f9d75c4bce media/ja.lex.supply.a2-health.tsukisoi.wav
+134444 f75ed4e4ed49 media/ja.lex.supply.a2-rel.nijikai.wav
+135884 97d1b4a0fa29 media/ja.sent.a2sup.admin.04.wav
+138284 066a409c47ed media/ja.sent.a2sup.sport.12.wav
+138284 100de2f539ff media/ja.sent.a2sup.weather.21.wav
+138284 204d177ab902 media/ja.sent.a2sup.rel.02.wav
+138284 377e4a124fa1 media/ja.sent.a2sup.food.07.wav
+138284 4157ecb78e78 media/ja.sent.a2sup.health.05.wav
+138284 45d74c88abdd media/ja.sent.a2sup.shop.13.wav
+138284 5bf11f296aa0 media/ja.sent.a2sup.shop.03.wav
+138284 603031d88b3e media/ja.sent.a2sup.city.06.wav
+138284 6649746a776b media/ja.sent.a2sup.sport.23.wav
+138284 7248d6b850e4 media/ja.lex.supply.a2-health.tsuuin.wav
+138284 82e7ae0e614b media/ja.sent.a2sup.food.12.wav
+138284 8d147a5a1b51 media/ja.lex.supply.a2-admin.shin-koku.wav
+138284 910bb78304fe media/ja.sent.a2sup.food.06.wav
+138284 baa5d9bfced2 media/ja.sent.a2sup.admin.02.wav
+138284 c816cae69f61 media/ja.sent.a2sup.rel.07.wav
+138284 dd8229552543 media/ja.sent.a2sup.sport.14.wav
+140825 d3a0cf484e32 sentences/a2-supply-2026-11-30.jsonl
+141164 88c1a1c5a638 media/ja.sent.a2sup.weather.17.wav
+1419 5a5500ed7271 curriculum/units/186-theater.yaml
+142124 1d92ff2df39c media/ja.sent.a2sup.weather.10.wav
+142124 3673492a4f3f media/ja.sent.a2sup.city.08.wav
+142124 423ada08e5af media/ja.sent.a2sup.comm.05.wav
+142124 4e0db2217707 media/ja.sent.a2sup.admin.16.wav
+142124 654b889441f9 media/ja.sent.a2sup.weather.01.wav
+142124 67de5c5b6e16 media/ja.sent.a2sup.admin.08.wav
+142124 7bc2b6bf0b22 media/ja.sent.a2sup.food.04.wav
+142124 9d164f05c545 media/ja.sent.a2sup.city.09.wav
+142124 fbe24a6cab14 media/ja.sent.a2sup.fun.06.wav
+142124 fe4bf11d59df media/ja.sent.a2sup.admin.22.wav
+145964 05d8c483d761 media/ja.sent.a2sup.shop.08.wav
+145964 555e0be472c4 media/ja.sent.a2sup.fun.04.wav
+145964 59639bc93460 media/ja.sent.a2sup.rel.14.wav
+145964 7d4110e878ab media/ja.sent.a2sup.fun.03.wav
+145964 9d927e4d5f3d media/ja.sent.a2sup.weather.11.wav
+145964 a7d692f5878d media/ja.sent.a2sup.rel.24.wav
+145964 b5baf75ed523 media/ja.sent.a2sup.fun.17.wav
+145964 be172b0f8801 media/ja.sent.a2sup.shop.14.wav
+145964 beb6a0e384d5 media/ja.sent.a2sup.weather.19.wav
+145964 e120677efcbf media/ja.sent.a2sup.city.01.wav
+1462 3d8245899d88 manifest.yaml
+149804 10206bddc92e media/ja.sent.a2sup.fun.11.wav
+149804 1dd8a42aff1b media/ja.sent.a2sup.weather.08.wav
+149804 2f2b0920a197 media/ja.sent.a2sup.shop.16.wav
+149804 555f64728eb0 media/ja.sent.a2sup.sport.21.wav
+149804 7401917a6f85 media/ja.sent.a2sup.city.13.wav
+149804 79a624c27957 media/ja.sent.a2sup.sport.17.wav
+149804 bc3ebf01d1f0 media/ja.sent.a2sup.admin.23.wav
+149804 c380d77c5af3 media/ja.sent.a2sup.shop.09.wav
+149804 d78b052735d3 media/ja.lex.supply.a2-fun.shishin-ten.wav
+149804 f0c96056f9c5 media/ja.sent.a2sup.comm.10.wav
+1518887 5209040ddfc0 reviews.jsonl
+153644 1aa2e7c2b763 media/ja.sent.climate-lowest.wav
+153644 26eaa534bf08 media/ja.sent.a2sup.admin.18.wav
+153644 41c91b270591 media/ja.sent.a2sup.admin.21.wav
+153644 c66c9cd3d3b4 media/ja.sent.a2sup.sport.09.wav
+153644 ec4fb26c86ba media/ja.sent.a2sup.weather.07.wav
+157484 295cef387165 media/ja.sent.a2sup.admin.13.wav
+157484 50269fe099d9 media/ja.sent.a2sup.shop.11.wav
+157484 5adeea3e966d media/ja.sent.a2sup.city.05.wav
+157484 9c7373080235 media/ja.sent.movie-cinema.wav
+157484 b38a74007969 media/ja.sent.a2sup.shop.15.wav
+157484 d7d17322cdff media/ja.sent.a2sup.comm.13.wav
+161324 05e100234113 media/ja.sent.a2sup.sport.01.wav
+161324 1ef6c2897f9d media/ja.sent.a2sup.health.14.wav
+161324 40588878088d media/ja.sent.a2sup.comm.09.wav
+161324 92b3de105c25 media/ja.sent.a2sup.food.03.wav
+161324 b44fc01ef159 media/ja.sent.a2sup.comm.01.wav
+161324 cb9ab34ddc1c media/ja.sent.a2sup.sport.04.wav
+161324 dbb9ba45476a media/ja.sent.a2sup.city.10.wav
+165164 2c18cad3882e media/ja.sent.a2sup.weather.03.wav
+165164 50390ecc75b6 media/ja.sent.a2sup.health.11.wav
+165164 635ba51cfaf8 media/ja.sent.a2sup.sport.13.wav
+165164 7ee7a8384b6f media/ja.sent.a2sup.rel.11.wav
+165164 9f1ea82faffd media/ja.sent.a2sup.weather.02.wav
+165164 cdffcff307a2 media/ja.sent.a2sup.admin.09.wav
+165164 d75212db4537 media/ja.sent.a2sup.city.07.wav
+165164 ef2ef32ee458 media/ja.sent.a2sup.rel.19.wav
+165164 f7ca788afd89 media/ja.sent.a2.cafe.strong-or-weak.wav
+166124 5d399cb9c998 media/ja.sent.a2sup.fun.02.wav
+169004 10903307fa8a media/ja.sent.a2sup.weather.04.wav
+169004 374563fe27b1 media/ja.sent.a2sup.shop.06.wav
+169004 493fcac38f8b media/ja.sent.a2sup.fun.15.wav
+169004 56caf599f5f2 media/ja.sent.a2sup.sport.22.wav
+169004 844c6f9ed78e media/ja.sent.a2sup.rel.10.wav
+169004 bc1cc96176f1 media/ja.sent.a2sup.food.08.wav
+169004 daa235f1eec4 media/ja.sent.a2sup.food.05.wav
+1700 1bb08339f67f curriculum/units/126-shops.yaml
+1700 744984f8c8a4 curriculum/units/182-games.yaml
+1718 d8c6118e3e4d curriculum/units/188-parties.yaml
+172844 7ce514e82c28 media/ja.sent.a2sup.health.03.wav
+172844 da4c4b54e4d4 media/ja.sent.a2sup.sport.10.wav
+172844 e53bcb3079cc media/ja.sent.a2sup.admin.19.wav
+172844 f2d3673af011 media/ja.sent.a2sup.rel.12.wav
+176684 20f7bf408b61 media/ja.sent.a2sup.health.08.wav
+176684 2ea341368e33 media/ja.sent.a2sup.admin.01.wav
+176684 7c21a4b10815 media/ja.sent.a2sup.comm.03.wav
+176684 b028c9533e88 media/ja.sent.a2sup.health.12.wav
+1793 0b9245a6937b curriculum/units/211-holidays.yaml
+180524 2c78bb168098 media/ja.sent.a2sup.sport.02.wav
+180524 2cc6fea9ab3a media/ja.sent.a2sup.comm.07.wav
+180524 35b0ee10c9ab media/ja.sent.a2sup.sport.07.wav
+180524 35ee381e7b51 media/ja.sent.a2sup.admin.24.wav
+180524 84eb3491e01d media/ja.sent.a2sup.food.11.wav
+180524 c3c06c145327 media/ja.sent.a2sup.comm.16.wav
+180524 c424442ebc40 media/ja.sent.a2sup.city.02.wav
+180524 db6eeeed757f media/ja.sent.a2sup.city.11.wav
+184364 5b829efd5b6d media/ja.sent.a2sup.sport.11.wav
+1853 c66cffd5ef01 curriculum/units/166-sounds.yaml
+188204 985280737ad6 media/ja.sent.a2sup.health.13.wav
+188204 a6c881a88976 media/ja.sent.a2sup.weather.14.wav
+192044 4d8b9d2518ad media/ja.sent.a2.pay.pay-here-possible.wav
+192044 6244874ab218 media/ja.sent.a2sup.weather.09.wav
+192044 cb0e6ab5cbae media/ja.lex.supply.a2-admin.gen-sen-chiushiu.wav
+195884 d7c6081d37ef media/ja.sent.give-advice.wav
+1974 6fbd963286ef curriculum/units/047-adjective-not-and-was.yaml
+199724 368092b726b9 media/ja.sent.a2sup.weather.20.wav
+199724 63f328c38dba media/ja.sent.a2sup.rel.25.wav
+199724 97aa91ed6b39 media/ja.sent.a2sup.fun.18.wav
+199724 a9c441375638 media/ja.sent.a2sup.health.15.wav
+199724 b63ba167df5d media/ja.sent.a2sup.fun.05.wav
+2017 26fd3ea20e3b curriculum/units/168-translation.yaml
+202124 691e2d1f3b20 media/ja.sent.a2.move.move-next-month.wav
+203564 2cd286fd5f71 media/ja.sent.a2sup.food.02.wav
+203564 68e092ec984c media/ja.sent.a2sup.health.02.wav
+2043 935555d4572a curriculum/units/210-appointments.yaml
+207404 1ae29ce6b3e6 media/ja.sent.a2sup.rel.23.wav
+207404 6ae09302b6b3 media/ja.sent.a2sup.comm.06.wav
+211244 692bc2b7c051 media/ja.sent.a2sup.shop.02.wav
+211244 f2c1eef2c7b2 media/ja.sent.a2sup.health.07.wav
+215084 7fd58c32ad6a media/ja.sent.a2sup.sport.08.wav
+216340 0ff605669313 lexicon/supply-2026-11-30.jsonl
+218924 7fa687650d7a media/ja.sent.a2sup.weather.13.wav
+218924 a5681d19b1b4 media/ja.sent.a2sup.comm.08.wav
+222764 b833b66d1d53 media/ja.sent.a2sup.rel.21.wav
+222764 e5448a95bbef media/ja.sent.a2sup.weather.18.wav
+226604 4bbf94893ff4 media/ja.sent.a2sup.rel.20.wav
+23280 d2238dbf8189 lexicon/admin2.jsonl
+234284 8e3033a70620 media/ja.sent.a2sup.sport.19.wav
+241964 658fc5bf639f media/ja.sent.a2sup.shop.05.wav
+245804 4718a2bd4fff media/ja.sent.a2sup.fun.07.wav
+245804 7b448cabbab5 media/ja.sent.a2sup.comm.02.wav
+249644 23d1bbb16803 media/ja.sent.a2sup.shop.07.wav
+257324 ce930a5f2a72 media/ja.sent.a2sup.rel.01.wav
+265004 62867341ddff media/ja.sent.a2sup.admin.07.wav
+268844 266ebc49f8ba media/ja.sent.a2sup.health.06.wav
+26924 6c5b9906c40a media/ja.lex.supply.a2-shop.nesage.wav
+276524 0a0a85f619a2 media/ja.sent.a2sup.rel.13.wav
+279404 bb3ee1de4e46 media/ja.sent.a2sup.comm.12.wav
+30000 e7ad6220edd6 lexicon/verbs.jsonl
+303404 f9da89843334 media/ja.sent.a2sup.weather.06.wav
+30764 3f77d923ff4c media/ja.lex.supply.a2-rel.tanomu.wav
+30764 ce9e03d298c6 media/ja.lex.supply.a2-health.ketsuatsu.wav
+30764 d5bfeb9d4873 media/ja.lex.supply.a2-comm.chikoku.wav
+314924 fef26ae5e23b media/ja.sent.a2sup.sport.18.wav
+34604 113d690fe665 media/ja.lex.supply.a2-comm.kidoku.wav
+34604 2c0b9dd2ada8 media/ja.lex.supply.a2-rel.owabi.wav
+34604 406f8a84adb8 media/ja.lex.supply.a2-shop.haku.wav
+34604 589a6fc98bd4 media/ja.lex.supply.a2-admin.taiki.wav
+34604 c0103d539ab8 media/ja.lex.supply.a2-food.zaru.wav
+34604 d8889f83a261 media/ja.lex.supply.a2-comm.naisen.wav
+34604 fb04ab18bc57 media/ja.lex.supply.a2-fun.kan-nai.wav
+349484 26339807bc48 media/ja.sent.a2sup.admin.20.wav
+3610 60d917918791 curriculum/units/180-venues.yaml
+38444 37825792c403 media/ja.lex.supply.a2-food.ageru.wav
+38444 439ec3d3c596 media/ja.lex.supply.a2-rel.sewa.wav
+38444 6dfca3cde74c media/ja.lex.supply.a2-comm.hon-ban.wav
+38444 799182df3e0d media/ja.lex.supply.a2-sport.shii.wav
+38444 7b9d13fb97b8 media/ja.lex.supply.a2-weather.shigure.wav
+38444 96369c2c64bb media/ja.lex.body.fukkyuu.wav
+38444 a974c03b9961 media/ja.lex.supply.a2-food.bun2.wav
+38444 acd44bac277f media/ja.lex.supply.a2-food.niru.wav
+38444 b1d6b9a9c15e media/ja.lex.supply.a2-admin.hikae.wav
+38444 d751dc0c88f2 media/ja.lex.supply.a2-admin.shin-sa.wav
+3941388 0f333d4f0307 media/manifest.jsonl
+3951 0a6ac7a598c8 curriculum/units/203-getting-along.yaml
+42284 0cbeab11e8a2 media/ja.lex.supply.a2-fun.yoin.wav
+42284 142837a7c08b media/ja.lex.supply.a2-sport.shissaku.wav
+42284 3db941988ba8 media/ja.lex.supply.a2-city.shiukasen.wav
+42284 483d1a8a6840 media/ja.lex.admin.yakusu.wav
+42284 4b5f4a7054cd media/ja.lex.supply.a2-weather.kumoru.wav
+42284 60a3b28445cb media/ja.lex.supply.a2-food.mazeru.wav
+42284 96492ebe63ff media/ja.lex.supply.a2-food.kizamu.wav
+42284 a78e277c5be5 media/ja.lex.admin.ichiba.wav
+42284 b3dfc82f9d8a media/ja.lex.supply.a2-sport.ekiden.wav
+42284 c46009ef5505 media/ja.lex.supply.a2-weather.kaminari.wav
+42284 c49de065748e media/ja.lex.supply.a2-sport.riree.wav
+42284 ce4cbfe25402 media/ja.lex.supply.a2-sport.ouen.wav
+42284 d2dbda5b4acb media/ja.lex.supply.a2-sport.tan-kiri.wav
+42284 d4bc979a3ed9 media/ja.lex.supply.a2-health.fukisoku.wav
+423005 6899248c2b25 sentences/entries.jsonl
+4247 a58a4a0c8106 curriculum/units/190-gym.yaml
+46124 071c5aea1565 media/ja.lex.supply.a2-rel.nagusameru.wav
+46124 358b05c41e7a media/ja.lex.supply.a2-fun.jiunai.wav
+46124 37fcf4f543bb media/ja.lex.supply.a2-admin.tachiai.wav
+46124 3e8ba1e33f7b media/ja.lex.communication.app.wav
+46124 5e7ac7b44310 media/ja.lex.supply.a2-city.un-kou.wav
+46124 66af75c4fb5e media/ja.lex.supply.a2-shop.misesaki.wav
+46124 8ce102007c70 media/ja.lex.supply.a2-weather.namaatatakai.wav
+46124 91e41172e19a media/ja.lex.admin2.tooka.wav
+46124 92476f9359dd media/ja.lex.supply.a2-weather.tsumoru.wav
+46124 95854de0dd3f media/ja.lex.supply.a2-rel.kaoawase.wav
+46124 a87b0db9a853 media/ja.lex.supply.a2-health.an-sei.wav
+46124 a940dff0e681 media/ja.lex.supply.a2-city.mochinushi.wav
+46124 c89172c5b6db media/ja.lex.supply.a2-city.ken-min.wav
+46124 cc8b692b8cc2 media/ja.lex.supply.a2-shop.heiten.wav
+46124 ee153797ccab media/ja.lex.supply.a2-sport.marason2.wav
+46124 f57f5751dc16 media/ja.lex.supply.a2-rel.kan-geikai.wav
+46124 ffafe6b2674a media/ja.lex.supply.a2-shop.reji.wav
+4913 c2672f982bda curriculum/units/170-seasons.yaml
+49264 0c5f4940e913 lexicon/sports.jsonl
+49964 0f91074d21c0 media/ja.lex.supply.a2-comm.hen-shin.wav
+49964 10b93d8a695f media/ja.lex.supply.a2-rel.kin-ji.wav
+49964 17e7640adb3d media/ja.lex.supply.a2-admin.nobiru.wav
+49964 1a41859c7873 media/ja.lex.supply.a2-rel.yowami.wav
+49964 1c6416da8d82 media/ja.lex.supply.a2-admin.hikiotoshi.wav
+49964 2b7201db8e4d media/ja.lex.supply.a2-food.itameru.wav
+49964 2c9c47a43fa0 media/ja.lex.communication.hatsuon.wav
+49964 31f913e5c14d media/ja.lex.supply.a2-health.shippu.wav
+49964 33123b27361d media/ja.lex.supply.a2-city.jiushiken.wav
+49964 3838fde46aed media/ja.lex.supply.a2-weather.suzushii.wav
+49964 407d16425b50 media/ja.lex.supply.a2-weather.doshiburi.wav
+49964 5bb32ef972be media/ja.lex.admin.yoyaku-jikan.wav
+49964 6abfd70cc597 media/ja.lex.supply.a2-admin.jiriu.wav
+49964 6cd275389901 media/ja.lex.supply.a2-health.gaaze.wav
+49964 778918c16e00 media/ja.lex.supply.a2-sport.bareebooru.wav
+49964 a787c068fc46 media/ja.lex.supply.a2-sport.taisen.wav
+49964 cdd146c9ddd2 media/ja.lex.supply.a2-comm.toritsugi.wav
+49964 d7f114b0d163 media/ja.lex.supply.a2-fun.eigasai.wav
+49964 dce3d57cda10 media/ja.lex.supply.a2-city.hinan-kun-ren.wav
+49964 f094319b66b8 media/ja.lex.supply.a2-fun.kessaku2.wav
+49964 f11cbfb2a024 media/ja.lex.admin2.nauhousho.wav
+49964 fa4875aa9ef5 media/ja.lex.supply.a2-comm.toujitsu.wav
+49964 fc89ce123dba media/ja.lex.supply.a2-sport.jin-yuushiu.wav
+50114 39737cf0b39f lexicon/entertainment.jsonl
+508600 79ea5c5f01ca media/words.jsonl
+50875 f907de798203 lexicon/shopping.jsonl
+52323 2e87f4ec7922 lexicon/communication.jsonl
+52509 d620123a8bdd lexicon/body.jsonl
+52569 3d0dbc90329c lexicon/admin.jsonl
+53804 0f800b9c1ef0 media/ja.lex.supply.a2-food.chiukanabe.wav
+53804 1d4490841681 media/ja.lex.supply.a2-shop.shinagire.wav
+53804 1d7be3431da7 media/ja.lex.supply.a2-sport.en-chiusen.wav
+53804 350a03b053bf media/ja.lex.supply.a2-city.ekiin.wav
+53804 51705f372c52 media/ja.lex.supply.a2-rel.iiwake.wav
+53804 536c9560e29b media/ja.lex.supply.a2-comm.kikoeru.wav
+53804 557f8cd53b4f media/ja.lex.supply.a2-admin.tokusoku.wav
+53804 5cc96d56b13b media/ja.lex.supply.a2-fun.posutaa.wav
+53804 65486811a0bd media/ja.lex.supply.a2-fun.ten-ran-kai.wav
+53804 666bada3c630 media/ja.lex.supply.a2-sport.gikuten.wav
+53804 66ebe8221243 media/ja.lex.supply.a2-sport.sukeeto.wav
+53804 7af74b63dc20 media/ja.lex.supply.a2-weather.nagaame.wav
+53804 86002c4790cf media/ja.lex.supply.a2-sport.sessen.wav
+53804 87f0bafcd424 media/ja.lex.supply.a2-sport.nawatobi.wav
+53804 8aa62c00a296 media/ja.lex.supply.a2-city.gomibako.wav
+53804 8c020695ab88 media/ja.lex.supply.a2-fun.shin-saku.wav
+53804 8c0f230af8dd media/ja.lex.supply.a2-health.mon-shin.wav
+53804 8d827ee84913 media/ja.lex.supply.a2-comm.kakenaosu.wav
+53804 a8979527ef47 media/ja.lex.supply.a2-admin.mitsumorishi.wav
+53804 a8db15192c77 media/ja.lex.supply.a2-sport.sayonara.wav
+53804 ac8c25672c77 media/ja.lex.supply.a2-rel.temiyage.wav
+53804 b7a00d55abc2 media/ja.lex.supply.a2-shop.irui.wav
+53804 c80f465b5339 media/ja.lex.supply.a2-rel.tanomi.wav
+53804 c8f9d9262103 media/ja.lex.supply.a2-admin.kouza.wav
+53804 ce3a42657a71 media/ja.lex.supply.a2-rel.gokai.wav
+53804 d041df397a84 media/ja.lex.supply.a2-fun.jiuei.wav
+53804 f086533a6ffa media/ja.lex.supply.a2-comm.yonaka.wav
+53804 f6255e41d378 media/ja.lex.supply.a2-shop.reshiito2.wav
+53804 f758525156ea media/ja.lex.supply.a2-rel.miokuri.wav
+53804 f7a376bb0e23 media/ja.lex.supply.a2-admin.en-tai.wav
+53961 3df5a641d327 lexicon/city.jsonl
+57644 02dcc950b7cd media/ja.lex.supply.a2-shop.nebiki.wav
+57644 1af6627c725f media/ja.lex.supply.a2-city.uketorinin.wav
+57644 2eaa1c1de80c media/ja.lex.supply.a2-food.on-dokei.wav
+57644 30be01788e98 media/ja.lex.supply.a2-rel.shikufuku.wav
+57644 34226d437e0a media/ja.lex.communication.intonation.wav
+57644 3cc309c5427e media/ja.lex.supply.a2-rel.hagemasu.wav
+57644 47c1caf291b8 media/ja.lex.supply.a2-comm.shiugo.wav
+57644 6d6b07a51ca8 media/ja.lex.supply.a2-weather.youki.wav
+57644 7d610160b34f media/ja.lex.supply.a2-sport.kan-puu.wav
+57644 8d9aaa0a9d39 media/ja.lex.supply.a2-food.awadateki.wav
+57644 94a05e364e45 media/ja.lex.supply.a2-weather.sekisetsu.wav
+57644 abe94dd24a28 media/ja.lex.supply.a2-weather.fukikomu.wav
+57644 ae4fb2c05721 media/ja.lex.supply.a2-city.shiukaki.wav
+57644 b2648272c1dd media/ja.lex.supply.a2-shop.fuyumono.wav
+57644 ba4bacb11785 media/ja.lex.supply.a2-comm.orikaeshi.wav
+57644 c08f91326dfb media/ja.lex.supply.a2-city.kuyakushi.wav
+57644 c10409e980d7 media/ja.lex.supply.a2-admin.kounetsuhi.wav
+57644 d497aede5d67 media/ja.lex.supply.a2-city.hinan-ji.wav
+57644 eb1e2bdb8ac0 media/ja.lex.supply.a2-shop.kikuhiki.wav
+57644 f2f5727b6ec6 media/ja.lex.supply.a2-fun.on-gakukai.wav
+57644 f7e3b25ffc4e media/ja.lex.supply.a2-comm.souchiu.wav
+57644 fdb575d44656 media/ja.lex.supply.a2-rel.ayamaru.wav
+61484 074f4cb150d8 media/ja.lex.supply.a2-shop.rejibukuro.wav
+61484 0f68170b18e8 media/ja.lex.supply.a2-food.manaita.wav
+61484 1c493be1f371 media/ja.lex.supply.a2-rel.iwau.wav
+61484 29e2f3621b2c media/ja.lex.supply.a2-weather.kan-soku.wav
+61484 30f02dc4a714 media/ja.lex.supply.a2-comm.tsuujiru.wav
+61484 315ec2524217 media/ja.lex.supply.a2-food.otama.wav
+61484 3212959f8e24 media/ja.lex.supply.a2-admin.yachin.wav
+61484 336a3b7b4c1b media/ja.lex.supply.a2-comm.yobidashi.wav
+61484 3b9b82cd1442 media/ja.lex.supply.a2-rel.oiwai.wav
+61484 5d2fffd2ab51 media/ja.lex.city.chahan.wav
+61484 6229caac60f3 media/ja.lex.supply.a2-shop.otsuri.wav
+61484 6b2a21b29c22 media/ja.lex.supply.a2-weather.fubuki.wav
+61484 6cf1927819aa media/ja.lex.supply.a2-city.shin-gouki.wav
+61484 7258010d7440 media/ja.lex.supply.a2-fun.chike-to.wav
+61484 817e16f9af3d media/ja.lex.supply.a2-food.shiru.wav
+61484 ba7271435873 media/ja.lex.supply.a2-sport.takiu.wav
+61484 c4035b3f1b08 media/ja.lex.supply.a2-food.shitagoshirae.wav
+61484 ddd0653a894c media/ja.lex.supply.a2-fun.zaseki.wav
+61484 e19c8ee9b6f7 media/ja.lex.supply.a2-weather.yosou.wav
+61484 e1a683718abf media/ja.lex.supply.a2-food.hakkou2.wav
+61484 f21c524494e6 media/ja.lex.ent.puremia.wav
+62836 d5d105186005 curriculum/goals.yaml
+62924 8fe1ea16f20f media/ja.lex.supply.a2-sport.hiraoyogi.wav
+65324 257fd6089f9c media/ja.lex.supply.a2-sport.taisou.wav
+65324 626b6910f0d8 media/ja.lex.supply.a2-comm.yokujitsu.wav
+65324 777fee656a9a media/ja.lex.supply.a2-health.shihou.wav
+65324 82a282b77447 media/ja.lex.supply.a2-admin.shikikin.wav
+65324 e7db99458fe6 media/ja.lex.supply.a2-food.chiukariuri.wav
+65324 f48ca0790db0 media/ja.lex.supply.a2-sport.jikiu.wav
+69164 06962de8c03d media/ja.lex.supply.a2-shop.kaiten.wav
+69164 1af63b147b30 media/ja.lex.communication.intoneeshon.wav
+69164 23f0c12405de media/ja.lex.supply.a2-sport.kouhan.wav
+69164 45ea9b2c5fec media/ja.lex.supply.a2-comm.gaisen.wav
+69164 525a69eec940 media/ja.lex.supply.a2-rel.haragatatsu.wav
+69164 84728d4f4760 media/ja.lex.supply.a2-weather.kan-sou.wav
+69164 a4bbe6333b59 media/ja.lex.supply.a2-rel.atsumari.wav
+69164 bd101adbbf7c media/ja.lex.supply.a2-comm.shi-tome-seeji.wav
+69164 cc2b02a05a98 media/ja.lex.supply.a2-weather.heinen-nami.wav
+69164 e997d94cedc1 media/ja.lex.supply.a2-fun.jiyuuseki.wav
+73004 242a8e505f75 media/ja.lex.supply.a2-city.jin-kai.wav
+73004 28d809c40297 media/ja.lex.supply.a2-health.chin-tsuuzai.wav
+73004 455e5b08666d media/ja.lex.supply.a2-shop.shichiku.wav
+73004 64a0b605f160 media/ja.lex.supply.a2-fun.shidou.wav
+73004 9c3e94dcbc69 media/ja.lex.supply.a2-health.haishi.wav
+73004 a7cd5e8614f4 media/ja.lex.supply.a2-sport.rikujiu.wav
+73004 b654cbda7c58 media/ja.lex.supply.a2-shop.han-gaku.wav
+73004 b696b6efa94e media/ja.lex.admin.kyoufu-kin.wav
+73004 b74caa7b7606 media/ja.lex.supply.a2-comm.kikikaesu.wav
+73004 ba3f7745d7f3 media/ja.lex.supply.a2-food.komugiko.wav
+73004 ba968faedf50 media/ja.lex.supply.a2-rel.amaeru.wav
+73004 bcf5cb0447da media/ja.lex.supply.a2-fun.shiteiseki.wav
+73004 cb3e2e5ef33a media/ja.lex.supply.a2-health.fukutsuu.wav
+73004 d5b744102b25 media/ja.lex.supply.a2-health.houtai.wav
+73004 eb07ee4226c5 media/ja.lex.supply.a2-admin.nouzei.wav
+73004 ec9ebd27ab62 media/ja.lex.supply.a2-food.suihan-ki.wav
+76844 127e54418890 media/ja.lex.supply.a2-comm.zen-jitsu.wav
+76844 25cf5165eb98 media/ja.lex.supply.a2-food.sara.wav
+76844 3b9c5a560668 media/ja.lex.supply.a2-sport.kiuei.wav
+76844 48be7032a108 media/ja.lex.supply.a2-food.yakiniku.wav
+76844 5c6b0f08caee media/ja.lex.supply.a2-sport.yuushiu.wav
+76844 78c5f0b2e23b media/ja.lex.supply.a2-weather.mushiatsui.wav
+80684 1457cf92b26f media/ja.sent.yoga-relax.wav
+80684 25c208c82d43 media/ja.lex.shopping.tryon.wav
+80684 27a6baf73005 media/ja.lex.supply.a2-shop.shin-ya.wav
+80684 28e2677dc69d media/ja.lex.supply.a2-rel.tsukiau.wav
+80684 2e557a58c5a1 media/ja.lex.supply.a2-sport.besuto-to.wav
+80684 5aa8b02789c0 media/ja.lex.sports.massaji.wav
+80684 5ab629235424 media/ja.lex.supply.a2-health.ken-koushin-dan.wav
+80684 988f503b6af8 media/ja.lex.supply.a2-weather.teion.wav
+80684 b5ef324ffe53 media/ja.lex.supply.a2-sport.ji-gingu.wav
+84524 3ec87df6bfa7 media/ja.lex.supply.a2-weather.chiuihou.wav
+84524 a8098cb6963c media/ja.lex.supply.a2-city.keshiin.wav
+84524 aa79fd080111 media/ja.lex.supply.a2-admin.kakuteishin-koku.wav
+84524 ba9833b97862 media/ja.lex.supply.a2-city.jiukiku.wav
+84524 d63b2709ed8b media/ja.lex.supply.a2-rel.sasou.wav
+84524 e428c26bd018 media/ja.lex.supply.a2-rel.hagemashi.wav
+88364 04fdfc9502ba media/ja.lex.supply.a2-sport.jiyuugata.wav
+88364 08c033ef0c23 media/ja.lex.supply.a2-weather.yamu2.wav
+88364 2dcf8544ea52 media/ja.lex.supply.a2-sport.han-soku.wav
+88364 842691a00cf0 media/ja.lex.supply.a2-weather.hadasamui.wav
+88364 9f1c093a53b1 media/ja.lex.supply.a2-health.ten-teki.wav
+88364 a1e72bd5bdc1 media/ja.lex.supply.a2-weather.kogarashi.wav
+88364 d7368b65e509 media/ja.lex.supply.a2-weather.kouon2.wav
+88364 fcf6ceafd41c media/ja.lex.supply.a2-weather.hatsuyuki.wav
+88364 ff6a9bfed55e media/ja.lex.supply.a2-health.rentogen.wav
+9032 ff83a44b7f57 curriculum/units/814-food-reserve-phone.yaml
+91837 50eefd60e5f9 sentences/a2-transactions.jsonl
+92204 4541e7672be6 media/ja.lex.admin.hoken-jo.wav
+92204 5401b2dafe1f media/ja.lex.supply.a2-weather.harema.wav
+92204 60d318665b4e media/ja.lex.supply.a2-food.washiku.wav
+92204 6451a4574a75 media/ja.lex.supply.a2-admin.gen-jiukaifuku.wav
+92204 65fe85971a40 media/ja.lex.supply.a2-weather.hideri.wav
+92204 70498ec7cf1d media/ja.lex.supply.a2-city.keisatsukan.wav
+92204 81d1233f2d00 media/ja.sent.a2sup.fun.08.wav
+92204 90065f448535 media/ja.lex.supply.a2-city.shiuboushi.wav
+92204 a052244e7a07 media/ja.lex.supply.a2-health.taiin.wav
+9437 a8f80c9ef0da curriculum/units/818-comm-answer-phone.yaml
+9468 095b7dcd7de4 curriculum/units/816-body-clinic-phone.yaml
+9470 21e66a2dca9f curriculum/units/810-city-send-parcel.yaml
+96044 39a234414f03 media/ja.lex.supply.a2-admin.reikin.wav
+96044 668a1a661525 media/ja.lex.supply.a2-food.bataa2.wav
+96044 a575850413d3 media/ja.sent.a2sup.admin.06.wav
+96044 ef16bbd1b089 media/ja.lex.supply.a2-health.shiudokueki.wav
+9961 b8732458ae79 curriculum/units/808-shop-find-item.yaml
+99884 6c900301d4d0 media/ja.lex.supply.a2-rel.sapura-zu.wav
+99884 780463e7219e media/ja.lex.supply.a2-weather.usugumori.wav
+99884 7c6abd3b48a7 media/ja.lex.supply.a2-sport.jin-bitaisou.wav
+99884 a6ff764bc7c6 media/ja.lex.supply.a2-food.atsurikunabe.wav
+99884 f8710ce34326 media/ja.lex.supply.a2-sport.mutokuten.wav
+removed in 0.4.13:
+107564 333b34463786 media/ja.lex.communication.seion.wav
+107564 8764d722fc59 media/ja.sent.daily-schedule.wav
+111404 4d86e5b39127 media/ja.sent.a2.move.takes-ten-minutes.wav
+111404 4e0cf1a2bf3d media/ja.lex.admin.hoken-jo.wav
+119084 bf882ca640a2 media/ja.sent.a2.move.move-next-month.wav
+126764 7f4e871187be media/ja.lex.sports.massaji.wav
+126764 8fbd401f5cc1 media/ja.lex.body.fukkyuu.wav
+1409 e10cf1adae35 curriculum/units/186-theater.yaml
+142124 584637097463 media/ja.sent.report-address.wav
+142124 f03cb0438aa9 media/ja.sent.team-match.wav
+1461 680b813091c6 manifest.yaml
+1512535 41f954341fa3 reviews.jsonl
+157484 ec98b434ef7c media/ja.sent.climate-lowest.wav
+161324 f9799bea89b9 media/ja.sent.a2.cafe.strong-or-weak.wav
+1685 3b7d377542ba curriculum/units/126-shops.yaml
+1700 b9662ce36ea6 curriculum/units/182-games.yaml
+1708 db49ad3d75c9 curriculum/units/188-parties.yaml
+1780 e59e5943f504 curriculum/units/203-getting-along.yaml
+1793 cde4125ce59f curriculum/units/211-holidays.yaml
+1803 9c20b09f3bed curriculum/units/190-gym.yaml
+192044 30f23406a4f3 media/ja.sent.give-advice.wav
+1948 0a6f8e2606cb curriculum/units/047-adjective-not-and-was.yaml
+2000 3d728a687725 curriculum/units/180-venues.yaml
+2013 a430e6ba3318 curriculum/units/166-sounds.yaml
+2062 1a8caa3c0adb curriculum/units/168-translation.yaml
+2188 ff85aae7c264 curriculum/units/210-appointments.yaml
+22790 2c0145647e80 lexicon/admin2.jsonl
+234764 868c599acd66 media/ja.sent.a2.pay.pay-here-possible.wav
+2680 395c6f78e945 curriculum/units/170-seasons.yaml
+29688 b6c274924780 lexicon/verbs.jsonl
+34604 7cac812886c5 media/ja.lex.ent.taimu.wav
+34604 d61bec756739 media/ja.lex.communication.app.wav
+3546980 4d80768406f6 media/manifest.jsonl
+38444 8ee8f1f4c834 media/ja.lex.city.shina.wav
+421534 a9699e654a40 sentences/entries.jsonl
+48762 5946aaa829fb lexicon/sports.jsonl
+49964 65bce8e0a8da media/ja.lex.sports.paten.wav
+50393 79f9dba66807 lexicon/shopping.jsonl
+50577 61a03bb5b250 lexicon/admin.jsonl
+50763 ca98c8b08b64 lexicon/entertainment.jsonl
+508581 05f1f512c745 media/words.jsonl
+51334 245dd0e3b2a8 lexicon/communication.jsonl
+51981 1fb6d80f7787 lexicon/body.jsonl
+53804 09cf87489b35 media/ja.lex.admin.katei-nittei.wav
+53804 9e4e60bebe25 media/ja.lex.ent.purii.wav
+53804 b15e3e6dad8b media/ja.lex.admin.yoyaku-jima.wav
+54335 d260620ba67c lexicon/city.jsonl
+57644 496cc24492b5 media/ja.lex.communication.intoneeshon.wav
+61484 736aab5a84db media/ja.lex.admin2.nauhousho.wav
+61484 e655aa734277 media/ja.lex.communication.yakushi.wav
+62683 7acaa86a6810 curriculum/goals.yaml
+65324 2dea6c9d8ddb media/ja.lex.admin.kyoufu-kin.wav
+65324 42ca7597fefe media/ja.lex.city.tenpo.wav
+7570 a9c2341c1996 curriculum/units/814-food-reserve-phone.yaml
+76844 3170a9d80335 media/ja.lex.communication.hatsuon.wav
+7906 56deba1cece4 curriculum/units/818-comm-answer-phone.yaml
+7922 a1fab7169367 curriculum/units/816-body-clinic-phone.yaml
+80684 2088d2c172bf media/ja.lex.shopping.tryon.wav
+8154 a7fa2a555181 curriculum/units/810-city-send-parcel.yaml
+84524 934e2d9289e4 media/ja.sent.movie-cinema.wav
+8553 15a4d4c48cd5 curriculum/units/808-shop-find-item.yaml
+8621 a86453e2d918 curriculum/units/812-admin-bill-payment.yaml
+87404 9b7fbc421b4c media/ja.lex.admin2.tooka.wav
+88364 522e652bd978 media/ja.lex.admin.maichi.wav
+90963 ea21749efc72 sentences/a2-transactions.jsonl
+99884 11076289a1af media/ja.sent.yoga-relax.wav
+99884 27f9bd924aa3 media/ja.sent.learn-by-listening.wav
+changed-bytes (present on both sides, different size/hash): changed_paths=58
+CHANGED curriculum/goals.yaml
+    0.4.13: 62836 d5d105186005 curriculum/goals.yaml
+    0.4.7: 62683 7acaa86a6810 curriculum/goals.yaml
+CHANGED curriculum/units/047-adjective-not-and-was.yaml
+    0.4.13: 1974 6fbd963286ef curriculum/units/047-adjective-not-and-was.yaml
+    0.4.7: 1948 0a6f8e2606cb curriculum/units/047-adjective-not-and-was.yaml
+CHANGED curriculum/units/126-shops.yaml
+    0.4.13: 1700 1bb08339f67f curriculum/units/126-shops.yaml
+    0.4.7: 1685 3b7d377542ba curriculum/units/126-shops.yaml
+CHANGED curriculum/units/166-sounds.yaml
+    0.4.13: 1853 c66cffd5ef01 curriculum/units/166-sounds.yaml
+    0.4.7: 2013 a430e6ba3318 curriculum/units/166-sounds.yaml
+CHANGED curriculum/units/168-translation.yaml
+    0.4.13: 2017 26fd3ea20e3b curriculum/units/168-translation.yaml
+    0.4.7: 2062 1a8caa3c0adb curriculum/units/168-translation.yaml
+CHANGED curriculum/units/170-seasons.yaml
+    0.4.13: 4913 c2672f982bda curriculum/units/170-seasons.yaml
+    0.4.7: 2680 395c6f78e945 curriculum/units/170-seasons.yaml
+CHANGED curriculum/units/180-venues.yaml
+    0.4.13: 3610 60d917918791 curriculum/units/180-venues.yaml
+    0.4.7: 2000 3d728a687725 curriculum/units/180-venues.yaml
+CHANGED curriculum/units/182-games.yaml
+    0.4.13: 1700 744984f8c8a4 curriculum/units/182-games.yaml
+    0.4.7: 1700 b9662ce36ea6 curriculum/units/182-games.yaml
+CHANGED curriculum/units/186-theater.yaml
+    0.4.13: 1419 5a5500ed7271 curriculum/units/186-theater.yaml
+    0.4.7: 1409 e10cf1adae35 curriculum/units/186-theater.yaml
+CHANGED curriculum/units/188-parties.yaml
+    0.4.13: 1718 d8c6118e3e4d curriculum/units/188-parties.yaml
+    0.4.7: 1708 db49ad3d75c9 curriculum/units/188-parties.yaml
+CHANGED curriculum/units/190-gym.yaml
+    0.4.13: 4247 a58a4a0c8106 curriculum/units/190-gym.yaml
+    0.4.7: 1803 9c20b09f3bed curriculum/units/190-gym.yaml
+CHANGED curriculum/units/203-getting-along.yaml
+    0.4.13: 3951 0a6ac7a598c8 curriculum/units/203-getting-along.yaml
+    0.4.7: 1780 e59e5943f504 curriculum/units/203-getting-along.yaml
+CHANGED curriculum/units/210-appointments.yaml
+    0.4.13: 2043 935555d4572a curriculum/units/210-appointments.yaml
+    0.4.7: 2188 ff85aae7c264 curriculum/units/210-appointments.yaml
+CHANGED curriculum/units/211-holidays.yaml
+    0.4.13: 1793 0b9245a6937b curriculum/units/211-holidays.yaml
+    0.4.7: 1793 cde4125ce59f curriculum/units/211-holidays.yaml
+CHANGED curriculum/units/808-shop-find-item.yaml
+    0.4.13: 9961 b8732458ae79 curriculum/units/808-shop-find-item.yaml
+    0.4.7: 8553 15a4d4c48cd5 curriculum/units/808-shop-find-item.yaml
+CHANGED curriculum/units/810-city-send-parcel.yaml
+    0.4.13: 9470 21e66a2dca9f curriculum/units/810-city-send-parcel.yaml
+    0.4.7: 8154 a7fa2a555181 curriculum/units/810-city-send-parcel.yaml
+CHANGED curriculum/units/812-admin-bill-payment.yaml
+    0.4.13: 10930 2e2ad3e560c3 curriculum/units/812-admin-bill-payment.yaml
+    0.4.7: 8621 a86453e2d918 curriculum/units/812-admin-bill-payment.yaml
+CHANGED curriculum/units/814-food-reserve-phone.yaml
+    0.4.13: 9032 ff83a44b7f57 curriculum/units/814-food-reserve-phone.yaml
+    0.4.7: 7570 a9c2341c1996 curriculum/units/814-food-reserve-phone.yaml
+CHANGED curriculum/units/816-body-clinic-phone.yaml
+    0.4.13: 9468 095b7dcd7de4 curriculum/units/816-body-clinic-phone.yaml
+    0.4.7: 7922 a1fab7169367 curriculum/units/816-body-clinic-phone.yaml
+CHANGED curriculum/units/818-comm-answer-phone.yaml
+    0.4.13: 9437 a8f80c9ef0da curriculum/units/818-comm-answer-phone.yaml
+    0.4.7: 7906 56deba1cece4 curriculum/units/818-comm-answer-phone.yaml
+CHANGED lexicon/admin.jsonl
+    0.4.13: 52569 3d0dbc90329c lexicon/admin.jsonl
+    0.4.7: 50577 61a03bb5b250 lexicon/admin.jsonl
+CHANGED lexicon/admin2.jsonl
+    0.4.13: 23280 d2238dbf8189 lexicon/admin2.jsonl
+    0.4.7: 22790 2c0145647e80 lexicon/admin2.jsonl
+CHANGED lexicon/body.jsonl
+    0.4.13: 52509 d620123a8bdd lexicon/body.jsonl
+    0.4.7: 51981 1fb6d80f7787 lexicon/body.jsonl
+CHANGED lexicon/city.jsonl
+    0.4.13: 53961 3df5a641d327 lexicon/city.jsonl
+    0.4.7: 54335 d260620ba67c lexicon/city.jsonl
+CHANGED lexicon/communication.jsonl
+    0.4.13: 52323 2e87f4ec7922 lexicon/communication.jsonl
+    0.4.7: 51334 245dd0e3b2a8 lexicon/communication.jsonl
+CHANGED lexicon/entertainment.jsonl
+    0.4.13: 50114 39737cf0b39f lexicon/entertainment.jsonl
+    0.4.7: 50763 ca98c8b08b64 lexicon/entertainment.jsonl
+CHANGED lexicon/shopping.jsonl
+    0.4.13: 50875 f907de798203 lexicon/shopping.jsonl
+    0.4.7: 50393 79f9dba66807 lexicon/shopping.jsonl
+CHANGED lexicon/sports.jsonl
+    0.4.13: 49264 0c5f4940e913 lexicon/sports.jsonl
+    0.4.7: 48762 5946aaa829fb lexicon/sports.jsonl
+CHANGED lexicon/verbs.jsonl
+    0.4.13: 30000 e7ad6220edd6 lexicon/verbs.jsonl
+    0.4.7: 29688 b6c274924780 lexicon/verbs.jsonl
+CHANGED manifest.yaml
+    0.4.13: 1462 3d8245899d88 manifest.yaml
+    0.4.7: 1461 680b813091c6 manifest.yaml
+CHANGED media/ja.lex.admin.hoken-jo.wav
+    0.4.13: 92204 4541e7672be6 media/ja.lex.admin.hoken-jo.wav
+    0.4.7: 111404 4e0cf1a2bf3d media/ja.lex.admin.hoken-jo.wav
+CHANGED media/ja.lex.admin.kyoufu-kin.wav
+    0.4.13: 73004 b696b6efa94e media/ja.lex.admin.kyoufu-kin.wav
+    0.4.7: 65324 2dea6c9d8ddb media/ja.lex.admin.kyoufu-kin.wav
+CHANGED media/ja.lex.admin2.nauhousho.wav
+    0.4.13: 49964 f11cbfb2a024 media/ja.lex.admin2.nauhousho.wav
+    0.4.7: 61484 736aab5a84db media/ja.lex.admin2.nauhousho.wav
+CHANGED media/ja.lex.admin2.tooka.wav
+    0.4.13: 46124 91e41172e19a media/ja.lex.admin2.tooka.wav
+    0.4.7: 87404 9b7fbc421b4c media/ja.lex.admin2.tooka.wav
+CHANGED media/ja.lex.body.fukkyuu.wav
+    0.4.13: 38444 96369c2c64bb media/ja.lex.body.fukkyuu.wav
+    0.4.7: 126764 8fbd401f5cc1 media/ja.lex.body.fukkyuu.wav
+CHANGED media/ja.lex.communication.app.wav
+    0.4.13: 46124 3e8ba1e33f7b media/ja.lex.communication.app.wav
+    0.4.7: 34604 d61bec756739 media/ja.lex.communication.app.wav
+CHANGED media/ja.lex.communication.hatsuon.wav
+    0.4.13: 49964 2c9c47a43fa0 media/ja.lex.communication.hatsuon.wav
+    0.4.7: 76844 3170a9d80335 media/ja.lex.communication.hatsuon.wav
+CHANGED media/ja.lex.communication.intoneeshon.wav
+    0.4.13: 69164 1af63b147b30 media/ja.lex.communication.intoneeshon.wav
+    0.4.7: 57644 496cc24492b5 media/ja.lex.communication.intoneeshon.wav
+CHANGED media/ja.lex.shopping.tryon.wav
+    0.4.13: 80684 25c208c82d43 media/ja.lex.shopping.tryon.wav
+    0.4.7: 80684 2088d2c172bf media/ja.lex.shopping.tryon.wav
+CHANGED media/ja.lex.sports.massaji.wav
+    0.4.13: 80684 5aa8b02789c0 media/ja.lex.sports.massaji.wav
+    0.4.7: 126764 7f4e871187be media/ja.lex.sports.massaji.wav
+CHANGED media/ja.lex.sports.paten.wav
+    0.4.13: 119084 da0b159dc757 media/ja.lex.sports.paten.wav
+    0.4.7: 49964 65bce8e0a8da media/ja.lex.sports.paten.wav
+CHANGED media/ja.sent.a2.cafe.strong-or-weak.wav
+    0.4.13: 165164 f7ca788afd89 media/ja.sent.a2.cafe.strong-or-weak.wav
+    0.4.7: 161324 f9799bea89b9 media/ja.sent.a2.cafe.strong-or-weak.wav
+CHANGED media/ja.sent.a2.move.move-next-month.wav
+    0.4.13: 202124 691e2d1f3b20 media/ja.sent.a2.move.move-next-month.wav
+    0.4.7: 119084 bf882ca640a2 media/ja.sent.a2.move.move-next-month.wav
+CHANGED media/ja.sent.a2.move.takes-ten-minutes.wav
+    0.4.13: 130604 790a83636aa2 media/ja.sent.a2.move.takes-ten-minutes.wav
+    0.4.7: 111404 4d86e5b39127 media/ja.sent.a2.move.takes-ten-minutes.wav
+CHANGED media/ja.sent.a2.pay.pay-here-possible.wav
+    0.4.13: 192044 4d8b9d2518ad media/ja.sent.a2.pay.pay-here-possible.wav
+    0.4.7: 234764 868c599acd66 media/ja.sent.a2.pay.pay-here-possible.wav
+CHANGED media/ja.sent.climate-lowest.wav
+    0.4.13: 153644 1aa2e7c2b763 media/ja.sent.climate-lowest.wav
+    0.4.7: 157484 ec98b434ef7c media/ja.sent.climate-lowest.wav
+CHANGED media/ja.sent.daily-schedule.wav
+    0.4.13: 130604 3db63b17502a media/ja.sent.daily-schedule.wav
+    0.4.7: 107564 8764d722fc59 media/ja.sent.daily-schedule.wav
+CHANGED media/ja.sent.give-advice.wav
+    0.4.13: 195884 d7c6081d37ef media/ja.sent.give-advice.wav
+    0.4.7: 192044 30f23406a4f3 media/ja.sent.give-advice.wav
+CHANGED media/ja.sent.learn-by-listening.wav
+    0.4.13: 119084 e895b4d4ee62 media/ja.sent.learn-by-listening.wav
+    0.4.7: 99884 27f9bd924aa3 media/ja.sent.learn-by-listening.wav
+CHANGED media/ja.sent.movie-cinema.wav
+    0.4.13: 157484 9c7373080235 media/ja.sent.movie-cinema.wav
+    0.4.7: 84524 934e2d9289e4 media/ja.sent.movie-cinema.wav
+CHANGED media/ja.sent.report-address.wav
+    0.4.13: 119084 bc27b0a10887 media/ja.sent.report-address.wav
+    0.4.7: 142124 584637097463 media/ja.sent.report-address.wav
+CHANGED media/ja.sent.team-match.wav
+    0.4.13: 103724 36488cf04672 media/ja.sent.team-match.wav
+    0.4.7: 142124 f03cb0438aa9 media/ja.sent.team-match.wav
+CHANGED media/ja.sent.yoga-relax.wav
+    0.4.13: 80684 1457cf92b26f media/ja.sent.yoga-relax.wav
+    0.4.7: 99884 11076289a1af media/ja.sent.yoga-relax.wav
+CHANGED media/manifest.jsonl
+    0.4.13: 3941388 0f333d4f0307 media/manifest.jsonl
+    0.4.7: 3546980 4d80768406f6 media/manifest.jsonl
+CHANGED media/words.jsonl
+    0.4.13: 508600 79ea5c5f01ca media/words.jsonl
+    0.4.7: 508581 05f1f512c745 media/words.jsonl
+CHANGED reviews.jsonl
+    0.4.13: 1518887 5209040ddfc0 reviews.jsonl
+    0.4.7: 1512535 41f954341fa3 reviews.jsonl
+CHANGED sentences/a2-transactions.jsonl
+    0.4.13: 91837 50eefd60e5f9 sentences/a2-transactions.jsonl
+    0.4.7: 90963 ea21749efc72 sentences/a2-transactions.jsonl
+CHANGED sentences/entries.jsonl
+    0.4.13: 423005 6899248c2b25 sentences/entries.jsonl
+    0.4.7: 421534 a9699e654a40 sentences/entries.jsonl
+

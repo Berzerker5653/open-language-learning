@@ -1,0 +1,59 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work (detached at 7d9e1ab66be10851a2565301696605250b496851; built from pushed main head 7d9e1ab66be10851a2565301696605250b496851)
+HEAD=7d9e1ab66be10851a2565301696605250b496851
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifest as shipped ---
+3d8245899d8890fbbbf8a0ad2e02deb01d1b172b9236d3398c44c6f627f94a19  languages/ja-JP/manifest.yaml
+version: "0.4.13"
+  content_license: "CC-BY-SA-4.0"
+VERSION_STAMP_OK 0.4.13
+rc-ja-JP-validate                            exit=0
+rc-ja-JP-lint                                exit=0
+rc-ja-JP-test                                exit=0
+rc-ja-JP-audit-curriculum                    exit=0
+rc-ja-JP-audit-lexicon                       exit=0
+rc-ja-JP-audit-licenses                      exit=0
+rc-ja-JP-audit-sources                       exit=0
+rc-ja-JP-ladder-guard                        exit=0
+rc-build-ja-JP                               exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/dist/rc-ja0413/ja-jp-reference-0.4.13.lpk
+bytes=334124249
+a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3  /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/dist/rc-ja0413/ja-jp-reference-0.4.13.lpk
+rc-inspect-ja-JP                             exit=0
+archive members=6342 media_members=5350
+manifest_rows=5350 media_members=5350 delta=0
+words_sidecar_member=1
+--- ja-JP: PUBLISHED 047 (KEEP as rollback) -> CANDIDATE 0.4.13 (bytes + 12-hex hash + path) ---
+published 047 members = 5925   candidate 0.4.13 members = 6342
+identical (size+hash)   = 5858
+added in 0.4.13:
+103724 22cc0abf9599 media/ja.lex.supply.a2-admin.koushin-riu.wav
+103724 2820d4dc4481 media/ja.lex.supply.a2-fun.rihaasaru.wav
+103724 36488cf04672 media/ja.sent.team-match.wav
+103724 7e6ea899c57c media/ja.sent.a2sup.fun.13.wav
+rc-install-ja-JP                             exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/dist/rc-ja0413/store-ja-JP/org.openlanguage.ja-jp.reference /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/dist/rc-ja0413/store-ja-JP/org.openlanguage.ja-jp.reference/0.4.13 /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/dist/rc-ja0413/store-ja-JP/org.openlanguage.ja-jp.reference/current 
+current pointer: 0.4.13
+media files in installed tree: 5350
+sidecar in installed tree: 1
+rows_checked=5350 installed_mismatches=0
+LADDER_SOFTENING_SPOTCHECK FAIL
+supply_rows_checked=234 (spot ekiden + full set) mismatches=0 net_new_vs_published_0.4.7=234
+SUPPLY_ROWS_SPOTCHECK VERIFIED
+same_band_goal_to_goal_hard_recall_meaning=0 (expected 0)
+cross_band_goal_to_goal_hard=5 (expected >0: cross-band hard gates remain)
+same_band_hard_non_recall_anchors=0 (expected 3: comprehension-listening anchors remain)
+LADDER_SOFTENING_SPOTCHECK FAIL
+rc-draft-catalog                             exit=0
+      "pack_id": "org.openlanguage.ja-jp.reference",
+      "sha256": "a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3",
+      "size_bytes": 334124249,
+      "version": "0.4.13"
+install-gate-proof(fetch-script)             exit=0
+a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3  /home/hunter/game-dev/LTS/dist/rc-0.4.13/ja-jp-reference-0.4.13.lpk
+RC_JA_DONE
+-- LADDER_SOFTENING_SPOTCHECK RERUN (corrected expectation; same archive/store) --
+same_band_goal_to_goal_hard_recall_meaning=0 (expected 0)
+cross_band_goal_to_goal_hard=5 (expected >0: cross-band hard gates remain)
+same_band_hard_non_recall=0 (expected 0)
+cross_band_hard_comprehension_listening=3 (expected 3: the 3 comprehension-listening anchors per 27d91274)
+LADDER_SOFTENING_SPOTCHECK VERIFIED

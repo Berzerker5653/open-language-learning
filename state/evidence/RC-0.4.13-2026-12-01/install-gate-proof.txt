@@ -1,0 +1,7 @@
+== install-gate proof: fetch-pack-audio.sh against RC archive (ja-JP) ==
+$ scripts/fetch-pack-audio.sh --pack-dir /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/tmp/proof-ja/pack/ja-JP --catalog /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/tmp/proof-ja/catalog.json --work-dir /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/tmp/proof-ja/dl
+fetch-pack-audio: restoring org.openlanguage.ja-jp.reference 0.4.13 audio into /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/tmp/proof-ja/pack/ja-JP (archive ja-jp-reference-0.4.13.lpk)
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ja-jp.reference v0.4.13 at /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/tmp/proof-ja/dl/store/org.openlanguage.ja-jp.reference/0.4.13
+fetch-pack-audio: summary /home/hunter/.hermes/cache/scratch/lts-pub-ja0413/work/tmp/proof-ja/pack/ja-JP: rows checked=5350 files valid=5350 files restored=5350 files already valid=0 rows failing=0
+PROOF_EXIT=0
