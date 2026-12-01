@@ -640,7 +640,7 @@ goals:
     - target: ja.goal.a1.transport
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.health.netsu
     - ja.lex.health.kusuri
@@ -671,7 +671,7 @@ goals:
     - target: ja.goal.a1.health-basics
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.leisure.shumi
     - ja.lex.leisure.ongaku
@@ -702,7 +702,7 @@ goals:
     - target: ja.goal.a1.free-time
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -735,7 +735,7 @@ goals:
     - target: ja.goal.a1.home-life
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -768,7 +768,7 @@ goals:
     - target: ja.goal.a1.work-school
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -834,7 +834,7 @@ goals:
     - target: ja.goal.a2.city-services
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -867,7 +867,7 @@ goals:
     - target: ja.goal.a2.food-cooking
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -900,7 +900,7 @@ goals:
     - target: ja.goal.a2.shopping-services
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -933,7 +933,7 @@ goals:
     - target: ja.goal.a2.health-body
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -966,7 +966,7 @@ goals:
     - target: ja.goal.a2.communication
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -999,7 +999,7 @@ goals:
     - target: ja.goal.a2.weather-seasons
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1033,7 +1033,7 @@ goals:
     - target: ja.goal.a2.entertainment
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1066,7 +1066,7 @@ goals:
     - target: ja.goal.a2.sports-fitness
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1099,7 +1099,7 @@ goals:
     - target: ja.goal.a2.relationships
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1167,7 +1167,7 @@ goals:
     - target: ja.goal.b1.work-professional
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1200,7 +1200,7 @@ goals:
     - target: ja.goal.b1.education-academic
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1233,7 +1233,7 @@ goals:
     - target: ja.goal.b1.media-news
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1266,7 +1266,7 @@ goals:
     - target: ja.goal.b1.technology
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1299,7 +1299,7 @@ goals:
     - target: ja.goal.b1.culture-tradition
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1332,7 +1332,7 @@ goals:
     - target: ja.goal.b1.society-rules
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1366,7 +1366,7 @@ goals:
     - target: ja.goal.b1.environment
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1400,7 +1400,7 @@ goals:
     - target: ja.goal.b1.travel-extended
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1434,7 +1434,7 @@ goals:
     - target: ja.goal.b1.emotions-personality
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1467,7 +1467,7 @@ goals:
     - target: ja.goal.b1.advice-opinion
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1500,7 +1500,7 @@ goals:
     - target: ja.goal.b1.comparison-debate
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1533,7 +1533,7 @@ goals:
     - target: ja.goal.b1.storytelling
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1564,7 +1564,7 @@ goals:
     - target: ja.goal.b1.health-wellness
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - "ja.lex.time.ashita"
     - "ja.lex.objects.basu"
@@ -1661,7 +1661,7 @@ goals:
     - target: ja.goal.b2.politics-governance
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.economy.shijou
     - ja.lex.economy.kinyuu
@@ -1692,7 +1692,7 @@ goals:
     - target: ja.goal.b2.economics-work
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.law.houritsu
     - ja.lex.law.saiban
@@ -1723,7 +1723,7 @@ goals:
     - target: ja.goal.b2.law-justice
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.philosophy.tetsugaku
     - ja.lex.philosophy.rinen
@@ -1754,7 +1754,7 @@ goals:
     - target: ja.goal.b2.philosophy-ethics
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.lit.bungaku
     - ja.lex.lit.shousetsu
@@ -1785,7 +1785,7 @@ goals:
     - target: ja.goal.b2.literature-study
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.film.eiga
     - ja.lex.film.kantoku
@@ -1816,7 +1816,7 @@ goals:
     - target: ja.goal.b2.film-analysis
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.history.shiryou
     - ja.lex.history.genbun
@@ -1847,7 +1847,7 @@ goals:
     - target: ja.goal.b2.history-critical
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.society3.jinkou
     - ja.lex.society3.koyou
@@ -1878,7 +1878,7 @@ goals:
     - target: ja.goal.b2.society-change
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.science.kagaku
     - ja.lex.science.zouho
@@ -1909,7 +1909,7 @@ goals:
     - target: ja.goal.b2.society-change
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.edu3.kyoushi
     - ja.lex.edu3.gakusei
@@ -1940,7 +1940,7 @@ goals:
     - target: ja.goal.b2.society-change
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.global.boeki
     - ja.lex.global.kokuren
@@ -1971,7 +1971,7 @@ goals:
     - target: ja.goal.b2.literature-study
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.academic.ronsho
     - ja.lex.academic.bunko
@@ -2002,7 +2002,7 @@ goals:
     - target: ja.goal.b2.academic-skills
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.formal.bouei
     - ja.lex.formal.ketsuron
@@ -2064,7 +2064,7 @@ goals:
     - target: ja.goal.b2.film-analysis
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.formal2.biijutsu
     - ja.lex.formal2.sakuhin
@@ -2095,7 +2095,7 @@ goals:
     - target: ja.goal.b2.society-change
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.media3.media
     - ja.lex.media3.houdou
@@ -2126,7 +2126,7 @@ goals:
     - target: ja.goal.b2.science-tech-ethics
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.critique.shinrigaku
     - ja.lex.critique.kokoro
@@ -2157,7 +2157,7 @@ goals:
     - target: ja.goal.b2.science-tech-ethics
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.med.eisei
     - ja.lex.med.kenkou
@@ -2188,7 +2188,7 @@ goals:
     - target: ja.goal.b2.society-change
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.urban.toshi
     - ja.lex.urban.koutsuu
@@ -2219,7 +2219,7 @@ goals:
     - target: ja.goal.b2.global-issues
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.env3.kikou
     - ja.lex.env3.hogo
@@ -2250,7 +2250,7 @@ goals:
     - target: ja.goal.b2.academic-skills
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.ling.gengogaku
     - ja.lex.ling.bunpou2
@@ -2281,7 +2281,7 @@ goals:
     - target: ja.goal.b2.society-change
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.cult.denkou
     - ja.lex.cult.kaizoku
@@ -2312,7 +2312,7 @@ goals:
     - target: ja.goal.b2.academic-skills
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.abst.gainen
     - ja.lex.abst.teigi
@@ -2343,7 +2343,7 @@ goals:
     - target: ja.goal.b2.language-linguistics
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.reg1.keigo
     - ja.lex.reg1.teinei
@@ -2374,7 +2374,7 @@ goals:
     - target: ja.goal.b2.nuance-register
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.play1.dajare2
     - ja.lex.play1.manzai
@@ -2405,7 +2405,7 @@ goals:
     - target: ja.goal.b2.culture-identity
       dimension: recall-meaning
       required_state: independent
-      strength: hard
+      strength: helpful
     required_concepts:
     - ja.lex.rel1.kizuna
     - ja.lex.rel1.shinko
