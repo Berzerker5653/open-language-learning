@@ -1,0 +1,2 @@
+{"id": "ru.sent.b1.u247", "attempts": 1, "result": "pass@1", "takes": [{"take": 1, "ratio": 1.0, "reasons": [], "rescued": false, "heard": "Это язык."}]}
+{"id": "ru.sent.a1.podarok-dlya-mamy.u002", "attempts": 1, "result": "pass@1", "takes": [{"take": 1, "ratio": 1.0, "reasons": [], "rescued": false, "heard": "Мария наш друг."}]}

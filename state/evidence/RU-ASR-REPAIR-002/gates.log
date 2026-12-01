@@ -1,0 +1,57 @@
+# RU-ASR-REPAIR-002 — lane gates @ 2026-11-30, base HEAD 7d3859bb
+
+## Inputs (verified at start)
+- On-disk sha256 of both clips == manifest rows (clip bytes unchanged since original bake):
+  ru.sent.b1.u247.wav 8d6943b7d10268e0… / ru.sent.a1.podarok-dlya-mamy.u002.wav 62035c7f7279d842…
+- Double-audit stability per LEARNER-REVIEW-M7-001 (`sim/asr-ru-recheck.jsonl`, cd26126c…):
+  u247 garble ratio 0.71 twice; podarok duration-suspect 4.32 s > 3.55 s cap twice.
+
+## Rung 1 — bake-bestof K=8, pack narrator ono_anna (omarchy ~/lts-qa/ru-asr-repair-002)
+- Lane scripts md5-matched to repo HEAD (qa-asr 9b02b51c…, bake-bestof 6456a6e9…, qa-segments 30046462…).
+- LD_LIBRARY_PATH=~/.cache/lts-bench/whisper.cpp/build/bin exported at launch (RU-ASR-REPAIR-001 pitfall) —
+  no false "exhausted at K" this time; grading healthy from take 1.
+- Interpreter: ~/.venvs/qwen-tts/bin/python (omarchy has no ~/.venvs/lts-qa; qwen-tts venv has pykakasi).
+- Result (`bestof-ru002.jsonl`): BOTH clips pass@1, ratio 1.00.
+  - ru.sent.b1.u247 — take 1 heard «Это язык.» exactly (old garble «Оте язык» gone); 2.32 s <= cap.
+  - ru.sent.a1.podarok-dlya-mamy.u002 — take 1 heard «Мария наш друг.»; 1.44 s (old 4.32 s
+    over-cap delivery cleared; cap 3.55 s).
+- 0 exhausted at K=8 => piper-bestof rung NOT needed; native-audition queue: 0 entries. No atempo anywhere.
+
+## Re-gate (production qa-asr.py, omarchy, same md5 as repo)
+`checked=2 passed=2 MISMATCH=0` — `final-gate.jsonl`: u247 ratio 1.0, podarok ratio 1.0.
+
+## Sync + manifest
+- scp repaired wavs back; sha256 verified lane==disk (3dec017a… / 389ceb24…).
+- Manifest rows replaced in place, order preserved, 5032 rows; only the 2 target rows differ from HEAD
+  (verified by line diff); synthesizer block unchanged (qwen3-tts/ono_anna, 4 keys, schema law ok);
+  best-of-K provenance folded into top-level notes.
+- On-disk sha audit of ALL 5032 rows vs manifest: 0 mismatches (scratch audit).
+- Incident note: during HEAD-baseline work a hardlinked scratch copy was truncated by a
+  `git show HEAD:…wav >` redirect (the wav is gitignored; the documented cp-al trap). Single file
+  (u247) damaged, recovered immediately from the omarchy lane copy, sha-verified; final full-pack
+  sha audit above proves pack tree consistency after recovery.
+
+## Version bump
+manifest.yaml 0.5.5 -> 0.5.6 (fix lane only; catalog/packs.json untouched — publishing owner-gated,
+land rides the t_b9628f10 republish window).
+
+## Gate isolation (pre-existing red, NOT this lane)
+- `cargo test -p lts-desktop --lib russian_contrast` FAILS both at pure HEAD (scratch worktree,
+  manifest from git archive HEAD) and in this tree, with the SAME first error:
+  `260 audio-addressable item(s) have no media manifest row … ru.lex.supply.compare.* …`
+  This is CONTENT-SUPPLY-RU-001's committed data lane (c806b37f: 140 lex + 120 sent) whose
+  bake/media-row leg has not landed (no ru supply bake running on omarchy). CI HEAD runs 7d3859bb/da77db91
+  already red at the same wall.
+- Isolation proof that THIS lane's manifest rewrite is green: worktree at HEAD + git revert c806b37f
+  (supply rows only; zero follow-up commits touched those paths) + this lane's manifest.jsonl +
+  repaired wavs => `russian_contrast ... test result: ok. 1 passed; 0 failed` (76.27 s).
+- langpack-cli validate(install) in-tree: exactly 1 error, the same 260-row media_asset_missing;
+  zero errors against the 2 rewritten rows (schema + hash + size + reading classes clean).
+
+## Lane gates run
+- cargo fmt --all --check: rc=0
+- cargo test -p lts-desktop --lib russian_contrast:
+  - main tree: FAIL (pre-existing 260-row supply drift — see isolation above)
+  - pure HEAD worktree (no lane changes): FAIL, identical 260-row error => blame isolated to HEAD
+  - HEAD - c806b37f + lane manifest: PASS (this lane's delta is green)
+- Deferred to the CONTENT-SUPPLY-RU-001 bake landing: main-tree green of russian_contrast.
