@@ -1,0 +1,46 @@
+{
+ "ru": {
+  "n_units": 818,
+  "n_sched_items": 1258,
+  "unmatched_intro": 8
+ },
+ "ja": {
+  "n_units": 814,
+  "n_sched_items": 1345,
+  "unmatched_intro": 5
+ }
+}
+
+== ru (units=818, introduced=1258) ==
+  A1             pool=  112  (gram:22/22, lex:0/477, sent:0/132, unit:90/90)
+  A1+A2+B1+B2+on-ramp pool=    2  (gram:2/2, lex:0/1)
+  A1+B1          pool=    0  (lex:0/3)
+  A1+on-ramp     pool=    0  (lex:0/23, sent:0/2)
+  A2             pool=  636  (gram:3/3, lex:408/641, sent:123/249, unit:102/102)
+  A2+B1          pool=    2  (lex:2/4)
+  A2+B1+B2+on-ramp pool=    0  (lex:0/1)
+  B1             pool= 1264  (gram:3/3, lex:1011/1011, sent:47/233, unit:203/203)
+  B2             pool= 2875  (gram:3/3, lex:2025/2025, sent:444/444, unit:403/403)
+  UNREACHABLE    pool=  135  (gram:135/135)
+  on-ramp        pool=   21  (gram:1/1, lex:0/25, orth:0/34, sent:0/5, unit:20/20)
+  introduced ids not in current rows: 8 e.g. ['ru.contrast.palatalization.brat', 'ru.contrast.palatalization.luk', 'ru.contrast.stress.muka']
+
+== ja (units=814, introduced=1345) ==
+  A1             pool=  102  (kanji:0/56, lex:23/364, sent:0/86, unit:79/79)
+  A1+A2          pool=    2  (lex:2/23, sent:0/5)
+  A1+B1          pool=    1  (lex:1/1)
+  A1+B1+B2       pool=    1  (sent:1/1)
+  A1+on-ramp     pool=    1  (lex:1/6)
+  A2             pool=  582  (gram:5/5, lex:274/627, sent:190/403, unit:113/113)
+  A2+B1          pool=    2  (lex:2/2)
+  A2+B1+B2       pool=    1  (sent:1/1)
+  A2+B2          pool=    1  (lex:1/2)
+  A2+on-ramp     pool=    1  (lex:1/1)
+  B1             pool= 1342  (gram:9/9, lex:972/972, sent:146/168, unit:215/215)
+  B1+B2          pool=    3  (gram:2/2, lex:1/1)
+  B2             pool= 2692  (gram:79/79, lex:1928/1928, sent:290/328, unit:395/395)
+  UNREACHABLE    pool=  471  (gram:73/73, kanji:0/28, lex:360/360, sent:38/38)
+  on-ramp        pool=   14  (lex:2/16, orth:0/147, sent:0/10, unit:12/12)
+  introduced ids not in current rows: 5 e.g. ['ja.lex.admin.katei-nittei', 'ja.lex.admin.maichi', 'ja.lex.admin.yoyaku-jima']
+
+wrote /home/hunter/game-dev/LTS/state/evidence/POOL-DEPTH-AUDIT-001/census-raw.json

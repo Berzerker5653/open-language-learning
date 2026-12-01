@@ -1,0 +1,405 @@
+{
+  "ru": {
+    "profile": "prof-1a922f83-a38e-4360-9936-05209a85d478",
+    "n_units": 818,
+    "n_sched_items": 1258,
+    "bands": {
+      "B2": {
+        "lex": {
+          "total": 2025,
+          "introduced": 0,
+          "pool": 2025
+        },
+        "gram": {
+          "total": 3,
+          "introduced": 0,
+          "pool": 3
+        },
+        "sent": {
+          "total": 444,
+          "introduced": 0,
+          "pool": 444
+        },
+        "unit": {
+          "total": 403,
+          "introduced": 0,
+          "pool": 403
+        }
+      },
+      "A1": {
+        "lex": {
+          "total": 477,
+          "introduced": 477,
+          "pool": 0
+        },
+        "gram": {
+          "total": 22,
+          "introduced": 0,
+          "pool": 22
+        },
+        "sent": {
+          "total": 132,
+          "introduced": 132,
+          "pool": 0
+        },
+        "unit": {
+          "total": 90,
+          "introduced": 0,
+          "pool": 90
+        }
+      },
+      "on-ramp": {
+        "lex": {
+          "total": 25,
+          "introduced": 25,
+          "pool": 0
+        },
+        "gram": {
+          "total": 1,
+          "introduced": 0,
+          "pool": 1
+        },
+        "sent": {
+          "total": 5,
+          "introduced": 5,
+          "pool": 0
+        },
+        "orth": {
+          "total": 34,
+          "introduced": 34,
+          "pool": 0
+        },
+        "unit": {
+          "total": 20,
+          "introduced": 0,
+          "pool": 20
+        }
+      },
+      "A1+on-ramp": {
+        "lex": {
+          "total": 23,
+          "introduced": 23,
+          "pool": 0
+        },
+        "sent": {
+          "total": 2,
+          "introduced": 2,
+          "pool": 0
+        }
+      },
+      "A2": {
+        "lex": {
+          "total": 641,
+          "introduced": 233,
+          "pool": 408
+        },
+        "gram": {
+          "total": 3,
+          "introduced": 0,
+          "pool": 3
+        },
+        "sent": {
+          "total": 249,
+          "introduced": 126,
+          "pool": 123
+        },
+        "unit": {
+          "total": 102,
+          "introduced": 0,
+          "pool": 102
+        }
+      },
+      "B1": {
+        "lex": {
+          "total": 1011,
+          "introduced": 0,
+          "pool": 1011
+        },
+        "gram": {
+          "total": 3,
+          "introduced": 0,
+          "pool": 3
+        },
+        "sent": {
+          "total": 233,
+          "introduced": 186,
+          "pool": 47
+        },
+        "unit": {
+          "total": 203,
+          "introduced": 0,
+          "pool": 203
+        }
+      },
+      "A1+A2+B1+B2+on-ramp": {
+        "lex": {
+          "total": 1,
+          "introduced": 1,
+          "pool": 0
+        },
+        "gram": {
+          "total": 2,
+          "introduced": 0,
+          "pool": 2
+        }
+      },
+      "A2+B1+B2+on-ramp": {
+        "lex": {
+          "total": 1,
+          "introduced": 1,
+          "pool": 0
+        }
+      },
+      "A1+B1": {
+        "lex": {
+          "total": 3,
+          "introduced": 3,
+          "pool": 0
+        }
+      },
+      "A2+B1": {
+        "lex": {
+          "total": 4,
+          "introduced": 2,
+          "pool": 2
+        }
+      },
+      "UNREACHABLE": {
+        "gram": {
+          "total": 135,
+          "introduced": 0,
+          "pool": 135
+        }
+      }
+    },
+    "introduced_not_in_current_rows": [
+      "ru.contrast.palatalization.brat",
+      "ru.contrast.palatalization.luk",
+      "ru.contrast.stress.muka",
+      "ru.contrast.stress.zamok",
+      "ru.contrast.voicing.bp",
+      "ru.contrast.voicing.dt",
+      "ru.contrast.voicing.gk",
+      "ru.contrast.voicing.zhsh"
+    ]
+  },
+  "ja": {
+    "profile": "prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0",
+    "n_units": 814,
+    "n_sched_items": 1345,
+    "bands": {
+      "B2": {
+        "lex": {
+          "total": 1928,
+          "introduced": 0,
+          "pool": 1928
+        },
+        "gram": {
+          "total": 79,
+          "introduced": 0,
+          "pool": 79
+        },
+        "sent": {
+          "total": 328,
+          "introduced": 38,
+          "pool": 290
+        },
+        "unit": {
+          "total": 395,
+          "introduced": 0,
+          "pool": 395
+        }
+      },
+      "UNREACHABLE": {
+        "lex": {
+          "total": 360,
+          "introduced": 0,
+          "pool": 360
+        },
+        "gram": {
+          "total": 73,
+          "introduced": 0,
+          "pool": 73
+        },
+        "sent": {
+          "total": 38,
+          "introduced": 0,
+          "pool": 38
+        },
+        "kanji": {
+          "total": 28,
+          "introduced": 28,
+          "pool": 0
+        }
+      },
+      "A1": {
+        "lex": {
+          "total": 364,
+          "introduced": 341,
+          "pool": 23
+        },
+        "sent": {
+          "total": 86,
+          "introduced": 86,
+          "pool": 0
+        },
+        "kanji": {
+          "total": 56,
+          "introduced": 56,
+          "pool": 0
+        },
+        "unit": {
+          "total": 79,
+          "introduced": 0,
+          "pool": 79
+        }
+      },
+      "A1+A2": {
+        "lex": {
+          "total": 23,
+          "introduced": 21,
+          "pool": 2
+        },
+        "sent": {
+          "total": 5,
+          "introduced": 5,
+          "pool": 0
+        }
+      },
+      "A2": {
+        "lex": {
+          "total": 627,
+          "introduced": 353,
+          "pool": 274
+        },
+        "gram": {
+          "total": 5,
+          "introduced": 0,
+          "pool": 5
+        },
+        "sent": {
+          "total": 403,
+          "introduced": 213,
+          "pool": 190
+        },
+        "unit": {
+          "total": 113,
+          "introduced": 0,
+          "pool": 113
+        }
+      },
+      "B1": {
+        "lex": {
+          "total": 972,
+          "introduced": 0,
+          "pool": 972
+        },
+        "gram": {
+          "total": 9,
+          "introduced": 0,
+          "pool": 9
+        },
+        "sent": {
+          "total": 168,
+          "introduced": 22,
+          "pool": 146
+        },
+        "unit": {
+          "total": 215,
+          "introduced": 0,
+          "pool": 215
+        }
+      },
+      "A2+B1": {
+        "lex": {
+          "total": 2,
+          "introduced": 0,
+          "pool": 2
+        }
+      },
+      "A2+B2": {
+        "lex": {
+          "total": 2,
+          "introduced": 1,
+          "pool": 1
+        }
+      },
+      "on-ramp": {
+        "lex": {
+          "total": 16,
+          "introduced": 14,
+          "pool": 2
+        },
+        "sent": {
+          "total": 10,
+          "introduced": 10,
+          "pool": 0
+        },
+        "orth": {
+          "total": 147,
+          "introduced": 147,
+          "pool": 0
+        },
+        "unit": {
+          "total": 12,
+          "introduced": 0,
+          "pool": 12
+        }
+      },
+      "A1+on-ramp": {
+        "lex": {
+          "total": 6,
+          "introduced": 5,
+          "pool": 1
+        }
+      },
+      "B1+B2": {
+        "lex": {
+          "total": 1,
+          "introduced": 0,
+          "pool": 1
+        },
+        "gram": {
+          "total": 2,
+          "introduced": 0,
+          "pool": 2
+        }
+      },
+      "A2+on-ramp": {
+        "lex": {
+          "total": 1,
+          "introduced": 0,
+          "pool": 1
+        }
+      },
+      "A1+B1": {
+        "lex": {
+          "total": 1,
+          "introduced": 0,
+          "pool": 1
+        }
+      },
+      "A1+B1+B2": {
+        "sent": {
+          "total": 1,
+          "introduced": 0,
+          "pool": 1
+        }
+      },
+      "A2+B1+B2": {
+        "sent": {
+          "total": 1,
+          "introduced": 0,
+          "pool": 1
+        }
+      }
+    },
+    "introduced_not_in_current_rows": [
+      "ja.lex.admin.katei-nittei",
+      "ja.lex.admin.maichi",
+      "ja.lex.admin.yoyaku-jima",
+      "ja.lex.city.shina",
+      "ja.lex.city.tenpo"
+    ]
+  }
+}

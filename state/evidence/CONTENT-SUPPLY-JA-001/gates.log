@@ -1,0 +1,68 @@
+CONTENT-SUPPLY-JA-001 — gate log (final, run 6, 2026-11-30)
+Board card t_3d973de3. Pack ja-JP 0.4.13 (version unchanged since a36acd44,
+per run-4 f488752e fix precedent).
+
+## Row lane (run 2, data commit a36acd44)
+- 240 ja.lex.supply.a2-* + 185 ja.sent.a2sup.* rows, every form+reading pair
+  jmdict-3.6.2 verified (verify-report.json; 32 unverifiable dropped, 143 pack dups).
+- Claimed by the 10 frontier units (808/810/812/814/816/818/170/180/190/203).
+- Gates at a36acd44 (pre-audio): cargo test -p lts-langpack green;
+  tools/audit_learner_copy.py 0 findings; tools/qa_stories.py 20/20 0 FAIL.
+- Data defect fixes shipped at f488752e (run 4): 11+5 dakuten-corrupted
+  readings repaired to jmdict-attested katakana; 185 missing
+  generation_contract.allowed_vocab sentence claims added (install validator rule).
+
+## Audio ladder (runs 3-5)
+- Bake: omarchy unit lts-supja-bake, 425 ids, LOOP-EXIT-0 — but the loop
+  graded with the `japanese` lang-code bug (fake green).
+- Repo-authoritative gate pass 1 (run 4, scripts/qa-asr.py --lang ja,
+  whisper-gate.sh, ggml-large-v3-turbo): 350 ok / 75 MISMATCH -> asr-final.jsonl.
+- Repair: unit lts-supja-bestof3, bake-bestof K=8 on all 75 -> settled 75/75
+  (omarchy-side scoring was NOT authoritative: decoder drift + a silent scp
+  no-op, both root-caused in run 5; winners re-transferred via tar with
+  per-file md5 verify).
+- Run 5 repo-authoritative re-score found a passing take for 65/65 repair ids;
+  10 bestof-exhausted ids re-baked on alt narrator serena (owner drill-clip
+  voice ruling 2026-11-17 permits alt voice for word clips).
+- FINAL authoritative gate over all 75 repaired/alt-spk finals
+  (asr-final-r5.jsonl): 68 ok / 7 MISMATCH.
+- 7 EXHAUSTED ids dropped from the pack (commit 5a30e2a3): a lexicon row is
+  audio-addressable; a manifest row without verified audio is not pack-legal,
+  so rows are removed rather than shipped text-only. Final ratios at gate:
+  chien 0.00, rusu 0.00, tsugou 0.29, bo-ru 0.33, garou 0.67, zutsuu 0.29,
+  rihabiri 0.60. (7 rows shipped 425-7=418.)
+- Orphan media cleanup (run 6): 72 wav files without manifest rows removed
+  from languages/ja-JP/media (the 7 exhausted finals + 65 leaked __tN take
+  files from the repair transfer) — restores the warning-clean validator gate.
+
+## Final gates (run 6, at the committed tree)
+| gate | result |
+|---|---|
+| cargo test -p lts-desktop --lib installing_a_pack_warms | 1 passed (90.9s) |
+| cargo test -p lts-langpack (all targets) | all ok incl. japanese_draft_seed_validates_as_scaffold 52/52, japanese_seed_is_install_eligible |
+| tools/audit_learner_copy.py v1.7.0 | 0 findings (1856 pack files) |
+| tools/qa_stories.py | 20 stories, 0 FAIL |
+| media sha sweep | 418/418 manifest rows sha256-match on-disk wavs; 0 unlisted wavs |
+
+## Census (post-merge re-run, profile prof-eb071f16 @ day ~270 state)
+census-postmerge-2026-11-30.log (census-recheck-2026-11-30.* = run-5 pre-drop snapshot):
+- JA frontier pool: A1 102, A2 582 -> A1+A2 = 684 >= 550 ACCEPTANCE MET.
+- The 7 dropped ids were allowed_vocab-only claims (no unit content_refs), so
+  they sat in the UNREACHABLE band, not the A2 pool; the headline number
+  moves 0 from the run-5 snapshot (UNREACHABLE lex 360 -> 353 reflects them).
+- Honest context (run 4 note): an earlier same-day profile read put A1+A2 at
+  ~507 because the sim profile had introduced 79 A1 rows between audit and
+  run 4; the 550 floor is judged on the current live profile, which is 684.
+
+## Commits
+- a36acd44 data (240 lex + 185 sent, pack 0.4.13)  | ledger 624505ab
+- f488752e run-4 data defect fixes
+- 5a30e2a3 run-6 data: drop 7 ASR-exhausted lex rows + 7 unit allowed_vocab refs
+- 17ef6ee4 run-6 media: 418 supply-clip manifest rows, ASR-gated
+- wavs gitignored (pack audio pipeline restores; CI restore leg will need the
+  owner-gated JA republish tracked in card t_42794c24 / JA-REPUBLISH-013-001).
+
+## Ladder sub-step
+NOT SHIPPED, not self-certified: goals.yaml serial same-band hard-prereq
+softening requires an owner grant quoted in card t_3d973de3 comments. No
+grant exists as of run 6. Card blocked --kind needs_input for the ladder ONLY.
