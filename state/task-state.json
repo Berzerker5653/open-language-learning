@@ -4453,9 +4453,10 @@
       "status": "done",
       "attempts": 2,
       "updated": "2026-11-30",
-      "notes": "SHIPPED (board t_af9fe825, audio lane run 2): the 260 supply rows from c806b37f now carry baked+ASR-gated media manifest rows (119 qwen3 ono_anna sentences incl 1 bestof repair, 139 piper-ladder lex clips; ru.lex.supply.travel.otel exhausted all 3 engines at ladder K and was DROPPED from the pack per the JA-001 run-6 precedent: shard row + 121-travel-02 refs removed). ADR-0024 install defect REPAIRED: cargo test -p lts-desktop --lib installing_a_pack_warms green on the merged tree (install_pack of the RU dev pack was FAILING at RUN 432). Final gate 259/259 ok; qa_stories 0 FAIL; langpack green; census frontier A1+A2 = 555 >= 550; no publish/tag (rides owner-gated RU-REPUBLISH-055-001).",
+      "notes": "SHIPPED (board t_af9fe825, audio lane run 2): the 260 supply rows from c806b37f now carry baked+ASR-gated media manifest rows (120 qwen3 ono_anna sentence clips incl 1 bake-bestof K=8 repair, 139 piper-ladder lex clips: ruslan 119, irina 18, denis 1, dmitri 1; corrected per REVIEW-CONTENT-SUPPLY-RU-001 S-D1 measurement, see state/evidence/CONTENT-SUPPLY-RU-001/correction-audio-breakdown.md; ru.lex.supply.travel.otel exhausted all 3 engines at ladder K and was DROPPED from the pack per the JA-001 run-6 precedent: shard row + 121-travel-02 refs removed). ADR-0024 install defect REPAIRED: cargo test -p lts-desktop --lib installing_a_pack_warms green on the merged tree (install_pack of the RU dev pack was FAILING at RUN 432). Final gate 259/259 ok; qa_stories 0 FAIL; langpack green; census frontier A1+A2 = 555 >= 550; no publish/tag (rides owner-gated RU-REPUBLISH-055-001).",
       "evidence": [
         "state/notes/CONTENT-SUPPLY-RU-001.md",
+        "state/evidence/CONTENT-SUPPLY-RU-001/correction-audio-breakdown.md",
         "state/evidence/CONTENT-SUPPLY-RU-001/gates.log",
         "state/evidence/CONTENT-SUPPLY-RU-001/gates-audio-lane-2026-11-30.md",
         "state/evidence/CONTENT-SUPPLY-RU-001/asr-final.jsonl",
