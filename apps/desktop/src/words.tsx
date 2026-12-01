@@ -173,6 +173,11 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
   // server-rendered markup, and `hidden` keeps them out of the tab order
   // and the a11y tree in the browser while staying queryable in SSR.
   const [addOpen, setAddOpen] = useState(false);
+  // UX-ADDFORM-FEEDBACK-001: the disabled submit must never swallow a press
+  // silently. A pointerdown on the submit's row (hit-testing hands the event
+  // to the wrapper when the button is disabled — what WebKitGTK does) reveals
+  // an inline status hint naming the missing field.
+  const [missingSurface, setMissingSurface] = useState(false);
   const surfaceRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (addOpen) surfaceRef.current?.focus();
@@ -291,12 +296,27 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
           className="btn btn--quiet add-word-toggle"
           aria-expanded={addOpen}
           aria-controls="mine-add-form"
-          onClick={() => setAddOpen((open) => !open)}
+          onClick={() => {
+            setMissingSurface(false);
+            setAddOpen((open) => !open);
+          }}
         >
           Add a word
         </button>
       )}
-      <div className="field" id="mine-add-form" hidden={!addOpen}>
+      <div
+        className="field"
+        id="mine-add-form"
+        hidden={!addOpen}
+        onKeyDown={(e) => {
+          // UX-ADDFORM-FEEDBACK-001: Enter in any field of a form whose submit
+          // is disabled is the keypress twin of the silent press. IME-confirm
+          // Enters (isComposing) are not submit attempts.
+          if (e.key === "Enter" && !e.nativeEvent.isComposing && p.draft.surface.trim() === "") {
+            setMissingSurface(true);
+          }
+        }}
+      >
         <label htmlFor="mine-surface">Word or phrase</label>
         <input
           id="mine-surface"
@@ -306,10 +326,17 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
           onKeyDown={kanaSurface.onKeyDown}
           onChange={(e) => {
             kanaSurface.noteExternalEdit();
+            if (e.target.value.trim() !== "") setMissingSurface(false);
             p.onDraftChange("surface", e.target.value);
           }}
           {...packAttrs}
+          {...(missingSurface ? { "aria-describedby": "mine-surface-hint" } : {})}
         />
+        {missingSurface && (
+          <p role="status" id="mine-surface-hint">
+            Enter a word or phrase first.
+          </p>
+        )}
         <label htmlFor="mine-reading">Reading (optional)</label>
         <input
           id="mine-reading"
@@ -336,7 +363,12 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
           value={p.draft.source}
           onChange={(e) => p.onDraftChange("source", e.target.value)}
         />
-        <div className="btn-row">
+        <div
+          className="btn-row"
+          onPointerDown={() => {
+            if (p.draft.surface.trim() === "") setMissingSurface(true);
+          }}
+        >
           <button
             type="button"
             className="btn btn--primary"

@@ -1,0 +1,105 @@
+{
+ "h1": [
+  "What you can do now"
+ ],
+ "h2": [
+  "Your time here",
+  "What changed",
+  "What to do next",
+  "Capabilities you are building",
+  "Recorded detail"
+ ],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nYour time here\n\n0 days with learning so far\n·\n0 units completed\n\nThese are memories, not targets: nothing here resets, expires, or counts against you.\n\nWhat you can do now\n\nNothing has been used well enough yet for this app to say you can do it. That claim comes from practice, not from time spent here.\n\nWhat changed\n\nNothing you have learned is close to being forgotten.\n\nThis is what your recorded practice shows today. It is not a verdict — what you can do comes from the practice itself, and the counts here are a rough memory estimate, not a measurement.\n\nWhat to do next\n\nThis pack declares no learning path yet, so there is no next step to name. Choose one under Settings → Language packs.\n\nNothing studied yet\n\nyour first session is on Today\n\nStart your first session\n0 writing attempts this week\n· 0 unique dictionary words\nCapabilities you are building\n\nEach goal grows per modality from what you can actually do — reading does not imply speaking. Goals open as their prerequisites are met. Band names are reference levels, not certificates or exam claims.\n\nNo goals are available yet. Install a language pack to see its goal map.\n\nRecorded detail\n\nThe numbers behind those answers: what you practiced, which skill it trains, the state on record, and how sure the record is. Each skill grows independently — reading does not imply speaking.\n\nNo evidence yet. Practice to see capability differences here.",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1004,
+    8,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1076,
+    8,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1164,
+    8,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1266,
+    8,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1359,
+    8,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Start your first session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    849,
+    804,
+    207,
+    44
+   ],
+   "context": "Nothing studied yetyour first session is on TodayStart your first session"
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "legibility": {
+  "smallest": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "under13": 0,
+  "total": 34,
+  "under44Count": 0,
+  "under44": []
+ },
+ "url": "http://127.0.0.1:18503/?d=progress"
+}

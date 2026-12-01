@@ -1,0 +1,64 @@
+11:38:48 serve up for 1920x1080 data=/home/hunter/.hermes/cache/scratch/lts-uxaudit-1920x1080-oNU8fN
+11:38:48 dump 1920x1080-01b-name-whitespace buttons=1 clips=0 hscroll=false
+11:38:48 shot 1920x1080-01b-name-whitespace
+11:38:49 shot 1920x1080-01c-name-junk
+11:38:49 dump 1920x1080-01c-name-junk buttons=1 clips=1 hscroll=false
+11:38:49 shot 1920x1080-02-name
+11:38:49 click "Create local profile" -> Create local profile
+11:38:50 shot 1920x1080-03-packs
+11:38:50 dump 1920x1080-03-packs buttons=5 clips=0 hscroll=false
+11:38:50 click "Continue" -> Continue
+11:38:50 shot 1920x1080-03b-continue-poked
+11:38:50 click RU-row Install
+11:39:05 shot 1920x1080-04-bundled-install-error
+11:39:05 dump 1920x1080-04-bundled-install-error buttons=5 clips=0 hscroll=false
+11:39:05 bundled install failed as shipped — falling back to catalog install
+11:39:05 catalog install: true
+11:39:05 shot 1920x1080-04-installed
+11:39:05 click "Continue" -> Continue
+11:39:36 shot 1920x1080-05-mic
+11:39:36 dump 1920x1080-05-mic buttons=5 clips=0 hscroll=false
+11:39:36 click "Skip for now" -> Skip for now
+11:39:36 click "Skip for now" -> Skip for now
+11:40:48 shot 1920x1080-06-home
+11:40:48 dump 1920x1080-06-home buttons=8 clips=0 hscroll=false
+11:40:48 click "Start" -> NO-MATCH
+11:40:48 click "Start" -> NO-MATCH
+11:40:49 shot 1920x1080-07-session-open
+11:40:49 dump 1920x1080-07-session-open buttons=8 clips=0 hscroll=false
+11:40:49 dump 1920x1080-08-01-activity buttons=8 clips=0 hscroll=false
+11:40:49 shot 1920x1080-08-01-activity
+11:40:50 shot 1920x1080-08-01-activity-graded
+11:40:50 click "Continue to next activity" -> NO-MATCH
+11:40:50 click "Continue" -> NO-MATCH
+11:40:50 click "Next" -> NO-MATCH
+11:40:50 shot 1920x1080-09-session-end
+11:40:50 dump 1920x1080-09-session-end buttons=8 clips=0 hscroll=false
+11:40:50 click "Back to plan" -> NO-MATCH
+11:40:50 click "End session" -> NO-MATCH
+11:40:50 click "Finish" -> NO-MATCH
+11:40:50 click "Done" -> NO-MATCH
+11:40:51 shot 1920x1080-10-home-after
+11:40:51 dump 1920x1080-11-nav buttons=8 clips=0 hscroll=false
+11:40:51 click "My Words" -> My Words
+11:40:52 shot 1920x1080-12-mywords
+11:40:52 dump 1920x1080-12-mywords buttons=8 clips=0 hscroll=false
+11:40:52 click "Progress" -> Progress
+11:40:53 shot 1920x1080-13-progress
+11:40:53 dump 1920x1080-13-progress buttons=6 clips=0 hscroll=false
+11:40:53 click "Settings" -> Settings
+11:40:54 shot 1920x1080-14-settings
+11:40:54 dump 1920x1080-14-settings buttons=30 clips=0 hscroll=false
+11:40:54 click "My Words" -> My Words
+11:40:55 click "Add" -> Add a word
+11:40:56 shot 1920x1080-15-add-form-open
+11:40:56 shot 1920x1080-15b-add-empty-poked
+11:40:56 dump 1920x1080-15b-add-empty-poked buttons=9 clips=0 hscroll=false
+11:40:57 shot 1920x1080-16-add-abused
+11:40:57 shot 1920x1080-17-add-after-submit
+11:40:57 dump 1920x1080-17-add-after-submit buttons=9 clips=4 hscroll=false
+11:40:58 shot 1920x1080-18-add-valid
+11:40:58 dump 1920x1080-18-add-valid buttons=12 clips=0 hscroll=false
+11:40:58 click "Settings" -> Settings
+11:40:59 shot 1920x1080-18-settings-full
+11:40:59 pass 1920x1080 done

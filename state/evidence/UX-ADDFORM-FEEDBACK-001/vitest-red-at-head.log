@@ -1,0 +1,80 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/mywords-add-hint.test.tsx
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ❯ |node| src/mywords-add-hint.test.tsx (4 tests | 3 failed) 43ms
+   ❯ add form: disabled submit is explained, never silent (4)
+     × explains itself when poked with the required field empty 29ms
+     × explains itself on an Enter keypress with the required field empty 5ms
+     × clears once a word is typed and the enabled submit adds 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > explains itself when poked with the required field empty
+AssertionError: the press names what is missing: expected [] to deeply equal [ 'Enter a word or phrase first.' ]
+
+- Expected
++ Received
+
+- [
+-   "Enter a word or phrase first.",
+- ]
++ []
+
+ ❯ src/mywords-add-hint.test.tsx:125:56
+    123|     expect(hint(h), "no hint before the press").toHaveLength(0);
+    124|     poke(h);
+    125|     expect(hint(h), "the press names what is missing").toEqual(["Enter…
+       |                                                        ^
+    126|     const surface = h.querySelector("#mine-surface")!;
+    127|     expect(surface.getAttribute("aria-describedby"), "AT ties the hint…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > explains itself on an Enter keypress with the required field empty
+AssertionError: Enter from a sibling field names the missing field: expected [] to deeply equal [ 'Enter a word or phrase first.' ]
+
+- Expected
++ Received
+
+- [
+-   "Enter a word or phrase first.",
+- ]
++ []
+
+ ❯ src/mywords-add-hint.test.tsx:144:75
+    142|       );
+    143|     });
+    144|     expect(hint(h), "Enter from a sibling field names the missing fiel…
+       |                                                                           ^
+    145|       "Enter a word or phrase first.",
+    146|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > clears once a word is typed and the enabled submit adds
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/mywords-add-hint.test.tsx:158:21
+    156|     const h = mount({ ...emptyDraft, surface: "   " });
+    157|     poke(h);
+    158|     expect(hint(h)).toHaveLength(1);
+       |                     ^
+    159|     typeSurface(h, "кофе");
+    160|     expect(hint(h), "typing clears the complaint").toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  04:39:48
+   Duration  369ms (environment 57%, transform 16%, tests 15%, import 11%, worker 1%)
+

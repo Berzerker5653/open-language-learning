@@ -1,0 +1,312 @@
+{
+ "viewports": [
+  {
+   "tag": "1920x1080",
+   "screens": [
+    {
+     "screen": "01-privacy",
+     "wizardUp": true,
+     "whitespaceNameDisabled": true
+    },
+    {
+     "screen": "02-name",
+     "clicked": true
+    },
+    {
+     "screen": "03-packs",
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstall\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now"
+    },
+    {
+     "screen": "05-mic",
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstall\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstalling…\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now"
+    },
+    {
+     "screen": "06-home",
+     "nav": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1012,
+        8,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1084,
+        8,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1172,
+        8,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1274,
+        8,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1367,
+        8,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Choose a language",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        870,
+        294,
+        179,
+        44
+       ],
+       "context": "No language is set for this profile yet.So there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.Choose a language"
+      },
+      {
+       "text": "Review pack updates",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        488,
+        455,
+        195,
+        44
+       ],
+       "context": "Hi AlexNo language is set for this profile yet.So there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.Choose a languageRussian Reference Pack version 0.5.6 is on this device. The pack catalogue lists version 0.5.4.Review pack updatesThi"
+      },
+      {
+       "text": "Choose a pack",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        888,
+        659,
+        145,
+        44
+       ],
+       "context": "This pack declares no learning path yet.Choose a language pack under Settings → Language packs.Choose a pack"
+      }
+     ]
+    },
+    {
+     "screen": "07-session",
+     "started": null,
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nHi Alex\n\nNo language is set for this profile yet.\n\nSo there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.\n\nChoose a language\n\nRussian Reference Pack version 0.5.6 is on this device. The pack catalogue lists version 0.5.4.\n\nReview pack updates\n\nThis pack declares no learning path yet.\n\nChoose a language pack under Settings → Language packs.\n\nChoose a pack"
+    },
+    {
+     "screen": "09-session-end",
+     "buttons": [
+      {
+       "t": "Today",
+       "d": false
+      },
+      {
+       "t": "Practice",
+       "d": false
+      },
+      {
+       "t": "My Words",
+       "d": false
+      },
+      {
+       "t": "Progress",
+       "d": false
+      },
+      {
+       "t": "Settings",
+       "d": false
+      },
+      {
+       "t": "Choose a language",
+       "d": false
+      },
+      {
+       "t": "Review pack updates",
+       "d": false
+      },
+      {
+       "t": "Choose a pack",
+       "d": false
+      }
+     ]
+    },
+    {
+     "screen": "09-exit",
+     "exiter": null
+    },
+    {
+     "screen": "12-mywords",
+     "clips": [],
+     "hscroll": false,
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms"
+    },
+    {
+     "screen": "13-progress",
+     "clips": [],
+     "hscroll": false,
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nYour time here\n\n0 days with learning so far\n·\n0 units completed\n\nThese are memories, not targets: nothing here resets, expires, or counts against you.\n\nWhat you can do now\n\nNothing has been used well enough yet for this app to say you can do it. That claim comes from practice, not from time spent here.\n\nWhat changed\n\nNothing you have learned is close to being forgotten.\n\nThis is what your recorded practice shows today. It is not a verdict — what you can do comes from the practice itself, and the counts here are a rough memory estimate, not a measurement.\n\nWhat to do next\n\nThis pack declares no learning path yet, so there is no next step to name. Choose one under Settings → Language packs.\n\nNothing studied yet\n\nyour first session is on Today\n\nStart your first session\n0 writing attempts this week\n· 0 unique dictionary words\nCapabilities you are building\n\nEach goal grows per modality from what you can actually do — reading does not imply speaking. Goals open as their prerequisites are met. Band names are reference levels, not certificates or exam claims.\n\nNo goals are available yet. Install a language pack to see its goal map.\n\nRecorded detail\n\nThe numbers behind those answers: what you practiced, which skill it trains, the state on record, and how sure the record is. Each skill grows independently — reading does not imply speaking.\n\nNo evidence yet. Practice to see capability differences here."
+    },
+    {
+     "screen": "14-settings",
+     "clips": [],
+     "hscroll": false,
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nLanguage packs\n\nThis page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.\n\nRecording the installed pack\n\nInstalled packs\nRussian Reference Pack\n(ru-RU) — v0.5.6, community\nLearn this\n\nAI-generated content · not human-reviewed\n\nWhat this pack claims (0.5.6)\n818 curriculum units\n60 communicative goals\n240 assessment definitions\n4210 lexicon entries\n1065 example sentences\n169 grammar concepts\n34 writing-system symbols\n8 sound contrasts\n20 reading stories\nThe pack states these counts itself — they never change how the app uses the pack.\nHow reviewed the pack says its own content is.\nStated sources and licenses, as the pack reports them.\nDisplay settings\n\nSome packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints. The current pack's data carries no stress marks, so nothing changes until it does.\n\nAutomaticAlways highlightOff\n\nShow compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.\n\nShown\nCommunity catalog\n\nCommunity catalog is live.\n\nCommunity packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.\n\nJapanese Reference Pack\n(ja-JP) — community content by Open Language Learning Platform contributors\nversion 0.4.7\nlicense: CC-BY-SA-4.0\nsize: 284.2 MB\nneeds app SDK 0.1.0\nreview status (author's claim): unreviewed\nInstall v0.4.7\nRussian Reference Pack\n(ru-RU) — community content by Open Language Learning Platform contributors\nversion 0.5.4\nlicense: CC0-1.0\nsize: 269.0 MB\nneeds app SDK 0.1.0\nreview status (author's claim): unreviewed\nUpdate to v0.5.4\nImport a pack file\n\nChoose a .lpk pack archive from this device. It goes through the same validation as catalog installs.\n\nSettings\nMicrophone\nAI explanations\nProfile data\nSpeech\nSpeech runtimes\nLocal network\nAbout this build\nMicrophone\nAllow microphone access for speaking activities\nThe setting is enforced: while it is off, the app never asks the system for microphone access.\nMicrophone to record from\nSystem default\nMicrophone names appear once you allow access; recording from the system default works until then.\n\nDetect microphones\n\nAI explanations\nInstant explanations on exercise cards\nExplanation model base URLModel name\nSave endpoint\n\nThe app will ask before sending anything the first time you press Explain.\n\nExplanations are information only — never a grade — and sending only ever goes to the endpoint you typed.\nProfile data\nExport, restore, and switching all live here; an export is a readable JSON file, and no audio is ever part of one.\nExport profile data\nRestore from a backup file\nCheck a backup…\nSwitch profile…\nSwitching deletes nothing: each profile keeps its own data and waits for you in the picker.\nDelete profile data…\nDeleting is final: one explicit confirmation, then all of the profile's local data on this device is gone.\nSpeech\n\nMicrophone: off — speaking activities abstain and nothing is recorded. Speech model: off — speaking checks say so instead of guessing. Speech runtime: available, but the speech model is switched off in the picker above, so speaking checks abstain until you pick one.\n\nActive speech model\nOff — speaking activities abstain\norg.openlanguage.speech.whisper-ggml-tiny — v1.0.0, MIT (not downloaded)\norg.openlanguage.speech.whisper-ggml-base — v1.0.0, MIT (not downloaded)\norg.openlanguage.speech.whisper-ggml-small — v1.0.0, MIT (not downloaded)\nThis is the app's one speech-model preference; the models themselves are listed below with sizes, licenses, and downloads.\n\nCheck for newer models New speech models arrive from the model list on the internet — the app checks when it starts, if it hasn't checked in a week, and this button checks right now.\n\nPer-language speech models\nOptional per-language overrides of the active speech model, keyed by what an installed pack teaches — never by the app's interface language.\nBeing straight about what these choices do today: the app's built-in listening check always uses the small speech model that ships with the app, per-language picks take effect for what runs installed models, and Off makes speaking sit out.\nru-RU\nFollow the active speech model\nOff — speaking activities abstain\nWhisper Tiny — smallest, lightest (not downloaded)\nWhisper Base — larger download and memory (not downloaded)\nWhisper Small — largest download and memory (not downloaded)\nSpeech recognition & pronunciation\nOptional, fully on-device models: nothing is uploaded, feedback is guided only, and model size never changes pronunciation accuracy.\nWhisper Tiny — smallest, lightest — 74.1 MB, MIT\nDownload ~74.1 MB\nWhisper Base — larger download and memory — 141.1 MB, MIT\nDownload ~141.1 MB\nWhisper Smal"
+    }
+   ],
+   "findings": [],
+   "junkNameEnabled": true,
+   "bundledInstallDeadEnd": {
+    "errorShown": null
+   },
+   "installedToContinue": true,
+   "wizardFinished": true,
+   "homeHealthy": false,
+   "homeClips": [],
+   "homeHscroll": false,
+   "nav": [
+    {
+     "t": "Today",
+     "rect": [
+      1012,
+      8,
+      68,
+      46
+     ]
+    },
+    {
+     "t": "Practice",
+     "rect": [
+      1084,
+      8,
+      84,
+      46
+     ]
+    },
+    {
+     "t": "My Words",
+     "rect": [
+      1172,
+      8,
+      98,
+      46
+     ]
+    },
+    {
+     "t": "Progress",
+     "rect": [
+      1274,
+      8,
+      89,
+      46
+     ]
+    },
+    {
+     "t": "Settings",
+     "rect": [
+      1367,
+      8,
+      86,
+      46
+     ]
+    }
+   ],
+   "emptyRequiredPoke": {
+    "submitFound": true,
+    "disabled": true,
+    "explanationVisible": true
+   },
+   "myWordsAbuse": {
+    "fieldProbe": [
+     {
+      "id": "mine-surface",
+      "maxLength": -1,
+      "len": 852
+     },
+     {
+      "id": "mine-reading",
+      "maxLength": -1,
+      "len": 852
+     },
+     {
+      "id": "mine-gloss",
+      "maxLength": -1,
+      "len": 852
+     },
+     {
+      "id": "mine-source",
+      "maxLength": -1,
+      "len": 852
+     }
+    ],
+    "afterSubmit": "clicked",
+    "bodyTail": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due words\nWord or phrase\nReading (optional)\nMeaning (optional)\nWhere did you meet it? (citation)\nAdd to my words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms",
+    "submitButtons": [
+     {
+      "text": "Add to my words",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       461,
+       644,
+       164,
+       44
+      ],
+      "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsNothing mined yet.Add a word here, or keep"
+     },
+     {
+      "text": "Add a word",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       891,
+       835,
+       122,
+       44
+      ],
+      "context": "Nothing mined yet.Add a word here, or keep one you met in a story.Add a word"
+     }
+    ]
+   },
+   "validAdd": {
+    "surface": true,
+    "enabled": true,
+    "clicked": true,
+    "landedInList": true
+   }
+  }
+ ],
+ "notes": []
+}

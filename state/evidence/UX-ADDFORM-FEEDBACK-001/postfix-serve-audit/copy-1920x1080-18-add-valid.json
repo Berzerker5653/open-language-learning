@@ -1,0 +1,225 @@
+{
+ "h1": [
+  "My words",
+  "Form reviews"
+ ],
+ "h2": [],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due words\nReview new words\nAdd a word\nWord or phrase\nReading (optional)\nMeaning (optional)\nWhere did you meet it? (citation)\nAdd to my words\nкофе\nnew\nmanual\nReview now\nRemove\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1004,
+    8,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1076,
+    8,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1164,
+    8,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1266,
+    8,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1359,
+    8,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Review due words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    461,
+    243,
+    173,
+    44
+   ],
+   "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsReview new wordsAdd a wordWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsкофеnewmanualRev"
+  },
+  {
+   "text": "Review new words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    641,
+    243,
+    176,
+    44
+   ],
+   "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsReview new wordsAdd a wordWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsкофеnewmanualRev"
+  },
+  {
+   "text": "Add a word",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    461,
+    303,
+    122,
+    44
+   ],
+   "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsReview new wordsAdd a wordWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsкофеnewmanualRev"
+  },
+  {
+   "text": "Add to my words",
+   "disabled": true,
+   "aria": null,
+   "rect": [
+    461,
+    700,
+    164,
+    44
+   ],
+   "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsReview new wordsAdd a wordWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsкофеnewmanualRev"
+  },
+  {
+   "text": "Review now",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1195,
+    811,
+    127,
+    44
+   ],
+   "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsReview new wordsAdd a wordWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsкофеnewmanualRev"
+  },
+  {
+   "text": "Remove",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1329,
+    811,
+    98,
+    44
+   ],
+   "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsReview new wordsAdd a wordWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsкофеnewmanualRev"
+  },
+  {
+   "text": "Review due forms",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    461,
+    1047,
+    171,
+    44
+   ],
+   "context": "Form reviewsForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due forms"
+  }
+ ],
+ "inputs": [
+  {
+   "tag": "INPUT",
+   "id": "mine-surface",
+   "type": "text",
+   "placeholder": "",
+   "label": "Word or phrase",
+   "rect": [
+    461,
+    387,
+    384,
+    44
+   ]
+  },
+  {
+   "tag": "INPUT",
+   "id": "mine-reading",
+   "type": "text",
+   "placeholder": "",
+   "label": "Reading (optional)",
+   "rect": [
+    461,
+    473,
+    384,
+    44
+   ]
+  },
+  {
+   "tag": "INPUT",
+   "id": "mine-gloss",
+   "type": "text",
+   "placeholder": "",
+   "label": "Meaning (optional)",
+   "rect": [
+    461,
+    558,
+    384,
+    44
+   ]
+  },
+  {
+   "tag": "INPUT",
+   "id": "mine-source",
+   "type": "text",
+   "placeholder": "",
+   "label": "Where did you meet it? (citation)",
+   "rect": [
+    461,
+    644,
+    384,
+    44
+   ]
+  }
+ ],
+ "clips": [],
+ "hscroll": false,
+ "legibility": {
+  "smallest": [
+   13,
+   14,
+   15,
+   15,
+   15,
+   15
+  ],
+  "under13": 0,
+  "total": 25,
+  "under44Count": 0,
+  "under44": []
+ },
+ "url": "http://127.0.0.1:18503/?d=words"
+}

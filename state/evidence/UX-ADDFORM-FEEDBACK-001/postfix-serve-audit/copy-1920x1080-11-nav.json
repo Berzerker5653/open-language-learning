@@ -1,0 +1,123 @@
+{
+ "h1": [
+  "Hi Alex"
+ ],
+ "h2": [],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nHi Alex\n\nNo language is set for this profile yet.\n\nSo there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.\n\nChoose a language\n\nRussian Reference Pack version 0.5.6 is on this device. The pack catalogue lists version 0.5.4.\n\nReview pack updates\n\nThis pack declares no learning path yet.\n\nChoose a language pack under Settings → Language packs.\n\nChoose a pack",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1012,
+    8,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1084,
+    8,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1172,
+    8,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1274,
+    8,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1367,
+    8,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Choose a language",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    870,
+    294,
+    179,
+    44
+   ],
+   "context": "No language is set for this profile yet.So there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.Choose a language"
+  },
+  {
+   "text": "Review pack updates",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    488,
+    455,
+    195,
+    44
+   ],
+   "context": "Hi AlexNo language is set for this profile yet.So there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.Choose a languageRussian Reference Pack version 0.5.6 is on this device. The pack catalogue lists version 0.5.4.Review pack updatesThi"
+  },
+  {
+   "text": "Choose a pack",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    888,
+    659,
+    145,
+    44
+   ],
+   "context": "This pack declares no learning path yet.Choose a language pack under Settings → Language packs.Choose a pack"
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "legibility": {
+  "smallest": [
+   14,
+   14,
+   15,
+   15,
+   15,
+   15
+  ],
+  "under13": 0,
+  "total": 22,
+  "under44Count": 0,
+  "under44": []
+ },
+ "url": "http://127.0.0.1:18503/"
+}

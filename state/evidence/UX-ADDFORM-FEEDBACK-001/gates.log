@@ -1,0 +1,51 @@
+UX-ADDFORM-FEEDBACK-001 — gates log (board t_ccd87c1c, 2026-12-01)
+
+Baseline: main @ 15ef3f82. WIP from the nightly adversarial-UX pass session was
+found uncommitted in the tree (fix draft in words.tsx + mywords-add-hint.test.tsx
++ both ADVERSARIAL-UX card registrations). Registered contracts were committed
+separately (99ceba89); this lane owns only the add-form fix.
+
+RED at HEAD (apps/desktop/src/words.tsx stashed to 15ef3f82, new test kept):
+  $ npx vitest run src/mywords-add-hint.test.tsx
+  Tests  3 failed | 1 passed (4)   # full log: vitest-red-at-head.log
+  (the pass case "stays quiet when the required field already has text" is a
+  no-op guard that is green even unpatched; all four transition pins — pointer
+  press, Enter keypress, clear-on-type + enabled add — are red unpatched.)
+
+Fix shape (words.tsx):
+- pointerdown on the submit btn-row (WebKitGTK hands the event to the wrapper
+  when the button is disabled) sets the hint when draft.surface.trim() === ""
+- Enter keydown anywhere in the form (isComposing-guarded so IME-confirm Enters
+  are not submit attempts) — the contract's submit-keypress twin
+- hint = inline <p role="status" id="mine-surface-hint"> "Enter a word or phrase
+  first." rendered directly after the required #mine-surface input (next to the
+  field per the frozen contract), input gains aria-describedby while shown
+- typing a non-blank word clears the hint; toggling the disclosure resets it
+
+GREEN (post-fix, jargon line held out — see scope note):
+  $ npx vitest run src/mywords-add-hint.test.tsx src/mywords-add-compact.test.tsx \
+      src/mywords-feel.test.tsx src/mywords-undo.test.tsx \
+      src/rtl-direction.test.tsx src/empty-states.test.tsx
+  Test Files  6 passed (6)
+      Tests  43 passed (43)
+  $ npx tsc --noEmit                  -> clean (TSC-OK)
+  $ npx prettier --check src/words.tsx src/mywords-add-hint.test.tsx -> all matched
+  $ npx eslint src/words.tsx src/mywords-add-hint.test.tsx           -> clean
+  $ python3 tools/audit_learner_copy.py -> findings: 0
+
+SCOPE NOTE (not this card): the pass session's tree WIP also carried the
+UX-JARGON-SWEEP-001 copy change ("Nothing mined yet." -> "Nothing here yet.")
+in words.tsx. That line and its string re-pin (src/empty-states.test.tsx:112)
+belong to the UX-JARGON-SWEEP-001 lane and were EXCLUDED from this commit;
+they remain as uncommitted WIP for that card. Same for the jargon sweep's
+home/language/memory-stats edits. Untracked harness scripts
+(scripts/ux-adversarial-audit.mjs etc.) and the ADVERSARIAL-UX evidence dirs
+stay the pass session's artifacts, uncommitted by this lane.
+
+LIVE SERVE RE-AUDIT (the harness that produced the finding — scripts/ux-adversarial-audit.mjs,
+isolated LTS_DATA_DIR, fresh dist build; postfix-serve-audit/, 1920x1080):
+  finding  2026-11-30 emptyRequiredPoke: {submitFound: true, disabled: true, explanationVisible: false}
+  post-fix 2026-12-01 emptyRequiredPoke: {submitFound: true, disabled: true, explanationVisible: true}
+  copy-1920x1080-15b-add-empty-poked body contains the exact hint text "Enter a word or phrase first."
+  copy-1920x1080-18-add-valid: the valid-input add flow lists the added word (кофе / new / manual)
+    and the "Review new words" control appears — submit path intact through the abuse probe

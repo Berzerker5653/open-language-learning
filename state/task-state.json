@@ -3,6 +3,25 @@
   "updated": "2026-11-30",
   "active_task": null,
   "tasks": {
+    "UX-ADDFORM-FEEDBACK-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-01",
+      "notes": "Shipped by board t_ccd87c1c. Fix in apps/desktop/src/words.tsx: pointerdown on the submit row + Enter keypress in any add-form field (isComposing-guarded) set an inline role=status hint ('Enter a word or phrase first.') rendered next to the required #mine-surface input with aria-describedby; typing a word clears it. Red at HEAD (vitest-red-at-head.log), green after; live serve re-audit (postfix-serve-audit/) shows explanationVisible=true where the finding recorded false. Gates gates.log.",
+      "evidence": [
+        "state/notes/UX-ADDFORM-FEEDBACK-001.md",
+        "state/evidence/UX-ADDFORM-FEEDBACK-001/gates.log"
+      ]
+    },
+    "UX-JARGON-SWEEP-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-11-30",
+      "notes": "Adversarial-UX 2026-11-29/30 finding: six shipped copy rows carry engine-speak (band-as-verb, n=1, scheduled material, install/review posture, mined) invisible to tools/audit_learner_copy.py. Contract in state/notes/UX-JARGON-SWEEP-001.md.",
+      "evidence": [
+        "state/notes/UX-JARGON-SWEEP-001.md"
+      ]
+    },
     "FIX-DRILL-TEST-DATEFLAKES-001": {
       "status": "done",
       "attempts": 1,

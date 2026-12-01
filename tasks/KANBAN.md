@@ -81,6 +81,13 @@ Columns: `now` (start next) · `next` (queued) · `later` (backlog) ·
 | fix-pack-k65 | pack, ci | **CLOSED 2026-11-27** (board t_dfe6865a; lane hit iteration cap, controller committed 8f5770c6 + 1067ff6d + attribution). Orphaned FIX-M1-CONTENT-JA-001 WIP adopted whole; install validation 25 errors → 0; 19 clips re-baked generator-recorded; `check_ja_lexicon` wired into CI; qa-asr mora cap. All 4 named lib reds green (2 here, 1 via speech lane, provenance+writing_targets re-verified green on quiet tree); carve-out: `letter_drills` proven mainline at clean 6119fd71 → FIX-LETTER-DRILLS-001. Republish note: published ja archive predates the manifest until owner-gated republish. Evidence `state/evidence/FIX-PACK-K65-001/` (incl. controller-suite.md attribution). | `FIX-PACK-K65-001` |
 | fix-speech-catalog | desktop | **CLOSED 2026-11-27** (board t_0dafc90b; lane hit iteration cap, controller committed 54f0dcea). D1 decided option (a): ADR-0042 amended — bounded-staleness (7-day, startup-only, fail-closed) auto-refresh; owner veto path = option (b) explicit new-models surface (`decision-a.md`). D2 honest copy, D3 new vitest catalog UI tests (5), D4 catalog_version 2, D5 validation pins (cap boundary/empty id/non-numeric version), D6 empty-files entry rejected + not-installable. All lane gates green; 39 lib reds during lane classified writer-race (ja media re-bake) in gates.log — catalog surface 14/14 green. Evidence `state/evidence/FIX-SPEECH-CATALOG-001-FIX/`. | `FIX-SPEECH-CATALOG-001` |
 
+## next — ADVERSARIAL-UX-2026-11-30 (nightly adversarial pass; cards created by the pass session)
+
+| card | epic | what | maps to |
+| --- | --- | --- | --- |
+| ux-addform-feedback | desktop, ux | **CLOSED 2026-12-01** (board t_ccd87c1c). The My Words disabled submit now explains itself: pointerdown on the submit row + Enter in any add-form field reveal an inline `role=status` hint («Enter a word or phrase first.») beside the required input, `aria-describedby`-linked; typing clears it. Vitest `mywords-add-hint.test.tsx` (red at HEAD, green after) + live serve re-audit `explanationVisible:true`. Evidence `state/evidence/UX-ADDFORM-FEEDBACK-001/`. | `UX-ADDFORM-FEEDBACK-001` |
+| ux-jargon-sweep | desktop, copy | READY — six shipped copy rows carry engine-speak (`band` as verb, `n=1`, `scheduled material`, install/review `posture`, `mined`); `tools/audit_learner_copy.py` cannot see them. Copy-only replacements + pin re-pins per `state/notes/UX-JARGON-SWEEP-001.md`. | `UX-JARGON-SWEEP-001` |
+
 ## next — APP-REVIEW-2026-11-29 follow-ups (ready, board cards dispatched 2026-11-28 planner pass)
 
 | card | epic | what | maps to |
