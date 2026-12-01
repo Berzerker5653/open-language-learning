@@ -21,7 +21,6 @@ activities:
   - ru.lex.supply.travel.bagazhnik
   - ru.lex.supply.travel.marshrutka
   - ru.lex.supply.travel.strakhovka
-  - ru.lex.supply.travel.otel
   - ru.lex.supply.travel.platskarta
   - ru.sent.sup.travel.01
   - ru.sent.sup.travel.02
@@ -83,7 +82,6 @@ generation_contract:
   - ru.lex.supply.travel.bagazhnik
   - ru.lex.supply.travel.marshrutka
   - ru.lex.supply.travel.strakhovka
-  - ru.lex.supply.travel.otel
   - ru.lex.supply.travel.platskarta
   - ru.sent.sup.travel.01
   - ru.sent.sup.travel.02

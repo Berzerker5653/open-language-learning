@@ -50,3 +50,34 @@ repaired, gated, and shipped it.
 - Media manifest rows for these ids will not exist in the published archives
   until republish: fetch-pack-audio.sh restore legs in CI stay red/drifted
   for these ids until then (same posture as CONTENT-SUPPLY-JA-001).
+
+---
+
+## Audio lane close + controller re-verify (run 2 controller, board t_af9fe825, merged tree)
+
+The deferred audio lane landed. Controller re-ran every gate on the merged tree (numbers below are
+re-measured here, not carried over). Full lane narrative: gates-audio-lane-2026-11-30.md.
+
+**Media shipped:** 259 baked + ASR-gated manifest rows (119 qwen3 ono_anna sentences incl 1
+bake-bestof repair, 140 piper-ladder lex clips minus 1 drop). ADR-0024 install defect REPAIRED.
+
+| gate (controller re-run) | result |
+|---|---|
+| `.venv/bin/python tools/qa_stories.py` | 20 stories, 0 FAIL: [] (exit 0) |
+| `.venv/bin/python tools/audit_learner_copy.py` v1.7.0 | findings: 0 (59 src + 1856 pack files) |
+| media sha sweep (own script) | 259 supply rows: 259/259 sha-match on-disk wavs, 0 mismatch, 0 missing wav, 0 unlisted supply wavs |
+| `cargo test -p lts-desktop --lib installing_a_pack_warms` | 1 passed (99.34 s), exit 0 -> install_pack of the RU dev pack GREEN (this was the failing test at RUN 432) |
+| `cargo test -p lts-langpack` | exit 0, every `test result: ok` (0 failed) |
+| `.venv/bin/python tools/pool_census.py .` | frontier ru A1+A2 single-band = **555** >= 550 ACCEPTANCE MET |
+
+**Census final = 555** (was 556 here; ru.lex.supply.travel.otel DROPPED: failed all 3 engines —
+piper x4 voices x2 rounds + qwen3 bake-bestof K=8 exhausted on the final-ь class; per the JA-001
+run-6 precedent an audio-addressable row without verified audio is not pack-legal, so shard row +
+121-travel-02.yaml content_ref + allowed_vocab ref removed). Fresh pool_census.py output is
+byte-identical to census-final-2026-11-30.json (frontier 555; A2 lex pool 407, A2 sent pool 123).
+
+**ASR final:** 259/259 ok (one duration-suspect solved via bake-bestof K=8 take@1, re-gated ok in
+asr-p07-repair.jsonl); 0 shipped rows exhausted.
+
+**Version/publish:** pack version unchanged (0.5.6), no bump; rows ride the in-tree version to the
+owner-gated RU-REPUBLISH-055-001 window. NO publish/tag/push in this card.
