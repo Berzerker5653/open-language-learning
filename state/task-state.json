@@ -4465,11 +4465,10 @@
       ]
     },
     "CONTENT-SUPPLY-JA-001": {
-      "status": "blocked",
-      "attempts": 3,
-      "updated": "2026-11-30",
-      "blocker": "Row+audio lanes SHIPPED and gated: 418 supply rows with verified audio (data 5a30e2a3 drop-7-exhausted, media 17ef6ee4, evidence 58c630af); census A1 102 + A2 582 = 684 >= 550 acceptance met. Ladder-softening sub-step remains blocked needs_input: owner grant for goals.yaml serial same-band prereq softening must be quoted in card t_3d973de3 comments (none exists); pedagogy decision not self-certifiable.",
-      "notes": "RUN 2 rows a36acd44; run 4 defect fixes f488752e; runs 3-5 audio ladder (bake, bestof K=8, alt-narrator serena takes) -> final authoritative ASR gate 68/75 ok, 7 exhausted ids dropped from pack (text-only is not pack-legal for audio-addressable rows). Gates green at 17ef6ee4. Board t_3d973de3; JA republish follow-up t_42794c24.",
+      "status": "done",
+      "attempts": 4,
+      "updated": "2026-12-01",
+      "notes": "SHIPPED (board t_3d973de3). Row+audio lanes: 418 supply rows baked + ASR-gated (data a36acd44 + f488752e + 5a30e2a3 drop-7-exhausted, media 17ef6ee4, evidence 58c630af; census A1 102 + A2 582 = 684 >= 550). Ladder sub-step shipped 2026-12-01 under the owner grant quoted in card comments ('Yes, soften it'): 51 same-band goal->goal hard prereqs flipped to helpful in goals.yaml (A1 5 / A2 9 / B1 13 / B2 24; cross-band band-gates, the 3 pinned comprehension-listening anchors, and all content-target prereqs untouched). Full gates green at the flipped tree (desktop --lib 272/272 incl. install + ladder pins, langpack all-targets, qa_stories 0 FAIL, audit_learner_copy 0). Pack stays 0.4.13 — never published; republish lane t_42794c24 builds from head carrying this edit. Gate table: state/evidence/CONTENT-SUPPLY-JA-001/gates.log RUN 7.",
       "evidence": [
         "state/notes/CONTENT-SUPPLY-JA-001.md",
         "state/evidence/CONTENT-SUPPLY-JA-001/verify-report.json",
