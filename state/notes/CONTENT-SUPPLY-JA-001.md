@@ -100,3 +100,74 @@ run (verified before merge — if other rows appear, filter by batch ids).
    ladder softening awaits owner grant in this card's comments" --kind
    needs_input`. The ladder sub-step is NOT self-certifiable; the card
    stays needs_input-blocked until the owner grants or waives it.
+
+## RUN 4 STATUS (2026-11-30) — repairs shipped, audio repair lane in flight
+
+DONE this run (do NOT redo):
+- Copy-back + sha verify: 425/425 batch wavs+manifest rows verified against
+  omarchy bake (script: state/evidence/CONTENT-SUPPLY-JA-001/merge_helper.py
+  step-4 logic; PITFALL hit: rsync of the bake media dir CLOBBERS the repo
+  manifest with the bake's 425-row copy — merge = HEAD manifest + batch rows).
+- Full repo-side ASR pass on all 425 ids: 350 ok / 75 MISMATCH
+  (state/evidence/CONTENT-SUPPLY-JA-001/asr-final.jsonl; the bake loop had
+  graded with the `japanese` lang-code bug so its green exit was fake).
+- RUN-2 DATA DEFECTS FIXED, commit f488752e:
+  (a) 11 lexicon rows with dakuten-corrupted readings (U+309C, e.g. butter
+      reading "ba-ta-maru") replaced with jmdict-3.6.2 attested katakana
+      forms + hepburn corrected; 5 further hepburn digit-suffix rows from
+      the dead run-3 tree verified + shipped; media manifest text/notes
+      cleaned for the same ids.
+  (b) a36acd44 shipped content_refs WITHOUT the matching
+      generation_contract.allowed_vocab entries (185 a2sup sentence ids
+      across the 10 units) — install-path validator rule (RU-SENTENCE-CLAIM-
+      001); langpack suite caught it. NEVER revert dirty unit files without
+      checking them against this list (the dead run-3 tree held this fix as
+      "duplicates").
+- Gates green at f488752e tree: cargo test -p lts-langpack (all targets,
+  incl. japanese_seed_is_install_eligible), cargo test -p lts-desktop --lib
+  installing_a_pack_warms, audit_learner_copy 0 findings, qa_stories 20/20.
+- Census (live profile prof-eb071f16, days ~270): JA A2 pool 484
+  (lex 274, sent 190, gram 5, unit 113) vs 397 pre-batch (+87); A1 23.
+  A1+A2 total ~507 — BELOW the literal 550 acceptance number; the sim
+  profile introduced A1 rows between audit and now (A1 102->23), so the
+  delta is what the batch contributed (+87/+20). Honest number goes in
+  gates.log; do not massage it.
+
+IN FLIGHT (wake-cron will fire the card):
+- Audio repair: systemd unit `lts-supja-bestof3` on omarchy, workdir
+  /home/aih/LTS/supja, bake-bestof K=8 on the 75 failing ids
+  (repair-ids.txt), output bestof-r3.jsonl (settled-row counter = progress;
+  ~1.5 min/id worst case). The dead unit lts-supja-bestof2 died on a
+  RELATIVE --whisper path — bake-bestof spawns whisper-gate.sh directly;
+  ALWAYS pass the absolute path.
+- The card is currently needs_input-blocked (ladder, attempt 2). DO NOT
+  re-block (block-loop -> triage trap; see skill). The wake-cron
+  `lts-supja-merge` unblocks + lets the next run do the merge.
+
+RUN 5 = finish here:
+1. Wait check: `ssh omarchy "systemctl --user is-active lts-supja-bestof3"`
+   must NOT be active; `wc -l ~/LTS/supja/bestof-r3.jsonl` should be ~75.
+2. Run `python3 state/evidence/CONTENT-SUPPLY-JA-001/merge_helper.py`
+   (idempotent: fetches verdicts, copies winner wavs, swaps manifest rows,
+   DELETES rows for ids exhausted at K, verifies wavs+sha).
+3. Re-gate the repaired ids:
+   `.venv/bin/python scripts/qa-asr.py --pack languages/ja-JP --model
+   ~/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper
+   state/evidence/PACK-AUDIO-VERIFICATION-001/whisper-gate.sh --lang ja
+   --workers 8 --ids ~/.hermes/cache/scratch/passed-ids.txt --out
+   state/evidence/CONTENT-SUPPLY-JA-001/asr-repair.jsonl` (summary can
+   crash KeyError ratio — aggregate the jsonl with .get()).
+4. Census re-run (scratch pool_census.py) -> copy the census json numbers
+   into state/evidence/CONTENT-SUPPLY-JA-001/ (audit dir is not this card's).
+5. Commit ONLY languages/ja-JP/media/manifest.jsonl:
+   `feat(ja-media,CONTENT-SUPPLY-JA-001): 425 supply-clip rows baked + ASR-gated (pack 0.4.13)`
+6. gates.log (FIX-M7 table): pre-audio gates at f488752e, copy-back 425/425,
+   ASR pass1 350/425, repair verdicts, residual exhausted ids named as
+   text-only ships, census line, honest A1+A2 vs 550 note.
+7. task-state: keep status blocked (ladder owner grant), refresh blocker
+   text + evidence paths; ledger commit separate. validate_handoff green.
+8. Card: comment the shas + gate table summary, then `block --kind
+   needs_input` for the LADDER ONLY (this is the card's intended final
+   state; run-2's block is still live so this run may just comment + let
+   the planner/owner route it — prefer the explicit re-block only after
+   checking `kanban show` status is NOT already blocked).

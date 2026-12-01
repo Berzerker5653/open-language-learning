@@ -77,3 +77,68 @@ RUN 1 hit the 80-iteration cap after banking walk+metrics+exposure+ASR-
 queue; RUN 2 finished adjudication+pass-3+cards+tail. If running
 single-run: budget the six pass-2 delegate lanes ~35 iterations and do
 card ceremony via kanban_create tool (no CLI archaeology).
+
+## RUN 1 STATUS (2026-11-30, board t_c6bf0d25 run 432) — IN FLIGHT
+
+Chain + walk state (this run):
+- Fresh chains `~/.hermes/sim-chains/lts-m10-{ru,ja}-data` (copies of
+  lts-m9; lts-m9 never mutated). Pinned profiles present.
+- RU pack TRUST GAP CLOSED MANUALLY: `install_pack` from HEAD FAILS —
+  HEAD ru pack has **260 audio-addressable supply rows with no media
+  manifest row** (ADR-0024 validator refuses the build; ru.lex.supply.*
+  from CONTENT-SUPPLY-RU-001 c806b37f, audio lane not landed). Finding
+  for the ledger: the published/HEAD ru pack is currently NOT
+  app-installable — surface at close + FIX card candidate.
+  => Chain RU pack hand-built: `packs/org.openlanguage.ru-ru.reference/
+  0.5.5` replaced by rsync of HEAD dev tree text (diff -rq excl. media
+  empty) + hardlinked existing media; old M9 bytes kept at `0.5.5.m9-bak`.
+  Serve-time walk exercises text modality fully (supply rows DO appear in
+  plan/practice/lesson from day 271; practice 40/day); supply-row audio
+  simply absent (ASR ids unaffected — manifest-driven).
+- JA chain pack via engine install_pack with the MAIN-TREE binary:
+  0.4.13 installed green (91 s) — tree media/manifest.jsonl carries the
+  425-row CONTENT-SUPPLY-JA-001 audio merge (uncommitted, wavs verified
+  on disk). DEVIATION, state in gates.log: JA chain = HEAD pack +
+  uncommitted audio-merge rows (text byte-identical to HEAD, verified
+  diff -rq). HEAD-only install FAILS for the same ADR-0024 reason (425).
+- Walk days 271-300 both packs launched as systemd-run units
+  `lts-m10-walk-{ru,ja}` (~40 s/day, ETA ~20 min; resumable — per-day
+  logs never redone). Verify after: 30 raw files/pack in
+  sim/raw/, practice=40/day sanity, unit inactive.
+  NEXT BURST: if units active, read journal (`journalctl --user -u
+  lts-m10-walk-ru --since today | tail`) and do NOT restart walks.
+- FIDELITY GATE PASS (m10_helpers selfcheck reproduced M9 official
+  window_241_270 per-day arrays EXACTLY: ru 533/291, ja 469/282).
+- sim/raw-seed = M9 raw-seed + M9 raw (days 1-270, 540 files).
+- Tools cloned+re-keyed to 271-300: state/evidence/LEARNER-REVIEW-M10-
+  001/tools/m10_{helpers,exposure,keys_proof,exp_extra,r6,chunker,
+  attribution,lookup}.py; exposure CARDS re-scoped (FIX-M3/M7/M8-JA now
+  ZERO-proofs vs HEAD chain; M9-D-001..018 surfaces = exposure month 2).
+
+REMAINING RECIPE (run 2):
+1. After walks green: mech pass (copy M9 mech-pass command shape from
+   state/evidence/LEARNER-REVIEW-M9-001/mech-pass/ + gates.log),
+   keys-proof, exposure, exp-metrics, exp-extra, r6, attribution (orth
+   tiles + ja strip), drill repetition, offer strip.
+2. `python3 scripts/sim_month1.py --build-worklist --out
+   state/evidence/LEARNER-REVIEW-M10-001/sim` then m10_chunker.py.
+3. Pass-2: fresh-context delegate lanes over chunks (ja/ru disjoint),
+   INCREMENTAL per-chunk verdict writes; rubric at
+   state/evidence/LEARNER-REVIEW-M9-001/review/PASS2-RUBRIC.md (copy to
+   M10 review/, fix paths).
+4. Adjudication per M8 rubric + M4-D-012/M5-D-007 rule (check declension
+   tables before case claims; EXACT served bytes NFC/NFD); defect
+   ledger M10-D-001+ (check FIX queue dupes first — M9-D rows already
+   queued are NON-rows); experience-review (POOL-DEPTH-AUDIT-001
+   follow-through: RU textnew vs 550 floor after CONTENT-SUPPLY-RU
+   supply landed? JA troughs?; ja strip max_run; orth.z trend; R-6
+   5th quantification); residual-uncertainty R-1..R-18.
+5. ASR tail on omarchy ~/lts-qa (m9 recipe: md5-gate qa-asr.py 9b02b51c
+   == repo HEAD (re-measure), rsync media trees + ids, CUDA_VISIBLE_
+   DEVICES='' , pilot-20, verify landed rows within minutes). ids from
+   m10_helpers.py asr-ids.
+6. Cards: FIX cards for new rows (check board first), LEARNER-REVIEW-
+   M11-001 contract, gates.log, validate_handoff, task-state flip
+   (active_task currently CONTENT-SUPPLY-RU-001 — check at close),
+   ledger commit, push, kanban_complete.
+
