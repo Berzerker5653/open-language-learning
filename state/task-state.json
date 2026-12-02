@@ -4494,9 +4494,18 @@
         "state/evidence/ARCH-HOTSPOT-002/gates.log",
         "state/notes/ARCH-HOTSPOT-002.md"
       ]
+    },
+    "FIX-UX-ADDFORM-IMEPIN-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-01",
+      "notes": "Test-only close of review defect S-D1 (REVIEW-UX-ADDFORM-FEEDBACK-001, verdict b3af6668). mywords-add-hint.test.tsx gains \"treats an IME-confirm Enter as not a submit attempt\": Enter keydown with isComposing:true from #mine-surface (bubbles to the words.tsx form guard) must not reveal the empty-surface hint. Non-vacuity proven by mutation check: stripping the guard reddens exactly that test; words.tsx untouched. Scoped vitest 6 files 44/44, tsc clean, prettier+eslint clean. Gates gates.log.",
+      "evidence": [
+        "state/evidence/FIX-UX-ADDFORM-IMEPIN-001/gates.log"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-11-30T18:40:00-07:00"
+  "updated_at": "2026-12-01T17:24:51-07:00"
 }

@@ -1,0 +1,45 @@
+FIX-UX-ADDFORM-IMEPIN-001 — gates log (board t_2808d5c4, 2026-12-01)
+
+Defect S-D1 from REVIEW-UX-ADDFORM-FEEDBACK-001 (verdict b3af6668): the
+isComposing IME guard in apps/desktop/src/words.tsx add-form onKeyDown is
+contract-named behavior but was unpinned by tests.
+
+Change: test-only. apps/desktop/src/mywords-add-hint.test.tsx gains
+"treats an IME-confirm Enter as not a submit attempt" — add form open,
+surface empty, keydown Enter with isComposing:true dispatched from
+#mine-surface (bubbles to the form guard); asserts the hint stays hidden.
+Header contract list gains item 5. No product-code change (words.tsx
+untouched — guard verified working, see mutation check).
+
+GREEN (new test, single file):
+  $ npx vitest run src/mywords-add-hint.test.tsx
+  Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+NON-VACUITY MUTATION CHECK (the card's anti-green-no-op requirement):
+  words.tsx guard temporarily stripped (`!e.nativeEvent.isComposing &&`
+  removed from the onKeyDown condition), same run:
+  FAIL src/mywords-add-hint.test.tsx > ... > treats an IME-confirm Enter
+    as not a submit attempt
+  AssertionError: expected [ 'Enter a word or phrase first.' ] to have a
+    length of +0 but got 1
+      Tests  1 failed | 4 passed (5)
+  -> the pin genuinely exercises the guard; happy-dom + React plumbing
+     carries isComposing through to e.nativeEvent. words.tsx then restored
+     via git checkout (status clean before and after; verified).
+
+LANE-TIER GATES (the 6 add-form-adjacent files from
+UX-ADDFORM-FEEDBACK-001/gates.log):
+  $ npx vitest run src/mywords-add-hint.test.tsx src/mywords-add-compact.test.tsx \
+      src/mywords-feel.test.tsx src/mywords-undo.test.tsx \
+      src/rtl-direction.test.tsx src/empty-states.test.tsx
+  Test Files  6 passed (6)
+      Tests  44 passed (44)   # 43 reviewer baseline + 1 new pin
+  $ npx tsc --noEmit                  -> clean (TSC-OK)
+  $ npx prettier --check src/mywords-add-hint.test.tsx -> all matched
+  $ npx eslint src/mywords-add-hint.test.tsx           -> clean (ESLINT-OK)
+
+Shared-dir hygiene: tree carried other lanes' WIP (LEARNER-REVIEW-M10-001
+note edit, ADVERSARIAL-UX scripts/evidence untracked) — untouched, staged
+only my explicit paths (test file + this evidence + task-state.json +
+tasks/KANBAN.md).

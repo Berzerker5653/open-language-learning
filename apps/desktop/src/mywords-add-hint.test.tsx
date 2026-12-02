@@ -14,6 +14,9 @@
  *    (measured through a draft-holding host, the shape App wires).
  * 4. Pressing the row while the surface field already has text never shows
  *    the hint.
+ * 5. An Enter that only confirms an IME composition (isComposing) is not a
+ *    submit attempt and never shows the hint (S-D1 pin from
+ *    REVIEW-UX-ADDFORM-FEEDBACK-001).
  */
 import { afterEach, describe, expect, it } from "vitest";
 import { act } from "react";
@@ -150,6 +153,26 @@ describe("add form: disabled submit is explained, never silent", () => {
     const h = mount({ ...emptyDraft, surface: "кофе" });
     poke(h);
     expect(hint(h)).toHaveLength(0);
+  });
+
+  it("treats an IME-confirm Enter as not a submit attempt", () => {
+    // S-D1 (REVIEW-UX-ADDFORM-FEEDBACK-001): the guard's other half — an
+    // Enter that only confirms an IME composition must not be read as a
+    // submit attempt, so the empty-field hint must stay hidden.
+    const h = mount({ ...emptyDraft, source: "ru.lesson.first" });
+    const surface = h.querySelector<HTMLInputElement>("#mine-surface")!;
+    expect(hint(h)).toHaveLength(0);
+    act(() => {
+      surface.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Enter",
+          isComposing: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    expect(hint(h), "an IME-confirm Enter is not a submit attempt").toHaveLength(0);
   });
 
   it("clears once a word is typed and the enabled submit adds", () => {
