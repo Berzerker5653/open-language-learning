@@ -1,0 +1,56 @@
+# ARCH-HOTSPOT-2026-12-03 — gates.log
+
+Run: 2026-12-03 (board card t_7efadad1, planner 4c hygiene pass).
+
+## Scan (reproducible)
+
+    git log --name-only --since="14 days" --pretty=format: | grep -vE '^$' \
+      | grep -E '^(apps|packages|crates|data-server)/' | sort | uniq -c | sort -rn
+
+Product-file churn top ranks (14 days, touches):
+
+    60  apps/desktop/src/App.tsx              <- SKIPPED: APP-SPLIT-003 lane owns this file
+    49  apps/desktop/src-tauri/src/lib.rs     <- left: shared-tree giant, not small-diffable
+    45  packages/ui/src/styles.css            <- residual finding (below)
+    40  apps/desktop/src/home.tsx             <- no small duplication found (monolith view, APP-SPLIT pattern)
+    21  apps/desktop/src/home.test.tsx        <- FIXED (fixture clone)
+    20  apps/desktop/src/path-view.test.tsx   <- FIXED (fixture clone)
+    20  apps/desktop/src/journeys/harness.tsx <- journeys harness (its dupes are local mirrors, see note)
+    10  apps/desktop/src/words.tsx / settings.tsx / loading-feel.test.tsx
+
+## Hotspot fixed: UnitPathNode fixture clone x3
+
+Evidence (pre-fix, byte-identical default-node builders):
+
+    src/path-view.test.tsx:19      const node = (over: Partial<UnitPathNode>) => ({ pack_id: "org.openlanguage.ru-ru.reference", ... })
+    src/path-view-tap.test.tsx:21  const node = (over: Partial<UnitPathNode>) => ({ ... identical 15 fields ... })
+    src/home.test.tsx:913          const pathNode = (over: Partial<UnitPathNode>) => ({ ... identical 15 fields ... })
+
+All three defaults were the same 15-field object (pack_id org.openlanguage.ru-ru.reference,
+unit_id ru.unit.x, band on-ramp, refs_total 4, kind "words", ...). UnitPathNode schema growth
+(`kind`, `refs_done`/`refs_total`) had to be chased into every copy — the churn driver for the
+two hot path test files (20-21 touches/14d).
+
+Fix (code commit 2f0d7c4b): shared builder `pathNodeFixture` in
+apps/desktop/src/path-node-fixture.ts; the three call sites alias it (`node` / `pathNode`
+names kept; all per-test overrides unchanged). Pure fixture move: no assertions, no gate
+scripts, no production code touched. Net diff: 33 insertions / 56 deletions, 4 files.
+
+## Lane gates (LANE tier, frontend touched)
+
+    npx tsc --noEmit                exit 0        (2026-12-03, after fix)
+    npx vitest run                  87 files / 747 tests passed, 9.4s
+
+## Residual findings (not fixed this pass — one-hotspot rule)
+
+1. packages/ui/src/styles.css (45 touches): rule-body duplication concentrated in
+   repeated state-class blocks (.btn.choice--*, .btn:disabled cascades). A small fix is not
+   honest (selector pins in button-affordance.test.ts / drill-feel.test.ts anchor exact
+   rule bodies); a CSS-token/dedup pass needs its own card with the pin-repin sweep.
+2. journeys/harness.tsx local element types mirror home.tsx types (e.g. harness.tsx:1692
+   "Local element type mirrors home's UnitPathNode") — deliberate decoupling of the journey
+   harness from view internals; consolidating would couple the harness to home.tsx churn,
+   so it is a trade-off, not a clone. No action.
+3. lib.rs (25,994 LOC, 49 touches) remains the dominant entanglement; APP-SPLIT-003 covers
+   App.tsx only. A Rust-side wire/command extraction series would be the analogue but is
+   far beyond this card's budget.
