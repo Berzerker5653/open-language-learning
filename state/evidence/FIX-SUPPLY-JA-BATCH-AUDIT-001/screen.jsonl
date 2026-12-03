@@ -1,0 +1,185 @@
+{"n": 1, "id": "ja.sent.a2sup.admin.01", "flags": {"gloss": {"patterns": ["stripped verb ('be ed')", "missing participle"], "gloss": "I set the rent to be ed from my account."}}}
+{"n": 2, "id": "ja.sent.a2sup.admin.02", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I checked the content of the ."}}}
+{"n": 3, "id": "ja.sent.a2sup.admin.03", "flags": {}}
+{"n": 4, "id": "ja.sent.a2sup.admin.04", "flags": {"romaji": {"ratio": 0.918, "derived": "shimekirigaishiゅukannobimashita", "stored": "shimekirigaisfuukannobimashita"}}}
+{"n": 5, "id": "ja.sent.a2sup.admin.05", "flags": {"reading": {"ratio": 0.97, "diffs": [{"op": "delete", "text_kana": "づ", "reading": ""}], "text_kana": "てつづきはさんじのまえにおわります", "reading_kana": "てつきはさんじのまえにおわります"}}}
+{"n": 6, "id": "ja.sent.a2sup.admin.06", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I was told to show the ."}}}
+{"n": 7, "id": "ja.sent.a2sup.admin.07", "flags": {}}
+{"n": 8, "id": "ja.sent.a2sup.admin.08", "flags": {}}
+{"n": 9, "id": "ja.sent.a2sup.admin.09", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I took the payment slip to the ."}}}
+{"n": 10, "id": "ja.sent.a2sup.admin.10", "flags": {}}
+{"n": 11, "id": "ja.sent.a2sup.admin.11", "flags": {}}
+{"n": 12, "id": "ja.sent.a2sup.admin.12", "flags": {}}
+{"n": 13, "id": "ja.sent.a2sup.admin.13", "flags": {}}
+{"n": 14, "id": "ja.sent.a2sup.admin.14", "flags": {}}
+{"n": 15, "id": "ja.sent.a2sup.admin.15", "flags": {}}
+{"n": 16, "id": "ja.sent.a2sup.admin.16", "flags": {}}
+{"n": 17, "id": "ja.sent.a2sup.admin.17", "flags": {"romaji": {"ratio": 0.939, "derived": "riょushiゅushiょhafukuronitotearimasu", "stored": "riushiushihafukuronitottearimasu"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I keep the receipts saved in a ."}}}
+{"n": 18, "id": "ja.sent.a2sup.admin.18", "flags": {"reading": {"ratio": 0.9, "diffs": [{"op": "replace", "text_kana": "みっ", "reading": "さん"}], "text_kana": "みつもりしょをみっつくらべてえらびました", "reading_kana": "みつもりしょをさんつくらべてえらびました"}, "romaji": {"ratio": 0.889, "derived": "mitsumorishiょwosantsukurabeteerabimashita", "stored": "mitsumorishowomittsukurabeteerabimashita"}}}
+{"n": 19, "id": "ja.sent.a2sup.admin.19", "flags": {}}
+{"n": 20, "id": "ja.sent.a2sup.admin.20", "flags": {}}
+{"n": 21, "id": "ja.sent.a2sup.admin.21", "flags": {"reading": {"ratio": 0.9, "diffs": [{"op": "replace", "text_kana": "にち", "reading": "ひ"}, {"op": "insert", "text_kana": "", "reading": "し"}], "text_kana": "にゅうきょのにちにとりいそぎひっこします", "reading_kana": "にゅうきょのひにとりいそぎひっこしします"}, "romaji": {"ratio": 0.877, "derived": "niゅukiょnohinitoriisogihikoshishimasu", "stored": "nyuukyonohinitoriisogihikkoshishimasu"}}}
+{"n": 22, "id": "ja.sent.a2sup.admin.22", "flags": {"reading": {"ratio": 0.93, "diffs": [{"op": "replace", "text_kana": "あ", "reading": "かい"}], "text_kana": "たいきょのたちあいがひつようだとききました", "reading_kana": "たいきょのたちかいいがひつようだとききました"}}}
+{"n": 23, "id": "ja.sent.a2sup.admin.23", "flags": {"reading": {"ratio": 0.913, "diffs": [{"op": "replace", "text_kana": "にん", "reading": "ひと"}], "text_kana": "あんしょうばんごうをにんにおしえないでください", "reading_kana": "あんしょうばんごうをひとにおしえないでください"}}}
+{"n": 24, "id": "ja.sent.a2sup.admin.24", "flags": {}}
+{"n": 25, "id": "ja.sent.a2sup.admin.25", "flags": {}}
+{"n": 26, "id": "ja.sent.a2sup.city.01", "flags": {}}
+{"n": 27, "id": "ja.sent.a2sup.city.02", "flags": {}}
+{"n": 28, "id": "ja.sent.a2sup.city.03", "flags": {}}
+{"n": 29, "id": "ja.sent.a2sup.city.04", "flags": {}}
+{"n": 30, "id": "ja.sent.a2sup.city.05", "flags": {}}
+{"n": 31, "id": "ja.sent.a2sup.city.06", "flags": {"reading": {"ratio": 0.92, "diffs": [{"op": "replace", "text_kana": "にん", "reading": "ひと"}], "text_kana": "そのにんはまちをじゅんかいしているしょうぼうしです", "reading_kana": "そのひとはまちをじゅんかいしているしょうぼうしです"}}}
+{"n": 32, "id": "ja.sent.a2sup.city.07", "flags": {"romaji": {"ratio": 0.945, "derived": "konoshiょumeishiょnishimeitojiゅushiょwokaitekudasai", "stored": "konoshiumeishinishimeitojiushiokaitekudasai"}}}
+{"n": 33, "id": "ja.sent.a2sup.city.08", "flags": {}}
+{"n": 34, "id": "ja.sent.a2sup.city.09", "flags": {"reading": {"ratio": 0.821, "diffs": [{"op": "replace", "text_kana": "こんにち", "reading": "きょう"}], "text_kana": "こんにちはうんこうがおくれているそうです", "reading_kana": "きょうはうんこうがおくれているそうです"}, "romaji": {"ratio": 0.9, "derived": "kiょuhaunkougaokureteirusoudesu", "stored": "kyouwaunkougaokureteirusoudesu"}}}
+{"n": 35, "id": "ja.sent.a2sup.city.10", "flags": {}}
+{"n": 36, "id": "ja.sent.a2sup.city.11", "flags": {}}
+{"n": 37, "id": "ja.sent.a2sup.city.12", "flags": {}}
+{"n": 38, "id": "ja.sent.a2sup.city.13", "flags": {}}
+{"n": 39, "id": "ja.sent.a2sup.comm.01", "flags": {}}
+{"n": 40, "id": "ja.sent.a2sup.comm.02", "flags": {}}
+{"n": 41, "id": "ja.sent.a2sup.comm.03", "flags": {}}
+{"n": 42, "id": "ja.sent.a2sup.comm.04", "flags": {}}
+{"n": 43, "id": "ja.sent.a2sup.comm.05", "flags": {}}
+{"n": 44, "id": "ja.sent.a2sup.comm.06", "flags": {}}
+{"n": 45, "id": "ja.sent.a2sup.comm.07", "flags": {"romaji": {"ratio": 0.943, "derived": "machigaiwoshiゅuseishitemouichidodashimashita", "stored": "machigaiwosfuuseishitemouichidodashimashita"}}}
+{"n": 46, "id": "ja.sent.a2sup.comm.08", "flags": {}}
+{"n": 47, "id": "ja.sent.a2sup.comm.09", "flags": {}}
+{"n": 48, "id": "ja.sent.a2sup.comm.10", "flags": {"reading": {"ratio": 0.889, "diffs": [{"op": "replace", "text_kana": "にん", "reading": "ひと"}], "text_kana": "にっていのつごうがあうにんがいますか", "reading_kana": "にっていのつごうがあうひとがいますか"}}}
+{"n": 49, "id": "ja.sent.a2sup.comm.11", "flags": {}}
+{"n": 50, "id": "ja.sent.a2sup.comm.12", "flags": {"reading": {"ratio": 0.952, "diffs": [{"op": "replace", "text_kana": "き", "reading": "く"}], "text_kana": "とうじつははやめにかいじょうにきてください", "reading_kana": "とうじつははやめにかいじょうにくてください"}}}
+{"n": 51, "id": "ja.sent.a2sup.comm.13", "flags": {}}
+{"n": 52, "id": "ja.sent.a2sup.comm.14", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I have no plans in the ."}}}
+{"n": 53, "id": "ja.sent.a2sup.comm.15", "flags": {}}
+{"n": 54, "id": "ja.sent.a2sup.comm.16", "flags": {}}
+{"n": 55, "id": "ja.sent.a2sup.food.01", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I served the soup into bowls with a ."}}}
+{"n": 56, "id": "ja.sent.a2sup.food.02", "flags": {}}
+{"n": 57, "id": "ja.sent.a2sup.food.03", "flags": {"reading": {"ratio": 0.905, "diffs": [{"op": "replace", "text_kana": "うふ", "reading": "っぷ"}], "text_kana": "にるさかなはなべでにじゅうふんほどにました", "reading_kana": "にるさかなはなべでにじゅっぷんほどにました"}}}
+{"n": 58, "id": "ja.sent.a2sup.food.04", "flags": {}}
+{"n": 59, "id": "ja.sent.a2sup.food.05", "flags": {}}
+{"n": 60, "id": "ja.sent.a2sup.food.06", "flags": {}}
+{"n": 61, "id": "ja.sent.a2sup.food.07", "flags": {}}
+{"n": 62, "id": "ja.sent.a2sup.food.08", "flags": {}}
+{"n": 63, "id": "ja.sent.a2sup.food.09", "flags": {"romaji": {"ratio": 0.886, "derived": "komugikotogiゅuniゅuwobourudemazemasu", "stored": "komugikotogyuunyuuwobourudemazemasu"}}}
+{"n": 64, "id": "ja.sent.a2sup.food.10", "flags": {"reading": {"ratio": 0.909, "diffs": [{"op": "replace", "text_kana": "さ", "reading": "した"}], "text_kana": "さごしらえにじかんがかかりました", "reading_kana": "したごしらえにじかんがかかりました"}}}
+{"n": 65, "id": "ja.sent.a2sup.food.11", "flags": {}}
+{"n": 66, "id": "ja.sent.a2sup.food.12", "flags": {"gloss": {"patterns": ["dangling word before period"], "gloss": "I stir-fried the vegetables lightly in ."}}}
+{"n": 67, "id": "ja.sent.a2sup.food.13", "flags": {}}
+{"n": 68, "id": "ja.sent.a2sup.fun.01", "flags": {}}
+{"n": 69, "id": "ja.sent.a2sup.fun.02", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "Lots of ads played before the ."}}}
+{"n": 70, "id": "ja.sent.a2sup.fun.03", "flags": {}}
+{"n": 71, "id": "ja.sent.a2sup.fun.04", "flags": {}}
+{"n": 72, "id": "ja.sent.a2sup.fun.05", "flags": {"reading": {"ratio": 0.844, "diffs": [{"op": "replace", "text_kana": "う", "reading": "なま"}, {"op": "replace", "text_kana": "たの", "reading": "がく"}], "text_kana": "おんがくかいではうのえんそうがたのしめました", "reading_kana": "おんがくかいではなまのえんそうががくしめました"}}}
+{"n": 73, "id": "ja.sent.a2sup.fun.06", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "A long line formed in front of the ."}}}
+{"n": 74, "id": "ja.sent.a2sup.fun.07", "flags": {}}
+{"n": 75, "id": "ja.sent.a2sup.fun.08", "flags": {}}
+{"n": 76, "id": "ja.sent.a2sup.fun.09", "flags": {"reading": {"ratio": 0.895, "diffs": [{"op": "replace", "text_kana": "ぜん", "reading": "まえ"}], "text_kana": "ざせきはぜんからごれつめのまんなかです", "reading_kana": "ざせきはまえからごれつめのまんなかです"}}}
+{"n": 77, "id": "ja.sent.a2sup.fun.10", "flags": {"reading": {"ratio": 0.865, "diffs": [{"op": "replace", "text_kana": "にん", "reading": "ひと"}, {"op": "delete", "text_kana": "わ", "reading": ""}], "text_kana": "していせきなのににんがすわっていました", "reading_kana": "していせきなのにひとがすっていました"}}}
+{"n": 78, "id": "ja.sent.a2sup.fun.11", "flags": {}}
+{"n": 79, "id": "ja.sent.a2sup.fun.12", "flags": {}}
+{"n": 80, "id": "ja.sent.a2sup.fun.13", "flags": {}}
+{"n": 81, "id": "ja.sent.a2sup.fun.14", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "Voices could be heard from the ."}}}
+{"n": 82, "id": "ja.sent.a2sup.fun.15", "flags": {}}
+{"n": 83, "id": "ja.sent.a2sup.fun.16", "flags": {}}
+{"n": 84, "id": "ja.sent.a2sup.fun.17", "flags": {"reading": {"ratio": 0.95, "diffs": [{"op": "replace", "text_kana": "じ", "reading": "ぢ"}], "text_kana": "ちょうこくをまじかでみるのははじめてです", "reading_kana": "ちょうこくをまぢかでみるのははじめてです"}}}
+{"n": 85, "id": "ja.sent.a2sup.fun.18", "flags": {}}
+{"n": 86, "id": "ja.sent.a2sup.health.01", "flags": {}}
+{"n": 87, "id": "ja.sent.a2sup.health.02", "flags": {"reading": {"ratio": 0.829, "diffs": [{"op": "replace", "text_kana": "こんにち", "reading": "きょう"}], "text_kana": "ねつがでたのでこんにちはずっとねていました", "reading_kana": "ねつがでたのできょうはずっとねていました"}, "gloss": {"patterns": ["dangling word before period"], "gloss": "I had a fever, so I spent the whole day in ."}}}
+{"n": 88, "id": "ja.sent.a2sup.health.03", "flags": {"reading": {"ratio": 0.909, "diffs": [{"op": "delete", "text_kana": "つ", "reading": ""}, {"op": "replace", "text_kana": "た", "reading": "ちに"}], "text_kana": "このくすりはついたちにさんかいのんでください", "reading_kana": "このくすりはいちにちにさんかいのんでください"}}}
+{"n": 89, "id": "ja.sent.a2sup.health.04", "flags": {"reading": {"ratio": 0.947, "diffs": [{"op": "replace", "text_kana": "だ", "reading": "で"}], "text_kana": "ちゅうしゃをみてこどもがなきだしました", "reading_kana": "ちゅうしゃをみてこどもがなきでしました"}, "romaji": {"ratio": 0.946, "derived": "chiゅushawomitekodomoganakideshimashita", "stored": "chiushiomitekodomoganakideshimashita"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "The child started crying seeing the ."}}}
+{"n": 90, "id": "ja.sent.a2sup.health.05", "flags": {}}
+{"n": 91, "id": "ja.sent.a2sup.health.06", "flags": {"reading": {"ratio": 0.884, "diffs": [{"op": "replace", "text_kana": "かん", "reading": "あいだ"}], "text_kana": "てんてきをしているかんほんをよんでいました", "reading_kana": "てんてきをしているあいだほんをよんでいました"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I read a book during the ."}}}
+{"n": 92, "id": "ja.sent.a2sup.health.07", "flags": {}}
+{"n": 93, "id": "ja.sent.a2sup.health.08", "flags": {}}
+{"n": 94, "id": "ja.sent.a2sup.health.09", "flags": {}}
+{"n": 95, "id": "ja.sent.a2sup.health.10", "flags": {"gloss": {"patterns": ["dangling word before period"], "gloss": "I just left the hospital and my body is still weak from ."}}}
+{"n": 96, "id": "ja.sent.a2sup.health.11", "flags": {}}
+{"n": 97, "id": "ja.sent.a2sup.health.12", "flags": {"reading": {"ratio": 0.905, "diffs": [{"op": "replace", "text_kana": "そく", "reading": "せい"}], "text_kana": "きそくただしいせいかつでひろうがへりました", "reading_kana": "きせいただしいせいかつでひろうがへりました"}}}
+{"n": 98, "id": "ja.sent.a2sup.health.13", "flags": {}}
+{"n": 99, "id": "ja.sent.a2sup.health.14", "flags": {}}
+{"n": 100, "id": "ja.sent.a2sup.health.15", "flags": {"reading": {"ratio": 0.963, "diffs": [{"op": "replace", "text_kana": "や", "reading": "と"}], "text_kana": "けんこうほけんしょうをわすれてうけつけでやめられました", "reading_kana": "けんこうほけんしょうをわすれてうけつけでとめられました"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I forgot my insurance card and was stopped at the ."}}}
+{"n": 101, "id": "ja.sent.a2sup.rel.01", "flags": {}}
+{"n": 102, "id": "ja.sent.a2sup.rel.02", "flags": {"reading": {"ratio": 0.905, "diffs": [{"op": "replace", "text_kana": "にん", "reading": "ひと"}], "text_kana": "せわになったにんにかんしゃをつたえたいです", "reading_kana": "せわになったひとにかんしゃをつたえたいです"}, "romaji": {"ratio": 0.946, "derived": "sewaninatahitonikanshawotsutaetaidesu", "stored": "sewaninattahitonikanshiotsutaetaidesu"}}}
+{"n": 103, "id": "ja.sent.a2sup.rel.03", "flags": {"reading": {"ratio": 0.947, "diffs": [{"op": "replace", "text_kana": "ん", "reading": "に"}], "text_kana": "えんりょしないでなんでもいってください", "reading_kana": "えんりょしないでなにでもいってください"}}}
+{"n": 104, "id": "ja.sent.a2sup.rel.04", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "The surprise preparation was kept a ."}}}
+{"n": 105, "id": "ja.sent.a2sup.rel.05", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I sent flowers as a ."}}}
+{"n": 106, "id": "ja.sent.a2sup.rel.06", "flags": {}}
+{"n": 107, "id": "ja.sent.a2sup.rel.07", "flags": {}}
+{"n": 108, "id": "ja.sent.a2sup.rel.08", "flags": {}}
+{"n": 109, "id": "ja.sent.a2sup.rel.09", "flags": {"romaji": {"ratio": 0.943, "derived": "haragatatsuniゅisuwomimashita", "stored": "haragatatsunisuomimashita"}}}
+{"n": 110, "id": "ja.sent.a2sup.rel.10", "flags": {}}
+{"n": 111, "id": "ja.sent.a2sup.rel.11", "flags": {}}
+{"n": 112, "id": "ja.sent.a2sup.rel.12", "flags": {}}
+{"n": 113, "id": "ja.sent.a2sup.rel.13", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I was glad to hear words of ."}}}
+{"n": 114, "id": "ja.sent.a2sup.rel.14", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "There are times I cannot accept a ."}}}
+{"n": 115, "id": "ja.sent.a2sup.rel.15", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I was asked to be the organizer of the ."}}}
+{"n": 116, "id": "ja.sent.a2sup.rel.16", "flags": {"reading": {"ratio": 0.867, "diffs": [{"op": "replace", "text_kana": "にん", "reading": "ひと"}], "text_kana": "にじかいにもくるにんがいました", "reading_kana": "にじかいにもくるひとがいました"}}}
+{"n": 117, "id": "ja.sent.a2sup.rel.17", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I went to buy sweets as a ."}}}
+{"n": 118, "id": "ja.sent.a2sup.rel.18", "flags": {}}
+{"n": 119, "id": "ja.sent.a2sup.rel.19", "flags": {}}
+{"n": 120, "id": "ja.sent.a2sup.rel.20", "flags": {"romaji": {"ratio": 0.848, "derived": "atsumarinoniteiwochiょuseichiゅudesu", "stored": "atsumarinonitteiwochoseicfuudesu"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I am still adjusting the date of the ."}}}
+{"n": 121, "id": "ja.sent.a2sup.rel.21", "flags": {}}
+{"n": 122, "id": "ja.sent.a2sup.rel.22", "flags": {}}
+{"n": 123, "id": "ja.sent.a2sup.rel.23", "flags": {"reading": {"ratio": 0.914, "diffs": [{"op": "replace", "text_kana": "にち", "reading": "ひ"}], "text_kana": "かおあわせのにちはきんちょうしました", "reading_kana": "かおあわせのひはきんちょうしました"}}}
+{"n": 124, "id": "ja.sent.a2sup.rel.24", "flags": {}}
+{"n": 125, "id": "ja.sent.a2sup.rel.25", "flags": {}}
+{"n": 126, "id": "ja.sent.a2sup.shop.01", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "This shop has a lot of ."}}}
+{"n": 127, "id": "ja.sent.a2sup.shop.02", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I put the change on the ."}}}
+{"n": 128, "id": "ja.sent.a2sup.shop.03", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I stocked up before the ."}}}
+{"n": 129, "id": "ja.sent.a2sup.shop.04", "flags": {"reading": {"ratio": 0.889, "diffs": [{"op": "replace", "text_kana": "ひん", "reading": "しな"}], "text_kana": "せeるひんがはんがくになったそうです", "reading_kana": "せeるしながはんがくになったそうです"}}}
+{"n": 130, "id": "ja.sent.a2sup.shop.05", "flags": {}}
+{"n": 131, "id": "ja.sent.a2sup.shop.06", "flags": {"romaji": {"ratio": 0.943, "derived": "shichakunokekasaizugaaimasendeshita", "stored": "shichikunokekkasazugaaimasendeshita"}}}
+{"n": 132, "id": "ja.sent.a2sup.shop.07", "flags": {"reading": {"ratio": 0.927, "diffs": [{"op": "replace", "text_kana": "わ", "reading": "ぶん"}], "text_kana": "ねふだがわからないのでてんいんにききます", "reading_kana": "ねふだがぶんからないのでてんいんにききます"}}}
+{"n": 133, "id": "ja.sent.a2sup.shop.08", "flags": {}}
+{"n": 134, "id": "ja.sent.a2sup.shop.09", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I forgot my bag, so I bought a ."}}}
+{"n": 135, "id": "ja.sent.a2sup.shop.10", "flags": {}}
+{"n": 136, "id": "ja.sent.a2sup.shop.11", "flags": {"romaji": {"ratio": 0.933, "derived": "medamashiょuhinwokainikaitenmaeninarabimashita", "stored": "medashimoushinwokainikaitenmaeninarabimashita"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I lined up before opening to buy the ."}}}
+{"n": 137, "id": "ja.sent.a2sup.shop.12", "flags": {"reading": {"ratio": 0.914, "diffs": [{"op": "replace", "text_kana": "た", "reading": "こと"}], "text_kana": "このみせではしちゃくをたっています", "reading_kana": "このみせではしちゃくをことっています"}, "romaji": {"ratio": 0.939, "derived": "konomisedehashichakuwokototeimasu", "stored": "konomisedehashichikuokototteimasu"}}}
+{"n": 138, "id": "ja.sent.a2sup.shop.13", "flags": {"romaji": {"ratio": 0.949, "derived": "shichakusurumaenisaizuwotashikamemashita", "stored": "shichikusurumaenisazuotashikamemashita"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I checked the size before the ."}}}
+{"n": 139, "id": "ja.sent.a2sup.shop.14", "flags": {}}
+{"n": 140, "id": "ja.sent.a2sup.shop.15", "flags": {}}
+{"n": 141, "id": "ja.sent.a2sup.shop.16", "flags": {}}
+{"n": 142, "id": "ja.sent.a2sup.sport.01", "flags": {}}
+{"n": 143, "id": "ja.sent.a2sup.sport.02", "flags": {}}
+{"n": 144, "id": "ja.sent.a2sup.sport.03", "flags": {}}
+{"n": 145, "id": "ja.sent.a2sup.sport.04", "flags": {}}
+{"n": 146, "id": "ja.sent.a2sup.sport.05", "flags": {}}
+{"n": 147, "id": "ja.sent.a2sup.sport.06", "flags": {}}
+{"n": 148, "id": "ja.sent.a2sup.sport.07", "flags": {}}
+{"n": 149, "id": "ja.sent.a2sup.sport.08", "flags": {"reading": {"ratio": 0.85, "diffs": [{"op": "replace", "text_kana": "まつ", "reading": "すえ"}, {"op": "insert", "text_kana": "", "reading": "いっ"}], "text_kana": "せっせんのまついってんてんでまけました", "reading_kana": "せっせんのすえいってんいってんでまけました"}}}
+{"n": 150, "id": "ja.sent.a2sup.sport.09", "flags": {}}
+{"n": 151, "id": "ja.sent.a2sup.sport.10", "flags": {"gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I watched the match while listening to the ."}}}
+{"n": 152, "id": "ja.sent.a2sup.sport.11", "flags": {"reading": {"ratio": 0.914, "diffs": [{"op": "replace", "text_kana": "あ", "reading": "うえ"}], "text_kana": "まらそんのたいむがあがってきました", "reading_kana": "まらそんのたいむがうえがってきました"}}}
+{"n": 153, "id": "ja.sent.a2sup.sport.12", "flags": {"romaji": {"ratio": 0.93, "derived": "hiraoyogiworenshiゅushitefuぉumuganaorimashita", "stored": "hiraoyogiorenshiushitefuoomuganaorimashita"}}}
+{"n": 154, "id": "ja.sent.a2sup.sport.13", "flags": {}}
+{"n": 155, "id": "ja.sent.a2sup.sport.14", "flags": {}}
+{"n": 156, "id": "ja.sent.a2sup.sport.15", "flags": {"romaji": {"ratio": 0.915, "derived": "gyakutendeyuushiょuwokimemashita", "stored": "gikutendeyuushiuokimemashita"}}}
+{"n": 157, "id": "ja.sent.a2sup.sport.16", "flags": {"reading": {"ratio": 0.938, "diffs": [{"op": "replace", "text_kana": "い", "reading": "は"}], "text_kana": "ちiむのしゅいがいれかわりました", "reading_kana": "ちiむのしゅいがはれかわりました"}}}
+{"n": 158, "id": "ja.sent.a2sup.sport.17", "flags": {}}
+{"n": 159, "id": "ja.sent.a2sup.sport.18", "flags": {}}
+{"n": 160, "id": "ja.sent.a2sup.sport.19", "flags": {"reading": {"ratio": 0.93, "diffs": [{"op": "replace", "text_kana": "っぽ", "reading": "ほ"}], "text_kana": "けんどうもじゅうどうもにっぽんのでんとうです", "reading_kana": "けんどうもじゅうどうもにほんのでんとうです"}}}
+{"n": 161, "id": "ja.sent.a2sup.sport.20", "flags": {}}
+{"n": 162, "id": "ja.sent.a2sup.sport.21", "flags": {}}
+{"n": 163, "id": "ja.sent.a2sup.sport.22", "flags": {}}
+{"n": 164, "id": "ja.sent.a2sup.sport.23", "flags": {}}
+{"n": 165, "id": "ja.sent.a2sup.weather.01", "flags": {}}
+{"n": 166, "id": "ja.sent.a2sup.weather.02", "flags": {}}
+{"n": 167, "id": "ja.sent.a2sup.weather.03", "flags": {"reading": {"ratio": 0.968, "diffs": [{"op": "insert", "text_kana": "", "reading": "し"}], "text_kana": "むしあつくてねむれませんでした", "reading_kana": "むししあつくてねむれませんでした"}}}
+{"n": 168, "id": "ja.sent.a2sup.weather.04", "flags": {}}
+{"n": 169, "id": "ja.sent.a2sup.weather.05", "flags": {}}
+{"n": 170, "id": "ja.sent.a2sup.weather.06", "flags": {"reading": {"ratio": 0.941, "diffs": [{"op": "replace", "text_kana": "と", "reading": "や"}], "text_kana": "あめがとむのをおくないでまちました", "reading_kana": "あめがやむのをおくないでまちました"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "I waited inside for the rain to ."}}}
+{"n": 171, "id": "ja.sent.a2sup.weather.07", "flags": {"reading": {"ratio": 0.941, "diffs": [{"op": "replace", "text_kana": "ど", "reading": "や"}], "text_kana": "つもるゆきででんしゃがどまりました", "reading_kana": "つもるゆきででんしゃがやまりました"}}}
+{"n": 172, "id": "ja.sent.a2sup.weather.08", "flags": {"reading": {"ratio": 0.811, "diffs": [{"op": "replace", "text_kana": "そと", "reading": "がい"}, {"op": "replace", "text_kana": "にち", "reading": "ひ"}], "text_kana": "ふぶきでそとにでられないにちがあります", "reading_kana": "ふぶきでがいにでられないひがあります"}, "gloss": {"patterns": ["dangling word before period", "function word stranded at end"], "gloss": "There are days I cannot go outside because of the ."}}}
+{"n": 173, "id": "ja.sent.a2sup.weather.09", "flags": {}}
+{"n": 174, "id": "ja.sent.a2sup.weather.10", "flags": {}}
+{"n": 175, "id": "ja.sent.a2sup.weather.11", "flags": {"reading": {"ratio": 0.875, "diffs": [{"op": "replace", "text_kana": "ま", "reading": "あいだ"}], "text_kana": "はれまがでたのでさんぽにでます", "reading_kana": "はれあいだがでたのでさんぽにでます"}}}
+{"n": 176, "id": "ja.sent.a2sup.weather.12", "flags": {"romaji": {"ratio": 0.939, "derived": "doshaburinotokibasuwomateimashita", "stored": "doshiburinotokibasuomatteimashita"}}}
+{"n": 177, "id": "ja.sent.a2sup.weather.13", "flags": {"reading": {"ratio": 0.944, "diffs": [{"op": "delete", "text_kana": "らし", "reading": ""}], "text_kana": "こがらしらしがふいてふゆをかんじました", "reading_kana": "こがらしがふいてふゆをかんじました"}}}
+{"n": 178, "id": "ja.sent.a2sup.weather.14", "flags": {}}
+{"n": 179, "id": "ja.sent.a2sup.weather.15", "flags": {"reading": {"ratio": 0.757, "diffs": [{"op": "replace", "text_kana": "こんにち", "reading": "きょう"}, {"op": "replace", "text_kana": "ひ", "reading": "び"}], "text_kana": "こんにちはかいせいでせんたくひよりです", "reading_kana": "きょうはかいせいでせんたくびよりです"}}}
+{"n": 180, "id": "ja.sent.a2sup.weather.16", "flags": {}}
+{"n": 181, "id": "ja.sent.a2sup.weather.17", "flags": {}}
+{"n": 182, "id": "ja.sent.a2sup.weather.18", "flags": {}}
+{"n": 183, "id": "ja.sent.a2sup.weather.19", "flags": {"reading": {"ratio": 0.923, "diffs": [{"op": "replace", "text_kana": "にち", "reading": "ひ"}], "text_kana": "しつどがたかいにちはかみがひろがりやすい", "reading_kana": "しつどがたかいひはかみがひろがりやすい"}}}
+{"n": 184, "id": "ja.sent.a2sup.weather.20", "flags": {"reading": {"ratio": 0.81, "diffs": [{"op": "replace", "text_kana": "にち", "reading": "ひ"}, {"op": "delete", "text_kana": "づ", "reading": ""}, {"op": "replace", "text_kana": "そと", "reading": "がい"}], "text_kana": "もうしょのにちがつづいてそとにでるのがこわい", "reading_kana": "もうしょのひがついてがいにでるのがこわい"}}}
+{"n": 185, "id": "ja.sent.a2sup.weather.21", "flags": {}}

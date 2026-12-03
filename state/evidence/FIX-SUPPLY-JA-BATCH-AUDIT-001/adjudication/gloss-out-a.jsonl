@@ -1,0 +1,64 @@
+{"id": "ja.sent.a2sup.admin.01", "verdict": "fix", "gloss": "I set up the rent to be withdrawn from my account.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.admin.05", "verdict": "fix", "gloss": "The procedure finishes before three.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.07", "verdict": "fix", "gloss": "It is time to renew my passport.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.09", "verdict": "fix", "gloss": "I took the payment slip to the bank.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.12", "verdict": "fix", "gloss": "If you fall behind, a reminder will come.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.14", "verdict": "fix", "gloss": "I noticed that the balance was not enough.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.17", "verdict": "fix", "gloss": "The receipts are kept in a bag.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.23", "verdict": "fix", "gloss": "Please do not tell anyone your PIN.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.city.03", "verdict": "fix", "gloss": "Where did you put the key?", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.city.05", "verdict": "fix", "gloss": "Look at the sign and turn right.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.city.07", "verdict": "fix", "gloss": "Please write your name and address on this certificate.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.city.09", "verdict": "fix", "gloss": "They say the service is running late today.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.city.13", "verdict": "fix", "gloss": "Utilities are not included in the rent for this room.", "note": "mistranslation, reversed meaning"}
+{"id": "ja.sent.a2sup.comm.02", "verdict": "fix", "gloss": "Please call back at this number.", "note": "dropped callback meaning"}
+{"id": "ja.sent.a2sup.comm.04", "verdict": "fix", "gloss": "The short message has been read.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.06", "verdict": "fix", "gloss": "I sent a confirmation email to everyone.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.09", "verdict": "fix", "gloss": "I was late for work because the train was late.", "note": "mistranslation, added trouble"}
+{"id": "ja.sent.a2sup.comm.11", "verdict": "fix", "gloss": "I will send the reply tomorrow morning.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.15", "verdict": "fix", "gloss": "Please tell me when it is not convenient.", "note": "mistranslation of convenience"}
+{"id": "ja.sent.a2sup.food.01", "verdict": "fix", "gloss": "I served the soup into bowls with a ladle.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.04", "verdict": "fix", "gloss": "I finely chopped the vegetables that needed chopping.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.food.06", "verdict": "fix", "gloss": "The dough fermented and rose.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.08", "verdict": "fix", "gloss": "There are not enough eggs, so I will skip it.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.10", "verdict": "fix", "gloss": "The prep took a long time.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.13", "verdict": "fix", "gloss": "The plan ended up being a fried dish.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.fun.02", "verdict": "fix", "gloss": "Lots of ads played before the movie.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.04", "verdict": "fix", "gloss": "That film was released last week.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.fun.06", "verdict": "fix", "gloss": "A long line formed in front of the theater.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.08", "verdict": "fix", "gloss": "I got two tickets.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.12", "verdict": "fix", "gloss": "The feeling lingered and I could not leave right away.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.14", "verdict": "fix", "gloss": "Voices could be heard from the audience.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.17", "verdict": "fix", "gloss": "Seeing a sculpture this close is a first for me.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.01", "verdict": "fix", "gloss": "I missed work because of a bad headache.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.04", "verdict": "fix", "gloss": "The child started crying when they saw the shot.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.07", "verdict": "fix", "gloss": "The X-ray showed nothing wrong.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.09", "verdict": "fix", "gloss": "They say going to the doctor is not a burden.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.11", "verdict": "fix", "gloss": "I walk every day to build up my strength.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.13", "verdict": "fix", "gloss": "I went to the dentist and a cavity was found.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.15", "verdict": "fix", "gloss": "I forgot my insurance card and was stopped at the reception desk.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.05", "verdict": "fix", "gloss": "I sent flowers for the celebration.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.07", "verdict": "fix", "gloss": "I watched a sad movie and ended up crying.", "note": "dropped adjective sad"}
+{"id": "ja.sent.a2sup.rel.09", "verdict": "fix", "gloss": "I saw news that made me angry.", "note": "literal idiom, broken"}
+{"id": "ja.sent.a2sup.rel.14", "verdict": "fix", "gloss": "There are times I cannot accept a request.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.16", "verdict": "fix", "gloss": "Some people also came to the after-party.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.rel.18", "verdict": "fix", "gloss": "They held a welcome party for me.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.rel.20", "verdict": "fix", "gloss": "I am still adjusting the date of the gathering.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.25", "verdict": "fix", "gloss": "I ask about the other person's plans before asking a favor.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.shop.02", "verdict": "fix", "gloss": "I put the change on the register.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.04", "verdict": "fix", "gloss": "They say the sale items came down to half price.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.06", "verdict": "fix", "gloss": "As a result of trying it on, the size did not fit.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.08", "verdict": "fix", "gloss": "The item I wanted was not on the sales floor.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.10", "verdict": "fix", "gloss": "I fixed my socks in the restroom.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.12", "verdict": "fix", "gloss": "This shop does not allow trying things on.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.14", "verdict": "fix", "gloss": "Can I try this kimono on?", "note": "empty parens"}
+{"id": "ja.sent.a2sup.shop.16", "verdict": "fix", "gloss": "I am looking for a shop with an early closing time.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.sport.02", "verdict": "fix", "gloss": "I made jogging a habit every morning.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.sport.06", "verdict": "fix", "gloss": "At the tournament I got a good result.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.sport.10", "verdict": "fix", "gloss": "I watched the match while listening to the commentary.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.sport.18", "verdict": "fix", "gloss": "Sumo is said to be growing in popularity.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.sport.23", "verdict": "fix", "gloss": "The mistakes piled up and we lost the match.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.weather.06", "verdict": "fix", "gloss": "I waited inside for the rain to stop.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.weather.09", "verdict": "fix", "gloss": "The laundry will not dry because of the long rain.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.weather.11", "verdict": "fix", "gloss": "A break in the clouds appeared, so I am going out for a walk.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.weather.16", "verdict": "fix", "gloss": "A forecast came out that a cold wave is coming.", "note": "stripped noun"}

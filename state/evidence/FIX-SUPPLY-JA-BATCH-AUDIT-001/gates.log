@@ -1,0 +1,90 @@
+# FIX-SUPPLY-JA-BATCH-AUDIT-001 — controller gate log (takeover board t_edfc0825, run 3, 2026-12-03)
+
+TAKEOVER of the lane parent t_358a62b1 circuit-broke on (two 80/80 iteration-cap
+deaths). This file is the CONTROLLER record: what the dead runs claimed, what I
+re-ran personally, and what I corrected on top of their WIP. Per the takeover
+card I did NOT re-run the pass-2 audit (verdicts + adjudication + fix-records
+were accepted as the frozen lane result).
+
+## Claims inherited from dead runs (not re-audited, inspected)
+- Run 1: died after chunker/screen tooling. Run 2 (parent): 8 fresh-context
+  reviewer chunks -> 150 raw claims -> adjudication: 23 language-surface rows,
+  1 FP dismissed, 130 glosses retranslated, 173+ romaji regenerated; 23 ids
+  re-baked (bake.log, ono_anna) + ASR 23/23 ok (asr-final.jsonl); pack
+  0.4.14 -> 0.4.15. All landed UNCOMMITTED in the shared tree.
+- Run 479 (takeover attempt 1, died 80/80): scope-extension fixes noted
+  IN-ROW (notes field): city.04/weather.06 reading "repairs" + sport.08
+  text 一点点→一点 + media re-bakes admin.15/food.02/shop.03 (rows whose reading
+  was repaired by e9d1cb49 / FIX-M10-CONTENT-JA-001 but never re-baked).
+
+## Row-set verification (controller, row-by-row vs fix-records.md)
+- sentences/a2-supply-2026-11-30.jsonl: 182/185 rows touched, diff symmetric.
+  Fields: romaji 174, gloss 129, notes 182, reading 26, text 4, cloze 2.
+- Reading/text set = 23 fix-records table rows + 3 scope-ext rows (city.04,
+  weather.06, sport.08) documented only in the in-row provenance notes;
+  adjudication/claims-raw.json carries the underlying reviewer claims for all
+  three (a2-02/item 5, a2-07/item 5) so the fix-records table is stale-only,
+  not contradicted, for city.04/sport.08.
+- Romaji 174 = claimed 173 regenerated + 1 scope-ext row whose reading change
+  moved a canonical romaji field. Gloss 129 = claimed 130 retranslated minus
+  1 reviser output identical to the stored text. Reconciled by field counts,
+  not re-audited.
+- media/manifest.jsonl: 29 rows differ from HEAD = 26 kana-surface rows + 3
+  re-bakes above (food.02 = notes-only edit, audio bytes unchanged from HEAD).
+  All 26 changed-row wavs sha256-verified on disk before controller edits.
+
+## Controller corrections applied to the tree (this takeover)
+1. shop.03 GLOSS HOLE REGRESSION restored: tree carried the machine-stripped
+   "I stocked up before the ." although adjudication/gloss-out-b.jsonl has
+   verdict=fix "I stocked up before the price increase." (application lost in a
+   later sweep — the 09:15 screen-postfix.jsonl showed no gloss flag; the flag
+   is present in the tree my screen ran on). Re-applied the reviser gloss
+   verbatim. No audio impact (gloss is not an audio surface).
+2. weather.06 scope-ext reading fix REVERTED (objective evidence): jmdict-3.6.2
+   lists 屋内 with exactly one reading, おくない — the M11-D-005 ledger claim
+   "おくないで is not a valid conjugation" is FALSE, so the original lane had no
+   defect and the scope-extension "repair" to うちで replaced the only valid
+   reading with a different word (家で). Reading restored to
+   あめがやむのをおくないでまちました。, romaji regenerated via romaji_gen
+   (amegayamunowookunaidemachimashita), wav re-baked on the pack narrator
+   (ono_anna, omarchy qwen3-tts, first-request 17.3s ok) and re-ASR-gated (ok).
+   In-row notes corrected to record the override. M11-D-005 SUPERSEDED as FP —
+   planner should not chase it in M12.
+3. sport.08 KEPT as the tree has it (text 一点点→一点, cloze updated, audio
+   re-baked): M10 adjudication's dismissal of the a2-07/item 5 claim conflicted
+   with the claim itself (jmdict "一点点": 0 entries; 一点/いってん attested).
+   The tree state is fully coherent across text/reading/romaji/cloze/audio and
+   the change is toward unambiguous correctness; reverting would resurrect a
+   word the dictionary does not carry. Documented adjudication override.
+4. city.04 reading flag ADJUDICATED false positive: jmdict ゴミ箱 has the single
+   reading ごみばこ — the tree reading ゴミばこ is the only correct one; the
+   screen flag is the documented pykakasi no-rendaku class (箱 compound voicing).
+5. notes-field provenance segments duplicated by a dead-run append bug
+   ("... | <same segment> |") left in place (cosmetic; data rows otherwise
+   clean) — flagging for the next content sweep, not fixed here.
+
+## Gates I re-ran (lane tier, .venv = repo venv)
+| gate | result |
+|---|---|
+| tools/qa_stories.py --pack languages/ja-JP | 3 stories 3 FAIL "unknown_band: ???" — IDENTICAL at pure HEAD (detached worktree) => PRE-EXISTING ja stories band-metadata gap, not lane-introduced; needs its own follow-up card, do not weaken |
+| screen_supply.py over final tree (controller run) | romaji flags 0 (EXACT-equality rule), gloss flags 0 (after shop.03 restore), reading flags 30 — all pykakasi jukujikun/rendaku/homograph FP class per process-memo + verdicts; the 3 scope-ext rows independently re-folded by hand (ゴミ箱/止む/末/一点 jmdict-checked above) |
+| scripts/qa-asr.py --pack languages/ja-JP --lang ja (omarchy ~/lts-qa/fixa2, ggml-large-v3-turbo + whisper-gate.sh, gate script md5 9b02b51c == repo copy) | ALL 28 sha/text-changed media ids: 28/28 ok, 0 MISMATCH/timeout/wav-missing/check-error -> asr-controller.jsonl (supersedes the dead run's 23-row asr-final.jsonl; covers the 3 scope-ext + 2 re-bake ids the dead gate missed; food.02 excluded — audio bytes identical to HEAD) |
+| wav sha256 vs manifest | 26/26 kana-surface ids matched before controller work; weather.06 re-verified after re-bake (sha 282f1fdb180d..., row synced from bake box) |
+| cargo test -p lts-langpack (post-manifest-rewrite pack-build check) | all targets green, 0 failed |
+| tools/validate_handoff.py --require-explicit-ledger-records | PENDING at commit time — result appended below |
+
+## Staging decisions (documented per run-479 handoff)
+- languages/ja-JP/media/manifest.jsonl IS part of this lane despite the card's
+  stage list omitting it: committing re-baked readings without their media rows
+  breaks the media gate (RU-002 convention f25f659f). Card's never-touch list
+  (ru-RU lexicon, ADVERSARIAL-UX paths) respected — those stay untracked/WIP.
+- wavs are gitignored; CI's fetch-pack-audio leg stays red for ja until the
+  owner-gated 0.4.15 republish (window already booked via M12 republish gate).
+
+## Deferred / follow-ups surfaced (not in this lane's scope)
+- ja qa_stories unknown_band FAIL at HEAD (3 stories) — needs a card.
+- LEARNER-REVIEW-M12-001: drop M11-D-005 re-count (superseded FP above).
+
+UPDATE (commit time): tools/validate_handoff.py --require-explicit-ledger-records
+=> HANDOFF VALIDATION PASSED (13668 data files checked; warnings are the known
+optional-task prose records, unchanged from HEAD).

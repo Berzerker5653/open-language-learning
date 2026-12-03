@@ -1,0 +1,64 @@
+{"id": "ja.sent.a2sup.admin.02", "verdict": "fix", "gloss": "I checked the content of the invoice.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.06", "verdict": "fix", "gloss": "I was told to show the original.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.08", "verdict": "fix", "gloss": "The result of the review will be known this week.", "note": "dropped 'review' modifier"}
+{"id": "ja.sent.a2sup.admin.11", "verdict": "fix", "gloss": "I read the contract carefully and signed.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.13", "verdict": "fix", "gloss": "I was asked how much the fee was.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.16", "verdict": "fix", "gloss": "The weekend was used up preparing the tax return.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.18", "verdict": "fix", "gloss": "I compared three quotes and chose one.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.admin.24", "verdict": "fix", "gloss": "The wire-transfer fee was raised.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.city.04", "verdict": "fix", "gloss": "The trash can is near here.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.city.06", "verdict": "fix", "gloss": "That person is a firefighter patrolling the town.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.city.08", "verdict": "fix", "gloss": "The evacuation shelter is the school gym.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.city.11", "verdict": "fix", "gloss": "I take a packed train every time for my commute.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.01", "verdict": "fix", "gloss": "I lost the memo with the phone number on it.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.03", "verdict": "fix", "gloss": "I deleted the voicemail message.", "note": "dropped 'voicemail'"}
+{"id": "ja.sent.a2sup.comm.05", "verdict": "fix", "gloss": "Could I ask you to take a message?", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.08", "verdict": "fix", "gloss": "Can I change my reservation to three?", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.comm.10", "verdict": "fix", "gloss": "Is anyone available for the date?", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.14", "verdict": "fix", "gloss": "I have no plans in the afternoon.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.comm.16", "verdict": "fix", "gloss": "Do you know the extension number?", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.03", "verdict": "fix", "gloss": "I simmered the fish to be boiled in a pot for about twenty minutes.", "note": "stripped verb in relative clause"}
+{"id": "ja.sent.a2sup.food.05", "verdict": "fix", "gloss": "The smell of grilled meat spread through the kitchen.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.07", "verdict": "fix", "gloss": "I made bread without measuring the sugar.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.09", "verdict": "fix", "gloss": "I mix flour and milk in a bowl.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.food.12", "verdict": "fix", "gloss": "I stir-fried the vegetables lightly in oil.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.01", "verdict": "fix", "gloss": "I saw a new movie at the cinema.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.03", "verdict": "fix", "gloss": "I learned about the film from its poster.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.05", "verdict": "fix", "gloss": "At the concert I was able to enjoy live music.", "note": "added 'between the pieces'"}
+{"id": "ja.sent.a2sup.fun.07", "verdict": "fix", "gloss": "The exhibition is most crowded on Sundays.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.10", "verdict": "fix", "gloss": "Even though it was a reserved seat, a person was sitting there.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.13", "verdict": "fix", "gloss": "I heard it was a masterpiece and went to see it.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.16", "verdict": "fix", "gloss": "I went to a photo exhibition with a friend.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.fun.18", "verdict": "fix", "gloss": "Is the concert program on sale?", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.02", "verdict": "fix", "gloss": "I had a fever, so I spent the whole day in bed.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.06", "verdict": "fix", "gloss": "I read a book during the IV drip.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.08", "verdict": "fix", "gloss": "The medical interview was done by the nurse.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.10", "verdict": "fix", "gloss": "I just left the hospital and my body is still weak.", "note": "dangling 'from'"}
+{"id": "ja.sent.a2sup.health.12", "verdict": "fix", "gloss": "My fatigue went down thanks to a regular routine.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.health.14", "verdict": "fix", "gloss": "I was told to rest quietly.", "note": "stripped adjective"}
+{"id": "ja.sent.a2sup.rel.04", "verdict": "fix", "gloss": "The surprise preparation was kept a secret.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.06", "verdict": "fix", "gloss": "I sent an apology by email.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.08", "verdict": "fix", "gloss": "I got some happy news.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.rel.13", "verdict": "fix", "gloss": "I was glad to hear words of encouragement.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.15", "verdict": "fix", "gloss": "I was asked to be the organizer of the drinking party.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.17", "verdict": "fix", "gloss": "I went to buy sweets as a gift.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.rel.19", "verdict": "fix", "gloss": "Greetings at a farewell party are not my strong suit.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.rel.24", "verdict": "fix", "gloss": "My mother told me it is not good to depend on others.", "note": "empty parens"}
+{"id": "ja.sent.a2sup.shop.01", "verdict": "fix", "gloss": "This shop has a lot of staff.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.03", "verdict": "fix", "gloss": "I stocked up before the price increase.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.05", "verdict": "fix", "gloss": "The fitting room is crowded, so I will wait.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.07", "verdict": "fix", "gloss": "I do not understand the price tag, so I will ask the staff.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.09", "verdict": "fix", "gloss": "I forgot my bag, so I bought a bag.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.11", "verdict": "fix", "gloss": "I lined up before opening to buy the bargain item.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.13", "verdict": "fix", "gloss": "I checked the size before trying it on.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.shop.15", "verdict": "fix", "gloss": "A price-cut poster was put up at the storefront.", "note": "dropped 'price-cut'"}
+{"id": "ja.sent.a2sup.sport.01", "verdict": "fix", "gloss": "I came to like running through relay race practice.", "note": "dropped 'ekiden' modifier"}
+{"id": "ja.sent.a2sup.sport.03", "verdict": "fix", "gloss": "I slowly stretch my body before exercising.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.sport.09", "verdict": "fix", "gloss": "The cheering voices were echoing inside the venue.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.sport.17", "verdict": "fix", "gloss": "I scored an ippon in the judo match.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.sport.22", "verdict": "fix", "gloss": "A foul was called and we lost points.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.weather.01", "verdict": "fix", "gloss": "According to the weather forecast, it will rain tomorrow.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.weather.08", "verdict": "fix", "gloss": "There are days I cannot go outside because of the blizzard.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.weather.10", "verdict": "fix", "gloss": "The high temperature exceeded thirty degrees.", "note": "stripped verb"}
+{"id": "ja.sent.a2sup.weather.13", "verdict": "fix", "gloss": "The cold wind blew and I felt winter.", "note": "stripped noun"}
+{"id": "ja.sent.a2sup.weather.19", "verdict": "fix", "gloss": "On humid days my hair tends to spread out.", "note": "stripped verb"}
