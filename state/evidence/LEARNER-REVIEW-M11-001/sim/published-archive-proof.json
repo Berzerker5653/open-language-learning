@@ -1,0 +1,2168 @@
+{
+ "generated": "2026-12-03",
+ "catalog": "catalog/packs.json",
+ "method": "sha-verified archive + HEAD-text-diff (M10 method, M11 defect set)",
+ "packs": {
+  "ru-0.5.6": {
+   "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ru-ru.reference-0.5.6/ru-ru-reference-0.5.6.lpk",
+   "sha256": "73da897bd12a202d6321a831977588f16a3371aae5b26f9be2ce5d9af802a5cf",
+   "published_still_present": 22,
+   "head_still_present": 22,
+   "total_strings": 37,
+   "strings": {
+    "C1:Добро́": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/content-parity-2026-10-12.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/content-parity-2026-10-12.jsonl"
+      ]
+     }
+    },
+    "C1:добро́": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:тяжелее́": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/comparisons.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/comparisons.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:трина́дцать": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/personal.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/personal.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:Хорошее утро": {
+     "published": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C1:обе́д": {
+     "published": {
+      "substr_nfc": 12,
+      "substr_nfd": 12,
+      "files": [
+       "lexicon/routines.jsonl",
+       "lexicon/workstudy.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 12,
+      "substr_nfd": 12,
+      "files": [
+       "lexicon/routines.jsonl",
+       "lexicon/workstudy.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:в ку́хне": {
+     "published": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/content-parity-2026-10-12.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/content-parity-2026-10-12.jsonl"
+      ]
+     }
+    },
+    "C1:плате́ж": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/services.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/services.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:сче́т": {
+     "published": {
+      "substr_nfc": 15,
+      "substr_nfd": 15,
+      "files": [
+       "lexicon/argue4.jsonl",
+       "lexicon/food.jsonl",
+       "lexicon/housing.jsonl",
+       "lexicon/problems.jsonl",
+       "lexicon/services.jsonl",
+       "lexicon/study.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 15,
+      "substr_nfd": 15,
+      "files": [
+       "lexicon/argue4.jsonl",
+       "lexicon/food.jsonl",
+       "lexicon/housing.jsonl",
+       "lexicon/problems.jsonl",
+       "lexicon/services.jsonl",
+       "lexicon/study.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:прие́мная": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/services.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/services.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:короче́": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:слаще́": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:я́иц": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:врачи́ха": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/wellbeing.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/wellbeing.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:вы́берите": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/classroom.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/classroom.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:побе́да": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/workstudy.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/workstudy.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:а́кция": {
+     "published": {
+      "substr_nfc": 6,
+      "substr_nfd": 6,
+      "files": [
+       "lexicon/culture.jsonl",
+       "lexicon/services.jsonl",
+       "lexicon/style4.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 6,
+      "substr_nfd": 6,
+      "files": [
+       "lexicon/culture.jsonl",
+       "lexicon/services.jsonl",
+       "lexicon/style4.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:непри́вычно": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/experiences.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/experiences.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:при́вычно": {
+     "published": {
+      "substr_nfc": 8,
+      "substr_nfd": 8,
+      "files": [
+       "lexicon/experiences.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 8,
+      "substr_nfd": 8,
+      "files": [
+       "lexicon/experiences.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:хо́лодное": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:ябло́ко": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:го́стья": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/socialplans.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/socialplans.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:пи́ем": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:и́наче": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:еще́": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "lexicon/critical4.jsonl",
+       "lexicon/cult2.jsonl",
+       "lexicon/problems2.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "lexicon/critical4.jsonl",
+       "lexicon/cult2.jsonl",
+       "lexicon/problems2.jsonl"
+      ]
+     }
+    },
+    "C1:за́висит": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:по́может": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:поме́шает": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:Вечеро́м": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:выхо́дные": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/routines.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/routines.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:Это ______ да.": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:крова́ть": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/home.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/home.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C1:Се́годня": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:обяда́нности": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C1:де́длайн": {
+     "published": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/work.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/work.jsonl"
+      ]
+     }
+    },
+    "C1:со́звон": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/messages.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/messages.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "M10-D-040:е́щё": {
+     "published": {
+      "substr_nfc": 8,
+      "substr_nfd": 8,
+      "files": [
+       "lexicon/pastevents.jsonl",
+       "lexicon/shopping.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 8,
+      "substr_nfd": 8,
+      "files": [
+       "lexicon/pastevents.jsonl",
+       "lexicon/shopping.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    }
+   }
+  },
+  "ja-0.4.13": {
+   "url": "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.13/ja-jp-reference-0.4.13.lpk",
+   "sha256": "a0f40d9a74cc2931fd7e7c60cc77448322106d232d9e13db6d987755e21764e3",
+   "published_still_present": 70,
+   "head_still_present": 37,
+   "total_strings": 76,
+   "strings": {
+    "C2:かふく": {
+     "published": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "lexicon/body.jsonl",
+       "reviews.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "reviews.jsonl",
+       "lexicon/body.jsonl"
+      ]
+     }
+    },
+    "C2:のうほうしょ": {
+     "published": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "lexicon/admin2.jsonl",
+       "sentences/a2-transactions.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "lexicon/admin2.jsonl",
+       "sentences/a2-transactions.jsonl"
+      ]
+     }
+    },
+    "C2:とうか": {
+     "published": {
+      "substr_nfc": 2,
+      "substr_nfd": 14,
+      "files": [
+       "grammar/concepts.jsonl",
+       "lexicon/admin2.jsonl",
+       "lexicon/edu4.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/a2-transactions.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 2,
+      "substr_nfd": 14,
+      "files": [
+       "grammar/concepts.jsonl",
+       "lexicon/admin2.jsonl",
+       "lexicon/edu4.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/a2-transactions.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:ほけんじょう": {
+     "published": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "lexicon/admin.jsonl",
+       "reviews.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "reviews.jsonl",
+       "lexicon/admin.jsonl"
+      ]
+     }
+    },
+    "C2:とらいおん": {
+     "published": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/shopping.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/shopping.jsonl"
+      ]
+     }
+    },
+    "C2:ちゅ": {
+     "published": {
+      "substr_nfc": 148,
+      "substr_nfd": 148,
+      "files": [
+       "grammar/concepts.jsonl",
+       "lexicon/abst3.jsonl",
+       "lexicon/city.jsonl",
+       "lexicon/culture.jsonl",
+       "lexicon/edu.jsonl",
+       "lexicon/edu2.jsonl",
+       "lexicon/edu4.jsonl",
+       "lexicon/food.jsonl",
+       "lexicon/formal.jsonl",
+       "lexicon/formal2.jsonl",
+       "lexicon/law.jsonl",
+       "lexicon/media.jsonl",
+       "lexicon/science.jsonl",
+       "lexicon/shopping.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "lexicon/travel2.jsonl",
+       "lexicon/work.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl",
+       "reviews.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 151,
+      "substr_nfd": 151,
+      "files": [
+       "reviews.jsonl",
+       "grammar/concepts.jsonl",
+       "lexicon/abst3.jsonl",
+       "lexicon/city.jsonl",
+       "lexicon/culture.jsonl",
+       "lexicon/edu.jsonl",
+       "lexicon/edu2.jsonl",
+       "lexicon/edu4.jsonl",
+       "lexicon/food.jsonl",
+       "lexicon/formal.jsonl",
+       "lexicon/formal2.jsonl",
+       "lexicon/law.jsonl",
+       "lexicon/media.jsonl",
+       "lexicon/science.jsonl",
+       "lexicon/shopping.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "lexicon/travel2.jsonl",
+       "lexicon/work.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:気を中止します": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C2:よがで気を中止します": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C2:ぱてん": {
+     "published": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/sports.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/sports.jsonl"
+      ]
+     }
+    },
+    "C2:ますーじ": {
+     "published": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/sports.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/sports.jsonl"
+      ]
+     }
+    },
+    "C2:きょうふきん": {
+     "published": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/admin.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/admin.jsonl"
+      ]
+     }
+    },
+    "C2:さげん": {
+     "published": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "review/WORKLIST-2026-10-05.md",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "review/WORKLIST-2026-10-05.md",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:きお": {
+     "published": {
+      "substr_nfc": 85,
+      "substr_nfd": 85,
+      "files": [
+       "lexicon/critique.jsonl",
+       "lexicon/cult.jsonl",
+       "lexicon/cult2.jsonl",
+       "lexicon/emotion.jsonl",
+       "lexicon/history2.jsonl",
+       "lexicon/narrative.jsonl",
+       "lexicon/reg1.jsonl",
+       "lexicon/relationships.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "reviews.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 85,
+      "substr_nfd": 85,
+      "files": [
+       "reviews.jsonl",
+       "lexicon/critique.jsonl",
+       "lexicon/cult.jsonl",
+       "lexicon/cult2.jsonl",
+       "lexicon/emotion.jsonl",
+       "lexicon/history2.jsonl",
+       "lexicon/narrative.jsonl",
+       "lexicon/reg1.jsonl",
+       "lexicon/relationships.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:さいてい きお": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:コーヒーは国がありますか": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C2:ぐちょう": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/formal.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/formal.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C2:れいしゅうしょを": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:がんこう": {
+     "published": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "lexicon/formal.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "lexicon/formal.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C2:ねんじ の みまい": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:ゆびんきょくで": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:あんしょ を だしました": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:ほうもんしょ": {
+     "published": {
+      "substr_nfc": 9,
+      "substr_nfd": 9,
+      "files": [
+       "lexicon/formal2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 9,
+      "substr_nfd": 9,
+      "files": [
+       "lexicon/formal2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:いんかんしょう": {
+     "published": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "lexicon/admin.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "reviews.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "reviews.jsonl",
+       "lexicon/admin.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C2:がんかじょう": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/formal2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/formal2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C2:ちゅうおみまい": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/formal2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/formal2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     }
+    },
+    "C2:しょうかいじょ を かきました": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:とうきょとどけ": {
+     "published": {
+      "substr_nfc": 9,
+      "substr_nfd": 9,
+      "files": [
+       "lexicon/admin.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 9,
+      "substr_nfd": 9,
+      "files": [
+       "lexicon/admin.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:よろん の ぶんこう": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:みばい": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "lexicon/city.jsonl",
+       "media/manifest.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "lexicon/city.jsonl",
+       "media/manifest.jsonl"
+      ]
+     }
+    },
+    "C2:きいて ならいます": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "C2:のみ": {
+     "published": {
+      "substr_nfc": 76,
+      "substr_nfd": 76,
+      "files": [
+       "activities/scenarios/a2-body-pharmacy.yaml",
+       "grammar/concepts.jsonl",
+       "lexicon/food-drink.jsonl",
+       "lexicon/food.jsonl",
+       "lexicon/narrative.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "lexicon/verbs.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "reviews.jsonl",
+       "sentences/a2-daily.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/a2-transactions.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 76,
+      "substr_nfd": 76,
+      "files": [
+       "reviews.jsonl",
+       "grammar/concepts.jsonl",
+       "lexicon/food-drink.jsonl",
+       "lexicon/food.jsonl",
+       "lexicon/narrative.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "lexicon/verbs.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-daily.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/a2-transactions.jsonl",
+       "sentences/entries.jsonl",
+       "activities/scenarios/a2-body-pharmacy.yaml"
+      ]
+     }
+    },
+    "C2:かていにってい": {
+     "published": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "reviews.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "reviews.jsonl"
+      ]
+     }
+    },
+    "C2:たいむ": {
+     "published": {
+      "substr_nfc": 7,
+      "substr_nfd": 7,
+      "files": [
+       "lexicon/media3.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "reviews.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 7,
+      "substr_nfd": 7,
+      "files": [
+       "reviews.jsonl",
+       "lexicon/media3.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "C2:ぷりー": {
+     "published": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/entertainment.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1,
+      "substr_nfd": 1,
+      "files": [
+       "lexicon/entertainment.jsonl"
+      ]
+     }
+    },
+    "C2:にょ": {
+     "published": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "lexicon/env3.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 5,
+      "substr_nfd": 5,
+      "files": [
+       "lexicon/env3.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl"
+      ]
+     }
+    },
+    "C2:ぎゃ": {
+     "published": {
+      "substr_nfc": 12,
+      "substr_nfd": 12,
+      "files": [
+       "lexicon/play1.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 12,
+      "substr_nfd": 12,
+      "files": [
+       "lexicon/play1.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     }
+    },
+    "C2:えいかんで えいがを みます。": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-001:あつまりのにっていをちょうせいなかです。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-002:いいわけはやめてじじつをはしてください。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-003:きょうはうんこうがおそれているそうです。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-004:ぎいんかい": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/politics2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-005:このへやにはよきんがはいっていません。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-006:にじかいにもくるひとがいました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     }
+    },
+    "M10-D-007:はがましのことばがうれしかったです。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-008:もちぬしにかいわがつうじませんでした。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-009:りんじんにてつたいをたのまれました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-010:ちょうあん": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/politics2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-011:ちょうしょう": {
+     "published": {
+      "substr_nfc": 9,
+      "substr_nfd": 9,
+      "files": [
+       "lexicon/politics2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-012:ちょうしょう を だしました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-013:けんこうほけんしょうをわすれてうけつけでやめられました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-014:ごぜんはくじからじゅうにじです。": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-transactions.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-transactions.jsonl"
+      ]
+     }
+    },
+    "M10-D-015:もんしんはかんごしさんがいいました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-016:こうねつひがおもうようにへりません。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     }
+    },
+    "M10-D-017:しめきりがのびるしゅうになりました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-018:たいのうするととくそくがくます。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-019:にゅうきょのひにとりきゅうぎひきっこします。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-020:みつもりしょをさんつくらべてえびました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-021:やちんをこうざからひききおとしにしました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-022:パスポートのこうしんとききです。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-023:あいだちがいをしゅうせいしてもういちどでしました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-024:おりへんしはこちらにでんわしてください。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-025:しょうこうな": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/body.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-026:ぜんじつにかくにんのれんらくがはりました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-027:いためるぐざいをひにかけるまえによういします。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-028:こぜるやさいをしおでしたあじをつけました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-029:こむぎことぎゅうにゅうをボウルでこぜます。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-030:しちゃくしつ": {
+     "published": {
+      "substr_nfc": 8,
+      "substr_nfd": 8,
+      "files": [
+       "lexicon/shopping.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 8,
+      "substr_nfd": 8,
+      "files": [
+       "lexicon/shopping.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     }
+    },
+    "M10-D-031:きょ": {
+     "published": {
+      "substr_nfc": 1122,
+      "substr_nfd": 1122,
+      "files": [
+       "grammar/concepts.jsonl",
+       "lexicon/abst2.jsonl",
+       "lexicon/abst3.jsonl",
+       "lexicon/academic2.jsonl",
+       "lexicon/admin.jsonl",
+       "lexicon/advice2.jsonl",
+       "lexicon/art2.jsonl",
+       "lexicon/city.jsonl",
+       "lexicon/critique.jsonl",
+       "lexicon/cult2.jsonl",
+       "lexicon/debate.jsonl",
+       "lexicon/economy.jsonl",
+       "lexicon/economy2.jsonl",
+       "lexicon/edu.jsonl",
+       "lexicon/edu3.jsonl",
+       "lexicon/edu4.jsonl",
+       "lexicon/entertainment.jsonl",
+       "lexicon/env.jsonl",
+       "lexicon/env3.jsonl",
+       "lexicon/env4.jsonl",
+       "lexicon/film.jsonl",
+       "lexicon/formal.jsonl",
+       "lexicon/formal2.jsonl",
+       "lexicon/global.jsonl",
+       "lexicon/global2.jsonl",
+       "lexicon/health.jsonl",
+       "lexicon/health2.jsonl",
+       "lexicon/health3.jsonl",
+       "lexicon/history.jsonl",
+       "lexicon/history2.jsonl",
+       "lexicon/history3.jsonl",
+       "lexicon/humor2.jsonl",
+       "lexicon/law2.jsonl",
+       "lexicon/ling2.jsonl",
+       "lexicon/lit3.jsonl",
+       "lexicon/med.jsonl",
+       "lexicon/med2.jsonl",
+       "lexicon/media.jsonl",
+       "lexicon/people.jsonl",
+       "lexicon/philosophy2.jsonl",
+       "lexicon/philosophy3.jsonl",
+       "lexicon/politics2.jsonl",
+       "lexicon/psych.jsonl",
+       "lexicon/rel1.jsonl",
+       "lexicon/relationships.jsonl",
+       "lexicon/science.jsonl",
+       "lexicon/society.jsonl",
+       "lexicon/society2.jsonl",
+       "lexicon/society3.jsonl",
+       "lexicon/society4.jsonl",
+       "lexicon/sports.jsonl",
+       "lexicon/story2.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "lexicon/tech2.jsonl",
+       "lexicon/time.jsonl",
+       "lexicon/travel.jsonl",
+       "lexicon/travel2.jsonl",
+       "lexicon/urban2.jsonl",
+       "lexicon/verbs.jsonl",
+       "lexicon/work.jsonl",
+       "lexicon/work2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl",
+       "review/WORKLIST-2026-10-05.md",
+       "reviews.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/a2-transactions.jsonl",
+       "sentences/b1-independent-2026-11-20.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 1122,
+      "substr_nfd": 1122,
+      "files": [
+       "reviews.jsonl",
+       "grammar/concepts.jsonl",
+       "lexicon/abst2.jsonl",
+       "lexicon/abst3.jsonl",
+       "lexicon/academic2.jsonl",
+       "lexicon/admin.jsonl",
+       "lexicon/advice2.jsonl",
+       "lexicon/art2.jsonl",
+       "lexicon/city.jsonl",
+       "lexicon/critique.jsonl",
+       "lexicon/cult2.jsonl",
+       "lexicon/debate.jsonl",
+       "lexicon/economy.jsonl",
+       "lexicon/economy2.jsonl",
+       "lexicon/edu.jsonl",
+       "lexicon/edu3.jsonl",
+       "lexicon/edu4.jsonl",
+       "lexicon/entertainment.jsonl",
+       "lexicon/env.jsonl",
+       "lexicon/env3.jsonl",
+       "lexicon/env4.jsonl",
+       "lexicon/film.jsonl",
+       "lexicon/formal.jsonl",
+       "lexicon/formal2.jsonl",
+       "lexicon/global.jsonl",
+       "lexicon/global2.jsonl",
+       "lexicon/health.jsonl",
+       "lexicon/health2.jsonl",
+       "lexicon/health3.jsonl",
+       "lexicon/history.jsonl",
+       "lexicon/history2.jsonl",
+       "lexicon/history3.jsonl",
+       "lexicon/humor2.jsonl",
+       "lexicon/law2.jsonl",
+       "lexicon/ling2.jsonl",
+       "lexicon/lit3.jsonl",
+       "lexicon/med.jsonl",
+       "lexicon/med2.jsonl",
+       "lexicon/media.jsonl",
+       "lexicon/people.jsonl",
+       "lexicon/philosophy2.jsonl",
+       "lexicon/philosophy3.jsonl",
+       "lexicon/politics2.jsonl",
+       "lexicon/psych.jsonl",
+       "lexicon/rel1.jsonl",
+       "lexicon/relationships.jsonl",
+       "lexicon/science.jsonl",
+       "lexicon/society.jsonl",
+       "lexicon/society2.jsonl",
+       "lexicon/society3.jsonl",
+       "lexicon/society4.jsonl",
+       "lexicon/sports.jsonl",
+       "lexicon/story2.jsonl",
+       "lexicon/supply-2026-11-30.jsonl",
+       "lexicon/tech2.jsonl",
+       "lexicon/time.jsonl",
+       "lexicon/travel.jsonl",
+       "lexicon/travel2.jsonl",
+       "lexicon/urban2.jsonl",
+       "lexicon/verbs.jsonl",
+       "lexicon/work.jsonl",
+       "lexicon/work2.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl",
+       "orthography/hiragana.jsonl",
+       "review/WORKLIST-2026-10-05.md",
+       "sentences/a2-supply-2026-11-30.jsonl",
+       "sentences/a2-transactions.jsonl",
+       "sentences/b1-independent-2026-11-20.jsonl",
+       "sentences/entries.jsonl"
+      ]
+     }
+    },
+    "M10-D-032:このみせはてんいんのかぞくがたいですね。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-033:みせさきにあたいしたげのポスターがはってありました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-034:めだかしょうひんをかいにかいてんまえにならびました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-035:混ぜる______を塩で下味をつけました。": {
+     "published": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-036:混ぜる野菜を塩で下味をつけました。": {
+     "published": {
+      "substr_nfc": 2,
+      "substr_nfd": 2,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-037:こうはん、てんをとりへんしてかちました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-038:たんそううんどう": {
+     "published": {
+      "substr_nfc": 4,
+      "substr_nfd": 4,
+      "files": [
+       "lexicon/sports.jsonl",
+       "media/manifest.jsonl",
+       "media/words.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    },
+    "M10-D-039:はんそくをとられてとくてんをういました。": {
+     "published": {
+      "substr_nfc": 3,
+      "substr_nfd": 3,
+      "files": [
+       "media/manifest.jsonl",
+       "sentences/a2-supply-2026-11-30.jsonl"
+      ]
+     },
+     "head": {
+      "substr_nfc": 0,
+      "substr_nfd": 0,
+      "files": []
+     }
+    }
+   }
+  }
+ }
+}

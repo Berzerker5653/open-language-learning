@@ -1,0 +1,29 @@
+{
+ "ru-0.5.6": {
+  "files_compared": 957,
+  "files_identical": 957,
+  "differing_files": [],
+  "archive_only": [],
+  "head_only": []
+ },
+ "ja-0.4.13": {
+  "files_compared": 992,
+  "files_identical": 984,
+  "differing_files": [
+   "lexicon/body.jsonl",
+   "lexicon/politics2.jsonl",
+   "lexicon/sports.jsonl",
+   "manifest.yaml",
+   "media/manifest.jsonl",
+   "media/words.jsonl",
+   "sentences/a2-supply-2026-11-30.jsonl",
+   "sentences/entries.jsonl"
+  ],
+  "archive_only": [],
+  "head_only": []
+ },
+ "verdict": {
+  "ru": "byte-identical published==HEAD",
+  "ja": "differs (fix repo-side, pending republish)"
+ }
+}
