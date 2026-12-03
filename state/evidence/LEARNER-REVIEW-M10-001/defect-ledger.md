@@ -124,7 +124,7 @@ queued rows, see NON-rows). New rows below; class sections C1-C4 carry the syste
   - disposition: FIX — pack lane (source: mostly `languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl` for the supply-batch rows; see C3)
 - **M10-D-040** [ru] 176. [lesson_plan d271] е́щё
   - verdict (ru-008#176): fix: served "е́щё" carries two stress marks (combining acute on е AND the letter ё) and puts the acute on the wrong vowel; correct form is ещё (stress on ё). Lookup helper: stress "е́щё" → base ещё, claimed_placements [1], table_placements_for_base [] with note "base not in table — the table cannot corroborate; cite a dictionary (gramota/ru.wiktionary) quote instead"; used ru.wiktionary quote: syllabification "е·щё", МФА [ɪ̯ɪˈɕːɵ] — stress on the second syllable (ё), contradicting the served placement 1 on е.
-  - disposition: FIX — pack lane (source: mostly `languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl` for the supply-batch rows; see C3)
+  - disposition: FIX — ru pack lane (double stress mark on ещё; NOT a C3 supply-batch row)
 
 ## NON-rows (deduped against queued rows)
 
