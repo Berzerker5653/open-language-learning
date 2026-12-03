@@ -1,0 +1,42 @@
+# ESCALATE-R15-DEPTHS-001 — gates.log (2026-12-03)
+
+Diagnosis-only card: no pack content, no engine change. All numbers computed by
+program over committed artifacts; nothing transcribed by eye.
+
+## Fidelity/verification checks performed
+1. Attribution parser = the official m11_helpers iter_texts/newitems/textnew logic
+   re-implemented over `LEARNER-REVIEW-M10-001/sim/` (chain 1-300) and
+   `LEARNER-REVIEW-M11-001/sim/` (chain 1-330) raw logs. Gate: per-window totals match
+   the official exp-metrics EXACTLY — ru_M10 591==591, ru_M11 229==229, ja_M10
+   527==527, ja_M11 305==305 (machine check printed in-kernel, recorded in
+   textnew-attribution.json build). PASS.
+2. Batch attribution gate: supply file strings counted from disk (139 lex + 120 sent
+   jsonl rows; 240 distinct text strings after strip/len>=2), first-serving days
+   computed over each full chain. PASS.
+3. Census build-on: `tools/pool_census.py` algorithm (byte-identical; only the
+   introduced-set re-anchored to the lts-m11 chains, and JA banding mapped via unit
+   goal_id because the tool's id regex is RU-specific — recorded in
+   census-day330.json method note). RU frontier day-330 = 257; JA = 229. Anchor
+   consistency: pre-batch 296 / post-batch 556 reproduce the audit + CONTENT-SUPPLY-
+   RU-001 task-state records. PASS.
+4. Ladder state read from `LEARNER-REVIEW-M11-001/sim/raw/ru-day330.json` unit_path
+   (locked = 152 B2 + 4 capstone + a2.jpast-03 + b1.jprob-03); lock series cross-checked
+   against M9/M10/M11 exp-metrics path_units_locked (823/158 all three months). PASS.
+5. `python3 tools/validate_handoff.py --require-explicit-ledger-records` — see tail of
+   this log after commit staging.
+
+## Shared-tree staging discipline
+Main tree carried FIX-SUPPLY-JA-BATCH-AUDIT-001 (t_358a62b1) WIP in
+tasks/ROADMAP.yaml (4 acceptance lines + optional_tasks item) and state/task-state.json
+(active_task flip + two board-id sanitizations). Those lines were EXCLUDED from this
+lane's commits (staged versions built from HEAD + this lane's edits only, via
+hash-object/update-index per lts-concurrent-lane-commits). Their WIP remains unstaged.
+
+## validate_handoff run
+- Staged-content validation (scratch worktree HEAD + this lane's exact file contents):
+  `python3 tools/validate_handoff.py --require-explicit-ledger-records` -> PASS
+  (6083 data files checked).
+- Pure HEAD control run: PASS (red-at-my-commit would have been blamed correctly; the
+  first FAIL seen (unknown milestone M12 / publication policy mismatch) was this lane
+  carrying the sibling card's uncommitted WIP into the staged file — fixed by building
+  staged ROADMAP from pure HEAD + this lane's insertions only).

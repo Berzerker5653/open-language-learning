@@ -1,0 +1,599 @@
+{
+ "note": "first-seen-text attribution by response cmd; same parser as m11_helpers (totals verified == official exp-metrics)",
+ "ru_M10_271_300": {
+  "per_day_by_cmd": {
+   "271": {
+    "lesson_plan": 64,
+    "practice_plan": 10,
+    "home_state": 1,
+    "story_view": 2,
+    "practice_task": 3
+   },
+   "272": {
+    "practice_plan": 6,
+    "practice_task": 3,
+    "home_state": 1
+   },
+   "273": {
+    "practice_plan": 6,
+    "practice_task": 4,
+    "home_state": 1
+   },
+   "274": {
+    "lesson_plan": 58,
+    "practice_task": 3,
+    "practice_plan": 5,
+    "home_state": 1
+   },
+   "275": {
+    "practice_task": 3,
+    "practice_plan": 5,
+    "home_state": 1
+   },
+   "276": {
+    "lesson_plan": 42,
+    "practice_plan": 8,
+    "practice_task": 3,
+    "home_state": 1
+   },
+   "277": {
+    "practice_plan": 6,
+    "practice_task": 4,
+    "home_state": 1
+   },
+   "278": {
+    "practice_plan": 6,
+    "practice_task": 4,
+    "home_state": 1
+   },
+   "279": {
+    "lesson_plan": 57,
+    "practice_task": 4,
+    "practice_plan": 8,
+    "home_state": 1
+   },
+   "280": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "281": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "282": {
+    "practice_task": 3,
+    "practice_plan": 5
+   },
+   "283": {
+    "practice_plan": 5,
+    "practice_task": 2,
+    "lesson_plan": 1
+   },
+   "284": {
+    "practice_task": 3,
+    "practice_plan": 5
+   },
+   "285": {
+    "lesson_plan": 32,
+    "practice_plan": 7,
+    "practice_task": 1
+   },
+   "286": {
+    "lesson_plan": 21,
+    "practice_plan": 4,
+    "practice_task": 2
+   },
+   "287": {
+    "practice_task": 2,
+    "practice_plan": 4,
+    "home_state": 1
+   },
+   "288": {
+    "practice_plan": 5,
+    "practice_task": 1
+   },
+   "289": {
+    "practice_plan": 4,
+    "practice_task": 2
+   },
+   "290": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "291": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "292": {
+    "practice_task": 2,
+    "practice_plan": 5
+   },
+   "293": {
+    "practice_task": 1,
+    "practice_plan": 5
+   },
+   "294": {
+    "practice_plan": 4,
+    "practice_task": 2
+   },
+   "295": {
+    "practice_plan": 5,
+    "lesson_plan": 34,
+    "practice_task": 2
+   },
+   "296": {
+    "practice_plan": 5,
+    "practice_task": 3
+   },
+   "297": {
+    "lesson_plan": 32,
+    "practice_plan": 4,
+    "practice_task": 2
+   },
+   "298": {
+    "practice_plan": 5,
+    "lesson_plan": 1,
+    "practice_task": 2
+   },
+   "299": {
+    "practice_task": 2,
+    "practice_plan": 5
+   },
+   "300": {
+    "practice_task": 2,
+    "practice_plan": 5,
+    "lesson_plan": 2
+   }
+  },
+  "total_by_cmd": {
+   "lesson_plan": 344,
+   "practice_plan": 162,
+   "home_state": 10,
+   "story_view": 2,
+   "practice_task": 73
+  },
+  "total": 591
+ },
+ "ru_M11_301_330": {
+  "per_day_by_cmd": {
+   "301": {
+    "practice_plan": 4,
+    "practice_task": 1
+   },
+   "302": {
+    "practice_task": 2,
+    "practice_plan": 4
+   },
+   "303": {
+    "practice_plan": 4,
+    "practice_task": 1
+   },
+   "304": {
+    "practice_task": 2,
+    "practice_plan": 4
+   },
+   "305": {
+    "practice_plan": 4,
+    "practice_task": 2
+   },
+   "306": {
+    "practice_plan": 3,
+    "practice_task": 1
+   },
+   "307": {
+    "practice_plan": 3,
+    "practice_task": 2
+   },
+   "308": {
+    "practice_plan": 4,
+    "practice_task": 2
+   },
+   "309": {
+    "practice_task": 2,
+    "practice_plan": 5
+   },
+   "310": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "311": {
+    "practice_plan": 6,
+    "practice_task": 1
+   },
+   "312": {
+    "lesson_plan": 36,
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "313": {
+    "practice_plan": 4,
+    "practice_task": 2
+   },
+   "314": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "315": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "316": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "317": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "318": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "319": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "320": {
+    "practice_plan": 5,
+    "practice_task": 1
+   },
+   "321": {
+    "practice_task": 2,
+    "practice_plan": 4
+   },
+   "322": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "323": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "324": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "325": {
+    "practice_task": 2,
+    "practice_plan": 5
+   },
+   "326": {
+    "practice_plan": 3,
+    "practice_task": 2
+   },
+   "327": {
+    "practice_task": 2,
+    "practice_plan": 3
+   },
+   "328": {
+    "practice_task": 2,
+    "practice_plan": 3
+   },
+   "329": {
+    "practice_plan": 5,
+    "practice_task": 2
+   },
+   "330": {
+    "practice_plan": 5,
+    "lesson_plan": 6,
+    "practice_task": 1
+   }
+  },
+  "total_by_cmd": {
+   "practice_plan": 133,
+   "practice_task": 54,
+   "lesson_plan": 42
+  },
+  "total": 229
+ },
+ "ja_M10_271_300": {
+  "per_day_by_cmd": {
+   "271": {
+    "practice_task": 4,
+    "lesson_plan": 75,
+    "home_state": 2,
+    "practice_plan": 4
+   },
+   "272": {
+    "home_state": 1,
+    "practice_task": 3,
+    "practice_plan": 2
+   },
+   "273": {
+    "lesson_plan": 30,
+    "practice_plan": 2,
+    "practice_task": 3,
+    "home_state": 1
+   },
+   "274": {
+    "lesson_plan": 52,
+    "practice_plan": 2,
+    "practice_task": 3,
+    "home_state": 1
+   },
+   "275": {
+    "lesson_plan": 31,
+    "practice_plan": 4,
+    "home_state": 1,
+    "practice_task": 3
+   },
+   "276": {
+    "practice_task": 3,
+    "home_state": 1,
+    "lesson_plan": 1,
+    "practice_plan": 2
+   },
+   "277": {
+    "lesson_plan": 26,
+    "practice_task": 3,
+    "practice_plan": 2,
+    "home_state": 1
+   },
+   "278": {
+    "practice_plan": 2,
+    "practice_task": 3,
+    "home_state": 1,
+    "lesson_plan": 1
+   },
+   "279": {
+    "practice_plan": 2,
+    "practice_task": 3,
+    "home_state": 1
+   },
+   "280": {
+    "practice_plan": 2,
+    "home_state": 1,
+    "practice_task": 3
+   },
+   "281": {
+    "lesson_plan": 32,
+    "practice_plan": 2,
+    "home_state": 1,
+    "practice_task": 3
+   },
+   "282": {
+    "practice_plan": 2,
+    "practice_task": 3,
+    "home_state": 1
+   },
+   "283": {
+    "practice_task": 3,
+    "practice_plan": 2,
+    "home_state": 1
+   },
+   "284": {
+    "practice_plan": 2,
+    "home_state": 1,
+    "practice_task": 3
+   },
+   "285": {
+    "practice_task": 3,
+    "practice_plan": 2,
+    "home_state": 1
+   },
+   "286": {
+    "home_state": 1,
+    "practice_task": 3,
+    "practice_plan": 2
+   },
+   "287": {
+    "home_state": 1,
+    "practice_plan": 2,
+    "practice_task": 3
+   },
+   "288": {
+    "practice_plan": 2,
+    "practice_task": 3,
+    "home_state": 1
+   },
+   "289": {
+    "lesson_plan": 41,
+    "practice_task": 3,
+    "practice_plan": 6
+   },
+   "290": {
+    "practice_task": 3,
+    "practice_plan": 3
+   },
+   "291": {
+    "practice_task": 4,
+    "practice_plan": 3
+   },
+   "292": {
+    "practice_task": 3,
+    "practice_plan": 3
+   },
+   "293": {
+    "practice_task": 3,
+    "practice_plan": 3,
+    "lesson_plan": 2
+   },
+   "294": {
+    "practice_plan": 3,
+    "practice_task": 3
+   },
+   "295": {
+    "practice_plan": 3,
+    "practice_task": 3
+   },
+   "296": {
+    "practice_task": 3,
+    "practice_plan": 3
+   },
+   "297": {
+    "practice_task": 3,
+    "practice_plan": 3
+   },
+   "298": {
+    "practice_plan": 3,
+    "practice_task": 3
+   },
+   "299": {
+    "lesson_plan": 46,
+    "practice_plan": 3,
+    "practice_task": 3
+   },
+   "300": {
+    "practice_task": 3,
+    "practice_plan": 3
+   }
+  },
+  "total_by_cmd": {
+   "practice_task": 92,
+   "lesson_plan": 337,
+   "home_state": 19,
+   "practice_plan": 79
+  },
+  "total": 527
+ },
+ "ja_M11_301_330": {
+  "per_day_by_cmd": {
+   "301": {
+    "lesson_plan": 16,
+    "practice_task": 4,
+    "home_state": 2,
+    "practice_plan": 3,
+    "writing_task": 1
+   },
+   "302": {
+    "practice_plan": 4,
+    "practice_task": 3
+   },
+   "303": {
+    "practice_task": 4,
+    "practice_plan": 3
+   },
+   "304": {
+    "practice_task": 3,
+    "lesson_plan": 4,
+    "practice_plan": 3
+   },
+   "305": {
+    "lesson_plan": 1,
+    "practice_task": 3,
+    "practice_plan": 5
+   },
+   "306": {
+    "lesson_plan": 42,
+    "home_state": 1,
+    "practice_task": 4,
+    "practice_plan": 3
+   },
+   "307": {
+    "practice_plan": 3,
+    "practice_task": 3
+   },
+   "308": {
+    "practice_plan": 3,
+    "practice_task": 3
+   },
+   "309": {
+    "practice_plan": 3,
+    "practice_task": 3
+   },
+   "310": {
+    "practice_plan": 5,
+    "lesson_plan": 7,
+    "practice_task": 3
+   },
+   "311": {
+    "practice_task": 3,
+    "lesson_plan": 7,
+    "practice_plan": 3
+   },
+   "312": {
+    "practice_task": 3,
+    "practice_plan": 4
+   },
+   "313": {
+    "lesson_plan": 3,
+    "practice_task": 2,
+    "practice_plan": 2
+   },
+   "314": {
+    "practice_task": 2,
+    "practice_plan": 2
+   },
+   "315": {
+    "practice_task": 2,
+    "practice_plan": 2
+   },
+   "316": {
+    "lesson_plan": 4,
+    "practice_plan": 6,
+    "practice_task": 2
+   },
+   "317": {
+    "practice_plan": 2,
+    "practice_task": 2
+   },
+   "318": {
+    "practice_task": 2,
+    "practice_plan": 3
+   },
+   "319": {
+    "practice_plan": 6,
+    "practice_task": 2,
+    "lesson_plan": 4
+   },
+   "320": {
+    "practice_plan": 2,
+    "practice_task": 2
+   },
+   "321": {
+    "lesson_plan": 4,
+    "practice_plan": 2,
+    "practice_task": 2
+   },
+   "322": {
+    "practice_plan": 8,
+    "practice_task": 2,
+    "lesson_plan": 4
+   },
+   "323": {
+    "practice_plan": 2,
+    "practice_task": 2
+   },
+   "324": {
+    "practice_plan": 5,
+    "lesson_plan": 4,
+    "practice_task": 2
+   },
+   "325": {
+    "practice_task": 2,
+    "practice_plan": 2
+   },
+   "326": {
+    "lesson_plan": 4,
+    "practice_plan": 8,
+    "practice_task": 2
+   },
+   "327": {
+    "practice_task": 2,
+    "lesson_plan": 5,
+    "practice_plan": 5
+   },
+   "328": {
+    "practice_plan": 2,
+    "practice_task": 2
+   },
+   "329": {
+    "practice_plan": 6,
+    "lesson_plan": 8,
+    "practice_task": 2
+   },
+   "330": {
+    "practice_plan": 2,
+    "practice_task": 2
+   }
+  },
+  "total_by_cmd": {
+   "lesson_plan": 117,
+   "practice_task": 75,
+   "home_state": 3,
+   "practice_plan": 109,
+   "writing_task": 1
+  },
+  "total": 305
+ }
+}

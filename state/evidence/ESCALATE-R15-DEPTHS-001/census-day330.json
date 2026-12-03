@@ -1,0 +1,177 @@
+{
+ "method": "tools/pool_census.py algorithm re-run against lts-m11 chains day-330 scheduler_state (build-on per card contract; RU profile prof-1a922f83..., JA prof-eb071f16...)",
+ "measured_at": "2026-12-03",
+ "ru": {
+  "frontier_A1_A2": 257,
+  "bands": {
+   "A1": {
+    "lex": {
+     "total": 477,
+     "introduced": 477,
+     "pool": 0
+    },
+    "sent": {
+     "total": 132,
+     "introduced": 132,
+     "pool": 0
+    },
+    "gram": {
+     "total": 22,
+     "introduced": 0,
+     "pool": 22
+    }
+   },
+   "A1+A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    },
+    "gram": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "A1+B1": {
+    "lex": {
+     "total": 3,
+     "introduced": 3,
+     "pool": 0
+    }
+   },
+   "A1+ON-RAMP": {
+    "lex": {
+     "total": 23,
+     "introduced": 23,
+     "pool": 0
+    },
+    "sent": {
+     "total": 2,
+     "introduced": 2,
+     "pool": 0
+    }
+   },
+   "A2": {
+    "lex": {
+     "total": 640,
+     "introduced": 411,
+     "pool": 229
+    },
+    "sent": {
+     "total": 249,
+     "introduced": 246,
+     "pool": 3
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "A2+B1": {
+    "lex": {
+     "total": 4,
+     "introduced": 2,
+     "pool": 2
+    }
+   },
+   "A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    }
+   },
+   "B1": {
+    "lex": {
+     "total": 1011,
+     "introduced": 0,
+     "pool": 1011
+    },
+    "sent": {
+     "total": 233,
+     "introduced": 187,
+     "pool": 46
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "B2": {
+    "lex": {
+     "total": 2025,
+     "introduced": 0,
+     "pool": 2025
+    },
+    "sent": {
+     "total": 444,
+     "introduced": 0,
+     "pool": 444
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "ON-RAMP": {
+    "lex": {
+     "total": 25,
+     "introduced": 25,
+     "pool": 0
+    },
+    "sent": {
+     "total": 5,
+     "introduced": 5,
+     "pool": 0
+    },
+    "gram": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "UNREACHABLE": {
+    "gram": {
+     "total": 135,
+     "introduced": 0,
+     "pool": 135
+    }
+   }
+  },
+  "n_units": 818,
+  "n_introduced_rows": 1515
+ },
+ "ja": {
+  "frontier_A1_A2": 229,
+  "bands": {
+   "A1": {
+    "total": 450,
+    "pool": 23
+   },
+   "A2": {
+    "total": 1030,
+    "pool": 206
+   },
+   "B1": {
+    "total": 1140,
+    "pool": 1118
+   },
+   "B2": {
+    "total": 2256,
+    "pool": 2218
+   }
+  },
+  "note": "JA banding mapped via unit goal_id -> goals.yaml band (the tool regex is RU-id-specific)"
+ },
+ "comparison": {
+  "ru_frontier_day270_prebatch": 296,
+  "ru_frontier_postbatch_2026-11-30": 556,
+  "ru_frontier_day330": 257,
+  "ja_frontier_day270": 307,
+  "ja_frontier_day330": 229
+ }
+}

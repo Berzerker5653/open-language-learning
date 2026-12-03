@@ -14,3 +14,16 @@ Frozen monthly contract: read state/notes/LEARNER-REVIEW-M1-001.md first. This l
 2. **Republish-window state**: RU published 0.5.6 == HEAD (957/957) — addendum-4 + е́щё + со́звон rows are gated on FIX-M10-CONTENT-RU-002 (t_23acbf84), re-prove after it lands. JA: if 0.4.14/0.4.15 got owner-gated republish, re-count published-vs-HEAD per the M11 method (published-archive-proof + head-vs-published-text-diff artifacts); if supply-audit (FIX-SUPPLY-JA-BATCH-AUDIT-001, t_358a62b1) is still blocked/WIP, record that 0.4.15 WIP carries M11-D-003/004/005/008/011/014/015 defects until the scope extension lands.
 3. **Re-count M11-D-001..023 + M9-D JA queue-gap rows** (FIX cards filed at M11 close): landed → prove ZERO live surfaces; unlanded → exposure months +.
 4. Carried rows: R-6/R-10 owner ruling (6th+ quant pending); R-7 post-RU-002 re-check; R-9 path locks; R-12 due accumulation; R-16 RU strip max_run-2 WATCH (unit on-ramp.cyrillic-ts-ch-sh) + orth.z ceiling 24 FLAT two months; R-18 closed (keep reporting); R-19 supply QA gap (M11 proved 6 surviving strings in audited WIP — verify closure honestly); R-21 queue-gap fix verification.
+
+## R-15 escalation outcome (appended by ESCALATE-R15-DEPTHS-001, 2026-12-03)
+Diagnosis: one batch = one recovery month (M10's 591 was CONTENT-SUPPLY-RU-001 novelty
+consumed via lesson delivery; M11's 229 is the post-batch floor). See
+`state/evidence/ESCALATE-R15-DEPTHS-001/diagnosis.md` + `remedy-plan.md`. For headline 1
+the M12 walk body must ALSO report: (a) whether any RU/JA supply rows landed inside the
+walk's served pack (land date + card), and (b) the day-330 frontier pool at walk start
+(RU 257 / JA 229, `state/evidence/ESCALATE-R15-DEPTHS-001/census-day330.json`) — a
+below-floor textnew with no fresh supply in the served pack is the EXPECTED mechanism
+outcome, not a new mystery. Standing runway tripwire from this month: if a review month
+opens with frontier < 350/pack on the live chain, carry `SUPPLY-RUNWAY-WATCH` as a
+headline (rolling 2-week cadence decision D1-a; follow-up cards
+CONTENT-SUPPLY-RU-002 / CONTENT-SUPPLY-JA-002 / SUPPLY-CADENCE-OPS-001).
