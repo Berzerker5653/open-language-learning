@@ -203,7 +203,7 @@
 {"id": "ja.lex.body.seikatsu-sukan", "words": [{"w": "せいかつすかん", "s": 0.0, "e": 1.2}]}
 {"id": "ja.lex.body.senaka", "words": [{"w": "せなか", "s": 0.0, "e": 1.04}]}
 {"id": "ja.lex.body.shoujiki", "words": [{"w": "しょうじき", "s": 0.0, "e": 0.48}]}
-{"id": "ja.lex.body.shoukouna", "words": [{"w": "しょうこうな", "s": 0.0, "e": 0.64}]}
+{"id": "ja.lex.body.shoukouna", "words": [{"w": "しょうきぼな", "s": 0.0, "e": 1.68}]}
 {"id": "ja.lex.body.suimin", "words": [{"w": "すいみん", "s": 0.0, "e": 0.74}]}
 {"id": "ja.lex.body.touki", "words": [{"w": "とうき", "s": 0.38, "e": 0.88}]}
 {"id": "ja.lex.body.yogen", "words": [{"w": "よぼう", "s": 0.0, "e": 0.74}]}
@@ -2433,7 +2433,7 @@
 {"id": "ja.sent.primary-sources", "words": [{"w": "しりょう", "s": 0.0, "e": 0.46}, {"w": "を", "s": 0.46, "e": 0.64}, {"w": "よみました。", "s": 0.64, "e": 1.32}]}
 {"id": "ja.sent.privacy-setting", "words": [{"w": "ぷらいばしー", "s": 0.0, "e": 0.72}, {"w": "の", "s": 0.96, "e": 1.02}, {"w": "せっとぃんぐ", "s": 1.02, "e": 1.72}, {"w": "を", "s": 1.8, "e": 2.0}, {"w": "かえました。", "s": 2.0, "e": 2.58}]}
 {"id": "ja.sent.product-review", "words": [{"w": "ひょうか", "s": 0.0, "e": 0.62}, {"w": "を", "s": 0.62, "e": 0.68}, {"w": "てがみに", "s": 0.68, "e": 1.32}, {"w": "かきました。", "s": 1.32, "e": 1.98}]}
-{"id": "ja.sent.protest-movements", "words": [{"w": "ちょうしょう", "s": 0.0, "e": 0.68}, {"w": "を", "s": 0.68, "e": 0.9}, {"w": "だしました。", "s": 0.9, "e": 1.36}]}
+{"id": "ja.sent.protest-movements", "words": [{"w": "せいがん", "s": 0.0, "e": 0.92}, {"w": "を", "s": 0.92, "e": 1.22}, {"w": "だしました。", "s": 1.22, "e": 1.84}]}
 {"id": "ja.sent.public-announcements", "words": [{"w": "こうほ", "s": 0.0, "e": 0.42}, {"w": "の", "s": 0.42, "e": 1.08}, {"w": "ぶんしょ", "s": 1.08, "e": 1.64}, {"w": "を", "s": 1.64, "e": 1.74}, {"w": "よみました。", "s": 1.74, "e": 2.28}]}
 {"id": "ja.sent.public-art", "words": [{"w": "こうきょう", "s": 0.0, "e": 1.1}, {"w": "の", "s": 1.1, "e": 1.26}, {"w": "げい", "s": 1.26, "e": 1.74}, {"w": "について", "s": 1.74, "e": 2.54}, {"w": "かきました。", "s": 2.54, "e": 4.3}]}
 {"id": "ja.sent.public-safety", "words": [{"w": "ぼうはん", "s": 0.0, "e": 0.48}, {"w": "の", "s": 0.48, "e": 0.56}, {"w": "かつどう", "s": 0.56, "e": 1.64}, {"w": "を", "s": 1.64, "e": 1.82}, {"w": "おこないました。", "s": 1.82, "e": 2.52}]}
@@ -3397,15 +3397,15 @@
 {"id": "ja.lex.politics.shugiin", "words": [{"w": "しゅうぎん", "s": 0.2, "e": 0.86}]}
 {"id": "ja.lex.politics.yosan3", "words": [{"w": "よさん", "s": 0.64, "e": 0.78}]}
 {"id": "ja.lex.politics.yushu", "words": [{"w": "ゆうしゅう", "s": 0.36, "e": 1.18}]}
-{"id": "ja.lex.politics2.chouan", "words": [{"w": "ちょうあん", "s": 0.82, "e": 0.94}]}
+{"id": "ja.lex.politics2.chouan", "words": [{"w": "ちょうきけいかく", "s": 0.0, "e": 1.36}]}
 {"id": "ja.lex.politics2.chousen", "words": [{"w": "ちょうせん", "s": 0.62, "e": 1.34}]}
-{"id": "ja.lex.politics2.choushou", "words": [{"w": "ちょうしょう", "s": 0.7, "e": 1.66}]}
+{"id": "ja.lex.politics2.choushou", "words": [{"w": "せいがん", "s": 0.0, "e": 0.96}]}
 {"id": "ja.lex.politics2.demo", "words": [{"w": "デモ", "s": 2.38, "e": 2.46}]}
 {"id": "ja.lex.politics2.fuhyou", "words": [{"w": "ふひょう", "s": 0.24, "e": 1.02}]}
 {"id": "ja.lex.politics2.gaikoku", "words": [{"w": "がいこく", "s": 1.54, "e": 4.14}]}
 {"id": "ja.lex.politics2.gaikou", "words": [{"w": "がいこう", "s": 0.18, "e": 0.86}]}
 {"id": "ja.lex.politics2.genron", "words": [{"w": "げんろん", "s": 0.26, "e": 1.82}]}
-{"id": "ja.lex.politics2.giinkai", "words": [{"w": "ぎいんかい", "s": 0.2, "e": 0.86}]}
+{"id": "ja.lex.politics2.giinkai", "words": [{"w": "こっかい", "s": 0.0, "e": 1.2}]}
 {"id": "ja.lex.politics2.hoju", "words": [{"w": "ほじょ", "s": 0.24, "e": 0.9}]}
 {"id": "ja.lex.politics2.hoshu", "words": [{"w": "ほしゅ", "s": 0.92, "e": 1.02}]}
 {"id": "ja.lex.politics2.hotei", "words": [{"w": "ほてい", "s": 0.1, "e": 0.86}]}
@@ -3655,7 +3655,7 @@
 {"id": "ja.lex.sports.sunoobo-do", "words": [{"w": "すのーぼーど", "s": 0.3, "e": 2.46}]}
 {"id": "ja.lex.sports.taiku-kai", "words": [{"w": "きろくかい", "s": 0.1, "e": 1.18}]}
 {"id": "ja.lex.sports.tairyoku", "words": [{"w": "たいりょく", "s": 0.08, "e": 0.78}]}
-{"id": "ja.lex.sports.tanso-undo", "words": [{"w": "たんそううんどう", "s": 1.18, "e": 1.58}]}
+{"id": "ja.lex.sports.tanso-undo", "words": [{"w": "ゆうさんそうんどう", "s": 0.0, "e": 3.2}]}
 {"id": "ja.lex.sports.tatami", "words": [{"w": "たたみ", "s": 0.08, "e": 0.62}]}
 {"id": "ja.lex.story.hare2", "words": [{"w": "はれ", "s": 0.94, "e": 1.02}]}
 {"id": "ja.lex.story.hoshi", "words": [{"w": "ほし", "s": 0.22, "e": 1.26}]}
