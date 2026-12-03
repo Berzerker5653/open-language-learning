@@ -19,5 +19,6 @@
 
 ## ASR (omarchy ~/lts-qa/lts-m11, CPU-only)
 - md5 gate PASS vs scripts.md5; pilot-20 LANDED 20 CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0.
-- ru full: ids 1346, landed rows PENDING-final-check below.
-- ja full: ids 1744, in progress at this write.
+- ru full: ids 1346, LANDED 1346/1346 rows, status ok 1344/1346 = 99.9% ({'ok': 1344, 'MISMATCH': 2}).
+- ja full: ids 1744, LANDED 1744/1744 rows, status ok 1627/1744 = 93.3% ({'ok': 1627, 'MISMATCH': 117}).
+- CHAIN_DONE_M11 reached; both jsonl copied to sim/ as evidence. Landed-row verification by count vs ids (1346/1744 exact) + ok rates above per contract.
