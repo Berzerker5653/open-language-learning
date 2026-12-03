@@ -15,27 +15,10 @@ import { describe, expect, it, afterEach } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { PathView, type UnitPathNode } from "./home";
+// ARCH-HOTSPOT-2026-12-03: shared default node (was a copy in each path test).
+import { pathNodeFixture as node } from "./path-node-fixture";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
-
-const node = (over: Partial<UnitPathNode>): UnitPathNode => ({
-  pack_id: "org.openlanguage.ru-ru.reference",
-  unit_id: "ru.unit.x",
-  title: "Some unit",
-  summary: "",
-  band: "on-ramp",
-  locked: false,
-  done: false,
-  current: false,
-  review_due: false,
-  due_count: 0,
-  in_progress: false,
-  refs_done: 0,
-  refs_total: 4,
-  unlock_hint: null,
-  kind: "words",
-  ...over,
-});
 
 describe("tapping the counted row pulls its band's tail into view (FIX-M1-PATH-VIS-2)", () => {
   let root: Root | null = null;

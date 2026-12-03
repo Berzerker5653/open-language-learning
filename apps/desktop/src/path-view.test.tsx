@@ -15,25 +15,8 @@ import {
   pathTypedLetterGlyph,
   type UnitPathNode,
 } from "./home";
-
-const node = (over: Partial<UnitPathNode>): UnitPathNode => ({
-  pack_id: "org.openlanguage.ru-ru.reference",
-  unit_id: "ru.unit.x",
-  title: "Some unit",
-  summary: "",
-  band: "on-ramp",
-  locked: false,
-  done: false,
-  current: false,
-  review_due: false,
-  due_count: 0,
-  in_progress: false,
-  refs_done: 0,
-  refs_total: 4,
-  unlock_hint: null,
-  kind: "words",
-  ...over,
-});
+// ARCH-HOTSPOT-2026-12-03: shared default node (was a copy in each path test).
+import { pathNodeFixture as node } from "./path-node-fixture";
 
 describe("unit path (PATH-VIEW-001)", () => {
   it("never marks an attendance-only unit done", () => {

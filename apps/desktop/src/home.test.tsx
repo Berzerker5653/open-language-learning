@@ -13,6 +13,8 @@ import {
   type SessionPlan,
   type UnitPathNode,
 } from "./home";
+// ARCH-HOTSPOT-2026-12-03: shared default node (was a copy in each path test).
+import { pathNodeFixture } from "./path-node-fixture";
 
 const plan: SessionPlan = {
   items: [
@@ -910,24 +912,8 @@ describe("gentle facts (WARM-MOMENTS-001)", () => {
 // the path, the ONE start CTA lives as the pill on the frontier pin — the
 // mid-page begin block moves there instead of standing beside it.
 describe("start CTA moves to the pin when the path renders (TODAY-FIRSTSCREEN-001)", () => {
-  const pathNode = (over: Partial<UnitPathNode>): UnitPathNode => ({
-    pack_id: "org.openlanguage.ru-ru.reference",
-    unit_id: "ru.unit.x",
-    title: "Some unit",
-    summary: "",
-    band: "on-ramp",
-    locked: false,
-    done: false,
-    current: false,
-    review_due: false,
-    due_count: 0,
-    in_progress: false,
-    refs_done: 0,
-    refs_total: 4,
-    unlock_hint: null,
-    kind: "words",
-    ...over,
-  });
+  // ARCH-HOTSPOT-2026-12-03: shared default node (was a copy in each path test).
+  const pathNode = pathNodeFixture;
   const pathNodes = [
     pathNode({ unit_id: "ru.unit.frontier", in_progress: true }),
     pathNode({ unit_id: "ru.unit.ahead" }),
