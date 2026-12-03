@@ -1,0 +1,3534 @@
+# RU Month-1 worklist — 4352 unique text items across 30 simulated days
+
+## Day 301 — 1379 new items
+- [story_view] A day later the painting was returned to the seller: the paint smelled of yesterday morning.
+- [lesson_plan, practice_plan] A nice gift, right?
+- [unit_path] A past event
+- [unit_path] Abuse
+- [unit_path] Acceptability
+- [unit_path] Access
+- [lesson_plan, unit_path] Accessories
+- [lesson_plan, unit_path] Account
+- [unit_path] Accountability
+- [unit_path] Acquaintance
+- [unit_path] Action
+- [unit_path] Adaptation
+- [unit_path] Adequacy
+- [lesson_plan, unit_path] Ads and reviews
+- [unit_path] Advice
+- [unit_path] Affect
+- [unit_path] Age and contact fields
+- [lesson_plan, unit_path] Age and the person concerned
+- [unit_path] Agro-bio
+- [unit_path] Air
+- [unit_path] Ally
+- [unit_path] Already done
+- [unit_path] Alternative
+- [lesson_plan, unit_path] Always and never
+- [unit_path] Analysis
+- [unit_path] Analytics
+- [lesson_plan] Anna (given name)
+- [unit_path] Anomaly
+- [unit_path] Antithesis
+- [unit_path] Anxiety
+- [unit_path] Apartment
+- [unit_path] Appearance
+- [unit_path] Applicants
+- [unit_path] Applications
+- [unit_path] Applied
+- [lesson_plan, unit_path] Appointments
+- [unit_path] Approval chain
+- [unit_path] Approximate
+- [unit_path] Argument quality
+- [lesson_plan, unit_path] Arrangements
+- [unit_path] Arrival and departure
+- [lesson_plan, unit_path] Asking about prices
+- [lesson_plan, unit_path] Asking and forgiving
+- [lesson_plan, unit_path] Asking back
+- [scenario_list] Asking for an everyday thing
+- [lesson_plan, unit_path] Assembly
+- [lesson_plan, unit_path] Assume
+- [lesson_plan, unit_path] At reception
+- [lesson_plan, unit_path] At the party
+- [lesson_plan, unit_path] At the repair shop
+- [lesson_plan, unit_path] At the restaurant
+- [story_view] At the small town's auction they sold a single lot: a painting of a forest, made by a local master.
+- [lesson_plan, unit_path] At the table
+- [unit_path] Attach
+- [unit_path] Attitude
+- [unit_path] Attribution
+- [unit_path] Authenticity
+- [unit_path] Authority
+- [unit_path] Authorship
+- [unit_path] Auxiliary
+- [unit_path] Axiom
+- [unit_path] Background
+- [lesson_plan, unit_path] Balance
+- [unit_path] Balanced
+- [unit_path] Bedroom
+- [lesson_plan, unit_path] Bedroom furniture
+- [unit_path] Beliefs
+- [unit_path] Belonging
+- [lesson_plan, unit_path] Better and worse
+- [unit_path] Binding
+- [unit_path] Blog
+- [unit_path] Bold
+- [lesson_plan, practice_plan] Booking for the procedure is open a month ahead.
+- [unit_path] Brevity
+- [unit_path] Brushstroke
+- [lesson_plan, unit_path] Budget
+- [unit_path] Building meeting
+- [lesson_plan, unit_path] Buildings and stops
+- [unit_path] Bureaucratese
+- [unit_path] Busy or free
+- [lesson_plan, unit_path] Buying and selling
+- [unit_path] CV
+- [unit_path] Calculation
+- [unit_path] Calendar
+- [lesson_plan, unit_path] Calendar words
+- [unit_path] Calque
+- [unit_path] Cancellation
+- [unit_path] Capacity
+- [unit_path] Care
+- [lesson_plan, unit_path] Carefully
+- [unit_path] Category
+- [unit_path] Caution
+- [unit_path] Caveat
+- [unit_path] Ceasefire
+- [unit_path] Celebration
+- [unit_path] Celebrations
+- [unit_path] Census
+- [unit_path] Century
+- [unit_path] Certificate
+- [lesson_plan, unit_path] Certificates
+- [unit_path] Certification
+- [unit_path] Changes
+- [lesson_plan, unit_path] Channel
+- [lesson_plan, unit_path] Chapter
+- [unit_path] Character
+- [unit_path] Checks
+- [lesson_plan, unit_path] Children
+- [unit_path] Chips
+- [unit_path] Chronicle
+- [unit_path] Circumstance
+- [lesson_plan, unit_path] City events
+- [lesson_plan, unit_path] City places
+- [unit_path] City transport
+- [unit_path] Claim
+- [unit_path] Clarifying
+- [lesson_plan, unit_path] Clarity
+- [lesson_plan, unit_path] Cleaning
+- [unit_path] Clear
+- [unit_path] Clerk
+- [unit_path] Climate
+- [unit_path] Climax
+- [unit_path] Clothes
+- [lesson_plan, unit_path] Clothes for buying
+- [lesson_plan, unit_path] Clothing
+- [unit_path] Coercion
+- [unit_path] Coexistence
+- [unit_path] Coherence
+- [lesson_plan, unit_path] Cold
+- [lesson_plan, unit_path] Colors
+- [unit_path] Comma
+- [unit_path] Comms
+- [unit_path] Compare
+- [unit_path] Comparing
+- [unit_path] Competition
+- [unit_path] Compilation
+- [unit_path] Complaints
+- [unit_path] Completely
+- [unit_path] Completeness
+- [lesson_plan, unit_path] Completing a simple profile
+- [unit_path] Complexity
+- [unit_path] Composition
+- [unit_path] Compost
+- [unit_path] Compression
+- [unit_path] Concession
+- [unit_path] Conciliation
+- [unit_path] Conjugation
+- [unit_path] Connection
+- [unit_path] Connectors
+- [unit_path] Consequences
+- [unit_path] Conservation
+- [unit_path] Conservatism
+- [unit_path] Consolidation
+- [unit_path] Content
+- [lesson_plan, unit_path] Contest
+- [lesson_plan, unit_path] Context
+- [unit_path] Contour
+- [unit_path] Contract
+- [unit_path] Controls
+- [unit_path] Conviction
+- [unit_path] Convincing
+- [lesson_plan, unit_path] Cooking and eating
+- [unit_path] Coordination
+- [unit_path] Correspondence
+- [unit_path] Costs
+- [unit_path] Counter-offers
+- [unit_path] Courage
+- [unit_path] Court
+- [unit_path] Courtesy
+- [unit_path] Cover
+- [unit_path] Coverage
+- [unit_path] Cross-check
+- [unit_path] Customs
+- [unit_path] Cuts
+- [unit_path] Damage
+- [lesson_plan, unit_path] Danger
+- [unit_path] Data
+- [lesson_plan, unit_path] Day and night
+- [unit_path] Debate
+- [unit_path] Decentralization
+- [unit_path] Decisions
+- [unit_path] Decorum
+- [unit_path] Defects
+- [unit_path] Delays
+- [unit_path] Delegation
+- [unit_path] Delight
+- [unit_path] Delivery
+- [unit_path] Demagogy
+- [unit_path] Demands
+- [unit_path] Demarcation
+- [unit_path] Deployment
+- [lesson_plan, unit_path] Describing things
+- [lesson_plan, unit_path] Description
+- [unit_path] Descriptions
+- [unit_path] Detailing
+- [unit_path] Dialogue
+- [lesson_plan, unit_path] Diary
+- [lesson_plan, unit_path] Difficulty
+- [unit_path] Digital
+- [story_view] Dinner was already waiting at home, but I was very happy.
+- [lesson_plan, unit_path] Directions
+- [unit_path] Disagreement
+- [unit_path] Disciplines
+- [unit_path] Discourse
+- [unit_path] Discovery
+- [unit_path] Dispute handling
+- [unit_path] Dispute resolution
+- [unit_path] Disputes
+- [unit_path] Dissatisfaction
+- [unit_path] Dissent
+- [unit_path] Dissonance
+- [lesson_plan, practice_plan] Do you know this post office's code? — I do, it's the old one.
+- [unit_path] Doctors
+- [unit_path] Documents
+- [lesson_plan, practice_plan] Don't compare this business trip with vacation.
+- [unit_path] Doubt
+- [unit_path] Draft
+- [unit_path] Dramaturgy
+- [unit_path] Drinks and dairy
+- [unit_path] Duel
+- [lesson_plan, unit_path] Duties
+- [unit_path] Dynamics
+- [unit_path] Ease
+- [unit_path] Ecosystem
+- [unit_path] Edit
+- [current_offer, unit_path] Education and an address
+- [unit_path] Effect
+- [unit_path] Effectiveness
+- [unit_path] Effort
+- [unit_path] Ellipsis
+- [unit_path] Emergency
+- [unit_path] Emotions
+- [unit_path] Empathy
+- [unit_path] Emphasis
+- [unit_path] Employment status
+- [unit_path] Endings
+- [unit_path] Energy
+- [lesson_plan, unit_path] Enmity
+- [lesson_plan, unit_path] Enough or not
+- [lesson_plan, unit_path] Entertainment
+- [lesson_plan, unit_path] Entry and outdoors
+- [unit_path] Equality
+- [unit_path] Equation
+- [unit_path] Equipment
+- [unit_path] Equivalence
+- [lesson_plan, unit_path] Essence
+- [unit_path] Essential written learning instructions
+- [unit_path] Estates
+- [home_state, lesson_plan, practice_plan] Every option has its advantages and drawbacks.
+- [unit_path] Exaggeration
+- [unit_path] Examination
+- [unit_path] Exams
+- [unit_path] Excessively
+- [unit_path] Exchange
+- [lesson_plan, unit_path] Exercises
+- [lesson_plan, unit_path] Exhibit
+- [lesson_plan, unit_path] Experience
+- [unit_path] Experiences
+- [unit_path] Expert
+- [unit_path] Explicit
+- [unit_path] Expressiveness
+- [unit_path] Extract
+- [unit_path] Fairness
+- [unit_path] Fallacies
+- [unit_path] Familiar people and objects
+- [lesson_plan, unit_path] Family at home
+- [lesson_plan, unit_path] Family life
+- [current_offer, lesson_plan, unit_path] Farewells and polite responses
+- [lesson_plan, unit_path] Feature
+- [unit_path] Feedback
+- [unit_path] Feeling
+- [lesson_plan, unit_path] Feelings
+- [unit_path] Field
+- [unit_path] Figures
+- [unit_path] File
+- [lesson_plan, unit_path] Film
+- [unit_path] Finance staff
+- [unit_path] Finances
+- [unit_path] Financing
+- [unit_path] Finding the way
+- [unit_path] Fines
+- [unit_path] First polite greetings
+- [unit_path] Flooding
+- [unit_path] Flow
+- [lesson_plan, unit_path] Flying
+- [home_state, lesson_plan, practice_plan] For the certificate you need two documents and a copy of the passport.
+- [unit_path] Forecasting
+- [unit_path] Forgery
+- [unit_path] Forgiveness
+- [unit_path] Forms
+- [unit_path] Fortress
+- [unit_path] Founding
+- [unit_path] Framework
+- [lesson_plan, unit_path] Free time
+- [unit_path] Friendship
+- [unit_path] Funding
+- [unit_path] Funding schemes
+- [unit_path] Garbage
+- [lesson_plan, unit_path] Gender in personal information
+- [unit_path] Generations
+- [unit_path] Genre
+- [unit_path] Genuine
+- [lesson_plan, unit_path] Getting around
+- [unit_path] Getting hired
+- [lesson_plan, unit_path] Getting it done
+- [unit_path] Getting lost
+- [unit_path] Gifts and extras
+- [unit_path] Glossary
+- [lesson_plan, unit_path] Goals
+- [unit_path] Good faith
+- [unit_path] Government services
+- [unit_path] Grades
+- [scenario_list] Greeting someone
+- [unit_path] Group
+- [unit_path] Growth
+- [unit_path] Guidebook
+- [unit_path] Half-truth
+- [unit_path] Hall
+- [lesson_plan, unit_path] Hands on
+- [unit_path] Harbinger
+- [unit_path] Hardball
+- [unit_path] Hardly
+- [unit_path] Harm
+- [lesson_plan, unit_path] Having and not having
+- [unit_path] Hazards
+- [unit_path] Heat and light
+- [unit_path] Height
+- [lesson_plan, unit_path] Help
+- [unit_path] Help and feeling
+- [unit_path] Heritage
+- [lesson_plan] Hi! How are you doing?
+- [unit_path] Hoax
+- [lesson_plan, unit_path] Hobby
+- [unit_path] Hole
+- [lesson_plan, unit_path] Home errands
+- [lesson_plan, unit_path] Honor
+- [lesson_plan, unit_path] Hopes
+- [unit_path] Hostility
+- [home_state, lesson_plan, practice_plan] How much does a loaf of bread cost?
+- [lesson_plan, unit_path] How often
+- [unit_path] Hypothesis
+- [lesson_plan] I am Anna.
+- [lesson_plan] I am learning Russian.
+- [lesson_plan, story_view] I pay for groceries with a card.
+- [story_view] I rode home and looked out the window: lights, night.
+- [lesson_plan, practice_plan] I study in order to work.
+- [unit_path] Identity
+- [unit_path] Ideologies
+- [unit_path] Imagery
+- [lesson_plan, unit_path] Imagine
+- [unit_path] Implication
+- [unit_path] In or on
+- [story_view] In the evening there were only street lights and silence all around.
+- [lesson_plan, unit_path] In the kitchen
+- [lesson_plan, practice_plan] In the middle of the route the speed usually drops.
+- [unit_path] In the park
+- [lesson_plan, unit_path] In the shop
+- [unit_path] Indicator
+- [unit_path] Indifference
+- [unit_path] Indirect
+- [unit_path] Individual
+- [unit_path] Indulgence
+- [unit_path] Inference
+- [unit_path] Insiders
+- [unit_path] Insincerity
+- [unit_path] Institutions
+- [unit_path] Interpretation
+- [lesson_plan, unit_path] Interview
+- [scenario_list] Introducing yourself
+- [unit_path] Intuition
+- [lesson_plan, unit_path] Invitations
+- [unit_path] It happened
+- [unit_path] Joining
+- [unit_path] Joint
+- [unit_path] Joints
+- [unit_path] Jokes
+- [unit_path] Judgment
+- [lesson_plan, unit_path] Kitchen things
+- [unit_path] Lab
+- [unit_path] Language
+- [unit_path] Languages
+- [lesson_plan, unit_path] Last and next
+- [unit_path] Later
+- [unit_path] Law
+- [unit_path] Lawsuit
+- [unit_path] Layout
+- [lesson_plan, unit_path] Leader
+- [unit_path] Learning
+- [unit_path] Legend
+- [unit_path] Legitimacy
+- [lesson_plan, story_view] Let's buy some cheese, butter and eggs.
+- [unit_path] Levels
+- [unit_path] Lever
+- [practice_plan] Lexical stress distinguishes homographs: му́ка 'flour' versus мука́ 'torment'.
+- [unit_path] Liberties
+- [unit_path] License
+- [unit_path] Licensing
+- [unit_path] Limit
+- [unit_path] Limitation
+- [unit_path] Limits
+- [unit_path] Link
+- [unit_path] Litotes
+- [unit_path] Loan
+- [unit_path] Lobbying
+- [unit_path] Luggage
+- [unit_path] Majority
+- [unit_path] Making plans
+- [unit_path] Management
+- [unit_path] Maneuvering
+- [unit_path] Manipulation
+- [unit_path] Manners
+- [lesson_plan] Maria always reads.
+- [lesson_plan] Maria is our friend.
+- [unit_path] Material
+- [lesson_plan, unit_path] Meals
+- [unit_path] Meaning
+- [unit_path] Means
+- [unit_path] Measure
+- [unit_path] Medicine
+- [unit_path] Meeting records
+- [lesson_plan, unit_path] Meetings
+- [lesson_plan, unit_path] Memory
+- [unit_path] Mentor
+- [unit_path] Message verbs
+- [unit_path] Methodology
+- [unit_path] Metrics
+- [current_offer, unit_path] Minimal written introductions
+- [unit_path] Miscalculation
+- [unit_path] Misunderstanding
+- [unit_path] Mix-ups
+- [unit_path] Model
+- [unit_path] Modesty
+- [unit_path] Momentum
+- [unit_path] Money and thanks
+- [lesson_plan, unit_path] Money, time, and my things
+- [unit_path] Months and seasons
+- [lesson_plan, unit_path] Months, part one
+- [lesson_plan, unit_path] Months, part two
+- [lesson_plan, unit_path] More and less
+- [lesson_plan, unit_path] Morning routine
+- [unit_path] Motivation
+- [unit_path] Motive
+- [unit_path] Movement
+- [unit_path] Mutuality
+- [lesson_plan] My name is Anna.
+- [current_offer, lesson_plan, unit_path] Names and further countries
+- [unit_path] Names and personal reference
+- [unit_path] Narrative
+- [unit_path] Near and far
+- [unit_path] Need and may
+- [unit_path] Networks
+- [unit_path] Newspaper
+- [unit_path] Noise
+- [unit_path] Nonconformity
+- [unit_path] Nonsense
+- [unit_path] Norms
+- [unit_path] Notary
+- [unit_path] Note
+- [lesson_plan, unit_path] Novel
+- [unit_path] Novella
+- [current_offer, unit_path] Number words five through nine
+- [lesson_plan, unit_path] Number words zero through four
+- [unit_path] Numbers for age and form fields
+- [unit_path] Objection
+- [unit_path] Objections
+- [unit_path] Objective
+- [unit_path] Official
+- [unit_path] Officials
+- [unit_path] Often
+- [lesson_plan, unit_path] On the phone
+- [unit_path] On the road
+- [unit_path] Online forms
+- [unit_path] Open
+- [lesson_plan, unit_path] Open and close
+- [unit_path] Openness
+- [lesson_plan, unit_path] Opinions
+- [unit_path] Opponent
+- [unit_path] Options
+- [lesson_plan, unit_path] Orchestra
+- [unit_path] Order and chaos
+- [lesson_plan, unit_path] Ordering
+- [unit_path] Organization
+- [lesson_plan, unit_path] Origin and the genitive
+- [unit_path] Originality
+- [unit_path] Orthography
+- [unit_path] Outcomes
+- [unit_path] Outsiders
+- [unit_path] Oversight
+- [lesson_plan, unit_path] Painting
+- [unit_path] Pantry
+- [lesson_plan, unit_path] Paperwork
+- [unit_path] Paradigm
+- [lesson_plan, unit_path] Parents and grandparents
+- [unit_path] Partially
+- [lesson_plan, unit_path] Participation
+- [unit_path] Particle
+- [lesson_plan, unit_path] Parts of the flat
+- [lesson_plan, unit_path] Party
+- [unit_path] Pattern
+- [unit_path] Pay
+- [lesson_plan, unit_path] Paying
+
+## Day 302 — 151 new items
+- [home_state, lesson_plan, practice_plan] August
+- [home_state, lesson_plan, practice_plan] Breakfast: porridge, an egg and tea.
+- [lesson_plan] First the trip, then the vacation.
+- [lesson_plan] Good night!
+- [lesson_plan] He gets dressed and leaves the house.
+- [lesson_plan, practice_plan] I brush my teeth.
+- [lesson_plan, practice_plan] I get up in the morning.
+- [lesson_plan] In the evening we drink tea with a pie.
+- [lesson_plan] It was not a problem: we talked a lot and laughed.
+- [lesson_plan, practice_plan] It was the best day of my life.
+- [lesson_plan] July
+- [lesson_plan] June
+- [lesson_plan] Mom cooks porridge in the morning.
+- [lesson_plan] Monday is school, Saturday is family.
+- [lesson_plan, practice_plan] Monday. Morning.
+- [home_state, lesson_plan, practice_plan] October
+- [lesson_plan, practice_plan] One winter day my friend and I rode to the river.
+- [lesson_plan, practice_plan] Our lunch: soup and fish.
+- [lesson_plan, practice_plan] Pedagogical stress mark above a stressed vowel.
+- [home_state, lesson_plan, practice_plan] School, the schedule is on the board.
+- [lesson_plan] September
+- [lesson_plan, practice_plan] She takes a shower in the morning.
+- [lesson_plan, practice_plan] The alarm clock is on the bed.
+- [lesson_plan, practice_plan] The lesson starts at nine o'clock.
+- [lesson_plan, practice_plan] Then there was the road home: cold, but very cheerful.
+- [lesson_plan, practice_plan] Then we wrote letters about it for a long time.
+- [lesson_plan] This is June.
+- [lesson_plan, practice_plan] This is a service.
+- [lesson_plan, practice_plan] This is an alarm clock.
+- [lesson_plan] This is coffee.
+- [lesson_plan, practice_plan] This is experience.
+- [lesson_plan, practice_plan] This is lunch.
+- [lesson_plan] We are reading an interesting book.
+- [lesson_plan] We have breakfast in the kitchen.
+- [lesson_plan, practice_plan] We waited by the ice hole for a very long time, but the fish would not come.
+- [practice_task] ______ бу́дет готова к вечеру, а реце́пт врач даст сейча́с.
+- [practice_task] ______ чемодана превысил норму на два килограмма.
+- [lesson_plan] alarm clock
+- [home_state, lesson_plan, practice_plan] blackboard, board
+- [lesson_plan] chance
+- [lesson_plan, practice_plan] client
+- [home_state, lesson_plan, practice_plan] coffee
+- [home_state, lesson_plan, practice_plan] date
+- [lesson_plan] deadline, term
+- [practice_task] eh
+- [lesson_plan] goal
+- [lesson_plan] ice hole (for winter fishing)
+- [home_state, lesson_plan, practice_plan] lunch
+- [lesson_plan, practice_plan, practice_task] manager
+- [lesson_plan] plan
+- [lesson_plan] possibility
+- [lesson_plan, practice_plan] service
+- [home_state, lesson_plan, practice_plan] sound a — name а
+- [lesson_plan] sound ch — name че
+- [lesson_plan, practice_plan] sound k — name ка
+- [lesson_plan, practice_plan] sound kh — name ха
+- [lesson_plan] sound m — name эм
+- [lesson_plan, practice_plan] sound n — name эн
+- [lesson_plan, practice_plan] sound o — name о
+- [lesson_plan, practice_plan] sound r — name эр
+- [lesson_plan, practice_plan] sound s — name эс
+- [lesson_plan, practice_plan] sound sh — name ша
+- [lesson_plan] sound t — name тэ
+- [lesson_plan, practice_plan] sound ts — name цэ
+- [lesson_plan] sound u — name у
+- [lesson_plan] sound v — name вэ
+- [lesson_plan] sound ye or eh — name е
+- [lesson_plan] to begin, start
+- [lesson_plan] to clean, to brush
+- [home_state, lesson_plan, practice_plan] to cook
+- [home_state, lesson_plan, practice_plan] to cook, boil
+- [home_state, lesson_plan, practice_plan] to get dressed
+- [lesson_plan, practice_plan] to get up
+- [lesson_plan, practice_plan] to have breakfast
+- [lesson_plan] to have dinner
+- [home_state, lesson_plan, practice_plan] to have lunch
+- [lesson_plan] to leave, go out
+- [lesson_plan] to read
+- [lesson_plan, practice_plan] to wake up
+- [lesson_plan, practice_plan] to wash up
+- [lesson_plan, practice_plan] to watch, to look
+- [lesson_plan, practice_plan] to write
+- [lesson_plan] trip
+- [lesson_plan] vacation
+- [lesson_plan, practice_plan] waiter
+- [lesson_plan] weekend
+- [practice_task] Авто́бус ______ от маршрутки то́лько скоростью.
+- [practice_plan] Авто́бус отличается от маршрутки то́лько скоростью.
+- [practice_plan] Будильник на кровати.
+- [practice_task] Не ______ эту командировку с отпуском.
+- [practice_plan] Не сравнивай эту командировку с отпуском.
+- [practice_plan] Потом была дорога домой: холодная, но очень весёлая.
+- [practice_plan] Потом мы долго писали об этом письма.
+- [practice_plan] Снимка бу́дет готова к вечеру, а реце́пт врач даст сейча́с.
+- [practice_task] У каждого ______ есть свои преимущества и недостатки.
+- [home_state, practice_plan] У каждого вариа́нта есть свои преимущества и недостатки.
+- [practice_plan] Это опыт.
+- [lesson_plan] а́вгуст
+- [lesson_plan] буди́льник
+- [lesson_plan] вари́ть
+- [lesson_plan] возмо́жность
+- [lesson_plan] встава́ть
+- [lesson_plan] вы́ходить
+- [lesson_plan] выходны́е
+- [lesson_plan] гото́вить
+- [lesson_plan] да́та
+- [practice_plan] дорого
+- [lesson_plan] доска́
+- [lesson_plan] за́втракать
+- [home_state, practice_plan, practice_task] из-за
+- [lesson_plan] ию́ль
+- [lesson_plan] ию́нь
+- [lesson_plan, practice_task] клие́нт
+- [practice_plan, practice_task] клиент
+- [lesson_plan] ко́фе
+- [home_state, practice_plan] кофе
+- [lesson_plan] лу́нка
+- [lesson_plan] ме́неджер
+- [home_state, practice_plan] медленно
+- [home_state, practice_plan] нарезать
+- [lesson_plan] начина́ться
+- [lesson_plan] о́тпуск
+- [lesson_plan] обе́д
+- [lesson_plan] обе́дать
+- [home_state, practice_plan] обед
+- [lesson_plan] одева́ться
+- [lesson_plan] октя́брь
+- [home_state, practice_plan] октябрь
+- [lesson_plan, practice_task] официа́нт
+- [lesson_plan] писа́ть
+- [lesson_plan] план
+- [lesson_plan] пое́здка
+- [practice_plan] поперчить
+- [home_state, practice_plan] посолить
+- [lesson_plan] просы́паться
+- [practice_plan] разогреть
+- [lesson_plan] сентя́брь
+- [home_state, practice_plan] сильно
+- [lesson_plan] смотре́ть
+- [home_state, practice_plan] средний
+- [lesson_plan] срок
+- [lesson_plan] у́жинать
+- [home_state, practice_plan] удобство
+- [lesson_plan] умыва́ться
+- [practice_plan, practice_task] урегулировать
+- [lesson_plan, practice_task] услу́га
+- [practice_plan, practice_task] услуга
+- [lesson_plan] цель
+- [lesson_plan] чи́стить
+- [lesson_plan] чита́ть
+- [lesson_plan] шанс
+
+## Day 303 — 116 new items
+- [lesson_plan, practice_plan] A friend in a coat, a child in a hat.
+- [lesson_plan] A nice hat, really!
+- [lesson_plan] An acquaintance at the entrance, the entrance in the garden.
+- [lesson_plan] Autumn. Our garden.
+- [lesson_plan] The hat is on the bench.
+- [lesson_plan] The teacher opens the book.
+- [lesson_plan, practice_plan] This is a promise.
+- [home_state, lesson_plan, practice_plan] This is a share.
+- [lesson_plan, practice_plan] This is a square.
+- [home_state, lesson_plan, practice_plan] This is a threat.
+- [lesson_plan, practice_plan] This is a week.
+- [lesson_plan, practice_plan] This is our garden: autumn and winter.
+- [lesson_plan] This is soup.
+- [home_state, lesson_plan, practice_plan] This is the rule.
+- [practice_task] ______ гостей влияет на коли́чество посуды.
+- [practice_task] ______ действует до конца месяца, э́то гла́вный аргуме́нт.
+- [practice_task] ______ крови сдава́ть у́тром, апте́чка до́ма не нужна.
+- [practice_task] ______ рабо́ты упало, а сто́имость выросла.
+- [lesson_plan] anxiety
+- [lesson_plan] apprehension
+- [lesson_plan] beet soup
+- [lesson_plan] budget
+- [lesson_plan, practice_plan] correctly, true
+- [lesson_plan] danger
+- [home_state, lesson_plan, practice_plan] definitely, must
+- [lesson_plan] determination
+- [lesson_plan] district
+- [lesson_plan] dumplings
+- [lesson_plan] estimate
+- [lesson_plan, practice_plan] exactly
+- [lesson_plan] library
+- [home_state, lesson_plan, practice_plan] minute
+- [home_state, lesson_plan, practice_plan] month
+- [lesson_plan] museum
+- [lesson_plan] park
+- [home_state, lesson_plan, practice_plan] promise
+- [home_state, lesson_plan, practice_plan] salad
+- [lesson_plan] share
+- [lesson_plan] small park
+- [lesson_plan] soup
+- [lesson_plan] square
+- [lesson_plan] station
+- [lesson_plan, practice_plan] theatre
+- [lesson_plan] threat
+- [lesson_plan] to achieve
+- [lesson_plan, practice_plan] to close
+- [lesson_plan] to keep (a promise)
+- [lesson_plan] to open
+- [home_state, lesson_plan, practice_plan] to press
+- [lesson_plan, practice_plan] to turn off
+- [lesson_plan, practice_plan] to turn on
+- [home_state, lesson_plan, practice_plan] week
+- [lesson_plan] whole
+- [lesson_plan, practice_plan] year
+- [practice_plan] Ана́лиз крови сдава́ть у́тром, апте́чка до́ма не нужна.
+- [practice_task] Друг в ______, ребёнок в шапке.
+- [practice_plan] Друг в пальто, ребёнок в шапке.
+- [practice_plan] Ка́чество рабо́ты упало, а сто́имость выросла.
+- [practice_plan] Коли́чество гостей влияет на коли́чество посуды.
+- [practice_plan] Обме́н билета и возвра́т де́нег идут через кассу.
+- [home_state, practice_plan] Ски́дка действует до конца месяца, э́то гла́вный аргуме́нт.
+- [practice_task] Уро́к ______ в де́вять часо́в.
+- [practice_plan] Уро́к начина́ется в де́вять часо́в.
+- [practice_plan] Это был лучший день в моей жизни.
+- [home_state, practice_plan] Это доля.
+- [home_state, practice_plan] Это угроза.
+- [lesson_plan] беспоко́йство
+- [lesson_plan] библиоте́ка
+- [lesson_plan] борщ
+- [lesson_plan] бюдже́т
+- [lesson_plan] ве́рно
+- [practice_plan] верно
+- [lesson_plan] включи́ть
+- [practice_plan] включить
+- [lesson_plan] вы́ключить
+- [lesson_plan] выхо́дные
+- [lesson_plan] до́ля
+- [lesson_plan] добива́ться
+- [home_state, practice_plan] доска
+- [lesson_plan] закры́ть
+- [lesson_plan, practice_task] ме́сяц
+- [practice_plan] менеджер
+- [lesson_plan] мину́та
+- [home_state, practice_plan] минута
+- [lesson_plan] музе́й
+- [home_state, practice_plan, practice_task] музыка
+- [lesson_plan] нажа́ть
+- [lesson_plan, practice_task] неде́ля
+- [home_state, practice_plan, practice_task] неделя
+- [lesson_plan] обеща́ние
+- [lesson_plan] обяза́тельно
+- [home_state, practice_plan] одеваться
+- [lesson_plan] опа́сность
+- [lesson_plan] опасе́ние
+- [lesson_plan] откры́ть
+- [practice_plan, practice_task] официант
+- [home_state, practice_plan] падение
+- [lesson_plan] парк
+- [lesson_plan] пельме́ни
+- [lesson_plan] пло́щадь
+- [lesson_plan] райо́н
+- [lesson_plan] реши́мость
+- [lesson_plan] сала́т
+- [home_state, practice_plan] салат
+- [lesson_plan] сдержа́ть
+- [lesson_plan] сквер
+- [lesson_plan] сме́та
+- [lesson_plan] ста́нция
+- [lesson_plan] суп
+- [lesson_plan] теа́тр
+- [practice_plan] театр
+- [lesson_plan] то́чно
+- [lesson_plan] угро́за
+- [practice_plan, practice_task] улучшение
+- [lesson_plan] це́лое
+- [home_state, practice_plan] экономия
+
+## Day 304 — 138 new items
+- [lesson_plan] A small bird sits on the branch.
+- [home_state, lesson_plan, practice_plan] Change the password and save the new settings on all devices.
+- [lesson_plan, practice_plan] Clarify the date: the message had two different dates.
+- [home_state, lesson_plan, practice_plan] He used to forward voice messages, and I preferred to type.
+- [lesson_plan, practice_plan] I read the message and answered immediately, without typos.
+- [lesson_plan] In the forest it is quiet and green.
+- [lesson_plan, practice_plan] In the group chat there's a new update: now you can pin messages.
+- [lesson_plan, practice_plan] Mention me in the comment so I see the photo.
+- [lesson_plan, practice_plan] Open the profile and delete the old photos — everything is visible there.
+- [home_state, lesson_plan, practice_plan] Save the correspondence: tomorrow the date of the arrangement will be needed.
+- [lesson_plan] The birds sing at dawn.
+- [lesson_plan] The dog walks in the park.
+- [lesson_plan, practice_plan] The file with the plan was in the attachment, and the link was removed.
+- [lesson_plan, practice_plan] The link stopped working after the app update.
+- [lesson_plan, practice_plan] The notification came, but I opened it only in the evening.
+- [lesson_plan] The river is wide and deep.
+- [lesson_plan] The sun shines brightly.
+- [lesson_plan, practice_plan] This is a difference.
+- [home_state, lesson_plan, practice_plan] This is a schedule.
+- [lesson_plan, practice_plan] This is a similarity.
+- [lesson_plan] This is an opinion.
+- [lesson_plan, practice_plan] This is ready.
+- [lesson_plan] This road is longer.
+- [home_state, lesson_plan, practice_plan] We talk in the account, but in a different chat.
+- [practice_task] ______ на процедуру открыта на ме́сяц вперёд.
+- [practice_task] ______ старой техники вы́ше, чем у новой.
+- [lesson_plan] actuality
+- [home_state, lesson_plan, practice_plan] contact
+- [home_state, lesson_plan, practice_plan] correspondence
+- [home_state, lesson_plan, practice_plan] deletion
+- [lesson_plan, practice_plan] download; loading
+- [lesson_plan] fantasy
+- [lesson_plan] fiction
+- [lesson_plan] for sure
+- [home_state, lesson_plan, practice_plan] form (document)
+- [home_state, lesson_plan, practice_plan] group (chat)
+- [home_state, lesson_plan, practice_plan] higher
+- [lesson_plan] illusion
+- [home_state, lesson_plan, practice_plan] image
+- [lesson_plan] imagination
+- [lesson_plan] imagine
+- [lesson_plan] in my opinion
+- [lesson_plan] it seems
+- [home_state, lesson_plan, practice_plan] longer
+- [home_state, lesson_plan, practice_plan] mark; mention
+- [lesson_plan, practice_plan] means, product
+- [lesson_plan, practice_plan] mention
+- [lesson_plan] opinion
+- [home_state, lesson_plan, practice_plan] picture
+- [lesson_plan] probably
+- [lesson_plan] reality
+- [home_state, lesson_plan, practice_plan] reminder
+- [home_state, lesson_plan, practice_plan] schedule
+- [home_state, lesson_plan, practice_plan] shorter
+- [home_state, lesson_plan, practice_plan] sponge
+- [home_state, lesson_plan, practice_plan] to delete
+- [lesson_plan, practice_plan] to forward
+- [lesson_plan] to live
+- [lesson_plan] to prove
+- [home_state, lesson_plan, practice_plan] to read through
+- [lesson_plan] to rely on
+- [home_state, lesson_plan, practice_plan] to rest
+- [lesson_plan, practice_plan, practice_task] to save
+- [home_state, lesson_plan, practice_plan] to study
+- [home_state, lesson_plan, practice_plan] to wash
+- [home_state, lesson_plan, practice_plan] to wipe
+- [lesson_plan] to work
+- [lesson_plan, practice_plan] vacuum cleaner
+- [home_state, lesson_plan, practice_plan] wider
+- [practice_task] yu
+- [practice_task] В ______ маршрута ско́рость обычно падает.
+- [practice_plan] В середине маршрута ско́рость обычно падает.
+- [practice_plan] За́пись на процедуру открыта на ме́сяц вперёд.
+- [home_state, practice_plan] Надёжность старой техники вы́ше, чем у новой.
+- [practice_task] Обме́н билета и ______ де́нег идут через кассу.
+- [practice_plan] Она́ принима́ет душ у́тром.
+- [practice_task] Э́тот ______ показывает разницу во времени.
+- [home_state, practice_plan] Э́тот приме́р показывает разницу во времени.
+- [practice_plan] Это различие.
+- [practice_plan] Это сходство.
+- [practice_plan, practice_task] аптечка
+- [practice_plan] внимательно
+- [lesson_plan] воображе́ние
+- [lesson_plan] вообрази́
+- [lesson_plan] вы́мысел
+- [lesson_plan, practice_task] вы́мыть
+- [lesson_plan] вы́тереть
+- [lesson_plan] вы́ше
+- [practice_plan, practice_task] вывеска
+- [practice_plan] выключить
+- [home_state, practice_plan, practice_task] вымыть
+- [lesson_plan] группово́й
+- [lesson_plan] гу́бка
+- [lesson_plan] действи́тельность
+- [lesson_plan] длинне́е
+- [home_state, practice_plan] длиннее
+- [lesson_plan] дока́зывать
+- [lesson_plan, practice_plan] жить
+- [lesson_plan, practice_task] загру́зка
+- [lesson_plan] изображе́ние
+- [lesson_plan] иллю́зия
+- [lesson_plan] ка́жется
+- [lesson_plan, practice_task] карти́нка
+- [lesson_plan, practice_task] конта́кт
+- [lesson_plan, practice_task] коро́че
+- [home_state, practice_plan, practice_task] короче
+- [lesson_plan] мне́ние
+- [lesson_plan] наве́рное
+- [lesson_plan] наверняка́
+- [lesson_plan] напомина́ние
+- [lesson_plan] опира́ться
+- [lesson_plan] отдыха́ть
+- [lesson_plan, practice_task] отме́тка
+- [practice_plan] очередь
+- [lesson_plan, practice_task] перепи́ска
+- [lesson_plan, practice_task] пересыла́ть
+- [practice_plan, practice_task] пересылать
+- [lesson_plan] по-мо́ему
+- [lesson_plan] предста́вь
+- [lesson_plan, practice_task] прочи́тывать
+- [lesson_plan] пылесо́с
+- [lesson_plan] рабо́тать
+- [home_state, practice_plan, practice_task] развитие
+- [lesson_plan, practice_task] расписа́ние
+- [home_state, practice_plan, practice_task] расписание
+- [lesson_plan] реа́льность
+- [lesson_plan] сохраня́ть
+- [practice_plan] сохранять
+- [lesson_plan] сре́дство
+- [practice_plan] точно
+- [lesson_plan] удале́ние
+- [lesson_plan, practice_task] удаля́ть
+- [lesson_plan, practice_task] упомина́ние
+- [lesson_plan] учи́ться
+- [lesson_plan] фанта́зия
+- [lesson_plan] формуля́р
+- [home_state, practice_plan] шире
+- [lesson_plan] шире́
+
+## Day 305 — 189 new items
+- [lesson_plan, practice_plan] After the toast to health real merriment began.
+- [lesson_plan, practice_plan] At the next table was a too loud group.
+- [lesson_plan, practice_plan] Being half an hour late became the only complaint.
+- [lesson_plan, practice_plan] For the birthday we bought a cake and a big bouquet.
+- [lesson_plan, practice_plan] In the crowd at the entrance they looked for us for ten minutes.
+- [lesson_plan, practice_plan] The arrangement was verbal, but everyone remembered the time.
+- [lesson_plan, practice_plan] The guest came with a surprise for the host.
+- [lesson_plan, practice_plan] The invitation to the party came too late.
+- [lesson_plan, practice_plan] The party had to be postponed to Saturday.
+- [lesson_plan, practice_plan] The table by the window is booked for eight in the evening.
+- [lesson_plan, practice_plan] The weather spoiled things, and the cancellation of the meeting upset everyone.
+- [home_state, lesson_plan, practice_plan] This is a method.
+- [home_state, lesson_plan, practice_plan] This is a television.
+- [lesson_plan, practice_plan] This is father.
+- [lesson_plan] This is more expensive than the ticket.
+- [lesson_plan] This is tea.
+- [lesson_plan, practice_plan] This is the goal.
+- [lesson_plan] This is the meeting.
+- [home_state, lesson_plan, practice_plan] This is the task.
+- [lesson_plan, practice_plan] We celebrate name-days modestly, and the anniversary — with a group of friends.
+- [practice_task] ______ на вечеринку пришло сли́шком по́здно.
+- [practice_task] ______ пришло, но я открыл его́ то́лько ве́чером.
+- [lesson_plan, practice_plan] behavior
+- [home_state, lesson_plan, practice_plan] bird
+- [lesson_plan, practice_plan] bouquet
+- [lesson_plan] branch
+- [lesson_plan] breakfast
+- [lesson_plan] brightly
+- [lesson_plan] calculation, plan
+- [home_state, lesson_plan, practice_plan] cheaper
+- [lesson_plan] competitor
+- [lesson_plan, practice_plan, practice_task] compliment
+- [lesson_plan, practice_plan, practice_task] crowd
+- [home_state, lesson_plan, practice_plan] curtains
+- [lesson_plan, practice_plan] date, rendezvous
+- [lesson_plan] dawn, sunrise
+- [lesson_plan] defeat
+- [lesson_plan, practice_plan, practice_task] duty; shift
+- [lesson_plan] event, activity
+- [lesson_plan] father
+- [home_state, lesson_plan, practice_plan] field
+- [lesson_plan, practice_plan] fish
+- [lesson_plan, practice_plan] fishing
+- [home_state, lesson_plan, practice_plan] flower
+- [lesson_plan] fork
+- [lesson_plan, practice_plan] grandmother
+- [lesson_plan, practice_plan] grass
+- [lesson_plan, practice_plan] group of friends
+- [lesson_plan, practice_plan, practice_task] guest
+- [lesson_plan] healthier, more useful
+- [lesson_plan, practice_plan, practice_task] hospitality
+- [lesson_plan, practice_plan, practice_task] hostess
+- [home_state, lesson_plan, practice_plan] in the evening
+- [lesson_plan] initiative
+- [home_state, lesson_plan, practice_plan] lake
+- [lesson_plan, practice_plan, practice_task] meeting
+- [lesson_plan] method
+- [lesson_plan] method, way
+- [home_state, lesson_plan, practice_plan] moon
+- [home_state, lesson_plan, practice_plan] more expensive
+- [home_state, lesson_plan, practice_plan] more important
+- [lesson_plan] more interesting
+- [lesson_plan] mother
+- [home_state, lesson_plan, practice_plan] mountain
+- [lesson_plan] option, variant
+- [lesson_plan, practice_plan] parents
+- [lesson_plan] participation
+- [lesson_plan, practice_plan, practice_task] party
+- [lesson_plan] proactive
+- [home_state, lesson_plan, practice_plan] rain
+- [lesson_plan] rest
+- [home_state, lesson_plan, practice_plan] river
+- [home_state, lesson_plan, practice_plan] rug
+- [lesson_plan] shower
+- [lesson_plan] small bird
+- [lesson_plan, practice_plan, practice_task] small table (reservation)
+- [lesson_plan] spoon
+- [home_state, lesson_plan, practice_plan] star
+- [lesson_plan] success
+- [lesson_plan, practice_plan] sun
+- [lesson_plan] television
+- [lesson_plan] to achieve (pf)
+- [lesson_plan, practice_plan, practice_task] to agree (arrange)
+- [lesson_plan] to participate
+- [lesson_plan] to shine
+- [lesson_plan] to sing
+- [lesson_plan] to sleep
+- [lesson_plan] to walk, to stroll
+- [lesson_plan, practice_plan] tomorrow
+- [home_state, lesson_plan, practice_plan] tree
+- [lesson_plan] victory
+- [lesson_plan] way, path
+- [lesson_plan, practice_plan] wind
+- [lesson_plan, practice_plan] wish
+- [practice_task] На день рождения мы купили ______ и большо́й буке́т.
+- [practice_plan] На день рождения мы купили торт и большо́й буке́т.
+- [practice_plan] Приглаше́ние на вечеринку пришло сли́шком по́здно.
+- [practice_task] Сохрани ______: за́втра понадобится да́та договорённости.
+- [home_state, practice_plan] Сохрани переписку: за́втра понадобится да́та договорённости.
+- [practice_plan] Уведомле́ние пришло, но я открыл его́ то́лько ве́чером.
+- [practice_task] Файл с планом бы́л во ______, а ссылку убрали.
+- [practice_plan] Файл с планом бы́л во вложении, а ссылку убрали.
+- [practice_plan] Это задача.
+- [home_state, practice_plan] Это способ.
+- [home_state, practice_plan] Это телевизор.
+- [practice_plan] Это цель.
+- [lesson_plan, practice_task] ба́бушка
+- [lesson_plan, practice_task] буке́т
+- [lesson_plan, practice_task] важне́е
+- [lesson_plan] вариа́нт
+- [lesson_plan] ве́тер
+- [lesson_plan] ве́тка
+- [lesson_plan, practice_task] ве́чером
+- [lesson_plan] вечери́нка
+- [lesson_plan] ви́лка
+- [lesson_plan] встре́ча
+- [home_state, practice_plan] вытереть
+- [home_state, practice_plan] выше
+- [lesson_plan] гора́
+- [lesson_plan] гостеприи́мство
+- [lesson_plan, practice_plan] гость
+- [home_state, practice_plan] групповой
+- [lesson_plan] гуля́ть
+- [lesson_plan, practice_task] де́рево
+- [lesson_plan] дежу́рство
+- [lesson_plan, practice_task] деше́вле
+- [lesson_plan] догова́риваться
+- [home_state, lesson_plan, practice_plan] дождь
+- [lesson_plan] доро́же
+- [home_state, practice_plan] дороже
+- [lesson_plan] дости́чь
+- [lesson_plan] душ
+- [lesson_plan] за́втра
+- [lesson_plan] за́втрак
+- [lesson_plan] занаве́ски
+- [lesson_plan] заря́
+- [home_state, practice_plan] звезда
+- [lesson_plan] звезда́
+- [lesson_plan] инициати́ва
+- [lesson_plan] инициати́вный
+- [lesson_plan] интересне́е
+- [lesson_plan] кове́р
+- [lesson_plan, practice_task] компа́ния
+- [lesson_plan] комплиме́нт
+- [lesson_plan] конкуре́нт
+- [practice_plan] консультант
+- [lesson_plan] ло́жка
+- [lesson_plan, practice_task] луна́
+- [lesson_plan] мать
+- [lesson_plan] ме́тод
+- [lesson_plan] мероприя́тие
+- [home_state, practice_plan, practice_task] месяц
+- [lesson_plan] о́зеро
+- [lesson_plan] о́тдых
+- [lesson_plan] оте́ц
+- [home_state, practice_plan, practice_task] переписка
+- [lesson_plan] петь
+- [lesson_plan, practice_task] по́ле
+- [lesson_plan] побе́да
+- [lesson_plan, practice_task] поведе́ние
+- [lesson_plan, practice_task] пожела́ние
+- [lesson_plan] поле́знее
+- [lesson_plan] пораже́ние
+- [lesson_plan, practice_task] пти́ца
+- [lesson_plan] пти́чка
+- [lesson_plan] путь
+- [lesson_plan] расче́т
+- [lesson_plan] река́
+- [lesson_plan] роди́тели
+- [practice_plan] родители
+- [lesson_plan] ры́ба
+- [lesson_plan, practice_task] рыба́лка
+- [lesson_plan] свети́ть
+- [lesson_plan, practice_task] свида́ние
+- [lesson_plan] со́лнце
+- [lesson_plan] спать
+- [lesson_plan] спо́соб
+- [lesson_plan] сто́лик
+- [lesson_plan] телеви́зор
+- [lesson_plan] толпа́
+- [lesson_plan] трава́
+- [home_state, practice_plan, practice_task] удалять
+- [lesson_plan] успе́х
+- [lesson_plan] уча́ствовать
+- [lesson_plan] уча́стие
+- [lesson_plan] хозя́юшка
+- [lesson_plan] цвето́к
+- [practice_plan, practice_task] ценник
+- [lesson_plan] я́рко
+
+## Day 306 — 156 new items
+- [lesson_plan, practice_plan] A crack appeared on the wall, and we wrote a complaint.
+- [lesson_plan, practice_plan] After the accident there was no electricity in the whole house.
+- [lesson_plan, practice_plan] At the workshop they said the repair work will take three days.
+- [lesson_plan] Coffee is more than tea.
+- [lesson_plan] It is easier than it seems.
+- [lesson_plan, practice_plan] The breakdown happened in the evening, so the repairman will come in the morning.
+- [lesson_plan, practice_plan] The express replacement service costs double.
+- [lesson_plan, practice_plan] The leak in the pipe was fixed in an hour, and the kitchen works again.
+- [lesson_plan, practice_plan] The repairman put the tools on the table by the window.
+- [lesson_plan, practice_plan] The traffic jam at the city exit took almost an hour.
+- [home_state, lesson_plan, practice_plan] The warranty is still valid, you don't need to write a formal complaint.
+- [home_state, lesson_plan, practice_plan] The water shut-off on Saturday was moved to the morning.
+- [lesson_plan, practice_plan] There's a noise from below, it seems the water meter is broken.
+- [home_state, lesson_plan, practice_plan] This is a repair.
+- [home_state, lesson_plan, practice_plan] This is a request.
+- [home_state, lesson_plan, practice_plan] This is a shortcoming.
+- [home_state, lesson_plan, practice_plan] This is an advantage.
+- [lesson_plan, practice_plan] This is the cinema.
+- [home_state, lesson_plan, practice_plan] This is the plan.
+- [lesson_plan, practice_plan] This part isn't repaired — only replacement.
+- [practice_plan] Voiced postalveolar fricative [ʐ] (ж) versus voiceless [ʃ] (ш).
+- [practice_task] ______ у окна забронирован на во́семь ве́чера.
+- [lesson_plan] address, appeal
+- [lesson_plan] advantage
+- [lesson_plan] announcement, preview
+- [lesson_plan] benefit
+- [lesson_plan, practice_plan, practice_task] brake
+- [lesson_plan, practice_plan] breakdown
+- [home_state, lesson_plan, practice_plan] broken
+- [lesson_plan] check
+- [home_state, lesson_plan, practice_plan] comparison
+- [lesson_plan] contribution
+- [lesson_plan] convenient
+- [home_state, lesson_plan, practice_plan] easier
+- [home_state, lesson_plan, practice_plan] easier, lighter
+- [lesson_plan, practice_plan] electricity
+- [home_state, lesson_plan, practice_plan] engine
+- [lesson_plan] equilibrium
+- [home_state, lesson_plan, practice_plan] harder
+- [lesson_plan] heavier, harder
+- [lesson_plan] hint
+- [lesson_plan] labor
+- [home_state, lesson_plan, practice_plan] less, smaller
+- [home_state, lesson_plan, practice_plan] light bulb
+- [lesson_plan, practice_plan] malfunction
+- [lesson_plan] minus
+- [home_state, lesson_plan, practice_plan] more complicated
+- [home_state, lesson_plan, practice_plan] more, bigger
+- [lesson_plan] plus
+- [lesson_plan] poster, billboard
+- [lesson_plan, practice_plan, practice_task] power socket
+- [lesson_plan] preponderance
+- [lesson_plan] project
+- [home_state, lesson_plan, practice_plan] puncture
+- [lesson_plan] repair
+- [lesson_plan] report
+- [lesson_plan] request, favor
+- [lesson_plan] result
+- [lesson_plan, practice_plan] screw
+- [lesson_plan] shortcoming
+- [home_state, lesson_plan, practice_plan] shut-off; outage
+- [lesson_plan] task
+- [home_state, lesson_plan, practice_plan] than
+- [lesson_plan, practice_plan] tire
+- [lesson_plan] to ask (a favor)
+- [home_state, lesson_plan, practice_plan] to check, verify
+- [lesson_plan] to coordinate
+- [home_state, lesson_plan, practice_plan] to eliminate (a fault)
+- [home_state, lesson_plan, practice_plan] to fix, mend
+- [lesson_plan, practice_plan] to make noise
+- [home_state, lesson_plan, practice_plan] to repair
+- [lesson_plan, practice_plan] to replace
+- [lesson_plan] to sign up, book
+- [lesson_plan] to turn to, contact
+- [home_state, lesson_plan, practice_plan] wheel
+- [practice_task] В группе ______ но́вое обновле́ние: теперь мо́жно закреплять сообщения.
+- [practice_plan] В группе чата но́вое обновле́ние: теперь мо́жно закреплять сообщения.
+- [practice_plan] Гость пришёл с сюрпризом для хозяина.
+- [practice_task] Он ______ голосовые, а я предпочёл печа́тать.
+- [home_state, practice_plan] Он пересылал голосовые, а я предпочёл печа́тать.
+- [practice_plan] Сто́лик у окна забронирован на во́семь ве́чера.
+- [practice_plan] Это кино.
+- [home_state, practice_plan] Это недостаток.
+- [practice_plan] Это обещание.
+- [home_state, practice_plan] Это план.
+- [home_state, practice_plan] Это преимущество.
+- [home_state, practice_plan] Это просьба.
+- [practice_task] Я прочитал сообще́ние и сра́зу ответил, без ______.
+- [practice_plan] Я прочитал сообще́ние и сра́зу ответил, без опечаток.
+- [lesson_plan] ано́нс
+- [lesson_plan] афи́ша
+- [lesson_plan] бо́льше
+- [home_state, practice_plan, practice_task] вечером
+- [lesson_plan] вклад
+- [lesson_plan] вы́года
+- [lesson_plan, practice_task] дви́гатель
+- [lesson_plan] зада́ча
+- [practice_plan] закрыть
+- [lesson_plan] замени́ть
+- [practice_plan] заменить
+- [lesson_plan] записа́ться
+- [lesson_plan] колесо́
+- [lesson_plan] ла́мпочка
+- [lesson_plan, practice_task] ле́гче
+- [lesson_plan, practice_task] ме́ньше
+- [home_state, practice_plan, practice_task] меньше
+- [lesson_plan] ми́нус
+- [lesson_plan] наме́к
+- [lesson_plan] недоста́ток
+- [lesson_plan, practice_task] неиспра́вность
+- [home_state, practice_plan] обедать
+- [lesson_plan] обрати́ться
+- [lesson_plan] обраще́ние
+- [home_state, practice_plan] обязательно
+- [lesson_plan, practice_task] отключе́ние
+- [home_state, practice_plan, practice_task] отметка
+- [lesson_plan] отче́т
+- [lesson_plan] переве́с
+- [lesson_plan] плюс
+- [lesson_plan, practice_task] поло́мка
+- [lesson_plan] попроси́ть
+- [lesson_plan] почини́ть
+- [lesson_plan] преиму́щество
+- [lesson_plan] про́сьба
+- [lesson_plan] про́ще
+- [lesson_plan] прове́рить
+- [lesson_plan] прове́рка
+- [lesson_plan] прое́кт
+- [lesson_plan, practice_task] проко́л
+- [home_state, practice_plan, practice_task] прочитывать
+- [home_state, practice_plan] проще
+- [lesson_plan] ра́зница
+- [lesson_plan] равнове́сие
+- [lesson_plan] результа́т
+- [lesson_plan] ремо́нт
+- [lesson_plan, practice_task] ремонти́ровать
+- [lesson_plan] розе́тка
+- [practice_plan] сдавать
+- [home_state, practice_plan, practice_task] сдача
+- [lesson_plan] сло́манный
+- [lesson_plan] сложне́е
+- [lesson_plan] согласо́вывать
+- [lesson_plan, practice_task] сравне́ние
+- [practice_plan] счёт
+- [lesson_plan] то́рмоз
+- [lesson_plan] труд
+- [lesson_plan, practice_task] трудне́е
+- [lesson_plan] тяжелее́
+- [lesson_plan] удо́бный
+- [practice_plan, practice_task] упоминание
+- [lesson_plan] устраня́ть
+- [home_state, lesson_plan, practice_plan] чем
+- [lesson_plan, practice_task] ши́на
+- [lesson_plan, practice_task] шуме́ть
+- [lesson_plan, practice_task] шуру́п
+- [lesson_plan, practice_task] электри́чество
+
+## Day 307 — 119 new items
+- [practice_plan] Lexical stress distinguishes homographs: за́мок 'castle' versus замо́к 'lock'.
+- [lesson_plan, practice_plan] This is a benefit.
+- [home_state, lesson_plan, practice_plan] This is a moment.
+- [home_state, lesson_plan, practice_plan] This is a receipt.
+- [lesson_plan, practice_plan] This is a reputation.
+- [home_state, lesson_plan, practice_plan] This is a story.
+- [home_state, lesson_plan, practice_plan] This is the conclusion.
+- [lesson_plan, practice_plan] This is the day off.
+- [lesson_plan, practice_plan] This is the project.
+- [practice_task] ______ пришёл с сюрпризом для хозяина.
+- [lesson_plan, practice_plan] a question, ask
+- [lesson_plan] adventure
+- [lesson_plan] at home
+- [lesson_plan] bad, badly
+- [lesson_plan] boss
+- [lesson_plan] calling
+- [lesson_plan] colleague
+- [lesson_plan, practice_plan, practice_task] cost, value
+- [lesson_plan] coworker, staff
+- [lesson_plan, practice_plan, practice_task] credit, loan
+- [home_state, lesson_plan, practice_plan] detail
+- [home_state, lesson_plan, practice_plan] episode
+- [lesson_plan] exit, day off
+- [lesson_plan] fine, OK
+- [lesson_plan, practice_plan] funny
+- [lesson_plan] good, well
+- [lesson_plan] hobby
+- [lesson_plan] hobby, passion
+- [lesson_plan] honor
+- [lesson_plan] organizer
+- [lesson_plan] packaging
+- [lesson_plan] passion
+- [lesson_plan] prestige
+- [lesson_plan, practice_plan] promotion
+- [lesson_plan] rank
+- [lesson_plan] reputation
+- [lesson_plan] small ticket
+- [lesson_plan] status
+- [lesson_plan] story, account
+- [lesson_plan] subordinate
+- [home_state, lesson_plan, practice_plan] to answer
+- [home_state, lesson_plan, practice_plan] to ask
+- [lesson_plan, practice_plan] to be surprised
+- [lesson_plan, practice_plan] to clarify
+- [lesson_plan] to dream
+- [lesson_plan, practice_plan, practice_task] to forget
+- [home_state, lesson_plan, practice_plan] to guess, figure out
+- [lesson_plan] to hope
+- [home_state, lesson_plan, practice_plan] to rejoice
+- [home_state, lesson_plan, practice_plan] to take an interest
+- [lesson_plan, practice_plan] to wish
+- [practice_task] Имени́ны мы отмечаем скромно, а ______ — с компанией.
+- [practice_plan] Имени́ны мы отмечаем скромно, а юбиле́й — с компанией.
+- [practice_task] Открой ______ и удали старые фо́то — там всё видно.
+- [practice_plan] Открой про́филь и удали старые фо́то — там всё видно.
+- [practice_task] Смени ______ и сохрани новые настройки на всех устройствах.
+- [home_state, practice_plan] Смени паро́ль и сохрани новые настройки на всех устройствах.
+- [practice_task] Ссы́лка перестала рабо́тать по́сле ______ приложения.
+- [practice_plan] Ссы́лка перестала рабо́тать по́сле обновления приложения.
+- [practice_plan] Это выгода.
+- [practice_plan] Это выход.
+- [practice_plan] Это проект.
+- [practice_plan] Это репутация.
+- [lesson_plan, practice_task] а́кция
+- [lesson_plan] биле́тик
+- [lesson_plan] вы́ход
+- [lesson_plan] до́ма
+- [lesson_plan] догада́ться
+- [lesson_plan] жела́ть
+- [practice_plan] за́мок
+- [lesson_plan] забы́ть
+- [lesson_plan] интересова́ться
+- [lesson_plan] колле́га
+- [home_state, practice_plan, practice_task] контакт
+- [lesson_plan] кре́дит
+- [lesson_plan] мечта́ть
+- [lesson_plan] наде́яться
+- [home_state, practice_plan] напоминание
+- [lesson_plan] нача́льник
+- [lesson_plan] норма́льно
+- [lesson_plan] организа́тор
+- [lesson_plan] отве́тить
+- [practice_plan] платёж
+- [lesson_plan] пло́хо
+- [lesson_plan] подро́бность
+- [lesson_plan] подчине́нный
+- [lesson_plan] прести́ж
+- [lesson_plan] призва́ние
+- [lesson_plan] приключе́ние
+- [lesson_plan] ра́доваться
+- [home_state, practice_plan] разница
+- [lesson_plan] ранг
+- [lesson_plan] расска́з
+- [lesson_plan] репута́ция
+- [lesson_plan] смешно́й
+- [practice_plan] смешной
+- [lesson_plan] сотру́дник
+- [lesson_plan] спра́шивать
+- [home_state, practice_plan] спрашивать
+- [lesson_plan, practice_plan] спрос
+- [home_state, practice_plan, practice_task] сравнение
+- [lesson_plan] ста́тус
+- [lesson_plan] сто́имость
+- [practice_plan] стоимость
+- [lesson_plan] страсть
+- [home_state, practice_plan, practice_task] труднее
+- [lesson_plan] увлече́ние
+- [lesson_plan] удивля́ться
+- [practice_plan] удивляться
+- [lesson_plan] упако́вка
+- [lesson_plan] уточни́ть
+- [home_state, practice_plan] формуляр
+- [lesson_plan] хо́бби
+- [lesson_plan] хорошо́
+- [home_state, practice_plan] хуже
+- [home_state, practice_plan] цветок
+- [practice_plan, practice_task] цена
+- [lesson_plan] честь
+- [lesson_plan] эпизо́д
+
+## Day 308 — 127 new items
+- [lesson_plan] I always read.
+- [lesson_plan] I like tea without sugar.
+- [lesson_plan] Ivan (given name)
+- [lesson_plan] The apple smelled of honey.
+- [lesson_plan] The boy bought a yogurt.
+- [lesson_plan] The girl pours juice into a glass.
+- [lesson_plan, practice_plan] This is a trial.
+- [lesson_plan] This is an apple.
+- [lesson_plan, practice_plan] This is bread.
+- [lesson_plan, practice_plan] This is the result.
+- [lesson_plan, practice_plan] This is the walk.
+- [lesson_plan, practice_plan] We eat soup with a spoon.
+- [practice_task] ______ дату: в сообщении было два разных числа.
+- [practice_task] ______ меня́ в коммента́рии, что́бы я увидел фо́то.
+- [lesson_plan, practice_plan] age
+- [home_state, lesson_plan, practice_plan] always
+- [lesson_plan] apple
+- [lesson_plan] banana
+- [lesson_plan] butter
+- [lesson_plan, practice_plan] cheap
+- [lesson_plan] cinema
+- [lesson_plan] consistent
+- [lesson_plan] cup
+- [lesson_plan] document
+- [home_state, lesson_plan, practice_plan] done, ready
+- [lesson_plan] email (mail service or contact field)
+- [lesson_plan] entertainment
+- [home_state, lesson_plan, practice_plan] fruits
+- [lesson_plan] girl
+- [lesson_plan] he
+- [lesson_plan] hike, walk
+- [lesson_plan] how many; how much
+- [lesson_plan] how much, how many
+- [home_state, lesson_plan, practice_plan] hungry
+- [lesson_plan] logical
+- [home_state, lesson_plan, practice_plan] never
+- [lesson_plan] play, performance
+- [home_state, lesson_plan, practice_plan] portion
+- [home_state, lesson_plan, practice_plan] potato
+- [home_state, lesson_plan, practice_plan] rarely
+- [lesson_plan] reason
+- [home_state, lesson_plan, practice_plan] result, summary
+- [lesson_plan] salt
+- [lesson_plan] sometimes
+- [lesson_plan] sugar
+- [lesson_plan] task, assignment
+- [home_state, lesson_plan, practice_plan] tasty
+- [lesson_plan, practice_plan] thirty (30)
+- [lesson_plan] to carry out, complete
+- [lesson_plan] to doubt
+- [lesson_plan] to follow
+- [lesson_plan] to weigh
+- [lesson_plan, practice_plan] twenty (20)
+- [home_state, lesson_plan, practice_plan] vegetables
+- [lesson_plan] walk, stroll
+- [lesson_plan] we
+- [practice_task] Вечеринку пришлось ______ на субботу.
+- [practice_plan] Вечеринку пришлось перенести́ на субботу.
+- [lesson_plan] Ива́н
+- [practice_task] Мы общаемся в ______, но в другом чате.
+- [home_state, practice_plan] Мы общаемся в аккаунте, но в другом чате.
+- [practice_task] Наш обед: ______ и рыба.
+- [practice_plan] Наш обед: суп и рыба.
+- [practice_plan] Отметь меня́ в коммента́рии, что́бы я увидел фо́то.
+- [practice_task] Пого́да помешала, и ______ встречи расстроила всех.
+- [practice_plan] Пого́да помешала, и отме́на встречи расстроила всех.
+- [practice_plan] Уточни дату: в сообщении было два разных числа.
+- [practice_plan] Это испытание.
+- [practice_plan] Это прогулка.
+- [practice_plan] Это хлеб.
+- [practice_plan, practice_task] акция
+- [lesson_plan] бана́н
+- [lesson_plan] взве́сить
+- [lesson_plan] вку́сно
+- [lesson_plan] во́зраст
+- [home_state, practice_plan] всегда
+- [lesson_plan] всегда́
+- [lesson_plan] вы́полнить
+- [lesson_plan] го́тово
+- [lesson_plan, practice_task] голо́дный
+- [home_state, practice_plan] гора
+- [home_state, practice_plan] готово
+- [lesson_plan] два́дцать
+- [lesson_plan] де́вочка
+- [lesson_plan] деше́вый
+- [lesson_plan] докуме́нт
+- [lesson_plan] дорого́й
+- [practice_plan] желать
+- [practice_plan, practice_task] загрузка
+- [lesson_plan] зада́ние
+- [home_state, practice_plan] изображение
+- [lesson_plan] иногда́
+- [lesson_plan, practice_task] ито́г
+- [home_state, practice_plan, practice_task] итог
+- [home_state, practice_plan, practice_task] картинка
+- [lesson_plan] карто́фель
+- [home_state, practice_plan] картофель
+- [lesson_plan] кино́
+- [practice_plan] кредит
+- [lesson_plan] логи́чный
+- [lesson_plan] ма́сло
+- [lesson_plan] мы
+- [lesson_plan] никогда́
+- [lesson_plan] о́вощи
+- [lesson_plan] он
+- [lesson_plan] по́рция
+- [home_state, practice_plan] порция
+- [lesson_plan] после́довательный
+- [lesson_plan] похо́д
+- [lesson_plan] прогу́лка
+- [lesson_plan] развлече́ние
+- [lesson_plan] рассу́док
+- [lesson_plan, practice_task] ре́дко
+- [lesson_plan] са́хар
+- [practice_plan] скидка
+- [lesson_plan] ско́лько
+- [lesson_plan] сле́довать
+- [lesson_plan] соль
+- [lesson_plan] сомнева́ться
+- [lesson_plan] спекта́кль
+- [lesson_plan] три́дцать
+- [practice_plan] уточнить
+- [lesson_plan] фру́кты
+- [home_state, practice_plan] фрукты
+- [lesson_plan] ча́шка
+- [lesson_plan] электро́нная по́чта
+- [lesson_plan] я́блоко
+
+## Day 309 — 161 new items
+- [lesson_plan, practice_plan] A good morning, our cat.
+- [lesson_plan, practice_plan] Before serving, preheat the oven to one hundred eighty.
+- [lesson_plan, practice_plan] Check readiness with a knife: it should go in easily.
+- [lesson_plan, practice_plan] Don't forget to switch off the stove if you leave the kitchen.
+- [lesson_plan, practice_plan] First you need to peel the potatoes and cut up the onion.
+- [lesson_plan, practice_plan] Follow the time in the recipe, otherwise the sauce will turn out sour.
+- [lesson_plan, practice_plan] Fry the fish three minutes on each side.
+- [home_state, lesson_plan, practice_plan] Gather all ingredients on the table before cooking starts.
+- [lesson_plan, practice_plan] In the morning, the cat is on the window.
+- [home_state, lesson_plan, practice_plan] Mix flour and sugar slowly so there are no lumps.
+- [lesson_plan] Our cat has long whiskers.
+- [lesson_plan, practice_plan] Put the towel next to the board so it doesn't slip.
+- [home_state, lesson_plan, practice_plan] Stew the vegetables under a lid on low heat.
+- [lesson_plan, practice_plan] The carrot must be grated and put into the saucepan.
+- [lesson_plan, practice_plan] The cat is in the room, on the bed.
+- [lesson_plan, practice_plan] The cat is my friend, really.
+- [lesson_plan] The cat sleeps on the couch.
+- [lesson_plan, practice_plan] The cup is on the shelf, the bread is on the table.
+- [lesson_plan] The desk stands in the classroom.
+- [home_state, lesson_plan, practice_plan] The hand on the microwave shows ten minutes.
+- [lesson_plan, practice_plan] This is a contradiction.
+- [lesson_plan, practice_plan] This is a cup.
+- [lesson_plan, practice_plan] This is a room.
+- [home_state, lesson_plan, practice_plan] This is a tool.
+- [lesson_plan, practice_plan] This is my room, this is my cat.
+- [lesson_plan, practice_plan] This is success.
+- [home_state, lesson_plan, practice_plan] This is the price.
+- [practice_task] ______ была́ устная, но все помнили вре́мя.
+- [practice_task] ______ муку и са́хар медленно, что́бы не было комков.
+- [practice_task] ______ на полчаса стало единственной жалобой.
+- [practice_task] ______. Утро.
+- [lesson_plan, practice_plan, practice_task] arrow; hand
+- [lesson_plan] bathroom
+- [home_state, lesson_plan, practice_plan] bedroom
+- [home_state, lesson_plan, practice_plan] bowl
+- [lesson_plan] career (adj)
+- [home_state, lesson_plan, practice_plan] cord; cable
+- [lesson_plan] courses
+- [home_state, lesson_plan, practice_plan] dish
+- [lesson_plan] entrance hall
+- [lesson_plan, practice_plan] exchange
+- [lesson_plan, practice_plan, practice_task] frying pan
+- [lesson_plan, practice_plan] guarantee, warranty
+- [home_state, lesson_plan, practice_plan] ingredient
+- [lesson_plan] kettle
+- [lesson_plan] kitchen
+- [lesson_plan] leader
+- [home_state, lesson_plan, practice_plan] nail
+- [home_state, lesson_plan, practice_plan] napkin
+- [lesson_plan] one should
+- [home_state, lesson_plan, practice_plan] oven
+- [lesson_plan, practice_plan] password
+- [home_state, lesson_plan, practice_plan] pepper
+- [lesson_plan] place
+- [home_state, lesson_plan, practice_plan] plate
+- [lesson_plan] profitable
+- [lesson_plan] refrigerator
+- [lesson_plan, practice_plan, practice_task] return, refund
+- [lesson_plan] room
+- [home_state, lesson_plan, practice_plan] ruler
+- [home_state, lesson_plan, practice_plan] saucepan
+- [home_state, lesson_plan, practice_plan] screwdriver
+- [lesson_plan, practice_plan, practice_task] seasoning
+- [lesson_plan, practice_plan, practice_task] setting; tuning
+- [practice_task] sh
+- [lesson_plan, practice_plan] spice
+- [lesson_plan] stove
+- [lesson_plan] to achieve, reach
+- [lesson_plan] to consider
+- [lesson_plan, practice_plan, practice_task] to exchange
+- [lesson_plan, practice_plan, practice_task] to fold; put away
+- [lesson_plan, practice_plan] to fry
+- [home_state, lesson_plan, practice_plan] to grate
+- [home_state, lesson_plan, practice_plan] to measure
+- [lesson_plan, practice_plan] to observe; keep to
+- [home_state, lesson_plan, practice_plan] to reheat
+- [lesson_plan, practice_plan] to return
+- [home_state, lesson_plan, practice_plan] to stew
+- [lesson_plan, practice_plan, practice_task] to switch off
+- [home_state, lesson_plan, practice_plan] to switch on
+- [home_state, lesson_plan, practice_plan] tool, instrument
+- [lesson_plan] training
+- [lesson_plan, practice_plan, practice_task] update
+- [practice_plan] Договорённость была́ устная, но все помнили вре́мя.
+- [practice_task] Кошка — мой ______, правда.
+- [practice_plan] Кошка — мой друг, правда.
+- [practice_plan] Опозда́ние на полчаса стало единственной жалобой.
+- [practice_plan] Понедельник. Утро.
+- [home_state, practice_plan] Смешивай муку и са́хар медленно, что́бы не было комков.
+- [practice_task] Снача́ла ну́жно почистить картошку и ______ лук.
+- [practice_plan] Снача́ла ну́жно почистить картошку и нарезать лук.
+- [practice_plan] Это моя комната, это моя кошка.
+- [practice_plan] Это противоречие.
+- [practice_plan] Это успех.
+- [practice_plan] Это чашка.
+- [lesson_plan, practice_task] блю́до
+- [lesson_plan] ва́нная
+- [home_state, practice_plan] варить
+- [lesson_plan] включа́ть
+- [lesson_plan] возвра́т
+- [practice_plan] возврат
+- [lesson_plan, practice_task] возвраща́ть
+- [practice_plan, practice_task] возвращать
+- [lesson_plan] вы́годный
+- [lesson_plan] выключа́ть
+- [lesson_plan, practice_task] гара́нтия
+- [home_state, lesson_plan, practice_plan] гвоздь
+- [lesson_plan] достига́ть
+- [lesson_plan] духо́вка
+- [lesson_plan, practice_task] жа́рить
+- [practice_plan, practice_task] жарить
+- [lesson_plan] измеря́ть
+- [lesson_plan, practice_task] ингредие́нт
+- [lesson_plan] инструме́нт
+- [lesson_plan] карье́рный
+- [lesson_plan, practice_task] кастрю́ля
+- [lesson_plan] ко́мната
+- [lesson_plan] ку́рсы
+- [lesson_plan] ку́хня
+- [lesson_plan] лине́йка
+- [home_state, practice_plan, practice_task] луна
+- [home_state, practice_plan] лучше
+- [lesson_plan] ме́сто
+- [lesson_plan, practice_task] ми́ска
+- [lesson_plan] нажима́ть
+- [lesson_plan] настро́йка
+- [home_state, practice_plan] никогда
+- [lesson_plan] обду́мать
+- [lesson_plan, practice_task] обме́н
+- [lesson_plan] обме́нивать
+- [practice_plan, practice_task] обмен
+- [lesson_plan] обновле́ние
+- [lesson_plan] обуче́ние
+- [home_state, practice_plan] овощи
+- [home_state, practice_plan] озеро
+- [lesson_plan] отве́ртка
+- [home_state, practice_plan, practice_task] отличный
+- [lesson_plan, practice_task] паро́ль
+- [lesson_plan] пе́рец
+- [lesson_plan] плита́
+- [lesson_plan] припра́ва
+- [lesson_plan] прихо́жая
+- [lesson_plan, practice_task] разогрева́ть
+- [lesson_plan] руководи́тель
+- [lesson_plan, practice_task] салфе́тка
+- [lesson_plan] скла́дывать
+- [lesson_plan] сковорода́
+- [lesson_plan] сле́дует
+- [home_state, practice_plan] сложнее
+- [lesson_plan, practice_task] соблюда́ть
+- [lesson_plan] спа́льня
+- [lesson_plan, practice_task] спе́ция
+- [lesson_plan] стре́лка
+- [lesson_plan] таре́лка
+- [lesson_plan, practice_task] тере́ть
+- [home_state, practice_plan, practice_task] тереть
+- [lesson_plan, practice_task] туши́ть
+- [home_state, practice_plan] удаление
+- [lesson_plan] холоди́льник
+- [lesson_plan] ча́йник
+- [lesson_plan] шну́р
+
+## Day 310 — 121 new items
+- [home_state, lesson_plan, practice_plan] Canada
+- [lesson_plan] France
+- [lesson_plan] Germany
+- [lesson_plan] Russia
+- [lesson_plan, practice_plan] This is an apology.
+- [home_state, lesson_plan, practice_plan] This is the discount.
+- [lesson_plan, practice_plan] This is the essence.
+- [lesson_plan, practice_plan] This is the meaning.
+- [lesson_plan] This is zero.
+- [lesson_plan] accent, emphasis
+- [lesson_plan, practice_plan, practice_task] advertisement
+- [lesson_plan] annotation
+- [lesson_plan] apology
+- [lesson_plan] basis
+- [lesson_plan, practice_plan] black
+- [lesson_plan] brevity
+- [lesson_plan] children
+- [lesson_plan, practice_plan] claim
+- [lesson_plan] clarity
+- [lesson_plan, practice_plan] complaint
+- [lesson_plan] content
+- [lesson_plan, practice_plan, practice_task] decision, solution
+- [lesson_plan] dessert
+- [lesson_plan] essence
+- [lesson_plan] far
+- [home_state, lesson_plan, practice_plan] food
+- [lesson_plan] four (4)
+- [lesson_plan] funds, means
+- [lesson_plan] gratitude
+- [lesson_plan] honesty
+- [home_state, lesson_plan, practice_plan] hospital
+- [lesson_plan] intelligibility
+- [lesson_plan] meaning
+- [lesson_plan] no
+- [lesson_plan] nuance
+- [lesson_plan] resource
+- [lesson_plan, practice_plan, practice_task] review
+- [lesson_plan] risk
+- [home_state, lesson_plan, practice_plan] shoes
+- [lesson_plan] stress, emphasis
+- [home_state, lesson_plan, practice_plan] three (3)
+- [lesson_plan] to ask, to request
+- [lesson_plan] to blame, sorry
+- [lesson_plan] to promise
+- [lesson_plan] trust
+- [lesson_plan] twelve (12)
+- [lesson_plan] two (2; masculine or neuter form)
+- [lesson_plan] unclearness
+- [lesson_plan] zero (0)
+- [practice_task] В ______ у входа нас искали целых де́сять минут.
+- [practice_plan] В толпе у входа нас искали целых де́сять минут.
+- [lesson_plan] Герма́ния
+- [practice_task] За соседним столиком была́ сли́шком громкая ______.
+- [practice_plan] За соседним столиком была́ сли́шком громкая компа́ния.
+- [lesson_plan] Кана́да
+- [practice_task] Морковь ну́жно ______ на тёрке и положить в кастрюлю.
+- [practice_plan] Морковь ну́жно натере́ть на тёрке и положить в кастрюлю.
+- [lesson_plan] Росси́я
+- [practice_task] Ры́бу ______ по три минуты с каждой стороны.
+- [practice_plan] Ры́бу жа́рить по три минуты с каждой стороны.
+- [lesson_plan] Фра́нция
+- [practice_task] Хорошее ______, наша кошка.
+- [practice_plan] Хорошее утро, наша кошка.
+- [practice_plan] Чашка на полке, хлеб на столе.
+- [practice_plan] Это извинение.
+- [home_state, practice_plan] Это рассказ.
+- [practice_plan] Это результат.
+- [practice_plan] Это смысл.
+- [practice_plan] Это суть.
+- [lesson_plan] акце́нт
+- [lesson_plan] аннота́ция
+- [lesson_plan] благода́рность
+- [lesson_plan] больни́ца
+- [lesson_plan] боти́нки
+- [lesson_plan] винова́т
+- [practice_plan] выключать
+- [practice_plan, practice_task] гарантия
+- [lesson_plan] далеко́
+- [lesson_plan] два
+- [lesson_plan] двена́дцать
+- [lesson_plan] де́ти
+- [lesson_plan] десе́рт
+- [lesson_plan] дове́рие
+- [lesson_plan] еда́
+- [lesson_plan, practice_task] жа́лоба
+- [lesson_plan] извине́ние
+- [home_state, practice_plan, practice_task] классный
+- [lesson_plan] кра́ткость
+- [lesson_plan] нет
+- [lesson_plan] нея́сность
+- [lesson_plan] ноль
+- [lesson_plan] нюа́нс
+- [lesson_plan] о́тзыв
+- [lesson_plan] обеща́ть
+- [practice_plan] обменивать
+- [lesson_plan] осно́ва
+- [home_state, practice_plan] плохой
+- [home_state, practice_plan, practice_task] поле
+- [lesson_plan] поня́тность
+- [lesson_plan, practice_task] прете́нзия
+- [lesson_plan] проси́ть
+- [home_state, practice_plan, practice_task] птица
+- [home_state, practice_plan] радоваться
+- [home_state, practice_plan, practice_task] разогревать
+- [home_state, practice_plan, practice_task] редко
+- [lesson_plan] рекла́ма
+- [practice_plan] реклама
+- [lesson_plan] ресу́рс
+- [lesson_plan] реше́ние
+- [lesson_plan] риск
+- [lesson_plan] смысл
+- [lesson_plan] содержа́ние
+- [lesson_plan] сре́дства
+- [lesson_plan] суть
+- [home_state, lesson_plan, practice_plan] три
+- [home_state, practice_plan, practice_task] тушить
+- [lesson_plan] ударе́ние
+- [lesson_plan] че́рный
+- [lesson_plan] че́стность
+- [lesson_plan] четы́ре
+- [lesson_plan] я́сность
+
+## Day 311 — 115 new items
+- [lesson_plan, practice_plan] I am a university student from France. (Female speaker.)
+- [lesson_plan] I am twenty years old.
+- [lesson_plan] Italy
+- [home_state, lesson_plan, practice_plan] Maria (given name)
+- [lesson_plan] Maria is from Italy.
+- [lesson_plan, practice_plan] Our train is at the far platform, go right.
+- [lesson_plan, practice_plan] This is a chapter.
+- [lesson_plan, practice_plan] This is a film.
+- [lesson_plan] This is autumn.
+- [lesson_plan] This is porridge.
+- [lesson_plan, practice_plan] This is the diploma.
+- [lesson_plan] This is the morning.
+- [lesson_plan] This is the school's address.
+- [lesson_plan] apartment
+- [home_state, lesson_plan, practice_plan] autumn
+- [lesson_plan] chapter
+- [lesson_plan] citizenship
+- [home_state, lesson_plan, practice_plan] cook
+- [lesson_plan] definition
+- [lesson_plan] director
+- [lesson_plan] festival
+- [lesson_plan] film
+- [lesson_plan] form; questionnaire
+- [lesson_plan] harm
+- [lesson_plan] language
+- [home_state, lesson_plan, practice_plan] morning
+- [lesson_plan] next, following
+- [lesson_plan] number (identifier)
+- [lesson_plan] older
+- [lesson_plan] paragraph
+- [lesson_plan] past, last
+- [lesson_plan] patronymic
+- [lesson_plan] plot
+- [home_state, lesson_plan, practice_plan] porridge
+- [lesson_plan, practice_plan] profession; occupation
+- [lesson_plan] school
+- [lesson_plan] screenplay
+- [lesson_plan] series
+- [lesson_plan] sincerity
+- [lesson_plan] street
+- [lesson_plan] surname; family name
+- [lesson_plan] term
+- [home_state, lesson_plan, practice_plan] this
+- [home_state, lesson_plan, practice_plan] to drink
+- [home_state, lesson_plan, practice_plan] to eat
+- [lesson_plan] today's
+- [lesson_plan] university student (female)
+- [lesson_plan] use, benefit
+- [lesson_plan] young
+- [lesson_plan] Ита́лия
+- [lesson_plan] Мари́я
+- [practice_plan] Наш по́езд стоит на дальнем перроне, идите напра́во.
+- [practice_task] О́вощи ______ под крышкой на медленном огне.
+- [home_state, practice_plan] О́вощи туши́ть под крышкой на медленном огне.
+- [practice_task] Пе́ред подачей разогрей ______ до ста восьмидесяти.
+- [practice_plan] Пе́ред подачей разогрей духовку до ста восьмидесяти.
+- [practice_task] По́сле ______ за здоро́вье началось настоящее веселье.
+- [practice_plan] По́сле тоста за здоро́вье началось настоящее веселье.
+- [practice_plan] Это глава.
+- [practice_plan] Это диплом.
+- [practice_plan] Это наш сад: осень и зима.
+- [practice_plan] Это фильм.
+- [practice_task] Я ______ из Франции.
+- [practice_plan] Я студентка из Франции.
+- [lesson_plan, practice_task] анке́та
+- [home_state, practice_plan] быстрее
+- [home_state, practice_plan] включать
+- [lesson_plan] вред
+- [lesson_plan] глава́
+- [lesson_plan] гражда́нство
+- [home_state, practice_plan] десять
+- [practice_plan, practice_task] жалоба
+- [lesson_plan] и́скренность
+- [home_state, practice_plan] измерять
+- [lesson_plan] ка́ша
+- [home_state, practice_plan] каша
+- [lesson_plan] кварти́ра
+- [lesson_plan, practice_task] ку́шать
+- [home_state, practice_plan, practice_task] легче
+- [lesson_plan] молодо́й
+- [lesson_plan] но́мер
+- [lesson_plan] о́сень
+- [lesson_plan] о́тчество
+- [lesson_plan] определе́ние
+- [home_state, practice_plan] осень
+- [practice_plan] отзыв
+- [lesson_plan] пара́граф
+- [home_state, lesson_plan, practice_plan] пить
+- [lesson_plan] по́вар
+- [lesson_plan] по́льза
+- [practice_plan, practice_task] претензия
+- [lesson_plan] про́шлый
+- [lesson_plan] профе́ссия
+- [lesson_plan] режиссе́р
+- [home_state, practice_plan] река
+- [practice_plan] рыба
+- [lesson_plan] сего́дняшний
+- [lesson_plan] сериа́л
+- [practice_plan] складывать
+- [lesson_plan] сле́дующий
+- [practice_plan] солнце
+- [lesson_plan] ста́рше
+- [lesson_plan] студе́нтка
+- [lesson_plan] сцена́рий
+- [lesson_plan] сюже́т
+- [lesson_plan] те́рмин
+- [lesson_plan] у́лица
+- [lesson_plan] у́тро
+- [home_state, practice_plan] утро
+- [lesson_plan] фами́лия
+- [lesson_plan] фестива́ль
+- [lesson_plan] фильм
+- [lesson_plan] шко́ла
+- [lesson_plan] э́тот
+- [lesson_plan] язы́к
+
+## Day 312 — 119 new items
+- [lesson_plan] (adj) open-plan
+- [lesson_plan, practice_plan] At customs the check went fast: the luggage wasn't opened.
+- [lesson_plan, practice_plan] Check-in for the flight opened at the second terminal.
+- [lesson_plan, practice_plan] For the visa you need documents and payment of the fee.
+- [lesson_plan, practice_plan] In the compartment we rode in silence: everyone had their own backpack.
+- [lesson_plan, practice_plan] The attendant brought tea and said the boarding time.
+- [lesson_plan, practice_plan] The board showed «delayed» for a long time, and the terminal was full.
+- [lesson_plan, practice_plan] The open-plan carriage was loud, but the ticket cost little.
+- [lesson_plan, practice_plan] The resort voucher included meals and treatments.
+- [lesson_plan, practice_plan] The route turned out longer, but the flight was delayed by an hour.
+- [lesson_plan, practice_plan] The shelf above the window turned out broken, and the attendant moved us.
+- [lesson_plan, practice_plan] The transfer in Moscow took only forty minutes.
+- [lesson_plan, practice_plan] This is a retelling.
+- [lesson_plan, practice_plan] This is a stadium.
+- [lesson_plan, practice_plan] This is a train.
+- [home_state, lesson_plan, practice_plan] This is the request.
+- [lesson_plan, practice_plan] This is the structure.
+- [lesson_plan] backpack
+- [lesson_plan] boarding
+- [lesson_plan] carriage, wagon
+- [lesson_plan] concert
+- [lesson_plan] core
+- [lesson_plan] departure board
+- [lesson_plan] digest
+- [lesson_plan] exhibition
+- [lesson_plan] exposition
+- [lesson_plan] express train
+- [lesson_plan] fixed-route taxi
+- [lesson_plan] insurance
+- [lesson_plan] introduction
+- [lesson_plan] level-crossing barrier
+- [lesson_plan] metro
+- [lesson_plan] open-plan carriage
+- [lesson_plan] overview
+- [lesson_plan] platform
+- [lesson_plan] porter
+- [lesson_plan, practice_plan] questionnaire
+- [lesson_plan, practice_plan, practice_task] registration desk
+- [lesson_plan] report (talk)
+- [lesson_plan, practice_plan, practice_task] request, application
+- [lesson_plan] retelling
+- [lesson_plan] section
+- [lesson_plan] security check
+- [lesson_plan] sequence
+- [lesson_plan] stadium
+- [lesson_plan] structure
+- [lesson_plan] terminal
+- [lesson_plan, practice_plan] to call
+- [lesson_plan, practice_plan] to declare, file
+- [lesson_plan] to meet
+- [lesson_plan, practice_plan, practice_task] to register
+- [lesson_plan] to tidy
+- [lesson_plan] train
+- [lesson_plan] tram
+- [lesson_plan] trunk (car)
+- [practice_task] В ______ ехали молча: у каждого бы́л свой рюкза́к.
+- [practice_plan] В купе́ ехали молча: у каждого бы́л свой рюкза́к.
+- [practice_task] Наш по́езд стоит на дальнем ______, идите напра́во.
+- [practice_task] Не забывай ______ плиту, е́сли уходишь из кухни.
+- [practice_plan] Не забывай выключа́ть плиту, е́сли уходишь из кухни.
+- [practice_task] Стре́лка на ______ показывает де́сять минут.
+- [home_state, practice_plan] Стре́лка на микроволновке показывает де́сять минут.
+- [practice_plan] Это будильник.
+- [home_state, practice_plan] Это момент.
+- [practice_plan] Это пересказ.
+- [practice_plan] Это стадион.
+- [practice_plan] Это структура.
+- [lesson_plan] бага́жник
+- [lesson_plan] ваго́н
+- [lesson_plan] введе́ние
+- [practice_plan] ветер
+- [lesson_plan] вокза́л
+- [lesson_plan] встреча́ть
+- [lesson_plan] вы́жимка
+- [lesson_plan] вы́ставка
+- [home_state, practice_plan] догадаться
+- [lesson_plan] докла́д
+- [lesson_plan] досмо́тр
+- [lesson_plan] зая́вка
+- [practice_plan] заявка
+- [lesson_plan, practice_task] заявля́ть
+- [practice_plan, practice_task] заявлять
+- [lesson_plan] звони́ть
+- [lesson_plan] изложе́ние
+- [home_state, practice_plan] интересоваться
+- [lesson_plan] конце́рт
+- [lesson_plan] маршру́тка
+- [lesson_plan] метро́
+- [lesson_plan] мыть
+- [home_state, practice_plan] нажимать
+- [lesson_plan] носи́льщик
+- [lesson_plan] обзо́р
+- [lesson_plan] переска́з
+- [lesson_plan] перро́н
+- [lesson_plan] платфо́рма
+- [lesson_plan] плацка́рта
+- [lesson_plan] плацка́ртный
+- [lesson_plan] по́езд
+- [lesson_plan] поса́дка
+- [lesson_plan] после́довательность
+- [lesson_plan] разде́л
+- [lesson_plan] регистрату́ра
+- [lesson_plan] регистри́ровать
+- [practice_plan] решение
+- [lesson_plan] рюкза́к
+- [practice_plan, practice_task] соблюдать
+- [lesson_plan] стадио́н
+- [lesson_plan] сте́ржень
+- [lesson_plan] страхо́вка
+- [practice_plan] стрелка
+- [lesson_plan] структу́ра
+- [lesson_plan] табло́
+- [lesson_plan] термина́л
+- [practice_plan] трава
+- [lesson_plan] трамва́й
+- [lesson_plan] убира́ть
+- [home_state, practice_plan] учиться
+- [lesson_plan] шлагба́ум
+- [lesson_plan] экспре́сс
+
+## Day 313 — 69 new items
+- [lesson_plan, practice_plan] This is a cat.
+- [lesson_plan, practice_plan] This is a mistake.
+- [lesson_plan, practice_plan] This is a term.
+- [lesson_plan, practice_plan] This is the entrance.
+- [practice_task] ______ готовность ножом: он до́лжен входить легко́.
+- [practice_task] ______ над окном оказалась сломана, и проводни́к пересадил нас.
+- [practice_task] ______ принёс чай и сказал вре́мя посадки.
+- [home_state, lesson_plan, practice_plan] animal
+- [lesson_plan, practice_plan] cash
+- [lesson_plan] cat
+- [home_state, lesson_plan, practice_plan] change
+- [home_state, lesson_plan, practice_plan] checkout
+- [lesson_plan] crossing
+- [home_state, lesson_plan, practice_plan] dog
+- [home_state, lesson_plan, practice_plan] domestic; pet
+- [lesson_plan] entrance
+- [lesson_plan] exit
+- [lesson_plan] guilty, to blame
+- [lesson_plan] interpretation
+- [lesson_plan] mistake, error
+- [lesson_plan] more, also
+- [lesson_plan] phenomenon
+- [lesson_plan] road
+- [lesson_plan] subject, object
+- [lesson_plan] to apologize
+- [lesson_plan] to be late
+- [lesson_plan] to correct, fix
+- [lesson_plan] to love
+- [lesson_plan] traffic light
+- [practice_plan] По́лка над окном оказалась сломана, и проводни́к пересадил нас.
+- [practice_task] Полоте́нце положи ря́дом с ______, что́бы она́ не скользила.
+- [practice_plan] Полоте́нце положи ря́дом с доской, что́бы она́ не скользила.
+- [practice_plan] Проверь готовность ножом: он до́лжен входить легко́.
+- [practice_plan] Проводни́к принёс чай и сказал вре́мя посадки.
+- [practice_plan] Это вход.
+- [practice_plan] Это ошибка.
+- [practice_plan] Это термин.
+- [practice_plan, practice_task] анкета
+- [lesson_plan] винова́тый
+- [lesson_plan] вход
+- [home_state, practice_plan] готовить
+- [practice_plan] двадцать
+- [lesson_plan] дома́шний
+- [lesson_plan] доро́га
+- [lesson_plan] е́щё
+- [lesson_plan] живо́тное
+- [lesson_plan] извини́ться
+- [home_state, practice_plan, practice_task] ингредиент
+- [lesson_plan] испра́вить
+- [lesson_plan] ка́сса
+- [home_state, practice_plan, practice_task] кастрюля
+- [lesson_plan] ко́шка
+- [lesson_plan] люби́ть
+- [lesson_plan] нали́чные
+- [lesson_plan] опозда́ть
+- [home_state, practice_plan] ответить
+- [lesson_plan] оши́бка
+- [lesson_plan] перехо́д
+- [lesson_plan] предме́т
+- [practice_plan] профессия
+- [practice_plan] регистратура
+- [practice_plan] регистрировать
+- [lesson_plan] светофо́р
+- [practice_plan] сковорода
+- [lesson_plan] соба́ка
+- [home_state, practice_plan] собака
+- [lesson_plan] су́щность
+- [lesson_plan] толкова́ние
+- [lesson_plan] явле́ние
+
+## Day 314 — 90 new items
+- [lesson_plan, practice_plan] I write with a pen on paper.
+- [lesson_plan, practice_plan] This is a letter.
+- [home_state, lesson_plan, practice_plan] This is a report.
+- [lesson_plan, practice_plan] This is an image.
+- [lesson_plan, practice_plan] This is the agreement.
+- [lesson_plan, practice_plan] This is the amount.
+- [lesson_plan, practice_plan] This is the questionnaire.
+- [lesson_plan] Welcome!
+- [practice_task] ______ в Москве заняла всего со́рок минут.
+- [practice_task] ______ вре́мя в рецепте, иначе соус получится кислым.
+- [lesson_plan] according to
+- [lesson_plan] characteristic
+- [lesson_plan] compensation
+- [lesson_plan] completion
+- [lesson_plan, practice_plan, practice_task] copy
+- [lesson_plan] description
+- [lesson_plan] envelope
+- [lesson_plan] hostess (f)
+- [practice_task] ih
+- [lesson_plan] letter
+- [home_state, lesson_plan, practice_plan] message
+- [lesson_plan] opening
+- [home_state, lesson_plan, practice_plan] phone call
+- [lesson_plan] presentation
+- [lesson_plan] receipt, slip
+- [lesson_plan] shade, nuance
+- [lesson_plan, practice_plan] signature
+- [lesson_plan] speech
+- [lesson_plan, practice_plan, practice_task] stamp, seal
+- [lesson_plan] stroke, nuance
+- [lesson_plan] sum, amount
+- [lesson_plan] text message
+- [lesson_plan] to agree, arrange
+- [lesson_plan, practice_plan] to fill in
+- [lesson_plan] to remember
+- [lesson_plan] to repeat
+- [lesson_plan] to return, give back
+- [lesson_plan, practice_plan, practice_task] to sign
+- [practice_task] Все ______ собери на столе до начала готовки.
+- [home_state, practice_plan] Все ингредиенты собери на столе до начала готовки.
+- [home_state, practice_plan] Канада
+- [practice_task] Маршру́т оказался длиннее, но ______ задержали на час.
+- [practice_plan] Маршру́т оказался длиннее, но рейс задержали на час.
+- [practice_plan] Переса́дка в Москве заняла всего со́рок минут.
+- [practice_plan] Соблюдай вре́мя в рецепте, иначе соус получится кислым.
+- [home_state, practice_plan] Это вывод.
+- [practice_plan] Это договор.
+- [home_state, practice_plan] Это доклад.
+- [practice_plan] Это комната.
+- [practice_plan] Это образ.
+- [practice_plan] Это письмо.
+- [practice_plan] Это сумма.
+- [lesson_plan] верну́ть
+- [practice_plan] возраст
+- [lesson_plan] вступле́ние
+- [lesson_plan] го́стья
+- [lesson_plan] договори́ть
+- [home_state, practice_plan] домашний
+- [home_state, practice_plan] духовка
+- [home_state, practice_plan] еда
+- [lesson_plan] заверше́ние
+- [lesson_plan, practice_task] заполня́ть
+- [practice_plan, practice_task] заполнять
+- [lesson_plan, practice_task] звоно́к
+- [lesson_plan] квита́нция
+- [lesson_plan] ко́пия
+- [lesson_plan] компенса́ция
+- [lesson_plan] конве́рт
+- [lesson_plan] обменя́ть
+- [practice_plan] обновление
+- [lesson_plan] описа́ние
+- [lesson_plan] отте́нок
+- [practice_plan, practice_task] пароль
+- [lesson_plan] печа́ть
+- [lesson_plan] письмо́
+- [lesson_plan, practice_task] по́дпись
+- [lesson_plan] по́мнить
+- [lesson_plan] повторя́ть
+- [lesson_plan] подпи́сывать
+- [practice_plan] подписывать
+- [practice_plan, practice_task] подпись
+- [lesson_plan] презента́ция
+- [lesson_plan] речь
+- [lesson_plan] смс
+- [lesson_plan] согла́сно
+- [lesson_plan] сообще́ние
+- [lesson_plan] су́мма
+- [practice_plan] тридцать
+- [lesson_plan] характери́стика
+- [lesson_plan] штрих
+
+## Day 315 — 162 new items
+- [lesson_plan] April
+- [lesson_plan, practice_plan] At the concert sang a band my sister likes.
+- [lesson_plan, practice_plan] Being late to a meeting is a bad habit.
+- [lesson_plan, practice_plan] By the end of the semester the timetable got too dense.
+- [lesson_plan, practice_plan] During the holidays the kids were with grandma in the village.
+- [lesson_plan] February
+- [lesson_plan, practice_plan] From the trip he brought a strange souvenir and an album.
+- [lesson_plan, practice_plan] I forgot the schedule, but then I remembered the platform number.
+- [home_state, lesson_plan, practice_plan] I have (at me)
+- [lesson_plan, practice_plan] In the morning the trip started at the station.
+- [lesson_plan] January
+- [lesson_plan] March
+- [home_state, lesson_plan, practice_plan] May
+- [lesson_plan, practice_plan] Memories of that trip still make me laugh.
+- [lesson_plan, practice_plan] On our day off we walked along the river and took photos.
+- [lesson_plan, practice_plan] The fortress tour was remembered most of all.
+- [lesson_plan, practice_plan] The past sometimes seems shorter than it was.
+- [lesson_plan, practice_plan] The suitcase had to be packed in the evening, at first quietly.
+- [lesson_plan] Then we walked.
+- [lesson_plan] This is January.
+- [lesson_plan, practice_plan] This is a message.
+- [lesson_plan, practice_plan] This is a taxi.
+- [lesson_plan, practice_plan] This is an answer.
+- [home_state, lesson_plan, practice_plan] This is an exhibit.
+- [lesson_plan, practice_plan] This is context.
+- [lesson_plan] This is the signature.
+- [practice_task] ______ о той поездке всё ещё смешат меня́.
+- [lesson_plan] after
+- [home_state, lesson_plan, practice_plan] album
+- [lesson_plan, practice_plan] anniversary
+- [lesson_plan] answer
+- [lesson_plan] artist
+- [lesson_plan] bag
+- [lesson_plan] before
+- [lesson_plan] bill
+- [home_state, lesson_plan, practice_plan] bus (adj)
+- [lesson_plan] café
+- [lesson_plan, practice_plan, practice_task] certificate
+- [lesson_plan] classics
+- [lesson_plan] context
+- [lesson_plan] driver
+- [lesson_plan] exhibit
+- [lesson_plan] gallery
+- [home_state, lesson_plan, practice_plan] key
+- [home_state, lesson_plan, practice_plan] medal
+- [home_state, lesson_plan, practice_plan] menu
+- [home_state, lesson_plan, practice_plan] mood
+- [lesson_plan] note
+- [home_state, lesson_plan, practice_plan] order
+- [lesson_plan, practice_plan, practice_task] order, procedure
+- [lesson_plan, practice_plan, practice_task] original
+- [lesson_plan] production (theatre)
+- [lesson_plan] question
+- [lesson_plan, practice_plan, practice_task] recently
+- [lesson_plan, practice_plan] reference (adj)
+- [lesson_plan, practice_plan, practice_task] rehearsal
+- [lesson_plan, practice_plan, practice_task] responsibility
+- [home_state, lesson_plan, practice_plan] restaurant
+- [lesson_plan] route
+- [lesson_plan, practice_plan] semester
+- [lesson_plan] sign
+- [lesson_plan] subtext
+- [lesson_plan] symbol
+- [lesson_plan] text
+- [lesson_plan] then
+- [home_state, lesson_plan, practice_plan] there is; have
+- [lesson_plan] thing
+- [lesson_plan] to ask (a question)
+- [lesson_plan] to dial
+- [home_state, lesson_plan, practice_plan] to fasten; to consolidate
+- [lesson_plan] to go (by vehicle)
+- [lesson_plan] to receive
+- [home_state, lesson_plan, practice_plan] to remember (recall)
+- [home_state, lesson_plan, practice_plan] to send
+- [lesson_plan] to walk
+- [lesson_plan] to walk, to go
+- [lesson_plan] to watch
+- [lesson_plan] topic
+- [lesson_plan] traffic jam
+- [lesson_plan] while
+- [practice_plan] Воспоминания о той поездке всё ещё смешат меня́.
+- [practice_task] Для ______ нужны документы и опла́та комиссии.
+- [practice_plan] Для визы нужны документы и опла́та комиссии.
+- [practice_task] На ______ до́лго горело «задержан», и термина́л бы́л полон.
+- [practice_plan] На табло́ до́лго горело «задержан», и термина́л бы́л полон.
+- [practice_task] Школа, ______ на доске.
+- [home_state, practice_plan] Школа, расписание на доске.
+- [practice_plan] Это контекст.
+- [practice_plan] Это ответ.
+- [practice_plan] Это сообщение.
+- [practice_plan] Это такси.
+- [home_state, practice_plan] Это экспонат.
+- [home_state, practice_plan] август
+- [lesson_plan] авто́бусный
+- [lesson_plan, practice_task] альбо́м
+- [lesson_plan] апре́ль
+- [home_state, practice_plan, practice_task] блюдо
+- [lesson_plan] вещь
+- [lesson_plan] води́тель
+- [lesson_plan] вопро́с
+- [lesson_plan] вспомина́ть
+- [lesson_plan] галере́я
+- [lesson_plan] е́хать
+- [home_state, lesson_plan, practice_plan] есть
+- [lesson_plan] забыва́ть
+- [lesson_plan, practice_task] зака́з
+- [lesson_plan] закрепи́ть
+- [lesson_plan] запи́ска
+- [lesson_plan] знак
+- [lesson_plan] идти́
+- [lesson_plan] кафе́
+- [lesson_plan] кла́ссика
+- [home_state, lesson_plan, practice_plan] ключ
+- [lesson_plan] конте́кст
+- [practice_plan] копия
+- [home_state, lesson_plan, practice_plan] май
+- [lesson_plan] март
+- [lesson_plan] маршру́т
+- [lesson_plan] меда́ль
+- [lesson_plan] меню́
+- [lesson_plan] набира́ть
+- [lesson_plan] настрое́ние
+- [practice_plan] настройка
+- [lesson_plan] неда́вно
+- [lesson_plan] о́браз
+- [lesson_plan] оригина́л
+- [practice_plan] оригинал
+- [lesson_plan] отве́т
+- [lesson_plan] отве́тственность
+- [lesson_plan] отвеча́ть
+- [home_state, practice_plan] отдыхать
+- [lesson_plan, practice_task] отправля́ть
+- [lesson_plan] пе́ред
+- [practice_plan] печать
+- [lesson_plan] по́сле
+- [lesson_plan] подте́кст
+- [lesson_plan] пока́
+- [lesson_plan] получа́ть
+- [lesson_plan] поря́док
+- [lesson_plan] постано́вка
+- [lesson_plan] пото́м
+- [lesson_plan] про́бка
+- [lesson_plan] репети́ция
+- [lesson_plan, practice_task] рестора́н
+- [home_state, practice_plan, practice_task] ресторан
+- [lesson_plan] свиде́тельство
+- [lesson_plan, practice_task] семе́стр
+- [lesson_plan] си́мвол
+- [lesson_plan] спра́вка
+- [lesson_plan, practice_task] спра́вочный
+- [lesson_plan] спроси́ть
+- [lesson_plan] су́мка
+- [lesson_plan] те́ма
+- [lesson_plan] текст
+- [lesson_plan] у меня́
+- [lesson_plan] февра́ль
+- [lesson_plan] худо́жник
+- [practice_plan] часто
+- [home_state, practice_plan] шнур
+- [lesson_plan] экспона́т
+- [lesson_plan, practice_task] юбиле́й
+- [lesson_plan] янва́рь
+
+## Day 316 — 96 new items
+- [lesson_plan] I rest because I am tired.
+- [lesson_plan, practice_plan] This is a diary.
+- [lesson_plan, practice_plan] This is a voice.
+- [home_state, lesson_plan, practice_plan] This is selection.
+- [home_state, lesson_plan, practice_plan] This is the instruction.
+- [lesson_plan, practice_plan] This is the truth.
+- [practice_task] ______ иногда́ ка́жется коро́че, чем было.
+- [practice_task] ______ на рейс открылась у второго терминала.
+- [lesson_plan] agreed (he)
+- [lesson_plan] agreement
+- [lesson_plan] arranged phone call
+- [lesson_plan] because
+- [lesson_plan] biography
+- [lesson_plan] candidate
+- [lesson_plan] criterion
+- [lesson_plan] design, intent
+- [lesson_plan] diary
+- [lesson_plan] filter
+- [lesson_plan] further, next
+- [home_state, lesson_plan, practice_plan] instruction, manual
+- [lesson_plan] memoirs
+- [lesson_plan] occasion
+- [lesson_plan, practice_plan] reason, cause
+- [lesson_plan] record, entry
+- [lesson_plan] refusal
+- [home_state, lesson_plan, practice_plan] rule
+- [lesson_plan] selection
+- [lesson_plan] sign, feature
+- [lesson_plan] since, because
+- [lesson_plan] step
+- [home_state, lesson_plan, practice_plan] then, thereafter
+- [home_state, lesson_plan, practice_plan] therefore, that's why
+- [lesson_plan] to listen
+- [lesson_plan] to say
+- [lesson_plan] to speak
+- [lesson_plan] truth
+- [lesson_plan] voice
+- [lesson_plan] what for, why
+- [practice_task] В ______ мы гуляли вдоль реки́ и фотографировали.
+- [practice_plan] В выходно́й мы гуляли вдоль реки́ и фотографировали.
+- [practice_task] Мы еди́м су́п ______.
+- [practice_plan] Мы еди́м су́п ло́жкой.
+- [practice_task] На таможне ______ прошёл быстро: бага́ж не открыли.
+- [practice_plan] На таможне досмо́тр прошёл быстро: бага́ж не открыли.
+- [practice_plan] Про́шлое иногда́ ка́жется коро́че, чем было.
+- [practice_plan] Регистра́ция на рейс открылась у второго терминала.
+- [practice_plan] Это голос.
+- [practice_plan] Это дневник.
+- [home_state, practice_plan] Это инструкция.
+- [practice_plan] Это неделя.
+- [home_state, practice_plan] Это отбор.
+- [practice_plan] Это правда.
+- [home_state, practice_plan] Это цена.
+- [home_state, practice_plan] Это чек.
+- [lesson_plan] биогра́фия
+- [lesson_plan] го́лос
+- [lesson_plan] говори́ть
+- [lesson_plan] да́лее
+- [lesson_plan] дневни́к
+- [home_state, practice_plan] животное
+- [lesson_plan] за́мысел
+- [lesson_plan] за́пись
+- [lesson_plan] зате́м
+- [lesson_plan] заче́м
+- [lesson_plan] инстру́кция
+- [lesson_plan] кандида́т
+- [lesson_plan] крите́рий
+- [lesson_plan] мемуа́ры
+- [lesson_plan] отбо́р
+- [practice_plan] ответственность
+- [lesson_plan] отка́з
+- [home_state, practice_plan] перец
+- [practice_plan] писать
+- [lesson_plan] по́вод
+- [home_state, practice_plan] подробность
+- [lesson_plan] потому́ что
+- [lesson_plan, practice_task] поэ́тому
+- [home_state, practice_plan, practice_task] поэтому
+- [lesson_plan] пра́вда
+- [lesson_plan] пра́вило
+- [lesson_plan] при́знак
+- [lesson_plan] примеча́ние
+- [practice_plan] приправа
+- [lesson_plan, practice_task] причи́на
+- [practice_plan] свидетельство
+- [lesson_plan] сказа́ть
+- [lesson_plan] слу́шать
+- [lesson_plan] со́звон
+- [lesson_plan] согла́сен
+- [lesson_plan] согла́сие
+- [practice_plan, practice_task] специя
+- [practice_plan] справка
+- [lesson_plan] та́к как
+- [lesson_plan] фильтр
+- [lesson_plan] шаг
+- [home_state, practice_plan] эпизод
+
+## Day 317 — 71 new items
+- [lesson_plan, practice_plan] This is a coat.
+- [lesson_plan, practice_plan] This is a criterion.
+- [lesson_plan, practice_plan] This is a window.
+- [lesson_plan] This is the certificate.
+- [lesson_plan] Today is calmer than yesterday.
+- [practice_task] ______ была́ громкой, зато биле́т стоил недорого.
+- [practice_task] ______ в санаторий включала питание и процедуры.
+- [lesson_plan] calmer
+- [lesson_plan] ceiling
+- [lesson_plan] coat
+- [lesson_plan, practice_plan] department
+- [lesson_plan] door
+- [lesson_plan] floor
+- [lesson_plan] footnote
+- [lesson_plan] footwear
+- [home_state, lesson_plan, practice_plan] happier
+- [lesson_plan] jacket
+- [home_state, lesson_plan, practice_plan] more anxious
+- [home_state, lesson_plan, practice_plan] more fun
+- [lesson_plan, practice_plan, practice_task] reception
+- [home_state, lesson_plan, practice_plan] sadder
+- [lesson_plan, practice_plan] secretary
+- [lesson_plan] slippers
+- [lesson_plan] test
+- [lesson_plan, practice_plan] to come, arrive
+- [lesson_plan, practice_plan] to serve
+- [lesson_plan] trial, sample
+- [lesson_plan] wall
+- [practice_task] На ______ пела гру́ппа, которая нравится сестре.
+- [practice_plan] На концерте пела гру́ппа, которая нравится сестре.
+- [practice_plan] Плацка́рта была́ громкой, зато биле́т стоил недорого.
+- [practice_plan] Путёвка в санаторий включала питание и процедуры.
+- [practice_task] Ско́лько ______ бато́н хлеба́?
+- [practice_task] У́тром ______ начиналась с вокзала.
+- [practice_plan] У́тром пое́здка начиналась с вокзала.
+- [practice_plan] Это критерий.
+- [practice_plan] Это окно.
+- [practice_plan] Это пальто.
+- [lesson_plan] веселе́е
+- [lesson_plan] грустне́е
+- [home_state, practice_plan] грустнее
+- [lesson_plan] дверь
+- [home_state, practice_plan, practice_task] дерево
+- [home_state, practice_plan] инструкция
+- [lesson_plan] ку́ртка
+- [home_state, practice_plan, practice_task] миска
+- [lesson_plan] о́бувь
+- [lesson_plan, practice_task] обслу́живать
+- [lesson_plan, practice_task] отде́л
+- [practice_plan, practice_task] отдел
+- [lesson_plan] пальто́
+- [lesson_plan] пол
+- [practice_plan] порядок
+- [lesson_plan] потоло́к
+- [home_state, practice_plan] правило
+- [lesson_plan] прие́мная
+- [lesson_plan, practice_task] приходи́ть
+- [practice_plan] приёмная
+- [lesson_plan] про́ба
+- [practice_plan] просыпаться
+- [home_state, practice_plan, practice_task] салфетка
+- [lesson_plan, practice_task] секрета́рь
+- [practice_plan, practice_task] семестр
+- [practice_plan] смотреть
+- [lesson_plan] сно́ска
+- [lesson_plan] спокойне́е
+- [lesson_plan] стена́
+- [lesson_plan] счастли́вее
+- [lesson_plan] та́пки
+- [lesson_plan] тест
+- [lesson_plan] трево́жнее
+
+## Day 318 — 159 new items
+- [lesson_plan, practice_plan] After the exercises the mood got better.
+- [lesson_plan, practice_plan] Appetite disappeared, and how I felt worsened by evening.
+- [lesson_plan, practice_plan] Blood pressure is measured in the morning, and tiredness leaves after rest.
+- [lesson_plan, practice_plan] For the injury the bandage was changed twice a day.
+- [lesson_plan] GP; internist
+- [lesson_plan] Goodbye!
+- [lesson_plan, practice_plan] Health is more important than work after eleven.
+- [lesson_plan, practice_plan] In the clinic walk-in reception is only until ten.
+- [lesson_plan, practice_plan] In the morning anxiety is stronger, and after a walk there's almost none.
+- [lesson_plan, practice_plan] Stress at work affected sleep and appetite.
+- [lesson_plan, practice_plan] The cold started with a runny nose and a light cough.
+- [lesson_plan, practice_plan] The kitchen burn turned out small, but very painful.
+- [lesson_plan, practice_plan] The throat hurt for three days, then the fever passed.
+- [lesson_plan, practice_plan] The worst habit is drinking coffee late in the evening.
+- [lesson_plan] This is a doctor.
+- [lesson_plan, practice_plan] This is a novel.
+- [lesson_plan, practice_plan] This is a painting.
+- [lesson_plan, practice_plan] This is a purchase.
+- [lesson_plan, practice_plan] This is the volume.
+- [lesson_plan] X-ray
+- [practice_task] ______ болело три дня́, пото́м прошла температу́ра.
+- [lesson_plan] allergy
+- [lesson_plan] announcement
+- [lesson_plan] audience member
+- [lesson_plan] bandage
+- [lesson_plan] burn
+- [lesson_plan] cold
+- [lesson_plan] costs, is worth
+- [lesson_plan] cough
+- [lesson_plan] depth
+- [home_state, lesson_plan, practice_plan] excuse me; I am sorry (polite formula)
+- [lesson_plan] good afternoon; good day
+- [lesson_plan] good evening
+- [lesson_plan] good morning
+- [lesson_plan] goodbye
+- [lesson_plan] hello (polite greeting)
+- [lesson_plan] how one feels
+- [lesson_plan] hygiene
+- [lesson_plan] infection
+- [lesson_plan] injury
+- [lesson_plan, practice_plan, practice_task] invitation
+- [lesson_plan] joint
+- [lesson_plan] length
+- [lesson_plan] link, reference
+- [lesson_plan] magnitude
+- [lesson_plan] masterpiece
+- [lesson_plan] morning exercises
+- [lesson_plan] muscle
+- [lesson_plan] novel
+- [lesson_plan] novella
+- [lesson_plan] outpatient clinic
+- [lesson_plan] please; you are welcome
+- [lesson_plan] poem
+- [lesson_plan] poet
+- [lesson_plan] poisoning; food poisoning
+- [lesson_plan] posture
+- [lesson_plan] program (booklet)
+- [home_state, lesson_plan, practice_plan] purchase
+- [lesson_plan] recovery
+- [lesson_plan] regimen; routine
+- [lesson_plan] runny nose
+- [lesson_plan] sick person
+- [lesson_plan] surgery; operation
+- [lesson_plan] symptom
+- [lesson_plan] temperature, fever
+- [lesson_plan] thank you
+- [lesson_plan, practice_plan] to buy
+- [lesson_plan] to choose
+- [lesson_plan, practice_plan] to sell
+- [lesson_plan] vaccination
+- [lesson_plan] virus
+- [lesson_plan] volume
+- [lesson_plan] width
+- [lesson_plan] wound
+- [lesson_plan] writer
+- [practice_plan] Го́рло болело три дня́, пото́м прошла температу́ра.
+- [practice_task] На ______ де́ти были у бабушки в деревне.
+- [practice_plan] На каникулах де́ти были у бабушки в деревне.
+- [practice_task] Просту́да началась с ______ и лёгкого кашля.
+- [practice_plan] Просту́да началась с насморка и лёгкого кашля.
+- [practice_task] Хороший ______, правда?
+- [practice_plan] Хороший подарок, правда?
+- [home_state, practice_plan] Это инструмент.
+- [practice_plan] Это картина.
+- [practice_plan] Это обед.
+- [practice_plan] Это объём.
+- [practice_plan] Это покупка.
+- [practice_plan] Это роман.
+- [practice_task] Я чищу́ ______.
+- [practice_plan] Я чищу́ зу́бы.
+- [lesson_plan] аллерги́я
+- [lesson_plan] больно́й
+- [lesson_plan] величина́
+- [lesson_plan] ви́рус
+- [home_state, practice_plan] вспоминать
+- [lesson_plan] вы́брать
+- [lesson_plan] выздоровле́ние
+- [lesson_plan] гигие́на
+- [lesson_plan] глубина́
+- [lesson_plan] длина́
+- [lesson_plan] до свида́ния
+- [lesson_plan] до́брое у́тро
+- [lesson_plan] до́брый ве́чер
+- [lesson_plan] до́брый день
+- [practice_plan] забывать
+- [lesson_plan] заря́дка
+- [home_state, practice_plan] затем
+- [lesson_plan] здра́вствуйте
+- [lesson_plan] зри́тель
+- [lesson_plan] извини́те
+- [home_state, practice_plan] извините
+- [home_state, practice_plan] инструмент
+- [lesson_plan] инфе́кция
+- [lesson_plan] ка́шель
+- [lesson_plan] мы́шца
+- [lesson_plan] на́сморк
+- [lesson_plan] натере́ть
+- [practice_plan] недавно
+- [practice_plan, practice_task] обслуживать
+- [lesson_plan] объе́м
+- [lesson_plan] объявле́ние
+- [lesson_plan] ожо́г
+- [lesson_plan] опера́ция
+- [lesson_plan] оса́нка
+- [lesson_plan] отравле́ние
+- [lesson_plan] писа́тель
+- [lesson_plan] по́весть
+- [lesson_plan] повя́зка
+- [lesson_plan] пожа́луйста
+- [lesson_plan] поку́пка
+- [lesson_plan] покупа́ть
+- [lesson_plan] поликли́ника
+- [lesson_plan] поэ́т
+- [lesson_plan] приви́вка
+- [lesson_plan] приглаше́ние
+- [practice_plan, practice_task] приходить
+- [lesson_plan] програ́ммка
+- [lesson_plan] продава́ть
+- [lesson_plan] просту́да
+- [lesson_plan] ра́на
+- [lesson_plan] режи́м
+- [lesson_plan] рентге́н
+- [lesson_plan] рома́н
+- [lesson_plan] самочу́вствие
+- [practice_plan, practice_task] секретарь
+- [lesson_plan] симпто́м
+- [home_state, practice_plan] сообщение
+- [lesson_plan] спаси́бо
+- [lesson_plan] ссы́лка
+- [lesson_plan] стихотворе́ние
+- [lesson_plan] стои́т
+- [lesson_plan] суста́в
+- [lesson_plan] температу́ра
+- [lesson_plan] терапе́вт
+- [lesson_plan] тра́вма
+- [home_state, practice_plan] у меня
+- [practice_plan] умываться
+- [lesson_plan] шеде́вр
+- [lesson_plan] ширина́
+
+## Day 319 — 61 new items
+- [lesson_plan, practice_plan] This is a poet.
+- [lesson_plan, practice_plan] This is a stage.
+- [lesson_plan] This is the department.
+- [lesson_plan, practice_plan] This is the repairman.
+- [practice_task] ______ по крепости запомнилась бо́льше всего.
+- [lesson_plan] actor
+- [lesson_plan, practice_plan, practice_task] condition, term
+- [lesson_plan, practice_plan] conditions
+- [lesson_plan] costume
+- [lesson_plan, practice_plan] deal
+- [lesson_plan] ensemble
+- [lesson_plan] melody
+- [lesson_plan] mending, fix
+- [lesson_plan, practice_plan] order, command
+- [lesson_plan] role
+- [lesson_plan] set design (pl)
+- [lesson_plan] singer
+- [lesson_plan] spare part
+- [lesson_plan] stage
+- [lesson_plan] to adjust, configure
+- [lesson_plan] to install, set
+- [lesson_plan, practice_plan] to pay for
+- [practice_task] Давле́ние измеряют у́тром, а ______ уходит по́сле отдыха.
+- [practice_plan] Давле́ние измеряют у́тром, а уста́лость уходит по́сле отдыха.
+- [practice_task] К концу ______ расписа́ние стало сли́шком плотным.
+- [practice_plan] К концу семестра расписа́ние стало сли́шком плотным.
+- [practice_task] По́сле ______ настрое́ние стало лу́чше.
+- [practice_plan] По́сле зарядки настрое́ние стало лу́чше.
+- [practice_plan] Экску́рсия по крепости запомнилась бо́льше всего.
+- [practice_plan] Это мастер.
+- [practice_plan] Это площадь.
+- [practice_plan] Это поэт.
+- [practice_plan] Это сцена.
+- [lesson_plan] акте́р
+- [home_state, practice_plan, practice_task] альбом
+- [lesson_plan] анса́мбль
+- [practice_plan] вставать
+- [lesson_plan] декора́ции
+- [lesson_plan] запча́сть
+- [home_state, practice_plan] касса
+- [lesson_plan] костю́м
+- [lesson_plan] мело́дия
+- [home_state, practice_plan, practice_task] наизусть
+- [lesson_plan] настро́ить
+- [home_state, practice_plan] настроение
+- [lesson_plan, practice_task] опла́чивать
+- [home_state, practice_plan] отвёртка
+- [lesson_plan] певе́ц
+- [lesson_plan] почи́нка
+- [lesson_plan, practice_task] прика́з
+- [lesson_plan] роль
+- [lesson_plan, practice_task] сде́лка
+- [practice_plan, practice_task] сделка
+- [lesson_plan] сце́на
+- [lesson_plan] усло́вие
+- [lesson_plan, practice_task] усло́вия
+- [practice_plan] условие
+- [practice_plan, practice_task] условия
+- [lesson_plan] установи́ть
+- [home_state, practice_plan] этот
+- [practice_plan, practice_task] юбилей
+
+## Day 320 — 79 new items
+- [lesson_plan, practice_plan] This is a bed.
+- [lesson_plan, practice_plan] This is a person.
+- [lesson_plan, practice_plan] This is a reserve.
+- [lesson_plan] This is an invitation.
+- [home_state, lesson_plan, practice_plan] This is half.
+- [practice_task] ______ на кровати.
+- [practice_task] ______ на работе влиял на сон и аппетит.
+- [practice_task] ______ пришлось собирать ве́чером, снача́ла тихо.
+- [lesson_plan, practice_plan, practice_task] agreement, contract
+- [lesson_plan] bed
+- [home_state, lesson_plan, practice_plan] dresser
+- [lesson_plan] empty
+- [lesson_plan] enough
+- [lesson_plan] excess, surplus
+- [lesson_plan] full
+- [lesson_plan] half
+- [lesson_plan] lamp
+- [lesson_plan] man
+- [home_state, lesson_plan, practice_plan] mirror
+- [lesson_plan] neighbour
+- [lesson_plan] not enough
+- [lesson_plan] people
+- [lesson_plan] person
+- [lesson_plan] supply, reserve
+- [lesson_plan, practice_plan] to agree (pf)
+- [lesson_plan] to be lacking
+- [lesson_plan, practice_plan] to invite (pf)
+- [lesson_plan, practice_plan, practice_task] to refuse (pf)
+- [lesson_plan] to run out, end
+- [lesson_plan] wardrobe
+- [home_state, lesson_plan, practice_plan] whole, intact
+- [lesson_plan] woman
+- [practice_task] Из поездки он привёз странный ______ и альбо́м.
+- [practice_plan] Из поездки он привёз странный сувени́р и альбо́м.
+- [practice_plan] Стресс на работе влиял на сон и аппетит.
+- [practice_plan] Худшая привы́чка — пить ко́фе по́здно ве́чером.
+- [practice_plan] Чемода́н пришлось собирать ве́чером, снача́ла тихо.
+- [practice_plan] Это запас.
+- [practice_plan] Это кровать.
+- [home_state, practice_plan] Это половина.
+- [practice_plan] Это продавец.
+- [home_state, practice_plan] Это ремонт.
+- [practice_plan] Это человек.
+- [lesson_plan] догово́р
+- [lesson_plan] доста́точно
+- [lesson_plan] же́нщина
+- [practice_plan] завтра
+- [practice_plan] завтракать
+- [lesson_plan] запа́с
+- [home_state, practice_plan, practice_task] звонок
+- [lesson_plan] зе́ркало
+- [lesson_plan] изли́шек
+- [lesson_plan] ко́нчиться
+- [lesson_plan] комо́д
+- [lesson_plan] крова́ть
+- [lesson_plan] ла́мпа
+- [home_state, practice_plan] линейка
+- [lesson_plan] лю́ди
+- [home_state, practice_plan] медаль
+- [lesson_plan] мужчи́на
+- [lesson_plan] не хвата́ть
+- [lesson_plan] недоста́точно
+- [practice_plan, practice_task] оплачивать
+- [lesson_plan] отказа́ться
+- [home_state, practice_plan, practice_task] отправлять
+- [lesson_plan] по́лный
+- [home_state, practice_plan] покупка
+- [lesson_plan] полови́на
+- [lesson_plan, practice_task] пригласи́ть
+- [practice_plan] приглашение
+- [practice_plan, practice_task] приказ
+- [lesson_plan] пусто́й
+- [practice_plan] репетиция
+- [lesson_plan, practice_task] согласи́ться
+- [lesson_plan] сосе́д
+- [practice_plan, practice_task] справочный
+- [lesson_plan] це́лый
+- [lesson_plan] челове́к
+- [lesson_plan] шкаф
+
+## Day 321 — 56 new items
+- [lesson_plan, practice_plan] This is a premiere.
+- [lesson_plan, practice_plan] This is a prize.
+- [lesson_plan, practice_plan] This is an exercise.
+- [practice_task] ______ на встречу — плохая привы́чка.
+- [lesson_plan] applause
+- [lesson_plan] audience
+- [lesson_plan] contest
+- [lesson_plan] exercise
+- [lesson_plan] jury
+- [lesson_plan] notebook
+- [lesson_plan] notes, outline
+- [lesson_plan] performance
+- [lesson_plan] premiere
+- [lesson_plan] prize
+- [lesson_plan] repetition
+- [lesson_plan] sold-out
+- [lesson_plan] voting
+- [lesson_plan] winner
+- [practice_plan] Опа́здывать на встречу — плохая привы́чка.
+- [practice_task] У́тром ______ сильнее, а по́сле прогулки почти́ нет.
+- [practice_plan] У́тром трево́га сильнее, а по́сле прогулки почти́ нет.
+- [practice_task] Худшая ______ — пить ко́фе по́здно ве́чером.
+- [practice_plan] Это кошка.
+- [practice_plan] Это премьера.
+- [practice_plan] Это приз.
+- [practice_plan] Это упражнение.
+- [practice_task] Я ______ расписа́ние, но пото́м вспомнил но́мер платформы.
+- [practice_plan] Я забы́л расписа́ние, но пото́м вспомнил но́мер платформы.
+- [home_state, practice_plan] автобусный
+- [lesson_plan] аншла́г
+- [lesson_plan] аплодисме́нты
+- [practice_plan] большой
+- [lesson_plan] выступле́ние
+- [lesson_plan] голосова́ние
+- [home_state, practice_plan, practice_task] дешевле
+- [lesson_plan] доби́ться
+- [practice_plan] договор
+- [lesson_plan] жюри́
+- [home_state, practice_plan] закрепить
+- [practice_plan] звонить
+- [lesson_plan] ко́нкурс
+- [lesson_plan] конспе́кт
+- [lesson_plan] победи́тель
+- [lesson_plan] повторе́ние
+- [practice_plan, practice_task] поломка
+- [home_state, practice_plan] починить
+- [lesson_plan] премье́ра
+- [practice_plan, practice_task] пригласить
+- [lesson_plan] приз
+- [lesson_plan] пу́блика
+- [practice_plan, practice_task] согласиться
+- [lesson_plan] тетра́дь
+- [lesson_plan] трениро́вка
+- [lesson_plan] упражне́ние
+- [home_state, practice_plan] чтобы
+- [practice_plan] чёрный
+
+## Day 322 — 58 new items
+- [lesson_plan] She always worked.
+- [home_state, lesson_plan, practice_plan] This is a diagram.
+- [lesson_plan] This is a shelf.
+- [lesson_plan, practice_plan] This is an orchestra.
+- [practice_task] ______ произошла ве́чером, поэ́тому ма́стер придёт у́тром.
+- [lesson_plan] ballet
+- [lesson_plan, practice_plan] basket
+- [lesson_plan] conductor
+- [lesson_plan] dancer
+- [home_state, lesson_plan, practice_plan] diagram, scheme
+- [lesson_plan] opera
+- [lesson_plan] orchestra
+- [lesson_plan] part, detail
+- [home_state, lesson_plan, practice_plan] part, piece
+- [lesson_plan] screw, bolt
+- [lesson_plan, practice_plan] shelf
+- [lesson_plan, practice_plan] size
+- [lesson_plan] to assemble, collect
+- [home_state, lesson_plan, practice_plan] to do
+- [practice_task] Аппетит пропал, и ______ ухудшилось к вечеру.
+- [practice_plan] Аппетит пропал, и самочу́вствие ухудшилось к вечеру.
+- [practice_task] На ______ повязку меняли два раза в день.
+- [practice_plan] На травме повязку меняли два раза в день.
+- [practice_plan] Поло́мка произошла ве́чером, поэ́тому ма́стер придёт у́тром.
+- [practice_plan] Это анкета.
+- [practice_plan] Это оркестр.
+- [practice_plan] Это отец.
+- [home_state, practice_plan] Это схема.
+- [practice_task] Эту ______ не ремонтируют — то́лько заме́на.
+- [practice_plan] Эту дета́ль не ремонтируют — то́лько заме́на.
+- [lesson_plan] бале́т
+- [practice_plan, practice_task] букет
+- [lesson_plan] винт
+- [lesson_plan, practice_task] де́лать
+- [home_state, practice_plan, practice_task] делать
+- [lesson_plan] дета́ль
+- [practice_plan] дешёвый
+- [lesson_plan] дириже́р
+- [home_state, practice_plan, practice_task] заказ
+- [lesson_plan] корзи́на
+- [practice_plan] корзина
+- [lesson_plan] о́пера
+- [lesson_plan] орке́стр
+- [practice_plan] отказаться
+- [lesson_plan] паке́т
+- [lesson_plan] по́лка
+- [home_state, practice_plan] проверить
+- [lesson_plan] разме́р
+- [home_state, practice_plan, practice_task] ремонтировать
+- [home_state, practice_plan] сломанный
+- [lesson_plan] собра́ть
+- [practice_plan] столик
+- [lesson_plan] схе́ма
+- [lesson_plan] танцо́р
+- [home_state, lesson_plan, practice_plan] часть
+- [practice_plan, practice_task] шуметь
+- [practice_plan, practice_task] электричество
+- [lesson_plan] этике́тка
+
+## Day 323 — 79 new items
+- [lesson_plan] This is a color.
+- [lesson_plan, practice_plan] This is a dictionary.
+- [lesson_plan, practice_plan] This is a floor.
+- [lesson_plan, practice_plan] This is a review.
+- [lesson_plan] This is a shirt.
+- [lesson_plan, practice_plan] This is a ticket.
+- [practice_task] ______ на кухне оказался маленьким, но очень болезненным.
+- [lesson_plan] bicycle
+- [lesson_plan] building entrance
+- [lesson_plan] bus stop
+- [lesson_plan] color
+- [lesson_plan] critic
+- [lesson_plan] dictionary
+- [lesson_plan] dress
+- [lesson_plan] grammar
+- [lesson_plan] green
+- [lesson_plan] hotel
+- [lesson_plan] income, benefit
+- [lesson_plan] memorable
+- [lesson_plan] page
+- [lesson_plan] phrase
+- [lesson_plan] plane
+- [lesson_plan] reaction
+- [lesson_plan, practice_plan] red
+- [lesson_plan, practice_plan] shirt
+- [lesson_plan] skirt
+- [lesson_plan] small square, platform
+- [lesson_plan, practice_plan] sneakers
+- [lesson_plan] taxi
+- [lesson_plan] touching
+- [lesson_plan] white
+- [practice_task] В ______ приём без записи то́лько до десяти.
+- [practice_plan] В поликлинике приём без записи то́лько до десяти.
+- [practice_task] На стене появилась ______, и мы написали жалобу.
+- [practice_plan] На стене появилась тре́щина, и мы написали жалобу.
+- [practice_plan] Ожо́г на кухне оказался маленьким, но очень болезненным.
+- [practice_plan] Это билет.
+- [home_state, practice_plan] Это расписание.
+- [practice_plan] Это рецензия.
+- [practice_plan] Это словарь.
+- [practice_plan] Это этаж.
+- [lesson_plan] бе́лый
+- [home_state, practice_plan, practice_task] важнее
+- [lesson_plan] велосипе́д
+- [lesson_plan] гости́ница
+- [lesson_plan] грамма́тика
+- [lesson_plan] дохо́д
+- [lesson_plan] запомина́ющийся
+- [lesson_plan] зеле́ный
+- [home_state, practice_plan] комод
+- [practice_plan, practice_task] компания
+- [lesson_plan] кра́сный
+- [practice_plan] красный
+- [lesson_plan] кри́тик
+- [lesson_plan] кроссо́вки
+- [practice_plan] кроссовки
+- [practice_plan] наличные
+- [practice_plan, practice_task] неисправность
+- [lesson_plan] остано́вка
+- [home_state, practice_plan, practice_task] отключение
+- [lesson_plan] пла́тье
+- [lesson_plan] площа́дка
+- [lesson_plan] подъе́зд
+- [practice_plan, practice_task] пожелание
+- [lesson_plan] реа́кция
+- [lesson_plan] реце́нзия
+- [lesson_plan] руба́шка
+- [lesson_plan] самоле́т
+- [lesson_plan] слова́рь
+- [lesson_plan] страни́ца
+- [home_state, practice_plan] схема
+- [lesson_plan] такси́
+- [practice_plan] толпа
+- [lesson_plan] тро́гательный
+- [home_state, practice_plan] устранять
+- [lesson_plan] фра́за
+- [lesson_plan] цвет
+- [lesson_plan] эта́ж
+- [lesson_plan] ю́бка
+
+## Day 324 — 104 new items
+- [lesson_plan, practice_plan] After the exam session the student found a part-time job.
+- [lesson_plan, practice_plan] All summer he worked shift-tour for the promotion.
+- [lesson_plan, practice_plan] By the deadline the team didn't make it and stayed for overtime.
+- [lesson_plan, practice_plan] Dozens of CVs came for the new vacancy.
+- [lesson_plan, practice_plan] I passed the exam, but the term project is still in progress.
+- [lesson_plan, practice_plan] Lunch in the canteen is cheaper than cooking at home.
+- [lesson_plan, practice_plan] My shift schedule started with two night shifts.
+- [lesson_plan, practice_plan] On vacation I don't read work email.
+- [lesson_plan, practice_plan] The boss moved the meeting to Friday.
+- [lesson_plan, practice_plan] The seminar notes turned out shorter than the lecture.
+- [lesson_plan, practice_plan] The seniority was counted correctly, and the bonus came on time.
+- [lesson_plan] This is a duty.
+- [lesson_plan] This is a hat.
+- [lesson_plan, practice_plan] This is a shop.
+- [lesson_plan, practice_plan] This is a turn.
+- [lesson_plan, practice_plan] We sent the CV, but the interview was held only by phone.
+- [practice_task] ______ важнее, чем рабо́та по́сле одиннадцати.
+- [practice_task] ______ ма́стер положил на стол у окна.
+- [practice_task] ______ перенёс совеща́ние на пятницу.
+- [lesson_plan] back
+- [lesson_plan] belt
+- [lesson_plan] canteen
+- [lesson_plan] course (adj, term project)
+- [lesson_plan] dean
+- [lesson_plan] diploma
+- [lesson_plan] exam session
+- [lesson_plan] experience
+- [lesson_plan] experienced
+- [lesson_plan, practice_plan] gloves
+- [lesson_plan] hat
+- [lesson_plan] knowledge
+- [lesson_plan] lecture
+- [lesson_plan] librarian
+- [lesson_plan] office
+- [home_state, lesson_plan, practice_plan] pharmacy
+- [lesson_plan] qualification
+- [lesson_plan] reservation
+- [lesson_plan, practice_plan] scarf
+- [lesson_plan] scholarship
+- [lesson_plan] seminar
+- [lesson_plan] shift-work tour
+- [lesson_plan] shop
+- [lesson_plan] socks
+- [lesson_plan] straight
+- [lesson_plan] ticket clerk
+- [lesson_plan] ticket office
+- [lesson_plan] to book, reserve
+- [lesson_plan] to the left
+- [lesson_plan] to the right
+- [lesson_plan] turn
+- [home_state, practice_plan] Завтрак: каша, яйцо и чай.
+- [practice_plan] Здоро́вье важнее, чем рабо́та по́сле одиннадцати.
+- [practice_plan] Инструменты ма́стер положил на стол у окна.
+- [practice_plan] Нача́льник перенёс совеща́ние на пятницу.
+- [practice_task] По́сле ______ не было электричества во всём доме.
+- [practice_plan] По́сле аварии не было электричества во всём доме.
+- [practice_plan] Это магазин.
+- [practice_plan] Это поворот.
+- [home_state, practice_plan] Это правило.
+- [practice_plan] Это сад.
+- [lesson_plan] апте́ка
+- [home_state, practice_plan] аромат
+- [lesson_plan] библиоте́карь
+- [lesson_plan] бро́нь
+- [lesson_plan] брони́ровать
+- [lesson_plan] ва́хта
+- [lesson_plan] дека́н
+- [lesson_plan] дипло́м
+- [practice_plan] договариваться
+- [home_state, practice_plan] занавески
+- [home_state, practice_plan] зеркало
+- [lesson_plan] зна́ние
+- [lesson_plan] касси́р
+- [lesson_plan] квалифика́ция
+- [home_state, practice_plan] ковёр
+- [lesson_plan] курсово́й
+- [home_state, practice_plan, practice_task] кушать
+- [home_state, practice_plan] лампочка
+- [lesson_plan] ле́кция
+- [lesson_plan] магази́н
+- [lesson_plan] наза́д
+- [lesson_plan] нале́во
+- [lesson_plan] напра́во
+- [lesson_plan] носки́
+- [lesson_plan] о́пыт
+- [lesson_plan] о́пытный
+- [lesson_plan] о́фис
+- [lesson_plan] перча́тки
+- [practice_plan] перчатки
+- [lesson_plan] поворо́т
+- [practice_plan] покупать
+- [lesson_plan] пря́мо
+- [lesson_plan] реме́нь
+- [practice_plan] розетка
+- [practice_plan, practice_task] рыбалка
+- [lesson_plan] се́ссия
+- [lesson_plan] семина́р
+- [lesson_plan] стипе́ндия
+- [lesson_plan] столо́вая
+- [home_state, practice_plan] тарелка
+- [practice_plan] хозяюшка
+- [lesson_plan] ша́пка
+- [lesson_plan, practice_plan] шарф
+- [practice_plan, practice_task] шуруп
+
+## Day 325 — 63 new items
+- [lesson_plan] The apple is sweeter than the lemon.
+- [lesson_plan, practice_plan] This is an account.
+- [practice_task] ______ на выезде из города заняла почти́ час.
+- [lesson_plan] account
+- [lesson_plan] banner ad
+- [home_state, lesson_plan, practice_plan] fresher
+- [home_state, lesson_plan, practice_plan] healthier
+- [lesson_plan] network
+- [home_state, lesson_plan, practice_plan] paper
+- [lesson_plan] profile
+- [home_state, lesson_plan, practice_plan] scissors
+- [home_state, lesson_plan, practice_plan] softer
+- [lesson_plan] subscriber
+- [lesson_plan] subscription
+- [lesson_plan] sweeter
+- [lesson_plan] tape
+- [lesson_plan] tastier
+- [lesson_plan] to cut
+- [home_state, lesson_plan, practice_plan] to hold
+- [practice_task] ts
+- [practice_task] К ______ кома́нда не успела и осталась на переработку.
+- [practice_plan] К дедлайну кома́нда не успела и осталась на переработку.
+- [practice_task] Мой гра́фик ______ начался с двух ночных.
+- [practice_plan] Мой гра́фик смен начался с двух ночных.
+- [practice_task] Она́ ______ душ у́тром.
+- [practice_plan] Про́бка на выезде из города заняла почти́ час.
+- [practice_task] Снизу шум, похоже, сломан ______ воды.
+- [practice_plan] Снизу шум, похоже, сломан счётчик воды.
+- [practice_plan] Утром кошка на окне.
+- [practice_plan] Это аккаунт.
+- [home_state, practice_plan] Это заявка.
+- [home_state, practice_plan] Это скидка.
+- [lesson_plan] акка́унт
+- [lesson_plan] ба́ннер
+- [home_state, practice_plan] ботинки
+- [lesson_plan] бума́га
+- [lesson_plan] вкусне́е
+- [home_state, practice_plan, practice_task] двигатель
+- [practice_plan] дежурство
+- [lesson_plan] держа́ть
+- [home_state, practice_plan] держать
+- [lesson_plan] здорове́е
+- [home_state, practice_plan] здоровее
+- [home_state, practice_plan] колесо
+- [practice_plan] комплимент
+- [lesson_plan] мя́гче
+- [home_state, practice_plan] нажать
+- [lesson_plan] но́жницы
+- [home_state, practice_plan] повар
+- [practice_plan, practice_task] поведение
+- [lesson_plan] подпи́ска
+- [lesson_plan] подпи́счик
+- [practice_plan] покупатель
+- [practice_plan] полка
+- [lesson_plan] про́филь
+- [practice_plan] продавать
+- [lesson_plan] ре́зать
+- [lesson_plan] свеже́е
+- [home_state, practice_plan] свежее
+- [lesson_plan] сеть
+- [lesson_plan] скотч
+- [lesson_plan] сла́ще
+- [practice_plan] тормоз
+
+## Day 326 — 70 new items
+- [home_state, lesson_plan, practice_plan] This is a channel.
+- [lesson_plan, practice_plan] This is a post.
+- [lesson_plan, practice_plan] This is a signal.
+- [lesson_plan, practice_plan] This is our friend.
+- [practice_task] ______ ещё действует, претензию мо́жно не писать.
+- [practice_task] ______ срочной замены стоит вдвое дороже.
+- [lesson_plan] broadcast
+- [lesson_plan] channel
+- [lesson_plan] click
+- [lesson_plan] comment
+- [lesson_plan] dangerously
+- [lesson_plan] hashtag
+- [lesson_plan, practice_plan, practice_task] his; its
+- [lesson_plan] like
+- [lesson_plan] me
+- [lesson_plan] news item
+- [home_state, lesson_plan, practice_plan] our
+- [lesson_plan] post
+- [home_state, lesson_plan, practice_plan] protection
+- [lesson_plan] reach
+- [lesson_plan] safely
+- [lesson_plan, practice_plan] signal, alert
+- [lesson_plan] trend
+- [lesson_plan] warning
+- [lesson_plan] you
+- [practice_task] В ______ я не читаю рабочую почту.
+- [practice_task] В мастерско́й сказали: ______ займёт три дня́.
+- [practice_plan] В мастерско́й сказали: ремо́нт займёт три дня́.
+- [practice_plan] В о́тпуске я не читаю рабочую почту.
+- [home_state, practice_plan] Гара́нтия ещё действует, претензию мо́жно не писать.
+- [practice_task] Резюме́ отправили, но ______ провели то́лько по телефону.
+- [practice_plan] Резюме́ отправили, но собесе́дование провели то́лько по телефону.
+- [practice_plan] Услу́га срочной замены стоит вдвое дороже.
+- [home_state, practice_plan] Это задание.
+- [home_state, practice_plan] Это канал.
+- [practice_plan] Это наш друг.
+- [practice_plan] Это поезд.
+- [practice_plan] Это пост.
+- [practice_plan] Это сигнал.
+- [practice_plan] адрес
+- [lesson_plan] аудито́рия
+- [lesson_plan] безопа́сно
+- [home_state, practice_plan] больше
+- [home_state, practice_plan] бумага
+- [practice_plan] вечеринка
+- [practice_plan] встреча
+- [home_state, practice_plan] дата
+- [lesson_plan] его́
+- [lesson_plan] защи́та
+- [lesson_plan] кана́л
+- [lesson_plan] клик
+- [lesson_plan] коммента́рий
+- [lesson_plan] лайк
+- [lesson_plan] меня́
+- [home_state, lesson_plan, practice_plan] наш
+- [lesson_plan] но́вость
+- [lesson_plan] опа́сно
+- [lesson_plan] охва́т
+- [lesson_plan] переда́ча
+- [lesson_plan] пост
+- [lesson_plan] предупрежде́ние
+- [practice_plan, practice_task] причина
+- [home_state, practice_plan, practice_task] прокол
+- [practice_plan, practice_task] свидание
+- [lesson_plan, practice_task] сигна́л
+- [home_state, practice_plan] счастливее
+- [lesson_plan] тебя́
+- [lesson_plan] тренд
+- [lesson_plan] хеште́г
+- [practice_plan, practice_task] шина
+
+## Day 327 — 69 new items
+- [lesson_plan] Anton (given name)
+- [lesson_plan] England
+- [lesson_plan, practice_plan] This is a passenger.
+- [lesson_plan, practice_plan] This is an interview.
+- [lesson_plan] This is the party.
+- [practice_task] ______ в трубе устранили за час, и ку́хня снова работает.
+- [practice_task] ______ воды в субботу перенесли на у́тро.
+- [practice_task] ______ посчитали правильно, и пре́мия пришла́ вовремя.
+- [lesson_plan] almost
+- [lesson_plan] brother
+- [lesson_plan, practice_plan] cake
+- [lesson_plan] date, appointment
+- [lesson_plan, practice_plan] dishes
+- [lesson_plan] editor
+- [lesson_plan, practice_plan] flowers
+- [lesson_plan, practice_plan] gift
+- [lesson_plan] interview
+- [lesson_plan] it (neuter subject pronoun)
+- [lesson_plan] journalist
+- [lesson_plan] of course
+- [lesson_plan] passenger
+- [lesson_plan] reporter
+- [lesson_plan] respect
+- [lesson_plan, practice_plan, practice_task] table
+- [lesson_plan] they
+- [lesson_plan] to gather, to plan to
+- [lesson_plan] to mention
+- [home_state, lesson_plan, practice_plan] to remind
+- [lesson_plan] А́нглия
+- [lesson_plan] Анто́н
+- [practice_task] На новую ______ пришли десятки резюме́.
+- [practice_plan] На новую вакансию пришли десятки резюме́.
+- [home_state, practice_plan] Отключе́ние воды в субботу перенесли на у́тро.
+- [practice_task] Откры́тый ______ рабо́тает у́тром.
+- [practice_plan] Стаж посчитали правильно, и пре́мия пришла́ вовремя.
+- [practice_plan] Течь в трубе устранили за час, и ку́хня снова работает.
+- [practice_task] Утром кошка на ______.
+- [practice_plan] Это интервью.
+- [practice_plan] Это пассажир.
+- [practice_plan, practice_task] бабушка
+- [practice_plan] гостеприимство
+- [practice_plan] если
+- [lesson_plan] журнали́ст
+- [lesson_plan] интервью́
+- [lesson_plan] коне́чно
+- [home_state, practice_plan] мягче
+- [lesson_plan] напо́мнить
+- [home_state, practice_plan] напомнить
+- [home_state, practice_plan] ножницы
+- [home_state, practice_plan] обещание
+- [lesson_plan] они́
+- [lesson_plan] оно́
+- [practice_plan] паспорт
+- [lesson_plan] пассажи́р
+- [lesson_plan, practice_task] пода́рок
+- [practice_plan, practice_task] подарок
+- [lesson_plan, practice_task] посу́да
+- [lesson_plan] почти́
+- [practice_plan] продажа
+- [lesson_plan] реда́ктор
+- [lesson_plan] репорта́ж
+- [lesson_plan] репорте́р
+- [lesson_plan] собира́ться
+- [practice_plan, practice_task] сравнить
+- [lesson_plan, practice_plan] стол
+- [lesson_plan, practice_plan, practice_task] торт
+- [lesson_plan] уваже́ние
+- [lesson_plan] упомина́ть
+- [lesson_plan, practice_task] цветы́
+
+## Day 328 — 57 new items
+- [lesson_plan, practice_plan] This is a poll.
+- [lesson_plan, practice_plan] This is the airport.
+- [lesson_plan, practice_plan] This is the schedule.
+- [practice_task] ______ в регистратуру двигалась медленно.
+- [practice_task] ______ не напечатали, и за́пись пришлось отмени́ть.
+- [lesson_plan] airplane
+- [lesson_plan] airport
+- [lesson_plan] arrival
+- [lesson_plan] brand
+- [lesson_plan] delay, lateness
+- [lesson_plan] departure
+- [lesson_plan] discussion
+- [lesson_plan, practice_plan, practice_task] my; mine
+- [lesson_plan] poll
+- [lesson_plan] rating
+- [lesson_plan] sponsor
+- [home_state, lesson_plan, practice_plan] time
+- [lesson_plan] to fly
+- [lesson_plan] train attendant
+- [lesson_plan] transfer
+- [lesson_plan] your
+- [practice_task] Всё ле́то он работал ______ ра́ди повышения.
+- [practice_plan] Всё ле́то он работал вахтой ра́ди повышения.
+- [practice_task] Завтрак: каша, ______ и чай.
+- [practice_plan] Кошка в комнате, на кровати.
+- [practice_plan] О́чередь в регистратуру двигалась медленно.
+- [practice_task] По́сле ______ студе́нт устроился на подработку.
+- [practice_plan] По́сле сессии студе́нт устроился на подработку.
+- [practice_plan] Тало́н не напечатали, и за́пись пришлось отмени́ть.
+- [practice_task] Это ______ друг.
+- [practice_plan] Это аэропорт.
+- [practice_plan] Это опрос.
+- [home_state, practice_plan] Это шаг.
+- [lesson_plan] аэропо́рт
+- [lesson_plan] бренд
+- [lesson_plan, practice_task] вре́мя
+- [home_state, practice_plan, practice_task] время
+- [practice_plan] дедушка
+- [home_state, practice_plan, practice_task] дело
+- [lesson_plan] диску́ссия
+- [lesson_plan] лете́ть
+- [home_state, practice_plan] меню
+- [lesson_plan, practice_plan] мой
+- [lesson_plan] опозда́ние
+- [lesson_plan] опро́с
+- [home_state, practice_plan] осторожно
+- [lesson_plan] отправле́ние
+- [lesson_plan] переса́дка
+- [lesson_plan] прибы́тие
+- [lesson_plan] проводни́к
+- [practice_plan] размер
+- [lesson_plan] ре́йтинг
+- [practice_plan] рубашка
+- [lesson_plan] спо́нсор
+- [lesson_plan] твой
+- [practice_plan, practice_task] цветы
+- [home_state, practice_plan] целый
+
+## Day 329 — 72 new items
+- [lesson_plan] (it) pleases
+- [lesson_plan] Spain
+- [lesson_plan] This is a child.
+- [lesson_plan, practice_plan] This is a family.
+- [lesson_plan, practice_plan] This is an acquaintance.
+- [lesson_plan, practice_plan] This is our brother.
+- [practice_task] ______ поставьте здесь, а квитанцию сохраните.
+- [practice_task] ______ с семинара оказался коро́че, чем ле́кция.
+- [lesson_plan] acquaintance
+- [lesson_plan, practice_plan] blue
+- [lesson_plan] boy
+- [lesson_plan, practice_plan, practice_task] child
+- [lesson_plan] daughter
+- [lesson_plan] family
+- [lesson_plan] family (adjective)
+- [lesson_plan] female relative
+- [lesson_plan] friends
+- [lesson_plan] granddaughter
+- [lesson_plan] grandson
+- [lesson_plan] husband
+- [lesson_plan] new
+- [lesson_plan] relative
+- [lesson_plan] sister
+- [lesson_plan] small; little
+- [lesson_plan] son
+- [lesson_plan] wife
+- [practice_task] Для ______ нужны два документа и ко́пия паспорта.
+- [home_state, practice_plan] Для справки нужны два документа и ко́пия паспорта.
+- [practice_task] Зачёт я закрыл, а ______ прое́кт ещё в работе.
+- [practice_plan] Зачёт я закрыл, а курсово́й прое́кт ещё в работе.
+- [lesson_plan] Испа́ния
+- [practice_plan] Конспе́кт с семинара оказался коро́че, чем ле́кция.
+- [home_state, practice_plan] Мария
+- [practice_task] Мы очень долго ждали у лунки, но ______ не шла.
+- [practice_plan] Мы очень долго ждали у лунки, но рыба не шла.
+- [practice_task] Однажды ______ мы с другом ехали на реку.
+- [practice_plan] Однажды зимой мы с другом ехали на реку.
+- [practice_plan] По́дпись поставьте здесь, а квитанцию сохраните.
+- [practice_plan] Это знакомый.
+- [practice_plan] Это наш брат.
+- [practice_plan] Это семья.
+- [practice_plan] Я встаю́ у́тром.
+- [practice_plan] Я пишу́ ручко́й на бума́ге.
+- [home_state, practice_plan] аккуратно
+- [home_state, practice_plan] вкусно
+- [lesson_plan] вну́чка
+- [lesson_plan] внук
+- [lesson_plan] дочь
+- [lesson_plan] друзья́
+- [practice_plan] его
+- [lesson_plan] жена́
+- [practice_plan, practice_task] закуска
+- [lesson_plan] знако́мый
+- [lesson_plan] ма́ленький
+- [lesson_plan] ма́льчик
+- [lesson_plan] муж
+- [practice_plan, practice_task] напиток
+- [lesson_plan] но́вый
+- [lesson_plan] нра́вится
+- [practice_plan, practice_task] посуда
+- [practice_plan] пылесос
+- [lesson_plan] ребе́нок
+- [practice_plan] ребёнок
+- [lesson_plan] ро́дственник
+- [lesson_plan] ро́дственница
+- [lesson_plan] семе́йный
+- [lesson_plan] семья́
+- [lesson_plan] сестра́
+- [lesson_plan] си́ний
+- [practice_plan] синий
+- [lesson_plan] сын
+- [home_state, practice_plan] тревожнее
+
+## Day 330 — 46 new items
+- [lesson_plan, practice_plan] This is a stereotype.
+- [lesson_plan, practice_plan] This is enmity.
+- [practice_task] ______ за перево́д оказалась сли́шком высокой.
+- [practice_task] ______ пришли курьером, упако́вка была́ целая.
+- [lesson_plan] bias
+- [lesson_plan] closedness
+- [lesson_plan] distrust
+- [lesson_plan] enmity
+- [lesson_plan] hostility
+- [lesson_plan] prejudice
+- [lesson_plan] stereotype
+- [lesson_plan] superstition, bias
+- [lesson_plan] suspiciousness
+- [practice_plan] Коми́ссия за перево́д оказалась сли́шком высокой.
+- [practice_task] Обе́д в ______ стоит деше́вле, чем до́ма гото́вить.
+- [practice_plan] Обе́д в столовой стоит деше́вле, чем до́ма гото́вить.
+- [practice_plan] Посылку пришли курьером, упако́вка была́ целая.
+- [practice_task] Потом была дорога домой: холодная, но очень ______.
+- [practice_plan] Это вражда.
+- [practice_plan] Это готово.
+- [practice_task] Это наш ______.
+- [practice_plan] Это решение.
+- [home_state, practice_plan] Это средство.
+- [practice_plan] Это стереотип.
+- [practice_plan] Это услуга.
+- [home_state, practice_plan] аптека
+- [home_state, practice_plan] больница
+- [home_state, practice_plan] веселее
+- [lesson_plan] вражда́
+- [lesson_plan] вражде́бность
+- [home_state, practice_plan, practice_task] голодный
+- [home_state, practice_plan] губка
+- [lesson_plan] закры́тость
+- [home_state, practice_plan] защита
+- [lesson_plan] недове́рие
+- [practice_plan] песня
+- [lesson_plan] подозри́тельность
+- [lesson_plan] предвзя́тость
+- [lesson_plan] предрассу́док
+- [lesson_plan] предубежде́ние
+- [practice_plan, practice_task] сигнал
+- [home_state, practice_plan] спальня
+- [practice_plan] средство
+- [lesson_plan] стереоти́п
+- [practice_plan] танцевать
+- [practice_plan] уладить

@@ -1,0 +1,409 @@
+{
+ "window": "301-330",
+ "packs": {
+  "ru": {
+   "offer_days": 30,
+   "unique_offer_units": 13,
+   "offer_unit_ids": [
+    "ru.unit.a1.personal-details-07",
+    "ru.unit.a1.personal-details-09",
+    "ru.unit.on-ramp.classroom-02",
+    "ru.unit.on-ramp.cyrillic-k-e-n-s",
+    "ru.unit.on-ramp.cyrillic-l-z-zh-i",
+    "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+    "ru.unit.on-ramp.cyrillic-stress-review",
+    "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+    "ru.unit.on-ramp.cyrillic-ya-eh-f",
+    "ru.unit.on-ramp.everyday-02",
+    "ru.unit.on-ramp.greetings-02",
+    "ru.unit.on-ramp.numbers-02",
+    "ru.unit.on-ramp.self-introduction-02"
+   ],
+   "offer_max_consecutive_same_unit": 2,
+   "offer_max_run_unit": "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+   "offer_total_due_first": 1370,
+   "offer_total_due_last": 1521,
+   "due_series_daily": [
+    [
+     301,
+     1370
+    ],
+    [
+     302,
+     1371
+    ],
+    [
+     303,
+     1382
+    ],
+    [
+     304,
+     1386
+    ],
+    [
+     305,
+     1390
+    ],
+    [
+     306,
+     1395
+    ],
+    [
+     307,
+     1401
+    ],
+    [
+     308,
+     1404
+    ],
+    [
+     309,
+     1413
+    ],
+    [
+     310,
+     1420
+    ],
+    [
+     311,
+     1422
+    ],
+    [
+     312,
+     1426
+    ],
+    [
+     313,
+     1431
+    ],
+    [
+     314,
+     1436
+    ],
+    [
+     315,
+     1440
+    ],
+    [
+     316,
+     1443
+    ],
+    [
+     317,
+     1448
+    ],
+    [
+     318,
+     1459
+    ],
+    [
+     319,
+     1463
+    ],
+    [
+     320,
+     1469
+    ],
+    [
+     321,
+     1474
+    ],
+    [
+     322,
+     1479
+    ],
+    [
+     323,
+     1488
+    ],
+    [
+     324,
+     1493
+    ],
+    [
+     325,
+     1495
+    ],
+    [
+     326,
+     1498
+    ],
+    [
+     327,
+     1506
+    ],
+    [
+     328,
+     1511
+    ],
+    [
+     329,
+     1518
+    ],
+    [
+     330,
+     1521
+    ]
+   ],
+   "plan_serves": 1210,
+   "plan_kinds": {
+    "review": 915,
+    "introduction": 295
+   },
+   "unique_practice_items_window": 1036,
+   "unique_items_chain_1_330": 4540,
+   "top_repeated": [
+    [
+     "ru.contrast.palatalization.brat:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.palatalization.luk:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.stress.muka:phonologicaldiscrimination",
+     28
+    ],
+    [
+     "ru.orth.cyrillic.eh#orthography-recognition",
+     24
+    ],
+    [
+     "ru.orth.cyrillic.z#orthography-recognition",
+     24
+    ],
+    [
+     "ru.orth.cyrillic.a#orthography-recognition",
+     11
+    ],
+    [
+     "ru.contrast.voicing.bp#phonological-discrimination",
+     5
+    ],
+    [
+     "ru.contrast.voicing.gk#phonological-discrimination",
+     5
+    ],
+    [
+     "ru.contrast.voicing.dt#phonological-discrimination",
+     5
+    ],
+    [
+     "ru.orth.cyrillic.zh#orthography-recognition",
+     4
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 12,
+   "days_with_repeat_gt2": null
+  },
+  "ja": {
+   "offer_days": 30,
+   "unique_offer_units": 23,
+   "offer_unit_ids": [
+    "ja.unit.admin-appointments",
+    "ja.unit.body-checkup",
+    "ja.unit.body-clinic-visit2",
+    "ja.unit.body-prevention",
+    "ja.unit.body-recovery",
+    "ja.unit.body-sleep",
+    "ja.unit.body-symptoms",
+    "ja.unit.city-city-hall",
+    "ja.unit.city-clock",
+    "ja.unit.city-time-this",
+    "ja.unit.comm-explain",
+    "ja.unit.comm-how-to",
+    "ja.unit.comm-language-class",
+    "ja.unit.food-cooking-verbs",
+    "ja.unit.food-seasonings",
+    "ja.unit.food-tastes",
+    "ja.unit.kana-hiragana-dakuten",
+    "ja.unit.kana-hiragana-youon",
+    "ja.unit.transport-near-far",
+    "ja.unit.transport-roads-crossings",
+    "ja.unit.transport-timetable-speed",
+    "ja.unit.transport-train-lines",
+    "ja.unit.transport-travel-airport"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ja.unit.transport-near-far",
+   "offer_total_due_first": 1430,
+   "offer_total_due_last": 1567,
+   "due_series_daily": [
+    [
+     301,
+     1430
+    ],
+    [
+     302,
+     1430
+    ],
+    [
+     303,
+     1438
+    ],
+    [
+     304,
+     1448
+    ],
+    [
+     305,
+     1454
+    ],
+    [
+     306,
+     1462
+    ],
+    [
+     307,
+     1466
+    ],
+    [
+     308,
+     1472
+    ],
+    [
+     309,
+     1481
+    ],
+    [
+     310,
+     1483
+    ],
+    [
+     311,
+     1481
+    ],
+    [
+     312,
+     1484
+    ],
+    [
+     313,
+     1487
+    ],
+    [
+     314,
+     1490
+    ],
+    [
+     315,
+     1492
+    ],
+    [
+     316,
+     1496
+    ],
+    [
+     317,
+     1495
+    ],
+    [
+     318,
+     1500
+    ],
+    [
+     319,
+     1496
+    ],
+    [
+     320,
+     1502
+    ],
+    [
+     321,
+     1511
+    ],
+    [
+     322,
+     1517
+    ],
+    [
+     323,
+     1520
+    ],
+    [
+     324,
+     1528
+    ],
+    [
+     325,
+     1535
+    ],
+    [
+     326,
+     1543
+    ],
+    [
+     327,
+     1549
+    ],
+    [
+     328,
+     1557
+    ],
+    [
+     329,
+     1561
+    ],
+    [
+     330,
+     1567
+    ]
+   ],
+   "plan_serves": 1200,
+   "plan_kinds": {
+    "review": 900,
+    "introduction": 300
+   },
+   "unique_practice_items_window": 976,
+   "unique_items_chain_1_330": 4637,
+   "top_repeated": [
+    [
+     "ja.lex.city.shina#comprehension-listening",
+     30
+    ],
+    [
+     "ja.lex.city.tenpo#recall-meaning",
+     30
+    ],
+    [
+     "ja.lex.admin.maichi:recallmeaning",
+     30
+    ],
+    [
+     "ja.lex.admin.yoyaku-jima:recallmeaning",
+     30
+    ],
+    [
+     "ja.kanji.admin.hen:orthographyrecognition",
+     9
+    ],
+    [
+     "ja.kanji.admin.kai:orthographyrecognition",
+     5
+    ],
+    [
+     "ja.orth.kata.ni#orthography-recognition",
+     3
+    ],
+    [
+     "ja.orth.kata.ne#orthography-recognition",
+     3
+    ],
+    [
+     "ja.orth.hira.nyo#orthography-recognition",
+     2
+    ],
+    [
+     "ja.sent.a2sup.health.06:productionwriting",
+     2
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 8,
+   "days_with_repeat_gt2": null
+  }
+ }
+}

@@ -1,0 +1,1812 @@
+{
+ "FIX-M3 addendum-4 RU rows (FIX-M10-CONTENT-RU-002 UNLANDED, board-blocked; RU HEAD == published 0.5.6 — exposure month 8)": {
+  "Добро́ (greeting stress)": {
+   "string": "Добро́",
+   "mode": "substr",
+   "total_hits": 7,
+   "days": [
+    314,
+    315,
+    318,
+    320,
+    329
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "314": 1,
+     "315": 2,
+     "318": 1,
+     "320": 2,
+     "329": 1
+    }
+   }
+  },
+  "добро́ (lower)": {
+   "string": "добро́",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "тяжелее́": {
+   "string": "тяжелее́",
+   "mode": "exact",
+   "total_hits": 16,
+   "days": [
+    306,
+    307,
+    309,
+    311,
+    316,
+    318,
+    319,
+    320
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "306": 2,
+     "307": 2,
+     "309": 2,
+     "311": 2,
+     "316": 2,
+     "318": 2,
+     "319": 2,
+     "320": 2
+    }
+   }
+  },
+  "трина́дцать": {
+   "string": "трина́дцать",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "Хорошее утро (calque)": {
+   "string": "Хорошее утро",
+   "mode": "substr",
+   "total_hits": 20,
+   "days": [
+    309,
+    310,
+    312,
+    313,
+    314,
+    317,
+    318,
+    320,
+    323,
+    324,
+    325,
+    327,
+    328,
+    330
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "309": 2,
+     "310": 3,
+     "312": 1,
+     "313": 4,
+     "314": 1,
+     "317": 1,
+     "318": 1,
+     "320": 1,
+     "323": 1,
+     "324": 1,
+     "325": 1,
+     "327": 1,
+     "328": 1,
+     "330": 1
+    }
+   }
+  },
+  "обе́д (wrong-stress surface)": {
+   "string": "обе́д",
+   "mode": "exact",
+   "total_hits": 10,
+   "days": [
+    302,
+    306,
+    313,
+    318,
+    320
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "302": 2,
+     "306": 2,
+     "313": 2,
+     "318": 2,
+     "320": 2
+    }
+   }
+  },
+  "в ку́хне (preposition)": {
+   "string": "в ку́хне",
+   "mode": "substr",
+   "total_hits": 29,
+   "days": [
+    302,
+    303,
+    304,
+    306,
+    308,
+    309,
+    312,
+    313,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    324,
+    325,
+    328,
+    329
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "302": 3,
+     "303": 3,
+     "304": 1,
+     "306": 1,
+     "308": 1,
+     "309": 3,
+     "312": 1,
+     "313": 1,
+     "315": 1,
+     "316": 2,
+     "317": 2,
+     "318": 3,
+     "319": 1,
+     "320": 2,
+     "324": 1,
+     "325": 1,
+     "328": 1,
+     "329": 1
+    }
+   }
+  },
+  "плате́ж": {
+   "string": "плате́ж",
+   "mode": "exact",
+   "total_hits": 68,
+   "days": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    328,
+    329,
+    330
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "301": 4,
+     "302": 8,
+     "303": 4,
+     "304": 14,
+     "305": 6,
+     "306": 6,
+     "307": 2,
+     "328": 8,
+     "329": 8,
+     "330": 8
+    }
+   }
+  },
+  "сче́т": {
+   "string": "сче́т",
+   "mode": "exact",
+   "total_hits": 74,
+   "days": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    315,
+    322,
+    328,
+    329,
+    330
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "301": 4,
+     "302": 8,
+     "303": 4,
+     "304": 14,
+     "305": 6,
+     "306": 6,
+     "307": 2,
+     "315": 2,
+     "322": 2,
+     "328": 10,
+     "329": 8,
+     "330": 8
+    }
+   }
+  },
+  "прие́мная": {
+   "string": "прие́мная",
+   "mode": "exact",
+   "total_hits": 10,
+   "days": [
+    317,
+    318
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "317": 4,
+     "318": 6
+    }
+   }
+  },
+  "короче́": {
+   "string": "короче́",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "слаще́": {
+   "string": "слаще́",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "я́иц": {
+   "string": "я́иц",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "врачи́ха (register)": {
+   "string": "врачи́ха",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "вы́берите": {
+   "string": "вы́берите",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "побе́да (served wrong)": {
+   "string": "побе́да",
+   "mode": "exact",
+   "total_hits": 2,
+   "days": [
+    305
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "305": 2
+    }
+   }
+  },
+  "а́кция": {
+   "string": "а́кция",
+   "mode": "exact",
+   "total_hits": 13,
+   "days": [
+    307,
+    308,
+    316
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "307": 4,
+     "308": 7,
+     "316": 2
+    }
+   }
+  },
+  "непри́вычно": {
+   "string": "непри́вычно",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "при́вычно": {
+   "string": "при́вычно",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "хо́лодное (wrong for холодное)": {
+   "string": "хо́лодное",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "ябло́ко (wrong for я́блоко)": {
+   "string": "ябло́ко",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "го́стья (wrong lexeme for гость)": {
+   "string": "го́стья",
+   "mode": "exact",
+   "total_hits": 4,
+   "days": [
+    314,
+    324
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "314": 2,
+     "324": 2
+    }
+   }
+  },
+  "пи́ем (non-form for пьём)": {
+   "string": "пи́ем",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "и́наче (dual-accent headword served verbatim)": {
+   "string": "и́наче",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "еще́ (served for ещё)": {
+   "string": "еще́",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "за́висит (wrong for зависит)": {
+   "string": "за́висит",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "по́может (wrong for поможет)": {
+   "string": "по́может",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "поме́шает (wrong for помешает)": {
+   "string": "поме́шает",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "Вечеро́м (wrong for вечером)": {
+   "string": "Вечеро́м",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "выхо́дные (wrong for выходны́е; homograph caution)": {
+   "string": "выхо́дные",
+   "mode": "substr",
+   "total_hits": 8,
+   "days": [
+    303,
+    305,
+    316
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "303": 4,
+     "305": 2,
+     "316": 2
+    }
+   }
+  },
+  "Это ______ да. (ungrammatical template)": {
+   "string": "Это ______ да.",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "крова́ть (transposition of кровать)": {
+   "string": "кров́ать",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "Се́годня (sentence-template stress)": {
+   "string": "Се́егодня",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "обяза́нности (wrong for обя́занности)": {
+   "string": "обяза́нности",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "де́длайн (wrong for дедла́йн)": {
+   "string": "де́длайн",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  }
+ },
+ "M9-D-001/002 (RU stress rows, in RU-002 scope, unlanded — exposure month 3)": {
+  "Вечеро́м (M9-D-001 sentence template)": {
+   "string": "Вечеро́м",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "со́звон (M9-D-002)": {
+   "string": "со́звон",
+   "mode": "substr",
+   "total_hits": 2,
+   "days": [
+    316
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "316": 2
+    }
+   }
+  }
+ },
+ "M9-D-003..018 (JA lexicon/entries rows — NO FIX LANE EXISTS (queue gap found M11); M9-D-015 is a class not a string — exposure month 3)": {
+  "ぐちょう (M9-D-003 voicing)": {
+   "string": "ぐちょう",
+   "mode": "substr",
+   "total_hits": 16,
+   "days": [
+    320,
+    323
+   ],
+   "per_day": {
+    "ja": {
+     "320": 8,
+     "323": 8
+    },
+    "ru": {}
+   }
+  },
+  "れいしゅうしょを (M9-D-004)": {
+   "string": "れいしゅうしょを",
+   "mode": "substr",
+   "total_hits": 36,
+   "days": [
+    329,
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "329": 24,
+     "330": 12
+    },
+    "ru": {}
+   }
+  },
+  "がんこう (M9-D-005 voicing)": {
+   "string": "がんこう",
+   "mode": "substr",
+   "total_hits": 16,
+   "days": [
+    323,
+    326
+   ],
+   "per_day": {
+    "ja": {
+     "323": 8,
+     "326": 8
+    },
+    "ru": {}
+   }
+  },
+  "ねんじ の みまい (M9-D-006)": {
+   "string": "ねんじ の みまい",
+   "mode": "substr",
+   "total_hits": 25,
+   "days": [
+    323,
+    326
+   ],
+   "per_day": {
+    "ja": {
+     "323": 13,
+     "326": 12
+    },
+    "ru": {}
+   }
+  },
+  "ゆびんきょくで (M9-D-007)": {
+   "string": "ゆびんきょくで",
+   "mode": "substr",
+   "total_hits": 12,
+   "days": [
+    328
+   ],
+   "per_day": {
+    "ja": {
+     "328": 12
+    },
+    "ru": {}
+   }
+  },
+  "あんしょ を だしました (M9-D-008)": {
+   "string": "あんしょ を だしました",
+   "mode": "substr",
+   "total_hits": 25,
+   "days": [
+    325,
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "325": 13,
+     "330": 12
+    },
+    "ru": {}
+   }
+  },
+  "ほうもんしょ (M9-D-009/010 non-word)": {
+   "string": "ほうもんしょ",
+   "mode": "substr",
+   "total_hits": 29,
+   "days": [
+    325,
+    326,
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "325": 8,
+     "326": 13,
+     "330": 8
+    },
+    "ru": {}
+   }
+  },
+  "いんかんしょう (M9-D-011 truncation)": {
+   "string": "いんかんしょう",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "がんかじょう (M9-D-012 inserted か)": {
+   "string": "がんかじょう",
+   "mode": "substr",
+   "total_hits": 8,
+   "days": [
+    326
+   ],
+   "per_day": {
+    "ja": {
+     "326": 8
+    },
+    "ru": {}
+   }
+  },
+  "ちゅうおみまい (M9-D-013 truncation)": {
+   "string": "ちゅうおみまい",
+   "mode": "substr",
+   "total_hits": 8,
+   "days": [
+    326
+   ],
+   "per_day": {
+    "ja": {
+     "326": 8
+    },
+    "ru": {}
+   }
+  },
+  "しょうかいじょ を かきました (M9-D-014)": {
+   "string": "しょうかいじょ を かきました",
+   "mode": "substr",
+   "total_hits": 13,
+   "days": [
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "330": 13
+    },
+    "ru": {}
+   }
+  },
+  "とうきょとどけ (M9-D-016/017 non-word)": {
+   "string": "とうきょとどけ",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "よろん の ぶんこう (M9-D-018)": {
+   "string": "よろん の ぶんこう",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  }
+ },
+ "FIX-M5-CONTENT-JA-001 (SHIPPED 490471f9 — prove ZERO)": {
+  "きいて ならいます": {
+   "string": "きいて ならいます",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "みばい": {
+   "string": "みばい",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "やくばで じゅうしょを とどけます。": {
+   "string": "やくばで じゅうしょを とどけます。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "あっぷ (standalone)": {
+   "string": "あっぷ",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "めっせー (standalone)": {
+   "string": "めっせー",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "いんとねーしょん": {
+   "string": "いんとねーしょん",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "せいおん": {
+   "string": "せいおん",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "ぎゃ (known-limit row)": {
+   "string": "ぎゃ",
+   "mode": "exact",
+   "total_hits": 39,
+   "days": [
+    301,
+    309,
+    317,
+    318,
+    319,
+    321,
+    322,
+    324,
+    327,
+    328,
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "301": 3,
+     "309": 3,
+     "317": 3,
+     "318": 6,
+     "319": 3,
+     "321": 3,
+     "322": 3,
+     "324": 3,
+     "327": 3,
+     "328": 6,
+     "330": 3
+    },
+    "ru": {}
+   }
+  },
+  "やくし (standalone)": {
+   "string": "やくし",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  }
+ },
+ "FIX-M6-CONTENT-JA-001 (SHIPPED 13495364 — prove ZERO)": {
+  "のみ (bare)": {
+   "string": "のみ",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "かていにってい": {
+   "string": "かていにってい",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "しな (P1-register)": {
+   "string": "しな",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "てんぽ (RETIRED norm-correct)": {
+   "string": "てんぽ",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "よやくじま": {
+   "string": "よやくじま",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "毎日 にってい を かきます。": {
+   "string": "毎日 にってい を かきます。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "まいち": {
+   "string": "まいち",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "十分钟": {
+   "string": "十分钟",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "えいかんで えいがを みます。": {
+   "string": "えいかんで えいがを みます。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "たいむ (standalone)": {
+   "string": "たいむ",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "たいむの まっちを みます。": {
+   "string": "たいむの まっちを みます。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "ぷりー": {
+   "string": "ぷりー",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "にょ (truncated)": {
+   "string": "にょ",
+   "mode": "exact",
+   "total_hits": 45,
+   "days": [
+    301,
+    309,
+    317,
+    318,
+    319,
+    321,
+    322,
+    324,
+    327,
+    328,
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "301": 5,
+     "309": 3,
+     "317": 3,
+     "318": 6,
+     "319": 3,
+     "321": 3,
+     "322": 3,
+     "324": 3,
+     "327": 7,
+     "328": 6,
+     "330": 3
+    },
+    "ru": {}
+   }
+  }
+ },
+ "FIX-M7-CONTENT-JA-001 (SHIPPED repo-side e4997dd7 11-30 — prove ZERO)": {
+  "かふく (wrong reading for 回復)": {
+   "string": "かふく",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  }
+ },
+ "FIX-M8-CONTENT-JA-001 (SHIPPED repo-side 95026717 11-30 — prove ZERO; ちゅ needs orth attribution)": {
+  "とうか (wrong for とおか, M8-D-008/009)": {
+   "string": "とうか",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "ほけんじょう (wrong for ほけんしょう, M8-D-010)": {
+   "string": "ほけんじょう",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "のうほうしょ (unattested kana, M8-D-011/012)": {
+   "string": "のうほうしょ",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "とらいおん (non-word, M8-D-013)": {
+   "string": "とらいおん",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "ちゅ (defect tile, M8-D-014)": {
+   "string": "ちゅ",
+   "mode": "exact",
+   "total_hits": 42,
+   "days": [
+    301,
+    309,
+    317,
+    318,
+    319,
+    321,
+    322,
+    324,
+    327,
+    328,
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "301": 3,
+     "309": 6,
+     "317": 3,
+     "318": 6,
+     "319": 3,
+     "321": 3,
+     "322": 3,
+     "324": 3,
+     "327": 3,
+     "328": 6,
+     "330": 3
+    },
+    "ru": {}
+   }
+  },
+  "コーヒーは国がありますか (M8-D-015)": {
+   "string": "コーヒーは国がありますか",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "気を中止します (frame x2, M8-D-016/018)": {
+   "string": "気を中止します",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "よがで気を中止します (M8-D-018 full)": {
+   "string": "よがで気を中止します",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "ぱてん (non-word, M8-D-017)": {
+   "string": "ぱてん",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "ますーじ (non-word, M8-D-019)": {
+   "string": "ますーじ",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "きょうふきん (non-word, M8-D-020)": {
+   "string": "きょうふきん",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "さげん (wrong reading for 助言, M8-D-021)": {
+   "string": "さげん",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "きお (truncation of きおん, M8-D-022)": {
+   "string": "きお",
+   "mode": "exact",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "きお token-in-sentence (M8-D-022)": {
+   "string": "きお ",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "さいてい きお (truncation, M8-D-023)": {
+   "string": "さいてい きお",
+   "mode": "substr",
+   "total_hits": 13,
+   "days": [
+    312
+   ],
+   "per_day": {
+    "ja": {
+     "312": 13
+    },
+    "ru": {}
+   }
+  }
+ },
+ "M10-D-001..039 (JA, fixed repo-side by FIX-M10-CONTENT-JA-001 e9d1cb49 — walk serves FIXED HEAD text: expect ZERO on the walk; published 0.4.13 still rides them)": {
+  "M10-D-001": {
+   "string": "あつまりのにっていをちょうせいなかです。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-002": {
+   "string": "いいわけはやめてじじつをはしてください。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-003": {
+   "string": "きょうはうんこうがおそれているそうです。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-004": {
+   "string": "ぎいんかい",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-005": {
+   "string": "このへやにはよきんがはいっていません。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-006": {
+   "string": "にじかいにもくるひとがいました。",
+   "mode": "substr",
+   "total_hits": 105,
+   "days": [
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322
+   ],
+   "per_day": {
+    "ja": {
+     "304": 4,
+     "305": 7,
+     "306": 7,
+     "307": 7,
+     "308": 7,
+     "309": 7,
+     "310": 6,
+     "311": 6,
+     "312": 4,
+     "313": 6,
+     "314": 5,
+     "315": 3,
+     "316": 6,
+     "317": 6,
+     "318": 6,
+     "319": 6,
+     "320": 6,
+     "321": 3,
+     "322": 3
+    },
+    "ru": {}
+   }
+  },
+  "M10-D-007": {
+   "string": "はがましのことばがうれしかったです。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-008": {
+   "string": "もちぬしにかいわがつうじませんでした。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-009": {
+   "string": "りんじんにてつたいをたのまれました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-010": {
+   "string": "ちょうあん",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-011": {
+   "string": "ちょうしょう",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-012": {
+   "string": "ちょうしょう を だしました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-013": {
+   "string": "けんこうほけんしょうをわすれてうけつけでやめられました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-014": {
+   "string": "ごぜんはくじからじゅうにじです。",
+   "mode": "substr",
+   "total_hits": 372,
+   "days": [
+    301,
+    302,
+    303,
+    304,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    314,
+    315
+   ],
+   "per_day": {
+    "ja": {
+     "301": 36,
+     "302": 42,
+     "303": 36,
+     "304": 30,
+     "307": 6,
+     "308": 42,
+     "309": 36,
+     "310": 42,
+     "311": 48,
+     "312": 42,
+     "314": 6,
+     "315": 6
+    },
+    "ru": {}
+   }
+  },
+  "M10-D-015": {
+   "string": "もんしんはかんごしさんがいいました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-016": {
+   "string": "こうねつひがおもうようにへりません。",
+   "mode": "substr",
+   "total_hits": 25,
+   "days": [
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319
+   ],
+   "per_day": {
+    "ja": {
+     "311": 3,
+     "312": 3,
+     "313": 3,
+     "314": 3,
+     "315": 3,
+     "316": 3,
+     "317": 3,
+     "318": 3,
+     "319": 1
+    },
+    "ru": {}
+   }
+  },
+  "M10-D-017": {
+   "string": "しめきりがのびるしゅうになりました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-018": {
+   "string": "たいのうするととくそくがくます。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-019": {
+   "string": "にゅうきょのひにとりきゅうぎひきっこします。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-020": {
+   "string": "みつもりしょをさんつくらべてえびました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-021": {
+   "string": "やちんをこうざからひききおとしにしました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-022": {
+   "string": "パスポートのこうしんとききです。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-023": {
+   "string": "あいだちがいをしゅうせいしてもういちどでしました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-024": {
+   "string": "おりへんしはこちらにでんわしてください。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-025": {
+   "string": "しょうこうな",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-026": {
+   "string": "ぜんじつにかくにんのれんらくがはりました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-027": {
+   "string": "いためるぐざいをひにかけるまえによういします。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-028": {
+   "string": "こぜるやさいをしおでしたあじをつけました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-029": {
+   "string": "こむぎことぎゅうにゅうをボウルでこぜます。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-030": {
+   "string": "しちゃくしつ",
+   "mode": "substr",
+   "total_hits": 49,
+   "days": [
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327
+   ],
+   "per_day": {
+    "ja": {
+     "313": 4,
+     "314": 4,
+     "315": 4,
+     "316": 4,
+     "317": 4,
+     "318": 4,
+     "319": 4,
+     "320": 4,
+     "322": 2,
+     "323": 4,
+     "324": 5,
+     "325": 3,
+     "326": 2,
+     "327": 1
+    },
+    "ru": {}
+   }
+  },
+  "M10-D-031": {
+   "string": "きょ",
+   "mode": "substr",
+   "total_hits": 1509,
+   "days": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330
+   ],
+   "per_day": {
+    "ja": {
+     "301": 55,
+     "302": 49,
+     "303": 41,
+     "304": 49,
+     "305": 54,
+     "306": 59,
+     "307": 29,
+     "308": 57,
+     "309": 44,
+     "310": 49,
+     "311": 74,
+     "312": 50,
+     "313": 30,
+     "314": 20,
+     "315": 16,
+     "316": 34,
+     "317": 35,
+     "318": 43,
+     "319": 45,
+     "320": 54,
+     "321": 65,
+     "322": 25,
+     "323": 36,
+     "324": 50,
+     "325": 72,
+     "326": 52,
+     "327": 95,
+     "328": 82,
+     "329": 77,
+     "330": 68
+    },
+    "ru": {}
+   }
+  },
+  "M10-D-032": {
+   "string": "このみせはてんいんのかぞくがたいですね。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-033": {
+   "string": "みせさきにあたいしたげのポスターがはってありました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-034": {
+   "string": "めだかしょうひんをかいにかいてんまえにならびました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-035": {
+   "string": "混ぜる______を塩で下味をつけました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-036": {
+   "string": "混ぜる野菜を塩で下味をつけました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-037": {
+   "string": "こうはん、てんをとりへんしてかちました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-038": {
+   "string": "たんそううんどう",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  },
+  "M10-D-039": {
+   "string": "はんそくをとられてとくてんをういました。",
+   "mode": "substr",
+   "total_hits": 0,
+   "days": [],
+   "per_day": {
+    "ja": {},
+    "ru": {}
+   }
+  }
+ },
+ "M10-D-040 (RU е́щё, in RU-002 scope, unlanded — exposure month 2)": {
+  "M10-D-040": {
+   "string": "е́щё",
+   "mode": "substr",
+   "total_hits": 8,
+   "days": [
+    313,
+    319,
+    323,
+    329
+   ],
+   "per_day": {
+    "ja": {},
+    "ru": {
+     "313": 2,
+     "319": 2,
+     "323": 2,
+     "329": 2
+    }
+   }
+  }
+ }
+}
