@@ -1,0 +1,2 @@
+audit start: 225 rows x 8 workers -> /home/hunter/.hermes/cache/scratch/sup2ru/asr-final.jsonl
+checked=225 passed=225 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0

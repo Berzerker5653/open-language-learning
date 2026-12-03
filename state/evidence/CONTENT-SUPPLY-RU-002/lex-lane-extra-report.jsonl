@@ -1,0 +1,6 @@
+{"id": "ru.lex.sup2.docs.vkladysh", "text": "вкладыш", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "вкладыши.", "ratio": 0.93, "ok": true}]}
+{"id": "ru.lex.sup2.luggage.diplomat", "text": "дипломат", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Дипломат.", "ratio": 1.0, "ok": true}]}
+{"id": "ru.lex.sup2.luggage.sakvoyazh", "text": "саквояж", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Сокояш.", "ratio": 0.8, "ok": true}]}
+{"id": "ru.lex.sup2.route.avtomagistral", "text": "автомагистраль", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "автомагистрал.", "ratio": 0.86, "ok": true}]}
+{"id": "ru.lex.sup2.transport.elektrichka", "text": "электричка", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Электричка.", "ratio": 1.0, "ok": true}]}
+{"id": "ru.lex.sup2.transport.prigorodnyy", "text": "пригородный", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "Триградный.", "ratio": 0.78, "ok": true}]}

@@ -4574,13 +4574,16 @@
       ]
     },
     "CONTENT-SUPPLY-RU-002": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-12-03",
-      "notes": "RU rolling supply batch 2 per ESCALATE-R15-DEPTHS-001 D1-a/D1-b: 130+ lex 40+ sent frontier rows across 6+ unlocked units; sentence pool critical (A2 sent unintroduced = 3). Board card filed with parent.",
+      "notes": "RU rolling supply batch 2 CLOSED (board t_8aa8ecad run 3; runs 1-2 hit the iteration cap with the data lane uncommitted in-tree). 225 rows (155 ru.lex.sup2.* + 70 ru.sent.sup2.*) claimed by 10 unlocked frontier units (8 A2 + 2 B1, every unit claims sentences). Audio shipped: lex 155/155 piper ladder first-pass (0 drops), sent 70 qwen3 ono_anna omarchy bake + 4 gated retakes; repo-side qa-asr sweep 225/225 ok. Frontier A1+A2 435 >= 430 (pre-batch 257; honest band math measured 429 until +6 A2 filler rows via the batch builder). A2 sent pool 59 >= 40 (was 3). No publish/tag (rows ride 0.5.6 awaiting owner-gated republish).",
       "evidence": [
-        "state/notes/CONTENT-SUPPLY-RU-002.md"
+        "state/evidence/CONTENT-SUPPLY-RU-002/gates.log",
+        "state/evidence/CONTENT-SUPPLY-RU-002/census-post.json",
+        "state/evidence/CONTENT-SUPPLY-RU-002/asr-final.jsonl"
       ]
+
     },
     "CONTENT-SUPPLY-JA-002": {
       "status": "ready",

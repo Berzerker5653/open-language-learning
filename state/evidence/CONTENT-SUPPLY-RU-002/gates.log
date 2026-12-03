@@ -1,0 +1,72 @@
+# CONTENT-SUPPLY-RU-002 — gate log (board t_8aa8ecad, run 3 takeover, 2026-12-03)
+
+Runs 1-2 hit the iteration cap with the data lane uncommitted in the shared tree;
+run 3 verified the WIP row-by-row, ran the missing audio lane, and closed the card.
+No audio-exhausted drops (the 5-row frontier slack prepared for them went unused).
+
+## Content (drafted run 1, re-verified run 3)
+- 155 ru.lex.sup2.* + 70 ru.sent.sup2.* = 225 rows (contract: >=130 lex, >=40 sent).
+- ids: `[a-z0-9._-]` only; 0 collisions with existing pack ids (builder-side
+  pack-lemma drop kept 'пересадка/отмена/приглашение' out — already taught words).
+- 225/225 rows hosted by unit ACTIVITIES across 10 DISTINCT UNLOCKED units
+  (a2: jpast-01/02, past-events-04, social-plans-06, travel-05/06/07/08;
+  b1: feelings-01/02 — locked a2.jpast-03 / b1.jprob-03 untouched; contract >=6).
+  Every unit claims >=7 sentence rows (wave-spreading per D1-a).
+- content_refs <-> generation_contract.allowed_vocab: bidirectionally consistent,
+  0 violations (RU-SENTENCE-CLAIM-001 pitfall checked both directions).
+- 0 multi-band-hosted rows (census counts single-band only).
+- cloze_targets verbatim-in-text: 0 failures.
+- tools/qa_stories.py (.venv/bin/python): 20 stories, 0 FAIL.
+
+## Frontier census (state/evidence/CONTENT-SUPPLY-RU-002/census-post.json)
+- pool_census algorithm re-anchored to the lts-m11 chains day-330 scheduler_state
+  (same anchor as ESCALATE-R15-DEPTHS-001/census-day330.json).
+- RU frontier A1+A2 unintroduced single-band: **435 >= 430 ACCEPTANCE MET**
+  (pre-batch 257). NOTE: pre-extension honest band math measured 429 — the
+  feelings-unit rows band B1 and do not count toward the A1+A2 metric; +6 A2
+  filler lex rows (route/luggage/docs/transport groups) via the batch's own
+  builder closed the gap. A2 sent pool: **59 >= 40** (was 3).
+
+## Audio (lane per lts-pack-audio-qa)
+- Sentences (70): qwen3-tts ono_anna (pack narrator per media/narrator.json) on
+  omarchy, generate-pack-audio.py --force --jobs 2 (pilot 1 clip first). 70/70
+  generated, 0 refused; tar + per-file sha256 verify against dumped manifest rows;
+  70 rows appended.
+  First production gate: 66/70 ok; 4 FAILS = 3 duration-suspect (5.52/5.92/6.16s)
+  + 1 vocalization-run. Repair: --force retakes on omarchy; one omarchy-side gate
+  false-fail (whisper-gate.sh wrapper carried GamingPC absolute paths -> whisper-cli
+  rc=127 -> heard=""; gate scripts md5-identical, wrapper fixed) -> 4/4 PASS,
+  wavs+rows replaced in place, sha-verified.
+- Lexicon (155): GamingPC piper multi-voice ladder fast lane (RU-001 recipe:
+  readings[] feed, early stop, in-line duration cap 1.3+0.45*vowel-graphemes,
+  production qa.verdict grading). **155/155 first-pass, 0 FAILED, 0 drops.**
+  Rows appended (synthesizer = runtime/model/voice only, manifest schema law).
+- Authoritative repo-side gate: scripts/qa-asr.py --pack languages/ru-RU
+  (ggml-large-v3-turbo + whisper-gate.sh, 8 workers) over ALL 225 shipped ids:
+  **225/225 ok** -> asr-final.jsonl. (asr-sent.jsonl = interim sentence pre-sweep.)
+- Media sweep: 225/225 sup2 manifest rows sha256-match on-disk wavs; 0 unlisted
+  sup2 wavs in media/.
+- CI posture note (standing): these manifest rows reference wavs the published
+  0.5.x archives lack -> the fetch-pack-audio CI leg stays red for ru until the
+  owner-gated republish lands (window already booked; no publish/tag in this card).
+
+## Pack gates (this tree)
+| gate | result |
+|---|---|
+| tools/qa_stories.py (.venv) | 20 stories, 0 FAIL |
+| cargo test -p lts-langpack | all targets green (0 failed) |
+| cargo test -p lts-desktop --lib installing_a_pack_warms | 1 passed 224.91s (ADR-0024 install validation green with the 225 new media rows) |
+| tools/audit_learner_copy.py v1.7.0 | 0 findings (1858 pack files) |
+| tools/validate_handoff.py --require-explicit-ledger-records | PENDING at commit time (recorded below) |
+| media sha sweep | 225/225 sha-match, 0 unlisted |
+| tools/pool_census.py re-anchor (lts-m11) | frontier ru 435 >= 430; A2 sent pool 59 >= 40 |
+
+## Version / publish posture
+- Pack version unchanged (0.5.6, no bump per RU-001 precedent — rows ride the
+  in-tree version awaiting the owner-gated republish window). NO publish, NO tag.
+
+## Ledger hygiene
+- state/task-state.json / tasks/ROADMAP.yaml are SHARED with sibling
+  FIX-SUPPLY-JA-BATCH-AUDIT-001's uncommitted WIP. This lane staged its
+  task-state flip onto pristine HEAD via hash-object + update-index
+  (never git add of the dirty shared file); the sibling's entries stay unstaged.

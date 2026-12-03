@@ -1,0 +1,162 @@
+{
+ "method": "tools/pool_census.py algorithm re-run (byte-identical, chain path only) against the lts-m11 chains day-330 scheduler_state (~/.hermes/sim-chains/lts-m11-<lang>-data/profiles.db, RU profile prof-1a922f83-a38e-4360-9936-05209a85d478) — same anchor as ESCALATE-R15-DEPTHS-001/census-day330.json (build-on per card contract)",
+ "measured_at": "2026-12-03",
+ "pack_tree": "CONTENT-SUPPLY-RU-002 batch landed (225 rows: 155 lex + 70 sent; 0 audio-exhausted drops)",
+ "ru": {
+  "frontier_A1_A2": 435,
+  "frontier_pre_batch": 257,
+  "a2_sentence_pool": 59,
+  "a2_sentence_pool_pre_batch": 3,
+  "bands": {
+   "A1": {
+    "lex": {
+     "total": 477,
+     "introduced": 477,
+     "pool": 0
+    },
+    "sent": {
+     "total": 132,
+     "introduced": 132,
+     "pool": 0
+    },
+    "gram": {
+     "total": 22,
+     "introduced": 0,
+     "pool": 22
+    }
+   },
+   "A1+A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    },
+    "gram": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "A1+B1": {
+    "lex": {
+     "total": 3,
+     "introduced": 3,
+     "pool": 0
+    }
+   },
+   "A1+ON-RAMP": {
+    "lex": {
+     "total": 23,
+     "introduced": 23,
+     "pool": 0
+    },
+    "sent": {
+     "total": 2,
+     "introduced": 2,
+     "pool": 0
+    }
+   },
+   "A2": {
+    "lex": {
+     "total": 762,
+     "introduced": 411,
+     "pool": 351
+    },
+    "sent": {
+     "total": 305,
+     "introduced": 246,
+     "pool": 59
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "A2+B1": {
+    "lex": {
+     "total": 4,
+     "introduced": 2,
+     "pool": 2
+    }
+   },
+   "A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    }
+   },
+   "B1": {
+    "lex": {
+     "total": 1044,
+     "introduced": 0,
+     "pool": 1044
+    },
+    "sent": {
+     "total": 247,
+     "introduced": 187,
+     "pool": 60
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "B2": {
+    "lex": {
+     "total": 2025,
+     "introduced": 0,
+     "pool": 2025
+    },
+    "sent": {
+     "total": 444,
+     "introduced": 0,
+     "pool": 444
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "ON-RAMP": {
+    "lex": {
+     "total": 25,
+     "introduced": 25,
+     "pool": 0
+    },
+    "sent": {
+     "total": 5,
+     "introduced": 5,
+     "pool": 0
+    },
+    "gram": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "UNREACHABLE": {
+    "gram": {
+     "total": 135,
+     "introduced": 0,
+     "pool": 135
+    }
+   }
+  },
+  "n_units": 818,
+  "n_introduced_rows": 1515
+ },
+ "ja": {
+  "frontier_A1_A2": 0,
+  "note": "meaningless field for the RU-profile constant chain by design (see CONTENT-SUPPLY-RU-001/gates-audio-lane log); JA live number lives in the JA lane cards"
+ },
+ "acceptance": {
+  "frontier_min": 430,
+  "frontier_pass": true,
+  "a2_sentence_pool_min": 40,
+  "a2_sentence_pool_pass": true
+ }
+}
