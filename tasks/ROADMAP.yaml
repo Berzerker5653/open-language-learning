@@ -39,6 +39,8 @@ milestones:
   name: Cross-platform, audit, and 1.0 release
 - id: M11
   name: Advanced/C1-C2-capable continuation
+- id: M12
+  name: Rolling content-supply cadence and frontier-depth operations
 tasks:
 - id: ARCH-001
   milestone: M0
@@ -5084,6 +5086,64 @@ tasks:
     - "all six listed copy rows read plainly at both 1920x1080 and 1366x768 and superseded string pins are re-pinned to the shipped copy in the same commit"
     - "no honesty invariant weakened (self-graded, on-device, never-mastery-evidence language survives) and tools/audit_learner_copy.py stays 0 findings"
     - "gates.log under state/evidence/UX-JARGON-SWEEP-001/"
+- id: ESCALATE-R15-DEPTHS-001
+  milestone: M11
+  priority: P1
+  title: "Diagnose the RU textnew re-collapse (591 in month 10 to 229 against the 550 floor in month 11) and decide the depth/rotation remedy"
+  dependencies: []
+  read_first:
+    - state/evidence/ESCALATE-R15-DEPTHS-001/diagnosis.md
+    - state/evidence/ESCALATE-R15-DEPTHS-001/remedy-plan.md
+    - state/evidence/POOL-DEPTH-AUDIT-001/runway-table.md
+    - docs/design/SUPPLY-CADENCE-2026-11.md
+  acceptance:
+    - "mechanism-quantified diagnosis with first-seen-text attribution reproducing the official M10 and M11 textnew totals exactly"
+    - "decision artifact naming the non-causes (starvation, ladder unlocks, offer rotation) with measured evidence"
+    - "day-330 frontier census delta plus follow-up supply/ops cards filed (not authored) with the rolling-cadence decisions carried into their bodies"
+  required_for_desktop_1_0: false
+- id: CONTENT-SUPPLY-RU-002
+  milestone: M12
+  priority: P1
+  title: "RU rolling supply batch 2 - 130+ lex and 40+ sent frontier rows spread over 6+ unlocked units (cadence decision D1-a from the R-15 escalation)"
+  dependencies: [ESCALATE-R15-DEPTHS-001]
+  read_first:
+    - state/notes/CONTENT-SUPPLY-RU-002.md
+    - state/evidence/ESCALATE-R15-DEPTHS-001/remedy-plan.md
+    - docs/design/SUPPLY-CADENCE-2026-11.md
+  acceptance:
+    - "at least 130 new ru.lex rows plus at least 40 new ru.sent rows claimed by A2/B1 frontier unit activities across at least 6 distinct units, audio baked and ASR-gated"
+    - "pack qa gates green (qa_stories, langpack build, desktop pack-install test)"
+    - "frontier census re-run against the live chain in state/evidence/CONTENT-SUPPLY-RU-002/census-post.json with frontier A1+A2 at or above 430"
+    - "gates.log under state/evidence/CONTENT-SUPPLY-RU-002/ and no publish or tag"
+  required_for_desktop_1_0: false
+- id: CONTENT-SUPPLY-JA-002
+  milestone: M12
+  priority: P1
+  title: "JA rolling supply batch 2 - 130+ lex and 40+ sent frontier rows (depth is the JA constraint after the ladder softening; republish still gated on the supply-audit scope extension)"
+  dependencies: [ESCALATE-R15-DEPTHS-001]
+  read_first:
+    - state/notes/CONTENT-SUPPLY-JA-002.md
+    - state/evidence/ESCALATE-R15-DEPTHS-001/remedy-plan.md
+    - docs/design/SUPPLY-CADENCE-2026-11.md
+  acceptance:
+    - "at least 130 new ja.lex rows plus at least 40 new ja.sent rows, jmdict-verified, claimed across at least 6 distinct unlocked frontier units, audio baked and ASR-gated"
+    - "pack qa gates green (qa_stories, langpack build, desktop pack-install test)"
+    - "frontier census re-run with the documented JA banding in state/evidence/CONTENT-SUPPLY-JA-002/census-post.json with frontier A1+A2 at or above 400"
+    - "gates.log under state/evidence/CONTENT-SUPPLY-JA-002/ and no publish or tag"
+  required_for_desktop_1_0: false
+- id: SUPPLY-CADENCE-OPS-001
+  milestone: M12
+  priority: P2
+  title: "Wire the rolling 2-week supply cadence into ops - chain-flag census tooling, standing planner rows, and a frontier-runway tripwire in learner-review contracts"
+  dependencies: [ESCALATE-R15-DEPTHS-001]
+  read_first:
+    - state/notes/SUPPLY-CADENCE-OPS-001.md
+    - state/evidence/ESCALATE-R15-DEPTHS-001/remedy-plan.md
+  acceptance:
+    - "tools/pool_census.py --chain reproduces the day-330 census numbers for both packs with the diff check recorded"
+    - "standing supply rows in tasks/KANBAN.md next-order tables and validate_handoff green"
+    - "gates.log under state/evidence/SUPPLY-CADENCE-OPS-001/ and no publish or tag"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -5343,4 +5403,8 @@ execution_scope:
   - FIX-DRILL-TEST-DATEFLAKES-001
   - FIX-RU-SIDECAR-DELIVERY-001
   - FIX-WEB-FMT-DRIFT-001
+  - ESCALATE-R15-DEPTHS-001
+  - CONTENT-SUPPLY-RU-002
+  - CONTENT-SUPPLY-JA-002
+  - SUPPLY-CADENCE-OPS-001
   public_publication_authorized: false

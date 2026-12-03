@@ -4558,6 +4558,47 @@
       "evidence": [
         "state/evidence/ARCH-HOTSPOT-2026-12-03/gates.log"
       ]
+    },
+    "ESCALATE-R15-DEPTHS-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-03",
+      "notes": "R-15 re-collapse diagnosis (board t_0a7e9f58): textnew 229<550 explained mechanism-complete — M10's 591 was the single-month novelty event of CONTENT-SUPPLY-RU-001 (174/240 batch strings first-served in days 271-300 via lesson_plan whole-unit delivery); M11 = post-batch floor (66/240 strings, ~2/day trickle, flow 9-10/day healthy, path locks unchanged M9=M11, A2/B1 all unlocked). Day-330 frontier pools 257 RU / 229 JA (audit red line). Decisions D1-a..c/D2/D3 in remedy-plan: rolling 2-week supply cadence, sentence floors, JA-only ladder lever, no engine change. No pack content touched.",
+      "evidence": [
+        "state/evidence/ESCALATE-R15-DEPTHS-001/diagnosis.md",
+        "state/evidence/ESCALATE-R15-DEPTHS-001/remedy-plan.md",
+        "state/evidence/ESCALATE-R15-DEPTHS-001/textnew-attribution.json",
+        "state/evidence/ESCALATE-R15-DEPTHS-001/batch-string-attribution.json",
+        "state/evidence/ESCALATE-R15-DEPTHS-001/census-day330.json",
+        "state/evidence/ESCALATE-R15-DEPTHS-001/gates.log"
+      ]
+    },
+    "CONTENT-SUPPLY-RU-002": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-03",
+      "notes": "RU rolling supply batch 2 per ESCALATE-R15-DEPTHS-001 D1-a/D1-b: 130+ lex 40+ sent frontier rows across 6+ unlocked units; sentence pool critical (A2 sent unintroduced = 3). Board card filed with parent.",
+      "evidence": [
+        "state/notes/CONTENT-SUPPLY-RU-002.md"
+      ]
+    },
+    "CONTENT-SUPPLY-JA-002": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-03",
+      "notes": "JA rolling supply batch 2 (frontier 229 measured day-330). Depth not ladder (JA softening already at 27d91274). Republish gate note: supply-audit scope extension must precede any 0.4.15 archive.",
+      "evidence": [
+        "state/notes/CONTENT-SUPPLY-JA-002.md"
+      ]
+    },
+    "SUPPLY-CADENCE-OPS-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-03",
+      "notes": "Ops wiring of the rolling cadence (chain-flag census, standing planner rows, runway tripwire).",
+      "evidence": [
+        "state/notes/SUPPLY-CADENCE-OPS-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
