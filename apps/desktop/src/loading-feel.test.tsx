@@ -29,6 +29,10 @@ const settingsTsx = readFileSync(repoRoot + "apps/desktop/src/settings.tsx", "ut
 // APP-SPLIT-003G: the openWords body moved to the Mine wiring module; the
 // FEEL-LOADING-001 prime/finally invariant is re-pinned across the seam.
 const mineWiring = readFileSync(repoRoot + "apps/desktop/src/app/mine-wiring.ts", "utf8");
+const onboardingWiring = readFileSync(
+  repoRoot + "apps/desktop/src/app/onboarding-wiring.ts",
+  "utf8",
+);
 
 function ruleBody(selector: string): string {
   const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -265,10 +269,16 @@ describe("FEEL-LOADING-001 App container wires the loading flags", () => {
   });
 
   it("a speech install marks the model installing around the IPC call", () => {
-    const fn = /async function installSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
+    // APP-SPLIT-003H: App keeps the hoisted wrapper; the body (and the
+    // FEEL-LOADING-001 installing-flag discipline) lives in
+    // ./app/onboarding-wiring.
+    const wrapper = /async function installSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
       appTsx,
     );
-    expect(fn, "installSpeechModel must exist").not.toBeNull();
+    expect(wrapper, "installSpeechModel wrapper must exist").not.toBeNull();
+    expect(wrapper![0]).toContain("runInstallSpeechModel(onboardingWiringDeps, modelId)");
+    const fn = /export async function runInstallSpeechModel\([\s\S]*?\n\}/.exec(onboardingWiring);
+    expect(fn, "runInstallSpeechModel must exist").not.toBeNull();
     expect(fn![0]).toContain("setInstallingSpeechModel(modelId)");
     expect(fn![0]).toMatch(/finally[\s\S]*setInstallingSpeechModel\(null\)/);
   });
@@ -293,11 +303,18 @@ describe("FEEL-LOADING-001 App container wires the loading flags", () => {
       expect(fn![0], `${setter} must route through saveSetting`).toContain("saveSetting");
     }
     // selectSpeechModel inlines its own IPC call (distinct model-selection
-    // path, not the profile settings family), so it carries the confirm itself.
-    const select = /async function selectSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
+    // path, not the profile settings family), so it carries the confirm
+    // itself. APP-SPLIT-003H: the body now lives in ./app/onboarding-wiring;
+    // the invariant is asserted at its new location, same strength.
+    const wrapper = /async function selectSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
       appTsx,
     );
-    expect(select, "selectSpeechModel must exist").not.toBeNull();
+    expect(wrapper, "selectSpeechModel wrapper must exist").not.toBeNull();
+    expect(wrapper![0]).toContain("runSelectSpeechModel(onboardingWiringDeps, modelId)");
+    const select = /export async function runSelectSpeechModel\([\s\S]*?\n\}/.exec(
+      onboardingWiring,
+    );
+    expect(select, "runSelectSpeechModel must exist").not.toBeNull();
     expect(select![0], "selectSpeechModel must confirm the save").toContain("markSettingsSaved()");
   });
 
