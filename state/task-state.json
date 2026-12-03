@@ -4442,6 +4442,19 @@
         "state/evidence/LEARNER-REVIEW-M8-001/defect-ledger.md"
       ]
     },
+    "FIX-M10-CONTENT-JA-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-03",
+      "notes": "SHIPPED. All 39 rows (M10-D-001..039) landed: 29 sentence rows + 5 lexicon rows fixed at pack source, 5 documented NO-CHANGE misadjudications (M8-D-014 precedent: にじかい/はくじ segmentation, こうねつひ, しちゃくしつ phantom form, きょ orth drill). Class finding: the a2-supply-2026-11-30 wave's kanji text was mostly sound; corruption concentrated in reading (kana) fields — fixes restore true kana to the existing text instead of verdict rewrites that would orphan cloze targets; text changed only where defective (預金→家賃, 会話→電話, 締切が一週間延びました, ぐざい re-cast, 混ぜる野菜には particle). 32/32 baked clips re-baked on ono_anna, ASR 32/32 PASS first battery (large-v3-turbo, no rescue ladder). words.jsonl re-timed 6 sidecar rows (proportional scale). Pack 0.4.13→0.4.14 reposide; publishing owner-gated. audit_learner_copy 1 finding is foreign (path-node-fixture.ts from 2f0d7c4b) — flagged on board. Board t_02fee1b3.",
+      "evidence": [
+        "state/evidence/FIX-M10-CONTENT-JA-001/fix-records.md",
+        "state/evidence/FIX-M10-CONTENT-JA-001/gates.log",
+        "state/evidence/FIX-M10-CONTENT-JA-001/verify-grep.txt",
+        "state/evidence/FIX-M10-CONTENT-JA-001/asr-final.jsonl",
+        "state/evidence/FIX-M10-CONTENT-JA-001/bake.log"
+      ]
+    },
     "LEARNER-REVIEW-M10-001": {
       "status": "done",
       "attempts": 0,
