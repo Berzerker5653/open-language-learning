@@ -148,3 +148,56 @@ NOT relaunch units if `systemctl --user is-active lts-m10-walk-{ru,ja}`
 says active (wait instead; ~30 s/day). Once 30+30 raw files exist and
 units are inactive, continue at RECIPE step 1.
 
+## TAKEOVER-2 STATUS (2026-12-03, board t_0296c494) — NEAR COMPLETE
+
+RESUME MAP for the closing run (everything else is DONE and committed):
+1. DONE: walks complete (60 raw, units inactive); all step-1/2 artifacts
+   committed (252cbb03); sim/raw-seed left OUT of git (474 MB byte-dup of
+   tracked M9 trees; README in dir).
+2. DONE: pass-2 150/150 verdict files (bc45a93a). Lanes R1-R4/J1-J3,
+   controller-verified structurally (3587 lines, numbers match chunks,
+   quote-verbatim programmatic). 43 fix claims, 547 KL.
+3. DONE: ASR tail — had ALREADY LANDED from run-432 (omarchy ~/lts-m10,
+   CHAIN_DONE_M10): ru 1413/1413 ok (100.0%), ja 1400/1486 ok (94.2%;
+   68 ratio-flags + 18 duration-suspects). Rows pulled to sim/. md5 gate
+   9b02b51c... == repo HEAD. The ja summary-print KeyError('ratio') is
+   the known cosmetic post-print (M9 record) — data intact.
+4. DONE: republish-window proof (headline). Published 0.5.6/0.4.13
+   sha-verified + text-compared: ALL 957 ru / 992 ja text files
+   byte-identical to HEAD (scratch m10_head_vs_published.json — copy to
+   evidence before final commit). => published served bytes == HEAD ==
+   chain walk bytes; sim exposure IS the published-archive proof.
+   RESULT: FIX-M3 addendum-4 rows NOT cleared (13 surfaces bleed in
+   0.5.6; sidecar/allowlist both lack them — grep-verified); M9-D rows
+   not fixed pre-republish so they ride the new archives
+   (れいしゅうしょを, とうきょとどけ, ぐちょう, がんこう,ほうもんしょ,
+   いんかんしょう, がんかじょう, ちゅうおみまい, со́звон live; the rest
+   ZERO). FIX-M7/M8-JA + FIX-M5/M6-JA surfaces: ZERO. Full table goes in
+   defect-ledger.md (class sections C1/C2 — already drafted below in the
+   pending ledger commit).
+5. REMAINING: defect-ledger.md M10-D-001..040 + classes (39 JA new rows,
+   1 RU new row е́щё; NON-rows: とうきょとどけ×2 = M9-D-016/017, шире́ =
+   M3 comparative-dispute), experience-review.md, residual-uncertainty.md
+   (R-15 recovered 591>550, R-18 recovered, ja strip GREEN max_run 1,
+   ru strip back to 2 = watch, R-6 5th quant 0.6%), gates.log, M11
+   contract (state/notes/LEARNER-REVIEW-M11-001.md), task-state flip,
+   validate_handoff, ledger commit, push, FIX cards + M11 board card,
+   kanban_complete.
+Key numbers already computed (all in committed sim/ artifacts): RU
+textnew 591 (floor recovered), ja 527 troughs min 6, nonreview ru 9-10/
+ja 10/30d zero starvation; offer strip ru 16u max_run 2
+(personal-details-07), ja 29u max_run 1 GREEN; drills 30x class both;
+orth.z 24x down from 27; repeat_items_gt2 ru 12 / ja 6; mech ru 92/150
+ja 12/18 coverage 100%; keys-proof CLEAN ru 2248 / ja 1934.
+
+
+## CLOSED (2026-12-03, takeover-2 t_0296c494, this commit)
+
+All six acceptance bullets verified. Pass-2 150/150 (bc45a93a);
+adjudication 40 rows M10-D-001..040 / FP 0/43 (defect-ledger.md, C1-C4);
+experience-review + residual R-1..R-20 shipped; ASR tail verified
+row-counts (ru 100.0% / ja 94.2%); M11 contract in
+state/notes/LEARNER-REVIEW-M11-001.md + ROADMAP/task-state; gates.log
+close section appended. Raw publish-text-diff copied to
+sim/published-text-diff-raw.json. validate_handoff PASSED. FIX cards +
+M11 board card ids in kanban_complete metadata / gates.log KANBAN row.

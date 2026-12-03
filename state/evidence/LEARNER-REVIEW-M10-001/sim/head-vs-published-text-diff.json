@@ -1,0 +1,26 @@
+{
+ "ru-0.5.6": {
+  "arch_text_files": 958,
+  "head_text_files": 957,
+  "common": 957,
+  "identical": 957,
+  "differing": [],
+  "differing_count": 0,
+  "arch_only": [
+   "MANIFEST.json"
+  ],
+  "head_only": []
+ },
+ "ja-0.4.13": {
+  "arch_text_files": 993,
+  "head_text_files": 992,
+  "common": 992,
+  "identical": 992,
+  "differing": [],
+  "differing_count": 0,
+  "arch_only": [
+   "MANIFEST.json"
+  ],
+  "head_only": []
+ }
+}

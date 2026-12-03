@@ -1,0 +1,63 @@
+# LEARNER-REVIEW-M10-001 — gates.log
+
+Controller-run review card (no product code; ledger/notes/evidence only).
+Board t_c6bf0d25 (run 432) → takeover t_0f697f91 (infra death, exit 130)
+→ takeover-2 t_0296c494 (2026-12-03, this close). All gates are
+review-tooling gates — no lane gates apply (zero product-code files).
+
+## Trust gates
+- FIDELITY: m10_helpers reproduced M9 official per-day arrays exactly
+  (ru 533/291, ja 469/282) BEFORE trusting numbers (run 432). PASS.
+- PACK: RU hand-built 0.5.5 (HEAD text + hardlinked media; ADR-0024
+  supply-audio refusal documented); JA 0.4.13 engine-installed + audio
+  merge, text byte-identical HEAD (diff -rq). Deviation recorded run-1.
+- WALK: 30+30 raw, texts_sample=40 all days, units inactive, lts-m9
+  never mutated. Chain profiles per pins.
+- PUBLISHED-ARCHIVE TRUST (this run): both archives downloaded,
+  sha256 == catalog pins (73da897b… / a0f40d9a…), sizes exact; then
+  HEAD-vs-published text comparison: ru 957/957, ja 992/992 byte-
+  identical (sim/head-vs-published-text-diff.json). Walk bytes ==
+  published served bytes. PASS (and the basis of the C1/C2 findings).
+
+## Mechanical
+- Coverage 100% both (ru 92f/150w over 4484; ja 12f/35w over 3526;
+  paired-tooling classes only). keys-proof CLEAN ru 2248 / ja 1934.
+
+## Pass-2
+- 150/150 verdict files, 3587 item lines (ok 2997 / fix 43 / KL 547),
+  controller-verified: item numbers == chunk numbers per file, fix
+  quotes verbatim-present in chunk bytes (programmatic). Six fresh-
+  context lanes (R1-R4/J1-J3), incremental per-chunk writes — M9
+  batched-write trap avoided; one controller lane-spec gap (ja-040../
+  ru-070.. omitted from wave 1, caught by the completeness checker,
+  closed by lanes R4/J3 — honest record).
+- Adjudication: 43 claims → 40 rows M10-D-001..040 (39 JA + 1 RU
+  е́щё), 3 NON-rows deduped (とうきょとどけ ×2 = M9-D-016/017;
+  шире́ = M3 comparative-dispute). FP under hardening 0/43. RU stress
+  re-cited via m10_lookup on exact served bytes; JA via jmdict both
+  surfaces; case-government claims gated (R1/R4 downgrades honored).
+
+## ASR tail
+- Landed from run 432 (CHAIN_DONE_M10) and controller-verified by
+  row counts, not marker alone: ru 1413/1413, ja 1400/1486. Pilot log
+  CHECK-ERROR=0/TIMEOUT=0/WAV-MISSING=0. md5 gate == HEAD. Rows pulled
+  to sim/asr-{ru,ja}.jsonl.
+
+## Ledger
+- task-state flip + KANBAN row + this gates.log under evidence dir.
+- Cards created at close: see KANBAN row (FIX-M10-CONTENT-JA-001,
+  FIX-M10-CONTENT-RU-002, FIX-SUPPLY-JA-BATCH-AUDIT-001,
+  LEARNER-REVIEW-M11-001).
+- No publish/tag.
+
+## Close (takeover-2, 2026-12-03, board t_0296c494)
+- Pass-2 controller verification: 150/150 verdict files, 3587 item lines,
+  numbers match chunks, quote-verbatim programmatic check (m10_verify pattern).
+- PUBLISHED-TEXT-DIFF-RAW: raw per-pack scan object copied to
+  sim/published-text-diff-raw.json (ru 957/957, ja 992/992 identical;
+  MANIFEST.json arch-only, expected).
+- task-state: LEARNER-REVIEW-M10-001 -> done (attempts 0 kept per M9 precedent);
+  LEARNER-REVIEW-M11-001 -> ready (contract state/notes/LEARNER-REVIEW-M11-001.md).
+- KANBAN: parent t_c6bf0d25, takeovers t_0f697f91 (infra) / t_0296c494 (close, this row).
+  Board children created at close: FIX-M10-CONTENT-JA-001, FIX-M10-CONTENT-RU-002,
+  FIX-SUPPLY-JA-BATCH-AUDIT-001, LEARNER-REVIEW-M11-001 (ids in kanban_complete metadata).
