@@ -4738,6 +4738,20 @@ tasks:
   - "pack version bump + verification grep: zero of the flagged strings in a fresh served-text sample; gates.log under state/evidence/FIX-M10-CONTENT-JA-001/"
   - "publishing stays owner-gated (this card ships the fix lane only); whole-file supply audit belongs to FIX-SUPPLY-JA-BATCH-AUDIT-001"
   required_for_desktop_1_0: false
+- id: FIX-SUPPLY-JA-BATCH-AUDIT-001
+  milestone: M11
+  priority: P1
+  title: Pass-2-grade full-file linguistic audit of the a2-supply-2026-11-30 wave (month-10 class C3 - the supply batch carried reading corruption, broken grammar templates, machine-stripped glosses and corrupted romaji into bake with no fresh-context audit ever run on it)
+  dependencies: []
+  read_first:
+  - state/evidence/LEARNER-REVIEW-M10-001/defect-ledger.md
+  - state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/process-memo.md
+  acceptance:
+  - "all 185 rows of languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl audited with fresh-context pass-2 reviewers (quote-verbatim both surfaces, jmdict citations per fix claim); per-row verdicts under state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/verdicts/"
+  - "every confirmed defect fixed at source or quarantined with reason; language-surface (kana) fixes re-baked and ASR-gated; cloze targets re-aligned on any text change"
+  - "mechanical screen green post-fix (cloze 0, romaji exact-equality vs generator, gloss holes 0; reading flags each adjudicated with reason)"
+  - "process memo shipped codifying the supply-batch audit gate before bake/publish (the C3 fix); pack version bumped; no publish, no tag"
+  required_for_desktop_1_0: false
 - id: RU-ASR-REPAIR-001
   milestone: M11
   priority: P2
@@ -5150,6 +5164,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-SUPPLY-JA-BATCH-AUDIT-001
   - FIX-M3-CONTENT-RU-001
   - FIX-M3-CONTENT-RU-002
   - FIX-M3-REVIEW-QUEUE-001

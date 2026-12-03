@@ -4536,7 +4536,7 @@
       "status": "done",
       "attempts": 0,
       "updated": "2026-12-03",
-      "notes": "M11 CLOSED (board t_f00e0cc6, takeover after attempt-1 timeout). Walks 301-330 both packs (60 raw, clean worktree==HEAD), fidelity PASS, mech 100% (keys ru 2263/ja 1922 CLEAN), pass-2 161/161 verdicts -> 34 claims: 23 rows M11-D-001..023 (20 JA 3 RU), FP 1/34, 10 dedup NON (9 = M9-D queue-gap, 1 addendum-4). HEADLINES: R-15 RE-COLLAPSE ru textnew 229<550 (escalation card t_0a7e9f58); republish re-proof (RU 0.5.6==HEAD 957/957 rows ride until RU-002; JA 33/39 M10-D fixed gone from HEAD, ZERO live surfaces, published 0.4.13 carries until republish); M9-D JA queue gap (10 live strings, no fix lane existed) carded t_d4fb4222. ASR omarchy tail row-verified. Evidence state/evidence/LEARNER-REVIEW-M11-001/. Successor LEARNER-REVIEW-M12-001 contract state/notes/LEARNER-REVIEW-M12-001.md.",
+      "notes": "M11 CLOSED (board t_f00e0cc6, takeover after attempt-1 timeout). Walks 301-330 both packs (60 raw, clean worktree==HEAD), fidelity PASS, mech 100% (keys ru 2263/ja 1922 CLEAN), pass-2 161/161 verdicts -> 34 claims: 23 rows M11-D-001..023 (20 JA 3 RU), FP 1/34, 10 dedup NON (9 = M9-D queue-gap, 1 addendum-4). HEADLINES: R-15 RE-COLLAPSE ru textnew 229<550 (escalation card); republish re-proof (RU 0.5.6==HEAD 957/957 rows ride until RU-002; JA 33/39 M10-D fixed gone from HEAD, ZERO live surfaces, published 0.4.13 carries until republish); M9-D JA queue gap (10 live strings, no fix lane existed) carded. ASR omarchy tail row-verified. Evidence state/evidence/LEARNER-REVIEW-M11-001/. Successor LEARNER-REVIEW-M12-001 contract state/notes/LEARNER-REVIEW-M12-001.md.",
       "evidence": [
         "state/evidence/LEARNER-REVIEW-M11-001/gates.log"
       ]
@@ -4545,7 +4545,7 @@
       "status": "ready",
       "attempts": 0,
       "updated": "2026-12-03",
-      "notes": "Month-12 leg (days 331-360, both packs), same frozen contract, scoped by M11: HEADLINE R-15 escalation follow-through (229<550 re-collapse) + republish-window state (ru 0.5.6==HEAD rows ride until RU-002; ja 0.4.14/0.4.15 republish gate incl. supply-audit survival check) + re-count M11-D-001..023 and M9-D queue-gap rows + carried R-rows. Chain lts-m11 -> lts-m12 copy. Board card t_e7444151.",
+      "notes": "Month-12 leg (days 331-360, both packs), same frozen contract, scoped by M11: HEADLINE R-15 escalation follow-through (229<550 re-collapse) + republish-window state (ru 0.5.6==HEAD rows ride until RU-002; ja 0.4.14/0.4.15 republish gate incl. supply-audit survival check) + re-count M11-D-001..023 and M9-D queue-gap rows + carried R-rows. Chain lts-m11 -> lts-m12 copy. Board card created at M11 close.",
       "evidence": [
         "state/notes/LEARNER-REVIEW-M12-001.md"
       ]
@@ -4557,6 +4557,18 @@
       "notes": "Hygiene pass: 14-day churn ranking (git log --name-only). App.tsx (60 touches) skipped per APP-SPLIT-003 lane ownership; lib.rs (49) left as the shared-tree giant. Hotspot fixed: the UnitPathNode default-node fixture was byte-identical in path-view.test.tsx, path-view-tap.test.tsx and home.test.tsx (the churn behind the two hot test files; every UnitPathNode schema growth needed 3 edits). Extracted apps/desktop/src/path-node-fixture.ts (pathNodeFixture), call sites aliased, no assertions touched. tsc exit 0; vitest 87 files / 747 tests green. Code commit 2f0d7c4b.",
       "evidence": [
         "state/evidence/ARCH-HOTSPOT-2026-12-03/gates.log"
+      ]
+    },
+    "FIX-SUPPLY-JA-BATCH-AUDIT-001": {
+      "status": "done",
+      "attempts": 3,
+      "updated": "2026-12-03",
+      "notes": "Month-10 C3 lane: whole-file pass-2 audit of a2-supply-2026-11-30.jsonl (185 rows). Run 1 died on context overflow after chunker/screen tooling; run 2: 8 fresh-context reviewer chunks (150 raw claims), adjudication confirmed 23 language-surface rows (20 reading corruptions + 3 broken templates; 1 FP dismissed: 一点点 register), 130 glosses retranslated (54 mechanical holes + independent claims; reviser output spot-audited), 173 romaji regenerated from reading via new romaji_gen (batch class = generator's own y-glide bug, which the pre-lane mechanical check duplicated — screen now exact-equality). 23 kana-surface rows re-baked (ono_anna) + ASR-gated; pack 0.4.14->0.4.15; process memo ships the C3 gate contract (pass-2-grade audit of supply batches BEFORE bake). Board t_358a62b1. TAKEOVER t_edfc0825 (run 3) landed the uncommitted lane: row-set re-verified vs fix-records (23 table + 3 scope-ext), controller ASR gate 28/28 ok (omarchy, ggml-large-v3-turbo), screen romaji/gloss 0 flags, langpack suites green; controller corrections: shop.03 gloss re-applied from reviser output, weather.06 scope-ext reading 'fix' REVERTED as jmdict false positive (屋内=おくない only; M11-D-005 superseded), sport.08 一点点→一点 kept per a2-07 claim; media/manifest.jsonl +3 re-bakes for e9d1cb49-repaired readings; gates.log in evidence dir.",
+      "evidence": [
+        "state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/process-memo.md",
+        "state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/fix-records.md",
+        "state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/gates.log",
+        "state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/asr-final.jsonl"
       ]
     },
     "ESCALATE-R15-DEPTHS-001": {
