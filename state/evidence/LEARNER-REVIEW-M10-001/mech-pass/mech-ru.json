@@ -1,0 +1,2084 @@
+{
+ "pack": "ru",
+ "days_loaded": 30,
+ "coverage": {
+  "unique_item_ids_served": 948,
+  "unique_texts_seen": 4679,
+  "worklist_items": 4484,
+  "worklist_items_unchecked": 0,
+  "coverage_pct": 100.0,
+  "sample_missing": []
+ },
+ "failures": [
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.obeshchanie#comprehension-listening",
+   "detail": "[\"promise\", \"обещание\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.obeshchanie#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.supply.compare.dorogo#recall-meaning",
+   "detail": "[\"expensive\", \"дорого\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.supply.compare.dorogo#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.obyazatelno#comprehension-listening",
+   "detail": "[\"definitely, must\", \"обязательно\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.obyazatelno#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.nadejatsya#comprehension-listening",
+   "detail": "[\"to hope\", \"надеяться\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.nadejatsya#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.mechtat#comprehension-listening",
+   "detail": "[\"to dream\", \"мечтать\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.mechtat#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.radovatsya#comprehension-listening",
+   "detail": "[\"to rejoice\", \"радоваться\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.radovatsya#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.comparisons.plohoi#comprehension-listening",
+   "detail": "[\"bad\", \"плохой\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.comparisons.plohoi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.interesovatsya#comprehension-listening",
+   "detail": "[\"to take an interest\", \"интересоваться\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.interesovatsya#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.otvetit#comprehension-listening",
+   "detail": "[\"to answer\", \"ответить\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.otvetit#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.dogadatsya#comprehension-listening",
+   "detail": "[\"to guess, figure out\", \"догадаться\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.dogadatsya#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.podrobnost#comprehension-listening",
+   "detail": "[\"detail\", \"подробность\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.podrobnost#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.messages2.epizod#comprehension-listening",
+   "detail": "[\"episode\", \"эпизод\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.messages2.epizod#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.shag#comprehension-listening",
+   "detail": "[\"step\", \"шаг\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.shag#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.instrukciya#comprehension-listening",
+   "detail": "[\"instruction, manual\", \"инструкция\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.instrukciya#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.pravilo#comprehension-listening",
+   "detail": "[\"rule\", \"правило\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.pravilo#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.dalee#comprehension-listening",
+   "detail": "[\"further, next\", \"далее\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.dalee#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.zatem#comprehension-listening",
+   "detail": "[\"then, thereafter\", \"затем\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.zatem#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.instrument#comprehension-listening",
+   "detail": "[\"tool, instrument\", \"инструмент\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.instrument#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.otvyortka#comprehension-listening",
+   "detail": "[\"screwdriver\", \"отвёртка\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.otvyortka#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.molotok#comprehension-listening",
+   "detail": "[\"hammer\", \"молоток\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.molotok#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.gvozd#comprehension-listening",
+   "detail": "[\"nail\", \"гвоздь\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.gvozd#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.lineika#comprehension-listening",
+   "detail": "[\"ruler\", \"линейка\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.lineika#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.remont#comprehension-listening",
+   "detail": "[\"repair\", \"ремонт\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.remont#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.pochinit#comprehension-listening",
+   "detail": "[\"to fix, mend\", \"починить\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.pochinit#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.slomannyi#comprehension-listening",
+   "detail": "[\"broken\", \"сломанный\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.slomannyi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.proverit#comprehension-listening",
+   "detail": "[\"to check, verify\", \"проверить\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.proverit#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.shema#comprehension-listening",
+   "detail": "[\"diagram, scheme\", \"схема\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.shema#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.chast#comprehension-listening",
+   "detail": "[\"part, piece\", \"часть\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.chast#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.nazhat#comprehension-listening",
+   "detail": "[\"to press\", \"нажать\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.nazhat#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.derzhat#comprehension-listening",
+   "detail": "[\"to hold\", \"держать\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.derzhat#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.nozhnicy#comprehension-listening",
+   "detail": "[\"scissors\", \"ножницы\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.nozhnicy#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.bbumaga#comprehension-listening",
+   "detail": "[\"paper\", \"бумага\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.bbumaga#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.ostorozhno#comprehension-listening",
+   "detail": "[\"carefully\", \"осторожно\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.ostorozhno#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.akkuratno#comprehension-listening",
+   "detail": "[\"neatly, carefully\", \"аккуратно\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.akkuratno#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.medlennyi#comprehension-listening",
+   "detail": "[\"slow (adj)\", \"медленный\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.medlennyi#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.silno#comprehension-listening",
+   "detail": "[\"strongly, hard\", \"сильно\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.silno#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.problems.dostatochno#recall-meaning",
+   "detail": "[\"enough\", \"достаточно\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.problems.dostatochno#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.problems.polnyi#recall-meaning",
+   "detail": "[\"full\", \"полный\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.problems.polnyi#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.instructions.narezat#comprehension-listening",
+   "detail": "[\"to cut up\", \"нарезать\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.instructions.narezat#comprehension-listening",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.problems.pustoi#recall-meaning",
+   "detail": "[\"empty\", \"пустой\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.problems.pustoi#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.problems.polovina#recall-meaning",
+   "detail": "[\"half\", \"половина\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.problems.polovina#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.problems.bezopasno#recall-meaning",
+   "detail": "[\"safely\", \"безопасно\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.problems.bezopasno#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.problems.opasno#recall-meaning",
+   "detail": "[\"dangerously\", \"опасно\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.problems.opasno#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "answer.key-conflict",
+   "item": "ru.lex.problems.preduprezhdenie#recall-meaning",
+   "detail": "[\"warning\", \"предупреждение\"]"
+  },
+  {
+   "check": "item.shape-drift",
+   "item": "ru.lex.problems.preduprezhdenie#recall-meaning",
+   "detail": "choices changed across days"
+  },
+  {
+   "check": "ru.stress.multiple",
+   "day": 297,
+   "surface": "lesson_plan",
+   "text": "и́на́че",
+   "word": "и́на́че",
+   "detail": "2 stress marks"
+  },
+  {
+   "check": "ru.stress.multiple",
+   "day": 297,
+   "surface": "lesson_plan",
+   "text": "и́на́че",
+   "word": "и́на́че",
+   "detail": "2 stress marks"
+  },
+  {
+   "check": "ru.stress.multiple",
+   "day": 298,
+   "surface": "lesson_plan",
+   "text": "и́на́че",
+   "word": "и́на́че",
+   "detail": "2 stress marks"
+  },
+  {
+   "check": "ru.stress.multiple",
+   "day": 298,
+   "surface": "lesson_plan",
+   "text": "и́на́че",
+   "word": "и́на́че",
+   "detail": "2 stress marks"
+  }
+ ],
+ "warnings": [
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "home_state",
+   "text": "sound z — name зэ",
+   "word": "зэ",
+   "guess": [
+    "зэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "home_state",
+   "text": "sound zh — name жэ",
+   "word": "жэ",
+   "guess": [
+    "жэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "unit_path",
+   "text": "Правка по-деловому",
+   "word": "по",
+   "guess": [
+    "по",
+    "по"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "unit_path",
+   "text": "Правка по-деловому",
+   "word": "деловому",
+   "guess": [
+    "деловой",
+    "деловой"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "unit_path",
+   "text": "Перед отправкой",
+   "word": "отправкой",
+   "guess": [
+    "отправка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "unit_path",
+   "text": "Повтор: правка и отправка",
+   "word": "отправка",
+   "guess": [
+    "отправка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_plan",
+   "text": "меня зовут",
+   "word": "зовут",
+   "guess": [
+    "звать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_plan",
+   "text": "Хорошо, что рядом есть такие люди!",
+   "word": "такие",
+   "guess": [
+    "такой",
+    "такой"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_plan",
+   "text": "Ра́зница между этими поездами почти́ незаметна.",
+   "word": "между",
+   "guess": [
+    "между"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_plan",
+   "text": "Ра́зница между этими поездами почти́ незаметна.",
+   "word": "незаметна",
+   "guess": [
+    "незаметный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_plan",
+   "text": "Гла́вное отли́чие в расписании, а не в цене.",
+   "word": "не",
+   "guess": [
+    "не"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_plan",
+   "text": "лук",
+   "word": "лук",
+   "guess": [
+    "лук",
+    "лука"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_plan",
+   "text": "Большинство́ пассажиров выбрали верхнюю полку.",
+   "word": "верхнюю",
+   "guess": [
+    "верхний"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound l — name эл",
+   "word": "эл",
+   "guess": [
+    "эл"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound f — name эф",
+   "word": "эф",
+   "guess": [
+    "эф",
+    "эф"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound a quick y — name и краткое",
+   "word": "краткое",
+   "guess": [
+    "краткий",
+    "краткий"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "practice_submit",
+   "text": "люк",
+   "word": "люк",
+   "guess": [
+    "люк",
+    "люк"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound m — name эм",
+   "word": "эм",
+   "guess": [
+    "эм",
+    "эм"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound t — name тэ",
+   "word": "тэ",
+   "guess": [
+    "тэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound k — name ка",
+   "word": "ка",
+   "guess": [
+    "ка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound n — name эн",
+   "word": "эн",
+   "guess": [
+    "эн",
+    "эн"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound s — name эс",
+   "word": "эс",
+   "guess": [
+    "эс",
+    "эс"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound v — name вэ",
+   "word": "вэ",
+   "guess": [
+    "вэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound kh — name ха",
+   "word": "ха",
+   "guess": [
+    "ха"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound b — name бэ",
+   "word": "бэ",
+   "guess": [
+    "бэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound p — name пэ",
+   "word": "пэ",
+   "guess": [
+    "пэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound d — name дэ",
+   "word": "дэ",
+   "guess": [
+    "дэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound g — name гэ",
+   "word": "гэ",
+   "guess": [
+    "гэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound ts — name цэ",
+   "word": "цэ",
+   "guess": [
+    "цэ"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "lesson_plan",
+   "text": "sound sh — name ша",
+   "word": "ша",
+   "guess": [
+    "ша"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_list",
+   "text": "На ры́нке",
+   "word": "На",
+   "guess": [
+    "на",
+    "на"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_list",
+   "text": "Город без карты",
+   "word": "без",
+   "guess": [
+    "без"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_list",
+   "text": "Ключ от дачи",
+   "word": "от",
+   "guess": [
+    "от"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_list",
+   "text": "Переводчик всё перепутал",
+   "word": "перепутал",
+   "guess": [
+    "перепутать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_list",
+   "text": "Пода́рок для Мари́и",
+   "word": "для",
+   "guess": [
+    "для",
+    "длить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Я плачу́ за проду́кты ка́рточкой.",
+   "word": "за",
+   "guess": [
+    "за"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Ко́фе горя́чий, а молоко́ холо́дное.",
+   "word": "холо́дное",
+   "guess": [
+    "холо́дный",
+    "холо́дный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Два коллекционера спорили, не слушая ни цен, ни друг друга.",
+   "word": "ни",
+   "guess": [
+    "ни",
+    "ни"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Цена росла быстро, и продавец поднял молоток.",
+   "word": "поднял",
+   "guess": [
+    "поднять"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Второй предложил не спорить и стал ждать.",
+   "word": "Второй",
+   "guess": [
+    "второй",
+    "второй"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Второй предложил не спорить и стал ждать.",
+   "word": "предложил",
+   "guess": [
+    "предложить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Картину купил второй, а первый ушёл молча.",
+   "word": "первый",
+   "guess": [
+    "первый",
+    "первый"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Картину купил второй, а первый ушёл молча.",
+   "word": "молча",
+   "guess": [
+    "молча",
+    "молчать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Через день картину вернули продавцу: краска пахла вчерашним утром.",
+   "word": "Через",
+   "guess": [
+    "через"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Вчера я очень долго ждал автобус.",
+   "word": "очень",
+   "guess": [
+    "очень"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Дома уже был ужин, но я был очень рад.",
+   "word": "но",
+   "guess": [
+    "но",
+    "но"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Дома уже был ужин, но я был очень рад.",
+   "word": "рад",
+   "guess": [
+    "рад",
+    "рада"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Вечером кругом были только фонари и тишина.",
+   "word": "кругом",
+   "guess": [
+    "кругом",
+    "круг"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Потом я писал об этом маме: это был хороший вечер.",
+   "word": "об",
+   "guess": [
+    "о",
+    "об"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 271,
+   "surface": "story_view",
+   "text": "Автобус не пришёл — и всё равно это был хороший вечер.",
+   "word": "равно",
+   "guess": [
+    "равно",
+    "равный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 272,
+   "surface": "home_state",
+   "text": "кроме того",
+   "word": "кроме",
+   "guess": [
+    "кроме"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 272,
+   "surface": "practice_plan",
+   "text": "У каждого вариа́нта есть свои преимущества и недостатки.",
+   "word": "каждого",
+   "guess": [
+    "каждый",
+    "каждый"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 272,
+   "surface": "lesson_plan",
+   "text": "да́та рожде́ния",
+   "word": "рожде́ния",
+   "guess": [
+    "рожде́ние",
+    "рожде́ние"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 272,
+   "surface": "lesson_plan",
+   "text": "во-пе́рвых",
+   "word": "во",
+   "guess": [
+    "в"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 272,
+   "surface": "lesson_plan",
+   "text": "во-пе́рвых",
+   "word": "пе́рвых",
+   "guess": [
+    "пе́рвое",
+    "пе́рвое"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 272,
+   "surface": "lesson_plan",
+   "text": "во-вторы́х",
+   "word": "вторы́х",
+   "guess": [
+    "вторы́ха",
+    "вторы́ха"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 273,
+   "surface": "practice_plan",
+   "text": "Ве́чером мы пьём чай с пи́рогом.",
+   "word": "пи́рогом",
+   "guess": [
+    "пи́рог",
+    "пи́рогий"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 273,
+   "surface": "practice_plan",
+   "text": "Ка́чество рабо́ты упало, а сто́имость выросла.",
+   "word": "упало",
+   "guess": [
+    "упасть"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 273,
+   "surface": "practice_plan",
+   "text": "Ка́чество рабо́ты упало, а сто́имость выросла.",
+   "word": "выросла",
+   "guess": [
+    "вырасти"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 273,
+   "surface": "practice_plan",
+   "text": "Коли́чество гостей влияет на коли́чество посуды.",
+   "word": "влияет",
+   "guess": [
+    "влиять"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 273,
+   "surface": "practice_plan",
+   "text": "Ски́дка действует до конца месяца, э́то гла́вный аргуме́нт.",
+   "word": "действует",
+   "guess": [
+    "действовать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 273,
+   "surface": "practice_plan",
+   "text": "Ски́дка действует до конца месяца, э́то гла́вный аргуме́нт.",
+   "word": "до",
+   "guess": [
+    "до"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 273,
+   "surface": "lesson_plan",
+   "text": "не хвата́ть",
+   "word": "хвата́ть",
+   "guess": [
+    "хвата́ть",
+    "хвата́ть"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 274,
+   "surface": "practice_plan",
+   "text": "Надёжность старой техники вы́ше, чем у новой.",
+   "word": "техники",
+   "guess": [
+    "техника",
+    "техника"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 274,
+   "surface": "practice_plan",
+   "text": "В середине маршрута ско́рость обычно падает.",
+   "word": "обычно",
+   "guess": [
+    "обычно",
+    "обычный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 274,
+   "surface": "practice_plan",
+   "text": "В середине маршрута ско́рость обычно падает.",
+   "word": "падает",
+   "guess": [
+    "падать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 274,
+   "surface": "practice_plan",
+   "text": "Э́тот приме́р показывает разницу во времени.",
+   "word": "показывает",
+   "guess": [
+    "показывать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 275,
+   "surface": "practice_plan",
+   "text": "Файл с планом бы́л во вложении, а ссылку убрали.",
+   "word": "убрали",
+   "guess": [
+    "убрать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 275,
+   "surface": "practice_plan",
+   "text": "Сохрани переписку: за́втра понадобится да́та договорённости.",
+   "word": "понадобится",
+   "guess": [
+    "понадобиться"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 275,
+   "surface": "practice_plan",
+   "text": "Сохрани переписку: за́втра понадобится да́та договорённости.",
+   "word": "договорённости",
+   "guess": [
+    "договорённость",
+    "договорённость"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 276,
+   "surface": "practice_plan",
+   "text": "Я́блоко па́хло мёдом.",
+   "word": "па́хло",
+   "guess": [
+    "па́хнуть",
+    "па́хлый"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 276,
+   "surface": "practice_plan",
+   "text": "Сего́дня хо́лодно и сне́г идёт.",
+   "word": "хо́лодно",
+   "guess": [
+    "хо́лодно",
+    "хо́лодно"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 276,
+   "surface": "practice_plan",
+   "text": "В группе чата но́вое обновле́ние: теперь мо́жно закреплять сообщения.",
+   "word": "чата",
+   "guess": [
+    "чат"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 276,
+   "surface": "practice_plan",
+   "text": "В группе чата но́вое обновле́ние: теперь мо́жно закреплять сообщения.",
+   "word": "теперь",
+   "guess": [
+    "теперь"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 276,
+   "surface": "practice_plan",
+   "text": "В группе чата но́вое обновле́ние: теперь мо́жно закреплять сообщения.",
+   "word": "закреплять",
+   "guess": [
+    "закреплять"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 276,
+   "surface": "practice_plan",
+   "text": "Он пересылал голосовые, а я предпочёл печа́тать.",
+   "word": "голосовые",
+   "guess": [
+    "голосовой",
+    "голосовой"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 276,
+   "surface": "practice_plan",
+   "text": "Он пересылал голосовые, а я предпочёл печа́тать.",
+   "word": "предпочёл",
+   "guess": [
+    "предпочесть"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 277,
+   "surface": "practice_plan",
+   "text": "Ле́том быва́ет гроза́.",
+   "word": "быва́ет",
+   "guess": [
+    "быва́ть",
+    "быва́ет"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 277,
+   "surface": "practice_plan",
+   "text": "Ле́том быва́ет гроза́.",
+   "word": "гроза́",
+   "guess": [
+    "гроза́"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 277,
+   "surface": "practice_plan",
+   "text": "Открой про́филь и удали старые фо́то — там всё видно.",
+   "word": "видно",
+   "guess": [
+    "видно",
+    "видный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 277,
+   "surface": "practice_plan",
+   "text": "Сего́дня хо́лодно, на́дену пальто́.",
+   "word": "на́дену",
+   "guess": [
+    "на́ден",
+    "на́деть"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 277,
+   "surface": "practice_plan",
+   "text": "Ссы́лка перестала рабо́тать по́сле обновления приложения.",
+   "word": "перестала",
+   "guess": [
+    "перестать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 277,
+   "surface": "practice_plan",
+   "text": "Смени паро́ль и сохрани новые настройки на всех устройствах.",
+   "word": "Смени",
+   "guess": [
+    "сменить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 278,
+   "surface": "practice_plan",
+   "text": "В лесу́ тихо и зе́лено.",
+   "word": "тихо",
+   "guess": [
+    "тихо",
+    "тихий"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 278,
+   "surface": "practice_plan",
+   "text": "Отметь меня́ в коммента́рии, что́бы я увидел фо́то.",
+   "word": "Отметь",
+   "guess": [
+    "отметить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 278,
+   "surface": "practice_plan",
+   "text": "Отметь меня́ в коммента́рии, что́бы я увидел фо́то.",
+   "word": "увидел",
+   "guess": [
+    "увидеть"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 278,
+   "surface": "practice_plan",
+   "text": "Уточни дату: в сообщении было два разных числа.",
+   "word": "разных",
+   "guess": [
+    "разный",
+    "разный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 278,
+   "surface": "practice_plan",
+   "text": "Мы общаемся в аккаунте, но в другом чате.",
+   "word": "общаемся",
+   "guess": [
+    "общаться"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 278,
+   "surface": "practice_plan",
+   "text": "Мы общаемся в аккаунте, но в другом чате.",
+   "word": "чате",
+   "guess": [
+    "чат"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 279,
+   "surface": "practice_plan",
+   "text": "Де́вочка налива́ет сок в стака́н.",
+   "word": "налива́ет",
+   "guess": [
+    "налива́ть",
+    "налива́ет"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 279,
+   "surface": "practice_plan",
+   "text": "Ма́льчик купи́л моло́чный йогу́рт.",
+   "word": "моло́чный",
+   "guess": [
+    "моло́чный",
+    "моло́чный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 279,
+   "surface": "practice_plan",
+   "text": "Ма́льчик купи́л моло́чный йогу́рт.",
+   "word": "йогу́рт",
+   "guess": [
+    "йогу́рт",
+    "йогу́рт"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 279,
+   "surface": "practice_plan",
+   "text": "Снача́ла ну́жно почистить картошку и нарезать лук.",
+   "word": "почистить",
+   "guess": [
+    "почистить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 279,
+   "surface": "practice_plan",
+   "text": "Снача́ла ну́жно почистить картошку и нарезать лук.",
+   "word": "картошку",
+   "guess": [
+    "картошка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 279,
+   "surface": "practice_plan",
+   "text": "Смешивай муку и са́хар медленно, что́бы не было комков.",
+   "word": "комков",
+   "guess": [
+    "комок"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 280,
+   "surface": "practice_plan",
+   "text": "Ко́шка спит на дива́не.",
+   "word": "дива́не",
+   "guess": [
+    "дива́ич",
+    "дива́ич"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 280,
+   "surface": "practice_plan",
+   "text": "У на́шей ко́шки дли́нные усы́.",
+   "word": "усы́",
+   "guess": [
+    "усы́"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 280,
+   "surface": "practice_plan",
+   "text": "Морковь ну́жно натере́ть на тёрке и положить в кастрюлю.",
+   "word": "Морковь",
+   "guess": [
+    "морковь",
+    "морковь"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 280,
+   "surface": "practice_plan",
+   "text": "Морковь ну́жно натере́ть на тёрке и положить в кастрюлю.",
+   "word": "тёрке",
+   "guess": [
+    "тёрка",
+    "тёрка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 280,
+   "surface": "practice_plan",
+   "text": "Морковь ну́жно натере́ть на тёрке и положить в кастрюлю.",
+   "word": "положить",
+   "guess": [
+    "положить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 280,
+   "surface": "practice_plan",
+   "text": "Ры́бу жа́рить по три минуты с каждой стороны.",
+   "word": "каждой",
+   "guess": [
+    "каждый",
+    "каждый"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 281,
+   "surface": "practice_plan",
+   "text": "На ве́тке сиди́т ма́ленькая птичка.",
+   "word": "сиди́т",
+   "guess": [
+    "сиди́т",
+    "сиди́т"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 281,
+   "surface": "practice_plan",
+   "text": "О́вощи туши́ть под крышкой на медленном огне.",
+   "word": "под",
+   "guess": [
+    "под",
+    "под"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 281,
+   "surface": "practice_plan",
+   "text": "О́вощи туши́ть под крышкой на медленном огне.",
+   "word": "крышкой",
+   "guess": [
+    "крышка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 281,
+   "surface": "practice_plan",
+   "text": "Пе́ред подачей разогрей духовку до ста восьмидесяти.",
+   "word": "подачей",
+   "guess": [
+    "подача"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 281,
+   "surface": "practice_plan",
+   "text": "Пе́ред подачей разогрей духовку до ста восьмидесяти.",
+   "word": "ста",
+   "guess": [
+    "сто",
+    "сто"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 281,
+   "surface": "practice_plan",
+   "text": "Пе́ред подачей разогрей духовку до ста восьмидесяти.",
+   "word": "восьмидесяти",
+   "guess": [
+    "восемьдесят",
+    "восемьдесят"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 282,
+   "surface": "practice_plan",
+   "text": "Не забывай выключа́ть плиту, е́сли уходишь из кухни.",
+   "word": "уходишь",
+   "guess": [
+    "уходить",
+    "уходить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 282,
+   "surface": "practice_plan",
+   "text": "Стре́лка на микроволновке показывает де́сять минут.",
+   "word": "микроволновке",
+   "guess": [
+    "микроволновка",
+    "микроволновка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 283,
+   "surface": "home_state",
+   "text": "Яблоко слаще, чем лимон.",
+   "word": "лимон",
+   "guess": [
+    "лимон",
+    "лимон"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 283,
+   "surface": "practice_plan",
+   "text": "Проверь готовность ножом: он до́лжен входить легко́.",
+   "word": "готовность",
+   "guess": [
+    "готовность",
+    "готовность"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 283,
+   "surface": "practice_plan",
+   "text": "Проверь готовность ножом: он до́лжен входить легко́.",
+   "word": "ножом",
+   "guess": [
+    "нож"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 283,
+   "surface": "practice_plan",
+   "text": "Проверь готовность ножом: он до́лжен входить легко́.",
+   "word": "входить",
+   "guess": [
+    "входить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 283,
+   "surface": "practice_plan",
+   "text": "Полоте́нце положи ря́дом с доской, что́бы она́ не скользила.",
+   "word": "положи",
+   "guess": [
+    "положить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 283,
+   "surface": "practice_plan",
+   "text": "Полоте́нце положи ря́дом с доской, что́бы она́ не скользила.",
+   "word": "скользила",
+   "guess": [
+    "скользить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 283,
+   "surface": "lesson_plan",
+   "text": "ещё раз",
+   "word": "раз",
+   "guess": [
+    "раз",
+    "раз"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 284,
+   "surface": "practice_plan",
+   "text": "Все ингредиенты собери на столе до начала готовки.",
+   "word": "готовки",
+   "guess": [
+    "готовка",
+    "готовка"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 284,
+   "surface": "practice_plan",
+   "text": "Соблюдай вре́мя в рецепте, иначе соус получится кислым.",
+   "word": "соус",
+   "guess": [
+    "соус",
+    "соус"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 284,
+   "surface": "practice_plan",
+   "text": "Соблюдай вре́мя в рецепте, иначе соус получится кислым.",
+   "word": "кислым",
+   "guess": [
+    "кислый",
+    "кислый"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 285,
+   "surface": "home_state",
+   "text": "Однажды зимой мы с другом ехали на реку.",
+   "word": "Однажды",
+   "guess": [
+    "однажды"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 285,
+   "surface": "practice_plan",
+   "text": "бить",
+   "word": "бить",
+   "guess": [
+    "бить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 285,
+   "surface": "practice_plan",
+   "text": "Воспоминания о той поездке всё ещё смешат меня́.",
+   "word": "смешат",
+   "guess": [
+    "смешить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 285,
+   "surface": "lesson_plan",
+   "text": "потому́ что",
+   "word": "потому́",
+   "guess": [
+    "потому́"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 285,
+   "surface": "lesson_plan",
+   "text": "та́к как",
+   "word": "та́к",
+   "guess": [
+    "та́к",
+    "та́кий"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 285,
+   "surface": "practice_submit",
+   "text": "кот",
+   "word": "кот",
+   "guess": [
+    "кот"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 286,
+   "surface": "practice_plan",
+   "text": "В выходно́й мы гуляли вдоль реки́ и фотографировали.",
+   "word": "вдоль",
+   "guess": [
+    "вдоль",
+    "вдоль"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 286,
+   "surface": "practice_plan",
+   "text": "В выходно́й мы гуляли вдоль реки́ и фотографировали.",
+   "word": "фотографировали",
+   "guess": [
+    "фотографировать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 287,
+   "surface": "practice_plan",
+   "text": "Добро́ пожа́ловать!",
+   "word": "пожа́ловать",
+   "guess": [
+    "пожа́ловать",
+    "пожа́ловать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 287,
+   "surface": "practice_plan",
+   "text": "На концерте пела гру́ппа, которая нравится сестре.",
+   "word": "которая",
+   "guess": [
+    "который"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 288,
+   "surface": "practice_plan",
+   "text": "Потом была дорога домой: холодная, но очень весёлая.",
+   "word": "холодная",
+   "guess": [
+    "холодный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 288,
+   "surface": "practice_plan",
+   "text": "К концу семестра расписа́ние стало сли́шком плотным.",
+   "word": "плотным",
+   "guess": [
+    "плотный",
+    "плотный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 289,
+   "surface": "practice_plan",
+   "text": "Это была не проблема: мы много говорили и смеялись.",
+   "word": "много",
+   "guess": [
+    "много",
+    "много"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 290,
+   "surface": "practice_plan",
+   "text": "Из поездки он привёз странный сувени́р и альбо́м.",
+   "word": "привёз",
+   "guess": [
+    "привезти"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 290,
+   "surface": "practice_plan",
+   "text": "Из поездки он привёз странный сувени́р и альбо́м.",
+   "word": "странный",
+   "guess": [
+    "странный",
+    "странный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 290,
+   "surface": "practice_plan",
+   "text": "Чемода́н пришлось собирать ве́чером, снача́ла тихо.",
+   "word": "пришлось",
+   "guess": [
+    "прийтись"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 290,
+   "surface": "practice_plan",
+   "text": "Чемода́н пришлось собирать ве́чером, снача́ла тихо.",
+   "word": "собирать",
+   "guess": [
+    "собирать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 293,
+   "surface": "practice_plan",
+   "text": "На стене появилась тре́щина, и мы написали жалобу.",
+   "word": "появилась",
+   "guess": [
+    "появиться"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 294,
+   "surface": "practice_plan",
+   "text": "Инструменты ма́стер положил на стол у окна.",
+   "word": "положил",
+   "guess": [
+    "положить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 295,
+   "surface": "home_state",
+   "text": "Я чищу́ зу́бы.",
+   "word": "зу́бы",
+   "guess": [
+    "зу́б",
+    "зу́б"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 295,
+   "surface": "practice_plan",
+   "text": "Снизу шум, похоже, сломан счётчик воды.",
+   "word": "Снизу",
+   "guess": [
+    "снизу",
+    "снизу"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 295,
+   "surface": "practice_plan",
+   "text": "Про́бка на выезде из города заняла почти́ час.",
+   "word": "выезде",
+   "guess": [
+    "выезд"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 296,
+   "surface": "practice_plan",
+   "text": "Услу́га срочной замены стоит вдвое дороже.",
+   "word": "срочной",
+   "guess": [
+    "срочный",
+    "срочный"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 296,
+   "surface": "practice_plan",
+   "text": "Услу́га срочной замены стоит вдвое дороже.",
+   "word": "вдвое",
+   "guess": [
+    "вдвое"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 297,
+   "surface": "practice_plan",
+   "text": "Течь в трубе устранили за час, и ку́хня снова работает.",
+   "word": "Течь",
+   "guess": [
+    "течь",
+    "течь"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 297,
+   "surface": "practice_plan",
+   "text": "Течь в трубе устранили за час, и ку́хня снова работает.",
+   "word": "устранили",
+   "guess": [
+    "устранить"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 297,
+   "surface": "practice_plan",
+   "text": "Течь в трубе устранили за час, и ку́хня снова работает.",
+   "word": "снова",
+   "guess": [
+    "снова"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 298,
+   "surface": "practice_plan",
+   "text": "О́чередь в регистратуру двигалась медленно.",
+   "word": "двигалась",
+   "guess": [
+    "двигаться"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 298,
+   "surface": "practice_plan",
+   "text": "Тало́н не напечатали, и за́пись пришлось отмени́ть.",
+   "word": "напечатали",
+   "guess": [
+    "напечатать"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 299,
+   "surface": "practice_plan",
+   "text": "Это был лучший день в моей жизни.",
+   "word": "жизни",
+   "guess": [
+    "жизнь",
+    "жизнь"
+   ]
+  },
+  {
+   "check": "ru.lexicon.unknown-lemma",
+   "day": 299,
+   "surface": "practice_plan",
+   "text": "По́дпись поставьте здесь, а квитанцию сохраните.",
+   "word": "поставьте",
+   "guess": [
+    "поставить"
+   ]
+  }
+ ],
+ "rotating_letter_drills": {
+  "ru.orth.cyrillic.z#orthography-recognition": [
+   "z",
+   "з"
+  ],
+  "ru.orth.cyrillic.zh#orthography-recognition": [
+   "zh",
+   "ж"
+  ],
+  "ru.orth.cyrillic.eh#orthography-recognition": [
+   "eh",
+   "э"
+  ],
+  "ru.orth.cyrillic.n#orthography-recognition": [
+   "n",
+   "н"
+  ],
+  "ru.orth.cyrillic.k#orthography-recognition": [
+   "k",
+   "к"
+  ]
+ },
+ "counts": {
+  "failures": 92,
+  "warnings": 150,
+  "rotating_letter_drills": 5
+ }
+}

@@ -1,0 +1,418 @@
+{
+ "window": "271-300",
+ "packs": {
+  "ru": {
+   "offer_days": 30,
+   "unique_offer_units": 16,
+   "offer_unit_ids": [
+    "ru.unit.a1.personal-details-07",
+    "ru.unit.a1.personal-details-08",
+    "ru.unit.a1.personal-details-10",
+    "ru.unit.on-ramp.classroom-01",
+    "ru.unit.on-ramp.classroom-02",
+    "ru.unit.on-ramp.cyrillic-k-e-n-s",
+    "ru.unit.on-ramp.cyrillic-l-z-zh-i",
+    "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+    "ru.unit.on-ramp.cyrillic-stress-review",
+    "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+    "ru.unit.on-ramp.cyrillic-y-short-i-yo-yu",
+    "ru.unit.on-ramp.everyday-02",
+    "ru.unit.on-ramp.greetings-02",
+    "ru.unit.on-ramp.numbers-01",
+    "ru.unit.on-ramp.numbers-02",
+    "ru.unit.on-ramp.self-introduction-02"
+   ],
+   "offer_max_consecutive_same_unit": 2,
+   "offer_max_run_unit": "ru.unit.a1.personal-details-07",
+   "offer_total_due_first": 1202,
+   "offer_total_due_last": 1365,
+   "due_series_daily": [
+    [
+     271,
+     1202
+    ],
+    [
+     272,
+     1208
+    ],
+    [
+     273,
+     1220
+    ],
+    [
+     274,
+     1227
+    ],
+    [
+     275,
+     1238
+    ],
+    [
+     276,
+     1237
+    ],
+    [
+     277,
+     1240
+    ],
+    [
+     278,
+     1257
+    ],
+    [
+     279,
+     1265
+    ],
+    [
+     280,
+     1269
+    ],
+    [
+     281,
+     1271
+    ],
+    [
+     282,
+     1276
+    ],
+    [
+     283,
+     1281
+    ],
+    [
+     284,
+     1285
+    ],
+    [
+     285,
+     1291
+    ],
+    [
+     286,
+     1297
+    ],
+    [
+     287,
+     1304
+    ],
+    [
+     288,
+     1312
+    ],
+    [
+     289,
+     1317
+    ],
+    [
+     290,
+     1318
+    ],
+    [
+     291,
+     1320
+    ],
+    [
+     292,
+     1323
+    ],
+    [
+     293,
+     1332
+    ],
+    [
+     294,
+     1334
+    ],
+    [
+     295,
+     1339
+    ],
+    [
+     296,
+     1342
+    ],
+    [
+     297,
+     1350
+    ],
+    [
+     298,
+     1354
+    ],
+    [
+     299,
+     1359
+    ],
+    [
+     300,
+     1365
+    ]
+   ],
+   "plan_serves": 1206,
+   "plan_kinds": {
+    "review": 909,
+    "introduction": 297
+   },
+   "unique_practice_items_window": 977,
+   "unique_items_chain_1_300": 4155,
+   "top_repeated": [
+    [
+     "ru.contrast.palatalization.brat:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.palatalization.luk:phonologicaldiscrimination",
+     30
+    ],
+    [
+     "ru.contrast.stress.muka:phonologicaldiscrimination",
+     28
+    ],
+    [
+     "ru.orth.cyrillic.z#orthography-recognition",
+     24
+    ],
+    [
+     "ru.orth.cyrillic.zh#orthography-recognition",
+     24
+    ],
+    [
+     "ru.orth.cyrillic.eh#orthography-recognition",
+     14
+    ],
+    [
+     "ru.orth.cyrillic.n#orthography-recognition",
+     5
+    ],
+    [
+     "ru.orth.cyrillic.k#orthography-recognition",
+     3
+    ],
+    [
+     "ru.lex.comparisons.plohoi#comprehension-listening",
+     3
+    ],
+    [
+     "ru.contrast.voicing.bp#phonological-discrimination",
+     3
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 12,
+   "days_with_repeat_gt2": null
+  },
+  "ja": {
+   "offer_days": 30,
+   "unique_offer_units": 29,
+   "offer_unit_ids": [
+    "ja.unit.admin-applications",
+    "ja.unit.admin-appointments",
+    "ja.unit.admin-banking",
+    "ja.unit.admin-confirm",
+    "ja.unit.admin-holidays",
+    "ja.unit.admin-money-out",
+    "ja.unit.body-checkup",
+    "ja.unit.body-habits",
+    "ja.unit.body-pharmacy",
+    "ja.unit.comm-explain",
+    "ja.unit.comm-how-to",
+    "ja.unit.comm-language-class",
+    "ja.unit.ent-parties",
+    "ja.unit.ent-people",
+    "ja.unit.ent-theater",
+    "ja.unit.health-adverbs",
+    "ja.unit.health-clinic-visit",
+    "ja.unit.health-medicine",
+    "ja.unit.health-verbs-care",
+    "ja.unit.home-structure",
+    "ja.unit.kana-hiragana-hmyrw",
+    "ja.unit.kana-hiragana-vowels-ko",
+    "ja.unit.leisure-busy-time",
+    "ja.unit.leisure-like-dislike",
+    "ja.unit.leisure-play-listen",
+    "ja.unit.leisure-swim-sing",
+    "ja.unit.onramp.greeting",
+    "ja.unit.transport-roads-crossings",
+    "ja.unit.transport-train-lines"
+   ],
+   "offer_max_consecutive_same_unit": 1,
+   "offer_max_run_unit": "ja.unit.home-structure",
+   "offer_total_due_first": 1302,
+   "offer_total_due_last": 1426,
+   "due_series_daily": [
+    [
+     271,
+     1302
+    ],
+    [
+     272,
+     1306
+    ],
+    [
+     273,
+     1311
+    ],
+    [
+     274,
+     1319
+    ],
+    [
+     275,
+     1320
+    ],
+    [
+     276,
+     1328
+    ],
+    [
+     277,
+     1332
+    ],
+    [
+     278,
+     1339
+    ],
+    [
+     279,
+     1353
+    ],
+    [
+     280,
+     1353
+    ],
+    [
+     281,
+     1357
+    ],
+    [
+     282,
+     1364
+    ],
+    [
+     283,
+     1370
+    ],
+    [
+     284,
+     1379
+    ],
+    [
+     285,
+     1382
+    ],
+    [
+     286,
+     1385
+    ],
+    [
+     287,
+     1389
+    ],
+    [
+     288,
+     1391
+    ],
+    [
+     289,
+     1394
+    ],
+    [
+     290,
+     1400
+    ],
+    [
+     291,
+     1406
+    ],
+    [
+     292,
+     1410
+    ],
+    [
+     293,
+     1417
+    ],
+    [
+     294,
+     1421
+    ],
+    [
+     295,
+     1427
+    ],
+    [
+     296,
+     1425
+    ],
+    [
+     297,
+     1428
+    ],
+    [
+     298,
+     1425
+    ],
+    [
+     299,
+     1426
+    ],
+    [
+     300,
+     1426
+    ]
+   ],
+   "plan_serves": 1200,
+   "plan_kinds": {
+    "review": 900,
+    "introduction": 300
+   },
+   "unique_practice_items_window": 904,
+   "unique_items_chain_1_300": 4244,
+   "top_repeated": [
+    [
+     "ja.lex.city.shina#comprehension-listening",
+     30
+    ],
+    [
+     "ja.lex.admin.yoyaku-jima:recallmeaning",
+     30
+    ],
+    [
+     "ja.lex.admin.maichi:recallmeaning",
+     30
+    ],
+    [
+     "ja.kanji.admin.hen:orthographyrecognition",
+     23
+    ],
+    [
+     "ja.kanji.admin.kai:orthographyrecognition",
+     19
+    ],
+    [
+     "ja.kanji.admin.ki:orthographyrecognition",
+     11
+    ],
+    [
+     "ja.sent.local-governance#orthographic-encoding",
+     2
+    ],
+    [
+     "ja.sent.local-governance#production-writing",
+     2
+    ],
+    [
+     "ja.sent.international-relations#production-writing",
+     2
+    ],
+    [
+     "ja.orth.kata.te#orthography-recognition",
+     2
+    ]
+   ],
+   "max_repeats": 30,
+   "repeat_items_gt2": 6,
+   "days_with_repeat_gt2": null
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "ぎゃ": {
+  "total_exact_hits": 21,
+  "by_cmd_lesson_or_item": {
+   "lesson_plan:ja.orth.hira.bya": 3,
+   "lesson_plan:ja.orth.hira.jo": 3,
+   "lesson_plan:ja.orth.hira.nyo": 3,
+   "lesson_plan:ja.orth.hira.sha": 3,
+   "lesson_plan:ja.orth.hira.kyo": 3,
+   "lesson_plan:ja.orth.hira.sho": 3,
+   "lesson_plan:ja.orth.hira.hyo": 3
+  },
+  "all_under_orth_tiles": true
+ },
+ "にょ": {
+  "total_exact_hits": 23,
+  "by_cmd_lesson_or_item": {
+   "lesson_plan:ja.orth.hira.bya": 3,
+   "lesson_plan:ja.orth.hira.jo": 3,
+   "practice_plan:-": 1,
+   "lesson_plan:ja.orth.hira.nyo": 3,
+   "practice_task:ja.orth.hira.nyo#orthography-recognition": 1,
+   "lesson_plan:ja.orth.hira.sha": 3,
+   "lesson_plan:ja.orth.hira.kyo": 3,
+   "lesson_plan:ja.orth.hira.sho": 3,
+   "lesson_plan:ja.orth.hira.hyo": 3
+  },
+  "all_under_orth_tiles": false
+ },
+ "ちゅ": {
+  "total_exact_hits": 21,
+  "by_cmd_lesson_or_item": {
+   "lesson_plan:ja.orth.hira.bya": 3,
+   "lesson_plan:ja.orth.hira.jo": 3,
+   "lesson_plan:ja.orth.hira.nyo": 3,
+   "lesson_plan:ja.orth.hira.sha": 3,
+   "lesson_plan:ja.orth.hira.kyo": 3,
+   "lesson_plan:ja.orth.hira.sho": 3,
+   "lesson_plan:ja.orth.hira.hyo": 3
+  },
+  "all_under_orth_tiles": true
+ }
+}

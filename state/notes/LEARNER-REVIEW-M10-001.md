@@ -142,3 +142,9 @@ REMAINING RECIPE (run 2):
    (active_task currently CONTENT-SUPPLY-RU-001 — check at close),
    ledger commit, push, kanban_complete.
 
+PROGRESS AT RUN-432 CAP: walks still running, ru through day 278, ja
+through 276 (of 300). Raw logs are per-day resumable — a successor must
+NOT relaunch units if `systemctl --user is-active lts-m10-walk-{ru,ja}`
+says active (wait instead; ~30 s/day). Once 30+30 raw files exist and
+units are inactive, continue at RECIPE step 1.
+
