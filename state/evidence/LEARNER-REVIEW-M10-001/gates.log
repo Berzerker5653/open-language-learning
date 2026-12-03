@@ -59,5 +59,7 @@ review-tooling gates — no lane gates apply (zero product-code files).
 - task-state: LEARNER-REVIEW-M10-001 -> done (attempts 0 kept per M9 precedent);
   LEARNER-REVIEW-M11-001 -> ready (contract state/notes/LEARNER-REVIEW-M11-001.md).
 - KANBAN: parent t_c6bf0d25, takeovers t_0f697f91 (infra) / t_0296c494 (close, this row).
-  Board children created at close: FIX-M10-CONTENT-JA-001, FIX-M10-CONTENT-RU-002,
-  FIX-SUPPLY-JA-BATCH-AUDIT-001, LEARNER-REVIEW-M11-001 (ids in kanban_complete metadata).
+  Board children created at close: FIX-M10-CONTENT-RU-002 t_23acbf84,
+  FIX-M10-CONTENT-JA-001 t_02fee1b3, FIX-SUPPLY-JA-BATCH-AUDIT-001 t_358a62b1,
+  LEARNER-REVIEW-M11-001 t_f00e0cc6 (all parented to t_0296c494).
+  ADMIN: spurious probe card t_0c43e20a (no work; comment instructs archive).
