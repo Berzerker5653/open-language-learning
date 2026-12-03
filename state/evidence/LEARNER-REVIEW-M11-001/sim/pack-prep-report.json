@@ -1,0 +1,29 @@
+{
+ "packs": {
+  "ru": {
+   "installed": "/home/hunter/.hermes/sim-chains/lts-m11-ru-data/packs/org.openlanguage.ru-ru.reference/0.5.6",
+   "text_files": 957,
+   "wavs": 5291,
+   "head_text_diffs": 0
+  },
+  "ja": {
+   "installed": "/home/hunter/.hermes/sim-chains/lts-m11-ja-data/packs/org.openlanguage.ja-jp.reference/0.4.14",
+   "rows": 5350,
+   "wav_from_disk": 5327,
+   "wav_from_archive": 21,
+   "audio_deviation_rows": [
+    {
+     "id": "ja.sent.a2sup.admin.18",
+     "want": "c06a7579d630e658",
+     "placed_archive_sha": "26eaa534bf0834e6"
+    },
+    {
+     "id": "ja.sent.a2sup.city.13",
+     "want": "5b79460085c788f6",
+     "placed_archive_sha": "7401917a6f855fd0"
+    }
+   ],
+   "strays": 0
+  }
+ }
+}
