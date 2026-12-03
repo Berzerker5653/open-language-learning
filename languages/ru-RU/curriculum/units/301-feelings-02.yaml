@@ -30,9 +30,7 @@ activities:
   - ru.lex.sup2.feelings2.ispytyvat
   - ru.lex.sup2.feelings2.vdokhnovit
   - ru.lex.sup2.feelings2.obodrit
-  - ru.lex.sup2.feelings2.unyvat
   - ru.lex.sup2.feelings2.razocharovyvat
-  - ru.lex.sup2.feelings2.vdokhnovlyat
   - ru.sent.sup2.feelings2.01
   - ru.sent.sup2.feelings2.02
   - ru.sent.sup2.feelings2.03
@@ -99,9 +97,7 @@ generation_contract:
   - ru.lex.sup2.feelings2.ispytyvat
   - ru.lex.sup2.feelings2.vdokhnovit
   - ru.lex.sup2.feelings2.obodrit
-  - ru.lex.sup2.feelings2.unyvat
   - ru.lex.sup2.feelings2.razocharovyvat
-  - ru.lex.sup2.feelings2.vdokhnovlyat
   - ru.sent.sup2.feelings2.01
   - ru.sent.sup2.feelings2.02
   - ru.sent.sup2.feelings2.03
