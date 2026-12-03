@@ -4048,6 +4048,19 @@ tasks:
   - "tsc clean; full desktop vitest green (one checkpoint per slice, never stacked); App.tsx LOC reduced by the slice"
   - "Evidence under state/evidence/APP-SPLIT-003G/gates.log with before/after LOC"
   required_for_desktop_1_0: false
+- id: APP-SPLIT-003H
+  milestone: M11
+  priority: P2
+  title: Budgeted slice of APP-SPLIT-001 - extract the onboarding/profile/speech-model wiring slice from App(), zero behavior change
+  dependencies: []
+  read_first:
+  - state/notes/APP-SPLIT-001.md
+  - apps/desktop/src/App.tsx
+  acceptance:
+  - "Onboarding/profile/speech-model wiring surface (createProfile/finishOnboarding/resumeProfile/toggleProfileHidden + wizard pack install/locate + speech-model install/delete/select/pref/catalog handlers) moved into apps/desktop/src/app/onboarding-wiring.ts as a pure move with App.tsx keeping every hook"
+  - "tsc clean; full desktop vitest green (one checkpoint per slice, never stacked); App.tsx LOC reduced by the slice"
+  - "Evidence under state/evidence/APP-SPLIT-003H/gates.log with before/after LOC"
+  required_for_desktop_1_0: false
 - id: G4-EXPLAIN-001
   milestone: M8
   priority: P2
@@ -5238,6 +5251,7 @@ execution_scope:
   - APP-SPLIT-003D
   - APP-SPLIT-003E
   - APP-SPLIT-003G
+  - APP-SPLIT-003H
   - G4-EXPLAIN-001
   - README-DOC-DRIFT-001
   - PNPM-AUDIT-MINIMATCH-001

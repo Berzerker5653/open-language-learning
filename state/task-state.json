@@ -127,6 +127,15 @@
         "state/evidence/APP-SPLIT-003G/gates.log"
       ]
     },
+    "APP-SPLIT-003H": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-03",
+      "notes": "Budgeted slice of APP-SPLIT-001: onboarding / profile / speech-model wiring slice extracted pure-move to apps/desktop/src/app/onboarding-wiring.ts (14 handlers + speechLabel; App.tsx keeps every hook). App.tsx 3902 -> 3659 lines. All 14 moved bodies verified byte-identical to the originals modulo the deps plumbing. One source-text pin (loading-feel speech-install installing flag + selectSpeechModel save-tick) re-pinned across the seam in the same commit; no pin weakened. Gates: tsc clean; vitest 87 files / 747 tests. Code 2cbb3dad.",
+      "evidence": [
+        "state/evidence/APP-SPLIT-003H/gates.log"
+      ]
+    },
     "G4-EXPLAIN-001": {
       "status": "done",
       "attempts": 2,

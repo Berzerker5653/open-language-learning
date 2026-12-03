@@ -1,0 +1,62 @@
+APP-SPLIT-003H — extract next measured pure-move slice from App.tsx
+Worker: kanban t_dca346d6, 2026-12-03. Slice pick-by-measurement per card.
+
+== Measurement ==
+Before (this run, at base 40ff63fc): apps/desktop/src/App.tsx = 3902 lines.
+Slice chosen: the onboarding / profile / speech-model wiring cluster —
+the largest still-cohesive pure-move cluster (14 handlers + 1 pure helper,
+~340 body lines). All members are JSX-event-handler-driven; no mount/boot
+effect calls any of them, and the bundle is read only from hoisted
+wrappers, so the 003C TDZ race cannot fire (see below).
+After: apps/desktop/src/App.tsx = 3659 lines (-243).
+New module: apps/desktop/src/app/onboarding-wiring.ts (539 lines).
+
+== Pure-move verification ==
+All 14 moved bodies diffed against git HEAD parents (git show
+40ff63fc:apps/desktop/src/App.tsx) with a normalizer that removes only
+the deps destructuring and the runRefreshSpeech/runLoadSpeechComponents
+call renames: 14/14 byte-identical modulo indentation (script run in
+lane; speechLabel compared separately, identical).
+
+== TDZ race check (pitfall 1, APP-SPLIT-003C) ==
+onboardingWiringDeps is built in App() after every referenced binding is
+in scope (state declared at the head of the component, `inv` after the
+serve-probe slice, App-owned callbacks are hoisted `function`
+declarations). The wrappers are hoisted `function` declarations read at
+call time, never at mount. Grep of App.tsx effects: the boot effect
+calls only runSmokeHandshake + refreshInstalled (pack-wiring); no effect
+reads any wrapper of this slice. Full vitest suite (incl. journeys)
+green — no white-screen/loop signature.
+
+== Test-tree sweep (pitfall 2) ==
+- grep across src/**/*.test.ts(x) and src/journeys/ for every moved
+  identifier (installSpeechModel, deleteSpeechModel, refreshSpeech,
+  selectSpeechModel, createProfile, install, locatePackOnboarding,
+  speechLabel, refreshModelCatalog, selectPackSpeechModel,
+  loadSpeechComponents, installSpeechComponents, finishOnboarding,
+  toggleProfileHidden, resumeProfile):
+  only apps/desktop/src/loading-feel.test.tsx pins App.tsx source text
+  for this surface (two FEEL-LOADING-001/save-tick regex pins). Both
+  re-pinned across the seam in the same commit (wrapper in App.tsx +
+  body in ./app/onboarding-wiring, same assertions, no pin weakened).
+- No .journeys file references these names; journeys exercise them via
+  the DOM (first-run, restart-resume, pack-install, no-speech-model),
+  which a pure move does not touch — all green.
+- No module outside App.tsx called any moved function (all were
+  App-local closures).
+- ime.test.ts literal scan over App.tsx stays green (no language
+  literals added to App.tsx).
+
+== Gates ==
+npx tsc --noEmit                                  PASS
+npx vitest run                                    87 files / 747 tests PASS
+cargo fmt --all --check                           n/a (no Rust touched)
+prettier --write on the three touched files        applied (no drift elsewhere)
+
+== SIM ==
+Pure product-code card (apps/ only) — no ~/.hermes/sim/lts.md entry per
+the sim hook rule.
+
+== Commits ==
+code:   2cbb3dad refactor(desktop): move onboarding/profile/speech-model wiring out of App.tsx (APP-SPLIT-003H)
+ledger: (this record's commit; see tasks/ROADMAP.yaml APP-SPLIT-003H + task-state + KANBAN.md row)
