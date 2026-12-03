@@ -53,16 +53,15 @@ landed and its remaining issue is depth (229) → same cadence as D1-a.
 
 ## D4. Follow-up cards (created by this card on the board, not authored here)
 
-1. **CONTENT-SUPPLY-RU-002** — RU frontier supply batch #2: ≥130 lex + ≥40 sent rows
-   claimed by A2-unlocked + B1 frontier units, ASR-gated, sentence-heavy emphasis
-   (A2 sentence pool 3), acceptance: post-batch frontier re-run ≥ 500 with ≥ 40
-   sentences added; no publish/tag (republish stays owner-gated).
-2. **CONTENT-SUPPLY-JA-002** — JA frontier supply batch #2 (same shape; ladder already
-   softened, depth is the constraint).
-3. **SUPPLY-CADENCE-OPS-001** — operations card: encode rolling 2-week supply cadence
-   (D1-a) as recurring planner stocking + a board-level rule that no supply-relevant
-   month may start with frontier < ~350/pack; census tool re-anchor to the live chain
-   each month (30 lines, `tools/pool_census.py --chain` flag, not authored here).
+1. **CONTENT-SUPPLY-RU-002** (board t_8aa8ecad) — RU frontier supply batch #2: ≥130 lex
+   + ≥40 sent rows claimed by A2-unlocked + B1 frontier units, ASR-gated,
+   sentence-heavy emphasis (A2 sentence pool 3), acceptance: post-batch frontier re-run
+   ≥ 430 with ≥ 40 sentences added; no publish/tag (republish stays owner-gated).
+2. **CONTENT-SUPPLY-JA-002** (board t_04981658) — JA frontier supply batch #2 (same
+   shape; ladder already softened, depth is the constraint; carries the 0.4.15
+   supply-audit republish gate note).
+3. **SUPPLY-CADENCE-OPS-001** (board t_5e29fab8) — ops wiring: census `--chain` flag,
+   standing planner rows in KANBAN.md, runway tripwire in learner-review contracts.
 4. R-15 stays open with the contract's own exit rule (two consecutive months ≥ 550).
    M12 will carry the breach or recovery — expected shape with D1-a executed in
    December: M12 ≈ 350–500 (still < 550, honest), M13 ≈ 500–700. The card body should
