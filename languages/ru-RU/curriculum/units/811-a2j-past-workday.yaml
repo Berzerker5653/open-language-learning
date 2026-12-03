@@ -16,6 +16,26 @@ activities:
   - ru.sent.a2.j1
   - ru.lex.pastevents.byla
   - ru.lex.pastevents.rabotal
+  - ru.lex.sup2.jpast2.printer
+  - ru.lex.sup2.jpast2.skaner
+  - ru.lex.sup2.jpast2.kopir
+  - ru.lex.sup2.jpast2.faks
+  - ru.lex.sup2.jpast2.slayd
+  - ru.lex.sup2.jpast2.minutka
+  - ru.lex.sup2.jpast2.kserokopiya
+  - ru.lex.sup2.jpast2.raspechatyvat
+  - ru.lex.sup2.jpast2.kartoteka
+  - ru.lex.sup2.jpast2.mashinistka
+  - ru.lex.sup2.jpast2.arkhivarius
+  - ru.lex.sup2.jpast2.telefonist
+  - ru.lex.sup2.jpast2.deloproizvoditel
+  - ru.sent.sup2.jpast2.01
+  - ru.sent.sup2.jpast2.02
+  - ru.sent.sup2.jpast2.03
+  - ru.sent.sup2.jpast2.04
+  - ru.sent.sup2.jpast2.05
+  - ru.sent.sup2.jpast2.06
+  - ru.sent.sup2.jpast2.07
 - id: ru.activity.a2.u811-grammar
   type: encounter-read
   modality: reading
@@ -64,6 +84,26 @@ generation_contract:
   - ru.lex.pastevents.byla
   - ru.lex.pastevents.rabotal
   - ru.lex.pastevents.nochyu
+  - ru.lex.sup2.jpast2.printer
+  - ru.lex.sup2.jpast2.skaner
+  - ru.lex.sup2.jpast2.kopir
+  - ru.lex.sup2.jpast2.faks
+  - ru.lex.sup2.jpast2.slayd
+  - ru.lex.sup2.jpast2.minutka
+  - ru.lex.sup2.jpast2.kserokopiya
+  - ru.lex.sup2.jpast2.raspechatyvat
+  - ru.lex.sup2.jpast2.kartoteka
+  - ru.lex.sup2.jpast2.mashinistka
+  - ru.lex.sup2.jpast2.arkhivarius
+  - ru.lex.sup2.jpast2.telefonist
+  - ru.lex.sup2.jpast2.deloproizvoditel
+  - ru.sent.sup2.jpast2.01
+  - ru.sent.sup2.jpast2.02
+  - ru.sent.sup2.jpast2.03
+  - ru.sent.sup2.jpast2.04
+  - ru.sent.sup2.jpast2.05
+  - ru.sent.sup2.jpast2.06
+  - ru.sent.sup2.jpast2.07
   allowed_grammar:
   - ru.grammar.a2.past-tense
   - ru.grammar.a2.past-motion-hodil

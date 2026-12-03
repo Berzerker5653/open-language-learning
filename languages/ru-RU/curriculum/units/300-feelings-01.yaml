@@ -17,6 +17,29 @@ activities:
   - ru.sent.b1.u300
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.feelings1.smekh
+  - ru.lex.sup2.feelings1.sleza
+  - ru.lex.sup2.feelings1.rukopozhatie
+  - ru.lex.sup2.feelings1.vnimatelnyy
+  - ru.lex.sup2.feelings1.iskrenniy
+  - ru.lex.sup2.feelings1.dushevnyy
+  - ru.lex.sup2.feelings1.tyoplyy
+  - ru.lex.sup2.feelings1.kholodnyy
+  - ru.lex.sup2.feelings1.obizhennyy
+  - ru.lex.sup2.feelings1.ispugannyy
+  - ru.lex.sup2.feelings1.vizg
+  - ru.lex.sup2.feelings1.skulyozh
+  - ru.lex.sup2.feelings1.privetstvie
+  - ru.sent.sup2.feelings1.01
+  - ru.sent.sup2.feelings1.02
+  - ru.sent.sup2.feelings1.03
+  - ru.sent.sup2.feelings1.04
+  - ru.sent.sup2.feelings1.05
+  - ru.sent.sup2.feelings1.06
+  - ru.sent.sup2.feelings1.07
+  - ru.lex.sup2.feelings1.dushevnost
+  - ru.lex.sup2.feelings1.vnimatelnost
+  - ru.lex.sup2.feelings1.terpelivyy
 - id: ru.activity.b1.u300-grammar
   type: encounter-read
   modality: reading
@@ -60,6 +83,29 @@ generation_contract:
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
   - ru.lex.feelings.antipatiya
+  - ru.lex.sup2.feelings1.smekh
+  - ru.lex.sup2.feelings1.sleza
+  - ru.lex.sup2.feelings1.rukopozhatie
+  - ru.lex.sup2.feelings1.vnimatelnyy
+  - ru.lex.sup2.feelings1.iskrenniy
+  - ru.lex.sup2.feelings1.dushevnyy
+  - ru.lex.sup2.feelings1.tyoplyy
+  - ru.lex.sup2.feelings1.kholodnyy
+  - ru.lex.sup2.feelings1.obizhennyy
+  - ru.lex.sup2.feelings1.ispugannyy
+  - ru.lex.sup2.feelings1.vizg
+  - ru.lex.sup2.feelings1.skulyozh
+  - ru.lex.sup2.feelings1.privetstvie
+  - ru.sent.sup2.feelings1.01
+  - ru.sent.sup2.feelings1.02
+  - ru.sent.sup2.feelings1.03
+  - ru.sent.sup2.feelings1.04
+  - ru.sent.sup2.feelings1.05
+  - ru.sent.sup2.feelings1.06
+  - ru.sent.sup2.feelings1.07
+  - ru.lex.sup2.feelings1.dushevnost
+  - ru.lex.sup2.feelings1.vnimatelnost
+  - ru.lex.sup2.feelings1.terpelivyy
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

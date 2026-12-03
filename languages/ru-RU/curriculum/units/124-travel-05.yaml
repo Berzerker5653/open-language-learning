@@ -17,6 +17,29 @@ activities:
   - ru.sent.a2.u124
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.route.kilometr
+  - ru.lex.sup2.route.sezd
+  - ru.lex.sup2.route.obezd
+  - ru.lex.sup2.route.tupik
+  - ru.lex.sup2.route.perekryostok
+  - ru.lex.sup2.route.trassa
+  - ru.lex.sup2.route.shosse
+  - ru.lex.sup2.route.polosa
+  - ru.lex.sup2.route.obochina
+  - ru.lex.sup2.route.lezhachiy
+  - ru.lex.sup2.route.politseyskiy
+  - ru.lex.sup2.route.zhezl
+  - ru.lex.sup2.route.svistok
+  - ru.lex.sup2.route.klakson
+  - ru.lex.sup2.route.gudok
+  - ru.sent.sup2.route.01
+  - ru.sent.sup2.route.02
+  - ru.sent.sup2.route.03
+  - ru.sent.sup2.route.04
+  - ru.sent.sup2.route.05
+  - ru.sent.sup2.route.06
+  - ru.sent.sup2.route.07
+  - ru.lex.sup2.route.avtomagistral
 - id: ru.activity.a2.u124-grammar
   type: encounter-read
   modality: reading
@@ -53,6 +76,29 @@ generation_contract:
   - ru.sent.a2.u124
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.route.kilometr
+  - ru.lex.sup2.route.sezd
+  - ru.lex.sup2.route.obezd
+  - ru.lex.sup2.route.tupik
+  - ru.lex.sup2.route.perekryostok
+  - ru.lex.sup2.route.trassa
+  - ru.lex.sup2.route.shosse
+  - ru.lex.sup2.route.polosa
+  - ru.lex.sup2.route.obochina
+  - ru.lex.sup2.route.lezhachiy
+  - ru.lex.sup2.route.politseyskiy
+  - ru.lex.sup2.route.zhezl
+  - ru.lex.sup2.route.svistok
+  - ru.lex.sup2.route.klakson
+  - ru.lex.sup2.route.gudok
+  - ru.sent.sup2.route.01
+  - ru.sent.sup2.route.02
+  - ru.sent.sup2.route.03
+  - ru.sent.sup2.route.04
+  - ru.sent.sup2.route.05
+  - ru.sent.sup2.route.06
+  - ru.sent.sup2.route.07
+  - ru.lex.sup2.route.avtomagistral
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

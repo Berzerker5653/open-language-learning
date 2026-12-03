@@ -306,7 +306,7 @@
 {"id": "ru.lex.comparisons.svezhee", "words": [{"w": "свеже́е", "s": 0.0, "e": 1.24}]}
 {"id": "ru.lex.comparisons.tak-kak", "words": [{"w": "та́к", "s": 0.0, "e": 0.32}, {"w": "как", "s": 0.32, "e": 0.68}]}
 {"id": "ru.lex.comparisons.trevozhnee", "words": [{"w": "трево́жнее", "s": 0.0, "e": 0.54}]}
-{"id": "ru.lex.comparisons.tyazhelee", "words": [{"w": "тяжелее́", "s": 0.0, "e": 0.8}]}
+{"id": "ru.lex.comparisons.tyazhelee", "words": [{"w": "тяжеле́е", "s": 0.0, "e": 0.8}]}
 {"id": "ru.lex.comparisons.uzhe", "words": [{"w": "уже́", "s": 0.0, "e": 0.48}]}
 {"id": "ru.lex.comparisons.vazhnee", "words": [{"w": "важне́е", "s": 0.0, "e": 1.62}]}
 {"id": "ru.lex.comparisons.veselee", "words": [{"w": "веселе́е", "s": 0.0, "e": 1.18}]}
@@ -775,7 +775,7 @@
 {"id": "ru.lex.experiences.interesno", "words": [{"w": "интере́сно", "s": 0.0, "e": 0.6}]}
 {"id": "ru.lex.experiences.legko", "words": [{"w": "легко́", "s": 0.0, "e": 0.452}]}
 {"id": "ru.lex.experiences.masterstvo", "words": [{"w": "мастерство́", "s": 0.0, "e": 1.68}]}
-{"id": "ru.lex.experiences.neprivychno", "words": [{"w": "непри́вычно", "s": 0.0, "e": 0.9}]}
+{"id": "ru.lex.experiences.neprivychno", "words": [{"w": "непривы́чно", "s": 0.0, "e": 0.9}]}
 {"id": "ru.lex.experiences.nervnichat", "words": [{"w": "не́рвничать", "s": 0.0, "e": 0.62}]}
 {"id": "ru.lex.experiences.neudacha", "words": [{"w": "неуда́ча", "s": 0.0, "e": 0.54}]}
 {"id": "ru.lex.experiences.neudachnyi", "words": [{"w": "неуда́чный", "s": 0.0, "e": 1.06}]}
@@ -788,7 +788,7 @@
 {"id": "ru.lex.experiences.podskazka", "words": [{"w": "подска́зка", "s": 0.0, "e": 0.62}]}
 {"id": "ru.lex.experiences.pokhvala", "words": [{"w": "похвала́", "s": 0.0, "e": 0.56}]}
 {"id": "ru.lex.experiences.prezhde", "words": [{"w": "пре́жде", "s": 0.0, "e": 0.36}]}
-{"id": "ru.lex.experiences.privychno", "words": [{"w": "при́вычно", "s": 0.0, "e": 0.86}]}
+{"id": "ru.lex.experiences.privychno", "words": [{"w": "привы́чно", "s": 0.0, "e": 0.86}]}
 {"id": "ru.lex.experiences.probovat", "words": [{"w": "про́бовать", "s": 0.0, "e": 1.68}]}
 {"id": "ru.lex.experiences.proryv", "words": [{"w": "проры́в", "s": 0.0, "e": 0.52}]}
 {"id": "ru.lex.experiences.prosto", "words": [{"w": "про́сто", "s": 0.0, "e": 0.42}]}
@@ -1339,7 +1339,7 @@
 {"id": "ru.lex.messages.soglasen", "words": [{"w": "согла́сен", "s": 0.0, "e": 1.62}]}
 {"id": "ru.lex.messages.soglasie", "words": [{"w": "согла́сие", "s": 0.0, "e": 1.0}]}
 {"id": "ru.lex.messages.soobshchenie", "words": [{"w": "сообще́ние", "s": 0.0, "e": 1.2}]}
-{"id": "ru.lex.messages.sozvon", "words": [{"w": "со́звон", "s": 0.0, "e": 0.5}]}
+{"id": "ru.lex.messages.sozvon", "words": [{"w": "созво́н", "s": 0.0, "e": 0.5}]}
 {"id": "ru.lex.messages.sprosit", "words": [{"w": "спроси́ть", "s": 0.0, "e": 1.1}]}
 {"id": "ru.lex.messages.svoboden", "words": [{"w": "свобо́ден", "s": 0.0, "e": 0.58}]}
 {"id": "ru.lex.messages.tekst", "words": [{"w": "текст", "s": 0.0, "e": 0.36}]}
@@ -1763,7 +1763,7 @@
 {"id": "ru.lex.pastevents.data", "words": [{"w": "да́та", "s": 0.0, "e": 0.62}]}
 {"id": "ru.lex.pastevents.delal", "words": [{"w": "де́лал", "s": 0.0, "e": 0.92}]}
 {"id": "ru.lex.pastevents.delat", "words": [{"w": "де́лать", "s": 0.0, "e": 0.476}]}
-{"id": "ru.lex.pastevents.eshche", "words": [{"w": "е́щё", "s": 0.0, "e": 2.48}]}
+{"id": "ru.lex.pastevents.eshche", "words": [{"w": "ещё", "s": 0.0, "e": 2.48}]}
 {"id": "ru.lex.pastevents.gulyat", "words": [{"w": "гуля́ть", "s": 0.0, "e": 0.42}]}
 {"id": "ru.lex.pastevents.istoriya", "words": [{"w": "исто́рия", "s": 0.0, "e": 1.18}]}
 {"id": "ru.lex.pastevents.kogda", "words": [{"w": "когда́", "s": 0.0, "e": 0.499}]}
@@ -2545,7 +2545,7 @@
 {"id": "ru.lex.shopping.chernyy", "words": [{"w": "че́рный", "s": 0.0, "e": 1.02}]}
 {"id": "ru.lex.shopping.deshevy", "words": [{"w": "деше́вый", "s": 0.0, "e": 1.48}]}
 {"id": "ru.lex.shopping.dorogoy", "words": [{"w": "дорого́й", "s": 0.0, "e": 0.44}]}
-{"id": "ru.lex.shopping.eshchyo", "words": [{"w": "е́щё", "s": 0.0, "e": 1.6}]}
+{"id": "ru.lex.shopping.eshchyo", "words": [{"w": "ещё", "s": 0.0, "e": 1.6}]}
 {"id": "ru.lex.shopping.etiketka", "words": [{"w": "этике́тка", "s": 0.0, "e": 1.02}]}
 {"id": "ru.lex.shopping.horosho", "words": [{"w": "хорошо́", "s": 0.0, "e": 0.3}]}
 {"id": "ru.lex.shopping.kassa", "words": [{"w": "ка́сса", "s": 0.0, "e": 0.52}]}

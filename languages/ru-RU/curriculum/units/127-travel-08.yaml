@@ -17,6 +17,31 @@ activities:
   - ru.sent.a2.u127
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.transport.turniket
+  - ru.lex.sup2.transport.validator
+  - ru.lex.sup2.transport.komposter
+  - ru.lex.sup2.transport.proezdnoy
+  - ru.lex.sup2.transport.abonement
+  - ru.lex.sup2.transport.radialya
+  - ru.lex.sup2.transport.koltsevoy
+  - ru.lex.sup2.transport.luch
+  - ru.lex.sup2.transport.perekhvat
+  - ru.lex.sup2.transport.vestibyul
+  - ru.lex.sup2.transport.eskalator
+  - ru.lex.sup2.transport.tambur
+  - ru.lex.sup2.transport.rels
+  - ru.lex.sup2.transport.strelochnik
+  - ru.lex.sup2.transport.gruz
+  - ru.lex.sup2.transport.koltso
+  - ru.sent.sup2.transport.01
+  - ru.sent.sup2.transport.02
+  - ru.sent.sup2.transport.03
+  - ru.sent.sup2.transport.04
+  - ru.sent.sup2.transport.05
+  - ru.sent.sup2.transport.06
+  - ru.sent.sup2.transport.07
+  - ru.lex.sup2.transport.prigorodnyy
+  - ru.lex.sup2.transport.elektrichka
 - id: ru.activity.a2.u127-grammar
   type: encounter-read
   modality: reading
@@ -53,6 +78,31 @@ generation_contract:
   - ru.sent.a2.u127
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.transport.turniket
+  - ru.lex.sup2.transport.validator
+  - ru.lex.sup2.transport.komposter
+  - ru.lex.sup2.transport.proezdnoy
+  - ru.lex.sup2.transport.abonement
+  - ru.lex.sup2.transport.radialya
+  - ru.lex.sup2.transport.koltsevoy
+  - ru.lex.sup2.transport.luch
+  - ru.lex.sup2.transport.perekhvat
+  - ru.lex.sup2.transport.vestibyul
+  - ru.lex.sup2.transport.eskalator
+  - ru.lex.sup2.transport.tambur
+  - ru.lex.sup2.transport.rels
+  - ru.lex.sup2.transport.strelochnik
+  - ru.lex.sup2.transport.gruz
+  - ru.lex.sup2.transport.koltso
+  - ru.sent.sup2.transport.01
+  - ru.sent.sup2.transport.02
+  - ru.sent.sup2.transport.03
+  - ru.sent.sup2.transport.04
+  - ru.sent.sup2.transport.05
+  - ru.sent.sup2.transport.06
+  - ru.sent.sup2.transport.07
+  - ru.lex.sup2.transport.prigorodnyy
+  - ru.lex.sup2.transport.elektrichka
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

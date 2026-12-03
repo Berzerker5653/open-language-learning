@@ -22,6 +22,34 @@ activities:
   - ru.lex.pastevents.vchera
   - ru.lex.pastevents.byli
   - ru.lex.pastevents.gulyat
+  - ru.lex.sup2.jpast1.zubnoy
+  - ru.lex.sup2.jpast1.zub
+  - ru.lex.sup2.jpast1.kompot
+  - ru.lex.sup2.jpast1.kisel
+  - ru.lex.sup2.jpast1.tryapka
+  - ru.lex.sup2.jpast1.priborka
+  - ru.lex.sup2.jpast1.gladit
+  - ru.lex.sup2.jpast1.stirat
+  - ru.lex.sup2.jpast1.poloskat
+  - ru.lex.sup2.jpast1.vytirat
+  - ru.lex.sup2.jpast1.protirat
+  - ru.lex.sup2.jpast1.zastyogivat
+  - ru.lex.sup2.jpast1.rasstyogivat
+  - ru.lex.sup2.jpast1.payat
+  - ru.lex.sup2.jpast1.kleit
+  - ru.lex.sup2.jpast1.shit
+  - ru.lex.sup2.jpast1.vyazat
+  - ru.lex.sup2.jpast1.plesti
+  - ru.lex.sup2.jpast1.kroit
+  - ru.sent.sup2.jpast1.01
+  - ru.sent.sup2.jpast1.02
+  - ru.sent.sup2.jpast1.03
+  - ru.sent.sup2.jpast1.04
+  - ru.sent.sup2.jpast1.05
+  - ru.sent.sup2.jpast1.06
+  - ru.sent.sup2.jpast1.07
+  - ru.lex.sup2.jpast1.utrenniy
+  - ru.lex.sup2.jpast1.vecherniy
 - id: ru.activity.a2.u810-grammar
   type: encounter-read
   modality: reading
@@ -75,6 +103,34 @@ generation_contract:
   - ru.lex.pastevents.byli
   - ru.lex.pastevents.gulyat
   - ru.lex.pastevents.chasto
+  - ru.lex.sup2.jpast1.zubnoy
+  - ru.lex.sup2.jpast1.zub
+  - ru.lex.sup2.jpast1.kompot
+  - ru.lex.sup2.jpast1.kisel
+  - ru.lex.sup2.jpast1.tryapka
+  - ru.lex.sup2.jpast1.priborka
+  - ru.lex.sup2.jpast1.gladit
+  - ru.lex.sup2.jpast1.stirat
+  - ru.lex.sup2.jpast1.poloskat
+  - ru.lex.sup2.jpast1.vytirat
+  - ru.lex.sup2.jpast1.protirat
+  - ru.lex.sup2.jpast1.zastyogivat
+  - ru.lex.sup2.jpast1.rasstyogivat
+  - ru.lex.sup2.jpast1.payat
+  - ru.lex.sup2.jpast1.kleit
+  - ru.lex.sup2.jpast1.shit
+  - ru.lex.sup2.jpast1.vyazat
+  - ru.lex.sup2.jpast1.plesti
+  - ru.lex.sup2.jpast1.kroit
+  - ru.sent.sup2.jpast1.01
+  - ru.sent.sup2.jpast1.02
+  - ru.sent.sup2.jpast1.03
+  - ru.sent.sup2.jpast1.04
+  - ru.sent.sup2.jpast1.05
+  - ru.sent.sup2.jpast1.06
+  - ru.sent.sup2.jpast1.07
+  - ru.lex.sup2.jpast1.utrenniy
+  - ru.lex.sup2.jpast1.vecherniy
   allowed_grammar:
   - ru.grammar.a2.past-tense
   - ru.grammar.a2.past-motion-hodil

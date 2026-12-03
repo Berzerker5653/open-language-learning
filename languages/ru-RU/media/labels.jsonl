@@ -3,7 +3,7 @@
 {"id":"ru.sent.a1.kot-doma.u003","tokens":[{"t":"Чашка","l":"nom.sg"},{"t":"полке,","l":"prep.sg"},{"t":"хлеб","l":"acc.sg"},{"t":"столе.","l":"prep.sg"}]}
 {"id":"ru.sent.a1.kot-doma.u004","tokens":[{"t":"моя","l":"nom.sg"},{"t":"комната,","l":"nom.sg"},{"t":"моя","l":"nom.sg"},{"t":"кошка.","l":"nom.sg"}]}
 {"id":"ru.sent.a1.kot-doma.u005","tokens":[{"t":"Кошка","l":"nom.sg"},{"t":"мой","l":"nom.sg"},{"t":"друг,","l":"nom.sg"}]}
-{"id":"ru.sent.a1.kot-doma.u006","tokens":[{"t":"Хорошее","l":"acc.sg"},{"t":"утро,","l":"acc.sg"},{"t":"наша","l":"nom.sg"},{"t":"кошка.","l":"nom.sg"}]}
+{"id": "ru.sent.a1.kot-doma.u006", "tokens": [{"t": "Доброе", "l": "acc.sg"}, {"t": "утро,", "l": "acc.sg"}, {"t": "наша", "l": "nom.sg"}, {"t": "кошка.", "l": "nom.sg"}]}
 {"id":"ru.sent.a1.moy-den.u001","tokens":[{"t":"Понедельник.","l":"acc.sg"},{"t":"Утро.","l":"acc.sg"}]}
 {"id":"ru.sent.a1.moy-den.u002","tokens":[{"t":"Будильник","l":"nom.sg"},{"t":"кровати.","l":"gen.sg"}]}
 {"id":"ru.sent.a1.moy-den.u003","tokens":[{"t":"Завтрак:","l":"nom.sg"},{"t":"каша,","l":"nom.sg"},{"t":"яйцо","l":"acc.sg"},{"t":"чай.","l":"nom.sg"}]}

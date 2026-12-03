@@ -17,6 +17,39 @@ activities:
   - ru.sent.a2.u125
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.luggage.plyonka
+  - ru.lex.sup2.luggage.fen
+  - ru.lex.sup2.luggage.termos
+  - ru.lex.sup2.luggage.nozh
+  - ru.lex.sup2.luggage.mylo
+  - ru.lex.sup2.luggage.meshok
+  - ru.lex.sup2.luggage.yashchik
+  - ru.lex.sup2.luggage.futlyar
+  - ru.lex.sup2.luggage.obyortka
+  - ru.lex.sup2.luggage.molniya
+  - ru.lex.sup2.luggage.pugovitsa
+  - ru.lex.sup2.luggage.kayuta
+  - ru.lex.sup2.luggage.illyuminator
+  - ru.lex.sup2.luggage.trap
+  - ru.lex.sup2.luggage.prichal
+  - ru.lex.sup2.luggage.pristat
+  - ru.lex.sup2.luggage.kanistra
+  - ru.lex.sup2.luggage.domkrat
+  - ru.sent.sup2.luggage.01
+  - ru.sent.sup2.luggage.02
+  - ru.sent.sup2.luggage.03
+  - ru.sent.sup2.luggage.04
+  - ru.sent.sup2.luggage.05
+  - ru.sent.sup2.luggage.06
+  - ru.sent.sup2.luggage.07
+  - ru.lex.sup2.luggage.koshelyok
+  - ru.lex.sup2.luggage.portmone
+  - ru.lex.sup2.luggage.assortiment
+  - ru.lex.sup2.luggage.modnyy
+  - ru.lex.sup2.luggage.elegantnyy
+  - ru.lex.sup2.luggage.naryadnyy
+  - ru.lex.sup2.luggage.sakvoyazh
+  - ru.lex.sup2.luggage.diplomat
 - id: ru.activity.a2.u125-grammar
   type: encounter-read
   modality: reading
@@ -53,6 +86,39 @@ generation_contract:
   - ru.sent.a2.u125
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.luggage.plyonka
+  - ru.lex.sup2.luggage.fen
+  - ru.lex.sup2.luggage.termos
+  - ru.lex.sup2.luggage.nozh
+  - ru.lex.sup2.luggage.mylo
+  - ru.lex.sup2.luggage.meshok
+  - ru.lex.sup2.luggage.yashchik
+  - ru.lex.sup2.luggage.futlyar
+  - ru.lex.sup2.luggage.obyortka
+  - ru.lex.sup2.luggage.molniya
+  - ru.lex.sup2.luggage.pugovitsa
+  - ru.lex.sup2.luggage.kayuta
+  - ru.lex.sup2.luggage.illyuminator
+  - ru.lex.sup2.luggage.trap
+  - ru.lex.sup2.luggage.prichal
+  - ru.lex.sup2.luggage.pristat
+  - ru.lex.sup2.luggage.kanistra
+  - ru.lex.sup2.luggage.domkrat
+  - ru.sent.sup2.luggage.01
+  - ru.sent.sup2.luggage.02
+  - ru.sent.sup2.luggage.03
+  - ru.sent.sup2.luggage.04
+  - ru.sent.sup2.luggage.05
+  - ru.sent.sup2.luggage.06
+  - ru.sent.sup2.luggage.07
+  - ru.lex.sup2.luggage.koshelyok
+  - ru.lex.sup2.luggage.portmone
+  - ru.lex.sup2.luggage.assortiment
+  - ru.lex.sup2.luggage.modnyy
+  - ru.lex.sup2.luggage.elegantnyy
+  - ru.lex.sup2.luggage.naryadnyy
+  - ru.lex.sup2.luggage.sakvoyazh
+  - ru.lex.sup2.luggage.diplomat
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

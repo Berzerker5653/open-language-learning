@@ -17,6 +17,32 @@ activities:
   - ru.sent.b1.u301
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.feelings2.vdokhnovlyat
+  - ru.lex.sup2.feelings2.unynie
+  - ru.lex.sup2.feelings2.unylyy
+  - ru.lex.sup2.feelings2.unyvat
+  - ru.lex.sup2.feelings2.voodushevlenie
+  - ru.lex.sup2.feelings2.obodryat
+  - ru.lex.sup2.feelings2.obodritsya
+  - ru.lex.sup2.feelings2.napryach
+  - ru.lex.sup2.feelings2.dovolnyy
+  - ru.lex.sup2.feelings2.razocharovanie
+  - ru.lex.sup2.feelings2.ispytyvat
+  - ru.lex.sup2.feelings2.vdokhnovit
+  - ru.lex.sup2.feelings2.obodrit
+  - ru.lex.sup2.feelings2.unyvat
+  - ru.lex.sup2.feelings2.razocharovyvat
+  - ru.lex.sup2.feelings2.vdokhnovlyat
+  - ru.sent.sup2.feelings2.01
+  - ru.sent.sup2.feelings2.02
+  - ru.sent.sup2.feelings2.03
+  - ru.sent.sup2.feelings2.04
+  - ru.sent.sup2.feelings2.05
+  - ru.sent.sup2.feelings2.06
+  - ru.sent.sup2.feelings2.07
+  - ru.lex.sup2.feelings2.vostorzhennyy
+  - ru.lex.sup2.feelings2.unylo
+  - ru.lex.sup2.feelings2.obodritelnyy
 - id: ru.activity.b1.u301-grammar
   type: encounter-read
   modality: reading
@@ -60,6 +86,32 @@ generation_contract:
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
   - ru.lex.feelings.razocharovat
+  - ru.lex.sup2.feelings2.vdokhnovlyat
+  - ru.lex.sup2.feelings2.unynie
+  - ru.lex.sup2.feelings2.unylyy
+  - ru.lex.sup2.feelings2.unyvat
+  - ru.lex.sup2.feelings2.voodushevlenie
+  - ru.lex.sup2.feelings2.obodryat
+  - ru.lex.sup2.feelings2.obodritsya
+  - ru.lex.sup2.feelings2.napryach
+  - ru.lex.sup2.feelings2.dovolnyy
+  - ru.lex.sup2.feelings2.razocharovanie
+  - ru.lex.sup2.feelings2.ispytyvat
+  - ru.lex.sup2.feelings2.vdokhnovit
+  - ru.lex.sup2.feelings2.obodrit
+  - ru.lex.sup2.feelings2.unyvat
+  - ru.lex.sup2.feelings2.razocharovyvat
+  - ru.lex.sup2.feelings2.vdokhnovlyat
+  - ru.sent.sup2.feelings2.01
+  - ru.sent.sup2.feelings2.02
+  - ru.sent.sup2.feelings2.03
+  - ru.sent.sup2.feelings2.04
+  - ru.sent.sup2.feelings2.05
+  - ru.sent.sup2.feelings2.06
+  - ru.sent.sup2.feelings2.07
+  - ru.lex.sup2.feelings2.vostorzhennyy
+  - ru.lex.sup2.feelings2.unylo
+  - ru.lex.sup2.feelings2.obodritelnyy
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

@@ -17,6 +17,19 @@ activities:
   - ru.sent.a2.u165
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.plans.slot
+  - ru.lex.sup2.plans.povestka
+  - ru.lex.sup2.plans.uchastnik
+  - ru.sent.sup2.plans.01
+  - ru.sent.sup2.plans.02
+  - ru.sent.sup2.plans.03
+  - ru.sent.sup2.plans.04
+  - ru.sent.sup2.plans.05
+  - ru.sent.sup2.plans.06
+  - ru.sent.sup2.plans.07
+  - ru.lex.sup2.plans.vernisazh
+  - ru.lex.sup2.plans.yarmarka
+  - ru.lex.sup2.plans.debyut
 - id: ru.activity.a2.u165-grammar
   type: encounter-read
   modality: reading
@@ -53,6 +66,19 @@ generation_contract:
   - ru.sent.a2.u165
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.plans.slot
+  - ru.lex.sup2.plans.povestka
+  - ru.lex.sup2.plans.uchastnik
+  - ru.sent.sup2.plans.01
+  - ru.sent.sup2.plans.02
+  - ru.sent.sup2.plans.03
+  - ru.sent.sup2.plans.04
+  - ru.sent.sup2.plans.05
+  - ru.sent.sup2.plans.06
+  - ru.sent.sup2.plans.07
+  - ru.lex.sup2.plans.vernisazh
+  - ru.lex.sup2.plans.yarmarka
+  - ru.lex.sup2.plans.debyut
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

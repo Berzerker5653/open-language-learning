@@ -17,6 +17,25 @@ activities:
   - ru.sent.a2.u126
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.docs.zakladka
+  - ru.lex.sup2.docs.kopirka
+  - ru.lex.sup2.docs.skan
+  - ru.lex.sup2.docs.prodlenie
+  - ru.lex.sup2.docs.annulirovanie
+  - ru.lex.sup2.docs.skorosshivatel
+  - ru.lex.sup2.docs.skrepka
+  - ru.lex.sup2.docs.pochtovyy
+  - ru.lex.sup2.docs.shtempel
+  - ru.lex.sup2.docs.banderol
+  - ru.lex.sup2.docs.ekspeditor
+  - ru.sent.sup2.docs.01
+  - ru.sent.sup2.docs.02
+  - ru.sent.sup2.docs.03
+  - ru.sent.sup2.docs.04
+  - ru.sent.sup2.docs.05
+  - ru.sent.sup2.docs.06
+  - ru.sent.sup2.docs.07
+  - ru.lex.sup2.docs.vkladysh
 - id: ru.activity.a2.u126-grammar
   type: encounter-read
   modality: reading
@@ -53,6 +72,25 @@ generation_contract:
   - ru.sent.a2.u126
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup2.docs.zakladka
+  - ru.lex.sup2.docs.kopirka
+  - ru.lex.sup2.docs.skan
+  - ru.lex.sup2.docs.prodlenie
+  - ru.lex.sup2.docs.annulirovanie
+  - ru.lex.sup2.docs.skorosshivatel
+  - ru.lex.sup2.docs.skrepka
+  - ru.lex.sup2.docs.pochtovyy
+  - ru.lex.sup2.docs.shtempel
+  - ru.lex.sup2.docs.banderol
+  - ru.lex.sup2.docs.ekspeditor
+  - ru.sent.sup2.docs.01
+  - ru.sent.sup2.docs.02
+  - ru.sent.sup2.docs.03
+  - ru.sent.sup2.docs.04
+  - ru.sent.sup2.docs.05
+  - ru.sent.sup2.docs.06
+  - ru.sent.sup2.docs.07
+  - ru.lex.sup2.docs.vkladysh
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula
