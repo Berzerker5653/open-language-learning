@@ -1,0 +1,91 @@
+FIX-M10-CONTENT-JA-001 — lane gates (2026-12-03, board t_02fee1b3)
+
+SCOPE: 39 ledger rows M10-D-001..039 (state/evidence/LEARNER-REVIEW-M10-001/defect-ledger.md).
+29 sentence rows + 5 lexicon rows changed at pack source; 5 rows documented
+NO-CHANGE misadjudications (M8-D-014 precedent). Per-row jmdict citations in
+fix-records.md. Pack version 0.4.13 -> 0.4.14 (languages/ja-JP/manifest.yaml).
+
+GATE 1 — audio re-bake (lts-pack-audio-qa recipe):
+  scripts/generate-pack-audio.py --pack languages/ja-JP --force --only <32 ids>
+  narrator ono_anna (pack voice). Result: assets=5350 generated=32 reused=0
+  refused=0 (bake.log). All 32 changed content ids had baked clips speaking the
+  defective kana (manifest audit at lane start 32/32); all re-baked.
+
+GATE 2 — ASR audio gate (first battery, no rescue ladder needed):
+  ~/.venvs/lts-qa/bin/python scripts/qa-asr.py --pack languages/ja-JP --lang ja
+    --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin
+    --whisper state/evidence/PACK-AUDIO-VERIFICATION-001/whisper-gate.sh
+    --workers 8 --ids rebake-ids.txt
+  Result: checked=32 passed=32 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+  (asr-final.jsonl; all rows status=ok).
+
+GATE 3 — verification grep (verify_grep.py -> verify-grep.txt):
+  LINE-LEVEL flagged surfaces in served files (excl reviews.jsonl + FIX-tagged
+  provenance notes): none.
+  FIELD-LEVEL (served forms/readings/text/gloss fields incl. sentence text/reading):
+  NONE. Note: FIELD terms are checked field-level only — line-level collides with
+  the health2.shoujou authoring note that legitimately lists jmdict kanji
+  candidates (招請), which is not served copy.
+
+GATE 4 — cargo fmt --all --check: clean.
+
+GATE 5 — cargo test -p lts-langpack: all suites ok (5+17+9+2+3+3+2+3+4+4+3+6+17+3+3+8+7+52+3+8 passed, 0 failed).
+
+GATE 6 — cargo test -p lts-desktop --lib installing_a_pack_warms:
+  1 passed (98.87s — consistent with the ~80s+ baseline; pack loads clean at 0.4.14).
+
+GATE 7 — cargo test -p lts-desktop --lib (full): 272 passed; 0 failed; 2 ignored.
+  NOTE: an earlier run of the same suite concurrent with the TTS bake + whisper
+  workers showed 39 failures, all in RU-side/data-adjacent tests untouched by this
+  lane; a clean re-run (no load contention) is fully green. Contention flake, not
+  data-caused.
+
+GATE 8 — python3 tools/audit_learner_copy.py: 1 finding, OUT OF LANE:
+  apps/desktop/src/path-node-fixture.ts:10 (ru.unit.x) introduced today by
+  2f0d7c4b (ARCH-HOTSPOT-2026-12-03 lane). Zero findings in languages/ja-JP.
+  Flagged on board t_02fee1b3 for that lane's owner.
+
+PUBLISH POSTURE: no publish, no tag (owner-gated republish). The 0.4.14 bump is
+reposide only; published 0.4.13 archives stay untouched until the owner republishes.
+
+COORDINATION: FIX-SUPPLY-JA-BATCH-AUDIT-001 (t_358a62b1) audits the whole
+a2-supply-2026-11-30.jsonl file; this lane landed the 29 served-row corrections
+first (with per-row provenance notes) so the audit card sees corrected rows.
+
+RUN 2 CONTROLLER (2026-12-03, board re-dispatch after run 1 died at the 80/80
+iteration cap with the ENTIRE lane uncommitted):
+- Run 1's claimed content commit 424378052 never existed — it was the
+  bytes=424378052 footer of bake.log misread as a sha. Nothing was on main.
+  Run 2 verified the lane from disk and committed it (this lane's commits name
+  the shas; see task-state/kanban close record).
+- Row-level re-verification (controller-row-verify.py -> controller-row-verify.txt):
+  media/manifest.jsonl compared HEAD-vs-tree by row id: 5350 rows, exactly 32
+  changed, set-equal to the 32 changed content ids (fields bytes/text/generated/
+  notes/seconds/sha256), zero added/removed; all 32 manifest sha256 values match
+  the on-disk wavs. words.jsonl: exactly 6 sidecar rows changed. Sentences:
+  26 rows in a2-supply-2026-11-30.jsonl + 1 in entries.jsonl; lexicon: 1 body +
+  3 politics2 + 1 sports — field diffs match fix-records.md row-for-row.
+  Defect ledger parsed programmatically: exactly 39 unique [ja] rows
+  (M10-D-001..039) + 1 [ru]; none missing. PROBLEMS: NONE.
+- Gates re-run by the controller with PIPESTATUS exit codes (run 1's tail -40
+  swallowed cargo's real exit code):
+  * cargo fmt --all --check: clean.
+  * cargo test -p lts-langpack: exit 0 (all suites ok).
+  * cargo test -p lts-desktop --lib installing_a_pack_warms: exit 0, 1 passed
+    193.55s (pack loads clean at 0.4.14).
+  * ASR battery RE-RUN independently on the current wav bytes
+    (qa-asr.py, large-v3-turbo, same whisper-gate.sh, --ids from asr-final.jsonl):
+    checked=32 passed=32 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+    -> asr-reverify-controller.jsonl.
+  * verify_grep.py re-run in-tree: none / NONE (matches verify-grep.txt).
+  * audit_learner_copy: 1 finding OUT OF LANE at HEAD — apps/desktop/src/
+    path-node-fixture.ts unit_id "ru.unit.x" (introduced today by 2f0d7c4b,
+    ARCH-HOTSPOT-2026-12-03 lane; the file is outside the *.test.* skip scope
+    and CI runs the audit at ci.yml:409). Controller fixed as a separate chore
+    commit (opaque default "unit-test-node"; consumers override unit_id, so
+    behavior unchanged): audit re-run 0 findings, tsc clean, vitest
+    path-view + path-view-tap + home 89/89.
+- CI audio-restore caveat for the owner: published ja archive 0.4.13 predates
+  the 32 repaired clip hashes this manifest now requires, so CI jobs restoring
+  pack audio from published archives can go red until the owner-gated republish
+  (known post-repair shape; republish is the cure).

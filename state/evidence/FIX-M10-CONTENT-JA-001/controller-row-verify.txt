@@ -1,0 +1,311 @@
+=== media/manifest.jsonl ===
+rows HEAD=5350 tree=5350 ids HEAD=5350 tree=5350
+ids added=[] removed=[]
+ids with row changes: 32
+changed-but-unexpected: []
+expected-but-not-changed: []
+changed manifest fields: {'text': 32, 'seconds': 32, 'sha256': 32, 'generated': 32, 'notes': 32, 'bytes': 32}
+
+=== wav integrity (manifest sha vs on-disk file) ===
+  all 32 manifest hashes match on-disk wavs
+
+=== media/words.jsonl ===
+HEAD rows=4553 tree rows=4553 changed keys=6 added=0 removed=0
+  changed: ja.lex.body.shoukouna
+  changed: ja.lex.politics2.chouan
+  changed: ja.lex.politics2.choushou
+  changed: ja.lex.politics2.giinkai
+  changed: ja.lex.sports.tanso-undo
+  changed: ja.sent.protest-movements
+
+=== languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl ===
+rows HEAD=185 tree=185
+changed ids: 26
+  ja.sent.a2sup.admin.01:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "やちんをこうざからひききおとしにしました。"
+      -> "やちんをこうざからひきおとしにしました。"
+    romaji: "yachin'okouzakarahikikiotoshinishimashita"
+      -> "yachin wo kouza kara hikiotoshi ni shimashita"
+  ja.sent.a2sup.admin.04:
+    cloze_targets: ["締切", "延", "週"]
+      -> ["締切", "一週間", "延び"]
+    gloss: "It became a week when the was extended."
+      -> "The deadline was extended by a week."
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "しめきりがのびるしゅうになりました。"
+      -> "しめきりがいっしゅうかんのびました。"
+    romaji: "shimekiriganobirushiuninarimashita"
+      -> "shimekiri ga ishuukan nobimashita"
+    text: "締切が延びる週になりました。"
+      -> "締切が一週間延びました。"
+  ja.sent.a2sup.admin.07:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "パスポートのこうしんとききです。"
+      -> "パスポートのこうしんじきです。"
+    romaji: "pasupootonokoushin'tokikidesu"
+      -> "pasupooto no koushinjiki desu"
+  ja.sent.a2sup.admin.12:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "たいのうするととくそくがくます。"
+      -> "たいのうするととくそくがきます。"
+    romaji: "tainousurutotokusokugakumasu"
+      -> "tainou suru to tokusoku ga kimasu"
+  ja.sent.a2sup.admin.18:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "みつもりしょをさんつくらべてえびました。"
+      -> "みつもりしょをさんつくらべてえらびました。"
+    romaji: "mitsumorishiosan'tsukurabeteebimashita"
+      -> "mitsumorisho wo mittsu kurabete erabimashita"
+  ja.sent.a2sup.admin.21:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "にゅうきょのひにとりきゅうぎひきっこします。"
+      -> "にゅうきょのひにとりいそぎひっこしします。"
+    romaji: "niukinohinitorikiugihikikkoshimasu"
+      -> "nyuukyo no hi ni toriisogi hikkoshi shimasu"
+  ja.sent.a2sup.city.09:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "きょうはうんこうがおそれているそうです。"
+      -> "きょうはうんこうがおくれているそうです。"
+    romaji: "kiuhaun'kougaosoreteirusoudesu"
+      -> "kyou wa unkou ga okurete iru sou desu"
+  ja.sent.a2sup.city.12:
+    cloze_targets: ["持", "主", "会話", "通"]
+      -> ["持", "主", "電話", "通"]
+    gloss: "My conversation did not to the owner."
+      -> "I could not get through to the owner by phone."
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "もちぬしにかいわがつうじませんでした。"
+      -> "もちぬしにでんわがつうじませんでした。"
+    romaji: "mochinushinikaiwagatsuujimasen'deshita"
+      -> "mochinushi ni denwa ga tsuujimasen deshita"
+    text: "持ち主に会話が通じませんでした。"
+      -> "持ち主に電話が通じませんでした。"
+  ja.sent.a2sup.city.13:
+    cloze_targets: ["部屋", "預金"]
+      -> ["部屋", "家賃"]
+    gloss: "There is no in this room."
+      -> "Rent is not included in this room."
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "このへやにはよきんがはいっていません。"
+      -> "このへやにはやちんがはいっていません。"
+    romaji: "konoheyanihayokin'gahaitteimasen'"
+      -> "kono heya ni wa yachin ga haitte imasen"
+    text: "この部屋には預金がはいっていません。"
+      -> "この部屋には家賃がはいっていません。"
+  ja.sent.a2sup.comm.02:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "おりへんしはこちらにでんわしてください。"
+      -> "おりかえしはこちらにでんわしてください。"
+    romaji: "orihen'shihakochiraniden'washitekudasai"
+      -> "orikaeshi wa kochira ni denwa shite kudasai"
+  ja.sent.a2sup.comm.07:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "あいだちがいをしゅうせいしてもういちどでしました。"
+      -> "まちがいをしゅうせいしてもういちどだしました。"
+    romaji: "aidachigaioshiuseishitemouichidodeshimashita"
+      -> "machigai wo shuusei shite mou ichido dashimashita"
+  ja.sent.a2sup.comm.13:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "ぜんじつにかくにんのれんらくがはりました。"
+      -> "ぜんじつにかくにんのれんらくがはいりました。"
+    romaji: "zen'jitsunikakunin'noren'rakugaharimashita"
+      -> "zenjitsu ni kakunin no renraku ga hairimashita"
+  ja.sent.a2sup.food.02:
+    gloss: "I pre-seasoned the vegetables I will with salt."
+      -> "I gave the vegetables I will mix a base seasoning with salt."
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "こぜるやさいをしおでしたあじをつけました。"
+      -> "まぜるやさいにはしおでしたあじをつけました。"
+    romaji: "kozeruyasaioshiodeshitaajiotsukemashita"
+      -> "mazeru yasai ni wa shio de shitaaji wo tsukemashita"
+    text: "混ぜる野菜を塩で下味をつけました。"
+      -> "混ぜる野菜には塩で下味をつけました。"
+  ja.sent.a2sup.food.09:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "こむぎことぎゅうにゅうをボウルでこぜます。"
+      -> "こむぎことぎゅうにゅうをボウルでまぜます。"
+    romaji: "komugikotogiuniuobo rudekozemasu"
+      -> "komugiko to gyuunyuu wo bouru de mazemasu"
+  ja.sent.a2sup.food.11:
+    cloze_targets: ["炒", "具材", "火", "前", "用意"]
+      -> ["鍋", "火", "炒", "野菜", "用意"]
+    gloss: "I prepare the before putting it on the heat."
+      -> "Before putting the pot on the heat, I prepare the vegetables for stir-frying."
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "いためるぐざいをひにかけるまえによういします。"
+      -> "なべをひにかけるまえに、いためるやさいをよういします。"
+    romaji: "itameruguzaiohinikakerumaeniyouishimasu"
+      -> "nabe wo hi ni kakeru mae ni, itameru yasai wo youi shimasu"
+    text: "炒める具材を火にかける前に用意します。"
+      -> "鍋を火にかける前に、炒める野菜を用意します。"
+  ja.sent.a2sup.health.08:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "もんしんはかんごしさんがいいました。"
+      -> "もんしんはかんごしさんがおこないました。"
+    romaji: "mon'shin'hakan'goshisan'gaiimashita"
+      -> "monshin wa kangoshisan ga okonai mashita"
+  ja.sent.a2sup.health.15:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "けんこうほけんしょうをわすれてうけつけでやめられました。"
+      -> "けんこうほけんしょうをわすれてうけつけでとめられました。"
+    romaji: "ken'kouhoken'shiuowasureteuketsukedeyameraremashita"
+      -> "kenkou hokenshou wo wasurete uketsuke de tomeraremashita"
+  ja.sent.a2sup.rel.10:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "りんじんにてつたいをたのまれました。"
+      -> "りんじんにてつだいをたのまれました。"
+    romaji: "rin'jin'nitetsutaiotanomaremashita"
+      -> "rinjin ni tetsudai wo tanomaremashita"
+  ja.sent.a2sup.rel.12:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "いいわけはやめてじじつをはしてください。"
+      -> "いいわけはやめてじじつをはなしてください。"
+    romaji: "iiwakehayametejijitsuohashitekudasai"
+      -> "iiwake wa yamete jijitsu wo hanashite kudasai"
+  ja.sent.a2sup.rel.13:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "はがましのことばがうれしかったです。"
+      -> "はげましのことばがうれしかったです。"
+    romaji: "hagamashinokotobagaureshikattadesu"
+      -> "hagemashi no kotoba ga ureshikatta desu"
+  ja.sent.a2sup.rel.20:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "あつまりのにっていをちょうせいなかです。"
+      -> "あつまりのにっていをちょうせいちゅうです。"
+    romaji: "atsumarinonitteiochiuseinakadesu"
+      -> "atsumari no nittei wo choseichuu desu"
+  ja.sent.a2sup.shop.01:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "このみせはてんいんのかぞくがたいですね。"
+      -> "このみせはてんいんのかずがおおいですね。"
+    romaji: "konomisehaten'in'nokazokugataidesune"
+      -> "kono mise wa tenin no kazu ga ooi desu ne"
+  ja.sent.a2sup.shop.11:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "めだかしょうひんをかいにかいてんまえにならびました。"
+      -> "めだましょうひんをかいにかいてんまえにならびました。"
+    romaji: "medakashiuhin'okainikaiten'maeninarabimashita"
+      -> "medashimoushin wo kai ni kaiten mae ni narabimashita"
+  ja.sent.a2sup.shop.15:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "みせさきにあたいしたげのポスターがはってありました。"
+      -> "みせさきにねさげのポスターがはってありました。"
+    romaji: "misesakiniataishitagenoposutaagahattearimashita"
+      -> "misesaki ni nesage no posuta ga hatte arimashita"
+  ja.sent.a2sup.sport.07:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "こうはん、てんをとりへんしてかちました。"
+      -> "こうはん、てんをとりかえしてかちました。"
+    romaji: "kouhan' ten'otorihen'shitekachimashita"
+      -> "kouhan, ten wo torikaeshite kachimashita"
+  ja.sent.a2sup.sport.22:
+    notes: "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+      -> "CONTENT-SUPPLY-JA-001 frontier supply sentence; word forms/readings jmdict-3.6.2-verified; reading built from
+    reading: "はんそくをとられてとくてんをういました。"
+      -> "はんそくをとられてとくてんをうしないました。"
+    romaji: "han'sokuotoraretetokuten'ouimashita"
+      -> "hansoku wo torarete tokuten wo ushainaishita"
+
+=== languages/ja-JP/sentences/entries.jsonl ===
+rows HEAD=660 tree=660
+changed ids: 1
+  ja.sent.protest-movements:
+    cloze_targets: ["ちょうしょう"]
+      -> ["せいがん"]
+    notes: "ai-assisted draft sentence; qualified review required before verified."
+      -> "ai-assisted draft sentence; qualified review required before verified. FIX-M10-CONTENT-JA-001 (2026-12-03): k
+    reading: "ちょうしょう を だしました。"
+      -> "せいがん を だしました。"
+    text: "ちょうしょう を だしました。"
+      -> "せいがん を だしました。"
+
+=== languages/ja-JP/lexicon/body.jsonl ===
+rows HEAD=49 tree=49
+changed ids: 1
+  ja.lex.body.shoukouna:
+    forms: [{"text": "しょうこうな", "script": "hiragana", "is_primary": true}]
+      -> [{"text": "しょうきぼな", "script": "hiragana", "is_primary": true}, {"text": "小規模", "script": "kanji", "is_primary"
+    glosses: {"en-US": ["minor; mild"]}
+      -> {"en-US": ["small scale"]}
+    notes: "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+      -> "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+    readings: [{"text": "しょうこうな", "script": "hiragana"}, {"text": "shoukouna", "transliteration_system": "modified-hepburn"}
+      -> [{"text": "しょうきぼな", "script": "hiragana"}, {"text": "shoukibona", "transliteration_system": "modified-hepburn"
+
+=== languages/ja-JP/lexicon/politics2.jsonl ===
+rows HEAD=50 tree=50
+changed ids: 3
+  ja.lex.politics2.chouan:
+    forms: [{"text": "ちょうあん", "script": "hiragana", "is_primary": true}]
+      -> [{"text": "ちょうきけいかく", "script": "hiragana", "is_primary": true}, {"text": "長期計画", "script": "kanji", "is_prima
+    notes: "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+      -> "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+    readings: [{"text": "ちょうあん", "script": "hiragana"}, {"text": "chouan", "transliteration_system": "modified-hepburn"}]
+      -> [{"text": "ちょうきけいかく", "script": "hiragana"}, {"text": "choukikeikaku", "transliteration_system": "modified-hep
+  ja.lex.politics2.choushou:
+    forms: [{"text": "ちょうしょう", "script": "hiragana", "is_primary": true}, {"text": "招請", "script": "kanji", "is_primary":
+      -> [{"text": "せいがん", "script": "hiragana", "is_primary": true}, {"text": "請願", "script": "kanji", "is_primary": f
+    notes: "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+      -> "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+    readings: [{"text": "ちょうしょう", "script": "hiragana"}, {"text": "choushou", "transliteration_system": "modified-hepburn"}]
+      -> [{"text": "せいがん", "script": "hiragana"}, {"text": "seigan", "transliteration_system": "modified-hepburn"}]
+  ja.lex.politics2.giinkai:
+    forms: [{"text": "ぎいんかい", "script": "hiragana", "is_primary": true}]
+      -> [{"text": "こっかい", "script": "hiragana", "is_primary": true}, {"text": "国会", "script": "kanji", "is_primary": f
+    glosses: {"en-US": ["legislative body"]}
+      -> {"en-US": ["National Diet (parliament)"]}
+    notes: "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+      -> "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+    readings: [{"text": "ぎいんかい", "script": "hiragana"}, {"text": "giinkai", "transliteration_system": "modified-hepburn"}]
+      -> [{"text": "こっかい", "script": "hiragana"}, {"text": "kokkai", "transliteration_system": "modified-hepburn"}]
+
+=== languages/ja-JP/lexicon/sports.jsonl ===
+rows HEAD=50 tree=50
+changed ids: 1
+  ja.lex.sports.tanso-undo:
+    forms: [{"text": "たんそううんどう", "script": "hiragana", "is_primary": true}]
+      -> [{"text": "ゆうさんそうんどう", "script": "hiragana", "is_primary": true}, {"text": "有酸素運動", "script": "kanji", "is_pri
+    glosses: {"en-US": ["anaerobic exercise"]}
+      -> {"en-US": ["aerobic exercise"]}
+    notes: "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+      -> "Framework-level sourcing only (JF Standard reference, no descriptor text copied); a dictionary/reviewer sourc
+    readings: [{"text": "たんそううんどう", "script": "hiragana"}, {"text": "tanso-undo", "transliteration_system": "modified-hepbur
+      -> [{"text": "ゆうさんそうんどう", "script": "hiragana"}, {"text": "yuusansoundou", "transliteration_system": "modified-he
+
+=== manifest.yaml version ===
+HEAD: schema_version: "0.2"
+HEAD: version: "0.4.13"
+HEAD: min_version: "0.1.0"
+HEAD: max_version_exclusive: "2.0.0"
+tree: schema_version: "0.2"
+tree: version: "0.4.14"
+tree: min_version: "0.1.0"
+tree: max_version_exclusive: "2.0.0"
+
+PROBLEMS: NONE
