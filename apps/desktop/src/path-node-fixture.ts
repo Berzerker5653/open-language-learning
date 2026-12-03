@@ -7,7 +7,10 @@ import type { UnitPathNode } from "./home";
 
 export const pathNodeFixture = (over: Partial<UnitPathNode>): UnitPathNode => ({
   pack_id: "org.openlanguage.ru-ru.reference",
-  unit_id: "ru.unit.x",
+  // "unit-test-node" rather than a dotted pack-id shape: the learner-copy
+  // audit scans this shared fixture builder (only *.test.* files are skipped)
+  // and raw content tokens must never appear in non-skipped sources.
+  unit_id: "unit-test-node",
   title: "Some unit",
   summary: "",
   band: "on-ramp",
