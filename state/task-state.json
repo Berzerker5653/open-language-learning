@@ -4533,12 +4533,21 @@
       ]
     },
     "LEARNER-REVIEW-M11-001": {
+      "status": "done",
+      "attempts": 0,
+      "updated": "2026-12-03",
+      "notes": "M11 CLOSED (board t_f00e0cc6, takeover after attempt-1 timeout). Walks 301-330 both packs (60 raw, clean worktree==HEAD), fidelity PASS, mech 100% (keys ru 2263/ja 1922 CLEAN), pass-2 161/161 verdicts -> 34 claims: 23 rows M11-D-001..023 (20 JA 3 RU), FP 1/34, 10 dedup NON (9 = M9-D queue-gap, 1 addendum-4). HEADLINES: R-15 RE-COLLAPSE ru textnew 229<550 (escalation card t_0a7e9f58); republish re-proof (RU 0.5.6==HEAD 957/957 rows ride until RU-002; JA 33/39 M10-D fixed gone from HEAD, ZERO live surfaces, published 0.4.13 carries until republish); M9-D JA queue gap (10 live strings, no fix lane existed) carded t_d4fb4222. ASR omarchy tail row-verified. Evidence state/evidence/LEARNER-REVIEW-M11-001/. Successor LEARNER-REVIEW-M12-001 contract state/notes/LEARNER-REVIEW-M12-001.md.",
+      "evidence": [
+        "state/evidence/LEARNER-REVIEW-M11-001/gates.log"
+      ]
+    },
+    "LEARNER-REVIEW-M12-001": {
       "status": "ready",
       "attempts": 0,
       "updated": "2026-12-03",
-      "notes": "Month-11 leg (days 301-330, both packs), same frozen contract, scoped by M10: HEADLINE re-prove republish after FIX-M10-CONTENT-{RU,JA}-002/001 fix lanes (+republish) land — C1/C2 findings; M10-D-001..040 batch re-count; C3 supply-batch audit follow-through; R-15 recovery confirmation (591>550, one more month above floor); R-18 CLOSED (keep reporting troughs); RU offer strip max_run-2 WATCH, ja GREEN; ru.orth.z 24x trend; R-6/R-10 ruling pending (0.9/0.8/1.1/0.6/0.6% five times); R-7 re-armed. Chain from ~/.hermes/sim-chains/lts-m10. Created by LEARNER-REVIEW-M10-001 (board t_c6bf0d25 / takeover t_0296c494).",
+      "notes": "Month-12 leg (days 331-360, both packs), same frozen contract, scoped by M11: HEADLINE R-15 escalation follow-through (229<550 re-collapse) + republish-window state (ru 0.5.6==HEAD rows ride until RU-002; ja 0.4.14/0.4.15 republish gate incl. supply-audit survival check) + re-count M11-D-001..023 and M9-D queue-gap rows + carried R-rows. Chain lts-m11 -> lts-m12 copy. Board card t_e7444151.",
       "evidence": [
-        "state/notes/LEARNER-REVIEW-M11-001.md"
+        "state/notes/LEARNER-REVIEW-M12-001.md"
       ]
     },
     "ARCH-HOTSPOT-2026-12-03": {

@@ -1,0 +1,80 @@
+{
+ "totals": {
+  "ok": 3258,
+  "fix": 34,
+  "kl": 548
+ },
+ "missing": [],
+ "number_gaps": [],
+ "quote_fails": [
+  {
+   "chunk": "ja-009",
+   "item": 15,
+   "quotes": [
+    "to begin to cry",
+    "injection",
+    "parking"
+   ]
+  },
+  {
+   "chunk": "ja-011",
+   "item": 20,
+   "quotes": [
+    "tathata (the ultimate nature of all things)",
+    "hospitalization"
+   ]
+  },
+  {
+   "chunk": "ja-013",
+   "item": 23,
+   "quotes": [
+    "pupil, disciple"
+   ]
+  },
+  {
+   "chunk": "ja-016",
+   "item": 15,
+   "quotes": [
+    "trash can, garbage can"
+   ]
+  },
+  {
+   "chunk": "ja-041",
+   "item": 2,
+   "quotes": [
+    "げんきんでをはらうかきかれました。",
+    "げんきんでをはらうかき",
+    "to say"
+   ]
+  },
+  {
+   "chunk": "ja-045",
+   "item": 9,
+   "quotes": [
+    " in home_state vocab — jmdict lookup of ",
+    " prints no entry (no standalone Japanese word), so a learner-facing label cannot teach anything; the home-appliance target is air conditioner, jmdict: エアコン/エヤコン — "
+   ]
+  },
+  {
+   "chunk": "ja-071",
+   "item": 14,
+   "quotes": [
+    "さいぞい",
+    "public finance, financial affairs"
+   ]
+  }
+ ],
+ "cite_flags": [
+  {
+   "chunk": "ru-041",
+   "item": 14,
+   "line": " \"Хорошее утро, наша кошка.\" — \"Хорошее утро\" is not the idiomatic morning greeting a learner should be taught; a native teacher would correct it to \"Доброе утр"
+  },
+  {
+   "chunk": "ru-085",
+   "item": 18,
+   "line": " served line \"Посылку пришли курьером, упаковка была целая.\" is a broken sentence — the perfective of \"come\" (пришли) cannot take the accusative object \"Посылку"
+  }
+ ],
+ "files_ok": 161
+}

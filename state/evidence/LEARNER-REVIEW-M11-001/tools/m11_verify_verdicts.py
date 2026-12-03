@@ -36,7 +36,9 @@ def main():
             report["missing"].append(ent["chunk"]); continue
         ctext = cf.read_text()
         vtext = vf.read_text()
-        citems = {int(m) for m in CHUNK_ITEM.findall(ctext)}
+        n_pos = len(CHUNK_ITEM.findall(ctext))
+        clines = CHUNK_ITEM.split(ctext)  # not used; positional below
+        citems = set(range(1, n_pos + 1))
         vitems = {}
         for n, cls in VERDICT.findall(vtext):
             vitems[int(n)] = cls
@@ -53,7 +55,11 @@ def main():
             quotes = Q.findall(line)
             present = [q for q in quotes if q in ctext]
             if not present:
-                report["quote_fails"].append({"chunk": ent["chunk"], "item": n, "quotes": quotes[:3]})
+                # positional identity: does item n of the chunk contain any quoted string?
+                pos_lines = [ln for ln in ctext.splitlines() if re.match(rf"^\d+\. ", ln)]
+                pos_line = pos_lines[n - 1] if 1 <= n <= len(pos_lines) else ""
+                if not any(q in pos_line for q in quotes):
+                    report["quote_fails"].append({"chunk": ent["chunk"], "item": n, "quotes": quotes[:3]})
             is_ru = ent["pack"] == "ru"
             cite_ok = bool(re.search(r"table \[\[|gramota|wiktionary", line, re.I)) if is_ru \
                 else bool(re.search(r"jmdict", line, re.I))

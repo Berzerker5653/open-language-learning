@@ -1,0 +1,349 @@
+{
+ "claims_total": 34,
+ "rows": 23,
+ "fp": 1,
+ "non_rows": 10,
+ "fp_rate": "1/34",
+ "items": [
+  {
+   "chunk": "ja-009",
+   "pack": "ja",
+   "item_local": 15,
+   "item_global": 207,
+   "served_line": "207. [lesson_plan d301] ちゅうしゃをみてこどもがなきでしました。",
+   "claim": "「ちゅうしゃをみてこどもがなきでしました。」 — 「なきでしました」 is not a valid form; the verb is なきだす (jmdict: 泣き出す/なきだす, \"to begin to cry\", v5s vi), whose -ます stem is なきだし, so the past must be 「なきだしました」 (served 「なきで」 has the voicing on the wrong mora — typo). Also note the served 「ちゅうしゃ」 reads naturally only as 注射 (jmdict: 注射/ちゅうしゃ, \"injection\"); 駐車/ちゅうしゃ (\"parking\") would not make a child cry, so recommend disambiguating wi",
+   "disposition": "ROW",
+   "row": "M11-D-001"
+  },
+  {
+   "chunk": "ja-011",
+   "pack": "ja",
+   "item_local": 20,
+   "item_global": 260,
+   "served_line": "260. [practice_plan,practice_task d301] にょ",
+   "claim": "「にょ」 — a lone non-word fragment; the only jmdict entry for にょ is 如/にょ, \"tathata (the ultimate nature of all things)\" (Buddh), wholly out of place in a day-301 everyday pack (contrast item 200 「たべ」, a valid verb stem); likely a truncation — suggest a full word such as にゅういん (jmdict: 入院/にゅういん, \"hospitalization\", n/vs/vi)",
+   "disposition": "ROW",
+   "row": "M11-D-002"
+  },
+  {
+   "chunk": "ja-013",
+   "pack": "ja",
+   "item_local": 23,
+   "item_global": 311,
+   "served_line": "311. [lesson_plan d301] まぜるやさいにはしおでしたあじをつけました。",
+   "claim": "「まぜるやさいにはしおでしたあじをつけました。」 — 「しおでし」 is not a valid sequence: jmdict でし = 弟子 \"pupil, disciple\" only (n/adj-no), which is nonsensical here; the intended adnominal past of 塩でする is 「しおでした」, i.e. 「まぜるやさいにはしおでしたあじをつけました。」 (served form has し dropped — typo)",
+   "disposition": "ROW",
+   "row": "M11-D-003"
+  },
+  {
+   "chunk": "ja-016",
+   "pack": "ja",
+   "item_local": 15,
+   "item_global": 375,
+   "served_line": "375. [lesson_plan d301] ゴミはこがこのちかくにあります。",
+   "claim": "「ゴミはこがこのちかくにあります。」 — 「ゴミはこ」 is not a word; intended 「ゴミ箱」 (jmdict: ゴミ箱/ごみ箱/塵箱, kana ごみばこ, \"trash can, garbage can\", n) — served form drops the ば (はこ is not a noun here; likely a は/ば typo). Suggest 「ゴミばこがこのちかくにあります。」 or 「ゴミ箱がこのちかくにあります。」",
+   "disposition": "ROW",
+   "row": "M11-D-004"
+  },
+  {
+   "chunk": "ja-029",
+   "pack": "ja",
+   "item_local": 1,
+   "item_global": 673,
+   "served_line": "673. [lesson_plan d306] あめがやむのをおくないでまちました。",
+   "claim": "\"あめがやむのをおくないでまちました。\" — おくないで is not a valid conjugation; jmdict for \"おくない\" prints only 屋内【おくない】\"indoors\" (n/adj-no), and 急く【せく】is v5k (to hurry, to rush; no adjective-type く negative), so the sentence reads as broken. Replace with: あめがやむのをあせらないでまちました。 (jmdict: 焦る【あせる】v5r — \"to be impatient, to fret\")",
+   "disposition": "ROW",
+   "row": "M11-D-005"
+  },
+  {
+   "chunk": "ja-030",
+   "pack": "ja",
+   "item_local": 8,
+   "item_global": 704,
+   "served_line": "704. [lesson_plan d306] はつゆきのニュースにこどもがよろびました。",
+   "claim": "\"はつゆきのニュースにこどもがよろびました。\" — よろびました parses to no verb: jmdict \"よろぶ\" prints no entry, and the only nearby entry よろめく【蹌踉めく】v5k \"to stagger\" would give よろめきました, not よろびました; the intended word is clearly 喜ぶ. Replace with: はつゆきのニュースにこどもがよろこびました。 (jmdict: 喜ぶ/悦ぶ【よろこぶ】v5b — \"to be delighted, to be glad\")",
+   "disposition": "ROW",
+   "row": "M11-D-006"
+  },
+  {
+   "chunk": "ja-034",
+   "pack": "ja",
+   "item_local": 22,
+   "item_global": 814,
+   "served_line": "814. [practice_plan d308] 電車が悪くて会社に遅刻しました。",
+   "claim": "\"電車が悪くて会社に遅刻しました。\" — 電車は悪いです is not a Japanese collocation: jmdict 悪い【わるい】adj-i glosses are \"bad, poor, undesirable / poor (quality), inferior\" — quality/condition, not service disruption — so the cause of lateness is uninterpretable (\"bad train\"); natural cause-of-lateness uses delay: suggest 電車の遅れで会社に遅刻しました。 (jmdict: 遅れ【おくれ】n — \"delay, lag, falling behind\")",
+   "disposition": "ROW",
+   "row": "M11-D-007"
+  },
+  {
+   "chunk": "ja-041",
+   "pack": "ja",
+   "item_local": 2,
+   "item_global": 962,
+   "served_line": "962. [lesson_plan d311] げんきんではらうかきかれました。",
+   "claim": "\"げんきんでをはらうかきかれました。\" — the tail かきかれました does not parse with げんきんでをはらう: jmdict lookup of \"げんきんでをはらうかき\" prints no entry, and かき's entries are only 牡蠣/下記/火器/垣/柿 etc. — no payment noun exists, so the sentence is broken; per the same-day drill pattern in item 3 (みせてといわれました), suggest: げんきんでをはらうといわれました。 (jmdict: 言う/云う【いう】v5 \"to say\" → passive \"to be told\"; 払う【はらう】v5 \"to pay\")",
+   "disposition": "ROW",
+   "row": "M11-D-008"
+  },
+  {
+   "chunk": "ja-045",
+   "pack": "ja",
+   "item_local": 9,
+   "item_global": 1065,
+   "served_line": "1065. [lesson_plan d312] エア",
+   "claim": "lesson_plan label \"エア\" in home_state vocab — jmdict lookup of \"エア\" prints no entry (no standalone Japanese word), so a learner-facing label cannot teach anything; the home-appliance target is air conditioner, jmdict: エアコン/エヤコン — \"air conditioner, air conditioning, aircon\" — use that surface instead",
+   "disposition": "ROW",
+   "row": "M11-D-009"
+  },
+  {
+   "chunk": "ja-046",
+   "pack": "ja",
+   "item_local": 17,
+   "item_global": 1097,
+   "served_line": "1097. [lesson_plan d313] このみせではしちゃくをことっています。",
+   "claim": "\"このみせではしちゃくをことっています。\" — ことっています does not parse: there is no verb yielding て-form ことって with an \"accept\" sense (jmdict ことう yields only nouns 古刀/孤島/弧灯/孤灯/古陶), so the sentence is broken; likely a dropped- syllable of 受けつけています — suggest このみせではしちゃくを受けつけています。 (jmdict: 受け付ける/受けつける【うけつける】 — \"to accept, to receive (an application), to take up\"); the しちゃく loanword surface itself is the separate R-6 cluster i",
+   "disposition": "ROW",
+   "row": "M11-D-010"
+  },
+  {
+   "chunk": "ja-048",
+   "pack": "ja",
+   "item_local": 9,
+   "item_global": 1137,
+   "served_line": "1137. [lesson_plan d313] ねあげのまえにまとめかいをしました。",
+   "claim": "\"ねあげのまえにまとめかいをしました。\" — まとめかい parses to no word (jmdict lookup of \"まとめかい\" prints no entry), so the sentence's object is broken; the price-hike-preceding act of buying ahead is stockpiling: suggest ねあげのまえにかいおきをしました。 (jmdict: 買い置き/買置き【かいおき】n/vs — \"stock (of goods), reserve, supply\")",
+   "disposition": "ROW",
+   "row": "M11-D-011"
+  },
+  {
+   "chunk": "ja-052",
+   "pack": "ja",
+   "item_local": 5,
+   "item_global": 1229,
+   "served_line": "1229. [home_state,lesson_plan d316] ひはらい",
+   "claim": "label \"ひはらい\" prints no jmdict entry (lookup \"ひはらい\": entries 0); the household-context payment term with this shape is 日払い — jmdict: 日払い【ひばらい】n \"daily wages, payment by the day\" (final 〜払い voices); suggest 日払い read ひばらい",
+   "disposition": "ROW",
+   "row": "M11-D-012"
+  },
+  {
+   "chunk": "ja-052",
+   "pack": "ja",
+   "item_local": 6,
+   "item_global": 1230,
+   "served_line": "1230. [lesson_plan d316] ひはらいを します。",
+   "claim": "\"ひはらいを します。\" — jmdict lookup of \"ひはらい\" prints no entry, so the object of the sentence is not a word; the intended compound is 日払い — jmdict: 日払い【ひばらい】n \"daily wages, payment by the day\"; suggest 日払いを します。 with reading ひばらい",
+   "disposition": "ROW",
+   "row": "M11-D-013"
+  },
+  {
+   "chunk": "ja-064",
+   "pack": "ja",
+   "item_local": 3,
+   "item_global": 1515,
+   "served_line": "1515. [home_state,lesson_plan d323] ねんじ の みまい を しました。",
+   "claim": "\"ねんじ の みまい を しました。\" — 年次の見舞い is not a thing (jmdict: 見舞い/見舞【みまい】n — \"visit (to someone affected by illness or misfortune) ... get-well letter, gift\"), and pairing it with 年次 (\"annual\") misleads the learner; the annual-health-checkup collocation is 年次検診: suggest ねんじ の けんしん を しました。 (jmdict: 検診【けんしん】n/vs/vt — \"medical examination (for a specific condition or disease), health screening\")",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-006, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-066",
+   "pack": "ja",
+   "item_local": 4,
+   "item_global": 1564,
+   "served_line": "1564. [practice_task d324] 接戦の末、一点点で______けました。",
+   "claim": "\"接戦の末、一点点で______けました。\" — 一点点 is a duplicated 点 typo with no attested headword (jmdict lookup \"一点点\" prints 0 entries; the real word is 一点【いってん】n — \"one point (in a game, exam, etc.), one mark\"); suggest 接戦の末、一点で______けました。",
+   "disposition": "ROW",
+   "row": "M11-D-014"
+  },
+  {
+   "chunk": "ja-066",
+   "pack": "ja",
+   "item_local": 5,
+   "item_global": 1565,
+   "served_line": "1565. [practice_plan d324] 接戦の末、一点点で負けました。",
+   "claim": "\"接戦の末、一点点で負けました。\" — same duplicated-点 typo as the cloze pair (jmdict \"一点点\" prints 0 entries; jmdict: 一点/１点【いってん】n — \"one point (in a game, exam, etc.), one mark\"); suggest 接戦の末、一点で負けました。",
+   "disposition": "ROW",
+   "row": "M11-D-015"
+  },
+  {
+   "chunk": "ja-066",
+   "pack": "ja",
+   "item_local": 11,
+   "item_global": 1571,
+   "served_line": "1571. [home_state,lesson_plan d325] あんしょ を だしました。",
+   "claim": "\"あんしょ を だしました。\" — the only jmdict headword read あんしょ is 暗所【あんしょ】n — \"dark place, unlit spot, darkness\", so the served sentence means \"I handed in a dark place\" (nonsense); the document a learner submits at d325 in this cluster is an application: suggest がんしょ を だしました。 (jmdict: 願書【がんしょ】n — \"(written) application, written request, petition\"; 願書を出す is the standard collocation)",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-008, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-066",
+   "pack": "ja",
+   "item_local": 23,
+   "item_global": 1583,
+   "served_line": "1583. [lesson_plan d325] ほうもんしょ",
+   "claim": "\"ほうもんしょ\" — jmdict prints no entry for the served reading (nor for the presumed compound forms 訪問状 / 訪問書 / 訪問所 — all three lookups print 0 entries), so this vocab card teaches a non-word; suggest replacing with ほうもん (jmdict: 訪問【ほうもん】n/vs/vt — \"call, visit\")",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-009/010, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-067",
+   "pack": "ja",
+   "item_local": 12,
+   "item_global": 1596,
+   "served_line": "1596. [lesson_plan d326] いあんしょ",
+   "claim": "\"いあんしょ\" — jmdict prints no entry for the served reading (0 entries), so this vocab card teaches a non-word; in the d325-d326 letter/document cluster (紹介状, 見舞い状, 返書) the intended card is almost certainly a written request: suggest いらいしょ (jmdict: 依頼書【いらいしょ】n — \"written request, request for ...\")",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-008, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-067",
+   "pack": "ja",
+   "item_local": 18,
+   "item_global": 1602,
+   "served_line": "1602. [lesson_plan d326] がんかじょう",
+   "claim": "\"がんかじょう\" — jmdict prints no entry for the served reading (0 entries) nor for the presumed compound 眼科状 (0 entries), so this vocab card teaches a non-word; the intended letter-cluster item is an ophthalmology referral: suggest 眼科の しょうかいじょう (jmdict: 眼科【がんか】n — \"ophthalmology\" + 紹介状【しょうかいじょう】n — \"letter of introduction\")",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-012, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-067",
+   "pack": "ja",
+   "item_local": 23,
+   "item_global": 1607,
+   "served_line": "1607. [lesson_plan,practice_plan d326] けいじょう の かき を かきました。",
+   "claim": "\"けいじょう の かき を かきました。\" — the object けいじょう の かき parses to nothing: no けいじょう headword (jmdict prints 計上/形状/啓上 etc., 7 entries) combines with かき into a document word, so the sentence is broken; given the surrounding writing-lesson items (書簡, 紹介状) the intended word is bullet-point notes: suggest かじょうがき を かきました。 (jmdict: 箇条書き/個条書き/箇条書【かじょうがき】n — \"itemized form\")",
+   "disposition": "ROW",
+   "row": "M11-D-016"
+  },
+  {
+   "chunk": "ja-068",
+   "pack": "ja",
+   "item_local": 11,
+   "item_global": 1619,
+   "served_line": "1619. [lesson_plan d326] ちゅうおみまい",
+   "claim": "\"ちゅうおみまい\" — jmdict prints no entry for the served reading (0 entries; the mid-season gift form 中見舞い/うちみまい also prints 0 entries), so this card teaches a non-word; in the d325-d326 letter/greeting cluster (紹介状, 見舞い状) the intended word is the summer greeting card, matching the served ちゅう…みまい fragments: suggest しょちゅうみまい (jmdict: 暑中見舞/暑中見舞い【しょちゅうみまい】n — \"summer greeting card, inquiry after someone's h",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-013, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-068",
+   "pack": "ja",
+   "item_local": 23,
+   "item_global": 1631,
+   "served_line": "1631. [lesson_plan,practice_plan d326] ほうもんしょ を おくりました。",
+   "claim": "\"ほうもんしょ を おくりました。\" — jmdict prints no entry for ほうもんしょ (nor for 訪問状/訪問書/訪問所 — same non-word flagged in the d325 vocab card), so the served sentence's object is broken; with the verb 送る the object must be a document, and the matching pack word is report: suggest ほうこくしょ を おくりました。 (jmdict: 報告書【ほうこくしょ】n — \"(written) report\"; 報告書を送る is the standard collocation)",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-009/010, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-071",
+   "pack": "ja",
+   "item_local": 14,
+   "item_global": 1694,
+   "served_line": "1694. [lesson_plan d328] しぜい",
+   "claim": "\"さいぞい\" — jmdict prints no entry for the served reading (0 entries), so this vocab card teaches a non-word; the d328 cluster is civic/administrative (管理, 公文書, 用紙, 候補), and the served reading is a transposition of 財/政, so the intended word is public finances: suggest ざいせい (jmdict: 財政【ざいせい】n — \"public finance, financial affairs\")",
+   "disposition": "FP",
+   "row": null
+  },
+  {
+   "chunk": "ja-072",
+   "pack": "ja",
+   "item_local": 4,
+   "item_global": 1708,
+   "served_line": "1708. [lesson_plan d328] ゆびんきょくで てがみを だします。",
+   "claim": "\"ゆびんきょくで てがみを だします。\" — the served form is missing the second long vowel of the word: jmdict prints no entry for ゆびんきょく (0 entries), while the correct form gives: jmdict: 郵便局【ゆうびんきょく】n — \"post office\" (the word is also served correctly on the preceding card); suggest ゆうびんきょくで てがみを だします。",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-007, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ja-072",
+   "pack": "ja",
+   "item_local": 6,
+   "item_global": 1710,
+   "served_line": "1710. [lesson_plan,practice_plan d328] よげんのために たいくを します。",
+   "claim": "\"よげんのために たいくを します。\" — the sentence is nonsense as served: jmdict: 予言【よげん】n — \"prediction, prophecy\" (prophecies are not done \"for the sake of\") and jmdict: 退屈【たいくつ】n/adj-na — \"tedious, boredom\" (退屈をする is not a collocation); in the d328 health cluster (ビタミン, and the 予防 card served immediately after) the intended sentence is exercising for prevention: suggest 予防のために 体操を します。 (jmdict: 予防/預防【よぼう】n/vs ",
+   "disposition": "ROW",
+   "row": "M11-D-017"
+  },
+  {
+   "chunk": "ja-073",
+   "pack": "ja",
+   "item_local": 11,
+   "item_global": 1739,
+   "served_line": "1739. [practice_task d329] もう ぜんぜん だいじょうぶ、______。",
+   "claim": "\"もう ぜんぜん だいじょうぶ、______。\" — the served fragment uses ぜんぜん with an affirmative, contradicting the taught negative-polarity pattern: jmdict: 全然/全っ然【ぜんぜん】adv — \"(not) at all, (not) in the slightest\"; this would teach the learner the nonstandard affirmative ぜんぜん; suggest もう すっかり だいじょうぶ、______。 (すっかり is the natural affirmative-compatible adverb)",
+   "disposition": "ROW",
+   "row": "M11-D-018"
+  },
+  {
+   "chunk": "ja-073",
+   "pack": "ja",
+   "item_local": 12,
+   "item_global": 1740,
+   "served_line": "1740. [home_state,lesson_plan d329] もう ぜんぜん だいじょうぶ、なおりました。",
+   "claim": "\"もう ぜんぜん だいじょうぶ、なおりました。\" — same affirmative ぜんぜん defect in the full sentence (jmdict: 全然/全っ然【ぜんぜん】adv — \"(not) at all, (not) in the slightest\"); suggest もう すっかり だいじょうぶ、なおりました。",
+   "disposition": "ROW",
+   "row": "M11-D-019"
+  },
+  {
+   "chunk": "ja-074",
+   "pack": "ja",
+   "item_local": 2,
+   "item_global": 1754,
+   "served_line": "1754. [practice_task d330] ______のために たいくを します。",
+   "claim": "\"______のために たいくを します。\" — the served fragment cannot be completed into a grammatical sentence because たいく を します is not a possible predicate: jmdict: 退屈【たいくつ】n/adj-na — \"tedious, boredom\" (boredom is not something one \"does for the sake of\"); the intended verb is exercise: suggest ______のために たいそうを します。 (jmdict: 体操【たいそう】n/vs — \"gymnastics, physical exercises\")",
+   "disposition": "ROW",
+   "row": "M11-D-020"
+  },
+  {
+   "chunk": "ja-074",
+   "pack": "ja",
+   "item_local": 12,
+   "item_global": 1764,
+   "served_line": "1764. [lesson_plan,practice_plan d330] しょうかいじょ を かきました。",
+   "claim": "\"しょうかいじょ を かきました。\" — the only jmdict headword read しょうかいじょ is an office, not a writing: jmdict: 紹介所【しょうかいじょ】n — \"agency\", so the served sentence means \"I wrote an agency\" (nonsense); with the verb かく the object must be the letter form: suggest しょうかいじょう を かきました。 (jmdict: 紹介状【しょうかいじょう】n — \"letter of introduction\")",
+   "disposition": "NON-dedup(M9-D exposed row M9-D-014, never fixed — queue gap)",
+   "row": null
+  },
+  {
+   "chunk": "ru-005",
+   "pack": "ru",
+   "item_local": 6,
+   "item_global": 102,
+   "served_line": "102. [lesson_plan d301] а́ккуратно",
+   "claim": "stress mark wrong — served \"а́ккуратно\" puts stress on the first а; correct is \"аккуратно\" (stress on -ра́т-). Lookup: base \"аккуратно\" not in table (`table_placements_for_base: []`), so cited ru.wiktionary instead: \"{{adv ru|{{по-слогам|ак|ку|ра́т|но}}}}\" plus transcription \"аккура́тно\" — stress on the 3rd vowel, contradicting the served placement on vowel 1.",
+   "disposition": "ROW",
+   "row": "M11-D-021"
+  },
+  {
+   "chunk": "ru-019",
+   "pack": "ru",
+   "item_local": 13,
+   "item_global": 445,
+   "served_line": "445. [lesson_plan d303] выхо́дные",
+   "claim": "stress mark wrong — served \"выхо́дные\" puts stress on о; the dictionary norm is \"выходны́е\" (same as served item 372 in ru-016). Lookup: base \"выходные\" not in table (`table_placements_for_base: []`), so cited ru.wiktionary instead: entry \"выходной\" syllabification \"{{по-слогам|вы|ход|но́й}}\" with inflection surface \"выходны́е\" — plural stress on -ны́-, contradicting the served stress on -хо-.",
+   "disposition": "ROW",
+   "row": "M11-D-022"
+  },
+  {
+   "chunk": "ru-041",
+   "pack": "ru",
+   "item_local": 14,
+   "item_global": 974,
+   "served_line": "974. [practice_plan d310] Хорошее утро, наша кошка.",
+   "claim": "\"Хорошее утро, наша кошка.\" — \"Хорошее утро\" is not the idiomatic morning greeting a learner should be taught; a native teacher would correct it to \"Доброе утро, наша кошка.\" (served verbatim from the chunk line)",
+   "disposition": "NON-dedup(addendum-4 Хорошее утро calque exposure, already on M9/M10 ledgers)",
+   "row": null
+  },
+  {
+   "chunk": "ru-085",
+   "pack": "ru",
+   "item_local": 18,
+   "item_global": 2034,
+   "served_line": "2034. [practice_plan d330] Посылку пришли курьером, упако́вка была́ целая.",
+   "claim": "served line \"Посылку пришли курьером, упаковка была целая.\" is a broken sentence — the perfective of \"come\" (пришли) cannot take the accusative object \"Посылку\"; no case-government change is claimed, the verb form is simply incompatible with the object (likely dropped prefix: прислали/принесли/привезли). Suggested: \"Посылку привезли курьером, упаковка была целая.\" (or nominative-plural variant mat",
+   "disposition": "ROW",
+   "row": "M11-D-023"
+  }
+ ]
+}
