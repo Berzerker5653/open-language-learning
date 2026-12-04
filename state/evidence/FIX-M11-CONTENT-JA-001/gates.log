@@ -1,0 +1,74 @@
+FIX-M11-CONTENT-JA-001 — gates.log (lane tier, lts-concurrent-lane-commits recipe)
+run: 2026-12-03, card t_587ae7ac (attempt 2; attempt 1 died at 80/80 before commit)
+
+## GATE 0 — lane isolation (pre-commit)
+- Main tree at HEAD 85922f66 carries sibling FIX-SUPPLY-JA-BATCH-AUDIT-001 WIP
+  (a2-supply-2026-11-30.jsonl + 16 re-baked wavs + their manifest/words rows) and
+  FIX-M9-CONTENT-JA-001 WIP (formal.jsonl, politics2.jsonl) — NOT touched, NOT staged.
+- Staged set row-verified programmatically (blob-level diff HEAD vs index):
+  media/manifest.jsonl = HEAD + exactly 6 changed rows, all six are this lane's
+  re-bakes (ja.lex.admin.hiharai, ja.lex.formal2.keijou, ja.sent.pay-expense,
+  ja.sent.take-prevention, ja.sent.cured, ja.sent.ceremony-speech); 0 added/removed
+  rows; 0 sibling rows. media/words.jsonl = HEAD + exactly 4 changed rows (this
+  lane's re-timed karaoke rows). lexicon/sentences staged hunks reviewed line-by-line:
+  only the 9 fix rows of this card. task-state.json/ROADMAP.yaml: only this card.
+- Sibling contamination census (documented, NOT fixed here): 16 ja media wavs on the
+  main tree match neither HEAD nor staged manifest rows; all 16 match the published
+  0.4.13 archive and are re-bakes of the sibling supply lane (same 16 ids proven by
+  FIX-M9D015-READING-PUNCT-GUARD-001 gates.log GATE 0).
+
+## GATE 1 — pack validate (scaffold validator, via GATE 6 suite)
+languages/ja-JP validator green in the gate worktree (media_unlisted/missing included):
+gate worktree media set = one wav per staged-manifest row, all 5350 rows sha256-verified
+against disk (0 failing rows). 16 rows whose disk wav is sibling-contaminated were
+restored from the published 0.4.13 archive (ids: ja.lex.admin.inkan-shou,
+ja.lex.admin.jushou-todoke, ja.lex.clothes.gankou, ja.lex.communication.guchou,
+ja.lex.communication.mou-shi, ja.lex.communication.wasuremono, ja.lex.family.ito-kousen,
+ja.lex.formal2.chuuou-mimai, ja.lex.formal2.gakujou, ja.lex.hobby.ureshii,
+ja.lex.housework.sent-letter, ja.lex.koyou.haken-shain, ja.lex.koyou.seishain,
+ja.lex.koyou.keiyaku-seishain, ja.lex.koyou.haken-sha, ja.sent.haken-sha-works) —
+restored content == published 0.4.13 == the content those manifest rows describe.
+0 leaked wavs (no media file without a manifest row).
+
+## GATE 2 — reading-punct screen (M9-D-015 class guard, committed tool)
+python3 scripts/check-ja-reading-punct.py languages/ja-JP → flagged: 0 (exit 0).
+
+## GATE 3 — reading-punct unittest ratchet
+python3 -m unittest scripts.test_check_ja_reading_punct → Ran 6 tests, OK.
+
+## GATE 4 — cargo fmt
+cargo fmt --all --check → clean (exit 0).
+
+## GATE 5 — ASR round-trip (pre-commit, lts-pack-audio-qa recipe)
+6 re-baked wavs, qa-asr.py --lang ja (large-v3-turbo, whisper-gate.sh):
+checked=6 passed=6 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0.
+Table in fix-records.md; raw rows in asr-final.jsonl.
+
+## GATE 6 — cargo test -p lts-langpack (gate worktree, full suite)
+All suites ok, 0 failures (counts: 5/17/9/2/3/3/2/3/4/4/3/6/17/3/1-ignored/3/8/7/52/3/8/0).
+
+## GATE 7 — desktop install test (content lanes must install the dev pack)
+cargo test -p lts-desktop --lib installing_a_pack_warms → 1 passed (96.57s, exit 0).
+Environmental note: fresh worktrees need apps/desktop/dist symlinked from the main
+tree (tauri build.rs proc-macro panics without the gitignored dist dir — known pitfall).
+
+## GATE 8 — desktop full --lib triage
+gate worktree: 242 passed; 30 failed. Clean-HEAD baseline worktree (no lane diff,
+same rust code): 207 passed; 65 failed. Failure-set diff: new-in-gate = 0 — the 30
+are a strict subset of the 65 pre-existing failures (they depend on installed-pack
+profile state; the gate tree had GATE 7's dev-pack install warm that state, the
+baseline did not). This lane introduces zero desktop test regressions.
+
+## GATE 9 — learner-copy audit
+python3 tools/audit_learner_copy.py → 61 source files, 1858 pack files, findings: 0.
+
+## GATE 10 — validate_handoff (strict)
+.venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records →
+HANDOFF VALIDATION PASSED (6105 data files checked; WARN: optional task
+STORY-LISTEN-001 has no explicit ledger record — pre-existing, not this lane).
+
+## GATE 11 — ledger green
+validate_handoff strict run above is the ledger check (exit 0).
+
+## GATE 12 — no publish
+No version bump, no tag, no .lpk built. Published pins stay ja 0.4.13 / ru 0.5.6.

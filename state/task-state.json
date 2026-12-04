@@ -3,6 +3,19 @@
   "updated": "2026-12-03",
   "active_task": null,
   "tasks": {
+    "FIX-M11-CONTENT-JA-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-03",
+      "notes": "SHIPPED. 7/9 in-scope rows fixed at pack source (M11-D-012/013 payment-word pair しはらい/支払い — adjudicator's 日払い rejected as income-side term, reasoned pick recorded; M11-D-016 label+sentence けいじょう→おいわいのてがみ — かじょうがき rejected vs gloss/unit intent; M11-D-017/020 よぼう/たいそう pair; M11-D-018/019 すっかり polarity fix), 2 documented NO-CHANGE FPs (M11-D-002 にょ = orthography-recognition drill ja.orth.hira.nyo due-review, not a word; M11-D-009 エア = jmdict-attested air, rubric helper prints entries:1, weather unit intent — fixer-side FP class, M12 verifier recommendation recorded). 6 clips re-baked ono_anna; ASR gate see asr-final.jsonl; words.jsonl 4 rows re-timed proportional (token labels 1:1). Pack 0.4.15 to 0.4.16 reposide (bump shared with FIX-M9-CONTENT-JA-001 in-flight lane — landed by this lane since both fix lanes ride one pre-publish bump); no publish no tag. Board t_587ae7ac.",
+      "evidence": [
+        "state/evidence/FIX-M11-CONTENT-JA-001/fix-records.md",
+        "state/evidence/FIX-M11-CONTENT-JA-001/gates.log",
+        "state/evidence/FIX-M11-CONTENT-JA-001/asr-final.jsonl",
+        "state/evidence/FIX-M11-CONTENT-JA-001/bake.log",
+        "state/evidence/FIX-M11-CONTENT-JA-001/verify-grep.txt"
+      ]
+    },
     "UX-ADDFORM-FEEDBACK-001": {
       "status": "done",
       "attempts": 1,

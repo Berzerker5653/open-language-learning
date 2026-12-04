@@ -1,0 +1,6 @@
+{"id": "ja.lex.admin.hiharai", "status": "ok", "ratio": 1.0, "text": "しはらい", "heard": "支払い"}
+{"id": "ja.lex.formal2.keijou", "status": "ok", "ratio": 1.0, "text": "おいわいのてがみ", "heard": "お祝いの手紙"}
+{"id": "ja.sent.cured", "status": "ok", "ratio": 1.0, "text": "もう すっかり だいじょうぶ、なおりました。", "heard": "もうすっかり大丈夫。治りました。"}
+{"id": "ja.sent.ceremony-speech", "status": "ok", "ratio": 1.0, "text": "おいわいの てがみ を かきました。", "heard": "お祝いの手紙を書きました"}
+{"id": "ja.sent.pay-expense", "status": "ok", "ratio": 1.0, "text": "しはらいを します。", "heard": "支払いをします"}
+{"id": "ja.sent.take-prevention", "status": "ok", "ratio": 1.0, "text": "よぼうのために たいそうを します。", "heard": "予防のために体操をします。"}

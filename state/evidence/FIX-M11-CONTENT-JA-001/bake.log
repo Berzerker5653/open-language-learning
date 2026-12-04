@@ -1,0 +1,13 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.take-prevention: first-request 50.3s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.cured: first-request 69.9s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.pay-expense: first-request 13.7s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.sent.ceremony-speech: first-request 26.7s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.admin.hiharai: first-request 8.9s ok=True
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.formal2.keijou: first-request 15.0s ok=True
+pack=languages/ja-JP assets=5350 generated=6 reused=0 refused=0 bytes=426014372

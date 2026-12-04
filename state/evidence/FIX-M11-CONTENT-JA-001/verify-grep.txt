@@ -1,0 +1,48 @@
+PASS pay-expense text
+PASS pay-expense reading==text
+PASS pay-expense cloze verbatim
+PASS ceremony-speech text
+PASS ceremony-speech cloze verbatim
+PASS take-prevention text
+PASS take-prevention cloze verbatim
+PASS cured text
+PASS cured cloze verbatim
+PASS admin.hiharai script readings
+PASS admin.hiharai forms
+PASS formal2.keijou script readings
+PASS formal2.keijou forms
+PASS admin.hiharai no stale ひはらい outside notes
+PASS formal2.keijou no stale けいじょう outside notes
+PASS languages/ja-JP/sentences/entries.jsonl free of 「ひはらい」 (notes excluded)
+PASS languages/ja-JP/sentences/entries.jsonl free of 「けいじょう」 (notes excluded)
+PASS languages/ja-JP/sentences/entries.jsonl free of 「よげんのために」 (notes excluded)
+PASS languages/ja-JP/sentences/entries.jsonl free of 「もう ぜんぜん」 (notes excluded)
+PASS languages/ja-JP/lexicon/admin.jsonl free of 「ひはらい」 (notes excluded)
+PASS languages/ja-JP/lexicon/admin.jsonl free of 「けいじょう」 (notes excluded)
+PASS languages/ja-JP/lexicon/admin.jsonl free of 「よげんのために」 (notes excluded)
+PASS languages/ja-JP/lexicon/admin.jsonl free of 「もう ぜんぜん」 (notes excluded)
+PASS languages/ja-JP/lexicon/formal2.jsonl free of 「ひはらい」 (notes excluded)
+PASS languages/ja-JP/lexicon/formal2.jsonl free of 「けいじょう」 (notes excluded)
+PASS languages/ja-JP/lexicon/formal2.jsonl free of 「よげんのために」 (notes excluded)
+PASS languages/ja-JP/lexicon/formal2.jsonl free of 「もう ぜんぜん」 (notes excluded)
+PASS ja.lex.admin.hiharai wav sha matches manifest
+PASS ja.lex.admin.hiharai generated 2026-12-03
+PASS ja.lex.formal2.keijou wav sha matches manifest
+PASS ja.lex.formal2.keijou generated 2026-12-03
+PASS ja.sent.pay-expense wav sha matches manifest
+PASS ja.sent.pay-expense generated 2026-12-03
+PASS ja.sent.take-prevention wav sha matches manifest
+PASS ja.sent.take-prevention generated 2026-12-03
+PASS ja.sent.cured wav sha matches manifest
+PASS ja.sent.cured generated 2026-12-03
+PASS ja.sent.ceremony-speech wav sha matches manifest
+PASS ja.sent.ceremony-speech generated 2026-12-03
+PASS ja.lex.admin.hiharai sidecar end <= audio seconds | end=0.72 sec=0.96
+PASS ja.sent.pay-expense sidecar end <= audio seconds | end=1.22 sec=1.52
+PASS ja.sent.cured sidecar end <= audio seconds | end=4.06 sec=4.08
+PASS ja.sent.take-prevention sidecar end <= audio seconds | end=2.46 sec=2.48
+PASS ja.lex.formal2.keijou no sidecar row (absent, like ja.sent.after-meal)
+PASS ja.sent.ceremony-speech no sidecar row (absent, like ja.sent.after-meal)
+PASS pack version 0.4.16
+PASS a2-supply file NOT modified (empty status) | ''
+RESULT: ALL PASS

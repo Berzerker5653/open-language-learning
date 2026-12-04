@@ -4752,6 +4752,18 @@ tasks:
   - "mechanical screen green post-fix (cloze 0, romaji exact-equality vs generator, gloss holes 0; reading flags each adjudicated with reason)"
   - "process memo shipped codifying the supply-batch audit gate before bake/publish (the C3 fix); pack version bumped; no publish, no tag"
   required_for_desktop_1_0: false
+- id: FIX-M11-CONTENT-JA-001
+  milestone: M11
+  priority: P2
+  title: Month-11 JA fix lane for the nine non-supply served rows (of M11-D-001..020; eleven a2-supply rows stay on FIX-SUPPLY-JA-BATCH-AUDIT-001) — non-word ひはらい/けいじょう label+sentence pairs, broken collocation よげん/たいく sentence + cloze pair, affirmative-ぜんぜん polarity row + cloze fragment
+  dependencies: []
+  read_first:
+  - state/evidence/LEARNER-REVIEW-M11-001/defect-ledger.md
+  acceptance:
+  - "all nine in-scope rows (M11-D-002/009/012/013/016/017/018/019/020) fixed at the pack source or documented NO-CHANGE with reason (misadjudication class); jmdict citations per row in fix-records.md (quote-verbatim programmatic check, M8 rubric FP discipline)"
+  - "all affected content ids with baked clips re-baked on the pack narrator and ASR-gated (lts-pack-audio-qa recipe); words.jsonl karaoke rows re-timed"
+  - "pack version bump + verification grep zero flagged surfaces; gates.log under state/evidence/FIX-M11-CONTENT-JA-001/; publishing stays owner-gated (no publish, no tag)"
+  required_for_desktop_1_0: false
 - id: RU-ASR-REPAIR-001
   milestone: M11
   priority: P2
@@ -5165,6 +5177,7 @@ execution_scope:
   required_flag: required_for_desktop_1_0
   optional_tasks:
   - FIX-SUPPLY-JA-BATCH-AUDIT-001
+  - FIX-M11-CONTENT-JA-001
   - FIX-M3-CONTENT-RU-001
   - FIX-M3-CONTENT-RU-002
   - FIX-M3-REVIEW-QUEUE-001
