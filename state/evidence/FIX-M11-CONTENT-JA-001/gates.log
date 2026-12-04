@@ -14,8 +14,9 @@ run: 2026-12-03, card t_587ae7ac (attempt 2; attempt 1 died at 80/80 before comm
   only the 9 fix rows of this card. task-state.json/ROADMAP.yaml: only this card.
 - Sibling contamination census (documented, NOT fixed here): 16 ja media wavs on the
   main tree match neither HEAD nor staged manifest rows; all 16 match the published
-  0.4.13 archive and are re-bakes of the sibling supply lane (same 16 ids proven by
-  FIX-M9D015-READING-PUNCT-GUARD-001 gates.log GATE 0).
+  0.4.13 archive. Post-commit re-check: the 16 uncommitted manifest rows + wavs
+  belong to the in-flight FIX-M9-CONTENT-JA-001 lane (formal.jsonl/politics2.jsonl
+  + their media/words rows still unstaged in the main tree) — left untouched.
 
 ## GATE 1 — pack validate (scaffold validator, via GATE 6 suite)
 languages/ja-JP validator green in the gate worktree (media_unlisted/missing included):
