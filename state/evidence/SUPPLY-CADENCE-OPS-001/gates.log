@@ -1,0 +1,75 @@
+# SUPPLY-CADENCE-OPS-001 — gates.log (2026-12-03)
+
+Tooling/ops lane per the frozen contract in `state/notes/SUPPLY-CADENCE-OPS-001.md`:
+census `--chain` flag, standing planner rows, runway tripwire. No pack content,
+no publish, no tag.
+
+## Gate 1 — `tools/pool_census.py --chain` reproduces census-day330.json
+`python3 state/evidence/SUPPLY-CADENCE-OPS-001/repro-gate.py` (this dir):
+- ru frontier_A1_A2 = **257** (ref 257) PASS
+- ja frontier_A1_A2 = **229** (ref 229) PASS
+- ru bands dict + n_units (818) + n_introduced_rows (1515): byte-exact vs ref PASS
+- ja single-band lex+sent band table {A1 450/23, A2 1030/206, B1 1140/1118, B2 2256/2218}: PASS
+Reproduction tree: worktree detached at `db9a5aac` (ESCALATE-R15 evidence tip =
+the day-330 pack tree; RU-002 and the JA-audit lanes landed after it),
+introduced-set from `~/.hermes/sim-chains/lts-m11-{ru,ja}-data/profiles.db`.
+Method notes honored:
+- RU banding: existing id regex, frontier includes single-band A1/A2 gram rows
+  (unchanged audit algorithm) — ru block reproduces byte-exact.
+- JA banding (`--chain` mode only): unit `goal_id` -> `goals.yaml` band
+  (`on-ramp` -> ON-RAMP); frontier and band table count lex+sent only, gram
+  excluded — this is the deviation already recorded in census-day330.json's
+  note; the `ja_frontier_note` field carries it in chain-mode output.
+- Chain db layout auto-resolution: `<prefix>-<lang>-data/profiles.db` (m10+
+  flat) with fallback to `<prefix>/<lang>-data/profiles.db` (m9-era).
+- Chain mode uses per-pack profiles (ru prof-1a922f83..., ja prof-eb071f16...),
+  falling back to the sole profile in the db.
+Output artifact: `census-day330-repro.json`.
+
+## Gate 2 — default (no --chain) behavior byte-for-byte
+`python3 tools/pool_census.py` on the same working tree, before vs after the
+edit: `diff` empty. PASS (`/home/hunter/.hermes/cache/scratch/supply-cadence-ops/
+pool_census.{pre,post}-default.json`).
+
+## Gate 3 — live-chain measurement @ HEAD (record only, cross-validates RU-002)
+`python3 tools/pool_census.py <worktree@HEAD> --chain lts-m11` ->
+`census-head-chain-lts-m11.json`: RU frontier **435** (independently equals the
+435 recorded in CONTENT-SUPPLY-RU-002/census-post.json), JA frontier **229**
+(JA-002 not yet shipped). RU A2 sentence pool 59.
+
+## Contract item 2 — standing rows
+`tasks/KANBAN.md` OWNER-USABLE queue: standing rows `content-supply-ru-002+` /
+`content-supply-ja-002+` with the rolling 2-week rule (130-160 rows/2wk, >=40
+sent, >=6 frontier units, frontier>=900 target, sentence-pool<50 emphasis,
+frontier<350 -> SUPPLY-RUNWAY-WATCH).
+
+## Contract item 3 — runway tripwire (already landed by parent, verified)
+`state/notes/LEARNER-REVIEW-M12-001.md` R-15 escalation-outcome section carries
+the one-liner: "if a review month opens with frontier < 350/pack on the live
+chain, carry `SUPPLY-RUNWAY-WATCH` as a headline". Verified present at this
+close; the KANBAN.md standing rows repeat it so the rule survives note churn.
+
+## validate_handoff
+`python3 tools/validate_handoff.py --require-explicit-ledger-records` on a
+staged-content worktree (HEAD + this lane's exact file contents: tools/pool_census.py,
+tasks/KANBAN.md, state/task-state.json built from HEAD + this lane's entry flip,
+this evidence dir): see tail of this log appended at commit time.
+
+## Shared-tree discipline
+Main tree carried sibling WIP (languages/ja-JP content + scripts/qa-asr.py from
+the FIX-M9-CONTENT-JA-001 lane, plus its state/task-state.json in_progress flip
+for a board card that reads blocked). None of it staged; the staged
+task-state.json was built from HEAD + only this lane's SUPPLY-CADENCE-OPS-001
+entry flip. This lane touched only: tools/pool_census.py, tasks/KANBAN.md,
+state/task-state.json (own entry), state/evidence/SUPPLY-CADENCE-OPS-001/.
+PASS  ru frontier_A1_A2: 257
+PASS  ja frontier_A1_A2: 229
+PASS  ru bands + n_units + n_introduced_rows (exact): {'bands': {'A1': {'lex': {'total': 477, 'introduced': 477, 'pool': 0}, 'sent': {'total': 132, 'introduced': 132, 'pool': 0}, 'gram': {'total': 22, 'introduced': 0, 'pool': 22}}, 'A1+A2+B1+B2+ON-RAMP': {'lex': {'total': 1, 'introduced': 1, 'pool': 0}, 'gram': {'total': 2, 'introduced': 0, 'pool': 2}}, 'A1+B1': {'lex': {'total': 3, 'introduced': 3, 'pool': 0}}, 'A1+ON-RAMP': {'lex': {'total': 23, 'introduced': 23, 'pool': 0}, 'sent': {'total': 2, 'introduced': 2, 'pool': 0}}, 'A2': {'lex': {'total': 640, 'introduced': 411, 'pool': 229}, 'sent': {'total': 249, 'introduced': 246, 'pool': 3}, 'gram': {'total': 3, 'introduced': 0, 'pool': 3}}, 'A2+B1': {'lex': {'total': 4, 'introduced': 2, 'pool': 2}}, 'A2+B1+B2+ON-RAMP': {'lex': {'total': 1, 'introduced': 1, 'pool': 0}}, 'B1': {'lex': {'total': 1011, 'introduced': 0, 'pool': 1011}, 'sent': {'total': 233, 'introduced': 187, 'pool': 46}, 'gram': {'total': 3, 'introduced': 0, 'pool': 3}}, 'B2': {'lex': {'total': 2025, 'introduced': 0, 'pool': 2025}, 'sent': {'total': 444, 'introduced': 0, 'pool': 444}, 'gram': {'total': 3, 'introduced': 0, 'pool': 3}}, 'ON-RAMP': {'lex': {'total': 25, 'introduced': 25, 'pool': 0}, 'sent': {'total': 5, 'introduced': 5, 'pool': 0}, 'gram': {'total': 1, 'introduced': 0, 'pool': 1}}, 'UNREACHABLE': {'gram': {'total': 135, 'introduced': 0, 'pool': 135}}}, 'n_units': 818, 'n_introduced_rows': 1515}
+PASS  ja single-band lex+sent band table (gram excluded per day-330 method note): {'A1': {'total': 450, 'pool': 23}, 'A2': {'total': 1030, 'pool': 206}, 'B1': {'total': 1140, 'pool': 1118}, 'B2': {'total': 2256, 'pool': 2218}}
+REPRO-GATE PASS
+
+## validate_handoff (appended at commit time)
+`python3 tools/validate_handoff.py --require-explicit-ledger-records` in a staged
+worktree (HEAD + this lane's exact contents incl. the task-state flip): HANDOFF
+VALIDATION PASSED (6102 data files checked), exit 0. The pre-existing WARN rows
+(optional tasks without explicit ledger records) are untouched baseline noise.

@@ -1,0 +1,321 @@
+{
+ "ru": {
+  "pack": "ru",
+  "n_units": 818,
+  "n_introduced_rows": 1515,
+  "frontier_A1_A2_content_singleband": 257,
+  "bands": {
+   "A1": {
+    "lex": {
+     "total": 477,
+     "introduced": 477,
+     "pool": 0
+    },
+    "sent": {
+     "total": 132,
+     "introduced": 132,
+     "pool": 0
+    },
+    "gram": {
+     "total": 22,
+     "introduced": 0,
+     "pool": 22
+    }
+   },
+   "A1+A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    },
+    "gram": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "A1+B1": {
+    "lex": {
+     "total": 3,
+     "introduced": 3,
+     "pool": 0
+    }
+   },
+   "A1+ON-RAMP": {
+    "lex": {
+     "total": 23,
+     "introduced": 23,
+     "pool": 0
+    },
+    "sent": {
+     "total": 2,
+     "introduced": 2,
+     "pool": 0
+    }
+   },
+   "A2": {
+    "lex": {
+     "total": 640,
+     "introduced": 411,
+     "pool": 229
+    },
+    "sent": {
+     "total": 249,
+     "introduced": 246,
+     "pool": 3
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "A2+B1": {
+    "lex": {
+     "total": 4,
+     "introduced": 2,
+     "pool": 2
+    }
+   },
+   "A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    }
+   },
+   "B1": {
+    "lex": {
+     "total": 1011,
+     "introduced": 0,
+     "pool": 1011
+    },
+    "sent": {
+     "total": 233,
+     "introduced": 187,
+     "pool": 46
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "B2": {
+    "lex": {
+     "total": 2025,
+     "introduced": 0,
+     "pool": 2025
+    },
+    "sent": {
+     "total": 444,
+     "introduced": 0,
+     "pool": 444
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "ON-RAMP": {
+    "lex": {
+     "total": 25,
+     "introduced": 25,
+     "pool": 0
+    },
+    "sent": {
+     "total": 5,
+     "introduced": 5,
+     "pool": 0
+    },
+    "gram": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "UNREACHABLE": {
+    "gram": {
+     "total": 135,
+     "introduced": 0,
+     "pool": 135
+    }
+   }
+  }
+ },
+ "ja": {
+  "pack": "ja",
+  "n_units": 814,
+  "n_introduced_rows": 1368,
+  "frontier_A1_A2_content_singleband": 229,
+  "bands": {
+   "A1": {
+    "lex": {
+     "total": 364,
+     "introduced": 341,
+     "pool": 23
+    },
+    "sent": {
+     "total": 86,
+     "introduced": 86,
+     "pool": 0
+    }
+   },
+   "A1+A2": {
+    "lex": {
+     "total": 23,
+     "introduced": 21,
+     "pool": 2
+    },
+    "sent": {
+     "total": 5,
+     "introduced": 5,
+     "pool": 0
+    }
+   },
+   "A1+B1": {
+    "lex": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "A1+B1+B2": {
+    "sent": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "A1+ON-RAMP": {
+    "lex": {
+     "total": 6,
+     "introduced": 5,
+     "pool": 1
+    }
+   },
+   "A2": {
+    "lex": {
+     "total": 627,
+     "introduced": 450,
+     "pool": 177
+    },
+    "sent": {
+     "total": 403,
+     "introduced": 374,
+     "pool": 29
+    },
+    "gram": {
+     "total": 5,
+     "introduced": 0,
+     "pool": 5
+    }
+   },
+   "A2+B1": {
+    "lex": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "A2+B1+B2": {
+    "sent": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "A2+B2": {
+    "lex": {
+     "total": 2,
+     "introduced": 2,
+     "pool": 0
+    }
+   },
+   "A2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "B1": {
+    "lex": {
+     "total": 972,
+     "introduced": 0,
+     "pool": 972
+    },
+    "sent": {
+     "total": 168,
+     "introduced": 22,
+     "pool": 146
+    },
+    "gram": {
+     "total": 9,
+     "introduced": 0,
+     "pool": 9
+    }
+   },
+   "B1+B2": {
+    "lex": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    },
+    "gram": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "B2": {
+    "lex": {
+     "total": 1928,
+     "introduced": 0,
+     "pool": 1928
+    },
+    "sent": {
+     "total": 328,
+     "introduced": 38,
+     "pool": 290
+    },
+    "gram": {
+     "total": 79,
+     "introduced": 0,
+     "pool": 79
+    }
+   },
+   "ON-RAMP": {
+    "lex": {
+     "total": 16,
+     "introduced": 14,
+     "pool": 2
+    },
+    "sent": {
+     "total": 10,
+     "introduced": 10,
+     "pool": 0
+    }
+   },
+   "UNREACHABLE": {
+    "lex": {
+     "total": 353,
+     "introduced": 0,
+     "pool": 353
+    },
+    "sent": {
+     "total": 38,
+     "introduced": 0,
+     "pool": 38
+    },
+    "gram": {
+     "total": 73,
+     "introduced": 0,
+     "pool": 73
+    }
+   }
+  },
+  "ja_frontier_note": "chain mode: banding via unit goal_id -> goals.yaml band; frontier counts single-band A1/A2 lex+sent rows only (gram excluded) — the census-day330.json method note"
+ }
+}
