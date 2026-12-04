@@ -16,6 +16,13 @@
         "state/evidence/FIX-M11-CONTENT-JA-001/verify-grep.txt"
       ]
     },
+    "FIX-M11-CONTENT-RU-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-03",
+      "notes": "Month-11 RU fix lane for served rows M11-D-021..023 (аккуратно stress, выходные plural stress + false manifest provenance note from the supply batch, broken Посылку пришли sentence). Board t_e05278ca (attempt 1 died at 80/80, zero commits). Contract + citations + resume recipe in state/notes/FIX-M11-CONTENT-RU-001.md.",
+      "evidence": []
+    },
     "UX-ADDFORM-FEEDBACK-001": {
       "status": "done",
       "attempts": 1,
