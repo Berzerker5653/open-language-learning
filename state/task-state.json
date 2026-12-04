@@ -4595,7 +4595,6 @@
         "state/evidence/CONTENT-SUPPLY-RU-002/census-post.json",
         "state/evidence/CONTENT-SUPPLY-RU-002/asr-final.jsonl"
       ]
-
     },
     "CONTENT-SUPPLY-JA-002": {
       "status": "ready",
@@ -4607,12 +4606,15 @@
       ]
     },
     "SUPPLY-CADENCE-OPS-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-03",
-      "notes": "Ops wiring of the rolling cadence (chain-flag census, standing planner rows, runway tripwire).",
+      "notes": "Ops wiring CLOSED (board t_5e29fab8): pool_census --chain reproduces census-day330 (RU 257 byte-exact incl. bands; JA 229 via goal_id banding, lex+sent-only per the day-330 method note), default lts-m9 behavior byte-identical; standing rolling-2-week supply rows content-supply-ru-002+/ja-002+ in the KANBAN.md OWNER-USABLE queue; SUPPLY-RUNWAY-WATCH tripwire verified in LEARNER-REVIEW-M12-001 notes. Live chain lts-m11 @HEAD: RU 435 / JA 229.",
       "evidence": [
-        "state/notes/SUPPLY-CADENCE-OPS-001.md"
+        "state/evidence/SUPPLY-CADENCE-OPS-001/gates.log",
+        "state/evidence/SUPPLY-CADENCE-OPS-001/census-day330-repro.json",
+        "state/evidence/SUPPLY-CADENCE-OPS-001/census-head-chain-lts-m11.json",
+        "state/evidence/SUPPLY-CADENCE-OPS-001/repro-gate.py"
       ]
     }
   },
