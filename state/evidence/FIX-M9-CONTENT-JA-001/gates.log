@@ -1,0 +1,58 @@
+# FIX-M9-CONTENT-JA-001 gates — run 2026-12-04 (attempt 2)
+
+## Tree hygiene / contamination
+- Shared worktree (/home/hunter/game-dev/LTS) carries supply-lane WIP
+  (untracked supply-2026-12-03-ja2.jsonl + unit sup2 claims + RU edits from
+  t_358a62b1 lane). The langpack validator fails on those sup2 items missing
+  media rows, so cargo gates were NOT run in the shared tree.
+- Cargo gates run in a clean detached worktree at HEAD (ca85e4dc) with ONLY
+  this lane's diff applied (M11-review precedent):
+  /home/hunter/.hermes/cache/scratch/fix-m9-ja/wt
+  - untracked media wavs symlinked from the main tree (10,866 files; the
+    install test requires generated audio on disk, ADR-0024);
+  - apps/desktop/dist stubbed (frontendDist build artifact, untracked).
+
+## cargo fmt
+- cargo fmt --all --check: OK (no Rust changes in this lane).
+
+## cargo test -p lts-langpack (clean worktree)
+- All suites ok: lib 5, archive 17, audit 9, goal_ladder_gradeable 2,
+  grammar_labels 3, input_methods 3, + remaining suites ok (full run green;
+  cached re-run confirmed).
+
+## cargo test -p lts-desktop --lib installing_a_pack_warms (clean worktree)
+- tests::installing_a_pack_warms_its_content_for_the_first_visit ... ok
+  (1 passed; 0 failed; 93s — pack validates + warms with lane's re-baked audio).
+
+## python gate fix (scripts/qa-asr.py)
+- Added ja_time_fold: folds "<kanji-numeral>時" + okurigana -> "<arabic>時"
+  before the roman-numeral veto. Root cause: ASR of じゅうじ おきます rendered
+  "10時起きます" (whisper converts the time word); old fold produced "10時お"
+  -> roman-numeral veto failed an otherwise-perfect clip.
+- Pinned by scripts/test_qa_asr.py::test_ja_time_fold_abstains_on_time_word_before_punctuation.
+- python3 -m unittest scripts/test_qa_asr.py: Ran 8 tests OK (skipped=1).
+- DEFERRED (recorded, not fixed here): counters 三時/四時/… collide with
+  time-of-day ("三時" -> "3時" misfold). Abstention for those needs a
+  context-aware gate; no clip in this lane or the pack exercises them.
+
+## ASR gate (audio)
+- 23/23 rows ok: asr-final.jsonl (21) + asr-regate.jsonl (2 re-gated after
+  the ja_time_fold fix). Rows banked in this directory.
+- Row validity vs current bytes: every lane wav mtime <= its ASR row mtime
+  (verified 2026-12-04); no wav touched after gating.
+- Bake: 22 ids generated, reused=0, refused=0, BAKE_EXIT=0 (bake.log).
+  correspondence-portfolio not re-baked (audio already spoke fixed surface).
+
+## verify-final (pack-source surface scan)
+- verify-grep.txt: FINAL field flags: 0, timing violations: 0.
+- Prefix scan snapshot (pre-fix, 2026-12-03): verify-grep-prefix-2026-12-03.txt.
+
+## M9-D-015 class guard (generator)
+- Carded separately as t_c13ae182 (FIX-M9D015-READING-PUNCT-GUARD-001, CLOSED):
+  screen scripts/check-ja-reading-punct.py + unittest ratchet in the supply
+  battery; 61-row class swept there. This lane fixed the 7 in-scope rows.
+
+## Version
+- languages/ja-JP/manifest.yaml version 0.4.16 -> 0.4.17 (reposide only).
+- NO publish, NO tag (owner-gated republish; republish gate notes in
+  state/notes/LEARNER-REVIEW-M12-001.md).

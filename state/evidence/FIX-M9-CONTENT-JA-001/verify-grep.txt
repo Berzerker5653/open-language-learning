@@ -1,0 +1,4 @@
+# verify-final.py run 2026-12-04 (post-fix, current tree)
+FINAL field flags: 0
+timing violations: 0
+

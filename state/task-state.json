@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-03",
-  "active_task": "FIX-M9-CONTENT-JA-001",
+  "updated": "2026-12-04",
+  "active_task": null,
   "tasks": {
     "FIX-M11-CONTENT-JA-001": {
       "status": "done",
@@ -4635,14 +4635,21 @@
       ]
     },
     "FIX-M9-CONTENT-JA-001": {
-      "status": "in_progress",
-      "attempts": 1,
-      "updated": "2026-12-03",
-      "notes": "Month-9 JA fix lane (queue gap proved by LEARNER-REVIEW-M11-001: rows M9-D-003..018 live in published ja 0.4.13 AND HEAD — no fix lane ever existed). Board t_ee70a86a. Method per FIX-M10-CONTENT-JA-001 precedent. Contract in state/notes/FIX-M9-CONTENT-JA-001.md.",
-      "evidence": []
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-12-04",
+      "notes": "SHIPPED (attempt 2 landed attempt 1's worktree). All 16 rows M9-D-003..018 dispositioned at pack source with jmdict-cited fix records: 15 fixed (lexicon formal2/env/admin + sentences entries; incl. M9-D-015 reading-punct class on 7 rows), 1 no-re-bake (correspondence-portfolio audio already spoke しょうかいじょう). 22 clips re-baked (narrator ono_anna, best-of-K), karaoke words re-timed (proportional-scale, M10 method). ASR gate 23/23 ok (21 final + 2 regate after scripts/qa-asr.py ja_time_fold gate fix, pinned by test_qa_asr.py). Generator guard for the M9-D-015 class carded as t_c13ae182 (closed: screen + battery ratchet). Pack 0.4.16->0.4.17 reposide; NO publish, NO tag (owner-gated republish). Cargo gates run in clean worktree at HEAD + lane diff only (shared worktree carries supply-lane WIP that breaks the validator). Board t_d4fb4222.",
+      "evidence": [
+        "state/notes/FIX-M9-CONTENT-JA-001.md",
+        "state/evidence/FIX-M9-CONTENT-JA-001/fix-records.md",
+        "state/evidence/FIX-M9-CONTENT-JA-001/gates.log",
+        "state/evidence/FIX-M9-CONTENT-JA-001/asr-final.jsonl",
+        "state/evidence/FIX-M9-CONTENT-JA-001/asr-regate.jsonl",
+        "state/evidence/FIX-M9-CONTENT-JA-001/verify-grep.txt"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-03T06:04:35-07:00"
+  "updated_at": "2026-12-04T00:38:31-07:00"
 }

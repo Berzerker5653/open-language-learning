@@ -1,0 +1,21 @@
+{"id": "ja.lex.formal2.chuuomimai", "status": "ok", "ratio": 0.78, "text": "しょちゅうおみまい", "heard": "ようちゅうおみまい"}
+{"id": "ja.lex.politics2.bunkou", "status": "ok", "ratio": 1.0, "text": "ぶんけん", "heard": "文献"}
+{"id": "ja.lex.formal.gankou", "status": "ok", "ratio": 1.0, "text": "ねんがじょう", "heard": "年賀状"}
+{"id": "ja.lex.formal2.houmonsho", "status": "ok", "ratio": 1.0, "text": "しつもんじょう", "heard": "質問状"}
+{"id": "ja.lex.admin.jushou-todoke", "status": "ok", "ratio": 0.88, "text": "てんきょとどけ", "heard": "転居届け…ねえ…"}
+{"id": "ja.lex.formal.guchou", "status": "ok", "ratio": 0.75, "text": "くちょう", "heard": "機長…"}
+{"id": "ja.lex.admin.inkan-shou", "status": "ok", "ratio": 0.82, "text": "いんかんしょうめいしょ", "heard": "印鑑証明書…"}
+{"id": "ja.lex.formal2.gankajou", "status": "ok", "ratio": 0.73, "text": "がんしょ", "heard": "ははは、願書。", "rescued": "jmdict"}
+{"id": "ja.sent.book-expensive", "status": "ok", "ratio": 1.0, "text": "この ほんは たかいです。", "heard": "この本は高いです"}
+{"id": "ja.sent.legal-correspondence", "status": "ok", "ratio": 1.0, "text": "ていあん を だしました。", "heard": "提案を出しました。"}
+{"id": "ja.sent.diplomatic-style", "status": "ok", "ratio": 1.0, "text": "しつもんじょう を おくりました。", "heard": "質問状を送りました"}
+{"id": "ja.sent.address-registration", "status": "ok", "ratio": 1.0, "text": "てんきょとどけ を だします。", "heard": "転居届を出します"}
+{"id": "ja.sent.eat-breakfast", "status": "ok", "ratio": 0.8, "text": "あさ、ごはんを たべます。", "heard": "朝、ご飯を食べます。"}
+{"id": "ja.sent.keep-receipt", "status": "ok", "ratio": 0.91, "text": "りょうしゅうしょを とっておきます。", "heard": "領収書を取っておきますうーん"}
+{"id": "ja.sent.invitation-formal", "status": "ok", "ratio": 0.87, "text": "あけまして の みまい を しました。", "heard": "ふぅ、かけまして飲み舞いをしました。"}
+{"id": "ja.sent.public-debate", "status": "ok", "ratio": 1.0, "text": "よろん の ぶんけん を べんきょう しました。", "heard": "世論の文献を勉強しました"}
+{"id": "ja.sent.rice-delicious", "status": "ok", "ratio": 0.8, "text": "ごはんは おいしいです。", "heard": "ご飯はおいしいです。"}
+{"id": "ja.sent.there-is-bag", "status": "ok", "ratio": 1.0, "text": "つくえの うえに かばんが あります。", "heard": "机の上にカバンがあります"}
+{"id": "ja.sent.umbrella-big", "status": "ok", "ratio": 1.0, "text": "その かさは おおきいです。", "heard": "その傘は大きいです"}
+{"id": "ja.sent.send-letter", "status": "ok", "ratio": 1.0, "text": "ゆうびんきょくで てがみを だします。", "heard": "郵便局で手紙を出します"}
+{"id": "ja.sent.sleep-night", "status": "ok", "ratio": 1.0, "text": "よる、ねます。", "heard": "夜…寝ます…"}
