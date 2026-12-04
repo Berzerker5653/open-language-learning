@@ -1,0 +1,73 @@
+# FIX-M9D015-READING-PUNCT-GUARD-001 — gate log (controller-rerun, honest numbers)
+
+Gate worktree: /home/hunter/.hermes/cache/scratch/lts-m9d015-head (HEAD 5fe3ef68
++ the staged set: entries/manifest/words jsonl from the index-graft blobs,
+scripts/check-ja-reading-punct.py, scripts/test_check_ja_reading_punct.py).
+Audio: worktree wavs = HEAD-consistent bytes (see contamination analysis), with
+the 61 class wavs replaced by the re-baked on-disk takes.
+
+## Battery (all run at the staged state)
+
+- python3 scripts/check-ja-reading-punct.py languages/ja-JP
+  -> pack: languages/ja-JP  flagged: 0 | exit 0
+- python3 -m unittest scripts.test_check_ja_reading_punct
+  -> Ran 6 tests ... OK (incl. RepoPack.test_shipped_pack_is_clean ratchet)
+- cargo fmt --all --check -> clean (FMT-OK)
+- CARGO_TARGET_DIR=<repo>/target cargo test -p lts-langpack -> exit 0;
+  per-target results: 5/17/9/2/3/3/2/3/4/4/3/6/17/3(+1 ignored)/3/8/7/52/3/8/0
+  all ok, 0 failed (log copy: /home/hunter/.hermes/cache/scratch/m9d015-final-cargo.log)
+- python3 tools/validate_handoff.py (main tree)
+  -> HANDOFF VALIDATION PASSED (13674 data files checked), exit 0
+- Screen prefix (pristine HEAD content, same wavs): flagged: 61, exit 1 ->
+  state/evidence/FIX-M9D015-READING-PUNCT-GUARD-001/screen-prefix.jsonl
+- Screen postfix (staged content): flagged: 0, exit 1->0 ->
+  screen-postfix.jsonl (0 lines = 0 flags; the run's stdout line is recorded here)
+
+## Media-state analysis: 16-row local contamination, NOT introduced by this lane
+
+First cargo run in the gate worktree was red: 32 media_hash/size errors over 16
+ids (ja.lex.admin.inkan-shou, ja.lex.admin.jushou-todoke, ja.lex.formal.gankou,
+ja.lex.formal.guchou, ja.lex.formal2.chuuomimai/gankajou/houmonsho,
+ja.lex.politics2.bunkou, ja.sent.address-registration,
+ja.sent.correspondence-portfolio, ja.sent.diplomatic-style,
+ja.sent.invitation-formal, ja.sent.keep-receipt, ja.sent.legal-correspondence,
+ja.sent.public-debate, ja.sent.send-letter). NONE of the 16 is in this card's
+61-row class; their manifest rows in the staged set are byte-identical to HEAD.
+
+Root cause (proven, not assumed): the sibling FIX-M9-CONTENT-JA-001 WIP in the
+shared main tree re-baked these 16 ids (their wav bytes on disk match the
+sibling's UNCOMMITTED media/manifest.jsonl rows exactly, 16/16 sha256+size);
+the HEAD manifest rows (committed) do not match those local bytes. The
+published archive proof closes the loop: all 16 HEAD rows match the pinned
+0.4.13 release archive media manifest exactly (16/16 sha256+bytes), i.e. HEAD
+is internally consistent and CI (which restores audio from the published
+archive via scripts/fetch-pack-audio.sh) is unaffected.
+
+Fix for the gate tree only (no repo state touched): the 16 wavs were replaced
+with the published 0.4.13 archive copies (scripts/fetch-pack-audio.sh flow:
+zip-unpacked archive -> os.replace by manifest row). After restore, every one
+of the 5351 staged manifest rows verifies on disk (0 failing rows), and
+cargo test -p lts-langpack exits 0.
+
+Main-tree note for the sibling lane: their tree-local re-baked 16 wavs must
+land WITH their manifest rows (their media/manifest.jsonl already
+carries the matching rows); until that commit lands, any pack-audio
+verification run from the main tree will measure the same 16 mismatches. This
+lane did not touch those rows, files, or wavs.
+
+## Staged-set verification
+
+- git diff --cached --stat at commit time: exactly 5 paths
+  (languages/ja-JP/sentences/entries.jsonl, languages/ja-JP/media/manifest.jsonl,
+  languages/ja-JP/media/words.jsonl [index grafts],
+  scripts/check-ja-reading-punct.py, scripts/test_check_ja_reading_punct.py).
+- graft blobs: entries 5797634054426cfdc184b82ec0d929b4e3b44b1c,
+  manifest 3108e38cdb1f6448e4dad1ecb6228c6d32c5af82,
+  words 1f82e87b4f17a142be14b78dae70fcab03628db1.
+- entries.jsonl diff: 61 reading-only hunks (asserted per row: exactly the
+  `reading` key changed, value = old.rstrip()+。).
+- manifest.jsonl diff: 61 rows replaced by their re-baked takes; all other
+  rows byte-identical to HEAD (sibling rows excluded by construction —
+  build_staged_m9d015.py asserts per-hunk byte shape).
+- words.jsonl diff: 58 proportionally re-timed rows; 1 class id
+  (ja.sent.after-meal) has no sidecar row (none at HEAD).

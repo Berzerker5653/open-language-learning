@@ -1,0 +1,61 @@
+{"id": "ja.sent.greet-morning", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 1, "text_end": "。", "reading_end": "", "text_tail": "おはようございます。", "reading_tail": "おはようございます"}
+{"id": "ja.sent.greet-day", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 2, "text_end": "。", "reading_end": "", "text_tail": "こんにちは。", "reading_tail": "こんにちは"}
+{"id": "ja.sent.greet-evening", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 3, "text_end": "。", "reading_end": "", "text_tail": "こんばんは。", "reading_tail": "こんばんは"}
+{"id": "ja.sent.greet-night", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 4, "text_end": "。", "reading_end": "", "text_tail": "おやすみなさい。", "reading_tail": "おやすみなさい"}
+{"id": "ja.sent.thanks-polite", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 5, "text_end": "。", "reading_end": "", "text_tail": "ありがとうございます。", "reading_tail": "ありがとうございます"}
+{"id": "ja.sent.excuse-me", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 6, "text_end": "。", "reading_end": "", "text_tail": "すみません。", "reading_tail": "すみません"}
+{"id": "ja.sent.nice-meet", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 7, "text_end": "。", "reading_end": "", "text_tail": "はじめまして。", "reading_tail": "はじめまして"}
+{"id": "ja.sent.my-name-wa", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 8, "text_end": "。", "reading_end": "", "text_tail": " なまえは タナカです。", "reading_tail": "の なまえは たなかです"}
+{"id": "ja.sent.name-desu", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 9, "text_end": "。", "reading_end": "", "text_tail": "タナカです。", "reading_tail": "たなかです"}
+{"id": "ja.sent.nice-to-meet", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 10, "text_end": "。", "reading_end": "", "text_tail": "ろしく おねがいします。", "reading_tail": "よろしく おねがいします"}
+{"id": "ja.sent.this-is-book", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 11, "text_end": "。", "reading_end": "", "text_tail": "これは ほんです。", "reading_tail": "これは ほんです"}
+{"id": "ja.sent.that-is-pen", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 12, "text_end": "。", "reading_end": "", "text_tail": "それは ペンです。", "reading_tail": "それは ペンです"}
+{"id": "ja.sent.what-is-this", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 13, "text_end": "。", "reading_end": "", "text_tail": "これは なんですか。", "reading_tail": "これは なんですか"}
+{"id": "ja.sent.book-expensive", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 14, "text_end": "。", "reading_end": "", "text_tail": "の ほんは たかいです。", "reading_tail": "この ほんは たかいです"}
+{"id": "ja.sent.umbrella-big", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 15, "text_end": "。", "reading_end": "", "text_tail": " かさは おおきいです。", "reading_tail": "の かさは おおきいです"}
+{"id": "ja.sent.rice-delicious", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 16, "text_end": "。", "reading_end": "", "text_tail": "ごはんは おいしいです。", "reading_tail": "ごはんは おいしいです"}
+{"id": "ja.sent.i-eat-rice", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 17, "text_end": "。", "reading_end": "", "text_tail": "は ごはんを たべます。", "reading_tail": "しは ごはんを たべます"}
+{"id": "ja.sent.i-drink-water", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 18, "text_end": "。", "reading_end": "", "text_tail": "しは みずを のみます。", "reading_tail": "たしは みずを のみます"}
+{"id": "ja.sent.drink-coffee", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 19, "text_end": "。", "reading_end": "", "text_tail": "コーヒーを のみます。", "reading_tail": "コーヒーを のみます"}
+{"id": "ja.sent.read-book", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 20, "text_end": "。", "reading_end": "", "text_tail": "ほんを よみます。", "reading_tail": "ほんを よみます"}
+{"id": "ja.sent.watch-tv", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 21, "text_end": "。", "reading_end": "", "text_tail": "テレビを みます。", "reading_tail": "テレビを みます"}
+{"id": "ja.sent.like-tea", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 22, "text_end": "。", "reading_end": "", "text_tail": "は おちゃが すきです。", "reading_tail": "しは おちゃが すきです"}
+{"id": "ja.sent.dislike-coffee", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 23, "text_end": "。", "reading_end": "", "text_tail": "コーヒーが きらいです。", "reading_tail": "コーヒーが きらいです"}
+{"id": "ja.sent.go-school", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 24, "text_end": "。", "reading_end": "", "text_tail": "がっこうへ いきます。", "reading_tail": "がっこうへ いきます"}
+{"id": "ja.sent.go-station", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 25, "text_end": "。", "reading_end": "", "text_tail": "えきへ いきます。", "reading_tail": "えきへ いきます"}
+{"id": "ja.sent.come-home", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 26, "text_end": "。", "reading_end": "", "text_tail": "うちへ かえります。", "reading_tail": "うちへ かえります"}
+{"id": "ja.sent.walk-park", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 27, "text_end": "。", "reading_end": "", "text_tail": "こうえんを あるきます。", "reading_tail": "こうえんを あるきます"}
+{"id": "ja.sent.study-japanese", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 28, "text_end": "。", "reading_end": "", "text_tail": "ごを べんきょうします。", "reading_tail": "んごを べんきょうします"}
+{"id": "ja.sent.there-is-cat", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 29, "text_end": "。", "reading_end": "", "text_tail": "ねこが います。", "reading_tail": "ねこが います"}
+{"id": "ja.sent.there-is-bag", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 30, "text_end": "。", "reading_end": "", "text_tail": "に かばんが あります。", "reading_tail": "えに かばんが あります"}
+{"id": "ja.sent.what-time", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 31, "text_end": "。", "reading_end": "", "text_tail": "いま なんじですか。", "reading_tail": "いま なんじですか"}
+{"id": "ja.sent.three-oclock", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 32, "text_end": "。", "reading_end": "", "text_tail": "いま さんじです。", "reading_tail": "いま さんじです"}
+{"id": "ja.sent.half-past", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 33, "text_end": "。", "reading_end": "", "text_tail": "さんじはんです。", "reading_tail": "さんじはんです"}
+{"id": "ja.sent.today-monday", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 34, "text_end": "。", "reading_end": "", "text_tail": "ょうは げつようびです。", "reading_tail": "きょうは げつようびです"}
+{"id": "ja.sent.tomorrow-tuesday", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 35, "text_end": "。", "reading_end": "", "text_tail": "あしたは かようびです。", "reading_tail": "あしたは かようびです"}
+{"id": "ja.sent.how-much", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 36, "text_end": "。", "reading_end": "", "text_tail": "いくらですか。", "reading_tail": "いくらですか"}
+{"id": "ja.sent.buy-bread", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 37, "text_end": "。", "reading_end": "", "text_tail": "パンを かいます。", "reading_tail": "パンを かいます"}
+{"id": "ja.sent.hundred-yen", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 38, "text_end": "。", "reading_end": "", "text_tail": "ひゃくえんです。", "reading_tail": "ひゃくえんです"}
+{"id": "ja.sent.where-station", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 39, "text_end": "。", "reading_end": "", "text_tail": "えきは どこですか。", "reading_tail": "えきは どこですか"}
+{"id": "ja.sent.here-it-is", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 40, "text_end": "。", "reading_end": "", "text_tail": "ここです。", "reading_tail": "ここです"}
+{"id": "ja.sent.weather-good", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 41, "text_end": "。", "reading_end": "", "text_tail": "は てんきが いいです。", "reading_tail": "うは てんきが いいです"}
+{"id": "ja.sent.cold-tomorrow", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 42, "text_end": "。", "reading_end": "", "text_tail": "あしたは さむいです。", "reading_tail": "あしたは さむいです"}
+{"id": "ja.sent.eat-breakfast", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 43, "text_end": "。", "reading_end": "", "text_tail": "さ、ごはんを たべます。", "reading_tail": "あさ、ごはんを たべます"}
+{"id": "ja.sent.wake-up", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 44, "text_end": "。", "reading_end": "", "text_tail": "ち じゅうじにおきます。", "reading_tail": "にち じゅうじにおきます"}
+{"id": "ja.sent.rain-today", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 45, "text_end": "。", "reading_end": "", "text_tail": "きょうは あめです。", "reading_tail": "きょうは あめです"}
+{"id": "ja.sent.family-four", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 46, "text_end": "。", "reading_end": "", "text_tail": "かぞくは よにんいます。", "reading_tail": "かぞくは よにんいます"}
+{"id": "ja.sent.my-father-teacher", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 47, "text_end": "。", "reading_end": "", "text_tail": "ちちは せんせい です。", "reading_tail": "ちちは せんせいです"}
+{"id": "ja.sent.friend-student", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 48, "text_end": "。", "reading_end": "", "text_tail": "もだちは がくせいです。", "reading_tail": "ともだちは がくせいです"}
+{"id": "ja.sent.can-speak", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 49, "text_end": "。", "reading_end": "", "text_tail": "が すこし はなせます。", "reading_tail": "ごが すこし はなせます"}
+{"id": "ja.sent.understand", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 50, "text_end": "。", "reading_end": "", "text_tail": "わかります。", "reading_tail": "わかります"}
+{"id": "ja.sent.dont-understand", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 51, "text_end": "。", "reading_end": "", "text_tail": "みません、わかりません。", "reading_tail": "すみません、わかりません"}
+{"id": "ja.sent.again-please", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 52, "text_end": "。", "reading_end": "", "text_tail": "いちど おねがいします。", "reading_tail": "ういちど おねがいします"}
+{"id": "ja.sent.slowly-please", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 53, "text_end": "。", "reading_end": "", "text_tail": "くり はなしてください。", "reading_tail": "っくり はなしてください"}
+{"id": "ja.sent.can-understand", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 54, "text_end": "。", "reading_end": "", "text_tail": "が すこし わかります。", "reading_tail": "ごが すこし わかります"}
+{"id": "ja.sent.two-people", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 55, "text_end": "。", "reading_end": "", "text_tail": "ふたり います。", "reading_tail": "ふたり います"}
+{"id": "ja.sent.eat-before-words", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 56, "text_end": "。", "reading_end": "", "text_tail": "いただきます。", "reading_tail": "いただきます"}
+{"id": "ja.sent.after-meal", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 57, "text_end": "。", "reading_end": "", "text_tail": "ごちそうさまでした。", "reading_tail": "ごちそうさまでした"}
+{"id": "ja.sent.three-books", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 58, "text_end": "。", "reading_end": "", "text_tail": "を さんさつ かいます。", "reading_tail": "んを さんさつ かいます"}
+{"id": "ja.sent.greet-teacher", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 59, "text_end": "。", "reading_end": "", "text_tail": "せんせい、こんにちは。", "reading_tail": "せんせい、こんにちは"}
+{"id": "ja.sent.sleep-night", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 60, "text_end": "。", "reading_end": "", "text_tail": "よる、ねます。", "reading_tail": "よる、ねます"}
+{"id": "ja.sent.see-you-tomorrow", "shard": "languages/ja-JP/sentences/entries.jsonl", "line": 61, "text_end": "。", "reading_end": "", "text_tail": "またあした。", "reading_tail": "またあした"}

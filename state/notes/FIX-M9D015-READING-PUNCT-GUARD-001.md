@@ -62,4 +62,21 @@ now have media rows fed WITH 。 — the bake-lane fix shape is:
    complete.
 
 ## Resume recipe
-(kept current at every boundary; empty while within budget)
+LANDED — recipe executed in full by run 2 (2026-12-03 evening). Outcome:
+
+- Content commit `01705624` — screen scripts/check-ja-reading-punct.py +
+  unittest ratchet + entries.jsonl (61 reading-only hunks) +
+  media/manifest.jsonl (61 re-baked rows) + media/words.jsonl (58
+  proportionally re-timed rows) via index grafts (blobs recorded in
+  gates.log). Evidence commit follows this one.
+- All gates green at HEAD+staged in the gate worktree: screen 61->0,
+  unittest 6/6, cargo fmt --check, cargo test -p lts-langpack exit 0,
+  validate_handoff PASS (see state/evidence/FIX-M9D015-READING-PUNCT-GUARD-001/gates.log).
+- Gates.log carries the 16-row media contamination analysis: sibling-lane
+  tree-local re-bakes (wav bytes match the sibling's uncommitted manifest
+  rows; all 16 HEAD rows match the published 0.4.13 archive) — NOT this
+  commit's doing; CI unaffected. Sibling lane must land its manifest rows
+  with its wavs.
+- Board card t_c13ae182 closed with these shas. Sibling card t_ee70a86a
+  left blocked per contract. Pack version 0.4.16 bump left with the
+  sibling lane (manifest.yaml untouched here).
