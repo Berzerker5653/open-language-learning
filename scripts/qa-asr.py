@@ -81,6 +81,33 @@ def ru_phon(s: str) -> str:
     )
 
 
+# FIX-M9-CONTENT-JA-001 gate correction (ja): whisper transcribes spoken
+# numbers as digit+kanji compounds ("10時") while pack ja text is kana-only.
+# pykakasi folds "10時" -> "10とき": the ASCII digits never match the kana
+# side AND "時" in isolation takes its non-counter reading とき, so a clip
+# literally saying まいにちじゅうじにおきます scored 0.69 (M9 lane: 8/8
+# re-bakes of ja.sent.wake-up heard the identical perfect transcript). Rewrite
+# digit+counter time compounds to their kana readings BEFORE the kana fold so
+# the compare stays sound-vs-sound. The map mirrors pykakasi's own kanji-digit
+# readings (probe 2026-12-03) plus 十 -> じゅう; the expected (pack) side is
+# kana and never contains ASCII digits, so the rewrite only ever touches
+# whisper's side. Other counters (日/月/年…) intentionally stay unhandled —
+# their readings need context; a remaining digit-kanji MISMATCH is a
+# deterministic abstain, not silent leniency (follow-up recorded in lane
+# gates.log).
+_JA_DIGITS = str.maketrans({"0": "れい", "1": "いち", "2": "に", "3": "さん",
+                            "4": "よん", "5": "ご", "6": "ろく", "7": "なな",
+                            "8": "はち", "9": "きゅう"})
+_JA_TIME_COMPOUNDS = re.compile(r"(10|[0-9])(時|分)")
+
+
+def ja_time_fold(s: str) -> str:
+    s = _JA_TIME_COMPOUNDS.sub(
+        lambda m: (m.group(1).translate(_JA_DIGITS) if m.group(1) != "10" else "じゅう")
+        + ("じ" if m.group(2) == "時" else "ふん"), s)
+    return s.translate(_JA_DIGITS)
+
+
 def norm(s: str, ja: bool = False) -> str:
     # Cyrillic-aware: strip everything that is not a letter/digit, casefold.
     # For ja, also fold kanji to kana and drop spaces (word segmentation in
@@ -88,7 +115,7 @@ def norm(s: str, ja: bool = False) -> str:
     # whisper "..." fillers) collapse to one space: they are punctuation, not
     # audio content.
     if ja:
-        s = kana(s)
+        s = kana(ja_time_fold(s))
     # Strip stress marks BEFORE any other normalization: they are not audio
     # content for the fold (whisper never emits them), and letting them reach
     # ru_phon as spaces changes the phonemic fold asymmetrically

@@ -63,6 +63,32 @@ generation_contract:
   - ja.sent.a2sup.weather.19
   - ja.sent.a2sup.weather.20
   - ja.sent.a2sup.weather.21
+  - ja.lex.sup2.seasons.kosame
+  - ja.lex.sup2.seasons.komorebi
+  - ja.lex.sup2.seasons.zansho
+  - ja.lex.sup2.seasons.amayadori
+  - ja.lex.sup2.seasons.hizashi
+  - ja.lex.sup2.seasons.kokage
+  - ja.lex.sup2.seasons.tsurara
+  - ja.lex.sup2.seasons.shimobashira
+  - ja.lex.sup2.seasons.hanafubuki
+  - ja.lex.sup2.seasons.hidamari
+  - ja.lex.sup2.seasons.terikaeshi
+  - ja.lex.sup2.seasons.gouu
+  - ja.lex.sup2.seasons.nadare
+  - ja.lex.sup2.seasons.haruichiban
+  - ja.lex.sup2.seasons.uwagi
+  - ja.lex.sup2.seasons.hansode
+  - ja.lex.sup2.seasons.yukidaruma
+  - ja.lex.sup2.seasons.yuudachi
+  - ja.lex.sup2.seasons.nagagutsu
+  - ja.lex.sup2.seasons.hanami
+  - ja.lex.sup2.seasons.tsuyuake
+  - ja.sent.sup2.seasons.01
+  - ja.sent.sup2.seasons.02
+  - ja.sent.sup2.seasons.03
+  - ja.sent.sup2.seasons.04
+  - ja.sent.sup2.seasons.05
   allowed_grammar:
   - ja.grammar.particle.ni-destination
   new_item_budget: 6
@@ -107,6 +133,32 @@ activities:
   - ja.sent.summer-hanabi
   - ja.sent.autumn-momiji
   - ja.sent.winter-yuki
+  - ja.lex.sup2.seasons.kosame
+  - ja.lex.sup2.seasons.komorebi
+  - ja.lex.sup2.seasons.zansho
+  - ja.lex.sup2.seasons.amayadori
+  - ja.lex.sup2.seasons.hizashi
+  - ja.lex.sup2.seasons.kokage
+  - ja.lex.sup2.seasons.tsurara
+  - ja.lex.sup2.seasons.shimobashira
+  - ja.lex.sup2.seasons.hanafubuki
+  - ja.lex.sup2.seasons.hidamari
+  - ja.lex.sup2.seasons.terikaeshi
+  - ja.lex.sup2.seasons.gouu
+  - ja.lex.sup2.seasons.nadare
+  - ja.lex.sup2.seasons.haruichiban
+  - ja.lex.sup2.seasons.uwagi
+  - ja.lex.sup2.seasons.hansode
+  - ja.lex.sup2.seasons.yukidaruma
+  - ja.lex.sup2.seasons.yuudachi
+  - ja.lex.sup2.seasons.nagagutsu
+  - ja.lex.sup2.seasons.hanami
+  - ja.lex.sup2.seasons.tsuyuake
+  - ja.sent.sup2.seasons.01
+  - ja.sent.sup2.seasons.02
+  - ja.sent.sup2.seasons.03
+  - ja.sent.sup2.seasons.04
+  - ja.sent.sup2.seasons.05
 - id: ja.activity.weather-seasons-listen
   type: listen-and-choose
   modality: listening

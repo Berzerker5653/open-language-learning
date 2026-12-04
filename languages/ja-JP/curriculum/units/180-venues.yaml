@@ -52,6 +52,26 @@ generation_contract:
   - ja.sent.a2sup.fun.16
   - ja.sent.a2sup.fun.17
   - ja.sent.a2sup.fun.18
+  - ja.lex.sup2.venues.kaien
+  - ja.lex.sup2.venues.shuuen
+  - ja.lex.sup2.venues.nyuujouryou
+  - ja.lex.sup2.venues.toujitsuken
+  - ja.lex.sup2.venues.chuusen
+  - ja.lex.sup2.venues.shikai
+  - ja.lex.sup2.venues.enmoku
+  - ja.lex.sup2.venues.shutsuensha
+  - ja.lex.sup2.venues.maeuriken
+  - ja.lex.sup2.venues.jouen
+  - ja.lex.sup2.venues.kankeisha
+  - ja.lex.sup2.venues.kashu
+  - ja.lex.sup2.venues.maeuri
+  - ja.lex.sup2.venues.enshutsu
+  - ja.lex.sup2.venues.manin
+  - ja.sent.sup2.venues.06
+  - ja.sent.sup2.venues.07
+  - ja.sent.sup2.venues.08
+  - ja.sent.sup2.venues.09
+  - ja.sent.sup2.venues.10
   allowed_grammar:
   - ja.grammar.particle.de-means
   new_item_budget: 6
@@ -89,6 +109,26 @@ activities:
   - ja.sent.go-zoo
   - ja.sent.movie-cinema
   - ja.sent.go-zoo
+  - ja.lex.sup2.venues.kaien
+  - ja.lex.sup2.venues.shuuen
+  - ja.lex.sup2.venues.nyuujouryou
+  - ja.lex.sup2.venues.toujitsuken
+  - ja.lex.sup2.venues.chuusen
+  - ja.lex.sup2.venues.shikai
+  - ja.lex.sup2.venues.enmoku
+  - ja.lex.sup2.venues.shutsuensha
+  - ja.lex.sup2.venues.maeuriken
+  - ja.lex.sup2.venues.jouen
+  - ja.lex.sup2.venues.kankeisha
+  - ja.lex.sup2.venues.kashu
+  - ja.lex.sup2.venues.maeuri
+  - ja.lex.sup2.venues.enshutsu
+  - ja.lex.sup2.venues.manin
+  - ja.sent.sup2.venues.06
+  - ja.sent.sup2.venues.07
+  - ja.sent.sup2.venues.08
+  - ja.sent.sup2.venues.09
+  - ja.sent.sup2.venues.10
 - id: ja.activity.ent-venues-listen
   type: listen-and-choose
   modality: listening

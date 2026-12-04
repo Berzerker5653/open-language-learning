@@ -65,6 +65,24 @@ generation_contract:
   - ja.sent.a2sup.rel.23
   - ja.sent.a2sup.rel.24
   - ja.sent.a2sup.rel.25
+  - ja.lex.sup2.relationships.kiraku
+  - ja.lex.sup2.relationships.uchitokeru
+  - ja.lex.sup2.relationships.warukuchi
+  - ja.lex.sup2.relationships.kyoukan
+  - ja.lex.sup2.relationships.joudan
+  - ja.lex.sup2.relationships.miuchi
+  - ja.lex.sup2.relationships.yurusu
+  - ja.lex.sup2.relationships.jiman
+  - ja.lex.sup2.relationships.nakayoshi
+  - ja.lex.sup2.relationships.wakai
+  - ja.lex.sup2.relationships.uchiage
+  - ja.lex.sup2.relationships.omoikomi
+  - ja.lex.sup2.relationships.shitto
+  - ja.sent.sup2.relationships.16
+  - ja.sent.sup2.relationships.17
+  - ja.sent.sup2.relationships.18
+  - ja.sent.sup2.relationships.19
+  - ja.sent.sup2.relationships.20
   allowed_grammar:
   - ja.grammar.verb.te-form-sequence
   new_item_budget: 6
@@ -107,6 +125,24 @@ activities:
   - ja.lex.rel.fushi
   - ja.sent.quarrel-reconcile
   - ja.sent.quarrel-reconcile
+  - ja.lex.sup2.relationships.kiraku
+  - ja.lex.sup2.relationships.uchitokeru
+  - ja.lex.sup2.relationships.warukuchi
+  - ja.lex.sup2.relationships.kyoukan
+  - ja.lex.sup2.relationships.joudan
+  - ja.lex.sup2.relationships.miuchi
+  - ja.lex.sup2.relationships.yurusu
+  - ja.lex.sup2.relationships.jiman
+  - ja.lex.sup2.relationships.nakayoshi
+  - ja.lex.sup2.relationships.wakai
+  - ja.lex.sup2.relationships.uchiage
+  - ja.lex.sup2.relationships.omoikomi
+  - ja.lex.sup2.relationships.shitto
+  - ja.sent.sup2.relationships.16
+  - ja.sent.sup2.relationships.17
+  - ja.sent.sup2.relationships.18
+  - ja.sent.sup2.relationships.19
+  - ja.sent.sup2.relationships.20
 - id: ja.activity.rel-getting-along-listen
   type: listen-and-choose
   modality: listening

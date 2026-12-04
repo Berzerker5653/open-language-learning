@@ -92,6 +92,23 @@ generation_contract:
   - ja.sent.a2sup.admin.23
   - ja.sent.a2sup.admin.24
   - ja.sent.a2sup.admin.25
+  - ja.lex.sup2.admin.shoumeishashin
+  - ja.lex.sup2.admin.kouzafurikae
+  - ja.lex.sup2.admin.saihakkou
+  - ja.lex.sup2.admin.kinyuu
+  - ja.lex.sup2.admin.meisai
+  - ja.lex.sup2.admin.uchiwake
+  - ja.lex.sup2.admin.kijitsu
+  - ja.lex.sup2.admin.nouki
+  - ja.lex.sup2.admin.keizoku
+  - ja.lex.sup2.admin.kaiyaku
+  - ja.lex.sup2.admin.kichou
+  - ja.lex.sup2.admin.youshi
+  - ja.sent.sup2.admin.31
+  - ja.sent.sup2.admin.32
+  - ja.sent.sup2.admin.33
+  - ja.sent.sup2.admin.34
+  - ja.sent.sup2.admin.35
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu
@@ -176,6 +193,23 @@ activities:
   - ja.sent.a2.pay.friend-paid-yet
   - ja.sent.a2.pay.friend-pay-now
   - ja.sent.a2.pay.friend-pay-now
+  - ja.lex.sup2.admin.shoumeishashin
+  - ja.lex.sup2.admin.kouzafurikae
+  - ja.lex.sup2.admin.saihakkou
+  - ja.lex.sup2.admin.kinyuu
+  - ja.lex.sup2.admin.meisai
+  - ja.lex.sup2.admin.uchiwake
+  - ja.lex.sup2.admin.kijitsu
+  - ja.lex.sup2.admin.nouki
+  - ja.lex.sup2.admin.keizoku
+  - ja.lex.sup2.admin.kaiyaku
+  - ja.lex.sup2.admin.kichou
+  - ja.lex.sup2.admin.youshi
+  - ja.sent.sup2.admin.31
+  - ja.sent.sup2.admin.32
+  - ja.sent.sup2.admin.33
+  - ja.sent.sup2.admin.34
+  - ja.sent.sup2.admin.35
 - id: ja.activity.admin-bill-payment-listen
   type: listen-and-choose
   modality: listening

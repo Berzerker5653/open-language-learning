@@ -69,6 +69,24 @@ generation_contract:
   - ja.sent.a2sup.sport.21
   - ja.sent.a2sup.sport.22
   - ja.sent.a2sup.sport.23
+  - ja.lex.sup2.gym.kinniku
+  - ja.lex.sup2.gym.sutoretchi
+  - ja.lex.sup2.gym.kokyuu
+  - ja.lex.sup2.gym.ase
+  - ja.lex.sup2.gym.suibun
+  - ja.lex.sup2.gym.taijuu
+  - ja.lex.sup2.gym.kashidashi
+  - ja.lex.sup2.gym.muri
+  - ja.lex.sup2.gym.jikyuusou
+  - ja.lex.sup2.gym.shinkokyuu
+  - ja.lex.sup2.gym.undoubusoku
+  - ja.lex.sup2.gym.taichou
+  - ja.lex.sup2.gym.sukuwatto
+  - ja.sent.sup2.gym.11
+  - ja.sent.sup2.gym.12
+  - ja.sent.sup2.gym.13
+  - ja.sent.sup2.gym.14
+  - ja.sent.sup2.gym.15
   allowed_grammar:
   - ja.grammar.particle.de-means
   new_item_budget: 6
@@ -109,6 +127,24 @@ activities:
   - ja.lex.sports.ba-beru
   - ja.sent.gym-training
   - ja.sent.gym-training
+  - ja.lex.sup2.gym.kinniku
+  - ja.lex.sup2.gym.sutoretchi
+  - ja.lex.sup2.gym.kokyuu
+  - ja.lex.sup2.gym.ase
+  - ja.lex.sup2.gym.suibun
+  - ja.lex.sup2.gym.taijuu
+  - ja.lex.sup2.gym.kashidashi
+  - ja.lex.sup2.gym.muri
+  - ja.lex.sup2.gym.jikyuusou
+  - ja.lex.sup2.gym.shinkokyuu
+  - ja.lex.sup2.gym.undoubusoku
+  - ja.lex.sup2.gym.taichou
+  - ja.lex.sup2.gym.sukuwatto
+  - ja.sent.sup2.gym.11
+  - ja.sent.sup2.gym.12
+  - ja.sent.sup2.gym.13
+  - ja.sent.sup2.gym.14
+  - ja.sent.sup2.gym.15
 - id: ja.activity.sports-gym-listen
   type: listen-and-choose
   modality: listening

@@ -69,6 +69,23 @@ generation_contract:
   - ja.sent.a2sup.city.11
   - ja.sent.a2sup.city.12
   - ja.sent.a2sup.city.13
+  - ja.lex.sup2.parcel.atena
+  - ja.lex.sup2.parcel.saihaitatsu
+  - ja.lex.sup2.parcel.shuuka
+  - ja.lex.sup2.parcel.tsuiseki
+  - ja.lex.sup2.parcel.ookisa
+  - ja.lex.sup2.parcel.hikiuke
+  - ja.lex.sup2.parcel.kakitome
+  - ja.lex.sup2.parcel.hinmei
+  - ja.lex.sup2.parcel.fuzai
+  - ja.lex.sup2.parcel.atesaki
+  - ja.lex.sup2.parcel.kozutsumi
+  - ja.lex.sup2.parcel.chakubarai
+  - ja.sent.sup2.parcel.26
+  - ja.sent.sup2.parcel.27
+  - ja.sent.sup2.parcel.28
+  - ja.sent.sup2.parcel.29
+  - ja.sent.sup2.parcel.30
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu
@@ -145,6 +162,23 @@ activities:
   - ja.sent.a2.post.friend-send-plain
   - ja.sent.a2.post.friend-arrived
   - ja.sent.a2.post.friend-arrived
+  - ja.lex.sup2.parcel.atena
+  - ja.lex.sup2.parcel.saihaitatsu
+  - ja.lex.sup2.parcel.shuuka
+  - ja.lex.sup2.parcel.tsuiseki
+  - ja.lex.sup2.parcel.ookisa
+  - ja.lex.sup2.parcel.hikiuke
+  - ja.lex.sup2.parcel.kakitome
+  - ja.lex.sup2.parcel.hinmei
+  - ja.lex.sup2.parcel.fuzai
+  - ja.lex.sup2.parcel.atesaki
+  - ja.lex.sup2.parcel.kozutsumi
+  - ja.lex.sup2.parcel.chakubarai
+  - ja.sent.sup2.parcel.26
+  - ja.sent.sup2.parcel.27
+  - ja.sent.sup2.parcel.28
+  - ja.sent.sup2.parcel.29
+  - ja.sent.sup2.parcel.30
 - id: ja.activity.city-send-parcel-listen
   type: listen-and-choose
   modality: listening

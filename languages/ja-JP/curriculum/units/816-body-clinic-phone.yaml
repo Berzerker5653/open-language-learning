@@ -68,6 +68,21 @@ generation_contract:
   - ja.sent.a2sup.health.13
   - ja.sent.a2sup.health.14
   - ja.sent.a2sup.health.15
+  - ja.lex.sup2.clinic.taionkei
+  - ja.lex.sup2.clinic.shinsatsu
+  - ja.lex.sup2.clinic.machijikan
+  - ja.lex.sup2.clinic.shohousen
+  - ja.lex.sup2.clinic.kenon
+  - ja.lex.sup2.clinic.shoshin
+  - ja.lex.sup2.clinic.shinsatsuken
+  - ja.lex.sup2.clinic.oufukuhagaki
+  - ja.lex.sup2.clinic.machiaishitsu
+  - ja.lex.sup2.clinic.karute
+  - ja.sent.sup2.clinic.36
+  - ja.sent.sup2.clinic.37
+  - ja.sent.sup2.clinic.38
+  - ja.sent.sup2.clinic.39
+  - ja.sent.sup2.clinic.40
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.copula.polite-desu
@@ -142,6 +157,21 @@ activities:
   - ja.sent.a2.clinic.friend-plain-went
   - ja.sent.a2.clinic.friend-plain-ok
   - ja.sent.a2.clinic.friend-plain-ok
+  - ja.lex.sup2.clinic.taionkei
+  - ja.lex.sup2.clinic.shinsatsu
+  - ja.lex.sup2.clinic.machijikan
+  - ja.lex.sup2.clinic.shohousen
+  - ja.lex.sup2.clinic.kenon
+  - ja.lex.sup2.clinic.shoshin
+  - ja.lex.sup2.clinic.shinsatsuken
+  - ja.lex.sup2.clinic.oufukuhagaki
+  - ja.lex.sup2.clinic.machiaishitsu
+  - ja.lex.sup2.clinic.karute
+  - ja.sent.sup2.clinic.36
+  - ja.sent.sup2.clinic.37
+  - ja.sent.sup2.clinic.38
+  - ja.sent.sup2.clinic.39
+  - ja.sent.sup2.clinic.40
 - id: ja.activity.body-clinic-phone-listen
   type: listen-and-choose
   modality: listening

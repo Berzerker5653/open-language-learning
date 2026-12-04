@@ -67,6 +67,25 @@ generation_contract:
   - ja.sent.a2sup.comm.14
   - ja.sent.a2sup.comm.15
   - ja.sent.a2sup.comm.16
+  - ja.lex.sup2.comm.kikitori
+  - ja.lex.sup2.comm.denpa
+  - ja.lex.sup2.comm.tsuuwa
+  - ja.lex.sup2.comm.chakushin
+  - ja.lex.sup2.comm.kikinaosu
+  - ja.lex.sup2.comm.koushuudenwa
+  - ja.lex.sup2.comm.konsen
+  - ja.lex.sup2.comm.bangou
+  - ja.lex.sup2.comm.horyuu
+  - ja.lex.sup2.comm.outou
+  - ja.lex.sup2.comm.kireru
+  - ja.lex.sup2.comm.denwachou
+  - ja.lex.sup2.comm.isogu
+  - ja.lex.sup2.comm.hayameru
+  - ja.sent.sup2.comm.41
+  - ja.sent.sup2.comm.42
+  - ja.sent.sup2.comm.43
+  - ja.sent.sup2.comm.44
+  - ja.sent.sup2.comm.45
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.copula.polite-desu
@@ -138,6 +157,25 @@ activities:
   - ja.sent.a2.phone.friend-plain-call
   - ja.sent.a2.phone.friend-plain-again
   - ja.sent.a2.phone.friend-plain-again
+  - ja.lex.sup2.comm.kikitori
+  - ja.lex.sup2.comm.denpa
+  - ja.lex.sup2.comm.tsuuwa
+  - ja.lex.sup2.comm.chakushin
+  - ja.lex.sup2.comm.kikinaosu
+  - ja.lex.sup2.comm.koushuudenwa
+  - ja.lex.sup2.comm.konsen
+  - ja.lex.sup2.comm.bangou
+  - ja.lex.sup2.comm.horyuu
+  - ja.lex.sup2.comm.outou
+  - ja.lex.sup2.comm.kireru
+  - ja.lex.sup2.comm.denwachou
+  - ja.lex.sup2.comm.isogu
+  - ja.lex.sup2.comm.hayameru
+  - ja.sent.sup2.comm.41
+  - ja.sent.sup2.comm.42
+  - ja.sent.sup2.comm.43
+  - ja.sent.sup2.comm.44
+  - ja.sent.sup2.comm.45
 - id: ja.activity.comm-answer-phone-listen
   type: listen-and-choose
   modality: listening

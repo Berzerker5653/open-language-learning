@@ -66,6 +66,28 @@ generation_contract:
   - ja.sent.a2sup.food.11
   - ja.sent.a2sup.food.12
   - ja.sent.a2sup.food.13
+  - ja.lex.sup2.food.teikyuubi
+  - ja.lex.sup2.food.manseki
+  - ja.lex.sup2.food.koshitsu
+  - ja.lex.sup2.food.kashikiri
+  - ja.lex.sup2.food.ippin
+  - ja.lex.sup2.food.machiawase
+  - ja.lex.sup2.food.chuubou
+  - ja.lex.sup2.food.namamono
+  - ja.lex.sup2.food.karakuchi
+  - ja.lex.sup2.food.amakuchi
+  - ja.lex.sup2.food.kinen
+  - ja.lex.sup2.food.kitsuen
+  - ja.lex.sup2.food.dantai
+  - ja.lex.sup2.food.arakaruto
+  - ja.lex.sup2.food.mansha
+  - ja.lex.sup2.food.shun
+  - ja.lex.sup2.food.shokutaku
+  - ja.sent.sup2.food.46
+  - ja.sent.sup2.food.47
+  - ja.sent.sup2.food.48
+  - ja.sent.sup2.food.49
+  - ja.sent.sup2.food.50
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu
@@ -134,6 +156,28 @@ activities:
   - ja.sent.a2.reserve.friend-plain-booked
   - ja.sent.a2.reserve.friend-plain-see-you
   - ja.sent.a2.reserve.friend-plain-see-you
+  - ja.lex.sup2.food.teikyuubi
+  - ja.lex.sup2.food.manseki
+  - ja.lex.sup2.food.koshitsu
+  - ja.lex.sup2.food.kashikiri
+  - ja.lex.sup2.food.ippin
+  - ja.lex.sup2.food.machiawase
+  - ja.lex.sup2.food.chuubou
+  - ja.lex.sup2.food.namamono
+  - ja.lex.sup2.food.karakuchi
+  - ja.lex.sup2.food.amakuchi
+  - ja.lex.sup2.food.kinen
+  - ja.lex.sup2.food.kitsuen
+  - ja.lex.sup2.food.dantai
+  - ja.lex.sup2.food.arakaruto
+  - ja.lex.sup2.food.mansha
+  - ja.lex.sup2.food.shun
+  - ja.lex.sup2.food.shokutaku
+  - ja.sent.sup2.food.46
+  - ja.sent.sup2.food.47
+  - ja.sent.sup2.food.48
+  - ja.sent.sup2.food.49
+  - ja.sent.sup2.food.50
 - id: ja.activity.food-reserve-phone-listen
   type: listen-and-choose
   modality: listening

@@ -178,5 +178,39 @@ class DurationTierBudgetTest(unittest.TestCase):
         self.assertAlmostEqual(self.cap("かんじ", "ja"), 1.3 + 0.45 * 3)
 
 
+class JaDigitKanjiFoldTest(unittest.TestCase):
+    """FIX-M9-CONTENT-JA-001: whisper writes spoken time as digit+kanji ("10時")
+    while pack ja text is kana; the old fold compared じゅう against 10とき and
+    false-failed a perfect clip (ja.sent.wake-up, 8/8 takes, ratio 0.69). Pins
+    that the digit+counter compound now folds to the same kana reading."""
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import pykakasi  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("pykakasi required for the ja fold")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("qa_asr_ja", str(SCRIPT))
+        assert spec is not None and spec.loader is not None
+        cls.qa = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.qa)
+
+    def test_time_compound_folds_to_reading(self):
+        self.assertEqual(self.qa.ja_time_fold("毎日10時に起きます"), "毎日じゅうじに起きます")
+        self.assertEqual(self.qa.norm("まいにち じゅうじにおきます。", True),
+                         self.qa.norm("毎日10時に起きます", True))
+
+    def test_verdict_passes_the_wake_up_class(self):
+        ok, ratio, reasons, rescued = self.qa.verdict(
+            "まいにち じゅうじにおきます。", "毎日10時に起きます", "ja")
+        self.assertTrue(ok, f"ratio={ratio} reasons={reasons}")
+        self.assertFalse(rescued)
+
+    def test_garble_still_fails_with_digits_present(self):
+        ok, ratio, _reasons, _ = self.qa.verdict("まいにち じゅうじにおきます。", "くちゃわ 10時", "ja")
+        self.assertFalse(ok, f"digit fold must not launder a garble (ratio={ratio})")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

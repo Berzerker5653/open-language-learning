@@ -71,6 +71,24 @@ generation_contract:
   - ja.sent.a2sup.shop.14
   - ja.sent.a2sup.shop.15
   - ja.sent.a2sup.shop.16
+  - ja.lex.sup2.shop.meate
+  - ja.lex.sup2.shop.tokubai
+  - ja.lex.sup2.shop.shinamono
+  - ja.lex.sup2.shop.saizu
+  - ja.lex.sup2.shop.konpou
+  - ja.lex.sup2.shop.haisou
+  - ja.lex.sup2.shop.mihon
+  - ja.lex.sup2.shop.chuuko
+  - ja.lex.sup2.shop.muryou
+  - ja.lex.sup2.shop.irochigai
+  - ja.lex.sup2.shop.shishoku
+  - ja.lex.sup2.shop.shinazoroe
+  - ja.lex.sup2.shop.tenchou
+  - ja.sent.sup2.shop.21
+  - ja.sent.sup2.shop.22
+  - ja.sent.sup2.shop.23
+  - ja.sent.sup2.shop.24
+  - ja.sent.sup2.shop.25
   allowed_grammar:
   - ja.grammar.copula.polite-desu
   - ja.grammar.verb.polite-masu
@@ -149,6 +167,24 @@ activities:
   - ja.sent.a2.shop.friend-this-color
   - ja.sent.a2.shop.sold-out
   - ja.sent.a2.shop.sold-out
+  - ja.lex.sup2.shop.meate
+  - ja.lex.sup2.shop.tokubai
+  - ja.lex.sup2.shop.shinamono
+  - ja.lex.sup2.shop.saizu
+  - ja.lex.sup2.shop.konpou
+  - ja.lex.sup2.shop.haisou
+  - ja.lex.sup2.shop.mihon
+  - ja.lex.sup2.shop.chuuko
+  - ja.lex.sup2.shop.muryou
+  - ja.lex.sup2.shop.irochigai
+  - ja.lex.sup2.shop.shishoku
+  - ja.lex.sup2.shop.shinazoroe
+  - ja.lex.sup2.shop.tenchou
+  - ja.sent.sup2.shop.21
+  - ja.sent.sup2.shop.22
+  - ja.sent.sup2.shop.23
+  - ja.sent.sup2.shop.24
+  - ja.sent.sup2.shop.25
 - id: ja.activity.shop-find-item-listen
   type: listen-and-choose
   modality: listening
