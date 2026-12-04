@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-03",
-  "active_task": null,
+  "active_task": "FIX-M9-CONTENT-JA-001",
   "tasks": {
     "FIX-M11-CONTENT-JA-001": {
       "status": "done",
@@ -4558,7 +4558,7 @@
       "status": "ready",
       "attempts": 0,
       "updated": "2026-12-03",
-      "notes": "Month-12 leg (days 331-360, both packs), same frozen contract, scoped by M11: HEADLINE R-15 escalation follow-through (229<550 re-collapse) + republish-window state (ru 0.5.6==HEAD rows ride until RU-002; ja 0.4.14/0.4.15 republish gate incl. supply-audit survival check) + re-count M11-D-001..023 and M9-D queue-gap rows + carried R-rows. Chain lts-m11 -> lts-m12 copy. Board card created at M11 close.",
+      "notes": "Month-12 leg (days 331-360, both packs), same frozen contract, scoped by M11: HEADLINE R-15 escalation follow-through (229<550 re-collapse) + republish-window state (ru 0.5.6==HEAD rows ride until RU-002; ja 0.4.16 republish gate incl. supply-audit survival check; UPDATE at FIX-M11-CONTENT-JA-001 close (a98c79c1): the 9 in-scope M11-D JA rows (002/009/012/013/016/017/018/019/020) are fixed-or-FP-documented at HEAD — M12 recount expects zero live defect surface for them (2 were FP: にょ drill, エア)) + re-count M11-D-001..023 and M9-D queue-gap rows + carried R-rows. Chain lts-m11 -> lts-m12 copy. Board card created at M11 close.",
       "evidence": [
         "state/notes/LEARNER-REVIEW-M12-001.md"
       ]
@@ -4619,16 +4619,20 @@
       ]
     },
     "SUPPLY-CADENCE-OPS-001": {
-      "status": "done",
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-03",
+      "notes": "Ops wiring of the rolling cadence (chain-flag census, standing planner rows, runway tripwire).",
+      "evidence": [
+        "state/notes/SUPPLY-CADENCE-OPS-001.md"
+      ]
+    },
+    "FIX-M9-CONTENT-JA-001": {
+      "status": "in_progress",
       "attempts": 1,
       "updated": "2026-12-03",
-      "notes": "Ops wiring CLOSED (board t_5e29fab8): pool_census --chain reproduces census-day330 (RU 257 byte-exact incl. bands; JA 229 via goal_id banding, lex+sent-only per the day-330 method note), default lts-m9 behavior byte-identical; standing rolling-2-week supply rows content-supply-ru-002+/ja-002+ in the KANBAN.md OWNER-USABLE queue; SUPPLY-RUNWAY-WATCH tripwire verified in LEARNER-REVIEW-M12-001 notes. Live chain lts-m11 @HEAD: RU 435 / JA 229.",
-      "evidence": [
-        "state/evidence/SUPPLY-CADENCE-OPS-001/gates.log",
-        "state/evidence/SUPPLY-CADENCE-OPS-001/census-day330-repro.json",
-        "state/evidence/SUPPLY-CADENCE-OPS-001/census-head-chain-lts-m11.json",
-        "state/evidence/SUPPLY-CADENCE-OPS-001/repro-gate.py"
-      ]
+      "notes": "Month-9 JA fix lane (queue gap proved by LEARNER-REVIEW-M11-001: rows M9-D-003..018 live in published ja 0.4.13 AND HEAD — no fix lane ever existed). Board t_ee70a86a. Method per FIX-M10-CONTENT-JA-001 precedent. Contract in state/notes/FIX-M9-CONTENT-JA-001.md.",
+      "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
