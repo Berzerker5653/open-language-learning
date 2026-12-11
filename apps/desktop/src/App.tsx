@@ -50,7 +50,6 @@ import {
 import {
   LanguagePanel,
   installedPacksDeclareSetting,
-  readFileB64,
   ROMANIZATION_DISPLAY_SETTING,
   type CatalogEntry,
   type InstalledPack,
