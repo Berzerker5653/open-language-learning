@@ -78,3 +78,10 @@ apps/desktop/src-tauri/src/lib.rs:13368:    fn data_dir_lts_override_wins_on_eve
 none. (Real-device Windows/macOS runs ride the platform-bundles follow-up, same
 posture as MACOS-MIC-PLIST-001; the resolver is unit-proven on the host for every
 platform branch.)
+
+== POST-COMMIT ISOLATION CHECK (pushed main, sibling WIP excluded) ==
+git worktree add --detach at cd2860e4; apps/desktop/dist symlinked in (gitignored asset dir - known tauri
+proc-macro artifact, environment-only).
+CARGO_TARGET_DIR shared; cargo test -p lts-desktop --lib data_dir
+-> test result: ok. 7 passed; 0 failed; 273 filtered out; exit 0.
+Proves the COMMITTED tree (without sibling dirty explain.rs) is green.
