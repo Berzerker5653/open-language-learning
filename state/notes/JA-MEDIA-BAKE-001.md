@@ -43,3 +43,19 @@
 - Resume procedure: re-run the SAME generate-pack-audio command (script skips existing wavs,
   scripts/generate-pack-audio.py line ~574). Do NOT resume while ~/gaming-active exists.
 - Burst rule unchanged otherwise: census -> 0.4.17->0.4.18 bump -> full suite -> single lane commit.
+
+## UPDATE 2 (2026-12-13 ~12:25 MST, controller — TARGETING FINDING)
+- CENSUS FINDING: two supply batches are live: supply-2026-11-30 (ids `*.a2sup.*`,
+  190 slots) and supply-2026-12-03-ja2 (ids `*.sup2.seasons.*`, 190 slots, untracked).
+  The bake's targets() scans every sentences/+lexicon shard, so it worked the OLDER
+  a2sup batch first (185/190 wavs on disk at kill), and reaches the new sup2 batch
+  (0 wavs) only afterwards. Log ok=True markers are resume/skip-inflated and NOT
+  progress evidence (planner 12-13 already flagged the same).
+- Physical truth at 12:25: 185 a2sup wavs exist, 0 sup2 wavs. Remaining synthesis
+  ~= 5 a2sup + 190 sup2. Local pace ~4-6 min/clip at jobs 4-6.
+- BOSGAME offload is NOT currently provisioned: the Arch reinstall removed
+  ~/pinned-models/qwen3-tts-customvoice, its venv, and the ~/LTS clone. Re-provision
+  is a standing infra task (BACKLOG-001); do NOT attempt mid-lane.
+- Bake RE-RELAUNCHED 12:25 as Hermes-tracked background proc (jobs 4, same command,
+  --note "rerun-2"); notify_on_complete. Wake recipe unchanged: process gone + log
+  stale -> census (must now show BOTH batches satisfied) -> bump -> gates -> commit.
