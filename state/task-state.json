@@ -1,8 +1,18 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-04",
+  "updated": "2026-12-13",
   "active_task": null,
   "tasks": {
+    "MACOS-MIC-PLIST-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-13",
+      "notes": "macOS mic fix per PLAT-001 research: new apps/desktop/src-tauri/Info.plist carrying NSMicrophoneUsageDescription (tauri-build auto-merges a plist beside tauri.conf.json - tauri-utils-2.10.1/src/config.rs:665-668, tauri-build-2.7.1/src/codegen/context.rs:122-127) + bundle.macOS.minimumSystemVersion 12.0 replacing the silent 10.13 default (config.rs:694-696). No entitlements (bundle not sandboxed), no Windows/NSIS changes. Final merged-plist proof deferred to the next platform-bundles .app artifact (Linux box cannot run the macOS bundle step). Board t_c2e86c30.",
+      "evidence": [
+        "state/notes/MACOS-MIC-PLIST-001.md",
+        "state/evidence/MACOS-MIC-PLIST-001/gates.log"
+      ]
+    },
     "FIX-M11-CONTENT-JA-001": {
       "status": "done",
       "attempts": 1,

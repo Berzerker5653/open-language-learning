@@ -1,0 +1,92 @@
+=== cargo fmt --all --check ===
+2026-12-13T15:51:16-07:00
+fmt exit: 0
+    Checking lts-domain v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/domain)
+    Checking x11-dl v2.21.0
+    Checking libdbus-sys v0.2.7
+    Checking lts-security v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/security)
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/apps/desktop/src-tauri)
+    Checking lts-speech-api v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/speech-api)
+    Checking dbus v0.9.12
+    Checking lts-speech-runtime v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/speech-runtime)
+    Checking lts-learner-model v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/learner-model)
+    Checking lts-langpack v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/langpack)
+    Checking lts-scheduler v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/scheduler)
+    Checking lts-world v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/world)
+    Checking lts-storage v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/storage)
+    Checking lts-activity v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/activity)
+    Checking tao v0.37.1
+    Checking wry v0.57.0
+    Checking tauri-runtime-wry v2.12.1
+    Checking tauri v2.12.1
+    Checking tauri-plugin-single-instance v2.5.2
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.93s
+check exit: 0
+=== forced tauri-build config re-parse (touch build.rs; Config::parse is deny_unknown_fields) ===
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/apps/desktop/src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.28s
+check (forced rerun) exit: 0
+=== plist parse check (python plistlib) ===
+{'NSMicrophoneUsageDescription': 'Your microphone is used when you practice speaking.'}
+plist OK: single delta key, value exact
+=== NEGATIVE CONTROL: bogus key in bundle.macOS must fail Config::parse ===
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/apps/desktop/src-tauri)
+error: failed to run custom build command for `lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/apps/desktop/src-tauri)`
+
+Caused by:
+  process didn't exit successfully: `/home/hunter/game-dev/LTS/target/debug/build/lts-desktop-ac7358486022fa4c/build-script-build` (exit status: 1)
+  --- stdout
+  cargo:rerun-if-changed=../../../.git/HEAD
+  cargo:rerun-if-changed=../../../.git/packed-refs
+  cargo:rerun-if-changed=../../../.git/index
+  cargo:rerun-if-changed=src
+  cargo:rerun-if-changed=build.rs
+  cargo:rustc-env=LTS_GIT_SHA=7ada3a91
+  cargo:rustc-env=LTS_GIT_DIRTY=1
+  cargo:rerun-if-env-changed=TAURI_CONFIG
+  cargo:rustc-check-cfg=cfg(desktop)
+  cargo:rustc-cfg=desktop
+  cargo:rustc-check-cfg=cfg(mobile)
+  cargo:rerun-if-changed=/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/apps/desktop/src-tauri/tauri.conf.json
+  unknown field `bogusKeyForControl`, expected one of `frameworks`, `files`, `bundle-version`, `bundleVersion`, `bundle-name`, `bundleName`, `minimum-system-version`, `minimumSystemVersion`, `exception-domain`, `exceptionDomain`, `signing-identity`, `signingIdentity`, `hardened-runtime`, `hardenedRuntime`, `provider-short-name`, `providerShortName`, `entitlements`, `info-plist`, `infoPlist`, `dmg`
+  found an unknown configuration field. This usually means that you are using a CLI version that is newer than `tauri-build` and is incompatible. Please try updating the Rust crates by running `cargo update` in the Tauri app folder.
+negative-control exit (expect non-zero): 101
+control reverted
+=== cargo clippy -p lts-desktop --all-targets -- -D warnings ===
+    Checking lts-domain v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/domain)
+    Checking lts-security v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/security)
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/apps/desktop/src-tauri)
+    Checking lts-speech-api v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/speech-api)
+    Checking lts-speech-runtime v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/speech-runtime)
+    Checking lts-langpack v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/langpack)
+    Checking lts-learner-model v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/learner-model)
+    Checking lts-world v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/world)
+    Checking lts-storage v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/storage)
+    Checking lts-scheduler v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/scheduler)
+    Checking lts-activity v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-macos-mic-work/crates/activity)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.22s
+clippy exit: 0
+=== learner-copy audit (N/A lane note) ===
+LEARNER COPY AUDIT v1.7.0: 61 source files scanned, 90 test files skipped, 1860 pack files scanned
+findings: 0
+audit_learner_copy exit: 0
+
+=== SUMMARY (controller/worker run, board t_c2e86c30, 2026-12-13) ===
+Gate env: isolated `git worktree add --detach` at HEAD (7ada3a91) + ONLY this lane's
+files copied in (main tree carries sibling WIP: src/explain.rs, pack data - never
+touched). CARGO_TARGET_DIR=/home/hunter/game-dev/LTS/target (shared, warm).
+  cargo fmt --all --check                          exit 0
+  cargo check -p lts-desktop --all-targets         exit 0 (warm, 8.9s)
+  cargo check -p lts-desktop --all-targets (forced tauri-build re-run via touched
+    build.rs, so bundle.macOS Config::parse definitely executed)  exit 0
+  NEGATIVE CONTROL: bogus `bogusKeyForControl` added to bundle.macOS -> Config::parse
+    fails exit 101, error enumerates legal keys incl. `minimumSystemVersion`
+    => proves the gate parses this lane's tauri.conf.json and the key name is exact
+  plistlib load of Info.plist                     OK (exact single delta key/value)
+  cargo clippy -p lts-desktop --all-targets -- -D warnings   exit 0
+  python3 tools/audit_learner_copy.py             exit 0 (main tree, incl. sibling FE WIP)
+N/A (stated): npx tsc --noEmit / npx vitest run - no frontend files in this lane.
+Deferred (recorded in notes, owner-inspectable): merged keys inside the built
+macOS .app (NSMicrophoneUsageDescription + LSMinimumSystemVersion=12.0) - the
+bundle step is macOS-only (CI platform-bundles, workflow_dispatch); this box is
+Linux, so the .app-level proof is honestly deferred, not passed.

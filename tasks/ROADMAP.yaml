@@ -5197,12 +5197,28 @@ tasks:
     - "standing supply rows in tasks/KANBAN.md next-order tables and validate_handoff green"
     - "gates.log under state/evidence/SUPPLY-CADENCE-OPS-001/ and no publish or tag"
   required_for_desktop_1_0: false
+- id: MACOS-MIC-PLIST-001
+  milestone: M12
+  priority: P1
+  title: "macOS bundle carries NSMicrophoneUsageDescription and a 12.0 system floor so the mic path works in the WKWebView build"
+  dependencies: []
+  read_first:
+    - state/notes/MACOS-MIC-PLIST-001.md
+    - apps/desktop/src/capture.ts
+  acceptance:
+    - "apps/desktop/src-tauri/Info.plist adds the NSMicrophoneUsageDescription key with a plain learner-facing sentence and nothing else (tauri-build auto-merges it with the default plist)"
+    - "bundle.macOS.minimumSystemVersion is 12.0 in tauri.conf.json instead of the silent 10.13 default"
+    - "no entitlements file and no Windows or NSIS config changes ride the commit"
+    - "cargo check -p lts-desktop --all-targets green plus the lane gates, logged in state/evidence/MACOS-MIC-PLIST-001/gates.log"
+    - "the merged key inside the built .app is deferred evidence named in the notes - final proof is the platform-bundles Info.plist, owner-inspectable"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - MACOS-MIC-PLIST-001
   - FIX-SUPPLY-JA-BATCH-AUDIT-001
   - FIX-M11-CONTENT-JA-001
   - FIX-M11-CONTENT-RU-001

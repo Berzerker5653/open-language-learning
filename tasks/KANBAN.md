@@ -13,6 +13,7 @@ Columns: `now` (start next) · `next` (queued) · `later` (backlog) ·
 | --- | --- | --- | --- |
 | JA-MEDIA-BAKE-001 | pack | **ACTIVE detached bake — PID 804735, 159/190 clips @ 22:35 MST.** Owner-approved one-shot `t_1e4c4ef7`; its worker session ended, the nohup chain lives. **Read `state/notes/JA-MEDIA-BAKE-001.md` FIRST and follow its burst rules: no relaunch, no touching the WIP paths, no other lane dispatches until the bake's lane commit (0.4.18 bump + full suite) lands.** | `CONTENT-SUPPLY-JA-002` |
 | REL-001 / RELEASE-EVIDENCE-001 | owner | Owner-gated 1.0 acceptance pass (human AT pass, SEC/REVIEW/ADR sign-offs) + the outstanding decision: CI republish of the 3 ru re-take ids (published ru archive has pre-retake bytes). | `REL-001` |
+| macos-mic-plist | desktop | **MACOS-MIC-PLIST-001 ACTIVE (board `t_c2e86c30`, in flight 2026-12-13)** — macOS bundles fail every mic feature at first `getUserMedia`: no `NSMicrophoneUsageDescription` anywhere (TCC layer denies below WebKit; the in-app handler `lib.rs:13170` is already correct). Fix: `Info.plist` beside `tauri.conf.json` (auto-merged per vendored tauri-utils) + `bundle.macOS.minimumSystemVersion 12.0` replacing the silent 10.13 default. Contract + citations in `state/notes/MACOS-MIC-PLIST-001.md`. | `MACOS-MIC-PLIST-001` |
 
 ## next — 2026-12-12 resumed queue (agent-doable, dependency-safe; nothing dispatches above `now`)
 
