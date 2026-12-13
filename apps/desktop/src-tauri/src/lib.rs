@@ -346,16 +346,65 @@ fn available_packs() -> Vec<PackCandidate> {
     available_packs_at(&repo_root, &data_dir())
 }
 
-fn data_dir() -> PathBuf {
-    let dir = match std::env::var("LTS_DATA_DIR") {
-        Ok(d) => PathBuf::from(d),
-        Err(_) => {
-            let home = std::env::var("HOME")
+/// DATA-DIR-WIN-001: pure per-platform resolver for the profile-data
+/// directory, with os and the environment injected so every platform branch
+/// is unit-testable from any host. Windows sets no `HOME`: the pre-card code
+/// fell back to cwd, which put profiles.db in the working directory —
+/// write-denied under Program Files (onboarding stalled) and silent scatter
+/// everywhere else. Contract:
+///
+/// - `LTS_DATA_DIR` wins verbatim on every platform (serve mode pins it).
+/// - windows: `%APPDATA%\org.openlanguage.app`, falling back to
+///   `%LOCALAPPDATA%\…` then `%USERPROFILE%\AppData\Roaming\…`. Key lookup
+///   is case-insensitive on Windows at the OS level (`std::env::var_os`),
+///   which is the only host this branch runs on, so the resolver matches
+///   standard spellings only. All-missing stays cwd-relative — unreachable
+///   in a real session (winlogon always provides USERPROFILE).
+/// - macos: `~/Library/Application Support/org.openlanguage.app`.
+/// - linux (and unknown os): `$HOME/.local/share/openlang`, byte-identical
+///   to the pre-card path — packaged dogfood profiles live there and must
+///   not migrate.
+fn resolve_data_dir(os: &str, env: impl Fn(&str) -> Option<std::ffi::OsString>) -> PathBuf {
+    const APP_ID: &str = "org.openlanguage.app";
+    if let Some(over) = env("LTS_DATA_DIR") {
+        return PathBuf::from(over);
+    }
+    match os {
+        "windows" => {
+            if let Some(v) = env("APPDATA") {
+                return PathBuf::from(v).join(APP_ID);
+            }
+            if let Some(v) = env("LOCALAPPDATA") {
+                return PathBuf::from(v).join(APP_ID);
+            }
+            if let Some(v) = env("USERPROFILE") {
+                return PathBuf::from(v)
+                    .join("AppData")
+                    .join("Roaming")
+                    .join(APP_ID);
+            }
+            PathBuf::from(".").join(APP_ID)
+        }
+        "macos" => {
+            let home = env("HOME")
                 .map(PathBuf::from)
-                .unwrap_or_else(|_| PathBuf::from("."));
+                .unwrap_or_else(|| PathBuf::from("."));
+            home.join("Library/Application Support").join(APP_ID)
+        }
+        _ => {
+            let home = env("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("."));
             home.join(".local/share/openlang")
         }
-    };
+    }
+}
+
+fn data_dir() -> PathBuf {
+    // The closure wrapper is load-bearing: passing `std::env::var_os` bare
+    // instantiates one specific lifetime and fails the resolver's
+    // `for<'a> Fn(&'a str)` bound (rustc fn-item limitation).
+    let dir = resolve_data_dir(std::env::consts::OS, |key| std::env::var_os(key));
     // rusqlite will not create missing parent directories; without this a
     // first run fails to open profiles.db and onboarding silently stalls.
     let _ = std::fs::create_dir_all(&dir);
@@ -13225,6 +13274,115 @@ mod tests {
     // IN-APP-IME-001 phase 2 candidate fixtures append lexicon rows
     // through `OpenOptions` + `write_all` — Write must be in scope.
     use std::io::Write;
+
+    // DATA-DIR-WIN-001: per-platform profile-data directory. RED FIRST: these
+    // tests were run against the tree WITHOUT `resolve_data_dir` (compile-red,
+    // logged in state/evidence/DATA-DIR-WIN-001/gates.log), then made green by
+    // the resolver + data_dir() wiring. The Linux pin is byte-identical to the
+    // old hardcoded path — packaged dogfood profiles live there and must not
+    // migrate. Windows tests run on any host: expected paths are built with
+    // the same joins the resolver performs, pinning structure not separators.
+
+    /// Resolve with an injected environment (exact-key lookups only). The
+    /// closure stays inline at the call site — a returned `impl Fn + 'a`
+    /// loses the higher-ranked lifetime `resolve_data_dir` demands.
+    fn resolve_with(os: &str, pairs: &[(&str, &str)]) -> PathBuf {
+        resolve_data_dir(os, |k| {
+            pairs
+                .iter()
+                .find(|(key, _)| *key == k)
+                .map(|(_, v)| std::ffi::OsString::from(*v))
+        })
+    }
+
+    #[test]
+    fn data_dir_linux_path_pinned_unchanged() {
+        // The packaged dogfood profiles live exactly here — no migration.
+        let dir = resolve_with("linux", &[("HOME", "/home/tester")]);
+        assert_eq!(
+            dir,
+            PathBuf::from("/home/tester").join(".local/share/openlang")
+        );
+        assert_eq!(dir.to_str().unwrap(), "/home/tester/.local/share/openlang");
+    }
+
+    #[test]
+    fn data_dir_windows_uses_appdata_never_cwd() {
+        // The bug this card exists for: Windows sets no HOME, and the old
+        // resolver fell back to cwd — write-denied under Program Files,
+        // silent scatter elsewhere. HOME's absence must be irrelevant now.
+        let dir = resolve_with("windows", &[("APPDATA", r"C:\Users\fx\AppData\Roaming")]);
+        let expected = PathBuf::from(r"C:\Users\fx\AppData\Roaming").join("org.openlanguage.app");
+        assert_eq!(dir, expected);
+        assert_ne!(dir, PathBuf::from(".").join("org.openlanguage.app"));
+    }
+
+    #[test]
+    fn data_dir_windows_fallback_chain_localappdata_then_userprofile() {
+        let dir = resolve_with("windows", &[("LOCALAPPDATA", r"C:\Users\fx\AppData\Local")]);
+        assert_eq!(
+            dir,
+            PathBuf::from(r"C:\Users\fx\AppData\Local").join("org.openlanguage.app")
+        );
+
+        let dir = resolve_with("windows", &[("USERPROFILE", r"C:\Users\fx")]);
+        assert_eq!(
+            dir,
+            PathBuf::from(r"C:\Users\fx")
+                .join("AppData")
+                .join("Roaming")
+                .join("org.openlanguage.app")
+        );
+    }
+
+    #[test]
+    fn data_dir_windows_resolves_mixed_case_env_spelling() {
+        // Windows env-var lookup is case-insensitive at the OS level, so a
+        // session that spells the key AppData still resolves the APPDATA
+        // probe. The fake mirrors the OS, exactly as std::env::var_os does
+        // on a real Windows host; the resolver probes standard spellings
+        // only and relies on that documented OS behavior.
+        let ci = |k: &str| {
+            [("AppData", r"C:\Users\fx\AppData\Roaming")]
+                .iter()
+                .find(|(key, _)| key.eq_ignore_ascii_case(k))
+                .map(|(_, v)| std::ffi::OsString::from(*v))
+        };
+        let dir = resolve_data_dir("windows", ci);
+        assert_eq!(
+            dir,
+            PathBuf::from(r"C:\Users\fx\AppData\Roaming").join("org.openlanguage.app")
+        );
+    }
+
+    #[test]
+    fn data_dir_macos_uses_application_support() {
+        let dir = resolve_with("macos", &[("HOME", "/Users/fx")]);
+        assert_eq!(
+            dir,
+            PathBuf::from("/Users/fx").join("Library/Application Support/org.openlanguage.app")
+        );
+    }
+
+    #[test]
+    fn data_dir_lts_override_wins_on_every_platform() {
+        // serve mode pins LTS_DATA_DIR; it must outrank every platform chain.
+        for os in ["linux", "macos", "windows"] {
+            let dir = resolve_with(
+                os,
+                &[
+                    ("LTS_DATA_DIR", "/tmp/lts-data"),
+                    ("HOME", "/home/tester"),
+                    ("APPDATA", r"C:\Users\fx\AppData\Roaming"),
+                ],
+            );
+            assert_eq!(
+                dir,
+                PathBuf::from("/tmp/lts-data"),
+                "LTS_DATA_DIR must win on {os}"
+            );
+        }
+    }
 
     // FIX-DRILL-TEST-DATEFLAKES-001: the word-drill prompt DIRECTION is keyed on
     // the UTC day (`lex_drill_reverse`), and the comprehension-listening choice
