@@ -30,6 +30,9 @@
       "deb": {
         "depends": ["gstreamer1.0-plugins-good"]
       }
+    },
+    "macOS": {
+      "minimumSystemVersion": "12.0"
     }
   }
 }

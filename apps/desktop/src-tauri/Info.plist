@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  MACOS-MIC-PLIST-001: delta merged into tauri's generated Info.plist.
+  Tauri auto-merges a plist beside tauri.conf.json (tauri-utils config.rs
+  MacConfig::info_plist docs: "Tauri also looks for a Info.plist file in the
+  same directory as the Tauri configuration file"), so this file carries ONLY
+  the key the default plist lacks — do not re-author bundle identity here.
+
+  Why: macOS checks the microphone twice. The in-app handler
+  (src/lib.rs on_permission_request -> PermissionKind::Microphone => Allow)
+  answers the WebKit layer, but the system TCC layer below it refuses
+  getUserMedia for any bundle without a usage string — speech features would
+  fail on every macOS build regardless of app code. No entitlements file: the
+  default tauri bundle is not sandboxed. See state/notes/MACOS-MIC-PLIST-001.md.
+-->
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Your microphone is used when you practice speaking.</string>
+</dict>
+</plist>
