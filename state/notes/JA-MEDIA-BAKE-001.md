@@ -59,3 +59,20 @@
 - Bake RE-RELAUNCHED 12:25 as Hermes-tracked background proc (jobs 4, same command,
   --note "rerun-2"); notify_on_complete. Wake recipe unchanged: process gone + log
   stale -> census (must now show BOTH batches satisfied) -> bump -> gates -> commit.
+
+## UPDATE 3 (2026-12-13 ~14:50 MST, controller — INCIDENT + RECOVERY + SCOPED RELAUNCH)
+- INCIDENT 1 (scope): the offloaded full run targeted ALL 5,351 pack slots (~17h re-bake of
+  published audio) because the repo working set intentionally holds only recent-batch wavs
+  (shipped audio lives in the pack archives). Stopped. LESSON: every ja bake on this repo
+  MUST pass --only scoped to the batch supply ids; never run unscoped.
+- INCIDENT 2 (recovery): stopping the unit made the ssh chain exit 0, auto-running copyback,
+  which pulled the 315 mis-scoped wavs into main; my mtime-window cleanup then matched ALL
+  wavs (copyback had refreshed mtimes) and wiped main's 241-wav baseline.
+- RECOVERY (complete, verified): baseline ids reconstructed from bake log [gen] lines
+  (241 = 185 a2sup + 56 a2 core); all 241 found in the published ja 0.4.13 archive
+  (GitHub release, sha256 a0f40d9a... MATCHES publish record); extracted into main media/.
+  Main tree restored to 241 wavs + 5,351-row manifest. BOSGAME media re-synced to match.
+- SCOPED RELAUNCH: unit lts-ja2-scoped on BOSGAME, --only x190 sup2 ids (/tmp/scoped-ids.txt,
+  140 lex + 50 sent), jobs 6, journal -u lts-ja2-scoped. Chain auto-runs copyback on finish.
+- LESSON 3: backup rotation SKIPS LTS ("GitHub-covered") but media wavs are gitignored —
+  off-box wav backup is a real gap; propose adding media/ (or batch wavs) to backup rotation.
