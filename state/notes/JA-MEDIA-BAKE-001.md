@@ -35,3 +35,11 @@
 ## Owner decision outstanding (unchanged, from the 03:05 bake report)
 - CI republish of the 3 ru re-take ids: the published ru archive still carries
   pre-retake bytes. Owner gate only (O-05 posture).
+
+## UPDATE (2026-12-13 ~08:20 MST, controller — GAMING MODE)
+- Owner asked for gaming setup. The detached bake (PID 804735 + 6 qwen-tts workers) was
+  INTENTIONALLY TERMINATED to free RAM/zram/GPU. All completed wavs are preserved on disk;
+  no manifest rows were lost (in-flight clips only).
+- Resume procedure: re-run the SAME generate-pack-audio command (script skips existing wavs,
+  scripts/generate-pack-audio.py line ~574). Do NOT resume while ~/gaming-active exists.
+- Burst rule unchanged otherwise: census -> 0.4.17->0.4.18 bump -> full suite -> single lane commit.
