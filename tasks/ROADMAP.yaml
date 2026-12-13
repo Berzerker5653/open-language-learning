@@ -5212,6 +5212,22 @@ tasks:
     - "cargo check -p lts-desktop --all-targets green plus the lane gates, logged in state/evidence/MACOS-MIC-PLIST-001/gates.log"
     - "the merged key inside the built .app is deferred evidence named in the notes - final proof is the platform-bundles Info.plist, owner-inspectable"
   required_for_desktop_1_0: false
+- id: DATA-DIR-WIN-001
+  milestone: M12
+  priority: P1
+  title: "data_dir() resolves a per-platform profile dir so Windows no longer lands profile data in the working directory"
+  dependencies: []
+  read_first:
+    - state/notes/DATA-DIR-WIN-001.md
+    - apps/desktop/src-tauri/src/lib.rs
+  acceptance:
+    - "a pure resolver (os string + injected env lookup) has unit tests pinning all three platform paths and the LTS_DATA_DIR override on every platform"
+    - "red-first - the platform tests were run against the tree without the resolver and the compile failure is logged in state/evidence/DATA-DIR-WIN-001/gates.log"
+    - "the Linux path is pinned byte-identical to the pre-card value (packaged dogfood profiles do not migrate) and the macOS path is the Application Support location"
+    - "windows resolves APPDATA then LOCALAPPDATA then USERPROFILE Roaming, ignoring HOME, so a missing HOME never falls through to cwd"
+    - "data_dir() keeps create_dir_all with no other behavior change and grep shows no other data_dir definition in crates/ (serve mode reuses this one)"
+    - "the three platform paths are recorded in state/notes/DATA-DIR-WIN-001.md for the docs/13 platform addendum follow-up"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -5219,6 +5235,7 @@ execution_scope:
   required_flag: required_for_desktop_1_0
   optional_tasks:
   - MACOS-MIC-PLIST-001
+  - DATA-DIR-WIN-001
   - FIX-SUPPLY-JA-BATCH-AUDIT-001
   - FIX-M11-CONTENT-JA-001
   - FIX-M11-CONTENT-RU-001

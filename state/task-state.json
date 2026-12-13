@@ -3,6 +3,16 @@
   "updated": "2026-12-13",
   "active_task": null,
   "tasks": {
+    "DATA-DIR-WIN-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-13",
+      "notes": "PLAT-001 top finding: data_dir() fell back to cwd when HOME was unset (Windows never sets HOME) - profiles.db under Program Files is write-denied (onboarding stalls) and scattered elsewhere. Shipped resolve_data_dir(os, injected env) pure resolver in lib.rs: LTS_DATA_DIR wins everywhere; windows chain APPDATA -> LOCALAPPDATA -> USERPROFILE\\AppData\\Roaming (HOME never consulted; OS-level case-insensitive lookup documented); macos Application Support; linux path byte-identical, exact-string pinned (no migration of dogfood profiles). Red-first: tests run without the resolver (7x E0425 + 1x E0621, exit 101) then green 7/7. Full package lib suite 278/0/2; clippy --all-targets -D warnings and --features serve check clean; grep proves sole data_dir definition (serve reuses it). Three platform paths recorded in the notes for the docs/13 addendum follow-up. Code 7a182754. Board t_4fc53fdb.",
+      "evidence": [
+        "state/notes/DATA-DIR-WIN-001.md",
+        "state/evidence/DATA-DIR-WIN-001/gates.log"
+      ]
+    },
     "MACOS-MIC-PLIST-001": {
       "status": "done",
       "attempts": 1,

@@ -1,0 +1,80 @@
+DATA-DIR-WIN-001 lane gates — 2026-12-13 (controller run, board t_4fc53fdb, code 7a182754)
+Repo /home/hunter/game-dev/LTS @ branch main. Only lane file touched: apps/desktop/src-tauri/src/lib.rs.
+Sibling-lane WIP (explain.rs dirty, frontend, pack files) was NOT staged or modified.
+
+== RED-FIRST (tests run against tree WITHOUT the resolver) ==
+8 compile errors: 7x E0425 'cannot find function resolve_data_dir' (the missing
+API - the red-first evidence) + 1x E0621 (test-helper lifetime, harness-side).
+$ cargo test -p lts-desktop --lib data_dir   exit 101; all error lines:
+error[E0425]: cannot find function `resolve_data_dir` in this scope
+error[E0425]: cannot find function `resolve_data_dir` in this scope
+error[E0425]: cannot find function `resolve_data_dir` in this scope
+error[E0425]: cannot find function `resolve_data_dir` in this scope
+error[E0425]: cannot find function `resolve_data_dir` in this scope
+error[E0425]: cannot find function `resolve_data_dir` in this scope
+error[E0425]: cannot find function `resolve_data_dir` in this scope
+error: could not compile `lts-desktop` (lib test) due to 8 previous errors
+
+== harness iterations (honest record, all test-helper-side, no product behavior) ==
+1) fake_env returned `impl Fn + 'a` -> 'implementation of Fn is not general enough'
+   (return-position impl Trait loses the HRTB). Fixed: closure applied inline at
+   the call site (resolve_with helper).
+2) data_dir() passed bare `std::env::var_os` fn item -> same E-error at lib.rs:403
+   (rustc fn-item lifetime limitation). Fixed: wrapper closure.
+3) data_dir_windows_env_keys_are_case_insensitive FAILED as designed wrong: it fed a
+   case-SENSITIVE fake env and asked the resolver to spell-probe. The real contract is
+   OS-level case-insensitivity of std::env::var_os on Windows (the only host the
+   windows branch runs on). Retargeted: resolver probes standard spellings; the test
+   (data_dir_windows_resolves_mixed_case_env_spelling) mirrors OS behavior with a
+   case-insensitive fake. Not a product defect — a wrong test premise, fixed before
+   commit.
+
+== GREEN (targeted filter) ==
+$ cargo test -p lts-desktop --lib data_dir   exit 0
+test tests::data_dir_linux_path_pinned_unchanged ... ok
+test tests::data_dir_macos_uses_application_support ... ok
+test tests::data_dir_lts_override_wins_on_every_platform ... ok
+test tests::data_dir_windows_fallback_chain_localappdata_then_userprofile ... ok
+test tests::data_dir_windows_resolves_mixed_case_env_spelling ... ok
+test tests::data_dir_windows_uses_appdata_never_cwd ... ok
+test tests::profile_import_path_must_live_inside_the_data_dir ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 273 filtered out; finished in 0.00s
+
+== FULL PACKAGE LIB SUITE (lane tier, scoped to touched package) ==
+$ cargo test -p lts-desktop --lib   exit 0 (381.67s)
+test result: ok. 278 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 381.67s
+
+== FMT ==
+$ rustfmt --edition 2024 --check apps/desktop/src-tauri/src/lib.rs   exit 0
+Note: workspace edition is 2024 (Cargo.toml); an --edition 2021 probe emitted false
+import-order diffs — discarded. Scoped rustfmt used because sibling-lane dirty
+explain.rs shares the package; only my file is in my commit and it is clean.
+
+== CLIPPY (lane tier) ==
+$ cargo clippy -p lts-desktop --all-targets -- -D warnings   exit 0
+    Checking lts-world v0.1.0 (/home/hunter/game-dev/LTS/crates/world)
+    Checking lts-activity v0.1.0 (/home/hunter/game-dev/LTS/crates/activity)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.29s
+
+== SERVE FEATURE (serve mode reuses data_dir) ==
+$ cargo check -p lts-desktop --features serve   exit 0
+    Checking tauri v2.12.1
+    Checking tauri-plugin-single-instance v2.5.2
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.77s
+
+== ACCEPTANCE GREP: no other data_dir definition ==
+$ grep -rn 'fn data_dir|fn resolve_data_dir' crates/ --include='*.rs'   (no output; exit 1 = no match)
+crates/ exit:1
+apps/desktop/src-tauri/src/lib.rs:403:fn data_dir() -> PathBuf {
+apps/desktop/src-tauri/src/lib.rs:13299:    fn data_dir_linux_path_pinned_unchanged() {
+apps/desktop/src-tauri/src/lib.rs:13310:    fn data_dir_windows_uses_appdata_never_cwd() {
+apps/desktop/src-tauri/src/lib.rs:13321:    fn data_dir_windows_fallback_chain_localappdata_then_userprofile() {
+apps/desktop/src-tauri/src/lib.rs:13339:    fn data_dir_windows_resolves_mixed_case_env_spelling() {
+apps/desktop/src-tauri/src/lib.rs:13359:    fn data_dir_macos_uses_application_support() {
+apps/desktop/src-tauri/src/lib.rs:13368:    fn data_dir_lts_override_wins_on_every_platform() {
+
+
+== deferred ==
+none. (Real-device Windows/macOS runs ride the platform-bundles follow-up, same
+posture as MACOS-MIC-PLIST-001; the resolver is unit-proven on the host for every
+platform branch.)
