@@ -1,0 +1,37 @@
+# JA-MEDIA-BAKE-001 — detached bake STATUS + burst rules
+
+## STATUS (2026-12-12 22:35 MST, controller)
+- The board engine was PAUSED 2026-12-03 by the owner and RESUMED 2026-12-12 evening.
+- The owner-approved one-shot card `t_1e4c4ef7` (board: lts) fired 2026-12-12 00:30 MST.
+  Its cron worker session ended 03:05 reporting the bake still ACTIVE; the bake itself
+  survived as a detached nohup process.
+- **Live chain:** `generate-pack-audio.py --pack languages/ja-JP --speaker ono_anna --jobs 6`
+  PID **804735**, log `state/evidence/SLOP-REVIEW-2026-12-11/ja2-bake.log`.
+- **Progress marker:** `grep -c "ok=True" state/evidence/SLOP-REVIEW-2026-12-11/ja2-bake.log`
+  = **159 / 190** at 22:33 MST (2026-12-12). Box is under heavy TTS load (swap pressure);
+  pace ≈ 2–3 clips/h. Do not kill it — it is genuinely producing clips (zero failures).
+
+## RULES for every planner burst / dispatched lane
+1. **DO NOT relaunch or duplicate the bake.** If PID 804735 (or any
+   `generate-pack-audio` process) is alive, or the marker is < 190: report progress
+   and END. Touch nothing under the dirty paths below.
+2. **DO NOT touch or commit** these in-flight WIP paths (they are exactly the
+   16 entries `t_1e4c4ef7` step 1 expects): `apps/desktop/src-tauri/src/explain.rs`,
+   `apps/desktop/src/speech-readiness.tsx`, `apps/desktop/src/word-timing.ts`,
+   `languages/ru-RU/**` (manifest.yaml, media/*, lexicon/instructions.jsonl,
+   sentences/supply-2026-11-30.jsonl), `languages/ja-JP/lexicon/supply-2026-12-03-ja2.jsonl`,
+   `languages/ja-JP/sentences/supply-2026-12-03-ja2.jsonl`,
+   `state/evidence/{ADVERSARIAL-UX-2026-11-29,ADVERSARIAL-UX-2026-11-30,FIX-M11-CONTENT-RU-001,LEARNER-REVIEW-M12-001,SLOP-REVIEW-2026-12-11}/`,
+   `state/evidence/LEARNER-REVIEW-M10-001/sim/raw-seed/`.
+3. **When the bake is COMPLETE** (marker ≥ 190 and no process): run the remaining
+   `t_1e4c4ef7` runbook steps IN ITS CARD BODY — manifest census (190 rows carry
+   synthesis), ja manifest.yaml **0.4.17 → 0.4.18** bump, full gates green
+   (`cargo test -p lts-desktop --lib`, `cargo test -p lts-storage`, typecheck+vitest,
+   clippy -D warnings, fmt, audit_learner_copy, validate_handoff), then the SINGLE lane
+   commit staging by directory exactly as the card lists, then complete the card.
+4. **No other card dispatches while the tree holds this WIP** (single-writer rule).
+   After the lane commit lands, the `next` queue in `tasks/KANBAN.md` applies.
+
+## Owner decision outstanding (unchanged, from the 03:05 bake report)
+- CI republish of the 3 ru re-take ids: the published ru archive still carries
+  pre-retake bytes. Owner gate only (O-05 posture).

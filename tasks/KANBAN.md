@@ -7,6 +7,21 @@ roadmap entry before `in_progress`.
 Columns: `now` (start next) · `next` (queued) · `later` (backlog) ·
 `owner` (blocked on owner/human gate).
 
+## now — resumed 2026-12-12 (engine back on by owner; rows in older dated sections are historical unless re-promoted here)
+
+| card | epic | what | maps to |
+| --- | --- | --- | --- |
+| JA-MEDIA-BAKE-001 | pack | **ACTIVE detached bake — PID 804735, 159/190 clips @ 22:35 MST.** Owner-approved one-shot `t_1e4c4ef7`; its worker session ended, the nohup chain lives. **Read `state/notes/JA-MEDIA-BAKE-001.md` FIRST and follow its burst rules: no relaunch, no touching the WIP paths, no other lane dispatches until the bake's lane commit (0.4.18 bump + full suite) lands.** | `CONTENT-SUPPLY-JA-002` |
+| REL-001 / RELEASE-EVIDENCE-001 | owner | Owner-gated 1.0 acceptance pass (human AT pass, SEC/REVIEW/ADR sign-offs) + the outstanding decision: CI republish of the 3 ru re-take ids (published ru archive has pre-retake bytes). | `REL-001` |
+
+## next — 2026-12-12 resumed queue (agent-doable, dependency-safe; nothing dispatches above `now`)
+
+1. `CONTENT-SUPPLY-JA-002` close-out — immediately after the bake lane commit lands (the bake IS this card's media stage).
+2. `FIX-M11-CONTENT-RU-001` — RU month-11 fix lane (attempt 1 died at the 80-run cap; ledger `ready`, board `t_e05278ca`).
+3. `LEARNER-REVIEW-M12-001` — Month-12 simulated learner audit (days 331–360, RU + JA; frozen contract).
+4. `SUPPLY-CADENCE-OPS-001` — rolling-cadence ops wiring.
+5. `APP-SPLIT-001` — ledger `blocked` / board `t_eaf1b4d4` triage: planner to assess promotion, not automatic.
+
 ## now — in progress
 
 | card | epic | what | maps to |
