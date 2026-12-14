@@ -21,6 +21,16 @@ Deterministic checks only (the naturalness/grammar pass is the notes file):
                 Stories with accented text but a marked-word ratio below
                 --mark-floor get a no_stress_marks warning (never an error).
 
+Band resolution (FIX-JA-STORIES-QA-BAND-001): an explicit `band:` key in
+the story doc wins; otherwise the band falls back to the third dot-segment
+of the id (the RU convention ru.story.<band>.<slug>). The vocab/new-lemma
+and stress sections are RU-morphology machinery (Cyrillic-only token class,
+pymorphy3 lemmatization): for a pack whose sentence text carries no
+Cyrillic at all they can never count a token, so they are gated off per
+pack script and each story records a `sections_skipped` NOTE instead — a
+no-op check must be named, not silent. Structural checks and the
+band/budget-resolution check stay active for every pack.
+
 Exit 0 when no story has an ERROR finding; exit 1 listing the offending
 stories. WARN findings print but do not fail the gate.
 
@@ -42,6 +52,9 @@ GRAVE = "\u0300"
 MARKS = re.compile(f"[{ACUTE}{GRAVE}]")
 # token regex INCLUDES the combining marks so an accented word stays one token
 WORD_RE = re.compile(f"[а-яёА-ЯЁ{ACUTE}{GRAVE}-]+")
+# plain-Cyrillic detector for the pack-script gate (WORD_RE would also match
+# a bare hyphen, which is not evidence of a Cyrillic pack)
+CYRILLIC_RE = re.compile("[а-яёА-ЯЁ]")
 
 
 def strip_marks(text: str) -> str:
@@ -132,9 +145,23 @@ def main():
             if re.fullmatch(r"[а-яё-]+", w)}
     skip |= lex_lemmas
 
+    # ---- pack-script gate (FIX-JA-STORIES-QA-BAND-001) --------------------
+    # The vocab/new-lemma + stress sections are RU-morphology machinery:
+    # WORD_RE's token class is Cyrillic-only and lemmatization runs through
+    # pymorphy3's RU task data. If no sentence in the pack contains a single
+    # Cyrillic letter (e.g. ja-JP), those sections can never count a token —
+    # running them is a no-op, so they are gated off and each story records
+    # a `sections_skipped` NOTE naming the skip (no-op checks must be named,
+    # not silent). A ja-vocab/stress gate needs a kana/kanji-aware design of
+    # its own (its own card), not a disabled RU check. Structural checks and
+    # the band/budget-resolution check stay active for every pack.
+    pack_cyrillic = any(CYRILLIC_RE.search(s.get("text", ""))
+                        for s in sentences.values())
+
     # ---- stories ---------------------------------------------------------
     story_ids = set()
-    report = {"stories": [], "structural_errors": errors_struct}
+    report = {"stories": [], "structural_errors": errors_struct,
+              "pack_cyrillic": pack_cyrillic}
     failed = []
     for path in sorted(glob.glob(os.path.join(root, "stories", "*.yaml"))):
         slug = os.path.basename(path)[:-5]
@@ -154,7 +181,16 @@ def main():
         for key in ("id", "status", "title", "sentences"):
             if key not in d:
                 findings.append(("ERROR", "missing_key", key))
-        band = sid.split(".")[2] if sid.count(".") >= 3 else "???"
+        # Band (FIX-JA-STORIES-QA-BAND-001): an explicit story `band:` key
+        # wins; otherwise fall back to the RU id convention
+        # ru.story.<band>.<slug> (segment 3). The ru pack sets no key, so
+        # its behavior is byte-identical; ja story ids carry no band
+        # segment and set the key explicitly from the hosting-unit
+        # derivation (state/evidence/FIX-JA-STORIES-QA-BAND-001/
+        # band-derivation.md). A garbage band fails below at the budget
+        # lookup (unknown_band ERROR), same safety net as before.
+        band = d.get("band") or (
+            sid.split(".")[2] if sid.count(".") >= 3 else "???")
         lvl = "a1" if band == "cp" else band
 
         texts = []
@@ -170,12 +206,20 @@ def main():
                     findings.append(("ERROR", "cloze_not_in_text",
                                      f"{ref}: target {tgt!r} not in {text!r}"))
 
-        # vocab budget (marks stripped)
+        # vocab budget (marks stripped) — sections gated by pack script
+        # (see pack-script gate above); skipped sections record a named NOTE
+        # so the no-op is visible in the report, never silent.
         new = {}
         markable = 0
         marked = 0
         stress_unverified = []
-        for ref, text, s in texts:
+        if not pack_cyrillic:
+            findings.append(("NOTE", "sections_skipped",
+                             "vocab/new-lemma + stress: RU morphology "
+                             "(Cyrillic token class, pymorphy3) cannot see "
+                             "this pack's script — gated off per pack "
+                             "script, not silently skipped"))
+        for ref, text, s in (texts if pack_cyrillic else ()):
             # iterate original tokens (marks kept) so we can see the acute
             for tok in WORD_RE.findall(text):
                 clean = strip_marks(tok)

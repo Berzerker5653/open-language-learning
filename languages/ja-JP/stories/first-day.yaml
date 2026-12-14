@@ -1,6 +1,7 @@
 # ai-assisted graded story (K-30); sentence ids only; reading is formative.
 id: ja.story.first-day
 status: draft
+band: a1
 title: A first day
 description: Graded reader text built from pack sentences.
 sentences:

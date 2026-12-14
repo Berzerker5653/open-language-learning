@@ -1,0 +1,86 @@
+{
+ "ja.story.at-the-shop": {
+  "per_sentence": {
+   "ja.sent.greet-day": [],
+   "ja.sent.what-is-this": [
+    "A1"
+   ],
+   "ja.sent.how-much": [
+    "A1",
+    "A2"
+   ],
+   "ja.sent.hundred-yen": [
+    "A1"
+   ],
+   "ja.sent.buy-bread": [
+    "A1"
+   ],
+   "ja.sent.thanks-polite": [
+    "ON-RAMP"
+   ]
+  },
+  "candidates": [
+   "A1",
+   "A2",
+   "ON-RAMP"
+  ],
+  "chosen": "A2"
+ },
+ "ja.story.first-day": {
+  "per_sentence": {
+   "ja.sent.greet-morning": [
+    "ON-RAMP"
+   ],
+   "ja.sent.nice-meet": [
+    "ON-RAMP"
+   ],
+   "ja.sent.my-name-wa": [
+    "ON-RAMP"
+   ],
+   "ja.sent.this-is-book": [
+    "A1"
+   ],
+   "ja.sent.book-expensive": [
+    "A1"
+   ],
+   "ja.sent.greet-day": [],
+   "ja.sent.see-you-tomorrow": [
+    "ON-RAMP"
+   ]
+  },
+  "candidates": [
+   "A1",
+   "ON-RAMP"
+  ],
+  "chosen": "A1"
+ },
+ "ja.story.my-day": {
+  "per_sentence": {
+   "ja.sent.wake-up": [
+    "A1"
+   ],
+   "ja.sent.eat-breakfast": [
+    "A1"
+   ],
+   "ja.sent.go-school": [
+    "A1"
+   ],
+   "ja.sent.what-time": [
+    "A1"
+   ],
+   "ja.sent.three-oclock": [
+    "A1"
+   ],
+   "ja.sent.come-home": [
+    "A1"
+   ],
+   "ja.sent.sleep-night": [
+    "A1"
+   ]
+  },
+  "candidates": [
+   "A1"
+  ],
+  "chosen": "A1"
+ }
+}

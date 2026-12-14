@@ -1,0 +1,66 @@
+== LEG 0: pack-script measurement (ja sentences with any Cyrillic letter) ==
+ja sentences=1090 with-cyrillic=0
+== LEG 1: qa_stories ja (acceptance: exit 0, per-story bands shown) ==
+PASS at-the-shop (a2)
+       NOTE  sections_skipped: vocab/new-lemma + stress: RU morphology (Cyrillic token class, pymorphy3) cannot see this pack's script — gated off per pack script, not silently skipped
+PASS first-day (a1)
+       NOTE  sections_skipped: vocab/new-lemma + stress: RU morphology (Cyrillic token class, pymorphy3) cannot see this pack's script — gated off per pack script, not silently skipped
+PASS my-day (a1)
+       NOTE  sections_skipped: vocab/new-lemma + stress: RU morphology (Cyrillic token class, pymorphy3) cannot see this pack's script — gated off per pack script, not silently skipped
+
+3 stories, 0 FAIL: []
+JA_EXIT=0
+== LEG 2: qa_stories ru (acceptance: exit 0, 20 stories 0 FAIL) ==
+PASS at-the-market (cp)
+PASS aukcion-odnoy-kartiny (b2)
+       WARN  no_stress_marks: 50 multi-syllable content words carry no stress mark
+PASS avtobus-ne-prishol (a2)
+       WARN  no_stress_marks: 34 multi-syllable content words carry no stress mark
+PASS dva-bileta-v-odin-teatr (b2)
+       WARN  no_stress_marks: 77 multi-syllable content words carry no stress mark
+PASS gorod-bez-karty (b2)
+       WARN  no_stress_marks: 71 multi-syllable content words carry no stress mark
+PASS internet-v-derevne (b1)
+       WARN  no_stress_marks: 45 multi-syllable content words carry no stress mark
+PASS kluch-ot-dachi (b1)
+       WARN  no_stress_marks: 49 multi-syllable content words carry no stress mark
+PASS kot-doma (a1)
+       WARN  no_stress_marks: 16 multi-syllable content words carry no stress mark
+PASS morning-of-anna (cp)
+PASS moy-den (a1)
+       WARN  no_stress_marks: 15 multi-syllable content words carry no stress mark
+PASS noch-v-poezde (b1)
+       WARN  no_stress_marks: 65 multi-syllable content words carry no stress mark
+PASS perevodchik-vse-pereputal (b2)
+       WARN  no_stress_marks: 57 multi-syllable content words carry no stress mark
+PASS pismo-ne-temu (b1)
+       WARN  no_stress_marks: 55 multi-syllable content words carry no stress mark
+PASS podarok-dlya-mamy (a1)
+       WARN  no_stress_marks: 14 multi-syllable content words carry no stress mark
+PASS rybalka-zimoy (a2)
+       WARN  no_stress_marks: 30 multi-syllable content words carry no stress mark
+PASS shapka-v-parke (a1)
+       WARN  low_mark_ratio: 1/13 markable tokens accented
+PASS sosed-s-gitarioy (a2)
+       WARN  no_stress_marks: 29 multi-syllable content words carry no stress mark
+PASS spor-o-budushchem (b2)
+       WARN  no_stress_marks: 58 multi-syllable content words carry no stress mark
+PASS telefon-v-taksi (a2)
+       WARN  no_stress_marks: 33 multi-syllable content words carry no stress mark
+PASS walk-in-the-forest (cp)
+       WARN  stress_unverified: ['сидит']
+
+20 stories, 0 FAIL: []
+RU_EXIT=0
+== LEG 3: band-resolution / pack-gate regression pins ==
+test_band_falls_back_to_id_segment (scripts.test_qa_stories.BandResolution.test_band_falls_back_to_id_segment) ... ok
+test_explicit_band_key_wins_over_id (scripts.test_qa_stories.BandResolution.test_explicit_band_key_wins_over_id) ... ok
+test_no_band_anywhere_still_fails (scripts.test_qa_stories.BandResolution.test_no_band_anywhere_still_fails) ... ok
+test_cyrillic_pack_runs_the_sections (scripts.test_qa_stories.PackScriptGate.test_cyrillic_pack_runs_the_sections) ... ok
+test_non_cyrillic_pack_names_the_skip (scripts.test_qa_stories.PackScriptGate.test_non_cyrillic_pack_names_the_skip) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.687s
+
+OK
+UNIT_EXIT=0

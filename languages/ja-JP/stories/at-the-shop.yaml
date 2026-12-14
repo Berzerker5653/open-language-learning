@@ -1,6 +1,7 @@
 # ai-assisted graded story (K-30); sentence ids only; reading is formative.
 id: ja.story.at-the-shop
 status: draft
+band: a2
 title: At the shop
 description: Graded reader text built from pack sentences.
 sentences:

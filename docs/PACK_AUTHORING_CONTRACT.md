@@ -56,7 +56,7 @@ state looks like — start at `docs/QUICKSTART_PACK_AUTHORING.md`.
 | `phonology/contrasts.jsonl` | phonology-contrast | one per line |
 | `sentences/entries.jsonl` | sentence | one per line |
 | `kanji/entries.jsonl` | kanji | one per line |
-| `stories/*.yaml` | story | single doc |
+| `stories/*.yaml` | story | single doc; optional `band` (lowercase grading band consumed only by `tools/qa_stories.py`; when absent the tool falls back to the id third segment `<lang>.story.<band>.<slug>` — packs whose ids carry no band segment set the key; engine-ignored; derivation record: `state/evidence/FIX-JA-STORIES-QA-BAND-001/band-derivation.md`) |
 | `media/manifest.jsonl` | media-asset | one per line |
 | `media/*.wav` | (binary asset; exactly one manifest row; **gitignored** — produced by `scripts/generate-pack-audio.py`, never hand-placed) | — |
 | `world/environments.jsonl` | environment | one per line; optional (ADR-0018) |

@@ -1,0 +1,63 @@
+# FIX-JA-STORIES-QA-BAND-001 — lane gate battery (LANE tier, touched packages only)
+
+Worked on main at HEAD c9c6726a (board t_cfd94e72), 2026-12-14. No test or
+gate script was edited to make a gate pass; the tool change IS the card.
+
+## LEG 0 — pack-script measurement (card decision 3, the gate predicate input)
+    ja sentences=1090 with-cyrillic=0
+The vocab/new-lemma + stress sections of tools/qa_stories.py are
+RU-morphology machinery (Cyrillic-only WORD_RE token class, pymorphy3 RU
+task data). Zero Cyrillic across all 1090 ja sentence rows -> those
+sections can never count a token on ja text. They are now gated off per
+pack script with a named `sections_skipped` NOTE per story (a no-op check
+must be named, not silent). Structural checks + band/budget resolution
+stay active for every pack.
+
+## LEG 1 — acceptance: ja run exit 0 with per-story bands shown
+    $ ./.venv/bin/python tools/qa_stories.py --pack languages/ja-JP
+    PASS at-the-shop (a2)   [NOTE sections_skipped]
+    PASS first-day  (a1)    [NOTE sections_skipped]
+    PASS my-day     (a1)    [NOTE sections_skipped]
+    3 stories, 0 FAIL: []
+    JA_EXIT=0
+Band values DERIVED per state/evidence/FIX-JA-STORIES-QA-BAND-001/band-derivation.md
+(hosting unit -> goal_id -> goals.yaml band, the pool_census.py ja-chain
+mapping; frontier-most on spans; machine record sim/ja-band-derivation.json).
+
+## LEG 2 — acceptance: ru run stays green, byte-identical banding
+    $ ./.venv/bin/python tools/qa_stories.py --pack languages/ru-RU
+    20 stories, 0 FAIL: []
+    RU_EXIT=0
+Before/after comparison: HEAD (c9c6726a) output captured pre-edit vs post-edit
+output -> diff clean (RU_OUTPUT_BYTE_IDENTICAL). ru story docs set no band
+key, so band resolution falls back to the id third segment exactly as before;
+the unknown_band ERROR safety net stays armed (pinned by unit test).
+
+## LEG 3 — regression pins (scripts/test_qa_stories.py — did not exist at HEAD)
+    $ ./.venv/bin/python -m unittest scripts/test_qa_stories.py -v
+    5 tests: band fallback from id segment; explicit band key wins over id;
+    no-band-anywhere still FAILs unknown_band; non-Cyrillic pack names the
+    skip; Cyrillic pack runs the sections.
+    OK (5/5), UNIT_EXIT=0
+Substitution note: the card acceptance names this unittest conditionally
+("if such tests exist — grep first"); grep at HEAD found none, so a minimal
+pin file was ADDED on this card (AGENTS.md: every feature change includes
+the narrowest useful automated test). Repo venv python required (pymorphy3).
+
+## LEG 4 — Rust lane gates (schemas/ is include_str!-embedded in lts-langpack)
+Raw log: rust-gates.log (this dir), run as systemd-run user unit
+lts-fix-ja-band-gates:
+    cargo fmt --all --check                          FMT_EXIT=0
+    cargo clippy -p lts-langpack --all-targets -- -D warnings   CLIPPY_EXIT=0
+    cargo test -p lts-langpack                       TEST_EXIT=0
+    totals: 162 passed / 0 failed (per-suite "test result: ok" x18)
+This battery is the schema gate: validate.rs validates the REAL
+languages/ja-JP + languages/ru-RU packs (stories included) against the
+embedded schemas/v0.2/story.schema.json in both Scaffold and Install modes,
+so the new optional `band` key + the three band-bearing ja story docs are
+validated by the merge-blocking suite.
+
+## Full raw outputs
+- gate-battery-run.log (python legs verbatim), gate-battery.sh (repro script)
+- rust-gates.log (verbatim fmt/clippy/test output)
+- sim/ja-band-derivation.json (per-sentence band derivation, machine-readable)
