@@ -1619,7 +1619,6 @@
 {"id": "ja.lex.formal2.houkokusho", "words": [{"w": "ほうこくしょ", "s": 0.0, "e": 0.56}]}
 {"id": "ja.lex.play2.fuyu", "words": [{"w": "ふゆ", "s": 0.0, "e": 0.48}]}
 {"id": "ja.lex.play2.hana", "words": [{"w": "はな", "s": 0.0, "e": 0.38}]}
-{"id": "ja.lex.formal2.iansho", "words": [{"w": "いあんしょ", "s": 0.0, "e": 0.36}]}
 {"id": "ja.lex.play2.hara", "words": [{"w": "はら", "s": 0.0, "e": 0.42}]}
 {"id": "ja.lex.play2.haru", "words": [{"w": "はる", "s": 0.0, "e": 0.42}]}
 {"id": "ja.lex.play2.hashi", "words": [{"w": "はし", "s": 0.24, "e": 0.98}]}

@@ -6,7 +6,7 @@ summary: B2 language for diplomatic style.
 estimated_minutes: 6
 generation_contract:
   allowed_vocab:
-  - ja.lex.formal2.iansho
+  - ja.lex.formal2.mimaijo
   - ja.lex.formal2.gankajou
   - ja.lex.formal2.chuuomimai
   - ja.lex.formal2.keijou
@@ -24,7 +24,7 @@ activities:
   modality: reading
   support_level: 5
   content_refs:
-  - ja.lex.formal2.iansho
+  - ja.lex.formal2.mimaijo
   - ja.lex.formal2.gankajou
   - ja.lex.formal2.chuuomimai
   - ja.lex.formal2.keijou
@@ -37,7 +37,7 @@ activities:
   modality: listening
   support_level: 3
   content_refs:
-  - ja.lex.formal2.iansho
+  - ja.lex.formal2.mimaijo
   - ja.lex.formal2.gankajou
   - ja.lex.formal2.chuuomimai
   - ja.lex.formal2.keijou
@@ -50,7 +50,7 @@ activities:
   modality: reading
   support_level: 2
   content_refs:
-  - ja.lex.formal2.iansho
+  - ja.lex.formal2.mimaijo
   - ja.lex.formal2.gankajou
   - ja.lex.formal2.chuuomimai
   - ja.lex.formal2.keijou
@@ -63,7 +63,7 @@ activities:
   modality: speaking
   support_level: 2
   content_refs:
-  - ja.lex.formal2.iansho
+  - ja.lex.formal2.mimaijo
   - ja.lex.formal2.gankajou
   - ja.lex.formal2.chuuomimai
   - ja.lex.formal2.keijou
