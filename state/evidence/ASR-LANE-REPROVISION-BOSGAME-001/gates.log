@@ -1,0 +1,41 @@
+# ASR-LANE-REPROVISION-BOSGAME-001 — launch-gate log (board t_2710cb5f)
+
+## Leg 0 — lane provisioning (2026-12-14 ~00:55 MST, BOSGAME = ssh bosgame, user aih, Arch, 32 cores)
+
+Pre-flight (measured this run):
+- gaming-active absent; repo HEAD 83358dfd clean.
+- BOSGAME idle: load 1.00, no generate-pack-audio procs; lts-ja2-scoped still `failed` (stale unit, no compute).
+- Banked ids verified: sim/asr-ids-ru.txt = 1,537; sim/asr-ids-ja.txt = 1,998 (wc -l).
+- Repo scripts/qa-asr.py md5 = 97effccf0dce9a80902c0b11549dffe9 (matches card).
+- WAV coverage pre-check: all 1,537 ru + all 1,998 ja ids have media/<id>.wav in the repo working tree (0 missing per pack) — no published-archive fetch needed.
+
+Provisioned:
+- rsync ~/.cache/lts-bench/whisper.cpp/ (GamingPC build, 74M) + ggml-large-v3-turbo.bin (1.6G) — SAME model as M11 baseline run, ok-rate stays comparable.
+- rsync repo languages/ru-RU/ -> ~/lts-qa/lts-m12/ru-RU/ (383M) and languages/ja-JP/ -> ~/lts-qa/lts-m12/ja-JP/ (443M) (cwd-relative --pack targets of the chain script).
+- rsync repo tmp/jmdict/jmdict-eng-3.6.2.json -> ~/lts-qa/tmp/jmdict/ (ja verdict fold rescue cache; qa-asr.py resolves it at <scripts-dir>/../tmp/jmdict/).
+- pacman -S espeak-ng = 1.52.0 (installed via owner sudo; the ru phoneme fold shells out to it).
+- venv ~/lts-qa/.venv (python 3.14.10 -m venv, env -u PYTHONPATH) + pip pykakasi -> `import pykakasi` OK.
+- scp scripts/qa-asr.py -> ~/lts-qa/scripts/ (md5 on box = 97effccf0dce9a80902c0b11549dffe9, verified equal).
+- scp asr-ids-ru.txt, asr-ids-ja.txt, m12_run_full.sh -> ~/lts-qa/lts-m12/.
+- ~/lts-qa/lts-m12/scripts.md5 written = 97effccf0dce9a80902c0b11549dffe9 (no trailing newline; chain md5 gate exits 5 on mismatch).
+- ~/lts-qa/whisper-gate.sh created: exports LD_LIBRARY_PATH=/home/aih/.cache/lts-bench/whisper.cpp/build/bin (the rsynced build's RPATH names /home/hunter/... paths that do not exist on this box) + exec whisper-cli -ng "$@".
+
+## Leg 1 — launch gate + chain launch (2026-12-14 01:02-01:06 MST)
+
+- MD5_GATE_PASS (scripts.md5 == md5 of ~/lts-qa/scripts/qa-asr.py on box).
+- whisper smoke via the gate wrapper on the first banked ru clip: transcript "Брат", exit 0 (build + libs + model work on this box).
+- PILOT-20 (head -20 asr-ids-ru.txt, exact chain command):
+  `checked=20 passed=20 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0`, LANDED rows = 20, wall 48.6 s (8 workers).
+- JA infra smoke (5 ids, pykakasi + jmdict fold path): 5 rows landed, TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0; 1 content MISMATCH (ja.contrast.palatalization.hyaku-0, heard='100…' = whisper numeric-normalization artifact class, plumbing fine).
+- LAUNCH: `systemd-run --user --unit=lts-asr-m12-r1 bash /home/aih/lts-qa/lts-m12/m12_run_full.sh`
+  invocation ID a0c48c153ed24a7eaf8f0446ad17c77f; aih Linger=yes (unit survives session teardown).
+- Post-launch verification (launch-trap rule, 01:06): unit active, pilot fast-forwarded settled rows (LANDED 20),
+  `audit start: 1537 rows x 8 workers -> asr-ru.jsonl`, **56 LANDED rows** on the full ru leg ~2 min in.
+  Rate ≈ 1,900 rows/hr -> ETA ru ≈ 50-60 min, ja ≈ 65-70 min, chain complete ≈ 03:15 MST.
+- Outputs land on BOSGAME: `~/lts-qa/lts-m12/asr-ru.jsonl`, `~/lts-qa/lts-m12/asr-ja.jsonl` (append+fsync per row, resumable);
+  unit journal carries RU_DONE/JA_DONE/CHAIN_DONE_M12 echoes (journal, not a shell redirect; marker is NOT the acceptance test).
+
+## M11 ok-rate baseline (computed from banked jsonls state/evidence/LEARNER-REVIEW-M11-001/sim/asr-{ru,ja}.jsonl)
+- M11 ru: 1344/1346 ok = 99.85%
+- M11 ja: 1627/1744 ok = 93.29%
+Model identical (ggml-large-v3-turbo), gate identical (qa-asr.py md5 97effccf0dce9a80902c0b11549dffe9) — M12 rates are directly comparable.
