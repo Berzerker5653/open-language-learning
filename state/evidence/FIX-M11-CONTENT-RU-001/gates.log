@@ -1,0 +1,107 @@
+FIX-M11-CONTENT-RU-001 — closeout lane gates (TAKEOVER-FIX-M11-CONTENT-RU-001-A, board t_f185d44d)
+Run: 2026-12-13 23:05–23:20 MST, repo /home/hunter/game-dev/LTS, branch main
+HEAD under test for every gate below: da8b7bcc83e77d2a607b775ea93989189c90abf2
+Tracked working tree at gate time: clean (`git status --short` showed only untracked
+evidence dirs belonging to other cards: ADVERSARIAL-UX-2026-12-12/-13,
+LEARNER-REVIEW-M12-001 — never staged, never touched).
+
+TIER: LANE tier, scoped to the touched packages (lts-langpack + lts-desktop) plus the
+content gates this card names. No full workspace sweep (release tier only).
+`cargo fmt`/`cargo clippy` were NOT run: this closeout commits no code (evidence +
+ledger only), so there is nothing for them to gate.
+NO RE-BAKE was performed: all three target wavs already carried the corrected manifest
+shas at HEAD (the card's "do NOT re-bake" rule); the bake work landed in ff18cc08.
+
+== 1. qa_stories (pack content QA) ===================================== rc 0
+  cmd: .venv/bin/python tools/qa_stories.py                       (23:13:19)
+  out: 20 stories, 0 FAIL: []
+       (WARN lines only — low_mark_ratio / no_stress_marks / stress_unverified
+        story-level advisories; WARNs are not gate failures. Cross-run delta against
+        LEARNER-REVIEW-M11's qa_stories run was NOT measured here: not claimed.)
+
+== 2. RU stress-vs-paradigm gate (the gate this fix rides) ============= rc 0
+  cmd: .venv/bin/python scripts/check-ru-stress-paradigm.py --check  (23:13:21)
+  out: tokens checked: 5687  {'SUPPORTED': 4977, 'UNVERIFIED': 623, 'SUSPECT': 45, 'VERIFIED': 42}
+       gate OK: 0 new violations (0 allowlisted)
+  cmd: .venv/bin/python scripts/test_check_ru_stress_paradigm.py    (re-run, 1.2 s)
+  out: gate OK: 0 new violations (0 allowlisted)
+       unit tests OK
+       table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+       PASS: ru stress-vs-paradigm gate
+  PITFALL RECORDED: `python -m unittest scripts/test_check_ru_stress_paradigm[.py]`
+       reports "Ran 0 tests ... NO TESTS RAN" (rc 5). The file's units are plain
+       functions behind a CI-wrapper `__main__`, not TestCase classes — the rc-5 line
+       is an invocation artifact, not a repo failure. Run the wrapper as a script.
+
+== 3. langpack suite (touched package) ================================= rc 0
+  cmd: cargo test -p lts-langpack                                (23:13:21–23:13:34)
+  out: 162 passed; 0 failed; 0 ignored across 22 test targets
+       (lib 5, archive 17, audit 9, goal_ladder_gradeable 2, grammar_labels 3,
+        input_methods 3, ja_contrasts 2, ja_dependency_map 3, + remaining targets;
+        totals summed from every "test result: ok" line, zero failures)
+
+== 4. desktop test that installs the DEV PACK (install-path validators) = rc 0
+  cmd: cargo test -p lts-desktop --lib russian                   (23:13:34–23:15:12)
+  out: test result: ok. 4 passed; 0 failed; 0 ignored; 276 filtered out (92.62 s)
+       tests::comprehension_listening_runs_over_a_russian_pack_sentence ... ok
+       tests::the_russian_reference_packs_first_placement_question_builds ... ok
+       tests::russian_contrast_arrives_as_the_packs_own_pair ... ok
+       tests::russian_cyrillic_practice_unlocks_the_greetings_gate ... ok
+  WHY THIS SATISFIES THE CARD: `russian_contrast_arrives_as_the_packs_own_pair`
+       (apps/desktop/src-tauri/src/lib.rs:14473) runs
+       `lts_langpack::archive::build(<repo>/languages/ru-RU)` then
+       `archive::install(...)`, i.e. it packs and installs the dev ru tree — the
+       build refuses missing gitignored media bytes (K-90) and install runs the
+       pack validators (generation_contract allowed_vocab / content_ref family) that
+       `cargo test -p lts-langpack` does NOT cover. Green = the three edited rows
+       install clean.
+
+== 5. ru media integrity sweep (manifest provenance, whole pack) ======= measured
+  shape: python json round-trip over languages/ru-RU/media/manifest.jsonl,
+         sha256(disk wav) vs row.sha256 for every row; set-diff of media/*.wav vs rows
+  out: manifest rows 5516 | wavs on disk 5516 | sha256 mismatch 0 | missing 0 | stray wavs 0
+  the three card ids specifically (row-proof.json):
+    ru.lex.instructions.akkuratno sha 27fcb97455647aa3… 69164 B 1.44 s  gen 2026-12-03 disk MATCH
+    ru.lex.routines.vykhodnye     sha 206b2cd9083e15a2… 65324 B 1.36 s  gen 2026-12-03 disk MATCH
+                                    (the false-provenance sha a6569d2f… is GONE from the row)
+    ru.sent.sup.services.06       sha 906e405c9b9aa3c5… 207404 B 4.32 s gen 2026-12-03 disk MATCH
+
+== 6. row-level defect-surface proof (the acceptance requirement) ====== ZERO
+  scope: every HEAD blob under languages/ matching *.jsonl (245 files), read from a
+         DETACHED WORKTREE at HEAD (git worktree add --detach HEAD; removed --force after).
+         Only SERVED fields counted (text/readings/forms/cloze_targets/gloss/words[].w);
+         notes/provenance annotations are historical records, not served surfaces.
+  old `а́ккуратно` (akkuratno old stress)      : served-field hits 0
+        annotation-only mentions 2: languages/ru-RU/lexicon/instructions.jsonl:33 (.notes)
+                                          languages/ru-RU/media/manifest.jsonl:1197 (.notes)
+        — both are the FIX-M11 annotation quoting the value it replaced ("fixed а́ккуратно ->
+          аккура́тно"), i.e. the fix record itself, not a surface a learner can be served.
+  old `выхо́дные` (vykhodnye old plural stress): served-field hits 0
+        annotation-only mention 1:  languages/ru-RU/media/manifest.jsonl:2376 (.notes, same shape)
+  old `Посылку пришли` (broken sentence prefix): 0 hits ANYWHERE under languages/ (served or note)
+  machine copy of the sweep + per-row values: row-proof.json (this directory)
+  ASR round-trip of the three re-takes (attempt-1 residue, now committed):
+        ok 3/3 — ratios 1.00 (akkuratno), 1.00 (vykhodnye, pass@1 no rescue), 0.98 (services.06)
+  karaoke timing note (measured, non-blocking): vykhodnye words.jsonl e=1.12 is the measured
+        speech end (ffmpeg silencedetect: silence 1.120→1.360 s of a 1.36 s container);
+        akkuratno e=1.44 sits at its container end while speech ends 1.165 s. Both defensible;
+        flagged so a later lane does not "fix" the pair into a wrong number.
+
+== 7. validate_handoff (ledger gate) =================================== ledger commit
+  cmd: python3 tools/validate_handoff.py --require-explicit-ledger-records
+  The validator must run AFTER the task-state flip (that flip is what points
+  `evidence` at the files in this directory), so its result line is appended to THIS
+  file inside the ledger commit, and repeated in
+  ledger-close-takeover-t_f185d44d.md.
+
+== RESIDUE DISPOSITION ==
+state/evidence/FIX-M11-CONTENT-RU-001/ was created untracked by attempt 1 and was
+swept into main by ff18cc08 (git log --follow on the dir returns ff18cc08 only).
+This closeout keeps its two files (asr-final.jsonl, bestof-vykhodnye.jsonl — they are
+the ASR/best-of proof cited above) and adds fix-records.md, row-proof.json, gates.log
+and the ledger close record on top. Nothing under this dir was deleted.
+
+== NOT IN SCOPE (unchanged, owner-gated) ==
+The published ru archive still carries the PRE-RETAKE bytes for these three ids; a
+republish is an owner decision (REL-001). This card published nothing, tagged nothing,
+uploaded nothing, and touched no published pack.

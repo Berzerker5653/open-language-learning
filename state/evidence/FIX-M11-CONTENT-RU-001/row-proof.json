@@ -1,0 +1,113 @@
+{
+  "task": "FIX-M11-CONTENT-RU-001",
+  "closeout": "TAKEOVER-FIX-M11-CONTENT-RU-001-A board t_f185d44d",
+  "measured_at_utc": "2026-12-14T06:17:27+00:00",
+  "head_sha": "da8b7bcc83e77d2a607b775ea93989189c90abf2",
+  "rows_landed_via": "ff18cc08 (JA-MEDIA-BAKE-001 lane commit; planner directive on t_e05278ca 2026-12-13 04:40 + 16:50)",
+  "ru_pack_version_at_head": "0.2",
+  "rows": [
+    {
+      "id": "ru.lex.instructions.akkuratno",
+      "file": "languages/ru-RU/lexicon/instructions.jsonl",
+      "served_text_at_head": "аккура́тно",
+      "fix_annotation_in_row_notes": true,
+      "manifest_text": "аккура́тно",
+      "manifest_sha256": "27fcb97455647aa361e9f348bfaf954f3b300ac9c81ddeb94002e4b652156988",
+      "manifest_bytes": 69164,
+      "manifest_seconds": 1.44,
+      "manifest_generated": "2026-12-03",
+      "disk_sha256": "27fcb97455647aa361e9f348bfaf954f3b300ac9c81ddeb94002e4b652156988",
+      "wav_sha_matches_manifest": true,
+      "words_jsonl": [
+        {
+          "w": "аккура́тно",
+          "s": 0.0,
+          "e": 1.44
+        }
+      ]
+    },
+    {
+      "id": "ru.lex.routines.vykhodnye",
+      "file": "languages/ru-RU/lexicon/routines.jsonl",
+      "served_text_at_head": "выходны́е",
+      "fix_annotation_in_row_notes": false,
+      "manifest_text": "выходны́е",
+      "manifest_sha256": "206b2cd9083e15a29d0018dffda122d4d8c42fd78b2f4d260efdb73965d05890",
+      "manifest_bytes": 65324,
+      "manifest_seconds": 1.36,
+      "manifest_generated": "2026-12-03",
+      "disk_sha256": "206b2cd9083e15a29d0018dffda122d4d8c42fd78b2f4d260efdb73965d05890",
+      "wav_sha_matches_manifest": true,
+      "words_jsonl": [
+        {
+          "w": "выходны́е",
+          "s": 0.0,
+          "e": 1.12
+        }
+      ]
+    },
+    {
+      "id": "ru.sent.sup.services.06",
+      "file": "languages/ru-RU/sentences/supply-2026-11-30.jsonl",
+      "served_text_at_head": "Посылку привезли́ курьером, упако́вка была́ целая.",
+      "fix_annotation_in_row_notes": true,
+      "manifest_text": "Посылку привезли́ курьером, упако́вка была́ целая.",
+      "manifest_sha256": "906e405c9b9aa3c5baa79fd9e47b0da551ab053f1146ba6783d3376ceb00b409",
+      "manifest_bytes": 207404,
+      "manifest_seconds": 4.32,
+      "manifest_generated": "2026-12-03",
+      "disk_sha256": "906e405c9b9aa3c5baa79fd9e47b0da551ab053f1146ba6783d3376ceb00b409",
+      "wav_sha_matches_manifest": true,
+      "words_jsonl": "NO_KARAOKE_ROW (expected for sentence id)"
+    }
+  ],
+  "defect_string_sweep": {
+    "scope": "every HEAD blob under languages/ (*.jsonl), 245 files, served fields only (text/readings/forms/cloze/gloss/words)",
+    "old_stress_or_prefix_zero_live_surfaces": true,
+    "detail": {
+      "akkuratno_old_stress": {
+        "served_field_hits": [],
+        "annotation_only_mentions": [
+          "languages/ru-RU/lexicon/instructions.jsonl:33 id=ru.lex.instructions.akkuratno field=.notes",
+          "languages/ru-RU/media/manifest.jsonl:1197 id=ru.lex.instructions.akkuratno field=.notes"
+        ]
+      },
+      "vykhodnye_old_plural_stress": {
+        "served_field_hits": [],
+        "annotation_only_mentions": [
+          "languages/ru-RU/media/manifest.jsonl:2376 id=ru.lex.routines.vykhodnye field=.notes"
+        ]
+      },
+      "services06_broken_prefix": {
+        "served_field_hits": [],
+        "annotation_only_mentions": []
+      }
+    }
+  },
+  "media_sweep_ru": {
+    "manifest_rows": 5516,
+    "wavs_on_disk": 5516,
+    "sha256_verified_rows": 5516,
+    "mismatch": 0,
+    "missing": 0,
+    "stray_wavs": 0
+  },
+  "asr_round_trip_existing_record": [
+    {
+      "id": "ru.sent.sup.services.06",
+      "status": "ok",
+      "ratio": 0.98
+    },
+    {
+      "id": "ru.lex.instructions.akkuratno",
+      "status": "ok",
+      "ratio": 1.0
+    },
+    {
+      "id": "ru.lex.routines.vykhodnye",
+      "status": "ok",
+      "ratio": 1.0
+    }
+  ],
+  "karaoke_timing_note": "words.jsonl e is the measured speech end, not the padded container length: vykhodnye speech ends 1.120 s (ffmpeg silencedetect: silence 1.120-1.360) and karaoke e=1.12 while manifest seconds=1.36; akkuratno speech ends 1.165 s, karaoke e=1.44 (clip end). Both non-blocking; recorded so the pair is never 'fixed' wrongly."
+}
