@@ -4894,13 +4894,15 @@
       ]
     },
     "APP-SPLIT-003I": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-14",
-      "notes": "READY 2026-12-14 planner pass. Ninth budgeted pure-move slice of the parked parent APP-SPLIT-001 (board t_eaf1b4d4 stays triage - attempts capped, do not promote). Measured live at HEAD d6d6a291: App.tsx 3658 lines (5336 at parent open; 003A-H landed eight slices). Pick-by-measurement instruction - no stale slice names. Contract: state/notes/APP-SPLIT-003I.md. Board card lts-APP-SPLIT-003I (t_861e19da).",
+      "notes": "DONE 2026-12-14 worker run (board t_861e19da). Ninth budgeted pure-move slice of APP-SPLIT-001: pick-by-measurement ranked eight candidate clusters by movable statement lines; the scenario session family won at 122 (story/reader 112, progress+writing 111, placement 102, settings/audio-device 95, pack/catalog 90, kanji 84, shadowing 57). openScenarios/startScenario/attemptScenario/supportScenario/recoveryScenario/transferScenario/transferAnswerScenario/finishScenario moved to apps/desktop/src/app/scenario-wiring.ts behind ScenarioWiringDeps; App.tsx keeps every hook, all six scenario state slots and one delegating hoisted wrapper per handler. All 8 bodies byte-identical modulo the dedent and the deps destructure (reproducible state/evidence/APP-SPLIT-003I/verify_pure_move.py, 8/8 exact). No source-text pin covered the moved handlers (test tree + journeys swept), so nothing was re-pinned and no pin weakened; no journey drives the scenario surface. App.tsx 3658 -> 3592 lines (-66). Gates: tsc clean (module in program); full desktop vitest 87 files / 747 tests as one checkpoint (same counts as the 003H baseline); eslint + prettier clean; no Rust touched. Code 9a46faf7.",
       "evidence": [
-        "state/notes/APP-SPLIT-003I.md"
-      ]
+        "state/evidence/APP-SPLIT-003I/gates.log",
+        "state/evidence/APP-SPLIT-003I/pure-move-proof.txt"
+      ],
+      "summary": "Scenario wiring slice extracted pure-move from App() into apps/desktop/src/app/scenario-wiring.ts (8 handlers behind ScenarioWiringDeps; App.tsx keeps every hook). App.tsx 3658 -> 3592 lines; 8/8 moved bodies proven byte-identical modulo the deps plumbing; tsc clean; vitest 87 files / 747 tests."
     },
     "ARCH-HOTSPOT-2026-12-14": {
       "status": "ready",
