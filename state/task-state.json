@@ -1,8 +1,22 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-14",
-  "active_task": null,
+  "active_task": "FIX-SEC-AUDIT-SERDE-001",
   "tasks": {
+    "FIX-SEC-AUDIT-SERDE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-14",
+      "notes": "IN PROGRESS 2026-12-14 (board t_32232701), worked in a single run. Acceptance 1 met: cargo audit --deny warnings exits 0 from the repo root after a Cargo.lock-only re-pin (commit d6d6a291) - serde_json 1.0.151 to 1.0.157 (clears RUSTSEC-2026-0649/-0650/-0659, all published 2026-12-06, all on the untrusted third-party pack JSONL path), serde/serde_core/serde_derive 1.0.229 to 1.0.230 (229 yanked), pin-project-lite 0.2.17 to 0.2.19 (217 and 218 both yanked); every target version confirmed against index.crates.io yank flags rather than assumed, and the diff is exactly five crate entries. Zero ids added to the allow-list. Allow-list hygiene measured per id (the card's premise that the six October ids no longer resolve is FALSE - cargo-audit never prints ignored advisories, so absence from the scan proves nothing): cargo tree still resolves all six and dropping each ignore line flips the gate to exit 1 with that advisory firing, so seven of eight entries are load-bearing and stay; only RUSTSEC-2026-0381 (webpki-roots 0.26.11) is dead because upstream adopted this repo's own rationale and the advisory now ships unaffected = [\"= 0.26.11\"] - that one id pruned with the reasoning preserved as a dated comment, making the gate strictly stricter. No Cargo.toml requirement change (the existing carets already permit the patched releases and cargo-audit scans Cargo.lock). Gate integrity: no test, gate script or workflow edited, reordered or skipped; the ci.sh battery itself is unchanged. Acceptance 2 and 3 (lane gates + full bash scripts/ci.sh to CI OK) were measured by that battery as systemd user unit lts-sec-audit-cish - see the card notes status block and gates.log section 5 for the outcome. Out of scope and untouched: ci.yml, scripts/ci.sh, the owner-gated archive-drift republish (REL-001), the green pnpm audit leg. No publish, no tag, no version bump, no push without owner go.",
+      "evidence": [
+        "state/notes/FIX-SEC-AUDIT-SERDE-001.md",
+        "state/evidence/FIX-SEC-AUDIT-SERDE-001/gates.log",
+        "state/evidence/FIX-SEC-AUDIT-SERDE-001/audit-before.log",
+        "state/evidence/FIX-SEC-AUDIT-SERDE-001/audit-after.log",
+        "state/evidence/FIX-SEC-AUDIT-SERDE-001/allowlist-hygiene.log",
+        "state/evidence/FIX-SEC-AUDIT-SERDE-001/audit-unignored-all.log"
+      ]
+    },
     "FIX-JA-SURU-VS-POS-TAXONOMY-001": {
       "status": "done",
       "attempts": 1,

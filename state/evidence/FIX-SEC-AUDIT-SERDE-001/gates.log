@@ -1,0 +1,160 @@
+GATE LOG — FIX-SEC-AUDIT-SERDE-001
+Board: t_32232701 (lts). Repo /home/hunter/game-dev/LTS, branch main.
+Every number below was read from the command output in this session; nothing is
+recalled from the filing card.
+
+================================================================================
+1. BEFORE — fresh baseline at this run's HEAD, not the parent's log
+================================================================================
+HEAD: 9ea70474 (tree clean; no sibling WIP in the lane's files)
+Command: cargo audit --deny warnings      exit code: 1
+Banked verbatim: audit-before.log
+
+  Crate:     serde_json   Version: 1.0.151
+    ID: RUSTSEC-2026-0649  Deserializing RawValue from Map skips JSON validation
+    ID: RUSTSEC-2026-0650  Parsing Value from untrusted input can overflow stack
+    ID: RUSTSEC-2026-0659  Deserialization of `bool` in a map key can produce
+                           non-UTF-8 error message
+  Crate: pin-project-lite 0.2.17   Warning: yanked
+  Crate: serde 1.0.229            Warning: yanked
+  Crate: serde_core 1.0.229       Warning: yanked
+  Crate: serde_derive 1.0.229     Warning: yanked
+
+  error: 3 vulnerabilities found!
+  error: 4 denied warnings found!
+
+Identical to the parent card's banked section, so the pre-state is reproducible
+at 9ea70474 and not an artifact of a stale lock.
+
+================================================================================
+2. THE RE-PIN — versions confirmed against the sparse index, not assumed
+================================================================================
+index.crates.io release tails (yank flags read from the index, the same data
+cargo resolves against):
+
+  serde_json       ...1.0.155 ok  1.0.156 ok  1.0.157 ok          (total 189)
+  serde            ...1.0.228 ok  1.0.229 YANKED  1.0.230 ok      (total 317)
+  serde_core       ...1.0.228 ok  1.0.229 YANKED  1.0.230 ok      (total  11)
+  serde_derive     ...1.0.228 ok  1.0.229 YANKED  1.0.230 ok      (total 272)
+  pin-project-lite 0.2.16 YANKED  0.2.17 YANKED  0.2.18 YANKED  0.2.19 ok
+                                                                   (total  33)
+
+Commands (each with --precise so nothing unrelated drifts):
+  cargo update --precise 1.0.157 -p serde_json     -> serde_json 1.0.151 -> 1.0.157
+  cargo update --precise 1.0.230 -p serde          -> serde/serde_core/serde_derive
+                                                       1.0.229 -> 1.0.230
+  cargo update --precise 1.0.230 -p serde_core     -> (already moved, version-locked)
+  cargo update --precise 1.0.230 -p serde_derive   -> (already moved, version-locked)
+  cargo update --precise 0.2.19 -p pin-project-lite -> 0.2.17 -> 0.2.19
+
+Cargo.lock diff is exactly five crate entries and nothing else:
+  Cargo.lock | 20 ++++++++++----------
+  1 file changed, 10 insertions(+), 10 deletions(-)
+  -0.2.17 -> +0.2.19 | -1.0.229 -> +1.0.230 (x3) | -1.0.151 -> +1.0.157
+
+No Cargo.toml requirement change (the existing carets already permit these),
+no allow-list addition, no project version bump, no tag.
+Commit: d6d6a291 fix(deps): re-pin serde_json, serde trio and pin-project-lite
+off advisory/yanked builds (FIX-SEC-AUDIT-SERDE-001)
+
+================================================================================
+3. AFTER — acceptance 1
+================================================================================
+Command: cargo audit --deny warnings      exit code: 0
+Banked verbatim: audit-after.log (full body is the four informational header
+lines — the gate prints no findings block when the scan is clean)
+
+      Loaded 1645 security advisories (from /home/hunter/.cargo/advisory-db)
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+
+Independent confirmation that the yanked warnings are gone and not merely
+ignored: the allow-list was switched fully OFF in a detached worktree at lock
+d6d6a291 and the scan reported 7 findings, ALL of them "unmaintained"-class
+warnings, ZERO yanked warnings and ZERO vulnerabilities (audit-unignored-all.log):
+
+  Crate: lines: 7        error: 7 denied warnings found!
+  Warning: yanked hits: 0
+  firing ids: RUSTSEC-2024-0370, RUSTSEC-2024-0429, RUSTSEC-2024-0449,
+              RUSTSEC-2026-0370, RUSTSEC-2026-0371, RUSTSEC-2026-0372,
+              RUSTSEC-2026-0543
+
+Since turning ignores off can only ADD findings, zero yanked hits with the
+allow-list off proves the re-pin cleared all four yanked warnings regardless of
+any allow-list content.
+
+================================================================================
+4. ALLOW-LIST HYGIENE — measured per id, one dead entry pruned
+================================================================================
+Two independent measurements, both at lock d6d6a291.
+
+(a) Graph reachability (allowlist-graph-reachability.log)
+    cargo tree --workspace -i <crate>
+      proc-macro-error  1.0.4        -> RESOLVES
+      unsafe-libyaml    0.2.11       -> RESOLVES
+      zbus_names        4.3.4        -> RESOLVES
+      zvariant          5.15.0       -> RESOLVES
+      zvariant_derive   5.15.0 (proc-macro) -> RESOLVES
+      glib              0.18.5       -> RESOLVES
+      chrono            0.4.45       -> warning: nothing to print  (lockfile-only
+                                        candidate via serde_with; cargo-audit
+                                        scans Cargo.lock, so the advisory fires)
+      webpki-roots      0.26.11 and 1.0.10 both in the lock and in the graph
+
+    This already disproves the card body's premise that the six October ids "no
+    longer resolve".
+
+(b) Per-id drop matrix (allowlist-hygiene.log + audit-drop-<ID>.log x8). In a
+    detached worktree, delete exactly one ignore line at a time and re-run
+    `cargo audit --no-fetch --deny warnings`:
+
+      RUSTSEC-2024-0370  exit=1  fires RUSTSEC-2024-0370  -> LOAD-BEARING (keep)
+      RUSTSEC-2024-0449  exit=1  fires RUSTSEC-2024-0449  -> LOAD-BEARING (keep)
+      RUSTSEC-2026-0371  exit=1  fires RUSTSEC-2026-0371  -> LOAD-BEARING (keep)
+      RUSTSEC-2026-0370  exit=1  fires RUSTSEC-2026-0370  -> LOAD-BEARING (keep)
+      RUSTSEC-2026-0372  exit=1  fires RUSTSEC-2026-0372  -> LOAD-BEARING (keep)
+      RUSTSEC-2024-0429  exit=1  fires RUSTSEC-2024-0429  -> LOAD-BEARING (keep)
+      RUSTSEC-2026-0543  exit=1  fires RUSTSEC-2026-0543  -> LOAD-BEARING (keep)
+      RUSTSEC-2026-0381  exit=0  fires nothing            -> DEAD (pruned)
+
+    Why the one dead entry is dead, from the advisory itself:
+    ~/.cargo/advisory-db/crates/webpki-roots/RUSTSEC-2026-0381.md now carries
+    `unaffected = ["= 0.26.11"]` and the text "The webpki-roots 0.26.11
+    compatibility package contains no independent trust store and re-exports the
+    roots from its separately resolved 1.x dependency." That is precisely the
+    rationale this repo recorded in November, adopted upstream — so the ignore is
+    now dead bookkeeping.
+
+    Action taken: the id line was removed and the reasoning preserved as a dated
+    PRUNED comment in .cargo/audit.toml (knowledge kept, gate made stricter).
+    Post-prune verification: TOML parses, ignore list is 7 entries
+    [2024-0370, 2024-0449, 2026-0371, 2026-0370, 2026-0372, 2024-0429,
+    2026-0543], and `cargo audit --no-fetch --deny warnings` exits 0.
+    Nothing was added to the allow-list on this card; one dead id was removed
+    with this file as its measured rationale.
+
+================================================================================
+5. RESUME POINT — full local bash scripts/ci.sh battery (acceptance 2 + 3)
+================================================================================
+Started as systemd user unit lts-sec-audit-cish (script
+/home/hunter/.hermes/cache/scratch/lts-sec-audit-cish.sh), full output
+redirected INSIDE the unit to this dir's ci-sh-run.log. Stages observed at the
+time of writing: "== rust: format ==" PASS, "== rust: clippy ==" PASS
+(Finished dev profile in 1m 10s), "== packs: media ==" both packs already
+valid, "== rust: test ==" running.
+
+If this section is still a placeholder, fill it with exactly:
+  grep -E '^== |^CI_EXIT' state/evidence/FIX-SEC-AUDIT-SERDE-001/ci-sh-run.log
+  tail -40 state/evidence/FIX-SEC-AUDIT-SERDE-001/ci-sh-run.log
+  systemctl --user is-active lts-sec-audit-cish
+and, if a stage failed, the first error block above the failure (never a bare
+tail of the window — capture with grep -E '^error' -A14).
+
+================================================================================
+6. validate_handoff + gate-integrity statement
+================================================================================
+(append at close)
+
+Gate integrity: no test, gate script, workflow or lint rule was edited,
+weakened, reordered or skipped on this card. The only config change is the
+removal of one proven-dead advisory id from the allow-list, which makes the
+gate stricter, and its proof is section 4.
