@@ -1,0 +1,7 @@
+[1] four per-file item() builders at 92bd1a8b: sha256 6a665e1f233e (x4)
+[2] shared defaults: 7 fields, identical to the per-file copy except
+    source_citation: {'source_citation': ('"ru.lesson.first"', '"lesson-first"')}
+[3] all four test files alias the shared exports; no per-file builder remains
+[4] no unused MineItem/MineDraft type import in any test file
+PROVEN: value-identical fixture move, one documented token change.
+proof exit=0

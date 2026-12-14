@@ -1,0 +1,144 @@
+# ARCH-HOTSPOT-2026-12-14 — planner 4c architecture hygiene pass
+
+Board card t_345a9973 (idempotency key lts-ARCH-HOTSPOT-2026-12-14).
+Repo /home/hunter/game-dev/LTS, branch main. Base HEAD at start: 92bd1a8b
+(tree clean; no other lane WIP). No gaming flag. Contract:
+state/notes/ARCH-HOTSPOT-2026-12-14.md.
+
+## 1. Churn ranking (14 days, product files only)
+
+Command shape (per the contract):
+
+    git log --numstat --since='14 days' --pretty=format:COMMIT %H
+
+filtered to paths starting with apps/ | packages/ | data-server/ and
+excluding state/, docs/, languages/, node_modules/, target/, dist/.
+`commits` = file touches, `lines` = added+deleted. Window measured
+2026-12-14; 158 commits in the window, 22 product files touched.
+
+    commits    lines  file
+         3      556  apps/desktop/src/App.tsx                 <- SKIPPED (APP-SPLIT-003I lane owns it)
+         2      191  apps/desktop/src/mywords-add-hint.test.tsx   <- HOTSPOT FIXED (see 2)
+         2       44  apps/desktop/src/words.tsx                <- MineItem schema owner (see 2)
+         2       31  apps/desktop/src/loading-feel.test.tsx
+         2       30  apps/desktop/src/path-node-fixture.ts     <- the 12-03 fix, healthy
+         2       30  apps/desktop/src/home.test.tsx
+         1      539  apps/desktop/src/app/onboarding-wiring.ts   (APP-SPLIT-003H slice)
+         1      237  apps/desktop/src/app/scenario-wiring.ts     (APP-SPLIT-003I slice)
+         1      172  apps/desktop/src-tauri/src/lib.rs          <- shared-tree giant, per card: no Rust split here
+         1       22  apps/desktop/src-tauri/Info.plist
+         1       21  apps/desktop/src/path-view-tap.test.tsx
+         1       21  apps/desktop/src/path-view.test.tsx
+         1       15  packages/ui/src/styles.css                <- 12-03 residual, still open (see 4)
+         1       14  apps/desktop/src/speech-readiness.tsx
+         1       12  apps/desktop/src/home.tsx
+         1       10  apps/desktop/src/memory-stats.tsx
+         1        9  apps/desktop/src/language.tsx
+         1        6  apps/desktop/src/empty-states.test.tsx
+         1        6  apps/desktop/src/memory-stats.test.tsx
+         1        5  apps/desktop/src-tauri/src/explain.rs
+         1        5  apps/desktop/src/word-timing.ts
+         1        3  apps/desktop/src-tauri/tauri.conf.json
+
+Ranking note: the window is quiet (max 3 touches/file) because APP-SPLIT-003
+slices land as single commits. The duplication scan therefore drove the pick,
+not the touch count alone: a 12-line identical block living in four files is a
+maintenance multiplier regardless of how many times it was touched.
+
+## 2. Hotspot fixed: the MineItem panel fixture, byte-identical x4
+
+Scan (sliding-window identical-line-block detector over apps/desktop/src,
+>=12 non-trivial lines, cross-file matches only) found the largest cluster in
+the My Words test family. Proof runner: `verify_fixture_parity.py <base-sha>`
+in this directory; measured output at base 92bd1a8b:
+
+    [1] four per-file item() builders at 92bd1a8b: sha256 6a665e1f233e (x4)
+
+Pre-fix copies (identical builder + DAY constant + empty MineDraft):
+
+    src/mywords-undo.test.tsx:16-29
+    src/mywords-add-compact.test.tsx:25-38
+    src/mywords-add-hint.test.tsx:29-43          (the draft alias is `emptyDraft` here)
+    src/mywords-feel.test.tsx:44-57
+
+Why this is the entanglement (same mechanism the 12-03 pass named for
+UnitPathNode): `MineItem` grew `context_sentence_id`/`context_sentence` under
+VOCAB-BUILDER-001, so every schema growth needs four synchronized edits — and
+`words.tsx` (the schema owner, rank 3) plus `mywords-add-hint.test.tsx` (rank 2)
+are the top two product files in the window besides the App.tsx slice ladder.
+
+Fix (pure fixture move, same shape as path-node-fixture.ts / 2f0d7c4b):
+one shared module `apps/desktop/src/mine-fixture.ts` exporting
+`mineItemFixture`, `emptyMineDraft`, `DAY`; each test file keeps its local
+names through a two-line alias (`const item = mineItemFixture;` /
+`const draft = emptyMineDraft;`), so every call site and every assertion is
+untouched. Diff: 5 files, +53 / -67 (the shared module is 37 lines; the four
+test files lost 67 lines and gained 16 — zero `expect(` lines removed).
+
+The ONE deliberate value difference, and why it is not a behavior change:
+`source_citation` is `"lesson-first"` in the shared builder where the per-file
+copies said `"ru.lesson.first"`. The learner-copy audit
+(`tools/audit_learner_copy.py`, a CI gate) scans every non-`*.test.*` source
+under apps/desktop/src and flags raw content tokens — the regex family
+`[a-z]{2}([.:][a-z0-9_-]+){2,}` matches `ru.lesson.first`, so a dotted pack id
+cannot live in a shared non-test module. The 12-03 precedent handled the same
+constraint the same way (path-node-fixture.ts `unit_id: "unit-test-node"`
+where the copies said `ru.unit.x`). No assertion reads the string: the only
+surface that renders it is the review card's `Met in: {source_citation}`
+notice (words.tsx:234) and a repo-wide grep for `Met in` over
+apps/desktop/src + packages/ui/src returns that one line and nothing else.
+The four files that legitimately carry a dotted citation for their own pin
+(loading-feel, session-chrome, rtl-direction) keep their own literals in their
+own test files and are untouched.
+
+## 3. Lane gates (FE tier; no Rust file touched, so no cargo gates)
+
+    npx tsc --noEmit                     exit 0                      (apps/desktop)
+    npx vitest run                       87 files / 747 tests passed  9.42s
+    baseline: pure HEAD 92bd1a8b         87 files / 747 tests passed  (identical set,
+                                         measured by checking the four files back out
+                                         and re-running — same file and test counts)
+    npx prettier --check <5 files>       exit 0 ("All matched files use Prettier code style!")
+    npx eslint <5 files>                 exit 0
+    python3 tools/audit_learner_copy.py  findings: 0 (63 source files scanned,
+                                         90 test files skipped, 1860 pack files)
+    python3 state/evidence/ARCH-HOTSPOT-2026-12-14/verify_fixture_parity.py 92bd1a8b
+                                         exit 0  (PROVEN: value-identical move,
+                                         one documented token change)
+
+No Rust file touched -> no cargo fmt/clippy/test leg for this lane.
+No pin weakened: zero assertion lines were edited (see the diff — the only
+touched test lines are imports and the duplicated fixture block), and the
+vitest file/test counts are unchanged against the HEAD baseline.
+
+## 4. Residuals (not fixed this pass — one-hotspot rule)
+
+1. packages/ui/src/styles.css state-block duplicates (the named candidate from
+   the 12-03 residuals) — STILL OPEN, and correctly so: measured churn this
+   window is 1 touch / 15 lines, so it is not the current churn driver, and the
+   honest fix is not small — `.btn.choice--*` / `.btn:disabled` rule bodies are
+   anchored by selector+body pins in button-affordance.test.ts and
+   drill-feel.test.ts, so any dedup must re-pin those in the same commit.
+   Concrete follow-up card for the planner:
+   `CSS-STATE-BLOCK-DEDUP-001` — "collapse the duplicated .btn.choice--* /
+   .btn:disabled state blocks in packages/ui/src/styles.css into one source of
+   truth; grep the test tree for the superseded rule-body pins
+   (button-affordance.test.ts, drill-feel.test.ts) and re-pin them to the
+   shipped contract in the SAME commit, never weaken a pin; FE tier gates +
+   a real-engine computed-style capture, because FEEL-DRILL-001 proved a
+   cascade-dead state class passes static rule-body pins."
+2. Per-file MineItem literals with DIFFERENT defaults stay per-file — they are
+   not clones of this fixture: loading-feel.test.tsx (`ru.unit.a1.food`),
+   session-chrome.test.tsx (`ja.story.demo.first-meeting` x2),
+   rtl-direction.test.tsx (`ar.story.salam#1`). Merging them would flatten
+   per-pin pack/context variety into one default and weaken the pins.
+3. journeys/harness.tsx local element-type mirrors (12-03 residual 2) —
+   deliberate decoupling, unchanged verdict, no action.
+4. lib.rs (172 lines churn this window, the known shared-tree giant) — the
+   Rust-side wire/command extraction analogue stays planner material; far
+   beyond a 4c card's budget (12-03 residual 3, still true).
+5. The My Words panel prop bundles (undo/feel `panel`/`panelProps`,
+   add-compact, add-hint `Host`) are near-duplicates but not byte-identical —
+   they carry different item lists and different handler spy wiring per pin.
+   Folding them needs its own measurement of what each pin actually varies;
+   noted, not fixed.
