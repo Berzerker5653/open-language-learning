@@ -91,29 +91,13 @@ ALLOW = {
         "the gloss 'to get on; to board' — not the ai-screening corruption "
         "class. Ledgered observation, kept. "
         "state/evidence/FIX-M1-CONTENT-JA-001/defects-extension.md",
-    # --- the two V1 exemptions added by FIX-JA-KANA-DRIFT-ALLROWS-001. Each is
-    # V1-scoped by construction (neither row has a -masu slug, so neither can
+    # --- the V1 exemption added by FIX-JA-KANA-DRIFT-ALLROWS-001, shrunk from
+    # two entries to one by FIX-JA-KACHOU-READING-REBAKE-001: the kachou row's
+    # declared reading+romaji were dictionary-fixed and its one clip re-taken
+    # + ASR-verified, so that row is V1-clean and its entry is gone (ratchet).
+    # What remains is V1-scoped by construction (no -masu slug, so it cannot
     # reach V2) and pinned arm-by-arm in test_ja_lexicon_check.py, so an entry
     # can never start silently covering a different, worse violation. ---
-    "ja.lex.edu.kachou":
-        "V1 drift, dictionary-adjudicated 2026-12-14, and NOT this check's "
-        "false positive: the taught word is 快調 'feeling fine' — JMdict "
-        "1200110 (adj-na/adj-no/n), whose only reading is かいちょう and whose "
-        "gloss 'good (condition); going well; fine; smooth' is this row's "
-        "gloss. The row's kanji form, kana form and gloss therefore agree; "
-        "the drifted fields are the declared kana READING かちょう and romaji "
-        "kachou, which fell into the かちょう homophone class (9 headwords — "
-        "課長 1195840 'section manager', 花鳥, 蚊帳, 加重, 家長, 佳調, 可聴, "
-        "化調, 卦兆 — none glossing 'feeling fine', none listing かいちょう as "
-        "a variant reading). It is the residue of JA-B1-003-FIX-001: review "
-        "rev-2026-11-20-b1leg-255 asked for かいちょう/快調 'feeling fine' and "
-        "rev-2026-11-21-b1legfix1-068 moved forms+gloss but left readings+romaji "
-        "behind, so the shipped clip speaks かちょう (media manifest note: "
-        "'spoken かちょう instead of written かいちょう'). The reading is what "
-        "the audio bake is fed and K-65 binds the manifest text to it, so a "
-        "reading-only fix would red the audio gate; the row fix must land with "
-        "a re-bake + ASR on the BOSGAME runtime as FIX-JA-KACHOU-READING-REBAKE-001. "
-        "Evidence: state/evidence/FIX-JA-KANA-DRIFT-ALLROWS-001/kachou-disposition.md",
     "ja.lex.functionword.ha-topic":
         "V1 drift by the letter, orthography by the fact: the topic particle "
         "is WRITTEN は and PRONOUNCED わ (JMdict ent_seq 2028920, dictionary "

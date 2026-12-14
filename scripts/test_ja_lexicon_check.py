@@ -414,14 +414,16 @@ class AllRowsKanaDrift(unittest.TestCase):
                         "a form with no script tag must not satisfy the surface arm: %r"
                         % (hard,))
 
-    # ---- the two shipped exemptions, pinned to the rule they excuse ----
+    # ---- the shipped exemptions, pinned to the rule they excuse ----
+    # (ja.lex.edu.kachou was here until FIX-JA-KACHOU-READING-REBAKE-001: the
+    # row's reading+romaji got the dictionary fix and the clip a re-take, so
+    # the row left V1's violation set and the entry shrank away.)
 
     ALLOW_RULE = {
         "ja.lex.city.todokedemasu": "V2",
         "ja.lex.health.kuukimasu": "V2",
         "ja.lex.leisure.miimasu": "V2",
         "ja.lex.transport.norimasu": "V2",
-        "ja.lex.edu.kachou": "V1",
         "ja.lex.functionword.ha-topic": "V1",
     }
 
