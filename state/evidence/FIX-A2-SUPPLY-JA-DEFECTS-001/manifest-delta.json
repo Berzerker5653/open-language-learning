@@ -1,0 +1,44 @@
+{
+  "ja.sent.a2sup.food.04": {
+    "text_changed": true,
+    "old_text": "きざむやさいはみじんきりりにしました。",
+    "new_text": "きざむやさいはみじんぎりにしました。",
+    "sha_matches_disk": true,
+    "bytes_matches_disk": true,
+    "sha_changed": true,
+    "seconds": 2.96,
+    "duration_cap": 8.95,
+    "within_cap": true,
+    "voice": "ono_anna",
+    "runtime": "qwen3-tts",
+    "generated": "2026-12-14"
+  },
+  "ja.sent.a2sup.sport.08": {
+    "text_changed": true,
+    "old_text": "せっせんのすえ、いってんてまけました。",
+    "new_text": "せっせんのすえ、いってんでまけました。",
+    "sha_matches_disk": true,
+    "bytes_matches_disk": true,
+    "sha_changed": true,
+    "seconds": 3.92,
+    "duration_cap": 8.95,
+    "within_cap": true,
+    "voice": "ono_anna",
+    "runtime": "qwen3-tts",
+    "generated": "2026-12-14"
+  },
+  "ja.sent.a2sup.shop.10": {
+    "text_changed": true,
+    "old_text": "くつしたをおてあらいでなおしました。",
+    "new_text": "くつしたをてぬいでなおしました。",
+    "sha_matches_disk": true,
+    "bytes_matches_disk": true,
+    "sha_changed": true,
+    "seconds": 2.72,
+    "duration_cap": 8.05,
+    "within_cap": true,
+    "voice": "ono_anna",
+    "runtime": "qwen3-tts",
+    "generated": "2026-12-14"
+  }
+}

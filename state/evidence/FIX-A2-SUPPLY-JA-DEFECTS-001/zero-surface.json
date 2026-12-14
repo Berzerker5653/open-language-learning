@@ -1,0 +1,523 @@
+{
+  "card": "FIX-A2-SUPPLY-JA-DEFECTS-001",
+  "board": "t_055e6abd",
+  "measured": "2026-12-14",
+  "method": {
+    "scanner": "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/tools/zero_surface_scan.py",
+    "counting_convention": "one count per (file, row, learner-facing FIELD value); notes/provenance/sources/generation excluded; a JSONL line is never matched as raw text, so no 2x double count",
+    "pack_root": "languages/ja-JP",
+    "files_scanned": 987,
+    "before_tree": "detached worktree at HEAD before this lane's edits (2c56e3cb06b4aa39e3ab5958a9575b7e76e277ea)",
+    "after_tree": "detached worktree of the fix commit (e98f8ea43b43cf4d2ff9e2f844c9dba3cc674b5e)",
+    "needles": {
+      "a2_batch_scope": 12,
+      "ledger_ja_all": 78
+    },
+    "needle_source": "parsed programmatically from LEARNER-REVIEW-M11-001/defect-ledger.md + LEARNER-REVIEW-M12-001/defect-ledger.md ja table rows (scope tier), plus all M9-M12 ja ledger strings (context tier)"
+  },
+  "scope_tier": {
+    "before_surfaces": 15,
+    "after_surfaces": 8,
+    "zero_after": {
+      "M12-D-008": {
+        "needle": "みじんきりり",
+        "surfaces_before": 2,
+        "surfaces_after": 0
+      },
+      "FRAG-12D008-みじんきりり": {
+        "needle": "みじんきりり",
+        "surfaces_before": 2,
+        "surfaces_after": 0
+      },
+      "FRAG-sport08-reading": {
+        "needle": "いってんて",
+        "surfaces_before": 2,
+        "surfaces_after": 0
+      },
+      "M12-D-009": {
+        "needle": "くつ下をお手洗いで直しました。",
+        "surfaces_before": 1,
+        "surfaces_after": 0
+      },
+      "FRAG-11D014-点点": {
+        "needle": "一点点",
+        "surfaces_before": 0,
+        "surfaces_after": 0
+      },
+      "M11-D-014": {
+        "needle": "接戦の末、一点点で______けました。",
+        "surfaces_before": 0,
+        "surfaces_after": 0
+      },
+      "M11-D-015": {
+        "needle": "接戦の末、一点点で負けました。",
+        "surfaces_before": 0,
+        "surfaces_after": 0
+      },
+      "M11-D-004": {
+        "needle": "ゴミはこがこのちかくにあります。",
+        "surfaces_before": 0,
+        "surfaces_after": 0
+      }
+    },
+    "persist_by_verdict": [
+      {
+        "row": "M11-D-008",
+        "needle": "げんきんではらうかきかれました。",
+        "file": "media/manifest.jsonl",
+        "file_path": "languages/ja-JP/media/manifest.jsonl",
+        "line": 4628,
+        "record_id": "ja.sent.a2sup.admin.15",
+        "field": ".text",
+        "count": 1,
+        "justification": "FALSE POSITIVE (fix-records.md B.3): はらう+か+きかれました (passive of 聞く); claim quoted a を the pack never served"
+      },
+      {
+        "row": "M11-D-003",
+        "needle": "まぜるやさいにはしおでしたあじをつけました。",
+        "file": "media/manifest.jsonl",
+        "file_path": "languages/ja-JP/media/manifest.jsonl",
+        "line": 4669,
+        "record_id": "ja.sent.a2sup.food.02",
+        "field": ".text",
+        "count": 1,
+        "justification": "FALSE POSITIVE (fix-records.md B.2): reading is the exact kana of the valid text; jmdict 下味【したあじ】"
+      },
+      {
+        "row": "M11-D-011",
+        "needle": "ねあげのまえにまとめかいをしました。",
+        "file": "media/manifest.jsonl",
+        "file_path": "languages/ja-JP/media/manifest.jsonl",
+        "line": 4741,
+        "record_id": "ja.sent.a2sup.shop.03",
+        "field": ".text",
+        "count": 1,
+        "justification": "FALSE POSITIVE (fix-records.md B.4): まとめ買い is a jmdict headword; rendaku advisory recorded, not a defect"
+      },
+      {
+        "row": "M11-D-005",
+        "needle": "あめがやむのをおくないでまちました。",
+        "file": "media/manifest.jsonl",
+        "file_path": "languages/ja-JP/media/manifest.jsonl",
+        "line": 4783,
+        "record_id": "ja.sent.a2sup.weather.06",
+        "field": ".text",
+        "count": 1,
+        "justification": "FALSE POSITIVE CONFIRMED on mandated re-adjudication (fix-records.md B.1): jmdict 屋内【おくない】only kana; 屋内で grammatical"
+      },
+      {
+        "row": "M11-D-008",
+        "needle": "げんきんではらうかきかれました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 15,
+        "record_id": "ja.sent.a2sup.admin.15",
+        "field": ".reading",
+        "count": 1,
+        "justification": "FALSE POSITIVE (fix-records.md B.3): はらう+か+きかれました (passive of 聞く); claim quoted a を the pack never served"
+      },
+      {
+        "row": "M11-D-003",
+        "needle": "まぜるやさいにはしおでしたあじをつけました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 56,
+        "record_id": "ja.sent.a2sup.food.02",
+        "field": ".reading",
+        "count": 1,
+        "justification": "FALSE POSITIVE (fix-records.md B.2): reading is the exact kana of the valid text; jmdict 下味【したあじ】"
+      },
+      {
+        "row": "M11-D-011",
+        "needle": "ねあげのまえにまとめかいをしました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 128,
+        "record_id": "ja.sent.a2sup.shop.03",
+        "field": ".reading",
+        "count": 1,
+        "justification": "FALSE POSITIVE (fix-records.md B.4): まとめ買い is a jmdict headword; rendaku advisory recorded, not a defect"
+      },
+      {
+        "row": "M11-D-005",
+        "needle": "あめがやむのをおくないでまちました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 170,
+        "record_id": "ja.sent.a2sup.weather.06",
+        "field": ".reading",
+        "count": 1,
+        "justification": "FALSE POSITIVE CONFIRMED on mandated re-adjudication (fix-records.md B.1): jmdict 屋内【おくない】only kana; 屋内で grammatical"
+      }
+    ]
+  },
+  "batch_rescan_tier": {
+    "purpose": "contract: re-scan the whole 185-row batch for the defect-ledger string set, do not trust the 8 ids",
+    "hits_inside_batch_file_before": [
+      {
+        "row": "M10-D-016",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 3,
+        "record_id": "ja.sent.a2sup.admin.03",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-008",
+        "needle": "げんきんではらうかきかれました。",
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 15,
+        "record_id": "ja.sent.a2sup.admin.15",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 21,
+        "record_id": "ja.sent.a2sup.admin.21",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 22,
+        "record_id": "ja.sent.a2sup.admin.22",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 34,
+        "record_id": "ja.sent.a2sup.city.09",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-003",
+        "needle": "まぜるやさいにはしおでしたあじをつけました。",
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 56,
+        "record_id": "ja.sent.a2sup.food.02",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M12-D-008",
+        "needle": "みじんきりり",
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 58,
+        "record_id": "ja.sent.a2sup.food.04",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 87,
+        "record_id": "ja.sent.a2sup.health.02",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 90,
+        "record_id": "ja.sent.a2sup.health.05",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-006",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 116,
+        "record_id": "ja.sent.a2sup.rel.16",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-011",
+        "needle": "ねあげのまえにまとめかいをしました。",
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 128,
+        "record_id": "ja.sent.a2sup.shop.03",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-030",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 130,
+        "record_id": "ja.sent.a2sup.shop.05",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M12-D-009",
+        "needle": "くつ下をお手洗いで直しました。",
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 135,
+        "record_id": "ja.sent.a2sup.shop.10",
+        "field": ".text",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 146,
+        "record_id": "ja.sent.a2sup.sport.05",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 151,
+        "record_id": "ja.sent.a2sup.sport.10",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-005",
+        "needle": "あめがやむのをおくないでまちました。",
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 170,
+        "record_id": "ja.sent.a2sup.weather.06",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 179,
+        "record_id": "ja.sent.a2sup.weather.15",
+        "field": ".reading",
+        "count": 1
+      }
+    ],
+    "hits_inside_batch_file_after": [
+      {
+        "row": "M10-D-016",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 3,
+        "record_id": "ja.sent.a2sup.admin.03",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-008",
+        "needle": "げんきんではらうかきかれました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 15,
+        "record_id": "ja.sent.a2sup.admin.15",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 21,
+        "record_id": "ja.sent.a2sup.admin.21",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 22,
+        "record_id": "ja.sent.a2sup.admin.22",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 34,
+        "record_id": "ja.sent.a2sup.city.09",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-003",
+        "needle": "まぜるやさいにはしおでしたあじをつけました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 56,
+        "record_id": "ja.sent.a2sup.food.02",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 87,
+        "record_id": "ja.sent.a2sup.health.02",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 90,
+        "record_id": "ja.sent.a2sup.health.05",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-006",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 116,
+        "record_id": "ja.sent.a2sup.rel.16",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-011",
+        "needle": "ねあげのまえにまとめかいをしました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 128,
+        "record_id": "ja.sent.a2sup.shop.03",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-030",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 130,
+        "record_id": "ja.sent.a2sup.shop.05",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 146,
+        "record_id": "ja.sent.a2sup.sport.05",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 151,
+        "record_id": "ja.sent.a2sup.sport.10",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M11-D-005",
+        "needle": "あめがやむのをおくないでまちました。",
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 170,
+        "record_id": "ja.sent.a2sup.weather.06",
+        "field": ".reading",
+        "count": 1
+      },
+      {
+        "row": "M10-D-031",
+        "needle": null,
+        "file": "sentences/a2-supply-2026-11-30.jsonl",
+        "file_path": "languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl",
+        "line": 179,
+        "record_id": "ja.sent.a2sup.weather.15",
+        "field": ".reading",
+        "count": 1
+      }
+    ],
+    "adjudication": {
+      "M10-D-006": {
+        "verdict": "FALSE POSITIVE (month-10 lane), content correct as served",
+        "reason": "needle にじかいにもくるひとがいました。 matched ja.sent.a2sup.rel.16, whose TEXT is 二次会にも来る人がいました。 — 二次会 (after-party) + dative に + も is grammatical and matches the gloss 'Some people also came to the after-party.'; the claim segmented the homograph as 二回 (frequency 'twice') where に is indeed wrong, but the served word is 二次会"
+      },
+      "M10-D-016": {
+        "verdict": "DOCUMENTED NO-CHANGE (stays by ruling; see LEARNER-REVIEW-M11-001/defect-ledger.md carried-exposure section)",
+        "reason": "surface of ja.sent.a2sup.admin.03"
+      },
+      "M10-D-030": {
+        "verdict": "DOCUMENTED NO-CHANGE (stays by ruling)",
+        "reason": "needle しちゃくしつ = the all-kana loanword surface of 試着室 in ja.sent.a2sup.shop.05 (R-6 cluster), ruled no-change"
+      },
+      "M10-D-031": {
+        "verdict": "NEEDLE ARTIFACT",
+        "reason": "the ledger served column for this row parses to the 2-character fragment きょ; it matches any reading containing きょ (8 rows) and is not a defect signal"
+      }
+    },
+    "new_real_defects_found_by_rescan": [
+      {
+        "id": "ja.sent.a2sup.sport.08",
+        "defect": "reading voicing いってんて (particle で written voiceless)",
+        "found_by": "screen_supply.py check B, not by the ledger-string scan (the ledger never recorded this surface)",
+        "fixed": true
+      }
+    ],
+    "additional_real_defects_found": 0
+  },
+  "context_tier_note": {
+    "ledger_ja_all_before": 1044,
+    "ledger_ja_all_after": 1041,
+    "explanation": "this tier deliberately includes every ja string the M9-M12 ledgers recorded, several of which are 2-4 character fragments (にょ, きょ, エア, しちゃくしつ) taken from truncated ledger columns; they match unrelated lexicon/grammar headwords pack-wide and are NOT a defect signal. It is recorded for transparency; the adjudicated batch-scoped view above is the acceptance measurement."
+  },
+  "audio": {
+    "rebaked_ids": [
+      "ja.sent.a2sup.food.04",
+      "ja.sent.a2sup.shop.10",
+      "ja.sent.a2sup.sport.08"
+    ],
+    "asr": "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/asr-final.jsonl (3/3 ok, 0 mismatch, --lang ja)",
+    "manifest_rows_equal_disk_sha": true,
+    "orphan_wavs_in_media_dir": 0
+  }
+}

@@ -60,3 +60,23 @@ two lanes independently tripped on it (one filed a fix, one filed a known-limit)
 session, `полка` printed `[[2]]` against ru.wiktionary по́лка. **A pass-2 lane cannot
 distinguish "content wrong" from "table wrong" for these bases** — audit the table before
 M13 or the FP class grows. Evidence: adjudication record + lane reports.
+
+## Addendum — ledger correction, appended by FIX-A2-SUPPLY-JA-DEFECTS-001 (2026-12-14, board t_055e6abd)
+
+The first "Dedup (NOT new rows)" bullet above — `あめがやむのをおくないでまちました。` counted as
+**M11-D-005**, "surviving a2-supply defect, exposure month 2" — **is corrected: M11-D-005 is a
+false positive, and there was no exposure.** The month-12 lane could not see the override because
+it lives in the audit lane's controller log
+(`state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/gates.log`, controller-corrections item 2 +
+deferred-items "drop M11-D-005 re-count"), not in the M11 ledger row itself.
+
+Re-adjudicated independently this lane and the FP stands: jmdict-simplified 3.6.2 lists 屋内 with
+exactly one kana, **おくない**, gloss "indoors" (accessed 2026-12-14), and `屋内で` is the ordinary
+locative of that noun, so `あめがやむのを屋内で待ちました。` ("I waited inside for the rain to stop")
+is grammatical and consistent with its own gloss; the served kana reading is exactly the kana of
+the kanji text. The pack content was left byte-identical. Full verdict with citations:
+`state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/fix-records.md` §B.1.
+
+The two genuine month-12 rows in the same file, M12-D-008 (`みじんきりり`) and M12-D-009
+(`お手洗い` as the instrument of mending), **were** fixed by that card, with the affected clips
+re-baked; see its `fix-records.md` §A and `zero-surface.json` for the post-fix measurement.

@@ -1,0 +1,133 @@
+# FIX-A2-SUPPLY-JA-DEFECTS-001 — lane gate log (board t_055e6abd, 2026-12-14)
+
+Lane tier only (no release sweeps). Repo `/home/hunter/game-dev/LTS`, branch `main`.
+Code commit: `e98f8ea4` (files: `languages/ja-JP/sentences/a2-supply-2026-11-30.jsonl`,
+`languages/ja-JP/media/manifest.jsonl` — 2 files, 11 insertions / 11 deletions).
+Raw command output for the cargo gates: `gates-battery.log` (same directory).
+Pre-lane HEAD was `2c56e3cb`; `git status --short` at lane start was clean apart from two
+untracked `state/evidence/ADVERSARIAL-UX-2026-12-1{2,3}/` dirs belonging to another lane —
+untouched, unstaged, and not in either commit.
+
+## 1. Scope re-measurement (contract: re-scan, do not trust the 8 ids)
+
+Mechanical screen = the audit lane's own tool
+(`state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/tools/screen_supply.py`) over all 185 batch rows,
+run with the repo-independent qa venv (`~/.venvs/lts-qa/bin/python`, pykakasi):
+
+| run | rows | cloze flags | reading flags | romaji flags | gloss flags |
+|---|---|---|---|---|---|
+| pre-fix (`screen-flags-before.jsonl`) | 185 | 0 | 30 | 0 | 0 |
+| post-fix (`screen-flags-after.jsonl`) | 185 | 0 | 31 | 0 | 0 |
+
+Adjudication of the reading flags: 29 of the 30 pre-fix flags are the documented pykakasi classes
+(jukujikun 今日→きょう / 日→ひ / 人→ひと / 今→まえ, homograph 止む→やむ vs pykakasi とむ, 断る→ことわる
+vs た, rendaku ゴミばこ, 長音 handling in セール, 一日→いちにち vs ついたち) — each spot-checked
+against the row's kanji text. Exactly **one** is a real text/reading mismatch:
+`ja.sent.a2sup.sport.08` → `{"op":"replace","text_kana":"で","reading":"て"}`. Fixed in the lane,
+and the post-fix screen shows that diff span gone. `ja.sent.a2sup.food.04` gains a flag post-fix
+(`き` vs `ぎ`) because the repaired reading now follows the dictionary (`みじんぎり`) instead of
+pykakasi's no-rendaku output — the identical, already-documented situation `city.04` carries
+(`はこ` vs `ばこ`). Check A (cloze verbatim) and check C (romaji == canonical transliteration of
+the reading) are 0-flag over all 185 rows both before and after.
+
+Ledger-string re-scan over the whole pack (987 files) and its batch-scoped adjudication:
+`zero-surface.json` + `fix-records.md` §C. Result: no additional real defects; four month-10
+candidate hits adjudicated as one month-10 false positive (`二次会` segmented as `二回`), two
+documented no-change rulings, one 2-character parse artifact.
+
+## 2. Zero-surface battery (acceptance item 2)
+
+Scanner: `tools/zero_surface_scan.py` here (field-aware; `notes`/`provenance`/`sources`/
+`generation` excluded; one count per file+row+field, so no JSONL 2x double count).
+Needles parsed programmatically out of the M11/M12 ledgers (`scan-strings.json`), plus the
+M9-M12 set as a context tier.
+
+| block | tree | scope-tier learner-facing surfaces |
+|---|---|---|
+| before | detached worktree at `2c56e3cb` | 15 (8 in the sentence file, 7 manifest audio `text`) |
+| after | detached worktree at `e98f8ea4` | 8 |
+
+The 8 remaining are exactly the four rows adjudicated FALSE POSITIVE, twice each (sentence
+`reading` + manifest audio `text`): `food.02`, `admin.15`, `shop.03`, `weather.06` — listed with
+per-string justification in `zero-surface.json` → `scope_tier.persist_by_verdict`. Every string
+this lane judged a defect measures **zero**: `みじんきりり`, `いってんて`,
+`くつ下をお手洗いで直しました。`, and (already zero pre-fix) `一点点`, `ゴミはこ`.
+Worktrees created with `git worktree add --detach`, removed afterwards.
+
+## 3. Audio lane (acceptance: best-of-K rules, manifest sha == disk sha)
+
+Deviation recorded honestly: the contract named the BOSGAME scoped offload for ja clips. Measured
+first: `ssh bosgame` (user aih) has `~/LTS` and `~/.cache/lts-bench/{whisper.cpp,ggml-large-v3-turbo.bin,kokoro-multi-lang-v1_1}`
+— i.e. it is provisioned for ASR (the ASR-LANE-REPROVISION-BOSGAME-001 result) but has **no
+`~/.venvs` at all and no qwen3-TTS weights or worker**, so a qwen3 bake there would have meant
+copying a torch venv + model first. The lane therefore baked on GamingPC with the exact shape the
+RU lane proved ten minutes earlier (`FIX-M12-CONTENT-RU-001/gates.log` §3): same repo, same engine,
+`--jobs 1` single worker while the production engine is live (bandwidth contention only, all
+clips gated post-hoc). The three clips are sentences (the reliable class), so no best-of-K ladder
+was needed — first take passed the gate for all three; per skill policy ja audio is additionally
+accepted on trust (human audition is Russian-only).
+
+Dry-run feeds verified before `--force` (`bake.log`), then:
+
+    scripts/generate-pack-audio.py --pack languages/ja-JP --tts qwen3 --speaker ono_anna \
+      --language japanese --jobs 1 --force --only ja.sent.a2sup.food.04 \
+      --only ja.sent.a2sup.shop.10 --only ja.sent.a2sup.sport.08
+    -> assets=5540 generated=3 reused=0 refused=0; ok=True on all three (22.8 s / 21.3 s / 31.2 s)
+
+Manifest rows were rewritten BY THE LANE TOOL (`manifest-delta.json`, verified per id):
+
+| id | manifest `text` before → after | sha changed | sha == disk sha256 | bytes == disk | seconds (cap) | voice |
+|---|---|---|---|---|---|---|
+| `ja.sent.a2sup.food.04` | `…みじんきりりにしました。` → `…みじんぎりにしました。` | yes | yes | yes | 2.96 (8.95) | qwen3-tts / ono_anna |
+| `ja.sent.a2sup.sport.08` | `…いってんてまけました。` → `…いってんでまけました。` | yes | yes | yes | 3.92 (8.95) | qwen3-tts / ono_anna |
+| `ja.sent.a2sup.shop.10` | `くつしたをおてあらいで…` → `くつしたをてぬいで…` | yes | yes | yes | 2.72 (8.05) | qwen3-tts / ono_anna |
+
+Duration caps computed with the production `scripts/qa-asr.py::duration_cap(text, "ja")`, not a
+re-implementation. Voice matches the pack narrator for all three rows (no voice mixing introduced).
+
+ASR round-trip gate on the new clips (`asr-final.jsonl`), production gate with the **exact**
+gate code `--lang ja` (the `japanese`-vs-`ja` pitfall would silently disable the pykakasi fold):
+
+    ~/.venvs/lts-qa/bin/python scripts/qa-asr.py --pack languages/ja-JP \
+      --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin \
+      --whisper state/evidence/PACK-AUDIO-VERIFICATION-001/whisper-gate.sh \
+      --lang ja --workers 3 --ids <3 ids> --out asr-final.jsonl
+    checked=3 passed=3 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0   (14 s wall)
+
+Ratios/heard: food.04 0.94 「刻む野菜はみじん切りにしました」; sport.08 0.82 「接戦の末…1点で負けました」
+(whisper numeral normalisation); shop.10 1.00 (whisper kanji-rendered 手脱い — the kana fold
+matches `てぬいで`; this is the documented kanji-conversion behaviour of whisper on ja output).
+
+Media-dir sweep: manifest ids 5540, wavs on disk 5540, **orphan wavs 0** (the scaffold validator's
+`media_unlisted` rule), ids with a row but no wav 0.
+
+## 4. Story/content gates
+
+    tools/qa_stories.py --pack languages/ja-JP  -> 3 stories, 0 FAIL: []      (green; .venv/bin/python)
+    tools/qa_stories.py --pack languages/ru-RU  -> 20 stories, 0 FAIL: []     (unchanged)
+
+The ru result is byte-identical in shape to the predecessor lane's record
+(`FIX-M12-CONTENT-RU-001/gates.log` §3: "20 stories, 0 FAIL: []" plus the same pre-existing
+`stress_unverified` WARN lines), and is independently un-affected: `git diff --name-only` for this
+lane lists no `languages/ru-RU` path.
+
+## 5. Rust gates (lane tier, `gates-battery.log`)
+
+| gate | result |
+|---|---|
+| `cargo fmt --all --check` | EXIT=0 |
+| `cargo test -p lts-langpack` | EXIT=0 — 24 `test result: ok` target groups, 0 FAILED |
+| `cargo test -p lts-desktop --lib japanese` | EXIT=0 — `bundled_japanese_pack_installs_and_records` 1 passed / 0 failed (110.83 s). This is the desktop dev-pack-install test: it runs the pack-install validator (cloze verbatim + `allowed_vocab` claims + manifest schema) that `cargo test -p lts-langpack` does NOT run — it proves the new `手縫い` cloze target and the rewritten manifest rows install clean. |
+| `cargo test -p lts-desktop --lib a_fresh_ja_jp_plan` | EXIT=0 — `a_fresh_ja_jp_plan_is_all_introductions_in_the_packs_goal_order` 1 passed / 0 failed (107.11 s): the republished-content-claim ordering is unaffected by the rewrites. |
+| `cargo clippy -p lts-langpack --all-targets -- -D warnings` | EXIT=0 (cached clean; this lane changed no Rust source) |
+
+Frontend gates (`npx tsc --noEmit`, `npx vitest run`) not run: no frontend file is touched
+(`git diff --name-only` = one ja sentence shard, one ja media manifest, one evidence ledger).
+
+## 6. Ledger / publish posture
+
+- No pack version bump, no publish, no catalog touch — this card produces the measurement the
+  owner republish decision needs (`fix-records.md` §D). The three re-baked wav bytes are
+  gitignored and therefore live only on this box until the owner-gated republish; a republish must
+  be built from a tree at or after `e98f8ea4` or it re-ships the pre-fix audio of those three ids.
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records`: result appended below.
