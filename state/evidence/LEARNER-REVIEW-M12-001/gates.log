@@ -1,0 +1,57 @@
+LEARNER-REVIEW-M12-001-A gates (takeover legs 2-3; sim-walk leg banked by parent t_e7444151)
+- takeover start: main @ 82e45356, clean (only ADVERSARIAL-UX-2026-12-12/ untracked, foreign lane, untouched)
+- banked-evidence verification: sim/ 15 files + raw (60 = days 331-360 both packs) + raw-seed (661); tools/ 11 scripts + m12_run_full.sh; keys-proof.json clean (ru 2122 / ja 1716 submits, 0 v1/v2/v3); fidelity selfcheck PASS exact per parent checkpoint (ru 229/229, 290/290; ja 305/305, 300/300)
+- deferred: ASR tail — BOSGAME held by JA-MEDIA-BAKE-001 (probe 2026-12-13: pgrep generate-pack-audio -> PID 183535; units lts-ja2-scoped=failed lts-ja2-bake=inactive; card rule: do not contend)
+- leg 1 worklist rebuild: scripts/sim_month1.py --build-worklist -> worklist.json (ru 4459 / ja 4064 unique all-days window items from raw/); chunker (frozen M4 rule) -> ru 2083 target items 87 chunks, ja 1723 -> 72 chunks; index.json 159 entries
+
+== TAKEOVER-B (board t_7aaaea39, run 2026-12-14 00:0x MST) — legs 2-6 close ==
+- resume inventory: 61/159 verdict files banked by A; sim/ + tools/ tracked-clean on main;
+  only A's worklists/gates.log/review/ untracked (lane-owned, kept).
+- leg 2 adjudication completed by 5 parallel fresh-context lanes (RU x3, JA x2),
+  incremental per-chunk writes: 98/98 missing chunks written -> 159/159.
+  Tallies (recomputed): ru ok 1707 / kl 367 / fix 9 ; ja ok 1579 / kl 137 / fix 7
+  (3,806 items = 3,286 ok + 504 known-limit + 16 fix).
+- leg 3 controller gate: tools/m12_verify_verdicts.py -> "verdicts 159/159 | items ok 3286
+  fix 16 kl 504 | missing 0 number_gaps 0 quote_fails 0 cite_flags 3" (exit 0).
+  number_gaps 18 -> 0 after a format-only change: 27 verdict files lacked a trailing
+  newline so the controller regex could not anchor their last `item N:` line.
+  No verdict text was altered. 3 cite-shape flags resolved in adjudication.
+- adjudication (sim/claim-adjudication.json): 16 claims -> 9 new rows M12-D-001..009,
+  2 dedup prior rows (M11-D-005, M9-D-008), 5 FP (FP 5/16; two root causes:
+  table-placement-index misread x2, verb-form/government rule misread x2, attested
+  jmdict kana variant treated as missing long vowel x1).
+  New tooling finding: check-ru-stress-paradigm table entries for `стоит` ([[3]] =
+  сто́ит) and `полка` ([[2]]) conflict with dictionary norms -> audit table before M13.
+- leg 4 headlines (experience-review.md): RU textnew 331-360 = 493 (floor 550 -> 3rd
+  consecutive month under; M10 591 / M11 229), JA = 601 (at/above floor). Recomputed
+  over sim/raw+raw-seed from the real {cmd,args,resp} call shape, reproducing
+  exp-metrics.json exactly. Supply landing inside served pack: RU carried
+  CONTENT-SUPPLY-RU-001 (c806b37f 11-30) + RU-002 (f25f659f 12-03); JA carried only
+  a2-supply-2026-11-30 (a36acd44) — CONTENT-SUPPLY-JA-002 (ff18cc08 12-13) landed AFTER
+  pack prep 12-11 so it was NOT in the JA served pack. Day-330 frontier pools RU 257 /
+  JA 229 (< 350 tripwire) -> SUPPLY-RUNWAY-WATCH carried.
+- republish window re-measured (never recalled): catalog pins ru 0.5.6 / ja 0.4.13
+  unchanged; dist/rc-0.5.6 + dist/rc-0.4.13 archives sha256 73da897b... / a0f40d9a...
+  match sim/published-archive-proof.json; HEAD moved once since 12-11 (ff18cc08).
+- zero-live-surface re-count @ HEAD (sim/zero-surface-head-m12.json, detached worktree
+  64317a48/fe6c1d3f bytes, removed after): 15/23 M11-D rows ZERO at HEAD. Still live:
+  M11-D-002/009 (documented FP, expected hits); M11-D-003/005/008/011 (a2-supply,
+  supply-audit scope extension unlanded, exposure month 2); M11-D-021 + M11-D-022
+  (FIX-M11-CONTENT-RU-001 landed via ff18cc08 but NOT zero-surface: residue in
+  lexicon/instructions.jsonl + media/manifest.jsonl) -> follow-up card needed.
+  M9-D-008 string 'いあんしょ' STILL live at HEAD (lexicon/formal2.jsonl + media rows)
+  despite FIX-M9-CONTENT-JA-001 (22949668) -> R-21 PARTIAL.
+- leg 5 ASR tail: DEFERRED with measured evidence, not contention.
+  probe 2026-12-14 00:34 MST (self-match-safe pgrep): `pgrep -f "[g]enerate-pack-audio"`
+  -> empty; units lts-ja2-scoped=failed, lts-ja2-bake=inactive; load average 1.01 ->
+  BOSGAME CPU lane is genuinely FREE. But the ASR lane itself is gone after the Arch
+  reinstall: `ls ~/lts-qa` -> empty, `~/.venvs/` -> empty, `~/.cache/lts-bench` holds only
+  kokoro-multi-lang-v1_1 (no ggml-large-v3-turbo.bin, no whisper.cpp build).
+  Launching = full re-provision (whisper.cpp build + 1.6 GB model + venv with pykakasi +
+  pack rsync, 3535 ids ≈ 3.2 h run) which does not fit this card's remaining budget.
+  ids ready: sim/asr-ids-ru.txt 1537 + sim/asr-ids-ja.txt 1998 = 3535; chain script banked
+  at tools/m12_run_full.sh (md5 gate + pilot-20 + LANDED marker + ru->ja + CHAIN_DONE_M12).
+  repo scripts/qa-asr.py md5 97effccf0dce9a80902c0b11549dffe9 (write into scripts.md5 at
+  provisioning so the launch gate can fail closed).
+- leg 6 ledger: task-state LEARNER-REVIEW-M12-001 -> done (existing evidence paths),
+  tasks/KANBAN.md row, validate_handoff --require-explicit-ledger-records, evidence commit.

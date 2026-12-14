@@ -1,0 +1,130 @@
+{
+ "generated": "2026-12-14 (takeover B, board t_7aaaea39)",
+ "method": "controller m12_verify_verdicts.py (quote-verbatim + numbering parity) then human-grade adjudication of every fix line against M8 hardening rules 1-5; placement semantics of m12_lookup.py stress re-derived from split_accent (placement = 1-based CHARACTER index of the accented vowel inside the accent-stripped base).",
+ "totals": {
+  "claims": 16,
+  "real": 9,
+  "dedup_prior_rows": 2,
+  "false_positive": 5
+ },
+ "rows": [
+  {
+   "claim": "ru-003 item 22",
+   "verdict": "REAL",
+   "string": "сыра́",
+   "row": "M12-D-001",
+   "why": "table empty; gramota quote pasted per rule 2; normative partitive genitive сы́ра"
+  },
+  {
+   "claim": "ru-004 item 16",
+   "verdict": "REAL",
+   "string": "хлеба́",
+   "row": "M12-D-002",
+   "why": "lookup prints table_placements_for_base [[3]] for base 'хлеба' (хле́ба) — contradicts served claim [5]; table corroborates the correction"
+  },
+  {
+   "claim": "ru-007 item 12",
+   "verdict": "REAL",
+   "string": "го́тово",
+   "row": "M12-D-004",
+   "why": "table empty + ru.wiktionary го-то́-во quote + same-root table entries гото́вый/гото́вить [[4]]"
+  },
+  {
+   "claim": "ru-024 item 5",
+   "verdict": "REAL",
+   "string": "шире́",
+   "row": "M12-D-003",
+   "why": "table_placements_for_base [[2]] (ши́ре) contradicts served claimed [4]"
+  },
+  {
+   "claim": "ru-052 item 9",
+   "verdict": "REAL",
+   "string": "радиаля",
+   "row": "M12-D-005",
+   "why": "base not in table; ru.wiktionary API returns missing for р адиаля, entry exists for радиа́лка"
+  },
+  {
+   "claim": "ru-071 item 13",
+   "verdict": "REAL",
+   "string": "завтрака́ем",
+   "row": "M12-D-006",
+   "why": "base not in table; ru.wiktionary основа=за́втрака cited per rule 2"
+  },
+  {
+   "claim": "ru-075 item 2",
+   "verdict": "REAL-LOWCONF",
+   "string": "вари́т",
+   "row": "M12-D-007",
+   "why": "base not in table; ru.wiktionary registers вари́шь/вари́т/… as устаревший, modern вáрит. Contested (attested dated form, not unattested): flag for owner/native pick, do not auto-fix"
+  },
+  {
+   "claim": "ru-078 item 7",
+   "verdict": "FALSE-POSITIVE",
+   "string": "стои́т",
+   "row": null,
+   "why": "claim asserts served стои́т wrong citing table [[3]]. Placement is a CHARACTER index (с1 т2 о3 и4 т5): served claims [4], table prints [3] = сто́ит. Dictionary norm is стои́т → the served row is correct and the TABLE entry is wrong. Auto-dismiss (M4-D-012/M5-D-007 class). Recorded as a table-audit defect, not a pack defect."
+  },
+  {
+   "claim": "ru-078 item 18",
+   "verdict": "FALSE-POSITIVE",
+   "string": "Сто́л стои́т в классной ко́мнате.",
+   "row": null,
+   "why": "same table-vs-dictionary artifact as ru-078 item 7"
+  },
+  {
+   "claim": "ja-004 item 6",
+   "verdict": "REAL",
+   "string": "みじんきりり",
+   "row": "M12-D-008",
+   "why": "doubled り typo; jmdict みじん切り/微塵切り みじんぎり printed, みじんきりり 0 entries. Surface = sentences/a2-supply-2026-11-30.jsonl (supply-audit batch)"
+  },
+  {
+   "claim": "ja-004 item 7",
+   "verdict": "FALSE-POSITIVE",
+   "string": "ふくらんできました",
+   "row": null,
+   "why": "the te-form of the v5m 膨らむ IS 膨らんで, so 膨らん+できます (→膨らんできます) is the regular 膨らんで+来る form, not a broken conjugation. Lane's own cited evidence contradicts its conclusion"
+  },
+  {
+   "claim": "ja-012 item 2",
+   "verdict": "FALSE-POSITIVE",
+   "string": "またおこしください。",
+   "row": null,
+   "why": "V-ます-stem + ください is a grammatical request pattern (お待ちください / ご確認ください). Register preference, not grammar error — rubric forbids flagging register variation"
+  },
+  {
+   "claim": "ja-015 item 8",
+   "verdict": "DEDUP-M11-D-005",
+   "string": "あめがやむのをおくないでまちました。",
+   "row": "M11-D-005",
+   "why": "already ledgered M11-D-005 (a2sup.weather.06, FIX-SUPPLY-JA-BATCH-AUDIT-001 scope-extension). Re-served in the M12 walk days 331-360 and still live at HEAD (a2-supply-2026-11-30.jsonl + media/manifest.jsonl) → surviving, exposure month 2"
+  },
+  {
+   "claim": "ja-015 item 9",
+   "verdict": "DEDUP-M9-D-008",
+   "string": "いあんしょ",
+   "row": "M9-D-008",
+   "why": "already ledgered M9-D-008 (queue gap). STILL LIVE at HEAD in lexicon/formal2.jsonl + media/manifest.jsonl + media/words.jsonl despite FIX-M9-CONTENT-JA-001 landing → queue-gap fix incomplete on the lexicon surface (R-21 finding)"
+  },
+  {
+   "claim": "ja-016 item 12",
+   "verdict": "REAL",
+   "string": "くつ下をお手洗いで直しました。",
+   "row": "M12-D-009",
+   "why": "jmdict お手洗い = toilet/restroom used as the mending instrument — misleading to a learner. Surface = sentences/a2-supply-2026-11-30.jsonl (supply-audit batch)"
+  },
+  {
+   "claim": "ja-034 item 13",
+   "verdict": "FALSE-POSITIVE→KNOWN-LIMIT",
+   "string": "すぷん",
+   "row": null,
+   "why": "claim asserted the missing long vowel, but jmdict prints kana ['スプーン','スプН'] — re-run prints kana ['スプーン','スプン'] for spoon, so the served mora string is an ATTESTED kana variant and the only deviation is the all-hiragana loanword surface policy (R-6/R-10) → known-limit, not fix"
+  }
+ ],
+ "fp_classes": {
+  "table-vs-dictionary placement misread": 2,
+  "verb-form/grammar-rule misread": 2,
+  "attested kana variant + surface policy": 1
+ },
+ "fp_rate": "5/16 = 31% at lane level (M11 was 1/34). Root causes are two: (a) reading table placement as a dictionary verdict instead of checking which character it indexes, (b) asserting a broken conjugation/government rule without re-deriving it. Both are hardening-rule wording targets for the M13 rubric, not new content classes."
+}

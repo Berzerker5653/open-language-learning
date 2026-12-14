@@ -1,0 +1,28 @@
+{
+ "totals": {
+  "ok": 3286,
+  "fix": 16,
+  "kl": 504
+ },
+ "missing": [],
+ "number_gaps": [],
+ "quote_fails": [],
+ "cite_flags": [
+  {
+   "chunk": "ru-078",
+   "item": 7,
+   "line": " \"______ стои́т в классной ко́мнате.\" — end-stressed стои́т is not attested: lookup prints table_placements_for_base [[3]] for стоит (= сто́ит, о = char 3). Sug"
+  },
+  {
+   "chunk": "ru-078",
+   "item": 18,
+   "line": " \"Сто́л стои́т в классной ко́мнате.\" — served стои́т contradicts the table: lookup prints table_placements_for_base [[3]] for стоит (= сто́ит, о = char 3). Sugg"
+  },
+  {
+   "chunk": "ja-015",
+   "item": 8,
+   "line": " \"あめがやむのをおくないでまちました。\" is not grammatical Japanese — 「を開かないで」(\"without opening\") cannot govern 雨; the intended meaning is waiting for the rain to stop. Concrete "
+  }
+ ],
+ "files_ok": 159
+}

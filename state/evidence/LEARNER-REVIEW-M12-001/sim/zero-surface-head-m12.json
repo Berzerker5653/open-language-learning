@@ -1,0 +1,304 @@
+{
+ "method": "fresh re-measure at HEAD: published .lpk member bytes (sha256-verified vs banked proof: ru 73da897b, ja a0f40d9a) vs detached HEAD worktree bytes; NFC+NFD; exact/substr per row",
+ "measured_at": "2026-12-14",
+ "head_commit": "fe6c1d3f976cb7dd7a4cea2cce1d2031ffaf81a8",
+ "rows": {
+  "M11-D-021": {
+   "pack": "ru",
+   "string": "а́ккуратно",
+   "mode": "substr",
+   "published_hits": 4,
+   "published_files": [
+    "lexicon/instructions.jsonl",
+    "media/manifest.jsonl",
+    "media/words.jsonl"
+   ],
+   "head_hits": 2,
+   "head_files": [
+    "lexicon/instructions.jsonl",
+    "media/manifest.jsonl"
+   ]
+  },
+  "M11-D-022": {
+   "pack": "ru",
+   "string": "выхо́дные",
+   "mode": "substr",
+   "published_hits": 4,
+   "published_files": [
+    "lexicon/routines.jsonl",
+    "media/manifest.jsonl",
+    "media/words.jsonl"
+   ],
+   "head_hits": 1,
+   "head_files": [
+    "media/manifest.jsonl"
+   ]
+  },
+  "M11-D-023": {
+   "pack": "ru",
+   "string": "Посылку пришли курьером, упако́вка была́ цел",
+   "mode": "substr",
+   "published_hits": 2,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-001": {
+   "pack": "ja",
+   "string": "ちゅうしゃをみてこどもがなきでしました。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-002": {
+   "pack": "ja",
+   "string": "にょ",
+   "mode": "substr",
+   "published_hits": 5,
+   "published_files": [
+    "lexicon/env3.jsonl",
+    "media/manifest.jsonl",
+    "media/words.jsonl",
+    "orthography/hiragana.jsonl"
+   ],
+   "head_hits": 5,
+   "head_files": [
+    "lexicon/env3.jsonl",
+    "media/manifest.jsonl",
+    "media/words.jsonl",
+    "orthography/hiragana.jsonl"
+   ]
+  },
+  "M11-D-003": {
+   "pack": "ja",
+   "string": "まぜるやさいにはしおでしたあじをつけました。",
+   "mode": "substr",
+   "published_hits": 0,
+   "published_files": [],
+   "head_hits": 3,
+   "head_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ]
+  },
+  "M11-D-004": {
+   "pack": "ja",
+   "string": "ゴミはこがこのちかくにあります。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-005": {
+   "pack": "ja",
+   "string": "あめがやむのをおくないでまちました。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 3,
+   "head_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ]
+  },
+  "M11-D-006": {
+   "pack": "ja",
+   "string": "はつゆきのニュースにこどもがよろびました。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-007": {
+   "pack": "ja",
+   "string": "電車が悪くて会社に遅刻しました。",
+   "mode": "substr",
+   "published_hits": 2,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-008": {
+   "pack": "ja",
+   "string": "げんきんではらうかきかれました。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 3,
+   "head_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ]
+  },
+  "M11-D-009": {
+   "pack": "ja",
+   "string": "エア",
+   "mode": "substr",
+   "published_hits": 4,
+   "published_files": [
+    "lexicon/env.jsonl",
+    "media/manifest.jsonl",
+    "media/words.jsonl"
+   ],
+   "head_hits": 4,
+   "head_files": [
+    "lexicon/env.jsonl",
+    "media/manifest.jsonl",
+    "media/words.jsonl"
+   ]
+  },
+  "M11-D-010": {
+   "pack": "ja",
+   "string": "このみせではしちゃくをことっています。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-011": {
+   "pack": "ja",
+   "string": "ねあげのまえにまとめかいをしました。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 3,
+   "head_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ]
+  },
+  "M11-D-012": {
+   "pack": "ja",
+   "string": "ひはらい",
+   "mode": "substr",
+   "published_hits": 9,
+   "published_files": [
+    "lexicon/admin.jsonl",
+    "media/manifest.jsonl",
+    "media/words.jsonl",
+    "sentences/entries.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-013": {
+   "pack": "ja",
+   "string": "ひはらいを します。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/entries.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-014": {
+   "pack": "ja",
+   "string": "接戦の末、一点点で______けました。",
+   "mode": "substr",
+   "published_hits": 0,
+   "published_files": [],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-015": {
+   "pack": "ja",
+   "string": "接戦の末、一点点で負けました。",
+   "mode": "substr",
+   "published_hits": 2,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/a2-supply-2026-11-30.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-016": {
+   "pack": "ja",
+   "string": "けいじょう の かき を かきました。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/entries.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-017": {
+   "pack": "ja",
+   "string": "よげんのために たいくを します。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/entries.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-018": {
+   "pack": "ja",
+   "string": "もう ぜんぜん だいじょうぶ、______。",
+   "mode": "substr",
+   "published_hits": 0,
+   "published_files": [],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-019": {
+   "pack": "ja",
+   "string": "もう ぜんぜん だいじょうぶ、なおりました。",
+   "mode": "substr",
+   "published_hits": 3,
+   "published_files": [
+    "media/manifest.jsonl",
+    "sentences/entries.jsonl"
+   ],
+   "head_hits": 0,
+   "head_files": []
+  },
+  "M11-D-020": {
+   "pack": "ja",
+   "string": "______のために たいくを します。",
+   "mode": "substr",
+   "published_hits": 0,
+   "published_files": [],
+   "head_hits": 0,
+   "head_files": []
+  }
+ }
+}
