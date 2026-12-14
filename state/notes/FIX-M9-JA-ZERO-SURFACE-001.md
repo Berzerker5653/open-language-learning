@@ -78,3 +78,20 @@ qualified human review is a human gate (AGENTS.md); keep `status: draft` with th
 
 Small card — one lexeme, three surfaces, one unit. If it grows (id re-key touching curriculum), ship the
 honest partial: bank a numbered REMAINING RECIPE here and block `--kind transient`.
+
+## R-21 CORRECTION (appended at close, 2026-12-14, FIX-M9-JA-ZERO-SURFACE-001)
+
+The month-12 headline "R-21 (queue-gap fix verification): PARTIAL" is **superseded**.
+Decision taken: RETIRE the phantom lexeme (contract option 2) — `いあんしょ` has 0 exact
+jmdict-eng 3.6.2 headword entries, and the only attested condolence-letter term (悔やみ状
+くやみじょう) sits in the gloss domain M12 flagged as duplicating mimaijo, so re-targeting
+had no clean candidate. Unit 623's slot re-pointed to the attested, already-in-pack
+`ja.lex.formal2.mimaijo` (見舞い状, jmdict gloss "get-well card, sympathy letter"); its
+audio already exists (no re-bake). Surfaces retired: formal2.jsonl row, words.jsonl row,
+manifest.jsonl row, gitignored wav (disk wavs 5539 == manifest rows 5539). No version bump,
+no publish — new bytes ride the pending republish. Full citations, surface table and unit
+diff: `state/evidence/FIX-M9-JA-ZERO-SURFACE-001/fix-records.md`; zero-surface scan:
+`state/evidence/FIX-M9-JA-ZERO-SURFACE-001/zero-surface.json`; gates: `gates.log` in the
+same dir. M9-D-008 is closed on ALL served surfaces (sentence side: 22949668; lexeme side:
+this card). M12 evidence files keep their historical text; the correction pointer rides the
+M12 task-state note and this card's ledger rows.

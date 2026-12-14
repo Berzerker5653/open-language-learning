@@ -1,0 +1,44 @@
+{
+  "card": "FIX-M9-JA-ZERO-SURFACE-001",
+  "scan_commit": "9daa9da7",
+  "scan_root": "languages/ tree at the fix commit (detached worktree)",
+  "scanned_at": "2026-12-14T08:31:21-07:00",
+  "hits": {
+    "surface_いあんしょ": {
+      "count": 0,
+      "locations": []
+    },
+    "id_ja.lex.formal2.iansho": {
+      "count": 0,
+      "locations": []
+    }
+  },
+  "zero_surface": true,
+  "retired_wav_absent": true,
+  "manifest_rows": 5539,
+  "wav_files_on_disk": 0,
+  "media_1to1": null,
+  "media_1to1_note": "worktree carries no gitignored wavs; 1:1 verified on main tree (gates.log step 3)",
+  "iansho_manifest_row_absent": true,
+  "formal2_rows": 49,
+  "iansho_lexicon_row_absent": true,
+  "unit_623": {
+    "id": "ja.unit.diplomatic-style",
+    "content_refs": [
+      "ja.lex.formal2.chuuomimai",
+      "ja.lex.formal2.denpou",
+      "ja.lex.formal2.gankajou",
+      "ja.lex.formal2.keijou",
+      "ja.lex.formal2.mimaijo",
+      "ja.sent.diplomatic-style",
+      "ja.sent.meeting-starts",
+      "ja.sent.reply-email"
+    ],
+    "outside_contract": [],
+    "mimaijo_claimed": true,
+    "iansho_claimed": false,
+    "unresolvable_refs": [],
+    "fully_satisfiable": true
+  },
+  "PASS": true
+}
