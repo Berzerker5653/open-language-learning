@@ -121,3 +121,26 @@ Ledger files touched by this close: `tasks/ROADMAP.yaml` (card block + optional_
 \uXXXX escapes verified first), `tasks/KANBAN.md` (row after ru-lint-stress). Code 0c900b9a,
 evidence d70a6f6e.
 
+
+## 7. CI at the pushed ledger head (read from GitHub's step table, 2026-12-14)
+
+Run 49351579139 (push event, headSha 56d10880), schemas job 151874030129:
+**completed success**; per-step conclusions read with
+`gh api repos/Berzerker5653/open-language-learning/actions/runs/49351579139/jobs
+ --jq '.jobs[]|select(.name=="schemas")|.steps[]|...'`:
+
+```
+14 success :: Run python scripts/check_ja_lexicon.py
+15 success :: Run python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'   (15 tests
+              incl. VsClassDisposition's 2 new pins now executing in CI)
+16 success :: Run python -m unittest discover -s scripts -p 'test_qa_stories.py'
+17 success :: Run python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+18 success :: Run python -m unittest discover -s tools -p 'test_audit_content_templates.py'
+19 success :: Run python tools/audit_learner_copy.py
+20 success :: Run python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+```
+
+Job-level failures elsewhere in the run (rust-conformance/rust-test media restore at published
+archives) are the pre-existing owner-gated archive-drift topic documented by
+FIX-RU-LINT-STRESS-MARKS-001 gates.log §5 — the POS relabel ships inside the repo tree only;
+publish/tag/version untouched by this card.
