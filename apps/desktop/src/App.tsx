@@ -190,6 +190,17 @@ import {
   runResumeProfile,
   type OnboardingWiringDeps,
 } from "./app/onboarding-wiring";
+import {
+  runOpenScenarios,
+  runStartScenario,
+  runAttemptScenario,
+  runSupportScenario,
+  runRecoveryScenario,
+  runTransferScenario,
+  runTransferAnswerScenario,
+  runFinishScenario,
+  type ScenarioWiringDeps,
+} from "./app/scenario-wiring";
 
 export {
   after,
@@ -2309,135 +2320,58 @@ export function App() {
   // K-01: scenario sessions. The dialogue graph, intents, recovery,
   // ladder, and transfers all come from pack data via the native
   // runtime; the UI only sends ids and intent labels.
+  // APP-SPLIT-003I: the scenario wiring bodies moved to
+  // ./app/scenario-wiring (pure move, zero behavior change). App() keeps
+  // owning every hook and all scenario state; `scenarioWiringDeps` below is
+  // built per render after every referenced binding is in scope, and these
+  // hoisted wrappers are only called from JSX event handlers and openMode,
+  // so no boot effect can read the bundle before assignment (the 003C TDZ
+  // rule).
+  const scenarioWiringDeps: ScenarioWiringDeps = {
+    inv,
+    profileId,
+    scenarioActive,
+    setRoute,
+    setScenarioList,
+    setScenarioActive,
+    setScenarioStep,
+    setScenarioOutcome,
+    setScenarioError,
+    setScenarioTransferResult,
+  };
+
   async function openScenarios() {
-    setRoute("scenarios");
-    setScenarioActive(null);
-    setScenarioStep(null);
-    setScenarioOutcome(null);
-    setScenarioError(null);
-    if (inv && profileId) {
-      try {
-        setScenarioList((await inv("scenario_list", { profileId })) as ScenarioSummaryView[]);
-      } catch (e) {
-        setScenarioList([]);
-        setScenarioError(String(e));
-      }
-    }
+    await runOpenScenarios(scenarioWiringDeps);
   }
 
   async function startScenario(scenarioId: string) {
-    if (!inv || !profileId) return;
-    setScenarioError(null);
-    setScenarioOutcome(null);
-    setScenarioStep(null);
-    try {
-      setScenarioActive((await inv("scenario_start", { profileId, scenarioId })) as ScenarioView);
-    } catch (e) {
-      setScenarioError(String(e));
-    }
+    await runStartScenario(scenarioWiringDeps, scenarioId);
   }
 
   async function attemptScenario(intent: string) {
-    if (!inv || !profileId || !scenarioActive) return;
-    setScenarioError(null);
-    try {
-      const step = (await inv("scenario_attempt", {
-        profileId,
-        scenarioId: scenarioActive.scenario_id,
-        intent,
-      })) as ScenarioStepResult & { view: ScenarioView };
-      setScenarioStep({ result: step.result, recovery: step.recovery, completed: step.completed });
-      setScenarioActive(step.view);
-    } catch (e) {
-      setScenarioError(String(e));
-    }
+    await runAttemptScenario(scenarioWiringDeps, intent);
   }
 
   async function supportScenario(level: number) {
-    if (!inv || !profileId || !scenarioActive) return;
-    setScenarioError(null);
-    try {
-      setScenarioActive(
-        (await inv("scenario_support", {
-          profileId,
-          scenarioId: scenarioActive.scenario_id,
-          level,
-        })) as ScenarioView,
-      );
-    } catch (e) {
-      setScenarioError(String(e));
-    }
+    await runSupportScenario(scenarioWiringDeps, level);
   }
 
   async function recoveryScenario(recoveryId: string) {
-    if (!inv || !profileId || !scenarioActive) return;
-    setScenarioError(null);
-    setScenarioStep(null);
-    try {
-      setScenarioActive(
-        (await inv("scenario_recovery", {
-          profileId,
-          scenarioId: scenarioActive.scenario_id,
-          recoveryId,
-        })) as ScenarioView,
-      );
-    } catch (e) {
-      setScenarioError(String(e));
-    }
+    await runRecoveryScenario(scenarioWiringDeps, recoveryId);
   }
 
   async function transferScenario(variantId: string) {
-    if (!inv || !profileId || !scenarioActive) return;
-    setScenarioError(null);
-    // SCENARIO-TRANSFER-001: this opens the variant's practice payload;
-    // it never marks a transfer done.
-    setScenarioTransferResult(null);
-    try {
-      setScenarioActive(
-        (await inv("scenario_transfer", {
-          profileId,
-          scenarioId: scenarioActive.scenario_id,
-          variantId,
-        })) as ScenarioView,
-      );
-    } catch (e) {
-      setScenarioError(String(e));
-    }
+    await runTransferScenario(scenarioWiringDeps, variantId);
   }
 
   async function transferAnswerScenario(answer: string) {
-    if (!inv || !profileId || !scenarioActive) return;
-    setScenarioError(null);
-    try {
-      const res = (await inv("scenario_transfer_answer", {
-        profileId,
-        scenarioId: scenarioActive.scenario_id,
-        answer,
-      })) as { result: string; done: boolean; view: ScenarioView };
-      setScenarioTransferResult(res.result);
-      setScenarioActive(res.view);
-    } catch (e) {
-      setScenarioError(String(e));
-    }
+    await runTransferAnswerScenario(scenarioWiringDeps, answer);
   }
 
   async function finishScenario() {
-    if (!inv || !profileId || !scenarioActive) return;
-    setScenarioError(null);
-    try {
-      setScenarioOutcome(
-        (await inv("scenario_finish", {
-          profileId,
-          scenarioId: scenarioActive.scenario_id,
-        })) as ScenarioOutcomeView,
-      );
-      setScenarioActive(null);
-      setScenarioStep(null);
-      setScenarioList((await inv("scenario_list", { profileId })) as ScenarioSummaryView[]);
-    } catch (e) {
-      setScenarioError(String(e));
-    }
+    await runFinishScenario(scenarioWiringDeps);
   }
+
   // SPEECH-005: guided pronunciation practice. The attempt blob lives in
   // memory only (docs/08); the engine stages short-lived WAVs in a private
   // temp dir it sweeps at startup, and no audio is ever uploaded or kept.
