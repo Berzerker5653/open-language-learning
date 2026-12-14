@@ -1,0 +1,132 @@
+# FIX-JA-KACHOU-READING-REBAKE-001 — gate battery (run 1, board t_1a634614)
+
+All gates run on the final tree (lexicon row + media manifest row + check +
+test pins all edited), GamingPC, branch main at parent ledger f3445824.
+Tree at close: exactly `M languages/ja-JP/lexicon/edu.jsonl`,
+`M languages/ja-JP/media/manifest.jsonl`, `M scripts/check_ja_lexicon.py`,
+`M scripts/test_ja_lexicon_check.py` (diff --stat: 4 files, +11/-25).
+`git status` showed no other lane WIP at open or close.
+
+## 1. id-keyed shard sweep
+
+Before the edit: `grep -c ja.lex.edu.kachou` over every
+`languages/ja-JP/lexicon/*.jsonl` shard -> exactly 1 (edu.jsonl), 0 in all
+other 130 shards. After the edit: `grep -rl kaichou languages/ja-JP/lexicon/`
+-> exactly edu.jsonl. The row was edited in exactly one shard, once
+(add/del = 1/1 on edu.jsonl; all 50 shard rows re-parse as JSON).
+
+## 2. check_ja_lexicon.py — exit 0 both interpreters, ALLOW exactly 5
+
+    $ .venv/bin/python scripts/check_ja_lexicon.py   -> exit 0
+    $ python3 scripts/check_ja_lexicon.py            -> exit 0
+    first line: "... 5 lexicon rule violation(s) (V1 kana form/reading, all rows
+    + V2 -masu slug, verb rows; 5 allow-listed, 0 hard)"
+    cmp of the two outputs: byte-identical.
+    5 ALLOWED = the four V2 -masu slug rows + ja.lex.functionword.ha-topic;
+    ja.lex.edu.kachou no longer appears in the violation set (row V1-clean).
+
+## 3. scripts/test_ja_lexicon_check.py — green both interpreters
+
+    $ .venv/bin/python -m unittest scripts/test_ja_lexicon_check.py  -> Ran 27 tests OK
+    $ python3 -m unittest scripts/test_ja_lexicon_check.py           -> Ran 27 tests OK
+    Pins updated in the same commit: AllRowsKanaDrift.ALLOW_RULE 6->5 (kachou
+    entry removed with a comment naming this card) and
+    PackRatchet.test_allowlist_is_exactly_the_known_set asserts
+    seen == set(chk.ALLOW) so it tracks the shrunk set automatically.
+
+## 4. One-clip re-bake + ASR on the BOSGAME runtime (CPU-only qwen-TTS; 5090 never touched)
+
+Runtime identity: `ssh bosgame`, staging clone ~/LTS with
+scripts/generate-pack-audio.py, scripts/qwen3-tts-worker.py, scripts/qa-asr.py
+md5-IDENTICAL to the repo before the run (07f8a24b…/c272324b…/97effccf…);
+worker venv ~/venvs/qwen-tts (torch 2.14.1+cpu, pykakasi ok); model
+~/pinned-models/qwen3-tts-customvoice; edited edu.jsonl + live manifest.jsonl
+scp'd over and md5-verified against the local tree first.
+
+Attempt 1 fail-fast: forgot `--worker-python` (script default is
+~/.venvs/qwen-tts, the BOSGAME venv is ~/venvs/qwen-tts) — worker launch
+FileNotFoundError, manifest untouched (md5 5aa50b63… verified before and
+after), nothing written.
+
+Pilot (exact corrected command, --dry-run): `ja.lex.edu.kachou  readings(script)  かいちょう`
+— the engine will be fed the NEW reading, selection = this one id.
+
+Bake (`bake.log`):
+    ~/venvs/qwen-tts/bin/python scripts/generate-pack-audio.py \
+      --pack languages/ja-JP --tts qwen3 --speaker ono_anna \
+      --qwen-model ~/pinned-models/qwen3-tts-customvoice \
+      --worker-python ~/venvs/qwen-tts/bin/python \
+      --force --only ja.lex.edu.kachou
+    [gen] ja.lex.edu.kachou: first-request 8.8s ok=True
+    pack=languages/ja-JP assets=5539 generated=1 reused=0 refused=0
+
+New disk wav sha256 (recorded in the spliced manifest row):
+    739e92601f072291b2d56e72dfbe11bd1edf5dbf46ef28fb87af765b4c6f42ff
+    bytes=73004  seconds=1.52  24000 Hz mono
+Copy-back: wav scp'd to the repo media dir, sha256 re-verified on the local
+disk (identical); the bake box manifest (local manifest + exactly this one
+row rewritten) diffed line-by-line — 1 changed line (id ja.lex.edu.kachou) —
+then installed. synthesizer.model="qwen3-tts-customvoice" (BOSGAME dir name;
+330 pack rows already ship it), model_sha256 a0829281… unchanged = same
+weights; field not hand-edited.
+
+ASR gate (`asr.log`, `asr.jsonl`) — --lang ja is the exact gate code:
+    scripts/qa-asr.py --pack languages/ja-JP
+      --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin
+      --whisper ~/lts-qa/whisper-gate.sh --lang ja --workers 1
+      --ids kachou-ids.txt --out kachou-asr.jsonl
+    checked=1 passed=1 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+    {"id": "ja.lex.edu.kachou", "status": "ok", "ratio": 1.0,
+     "text": "かいちょう", "heard": "カイチョウ!"}
+
+## 5. Pack-wide audio invariance — `audio-invariance.py` / `audio-invariance.txt`
+
+Pattern from the parent card's audio-invariance.py (same K-65 invariant;
+LANE_ROWS swapped to this clip). Run BEFORE the lane commit (changed_rows
+counts vs HEAD):
+    manifest clips: 5539; lexicon rows: 4435
+    disk sha256 != manifest sha256: 0
+    wav bytes != manifest bytes: 0
+    manifest text not a declared script-tagged reading: 0
+    lexicon-id clips with no row: 0
+    manifest.jsonl lines changed vs HEAD: 1
+    the rebound row: text==first script reading==かいちょう,
+      disk sha == manifest sha == 739e9260…, 73004 == 73004
+    VERDICT: one clip re-bound, every other clip byte-identical to its
+    manifest row.
+Combined with the 1-line git diff this is the proof that no other clip's bytes
+or manifest row changed: 5538 other wavs are sha-equal to their (unchanged)
+manifest rows.
+
+## 6. lint languages/ja-JP — 0 error(s), 0 warning(s), exit 0 (un-piped)
+
+5 pre-existing info lines unchanged (4 unused_source + 1 media_item, same as
+the parent lane's gates.log record).
+
+## 7. cargo test -p lts-langpack — exit 0
+
+/tmp/langpack-final.log: 22 "test result: ok" lines, 0 failed anywhere.
+
+## 8. Pack-build check after the manifest rewrite (lts-pack-audio-qa rule)
+
+    cargo test -p lts-desktop --lib bundled_japanese_pack_installs_and_records
+    -> test result: ok. 1 passed; 0 failed (94.9 s)
+The dev tree's ja pack (with the rewritten row) installs cleanly.
+
+## 9. validate_handoff --require-explicit-ledger-records — PASSED
+
+    $ python3 tools/validate_handoff.py --require-explicit-ledger-records
+    HANDOFF VALIDATION PASSED (14479 data files checked)
+    The three WARN lines (ADV-001, WEB-001, STORY-LISTEN-001 "no explicit
+    ledger record") are pre-existing at the parent ledger head, not lane
+    output; the validator exits 0 with them. task-state diff for this card is
+    pure insertion (+12/-0): a done record under the top-level tasks key,
+    active_task stays null, no in_progress task.
+
+## Scope discipline
+
+No publish, no tag, no version bump (owner-gated republish decision deferred,
+as the card requires). The published archive still carries the old clip bytes
+until that owner decision — CI audio-restore semantics are unchanged by this
+lane because no manifest row was ADDED (the row count and id set are
+identical; one row's sha/text updated).

@@ -1,0 +1,3 @@
+audit start: 1 rows x 1 workers -> /home/aih/LTS/kachou-asr.jsonl
+checked=1 passed=1 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+ASR_EXIT=0

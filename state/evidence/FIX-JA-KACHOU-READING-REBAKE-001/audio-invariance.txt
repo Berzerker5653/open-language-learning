@@ -1,0 +1,26 @@
+manifest.jsonl lines changed vs HEAD (added side): 1
+manifest clips: 5539
+lexicon rows:   4435
+clips whose wav disk sha256 != manifest sha256: 0 []
+clips whose wav byte size != manifest bytes:    0 []
+clips whose manifest text is NOT a declared script-tagged reading: 0 []
+clips with no lexicon row at all: 1104 ['ja.contrast.gemination.kite-0', 'ja.contrast.gemination.kite-1', 'ja.contrast.gemination.matta-0', 'ja.contrast.gemination.matta-1', 'ja.contrast.moraic-nasal.kin-0']
+    non-lexicon clip id namespaces (expected, not a defect): {'ja.contrast': 14, 'ja.sent': 1090}
+    clips claiming a lexicon id (ja.lex.*/ja.expr.*) with no row: 0 []
+
+the one row+clip this lane re-bound:
+[
+  {
+    "id": "ja.lex.edu.kachou",
+    "manifest_text": "かいちょう",
+    "first_script_reading": "かいちょう",
+    "text_equals_new_reading": true,
+    "disk_sha_equals_manifest_sha": true,
+    "manifest_sha256": "739e92601f072291b2d56e72dfbe11bd1edf5dbf46ef28fb87af765b4c6f42ff",
+    "manifest_bytes": 73004,
+    "wav_bytes_on_disk": 73004,
+    "wav_bytes_match_manifest": true
+  }
+]
+
+VERDICT: one clip re-bound, every other clip byte-identical to its manifest row

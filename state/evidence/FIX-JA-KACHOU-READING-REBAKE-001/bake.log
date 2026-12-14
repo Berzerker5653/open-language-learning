@@ -1,0 +1,13 @@
+/bin/sh: line 1: sox: command not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+[gen] ja.lex.edu.kachou: first-request 8.8s ok=True
+pack=languages/ja-JP assets=5539 generated=1 reused=0 refused=0 bytes=446135168
+BAKE_EXIT=0
