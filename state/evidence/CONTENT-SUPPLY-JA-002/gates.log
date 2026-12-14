@@ -1,0 +1,79 @@
+CONTENT-SUPPLY-JA-002 — CLOSEOUT GATES (TAKEOVER t_fc59a6ff)
+measured 2026-12-13 MST against HEAD a54f792fb7a7d87d55a0957b222385ce86da03f0 (main, clean tree)
+LANE-tier gates, scoped to touched packages. Full raw logs under
+$SCRATCH/ja2-closeout/ ({fmt,test-langpack,clippy-langpack,test-desktop-install,clippy-desktop}.log)
+where $SCRATCH=/home/hunter/.hermes/cache/scratch (scratch, prunes in 24h; numbers below are
+the committed record).
+
+────────────────────────────────────────────────────────────────────────
+STEP 0 — measure-what-landed (no re-do)
+  languages/ja-JP/lexicon/supply-2026-12-03-ja2.jsonl     140 rows  (acceptance >=130) ✓
+  languages/ja-JP/sentences/supply-2026-12-03-ja2.jsonl    50 rows  (acceptance >=40)  ✓
+  sup2 media clips: manifest 190 rows / 190 wavs, sha256 all match (0 sha_bad, 0 missing)
+    — re-measured this run by hashing every sup2 wav against the manifest sha.
+  ja media census (all batches): 5,540 rows = 5,540 wavs (JA-MEDIA-BAKE-001, lane ff18cc08,
+    ledger 82e45356) — ancestor of HEAD, not re-baked.
+
+────────────────────────────────────────────────────────────────────────
+STEP 1 — FRONTIER CENSUS RE-RUN (acceptance: frontier A1+A2 >= 400)
+  tool:   python3 tools/pool_census.py . --chain lts-m11     (exit 0)
+  banding: unit goal_id -> goals.yaml band (ja-chain mode; the pool_census id regex is
+    RU-specific) — the census-day330.json method note, now wired in the tool itself.
+  introduced-set anchored to the sole profile prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0
+    in ~/.hermes/sim-chains/lts-m11-ja-data/profiles.db (3126 scheduler rows).
+  frontier_A1_A2_content_singleband (lex+sent, gram excluded) = 419   >= 400  PASS
+    A1 lex+sent: total 450  pool 23
+    A2 lex+sent: total 1220 pool 396
+  delta vs day-330 (pre-batch): 229 -> 419  (+190 = exactly the landed batch rows)
+  artifact: state/evidence/CONTENT-SUPPLY-JA-002/census-post.json
+
+────────────────────────────────────────────────────────────────────────
+STEP 2 — GATES
+  cargo fmt --all --check                                        exit 0
+  cargo test -p lts-langpack                                     exit 0
+      22 targets: 162 passed; 0 failed; 1 ignored; 0 filtered
+  cargo clippy -p lts-langpack --all-targets -- -D warnings       exit 0 (clean)
+  cargo test -p lts-desktop --lib -- <5 install-path tests>       exit 0
+      tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once ... ok
+      tests::lexicon_entries_covers_all_pack_lexicon_files ... ok
+      tests::plan_generation_stays_fast_on_the_reference_pack ... ok
+      tests::unit_path_names_each_node_kind_on_the_real_pack ... ok
+      tests::capstone_node_runs_the_full_ladder_on_the_reference_pack ... ok
+      5 passed; 0 failed; 275 filtered out (176.69s)
+      — each of these builds+installs the DEV ja-jp.reference pack from the current
+        languages/ja-JP tree (the install_bundled_pack / install_reference_pack_fast
+        path), which is the surface that exercises the unit content_ref ->
+        generation_contract.allowed_vocab validator the langpack suite does NOT cover
+        (lts-concurrent-lane-commits pack-content pitfalls, RU-SENTENCE-CLAIM-001).
+        Landing 190 claimed sup2 rows green through these 5 = install-path validator clean.
+  cargo clippy -p lts-desktop --all-targets -- -D warnings        exit 0 (clean)
+
+  qa_stories:
+    ./.venv/bin/python tools/qa_stories.py --pack languages/ru-RU   exit 0
+        20 stories, 0 FAIL (WARN stress_unverified: ['сидит'] — pre-existing RU-side warning)
+    ./.venv/bin/python tools/qa_stories.py --pack languages/ja-JP   exit 1
+        3 stories, 3 FAIL, all "unknown_band: ???" (at-the-shop, first-day, my-day)
+        => PRE-EXISTING, NOT lane-introduced, NOT weakened. tool qa_stories.py:157 derives
+        band from sid.split(".")[2] = the RU id convention ru.story.<band>.<slug>; JA story
+        ids (ja.story.first-day) carry no band segment. Independently confirmed identical at
+        prior HEAD by state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/gates.log:69 ("do not
+        weaken"). languages/ja-JP/stories/ untouched since 134d77de (2026-12-03), predating
+        this closeout; this lane commits no story bytes. The 140+50 sup2 rows are
+        lexicon/sentences rows, not stories — qa_stories never reads them.
+        Scoped follow-up card OPENED: FIX-JA-STORIES-QA-BAND-001 (board t_cfd94e72), child
+        of this takeover, with the ja-green acceptance (explicit band metadata derived from
+        hosting-unit goal bands; ru run must stay 20/0 FAIL).
+
+────────────────────────────────────────────────────────────────────────
+VERDICT — the four acceptance surfaces this takeover was scoped to:
+  frontier census >= 400 ..................... 419  PASS (census-post.json)
+  langpack suite green ....................... 162 passed / 0 failed  PASS
+  desktop dev-pack install-path green ........ 5/5 ok  PASS (install validator exercised)
+  qa_stories ................................ RU green (20/0); JA blocked by a pre-existing
+      story-id band-metadata gap carried to FIX-JA-STORIES-QA-BAND-001 — no gate weakened.
+  fmt + clippy (both touched packages) ....... PASS
+
+Rows + media were already landed (STEP 0) and are NOT re-baked/re-drafted here.
+REPUBLISH GATE (carried, unchanged): these rows wait for FIX-SUPPLY-JA-BATCH-AUDIT-001
+scope extension (t_358a62b1) before any republish. Publishing stays owner-gated; no
+publish/tag/zip in this card.

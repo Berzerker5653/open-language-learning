@@ -1,0 +1,212 @@
+{
+ "task": "CONTENT-SUPPLY-JA-002",
+ "measured_at": "2026-12-13",
+ "head": "a54f792fb7a7d87d55a0957b222385ce86da03f0",
+ "method": "tools/pool_census.py --chain lts-m11 re-run against the current HEAD tree; introduced-set anchored to the lts-m11 JA sim profile prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0 (~/.hermes/sim-chains/lts-m11-ja-data/profiles.db, 3126 scheduler rows, sole profile); JA banding via unit goal_id -> goals.yaml band (the pool_census id regex is RU-specific) — the census-day330.json method note carried in tools/pool_census.py ja-chain mode; frontier = single-band A1/A2 unintroduced lex+sent rows (gram excluded)",
+ "acceptance": {
+  "metric": "frontier_A1_A2_content_singleband",
+  "threshold": 400,
+  "measured": 419,
+  "pass": true
+ },
+ "comparison": {
+  "ja_frontier_day270": 307,
+  "ja_frontier_day330_pre_batch": 229,
+  "ja_frontier_post_closeout": 419,
+  "delta_vs_day330": 190
+ },
+ "ja_band_detail_lex_sent_only": {
+  "A1": {
+   "total": 450,
+   "pool": 23
+  },
+  "A2": {
+   "total": 1220,
+   "pool": 396
+  }
+ },
+ "landed_batch": {
+  "lexicon_rows": 140,
+  "sentence_rows": 50,
+  "media_clips_baked": 190,
+  "files": [
+   "languages/ja-JP/lexicon/supply-2026-12-03-ja2.jsonl",
+   "languages/ja-JP/sentences/supply-2026-12-03-ja2.jsonl"
+  ],
+  "media_note": "all 190 ja2 clips baked + sha-verified by JA-MEDIA-BAKE-001 (lane ff18cc08, ledger 82e45356); re-verified present this run"
+ },
+ "census_tool_output_ja": {
+  "pack": "ja",
+  "n_units": 814,
+  "n_introduced_rows": 1368,
+  "frontier_A1_A2_content_singleband": 419,
+  "bands": {
+   "A1": {
+    "lex": {
+     "total": 364,
+     "introduced": 341,
+     "pool": 23
+    },
+    "sent": {
+     "total": 86,
+     "introduced": 86,
+     "pool": 0
+    }
+   },
+   "A1+A2": {
+    "lex": {
+     "total": 23,
+     "introduced": 21,
+     "pool": 2
+    },
+    "sent": {
+     "total": 5,
+     "introduced": 5,
+     "pool": 0
+    }
+   },
+   "A1+B1": {
+    "lex": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "A1+B1+B2": {
+    "sent": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "A1+ON-RAMP": {
+    "lex": {
+     "total": 6,
+     "introduced": 5,
+     "pool": 1
+    }
+   },
+   "A2": {
+    "lex": {
+     "total": 767,
+     "introduced": 450,
+     "pool": 317
+    },
+    "sent": {
+     "total": 453,
+     "introduced": 374,
+     "pool": 79
+    },
+    "gram": {
+     "total": 5,
+     "introduced": 0,
+     "pool": 5
+    }
+   },
+   "A2+B1": {
+    "lex": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "A2+B1+B2": {
+    "sent": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "A2+B2": {
+    "lex": {
+     "total": 2,
+     "introduced": 2,
+     "pool": 0
+    }
+   },
+   "A2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "B1": {
+    "lex": {
+     "total": 972,
+     "introduced": 0,
+     "pool": 972
+    },
+    "sent": {
+     "total": 168,
+     "introduced": 22,
+     "pool": 146
+    },
+    "gram": {
+     "total": 9,
+     "introduced": 0,
+     "pool": 9
+    }
+   },
+   "B1+B2": {
+    "lex": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    },
+    "gram": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "B2": {
+    "lex": {
+     "total": 1928,
+     "introduced": 0,
+     "pool": 1928
+    },
+    "sent": {
+     "total": 328,
+     "introduced": 38,
+     "pool": 290
+    },
+    "gram": {
+     "total": 79,
+     "introduced": 0,
+     "pool": 79
+    }
+   },
+   "ON-RAMP": {
+    "lex": {
+     "total": 16,
+     "introduced": 14,
+     "pool": 2
+    },
+    "sent": {
+     "total": 10,
+     "introduced": 10,
+     "pool": 0
+    }
+   },
+   "UNREACHABLE": {
+    "lex": {
+     "total": 353,
+     "introduced": 0,
+     "pool": 353
+    },
+    "sent": {
+     "total": 38,
+     "introduced": 0,
+     "pool": 38
+    },
+    "gram": {
+     "total": 73,
+     "introduced": 0,
+     "pool": 73
+    }
+   }
+  },
+  "ja_frontier_note": "chain mode: banding via unit goal_id -> goals.yaml band; frontier counts single-band A1/A2 lex+sent rows only (gram excluded) — the census-day330.json method note"
+ }
+}
