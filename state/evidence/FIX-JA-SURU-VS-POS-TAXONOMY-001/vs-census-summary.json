@@ -1,0 +1,28 @@
+{
+ "measured_at": "HEAD f04c1a47 (pre-change), 2026-12-14",
+ "lexicon_rows": 4435,
+ "vs_class_rows": 1083,
+ "vs_class_by_pack_pos": {
+  "noun": 1027,
+  "expression": 1,
+  "na-adjective": 11,
+  "adverb": 5,
+  "adjective": 1,
+  "verb": 38
+ },
+ "vs_verb_rows_by_file": {
+  "relationships.jsonl": 1,
+  "supply-2026-12-03-ja2.jsonl": 37
+ },
+ "suru_in_any_surface_rows": 0,
+ "verb_rows_no_headword_match": 87,
+ "verb_rows_no_headword_match_masu": 87,
+ "jmdict_build": {
+  "file": "tmp/jmdict/jmdict-eng-3.6.2.json",
+  "version": "3.6.2",
+  "dictDate": "2026-11-02",
+  "tag_vs": "noun or participle which takes the aux. verb suru",
+  "entries_with_vs": 14408,
+  "license": "JMdict/EDICT data (c) J.W. Breen + EDRDG, CC BY-SA 4.0"
+ }
+}

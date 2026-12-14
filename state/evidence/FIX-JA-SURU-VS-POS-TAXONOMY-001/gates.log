@@ -1,0 +1,110 @@
+# FIX-JA-SURU-VS-POS-TAXONOMY-001 — gates.log
+
+Card: board `t_41101980` (spawned from `FIX-JA-LEXICON-V1-CI-RED-001` board `t_60c9a32f`,
+gates.log §2e). Worked on `main` from `f04c1a47` — lane FIRST `git log --oneline -5 &&
+git status --short`: HEAD f04c1a47, tree clean (no sibling WIP), no `~/gaming-active`.
+Content lane: 2 lexicon shards + 1 python test file. The decision itself and all dictionary
+sources: `decision.md` (read it first).
+
+## 0. Measurement scope (pre-change, HEAD f04c1a47)
+
+`suru-census.py` (this dir) over **all 4435** lexicon rows against
+`tmp/jmdict/jmdict-eng-3.6.2.json` (jmdict-simplified 3.6.2, dictDate 2026-11-02; tag map
+carries `vs` = "noun or participle which takes the aux. verb suru"):
+
+```
+rows matching a JMdict `vs` headword                 1083
+  by pack part_of_speech:  noun 1027 | verb 38 | na-adjective 11 | adverb 5 |
+                           expression 1 | adjective 1
+verb-labeled vs rows by shard:  supply-2026-12-03-ja2.jsonl 37, relationships.jsonl 1
+rows with する in any form/reading                    0 / 4435
+38-rows irregular suru tags (vs-i/vs-s/vs-c)         0
+verb-labeled rows with no JMdict headword match      87  (all 87 end in ～ます — polite
+                                                        forms are not headwords; not a defect)
+```
+
+"Rows updated across ALL shards (id-keyed enumeration)" acceptance: the 38 ids are each in
+**exactly one** lexicon shard (0 duplicate ids pack-wide), and 0 rows outside the 38 share a
+surface form or kana reading with any of the 38 — measured, so a per-id single-shard edit IS
+the all-shards sweep.
+
+## 1. Content diff (machine-checked by `apply_retag.py`, this dir)
+
+- `git diff -U0` parsed JSON-field-wise over the changed lines: **38 changed lines total**;
+  changed-field signatures `{('part_of_speech',): 37, ('glosses','notes','part_of_speech'): 1}`
+  — forms and readings are byte-identical on every changed row.
+- Post-verification (script, over all 4435 rows): 38/38 rows now `noun`; each keeps exactly one
+  hiragana form and it equals the hiragana reading; 0 surfaces in the pack carry する;
+  `ja.lex.rel.yori-modosu` gloss is now `reconciliation; making up, being friends again`.
+
+## 2. Gates at the lane commit (LANE tier)
+
+```
+$ .venv/bin/python scripts/check_ja_lexicon.py
+  languages/ja-JP: 4 verb-rule violation(s) (4 allow-listed, 0 hard)         exit 0
+  (report-only loanword drift 184 fields, unchanged vs parent card)
+$ python3 scripts/check_ja_lexicon.py            (system Python 3.14.9)       exit 0
+  (output byte-identical to the venv run)
+$ .venv/bin/python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+  Ran 15 tests in 0.265s   OK                                                exit 0
+$ python3 -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+  Ran 15 tests in 0.293s   OK                                                exit 0
+  (13 pre-existing + VsClassDisposition's 2 pins; ALLOW untouched, still exactly 4)
+$ cargo run -q -p lts-langpack-cli -- lint languages/ja-JP
+  lint: 0 error(s), 0 warning(s)    (2 pre-existing info[unused_source] lines) exit 0
+$ cargo test -p lts-langpack
+  all 22 result lines "ok", 0 failures (langpack-cargo-test.log)              exit 0
+$ .venv/bin/python -m unittest discover -s scripts -p 'test_qa_stories.py'
+  Ran 5 tests in 0.908s   OK                                                  exit 0
+$ .venv/bin/python tools/qa_stories.py
+  20 stories, 0 FAIL: []                                                      exit 0
+$ .venv/bin/python tools/audit_content_templates.py languages/ja-JP languages/ru-RU   exit 0
+$ .venv/bin/python -m unittest discover -s tools -p 'test_audit_content_templates.py' exit 0
+$ .venv/bin/python tools/audit_learner_copy.py
+  LEARNER COPY AUDIT v1.7.0: 61 source files … findings: 0                    exit 0
+$ .venv/bin/python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+  Ran 25 tests in 0.019s   OK                                                 exit 0
+```
+
+`tsc`/`vitest`/desktop suites not run: no TS, no Rust product code, no manifest, no media, no
+CI file touched — pack-data + python-test lane only (LANE-tier rule).
+
+## 3. Audio / bake impact — VERIFIED NONE → no re-bake, no ASR run
+
+The bake is fed ONLY the kana reading: `scripts/generate-pack-audio.py` — lexicon readings
+"tagged with a script" are the spoken text (`field = "readings(script)"`), "Romaji
+(`transliteration_system`) is NEVER fed", and the media manifest "records the exact string fed
+to the engine". K-65 further requires a model-output manifest row's `text` to equal the declared
+reading. This lane touched no reading, so every clip's fed text is byte-identical:
+
+```
+38/38 manifest rows (all 38 ids have one):
+  disk sha256 == manifest sha256            (e.g. ja.lex.sup2.parcel.shuuka
+                                              bff9593698cc… == manifest, 42284 bytes)
+  manifest text == row kana reading          (集荷 row: text "しゅうか")
+  manifest bytes == file size
+media/manifest.jsonl + media/ untouched by the lane (git diff --name-only: only the 2 lexicon
+shards + scripts/test_ja_lexicon_check.py)
+```
+
+Acceptance 2's row-update + re-bake clause is conditioned on the decision changing a
+learner-facing audio surface; the surfaces (forms/readings/gloss-audio path) did not change, so
+the clause is met vacuously — the proof battery above is the evidence instead. The one gloss
+change (仲直り) is English display text the bake never reads (reading unchanged → clip speaks
+the same なかなおり it already spoke).
+
+## 4. Ledger-tier gates
+
+`python3 tools/validate_handoff.py --require-explicit-ledger-records` is run at the ledger step
+(the task-state/ROADMAP records must exist first); its output lands in §6 below.
+
+## 5. No-publish / no-version confirmation
+
+`languages/ja-JP/manifest.yaml` stays `0.4.18`; `catalog/packs.json` pin stays `0.4.13`; no tag,
+no publish. `git diff --name-only` at the lane commit is exactly the 3 lane paths (plus this
+card's new evidence/notes files, committed separately as evidence/ledger).
+
+## 6. Ledger close (appended at the ledger commit; earlier sections unchanged)
+
+RESUME POINT — filled at ledger step; the command is
+`python3 tools/validate_handoff.py --require-explicit-ledger-records` from repo root.
