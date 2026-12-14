@@ -123,6 +123,11 @@ fi
 .venv/bin/python -m unittest discover -s scripts -p 'test_new_pack.py'
 .venv/bin/python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
 .venv/bin/python -m unittest discover -s scripts -p 'test_voice_guard.py'
+# FIX-M1-CONTENT-JA-001: ja-JP verb-card integrity gate + its pin tests,
+# mirroring the ci.yml schemas-job steps (wired here by
+# FIX-CI-SH-JA-LEXICON-MIRROR-001; the local runner silently skipped them).
+.venv/bin/python scripts/check_ja_lexicon.py
+.venv/bin/python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
 # FIX-JA-STORIES-QA-BAND-001 pins: story band resolution + loud script-skip.
 .venv/bin/python -m unittest discover -s scripts -p 'test_qa_stories.py'
 # READER-FLOW-001 off-pack slice: unit tests + committed-slice integrity
