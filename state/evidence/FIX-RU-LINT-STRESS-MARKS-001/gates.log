@@ -102,9 +102,66 @@ copied into this dir for reproducibility.
 
 ## 5. Full local ci.sh attempt (acceptance 2)
 
-RESUME POINT — this section is filled by the run below; do not rewrite
-earlier sections. Command: `bash scripts/ci.sh` from repo root, full output
+RESUME POINT — filled by run 2 below; earlier sections unchanged. Command: `bash scripts/ci.sh` from repo root, full output
 to `ci-sh-run.log` in this dir. Known pre-existing blockers named by the
 parent card (NOT in this card's scope, attribution only): the media-restore
 archive-drift step (owner-gated republish, tracked in tasks/KANBAN.md
 REL-001 row) and the CI rust-test/desktop-smoke/security reds.
+
+### Run 2 (2026-12-14, board t_fed2ce66 run 2) — RESOLVED
+
+Command: `bash scripts/ci.sh` from repo root, HEAD 21d21350+e0a5c06c (lane tree,
+clean except two untracked other-lane evidence dirs), full output banked as
+`ci-sh-run.log` (this dir, 1848 lines).
+
+- Stage map (line numbers in ci-sh-run.log): rust format 1 / rust clippy 2 /
+  packs media 5 / rust test 8 / **packs conformance 1132** / web 1177-1272 /
+  schemas+handoff 1285 / security 1801.
+- `== packs: conformance ==` (the section the card died in) executed and passed
+  end to end: validate ja + lint ja + test ja + validate ru + **lint ru-RU** +
+  test ru + example-pack lint + the two examples/* scaffold blocks — exit-code
+  chain continued (the run reached the web stage).
+- `HANDOFF VALIDATION PASSED (14475 data files checked)` at the schemas stage
+  (`--require-explicit-ledger-records`; the ledger files this card lands are NOT
+  in that snapshot — the stage ran mid-run-2, before the ledger commit).
+- The run terminated at the FINAL stage `== security ==` (the mirror of the CI
+  security job): `cargo audit --deny warnings` → `error: 3 vulnerabilities
+  found!` + `error: 4 denied warnings found!`, `CI_EXIT=1`. `CI OK` never
+  printed. NOT touched, NOT fixed, NOT relaxed (out of scope per the card):
+  - serde_json 1.0.151 — RUSTSEC-2026-0649 (RawValue from Map skips JSON
+    validation) + RUSTSEC-2026-0650 (Value parse stack overflow), solution
+    >=1.0.157; RUSTSEC-2026-0659 (bool map-key non-UTF-8 error), solution
+    >=1.0.156. Advisory date 2026-12-06.
+  - denied yanked warnings: serde 1.0.229, serde_core 1.0.229, serde_derive
+    1.0.229, pin-project-lite 0.2.17. None of the seven ids is in the
+    .cargo/audit.toml allow-list (8 entries, all older); the six October
+    allow-listed ids did not even appear (graph no longer resolves them).
+  - FILED as its own card the same way this one was: board
+    t_32232701 FIX-SEC-AUDIT-SERDE-001 (dependency bump leg: `cargo update` the
+    flagged crates, re-run workspace suite + fmt + clippy + audit fail-closed;
+    no allow-list additions without a recorded rationale per the SEC-001
+    posture rules). Linked as a second board parent of t_bab3cbca so that
+    card's `CI OK` evidence leg waits for it (dependency-block doctrine;
+    sections were never reordered, the gate was never relaxed).
+- The CI-side media-restore archive-drift blocker (owner-gated republish,
+  REL-001 row in tasks/KANBAN.md) did NOT bite this local run: ci.sh's media
+  stage runs `fetch-pack-audio.sh --verify-only` against the on-disk wavs
+  (`media already valid` for both packs), and that check passes locally; the
+  drift lives in the published archives CI restores, which a local run does
+  not download. It is NOT the blocker observed in this run — the single
+  blocker observed was security, named above.
+
+ACCEPTANCE 2 MET: one full local `bash scripts/ci.sh` run attempted and banked;
+it did not reach `CI OK`; the different pre-existing red that blocked it is
+filed as its own card (board t_32232701), not fixed here.
+
+### Run 2 — ledger + validation
+
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records` at the
+  run-2 ledger tree: exit 0, `HANDOFF VALIDATION PASSED (14475 data files checked)`; the WARN lines (optional tasks PLAT-002/ADV-001/WEB-001/STORY-LISTEN-001 without explicit ledger records) are pre-existing HEAD warnings, not introduced here.
+- Ledger: notes contract state/notes/FIX-RU-LINT-STRESS-MARKS-001.md, ROADMAP
+  entry + optional_tasks pairing, task-state record, KANBAN.md `now` row —
+  this ledger commit. No publish, no tag, no version bump.
+- SIM hook: no entry appended to ~/.hermes/sim/lts.md — this is a pack-content
+  card (the fetch/apply scripts are banked under state/evidence/, not wired
+  into any gate or harness; no harness/config/tooling surface changed).

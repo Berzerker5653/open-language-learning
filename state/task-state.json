@@ -3,6 +3,18 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "FIX-RU-LINT-STRESS-MARKS-001": {
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-12-14",
+      "notes": "DONE 2026-12-14 (board t_fed2ce66; run 1 hit the 80-iteration cap after committing code+evidence, run 2 verified acceptance and closed). Route (a) content lane: the 128 lexicon_stress_missing warnings that made lint languages/ru-RU exit 1 for ~11 days are fixed at source - readings[0].text of all 128 CONTENT-SUPPLY-RU-002 rows (supply-2026-12-03.jsonl) now carry exactly one combining acute on the dictionary-stressed vowel (per-word table state/evidence/FIX-RU-LINT-STRESS-MARKS-001/citations.json: 118 ru.wiktionary inflection-table rows with 116/118 byte-matching the vendored Zalizniak-2010 table, 10 cited adjudications incl. 2 homograph resolutions - tupik dead-end vs seabird, tambur vestibule vs instrument). Gate semantics untouched: Command::Lint fail-on-warnings unchanged, no gate/test/script edited or weakened. The 128 matching media/manifest.jsonl text fields moved WITH the readings (K-65); wav bytes/shas identical (multiset program check) - no re-bake. Post-fix gates at lane commit: lint 0/0, validate 0/0, langpack test 0/0, check-ru-stress-paradigm 0 new violations (5,815 tokens, SUSPECT 45->48 = exactly the 3 homograph-head pairs entering the reviewer queue by design), cargo test -p lts-langpack green, qa_stories 20/0. Full bash scripts/ci.sh attempted and banked ci-sh-run.log: every stage passed through schemas/handoff including the formerly-dead conformance section, run terminated at the security stage - cargo audit --deny warnings exit 1 (3 serde_json 1.0.151 advisories RUSTSEC-2026-0649/0650/0659 + 4 yanked-crate warnings), CI OK never printed; filed as its own card FIX-SEC-AUDIT-SERDE-001 (board t_32232701, never fixed or gate-relaxed here)",
+      "evidence": [
+        "state/notes/FIX-RU-LINT-STRESS-MARKS-001.md",
+        "state/evidence/FIX-RU-LINT-STRESS-MARKS-001/gates.log",
+        "state/evidence/FIX-RU-LINT-STRESS-MARKS-001/citations.json",
+        "state/evidence/FIX-RU-LINT-STRESS-MARKS-001/ci-sh-run.log"
+      ]
+    },
     "FIX-QA-STORIES-CI-WIRING-001": {
       "status": "done",
       "attempts": 3,
