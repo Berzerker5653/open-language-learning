@@ -3,6 +3,18 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "FIX-JA-KANA-DRIFT-ALLROWS-001": {
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-12-14",
+      "notes": "CLOSED 2026-12-14 (board t_3d0aa3b4; run 2 took over run 1's uncommitted WIP after the 80/80 iteration cap). scripts/check_ja_lexicon.py V1 is now POS-blind: every lexicon row, per kana script (hiragana and katakana compared only within one script, form against the first reading declared in that script), plus a script-aware surface arm (a declared kana reading needs a kana form in ANY kana script - the 7 katakana loanwords pass on the rule, not on allow-list growth). The verb arm is not weakened, measured: verb-flagged set identical old-vs-new (empty both ways) and 0 verb rows carry a katakana-only kana surface (rule-shape M2/M3). Data: the only two form fields pack-wide without a script tag (ja.lex.greeting.konnichiwa, ja.expr.introduction.hajimemashite) got hiragana; zero text change, pick_reading output proved unmoved, pack-wide audio invariance 0 sha / 0 size / 0 text-vs-reading mismatches - no re-bake, no ASR. ALLOW grew 4 to 6, each new entry rule-pinned by test: ja.lex.functionword.ha-topic (topic particle written は pronounced わ, JMdict 2028920 - orthography, decision D4) and ja.lex.edu.kachou (adjudicated against the repo's jmdict-simplified 3.6.2: the word is 快調 whose only reading is かいちょう (ent_seq 1200110); the drifted fields are reading+romaji left behind by JA-B1-003-FIX-001; the fix must ride a one-clip re-bake + ASR on the BOSGAME runtime - follow-up card FIX-JA-KACHOU-READING-REBAKE-001 board t_1a634614). VsClassDisposition stopgap kept: V1 subsumes ONLY the form==reading relation (measured: it does not pin the POS label, an exact kana value, or form cardinality - test_vs_class_pin_covers_more_than_v1_does). Suite 15 to 27 (12 new AllRowsKanaDrift controls incl. the drifted-noun-reading positive control). Gates at close (run-2 battery in gates.log): check_ja_lexicon exit 0 x2 interpreters byte-identical, suite 27 OK x2, lint ja 0/0, cargo test -p lts-langpack green, qa_stories 0 FAIL + learner-copy audit 0 findings, validate_handoff --require-explicit-ledger-records PASSED. No publish, no tag, no version bump.",
+      "evidence": [
+        "state/notes/FIX-JA-KANA-DRIFT-ALLROWS-001.md",
+        "state/evidence/FIX-JA-KANA-DRIFT-ALLROWS-001/gates.log",
+        "state/evidence/FIX-JA-KANA-DRIFT-ALLROWS-001/decision.md",
+        "state/evidence/FIX-JA-KANA-DRIFT-ALLROWS-001/kachou-disposition.md"
+      ]
+    },
     "FIX-SEC-AUDIT-SERDE-001": {
       "status": "done",
       "attempts": 1,

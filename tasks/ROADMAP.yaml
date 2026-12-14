@@ -5508,11 +5508,29 @@ tasks:
   - "bash -n clean, and one full local bash scripts/ci.sh run at a clean tree showing both ja-lexicon steps executing green, with the whole battery log banked in the card evidence dir and the excerpt attribution method recorded in gates.log"
   - "validate_handoff --require-explicit-ledger-records green and the ledger closed (task-state + ROADMAP record + KANBAN row + notes contract), with no publish, no tag and no version bump"
   required_for_desktop_1_0: false
+- id: FIX-JA-KANA-DRIFT-ALLROWS-001
+  milestone: M12
+  priority: P2
+  title: the ja lexicon kana form-equals-reading invariant only ever looked at verb rows, so the 38 relabelled vs-class nouns left its scope without any test noticing
+  dependencies:
+  - FIX-JA-SURU-VS-POS-TAXONOMY-001
+  read_first:
+  - state/notes/FIX-JA-KANA-DRIFT-ALLROWS-001.md
+  - state/evidence/FIX-JA-SURU-VS-POS-TAXONOMY-001/decision.md
+  - state/evidence/FIX-JA-SURU-VS-POS-TAXONOMY-001/gates.log
+  acceptance:
+  - "check_ja_lexicon.py V1 covers every lexicon row that declares a kana reading and carries a kana form, POS-blind, with the comparison semantics of the verb arm preserved and the non-weakening measured rather than asserted"
+  - "the exemption shape for the surface arm is decided explicitly from measurements, with the katakana-loanword shape passing on a script-aware rule rather than on allow-list growth, and the one orthographic exception named in the allow-list with its dictionary reason"
+  - "ja.lex.edu.kachou is adjudicated against the repo's jmdict build and disposed of either by fixing the row or by an allow-list entry whose reason carries that evidence plus a follow-up card"
+  - "scripts/test_ja_lexicon_check.py gains positive controls proving a drifted non-verb row goes red, the suite is green under both interpreters, and whatever the generalization subsumes out of the VsClassDisposition stopgap is recorded"
+  - "validate_handoff --require-explicit-ledger-records green and the ledger closed, with no publish, no tag and no version bump"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-JA-KANA-DRIFT-ALLROWS-001
   - REVIEW-FIX-QA-STORIES-CI-WIRING-001
   - APP-SPLIT-003I
   - ARCH-HOTSPOT-2026-12-14
