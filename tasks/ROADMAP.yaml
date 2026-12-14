@@ -5256,6 +5256,20 @@ tasks:
   - "a full languages/ru-RU sweep (parsed JSON, NFC+NFD, every text file plus raw wav byte scan) shows the only surviving occurrences of M11-D-021/M11-D-022 at HEAD are provenance-note text in two media/manifest.jsonl rows, recorded with clip ids ru.lex.instructions.akkuratno + ru.lex.routines.vykhodnye as republish-window residue"
   - "gates.log under state/evidence/FIX-M11-RU-ZERO-SURFACE-001/ with the full pack-validator battery output (the card-named check-pack-data.py does not exist in this repo; the battery actually run is recorded) and a detached-HEAD-worktree zero-surface re-scan; no manifest row rewritten, publishing stays owner-gated"
   required_for_desktop_1_0: false
+- id: FIX-JA-STORIES-QA-BAND-001
+  milestone: M12
+  priority: P2
+  title: Story-band gap blocking the ja qa_stories gate - optional band key in the story schema plus per-pack-script gating of the RU-morphology vocab and stress sections
+  dependencies:
+  - CONTENT-SUPPLY-JA-002
+  read_first:
+  - state/notes/FIX-JA-STORIES-QA-BAND-001.md
+  - state/evidence/FIX-JA-STORIES-QA-BAND-001/band-derivation.md
+  acceptance:
+  - "qa_stories --pack languages/ja-JP exits 0 with per-story band values printed, derived from hosting-unit goal bands (frontier-most on spans) not guessed, recorded under state/evidence/FIX-JA-STORIES-QA-BAND-001/"
+  - "qa_stories --pack languages/ru-RU stays 20 stories 0 FAIL with byte-identical banding (the id third segment stays the fallback when no band key is set)"
+  - "the vocab and stress sections run only on Cyrillic-bearing packs and record a named sections_skipped NOTE elsewhere, with regression pins green under scripts/test_qa_stories.py via the repo venv"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -5526,4 +5540,5 @@ execution_scope:
   - CONTENT-SUPPLY-JA-002
   - SUPPLY-CADENCE-OPS-001
   - FIX-M11-RU-ZERO-SURFACE-001
+  - FIX-JA-STORIES-QA-BAND-001
   public_publication_authorized: false

@@ -3,6 +3,19 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "FIX-JA-STORIES-QA-BAND-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-14",
+      "notes": "CLOSED 2026-12-14 board t_cfd94e72. tools/qa_stories.py now honors an optional story-level band key (falls back to the RU id third segment, ru run byte-identical 20/0 vs HEAD baseline) and gates the pymorphy3/Cyrillic-only vocab+stress sections by pack script with a named sections_skipped NOTE (measured 0/1090 ja sentences carry Cyrillic; structural + band/budget checks stay active). Band values DERIVED via the pool_census ja-chain mapping (sentences -> hosting units -> goal_id -> goals.yaml band, frontier-most on spans): at-the-shop a2, first-day a1, my-day a1. schemas/v0.2/story.schema.json gains the optional band key (additionalProperties stays false); docs table updated; scripts/test_qa_stories.py (new, 5 pins) green on the repo venv; cargo fmt/clippy/test -p lts-langpack green 162/0 validating the schema change against both real packs.",
+      "evidence": [
+        "state/evidence/FIX-JA-STORIES-QA-BAND-001/gates.log",
+        "state/evidence/FIX-JA-STORIES-QA-BAND-001/band-derivation.md",
+        "state/evidence/FIX-JA-STORIES-QA-BAND-001/sim/ja-band-derivation.json",
+        "state/evidence/FIX-JA-STORIES-QA-BAND-001/rust-gates.log",
+        "state/evidence/FIX-JA-STORIES-QA-BAND-001/gate-battery-run.log"
+      ]
+    },
     "DATA-DIR-WIN-001": {
       "status": "done",
       "attempts": 1,
