@@ -13,6 +13,16 @@
         "state/evidence/DATA-DIR-WIN-001/gates.log"
       ]
     },
+    "REVIEW-DATA-DIR-WIN-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-13",
+      "notes": "Two-axis review (board t_031113da) of DATA-DIR-WIN-001 (code 7a182754, ledger cd2860e4, evidence cd7be69e). AXIS A SPEC PASS: every contract bullet re-verified on the shipped tree - resolver lib.rs:367-401 (override-first 369-371; windows APPDATA>LOCALAPPDATA>USERPROFILE\\\\AppData\\\\Roaming 373-385 never reading HOME; macos Application Support 388-393; linux .local/share/openlang byte-identical 398), wiring 403-412 with create_dir_all kept, exact-string Linux pin 13306, windows-no-HOME test 13310, crates/ grep independently re-run (sole definition). AXIS B STANDARDS PASS: red-first shape-proven (0 resolve_data_dir refs at parent 7a182754^), no pre-existing test weakened or deleted (diff '-' = old body only; reviewer reran data_dir filter 7/7 green at HEAD), validator green, evidence entries existing paths, single-file code commit no churn. Findings F-1/F-2 non-blocking prose precision: shipped 6 new tests vs '7 tests' in message/notes (7 = red-era call sites / filter pass count incl. pre-existing profile_import test), and commit msg '8x E0425' vs evidence 7x E0425 + 1x E0621 - optional wording-FIX only. Verdicts + reviewer verification log in evidence dir.",
+      "evidence": [
+        "state/evidence/REVIEW-DATA-DIR-WIN-001/review-record.md",
+        "state/evidence/REVIEW-DATA-DIR-WIN-001/review-notes.md"
+      ]
+    },
     "MACOS-MIC-PLIST-001": {
       "status": "done",
       "attempts": 1,
