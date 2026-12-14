@@ -4878,6 +4878,33 @@
         "state/notes/ASR-LANE-REPROVISION-BOSGAME-001.md"
       ],
       "notes": "CLOSED 2026-12-14 board t_2710cb5f. BOSGAME whisper.cpp ASR lane re-provisioned post-Arch-reinstall (whisper.cpp build rsynced + LD_LIBRARY_PATH wrapper, ggml-large-v3-turbo.bin SAME model as M11 baseline so rates stay comparable, espeak-ng 1.52.0, pykakasi venv, jmdict cache, pack copies; repo scripts/qa-asr.py md5 97effccf0dce9a80902c0b11549dffe9 written into lane scripts.md5 so the launch gate fails closed). Launch gate green: md5 gate PASS + pilot-20 CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0 20/20 landed. Month-12 ASR tail ran on user unit lts-asr-m12-r1 (never re-run; finished naturally). Acceptance by LANDED ROW COUNTS, not CHAIN_DONE: asr-ru.jsonl 1537/1537 + asr-ja.jsonl 1998/1998, id-set identity vs banked files, 0 duplicates, 0 shortfall. ok-rates (parsed from jsonl rows, never the summary print - the ja summary KeyError 'ratio' crash reproduced and is a documented pitfall): ru 100.00% (1537/1537) vs recomputed M11 baseline 99.85% (1344/1346) - first fully-clean ru ASR month; ja 93.24% (1863/1998) vs M11 93.29% (1627/1744), -0.05pp statistically indistinguishable. ja 135 mismatches = 103 fold-ratio on short lex/contrast clips + 31 duration-suspect + 1 vocalization-run, all the documented short-clip TTS/ASR failure zone; per owner audio-QA policy (RU-only human audition, ja on trust) RECORDED not repaired (id lists in m12-nonok-{ru,ja}.txt). No pack content edited, nothing published; lane left intact at ~/lts-qa/lts-m12 and free for reuse."
+    },
+    "REVIEW-FIX-QA-STORIES-CI-WIRING-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-14",
+      "notes": "READY 2026-12-14 planner pass (4b pairing). Two-axis review of FIX-QA-STORIES-CI-WIRING-001 (code f419bc7a, evidence 53dfacd5): the two qa_stories discover lines in scripts/ci.sh + the ci.yml schemas job. Review contract stresses CI-evidence honesty - step table AND whole-run job table, never a job conclusion (schemas-green run 49311460517 had rust-test x4 + rust-conformance + desktop-smoke + security red in the same run), plus a rename probe proving the lines cannot silently no-op. Contract: state/notes/REVIEW-FIX-QA-STORIES-CI-WIRING-001.md. Board card lts-REVIEW-FIX-QA-STORIES-CI-WIRING-001 (t_186b7878).",
+      "evidence": [
+        "state/notes/REVIEW-FIX-QA-STORIES-CI-WIRING-001.md"
+      ]
+    },
+    "APP-SPLIT-003I": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-14",
+      "notes": "READY 2026-12-14 planner pass. Ninth budgeted pure-move slice of the parked parent APP-SPLIT-001 (board t_eaf1b4d4 stays triage - attempts capped, do not promote). Measured live at HEAD d6d6a291: App.tsx 3658 lines (5336 at parent open; 003A-H landed eight slices). Pick-by-measurement instruction - no stale slice names. Contract: state/notes/APP-SPLIT-003I.md. Board card lts-APP-SPLIT-003I (t_861e19da).",
+      "evidence": [
+        "state/notes/APP-SPLIT-003I.md"
+      ]
+    },
+    "ARCH-HOTSPOT-2026-12-14": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-14",
+      "notes": "READY 2026-12-14 planner pass (4c hygiene, first since 2026-12-03). 14-day churn scan of product files; App.tsx skipped (owned by APP-SPLIT-003I), lib.rs giant noted, styles.css state-block dupes from the 12-03 residuals are a named candidate. Fix one pure-move hotspot or file a note. Contract: state/notes/ARCH-HOTSPOT-2026-12-14.md. Board card lts-ARCH-HOTSPOT-2026-12-14 (t_345a9973).",
+      "evidence": [
+        "state/notes/ARCH-HOTSPOT-2026-12-14.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
