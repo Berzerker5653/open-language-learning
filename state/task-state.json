@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
     "DATA-DIR-WIN-001": {
@@ -4597,12 +4597,23 @@
       ]
     },
     "LEARNER-REVIEW-M12-001": {
-      "status": "ready",
+      "status": "done",
       "attempts": 0,
-      "updated": "2026-12-03",
-      "notes": "Month-12 leg (days 331-360, both packs), same frozen contract, scoped by M11: HEADLINE R-15 escalation follow-through (229<550 re-collapse) + republish-window state (ru 0.5.6==HEAD rows ride until RU-002; ja 0.4.16 republish gate incl. supply-audit survival check; UPDATE at FIX-M11-CONTENT-JA-001 close (a98c79c1): the 9 in-scope M11-D JA rows (002/009/012/013/016/017/018/019/020) are fixed-or-FP-documented at HEAD — M12 recount expects zero live defect surface for them (2 were FP: にょ drill, エア)) + re-count M11-D-001..023 and M9-D queue-gap rows + carried R-rows. Chain lts-m11 -> lts-m12 copy. Board card created at M11 close.",
+      "updated": "2026-12-14",
+      "notes": "Month-12 leg (days 331-360, both packs) CLOSED 2026-12-14 by takeover B board t_7aaaea39 (parent t_e7444151 + takeover A t_0769386f stay administratively parked, never rerun: 2x iteration-cap then 2x infrastructure crash). Walk leg banked by the parent (fidelity selfcheck exact vs M11 logs; chain lts-m12; keys-proof clean). Closed here: pass-2 159/159 chunks / 3,806 items (ru 2,083 + ja 1,723) via 5 fresh-context lanes, controller gate green (number_gaps 0, quote_fails 0), 16 fix claims adjudicated -> 9 new rows M12-D-001..009 + 2 dedup (M11-D-005, M9-D-008) + 5 FP. HEADLINES: (1) R-15 follow-through RU textnew 493 (M10 591 / M11 229) still under the 550 floor 3rd month, JA 601 at/above floor; day-330 frontier pools 257/229 < 350 tripwire -> SUPPLY-RUNWAY-WATCH carried; RU served pack carried supply RU-001+RU-002, JA served pack did NOT carry CONTENT-SUPPLY-JA-002 (landed after pack prep). (2) republish window still open (catalog ru 0.5.6 / ja 0.4.13, archives sha-verified, HEAD at ja 0.4.18 = 5 bumps unshipped). (3) M11-D re-count fresh at HEAD: 15/23 ZERO live surfaces; residue = 2 documented FP, 4 a2-supply supply-audit rows (exposure month 2), and FIX-M11-CONTENT-RU-001 NOT at zero surface (M11-D-021/022 survive in lexicon/instructions.jsonl + media rows) -> follow-up card needed; M9-D-008 'いあんしょ' still live in lexicon/formal2.jsonl -> R-21 PARTIAL. (4) carried R-6/R-10 (6th month, ja kl 137/1,723 + ru stress-pair 366/2,083), R-7 FAILS, R-9 no unlock progress (ru 823/158, ja 819/203 first==last walk day), R-19 NOT closed and widened (2 new surviving defect strings in the audited a2-supply batch), R-12 + R-16 carried as measurement gaps (no metric in the M12 walk artifacts). ASR tail DEFERRED with measured evidence: BOSGAME lane free (pgrep empty, units failed/inactive, load 1.01) but the ~/lts-qa ASR lane no longer exists post-Arch-reinstall -> re-provision card needed (3,535 ids ready, chain script banked). New tooling finding: check-ru-stress-paradigm table entries (стоит [[3]], полка [[2]]) conflict with dictionary norms and generated the FP class -> audit the table before M13.",
       "evidence": [
-        "state/notes/LEARNER-REVIEW-M12-001.md"
+        "state/evidence/LEARNER-REVIEW-M12-001/gates.log",
+        "state/evidence/LEARNER-REVIEW-M12-001/experience-review.md",
+        "state/evidence/LEARNER-REVIEW-M12-001/defect-ledger.md",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/claim-adjudication.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/zero-surface-head-m12.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/verdict-verify.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/exp-metrics.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/exposure.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/published-archive-proof.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/head-vs-published-text-diff.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/sim/keys-proof.json",
+        "state/evidence/LEARNER-REVIEW-M12-001/review/PASS2-RUBRIC.md"
       ]
     },
     "ARCH-HOTSPOT-2026-12-03": {
