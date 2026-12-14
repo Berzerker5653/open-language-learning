@@ -1,0 +1,136 @@
+# REVIEW-FIX-JA-STORIES-QA-BAND-001 — reviewer's independent re-runs
+# Reviewer: default (board t_b83f6b83), 2026-12-14. Repo HEAD at review start b76cee69.
+# Reviewed lane: FIX-JA-STORIES-QA-BAND-001 (fix 915fdfda, ledger 356abbf3, board t_cfd94e72).
+# Every command below was run by the reviewer on the live tree (main), NOT copied from the lane.
+
+## 1. qa_stories ja pack (repo venv) — exit 0, per-story bands shown, skip NOTE loud
+$ ./.venv/bin/python tools/qa_stories.py --pack languages/ja-JP
+PASS at-the-shop (a2)
+       NOTE  sections_skipped: vocab/new-lemma + stress: RU morphology (Cyrillic token class, pymorphy3) cannot see this pack's script — gated off per pack script, not silently skipped
+PASS first-day (a1)
+       NOTE  sections_skipped: vocab/new-lemma + stress: RU morphology (Cyrillic token class, pymorphy3) cannot see this pack's script — gated off per pack script, not silently skipped
+PASS my-day (a1)
+       NOTE  sections_skipped: vocab/new-lemma + stress: RU morphology (Cyrillic token class, pymorphy3) cannot see this pack's script — gated off per pack script, not silently skipped
+
+3 stories, 0 FAIL: []
+## 2. qa_stories ru pack (repo venv, current HEAD pack data)
+$ ./.venv/bin/python tools/qa_stories.py --pack languages/ru-RU
+PASS at-the-market (cp)
+PASS aukcion-odnoy-kartiny (b2)
+       WARN  no_stress_marks: 50 multi-syllable content words carry no stress mark
+PASS avtobus-ne-prishol (a2)
+       WARN  no_stress_marks: 34 multi-syllable content words carry no stress mark
+PASS dva-bileta-v-odin-teatr (b2)
+       WARN  no_stress_marks: 77 multi-syllable content words carry no stress mark
+PASS gorod-bez-karty (b2)
+       WARN  no_stress_marks: 71 multi-syllable content words carry no stress mark
+PASS internet-v-derevne (b1)
+       WARN  no_stress_marks: 45 multi-syllable content words carry no stress mark
+PASS kluch-ot-dachi (b1)
+       WARN  no_stress_marks: 49 multi-syllable content words carry no stress mark
+PASS kot-doma (a1)
+       WARN  no_stress_marks: 16 multi-syllable content words carry no stress mark
+PASS morning-of-anna (cp)
+PASS moy-den (a1)
+       WARN  no_stress_marks: 15 multi-syllable content words carry no stress mark
+PASS noch-v-poezde (b1)
+       WARN  no_stress_marks: 65 multi-syllable content words carry no stress mark
+PASS perevodchik-vse-pereputal (b2)
+       WARN  no_stress_marks: 57 multi-syllable content words carry no stress mark
+PASS pismo-ne-temu (b1)
+       WARN  no_stress_marks: 55 multi-syllable content words carry no stress mark
+PASS podarok-dlya-mamy (a1)
+       WARN  no_stress_marks: 14 multi-syllable content words carry no stress mark
+PASS rybalka-zimoy (a2)
+       WARN  no_stress_marks: 30 multi-syllable content words carry no stress mark
+PASS shapka-v-parke (a1)
+       WARN  low_mark_ratio: 1/13 markable tokens accented
+PASS sosed-s-gitarioy (a2)
+       WARN  no_stress_marks: 29 multi-syllable content words carry no stress mark
+PASS spor-o-budushchem (b2)
+       WARN  no_stress_marks: 58 multi-syllable content words carry no stress mark
+PASS telefon-v-taksi (a2)
+       WARN  no_stress_marks: 33 multi-syllable content words carry no stress mark
+PASS walk-in-the-forest (cp)
+       WARN  stress_unverified: ['сидит']
+
+20 stories, 0 FAIL: []
+## 3. Gate-integrity tool isolation: OLD tool (detached worktree at 915fdfda^ = c9c6726a)
+##    run against the CURRENT HEAD ru pack; stdout diff vs the new tool must be empty
+$ (worktree c9c6726a) ./.venv/bin/python tools/qa_stories.py --pack /home/hunter/game-dev/LTS/languages/ru-RU
+OLDTOOL_RU_EXIT=0; diff(OLDTOOL stdout, NEW TOOL stdout) -> RU_TOOL_DIFF_EXIT=0 (byte-identical under the tool change alone)
+ru JSON (--json): pack_cyrillic=True; stories=20; sections_skipped findings=0
+
+## 4. Old tool on the current ja pack reproduces the exact pre-fix failure mode (isolates what changed)
+$ (worktree c9c6726a) tools/qa_stories.py --pack <main>/languages/ja-JP   # OLDTOOL_JA_EXIT=1
+3 stories, 3 FAIL: ['at-the-shop', 'first-day', 'my-day']
+## 5. Regression pins (repo venv)
+$ ./.venv/bin/python -m unittest scripts/test_qa_stories.py -v
+test_band_falls_back_to_id_segment (scripts.test_qa_stories.BandResolution.test_band_falls_back_to_id_segment) ... ok
+test_explicit_band_key_wins_over_id (scripts.test_qa_stories.BandResolution.test_explicit_band_key_wins_over_id) ... ok
+test_no_band_anywhere_still_fails (scripts.test_qa_stories.BandResolution.test_no_band_anywhere_still_fails) ... ok
+test_cyrillic_pack_runs_the_sections (scripts.test_qa_stories.PackScriptGate.test_cyrillic_pack_runs_the_sections) ... ok
+test_non_cyrillic_pack_names_the_skip (scripts.test_qa_stories.PackScriptGate.test_non_cyrillic_pack_names_the_skip) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.675s
+
+OK
+## 6. Independent band re-derivation — reviewer's own program over curriculum/units/*.yaml +
+##    goals.yaml using the pool_census ja-chain mapping (goal_band.get(unit.goal_id), union over
+##    activities[].content_refs; ladder on-ramp<a1<a2<b1<b2). Fresh code, lane's script NOT reused.
+units=814 goals=77 hosted_refs=5433
+
+ja.story.at-the-shop: landed=a2 derived=a2 -> MATCH
+   ja.sent.greet-day        UNHOSTED
+   ja.sent.what-is-this     ['A1']
+   ja.sent.how-much         ['A1', 'A2']
+   ja.sent.hundred-yen      ['A1']
+   ja.sent.buy-bread        ['A1']
+   ja.sent.thanks-polite    ['ON-RAMP']
+
+ja.story.first-day: landed=a1 derived=a1 -> MATCH
+   ja.sent.greet-morning    ['ON-RAMP']
+   ja.sent.nice-meet        ['ON-RAMP']
+   ja.sent.my-name-wa       ['ON-RAMP']
+   ja.sent.this-is-book     ['A1']
+   ja.sent.book-expensive   ['A1']
+   ja.sent.greet-day        UNHOSTED
+   ja.sent.see-you-tomorrow ['ON-RAMP']
+
+ja.story.my-day: landed=a1 derived=a1 -> MATCH
+   ja.sent.wake-up          ['A1']
+   ja.sent.eat-breakfast    ['A1']
+   ja.sent.go-school        ['A1']
+   ja.sent.what-time        ['A1']
+   ja.sent.three-oclock     ['A1']
+   ja.sent.come-home        ['A1']
+   ja.sent.sleep-night      ['A1']
+## 7. Positive control (reviewer-authored): synthetic CYRILLIC pack through the NEW tool —
+##    out-of-pool lemma + wrong stress mark must still be caught (gate not disarmed for ru)
+exit: 1
+FAIL s00 (a1)
+       ERROR stress_conflict: ru.sent.probe1: 'Мо́локо' vs lexicon ['молоко́']
+       ERROR uncovered_lemma: шляпа
+       WARN  stress_unverified: ['шляпа']
+
+1 stories, 1 FAIL: ['s00']
+
+PASS uncovered_lemma fired (out-of-pool word counted)
+PASS stress_conflict fired (marked token vs lexicon)
+PASS sections_skipped absent for Cyrillic pack
+PASS story FAILs (exit 1)
+## 8. cargo fmt --all --check
+$ cargo fmt --all --check
+FMT_CLEAN (exit 0)
+
+## 9. cargo test -p lts-langpack (current HEAD b76cee69, shared target dir)
+$ cargo test -p lts-langpack
+CARGO_TEST_EXIT=0 — 22 suites, ALL "test result: ok": 162 passed / 0 failed / 1 ignored
+(match the lane's 162/0 exactly). This suite is the schema gate: crates/langpack/src/schema.rs:53-54
+embeds schemas/v0.2/story.schema.json and validate.rs checks the REAL ja-JP + ru-RU packs
+(stories included), so the optional band key + the 3 band-bearing ja docs are merge-gated.
+
+## 10. python3 tools/validate_handoff.py --require-explicit-ledger-records (current HEAD)
+VALIDATE_EXIT=0 — HANDOFF VALIDATION PASSED (14466 data files checked);
+only pre-existing unrelated WARNs (e.g. optional task STORY-LISTEN-001 has no explicit ledger record).
