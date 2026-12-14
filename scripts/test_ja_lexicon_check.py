@@ -183,5 +183,95 @@ class V1NarrowingControls(unittest.TestCase):
         self.assertEqual(self.run_row(r), [])
 
 
+class VsClassDisposition(unittest.TestCase):
+    """FIX-JA-SURU-VS-POS-TAXONOMY-001.
+
+    JMdict `vs` headwords — tag definition "noun or participle which takes the
+    aux. verb suru" — are taught as the noun stem WITHOUT する. Measured pack
+    convention at the decision: 1083 of 4435 lexicon rows match a vs headword,
+    1027 of them already `noun`; the 38 enumerated below were the only vs rows
+    labeled verb, and 0 of 4435 carry する in any form or reading. する comes
+    from sentence content (深呼吸をしてから…, 仲直りに時間がかかりました,
+    集荷の引受時刻を尋ねたら…). Decision + dictionary evidence:
+    state/evidence/FIX-JA-SURU-VS-POS-TAXONOMY-001/decision.md.
+
+    The relabel moved these 38 rows out of V1's `pos.startswith("verb")` scope,
+    so this class pins what V1 would otherwise have guarded: each row keeps
+    exactly one hiragana form and it equals its hiragana reading — plus the two
+    decided pack invariants: the 38 stay noun-labeled (no silent verb relabel),
+    and no lexeme surface anywhere carries する (that policy change needs a
+    ledgered decision, not a drive-by edit).
+    """
+
+    # (row id, kana form == kana reading) — the 38 rows the card relabeled
+    VS_ROWS = [
+        ("ja.lex.rel.yori-modosu", "なかなおり"),
+        ("ja.lex.sup2.admin.kaiyaku", "かいやく"),
+        ("ja.lex.sup2.admin.keizoku", "けいぞく"),
+        ("ja.lex.sup2.admin.kichou", "きちょう"),
+        ("ja.lex.sup2.admin.kinyuu", "きにゅう"),
+        ("ja.lex.sup2.admin.saihakkou", "さいはっこう"),
+        ("ja.lex.sup2.clinic.kenon", "けんおん"),
+        ("ja.lex.sup2.clinic.shinsatsu", "しんさつ"),
+        ("ja.lex.sup2.comm.chakushin", "ちゃくしん"),
+        ("ja.lex.sup2.comm.horyuu", "ほりゅう"),
+        ("ja.lex.sup2.comm.konsen", "こんせん"),
+        ("ja.lex.sup2.comm.outou", "おうとう"),
+        ("ja.lex.sup2.comm.tsuuwa", "つうわ"),
+        ("ja.lex.sup2.food.kinen", "きんえん"),
+        ("ja.lex.sup2.food.kitsuen", "きつえん"),
+        ("ja.lex.sup2.gym.kashidashi", "かしだし"),
+        ("ja.lex.sup2.gym.kokyuu", "こきゅう"),
+        ("ja.lex.sup2.gym.shinkokyuu", "しんこきゅう"),
+        ("ja.lex.sup2.parcel.shuuka", "しゅうか"),
+        ("ja.lex.sup2.parcel.tsuiseki", "ついせき"),
+        ("ja.lex.sup2.relationships.jiman", "じまん"),
+        ("ja.lex.sup2.relationships.kyoukan", "きょうかん"),
+        ("ja.lex.sup2.relationships.shitto", "しっと"),
+        ("ja.lex.sup2.relationships.wakai", "わかい"),
+        ("ja.lex.sup2.seasons.amayadori", "あまやどり"),
+        ("ja.lex.sup2.seasons.hanami", "はなみ"),
+        ("ja.lex.sup2.seasons.tsuyuake", "つゆあけ"),
+        ("ja.lex.sup2.shop.haisou", "はいそう"),
+        ("ja.lex.sup2.shop.konpou", "こんぽう"),
+        ("ja.lex.sup2.shop.shishoku", "ししょく"),
+        ("ja.lex.sup2.shop.tokubai", "とくばい"),
+        ("ja.lex.sup2.venues.chuusen", "ちゅうせん"),
+        ("ja.lex.sup2.venues.enshutsu", "えんしゅつ"),
+        ("ja.lex.sup2.venues.jouen", "じょうえん"),
+        ("ja.lex.sup2.venues.kaien", "かいえん"),
+        ("ja.lex.sup2.venues.maeuri", "まえうり"),
+        ("ja.lex.sup2.venues.shikai", "しかい"),
+        ("ja.lex.sup2.venues.shuuen", "しゅうえん"),
+    ]
+
+    def test_vs_rows_are_noun_labeled_and_kana_clean(self):
+        rows = {r["id"]: r for _, _, r in chk.iter_rows(PACK)}
+        self.assertEqual(len(self.VS_ROWS), 38)
+        for rid, kana in self.VS_ROWS:
+            r = rows[rid]
+            self.assertEqual(r["part_of_speech"], "noun",
+                             f"{rid}: vs-class rows are noun per decision "
+                             "FIX-JA-SURU-VS-POS-TAXONOMY-001")
+            kana_forms = [f["text"] for f in r.get("forms", []) if f.get("script") == "hiragana"]
+            kana_reads = [x["text"] for x in r.get("readings", []) if x.get("script") == "hiragana"]
+            self.assertEqual(kana_forms, [kana], rid)
+            self.assertEqual(kana_reads, [kana], rid)
+
+    def test_no_lexeme_surface_carries_suru(self):
+        # する-surface policy (decision.md §2): the taught surface is the noun
+        # stem; する is supplied by the sentence, never baked into the lexeme.
+        offenders = []
+        for _, _, r in chk.iter_rows(PACK):
+            surfaces = list(r.get("forms", [])) + [
+                x for x in r.get("readings", []) if not x.get("transliteration_system")]
+            if any("する" in x.get("text", "") for x in surfaces):
+                offenders.append(r["id"])
+        self.assertEqual(
+            offenders, [],
+            "no lexeme form/reading may carry する without a ledgered surface-policy "
+            "change (FIX-JA-SURU-VS-POS-TAXONOMY-001, decision.md §2)")
+
+
 if __name__ == "__main__":
     unittest.main()
