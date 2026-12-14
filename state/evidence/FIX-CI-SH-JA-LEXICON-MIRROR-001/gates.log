@@ -1,0 +1,103 @@
+# FIX-CI-SH-JA-LEXICON-MIRROR-001 — gates.log
+Board t_bab3cbca, run 1, 2026-12-14. Worker: default profile, local Qwen route.
+Append-only: later runs APPEND sections; never rewrite the ones above.
+
+## 1. The edit (acceptance leg 1)
+- scripts/ci.sh +5/-0 (3 comment lines + 2 invocations), placed immediately
+  before the `test_qa_stories.py` line — the same relative position the two
+  steps occupy in the ci.yml schemas job (~398-401 at card time).
+- Code commit: 8578a3ea (message carries the PARTIAL label honestly).
+- `bash -n scripts/ci.sh` -> clean (exit 0).
+- Working tree at run time differed from HEAD only in scripts/ci.sh (+ the two
+  untracked ADVERSARIAL-UX evidence dirs, another session's, untouched).
+
+## 2. Direct gate executions at the edited tree (repo venv .venv/bin/python)
+- `scripts/check_ja_lexicon.py` -> exit 0:
+  "/home/hunter/game-dev/LTS/languages/ja-JP: 4 verb-rule violation(s)
+  (4 allow-listed, 0 hard)" + report-only loanword drift note (184 fields,
+  first 5: ja.lex.art2.maketto x2, ja.lex.city2.danbooru,
+  ja.lex.communication.mail x2).
+- `-m unittest discover -s scripts -p 'test_ja_lexicon_check.py'` -> exit 0:
+  "Ran 13 tests in 0.193s / OK". Measured: 13 `def test_` methods in the pin
+  file; the parent's V1 narrowing c95375bc added exactly 5 (+def test_ lines,
+  git-show measured), i.e. suite 8 -> 13 as its KANBAN row states.
+- Both re-run a second time at commit time with clean (unpipe'd) exit capture:
+  CHECK_EXIT=0, DISCOVER_EXIT=0.
+
+## 3. Full local ci.sh run (acceptance leg 2 — BLOCKED by a pre-existing red)
+- Command: `bash scripts/ci.sh` from repo root, background, log
+  /home/hunter/.hermes/cache/scratch/ci-sh-FIX-CI-SH-JA-LEXICON-MIRROR-001.log
+  (1340 lines). Final line: `CI_SH_EXIT=1`.
+- Sections green before the death (log line numbers):
+  - L1   `== rust: format ==` (cargo fmt --all --check) — passed
+  - L2   `== rust: clippy ==` (--workspace --all-targets --no-default-features
+         -- -D warnings) — passed
+  - L60  `== packs: media ==` (fetch-pack-audio --verify-only both packs) — passed
+  - L63  `== rust: test ==` (cargo test --workspace --no-default-features) — passed
+  - L1192 `== packs: conformance ==`:
+    - L1194 ja validate(scaffold): 0 error(s), 0 warning(s)
+    - L1200 ja lint: 0 error(s), 0 warning(s)
+    - L1206 ja test: 0 error(s), 0 warning(s)
+    - L1208 ru validate(scaffold): 0 error(s), 0 warning(s)
+    - L1339 ru lint: **0 error(s), 128 warning(s)** -> set -e abort, exit 1
+- All 128 warnings are `lexicon_stress_missing`, ALL in
+  languages/ru-RU/lexicon/supply-2026-12-03.jsonl (rows 0-154, readings/0/text;
+  e.g. "Cyrillic word \"картотека\" has 4 vowels but no stress mark").
+- The lint command fails on warnings>0 BY DESIGN (crates/langpack-cli/src/main.rs
+  Command::Lint: `if errors > 0 || warnings > 0 { ExitCode::from(1) }`; the CLI
+  doc comment: "Fails on warnings as well as errors"). The rule itself lives at
+  crates/langpack/src/audit.rs ~743 (exactly one U+0301 per Cyrillic word with
+  >=2 vowels in readings; U+0300 and multiple marks are errors).
+- The two ja-lexicon steps of this card live in the schemas section, which the
+  fail-fast run never reached. Acceptance leg 2's "one local ci.sh run shows
+  the two ja-lexicon steps executing green" is therefore NOT yet met.
+
+## 4. Blame isolation — the red is pre-existing at HEAD, not this lane
+- Clean worktree at pure HEAD 6492e94a (no ci.sh change): `lint languages/ru-RU`
+  reproduces the IDENTICAL 128 warnings (final line "lint: 0 error(s), 128
+  warning(s)"). Worktree removed after the check.
+- The only working-tree difference from HEAD was scripts/ci.sh, which the lint
+  command never reads. The red is definitionally HEAD-red.
+- The 128 warnings all sit in ONE file: lexicon/supply-2026-12-03.jsonl — the
+  CONTENT-SUPPLY-RU-002 batch (f25f659f, 2026-12-03). The rule itself dates to
+  961f6065 (2026-10-05). The batch landed unmarked and no full ci.sh run
+  happened in the ~11 days since (see section 5 for why CI never caught it).
+
+## 5. CI context — why this red never surfaced
+- Parent post-ledger run 49311460517 (headSha 482e78b7) job conclusions,
+  re-measured from the API this run (the parent handoff's "green" was
+  schemas-job-only): rust-conformance FAILURE (dies at the media-restore
+  checksum step — the known owner-gated archive-drift republish item under
+  REL-001), rust-test (1)-(4) FAILURE, desktop-smoke FAILURE, security FAILURE;
+  schemas / rust-static / web / platform-compile success.
+- CI therefore never reaches `lint languages/ru-RU` (rust-conformance dies at
+  the restore step first) — the local mirror's conformance section is the only
+  place this lint red can bite, and no local card had run the full ci.sh.
+- validate_handoff --require-explicit-ledger-records PASSED at HEAD this run
+  (14474 data files checked) — the schemas section's validator leg is green;
+  the remaining unmeasured legs between the schemas section and `CI OK` are
+  the web stages + cargo audit + gitleaks (never reached; unknown, not assumed).
+
+## 6. Decision (doctrine: CI gate-leg integrity, sibling-card precedent)
+- Do NOT reorder the schemas section ahead of conformance to manufacture the
+  evidence (forbidden: "nothing else changes" + the skill's no-manufacture rule).
+- Do NOT relax the lint gate, add an allow-list, or touch pack data here
+  (out of scope: "the gate script itself, pack data").
+- Filed follow-up card **t_fed2ce66** (FIX-RU-LINT-STRESS-MARKS-001) for the
+  ru-lint red; this card is kanban-linked as its CHILD and blocks with
+  kind=dependency — it auto-resumes when t_fed2ce66 completes.
+- SIM hook: one harness entry appended to ~/.hermes/sim/lts.md this run
+  (honest partial Observed; close confirmation rides the resume run).
+
+## RESUME POINT (run 2 recipe — append section 7 here, never rewrite above)
+When t_fed2ce66 completes:
+1. Verify main carries 8578a3ea (ci.sh) + the stress-mark fix;
+   `cargo run -q -p lts-langpack-cli -- lint languages/ru-RU` exits 0.
+2. Re-run the FULL `bash scripts/ci.sh` (background, log to scratch); expect
+   `CI OK` exit 0. A DIFFERENT pre-existing red -> file it the same way, block
+   again (dependency), leave the recipe; never fix out-of-scope or relax gates.
+3. Extract the schemas-section excerpt showing BOTH ja-lexicon steps executing
+   green; APPEND as section 7 (the missing piece of acceptance leg 2).
+4. Ledger close: ROADMAP record + optional_tasks entry, task-state entry
+   (done), KANBAN row, notes Close section; validate_handoff green.
+5. Evidence-append + ledger-close commits; kanban_complete with shas.
