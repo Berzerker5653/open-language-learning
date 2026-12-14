@@ -1,0 +1,28 @@
+pack: /home/hunter/game-dev/LTS/languages/ja-JP
+total lexicon rows:                    4435
+rows with a hiragana reading:          4346
+
+ARM A (form==reading), ALL POS:        2
+  by part_of_speech:                   {'noun': 1, 'particle': 1}
+  A ja.lex.edu.kachou [edu.jsonl:20] pos=noun forms=['かいちょう'] reading='かちょう' all-forms=['かいちょう', '快調']
+  A ja.lex.functionword.ha-topic [function-words.jsonl:1] pos=particle forms=['は'] reading='わ' all-forms=['は']
+ARM A restricted to pos.startswith('verb'): 0 -> []
+
+ARM B (declared hiragana reading, NO hiragana form), ALL POS: 9
+  by part_of_speech:                   {'': 2, 'noun': 7}
+  B ja.lex.greeting.konnichiwa [entries.jsonl:1] pos= reading='こんにちは' form-scripts={None: 1, 'kanji': 1} forms=['こんにちは', '今日は'] readings=['こんにちは']
+  B ja.expr.introduction.hajimemashite [entries.jsonl:2] pos= reading='はじめまして' form-scripts={None: 1} forms=['はじめまして'] readings=['はじめまして']
+  B ja.lex.env.puratsu [env.jsonl:5] pos=noun reading='ぷれーと' form-scripts={'katakana': 1} forms=['プレート'] readings=['ぷれーと']
+  B ja.lex.env.ene [env.jsonl:9] pos=noun reading='えねるぎー' form-scripts={'katakana': 1} forms=['エネルギー'] readings=['えねるぎー']
+  B ja.lex.env.eco-kuruma [env.jsonl:35] pos=noun reading='えこかー' form-scripts={'katakana': 1} forms=['エコカー'] readings=['えこかー']
+  B ja.lex.media.head [media.jsonl:5] pos=noun reading='へっどらいん' form-scripts={'katakana': 1} forms=['ヘッドライン'] readings=['へっどらいん']
+  B ja.lex.rel.omoide-bako [relationships.jsonl:83] pos=noun reading='あるばむ' form-scripts={'katakana': 1} forms=['アルバム'] readings=['あるばむ']
+  B ja.lex.tech.debisu [tech.jsonl:1] pos=noun reading='でばいす' form-scripts={'katakana': 1} forms=['デバイス'] readings=['でばいす']
+  B ja.lex.travel2.gaido [travel2.jsonl:16] pos=noun reading='がいどつあー' form-scripts={'katakana': 1} forms=['ガイドツアー'] readings=['がいどつあー']
+ARM B restricted to pos.startswith('verb'): 0 -> []
+
+checker today: 4 violation(s), 0 hard; ALLOW keys=['ja.lex.city.todokedemasu', 'ja.lex.health.kuukimasu', 'ja.lex.leisure.miimasu', 'ja.lex.transport.norimasu']
+  today: ja.lex.city.todokedemasu [city.jsonl:28] V2 romaji 'todokeru' not derivable from slug 'todokedemasu' (gloss {'en-US': ['to deliver; to register']})
+  today: ja.lex.health.kuukimasu [health.jsonl:43] V2 romaji 'suimasu' not derivable from slug 'kuukimasu' (gloss {'en-US': ['to breathe']})
+  today: ja.lex.leisure.miimasu [leisure.jsonl:28] V2 romaji 'mimasu' not derivable from slug 'miimasu' (gloss {'en-US': ['to watch; to look at']})
+  today: ja.lex.transport.norimasu [transport.jsonl:11] V2 romaji 'norikomu' not derivable from slug 'norimasu' (gloss {'en-US': ['to get on; to board']})

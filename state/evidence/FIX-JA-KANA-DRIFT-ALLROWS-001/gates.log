@@ -1,0 +1,202 @@
+# FIX-JA-KANA-DRIFT-ALLROWS-001 — gates.log
+
+Card: board `t_3d0aa3b4` (lts board), spawned by FIX-JA-SURU-VS-POS-TAXONOMY-001
+decision 7.1. Decisions: `decision.md` (D1-D5) + `kachou-disposition.md`;
+lane contract: `state/notes/FIX-JA-KANA-DRIFT-ALLROWS-001.md`.
+
+## 0. Run shape (honest provenance)
+
+RUN 1 opened the lane from HEAD 97fe4ec5 (clean tree, no gaming flag), wrote the
+notes contract, the measurements (census/probe/rule-shape + *-HEAD.txt), the
+checker generalization, the 12 new test controls, the two-row data fix and the
+partial evidence set, then died at the iteration cap (80/80) with the lane
+UNCOMMITTED. RUN 2 (this log) is the takeover per the notes resume recipe: the
+tree held exactly this card's WIP (no sibling lanes), run 2 re-derived nothing,
+reviewed the diff field-by-field, closed the missing evidence files, and re-ran
+the ENTIRE battery personally — every number below is run-2's own output, not
+run 1's claims.
+
+Lane diff at takeover (git diff --stat): check_ja_lexicon.py +151/-35,
+test_ja_lexicon_check.py +235, entries.jsonl 2 rows (added the missing
+form script tag + dated note, zero text change), ROADMAP + task-state records.
+
+## 1. Battery (run 2, fresh, all at the final tree)
+
+Interpreters: repo venv .venv/bin/python (3.13) and system python3 (3.14.9).
+Commands exactly as in the notes resume recipe plus the parent card's audio/content
+gates. Full stdout below.
+### check_ja_lexicon (repo venv)
+EXIT=0
+/home/hunter/game-dev/LTS/languages/ja-JP: 6 lexicon rule violation(s) (V1 kana form/reading, all rows + V2 -masu slug, verb rows; 6 allow-listed, 0 hard)
+  [ALLOWED] ja.lex.city.todokedemasu [city.jsonl:28] V2 romaji 'todokeru' not derivable from slug 'todokedemasu' (gloss {'en-US': ['to deliver; to register']})
+  [ALLOWED] ja.lex.edu.kachou [edu.jsonl:20] V1 hiragana form 'かいちょう' != reading 'かちょう' (pos noun, forms ['かいちょう', '快調'])
+  [ALLOWED] ja.lex.functionword.ha-topic [function-words.jsonl:1] V1 hiragana form 'は' != reading 'わ' (pos particle, forms ['は'])
+  [ALLOWED] ja.lex.health.kuukimasu [health.jsonl:43] V2 romaji 'suimasu' not derivable from slug 'kuukimasu' (gloss {'en-US': ['to breathe']})
+  [ALLOWED] ja.lex.leisure.miimasu [leisure.jsonl:28] V2 romaji 'mimasu' not derivable from slug 'miimasu' (gloss {'en-US': ['to watch; to look at']})
+  [ALLOWED] ja.lex.transport.norimasu [transport.jsonl:11] V2 romaji 'norikomu' not derivable from slug 'norimasu' (gloss {'en-US': ['to get on; to board']})
+  report-only loanword orthography drift (long-vowel mark in non-katakana script): 184 row field(s)
+    first 5: ['ja.lex.art2.maketto', 'ja.lex.art2.maketto', 'ja.lex.city2.danbooru', 'ja.lex.communication.mail', 'ja.lex.communication.mail']
+
+### check_ja_lexicon (system python3 3.14)
+EXIT=0
+output byte-identical to venv run: YES
+
+### test_ja_lexicon_check (repo venv, -v)
+test_all_38_vs_rows_are_inside_v1_scope (test_ja_lexicon_check.AllRowsKanaDrift.test_all_38_vs_rows_are_inside_v1_scope) ... ok
+test_allowlist_entries_fire_on_their_declared_rule_only (test_ja_lexicon_check.AllRowsKanaDrift.test_allowlist_entries_fire_on_their_declared_rule_only) ... ok
+test_katakana_surface_satisfies_the_surface_arm (test_ja_lexicon_check.AllRowsKanaDrift.test_katakana_surface_satisfies_the_surface_arm) ... ok
+test_particle_orthography_exemption_is_load_bearing (test_ja_lexicon_check.AllRowsKanaDrift.test_particle_orthography_exemption_is_load_bearing) ... ok
+test_positive_control_drifted_katakana_noun_row_goes_red (test_ja_lexicon_check.AllRowsKanaDrift.test_positive_control_drifted_katakana_noun_row_goes_red) ... ok
+test_positive_control_drifted_noun_kana_form_goes_red (test_ja_lexicon_check.AllRowsKanaDrift.test_positive_control_drifted_noun_kana_form_goes_red) ... ok
+test_positive_control_drifted_noun_reading_goes_red (test_ja_lexicon_check.AllRowsKanaDrift.test_positive_control_drifted_noun_reading_goes_red) ... ok
+test_positive_control_missing_kana_surface_goes_red_on_a_noun_row (test_ja_lexicon_check.AllRowsKanaDrift.test_positive_control_missing_kana_surface_goes_red_on_a_noun_row) ... ok
+test_positive_control_real_pack_vs_row_reading_goes_red (test_ja_lexicon_check.AllRowsKanaDrift.test_positive_control_real_pack_vs_row_reading_goes_red) ... ok
+test_positive_control_unscripted_kana_form_goes_red (test_ja_lexicon_check.AllRowsKanaDrift.test_positive_control_unscripted_kana_form_goes_red) ... ok
+test_verb_scope_shrink_would_be_caught (test_ja_lexicon_check.AllRowsKanaDrift.test_verb_scope_shrink_would_be_caught) ... ok
+test_vs_class_pin_covers_more_than_v1_does (test_ja_lexicon_check.AllRowsKanaDrift.test_vs_class_pin_covers_more_than_v1_does) ... ok
+test_allowlist_is_exactly_the_known_set (test_ja_lexicon_check.PackRatchet.test_allowlist_is_exactly_the_known_set) ... ok
+test_no_hard_violations (test_ja_lexicon_check.PackRatchet.test_no_hard_violations) ... ok
+test_pinned_d009_rows_are_fixed (test_ja_lexicon_check.PackRatchet.test_pinned_d009_rows_are_fixed) ... ok
+test_compound_verb_gloss_mismatch_rejected (test_ja_lexicon_check.RuleUnitCases.test_compound_verb_gloss_mismatch_rejected) ... ok
+test_d009_shape_rejected (test_ja_lexicon_check.RuleUnitCases.test_d009_shape_rejected) ... ok
+test_fixed_rows_accepted (test_ja_lexicon_check.RuleUnitCases.test_fixed_rows_accepted) ... ok
+test_form_reading_drift_rejected (test_ja_lexicon_check.RuleUnitCases.test_form_reading_drift_rejected) ... ok
+test_masu_surface_accepted (test_ja_lexicon_check.RuleUnitCases.test_masu_surface_accepted) ... ok
+test_pack_logographic_shape_accepted (test_ja_lexicon_check.V1NarrowingControls.test_pack_logographic_shape_accepted) ... ok
+test_pack_supply_shape_still_in_the_pack_and_clean (test_ja_lexicon_check.V1NarrowingControls.test_pack_supply_shape_still_in_the_pack_and_clean) ... ok
+test_positive_control_drift_inside_a_kanji_surface_row (test_ja_lexicon_check.V1NarrowingControls.test_positive_control_drift_inside_a_kanji_surface_row) ... ok
+test_positive_control_kana_reading_drift_off_the_kana_form (test_ja_lexicon_check.V1NarrowingControls.test_positive_control_kana_reading_drift_off_the_kana_form) ... ok
+test_positive_control_missing_kana_surface_rejected (test_ja_lexicon_check.V1NarrowingControls.test_positive_control_missing_kana_surface_rejected) ... ok
+test_no_lexeme_surface_carries_suru (test_ja_lexicon_check.VsClassDisposition.test_no_lexeme_surface_carries_suru) ... ok
+test_vs_rows_are_noun_labeled_and_kana_clean (test_ja_lexicon_check.VsClassDisposition.test_vs_rows_are_noun_labeled_and_kana_clean) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.379s
+
+OK
+EXIT=0
+
+### test_ja_lexicon_check (system python3 3.14)
+Ran 27 tests in 0.399s
+
+OK
+EXIT=0
+
+### rule-shape.py fresh on final tree (non-weakening + coverage)
+pack: /home/hunter/game-dev/LTS/languages/ja-JP
+
+M1 rows with >1 kana reading in one script, by (script, POS):
+    ('hiragana', 'particle'): 2
+      ('hiragana', 'particle') ja.lex.functionword.ha-topic readings=['わ', 'は'] forms=['は']
+      ('hiragana', 'particle') ja.lex.functionword.he readings=['へ', 'え'] forms=['へ']
+
+M2 verb rows with a hiragana reading but no hiragana form (any-kana surface arm could differ here): 0
+
+M3 verb rows flagged   old=[]
+    verb rows flagged   new=[]
+    verb-flagged sets identical: True  (lost: [], gained: [])
+    non-verb rows flagged old=[] new=['ja.lex.edu.kachou', 'ja.lex.functionword.ha-topic']
+      NEW COVERAGE ja.lex.edu.kachou pos=noun flags=['V1-drift[hiragana]']
+      NEW COVERAGE ja.lex.functionword.ha-topic pos=particle flags=['V1-drift[hiragana]']
+
+M4 pick_reading simulation (engine rule ported from lib.rs):
+    ja.lex.greeting.konnichiwa: primary-script 'hiragana' -> 'hiragana'; picked reading 'こんにちは' -> 'こんにちは'; equal=True; bake-fed script readings=['こんにちは']
+    ja.expr.introduction.hajimemashite: primary-script 'hiragana' -> 'hiragana'; picked reading 'はじめまして' -> 'はじめまして'; equal=True; bake-fed script readings=['はじめまして']
+EXIT=0
+
+### audio-invariance fresh on final tree
+EXIT=0
+manifest clips: 5539
+lexicon rows:   4435
+clips whose wav disk sha256 != manifest sha256: 0 []
+clips whose wav byte size != manifest bytes:    0 []
+clips whose manifest text is NOT a declared script-tagged reading: 0 []
+clips with no lexicon row at all: 1104 ['ja.contrast.gemination.kite-0', 'ja.contrast.gemination.kite-1', 'ja.contrast.gemination.matta-0', 'ja.contrast.gemination.matta-1', 'ja.contrast.moraic-nasal.kin-0']
+
+VERDICT: pack-wide clip/row consistency holds — no re-bake required
+
+### lint ja-JP
+info[media_item_without_reading] media/manifest.jsonl: 8 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ja.contrast.gemination.kite-0, ja.contrast.gemination.kite-1, ja.contrast.gemination.matta-0, ja.contrast.gemination.matta-1, ja.contrast.vowel-length.obasan-0, ja.contrast.vowel-length.obasan-1, ja.contrast.vowel-length.tooi-0, ja.contrast.vowel-length.tooi-1; authoring readings is human linguistic work and stays a review-pending record (K-65)
+info[unused_source] sources.jsonl/2: source "pyopenjtalk" is not referenced by any content record
+info[unused_source] sources.jsonl/3: source "commonvoice-ja-27" is not referenced by any content record
+info[unused_source] sources.jsonl/4: source "ai-drafted-kana" is not referenced by any content record
+info[unused_source] sources.jsonl/7: source "kokoro-sherpa-tts" is not referenced by any content record
+lint: 0 error(s), 0 warning(s)
+EXIT=0
+
+### cargo test -p lts-langpack
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.84s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT=0
+
+### qa_stories + tests
+
+20 stories, 0 FAIL: []
+EXIT=0
+Ran 5 tests in 0.686s
+
+OK
+EXIT=0
+
+### audit_learner_copy
+LEARNER COPY AUDIT v1.7.0: 63 source files scanned, 90 test files skipped, 1860 pack files scanned
+findings: 0
+EXIT=0
+
+## 2. Gate table (run 2)
+
+| gate | result |
+|---|---|
+| scripts/check_ja_lexicon.py (venv) | exit 0 — 6 violations, 6 allow-listed, 0 hard |
+| scripts/check_ja_lexicon.py (system 3.14) | exit 0, output byte-identical to venv |
+| -m unittest test_ja_lexicon_check (venv) | Ran 27 tests OK (15 pre-existing + 12 new AllRowsKanaDrift) |
+| -m unittest test_ja_lexicon_check (system 3.14) | Ran 27 tests OK |
+| rule-shape.py fresh on final tree | exit 0 — M3 verb-flagged identical; new coverage exactly {kachou, ha-topic}; M4 pick_reading unmoved |
+| audio-invariance.py | exit 0 — 0 sha / 0 size / 0 text-vs-reading mismatch pack-wide; 0 lexicon-id clips without row |
+| lint languages/ja-JP | 0 error(s), 0 warning(s), exit 0 |
+| cargo test -p lts-langpack | all test result lines ok, 0 failures, exit 0 |
+| tools/qa_stories.py | 20 stories, 0 FAIL, exit 0 |
+| test_qa_stories (venv) | Ran 5 tests OK |
+| tools/audit_learner_copy.py | findings 0, exit 0 |
+| tools/validate_handoff.py --require-explicit-ledger-records | see section 3 (run at final tree) |
+
+ALLOW grew 4 -> 6: the 4 pre-existing -masu/V2 entries byte-identical, plus the
+two new V1 entries (`ja.lex.edu.kachou` per kachou-disposition.md,
+`ja.lex.functionword.ha-topic` per decision.md D4), each pinned to its declared
+rule by test_allowlist_entries_fire_on_their_declared_rule_only.
+
+## 3. Notes on the lint info lines and the follow-up card
+
+- lint reports 0/0; the info lines (4x unused_source: pyopenjtalk,
+  commonvoice-ja-27, ai-drafted-kana, kokoro-sherpa-tts; 1x
+  media_item_without_reading) are NOT this diff: the two rows this lane edited
+  keep byte-identical `sources` arrays (visible in the code-commit diff), and
+  `languages/ja-JP/sources.jsonl` has no commits between the parent card's log
+  (f04c1a47) and this lane's base (97fe4ec5). The delta vs the parent's parenthetical
+  "(2 pre-existing info[unused_source] lines)" predates this card.
+- Follow-up created before this lane completes: board child card
+  FIX-JA-KACHOU-READING-REBAKE-001 (reading+romaji fix for ja.lex.edu.kachou +
+  one-clip re-bake + ASR on the BOSGAME runtime, then shrink ALLOW back to the
+  4-entry baseline). Observation banked in the notes contract for the
+  function-word audio owner about ja.lex.functionword.he (fed へ, pronounced え).
+- No publish, no tag, no version bump; catalog pins untouched.

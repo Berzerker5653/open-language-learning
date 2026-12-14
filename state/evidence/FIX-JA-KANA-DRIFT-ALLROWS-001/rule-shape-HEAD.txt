@@ -1,0 +1,20 @@
+pack: /home/hunter/game-dev/LTS/languages/ja-JP
+
+M1 rows with >1 kana reading in one script, by (script, POS):
+    ('hiragana', 'particle'): 2
+      ('hiragana', 'particle') ja.lex.functionword.ha-topic readings=['わ', 'は'] forms=['は']
+      ('hiragana', 'particle') ja.lex.functionword.he readings=['へ', 'え'] forms=['へ']
+
+M2 verb rows with a hiragana reading but no hiragana form (any-kana surface arm could differ here): 0
+
+M3 verb rows flagged   old=[]
+    verb rows flagged   new=[]
+    verb-flagged sets identical: True  (lost: [], gained: [])
+    non-verb rows flagged old=[] new=['ja.expr.introduction.hajimemashite', 'ja.lex.edu.kachou', 'ja.lex.greeting.konnichiwa']
+      NEW COVERAGE ja.expr.introduction.hajimemashite pos= flags=['V1-surface']
+      NEW COVERAGE ja.lex.edu.kachou pos=noun flags=['V1-drift[hiragana]']
+      NEW COVERAGE ja.lex.greeting.konnichiwa pos= flags=['V1-surface']
+
+M4 pick_reading simulation (engine rule ported from lib.rs):
+    ja.lex.greeting.konnichiwa: primary-script None -> 'hiragana'; picked reading 'こんにちは' -> 'こんにちは'; equal=True; bake-fed script readings=['こんにちは']
+    ja.expr.introduction.hajimemashite: primary-script None -> 'hiragana'; picked reading 'はじめまして' -> 'はじめまして'; equal=True; bake-fed script readings=['はじめまして']

@@ -1,0 +1,24 @@
+rows: 4435
+
+[1] rows with >=1 form WITHOUT a script tag:   2
+      ja.lex.greeting.konnichiwa (1 form field(s))
+      ja.expr.introduction.hajimemashite (1 form field(s))
+    rows with >=1 non-romaji reading WITHOUT a script tag: 0
+
+[2] same-script kana form != same-script kana reading, ALL POS: 2
+    by script: {'hiragana': 2}   by POS: {'noun': 1, 'particle': 1}
+      D ja.lex.edu.kachou [edu.jsonl:20] pos=noun script=hiragana forms=['かいちょう'] reading='かちょう' drifted=['かいちょう']
+      D ja.lex.functionword.ha-topic [function-words.jsonl:1] pos=particle script=hiragana forms=['は'] reading='わ' drifted=['は']
+[3] same, pos.startswith('verb') only: 0 -> []
+
+[4] declared kana reading, NO kana form (any kana script), ALL POS: 2
+    by POS: {'': 2}
+      S ja.lex.greeting.konnichiwa [entries.jsonl:1] pos= reading='こんにちは' forms=['こんにちは', '今日は'] form-scripts=[None, 'kanji']
+      S ja.expr.introduction.hajimemashite [entries.jsonl:2] pos= reading='はじめまして' forms=['はじめまして'] form-scripts=[None]
+[5] same, verb-only: 0 -> []
+
+[6] rows with a katakana reading: 89
+    ... of which also carry a kana form (arm could compare): 89
+
+[7] rows with a katakana reading AND a hiragana form (cross-script pairs):
+    total: 0

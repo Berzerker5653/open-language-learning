@@ -1,0 +1,38 @@
+jmdict build: jmdict-simplified 3.6.2 dictDate 2026-11-02
+
+=== entries with kana == 'かいちょう' ===
+  id=1198770 kanji=['会長'] kana=['かいちょう'] pos=[n] gloss=president (of a society); chairman
+  id=1199630 kanji=['回腸'] kana=['かいちょう'] pos=[n] gloss=ileum
+  id=1200110 kanji=['快調'] kana=['かいちょう'] pos=[adj-na,adj-no,n] gloss=good (condition); going well; fine; smooth
+  id=1572840 kanji=['諧調'] kana=['かいちょう'] pos=[n] gloss=harmonious melody; harmony; unity; euphony
+  id=1577410 kanji=['海鳥'] kana=['うみどり', 'かいちょう'] pos=[n] gloss=sea bird
+  id=1617430 kanji=['開帳', '開張'] kana=['かいちょう'] pos=[n,vs,vt] gloss=public exhibition (of a Buddhist image); displaying (a Buddhist image)
+  id=1617430 kanji=['開帳', '開張'] kana=['かいちょう'] pos=[n,vs,vt] gloss=revealing (something that is supposed to remain hidden)
+  id=1617430 kanji=['開帳', '開張'] kana=['かいちょう'] pos=[n,vs,vt] gloss=opening (a gambling house); holding (a gambling party)
+  id=2062800 kanji=['階調'] kana=['かいちょう'] pos=[n] gloss=gradation; gradient
+  id=2414280 kanji=['開庁'] kana=['かいちょう'] pos=[n,vs,vt,vi] gloss=opening a government office (for the day)
+  id=2414280 kanji=['開庁'] kana=['かいちょう'] pos=[n,vs,vt,vi] gloss=opening a new government office
+  id=2598810 kanji=['怪鳥', '化鳥', '恠鳥'] kana=['かいちょう', 'けちょう'] pos=[n] gloss=mysterious bird; strange bird; eerie bird; monster that has taken the form of a bird
+  id=2847207 kanji=['開張'] kana=['かいちょう'] pos=[n] gloss=wingspread (of an insect)
+  id=2850750 kanji=['快腸'] kana=['かいちょう'] pos=[n] gloss=well-functioning bowels; good bowel movements
+  (11 entries)
+
+=== entries with kana == 'かちょう' ===
+  id=1189830 kanji=['佳調'] kana=['かちょう'] pos=[n] gloss=good tune
+  id=1190940 kanji=['可聴'] kana=['かちょう'] pos=[adj-na,n] gloss=audible
+  id=1192260 kanji=['家長'] kana=['かちょう'] pos=[n] gloss=head of a family; patriarch; matriarch
+  id=1194800 kanji=['花鳥'] kana=['かちょう'] pos=[n] gloss=flowers and birds
+  id=1195840 kanji=['課長'] kana=['かちょう'] pos=[n] gloss=section manager; section chief
+  id=1577190 kanji=['加重'] kana=['かじゅう', 'かちょう'] pos=[n,vs,vt,vi] gloss=weighting (in averaging); aggravation
+  id=1590620 kanji=['蚊帳', '蚊屋'] kana=['かや', 'かちょう', 'ぶんちょう'] pos=[n] gloss=mosquito net
+  id=2803890 kanji=['化調'] kana=['かちょう'] pos=[n] gloss=chemical seasoning
+  id=2832519 kanji=['卦兆'] kana=['かちょう'] pos=[n] gloss=divination signs
+  (9 entries)
+
+=== entries with kanji == '快調' ===
+  id=1200110 kanji=['快調'] kana=['かいちょう'] pos=[adj-na,adj-no,n] gloss=good (condition); going well; fine; smooth
+  (1 entries)
+
+=== entries with kanji == '課長' ===
+  id=1195840 kanji=['課長'] kana=['かちょう'] pos=[n] gloss=section manager; section chief
+  (1 entries)

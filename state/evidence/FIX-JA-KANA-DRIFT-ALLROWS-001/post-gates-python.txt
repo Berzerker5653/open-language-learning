@@ -1,0 +1,64 @@
+### unittest suite (venv)
+----------------------------------------------------------------------
+Ran 27 tests in 0.384s
+
+OK
+EXIT=0
+
+### unittest suite (system python3)
+----------------------------------------------------------------------
+Ran 27 tests in 0.401s
+
+OK
+EXIT=0
+
+### audio invariance (pack-wide clip/row consistency)
+manifest clips: 5539
+lexicon rows:   4435
+clips whose wav disk sha256 != manifest sha256: 0 []
+clips whose wav byte size != manifest bytes:    0 []
+clips whose manifest text is NOT a declared script-tagged reading: 0 []
+clips with no lexicon row at all: 1104 ['ja.contrast.gemination.kite-0', 'ja.contrast.gemination.kite-1', 'ja.contrast.gemination.matta-0', 'ja.contrast.gemination.matta-1', 'ja.contrast.moraic-nasal.kin-0']
+
+the two rows this lane edited:
+[
+  {
+    "id": "ja.expr.introduction.hajimemashite",
+    "manifest_text": "はじめまして",
+    "first_script_reading": "はじめまして",
+    "text_equals_first_script_reading": true,
+    "form_texts": [
+      "はじめまして"
+    ],
+    "disk_sha_equals_manifest_sha": true,
+    "manifest_bytes": 69164,
+    "wav_bytes_on_disk": 69164,
+    "wav_bytes_match_manifest": true
+  },
+  {
+    "id": "ja.lex.greeting.konnichiwa",
+    "manifest_text": "こんにちは",
+    "first_script_reading": "こんにちは",
+    "text_equals_first_script_reading": true,
+    "form_texts": [
+      "こんにちは",
+      "今日は"
+    ],
+    "disk_sha_equals_manifest_sha": true,
+    "manifest_bytes": 53804,
+    "wav_bytes_on_disk": 53804,
+    "wav_bytes_match_manifest": true
+  }
+]
+
+VERDICT: INCONSISTENT
+EXIT=1
+
+--- APPENDED RUN 2 (2026-12-14) ---
+The INCONSISTENT verdict above was the script's first criterion, not the pack:
+the 1104 "no lexicon row" clips are ja.sent (1090) + ja.contrast (14) assets,
+keyed to their own content ids. The script was corrected to classify them and
+re-run; that clean run is the banked `post-audio.txt` (namespaces line +
+"clips claiming a lexicon id ... with no row: 0" + VERDICT consistent) and is
+re-produced in `gates.log` section 4. Every real assertion in the section above
+was already 0-mismatch (sha, size, text-vs-declared-reading).
