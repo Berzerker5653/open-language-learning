@@ -4937,6 +4937,18 @@
         "state/evidence/FIX-CI-SH-JA-LEXICON-MIRROR-001/ci-sh-run.log",
         "state/notes/FIX-CI-SH-JA-LEXICON-MIRROR-001.md"
       ]
+    },
+    "FIX-JA-KACHOU-READING-REBAKE-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-14",
+      "notes": "CLOSED 2026-12-14 (board t_1a634614). FIX-JA-KANA-DRIFT-ALLROWS-001 disposition D5 second half: ja.lex.edu.kachou reading かちょう -> かいちょう and romaji kachou -> kaichou (jmdict-simplified 3.6.2, 快調 ent_seq 1200110 sole reading かいちょう; disposition adjudication state/evidence/FIX-JA-KANA-DRIFT-ALLROWS-001/kachou-disposition.md), dated notes annotation added; exactly one clip re-baked + ASR-verified on the BOSGAME runtime (CPU-only qwen-TTS, never the 5090): dry-run proved the engine fed かいちょう, ASR ok ratio 1.0 heard カイチョウ!, new disk wav sha 739e92601f072291b2d56e72dfbe11bd1edf5dbf46ef28fb87af765b4c6f42ff (73004 bytes, 1.52 s, model_sha256 unchanged a0829281... = same weights) recorded in the re-bound manifest row (text==new reading, K-65). Pack-wide audio invariance: 5539 clips, 0 disk-sha / 0 size / 0 text-vs-reading mismatches, exactly one manifest line changed vs HEAD - no other clip's bytes or row moved. ALLOW shrank 6 -> 5 in the same commit (row V1-clean; PackRatchet + AllRowsKanaDrift.ALLOW_RULE pins shrunk too), id-keyed shard sweep: row lives in exactly one shard (edu.jsonl). Gates at close (gates.log): check_ja_lexicon exit 0 x2 interpreters byte-identical (5 allow-listed, 0 hard), test_ja_lexicon_check 27 OK x2, lint languages/ja-JP 0 error 0 warning (5 pre-existing info lines), cargo test -p lts-langpack exit 0, cargo test -p lts-desktop --lib bundled_japanese_pack_installs_and_records ok (pack-build check after the manifest rewrite), validate_handoff --require-explicit-ledger-records PASSED. No publish, no tag, no version bump - repacking/republishing the audio archive stays an owner-gated decision.",
+      "evidence": [
+        "state/notes/FIX-JA-KACHOU-READING-REBAKE-001.md",
+        "state/evidence/FIX-JA-KACHOU-READING-REBAKE-001/gates.log",
+        "state/evidence/FIX-JA-KACHOU-READING-REBAKE-001/audio-invariance.txt",
+        "state/evidence/FIX-JA-KACHOU-READING-REBAKE-001/asr.jsonl"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
