@@ -131,3 +131,9 @@ Frontend gates (`npx tsc --noEmit`, `npx vitest run`) not run: no frontend file 
   gitignored and therefore live only on this box until the owner-gated republish; a republish must
   be built from a tree at or after `e98f8ea4` or it re-ships the pre-fix audio of those three ids.
 - `python3 tools/validate_handoff.py --require-explicit-ledger-records`: result appended below.
+
+UPDATE (ledger commit time 2026-12-14): python3 tools/validate_handoff.py --require-explicit-ledger-records =>
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14473 data files checked)

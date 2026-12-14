@@ -4779,12 +4779,18 @@
       ]
     },
     "FIX-A2-SUPPLY-JA-DEFECTS-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-14",
-      "notes": "READY 2026-12-14 planner pass. The a2-supply scope extension the audit lane named and did not ship: 6 surviving month-11 strings (a2sup food.02, city.04, admin.15, shop.03, sport.08 cloze+answer pair) plus 2 new month-12 rows (みじんきりり, お手洗い). M11-D-005 must be re-adjudicated first, not auto-fixed: the audit gates.log recorded it as a false positive with a jmdict citation while month 12 re-flagged it. All 8 ids measured live with media manifest rows at HEAD 2026-12-14. Republish gate honesty - the owner was told 0.4.15+ stays unpublished until this batch is clean; this card does not publish. Contract: state/notes/FIX-A2-SUPPLY-JA-DEFECTS-001.md. Board card lts-FIX-A2-SUPPLY-JA-DEFECTS-001.",
+      "notes": "DONE 2026-12-14 (board t_055e6abd, code e98f8ea4). Three real defects landed on every aligned surface with the audio re-baked on the pack narrator and ASR-gated 3/3 ok: M12-D-008 food.04 reading みじんきりり -> みじんぎり (jmdict 微塵切り みじんぎり), M12-D-009 shop.10 text/reading/romaji/gloss/cloze re-written so the mending instrument is 手縫い not the restroom, and an unledgered defect the whole-batch re-scan found (screen check B): sport.08 reading voicing いってんて -> いってんで (the refix-141 wav had baked the wrong form). Four month-11 strings adjudicated FALSE POSITIVE and left byte-identical with the verdict in row notes: food.02 (the claim's own suggested string is byte-identical to the string it flags; jmdict 下味 したあじ), admin.15 (はらう+か+きかれました passive of 聞く), shop.03 (まとめ買い is a jmdict headword; rendaku advisory recorded), and the contract-mandated M11-D-005 weather.06 RE-ADJUDICATION - FALSE POSITIVE STANDS (jmdict lists 屋内 with the single kana おくない; 屋内で is a grammatical locative), M12 dedup bullet corrected by an append-only addendum on that ledger. city.04 and the 一点点 cloze+answer pair verified already landed (zero surfaces pre-fix). Zero-surface measurement 15 -> 8 learner-facing surfaces at e98f8ea4, the 8 listed and justified as persist-by-verdict; the batch re-scan of the whole M9-M12 ja ledger string set found zero further real defects (M10-D-006 is a month-10 false positive - served word is 二次会 with dative に, not 二回). qa_stories ja 3/0 green, ru 20/0 unchanged; langpack suite, desktop dev-pack-install ja tests, fmt and scoped clippy green; orphan wavs 0. Nothing published, no version bump: the ja republish (0.4.15+) is now measured-clean for the owner decision and must build from a tree at or after e98f8ea4 or it re-ships the pre-fix audio of the three ids.",
       "evidence": [
-        "state/notes/FIX-A2-SUPPLY-JA-DEFECTS-001.md"
+        "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/gates.log",
+        "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/fix-records.md",
+        "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/zero-surface.json",
+        "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/asr-final.jsonl",
+        "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/manifest-delta.json",
+        "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/screen-flags-after.jsonl",
+        "state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/gates-battery.log"
       ]
     },
     "FIX-M9-JA-ZERO-SURFACE-001": {
