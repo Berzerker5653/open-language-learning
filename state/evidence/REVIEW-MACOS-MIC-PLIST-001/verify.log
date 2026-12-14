@@ -1,0 +1,32 @@
+=== REVIEW-MACOS-MIC-PLIST-001 re-verification battery @ HEAD 351bc72c (2026-12-14T00:18:48-07:00) ===
+--- cargo fmt --all --check ---
+fmt exit: 0
+--- forced tauri-build re-run (touch build.rs) + cargo check -p lts-desktop --all-targets ---
+   Compiling libdbus-sys v0.2.7
+   Compiling x11-dl v2.21.0
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Checking lts-langpack v0.1.0 (/home/hunter/game-dev/LTS/crates/langpack)
+    Checking dbus v0.9.12
+    Checking lts-activity v0.1.0 (/home/hunter/game-dev/LTS/crates/activity)
+    Checking wry v0.57.0
+    Checking tao v0.37.1
+    Checking tauri-runtime-wry v2.12.1
+    Checking tauri v2.12.1
+    Checking tauri-plugin-single-instance v2.5.2
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.67s
+check exit: 0
+lts-desktop build script (tauri-build Config::parse) re-executed above
+--- cargo clippy -p lts-desktop --all-targets -- -D warnings ---
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.94s
+clippy exit: 0
+--- plistlib parse of shipped Info.plist ---
+plistlib OK: {'NSMicrophoneUsageDescription': 'Your microphone is used when you practice speaking.'}
+--- validate_handoff --require-explicit-ledger-records ---
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14418 data files checked)
+
+=== NOTES (REVIEW-MACOS-MIC-PLIST-001, board t_e032bdb3, 2026-12-14) ===
+Battery run in the main tree at HEAD 351bc72c; tracked tree was clean (only other cards untracked evidence dirs present). Forced tauri-build re-execution via touch build.rs (content unchanged, tree stays clean). validate_handoff WARN STORY-LISTEN-001 is pre-existing and unrelated to this lane.
+Review conclusion: all four gates (fmt / forced check / clippy -D warnings / plistlib exact-equality) plus validate_handoff --require-explicit-ledger-records independently reproduce the lane gates.log results green at current HEAD. Full command output above.
