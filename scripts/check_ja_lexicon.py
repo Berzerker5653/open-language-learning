@@ -8,8 +8,26 @@ for "to go back", あるきだす for "to walk", ねかす for "to sleep", ...),
 the same corruption pattern reached 15 further verb rows found by the card's
 sweep. Two hard rules:
 
-  V1  a verb row's primary kana form must EQUAL its kana reading
-      (one surface, taught as one word — no silent form/reading drift);
+  V1  a verb row's kana FORM must EQUAL its kana READING, and a verb row
+      that declares a kana reading must carry that kana form at all (one
+      surface, taught as one word — no silent form/reading drift).
+      V1 compares KANA against KANA. A kanji `is_primary` form is the pack's
+      logographic surface, not V1's object: docs/04_LANGUAGE_PACK_SPEC.md
+      declares the bare-script `forms[].script`/`readings[].script` labels to
+      be what "the engine's kana and ruby checks compare against", and
+      `pick_reading` in apps/desktop/src-tauri/src/lib.rs takes the reading
+      written in a DIFFERENT script from the primary form as the one that
+      "explains a logographic surface" — and it, never the surface, is what
+      feeds the reader's furigana and the audio bake.
+      Narrowing record — FIX-JA-LEXICON-V1-CI-RED-001 (2026-12-14): V1 was
+      first coded as `primary form != kana reading`, which fires on EVERY
+      kanji-primary verb row. That made the gate red on 67 dictionary-verified
+      supply rows (許す + kana form ゆるす + reading ゆるす), and because it is
+      a CI fail-fast step it silently un-enforced every python gate behind it
+      for the whole scan window. The narrowed test keeps the drift class and
+      the missing-kana-surface class red; both are pinned as positive controls
+      in scripts/test_ja_lexicon_check.py, together with the shipped
+      `-masu`/D-009 shape (caught by V2, which was not narrowed).
   V2  a verb-masu row whose id slug ends in "masu" must carry a hepburn
       reading derivable from that slug: the slug itself, stem+"ru"
       (ichidan), or stem i->u (godan). This is the invariant the D-009
@@ -79,10 +97,24 @@ def check(pack_dir: Path):
         if not pos.startswith("verb"):
             continue
         kana_reading = next((x["text"] for x in readings if x.get("script") == "hiragana"), None)
-        primary = next((x["text"] for x in forms if x.get("is_primary")), "")
-        if kana_reading and primary != kana_reading:
-            violations.append(f"{rid} [{path.name}:{lineno}] V1 form {primary!r} != reading {kana_reading!r}")
-            continue
+        # V1 is kana-vs-kana: the row's own kana surface against its kana
+        # reading. `is_primary` is the learner's display surface and may
+        # legitimately be the kanji form (see the module docstring), so it is
+        # deliberately NOT V1's comparison term — comparing it to a kana
+        # reading rejects every kanji-primary verb row, dictionary-perfect
+        # ones included (FIX-JA-LEXICON-V1-CI-RED-001).
+        kana_forms = [x["text"] for x in forms if x.get("script") == "hiragana"]
+        if kana_reading:
+            if not kana_forms:
+                violations.append(
+                    f"{rid} [{path.name}:{lineno}] V1 verb row has no kana form for reading "
+                    f"{kana_reading!r} (forms {[x['text'] for x in forms]}, the taught kana surface is missing)")
+                continue
+            drifted = [f for f in kana_forms if f != kana_reading]
+            if drifted:
+                violations.append(
+                    f"{rid} [{path.name}:{lineno}] V1 kana form {drifted[0]!r} != reading {kana_reading!r}")
+                continue
         slug = rid.split(".")[-1].replace("-", "")
         if slug.endswith("masu"):
             romaji = next((x["text"] for x in readings if x.get("transliteration_system")), "")
