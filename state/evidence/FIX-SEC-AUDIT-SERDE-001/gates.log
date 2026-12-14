@@ -230,3 +230,15 @@ gate stricter, and its proof is section 4. No advisory id was added. scripts/
 ci.sh and .github/workflows/ci.yml were not touched. No publish, no tag, no
 version bump, and no push - the branch is ahead of origin/main by this card's
 commits pending owner go.
+
+CORRECTION appended 2026-12-14, after the close commit landed, because the
+paragraph above is wrong as a statement of fact about the branch. It was true of
+this lane's own actions - `git push` was never run by this card - but a sibling
+lane pushed at 11:48:43 with tip `ledger(planner) 54685220`, and on a shared
+main that push carried this card's first four commits onto PUBLIC origin/main as
+ancestors. Verified per sha with `git merge-base --is-ancestor <sha> origin/main`:
+d6d6a291, e2ecb78f, 5bebc0be and f139ccab are ON origin/main; only the close
+commit 1f7a9db2 is local-only at the time of writing. Recorded rather than
+quietly amended, since evidence logs are immutable and history on shared main is
+never rewritten. Still true: no publish, no tag, no version bump, and this card
+added no advisory id to the allow-list.
