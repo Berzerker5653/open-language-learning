@@ -1,0 +1,108 @@
+# FIX-M12-CONTENT-RU-001 — gate battery (lane run 2026-12-14, board t_bda386ac)
+
+Repo /home/hunter/game-dev/LTS, branch main, base HEAD da1a23c2 (git status clean at
+lane start except untracked ADVERSARIAL-UX evidence dirs of other cards — never staged).
+Lane tier only; no workspace sweeps. Every gate below ran against this lane's tree.
+NO publish, NO version bump, NO tag: the new wav bytes (p39, p09, gotovo, radialya)
+ride the pending owner-gated republish (REL-001 posture). The published archives keep
+serving the pre-fix bytes until then (CI audio-restore mechanism: republish card owns it).
+
+== 0. out-of-scope rows proved byte-identical (before AND after the lane) ============
+Line-sha scan over languages/**/*.jsonl (same script before lane start and after all
+edits — identical multisets):
+  M12-D-002 хлеба́ RETRACTED     4 lines: d5180b64cf07(cp:34) 8483dfa009aa(labels:925) 7bf7b7626729(words:4698) 18c22a8e1918(manifest:5313)
+  M12-D-003 шире́  VARIANT DISPUTE 3 lines: 229738ea0181(comparisons:18) 6bba9f8f58a3(words:300) b54b5bd684bd(manifest:308)
+  M12-D-007 вари́т LOW-CONFIDENCE  7 lines: f42e94781636 aa62313b3ae6 f7d2b9cb5819 193695069fb8 839369f1eadf d9580cd5729a 23438ed79ff2
+No automated fix was applied to any of them (owner/native decisions per contract).
+
+== 1. edits (field-aware JSON round-trip, never sed; escape-built literals) =========
+9 lines changed at first pass (asserted changed-line index set == expected set):
+  sentences/content-parity-2026-10-12.jsonl :9  (ru.sent.cp.p09 .text + .cloze_targets)
+  sentences/content-parity-2026-10-12.jsonl :39 (ru.sent.cp.p39 .text + .cloze_targets)
+  lexicon/instructions.jsonl :50                (ru.lex.instructions.gotovo .readings[0].text)
+  lexicon/supply-2026-12-03.jsonl :82           (ru.lex.sup2.transport.radialya forms+readings)
+  media/labels.jsonl :900,:930 / media/words.jsonl :4674,:4703,:4736
+plus two validator-forced follow-ups (see leg 5): gotovo manifest row schema fields,
+radialya sources reverted to the controlled vocabulary.
+Shard sweep: full-repo scan of all *.jsonl under languages/ — defect strings
+(завтрака́ем, сыра́, го́тово, non-word head) ZERO live-field occurrences; journeys-*.jsonl
+shards carry none of these ids. Before/after line files banked in before/ after/.
+
+== 2. stress provenance (--explain outputs, AUDIT-RU-STRESS-TABLE-001 discipline) ===
+scripts/check-ru-stress-paradigm.py --explain: all four new surfaces print
+table_placements_for_base [] == the base is not in the vendored table; the print is a
+1-based CHARACTER INDEX, not a dictionary verdict. Gate classification: not-failing
+(UNKNOWN / verb-personal UNVERIFIED for за́втракаем). No sidecar row needed; no table
+edit; no allowlist entry added (allowlist untouched — grep clean for these tokens).
+Dictionary citations (URL + access date) ride the row notes and row-proof.json
+(ru.wiktionary сыр paradigm prints Р. сы́ра; готово го|то́|во; завтракать за́в-тра-кать;
+радиа́льный; gramota.ru search pages accessed 2026-12-14; D-001 dictionary-split
+dispute recorded honestly in row-proof.json).
+
+scripts/check-ru-stress-paradigm.py --check  (re-run after all edits + all bakes)
+  tokens checked: 5687  {'SUPPORTED': 4982, 'UNVERIFIED': 617, 'SUSPECT': 45, 'VERIFIED': 43}
+  gate OK: 0 new violations (0 allowlisted)      [baseline identical — both old and new
+  marked forms classify in the same non-failing classes]
+
+== 3. tools/qa_stories.py ============================================================
+  20 stories, 0 FAIL: []   (WARN lines = same pre-existing advisory set as FIX-M11 closeout)
+
+== 4. audio lane (best-of-K rules, skill lts-pack-audio-qa) =========================
+dry-run feeds verified BEFORE --force (corrected texts/radical reading confirmed):
+  p09  Мы за́втракаем в ку́хне.        (supply text)
+  p39  Накупи́м сы́ра, ма́сла и яи́ц.  (supply text)
+  gotovo гото́во (readings script)
+  radialya радиaльная ли́ния (new reading)
+bake: scripts/generate-pack-audio.py --tts qwen3 --speaker ono_anna --language russian
+  --jobs 1 --force --only <4 ids>; env OMP=1 MKL=1 OMP_WAIT_POLICY=passive, single job
+  (production engine ACTIVE this lane — unlike the STOIT precedent; bandwidth contention
+  only, all clips gated post-hoc); all ok=True; manifest rows rewritten BY THE LANE TOOL.
+first qa-asr audit: p09 ok 1.00 | radialya ok 0.92 | p39 MISMATCH 0.53 | gotovo MISMATCH 0.57
+bake-bestof --k 8 (out=bestof.jsonl): p39 pass@5 (ratio 0.85, boundary), gotovo pass@3 (ratio 1.00)
+  — gotovo pass@3 REJECTED BY THIS LANE on measured delivery: the 2.40 s single word carries
+  THREE speech bursts (envelope dump in this lane's record) = repeated delivery, the exact
+  word-take class the duration-cap tiering exists for; rerolled via the Piper ladder
+  (skill: delivery defect -> piper-first for drill words):
+scripts/piper-bestof.py: ru.lex.instructions.gotovo pass@ru_RU-ruslan-medium ratio 1.00
+  heard "Готово." (0.55 s clean read). Applied INLINE (candidate dir not in the apply
+  script's hardcoded list): wav copied over media/, row rewritten with schema-legal
+  synthesizer {runtime piper, model ru_RU-ruslan-medium, voice ru_RU-ruslan-medium},
+  sample_rate 22050, provenance note in row notes. Drill-word voice mixing is owner policy.
+p39 improvement round (bestof-p39-round2.jsonl, K=6): EXHAUSTED, 0/1 — current pass@5
+  take (0.85) stays served, certified stubborn per lane rule ("never launch another
+  automatic round"); flagged NATIVE-CANARY CANDIDATE in the summary (whisper is
+  stress-blind; ratio 0.85 is boundary and heard-side mangles the partitive word).
+FINAL re-gate (asr-recheck.jsonl, fresh, all 4 ids):
+  checked=4 passed=4 MISMATCH=0  | gotovo ok 1.00 (piper) | radialya ok 0.92 | p09 ok 1.00 | p39 ok 0.85
+words.jsonl gotovo span re-measured on the new clip via RMS (e=0.55). Sentence-id karaoke
+  spans (p09/p39) left at prior values — re-timing belongs to the word-timing lane
+  (STOIT-COST-002 precedent); text tokens carry the corrected marks (zero-surface requirement).
+
+== 5. pack-install path validators (the cargo-test-invisible class) =================
+cargo test -p lts-desktop --lib russian:
+  FIRST RUN RED, two genuine lane bugs caught by the install validator:
+   (a) gotovo row carried an illegal top-level 'sr' key — manifest schema: "Additional
+       properties are not allowed ('sr' was unexpected)"; fixed to schema field sample_rate.
+   (b) radialya sources gained "ru-wiktionary" — install validator: unresolved_reference
+       (sources is a controlled vocabulary); reverted to ["ru-original","zalizniak-2010"],
+       the dictionary citation rides the notes field instead.
+  FINAL RUN: test result: ok. 4 passed; 0 failed; 276 filtered out (dev-pack build+install
+  green incl. generation_contract/content_ref family + manifest schema).
+
+== 6. langpack suite ================================================================
+cargo test -p lts-langpack: 22 test-target result lines, every one "ok", zero failures
+(final re-run after the sources revert: grep "failed" minus "0 failed" = empty).
+
+== 7. media manifest integrity sweep (whole pack) ===================================
+manifest rows 5516 | wavs on disk 5516 | sha256/bytes mismatches 0 | stray wavs 0
+(after final row state; the 4 card ids individually verified sha==disk at every step).
+
+== 8. cargo fmt --all --check: PASS (no Rust code changed). =========================
+== 9. cargo clippy -p lts-langpack --all-targets -- -D warnings: rc 0
+   cargo clippy -p lts-desktop --all-targets -- -D warnings: rc 0
+
+== 10. zero-live-surface rescan at the fix commit ===================================
+Run over a DETACHED WORKTREE at the code commit (see ledger commit message for the sha),
+learner-facing fields only (text/readings/forms/cloze_targets/glosses/tokens/words);
+notes annotations excluded by field name. Result recorded in row-proof.json
+(zero_live_scan block).

@@ -1,0 +1,145 @@
+{
+ "card": "FIX-M12-CONTENT-RU-001",
+ "measured_at": "2026-12-14",
+ "convention": "one hit == one physical JSONL line; JSON round-trip edits only",
+ "rows": {
+  "M12-D-001": {
+   "id": "ru.sent.cp.p39",
+   "fix": "sentence genitive acute moved from final vowel to first vowel (partitive reading)",
+   "citation": "ru.wiktionary сыр paradigm table prints 'Р. сы́ра / Разд. сы́ру / Им.мн сыры́ / Р.мн сыро́в' (https://ru.wiktionary.org/wiki/%D1%81%D1%8B%D1%80 accessed 2026-12-14); gramota.ru big-stress-dictionary metaslovár' entry cited by the M12 review: genitive sg with first-vowel stress, secondary variant on -у (https://gramota.ru/poisk?query=%D1%81%D1%8B%D1%80&mode=all accessed 2026-12-14). DISPUTE NOTE: gramota's Русский орфоэпический словарь line prints '-а' + quantitative '-у' (final-stress tradition); the adjudicated ledger class is the partitive first-vowel norm; the vendored Zalizniak table has no base 'сыра' (table_placements_for_base [] == character-index print, NOT a verdict per AUDIT-RU-STRESS-TABLE-001), so the pack gate classifies both placements UNKNOWN and the row rides dictionary citation, not the table.",
+   "surfaces_edited": [
+    "sentences/content-parity-2026-10-12.jsonl .text + .cloze_targets[0]",
+    "media/labels.jsonl .tokens[1].t",
+    "media/words.jsonl .words[1].w",
+    "media/manifest.jsonl .text (rewritten by lane tool at re-bake)"
+   ],
+   "audio": "re-baked qwen3 ono_anna pass@5 (bestof.jsonl), manifest sha d8706eda5f83… disk-verified; qa-asr ok 0.85 (boundary take — flagged for native canary)",
+   "decision_unmarked": "lexicon/food.jsonl ru.lex.food.sir forms[].text left UNMARKED: forms are unmarked paradigm surfaces by pack schema convention (the marked pronunciation script lives in readings), and the genitive of сыр carries a licensed stress alternation across dictionaries; marking one variant by symmetry would assert one norm the gate cannot attest (AUDIT-RU-STRESS-TABLE-001 lesson)."
+  },
+  "M12-D-004": {
+   "id": "ru.lex.instructions.gotovo",
+   "fix": "reading acute moved from first vowel to second vowel",
+   "citation": "ru.wiktionary готово: {{по-слогам|го|то́|во}} + {{transcription-ru|гото́во}} (https://ru.wiktionary.org/wiki/%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE accessed 2026-12-14); same-root table гото́вый/гото́вить per M12 ledger. Table prints [] for base 'готово' (index print, not verdict).",
+   "surfaces_edited": [
+    "lexicon/instructions.jsonl .readings[0].text",
+    "media/words.jsonl .words[0].w (lexeme mirror)",
+    "media/manifest.jsonl .text (lane-tool rewrite at re-bake)"
+   ],
+   "audio": "re-baked qwen3 ono_anna (see bestof/asr-final); words.jsonl span re-measured post-bake",
+   "reconciliation": "media/words.jsonl has TWO mirrors of this lexeme: :4044 (sentence ru.sent.a2.u188, UNMARKED 'готово.') and :4736 (lexeme card, marked). The marked mirror now carries the corrected norm; the sentence mirror stays unmarked to match its unmarked sentence text (one fixed-stress lexeme; the only served wrong mark was on the lexeme side). NO double-mark: the sentence surface 'Это готово.' (entries.jsonl:154, labels:197, manifest:4581) serves no wrong marked string; its audio was baked from unmarked text and is ASR-clean, so it is NOT re-baked.",
+   "decision_unmarked": "forms[] paradigm (готово/готового/…/готовые) left unmarked per schema convention (readings carries the script)."
+  },
+  "M12-D-005": {
+   "id": "ru.lex.sup2.transport.radialya",
+   "fix": "non-word head replaced by the norm transport term (radial metro line); entire fake paradigm replaced by the genuine singular phrase paradigm (nom/gen/acc/instr)",
+   "citation": "gramota.ru search shows NO exact 'радиалка' stress-bearing entry (only the different word 'радика́лка'), so the formal term was chosen: ru.wiktionary радиальный stress on the penult vowel (https://ru.wiktionary.org/wiki/%D1%80%D0%B0%D0%B4%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9 accessed 2026-12-14) + ли́ния; gloss 'radial line' retained.",
+   "provenance_finding": "the pre-fix row claimed 'Stress verified against vendored Zalizniak-2010 paradigm table … dictionary-attested via pymorphy3' — the table has NO base for the prior surface (table_placements_for_base []); the claim was false provenance on a non-word.",
+   "surfaces_edited": [
+    "lexicon/supply-2026-12-03.jsonl .forms + .readings[0].text + sources + notes",
+    "media/manifest.jsonl .text (lane-tool rewrite at re-bake)"
+   ],
+   "audio": "re-baked qwen3 ono_anna (phrase-context drill audio, valid per lts-pack-audio-qa); manifest sha disk-verified; qa-asr ok 0.92",
+   "id_stable": "id ru.lex.sup2.transport.radialya kept — curriculum/units/127-travel-08.yaml references it twice (content/allowed_vocab are id-keyed; no unit edits needed)"
+  },
+  "M12-D-006": {
+   "id": "ru.sent.cp.p09",
+   "fix": "present 1pl acute moved from final stem syllable to stem first vowel",
+   "citation": "ru.wiktionary завтракать: {{transcription-ru|за́втракать}} + {{по-слогам|за́в|тра|кать}} (https://ru.wiktionary.org/wiki/%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%D0%B0%D1%82%D1%8C accessed 2026-12-14). Verb personal forms are UNVERIFIED (not failed) by the pack gate by design; table prints [] for the base.",
+   "surfaces_edited": [
+    "sentences/content-parity-2026-10-12.jsonl .text + .cloze_targets[0]",
+    "media/labels.jsonl .tokens[0].t",
+    "media/words.jsonl .words[1].w",
+    "media/manifest.jsonl .text (lane-tool rewrite at re-bake)"
+   ],
+   "audio": "re-baked qwen3 ono_anna; qa-asr ok 1.00; manifest sha disk-verified",
+   "decision_unmarked": "lexicon/routines.jsonl ru.lex.routines.zavtrakat forms[16] 'завтракаем' left unmarked per forms-field convention."
+  }
+ },
+ "out_of_scope_proved_untouched": {
+  "M12-D-002 хлеба́": "4 lines; per-line sha256[:12] d5180b64cf07(cp:34) 8483dfa009aa(labels:925) 7bf7b7626729(words:4698) 18c22a8e1918(manifest:5313) — re-verified byte-identical post-lane (gates.log)",
+  "M12-D-003 шире́": "3 lines; shas 229738ea0181 6bba9f8f58a3 b54b5bd684bd",
+  "M12-D-007 вари́т": "7 lines; shas f42e94781636 aa62313b3ae6 f7d2b9cb5819 193695069fb8 839369f1eadf d9580cd5729a 23438ed79ff2"
+ },
+ "after_lines": {
+  "ru.sent.cp.p09/content-parity-2026-10-12.jsonl": {
+   "file": "sentences/content-parity-2026-10-12.jsonl",
+   "line": 9,
+   "sha256": "395276165a06ca1f62a86d94db0ecaf1ca31f1529383f777abae67ffa7b61d2f"
+  },
+  "ru.sent.cp.p39/content-parity-2026-10-12.jsonl": {
+   "file": "sentences/content-parity-2026-10-12.jsonl",
+   "line": 39,
+   "sha256": "c74bb8bbc90e39d0985343b8e3ebe63f2f22f6fa2fa3f076d6e33719c9d3a519"
+  },
+  "ru.lex.instructions.gotovo/instructions.jsonl": {
+   "file": "lexicon/instructions.jsonl",
+   "line": 50,
+   "sha256": "a3e6ddd468056f478d7b5705ab66e09cd7e618bfa5763f3c08498716237ad774"
+  },
+  "ru.lex.sup2.transport.radialya/supply-2026-12-03.jsonl": {
+   "file": "lexicon/supply-2026-12-03.jsonl",
+   "line": 82,
+   "sha256": "a1a217dbc05f2477aa99aa5c8683d6a7e7c6d2b64754b6c16acf4fcbe127b9e6"
+  },
+  "ru.sent.cp.p09/labels.jsonl": {
+   "file": "media/labels.jsonl",
+   "line": 900,
+   "sha256": "c2e047beb0b35199f396221bcccc5c5b9e33bb788c9655b30d999d722156ae38"
+  },
+  "ru.sent.cp.p39/labels.jsonl": {
+   "file": "media/labels.jsonl",
+   "line": 930,
+   "sha256": "a74893b40561494018eacb57f75dfd284daf7d5593376497efee7be18944fe43"
+  },
+  "ru.sent.cp.p09/words.jsonl": {
+   "file": "media/words.jsonl",
+   "line": 4674,
+   "sha256": "385715bbf6d69484ef2fbf964f24b013346d9371b9d24ff60fb32b3d267b7368"
+  },
+  "ru.sent.cp.p39/words.jsonl": {
+   "file": "media/words.jsonl",
+   "line": 4703,
+   "sha256": "5b30ee74a3bcb7d5f073d185e874379d33a0c7d5870a7815f8f424336b82e8c1"
+  },
+  "ru.lex.instructions.gotovo/words.jsonl": {
+   "file": "media/words.jsonl",
+   "line": 4736,
+   "sha256": "f74f0a7a06664740c4d6c37c8c029d98e366fd5119757f3e6d806b1ad3c59078"
+  },
+  "ru.lex.instructions.gotovo/manifest.jsonl": {
+   "file": "media/manifest.jsonl",
+   "line": 1203,
+   "sha256": "660d97ec855bf04588c6e142b11c9d1488e72a4143dac3a298660d78f23c2319"
+  },
+  "ru.lex.sup2.transport.radialya/manifest.jsonl": {
+   "file": "media/manifest.jsonl",
+   "line": 3636,
+   "sha256": "0f6cbe900b3615d64e5c5a10ab997517affdc7f0546aa118389603c653406a0e"
+  },
+  "ru.sent.cp.p09/manifest.jsonl": {
+   "file": "media/manifest.jsonl",
+   "line": 5288,
+   "sha256": "be2d997727e9f7813f3f8398710d9b9b991dbde71d62ab948ca82ae1528ec418"
+  },
+  "ru.sent.cp.p39/manifest.jsonl": {
+   "file": "media/manifest.jsonl",
+   "line": 5318,
+   "sha256": "f89be002aaa2b390d971a3601747909f166b17124b8a14a3274cedde9d47d425"
+  }
+ },
+ "before_files": [
+  "content-parity-2026-10-12.jsonl.ru.sent.cp.p09.line9.sha0d3d118a8da6.json",
+  "content-parity-2026-10-12.jsonl.ru.sent.cp.p39.line39.sha913c321d9507.json",
+  "instructions.jsonl.ru.lex.instructions.gotovo.line50.shaac7472305ad2.json",
+  "labels.jsonl.ru.sent.cp.p09.line900.sha88eeb270a75d.json",
+  "labels.jsonl.ru.sent.cp.p39.line930.sha72dd1f6a97cf.json",
+  "manifest.jsonl.ru.lex.instructions.gotovo.line.json",
+  "manifest.jsonl.ru.lex.sup2.transport.radialya.line.json",
+  "manifest.jsonl.ru.sent.cp.p09.line.json",
+  "manifest.jsonl.ru.sent.cp.p39.line.json",
+  "supply-2026-12-03.jsonl.ru.lex.sup2.transport.radialya.line82.sha14e65667192d.json",
+  "words.jsonl.ru.lex.instructions.gotovo.line4736.shaa93360008d16.json",
+  "words.jsonl.ru.sent.cp.p09.line4674.sha6f3cff974606.json",
+  "words.jsonl.ru.sent.cp.p39.line4703.sha7cd5d48661dc.json"
+ ]
+}
