@@ -1,0 +1,225 @@
+# FIX-JA-LEXICON-V1-CI-RED-001 — gates.log
+
+Card: `state/notes/FIX-JA-LEXICON-V1-CI-RED-001.md` (board `lts-FIX-JA-LEXICON-V1-CI-RED-001`,
+board id `t_60c9a32f`). Worked on `main` from `cbcecda0` (tree clean at start; the only
+untracked paths were two sibling lanes' `state/evidence/ADVERSARIAL-UX-2026-12-1{2,3}/`
+dirs, left untouched).
+
+## Verdict
+
+**H2 — the rule was over-broad. V1 is narrowed to compare the row's kana FORM against
+its kana READING (and a verb row that declares a kana reading must carry that kana form
+at all). No pack row, media row or audio clip changed. The ALLOW allow-list was not
+touched (still exactly the 4 V2 rows) and V2 was not narrowed.**
+
+Acceptance 1 and 2 are measured green locally (below). Acceptance 3 (the CI schemas step
+14 passing AND steps 15-20 executing) is banked at the foot of this file once the run lands.
+
+## 1. Measured before state (reproduced at this card's start)
+
+```
+$ .venv/bin/python scripts/check_ja_lexicon.py            -> exit 1, 67 [VIOLATION] lines
+$ python3 scripts/check_ja_lexicon.py                     -> exit 1, 67 [VIOLATION] lines
+  (python3 --version = Python 3.14.9; the two violation sets are byte-identical — not an env artifact)
+$ .venv/bin/python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'  -> FAILED (failures=2)
+```
+
+The 2 suite failures were `PackRatchet.test_no_hard_violations` (67 extra elements) and
+`PackRatchet.test_allowlist_is_exactly_the_known_set` (seen set 71 ids vs ALLOW 4). They had
+never been seen in CI because they sit at step 15, behind the red step 14 — a second
+confirming datum that everything behind step 14 was un-enforced, on top of the parent
+card's step-table evidence (`state/evidence/FIX-QA-STORIES-CI-WIRING-001/gates.log`).
+
+The 67 rows: `supply-2026-12-03-ja2.jsonl` 43, `supply-2026-11-30.jsonl` 24. All 67
+`part_of_speech = "verb"`, all 67 `is_primary` form `script = "kanji"`, all 67 with a
+hiragana form present, and **in all 67 the hiragana form equals the hiragana reading**
+(`kana_form_eq_reading = 67/67`). Zero of the 67 is a kana form/reading mismatch — i.e.
+zero of them is the corruption class V1 exists to lock out.
+
+(The four "singles" in the card's distribution line — `city.todokedemasu`,
+`health.kuukimasu`, `leisure.miimasu`, `transport.norimasu` — are the 4 ALLOW rows and fire
+**V2**, not V1; measured rule split at start: 67 × V1 + 4 × V2.)
+
+## 2. Why H1 (wrong supply rows) was rejected
+
+H1 claimed the supply batches declared suru-nouns / wrong POS or wrong form+reading pairs.
+Every arm of that is contradicted by measurement.
+
+**2a. Per-row dictionary verification (all 67, not a sample).**
+Local cache `tmp/jmdict/jmdict-eng-3.6.2.json` (jmdict-simplified 3.6.2, the same build
+`state/evidence/FIX-A2-SUPPLY-JA-DEFECTS-001/fix-records.md` and the batch-audit lane cited),
+accessed 2026-12-14. For each flagged row: is its kana reading a JMdict headword at all, and
+is the row's kanji form listed on that headword?
+
+```
+rows                                        67
+kana form == kana reading                   67 / 67
+kana reading is a JMdict headword           67 / 67
+primary kanji listed on that headword       67 / 67
+no-dictionary-headword rows                  0
+kanji-not-listed rows                        0
+```
+
+Per-file table (counts, verified rows):
+
+| file | flagged | kana form==reading | reading is headword | kanji listed | JMdict verb-class | JMdict vs-class |
+|------|---------|--------------------|---------------------|--------------|-------------------|-----------------|
+| `supply-2026-11-30.jsonl`    | 24 | 24 | 24 | 24 | 24 | 0  |
+| `supply-2026-12-03-ja2.jsonl`| 43 | 43 | 43 | 43 |  6 | 37 |
+| **total**                    | **67** | **67** | **67** | **67** | **30** | **37** |
+
+Per-row table with each row's JMdict entry id, kanji/kana headwords, POS tags and a
+gloss-overlap test: `jmdict-67-rows.md` (same directory; producer `jmdict-verify.py`).
+The 9 rows where the row gloss shares no stem with the first two JMdict glosses were read
+by hand rather than bulk-passed — all nine are ordinary synonym or register differences
+(e.g. `ja.lex.sup2.relationships.yurusu` 許す glossed "to forgive" vs JMdict "to permit; to
+allow; to approve"; `ja.lex.sup2.comm.tsuuwa` 通話 glossed "phone conversation" vs
+"telephone call; speaking over the telephone"). None is a wrong word, which is what a
+D-009-class row looks like here.
+
+**2b. The pack's own authoring history says a kanji learner surface is intended.**
+`docs/04_LANGUAGE_PACK_SPEC.md:200` declares the bare-script `forms[].script` /
+`readings[].script` labels to be what "the engine's kana and ruby checks compare against".
+`pick_reading` (`apps/desktop/src-tauri/src/lib.rs:985-1013`) states the opposite polarity
+to V1-as-coded: "the reading written in a *different* script from the primary form is the
+one that explains a logographic surface — and it is also the only form the bake engine is
+ever fed". `apps/desktop/src/ruby.tsx` renders that as real `<ruby>` markup, and
+`crates/activity/src/reading.rs` (`furigana.never_on`) suppresses furigana precisely for
+all-kana headwords. A verb row whose learner surface is a kana-only form renders with **no**
+furigana and never shows its kanji; a kanji-primary verb row with a kana form + kana reading
+is the shape the furigana system exists for. Under H1, the pack's `kanji/` entries,
+`curriculum/units/050-052-kanji-*.yaml` and the whole ruby path would have no verb surface to
+serve.
+
+**2c. The rows are already live learner surfaces with matching audio.**
+The flagged ids are claimed by frontier-ladder units (`curriculum/units/203-getting-along.yaml`,
+`810-city-send-parcel.yaml`, `818-comm-answer-phone.yaml`, …) and every one has a baked clip
+whose manifest row records the kana reading as the fed text —
+`ja.lex.sup2.parcel.shuuka`: `"text": "しゅうか"` with the note "text fed to the engine came
+from the readings(script) field; spoken しゅうか instead of written 集荷"
+(`languages/ja-JP/media/manifest.jsonl`). So H1 would have meant re-writing 67 learner-facing
+surfaces and re-baking/ASR-ing their audio **to remove kanji the pack deliberately teaches**,
+in order to satisfy a rule no document states and the engine contradicts.
+
+**2d. The shape is the pack's, not an outlier.**
+Whole-pack primary-script census: 3,982 hiragana + 103 katakana + 349 kanji. All 349
+kanji-primary rows live in the two supply batches (282 non-verb + 67 verb), and **all 282
+non-verb kanji-primary rows also carry a kana form equal to their kana reading** — exactly
+the shape the 67 verb rows carry. V1 is verb-scoped, so only the verb slice of one
+consistent authoring convention was ever flagged.
+
+**2e. The suru-noun arm of H1 is a pre-existing pack convention, not a supply defect.**
+37 of the 67 (all from `supply-2026-12-03-ja2.jsonl`) are JMdict `vs` headwords taught on the
+stem without する (`集荷` しゅうか "package pick-up"). The curated pack already does this:
+`ja.lex.rel.yori-modosu` (relationships.jsonl, not a supply file) teaches なかなおり / 仲直り,
+JMdict `n,vi,vs` "reconciliation", as `part_of_speech: "verb"` glossed "to reconcile" — plus
+5 further curated rows (`city2.todoku`, `city2.hairu`, `city2.hirosu`, `health4.ukuu`,
+`science2.fukumu2`). A POS-taxonomy decision (a dedicated `vs`/suru POS, and whether する
+belongs in the surface) is a real content question; it is **not** what V1 flags and it predates
+the supply batches, so it is filed as a follow-up card rather than answered here by changing
+67 rows.
+
+## 3. Why H2 is a narrowing, not a weakening
+
+V1's own docstring said "*a verb row's **primary kana form** must EQUAL its kana reading*" —
+the code took the primary form **of any script**, which is the whole bug: for a kanji surface
+that comparison is never equal, so V1 was not detecting drift in kanji-primary rows, it was
+just forbidding the shape. The 2026-10-05 source corruption (`docs/review/ai-screening-2026-10-05/applied.jsonl`:
+`verbs.kaerimasu` `かえります → かえりざく`, `verbs.arukimasu` `あるきます → あるきだす`,
+`verbs.nemasu` `ねます → ねかす`) is a kana **reading** drifting off the row's kana **form** —
+which is exactly what the narrowed rule still checks, now with teeth on both surfaces.
+
+New V1 (`scripts/check_ja_lexicon.py`):
+1. a verb row with a hiragana reading must carry at least one hiragana FORM (no kana surface
+   ⇒ the drift class is undetectable ⇒ violation), and
+2. every hiragana form of that row must equal the kana reading (strictest reading of
+   "one surface, taught as one word"; measured 217/217 verb rows carry exactly one hiragana
+   form, so nothing in the pack is newly condemned by the quantifier).
+
+`is_primary` no longer participates in V1 at all. V2 (slug↔hepburn derivability) is
+untouched, and it is what catches the historically shipped D-009 shape, where form and
+reading were both rewritten together and therefore agreed.
+
+### Positive controls (`scripts/test_ja_lexicon_check.py`, class `V1NarrowingControls`)
+
+| control | row | must still | catches via |
+|---|---|---|---|
+| `test_positive_control_kana_reading_drift_off_the_kana_form` | かえります form + かえりざく reading, slug `kaerimasu` | red | V1 |
+| `test_positive_control_drift_inside_a_kanji_surface_row` | 返り咲く kanji primary + かえります form + かえりざく reading | red | V1 |
+| `test_positive_control_missing_kana_surface_rejected` | 許す kanji only, reading ゆるす | red | V1 |
+| `test_d009_shape_rejected` (pre-existing) | the shipped defect: form=reading=かえりざく, romaji `kaerizaku`, slug `kaerimasu` | red | V2 |
+| `test_pack_logographic_shape_accepted` | 許す + ゆるす + ゆるす | green | — |
+| `test_pack_supply_shape_still_in_the_pack_and_clean` | the real `ja.lex.sup2.relationships.yurusu` row | green + pinned | — |
+
+The second control is the one that matters for gate integrity: it injects the corruption class
+into the *exact row shape the narrowing stopped flagging*, so a kanji surface cannot become a
+hiding place for a drifted reading.
+
+### Independent verification battery
+
+`v1-narrowing-verification.py` (this directory) — old rule = `git show HEAD:scripts/check_ja_lexicon.py`,
+new rule = working tree, run against real trees, nothing in the repo mutated:
+
+```
+A) historical replay — the corrupted pack tree at 188d89c5 (the commit that carries the
+   2026-10-05 ai-screening fix_reading damage; 3,920 rows)
+     OLD rule: 25 violation(s), 21 hard
+     NEW rule: 25 violation(s), 21 hard
+     old-hard set == new-hard set: True (21 vs 21); rows the NEW rule misses: []
+
+B) today's tree — verdict delta
+     OLD: 71 violation(s) (67 hard)      NEW: 4 violation(s) (0 hard)
+     NEW no longer flags (67): all 67 are supply rows; non-supply rows it stopped flagging: []
+     NEW newly flags: []
+     report-only loanword drift identical: True (184 fields)
+
+C) mutation test on a copy of today's pack (each injected into a real row)
+     C1 kana reading ゆるす→ゆるざく on ja.lex.sup2.relationships.yurusu      -> hard=1, reported
+     C2 kana FORM はやめる→はやる on ja.lex.sup2.comm.hayameru               -> hard=1, reported
+     C3 real ja.lex.verbs.kaerimasu with form かえります + reading かえりざく  -> hard=1, reported
+     C4 kana surface stripped from ja.lex.sup2.parcel.shuuka                 -> hard=1, reported
+   ALL MUTATIONS CAUGHT
+```
+
+A is the strongest datum: on the real corrupted tree the old and new rules produce the
+**same 21 hard violations**, so the narrowing changed no verdict on any row the previous
+rule condemned. B proves the delta is exactly the 67 dictionary-verified supply rows and
+nothing else. C proves the gate is still live on the current pack, in both surfaces.
+
+## 4. Gates run at this lane (LANE tier — this card touches python + pack data only)
+
+```
+$ .venv/bin/python scripts/check_ja_lexicon.py
+  ... 4 verb-rule violation(s) (4 allow-listed, 0 hard)
+exit=0
+$ python3 scripts/check_ja_lexicon.py            (Python 3.14.9)   exit=0   (violation set identical)
+$ .venv/bin/python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+  Ran 13 tests in 0.139s   OK   exit=0        (8 pre-existing + 5 new controls)
+$ python3 -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'      exit=0
+
+# the gates this card unblocks, run locally before pushing (all green at HEAD + lane):
+  tools/validate_handoff.py --require-explicit-ledger-records      exit=0
+  scripts/test_qa_stories.py                                       exit=0
+  tools/audit_content_templates.py languages/ja-JP languages/ru-RU exit=0
+  tools/test_audit_content_templates.py                            exit=0
+  tools/audit_learner_copy.py                                      exit=0
+  tools/test_audit_learner_copy.py                                 exit=0
+```
+
+`cargo fmt/clippy/test`, `tsc`, `vitest` not run: no Rust, no TS, no pack data, no manifest,
+no media, no CI file touched (`git show --stat` on the code commit is 2 python files).
+`ALLOW` byte-identical to HEAD; V2 block byte-identical to HEAD.
+
+## 5. Open items recorded, deliberately NOT done in this card
+
+1. **`scripts/ci.sh` never mirrors this gate.** `grep -n "check_ja_lexicon\|test_ja_lexicon_check"
+   scripts/ci.sh` → no match; the two steps exist only in `.github/workflows/ci.yml:400-401`.
+   Editing `scripts/ci.sh` is out of this card's scope ("already wired; do not touch"), so the
+   local runner still does not execute the ja lexicon gate. Follow-up card filed.
+2. **suru-`vs` POS taxonomy** (section 2e) — whether `vs` headwords deserve their own POS and
+   a する-bearing surface, for ~37 supply rows plus 6 curated ones. Follow-up card filed.
+3. Pack version stays `0.4.18` in `languages/ja-JP/manifest.yaml`; `catalog/packs.json` still
+   pins the published `0.4.13` (measured, not recalled). No publish, no tag, no version bump,
+   and no learner-visible byte changed — so no republish is implied by this card.
+
+## 6. Acceptance 3 — first CI run where step 14 passes and steps 15-20 execute
