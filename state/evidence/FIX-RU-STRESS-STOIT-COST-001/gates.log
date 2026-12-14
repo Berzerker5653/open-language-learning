@@ -1,0 +1,89 @@
+=== FIX-RU-STRESS-STOIT-COST-001 gate battery (2026-12-14, base 1184b0e8, final state incl. re-bake) ===
+
+--- leg 0: git diff --stat (change scope) ---
+2026-12-14T01:19:23-07:00
+ languages/ru-RU/lexicon/shopping.jsonl                    | 2 +-
+ languages/ru-RU/media/labels.jsonl                        | 2 +-
+ languages/ru-RU/media/manifest.jsonl                      | 2 +-
+ languages/ru-RU/media/words.jsonl                         | 4 ++--
+ languages/ru-RU/sentences/content-parity-2026-10-12.jsonl | 2 +-
+ scripts/data/ru-stress-verified.jsonl                     | 1 +
+ state/evidence/LEARNER-REVIEW-M12-001/defect-ledger.md    | 4 ++--
+ 7 files changed, 9 insertions(+), 8 deletions(-)
+
+--- leg 0b: MECHANISM RECORD - pre-sidecar leg 2 (correct norm tripped the wrong-head rule) ---
+After the text-side fix and BEFORE the lemma-scoped verified-sidecar row, the
+--check gate reported (verbatim):
+  tokens checked: 5687  {'SUPPORTED': 4982, 'UNVERIFIED': 617, 'SUSPECT': 45, 'VERIFIED': 42, 'VIOLATION': 1}
+  VIOLATION shopping.jsonl:42 ru.lex.shopping.stoit | "сто́ит (placement attested only under ['свеча'], taught lexeme 'стоить')"
+  1 new violations (allowlisted: 0) -> FAIL
+Cause (check_reading in scripts/check-ru-stress-paradigm.py): the WRONG reading стои́т
+fell into UNVERIFIED (verb personal form, placement mismatch path), while the CORRECT
+norm сто́ит matches the table's only output placement [[3]] (string index of свеча)
+and trips the wrong-taught-head rule. Reconciliation chosen: the repo's own curated
+mechanism - a lemma-scoped VERIFIED row in scripts/data/ru-stress-verified.jsonl
+(ru.wiktionary стоить paradigm citation, checked_at 2026-12-14). The row licenses ONLY
+taught lexeme стоить: verified_hit(lemma=стоять)=False, token-path(lemma=None)=False
+(asserted live), so standing стои́т stays unlicensable from this source.
+
+--- leg 1: .venv/bin/python -m unittest scripts/test_check_ru_stress_paradigm.py -v ---
+2026-12-14T01:19:23-07:00
+ok
+ok
+test_table_invariant (scripts.test_check_ru_stress_paradigm.TestRUStressParadigm.test_table_invariant) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.726s
+
+OK
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+wrote /home/hunter/.hermes/cache/scratch/tmp6v_9iyff/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+rc=0
+
+--- leg 2: .venv/bin/python scripts/test_check_ru_stress_paradigm.py (full battery incl. --check gate) ---
+2026-12-14T01:19:24-07:00
+tokens checked: 5687  {'SUPPORTED': 4982, 'UNVERIFIED': 617, 'SUSPECT': 45, 'VERIFIED': 43}
+gate OK: 0 new violations (0 allowlisted)
+wrote /home/hunter/.hermes/cache/scratch/tmpmq6g_z_c/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+PASS: ru stress-vs-paradigm gate
+rc=0
+
+--- leg 3: --explain adjudication prints (card-expected verdicts) ---
+2026-12-14T01:19:26-07:00
+$ --explain 'сто́ит'
+ "surface": "сто́ит",
+  "normal_form": "стоить",
+ "verdict": "CORROBORATED",
+ "usable_as_correction_evidence": false,
+$ --explain 'стои́т' --lemma 'стоять'
+ "surface": "стои́т",
+ "verdict": "UNVERIFIABLE_VERB_PERSONAL_FORM",
+ "usable_as_correction_evidence": false,
+
+--- leg 4: audio lane - qa-asr first take + bake-bestof K=8 ---
+2026-12-14T01:19:26-07:00
+generate-pack-audio.py --force --only ru.lex.shopping.stoit (feed=reading сто́ит, dry-run verified): first-request ok=True
+qa-asr first take: MISMATCH duration-suspect (2.16s > 1.45s cap) -> rejected by duration tier (word-only 2v)
+{"id": "ru.lex.shopping.stoit", "attempts": 3, "result": "pass@3", "takes": [{"take": 1, "stage": "duration", "reasons": ["duration-suspect (2.64s > 1.45s cap)"]}, {"take": 2, "stage": "duration", "reasons": ["duration-suspect (10.88s > 1.45s cap)"]}, {"take": 3, "ratio": 1.0, "reasons": [], "rescued": false, "heard": "Стоит."}]}
+bake-bestof: 1/1 solved 0 exhausted (take 1 duration-suspect 2.64s, take 2 duration-suspect 10.88s, take 3 ratio 1.0 heard='Стоит.' 0.96s); manifest row rewritten by the lane tool
+manifest<->disk: sha256 match True, bytes match True (verified against wav on disk)
+
+--- leg 5: cargo test -p lts-desktop --lib russian (K-65 text/audio consistency) ---
+2026-12-14T01:19:26-07:00
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 89.88s
+
+
+--- leg 6: tools/validate_handoff.py --require-explicit-ledger-records ---
+2026-12-14T01:20:56-07:00
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14428 data files checked)
+rc=0

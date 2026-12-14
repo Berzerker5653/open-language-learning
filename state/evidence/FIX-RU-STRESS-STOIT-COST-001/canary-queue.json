@@ -1,0 +1,8 @@
+[
+  {
+    "id": "ru.lex.shopping.stoit",
+    "text": "сто́ит (cost)",
+    "wav": "/home/hunter/game-dev/LTS/languages/ru-RU/media/ru.lex.shopping.stoit.wav",
+    "question_note": "Native canary for FIX-RU-STRESS-STOIT-COST-001: machine gate is stress-blind; judge whether the stress lands on the first syllable (сто́ит, 'costs') and NOT on the и (стои́т, 'stands'). Serve queue: 1-2 correct + the old clip as control if available."
+  }
+]
