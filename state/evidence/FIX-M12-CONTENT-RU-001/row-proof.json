@@ -39,7 +39,8 @@
     "media/manifest.jsonl .text (lane-tool rewrite at re-bake)"
    ],
    "audio": "re-baked qwen3 ono_anna (phrase-context drill audio, valid per lts-pack-audio-qa); manifest sha disk-verified; qa-asr ok 0.92",
-   "id_stable": "id ru.lex.sup2.transport.radialya kept — curriculum/units/127-travel-08.yaml references it twice (content/allowed_vocab are id-keyed; no unit edits needed)"
+   "id_stable": "id ru.lex.sup2.transport.radialya kept — curriculum/units/127-travel-08.yaml references it twice (content/allowed_vocab are id-keyed; no unit edits needed)",
+   "followup": "sources reverted to controlled vocabulary [ru-original, zalizniak-2010] after the desktop install validator rejected the new source token (unresolved_reference); the dictionary citation rides the notes field instead (gates.log leg 5)."
   },
   "M12-D-006": {
    "id": "ru.sent.cp.p09",
@@ -141,5 +142,9 @@
   "words.jsonl.ru.lex.instructions.gotovo.line4736.shaa93360008d16.json",
   "words.jsonl.ru.sent.cp.p09.line4674.sha6f3cff974606.json",
   "words.jsonl.ru.sent.cp.p39.line4703.sha7cd5d48661dc.json"
- ]
+ ],
+ "zero_live_scan": {
+  "method": "git worktree add --detach HEAD at fix commit af826c12; all languages/**/*.jsonl; learner-facing fields only (text/cloze_targets/readings/forms/glosses/labels tokens/words sidecar); notes/generation/sources/provenance excluded by field name",
+  "result": "0 defect-string hits"
+ }
 }
