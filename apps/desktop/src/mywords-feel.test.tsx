@@ -14,13 +14,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import {
-  MyWordsPanel,
-  relativeDueLabel,
-  type MineDraft,
-  type MineItem,
-  type MyWordsPanelProps,
-} from "./words";
+import { MyWordsPanel, relativeDueLabel, type MyWordsPanelProps } from "./words";
+import { DAY, emptyMineDraft, mineItemFixture } from "./mine-fixture";
 
 const panel = (over: Record<string, unknown> = {}) => (
   <MyWordsPanel {...(panelProps(over) as MyWordsPanelProps)} />
@@ -41,20 +36,8 @@ function ruleBody(selector: string): string {
   return (m![1] ?? "").replace(/\s+/g, " ").trim();
 }
 
-const DAY = 86_400_000;
-function item(over: Partial<MineItem> & { id: string; due_at: string | null }): MineItem {
-  return {
-    surface: "дом",
-    reading: null,
-    gloss: "house; home",
-    source_citation: "ru.lesson.first",
-    created_at: "2026-11-20T00:00:00Z",
-    context_sentence_id: null,
-    context_sentence: null,
-    ...over,
-  };
-}
-const draft: MineDraft = { surface: "", reading: "", gloss: "", source: "" };
+const item = mineItemFixture;
+const draft = emptyMineDraft;
 
 function panelProps(over: Record<string, unknown> = {}) {
   return {

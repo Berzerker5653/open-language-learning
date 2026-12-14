@@ -22,25 +22,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { useState } from "react";
-import { MyWordsPanel, type MineDraft, type MineItem } from "./words";
+import { MyWordsPanel, type MineDraft } from "./words";
+import { DAY, emptyMineDraft, mineItemFixture } from "./mine-fixture";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
-const DAY = 86_400_000;
-function item(over: Partial<MineItem> & { id: string; due_at: string | null }): MineItem {
-  return {
-    surface: "дом",
-    reading: null,
-    gloss: "house; home",
-    source_citation: "ru.lesson.first",
-    created_at: "2026-11-20T00:00:00Z",
-    context_sentence_id: null,
-    context_sentence: null,
-    ...over,
-  };
-}
-
-const emptyDraft: MineDraft = { surface: "", reading: "", gloss: "", source: "" };
+const item = mineItemFixture;
+const emptyDraft = emptyMineDraft;
 
 // The shape App wires: the draft is the panel's prop, so typing must round
 // through a stateful host for the submit to enable — the same dance the real
