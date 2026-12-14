@@ -38,3 +38,24 @@ pack data. Do NOT convert the pins to pytest.
 - Behavior being protected (pins, do not edit): explicit story band key wins,
   id-segment fallback, unknown_band safety net armed, sections_skipped named
   NOTE for non-Cyrillic packs, sections RUN for Cyrillic packs.
+
+## Close — 2026-12-14 (run 3, board t_2131a3e9)
+Wiring f419bc7a shipped unchanged; both acceptance legs now met.
+- Leg 1: local `./.venv/bin/python -m unittest discover -s scripts -p
+  'test_qa_stories.py'` → Ran 5 tests / OK, exit 0 (confirmed three times:
+  runs 1-2 at f419bc7a, run 3 at the resume HEAD 482e78b7).
+- Leg 2: CI run 49307758291 (headSha 8d01295a, schemas job 151716725032,
+  conclusion success) executes step 16 `python -m unittest discover -s
+  scripts -p 'test_qa_stories.py'` → Ran 5 tests in 0.830s / OK on the
+  runner's Python 3.12.16; reproduced in the post-ledger run 49311460517
+  (job 151729844185, 0.912s / OK). Steps 14-20 all success, so the whole
+  python tail is enforced again.
+- Runs 1-2 blocked the card on acceptance item 2: pre-existing step 14
+  `check_ja_lexicon.py` failed the fail-fast job, leaving step 16 enumerated
+  but skipped (run 49298169193). The red gate was NOT relaxed and the card
+  touched no checker, pin, lexicon row, schema or pack data; the wait was
+  filed as FIX-JA-LEXICON-V1-CI-RED-001 (board t_60c9a32f, parent of this
+  card) and closed on its own V1 narrowing.
+- Full step tables, job-log excerpts, the 45-run attribution scan of the
+  pre-existing red and the local re-runs:
+  state/evidence/FIX-QA-STORIES-CI-WIRING-001/gates.log (RESUME POINT).

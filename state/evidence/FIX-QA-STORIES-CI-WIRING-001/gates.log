@@ -105,9 +105,62 @@ This card blocks as a dependency on it. Resume step (small, mechanical): after t
 lands, read the next ci.yml schemas run, append the step-16 excerpt below, flip the ledger
 to done.
 
-## RESUME POINT — step-16 execution excerpt (run 2 appends here)
+## RESUME POINT — step-16 execution excerpt (run 3 appends here; blocker cleared)
 
-<pending — blocked on FIX-JA-LEXICON-V1-CI-RED-001>
+Run 3 (board t_2131a3e9, 2026-12-14) resumed after parent FIX-JA-LEXICON-V1-CI-RED-001
+(board t_60c9a32f) landed the V1 rule narrowing: code c95375bc, evidence 8d01295a,
+ledger 482e78b7. Nothing on this card changed except this section — the lane commit
+f419bc7a is unchanged and still the shipped wiring.
+
+Parent's blocker independently re-verified from GitHub's own API by THIS run (not taken on
+trust): in run 49307758291 (headSha 8d01295a, schemas job 151716725032, conclusion success)
+step 14 `python scripts/check_ja_lexicon.py` = completed success, and every step behind it
+(15 test_ja_lexicon_check, 16 test_qa_stories, 17 audit_content_templates, 18 its pins,
+19 audit_learner_copy, 20 its pins) = completed success. Same for the post-ledger run
+49311460517 (headSha 482e78b7, job 151729844185, conclusion success) — so the python tail
+enforcement is stable across two consecutive runs, not a one-off.
+
+### Acceptance item 2 — the new step EXECUTING in CI (run 49307758291, schemas job 151716725032)
+
+Step table lines as GitHub recorded them:
+
+  14 completed success  :: Run python scripts/check_ja_lexicon.py                       (was red in all 45 scanned runs)
+  15 completed success  :: Run python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+  16 completed success  :: Run python -m unittest discover -s scripts -p 'test_qa_stories.py'   <-- THIS CARD'S STEP
+  17 completed success  :: Run python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+  18 completed success  :: Run python -m unittest discover -s tools -p 'test_audit_content_templates.py'
+  19 completed success  :: Run python tools/audit_learner_copy.py
+  20 completed success  :: Run python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+
+Real command output of step 16 from the job log (`gh run view --job 151716725032 --log`,
+ANSI stripped), runner interpreter Python 3.12.16 on ubuntu-latest:
+
+  ##[group]Run python -m unittest discover -s scripts -p 'test_qa_stories.py'
+  python -m unittest discover -s scripts -p 'test_qa_stories.py'
+  shell: /usr/bin/bash -e {0}
+  ##[endgroup]
+  .....
+  ----------------------------------------------------------------------
+  Ran 5 tests in 0.830s
+
+  OK
+
+=> all 5 regression pins execute in CI on a pull/merge-gating job. Reproduced on the ledger
+HEAD in run 49311460517 / job 151729844185 step 16: `Ran 5 tests in 0.912s` + OK (same
+discovery line, independent run). The pins are now merge-gated: a future lane that breaks
+tools/qa_stories.py band resolution or the script-keyed skip fails CI.
+
+### Local leg re-run at the resume HEAD (482e78b7)
+
+$ .venv/bin/python -m unittest discover -s scripts -p 'test_qa_stories.py'
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.677s
+
+OK
+
+(exit 0 — third independent local confirmation: run 1 at f419bc7a, run 2 at f419bc7a,
+run 3 at 482e78b7; plus the two CI runs above.)
 
 ## Untouched (card prohibition)
 
