@@ -1,0 +1,29 @@
+ignore entries in .cargo/audit.toml: 8 -> ['RUSTSEC-2024-0370', 'RUSTSEC-2024-0449', 'RUSTSEC-2026-0371', 'RUSTSEC-2026-0370', 'RUSTSEC-2026-0372', 'RUSTSEC-2024-0429', 'RUSTSEC-2026-0543', 'RUSTSEC-2026-0381']
+[no-ignores] exit=1 advisories=['RUSTSEC-2024-0370', 'RUSTSEC-2024-0429', 'RUSTSEC-2024-0449', 'RUSTSEC-2026-0370', 'RUSTSEC-2026-0371', 'RUSTSEC-2026-0372', 'RUSTSEC-2026-0543'] yanked_hits=0 ['error: 7 denied warnings found!']
+
+FIRING TODAY with the allow-list off: advisories=['RUSTSEC-2024-0370', 'RUSTSEC-2024-0429', 'RUSTSEC-2024-0449', 'RUSTSEC-2026-0370', 'RUSTSEC-2026-0371', 'RUSTSEC-2026-0372', 'RUSTSEC-2026-0543']
+YANKED crates: []
+
+[drop-RUSTSEC-2024-0370] exit=1 advisories=['RUSTSEC-2024-0370'] yanked_hits=0 ['error: 1 denied warning found!']
+[drop-RUSTSEC-2024-0449] exit=1 advisories=['RUSTSEC-2024-0449'] yanked_hits=0 ['error: 1 denied warning found!']
+[drop-RUSTSEC-2026-0371] exit=1 advisories=['RUSTSEC-2026-0371'] yanked_hits=0 ['error: 1 denied warning found!']
+[drop-RUSTSEC-2026-0370] exit=1 advisories=['RUSTSEC-2026-0370'] yanked_hits=0 ['error: 1 denied warning found!']
+[drop-RUSTSEC-2026-0372] exit=1 advisories=['RUSTSEC-2026-0372'] yanked_hits=0 ['error: 1 denied warning found!']
+[drop-RUSTSEC-2024-0429] exit=1 advisories=['RUSTSEC-2024-0429'] yanked_hits=0 ['error: 1 denied warning found!']
+[drop-RUSTSEC-2026-0543] exit=1 advisories=['RUSTSEC-2026-0543'] yanked_hits=0 ['error: 1 denied warning found!']
+[drop-RUSTSEC-2026-0381] exit=0 advisories=[] yanked_hits=0 []
+
+=== VERDICT TABLE (exit 1 = the entry IS load-bearing) ===
+RUSTSEC-2024-0370 exit=1  hits=['RUSTSEC-2024-0370']  -> LOAD-BEARING
+RUSTSEC-2024-0449 exit=1  hits=['RUSTSEC-2024-0449']  -> LOAD-BEARING
+RUSTSEC-2026-0371 exit=1  hits=['RUSTSEC-2026-0371']  -> LOAD-BEARING
+RUSTSEC-2026-0370 exit=1  hits=['RUSTSEC-2026-0370']  -> LOAD-BEARING
+RUSTSEC-2026-0372 exit=1  hits=['RUSTSEC-2026-0372']  -> LOAD-BEARING
+RUSTSEC-2024-0429 exit=1  hits=['RUSTSEC-2024-0429']  -> LOAD-BEARING
+RUSTSEC-2026-0543 exit=1  hits=['RUSTSEC-2026-0543']  -> LOAD-BEARING
+RUSTSEC-2026-0381 exit=0  hits=[]  -> DEAD - prunes clean
+
+load-bearing (7): ['RUSTSEC-2024-0370', 'RUSTSEC-2024-0449', 'RUSTSEC-2026-0371', 'RUSTSEC-2026-0370', 'RUSTSEC-2026-0372', 'RUSTSEC-2024-0429', 'RUSTSEC-2026-0543']
+dead (1): ['RUSTSEC-2026-0381']
+advisories firing with no allow-list at all: ['RUSTSEC-2024-0370', 'RUSTSEC-2024-0429', 'RUSTSEC-2024-0449', 'RUSTSEC-2026-0370', 'RUSTSEC-2026-0371', 'RUSTSEC-2026-0372', 'RUSTSEC-2026-0543']
+yanked crates firing with no allow-list: []

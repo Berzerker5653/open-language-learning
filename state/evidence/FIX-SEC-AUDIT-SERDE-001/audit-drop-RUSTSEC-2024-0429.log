@@ -1,0 +1,11 @@
+Crate:     glib
+Version:   0.18.5
+Warning:   unsound
+Title:     Unsoundness in `Iterator` and `DoubleEndedIterator` impls for `glib::VariantStrIter`
+Date:      2024-03-30
+ID:        RUSTSEC-2024-0429
+URL:       https://rustsec.org/advisories/RUSTSEC-2024-0429
+
+      Loaded 1645 security advisories (from /home/hunter/.cargo/advisory-db)
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+error: 1 denied warning found!

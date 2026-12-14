@@ -1,0 +1,46 @@
+    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+      Loaded 1645 security advisories (from /home/hunter/.cargo/advisory-db)
+    Updating crates.io index
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+Crate:     serde_json
+Version:   1.0.151
+Title:     Deserializing RawValue from Map skips JSON validation
+Date:      2026-12-06
+ID:        RUSTSEC-2026-0649
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0649
+Solution:  Upgrade to >=1.0.157
+
+Crate:     serde_json
+Version:   1.0.151
+Title:     Parsing Value from untrusted input can overflow stack
+Date:      2026-12-06
+ID:        RUSTSEC-2026-0650
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0650
+Solution:  Upgrade to >=1.0.157
+
+Crate:     serde_json
+Version:   1.0.151
+Title:     Deserialization of `bool` in a map key can produce non-UTF-8 error message
+Date:      2026-12-06
+ID:        RUSTSEC-2026-0659
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0659
+Solution:  Upgrade to >=1.0.156
+
+Crate:     pin-project-lite
+Version:   0.2.17
+Warning:   yanked
+
+Crate:     serde
+Version:   1.0.229
+Warning:   yanked
+
+Crate:     serde_core
+Version:   1.0.229
+Warning:   yanked
+
+Crate:     serde_derive
+Version:   1.0.229
+Warning:   yanked
+
+error: 3 vulnerabilities found!
+error: 4 denied warnings found!

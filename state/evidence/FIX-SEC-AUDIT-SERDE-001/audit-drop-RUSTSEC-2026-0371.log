@@ -1,0 +1,11 @@
+Crate:     zbus_names
+Version:   4.3.4
+Warning:   unmaintained
+Title:     `zbus_names` is unmaintained
+Date:      2026-10-16
+ID:        RUSTSEC-2026-0371
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0371
+
+      Loaded 1645 security advisories (from /home/hunter/.cargo/advisory-db)
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+error: 1 denied warning found!

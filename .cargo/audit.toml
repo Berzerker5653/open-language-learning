@@ -145,23 +145,20 @@ ignore = [
     # the lock.
     "RUSTSEC-2026-0543",
 
-    # RUSTSEC-2026-0381 webpki-roots 0.26.11 - the advisory (2026-10-19,
-    # distrusted emSign intermediates in the bundled root program) flags any
-    # webpki-roots below 1.0.10. But 0.26.11 carries NO root data itself:
-    # its Cargo.toml has exactly one dependency, `[dependencies.parent]
-    # package = "webpki-roots" version = "1"` (verified in the registry
-    # source, ~/.cargo/registry/src/*/webpki-roots-0.26.11/Cargo.toml), and
-    # this Cargo.lock resolves that parent to the PATCHED webpki-roots
-    # 1.0.10. The bytes ureq validates against ARE 1.0.10; the 0.26.11 hit
-    # is semver notation, not exposure. Recorded as not-applicable, not as
-    # accepted risk in old data.
-    # Chain: ureq 2.12.1 (declared `ureq = "2.10"` in
-    # apps/desktop/src-tauri/Cargo.toml; its TLS path uses the bundled roots)
-    # <- lts-desktop. The sibling hits from the same disclosure
-    # (rustls-webpki 0.103.16, webpki-roots 1.0.10, webpki-root-certs 1.0.10)
-    # were fixed by lock bumps on 2026-10-20. Removable when ureq moves to
-    # webpki-roots 1.x directly (ureq 3 migration - needs care around the
-    # redirects(0) download gate in packs.rs) or when a patched 0.26.x
-    # compat release publishes.
-    "RUSTSEC-2026-0381",
+    # PRUNED 2026-12-14 (FIX-SEC-AUDIT-SERDE-001): RUSTSEC-2026-0381
+    # (webpki-roots 0.26.11, distrusted emSign intermediates) was the eighth
+    # entry here. It recorded that 0.26.11 carries no trust store of its own -
+    # its only dependency is the `webpki-roots` 1.x parent, which this lock
+    # resolves to the patched 1.0.10, so the hit was semver notation and not
+    # exposure. Upstream has since adopted that same conclusion: the advisory
+    # now ships `unaffected = ["= 0.26.11"]` (advisory-db
+    # crates/webpki-roots/RUSTSEC-2026-0381.md), so the id no longer fires
+    # against this lock and the ignore was dead bookkeeping.
+    # Measured before pruning, at lock d6d6a291: deleting that one id line
+    # leaves `cargo audit --no-fetch --deny warnings` at exit 0 with zero
+    # findings, while every one of the seven entries above flips to exit 1
+    # (advisory fires the instant its own line is dropped) - so seven are
+    # load-bearing, one is not. Per-id drop matrix and the allow-list-off
+    # enumeration: state/evidence/FIX-SEC-AUDIT-SERDE-001/allowlist-hygiene.log
+    # plus audit-unignored-all.log and audit-drop-*.log.
 ]

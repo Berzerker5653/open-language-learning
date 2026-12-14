@@ -1,0 +1,2 @@
+      Loaded 1645 security advisories (from /home/hunter/.cargo/advisory-db)
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)

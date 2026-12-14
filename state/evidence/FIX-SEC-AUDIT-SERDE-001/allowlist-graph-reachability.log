@@ -1,0 +1,22 @@
+## Allow-list hygiene measurement (2026-12-14T11:01:19-07:00, HEAD 9ea70474, post-bump lock)
+
+### 1. Cargo.lock presence of each ignored crate (grep of name+version blocks)
+proc-macro-error   version = "1.0.4" 
+unsafe-libyaml     version = "0.2.11" 
+zbus_names         version = "4.3.4" 
+zvariant           version = "5.15.0" 
+zvariant_derive    version = "5.15.0" 
+glib               version = "0.18.5" 
+chrono             version = "0.4.45" 
+webpki-roots       version = "0.26.11" version = "1.0.10" 
+
+### 2. cargo tree --workspace -i (graph reachability, reruns after crate downloads completed)
+proc-macro-error         : proc-macro-error v1.0.4
+unsafe-libyaml           : unsafe-libyaml v0.2.11
+zbus_names               : zbus_names v4.3.4
+zvariant                 : zvariant v5.15.0
+zvariant_derive          : zvariant_derive v5.15.0 (proc-macro)
+glib                     : glib v0.18.5
+chrono                   : warning: nothing to print.
+webpki-roots@0.26.11     : webpki-roots v0.26.11
+webpki-roots@1.0.10      : webpki-roots v1.0.10
