@@ -1,0 +1,110 @@
+# FIX-RU-LINT-STRESS-MARKS-001 (board t_fed2ce66) — gates.log
+
+Run 1, 2026-12-14, worker @default, repo /home/hunter/game-dev/LTS branch main.
+Base HEAD at start: 1bf0819f. Lane code commit: 21d21350.
+
+## ROUTE DECLARATION (acceptance 1)
+
+Route **(a) content lane** taken: dictionary-verified stress marks landed on
+the 128 flagged readings. Route (b) (gate-policy adjudication) NOT taken —
+the fail-on-warnings design in Command::Lint is untouched; no gate, test or
+script was edited or weakened.
+
+## 1. Reproduction (pre-fix)
+
+- `cargo run -q -p lts-langpack-cli -- lint languages/ru-RU` → exit 1,
+  `lint: 0 error(s), 128 warning(s)`, all `lexicon_stress_missing`, all in
+  `languages/ru-RU/lexicon/supply-2026-12-03.jsonl` (readings of rows 0-154).
+- Log: `lint-before.log` (this dir). Matches the parent card's measurement
+  (FIX-CI-SH-JA-LEXICON-MIRROR-001 run 1, sections 3-5) exactly: 128.
+- All 128 readings equal their row's primary form (dictionary headword form);
+  row generation notes said "table-head check pending" — this lane completes it.
+
+## 2. Decision basis (per word; full table `citations.json`)
+
+Tooling: `fetch_stress.py` (ru.wiktionary HTML fetch via api.php action=parse
+prop=text, tag-stripped, marked-form extraction) + `apply_marks.py` (decision
+table application with explicit \u0301 escapes and per-row assertions). Both
+copied into this dir for reproducibility.
+
+- 118 rows: ru.wiktionary inflection table carries the marked headword;
+  position extracted = 1-based char index of the accented letter in the
+  accent-stripped base (table convention, AUDIT-RU-STRESS-TABLE-001).
+  116/118 match the vendored Zalizniak-2010 table placement exactly; the 2
+  exceptions (валида́тор [6], уны́ло [3]) are table-ABSENT (modern loanword /
+  predicative — known table gaps).
+- 10 rows adjudicated with cited sources (all in `citations.json`):
+  - киломе́тр [6] — wiktionary + gramota.ru/meta/kilometr + table [[6]]; the
+    page's [4] print (кило́метр) belongs to a different section, not the
+    distance lexeme (row gloss "kilometre").
+  - тупи́к [4] — HOMOGRAPH RESOLVED: ту́пик [2] = seabird (МАС/Ушаков),
+    тупи́к [4] = dead end (gramota.ru/meta/tupik_5492.h2 БОС paradigm
+    тупи́к/тупика́; МАС via kartaslov). Row gloss "dead end"
+    (ru.lex.sup2.route.tupik). Table prints both [[2],[4]].
+  - та́мбур [2] — HOMOGRAPH RESOLVED: та́мбур [2] = vestibule (Ушаков
+    ТА́МБУР, -а incl. the railway-car sense via gramota.ru/meta/hyper/w5292;
+    Ефремова ТА́МБУР I; wiktionary та́м-бур МФА [ˈtambʊr]); ТАМБУ́Р [5] = the
+    танбур instrument homograph. Row gloss "intercar vestibule"
+    (ru.lex.sup2.transport.tambur). Table prints both [[2],[5]].
+  - приста́ть [6], ободри́ть [6], ободри́ться [6], вдохнови́ть [8] —
+    gramota.ru/meta paradigms (pristat/obodrit/obodritsya/vdokhnovit) +
+    table agreement; wiktionary pages carry no marked infinitive headword
+    (verb personal forms are not printed as surfaces — gate doc).
+  - испу́ганный [4] — Ушаков ИСПУ'ГАННЫЙ (via kartaslov/FЭБ) + МАС/Евгеньева
+    + openrussian paradigm + table [[4]].
+  - напрячь [5] — напря́чь: МАС via gufo.me (напрячься напря́чься),
+    en.wiktionary conjugation (напря́чь naprjáč', class 8b), ФЭБ XVIII-c.
+    dictionary (НАПРЯ́ЧЬ) + table [[5]].
+  - делопроизводи́тель [13] — openrussian.org full paradigm
+    (делопроизводи́тель/делопроизводи́теля) + sinonim.org (stress on 6th
+    syllable и); Zalizniak table ABSENT (modern compound); wiktionary page
+    carries no marked forms.
+- Cross-check of every decision against the vendored table at apply time:
+  125 MATCH / 3 ABSENT / 0 MISMATCH (dry-run output reproduced by
+  `apply_marks.py`, which refuses to apply unresolved rows).
+
+## 3. Post-fix gates (all at lane commit 21d21350 tree)
+
+- `cargo run -q -p lts-langpack-cli -- lint languages/ru-RU` → **exit 0**,
+  `lint: 0 error(s), 0 warning(s)` (`lint-after.log`). ACCEPTANCE 1 MET.
+- `cargo run -q -p lts-langpack-cli -- validate languages/ru-RU` → exit 0,
+  0 errors 0 warnings (pre-existing info diagnostics only:
+  media_item_without_reading 3936, unused_source — both pre-existing).
+- `cargo run -q -p lts-langpack-cli -- test languages/ru-RU` → exit 0,
+  `test: 0 error(s), 0 warning(s)` (`langpack-test.log`).
+- `.venv/bin/python scripts/check-ru-stress-paradigm.py --check` → exit 0,
+  `gate OK: 0 new violations`; tokens checked 5,815
+  {SUPPORTED 5,104 / UNVERIFIED 620 / SUSPECT 48 / VERIFIED 43}
+  (`stress-battery.log`, re-run at committed tree `stress-battery-final.log`
+  — identical counts). The 3 table-absent surfaces classify UNVERIFIED
+  (reported-never-failed class; the gate consults VERIFIED rows only for
+  table-present surfaces, so the 3 appended rows are provenance records —
+  their notes say so). SUSPECT 45→48: exactly the 3 marked tokens whose
+  table base prints >1 placement — клаксон [3] (prints [3,6]), тупик [4]
+  (prints [2,4]), тамбур [2] (prints [2,5]) — homograph head pairs enter the
+  reviewer queue by design (not failed); measured at apply time, not recalled.
+- `cargo test -p lts-langpack` → exit 0, all targets passed
+  (`langpack-cargo-test.log`).
+- `.venv/bin/python tools/qa_stories.py` → exit 0, `20 stories, 0 FAIL`
+  (`qa-stories.log`; pre-existing WARN stress_unverified ['сидит'] only).
+
+## 4. Audio impact (card: "no audio impact expected, verify none claimed")
+
+- VERIFIED NONE: manifest sha256/bytes/file multiset identical between
+  HEAD~1 and HEAD (program check at apply time); exactly 128 `text` fields
+  changed, each exactly old+one-acute (0 exceptions).
+- K-65 (audit.rs): a model-output row's text must equal the declared reading
+  — the 128 manifest text fields moved WITH the readings in the same commit.
+- No wav re-bake: the acute is orthographic notation of the stress the clips
+  already speak (the supply batch was generated from these exact words).
+- No sentence/story/sidecar surface echoes any of the 128 words in marked
+  form (scan at decision time: 0 hits), so no mirror alignment needed.
+
+## 5. Full local ci.sh attempt (acceptance 2)
+
+RESUME POINT — this section is filled by the run below; do not rewrite
+earlier sections. Command: `bash scripts/ci.sh` from repo root, full output
+to `ci-sh-run.log` in this dir. Known pre-existing blockers named by the
+parent card (NOT in this card's scope, attribution only): the media-restore
+archive-drift step (owner-gated republish, tracked in tasks/KANBAN.md
+REL-001 row) and the CI rust-test/desktop-smoke/security reds.
