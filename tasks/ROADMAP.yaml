@@ -5241,6 +5241,21 @@ tasks:
     - "defects, if any, enumerated in the review record for the planner to file FIX cards (the reviewer fixes no code)"
   required_for_desktop_1_0: false
 
+- id: FIX-M11-RU-ZERO-SURFACE-001
+  milestone: M11
+  priority: P2
+  title: Zero-live-surface follow-up to FIX-M11-CONTENT-RU-001 measured by the month-12 review — retire the surviving M11-D-021 defect byte string from the lexicon instructions annotation and count/attribute the two media-manifest provenance-note quotations for the republish window
+  dependencies:
+  - FIX-M11-CONTENT-RU-001
+  read_first:
+  - state/evidence/LEARNER-REVIEW-M12-001/sim/zero-surface-head-m12.json
+  - state/evidence/LEARNER-REVIEW-M11-001/defect-ledger.md
+  - state/notes/FIX-M11-RU-ZERO-SURFACE-001.md
+  acceptance:
+  - "with occurrence count 0 in lexicon/instructions.jsonl for both defect strings, the note annotation preserves its provenance meaning by describing the retired pre-fix string and citing state/evidence/FIX-M11-CONTENT-RU-001/fix-records.md where the old byte string stays banked"
+  - "a full languages/ru-RU sweep (parsed JSON, NFC+NFD, every text file plus raw wav byte scan) shows the only surviving occurrences of M11-D-021/M11-D-022 at HEAD are provenance-note text in two media/manifest.jsonl rows, recorded with clip ids ru.lex.instructions.akkuratno + ru.lex.routines.vykhodnye as republish-window residue"
+  - "gates.log under state/evidence/FIX-M11-RU-ZERO-SURFACE-001/ with the full pack-validator battery output (the card-named check-pack-data.py does not exist in this repo; the battery actually run is recorded) and a detached-HEAD-worktree zero-surface re-scan; no manifest row rewritten, publishing stays owner-gated"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -5510,4 +5525,5 @@ execution_scope:
   - CONTENT-SUPPLY-RU-002
   - CONTENT-SUPPLY-JA-002
   - SUPPLY-CADENCE-OPS-001
+  - FIX-M11-RU-ZERO-SURFACE-001
   public_publication_authorized: false
