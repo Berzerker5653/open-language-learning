@@ -168,3 +168,21 @@ tools/qa_stories.py, scripts/test_qa_stories.py, schemas/, pack data — zero ed
 (see the lane commit stat: only the two CI files changed). This lane also did NOT touch
 scripts/check_ja_lexicon.py, scripts/test_ja_lexicon_check.py or any ja lexicon row: the
 red gate stays exactly as loud as it was.
+
+## Post-close confirmation on the close commit itself (run 3, appended after the ledger push)
+
+The close ledger d1148f35 was pushed and its own CI run watched to completion, so the
+commit that closes this card is also a commit where the pins execute:
+
+  run 49316082328 (headSha d1148f35) schemas job 151746356736 -> conclusion success
+    13 completed success  :: python -m unittest discover -s scripts -p 'test_new_pack.py'
+    14 completed success  :: python scripts/check_ja_lexicon.py
+    15 completed success  :: python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+    16 completed success  :: python -m unittest discover -s scripts -p 'test_qa_stories.py'
+    17-20 completed success :: audit_content_templates + pins, audit_learner_copy + pins
+  step-16 job-log output: Ran 5 tests in 0.819s / OK (runner Python 3.12.16)
+
+Three independent CI runs now show the pins executing (49307758291 at the parent's
+evidence sha, 49311460517 at the parent's ledger sha, 49316082328 at this card's close
+sha), plus three local confirmations. Acceptance item 2 is met on the closing commit,
+not merely on an ancestor.
