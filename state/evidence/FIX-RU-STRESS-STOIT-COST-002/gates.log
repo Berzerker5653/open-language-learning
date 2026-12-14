@@ -1,0 +1,48 @@
+=== FIX-RU-STRESS-STOIT-COST-002 gate battery (2026-12-14, base 1ce9ecc8) ===
+
+--- leg 0: baseline probe (measured, scratch p34_probe.py) ---
+2026-12-14T01:28-07:00
+manifest:5313 ru.sent.cp.p34  text="Ско́лько сто́ит батон хле́ба?" (2026-11-27 bake feed),
+  sha256=0738616aa6e3… bytes=138284 sr=24000 sec=2.88 voice=ono_anna; sha/bytes MATCH disk (pre-card integrity).
+supply content-parity-2026-10-12.jsonl:34 text="Ско́лько сто́ит бато́н хлеба́?" (parent-fixed).
+labels.jsonl:925 tokens already corrected (сто́ит/бато́н/хлеба́?).
+words.jsonl:4698 (p34 timing) tokens corrected by parent; spans 0.0-2.08 measured against OLD 2.88 s clip.
+words.jsonl:2577 (stoit drill timing) token corrected by parent; span 0.0-0.46 against 0.96 s clip.
+p14 baseline untouched: manifest:5293 "Сто́л стои́т в классной ко́мнате." voice ono_anna.
+
+--- leg 1: old-clip backup (control + rollback) ---
+state/evidence/FIX-RU-STRESS-STOIT-COST-002/ru.sent.cp.p34.OLD-2026-11-27.wav sha256=0738616aa6e385c4… (= old row sha, verified)
+
+--- leg 2: scoped re-bake under lane rules ---
+dry-run (exact flags): `--pack languages/ru-RU --force --dry-run --only ru.sent.cp.p34`
+  -> ru.sent.cp.p34  text (no reading declared)  Ско́лько сто́ит бато́н хлеба́?   (feed = corrected supply text verified BEFORE the --force run)
+env: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_WAIT_POLICY=passive; THP=madvise; strata engine inactive; single --jobs.
+run: generate-pack-audio.py --pack languages/ru-RU --force --only ru.sent.cp.p34
+  [gen] ru.sent.cp.p34: first-request 18.9s ok=True
+  pack=languages/ru-RU assets=5516 generated=1 reused=0 refused=0
+post-run manifest:5313 (rewritten by lane tool, never hand-edited):
+  text="Ско́лько сто́ит бато́н хлеба́?" (exact equality vs supply now),
+  sha256=5c3860c380fb1601c44d22bcb0a8a0a1029de1b53daefcfb9feeb564f709c161 bytes=119084 sr=24000 sec=2.48 voice=ono_anna (narrator guard passed)
+  manifest<->disk: sha256 match True, bytes match True.
+re-run dry-run after: id reuses (hash-matched) -> deterministic state.
+
+--- leg 3: qa-asr gate on the new clip ---
+.venv/bin/python scripts/qa-asr.py --pack languages/ru-RU --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper state/evidence/PACK-AUDIO-VERIFICATION-001/whisper-gate.sh --lang ru --workers 4 --ids rebake-ids.txt --out asr-rebake.jsonl
+  checked=1 passed=1 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0 rc=0
+  {"id": "ru.sent.cp.p34", "status": "ok", "ratio": 0.91, "text": "Ско́лько сто́ит бато́н хлеба́?", "heard": "Сколько стоит ботой он хлеба?"}
+NOTE: whisper is stress-blind (heard "хлеба" cannot show which syllable) — stress ground truth = native canary (leg 5+), per lts-pack-audio-qa references/stress-and-canary.md.
+
+--- leg 4: cargo test -p lts-desktop --lib russian (K-65 text/audio consistency) ---
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 103.19s
+
+--- leg 5: native canary round (ONE round, both стои́т-class clips + control) ---
+queue: state/evidence/FIX-RU-STRESS-STOIT-COST-002/items.json (+ parent canary-queue.json extended with the p34 row per card):
+  1. drill-stoit-new  = ru.lex.shopping.stoit.NEW.wav  (parent re-bake, sha a9462081909e… verified vs manifest:2674)
+  2. p34-v1           = ru.sent.cp.p34.NEW.wav         (this card's re-bake, sha 5c3860c380fb… verified vs manifest:5313)
+  3. p34-ctrl         = ru.sent.cp.p34.OLD-2026-11-27.wav (old хле́ба bake, calibration control, NOT a served clip)
+server: audition_server.py (stdlib, RU UI one-card-at-a-time 👍/👎 + comment-on-👎) under systemd-run --user lts-canary-002, bound 127.0.0.1:8793.
+pre-handoff verification: node --check served <script> rc=0; curl page 200; GET /a/<wav> 200 full + 206 Range clen=100 (range-end honoring fixed pre-handoff); REAL browser 👍 click landed a verdict row (drill-stoit-new) -> row purged (truncate) before handoff.
+page opened on the GamingPC desktop: WAYLAND_DISPLAY=wayland-1 zen-browser http://127.0.0.1:8793/
+
+--- leg 6: canary verdicts ---
+(fill in below when the reviewer finishes the round)

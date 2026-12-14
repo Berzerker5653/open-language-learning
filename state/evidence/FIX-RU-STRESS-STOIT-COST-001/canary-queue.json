@@ -4,5 +4,11 @@
     "text": "сто́ит (cost)",
     "wav": "/home/hunter/game-dev/LTS/languages/ru-RU/media/ru.lex.shopping.stoit.wav",
     "question_note": "Native canary for FIX-RU-STRESS-STOIT-COST-001: machine gate is stress-blind; judge whether the stress lands on the first syllable (сто́ит, 'costs') and NOT on the и (стои́т, 'stands'). Serve queue: 1-2 correct + the old clip as control if available."
+  },
+  {
+    "id": "ru.sent.cp.p34",
+    "text": "Ско́лько сто́ит бато́н хлеба́?",
+    "wav": "/home/hunter/game-dev/LTS/languages/ru-RU/media/ru.sent.cp.p34.wav",
+    "question_note": "Native canary for FIX-RU-STRESS-STOIT-COST-002 (board t_751eec10): re-baked 2026-12-14 under supply text хлеба́ (was baked 2026-11-27 from хле́ба). Machine gate is stress-blind; judge whether хлеб GEN-sg is stressed on the last syllable (хлеба́) and the sentence sounds natural. Old clip kept as control: state/evidence/FIX-RU-STRESS-STOIT-COST-002/ru.sent.cp.p34.OLD-2026-11-27.wav. Auditioned together with the drill row above in ONE round; verdicts in state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl."
   }
 ]
