@@ -5372,6 +5372,20 @@ tasks:
   - "the per-pack ok-rates are recorded next to the recomputed M11 baselines in the card gates.log with model + gate identity asserted, and any shortfall is explained id per clip"
   - "the run is detached crash-safe (systemd-run user unit), the outputs plus non-ok id lists are banked under state/evidence/ASR-LANE-REPROVISION-BOSGAME-001/, and no pack content is edited and nothing published"
   required_for_desktop_1_0: false
+- id: REVIEW-FIX-JA-STORIES-QA-BAND-001
+  milestone: M12
+  priority: P2
+  title: "Two-axis review (Pocock) of the FIX-JA-STORIES-QA-BAND-001 story-band gate lane, gate-integrity focused"
+  dependencies:
+  - FIX-JA-STORIES-QA-BAND-001
+  read_first:
+  - state/notes/FIX-JA-STORIES-QA-BAND-001.md
+  - state/evidence/FIX-JA-STORIES-QA-BAND-001/gates.log
+  acceptance:
+  - "axis A (spec) and axis B (standards) verdicts recorded in state/evidence/REVIEW-FIX-JA-STORIES-QA-BAND-001/ with file:line evidence per finding, plus a reviewer-run verify.log and a schema-valid review-record.jsonl"
+  - "gate integrity tested hardest: the sections_skipped mechanism is script-keyed not name-keyed, loud in output, structural and band-resolution checks stay active for ja, and a Cyrillic pack still runs the pymorphy3 sections (reviewer positive control)"
+  - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract (the reviewer fixes no code)"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -5649,4 +5663,5 @@ execution_scope:
   - FIX-A2-SUPPLY-JA-DEFECTS-001
   - FIX-M9-JA-ZERO-SURFACE-001
   - ASR-LANE-REPROVISION-BOSGAME-001
+  - REVIEW-FIX-JA-STORIES-QA-BAND-001
   public_publication_authorized: false

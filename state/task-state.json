@@ -3,6 +3,17 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "REVIEW-FIX-JA-STORIES-QA-BAND-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-14",
+      "notes": "Two-axis review (board t_b83f6b83) of FIX-JA-STORIES-QA-BAND-001 (fix 915fdfda, ledger 356abbf3). AXIS A SPEC PASS: all three frozen card decisions verified on the shipped tree — band resolution tools/qa_stories.py:192 (explicit key else id segment), schema optional band schemas/v0.2/story.schema.json:12 with additionalProperties still false (:7), gate predicate any-Cyrillic scan of pack sentence text qa_stories.py:158 (never a pack name), loud NOTE at :216-221 (non-INFO findings print :307), unknown_band safety net outside the gated loop (:262-264). Bands independently re-derived by the reviewer from curriculum units/goals via the pool_census ja-chain mapping: at-the-shop a2, first-day a1, my-day a1 all MATCH, per-sentence tables reproduce, ja.sent.greet-day UNHOSTED confirmed. Out-of-scope additions: none (test file + docs cell are AGENTS.md-mandated, disclosed in gates.log). AXIS B STANDARDS PASS with F-1: GATE INTEGRITY proven three ways — old tool (worktree at 915fdfda^) vs new tool on the SAME current ru pack byte-identical; reviewer positive-control synthetic Cyrillic pack through the new tool still ERRORs uncovered_lemma + stress_conflict exit 1 (sections stay armed); structural + band-resolution checks active for ja. Reviewer re-runs green: ja 3/0, ru 20/0, pins 5/5 (repo venv), fmt clean, langpack 162/0, validate_handoff PASSED (14466 files). F-1 non-blocking: scripts/test_qa_stories.py pins not wired into scripts/ci.sh + .github/workflows/ci.yml -> FIX-QA-STORIES-CI-WIRING-001 filed (board + notes contract). Outcome approved-with-notes.",
+      "evidence": [
+        "state/evidence/REVIEW-FIX-JA-STORIES-QA-BAND-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-JA-STORIES-QA-BAND-001/verify.log",
+        "state/evidence/REVIEW-FIX-JA-STORIES-QA-BAND-001/review-record.jsonl"
+      ]
+    },
     "FIX-JA-STORIES-QA-BAND-001": {
       "status": "done",
       "attempts": 1,
