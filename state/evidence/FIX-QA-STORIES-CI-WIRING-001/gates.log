@@ -1,0 +1,117 @@
+# FIX-QA-STORIES-CI-WIRING-001 — gates log
+
+Card: wire scripts/test_qa_stories.py (5 pins, added by FIX-JA-STORIES-QA-BAND-001,
+commit 915fdfda) into both CI python enumerations. Finding F-1 of
+REVIEW-FIX-JA-STORIES-QA-BAND-001 (board t_b83f6b83).
+
+Run 1 (worker pid 2383715, board t_2131a3e9) shipped the lane commit, the local gate and
+this log's skeleton, then died on a gateway admission error (exit 130) with the CI section
+still open and the ledger uncommitted. Run 2 (controller, same card) re-verified run 1's
+tree, completed the CI verification, and found execution blocked by a pre-existing
+unrelated red. Sections below are kept in the order they were written; the CI section was
+left as a placeholder by run 1 and is completed by run 2.
+
+## Lane commit
+
+f419bc7a ci(tooling): wire the qa_stories regression pins into both python gate legs
+  scripts/ci.sh            +2 (comment + discover line, repo venv)
+  .github/workflows/ci.yml +4 (comment + discover line, schemas job)
+Staged only these two explicit paths (git show --stat: 2 files, 6 insertions).
+
+## Local gate — the added ci.sh command on the repo venv, at HEAD
+
+$ .venv/bin/python -m unittest discover -s scripts -p 'test_qa_stories.py'
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.691s
+
+OK
+
+(exit 0 — 5/5 green, repo venv carries pymorphy3 per the pin docstring)
+
+Run 2 re-ran the identical command on a clean tree at f419bc7a: Ran 5 tests, OK, exit 0.
+
+## Syntax checks
+
+$ bash -n scripts/ci.sh                                -> SH_OK
+$ python3 -c "yaml.safe_load(...ci.yml)"               -> YAML_OK
+Run 2 additionally parsed the workflow (not grepped) and confirmed the schemas job carries
+exactly one such step: ["python -m unittest discover -s scripts -p 'test_qa_stories.py'"]
+
+## CI verification — WIRING PROVEN, EXECUTION BLOCKED BY A PRE-EXISTING UNRELATED RED
+
+(run 1 left this line as "<pending — appended when the job completes>"; run 2 filled it.)
+
+Push: 2c56e3cb..f419bc7a main -> main (github.com/Berzerker5653/open-language-learning)
+CI run id: 49298169193 (workflow "CI", headSha f419bc7a9d941d6b0720717087a0bc3c2783cf07)
+schemas job: 151683051586 -> conclusion failure
+
+Step table as GitHub recorded it (gh api .../actions/runs/49298169193/jobs):
+
+  13 completed success  :: Run python -m unittest discover -s scripts -p 'test_new_pack.py'
+  14 completed failure  :: Run python scripts/check_ja_lexicon.py
+  15 completed skipped  :: Run python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+  16 completed skipped  :: Run python -m unittest discover -s scripts -p 'test_qa_stories.py'   <-- THIS CARD'S STEP
+  17 completed skipped  :: Run python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+  18 completed skipped  :: Run python -m unittest discover -s tools -p 'test_audit_content_templates.py'
+  19 completed skipped  :: Run python tools/audit_learner_copy.py
+  20 completed skipped  :: Run python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+
+The new step IS wired: GitHub enumerated it as schemas step 16 under its exact name. It did
+NOT execute — the job is fail-fast and pre-existing step 14 (check_ja_lexicon.py) aborts the
+job before it. Card acceptance item 2 ("the next CI python job run shows the new step
+executing") is therefore NOT met at this commit, and re-running this sha cannot meet it.
+
+## Attribution of the step-14 red — NOT this lane (measured, not assumed)
+
+1. This lane's commit adds 6 lines to scripts/ci.sh + .github/workflows/ci.yml and removes
+   nothing; it cannot move a content gate's outcome. Independent proof below.
+2. History scan (gh api, the 45 most recent ci.yml runs, back to 2026-12-01): step
+   'check_ja_lexicon.py' is NEVER green — `completed:failure` on every SHA that reached it
+   (1ce9ecc8, 1184b0e8, 351bc72c, da1a23c2, 2c56e3cb, f419bc7a), `skipped` whenever an even
+   earlier step died first. So the red predates this card by the whole scan window,
+   including 2c56e3cb, whose tree predates the FIX-A2-SUPPLY-JA-DEFECTS-001 content push
+   (e98f8ea4) — neither this lane nor the a2-supply lane caused it.
+3. Local reproduction at HEAD f419bc7a, both interpreters, identical failure:
+     $ .venv/bin/python scripts/check_ja_lexicon.py   -> exit 1, 67 [VIOLATION] lines
+     $ python3 scripts/check_ja_lexicon.py (3.14.9)   -> exit 1, 67 [VIOLATION] lines
+     the V1 violation SETS are byte-identical between the two runs (diff empty)
+   => not an env artifact and not a CI-runner flake. (Pitfall noted: piping the gate through
+   `tail` reports tail's exit code, not python's — an early read of this log said exit 0.)
+4. The gate was wired into CI by 8f5770c6 (FIX-PACK-K65-001, 2026-11-27) with 0 hard
+   violations at that time (FIX-M1-CONTENT-JA-001 ledger). The 67 rows flagged now live in
+   later supply batches: supply-2026-11-30.jsonl 24, supply-2026-12-03-ja2.jsonl 43, plus
+   singles in city/health/leisure/transport. All 67 have part_of_speech = verb.
+5. Shape of a flagged row (measured; ja.lex.sup2.relationships.yurusu):
+     forms   = [{text: 許す, script: kanji, is_primary: true}, {text: ゆるす, script: hiragana}]
+     reading = ゆるす (hiragana)
+   V1 as coded fires on EVERY kanji-primary verb row (primary form != kana reading) — the
+   ordinary correct shape (許す/ゆるす, 早める/はやめる, 集荷/しゅうか), not the 2026-10-05
+   -masu corruption the gate was written to lock out (かえりざく for 'to go back'). Whether
+   the supply rows are wrong or the rule is over-broad is a content+tooling call that needs
+   dictionary evidence — out of this card's scope, and relaxing the gate here is exactly
+   what the gate-integrity rule forbids.
+
+## Blast radius (why this is filed as a card, not parked as noise)
+
+Because the python job is fail-fast and step 14 has been red on every run in the scan
+window, the whole tail behind it is un-enforced in CI: test_ja_lexicon_check.py pins,
+audit_content_templates + its pins, audit_learner_copy + its pins — AND the step this card
+just wired. The pins are now enumerated where CI will run them, but they only become
+merge-gating once step 14 goes green.
+
+Follow-up: FIX-JA-LEXICON-V1-CI-RED-001 (contract state/notes/FIX-JA-LEXICON-V1-CI-RED-001.md).
+This card blocks as a dependency on it. Resume step (small, mechanical): after that lane
+lands, read the next ci.yml schemas run, append the step-16 excerpt below, flip the ledger
+to done.
+
+## RESUME POINT — step-16 execution excerpt (run 2 appends here)
+
+<pending — blocked on FIX-JA-LEXICON-V1-CI-RED-001>
+
+## Untouched (card prohibition)
+
+tools/qa_stories.py, scripts/test_qa_stories.py, schemas/, pack data — zero edits
+(see the lane commit stat: only the two CI files changed). This lane also did NOT touch
+scripts/check_ja_lexicon.py, scripts/test_ja_lexicon_check.py or any ja lexicon row: the
+red gate stays exactly as loud as it was.
