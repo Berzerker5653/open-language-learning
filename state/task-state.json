@@ -4905,16 +4905,18 @@
       "summary": "Scenario wiring slice extracted pure-move from App() into apps/desktop/src/app/scenario-wiring.ts (8 handlers behind ScenarioWiringDeps; App.tsx keeps every hook). App.tsx 3658 -> 3592 lines; 8/8 moved bodies proven byte-identical modulo the deps plumbing; tsc clean; vitest 87 files / 747 tests."
     },
     "ARCH-HOTSPOT-2026-12-14": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-14",
-      "notes": "READY 2026-12-14 planner pass (4c hygiene, first since 2026-12-03). 14-day churn scan of product files; App.tsx skipped (owned by APP-SPLIT-003I), lib.rs giant noted, styles.css state-block dupes from the 12-03 residuals are a named candidate. Fix one pure-move hotspot or file a note. Contract: state/notes/ARCH-HOTSPOT-2026-12-14.md. Board card lts-ARCH-HOTSPOT-2026-12-14 (t_345a9973).",
+      "notes": "Hygiene pass 2026-12-14 (board t_345a9973). 14-day product-file churn ranking recorded (22 files; App.tsx 3 touches skipped per the APP-SPLIT-003I lane note, lib.rs left as the shared-tree giant). Hotspot fixed: the MineItem default-item builder + DAY + the empty MineDraft were byte-identical (builder sha256 6a665e1f233e x4) in mywords-undo/add-compact/add-hint/feel test files - the churn multiplier behind mywords-add-hint.test.tsx (rank 2) and words.tsx (rank 3, MineItem schema owner). Extracted apps/desktop/src/mine-fixture.ts (mineItemFixture, emptyMineDraft, DAY); the four tests alias their local names, zero assertion lines touched. One documented token change: source_citation default \"lesson-first\" instead of the copies' \"ru.lesson.first\" (the learner-copy audit scans non-test sources and flags dotted pack ids; no assertion reads the string). Code 9f55612a, evidence 57671987. Gates: tsc exit 0; vitest 87 files / 747 tests, identical to the pure-HEAD 92bd1a8b baseline; prettier + eslint clean; audit_learner_copy 0 findings; verify_fixture_parity.py 92bd1a8b exit 0. Residuals filed with a follow-up suggestion: CSS-STATE-BLOCK-DEDUP-001 for the styles.css state-block duplicates.",
       "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-14/gates.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-14/fixture-parity.log",
         "state/notes/ARCH-HOTSPOT-2026-12-14.md"
       ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-14T12:05:00-07:00"
+  "updated_at": "2026-12-14T12:40:00-07:00"
 }
