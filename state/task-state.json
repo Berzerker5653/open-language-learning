@@ -4882,12 +4882,15 @@
       "notes": "CLOSED 2026-12-14 board t_2710cb5f. BOSGAME whisper.cpp ASR lane re-provisioned post-Arch-reinstall (whisper.cpp build rsynced + LD_LIBRARY_PATH wrapper, ggml-large-v3-turbo.bin SAME model as M11 baseline so rates stay comparable, espeak-ng 1.52.0, pykakasi venv, jmdict cache, pack copies; repo scripts/qa-asr.py md5 97effccf0dce9a80902c0b11549dffe9 written into lane scripts.md5 so the launch gate fails closed). Launch gate green: md5 gate PASS + pilot-20 CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0 20/20 landed. Month-12 ASR tail ran on user unit lts-asr-m12-r1 (never re-run; finished naturally). Acceptance by LANDED ROW COUNTS, not CHAIN_DONE: asr-ru.jsonl 1537/1537 + asr-ja.jsonl 1998/1998, id-set identity vs banked files, 0 duplicates, 0 shortfall. ok-rates (parsed from jsonl rows, never the summary print - the ja summary KeyError 'ratio' crash reproduced and is a documented pitfall): ru 100.00% (1537/1537) vs recomputed M11 baseline 99.85% (1344/1346) - first fully-clean ru ASR month; ja 93.24% (1863/1998) vs M11 93.29% (1627/1744), -0.05pp statistically indistinguishable. ja 135 mismatches = 103 fold-ratio on short lex/contrast clips + 31 duration-suspect + 1 vocalization-run, all the documented short-clip TTS/ASR failure zone; per owner audio-QA policy (RU-only human audition, ja on trust) RECORDED not repaired (id lists in m12-nonok-{ru,ja}.txt). No pack content edited, nothing published; lane left intact at ~/lts-qa/lts-m12 and free for reuse."
     },
     "REVIEW-FIX-QA-STORIES-CI-WIRING-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-14",
-      "notes": "READY 2026-12-14 planner pass (4b pairing). Two-axis review of FIX-QA-STORIES-CI-WIRING-001 (code f419bc7a, evidence 53dfacd5): the two qa_stories discover lines in scripts/ci.sh + the ci.yml schemas job. Review contract stresses CI-evidence honesty - step table AND whole-run job table, never a job conclusion (schemas-green run 49311460517 had rust-test x4 + rust-conformance + desktop-smoke + security red in the same run), plus a rename probe proving the lines cannot silently no-op. Contract: state/notes/REVIEW-FIX-QA-STORIES-CI-WIRING-001.md. Board card lts-REVIEW-FIX-QA-STORIES-CI-WIRING-001 (t_186b7878).",
+      "notes": "READY 2026-12-14 planner pass (4b pairing). Two-axis review of FIX-QA-STORIES-CI-WIRING-001 (code f419bc7a, evidence 53dfacd5): the two qa_stories discover lines in scripts/ci.sh + the ci.yml schemas job. Review contract stresses CI-evidence honesty - step table AND whole-run job table, never a job conclusion (schemas-green run 49311460517 had rust-test x4 + rust-conformance + desktop-smoke + security red in the same run), plus a rename probe proving the lines cannot silently no-op. Contract: state/notes/REVIEW-FIX-QA-STORIES-CI-WIRING-001.md. Board card lts-REVIEW-FIX-QA-STORIES-CI-WIRING-001 (t_186b7878). | CLOSED 2026-12-14 (board t_186b7878): APPROVED — AXIS A PASS + AXIS B PASS, zero defects, no FIX cards needed. CI execution claims independently re-derived from step tables of runs 49307758291/49311460517/49316082328 (schemas step 16 completed/success at three head shas incl. the close commit) and the pre-lane control 49293928506 (step absent); whole-run job tables re-read — all cited runs conclude failure at run level, every claim stays job-scoped. Rename probe: zero-match discover exits 5 on 3.12.13/3.14.9/3.14.10 (covers CI 3.12.16); import-broken module exits 1. Non-blocking OBS-1 ('merge-gating' wording; zero pull_request-event runs) + OBS-2 (system-python leg fails 5/5 without tools/requirements.txt, documented env artifact) recorded in verdicts.md.",
       "evidence": [
-        "state/notes/REVIEW-FIX-QA-STORIES-CI-WIRING-001.md"
+        "state/notes/REVIEW-FIX-QA-STORIES-CI-WIRING-001.md",
+        "state/evidence/REVIEW-FIX-QA-STORIES-CI-WIRING-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-QA-STORIES-CI-WIRING-001/verify.log",
+        "state/evidence/REVIEW-FIX-QA-STORIES-CI-WIRING-001/review-record.jsonl"
       ]
     },
     "APP-SPLIT-003I": {
@@ -4911,5 +4914,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-14T05:30:00-07:00"
+  "updated_at": "2026-12-14T12:05:00-07:00"
 }
