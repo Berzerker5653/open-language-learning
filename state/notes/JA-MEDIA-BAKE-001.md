@@ -76,3 +76,19 @@
   140 lex + 50 sent), jobs 6, journal -u lts-ja2-scoped. Chain auto-runs copyback on finish.
 - LESSON 3: backup rotation SKIPS LTS ("GitHub-covered") but media wavs are gitignored —
   off-box wav backup is a real gap; propose adding media/ (or batch wavs) to backup rotation.
+
+## UPDATE 4 (2026-12-13 ~17:05 MST, lane worker — BAKE COMPLETE, FORENSICS CLOSED)
+- PHYSICAL CENSUS (main tree, script-verified): 5,540 manifest rows = 5,540 wavs, every
+  pair sha256-matched; 0 drift / 0 orphan / 0 missing. sup2 batch 190/190, a2sup 185/185.
+  The chained copyback DID run despite the scoped unit's exit-1.
+- bangou (ja.lex.sup2.comm.bangou): KEPT. The 15:03 FAILED take was never recorded; a
+  15:08:01 scoped --force re-bake produced a legitimate 1.36 s clip (row note documents
+  `retry-1 runaway-length`); synthesizer identity identical to siblings; sha matches wav.
+- 141 sha-changed ja rows (89 core + 52 a2sup): BOSGAME unit `lts-ja2-refix` (15:18–15:37,
+  exit 0, note `refix-141 post-audit wave 2026-12-13`). Artifact-verified: all sha-match
+  on disk, zero synthesizer-identity drift vs HEAD. No board comment names the actor —
+  flagged honestly in the lane record.
+- Versions already bumped in the tree: ja 0.4.18, ru 0.5.7. Gates + single lane commit
+  proceed per card body; full forensics in state/evidence/SLOP-REVIEW-2026-12-11/ja2-lane-record.md.
+- STATUS BLOCK CLEARED: no bake is running and none must be relaunched; the tree is in the
+  pre-commit lane state.
