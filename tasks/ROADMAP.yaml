@@ -5301,6 +5301,77 @@ tasks:
   - "M12-D-002 and M12-D-003 are re-adjudicated in the defect ledger with citations (withdrawn/downgraded), and the у́став source dispute is escalated to the owner with both readings and their sources, not auto-fixed"
   - "full gate output lands in state/evidence/FIX-RU-STRESS-STOIT-COST-001/gates.log incl. the --explain adjudication prints"
   required_for_desktop_1_0: false
+- id: FIX-M12-CONTENT-RU-001
+  milestone: M12
+  priority: P1
+  title: "Month-12 RU content rows M12-D-001, -004, -005 and -006 corrected on every learner surface with re-baked audio, while the retracted and disputed rows are proved untouched"
+  dependencies:
+  - LEARNER-REVIEW-M12-001
+  - AUDIT-RU-STRESS-TABLE-001
+  read_first:
+  - state/notes/FIX-M12-CONTENT-RU-001.md
+  - state/evidence/LEARNER-REVIEW-M12-001/defect-ledger.md
+  - state/evidence/AUDIT-RU-STRESS-TABLE-001/findings.md
+  acceptance:
+  - "every learner-facing surface of rows M12-D-001, M12-D-004, M12-D-005 and M12-D-006 is corrected or retired, proved per id with before and after bytes plus a zero-live-surface rescan over a detached worktree of the fix commit"
+  - "rows M12-D-002, M12-D-003 and M12-D-007 are proved byte-identical, since a retraction, a variant dispute and a low-confidence claim are owner decisions and never auto-fixes"
+  - "audio-bearing ids are re-rendered under the best-of-K lane rules with the manifest row rewritten by the lane tool, the manifest sha equal to the disk sha, and the desktop russian lib tests green"
+  - "stress corrections pass the ru stress-paradigm check with 0 new violations through the lemma-scoped verified-sidecar mechanism only, each with a dictionary citation and access date"
+  - "qa_stories, the langpack suite and a desktop test that installs the dev pack are green with full output in the card gates.log, and the task-state record closes with existing evidence paths"
+  required_for_desktop_1_0: false
+- id: FIX-A2-SUPPLY-JA-DEFECTS-001
+  milestone: M12
+  priority: P1
+  title: "a2-supply scope extension landed, the month-11 survivors plus M12-D-008 and M12-D-009, with aligned fields, re-bakes and a zero-surface proof; the M11-D-005 false positive re-adjudicated once"
+  dependencies:
+  - FIX-SUPPLY-JA-BATCH-AUDIT-001
+  - LEARNER-REVIEW-M11-001
+  - LEARNER-REVIEW-M12-001
+  read_first:
+  - state/notes/FIX-A2-SUPPLY-JA-DEFECTS-001.md
+  - state/evidence/LEARNER-REVIEW-M11-001/defect-ledger.md
+  - state/evidence/FIX-SUPPLY-JA-BATCH-AUDIT-001/gates.log
+  - state/evidence/LEARNER-REVIEW-M12-001/defect-ledger.md
+  acceptance:
+  - "every surviving defect string in the a2-supply sentence batch named by the month-11 scope extension and the month-12 ledger is fixed on all aligned fields, text and reading and romaji and gloss and cloze payload, with a dictionary citation and access date in fix-records.md"
+  - "row M11-D-005 is re-adjudicated against the audit lane false-positive override and the decision recorded, with the content left byte-identical if the false positive stands"
+  - "the cloze and the answer side of the sport.08 pair are corrected together and still satisfy the verbatim pack loader checks and the unit allowed_vocab"
+  - "audio-bearing rows are re-baked under the best-of-K lane rules with manifest sha equal to disk sha, and a zero-live-surface scan over the fix commit proves no pre-fix string survives at any learner surface"
+  - "the ja and ru story gates, the langpack suite and the desktop dev-pack-install tests are green in the card gates.log, and no pack version is bumped and nothing is published"
+  required_for_desktop_1_0: false
+- id: FIX-M9-JA-ZERO-SURFACE-001
+  milestone: M12
+  priority: P2
+  title: "Month-9 queue-gap row M9-D-008 is still served in month 12, so retire or re-target the phantom formal2 lexeme that the month-9 fix lane missed"
+  dependencies:
+  - FIX-M9-CONTENT-JA-001
+  - LEARNER-REVIEW-M12-001
+  read_first:
+  - state/notes/FIX-M9-JA-ZERO-SURFACE-001.md
+  - state/evidence/LEARNER-REVIEW-M12-001/defect-ledger.md
+  - state/evidence/FIX-M9-CONTENT-JA-001/fix-records.md
+  - state/evidence/FIX-M11-RU-ZERO-SURFACE-001/gates.log
+  acceptance:
+  - "the lexeme ja.lex.formal2.iansho is re-targeted to an attested term or retired, with the decision, the dictionary citation and access date, and the reason no gloss duplicates an existing formal2 letter-type lexeme"
+  - "the hosting diplomatic-style unit stays fully satisfiable, with every claim and generation contract allowed_vocab entry resolvable"
+  - "a zero-live-surface scan over the fix commit proves the pre-fix surface is gone from every learner-facing field, and media rows plus wavs match the manifest sha or are removed together"
+  - "the ja story gate, the langpack suite, a desktop test that installs the dev pack and the scoped cargo gates are green in the card gates.log, and the month-12 R-21 headline is corrected in the card record"
+  required_for_desktop_1_0: false
+- id: ASR-LANE-REPROVISION-BOSGAME-001
+  milestone: M12
+  priority: P1
+  title: The BOSGAME whisper.cpp ASR lane died with the Arch reinstall - re-provision it and run the month-12 ASR tail over the 3,535 banked ids
+  dependencies:
+  - LEARNER-REVIEW-M12-001
+  read_first:
+  - state/notes/ASR-LANE-REPROVISION-BOSGAME-001.md
+  acceptance:
+  - "the lane is re-provisioned on BOSGAME with the SAME recognition model as the M11 baseline run (ggml-large-v3-turbo) and the repo gate script md5-pinned into the lane scripts.md5 so the launch gate fails closed on any drift"
+  - "the launch gate is green before the marathon: md5 gate PASS then a pilot-20 on the exact chain command with CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0, verified by landed rows"
+  - "the ru and ja chains land row counts exactly equal to the banked id files (1,537 / 1,998) with id-set identity and zero duplicates - acceptance is LANDED ROW COUNTS, never the CHAIN_DONE marker"
+  - "the per-pack ok-rates are recorded next to the recomputed M11 baselines in the card gates.log with model + gate identity asserted, and any shortfall is explained id per clip"
+  - "the run is detached crash-safe (systemd-run user unit), the outputs plus non-ok id lists are banked under state/evidence/ASR-LANE-REPROVISION-BOSGAME-001/, and no pack content is edited and nothing published"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -5574,4 +5645,8 @@ execution_scope:
   - FIX-JA-STORIES-QA-BAND-001
   - AUDIT-RU-STRESS-TABLE-001
   - FIX-RU-STRESS-STOIT-COST-001
+  - FIX-M12-CONTENT-RU-001
+  - FIX-A2-SUPPLY-JA-DEFECTS-001
+  - FIX-M9-JA-ZERO-SURFACE-001
+  - ASR-LANE-REPROVISION-BOSGAME-001
   public_publication_authorized: false
