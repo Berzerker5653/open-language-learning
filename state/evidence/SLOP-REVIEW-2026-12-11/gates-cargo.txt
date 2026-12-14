@@ -1,0 +1,47 @@
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::a_fresh_ja_jp_plan_is_all_introductions_in_the_packs_goal_order ... FAILED
+test tests::bundled_japanese_pack_installs_and_records ... FAILED
+test tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once ... FAILED
+test tests::a_supported_backup_restores_saved_words_and_history ... FAILED
+test tests::installing_a_pack_warms_its_content_for_the_first_visit ... FAILED
+test tests::bundled_pack_phrase_entries_carry_valid_slots ... FAILED
+test tests::claims_are_one_entry_per_pack_even_with_two_installed_versions ... FAILED
+test tests::day_one_never_seeds_katakana_or_words_with_unlearned_kana ... FAILED
+test tests::dictation_target_prefers_kana_only_and_rotates ... FAILED
+test tests::calibration_record_qualified_for_installed_combination_flips_to_automatic ... FAILED
+test tests::phrase_entries_carry_slots_and_target_the_right_slot ... FAILED
+test tests::first_run_steps_lead_with_the_declared_script_in_its_teaching_order ... FAILED
+test tests::goal_map_ignores_activity_volume ... FAILED
+test tests::goal_map_orders_bands_by_ladder_not_ascii ... FAILED
+test tests::goal_map_surfaces_pack_goals_with_prereqs_and_mastery ... FAILED
+test tests::provenance_payload_covers_every_installed_pack_verbatim ... FAILED
+test tests::katakana_and_kana_words_unlock_with_the_letters_they_need ... FAILED
+test tests::lexicon_entries_covers_all_pack_lexicon_files ... FAILED
+test tests::memory_stats_reports_only_this_profiles_local_data ... FAILED
+test tests::pack_claims_report_installed_pack_data_without_upgrading_trust ... FAILED
+test tests::plan_generation_stays_fast_on_the_reference_pack ... FAILED
+test tests::calibration_record_with_model_version_drift_fails_closed_to_guided ... FAILED
+test tests::sharded_pack_directories_reach_every_reader ... FAILED
+test tests::profile_export_writes_bundle_and_delete_is_one_shot ... FAILED
+test tests::pronunciation_demo_comes_from_pack_contrasts ... FAILED
+test tests::reading_aware_lookup_of_a_ni_particle_span_never_answers_two ... FAILED
+test tests::reading_aware_lookup_of_the_self_intro_shows_the_topic_particle_not_the_tooth ... FAILED
+test tests::reading_lookup_of_the_self_intro_sentence_names_the_word_not_its_interior ... FAILED
+test tests::writing_targets_are_parsed_once_per_version_root ... FAILED
+test tests::shipped_story_function_word_lookup_report_is_empty ... FAILED
+test tests::situation_ids_resolve_to_human_labels ... FAILED
+test tests::stress_display_settings_are_data_driven_and_persisted ... FAILED
+test tests::the_aligner_language_comes_from_the_pack_manifest ... FAILED
+test tests::the_claim_report_survives_a_trust_change_without_lying_about_it ... FAILED
+test tests::switching_the_studied_pack_changes_what_the_plan_and_mastery_see ... FAILED
+test tests::world_unlocks_follow_pack_declared_capabilities ... FAILED
+test tests::writing_check_ja_flags_unknown_never_wrong_and_accepts_pack_variants ... FAILED
+test tests::pronunciation_check_uses_pack_declared_target_without_media ... FAILED
+test tests::simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs ... FAILED
+test result: FAILED. 233 passed; 39 failed; 2 ignored; 0 measured; 0 filtered out; finished in 252.64s
+error: test failed, to rerun pass `-p lts-desktop --lib`

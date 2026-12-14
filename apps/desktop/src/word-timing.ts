@@ -70,11 +70,6 @@ export function activeTokenIndex(tokens: SurfaceToken[], time: number | null): n
   return null;
 }
 
-/** True when this token may be clicked to hear only its span. */
-export function playableToken(token: SurfaceToken): token is SurfaceToken & { span: WordSpan } {
-  return token.span !== null;
-}
-
 /// Clock pump options: the karaoke clock plus the optional word-span window.
 export interface KaraokeClockOpts {
   onTime: (t: number | null) => void;

@@ -45,17 +45,3 @@ export function shadowTargetsState(
   if (items === null) return "loading";
   return items.length === 0 ? "empty" : "ready";
 }
-
-/** One inline affordance shared by every audio-blocked surface: the plain
- * sentence the engine wrote, plus the route to the ONE speech setup unit —
- * never three separate catalog ids (K-76), never silence (K-78). */
-export function SpeechSetupNotice(props: { message: string; onOpenSetup: () => void }) {
-  return (
-    <p className="notice" role="status">
-      {props.message}{" "}
-      <button type="button" className="btn btn--quiet" onClick={props.onOpenSetup}>
-        Set up speech
-      </button>
-    </p>
-  );
-}

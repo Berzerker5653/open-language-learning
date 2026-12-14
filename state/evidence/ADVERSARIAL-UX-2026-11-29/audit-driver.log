@@ -1,0 +1,158 @@
+05:44:37 serve up for 1920x1080 data=/home/hunter/.hermes/cache/scratch/lts-uxaudit-1920x1080-M0dvl1
+05:44:37 shot 1920x1080-01-welcome
+05:44:37 dump 1920x1080-01-welcome buttons=1 clips=0 hscroll=false
+05:44:37 dump 1920x1080-01b-name-whitespace buttons=1 clips=0 hscroll=false
+05:44:37 shot 1920x1080-01b-name-whitespace
+05:44:38 dump 1920x1080-01c-name-junk buttons=1 clips=1 hscroll=false
+05:44:38 shot 1920x1080-01c-name-junk
+05:44:38 shot 1920x1080-02-name
+05:44:38 click "Create local profile" -> Create local profile
+05:44:38 shot 1920x1080-03-packs
+05:44:38 dump 1920x1080-03-packs buttons=5 clips=0 hscroll=false
+05:44:38 click "Continue" -> Continue
+05:44:39 dump 1920x1080-03b-continue-poked buttons=5 clips=0 hscroll=false
+05:44:39 shot 1920x1080-03b-continue-poked
+05:44:39 click RU-row Install
+05:44:47 shot 1920x1080-04-installed
+05:44:47 click "Continue" -> Continue
+05:44:47 shot 1920x1080-05-mic
+05:44:47 dump 1920x1080-05-mic buttons=2 clips=0 hscroll=false
+05:44:47 click "Skip for now" -> Skip for now
+05:44:48 click "Skip for now" -> NO-MATCH
+05:44:49 shot 1920x1080-06-home
+05:44:49 dump 1920x1080-06-home buttons=20 clips=12 hscroll=false
+05:44:49 click "Practice" -> Practice
+05:44:50 shot 1920x1080-07-practice-day1
+05:44:50 dump 1920x1080-07-practice-day1 buttons=15 clips=0 hscroll=false
+05:44:50 click "Today" -> Today
+05:44:51 click "Start" -> Start · 5 activities · ~5 min
+05:44:52 shot 1920x1080-08-session-open
+05:44:52 dump 1920x1080-08-session-open buttons=8 clips=0 hscroll=false
+05:44:52 dump 1920x1080-09-01-activity buttons=8 clips=0 hscroll=false
+05:44:52 shot 1920x1080-09-01-activity-encounter
+05:44:52 click "Start practicing" -> Start practicing
+05:44:53 dump 1920x1080-09-02-activity buttons=13 clips=0 hscroll=false
+05:44:53 shot 1920x1080-09-02-activity
+05:44:54 shot 1920x1080-09-02-activity-graded
+05:44:54 dump 1920x1080-09-03-activity buttons=14 clips=0 hscroll=false
+05:44:54 shot 1920x1080-09-03-activity
+05:44:55 shot 1920x1080-09-03-activity-graded
+05:44:55 click "Continue to next activity" -> Continue to next activity
+05:44:56 dump 1920x1080-09-04-activity buttons=6 clips=0 hscroll=false
+05:44:56 shot 1920x1080-09-04-activity
+05:44:57 shot 1920x1080-09-04-activity-graded
+05:44:57 click "Continue to next activity" -> NO-MATCH
+05:44:57 click "Continue" -> NO-MATCH
+05:44:57 click "Next" -> NO-MATCH
+05:44:57 shot 1920x1080-10-session-end
+05:44:57 dump 1920x1080-10-session-end buttons=13 clips=0 hscroll=false
+05:44:57 click "Back to plan" -> NO-MATCH
+05:44:57 click "End session" -> NO-MATCH
+05:44:57 click "Finish" -> NO-MATCH
+05:44:57 click "Done" -> NO-MATCH
+05:44:58 shot 1920x1080-11-home-after
+05:44:58 dump 1920x1080-11-home-after buttons=13 clips=0 hscroll=false
+05:44:58 click "My Words" -> My Words
+05:44:59 shot 1920x1080-12-mywords
+05:44:59 dump 1920x1080-12-mywords buttons=8 clips=0 hscroll=false
+05:44:59 click "Review due words" -> Review due words
+05:45:00 shot 1920x1080-13-review-due-words
+05:45:00 dump 1920x1080-13-review-due-words buttons=8 clips=0 hscroll=false
+05:45:00 click "Add" -> Add a word
+05:45:00 shot 1920x1080-14-add-form-open
+05:45:01 shot 1920x1080-15-add-abused-empty-required
+05:45:01 dump 1920x1080-16-after-empty-submit-poke buttons=9 clips=1 hscroll=false
+05:45:01 shot 1920x1080-16-after-empty-submit-poke
+05:45:01 add ids failed: page eval: TypeError: Cannot read properties of null (reading 'tagName')
+    at setV (<anonymous>:2:81)
+    at <anonymous>:3:5
+    at <anonymous>:6:5
+05:45:03 shot 1920x1080-17-after-valid-add
+05:45:03 dump 1920x1080-17-after-valid-add buttons=9 clips=1 hscroll=false
+05:45:03 click "Progress" -> Progress
+05:45:04 shot 1920x1080-18-progress
+05:45:04 dump 1920x1080-18-progress buttons=5 clips=0 hscroll=false
+05:45:04 click "Settings" -> Settings
+05:45:05 shot 1920x1080-19-settings
+05:45:05 dump 1920x1080-19-settings buttons=28 clips=0 hscroll=false
+05:45:05 shot 1920x1080-19b-settings-full
+05:45:05 pass 1920x1080 done
+05:45:06 serve up for 1366x768 data=/home/hunter/.hermes/cache/scratch/lts-uxaudit-1366x768-xRssqP
+05:45:06 shot 1366x768-01-welcome
+05:45:06 dump 1366x768-01-welcome buttons=1 clips=0 hscroll=false
+05:45:06 dump 1366x768-01b-name-whitespace buttons=1 clips=0 hscroll=false
+05:45:06 shot 1366x768-01b-name-whitespace
+05:45:07 dump 1366x768-01c-name-junk buttons=1 clips=1 hscroll=false
+05:45:07 shot 1366x768-01c-name-junk
+05:45:07 shot 1366x768-02-name
+05:45:07 click "Create local profile" -> Create local profile
+05:45:07 shot 1366x768-03-packs
+05:45:07 dump 1366x768-03-packs buttons=5 clips=0 hscroll=false
+05:45:07 click "Continue" -> Continue
+05:45:08 dump 1366x768-03b-continue-poked buttons=5 clips=0 hscroll=false
+05:45:08 shot 1366x768-03b-continue-poked
+05:45:08 click RU-row Install
+05:45:18 shot 1366x768-04-installed
+05:45:18 click "Continue" -> Continue
+05:45:18 shot 1366x768-05-mic
+05:45:18 dump 1366x768-05-mic buttons=2 clips=0 hscroll=false
+05:45:18 click "Skip for now" -> Skip for now
+05:45:19 click "Skip for now" -> NO-MATCH
+05:45:20 shot 1366x768-06-home
+05:45:20 dump 1366x768-06-home buttons=20 clips=12 hscroll=false
+05:45:20 click "Practice" -> Practice
+05:45:21 shot 1366x768-07-practice-day1
+05:45:21 dump 1366x768-07-practice-day1 buttons=15 clips=0 hscroll=false
+05:45:21 click "Today" -> Today
+05:45:22 click "Start" -> Start · 5 activities · ~5 min
+05:45:23 shot 1366x768-08-session-open
+05:45:23 dump 1366x768-08-session-open buttons=8 clips=0 hscroll=false
+05:45:23 dump 1366x768-09-01-activity buttons=8 clips=0 hscroll=false
+05:45:23 shot 1366x768-09-01-activity-encounter
+05:45:23 click "Start practicing" -> Start practicing
+05:45:24 dump 1366x768-09-02-activity buttons=13 clips=0 hscroll=false
+05:45:24 shot 1366x768-09-02-activity
+05:45:25 shot 1366x768-09-02-activity-graded
+05:45:25 dump 1366x768-09-03-activity buttons=14 clips=0 hscroll=false
+05:45:25 shot 1366x768-09-03-activity
+05:45:26 shot 1366x768-09-03-activity-graded
+05:45:26 click "Continue to next activity" -> Continue to next activity
+05:45:27 dump 1366x768-09-04-activity buttons=6 clips=0 hscroll=false
+05:45:27 shot 1366x768-09-04-activity
+05:45:28 shot 1366x768-09-04-activity-graded
+05:45:28 click "Continue to next activity" -> NO-MATCH
+05:45:28 click "Continue" -> NO-MATCH
+05:45:28 click "Next" -> NO-MATCH
+05:45:28 shot 1366x768-10-session-end
+05:45:28 dump 1366x768-10-session-end buttons=13 clips=0 hscroll=false
+05:45:28 click "Back to plan" -> NO-MATCH
+05:45:28 click "End session" -> NO-MATCH
+05:45:28 click "Finish" -> NO-MATCH
+05:45:28 click "Done" -> NO-MATCH
+05:45:29 shot 1366x768-11-home-after
+05:45:29 dump 1366x768-11-home-after buttons=13 clips=0 hscroll=false
+05:45:29 click "My Words" -> My Words
+05:45:30 shot 1366x768-12-mywords
+05:45:30 dump 1366x768-12-mywords buttons=8 clips=0 hscroll=false
+05:45:30 click "Review due words" -> Review due words
+05:45:31 shot 1366x768-13-review-due-words
+05:45:31 dump 1366x768-13-review-due-words buttons=8 clips=0 hscroll=false
+05:45:31 click "Add" -> Add a word
+05:45:31 shot 1366x768-14-add-form-open
+05:45:32 shot 1366x768-15-add-abused-empty-required
+05:45:32 dump 1366x768-16-after-empty-submit-poke buttons=9 clips=1 hscroll=false
+05:45:33 shot 1366x768-16-after-empty-submit-poke
+05:45:33 add ids failed: page eval: TypeError: Cannot read properties of null (reading 'tagName')
+    at setV (<anonymous>:2:81)
+    at <anonymous>:3:5
+    at <anonymous>:6:5
+05:45:34 shot 1366x768-17-after-valid-add
+05:45:34 dump 1366x768-17-after-valid-add buttons=9 clips=1 hscroll=false
+05:45:34 click "Progress" -> Progress
+05:45:35 shot 1366x768-18-progress
+05:45:35 dump 1366x768-18-progress buttons=5 clips=0 hscroll=false
+05:45:35 click "Settings" -> Settings
+05:45:36 shot 1366x768-19-settings
+05:45:36 dump 1366x768-19-settings buttons=28 clips=0 hscroll=false
+05:45:36 shot 1366x768-19b-settings-full
+05:45:36 pass 1366x768 done

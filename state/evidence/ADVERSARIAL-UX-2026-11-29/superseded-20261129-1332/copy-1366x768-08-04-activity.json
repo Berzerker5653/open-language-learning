@@ -1,0 +1,83 @@
+{
+ "h1": [],
+ "h2": [],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nNext: Recognize the script\n\nPause session",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    335,
+    44,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    407,
+    44,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    495,
+    44,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    597,
+    44,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    690,
+    44,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Pause session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    612,
+    259,
+    142,
+    44
+   ],
+   "context": "Next: Recognize the scriptPause session"
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "url": "http://127.0.0.1:18513/?d=session"
+}

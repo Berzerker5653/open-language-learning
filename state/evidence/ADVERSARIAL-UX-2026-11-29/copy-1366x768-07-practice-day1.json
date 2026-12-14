@@ -1,0 +1,193 @@
+{
+ "h1": [
+  "Practice"
+ ],
+ "h2": [],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nPractice\n\nThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.\n\nPronunciation\nFormative\n— Hear the difference between similar words; guided feedback on your attempts.\nSpeaking\nFormative\n— Read a sentence aloud and see what the local model heard. Guided: nothing is graded.\nFree speaking\nFormative\n— Say the sentence aloud and see which words came through, word by word. Guided: nothing is graded.\nWriting\nGraded\n— Write the answer the pack asks for; a miss shows the form it expected.\nFree writing\nFormative\n— Use today's words in your own sentences; a dictionary check shows coverage. Guided: nothing is graded.\nScenarios\nGraded\n— Guided conversations with support and recovery moves.\nShadowing\nFormative\n— Speak along with model audio. Formative: nothing is scored or saved.\nReading\nFormative\n— Stories matched to your level, with tap-to-look-up words. Formative.\nKanji\nGraded\n— Meaning and reading drills for kanji you have met.\nPlacement\nGraded\n— Optional low-stakes check of what you already know.",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    328,
+    44,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    400,
+    44,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    488,
+    44,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    589,
+    44,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    682,
+    44,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Pronunciation",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    320,
+    144,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Speaking",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    430,
+    107,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Free speaking",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    541,
+    142,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Writing",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    673,
+    94,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Free writing",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    755,
+    129,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Scenarios",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    888,
+    110,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Shadowing",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    970,
+    120,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Reading",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    1081,
+    99,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Kanji",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    1191,
+    76,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  },
+  {
+   "text": "Placement",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    345,
+    1273,
+    117,
+    44
+   ],
+   "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "url": "http://127.0.0.1:18500/?d=hub"
+}

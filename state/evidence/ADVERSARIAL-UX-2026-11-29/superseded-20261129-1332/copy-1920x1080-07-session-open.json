@@ -1,0 +1,113 @@
+{
+ "h1": [
+  "Printed Cyrillic: А а, О о, М м, Т т"
+ ],
+ "h2": [
+  "Meet something new",
+  "On your own",
+  "With support"
+ ],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n1 of 5 · ~5 min left\n\nPrinted Cyrillic: А а, О о, М м, Т т\n\nYour first four printed letters: learn name and sound, recognize and write.\n\nStage 2 of 3\n\nMeet something new\n\nYou meet these first.\n\nА аsound a — name а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nО оsound o — name о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nМ мsound m — name эм\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nТ тsound t — name тэ\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nOn your own\n\nYou recall these from memory.\n\nА а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nО о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nМ м\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nТ т\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nWith support\n\nYou write these yourself.\n\nsound a — name а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nsound o — name о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nsound m — name эм\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nsound t — name тэ\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nStart practicing\nPause session\nStop session",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1004,
+    8,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1076,
+    8,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1164,
+    8,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1266,
+    8,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1359,
+    8,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Start practicing",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    461,
+    1591,
+    154,
+    44
+   ],
+   "context": "Start practicing"
+  },
+  {
+   "text": "Pause session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1205,
+    1669,
+    121,
+    44
+   ],
+   "context": ""
+  },
+  {
+   "text": "Stop session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1333,
+    1669,
+    111,
+    44
+   ],
+   "context": ""
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "url": "http://127.0.0.1:18513/?d=session%2Fstage"
+}

@@ -203,7 +203,10 @@ fn explain_card_at(
         // ureq resolves without its `json` feature in this workspace (see
         // Cargo.lock), so the body rides as a plain JSON string.
         .set("content-type", "application/json")
-        .send_string(&serde_json::to_string(&body).unwrap());
+        .send_string(
+            &serde_json::to_string(&body)
+                .expect("request body is a parsed JsonValue; serialization is infallible"),
+        );
     let text = match response {
         Ok(resp) => resp.into_string().map_err(|_| {
             "the explanation endpoint replied with something unreadable".to_string()

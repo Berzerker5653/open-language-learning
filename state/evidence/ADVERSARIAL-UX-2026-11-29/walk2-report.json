@@ -1,0 +1,3085 @@
+{
+ "viewports": [
+  {
+   "tag": "1920x1080",
+   "screens": [
+    {
+     "screen": "01-welcome",
+     "wizardUp": true,
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nYour data stays on this device\n\nNo account required. Everything stays on this device.\n\nNo account, no sign-up, no network required. Profiles are local.\nYour answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.\nThe microphone is optional. You can skip it now and enable it later; skipping never blocks progress.\nWith the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and see a clear notice on screen.\nYou can export or delete your local profile data at any time.\nYour name (local only)\nCreate local profile\n\nType a name for the profile on this device, then Create unlocks it. The name stays on this machine."
+    },
+    {
+     "screen": "03-packs",
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstall\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+     "buttons": [
+      {
+       "text": "Install",
+       "disabled": false,
+       "aria": "Install Japanese Reference Pack (ja-JP)",
+       "rect": [
+        1316,
+        350,
+        86,
+        44
+       ],
+       "context": "Install"
+      },
+      {
+       "text": "Install",
+       "disabled": false,
+       "aria": "Install Russian Reference Pack (ru-RU)",
+       "rect": [
+        1316,
+        419,
+        86,
+        44
+       ],
+       "context": "Install"
+      },
+      {
+       "text": "Install",
+       "disabled": false,
+       "aria": "Install Esperanto — original demo (unreviewed) (eo)",
+       "rect": [
+        1316,
+        488,
+        86,
+        44
+       ],
+       "context": "Install"
+      },
+      {
+       "text": "Continue",
+       "disabled": true,
+       "aria": null,
+       "rect": [
+        493,
+        708,
+        106,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartChoose a language packContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.Available packsJapa"
+      },
+      {
+       "text": "Skip for now",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        599,
+        708,
+        131,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartChoose a language packContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.Available packsJapa"
+      }
+     ]
+    },
+    {
+     "screen": "05-mic",
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+     "buttons": [
+      {
+       "text": "Enable microphone",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        493,
+        341,
+        182,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartMicrophone (optional)Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downlo"
+      },
+      {
+       "text": "Skip for now",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        683,
+        341,
+        131,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartMicrophone (optional)Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downlo"
+      }
+     ]
+    },
+    {
+     "screen": "06-home",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nHi Alex\n\nWhat to practice now\n\n5 min\n10 min\n20 min\n30 min\nYour path\n\nWhat you have completed, where you are now, and where this leads.\n\nGetting started\nPre-A1\nА\nLetters\nPrinted Cyrillic: А а, О о, М м, Т т\nYou are here\nStart · 5 activities · ~5 min\nК\nLetters\nPrinted Cyrillic: К к, Е е, Н н, С с\nР\nLetters\nPrinted Cyrillic: Р р, В в, У у, Х х\nБ\nLetters\nPrinted Cyrillic: Б б, П п, Д д, Г г\nЛ\nLetters\nPrinted Cyrillic: Л л, З з, Ж ж, И и\nЫ\nLetters\nPrinted Cyrillic: Ы ы, Й й, Ё ё, Ю ю\nЯ\nLetters\nPrinted Cyrillic: Я я, Э э, Ф ф\nЦ\nLetters\nPrinted Cyrillic: Ц ц, Ч ч, Ш ш\nЩ\nLetters\nPrinted Cyrillic: Щ щ, Ь ь, Ъ ъ\nLetters\nTeaching stress mark and cumulative symbol review\nWords\nFirst polite greetings\nfinish \"Recognize and copy every printed Cyrillic letter and read the stress mark.\"\nWords\nFarewells and polite responses\n+ 9 later units in Getting started\nBeginner\nA1\n+ 91 later units in Beginner\nElementary\nA2\n+ 103 later units in Elementary\nIntermediate\nB1\n+ 204 later units in Intermediate\nUpper-intermediate\nB2\n+ 404 later units in Upper-intermediate\n\nOne activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.\n\nNext up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1004,
+        8,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1076,
+        8,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1164,
+        8,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1266,
+        8,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1359,
+        8,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "5 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        462,
+        176,
+        73,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "10 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        535,
+        176,
+        83,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "20 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        618,
+        176,
+        83,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "30 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        701,
+        176,
+        83,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "Getting startedPre-A1",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        365,
+        984,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "Start · 5 activities · ~5 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        587,
+        469,
+        846,
+        44
+       ],
+       "context": "Start · 5 activities · ~5 min"
+      },
+      {
+       "text": "+ 9 later units in Getting started",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        477,
+        1378,
+        952,
+        48
+       ],
+       "context": "+ 9 later units in Getting started"
+      },
+      {
+       "text": "BeginnerA1",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        1446,
+        984,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 91 later units in Beginner",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        477,
+        1527,
+        952,
+        48
+       ],
+       "context": "+ 91 later units in Beginner"
+      },
+      {
+       "text": "ElementaryA2",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        1595,
+        984,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 103 later units in Elementary",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        477,
+        1677,
+        952,
+        48
+       ],
+       "context": "+ 103 later units in Elementary"
+      },
+      {
+       "text": "IntermediateB1",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        1745,
+        984,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 204 later units in Intermediate",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        477,
+        1826,
+        952,
+        48
+       ],
+       "context": "+ 204 later units in Intermediate"
+      },
+      {
+       "text": "Upper-intermediateB2",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        1894,
+        984,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 404 later units in Upper-intermediate",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        477,
+        1975,
+        952,
+        48
+       ],
+       "context": "+ 404 later units in Upper-intermediate"
+      }
+     ]
+    },
+    {
+     "screen": "07-practice-day1",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nPractice\n\nThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.\n\nPronunciation\nFormative\n— Hear the difference between similar words; guided feedback on your attempts.\nSpeaking\nFormative\n— Read a sentence aloud and see what the local model heard. Guided: nothing is graded.\nFree speaking\nFormative\n— Say the sentence aloud and see which words came through, word by word. Guided: nothing is graded.\nWriting\nGraded\n— Write the answer the pack asks for; a miss shows the form it expected.\nFree writing\nFormative\n— Use today's words in your own sentences; a dictionary check shows coverage. Guided: nothing is graded.\nScenarios\nGraded\n— Guided conversations with support and recovery moves.\nShadowing\nFormative\n— Speak along with model audio. Formative: nothing is scored or saved.\nReading\nFormative\n— Stories matched to your level, with tap-to-look-up words. Formative.\nKanji\nGraded\n— Meaning and reading drills for kanji you have met.\nPlacement\nGraded\n— Optional low-stakes check of what you already know.",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1004,
+        8,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1076,
+        8,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1164,
+        8,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1266,
+        8,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1359,
+        8,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Pronunciation",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        284,
+        144,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Speaking",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        366,
+        107,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Free speaking",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        448,
+        142,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Writing",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        530,
+        94,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Free writing",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        612,
+        129,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Scenarios",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        694,
+        110,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Shadowing",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        776,
+        120,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Reading",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        858,
+        99,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Kanji",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        940,
+        76,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Placement",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        1022,
+        117,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      }
+     ]
+    },
+    {
+     "screen": "08-session-open",
+     "started": "Start · 5 activities · ~5 min",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n1 of 5 · ~5 min left\n\nPrinted Cyrillic: А а, О о, М м, Т т\n\nYour first four printed letters: learn name and sound, recognize and write.\n\nStage 2 of 3\n\nMeet something new\n\nYou meet these first.\n\nА аsound a — name а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nО оsound o — name о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nМ мsound m — name эм\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nТ тsound t — name тэ\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nOn your own\n\nYou recall these from memory.\n\nА а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nО о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nМ м\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nТ т\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nWith support\n\nYou write these yourself.\n\nsound a — name а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nsound o — name о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nsound m — name эм\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nsound t — name тэ\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nStart practicing\nPause session\nStop session"
+    },
+    {
+     "screen": "10-session-end",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nStage 3 of 3\n\nShow the lesson again\nPractice\nWhich one matches?\n\nо\n\na\no\nm\nt\n\nExplain\nPause session\nStop session",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1012,
+        8,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1084,
+        8,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1172,
+        8,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1274,
+        8,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1367,
+        8,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Show the lesson again",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        164,
+        204,
+        44
+       ],
+       "context": "Show the lesson again"
+      },
+      {
+       "text": "a",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        370,
+        984,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "o",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        435,
+        984,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "m",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        501,
+        984,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "t",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        566,
+        984,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "Explain",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        638,
+        92,
+        44
+       ],
+       "context": "Explain"
+      },
+      {
+       "text": "Pause session",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1212,
+        717,
+        121,
+        44
+       ],
+       "context": ""
+      },
+      {
+       "text": "Stop session",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1341,
+        717,
+        111,
+        44
+       ],
+       "context": ""
+      }
+     ]
+    },
+    {
+     "screen": "12-mywords",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1012,
+        8,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1084,
+        8,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1172,
+        8,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1274,
+        8,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1367,
+        8,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Review due words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        282,
+        173,
+        44
+       ],
+       "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsNothing mined yet.Add a word here, or keep"
+      },
+      {
+       "text": "Add a word",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        899,
+        472,
+        122,
+        44
+       ],
+       "context": "Nothing mined yet.Add a word here, or keep one you met in a story.Add a word"
+      },
+      {
+       "text": "Review due forms",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        468,
+        710,
+        171,
+        44
+       ],
+       "context": "Form reviewsForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due forms"
+      }
+     ]
+    },
+    {
+     "screen": "18-progress",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nYour time here\n\n1 day with learning so far\n·\n0 units completed\n\nThese are memories, not targets: nothing here resets, expires, or counts against you.\n\nWhat you can do now\n\nNothing has been used well enough yet for this app to say you can do it. That claim comes from practice, not from time spent here.\n\nWhat changed\n\nNothing you have learned is close to being forgotten.\n\nThis is what the recorded evidence says today; capability state stays the authority, and the gentle counts on this page are memory, not measurement.\n\nWhat to do next\n\nNext up: Recognize and copy every printed Cyrillic letter and read the stress mark. — the plan names the activities that lead there.\n\nYour memory, by the numbers\n\nAll of it is local data from your own practice — one learner's worth (n=1). These are instruments for reading your memory, not a grade or a certificate.\n\n1 card is due today · about 1 minute of review\nHow well your scheduled material is holding\nGetting started — no scheduled material in this band yet\nA1 — no scheduled material in this band yet\nA2 — no scheduled material in this band yet\nB1 — no scheduled material in this band yet\nB2 — no scheduled material in this band yet\n\n1 of the last 84 days had practice.\n\n0 writing attempts this week\n· 0 unique dictionary words\nCapabilities you are building\n\nEach goal grows per modality from what you can actually do — reading does not imply speaking. Goals open as their prerequisites are met. Band names are reference levels, not certificates or exam claims.\n\nGetting started — 6 goals, not started\nA1 — 9 goals, not started\nA2 — 10 goals, not started\nB1 — 13 goals, not started\nB2 — 22 goals, not started\nRecorded detail\n\nThe numbers behind those answers: what you practiced, which skill it trains, the state on record, and how sure the record is. Each skill grows independently — reading does not imply speaking.\n\nWHAT YOU PRACTICED\tSKILL\tSTATE\tCONFIDENCE\nA\tRecognize the script\tintroduced\t12%",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1004,
+        8,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1076,
+        8,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1164,
+        8,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1266,
+        8,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1359,
+        8,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      }
+     ],
+     "clips": [],
+     "hscroll": false
+    },
+    {
+     "screen": "19-settings",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nLanguage packs\n\nThis page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.\n\nInstalled packs\nRussian Reference Pack\n(ru-RU) — v0.5.4, community\nLearning this language\n\nAI-generated content · not human-reviewed\n\nWhat this pack claims (0.5.4)\n818 curriculum units\n60 communicative goals\n240 assessment definitions\n4071 lexicon entries\n945 example sentences\n169 grammar concepts\n34 writing-system symbols\n8 sound contrasts\n20 reading stories\nThe pack states these counts itself — they never change the install posture.\nReview posture as the pack labels its own content.\nStated sources and licenses, as the pack reports them.\nDisplay settings\n\nSome packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.\n\nAutomaticAlways highlightOff\n\nShow compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.\n\nShown\nCommunity catalog\n\nCommunity catalog is live.\n\nCommunity packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.\n\nJapanese Reference Pack\n(ja-JP) — community content by Open Language Learning Platform contributors\nversion 0.4.7\nlicense: CC-BY-SA-4.0\nsize: 284.2 MB\nneeds app SDK 0.1.0\nreview status (author's claim): unreviewed\nInstall v0.4.7\nRussian Reference Pack\n(ru-RU) — community content by Open Language Learning Platform contributors\nversion 0.5.4\nlicense: CC0-1.0\nsize: 269.0 MB\nneeds app SDK 0.1.0\nreview status (author's claim): unreviewed\ninstalled (v0.5.4)\nImport a pack file\n\nChoose a .lpk pack archive from this device. It goes through the same validation as catalog installs.\n\nSettings\nMicrophone\nAI explanations\nProfile data\nSpeech\nSpeech runtimes\nLocal network\nAbout this build\nMicrophone\nAllow microphone access for speaking activities\nThe setting is enforced: while it is off, the app never asks the system for microphone access.\nMicrophone to record from\nSystem default\nMicrophone names appear once you allow access; recording from the system default works until then.\n\nDetect microphones\n\nAI explanations\nInstant explanations on exercise cards\nExplanation model base URLModel name\nSave endpoint\n\nThe app will ask before sending anything the first time you press Explain.\n\nExplanations are information only — never a grade — and sending only ever goes to the endpoint you typed.\nProfile data\nExport, restore, and switching all live here; an export is a readable JSON file, and no audio is ever part of one.\nExport profile data\nRestore from a backup file\nCheck a backup…\nSwitch profile…\nSwitching deletes nothing: each profile keeps its own data and waits for you in the picker.\nDelete profile data…\nDeleting is final: one explicit confirmation, then all of the profile's local data on this device is gone.\nSpeech\n\nMicrophone: off — speaking activities abstain and nothing is recorded. Speech model: off — speaking checks say so instead of guessing. Speech runtime: available, but the speech model is switched off in the picker above, so speaking checks abstain until you pick one.\n\nActive speech model\nOff — speaking activities abstain\norg.openlanguage.speech.whisper-ggml-tiny — v1.0.0, MIT (not downloaded)\norg.openlanguage.speech.whisper-ggml-base — v1.0.0, MIT (not downloaded)\norg.openlanguage.speech.whisper-ggml-small — v1.0.0, MIT (not downloaded)\nThis is the app's one speech-model preference; the models themselves are listed below with sizes, licenses, and downloads.\n\nCheck for newer models New speech models arrive from the model list on the internet — the app checks when it starts, if it hasn't checked in a week, and this button checks right now.\n\nPer-language speech models\nOptional per-language overrides of the active speech model, keyed by what an installed pack teaches — never by the app's interface language.\nBeing straight about what these choices do today: the app's built-in listening check always uses the small speech model that ships with the app, per-language picks take effect for what runs installed models, and Off makes speaking sit out.\nru-RU\nFollow the active speech model\nOff — speaking activities abstain\nWhisper Tiny — smallest, lightest (not downloaded)\nWhisper Base — larger download and memory (not downloaded)\nWhisper Small — largest download and memory (not downloaded)\nSpeech recognition & pronunciation\nOptional, fully on-device models: nothing is uploaded, feedback is guided only, and model size never changes pronunciation accuracy.\nWhisper Tiny — smallest, lightest — 74.1 MB, MIT\nDownload ~74.1 MB\nWhisper Base — larger download and memory — 141.1 MB, MIT\nDownload ~141.1 MB\nWhisper Small — largest download and memory — 465.0 MB, MIT\nrecommended for this device\nDownload ~465.0 MB\nPlayback output\nDevice to play audio on\nSystem default\nNo output names revealed yet: playback follows the system sound settings until it does.\nSpeech runtimes\nThe engines this build ships and can load — honest status, not a choice.\nLocal network access\n\n Allow devices on my home network\n\nplain http on the local network is unencrypted: anyone on this Wi-Fi can read what paired devices send, and the browser blocks the microphone here. The Tailscale path (https) is the private one (docs/22).\n\nPair this device with a PIN\n\nPIN from the main computer:  Pair\n\nAbout this build\n\nVersion 0.4.3-alpha.1, commit bcbf9676 (built from a modified working tree).\n\nWhen you report a platform problem, quote both lines above.\n\nBrowser mode: install progress streams live, the same stages the desktop shows.\n\nneeds a secure context (https or localhost); over a plain tailnet http URL the browser blocks mic capture, so scoring features are labeled unavailable\n\nPrivacy settings: unchanged — serve mode never rewrites stored mic/privacy settings, it only labels what the browser can do",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1004,
+        8,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1076,
+        8,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1164,
+        8,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1266,
+        8,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1359,
+        8,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Automatic",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        656,
+        116,
+        44
+       ],
+       "context": "Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.AutomaticAlways highlightOff"
+      },
+      {
+       "text": "Always highlight",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        577,
+        656,
+        163,
+        44
+       ],
+       "context": "Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.AutomaticAlways highlightOff"
+      },
+      {
+       "text": "Off",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        740,
+        656,
+        61,
+        44
+       ],
+       "context": "Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.AutomaticAlways highlightOff"
+      },
+      {
+       "text": "Shown",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        789,
+        88,
+        44
+       ],
+       "context": "Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.Shown"
+      },
+      {
+       "text": "Install v0.4.7",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        478,
+        1077,
+        132,
+        44
+       ],
+       "context": "Language packsThis page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.Installed packsRussian Reference Pack (ru-RU) — v0.5.4, communityLearning this languageAI-generated content · not human-reviewedWhat this pack claim"
+      },
+      {
+       "text": "Microphone",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        461,
+        1490,
+        118,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "AI explanations",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        586,
+        1490,
+        143,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Profile data",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        737,
+        1490,
+        115,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Speech",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        860,
+        1490,
+        84,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Speech runtimes",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        951,
+        1490,
+        151,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Local network",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1110,
+        1490,
+        133,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "About this build",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        1252,
+        1490,
+        145,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Detect microphones",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        486,
+        1800,
+        135,
+        21
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Save endpoint",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        486,
+        2126,
+        144,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Export profile data",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        486,
+        2429,
+        178,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Check a backup…",
+       "disabled": true,
+       "aria": null,
+       "rect": [
+        486,
+        2577,
+        168,
+        44
+       ],
+       "context": "Check a backup…"
+      },
+      {
+       "text": "Switch profile…",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        486,
+        2637,
+        153,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Delete profile data…",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        486,
+        2731,
+        190,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Check for newer models",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        486,
+        3141,
+        218,
+        44
+       ],
+       "context": "Check for newer models"
+      },
+      {
+       "text": "Download ~74.1 MB",
+       "disabled": false,
+       "aria": "Download Whisper Tiny — smallest, lightest, about 74.1 megabytes",
+       "rect": [
+        885,
+        3617,
+        183,
+        44
+       ],
+       "context": "Download ~74.1 MB"
+      },
+      {
+       "text": "Download ~141.1 MB",
+       "disabled": false,
+       "aria": "Download Whisper Base — larger download and memory, about 141.1 megabytes",
+       "rect": [
+        996,
+        3699,
+        192,
+        44
+       ],
+       "context": "Download ~141.1 MB"
+      },
+      {
+       "text": "Download ~465.0 MB",
+       "disabled": false,
+       "aria": "Download Whisper Small — largest download and memory, about 465.0 megabytes",
+       "rect": [
+        503,
+        3813,
+        192,
+        44
+       ],
+       "context": "Download ~465.0 MB"
+      },
+      {
+       "text": "Pair",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        917,
+        4402,
+        40,
+        21
+       ],
+       "context": "Local network access Allow devices on my home networkplain http on the local network is unencrypted: anyone on this Wi-Fi can read what paired devices send, and the browser blocks the microphone here. The Tailscale path (https) is the private one (docs/22).Pair this device with a PINPIN from the mai"
+      }
+     ],
+     "clips": [],
+     "hscroll": false
+    }
+   ],
+   "findings": [],
+   "whitespaceNameDisabled": true,
+   "junkNameEnabled": true,
+   "continuePoke": {
+    "stillOnPacks": true,
+    "hasToast": false,
+    "toastText": [
+     "Choose a language pack",
+     "Select an installed pack to continue, or skip this and choose the language later in Se"
+    ]
+   },
+   "installedToContinue": true,
+   "wizardFinished": true,
+   "homeHealthy": true,
+   "homeClips": [
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      448,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      555,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      631,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      707,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      783,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      859,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      935,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      1011,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      1087,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      586,
+      1163,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Words",
+     "rect": [
+      586,
+      1227,
+      1,
+      1
+     ],
+     "scrollW": 48,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Words",
+     "rect": [
+      586,
+      1315,
+      1,
+      1
+     ],
+     "scrollW": 48,
+     "clientW": 1
+    }
+   ],
+   "homeHscroll": false,
+   "exitButton": null,
+   "homeAfter": {
+    "hasNextBanner": false,
+    "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nStage 3 of 3\n\nShow the lesson again\nPractice\nWhich one matches?\n\nо\n\na\no\nm\nt\n\nExplain\nPause session\nStop session"
+   },
+   "reviewDueWords": {
+    "clicked": "Review due words",
+    "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nNothing is due for review right now.\n\nReview due words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms",
+    "buttons": [
+     {
+      "text": "Today",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       1012,
+       8,
+       68,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Practice",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       1084,
+       8,
+       84,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "My Words",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       1172,
+       8,
+       98,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Progress",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       1274,
+       8,
+       89,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Settings",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       1367,
+       8,
+       86,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Review due words",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       468,
+       349,
+       173,
+       44
+      ],
+      "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Nothing is due for review right now.Review due wordsWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsNothin"
+     },
+     {
+      "text": "Add a word",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       899,
+       540,
+       122,
+       44
+      ],
+      "context": "Nothing mined yet.Add a word here, or keep one you met in a story.Add a word"
+     },
+     {
+      "text": "Review due forms",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       468,
+       777,
+       171,
+       44
+      ],
+      "context": "Form reviewsForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due forms"
+     }
+    ]
+   },
+   "emptyRequiredPoke": {
+    "fieldProbe": {
+     "id": "mine-source",
+     "maxLength": -1,
+     "len": 464
+    },
+    "submitPoke": "clicked-while-disabled",
+    "errorVisible": false,
+    "bodyButtons": [
+     {
+      "text": "Add to my words",
+      "disabled": true,
+      "aria": null,
+      "rect": [
+       461,
+       750,
+       164,
+       44
+      ],
+      "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Nothing is due for review right now.Review due wordsWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsNothin"
+     },
+     {
+      "text": "Add a word",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       891,
+       941,
+       122,
+       44
+      ],
+      "context": "Nothing mined yet.Add a word here, or keep one you met in a story.Add a word"
+     }
+    ]
+   },
+   "validAdd": {
+    "added": "submit-still-disabled",
+    "wordListed": false,
+    "literalHtml": false,
+    "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nNothing is due for review right now.\n\nReview due words\nWord or phrase\nReading (optional)\nMeaning (optional)\nWhere did you meet it? (citation)\nAdd to my words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms"
+   }
+  },
+  {
+   "tag": "1366x768",
+   "screens": [
+    {
+     "screen": "01-welcome",
+     "wizardUp": true,
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nYour data stays on this device\n\nNo account required. Everything stays on this device.\n\nNo account, no sign-up, no network required. Profiles are local.\nYour answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.\nThe microphone is optional. You can skip it now and enable it later; skipping never blocks progress.\nWith the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and see a clear notice on screen.\nYou can export or delete your local profile data at any time.\nYour name (local only)\nCreate local profile\n\nType a name for the profile on this device, then Create unlocks it. The name stays on this machine."
+    },
+    {
+     "screen": "03-packs",
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstall\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+     "buttons": [
+      {
+       "text": "Install",
+       "disabled": false,
+       "aria": "Install Japanese Reference Pack (ja-JP)",
+       "rect": [
+        888,
+        355,
+        86,
+        44
+       ],
+       "context": "Install"
+      },
+      {
+       "text": "Install",
+       "disabled": false,
+       "aria": "Install Russian Reference Pack (ru-RU)",
+       "rect": [
+        888,
+        433,
+        86,
+        44
+       ],
+       "context": "Install"
+      },
+      {
+       "text": "Install",
+       "disabled": false,
+       "aria": "Install Esperanto — original demo (unreviewed) (eo)",
+       "rect": [
+        888,
+        509,
+        86,
+        44
+       ],
+       "context": "Install"
+      },
+      {
+       "text": "Continue",
+       "disabled": true,
+       "aria": null,
+       "rect": [
+        353,
+        758,
+        106,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartChoose a language packContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.Available packsJapa"
+      },
+      {
+       "text": "Skip for now",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        459,
+        758,
+        131,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartChoose a language packContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.Available packsJapa"
+      }
+     ]
+    },
+    {
+     "screen": "05-mic",
+     "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+     "buttons": [
+      {
+       "text": "Enable microphone",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        360,
+        343,
+        182,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartMicrophone (optional)Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downlo"
+      },
+      {
+       "text": "Skip for now",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        550,
+        343,
+        131,
+        44
+       ],
+       "context": "WelcomeLanguageMicrophoneStartMicrophone (optional)Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downlo"
+      }
+     ]
+    },
+    {
+     "screen": "06-home",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nHi Alex\n\nWhat to practice now\n\n5 min\n10 min\n20 min\n30 min\nYour path\n\nWhat you have completed, where you are now, and where this leads.\n\nGetting started\nPre-A1\nА\nLetters\nPrinted Cyrillic: А а, О о, М м, Т т\nYou are here\nStart · 5 activities · ~5 min\nК\nLetters\nPrinted Cyrillic: К к, Е е, Н н, С с\nР\nLetters\nPrinted Cyrillic: Р р, В в, У у, Х х\nБ\nLetters\nPrinted Cyrillic: Б б, П п, Д д, Г г\nЛ\nLetters\nPrinted Cyrillic: Л л, З з, Ж ж, И и\nЫ\nLetters\nPrinted Cyrillic: Ы ы, Й й, Ё ё, Ю ю\nЯ\nLetters\nPrinted Cyrillic: Я я, Э э, Ф ф\nЦ\nLetters\nPrinted Cyrillic: Ц ц, Ч ч, Ш ш\nЩ\nLetters\nPrinted Cyrillic: Щ щ, Ь ь, Ъ ъ\nLetters\nTeaching stress mark and cumulative symbol review\nWords\nFirst polite greetings\nfinish \"Recognize and copy every printed Cyrillic letter and read the stress mark.\"\nWords\nFarewells and polite responses\n+ 9 later units in Getting started\nBeginner\nA1\n+ 91 later units in Beginner\nElementary\nA2\n+ 103 later units in Elementary\nIntermediate\nB1\n+ 204 later units in Intermediate\nUpper-intermediate\nB2\n+ 404 later units in Upper-intermediate\n\nOne activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.\n\nNext up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        44,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        400,
+        44,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        488,
+        44,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        589,
+        44,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        682,
+        44,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "5 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        329,
+        212,
+        73,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "10 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        402,
+        212,
+        83,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "20 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        485,
+        212,
+        83,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "30 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        568,
+        212,
+        83,
+        44
+       ],
+       "context": "5 min10 min20 min30 min"
+      },
+      {
+       "text": "Getting startedPre-A1",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        401,
+        696,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "Start · 5 activities · ~5 min",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        454,
+        505,
+        558,
+        44
+       ],
+       "context": "Start · 5 activities · ~5 min"
+      },
+      {
+       "text": "+ 9 later units in Getting started",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        344,
+        1414,
+        664,
+        48
+       ],
+       "context": "+ 9 later units in Getting started"
+      },
+      {
+       "text": "BeginnerA1",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        1482,
+        696,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 91 later units in Beginner",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        344,
+        1564,
+        664,
+        48
+       ],
+       "context": "+ 91 later units in Beginner"
+      },
+      {
+       "text": "ElementaryA2",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        1632,
+        696,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 103 later units in Elementary",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        344,
+        1713,
+        664,
+        48
+       ],
+       "context": "+ 103 later units in Elementary"
+      },
+      {
+       "text": "IntermediateB1",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        1781,
+        696,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 204 later units in Intermediate",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        344,
+        1862,
+        664,
+        48
+       ],
+       "context": "+ 204 later units in Intermediate"
+      },
+      {
+       "text": "Upper-intermediateB2",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        1930,
+        696,
+        76
+       ],
+       "context": "Your pathWhat you have completed, where you are now, and where this leads.Getting startedPre-A1АLettersPrinted Cyrillic: А а, О о, М м, Т тYou are hereStart · 5 activities · ~5 minКLettersPrinted Cyrillic: К к, Е е, Н н, С сРLettersPrinted Cyrillic: Р р, В в, У у, Х хБLettersPrinted Cyrillic: Б б, П"
+      },
+      {
+       "text": "+ 404 later units in Upper-intermediate",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        344,
+        2011,
+        664,
+        48
+       ],
+       "context": "+ 404 later units in Upper-intermediate"
+      }
+     ]
+    },
+    {
+     "screen": "07-practice-day1",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\nPractice\n\nThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.\n\nPronunciation\nFormative\n— Hear the difference between similar words; guided feedback on your attempts.\nSpeaking\nFormative\n— Read a sentence aloud and see what the local model heard. Guided: nothing is graded.\nFree speaking\nFormative\n— Say the sentence aloud and see which words came through, word by word. Guided: nothing is graded.\nWriting\nGraded\n— Write the answer the pack asks for; a miss shows the form it expected.\nFree writing\nFormative\n— Use today's words in your own sentences; a dictionary check shows coverage. Guided: nothing is graded.\nScenarios\nGraded\n— Guided conversations with support and recovery moves.\nShadowing\nFormative\n— Speak along with model audio. Formative: nothing is scored or saved.\nReading\nFormative\n— Stories matched to your level, with tap-to-look-up words. Formative.\nKanji\nGraded\n— Meaning and reading drills for kanji you have met.\nPlacement\nGraded\n— Optional low-stakes check of what you already know.",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        44,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        400,
+        44,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        488,
+        44,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        589,
+        44,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        682,
+        44,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Pronunciation",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        320,
+        144,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Speaking",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        430,
+        107,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Free speaking",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        541,
+        142,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Writing",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        673,
+        94,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Free writing",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        755,
+        129,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Scenarios",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        888,
+        110,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Shadowing",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        970,
+        120,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Reading",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        1081,
+        99,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Kanji",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        1191,
+        76,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      },
+      {
+       "text": "Placement",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        1273,
+        117,
+        44
+       ],
+       "context": "PracticeThe guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.PronunciationFormative — Hear the difference between similar words; guided feedback on your attempts.SpeakingFormative — Read a sente"
+      }
+     ]
+    },
+    {
+     "screen": "08-session-open",
+     "started": "Start · 5 activities · ~5 min",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n1 of 5 · ~5 min left\n\nPrinted Cyrillic: А а, О о, М м, Т т\n\nYour first four printed letters: learn name and sound, recognize and write.\n\nStage 2 of 3\n\nMeet something new\n\nYou meet these first.\n\nА аsound a — name а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nО оsound o — name о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nМ мsound m — name эм\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nТ тsound t — name тэ\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nOn your own\n\nYou recall these from memory.\n\nА а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nО о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nМ м\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nТ т\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nWith support\n\nYou write these yourself.\n\nsound a — name а\n\nFriendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.\n\nsound o — name о\n\nFriendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.\n\nsound m — name эм\n\nFriendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.\n\nsound t — name тэ\n\nFriendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.\n\nStart practicing\nPause session\nStop session"
+    },
+    {
+     "screen": "10-session-end",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nStage 3 of 3\n\nShow the lesson again\nPractice\nWhich one matches?\n\nо\n\na\no\nm\nt\n\nExplain\nPause session\nStop session",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        44,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        400,
+        44,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        488,
+        44,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        589,
+        44,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        682,
+        44,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Show the lesson again",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        200,
+        204,
+        44
+       ],
+       "context": "Show the lesson again"
+      },
+      {
+       "text": "a",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        406,
+        696,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "o",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        471,
+        696,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "m",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        537,
+        696,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "t",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        602,
+        696,
+        56
+       ],
+       "context": "aomt"
+      },
+      {
+       "text": "Explain",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        674,
+        92,
+        44
+       ],
+       "context": "Explain"
+      },
+      {
+       "text": "Pause session",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        784,
+        753,
+        121,
+        44
+       ],
+       "context": ""
+      },
+      {
+       "text": "Stop session",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        912,
+        753,
+        111,
+        44
+       ],
+       "context": ""
+      }
+     ]
+    },
+    {
+     "screen": "12-mywords",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        44,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        400,
+        44,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        488,
+        44,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        589,
+        44,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        682,
+        44,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Review due words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        318,
+        173,
+        44
+       ],
+       "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due wordsWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsNothing mined yet.Add a word here, or keep"
+      },
+      {
+       "text": "Add a word",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        614,
+        509,
+        122,
+        44
+       ],
+       "context": "Nothing mined yet.Add a word here, or keep one you met in a story.Add a word"
+      },
+      {
+       "text": "Review due forms",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        746,
+        171,
+        44
+       ],
+       "context": "Form reviewsForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due forms"
+      }
+     ]
+    },
+    {
+     "screen": "18-progress",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nYour time here\n\n1 day with learning so far\n·\n0 units completed\n\nThese are memories, not targets: nothing here resets, expires, or counts against you.\n\nWhat you can do now\n\nNothing has been used well enough yet for this app to say you can do it. That claim comes from practice, not from time spent here.\n\nWhat changed\n\nNothing you have learned is close to being forgotten.\n\nThis is what the recorded evidence says today; capability state stays the authority, and the gentle counts on this page are memory, not measurement.\n\nWhat to do next\n\nNext up: Recognize and copy every printed Cyrillic letter and read the stress mark. — the plan names the activities that lead there.\n\nYour memory, by the numbers\n\nAll of it is local data from your own practice — one learner's worth (n=1). These are instruments for reading your memory, not a grade or a certificate.\n\n1 card is due today · about 1 minute of review\nHow well your scheduled material is holding\nGetting started — no scheduled material in this band yet\nA1 — no scheduled material in this band yet\nA2 — no scheduled material in this band yet\nB1 — no scheduled material in this band yet\nB2 — no scheduled material in this band yet\n\n1 of the last 84 days had practice.\n\n0 writing attempts this week\n· 0 unique dictionary words\nCapabilities you are building\n\nEach goal grows per modality from what you can actually do — reading does not imply speaking. Goals open as their prerequisites are met. Band names are reference levels, not certificates or exam claims.\n\nGetting started — 6 goals, not started\nA1 — 9 goals, not started\nA2 — 10 goals, not started\nB1 — 13 goals, not started\nB2 — 22 goals, not started\nRecorded detail\n\nThe numbers behind those answers: what you practiced, which skill it trains, the state on record, and how sure the record is. Each skill grows independently — reading does not imply speaking.\n\nWHAT YOU PRACTICED\tSKILL\tSTATE\tCONFIDENCE\nA\tRecognize the script\tintroduced\t12%",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        44,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        400,
+        44,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        488,
+        44,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        589,
+        44,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        682,
+        44,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      }
+     ],
+     "clips": [],
+     "hscroll": false
+    },
+    {
+     "screen": "19-settings",
+     "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nLanguage packs\n\nThis page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.\n\nInstalled packs\nRussian Reference Pack\n(ru-RU) — v0.5.4, community\nLearning this language\n\nAI-generated content · not human-reviewed\n\nWhat this pack claims (0.5.4)\n818 curriculum units\n60 communicative goals\n240 assessment definitions\n4071 lexicon entries\n945 example sentences\n169 grammar concepts\n34 writing-system symbols\n8 sound contrasts\n20 reading stories\nThe pack states these counts itself — they never change the install posture.\nReview posture as the pack labels its own content.\nStated sources and licenses, as the pack reports them.\nDisplay settings\n\nSome packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.\n\nAutomaticAlways highlightOff\n\nShow compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.\n\nShown\nCommunity catalog\n\nCommunity catalog is live.\n\nCommunity packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.\n\nJapanese Reference Pack\n(ja-JP) — community content by Open Language Learning Platform contributors\nversion 0.4.7\nlicense: CC-BY-SA-4.0\nsize: 284.2 MB\nneeds app SDK 0.1.0\nreview status (author's claim): unreviewed\nInstall v0.4.7\nRussian Reference Pack\n(ru-RU) — community content by Open Language Learning Platform contributors\nversion 0.5.4\nlicense: CC0-1.0\nsize: 269.0 MB\nneeds app SDK 0.1.0\nreview status (author's claim): unreviewed\ninstalled (v0.5.4)\nImport a pack file\n\nChoose a .lpk pack archive from this device. It goes through the same validation as catalog installs.\n\nSettings\nMicrophone\nAI explanations\nProfile data\nSpeech\nSpeech runtimes\nLocal network\nAbout this build\nMicrophone\nAllow microphone access for speaking activities\nThe setting is enforced: while it is off, the app never asks the system for microphone access.\nMicrophone to record from\nSystem default\nMicrophone names appear once you allow access; recording from the system default works until then.\n\nDetect microphones\n\nAI explanations\nInstant explanations on exercise cards\nExplanation model base URLModel name\nSave endpoint\n\nThe app will ask before sending anything the first time you press Explain.\n\nExplanations are information only — never a grade — and sending only ever goes to the endpoint you typed.\nProfile data\nExport, restore, and switching all live here; an export is a readable JSON file, and no audio is ever part of one.\nExport profile data\nRestore from a backup file\nCheck a backup…\nSwitch profile…\nSwitching deletes nothing: each profile keeps its own data and waits for you in the picker.\nDelete profile data…\nDeleting is final: one explicit confirmation, then all of the profile's local data on this device is gone.\nSpeech\n\nMicrophone: off — speaking activities abstain and nothing is recorded. Speech model: off — speaking checks say so instead of guessing. Speech runtime: available, but the speech model is switched off in the picker above, so speaking checks abstain until you pick one.\n\nActive speech model\nOff — speaking activities abstain\norg.openlanguage.speech.whisper-ggml-tiny — v1.0.0, MIT (not downloaded)\norg.openlanguage.speech.whisper-ggml-base — v1.0.0, MIT (not downloaded)\norg.openlanguage.speech.whisper-ggml-small — v1.0.0, MIT (not downloaded)\nThis is the app's one speech-model preference; the models themselves are listed below with sizes, licenses, and downloads.\n\nCheck for newer models New speech models arrive from the model list on the internet — the app checks when it starts, if it hasn't checked in a week, and this button checks right now.\n\nPer-language speech models\nOptional per-language overrides of the active speech model, keyed by what an installed pack teaches — never by the app's interface language.\nBeing straight about what these choices do today: the app's built-in listening check always uses the small speech model that ships with the app, per-language picks take effect for what runs installed models, and Off makes speaking sit out.\nru-RU\nFollow the active speech model\nOff — speaking activities abstain\nWhisper Tiny — smallest, lightest (not downloaded)\nWhisper Base — larger download and memory (not downloaded)\nWhisper Small — largest download and memory (not downloaded)\nSpeech recognition & pronunciation\nOptional, fully on-device models: nothing is uploaded, feedback is guided only, and model size never changes pronunciation accuracy.\nWhisper Tiny — smallest, lightest — 74.1 MB, MIT\nDownload ~74.1 MB\nWhisper Base — larger download and memory — 141.1 MB, MIT\nDownload ~141.1 MB\nWhisper Small — largest download and memory — 465.0 MB, MIT\nrecommended for this device\nDownload ~465.0 MB\nPlayback output\nDevice to play audio on\nSystem default\nNo output names revealed yet: playback follows the system sound settings until it does.\nSpeech runtimes\nThe engines this build ships and can load — honest status, not a choice.\nLocal network access\n\n Allow devices on my home network\n\nplain http on the local network is unencrypted: anyone on this Wi-Fi can read what paired devices send, and the browser blocks the microphone here. The Tailscale path (https) is the private one (docs/22).\n\nPair this device with a PIN\n\nPIN from the main computer:  Pair\n\nAbout this build\n\nVersion 0.4.3-alpha.1, commit bcbf9676 (built from a modified working tree).\n\nWhen you report a platform problem, quote both lines above.\n\nBrowser mode: install progress streams live, the same stages the desktop shows.\n\nneeds a secure context (https or localhost); over a plain tailnet http URL the browser blocks mic capture, so scoring features are labeled unavailable\n\nPrivacy settings: unchanged — serve mode never rewrites stored mic/privacy settings, it only labels what the browser can do",
+     "buttons": [
+      {
+       "text": "Today",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        44,
+        68,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Practice",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        400,
+        44,
+        84,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "My Words",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        488,
+        44,
+        98,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Progress",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        589,
+        44,
+        89,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Settings",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        682,
+        44,
+        86,
+        46
+       ],
+       "context": "TodayPracticeMy WordsProgressSettings"
+      },
+      {
+       "text": "Automatic",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        747,
+        116,
+        44
+       ],
+       "context": "Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.AutomaticAlways highlightOff"
+      },
+      {
+       "text": "Always highlight",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        444,
+        747,
+        163,
+        44
+       ],
+       "context": "Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.AutomaticAlways highlightOff"
+      },
+      {
+       "text": "Off",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        607,
+        747,
+        61,
+        44
+       ],
+       "context": "Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.AutomaticAlways highlightOff"
+      },
+      {
+       "text": "Shown",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        880,
+        88,
+        44
+       ],
+       "context": "Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.Shown"
+      },
+      {
+       "text": "Install v0.4.7",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        345,
+        1222,
+        132,
+        44
+       ],
+       "context": "Language packsThis page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.Installed packsRussian Reference Pack (ru-RU) — v0.5.4, communityLearning this languageAI-generated content · not human-reviewedWhat this pack claim"
+      },
+      {
+       "text": "Microphone",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        1689,
+        118,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "AI explanations",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        453,
+        1689,
+        143,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Profile data",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        604,
+        1689,
+        115,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Speech",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        727,
+        1689,
+        84,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Speech runtimes",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        818,
+        1689,
+        151,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Local network",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        328,
+        1741,
+        133,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "About this build",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        469,
+        1741,
+        145,
+        44
+       ],
+       "context": "MicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this build"
+      },
+      {
+       "text": "Detect microphones",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        353,
+        2051,
+        135,
+        21
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Save endpoint",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        353,
+        2378,
+        144,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Export profile data",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        353,
+        2680,
+        178,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Check a backup…",
+       "disabled": true,
+       "aria": null,
+       "rect": [
+        353,
+        2828,
+        168,
+        44
+       ],
+       "context": "Check a backup…"
+      },
+      {
+       "text": "Switch profile…",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        353,
+        2888,
+        153,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Delete profile data…",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        353,
+        2982,
+        190,
+        44
+       ],
+       "context": "SettingsMicrophoneAI explanationsProfile dataSpeechSpeech runtimesLocal networkAbout this buildMicrophone Allow microphone access for speaking activitiesThe setting is enforced: while it is off, the app never asks the system for microphone access.The setting is enforced: while it is off, the app nev"
+      },
+      {
+       "text": "Check for newer models",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        353,
+        3418,
+        218,
+        44
+       ],
+       "context": "Check for newer models"
+      },
+      {
+       "text": "Download ~74.1 MB",
+       "disabled": false,
+       "aria": "Download Whisper Tiny — smallest, lightest, about 74.1 megabytes",
+       "rect": [
+        752,
+        3894,
+        183,
+        44
+       ],
+       "context": "Download ~74.1 MB"
+      },
+      {
+       "text": "Download ~141.1 MB",
+       "disabled": false,
+       "aria": "Download Whisper Base — larger download and memory, about 141.1 megabytes",
+       "rect": [
+        370,
+        4008,
+        192,
+        44
+       ],
+       "context": "Download ~141.1 MB"
+      },
+      {
+       "text": "Download ~465.0 MB",
+       "disabled": false,
+       "aria": "Download Whisper Small — largest download and memory, about 465.0 megabytes",
+       "rect": [
+        580,
+        4121,
+        192,
+        44
+       ],
+       "context": "Download ~465.0 MB"
+      },
+      {
+       "text": "Pair",
+       "disabled": false,
+       "aria": null,
+       "rect": [
+        784,
+        4736,
+        40,
+        21
+       ],
+       "context": "Local network access Allow devices on my home networkplain http on the local network is unencrypted: anyone on this Wi-Fi can read what paired devices send, and the browser blocks the microphone here. The Tailscale path (https) is the private one (docs/22).Pair this device with a PINPIN from the mai"
+      }
+     ],
+     "clips": [],
+     "hscroll": false
+    }
+   ],
+   "findings": [],
+   "whitespaceNameDisabled": true,
+   "junkNameEnabled": true,
+   "continuePoke": {
+    "stillOnPacks": true,
+    "hasToast": false,
+    "toastText": [
+     "Choose a language pack",
+     "Select an installed pack to continue, or skip this and choose the language later in Se"
+    ]
+   },
+   "installedToContinue": true,
+   "wizardFinished": true,
+   "homeHealthy": true,
+   "homeClips": [
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      484,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      591,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      667,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      743,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      819,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      895,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      971,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      1047,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      1123,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Letters",
+     "rect": [
+      453,
+      1199,
+      1,
+      1
+     ],
+     "scrollW": 52,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Words",
+     "rect": [
+      453,
+      1263,
+      1,
+      1
+     ],
+     "scrollW": 48,
+     "clientW": 1
+    },
+    {
+     "tag": "SPAN",
+     "cls": "sr-only",
+     "text": "Words",
+     "rect": [
+      453,
+      1351,
+      1,
+      1
+     ],
+     "scrollW": 48,
+     "clientW": 1
+    }
+   ],
+   "homeHscroll": false,
+   "exitButton": null,
+   "homeAfter": {
+    "hasNextBanner": false,
+    "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nStage 3 of 3\n\nShow the lesson again\nPractice\nWhich one matches?\n\nо\n\na\no\nm\nt\n\nExplain\nPause session\nStop session"
+   },
+   "reviewDueWords": {
+    "clicked": "Review due words",
+    "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nNothing is due for review right now.\n\nReview due words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms",
+    "buttons": [
+     {
+      "text": "Today",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       328,
+       44,
+       68,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Practice",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       400,
+       44,
+       84,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "My Words",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       488,
+       44,
+       98,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Progress",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       589,
+       44,
+       89,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Settings",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       682,
+       44,
+       86,
+       46
+      ],
+      "context": "TodayPracticeMy WordsProgressSettings"
+     },
+     {
+      "text": "Review due words",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       328,
+       385,
+       173,
+       44
+      ],
+      "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Nothing is due for review right now.Review due wordsWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsNothin"
+     },
+     {
+      "text": "Add a word",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       614,
+       576,
+       122,
+       44
+      ],
+      "context": "Nothing mined yet.Add a word here, or keep one you met in a story.Add a word"
+     },
+     {
+      "text": "Review due forms",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       328,
+       813,
+       171,
+       44
+      ],
+      "context": "Form reviewsForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.Review due forms"
+     }
+    ]
+   },
+   "emptyRequiredPoke": {
+    "fieldProbe": {
+     "id": "mine-source",
+     "maxLength": -1,
+     "len": 464
+    },
+    "submitPoke": "clicked-while-disabled",
+    "errorVisible": false,
+    "bodyButtons": [
+     {
+      "text": "Add to my words",
+      "disabled": true,
+      "aria": null,
+      "rect": [
+       328,
+       786,
+       164,
+       44
+      ],
+      "context": "My wordsWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.Nothing is due for review right now.Review due wordsWord or phraseReading (optional)Meaning (optional)Where did you meet it? (citation)Add to my wordsNothin"
+     },
+     {
+      "text": "Add a word",
+      "disabled": false,
+      "aria": null,
+      "rect": [
+       614,
+       977,
+       122,
+       44
+      ],
+      "context": "Nothing mined yet.Add a word here, or keep one you met in a story.Add a word"
+     }
+    ]
+   },
+   "validAdd": {
+    "added": "submit-still-disabled",
+    "wordListed": false,
+    "literalHtml": false,
+    "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nMy words\n\nWords you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nNothing is due for review right now.\n\nReview due words\nWord or phrase\nReading (optional)\nMeaning (optional)\nWhere did you meet it? (citation)\nAdd to my words\n\nNothing mined yet.\n\nAdd a word here, or keep one you met in a story.\n\nAdd a word\nForm reviews\n\nForms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.\n\nReview due forms"
+   }
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,183 @@
+{
+ "h1": [
+  "Practice"
+ ],
+ "h2": [
+  "Which one matches?"
+ ],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n1 of 5 · ~5 min left\n\nStage 2 of 3\n\nShow the lesson again\nPractice\nWhich one matches?\n\na\n\nо\nм\nт\nа\n\nNot quite — the highlighted choice is the right one.\n\nExplain\nContinue to next activity\nPause session\nStop session",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    328,
+    44,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    400,
+    44,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    488,
+    44,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    589,
+    44,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    682,
+    44,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Show the lesson again",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    328,
+    200,
+    204,
+    44
+   ],
+   "context": "Show the lesson again"
+  },
+  {
+   "text": "о",
+   "disabled": true,
+   "aria": null,
+   "rect": [
+    328,
+    408,
+    696,
+    56
+   ],
+   "context": "омта"
+  },
+  {
+   "text": "м",
+   "disabled": true,
+   "aria": null,
+   "rect": [
+    328,
+    471,
+    696,
+    56
+   ],
+   "context": "омта"
+  },
+  {
+   "text": "т",
+   "disabled": true,
+   "aria": null,
+   "rect": [
+    328,
+    537,
+    696,
+    56
+   ],
+   "context": "омта"
+  },
+  {
+   "text": "а",
+   "disabled": true,
+   "aria": null,
+   "rect": [
+    328,
+    602,
+    696,
+    56
+   ],
+   "context": "омта"
+  },
+  {
+   "text": "Explain",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    328,
+    712,
+    92,
+    44
+   ],
+   "context": "Explain"
+  },
+  {
+   "text": "Continue to next activity",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    328,
+    768,
+    223,
+    44
+   ],
+   "context": "PracticeWhich one matches?aомтаNot quite — the highlighted choice is the right one.ExplainContinue to next activity"
+  },
+  {
+   "text": "Pause session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    784,
+    847,
+    121,
+    44
+   ],
+   "context": ""
+  },
+  {
+   "text": "Stop session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    912,
+    847,
+    111,
+    44
+   ],
+   "context": ""
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "url": "http://127.0.0.1:18513/?d=session%2Fstage"
+}

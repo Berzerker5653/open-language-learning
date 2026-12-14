@@ -1,0 +1,63 @@
+{
+ "ru-0.5.6": {
+  "files_compared": 957,
+  "files_identical": 936,
+  "differing_files": [
+   "curriculum/units/113-past-events-04.yaml",
+   "curriculum/units/124-travel-05.yaml",
+   "curriculum/units/125-travel-06.yaml",
+   "curriculum/units/126-travel-07.yaml",
+   "curriculum/units/127-travel-08.yaml",
+   "curriculum/units/165-social-plans-06.yaml",
+   "curriculum/units/300-feelings-01.yaml",
+   "curriculum/units/301-feelings-02.yaml",
+   "curriculum/units/810-a2j-past-day.yaml",
+   "curriculum/units/811-a2j-past-workday.yaml",
+   "lexicon/comparisons.jsonl",
+   "lexicon/experiences.jsonl",
+   "lexicon/messages.jsonl",
+   "lexicon/pastevents.jsonl",
+   "lexicon/routines.jsonl",
+   "lexicon/shopping.jsonl",
+   "lexicon/work.jsonl",
+   "media/labels.jsonl",
+   "media/manifest.jsonl",
+   "media/words.jsonl",
+   "sentences/entries.jsonl"
+  ],
+  "archive_only": [],
+  "head_only": [
+   "lexicon/supply-2026-12-03.jsonl",
+   "sentences/supply-2026-12-03.jsonl"
+  ]
+ },
+ "ja-0.4.13": {
+  "files_compared": 992,
+  "files_identical": 971,
+  "differing_files": [
+   "curriculum/units/170-seasons.yaml",
+   "curriculum/units/180-venues.yaml",
+   "curriculum/units/190-gym.yaml",
+   "curriculum/units/203-getting-along.yaml",
+   "curriculum/units/808-shop-find-item.yaml",
+   "curriculum/units/810-city-send-parcel.yaml",
+   "curriculum/units/812-admin-bill-payment.yaml",
+   "curriculum/units/814-food-reserve-phone.yaml",
+   "curriculum/units/816-body-clinic-phone.yaml",
+   "curriculum/units/818-comm-answer-phone.yaml",
+   "lexicon/admin.jsonl",
+   "lexicon/body.jsonl",
+   "lexicon/formal.jsonl",
+   "lexicon/formal2.jsonl",
+   "lexicon/politics2.jsonl",
+   "lexicon/sports.jsonl",
+   "manifest.yaml",
+   "media/manifest.jsonl",
+   "media/words.jsonl",
+   "sentences/a2-supply-2026-11-30.jsonl",
+   "sentences/entries.jsonl"
+  ],
+  "archive_only": [],
+  "head_only": []
+ }
+}

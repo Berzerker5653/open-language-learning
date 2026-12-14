@@ -1,0 +1,22 @@
+{
+ "packs": {
+  "ru": {
+   "installed": "/home/hunter/.hermes/sim-chains/lts-m12-ru-data/packs/org.openlanguage.ru-ru.reference/0.5.6",
+   "version": "0.5.6",
+   "text_files": 959,
+   "rows": 5516,
+   "wav_from_disk": 5513,
+   "wav_from_archive": 3,
+   "strays": 0
+  },
+  "ja": {
+   "installed": "/home/hunter/.hermes/sim-chains/lts-m12-ja-data/packs/org.openlanguage.ja-jp.reference/0.4.17",
+   "version": "0.4.17",
+   "text_files": 992,
+   "rows": 5350,
+   "wav_from_disk": 5350,
+   "wav_from_archive": 0,
+   "strays": 0
+  }
+ }
+}

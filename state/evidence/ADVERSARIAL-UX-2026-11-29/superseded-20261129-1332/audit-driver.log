@@ -1,0 +1,130 @@
+20:29:15 serve up for 1920x1080 data=/home/hunter/.hermes/cache/scratch/lts-uxaudit-1920x1080-okxqQh
+20:29:15 dump 1920x1080-01b-name-whitespace buttons=1 clips=0 hscroll=false
+20:29:15 shot 1920x1080-01b-name-whitespace
+20:29:16 shot 1920x1080-01c-name-junk
+20:29:16 dump 1920x1080-01c-name-junk buttons=1 clips=1 hscroll=false
+20:29:16 shot 1920x1080-02-name
+20:29:16 click "Create local profile" -> Create local profile
+20:29:16 shot 1920x1080-03-packs
+20:29:16 dump 1920x1080-03-packs buttons=5 clips=0 hscroll=false
+20:29:16 click "Continue" -> Continue
+20:29:17 shot 1920x1080-03b-continue-poked
+20:29:17 click RU-row Install
+20:30:44 shot 1920x1080-04-installed
+20:30:44 click "Continue" -> Continue
+20:30:44 shot 1920x1080-05-mic
+20:30:44 dump 1920x1080-05-mic buttons=2 clips=0 hscroll=false
+20:30:44 click "Skip for now" -> Skip for now
+20:30:44 click "Skip for now" -> Skip for now
+20:30:48 shot 1920x1080-06-home
+20:30:48 dump 1920x1080-06-home buttons=20 clips=12 hscroll=false
+20:30:48 click "Start" -> Start · 5 activities · ~5 min
+20:30:49 shot 1920x1080-07-session-open
+20:30:49 dump 1920x1080-07-session-open buttons=8 clips=0 hscroll=false
+20:30:49 dump 1920x1080-08-01-activity buttons=8 clips=0 hscroll=false
+20:30:49 shot 1920x1080-08-01-activity
+20:30:49 click "Start practicing" -> Start practicing
+20:30:50 dump 1920x1080-08-02-activity buttons=13 clips=0 hscroll=false
+20:30:50 shot 1920x1080-08-02-activity
+20:30:51 shot 1920x1080-08-02-activity-graded
+20:30:51 dump 1920x1080-08-03-activity buttons=14 clips=0 hscroll=false
+20:30:51 shot 1920x1080-08-03-activity
+20:30:52 shot 1920x1080-08-03-activity-graded
+20:30:52 click "Continue to next activity" -> Continue to next activity
+20:30:53 dump 1920x1080-08-04-activity buttons=6 clips=0 hscroll=false
+20:30:53 shot 1920x1080-08-04-activity
+20:30:54 shot 1920x1080-08-04-activity-graded
+20:30:54 click "Continue to next activity" -> NO-MATCH
+20:30:54 click "Continue" -> NO-MATCH
+20:30:54 click "Next" -> NO-MATCH
+20:30:54 shot 1920x1080-09-session-end
+20:30:54 dump 1920x1080-09-session-end buttons=13 clips=0 hscroll=false
+20:30:54 click "Back to plan" -> NO-MATCH
+20:30:54 click "End session" -> NO-MATCH
+20:30:54 click "Finish" -> NO-MATCH
+20:30:54 click "Done" -> NO-MATCH
+20:30:55 shot 1920x1080-10-home-after
+20:30:55 dump 1920x1080-11-nav buttons=13 clips=0 hscroll=false
+20:30:55 click "My Words" -> My Words
+20:30:56 shot 1920x1080-12-mywords
+20:30:56 dump 1920x1080-12-mywords buttons=8 clips=0 hscroll=false
+20:30:56 click "Progress" -> Progress
+20:30:57 shot 1920x1080-13-progress
+20:30:57 dump 1920x1080-13-progress buttons=5 clips=0 hscroll=false
+20:30:57 click "Settings" -> Settings
+20:30:58 shot 1920x1080-14-settings
+20:30:58 dump 1920x1080-14-settings buttons=28 clips=0 hscroll=false
+20:30:58 click "My Words" -> My Words
+20:30:58 click "Add" -> Add a word
+20:30:59 shot 1920x1080-15-add-form-open
+20:30:59 shot 1920x1080-16-add-abused
+20:31:00 shot 1920x1080-17-add-after-submit
+20:31:00 dump 1920x1080-17-add-after-submit buttons=9 clips=1 hscroll=false
+20:31:00 click "Settings" -> Settings
+20:31:01 shot 1920x1080-18-settings-full
+20:31:01 pass 1920x1080 done
+20:31:02 serve up for 1366x768 data=/home/hunter/.hermes/cache/scratch/lts-uxaudit-1366x768-qJYRl3
+20:31:02 dump 1366x768-01b-name-whitespace buttons=1 clips=0 hscroll=false
+20:31:02 shot 1366x768-01b-name-whitespace
+20:31:03 shot 1366x768-01c-name-junk
+20:31:03 dump 1366x768-01c-name-junk buttons=1 clips=1 hscroll=false
+20:31:03 shot 1366x768-02-name
+20:31:03 click "Create local profile" -> Create local profile
+20:31:03 shot 1366x768-03-packs
+20:31:03 dump 1366x768-03-packs buttons=5 clips=0 hscroll=false
+20:31:03 click "Continue" -> Continue
+20:31:04 shot 1366x768-03b-continue-poked
+20:31:04 click RU-row Install
+20:32:23 shot 1366x768-04-installed
+20:32:23 click "Continue" -> Continue
+20:32:23 shot 1366x768-05-mic
+20:32:23 dump 1366x768-05-mic buttons=2 clips=0 hscroll=false
+20:32:23 click "Skip for now" -> Skip for now
+20:32:24 click "Skip for now" -> Skip for now
+20:32:27 shot 1366x768-06-home
+20:32:27 dump 1366x768-06-home buttons=20 clips=12 hscroll=false
+20:32:27 click "Start" -> Start · 5 activities · ~5 min
+20:32:28 shot 1366x768-07-session-open
+20:32:28 dump 1366x768-07-session-open buttons=8 clips=0 hscroll=false
+20:32:28 dump 1366x768-08-01-activity buttons=8 clips=0 hscroll=false
+20:32:28 shot 1366x768-08-01-activity
+20:32:28 click "Start practicing" -> Start practicing
+20:32:29 dump 1366x768-08-02-activity buttons=13 clips=0 hscroll=false
+20:32:29 shot 1366x768-08-02-activity
+20:32:30 shot 1366x768-08-02-activity-graded
+20:32:30 dump 1366x768-08-03-activity buttons=14 clips=0 hscroll=false
+20:32:30 shot 1366x768-08-03-activity
+20:32:31 shot 1366x768-08-03-activity-graded
+20:32:31 click "Continue to next activity" -> Continue to next activity
+20:32:32 dump 1366x768-08-04-activity buttons=6 clips=0 hscroll=false
+20:32:32 shot 1366x768-08-04-activity
+20:32:33 shot 1366x768-08-04-activity-graded
+20:32:33 click "Continue to next activity" -> NO-MATCH
+20:32:33 click "Continue" -> NO-MATCH
+20:32:33 click "Next" -> NO-MATCH
+20:32:33 shot 1366x768-09-session-end
+20:32:33 dump 1366x768-09-session-end buttons=13 clips=0 hscroll=false
+20:32:33 click "Back to plan" -> NO-MATCH
+20:32:33 click "End session" -> NO-MATCH
+20:32:33 click "Finish" -> NO-MATCH
+20:32:33 click "Done" -> NO-MATCH
+20:32:34 shot 1366x768-10-home-after
+20:32:34 dump 1366x768-11-nav buttons=13 clips=0 hscroll=false
+20:32:34 click "My Words" -> My Words
+20:32:35 shot 1366x768-12-mywords
+20:32:35 dump 1366x768-12-mywords buttons=8 clips=0 hscroll=false
+20:32:35 click "Progress" -> Progress
+20:32:35 shot 1366x768-13-progress
+20:32:35 dump 1366x768-13-progress buttons=5 clips=0 hscroll=false
+20:32:35 click "Settings" -> Settings
+20:32:36 shot 1366x768-14-settings
+20:32:36 dump 1366x768-14-settings buttons=28 clips=0 hscroll=false
+20:32:36 click "My Words" -> My Words
+20:32:37 click "Add" -> Add a word
+20:32:38 shot 1366x768-15-add-form-open
+20:32:38 shot 1366x768-16-add-abused
+20:32:39 shot 1366x768-17-add-after-submit
+20:32:39 dump 1366x768-17-add-after-submit buttons=9 clips=1 hscroll=false
+20:32:39 click "Settings" -> Settings
+20:32:40 shot 1366x768-18-settings-full
+20:32:40 pass 1366x768 done

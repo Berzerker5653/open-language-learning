@@ -1,0 +1,17 @@
+=== vitest run | JA-MEDIA-BAKE-001 lane gate | 2026-12-13T17:02:51-07:00 ===
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  87 passed (87)
+      Tests  747 passed (747)
+   Start at  17:02:51
+   Duration  9.43s (tests 45%, transform 25%, environment 18%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 5.39s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+VITEST_EXIT=0

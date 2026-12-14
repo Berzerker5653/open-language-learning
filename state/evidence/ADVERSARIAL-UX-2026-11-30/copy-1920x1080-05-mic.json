@@ -1,0 +1,140 @@
+{
+ "h1": [
+  "Choose a language pack"
+ ],
+ "h2": [],
+ "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\n\nCould not install that pack: pack has 1 validation error(s); fix before build (first: 260 audio-addressable item(s) have no media manifest row, so the app has no audio to play for them and nothing synthesizes at read time (ADR-0024): ru.lex.supply.compare.dorogo, ru.lex.supply.compare.ekonomiya, ru.lex.supply.compare.otlichatsya, ru.lex.supply.compare.padenie, ru.lex.supply.compare.prochnost, ru.lex.supply.compare.razvitie, ru.lex.supply.compare.sravnivat, ru.lex.supply.compare.sredniy (first 8 shown); regenerate with scripts/generate-pack-audio.py)\n\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstall\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nThe install did not complete, so nothing was changed. Press Install again to retry this pack, select a different pack, or locate a pack file from this device — Continue unlocks once a pack is installed.\n\nContinueSkip for now",
+ "buttons": [
+  {
+   "text": "Install",
+   "disabled": false,
+   "aria": "Install Japanese Reference Pack (ja-JP)",
+   "rect": [
+    1316,
+    545,
+    86,
+    44
+   ],
+   "context": "Install"
+  },
+  {
+   "text": "Install",
+   "disabled": false,
+   "aria": "Install Russian Reference Pack (ru-RU)",
+   "rect": [
+    1316,
+    614,
+    86,
+    44
+   ],
+   "context": "Install"
+  },
+  {
+   "text": "Install",
+   "disabled": false,
+   "aria": "Install Esperanto — original demo (unreviewed) (eo)",
+   "rect": [
+    1316,
+    683,
+    86,
+    44
+   ],
+   "context": "Install"
+  },
+  {
+   "text": "Continue",
+   "disabled": true,
+   "aria": null,
+   "rect": [
+    493,
+    929,
+    106,
+    44
+   ],
+   "context": "WelcomeLanguageMicrophoneStartCould not install that pack: pack has 1 validation error(s); fix before build (first: 260 audio-addressable item(s) have no media manifest row, so the app has no audio to play for them and nothing synthesizes at read time (ADR-0024): ru.lex.supply.compare.dorogo, ru.lex"
+  },
+  {
+   "text": "Skip for now",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    599,
+    929,
+    131,
+    44
+   ],
+   "context": "WelcomeLanguageMicrophoneStartCould not install that pack: pack has 1 validation error(s); fix before build (first: 260 audio-addressable item(s) have no media manifest row, so the app has no audio to play for them and nothing synthesizes at read time (ADR-0024): ru.lex.supply.compare.dorogo, ru.lex"
+  }
+ ],
+ "inputs": [
+  {
+   "tag": "INPUT",
+   "id": "",
+   "type": "radio",
+   "placeholder": "",
+   "label": "Japanese Reference Pack (ja-JP, made by us, still being checked)",
+   "rect": [
+    518,
+    558,
+    18,
+    18
+   ]
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "type": "radio",
+   "placeholder": "",
+   "label": "Russian Reference Pack (ru-RU, made by us, still being checked)",
+   "rect": [
+    518,
+    627,
+    18,
+    18
+   ]
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "type": "radio",
+   "placeholder": "",
+   "label": "Esperanto — original demo (unreviewed) (eo, volunteer-made, we have not checked it)",
+   "rect": [
+    518,
+    696,
+    18,
+    18
+   ]
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "type": "file",
+   "placeholder": "",
+   "label": null,
+   "rect": [
+    493,
+    798,
+    312,
+    26
+   ]
+  }
+ ],
+ "clips": [],
+ "hscroll": false,
+ "legibility": {
+  "smallest": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "under13": 0,
+  "total": 51,
+  "under44Count": 0,
+  "under44": []
+ },
+ "url": "http://127.0.0.1:18503/"
+}

@@ -1157,7 +1157,7 @@
 {"id": "ru.lex.housing.vedro", "words": [{"w": "ведро", "s": 0.0, "e": 0.7}]}
 {"id": "ru.lex.housing.vorota", "words": [{"w": "ворота", "s": 0.0, "e": 0.68}]}
 {"id": "ru.lex.housing.zatopit", "words": [{"w": "затопить", "s": 0.0, "e": 1.68}]}
-{"id": "ru.lex.instructions.akkuratno", "words": [{"w": "а́ккуратно", "s": 0.0, "e": 0.94}]}
+{"id": "ru.lex.instructions.akkuratno", "words": [{"w": "аккура́тно", "s": 0.0, "e": 1.44}]}
 {"id": "ru.lex.instructions.bbumaga", "words": [{"w": "бума́га", "s": 0.0, "e": 0.64}]}
 {"id": "ru.lex.instructions.chast", "words": [{"w": "часть", "s": 0.0, "e": 0.36}]}
 {"id": "ru.lex.instructions.dalee", "words": [{"w": "да́лее", "s": 0.0, "e": 0.3}]}
@@ -2289,7 +2289,6 @@
 {"id": "ru.lex.routines.vsegda", "words": [{"w": "всегда́", "s": 0.0, "e": 0.615}]}
 {"id": "ru.lex.routines.vstavat", "words": [{"w": "встава́ть", "s": 0.0, "e": 1.06}]}
 {"id": "ru.lex.routines.vstrechat", "words": [{"w": "встреча́ть", "s": 0.0, "e": 1.24}]}
-{"id": "ru.lex.routines.vykhodnye", "words": [{"w": "выхо́дные", "s": 0.0, "e": 1.82}]}
 {"id": "ru.lex.routines.zavtra", "words": [{"w": "за́втра", "s": 0.0, "e": 0.42}]}
 {"id": "ru.lex.routines.zavtrak", "words": [{"w": "за́втрак", "s": 0.0, "e": 0.592}]}
 {"id": "ru.lex.routines.zavtrakat", "words": [{"w": "за́втракать", "s": 0.0, "e": 0.68}]}
@@ -4817,3 +4816,4 @@
 {"id": "ru.sent.b2.u564", "words": [{"w": "Это", "s": 0.0, "e": 0.32}, {"w": "смесь.", "s": 0.32, "e": 1.22}]}
 {"id": "ru.sent.cp.p08", "words": [{"w": "Она́", "s": 0.0, "e": 0.3}, {"w": "принима́ет", "s": 0.64, "e": 1.06}, {"w": "душ", "s": 1.06, "e": 1.48}, {"w": "у́тром.", "s": 1.48, "e": 2.04}]}
 {"id": "ru.sent.cp.p27", "words": [{"w": "Пти́цы", "s": 0.0, "e": 0.82}, {"w": "пою́т", "s": 0.82, "e": 2.16}, {"w": "на", "s": 2.16, "e": 2.22}, {"w": "заре́.", "s": 2.22, "e": 3.54}]}
+{"id": "ru.lex.routines.vykhodnye", "words": [{"w": "выходны́е", "s": 0.0, "e": 1.12}]}

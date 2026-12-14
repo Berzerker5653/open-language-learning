@@ -1,0 +1,53 @@
+{
+ "h1": [
+  "Your data stays on this device"
+ ],
+ "h2": [],
+ "body": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nYour data stays on this device\n\nNo account required. Everything stays on this device.\n\nNo account, no sign-up, no network required. Profiles are local.\nYour answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.\nThe microphone is optional. You can skip it now and enable it later; skipping never blocks progress.\nWith the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and see a clear notice on screen.\nYou can export or delete your local profile data at any time.\nYour name (local only)\nCreate local profile\n\nType a name for the profile on this device, then Create unlocks it. The name stays on this machine.",
+ "buttons": [
+  {
+   "text": "Create local profile",
+   "disabled": true,
+   "aria": null,
+   "rect": [
+    493,
+    523,
+    179,
+    44
+   ],
+   "context": "WelcomeLanguageMicrophoneStartYour data stays on this deviceNo account required. Everything stays on this device.No account, no sign-up, no network required. Profiles are local.Your answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.The m"
+  }
+ ],
+ "inputs": [
+  {
+   "tag": "INPUT",
+   "id": "profile-name",
+   "type": "text",
+   "placeholder": "e.g. Alex",
+   "label": "Your name (local only)",
+   "rect": [
+    493,
+    463,
+    384,
+    44
+   ]
+  }
+ ],
+ "clips": [],
+ "hscroll": false,
+ "legibility": {
+  "smallest": [
+   14,
+   14,
+   14,
+   14,
+   15,
+   15
+  ],
+  "under13": 0,
+  "total": 16,
+  "under44Count": 0,
+  "under44": []
+ },
+ "url": "http://127.0.0.1:18503/"
+}

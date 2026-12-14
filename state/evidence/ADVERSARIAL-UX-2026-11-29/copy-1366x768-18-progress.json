@@ -1,0 +1,81 @@
+{
+ "h1": [
+  "What you can do now"
+ ],
+ "h2": [
+  "Your time here",
+  "What changed",
+  "What to do next",
+  "Your memory, by the numbers",
+  "How well your scheduled material is holding",
+  "Capabilities you are building",
+  "Recorded detail"
+ ],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n2 of 5 · ~4 min left\n\nYour time here\n\n1 day with learning so far\n·\n0 units completed\n\nThese are memories, not targets: nothing here resets, expires, or counts against you.\n\nWhat you can do now\n\nNothing has been used well enough yet for this app to say you can do it. That claim comes from practice, not from time spent here.\n\nWhat changed\n\nNothing you have learned is close to being forgotten.\n\nThis is what the recorded evidence says today; capability state stays the authority, and the gentle counts on this page are memory, not measurement.\n\nWhat to do next\n\nNext up: Recognize and copy every printed Cyrillic letter and read the stress mark. — the plan names the activities that lead there.\n\nYour memory, by the numbers\n\nAll of it is local data from your own practice — one learner's worth (n=1). These are instruments for reading your memory, not a grade or a certificate.\n\n1 card is due today · about 1 minute of review\nHow well your scheduled material is holding\nGetting started — no scheduled material in this band yet\nA1 — no scheduled material in this band yet\nA2 — no scheduled material in this band yet\nB1 — no scheduled material in this band yet\nB2 — no scheduled material in this band yet\n\n1 of the last 84 days had practice.\n\n0 writing attempts this week\n· 0 unique dictionary words\nCapabilities you are building\n\nEach goal grows per modality from what you can actually do — reading does not imply speaking. Goals open as their prerequisites are met. Band names are reference levels, not certificates or exam claims.\n\nGetting started — 6 goals, not started\nA1 — 9 goals, not started\nA2 — 10 goals, not started\nB1 — 13 goals, not started\nB2 — 22 goals, not started\nRecorded detail\n\nThe numbers behind those answers: what you practiced, which skill it trains, the state on record, and how sure the record is. Each skill grows independently — reading does not imply speaking.\n\nWHAT YOU PRACTICED\tSKILL\tSTATE\tCONFIDENCE\nA\tRecognize the script\tintroduced\t12%",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    328,
+    44,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    400,
+    44,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    488,
+    44,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    589,
+    44,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    682,
+    44,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "url": "http://127.0.0.1:18500/?d=progress%2Fsession%2Fstage"
+}

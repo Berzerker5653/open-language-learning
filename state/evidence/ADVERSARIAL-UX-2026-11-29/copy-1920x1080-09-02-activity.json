@@ -1,0 +1,171 @@
+{
+ "h1": [
+  "Practice"
+ ],
+ "h2": [
+  "Which one matches?"
+ ],
+ "body": "Skip to main content\nOpen Language Learning Platform\nToday\nPractice\nMy Words\nProgress\nSettings\n\n1 of 5 · ~5 min left\n\nStage 2 of 3\n\nShow the lesson again\nPractice\nWhich one matches?\n\nа\n\no\nm\nt\na\n\nExplain\nPause session\nStop session",
+ "buttons": [
+  {
+   "text": "Today",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1012,
+    8,
+    68,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Practice",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1084,
+    8,
+    84,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "My Words",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1172,
+    8,
+    98,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Progress",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1274,
+    8,
+    89,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Settings",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1367,
+    8,
+    86,
+    46
+   ],
+   "context": "TodayPracticeMy WordsProgressSettings"
+  },
+  {
+   "text": "Show the lesson again",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    468,
+    164,
+    204,
+    44
+   ],
+   "context": "Show the lesson again"
+  },
+  {
+   "text": "o",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    468,
+    370,
+    984,
+    56
+   ],
+   "context": "omta"
+  },
+  {
+   "text": "m",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    468,
+    435,
+    984,
+    56
+   ],
+   "context": "omta"
+  },
+  {
+   "text": "t",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    468,
+    501,
+    984,
+    56
+   ],
+   "context": "omta"
+  },
+  {
+   "text": "a",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    468,
+    566,
+    984,
+    56
+   ],
+   "context": "omta"
+  },
+  {
+   "text": "Explain",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    468,
+    638,
+    92,
+    44
+   ],
+   "context": "Explain"
+  },
+  {
+   "text": "Pause session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1212,
+    717,
+    121,
+    44
+   ],
+   "context": ""
+  },
+  {
+   "text": "Stop session",
+   "disabled": false,
+   "aria": null,
+   "rect": [
+    1341,
+    717,
+    111,
+    44
+   ],
+   "context": ""
+  }
+ ],
+ "inputs": [],
+ "clips": [],
+ "hscroll": false,
+ "url": "http://127.0.0.1:18500/?d=session%2Fstage"
+}
