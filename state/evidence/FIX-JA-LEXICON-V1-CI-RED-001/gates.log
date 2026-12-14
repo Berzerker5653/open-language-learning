@@ -223,3 +223,47 @@ no media, no CI file touched (`git show --stat` on the code commit is 2 python f
    and no learner-visible byte changed — so no republish is implied by this card.
 
 ## 6. Acceptance 3 — first CI run where step 14 passes and steps 15-20 execute
+
+Run 49307758291 (push event, headSha 8d01295a34b56c52de91cb9cb3223df67b926d2d,
+2026-12-14T14:21:13Z), schemas job 151716725032, job conclusion **success**.
+Per-step conclusions of the python tail, read back with
+
+    gh run view 49307758291 --json jobs
+      --jq '.jobs[] | select(.name=="schemas") | .steps[] | ...'   # numbers/names/conclusions verbatim:
+
+    14. Run python scripts/check_ja_lexicon.py => success
+    15. Run python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py' => success
+    16. Run python -m unittest discover -s scripts -p 'test_qa_stories.py' => success
+    17. Run python tools/audit_content_templates.py languages/ja-JP languages/ru-RU => success
+    18. Run python -m unittest discover -s tools -p 'test_audit_content_templates.py' => success
+    19. Run python tools/audit_learner_copy.py => success
+    20. Run python -m unittest discover -s tools -p 'test_audit_learner_copy.py' => success
+
+Contrast with the discovery run 49298169193 (schemas job 151683051586, sha f419bc7a):
+step 14 `failure`, steps 15-20 enumerated but SKIPPED behind fail-fast. This is the first
+green for step 14 in the scan window and the first time steps 15-20 ever executed in CI.
+
+Job-level failures elsewhere in run 49307758291 (rust-test shards, desktop-smoke,
+rust-conformance all die at "Restore reference-pack audio (published archives)"; security
+at "JS dependency audit") are pre-existing, unrelated to this card (published-archive
+audio drift is an owner-gated republish topic; the JS audit is the security lane), and the
+schemas job — the python gate leg this card exists to re-enable — is fully green including
+step 5 validate_handoff --require-explicit-ledger-records.
+
+## 7. Close (controller run 2, 2026-12-14)
+
+- Decision stands: H1 rejected / H2 accepted (sections 2-4). Re-verified at close:
+  `git diff f419bc7a..HEAD -- scripts/check_ja_lexicon.py | grep ALLOW` -> zero +/- lines
+  (allow-list untouched); pack data untouched (code commit stat: 2 python files).
+- Close battery re-run at HEAD 8d01295a (controller, this run):
+  - `.venv/bin/python scripts/check_ja_lexicon.py` exit 0; `python3` (system 3.14.9) exit 0;
+    identical output both: 4 verb-rule violations, 4 allow-listed, 0 hard.
+  - `python3 -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'` 13/13 OK.
+  - `python3 tools/validate_handoff.py --require-explicit-ledger-records` PASSED (14473 files).
+- Landed: code c95375bc, evidence 8d01295a, ledger commit labelled
+  `ledger(FIX-JA-LEXICON-V1-CI-RED-001)` (this gates.log section ships in it). main, pushed.
+- Section 5 said the two follow-ups were "follow-up card filed" — measured at close they
+  were NOT yet on the board (dead run wrote the claim before creating them). This close
+  creates them: (1) ci.sh never mirrors check_ja_lexicon.py/test_ja_lexicon_check.py
+  (grep at close: no match — the local runner still skips the ja lexicon gate);
+  (2) suru-vs POS taxonomy, section 2e (~37 supply + 6 curated rows).
