@@ -101,3 +101,107 @@ When t_fed2ce66 completes:
 4. Ledger close: ROADMAP record + optional_tasks entry, task-state entry
    (done), KANBAN row, notes Close section; validate_handoff green.
 5. Evidence-append + ledger-close commits; kanban_complete with shas.
+
+## 7. RUN 2 (2026-12-14, board t_bab3cbca run 2) — acceptance leg 2 MET
+
+Both run-1 blockers are closed upstream: FIX-RU-LINT-STRESS-MARKS-001
+(t_fed2ce66, code 21d21350) cleared `lint languages/ru-RU`, and
+FIX-SEC-AUDIT-SERDE-001 (t_32232701, code d6d6a291 + e2ecb78f) cleared the
+final security stage. Resume-recipe step 1 re-measured before anything else:
+  - main carries 8578a3ea (the ci.sh edit) — `git merge-base --is-ancestor`
+    ancestor check, and 21d21350 / d6d6a291 / e2ecb78f likewise ancestors.
+  - `cargo run -q -p lts-langpack-cli -- lint languages/ru-RU` at this tree:
+    `lint: 0 error(s), 0 warning(s)`, exit 0 (14.6 s wall).
+
+### 7a. One full local `bash scripts/ci.sh` run, unmodified, at a clean tree
+
+Run as systemd user unit `lts-ja-mirror-cish` (script
+`~/.hermes/cache/scratch/lts-ja-mirror-cish.sh`) so the battery outlives the
+worker session; the repo's own `scripts/ci.sh` was invoked verbatim, no gate
+edited, no section reordered, `SKIP_PACK_AUDIO` unset, repo venv.
+  - started: 2026-12-14T12:31:14-07:00
+  - finished: 2026-12-14T12:48:10-07:00  (16 m 56 s wall from the two log
+    timestamps above; cargo artifacts warm from FIX-SEC-AUDIT-SERDE-001's
+    run, whose handoff metadata recorded 27 m 42 s for its own battery —
+    that figure is quoted from the parent handoff, not re-measured here)
+  - HEAD: 1f251d1f2a2ea9323abe237a102b31f8916f5fdb
+  - git status --short: 0 dirty paths
+  - outcome (log lines 4615-4616): `CI OK` then `CI_SH_EXIT=0` — every section
+    of the local mirror passed, including the run-1 blocker:
+
+```
+   10| == packs: media (gitignored bulk audio; parity with the CI restore step) ==
+   11| media already valid: languages/ja-JP
+   12| media already valid: languages/ru-RU
+  ...
+  (schemas section marker at line 4084; security section marker at line 4600)
+4615| CI OK
+4616| CI_SH_EXIT=0
+```
+
+The run-1 blocker is gone inside the run itself: the conformance section
+(log lines 1133-1177) reports `lint: 0 error(s), 0 warning(s)` on the ru-RU leg
+at line 1152, and `lexicon_stress_missing` appears 0 times in the whole 4617-
+line log (run 1 died on 128 of them).
+
+### 7b. The two ja-lexicon steps executing green (the leg-2 excerpt)
+
+`scripts/ci.sh` does not echo its command lines, so the two steps are
+identified by three facts that hold simultaneously in this log:
+  1. `scripts/check_ja_lexicon.py` prints its own signature line (its `main()`
+     prints `<pack>: N verb-rule violation(s) (M allow-listed, K hard)`),
+     log line 4132 — `4 verb-rule violation(s) (4 allow-listed, 0 hard)`.
+     The script returns 1 iff K > 0, so `0 hard` is its exit-0 proof.
+  2. Position: that print sits between test_voice_guard's block (`Ran 12 tests in 0.001s` at
+     line 4129) and the next block, exactly where ci.sh lines 129-130 place the
+     two invocations, and the block right after it is test_qa_stories.
+  3. Test counts measured live against the discover patterns in this tree:
+     `unittest discover -s scripts -p 'test_ja_lexicon_check.py'` = 15 tests
+     (15 dots at line 4139, `Ran 15 tests in 0.200s / OK` at line 4141), and
+     `-p 'test_qa_stories.py'` = 5 tests (5 dots at line 4144, `Ran 5 tests in 0.680s / OK` at
+     line 4146). Across the whole schemas section the `Ran` counts are 5, 8, 8, 8, 11, 12, 13, 15, 17, 25, 27, 37 —
+     15 and 5 each appear exactly once, so the sandwich around the
+     ja-lexicon print is unique and cannot be another suite.
+Plus `set -euo pipefail` (ci.sh:3): the run reaching `CI OK` at line 4615 is
+itself proof that neither invocation exited non-zero — a failing gate would
+have aborted the script there rather than continuing to the security stage.
+
+```
+ 4129| Ran 12 tests in 0.001s
+ 4130| 
+ 4131| OK
+ 4132| /home/hunter/game-dev/LTS/languages/ja-JP: 4 verb-rule violation(s) (4 allow-listed, 0 hard)
+ 4133|   [ALLOWED] ja.lex.city.todokedemasu [city.jsonl:28] V2 romaji 'todokeru' not derivable from slug 'todokedemasu' (gloss {'en-US': ['to deliver; to register']})
+ 4134|   [ALLOWED] ja.lex.health.kuukimasu [health.jsonl:43] V2 romaji 'suimasu' not derivable from slug 'kuukimasu' (gloss {'en-US': ['to breathe']})
+ 4135|   [ALLOWED] ja.lex.leisure.miimasu [leisure.jsonl:28] V2 romaji 'mimasu' not derivable from slug 'miimasu' (gloss {'en-US': ['to watch; to look at']})
+ 4136|   [ALLOWED] ja.lex.transport.norimasu [transport.jsonl:11] V2 romaji 'norikomu' not derivable from slug 'norimasu' (gloss {'en-US': ['to get on; to board']})
+ 4137|   report-only loanword orthography drift (long-vowel mark in non-katakana script): 184 row field(s)
+ 4138|     first 5: ['ja.lex.art2.maketto', 'ja.lex.art2.maketto', 'ja.lex.city2.danbooru', 'ja.lex.communication.mail', 'ja.lex.communication.mail']
+ 4139| ...............
+ 4140| ----------------------------------------------------------------------
+ 4141| Ran 15 tests in 0.200s
+ 4142| 
+ 4143| OK
+ 4144| .....
+ 4145| ----------------------------------------------------------------------
+ 4146| Ran 5 tests in 0.680s
+ 4147| 
+ 4148| OK
+```
+
+### 7c. Mirror fidelity re-checked at this tree (not changed)
+
+`scripts/ci.sh` lines 129-130 hold the two invocations (comment block 126-128),
+immediately before the `test_qa_stories.py` line at 132. `.github/workflows/
+ci.yml` runs the same two steps at lines 400-401, between `test_new_pack.py`
+(396) and `test_qa_stories.py` (405). ci.sh additionally carries two
+local-only suites (`test_derive_kanji_radicals`, `test_voice_guard`) between
+test_new_pack and the ja steps — pre-existing and out of scope — so the
+mirror is faithful in the property that matters: in both runners the two ja
+steps run, and they run before qa_stories.
+
+### 7d. SIM hook
+
+One harness/tooling entry appended to `~/.hermes/sim/lts.md` at run 1
+(honest partial); the close confirmation is appended by this run because it
+adds a new observed fact — the local runner now enforces the ja-lexicon gate.

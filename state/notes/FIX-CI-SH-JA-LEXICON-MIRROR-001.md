@@ -78,3 +78,43 @@ This card existed on the board from the parent's close (t_60c9a32f created it
 via kanban_create); the repo ledger record (ROADMAP + task-state + KANBAN row)
 is deferred to the close at resume, matching the board-only follow-up shape of
 the parent's sibling card t_41101980.
+## Close (run 2, 2026-12-14, board t_bab3cbca) — DONE
+
+The dependency cleared: FIX-RU-LINT-STRESS-MARKS-001 (t_fed2ce66) landed the 128
+stress marks at source (code 21d21350) and FIX-SEC-AUDIT-SERDE-001 (t_32232701)
+re-pinned the serde crates (d6d6a291, e2ecb78f), so for the first time the local
+mirror could reach the end of its own battery.
+
+Acceptance, all three legs measured:
+
+1. `scripts/ci.sh` carries the two invocations and nothing else — shipped at
+   8578a3ea (ci.sh +5/-0), re-confirmed an ancestor of the close HEAD and
+   re-read at the tree (lines 129-130, immediately before `test_qa_stories.py`
+   at line 132).
+2. `bash -n scripts/ci.sh` clean; one full local `bash scripts/ci.sh` run at a
+   clean tree (HEAD 1f251d1f, 0 dirty paths) reached `CI OK` / `CI_SH_EXIT=0`.
+   Both ja-lexicon steps executed green inside it — the gate's own signature
+   print (`4 verb-rule violation(s) (4 allow-listed, 0 hard)`, log line 4132)
+   followed by its pin suite `Ran 15 tests / OK` (line 4141), sandwiched
+   uniquely between test_voice_guard (12) and test_qa_stories (5). Full
+   attribution method and the verbatim excerpt: section 7b of the card
+   `gates.log`; the whole battery log is banked beside it as `ci-sh-run.log`.
+3. `validate_handoff.py --require-explicit-ledger-records` green at the close
+   tree; ledger closed here (ROADMAP record + `execution_scope.optional_tasks`
+   entry, task-state done, KANBAN row, this Close section). No publish, no tag,
+   no version bump, nothing pushed by this lane.
+
+Doctrine kept: no gate, schema, pin file or pack data touched; no section
+reordered to manufacture the excerpt — the blocker was waited out through its
+own card exactly as the run-1 handoff specified.
+
+Status at this commit: legs 1-3 are met and closed. One honesty note for the
+reviewer: `scripts/ci.sh` does not echo its command lines, so section 7b
+identifies the two steps by three facts that hold at once in the same run
+(the gate's own signature print, its unique position in the section, and
+unittest `Ran` counts measured live against the discover patterns - 15 and 5
+each occur exactly once) plus `set -euo pipefail` and the run reaching `CI OK`.
+That is inferential rather than a command trace. A `bash -x` battery run would
+be the command-name-level upgrade; it is not needed for acceptance and was not
+spent this run - any card wanting it should re-run the battery under `bash -x`
+and append the excerpt as section 8.
