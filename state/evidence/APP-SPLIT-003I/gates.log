@@ -1,0 +1,105 @@
+APP-SPLIT-003I — extract the next measured pure-move wiring slice from App.tsx
+Worker: kanban t_861e19da, 2026-12-14. Pick-by-measurement per card and contract
+state/notes/APP-SPLIT-003I.md.
+
+== Measurement (re-measured this run, base 85566bcd; card's stated numbers
+   verified, not trusted) ==
+Before: apps/desktop/src/App.tsx = 3658 lines (wc -l at 85566bcd).
+After:  apps/desktop/src/App.tsx = 3592 lines  (-66).
+New module: apps/desktop/src/app/scenario-wiring.ts (237 lines).
+The card's creation-time measurement (3658 at d6d6a291) still holds at this
+base: the 003I-era commits after d6d6a291 touched no desktop source.
+
+Candidate clusters were ranked by MOVABLE statement lines (top-level statements
+inside App() in the family's span, excluding hooks/effects, which App must keep,
+and excluding 3-4-line delegating wrappers an earlier slice already left):
+
+  scenario           (8 handlers)              122 movable   <- CHOSEN
+  story/reader       (7 handlers + 1 effect)   112 movable   (span holds a useEffect; splits)
+  progress+writing   (4 handlers)              111 movable   (two surfaces in one span)
+  placement          (3 handlers)              102 movable
+  settings/audio-dev (13 handlers)               95 movable   (already the settingsWiringDeps surface)
+  pack/catalog       (8 statements)             90 movable   (6 members already thin pack-wiring wrappers)
+  kanji              (4 handlers)                84 movable
+  shadowing          (4 handlers)                57 movable
+
+Chosen: the scenario session family — the largest still-pure-move cluster, and
+also the most isolated one (its six state slots are read/written by nothing
+outside the cluster; the surface is contiguous in the file). Wiring only; the
+`<ScenarioPanel .../>` JSX block was NOT touched.
+
+== Slice ==
+Moved to apps/desktop/src/app/scenario-wiring.ts behind ScenarioWiringDeps
+(inv, profileId, scenarioActive + the six setters + narrow setRoute):
+  openScenarios, startScenario, attemptScenario, supportScenario,
+  recoveryScenario, transferScenario, transferAnswerScenario, finishScenario.
+App.tsx keeps every hook (all six scenario useState slots, the route state, the
+serve-probe `inv` memo) and one hoisted delegating wrapper per handler.
+
+== Pure-move verification ==
+Reproducible: `python3 state/evidence/APP-SPLIT-003I/verify_pure_move.py 85566bcd`
+(output: pure-move-proof.txt; exit 0). It compares each moved body against
+`git show 85566bcd:apps/desktop/src/App.tsx`, ignoring only the injected deps
+destructure and the uniform 2-space dedent: 8/8 bodies EXACT modulo dedent
+(prettier re-wrapped zero body lines) and whitespace-identical; all 8 App.tsx
+wrappers are one-line delegations; zero scenario engine-command strings remain
+inline in App.tsx.
+Note for the record: the first revision of that script reported a false MISMATCH
+on 4 handlers — its destructure scan was offset by multi-line signatures. The
+bug was in the proof tool, not the tree; the fixed script above is what is
+committed, and an independent scratch implementation agreed 8/8 before the fix.
+
+== TDZ race check (pitfall 1, APP-SPLIT-003C) ==
+scenarioWiringDeps is built in App() after every referenced binding is in scope
+(scenario state at the component head, `inv` after the serve-probe slice). The
+wrappers are hoisted `function` declarations read at call time. Call sites of
+the eight handlers in App.tsx: the `<ScenarioPanel>` props, the hub-card
+onScenario prop, and openMode's `case "scenarios"`. Grep of App.tsx effects: no
+useEffect or boot IIFE calls any of them, so no effect can read the bundle
+before assignment. Full vitest suite (incl. journeys) green.
+
+== Test-tree sweep (pitfall 2) ==
+- grep over src/**/*.test.ts(x), src/journeys/ and packages/ for all 8 handler
+  names, all 6 state names and all 6 setter names: the only match outside
+  App.tsx is rtl-direction.test.tsx, which builds its own ScenarioView fixture
+  and renders <ScenarioPanel> directly — that surface was not moved, and the
+  test stayed green untouched.
+- No source-text pin covers any moved handler (12 test files read App.tsx as
+  text; none mention the scenario identifiers), so NOTHING was re-pinned and no
+  pin was weakened. No test asserts an App.tsx line count or file size.
+- No journey drives the scenario surface: the only journey mentions of
+  scenario_attempt / scenario_finish / scenario_transfer_answer are the
+  free-speaking and free-writing WRITE_COMMANDS negative lists (commands that
+  must NOT be invoked). Runtime coverage of the moved bodies therefore rests on
+  the byte-identity proof plus tsc, stated honestly.
+- No module outside App.tsx called any moved function (all were App-local
+  closures); the new module is imported only by App.tsx.
+
+== Gates (lane tier only; no Rust touched, so no cargo gate) ==
+npx tsc --noEmit                     PASS exit 0 (apps/desktop/src/app/
+                                     scenario-wiring.ts confirmed present in
+                                     the program via --listFiles)
+npx vitest run  (apps/desktop)       PASS 87 files / 747 tests, one checkpoint
+                                     (identical file/test counts to the 003H
+                                     baseline — no test lost or skipped)
+npx eslint on the two touched files  PASS exit 0
+npx prettier --check the two files   PASS (prettier --write applied to the new
+                                     module only; App.tsx was already clean)
+cargo fmt / clippy / test            n/a — no Rust in this diff
+python3 tools/validate_handoff.py
+    --require-explicit-ledger-records  PASS exit 0 — 'HANDOFF VALIDATION PASSED
+                                     (14478 data files checked)', run with the
+                                     ledger flip in the tree. 7 WARNs, proven
+                                     pre-existing: the same WARN set (identical
+                                     diff) is emitted at code commit 9a46faf7 in
+                                     a detached worktree, so this lane added
+                                     none.
+
+== SIM ==
+Pure product-code card (apps/ only) — no ~/.hermes/sim/lts.md entry per the
+sim hook rule.
+
+== Commits ==
+code:    9a46faf7 refactor(desktop): move scenario wiring out of App.tsx (APP-SPLIT-003I)
+evidence: this record's commit (state/evidence/APP-SPLIT-003I/)
+ledger:   task-state + tasks/KANBAN.md row, separate ledger commit

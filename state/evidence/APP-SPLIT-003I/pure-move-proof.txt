@@ -1,0 +1,24 @@
+base: 85566bcd
+App.tsx lines before (wc -l equivalent): 3658
+App.tsx lines now  (wc -l equivalent): 3592
+handler                 orig  new  exact_modulo_dedent  ws_equal
+openScenarios              13   13  True                True
+startScenario               9    9  True                True
+attemptScenario            13   13  True                True
+supportScenario            13   13  True                True
+recoveryScenario           14   14  True                True
+transferScenario           16   16  True                True
+transferAnswerScenario     13   13  True                True
+finishScenario             15   15  True                True
+
+wrapper openScenarios -> await runOpenScenarios(scenarioWiringDeps);
+wrapper startScenario -> await runStartScenario(scenarioWiringDeps, scenarioId);
+wrapper attemptScenario -> await runAttemptScenario(scenarioWiringDeps, intent);
+wrapper supportScenario -> await runSupportScenario(scenarioWiringDeps, level);
+wrapper recoveryScenario -> await runRecoveryScenario(scenarioWiringDeps, recoveryId);
+wrapper transferScenario -> await runTransferScenario(scenarioWiringDeps, variantId);
+wrapper transferAnswerScenario -> await runTransferAnswerScenario(scenarioWiringDeps, answer);
+wrapper finishScenario -> await runFinishScenario(scenarioWiringDeps);
+engine cmds still inline in App.tsx: []
+
+RESULT: PURE MOVE PROVEN
