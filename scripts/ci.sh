@@ -123,6 +123,8 @@ fi
 .venv/bin/python -m unittest discover -s scripts -p 'test_new_pack.py'
 .venv/bin/python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
 .venv/bin/python -m unittest discover -s scripts -p 'test_voice_guard.py'
+# FIX-JA-STORIES-QA-BAND-001 pins: story band resolution + loud script-skip.
+.venv/bin/python -m unittest discover -s scripts -p 'test_qa_stories.py'
 # READER-FLOW-001 off-pack slice: unit tests + committed-slice integrity
 # (provenance-pinned sha256; the raw kaikki input is not committed).
 .venv/bin/python -m unittest discover -s scripts -p 'test_build_aux_lexicon.py'

@@ -399,6 +399,10 @@ jobs:
       # (LEARNER-REVIEW-M1-001 D-009) must never re-enter the lexicon.
       - run: python scripts/check_ja_lexicon.py
       - run: python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+      # FIX-JA-STORIES-QA-BAND-001 pins: band-resolution (explicit key, id-segment
+      # fallback, unknown_band net) and the loud non-Cyrillic script-skip in
+      # tools/qa_stories.py must stay merge-gated (wired by FIX-QA-STORIES-CI-WIRING-001).
+      - run: python -m unittest discover -s scripts -p 'test_qa_stories.py'
       # R12: counted template repetition in the shipped packs, plus the
       # auditor's own invariants. A count is a review input, not a claim about
       # teaching quality.
