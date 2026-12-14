@@ -5386,6 +5386,30 @@ tasks:
   - "gate integrity tested hardest: the sections_skipped mechanism is script-keyed not name-keyed, loud in output, structural and band-resolution checks stay active for ja, and a Cyrillic pack still runs the pymorphy3 sections (reviewer positive control)"
   - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract (the reviewer fixes no code)"
   required_for_desktop_1_0: false
+- id: FIX-QA-STORIES-CI-WIRING-001
+  milestone: M12
+  priority: P2
+  title: The qa_stories pin tests pass locally but no CI job runs them - wire one discover line into scripts/ci.sh and the ci.yml python job
+  dependencies:
+  - FIX-JA-STORIES-QA-BAND-001
+  read_first:
+  - state/notes/FIX-QA-STORIES-CI-WIRING-001.md
+  acceptance:
+  - "scripts/ci.sh and .github/workflows/ci.yml each carry one discover line for scripts/test_qa_stories.py mirroring the sibling script-test invocations, and nothing else changes"
+  - "the local repo-venv leg is green 5/5 and the next CI schemas-job run shows the new step executing, with the run id and step excerpt banked in the card gates.log"
+  required_for_desktop_1_0: false
+- id: FIX-JA-LEXICON-V1-CI-RED-001
+  milestone: M12
+  priority: P1
+  title: The ja lexicon verb gate check_ja_lexicon.py fails 67 V1 rows and has never been green in CI within the scan window, so the fail-fast python job skips every gate behind it
+  dependencies: []
+  read_first:
+  - state/notes/FIX-JA-LEXICON-V1-CI-RED-001.md
+  acceptance:
+  - "python3 scripts/check_ja_lexicon.py exits 0 locally under both the repo venv and system python, with the evidence for all 67 V1 rows (per row, or per class with a per-file table) recorded in the card gates.log"
+  - "scripts/test_ja_lexicon_check.py stays green, and where V1 is narrowed it gains a positive-control test proving the original -masu corruption class still violates - no allow-list padding and no rule relaxation without dictionary evidence"
+  - "a CI schemas-job run shows check_ja_lexicon passing AND the steps behind it executing (test_ja_lexicon_check, test_qa_stories, audit_content_templates, audit_learner_copy), with the run id and the step excerpt banked in the card gates.log"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -5664,4 +5688,6 @@ execution_scope:
   - FIX-M9-JA-ZERO-SURFACE-001
   - ASR-LANE-REPROVISION-BOSGAME-001
   - REVIEW-FIX-JA-STORIES-QA-BAND-001
+  - FIX-QA-STORIES-CI-WIRING-001
+  - FIX-JA-LEXICON-V1-CI-RED-001
   public_publication_authorized: false
