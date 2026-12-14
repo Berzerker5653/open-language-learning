@@ -108,3 +108,16 @@ card's new evidence/notes files, committed separately as evidence/ledger).
 
 RESUME POINT — filled at ledger step; the command is
 `python3 tools/validate_handoff.py --require-explicit-ledger-records` from repo root.
+
+```
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+  WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record   (pre-existing,
+  WARN also carried for PLAT-002/ADV-001/WEB-001 at the FIX-RU-LINT-STRESS-MARKS-001 close)
+  HANDOFF VALIDATION PASSED (14477 data files checked)                            exit 0
+```
+
+Ledger files touched by this close: `tasks/ROADMAP.yaml` (card block + optional_tasks pairing),
+`state/task-state.json` (entry added, +12 lines, whole-file json round-trip — 0 pre-existing
+\uXXXX escapes verified first), `tasks/KANBAN.md` (row after ru-lint-stress). Code 0c900b9a,
+evidence d70a6f6e.
+

@@ -3,6 +3,18 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "FIX-JA-SURU-VS-POS-TAXONOMY-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-14",
+      "notes": "DONE 2026-12-14 (board t_41101980). Decision with dictionary evidence: NO new POS value - JMdict tag vs = noun or participle which takes the aux. verb suru, so the vs class label is noun, and the EDICT glossing rule confirms noun form / gerund gloss / no suru in the headword. Measured census (jmdict-simplified 3.6.2, over all 4435 lexicon rows): 1083 rows match a vs headword; 1027 already noun, 38 verb = the only outliers (37 in supply-2026-12-03-ja2.jsonl + ja.lex.rel.yori-modosu); 0/4435 rows carry suru in any form or reading; each of the 38 ids lives in exactly one shard. Surface policy: taught surface stays the noun stem WITHOUT suru, supplied by sentence content (corpus shows なかなおりします / 深呼吸をしてから / 継続を解約する). Disposition: 38 rows verb->noun (37 POS-only - their glosses were already nominal), ja.lex.rel.yori-modosu also gloss to reconcile -> reconciliation; making up, being friends again (its own JMdict glosses) with notes signed. Forms/readings/romaji/audio untouched for all 38 - verified 38/38 manifest text equals declared reading and disk sha256 equals manifest sha256, so no re-bake and no ASR run (acceptance 2 clause vacuous with proof banked in gates.log 3). Test gain: VsClassDisposition, suite 13->15, pins noun labels + kana form==reading (the invariant V1 no longer scopes after the relabel) + no lexeme surface carries suru. Parent card 2e correction banked: only 1 curated vs row - 届く/入る/拾う/効く/含む are godan verbs (JMdict 1457200/1465590/1332570/1591100/1216880). 87 verb-labeled rows lacking a headword all end in ます - polite forms are not headwords, not a defect. Gates at lane: check_ja_lexicon exit 0 both interpreters (4 allow-listed, 0 hard, ALLOW byte-identical); suite 15/15 both interpreters; lint languages/ja-JP 0 error 0 warning; cargo test -p lts-langpack all targets ok; qa_stories 20 stories 0 FAIL + 5 pins OK; audit_content_templates + pins and audit_learner_copy (0 findings) + 25 pins all exit 0. Code 0c900b9a, evidence d70a6f6e. No publish, no tag, no version bump (ja manifest 0.4.18, catalog pin 0.4.13 untouched). Follow-up filed on the board: generalize the kana form==reading check beyond verb rows (exactly 1 non-verb offender measured - ja.lex.edu.kachou form かいちょう vs reading かちょう - needs its own dictionary adjudication).",
+      "evidence": [
+        "state/notes/FIX-JA-SURU-VS-POS-TAXONOMY-001.md",
+        "state/evidence/FIX-JA-SURU-VS-POS-TAXONOMY-001/gates.log",
+        "state/evidence/FIX-JA-SURU-VS-POS-TAXONOMY-001/decision.md",
+        "state/evidence/FIX-JA-SURU-VS-POS-TAXONOMY-001/disposition-38.md"
+      ]
+    },
     "FIX-RU-LINT-STRESS-MARKS-001": {
       "status": "done",
       "attempts": 2,
