@@ -1,9 +1,9 @@
-# ASR-LANE-REPROVISION-BOSGAME-001 — status (2026-12-14 ~01:10 MST)
+# ASR-LANE-REPROVISION-BOSGAME-001 — status: DONE (chain complete + verified 2026-12-14 ~05:20 MST)
 
-**Chain RUNNING on BOSGAME, unit `lts-asr-m12-r1` (user aih). DO NOT re-run, DO NOT touch the lane (`~/lts-qa`), DO NOT kill the unit.** The run is resumable; a duplicate launch would double-compute and race the same output files.
+The BOSGAME whisper.cpp ASR lane was re-provisioned post-Arch-reinstall and the month-12 ASR tail ran to completion.
 
-- Lane was freshly re-provisioned post-Arch-reinstall (whisper.cpp build + ggml-large-v3-turbo.bin + pykakasi venv + espeak-ng + jmdict + pack copies); launch gate green — see `state/evidence/ASR-LANE-REPROVISION-BOSGAME-001/gates.log` Leg 1 (pilot-20 CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0, 20/20 landed).
-- Results land on BOSGAME: `~/lts-qa/lts-m12/asr-ru.jsonl` (expect 1,537 rows) and `~/lts-qa/lts-m12/asr-ja.jsonl` (expect 1,998 rows). Full logs: `asr-ru-full.log` / `asr-ja-full.log` beside them.
-- Follow progress: `ssh bosgame "bash -lc 'wc -l ~/lts-qa/lts-m12/asr-ru.jsonl ~/lts-qa/lts-m12/asr-ja.jsonl'"` or the unit journal (`journalctl --user -u lts-asr-m12-r1`).
-- ETA chain complete ≈ 2026-12-14 03:15 MST (measured ≈1,900 rows/hr on 8 workers).
-- M11 ok-rate baseline for comparison: ru 99.85% (1344/1346), ja 93.29% (1627/1744).
+- Provisioning + launch gate: see `state/evidence/ASR-LANE-REPROVISION-BOSGAME-001/gates.log` Legs 0-1 (md5 gate green vs scripts.md5; pilot-20 CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0; chain on user unit `lts-asr-m12-r1`, never re-run — finished naturally, unit inactive, 0 residual procs measured at close).
+- Completion verified by LANDED ROW COUNTS (not the CHAIN_DONE marker): asr-ru.jsonl 1,537/1,537 and asr-ja.jsonl 1,998/1,998, id-set identity vs the banked id files (`state/evidence/LEARNER-REVIEW-M12-001/sim/asr-ids-{ru,ja}.txt`), zero duplicates, zero shortfall.
+- ok-rates (parsed from jsonl rows, never the summary print): **ru 100.00% (1537/1537) vs M11 99.85% (1344/1346); ja 93.24% (1863/1998) vs M11 93.29% (1627/1744)** — same model (ggml-large-v3-turbo) + same gate (md5-pinned), directly comparable. Mismatch composition + ja-on-trust posture in gates.log Leg 2.
+- Results banked in the evidence dir: asr-{ru,ja}.jsonl, asr-{ru,ja}-full.log, m12-nonok-{ru,ja}.txt (ru 0 ids, ja 135 ids).
+- Lane posture: `~/lts-qa/lts-m12` on BOSGAME holds the same outputs, untouched; lane free for reuse.

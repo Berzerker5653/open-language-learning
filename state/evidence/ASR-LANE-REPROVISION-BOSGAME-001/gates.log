@@ -1,4 +1,4 @@
-# ASR-LANE-REPROVISION-BOSGAME-001 — launch-gate log (board t_2710cb5f)
+# ASR-LANE-REPROVISION-BOSGAME-001 — launch-gate + completion log (board t_2710cb5f)
 
 ## Leg 0 — lane provisioning (2026-12-14 ~00:55 MST, BOSGAME = ssh bosgame, user aih, Arch, 32 cores)
 
@@ -39,3 +39,32 @@ Provisioned:
 - M11 ru: 1344/1346 ok = 99.85%
 - M11 ja: 1627/1744 ok = 93.29%
 Model identical (ggml-large-v3-turbo), gate identical (qa-asr.py md5 97effccf0dce9a80902c0b11549dffe9) — M12 rates are directly comparable.
+
+## Leg 2 — chain completion + ok-rates (2026-12-14 ~05:20 MST, successor verification per acceptance rule: LANDED ROW COUNTS, not CHAIN_DONE)
+
+Live lane state (measured): unit lts-asr-m12-r1 `inactive`, 0 residual generate-pack-audio/qa-asr procs.
+Journal (informational): RU_DONE 1537, JA_DONE 1998, CHAIN_DONE_M12; 2h28m58s wall, 14.5G peak.
+LANDED ROW COUNTS (the acceptance test): asr-ru.jsonl = 1,537 / banked 1,537; asr-ja.jsonl = 1,998 / banked 1,998.
+  ID-set identity verified, not just counts: unique ids = 1,537 / 1,998, zero duplicates,
+  missing-vs-bank = 0, extra-vs-bank = 0 for both packs (python set-diff vs sim/asr-ids-{ru,ja}.txt).
+  Shortfall = 0 -> no id-per-clip accounting needed; no re-run / relaunch happened.
+
+OK-RATES (parsed from the copied jsonl rows, status=="ok" via .get() — never the summary print):
+| pack | M12 ok/rows      | M12 rate | M11 baseline (recomputed from banked jsonl) |
+|------|------------------|----------|---------------------------------------------|
+| ru   | 1537/1537        | 100.00%  | 1344/1346 = 99.85% (recomputed match)       |
+| ja   | 1863/1998        | 93.24%   | 1627/1744 = 93.29% (recomputed match)       |
+Model identical (ggml-large-v3-turbo) + gate identical (qa-asr.py md5 97effccf0dce9a80902c0b11549dffe9, md5-gate-enforced) -> rates directly comparable to M11.
+ru 100.00% = first fully-clean ru ASR month (M11's 2 failures retired with the stress fixes).
+ja 93.24% is statistically indistinguishable from M11's 93.29% (-0.05 pp) — lane re-provision did NOT degrade the ja baseline.
+
+ja mismatch composition (135 = 103 fold-ratio MISMATCH on short lex/contrast clips + 31 duration-suspect + 1 vocalization-run),
+all single-word clip classes = the documented TTS/ASR failure zone (turbo on short kana clips). Per owner audio-QA policy
+(human audition is Russian-only; ja accepted on trust) these are RECORDED, not repaired. Id list: m12-nonok-ja.txt (135 lines).
+ru nonok file written empty for symmetry (m12-nonok-ru.txt, 0 lines).
+Known qa-asr.py summary crash reproduced on the ja leg (KeyError 'ratio' sorting duration-suspect rows without ratio) —
+documented pitfall; per-row jsonl was already fsynced before the crash, row counts above are complete.
+
+Artifacts copied into this evidence dir: asr-ru.jsonl (1537), asr-ja.jsonl (1998), asr-ru-full.log, asr-ja-full.log,
+m12-nonok-ru.txt (0), m12-nonok-ja.txt (135).
+LANE POSTURE: results stay at ~/lts-qa/lts-m12 on BOSGAME (untouched); unit not re-run; lane free for reuse.

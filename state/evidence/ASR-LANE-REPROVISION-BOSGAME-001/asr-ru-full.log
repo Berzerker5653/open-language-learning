@@ -1,0 +1,8 @@
+audit start: 1537 rows x 8 workers -> asr-ru.jsonl
+... 250/1537 checked
+... 500/1537 checked
+... 750/1537 checked
+... 1000/1537 checked
+... 1250/1537 checked
+... 1500/1537 checked
+checked=1537 passed=1537 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
