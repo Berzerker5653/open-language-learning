@@ -142,19 +142,91 @@ time of writing: "== rust: format ==" PASS, "== rust: clippy ==" PASS
 (Finished dev profile in 1m 10s), "== packs: media ==" both packs already
 valid, "== rust: test ==" running.
 
-If this section is still a placeholder, fill it with exactly:
-  grep -E '^== |^CI_EXIT' state/evidence/FIX-SEC-AUDIT-SERDE-001/ci-sh-run.log
-  tail -40 state/evidence/FIX-SEC-AUDIT-SERDE-001/ci-sh-run.log
-  systemctl --user is-active lts-sec-audit-cish
-and, if a stage failed, the first error block above the failure (never a bare
-tail of the window — capture with grep -E '^error' -A14).
+RESULT — appended at close, sections 1-5 above left exactly as written
+================================================================================
+The battery ran 11:02:14 -> 11:29:56 (27m42s wall, 2h27m CPU, 23 GB peak) and
+printed `CI OK`; the wrapper recorded CI_EXIT=0. Full 4925-line log banked as
+ci-sh-run.log. Every stage in ci.sh order:
+
+  == rust: format ==            cargo fmt --all --check                  PASS
+  == rust: clippy ==            cargo clippy --workspace --all-targets
+                                --no-default-features -- -D warnings     PASS
+                                (Finished dev profile in 1m 10s; the whole log
+                                contains ZERO lines matching ^warning or ^error
+                                with a : or [ - measured grep count 0)
+  == packs: media ==            ja-JP + ru-RU "media already valid" (verify-only,
+                                no download)
+  == rust: test ==              cargo test --workspace --no-default-features
+                                69 test binaries: 654 passed, 0 failed,
+                                3 ignored; zero `test result: FAILED` lines
+  == packs: conformance ==      ja-JP, ru-RU, examples/eo-community,
+                                examples/ar-ma, tools/pack-templates/example-pack
+                                every langpack-cli summary line reads
+                                0 error(s), 0 warning(s):
+                                  5 x lint, 4 x test, 2 x each of
+                                  audit-curriculum / audit-lexicon /
+                                  audit-licenses / audit-sources,
+                                  validate(scaffold): 0 error(s), 0 warning(s)
+                                plus non-fatal info[] records
+                                (media_item_without_reading, unused_source)
+  == web: install ==            pnpm install --frozen-lockfile
+  == web: fmt:check ==          "All matched files use Prettier code style!"
+  == web: typecheck ==          6 x tsc --noEmit across the workspace
+  == web: lint ==               eslint, clean
+  == web: test ==               vitest: Test Files 87 passed (87),
+                                Duration 11.30s (two packages legitimately report
+                                "No test files found, exiting with code 0")
+  == web: build ==              vite build clean
+  == schemas/handoff ==         validate_handoff --require-explicit-ledger-records
+                                + 12 python suites, each "Ran N tests" followed
+                                by OK (12 OK lines; largest Ran 37 tests in
+                                512.530s)
+  == security ==                cargo audit --deny warnings CLEAN (572 crate
+                                dependencies scanned, no findings block) -
+                                measured against the PRUNED 7-entry allow-list
+                                from commit e2ecb78f, i.e. the stricter config;
+                                gitleaks: 1597 commits scanned, ~5.72 GB,
+                                "no leaks found"
+
+  CI OK                         CI_EXIT=0
+
+Provenance note, stated plainly: the unit's journal line reads
+"battery started ... HEAD=9ea70474" because the battery was launched before the
+lockfile commit existed. It measured the WORKING TREE, whose Cargo.lock was
+byte-identical to commit d6d6a291; the audit.toml prune (e2ecb78f) landed
+mid-battery and was therefore already in force for the security stage that ran
+at the end, and the ledger edits were in the tree before the schemas stage ran
+(my own earlier standalone validate_handoff run at that same content also
+passed). No stage was run against a tree that differs from what is committed.
+
+Acceptance 2 needs NO failure-set baseline comparison: nothing red, so there is
+no set to diff against the pre-bump baseline. serde_json 1.0.157 is a patch line
+and produced zero API drift - no source file was touched by this card.
+
+Acceptance 3 is met by CI OK directly; no "next distinct blocker" had to be
+filed. Note for the REL-001 lane, unchanged by this card and NOT fixed here
+(out of scope): the published-archive media drift still reds the CI
+audio-restore step upstream - locally ci.sh skips that download because both
+reference packs verify green against the on-disk audio.
 
 ================================================================================
 6. validate_handoff + gate-integrity statement
 ================================================================================
-(append at close)
+python3 tools/validate_handoff.py --require-explicit-ledger-records, run from
+the repo root on this card's tree with the venv interpreter:
+
+  HANDOFF VALIDATION PASSED (14477 data files checked)     exit 0
+
+  WARN lines are all pre-existing and belong to other cards: one fixture
+  (examples/minimal-language-pack, manifest-only onboarding) and four optional
+  tasks with no explicit ledger record (AI-001, PLAT-002, ADV-001, WEB-001,
+  STORY-LISTEN-001). This card's own record is explicit and its evidence paths
+  all exist.
 
 Gate integrity: no test, gate script, workflow or lint rule was edited,
 weakened, reordered or skipped on this card. The only config change is the
 removal of one proven-dead advisory id from the allow-list, which makes the
-gate stricter, and its proof is section 4.
+gate stricter, and its proof is section 4. No advisory id was added. scripts/
+ci.sh and .github/workflows/ci.yml were not touched. No publish, no tag, no
+version bump, and no push - the branch is ahead of origin/main by this card's
+commits pending owner go.
