@@ -1,0 +1,83 @@
+# REVIEW-FIX-QA-STORIES-CI-WIRING-001 — reviewer verify log
+# reviewer: hermes-default (ai-assisted) — runs 2026-12-14, repo HEAD at start 230acefd
+
+## 1. Syntax + local legs (reviewer-run, repo venv Python 3.14.10 / system 3.14.9)
+REVIEWER VERIFY RUN — REVIEW-FIX-QA-STORIES-CI-WIRING-001 — 2026-12-14T11:58:14-07:00 — HEAD 230acefd
+== bash -n scripts/ci.sh ==
+exit=0
+== ci.sh leg (repo venv) ==
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.668s
+
+OK
+exit=0
+== ci.yml leg string, system python3 ==
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.214s
+
+FAILED (failures=5)
+exit=1
+
+## 2. Rename probe (scratch worktree at HEAD, git worktree remove after)
+== PROBE A: module renamed away (pattern matches zero files) ==
+-- venv python --
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+exit=5
+-- system python3 --
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+exit=5
+== PROBE B: module present but import-time broken ==
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1
+
+## 3. Same probe, 3.12 minor (CI runner is CPython 3.12.16; uv-fetched 3.12.13 toolchain, empty scripts/ dir)
+== PROBE A (3.12 minor, uv-fetched): zero-match discover ==
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+exit=5
+Python 3.12.13
+
+## 4. CI evidence re-derivation (gh api; step tables AND whole-run job tables, never job conclusions)
+run 49298169193 head f419bc7a (lane commit): schemas job 151683051586 failure;
+  step 14 completed/failure :: Run python scripts/check_ja_lexicon.py
+  step 16 completed/skipped :: Run python -m unittest discover -s scripts -p 'test_qa_stories.py'  (lane's enumerated-but-skipped claim CONFIRMED)
+run 49307758291 head 8d01295a: schemas job 151716725032; step 16 completed/success; step-16 log: 'Ran 5 tests in 0.830s' OK
+run 49311460517 head 482e78b7: schemas job 151729844185; step 16 completed/success; step-16 log: 'Ran 5 tests in 0.912s' OK
+run 49316082328 head d1148f35 (close commit): schemas job 151746356736; step 16 completed/success; step-16 log: 'Ran 5 tests in 0.819s' OK
+runner interpreter in all three: 'Successfully set up CPython (3.12.16)'
+
+WHOLE-RUN JOB TABLES (run-level conclusion = failure in ALL THREE; every lane claim was job-scoped):
+run 49307758291: web OK, schemas OK, rust-static OK, platform-compile(macos,windows) OK,
+  desktop-smoke FAIL, rust-conformance FAIL, security FAIL, rust-test(1..4) FAIL, platform-bundles skipped
+run 49311460517: web OK, schemas OK, rust-static OK, platform-compile x2 OK,
+  desktop-smoke FAIL, security FAIL, rust-conformance FAIL, rust-test(1..4) FAIL, platform-bundles skipped
+run 49316082328: web OK, schemas OK, rust-static OK, platform-compile x2 OK,
+  desktop-smoke FAIL, security FAIL, rust-conformance FAIL, rust-test(1..4) FAIL, platform-bundles skipped
+
+pre-lane control: run 49293928506 head 2c56e3cb -> schemas job 151668423808, steps matching /qa_stories/: ABSENT
+  (the pin ran in neither CI enumeration before f419bc7a — lane premise confirmed)
+
+## 5. Hygiene greps (reviewer)
+git show f419bc7a: 2 files, 6 insertions, 0 deletions (ci.yml +4, ci.sh +2)
+git log f419bc7a~1..ce69e21a -- tools/qa_stories.py scripts/test_qa_stories.py schemas/ languages/ -> EMPTY
+git log -p state/evidence/FIX-QA-STORIES-CI-WIRING-001/gates.log | grep -c 0.963 -> 0 (drift never committed; final text 0.912 matches job log)
+grep -n 'continue-on-error|allow:' .github/workflows/ci.yml -> none; grep -n '|| true' scripts/ci.sh -> none
+scripts/ci.sh:3 = 'set -euo pipefail'; CI steps ran under 'shell: /usr/bin/bash -e {0}'
