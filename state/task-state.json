@@ -4725,6 +4725,20 @@
         "state/evidence/FIX-M9-CONTENT-JA-001/asr-regate.jsonl",
         "state/evidence/FIX-M9-CONTENT-JA-001/verify-grep.txt"
       ]
+    },
+    "AUDIT-RU-STRESS-TABLE-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-14",
+      "notes": "CLOSED 2026-12-14 board t_cc30c6e3. Full audit of the RU stress-paradigm table print that minted 2 of the 16 M12 fix claims: swept every surface the gate walks (5,687 stress-marked tokens; agree 5,046 / silent 614 / noisy 27 = 8 distinct bases: стоит, полка(premise), хлеба, сахара, голоса, ряды, устав, шире, лесу) and adjudicated each against ru.wiktionary inflection paradigms (accessed 2026-12-14; gramota.ru returned 429 all session, so the two SOURCE DISPUTE rows carry the gramota citation from the verified sidecar). VERDICTS: no table entry misstates its Zalizniak source (every print traced via placement_heads: сахара[[4]]=proper noun, хлеба[[3]] quoted by кроха, ряды[[4]] by сдваивать/вздваивать, стоит[[3]] by свеча) so the table was NOT edited — the defect is that a STRING-index print was consumed as a lexeme+form dictionary verdict. The card's полka premise is REFUTED by measurement ([[2]] is по́лка per convention п1о2л3к4а5 and the page's own senses). The стоит case is two-directional: standing стои́т [4] is correct and unverifiable from this source, while the COST verb is stem-stressed (ru.wiktionary стоить: стою́/стои́шь/сто́ит/сто́ят) making ru.lex.shopping.stoit + ru.sent.cp.p34 genuine wrong-stress rows -> FIX-RU-STRESS-STOIT-COST-001 (board child, media mirrors + re-bake implicated). Latent hazard recorded: M12-D-002/M12-D-003 fix rows contradict the repo's own cited sidecar rows — re-adjudicate before any FIX lane touches them. Landed: docstring placement-convention section, --explain/--lemma verdict classes (CORROBORATED / SIDEWAY_LICENSED / NOT_IN_TABLE / UNVERIFIABLE_VERB_PERSONAL_FORM / TABLE_CONTRADICTS + usable_as_correction_evidence), unverifiable_verb hoisted to module level (gate and explain share one rule), test_check_ru_stress_paradigm.py gains audit_units + TestRUStressParadigm. Gates: venv unittest -v Ran 3 OK; full battery incl --check PASS 0 new violations (tokens 5,687 SUPPORTED 4977/UNVERIFIED 623/SUSPECT 45/VERIFIED 42); system python fails only on the pre-existing pymorphy3 import (env artifact). No pack content touched.",
+      "evidence": [
+        "state/notes/AUDIT-RU-STRESS-TABLE-001.md",
+        "state/evidence/AUDIT-RU-STRESS-TABLE-001/mismatch-table.md",
+        "state/evidence/AUDIT-RU-STRESS-TABLE-001/findings.md",
+        "state/evidence/AUDIT-RU-STRESS-TABLE-001/gates.log",
+        "state/evidence/AUDIT-RU-STRESS-TABLE-001/sweep.jsonl",
+        "state/evidence/AUDIT-RU-STRESS-TABLE-001/sweep.py"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

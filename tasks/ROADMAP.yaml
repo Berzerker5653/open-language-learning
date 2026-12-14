@@ -5270,6 +5270,21 @@ tasks:
   - "qa_stories --pack languages/ru-RU stays 20 stories 0 FAIL with byte-identical banding (the id third segment stays the fallback when no band key is set)"
   - "the vocab and stress sections run only on Cyrillic-bearing packs and record a named sections_skipped NOTE elsewhere, with regression pins green under scripts/test_qa_stories.py via the repo venv"
   required_for_desktop_1_0: false
+- id: AUDIT-RU-STRESS-TABLE-001
+  milestone: M12
+  priority: P1
+  title: RU stress-paradigm table prints read as dictionary verdicts manufacture false-positive fix claims - placement convention documented, adjudication made self-explaining, audited bases pinned by test
+  dependencies:
+  - LEARNER-REVIEW-M12-001
+  read_first:
+  - state/notes/AUDIT-RU-STRESS-TABLE-001.md
+  - state/evidence/AUDIT-RU-STRESS-TABLE-001/mismatch-table.md
+  acceptance:
+  - "every stress-marked token the gate walks is classified against the table and the full mismatch enumeration lands in state/evidence/AUDIT-RU-STRESS-TABLE-001/ (base | pack row | table | source | verdict), each mismatch adjudicated against a citable primary source with URL and access date"
+  - "the placement convention (metric, accent-carrier set, and what a print is NOT) is documented in scripts/check-ru-stress-paradigm.py, and --explain prints the gate's own verdict class so a lane cannot mistake a placement for a dictionary verdict"
+  - "python3 -m unittest scripts/test_check_ru_stress_paradigm.py -v green under the repo venv with the full battery output in gates.log, asserting the audited bases' placements against the audited sources"
+  - "no table entry corrected and no pack content edited in this lane: source fidelity stays with the dictionary, content defects go to their own FIX card"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -5541,4 +5556,5 @@ execution_scope:
   - SUPPLY-CADENCE-OPS-001
   - FIX-M11-RU-ZERO-SURFACE-001
   - FIX-JA-STORIES-QA-BAND-001
+  - AUDIT-RU-STRESS-TABLE-001
   public_publication_authorized: false
