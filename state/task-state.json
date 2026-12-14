@@ -58,6 +58,20 @@
         "state/evidence/FIX-M11-CONTENT-RU-001/ledger-close-t_f185d44d.md"
       ]
     },
+    "FIX-M11-RU-ZERO-SURFACE-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-14",
+      "notes": "CLOSED 2026-12-14 board t_c1070a80. Every M11-D-021/022 HEAD hit proven to be provenance-note quotation text (forms/readings + both clip re-takes already correct since ff18cc08; wavs disk-sha-verified vs manifest, sim/media-rows-check.json). Fix commit e38dbdae retires the byte string from the lexicon instructions annotation (meaning preserved, fix-records.md citation added); evidence commit 69e3d160 carries the 5-leg green gate battery + sha-verified zero-surface re-scan (published 0.5.6 73da897b: 4+4 physical, matches M12; post-fix HEAD: instructions 0/0, manifest 1+1). Residue = two manifest notes quotations (clip ids ru.lex.instructions.akkuratno + ru.lex.routines.vykhodnye), no re-bake needed, handed to the republish window (REL-001 row updated). Card-named check-pack-data.py does not exist in this repo; the real battery run is recorded in gates.log NOTE. No manifest row rewritten; no publish, no tag.",
+      "evidence": [
+        "state/evidence/FIX-M11-RU-ZERO-SURFACE-001/gates.log",
+        "state/evidence/FIX-M11-RU-ZERO-SURFACE-001/sim/zero-surface-rescan-head.json",
+        "state/evidence/FIX-M11-RU-ZERO-SURFACE-001/sim/zero-surface-rescan-head-prefix.json",
+        "state/evidence/FIX-M11-RU-ZERO-SURFACE-001/sim/zero-surface-rescan-published-056.json",
+        "state/evidence/FIX-M11-RU-ZERO-SURFACE-001/sim/zero-surface-rescan-worktree.json",
+        "state/evidence/FIX-M11-RU-ZERO-SURFACE-001/sim/media-rows-check.json"
+      ]
+    },
     "UX-ADDFORM-FEEDBACK-001": {
       "status": "done",
       "attempts": 1,
