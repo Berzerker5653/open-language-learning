@@ -4647,12 +4647,14 @@
       ]
     },
     "CONTENT-SUPPLY-JA-002": {
-      "status": "ready",
-      "attempts": 0,
-      "updated": "2026-12-03",
-      "notes": "JA rolling supply batch 2 (frontier 229 measured day-330). Depth not ladder (JA softening already at 27d91274). Republish gate note: supply-audit scope extension must precede any 0.4.15 archive.",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-13",
+      "notes": "JA rolling supply batch 2 CLOSED via scoped takeover t_fc59a6ff (parent stayed parked per circuit breaker). Rows landed: 140 lex + 50 sent sup2 (acceptance 130/40), lane ff18cc08 + ledger 82e45356 (JA-MEDIA-BAKE-001 baked all 190 sup2 clips; 190/190 sha re-verified at closeout 2026-12-13). Frontier census re-run with the documented JA goal_id banding (pool_census.py --chain lts-m11, profile prof-eb071f16...): frontier A1+A2 single-band lex+sent 229 -> 419 >= 400. Gates at HEAD a54f792f: fmt clean, lts-langpack 162/0/1i, clippy both packages clean, desktop dev-pack install-path 5/5 (content_ref -> allowed_vocab validator exercised), qa_stories ru 20/0. qa_stories ja = 3 pre-existing unknown_band FAILs (tool band = id segment 3, RU-id convention; FIX-SUPPLY-JA-BATCH-AUDIT-001 gates.log:69 ruling 'do not weaken') — carded FIX-JA-STORIES-QA-BAND-001 (board t_cfd94e72). REPUBLISH GATE unchanged: rows wait for FIX-SUPPLY-JA-BATCH-AUDIT-001 scope extension (t_358a62b1); publishing owner-gated; no publish/tag this card.",
       "evidence": [
-        "state/notes/CONTENT-SUPPLY-JA-002.md"
+        "state/notes/CONTENT-SUPPLY-JA-002.md",
+        "state/evidence/CONTENT-SUPPLY-JA-002/census-post.json",
+        "state/evidence/CONTENT-SUPPLY-JA-002/gates.log"
       ]
     },
     "SUPPLY-CADENCE-OPS-001": {

@@ -18,7 +18,7 @@ Columns: `now` (start next) · `next` (queued) · `later` (backlog) ·
 
 ## next — 2026-12-12 resumed queue (agent-doable, dependency-safe; nothing dispatches above `now`)
 
-1. `CONTENT-SUPPLY-JA-002` close-out — immediately after the bake lane commit lands (the bake IS this card's media stage).
+1. `CONTENT-SUPPLY-JA-002` — **CLOSED 2026-12-13 via takeover board `t_fc59a6ff`** (parent `t_04981658` stays parked administratively; never rerun): 140 lex + 50 sent sup2 rows + 190 sha-verified clips (landed earlier, `ff18cc08`/`82e45356`), frontier A1+A2 census 229 → **419** ≥ 400 (`state/evidence/CONTENT-SUPPLY-JA-002/census-post.json`), gates green (`gates.log` same dir; ja `qa_stories` 3-FAIL is the pre-existing story-id band gap → `FIX-JA-STORIES-QA-BAND-001` board `t_cfd94e72`). Republish stays gated on `FIX-SUPPLY-JA-BATCH-AUDIT-001` scope extension (`t_358a62b1`) + owner.
 2. `FIX-M11-CONTENT-RU-001` — RU month-11 fix lane (attempt 1 died at the 80-run cap; ledger `ready`, board `t_e05278ca`).
 3. `LEARNER-REVIEW-M12-001` — Month-12 simulated learner audit (days 331–360, RU + JA; frozen contract).
 4. `SUPPLY-CADENCE-OPS-001` — rolling-cadence ops wiring.
