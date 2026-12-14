@@ -47,11 +47,16 @@
       ]
     },
     "FIX-M11-CONTENT-RU-001": {
-      "status": "ready",
-      "attempts": 1,
-      "updated": "2026-12-03",
-      "notes": "Month-11 RU fix lane for served rows M11-D-021..023 (аккуратно stress, выходные plural stress + false manifest provenance note from the supply batch, broken Посылку пришли sentence). Board t_e05278ca (attempt 1 died at 80/80, zero commits). Contract + citations + resume recipe in state/notes/FIX-M11-CONTENT-RU-001.md.",
-      "evidence": []
+      "status": "done",
+      "attempts": 4,
+      "updated": "2026-12-13",
+      "notes": "Month-11 RU fix lane, CLOSED via takeover board t_f185d44d. All three rows (M11-D-021 аккура́тно stress, M11-D-022 выходны́е plural stress + false manifest provenance, M11-D-023 Посылку привезли́) landed on main via ff18cc08 (JA-MEDIA-BAKE-001 lane commit; lane ledger 82e45356). Gates + row-level zero-surface proof in evidence paths (commit 0d41fce2); board parent t_e05278ca stays parked administratively. Contract + citations: state/notes/FIX-M11-CONTENT-RU-001.md. Republish stays owner-gated (REL-001).",
+      "evidence": [
+        "state/evidence/FIX-M11-CONTENT-RU-001/gates.log",
+        "state/evidence/FIX-M11-CONTENT-RU-001/row-proof.json",
+        "state/evidence/FIX-M11-CONTENT-RU-001/fix-records.md",
+        "state/evidence/FIX-M11-CONTENT-RU-001/ledger-close-t_f185d44d.md"
+      ]
     },
     "UX-ADDFORM-FEEDBACK-001": {
       "status": "done",

@@ -105,3 +105,40 @@ and the ledger close record on top. Nothing under this dir was deleted.
 The published ru archive still carries the PRE-RETAKE bytes for these three ids; a
 republish is an owner decision (REL-001). This card published nothing, tagged nothing,
 uploaded nothing, and touched no published pack.
+
+== 8. TAKEOVER CONTROLLER CONFIRMATION RUN (t_f185d44d completion run, 2026-12-13 23:3x MST) ==
+  The section-1..6 run crashed right after committing evidence 0d41fce2 ('Gateway
+  draining', EOFError). The completion run re-executed the card-named gate battery on a
+  clean tracked tree at HEAD 0d41fce2 (git diff --stat da8b7bcc..HEAD = the four evidence
+  files only, so the gates' tested tree is unchanged) and independently re-verified the
+  rows + disk shas:
+    qa_stories                          -> 20 stories, 0 FAIL: []                  rc 0
+    check-ru-stress-paradigm.py --check -> gate OK: 0 new violations; tokens checked
+                                           5687 {'SUPPORTED': 4977, 'UNVERIFIED': 623,
+                                           'SUSPECT': 45, 'VERIFIED': 42}           rc 0
+    cargo test -p lts-langpack          -> 162 passed / 0 failed across 22 targets  rc 0
+    cargo test -p lts-desktop --lib russian -> 4 passed / 0 failed, 276 filtered out
+                                           (113.98 s; includes the dev-pack archive
+                                           build+install validators)                 rc 0
+    row + disk verify                   -> all three ids: manifest sha == the corrected
+                                           values (27fcb974.. / 206b2cd9.. / 906e405c..),
+                                           disk sha256 == manifest sha, generated
+                                           2026-12-03, served readings/text match
+                                           row-proof.json; working-tree defect-string
+                                           grep reproduces the zero-surface pattern
+                                           ('Посылку пришли' 0 hits in languages/,
+                                           old stresses only inside .notes annotations).
+  Numbers reproduce the crashed run's log exactly (measured fresh, nothing recalled).
+  fmt/clippy remain not applicable: no code in this lane's diff (state/ + tasks/ only).
+
+== validate_handoff ledger gate (reserved slot above) ==
+  cmd: python3 tools/validate_handoff.py --require-explicit-ledger-records
+  out: HANDOFF VALIDATION PASSED (14415 data files checked), rc 0. WARN lines are
+       pre-existing advisories for unrelated optional tasks (PLAT-002, ADV-001,
+       WEB-001, STORY-LISTEN-001); zero FAIL lines. Appended inside the ledger commit,
+       as section 7 of this file reserved.
+  attempts bookkeeping correction: ledger-close-t_f185d44d.md (committed by the crashed
+  run) recorded attempts 1 -> 3; the takeover in fact consumed two board runs (the
+  crashed run + this completion) on top of the two parent cap-deaths, so task-state
+  attempts land at 4. The committed file is kept as the historical record; this
+  paragraph is the correction.
