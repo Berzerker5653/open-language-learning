@@ -1,0 +1,26 @@
+{
+ "measured_at": "2026-12-14T00:29:48",
+ "rows": {
+  "ru.lex.instructions.akkuratno": {
+   "manifest_line": 1197,
+   "manifest_sha256": "27fcb97455647aa361e9f348bfaf954f3b300ac9c81ddeb94002e4b652156988",
+   "disk_sha256": "27fcb97455647aa361e9f348bfaf954f3b300ac9c81ddeb94002e4b652156988",
+   "manifest_bytes": 69164,
+   "disk_bytes": 69164,
+   "text_field": "аккура́тно",
+   "generated": "2026-12-03",
+   "wav_matches_manifest": true
+  },
+  "ru.lex.routines.vykhodnye": {
+   "manifest_line": 2376,
+   "manifest_sha256": "206b2cd9083e15a29d0018dffda122d4d8c42fd78b2f4d260efdb73965d05890",
+   "disk_sha256": "206b2cd9083e15a29d0018dffda122d4d8c42fd78b2f4d260efdb73965d05890",
+   "manifest_bytes": 65324,
+   "disk_bytes": 65324,
+   "text_field": "выходны́е",
+   "generated": "2026-12-03",
+   "wav_matches_manifest": true
+  }
+ },
+ "media_tree_identical_to_HEAD": true
+}

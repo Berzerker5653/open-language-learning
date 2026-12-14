@@ -1,0 +1,17 @@
+{
+ "method": "zero-surface count: NFC+NFD forms + JSON-ensure_ascii escape forms; raw file text + parsed-JSONL re-serialized strings + raw wav bytes (latin-1)",
+ "measured_at": "2026-12-14",
+ "label": "detached HEAD worktree at e38dbdae (post-fix, acceptance scan)",
+ "root": "/home/hunter/.hermes/cache/scratch/lts-fixm11zero/wt/languages/ru-RU",
+ "files_scanned": 959,
+ "totals": {
+  "M11-D-021": 2,
+  "M11-D-022": 2
+ },
+ "per_file": {
+  "media/manifest.jsonl": {
+   "M11-D-021": 2,
+   "M11-D-022": 2
+  }
+ }
+}

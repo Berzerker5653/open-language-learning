@@ -1,0 +1,27 @@
+{
+ "method": "zero-surface count: NFC+NFD forms + JSON-ensure_ascii escape forms; raw file text + parsed-JSONL re-serialized strings + raw wav bytes (latin-1)",
+ "measured_at": "2026-12-14",
+ "label": "published ru 0.5.6 archive (sha 73da897b verified vs banked proof + GitHub digest)",
+ "root": "/home/hunter/.hermes/cache/scratch/lts-fixm11zero/pub056",
+ "files_scanned": 6249,
+ "totals": {
+  "M11-D-021": 8,
+  "M11-D-022": 8
+ },
+ "per_file": {
+  "lexicon/instructions.jsonl": {
+   "M11-D-021": 2
+  },
+  "lexicon/routines.jsonl": {
+   "M11-D-022": 2
+  },
+  "media/manifest.jsonl": {
+   "M11-D-021": 4,
+   "M11-D-022": 4
+  },
+  "media/words.jsonl": {
+   "M11-D-021": 2,
+   "M11-D-022": 2
+  }
+ }
+}
