@@ -60,6 +60,55 @@ Two modes:
   of table surgery. Rows with an explicit "lemma" license ONLY that taught
   lexeme in the reading path (a wrong-lexeme reading still goes VIOLATION);
   rows with "lemma": "*" license the surface anywhere.
+
+PLACEMENT CONVENTION — what a printed placement means (AUDIT-RU-STRESS-TABLE-001)
+=================================================================================
+A placement is the **1-based CHARACTER index of the accented letter inside the
+accent-stripped, lowercased, NFC base**. It is NOT a vowel ordinal and NOT a
+syllable index:
+
+    полка      -> по́лка = [2]   (п1 о2 л3 к4 а5; the о is the 1st vowel, at char 2)
+    стоит      -> сто́ит = [3]   (с1 т2 о3 и4 т5)   "сто́ит" = to cost
+    стоит      -> стои́т = [4]   (с1 т2 о3 и4 т5)   "стои́т" = to stand
+    аккуратный -> [[6]]                             not "the 3rd vowel"
+
+The accent carrier is any of а е ё и о у ы э ю я, marked with the COMBINING
+ACUTE (U+0301). A bare `ё` with no acute contributes NO placement (the token is
+reported as unmarked rather than guessing stress from the letter), and the
+Zalizniak pre-stress GRAVE (U+0300, `э̀косисте́ма`) marks an optional secondary
+stress and is never a placement.
+
+WHAT `table_placements_for_base` IS, and what it is NOT. The table is a SURFACE
+index over the whole dictionary text: `positions[base]` collects every
+placement printed ANYWHERE for that character string. It is deliberately not
+lexeme-scoped and not grammatical-form-scoped, which was measured (2026-12-14,
+against ru.wiktionary inflection paradigms — full citation table in
+state/evidence/AUDIT-RU-STRESS-TABLE-001/mismatch-table.md) to produce three
+classes of mismatch against CORRECT pack rows:
+
+  (a) homograph / proper-noun collision — base `сахара` prints [[4]] because
+      the proper noun `Са́хара` (the desert) is a dictionary head, while the
+      pack row `без сахара́` [6] is the genitive of `сахар` (paradigm confirms
+      сахара́). Base `хлеба` prints [[3]] (= хле́ба) registered under head
+      `кроха`, while `бато́н хлеба́` [5] is the 1c(1) genitive of `хлеб`.
+  (b) a different case/number of the SAME lexeme — `голоса` prints [[2]]
+      (го́лоса, gen sg) while the served `голоса́` [6] is the nominative plural;
+      `ряды` prints [[4]] (ряды́, quoted by сдвоить/вздваивать) while the
+      served `ря́ды` [2] is the nominative plural of `ряд` (Сч=ряда́).
+  (c) verb personal forms are NOT printed as surfaces at all (Zalizniak
+      encodes them by stress class), so `стоит` can only ever print [[3]] (the
+      cost verb) and never the standing form [[4]], and `лесу` only [[2]]
+      while the served locative `лесу́` [4] stays silent.
+
+CONSEQUENCE — this is what manufactured 2 of the 16 month-12 fix claims: a
+printed placement is CORROBORATION evidence, never a dictionary verdict, and a
+missing or mismatching placement does NOT mean the pack row is wrong.
+Adjudicate through `--explain TOKEN [--lemma LEXEME]`, which prints the fields
+the review helper printed PLUS the gate's own adjudication (`verdict`,
+`usable_as_correction_evidence`) using the classes above: verb personal forms
+are UNVERIFIABLE from this source, and a sidecar placement is already
+externally cited. File a fix claim only when a print says
+`usable_as_correction_evidence: true` AND a dictionary quote is attached.
 """
 from __future__ import annotations
 import argparse, gzip, json, os, re, sys, unicodedata as ud
@@ -236,6 +285,107 @@ def verified_hit(vmap, base, ap, lemma):
     return hit
 
 
+def unverifiable_verb(p):
+    """Verb PERSONAL forms are the one class this source cannot adjudicate.
+    Zalizniak encodes them by stress class and never prints them as stressed
+    surfaces, so `positions` for a personal-form base is either silent or — the
+    dangerous shape — belongs to a DIFFERENT lexeme that merely shares the
+    string (`стоит` prints only the cost verb сто́ит [[3]], never standing
+    стои́т [[4]]). Exposed at module level so --explain and the gate share one
+    rule (AUDIT-RU-STRESS-TABLE-001)."""
+    t = p.tag
+    for g in ('INFN', 'PRTF', 'GRND', 'IMPR', 'IMPER'):
+        try:
+            if g in t:
+                return False
+        except ValueError:
+            pass
+    return 'VERB' in t
+
+
+def explain(tok, lemma=None, table=None, vmap=None, an=None):
+    """--explain: the gate's OWN adjudication of one token, so a print cannot be
+    misread as a dictionary verdict (AUDIT-RU-STRESS-TABLE-001).
+
+    The pass-2 review helper printed `table_placements_for_base` only, and a
+    lane that read a mismatch as "content wrong" manufactured fix claims
+    (2 of the 16 month-12 claims, both on `стои́т`). This prints the same
+    fields PLUS the verdict class the gate itself would file, and a boolean
+    that says whether the print may be used as correction evidence at all.
+
+    `lemma` is the taught lexeme when the caller knows it (lexicon reading
+    path); None means the token path, where a lemma-scoped sidecar licence
+    cannot fire. `an` is an optional pymorphy MorphAnalyzer; without one the
+    verb-personal-form class is reported as undetermined and the caller is
+    told to re-run under the repo venv.
+    """
+    surface, heads, ph = table if table is not None else load_table()
+    vmap = load_verified() if vmap is None else vmap
+    base, ap = split_accent(tok)
+    out = {
+        'surface': tok, 'base': base,
+        'claimed_placements': sorted(ap),
+        'table_placements_for_base': sorted(sorted(m) for m in surface.get(base, set())),
+        'in_heads': base in heads,
+        'placement_convention': ('1-based CHARACTER index of the accented letter in the '
+                                 'accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])'),
+    }
+    if an is None:
+        try:
+            import pymorphy3
+            an = pymorphy3.MorphAnalyzer()
+        except ImportError:
+            an = None
+            out['pymorphy_unavailable'] = True
+    if an is not None:
+        ps = an.parse(base)
+        if ps:
+            out['top_parse'] = {'normal_form': ps[0].normal_form.lower(),
+                                'tag': ps[0].tag.cyr_repr}
+            out['verb_personal_form'] = unverifiable_verb(ps[0])
+    hit = verified_hit(vmap, base, ap, lemma) if ap else None
+    if hit:
+        out['sidecar_row'] = hit['row']
+
+    if not ap:
+        out['verdict'] = 'NO_ACCENT_MARKED'
+        out['usable_as_correction_evidence'] = False
+        out['advice'] = ('the token carries no combining acute, so it claims no stress — '
+                         'nothing to check')
+    elif hit:
+        out['verdict'] = 'SIDEWAY_LICENSED'
+        out['usable_as_correction_evidence'] = False
+        out['advice'] = ('this placement has an externally-cited row in '
+                         'scripts/data/ru-stress-verified.jsonl (quote its source/url); the '
+                         'vendored table does not attest it and may not contradict it')
+    elif not out['table_placements_for_base']:
+        out['verdict'] = 'NOT_IN_TABLE'
+        out['usable_as_correction_evidence'] = False
+        out['advice'] = ('the table has no surface for this base and cannot corroborate '
+                         'either way; cite a dictionary quote (gramota.ru / ru.wiktionary) '
+                         'or leave the row alone')
+    elif frozenset(ap) in surface[base]:
+        out['verdict'] = 'CORROBORATED'
+        out['usable_as_correction_evidence'] = False
+        out['advice'] = ('the table attests the served placement itself — there is no '
+                         'stress defect to file here')
+    elif out.get('verb_personal_form'):
+        out['verdict'] = 'UNVERIFIABLE_VERB_PERSONAL_FORM'
+        out['usable_as_correction_evidence'] = False
+        out['advice'] = ('Zalizniak never prints verb personal forms as surfaces: the '
+                         'printed placement belongs to a different lexeme or class, not to '
+                         'this form. Never file a fix from this print; cite a dictionary '
+                         'paradigm for the exact form, or leave it')
+    else:
+        out['verdict'] = 'TABLE_CONTRADICTS'
+        out['usable_as_correction_evidence'] = True
+        out['advice'] = ('this is the gate VIOLATION class, but the table is SURFACE-scoped, '
+                         'not form-scoped (it may hold another case/number of the same '
+                         'lexeme or a homograph/proper noun): attach a dictionary quote for '
+                         'the exact form and taught lemma before filing a fix')
+    return out
+
+
 def load_table():
     with gzip.open(TABLE, 'rt', encoding='utf-8') as fh:
         d = json.load(fh)
@@ -253,16 +403,8 @@ def check(venv_python_note='run under the repo venv: .venv/bin/python'):
         ps = an.parse(base)
         return ps[0] if ps else None
 
-    def unverifiable_verb(p):
-        t = p.tag
-        for g in ('INFN', 'PRTF', 'GRND', 'IMPR', 'IMPER'):
-            try:
-                if g in t:
-                    return False
-            except ValueError:
-                pass
-        return 'VERB' in t
-
+    # unverifiable_verb lives at module level (AUDIT-RU-STRESS-TABLE-001) so the
+    # gate and --explain can never drift apart on the verb-personal-form class.
     allow = {}
     if os.path.exists(ALLOW):
         for line in open(ALLOW, encoding='utf-8'):
@@ -424,9 +566,18 @@ def main():
     ap.add_argument('--checkout')
     ap.add_argument('--out', default=TABLE)
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--explain', metavar='TOKEN',
+                    help="adjudicate ONE stress-marked token and print the gate's own "
+                         "verdict class (AUDIT-RU-STRESS-TABLE-001). A raw "
+                         "table_placements_for_base print is corroboration evidence, "
+                         "never a dictionary verdict — use this instead.")
+    ap.add_argument('--lemma', help='taught lexeme for --explain (lexicon reading path)')
     a = ap.parse_args()
     if a.build_table:
         build_table(a.checkout, a.out)
+        return 0
+    if a.explain:
+        print(json.dumps(explain(a.explain, lemma=a.lemma), ensure_ascii=False, indent=1))
         return 0
     if a.emit_allowlist:
         EMIT['allowlist'] = a.emit_allowlist

@@ -10,6 +10,7 @@ regenerate the table (--build-table), not here.
 import os
 import subprocess
 import sys
+import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
@@ -224,9 +225,141 @@ def table_invariant():
     return 0
 
 
+# ---------------------------------------------------------------------------
+# AUDIT-RU-STRESS-TABLE-001 (2026-12-14): the audited placements, with sources.
+#
+# The month-12 review found pass-2 lanes reading a `table_placements_for_base`
+# print as a dictionary verdict, which minted false-positive fix claims (2 of
+# 16, both on `стои́т`). Every row below was adjudicated against an external
+# authority independent of the Zalizniak source the table is built from, per the
+# repo research-discipline rule (source + URL + access date). Full enumeration,
+# the pack rows each base lives in, and the verdicts:
+#   state/evidence/AUDIT-RU-STRESS-TABLE-001/mismatch-table.md
+# ru.wiktionary inflection paradigms fetched 2026-12-14 via
+#   https://ru.wiktionary.org/w/api.php?action=parse&prop=text&page=<page>
+# (gramota.ru was rate-limiting 429 that day; the two SOURCE DISPUTE rows carry
+# a gramota citation from scripts/data/ru-stress-verified.jsonl instead).
+AUDITED = [
+    # served surface | taught lexeme | placement the SOURCE attests | citation
+    ('стои́т', 'стоять', {4},
+     'ru.wiktionary.org/wiki/стоять — present paradigm стою́, стои́шь, стои́т, стои́м, '
+     'стои́те, стоя́т'),
+    ('хлеба́', 'хлеб', {5},
+     'ru.wiktionary.org/wiki/хлеб — {{сущ-ru|хле́б|м 1c(1)}} paradigm хлеба́, хлеба́м, '
+     'хлеба́ми (бато́н хлеба́)'),
+    ('сахара́', 'сахар', {6},
+     'ru.wiktionary.org/wiki/сахар — paradigm сахара́, сахара́м, сахара́ми (без сахара́)'),
+    ('голоса́', 'голос', {6},
+     'ru.wiktionary.org/wiki/голос — {{transcriptions-ru|го́лос|голоса́}} (nominative plural)'),
+    ('ря́ды', 'ряд', {2},
+     'ru.wiktionary.org/wiki/ряд — {{сущ-ru|ря́д|м 1c, П₂(в)|Сч=ряда́}} → nominative plural ря́ды'),
+    ('лесу́', 'лес', {4},
+     'ru.wiktionary.org/wiki/лес — клитика по́ лесу, и́з лесу (end-stressed locative)'),
+    ('шире́', 'широкий', {4},
+     'SOURCE DISPUTE — ru.wiktionary.org/wiki/широкий |степень=ши́ре, while gramota.ru '
+     '(Большой орфоэпический) cites ши́ре//шире́; the pack row is the licensed variant'),
+    ('у́став', 'устав', {1},
+     'SOURCE DISPUTE — gramota.ru noun paradigm и.п. у́став (sidecar row), while '
+     'ru.wiktionary.org/wiki/устав gives {{сущ-ru|уста́в|м 1a}} and marks у́став as a '
+     'regional variant; owner/native pick pending, never auto-fix'),
+]
+
+
+def audit_units():
+    """AUDIT-RU-STRESS-TABLE-001: a checker print must never be readable as a
+    dictionary verdict, and the audited bases must behave as the audit found."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'crsp_audit', os.path.join(REPO, 'scripts', 'check-ru-stress-paradigm.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    surface, heads, ph = m.load_table()
+    vmap = m.load_verified()
+    try:
+        import pymorphy3
+        an = pymorphy3.MorphAnalyzer()
+    except ImportError:      # system python has no pymorphy3; the verb class needs it
+        an = None
+
+    # (1) the convention, as the docstring states it: 1-based CHARACTER index of
+    # the accented letter in the accent-stripped base — NOT a vowel ordinal and
+    # NOT a syllable index (this is exactly what the M12 lanes misread).
+    assert m.split_accent('по́лка') == ('полка', frozenset({2})), \
+        'по́лка = char 2 (п1 о2 л3 к4 а5), the 1st vowel of a 5-char base'
+    assert m.split_accent('сто́ит') == ('стоит', frozenset({3})), 'сто́ит = to cost'
+    assert m.split_accent('стои́т') == ('стоит', frozenset({4})), 'стои́т = to stand'
+    assert m.split_accent('ёлка') == ('ёлка', frozenset()), \
+        'a bare ё claims no placement; only the combining acute asserts stress'
+    assert m.split_accent('аккура́тно') == ('аккуратно', frozenset({6})), \
+        '[[6]] is the char position of а, not "the 3rd vowel"'
+
+    # (2) the audit's headline refutation: the table's `полка` [[2]] IS по́лка, so
+    # the reported "полka contradicts ru.wiktionary" premise was a lane miscount.
+    assert sorted(sorted(s) for s in surface['полка']) == [[2]]
+    assert m.explain('по́лка', lemma='полка', table=(surface, heads, ph),
+                     vmap=vmap, an=an)['verdict'] == 'CORROBORATED'
+
+    # (3) the defect that manufactured the claims: for every audited base the
+    # vendored table does NOT attest the placement the source attests, and
+    # `--explain` must therefore refuse to serve the print as correction
+    # evidence. (If a table REBUILD adds a placement here, re-run the audit and
+    # update mismatch-table.md — do not just relax this assertion.)
+    for tok, lemma, src_pl, cite in AUDITED:
+        base, _ap = m.split_accent(tok)
+        marks = {frozenset(s) for s in surface.get(base, set())}
+        assert frozenset(src_pl) not in marks, \
+            f'{tok}: table now attests {sorted(src_pl)} for {base} — re-audit ({cite})'
+
+    # (4) and no audited row may reach the file-a-fix class. The `стоит` row is a
+    # verb personal form, which only pymorphy can classify.
+    for tok, lemma, src_pl, cite in AUDITED:
+        if an is None and tok == 'стои́т':
+            print('  (skipping the стои́т verb-form assertion: pymorphy3 needs the repo venv)')
+            continue
+        r = m.explain(tok, lemma=lemma, table=(surface, heads, ph), vmap=vmap, an=an)
+        assert r['usable_as_correction_evidence'] is False, \
+            f'{tok}: the print still manufactures a fix claim ({r["verdict"]}) — {cite}'
+
+    # (5) why the prints mislead: for these bases no dictionary head that owns
+    # the printed placement is the taught lexeme — the table is SURFACE-scoped
+    # (`хлеба` [[3]] is quoted by `кроха`, `ряды` [[4]] by the сдвоить family,
+    # `сахара` [[4]] is the proper-noun head, `стоит` [[3]] by `свеча`).
+    for base, taught in (('хлеба', 'хлеб'), ('ряды', 'ряд'),
+                         ('сахара', 'сахар'), ('стоит', 'стоять')):
+        owners = {h for hs in ph.get(base, {}).values() for h in hs}
+        assert taught not in owners, f'{base}: placement heads {owners} unexpectedly include the taught lexeme'
+
+    # (6) the verb-personal-form rule is one shared implementation (gate + explain).
+    if an is not None:
+        assert m.unverifiable_verb(an.parse('стоит')[0]) is True
+        assert m.unverifiable_verb(an.parse('стоять')[0]) is False, 'the infinitive IS printed as a surface'
+        assert m.unverifiable_verb(an.parse('лесу')[0]) is False, 'a noun form is not the verb class'
+        assert m.explain('стои́т', lemma='стоять', table=(surface, heads, ph), vmap=vmap,
+                         an=an)['verdict'] == 'UNVERIFIABLE_VERB_PERSONAL_FORM'
+    print(f'audit units OK ({len(AUDITED)} audited bases, sources recorded, '
+          'no print serves as a stand-alone dictionary verdict)')
+    return 0
+
+
+class TestRUStressParadigm(unittest.TestCase):
+    """`python3 -m unittest scripts/test_check_ru_stress_paradigm.py` entry point
+    (the module historically ran as a script via main(); the gate leg lives there
+    because it needs to exercise the CLI exit code)."""
+
+    def test_gate_units(self):
+        unit_tests()
+
+    def test_table_invariant(self):
+        table_invariant()
+
+    def test_audit_units(self):
+        audit_units()
+
+
 def main():
     unit_tests()
     table_invariant()
+    audit_units()
     r = subprocess.run(
         [sys.executable, os.path.join(REPO, 'scripts', 'check-ru-stress-paradigm.py'), '--check'],
         cwd=REPO)

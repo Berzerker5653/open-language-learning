@@ -1,0 +1,94 @@
+=== AUDIT-RU-STRESS-TABLE-001 gate battery (2026-12-14, 356abbf3+worktree) ===
+
+--- leg 1: python3 -m unittest scripts/test_check_ru_stress_paradigm.py -v  (repo venv)
+2026-12-14T00:49:43-07:00
+test_audit_units (scripts.test_check_ru_stress_paradigm.TestRUStressParadigm.test_audit_units) ... /home/hunter/game-dev/LTS/scripts/check-ru-stress-paradigm.py:257: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/game-dev/LTS/scripts/data/ru-stress-verified.jsonl' mode='r' encoding='utf-8'>
+  for line in open(path, encoding='utf-8'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_gate_units (scripts.test_check_ru_stress_paradigm.TestRUStressParadigm.test_gate_units) ... /home/hunter/game-dev/LTS/scripts/test_check_ru_stress_paradigm.py:49: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/.hermes/cache/scratch/tmprhm2u_7v/Нарицательные/Т.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(td, 'Нарицательные', 'Т.txt'), 'w', encoding='utf-8').write(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hunter/game-dev/LTS/scripts/check-ru-stress-paradigm.py:204: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/.hermes/cache/scratch/tmprhm2u_7v/Нарицательные/Т.txt' mode='r' encoding='utf-8'>
+  for line in open(fp, encoding='utf-8'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hunter/game-dev/LTS/scripts/check-ru-stress-paradigm.py:204: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/.hermes/cache/scratch/tmprhm2u_7v/Собственные.txt' mode='r' encoding='utf-8'>
+  for line in open(fp, encoding='utf-8'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hunter/game-dev/LTS/scripts/test_check_ru_stress_paradigm.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/.hermes/cache/scratch/tmpil9xriwp/verified.jsonl' mode='w' encoding='utf-8'>
+  open(vp, 'w', encoding='utf-8').write(json.dumps(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hunter/game-dev/LTS/scripts/check-ru-stress-paradigm.py:266: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/.hermes/cache/scratch/tmpil9xriwp/verified.jsonl' mode='r' encoding='utf-8'>
+  raise ValueError(f'ru-stress-verified row missing {src} (M4-D-012): {r}')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hunter/game-dev/LTS/scripts/test_check_ru_stress_paradigm.py:98: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/.hermes/cache/scratch/tmpil9xriwp/verified.jsonl' mode='w' encoding='utf-8'>
+  open(vp, 'w', encoding='utf-8').write(json.dumps(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hunter/game-dev/LTS/scripts/check-ru-stress-paradigm.py:257: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/hunter/.hermes/cache/scratch/tmpil9xriwp/verified.jsonl' mode='r' encoding='utf-8'>
+  for line in open(path, encoding='utf-8'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_table_invariant (scripts.test_check_ru_stress_paradigm.TestRUStressParadigm.test_table_invariant) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.698s
+
+OK
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+wrote /home/hunter/.hermes/cache/scratch/tmprhm2u_7v/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+rc=0
+
+--- leg 2: .venv/bin/python scripts/test_check_ru_stress_paradigm.py  (full battery incl. the --check gate)
+2026-12-14T00:49:50-07:00
+tokens checked: 5687  {'SUPPORTED': 4977, 'UNVERIFIED': 623, 'SUSPECT': 45, 'VERIFIED': 42}
+gate OK: 0 new violations (0 allowlisted)
+wrote /home/hunter/.hermes/cache/scratch/tmpitqpkstj/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+PASS: ru stress-vs-paradigm gate
+rc=0
+
+--- leg 3: system python3 (no pymorphy3 — env artifact, recorded per card)
+2026-12-14T00:49:51-07:00
+  File "/home/hunter/game-dev/LTS/scripts/test_check_ru_stress_paradigm.py", line 70, in unit_tests
+    import pymorphy3
+ModuleNotFoundError: No module named 'pymorphy3'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.640s
+
+FAILED (errors=1)
+  (skipping the стои́т verb-form assertion: pymorphy3 needs the repo venv)
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+wrote /home/hunter/.hermes/cache/scratch/tmp2aqq3a0y/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+rc=0
+
+--- leg 4: --explain prints (the footgun is now self-adjudicating)
+$ .venv/bin/python scripts/check-ru-stress-paradigm.py --explain 'стои́т' --lemma 'стоять'
+{"base": "стоит", "claimed_placements": [4], "table_placements_for_base": [[3]], "verb_personal_form": true, "verdict": "UNVERIFIABLE_VERB_PERSONAL_FORM", "usable_as_correction_evidence": false}
+
+$ .venv/bin/python scripts/check-ru-stress-paradigm.py --explain 'стои́т' --lemma 'стоить'
+{"base": "стоит", "claimed_placements": [4], "table_placements_for_base": [[3]], "verb_personal_form": true, "verdict": "UNVERIFIABLE_VERB_PERSONAL_FORM", "usable_as_correction_evidence": false}
+
+$ .venv/bin/python scripts/check-ru-stress-paradigm.py --explain 'по́лка' --lemma 'полка'
+{"base": "полка", "claimed_placements": [2], "table_placements_for_base": [[2]], "verb_personal_form": false, "verdict": "CORROBORATED", "usable_as_correction_evidence": false}
+
+$ .venv/bin/python scripts/check-ru-stress-paradigm.py --explain 'хлеба́' --lemma '*'
+{"base": "хлеба", "claimed_placements": [5], "table_placements_for_base": [[3]], "verb_personal_form": false, "verdict": "SIDEWAY_LICENSED", "usable_as_correction_evidence": false}
+
+$ .venv/bin/python scripts/check-ru-stress-paradigm.py --explain 'шире́' --lemma '*'
+{"base": "шире", "claimed_placements": [4], "table_placements_for_base": [[2]], "verb_personal_form": false, "verdict": "SIDEWAY_LICENSED", "usable_as_correction_evidence": false}
+
+$ .venv/bin/python scripts/check-ru-stress-paradigm.py --explain 'ря́ды' --lemma '*'
+{"base": "ряды", "claimed_placements": [2], "table_placements_for_base": [[4]], "verb_personal_form": false, "verdict": "SIDEWAY_LICENSED", "usable_as_correction_evidence": false}
+
+--- leg 5: same prints WITHOUT --lemma (the token path; --lemma '*' above was a smoke-test placeholder, lanes must pass the taught lexeme or omit it)
+хлеба́ SIDEWAY_LICENSED usable= False table= [[3]] claimed= [5]
+шире́ SIDEWAY_LICENSED usable= False table= [[2]] claimed= [4]
+ря́ды SIDEWAY_LICENSED usable= False table= [[4]] claimed= [2]
+леса́ CORROBORATED usable= False table= [[2], [4]] claimed= [4]
+у́став SIDEWAY_LICENSED usable= False table= [[4]] claimed= [1]
