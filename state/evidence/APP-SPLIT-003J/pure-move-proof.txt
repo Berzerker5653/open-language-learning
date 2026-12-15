@@ -1,0 +1,24 @@
+base: 9da48d8d
+App.tsx lines before (wc -l equivalent): 3592
+App.tsx lines now  (wc -l equivalent): 3521
+handler                 orig  new  exact_modulo_dedent  ws_equal
+openReading                15   15  True                True
+openStory                   9    9  True                True
+playSentenceClip           12   12  True                True
+playStoryAudio              1    1  True                True
+openStoryWordCard          45   45  True                True
+playStoryWordAudio          7    7  True                True
+closeStoryWordCard         12   12  True                True
+moved body lines (orig): 101
+
+wrapper openReading -> await runOpenReading(storyWiringDeps);
+wrapper openStory -> await runOpenStory(storyWiringDeps, id);
+wrapper playSentenceClip -> await runPlaySentenceClip(storyWiringDeps, sentenceId, onError);
+wrapper playStoryAudio -> await runPlayStoryAudio(storyWiringDeps, sentenceId);
+wrapper openStoryWordCard -> await runOpenStoryWordCard(storyWiringDeps, sentenceId, token);
+wrapper playStoryWordAudio -> runPlayStoryWordAudio(storyWiringDeps, sentenceId, token);
+wrapper closeStoryWordCard -> runCloseStoryWordCard(storyWiringDeps, explicit);
+engine cmds still inline in App.tsx: []
+reader state/hooks missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN

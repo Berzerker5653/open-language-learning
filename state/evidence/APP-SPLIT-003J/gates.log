@@ -1,0 +1,82 @@
+APP-SPLIT-003J — tenth budgeted pure-move wiring slice (story/reader) — gates
+================================================================================
+Lane: apps/desktop/src/App.tsx + apps/desktop/src/app/story-wiring.ts
+Base: 9da48d8d (HEAD at close; App.tsx last touched by 9a46faf7, APP-SPLIT-003I)
+Branch: main. LANE tier only — no Rust touched, no cargo gates (per card).
+
+## Provenance (two board runs on card t_802ce392)
+
+Run 1 (timed_out at iteration cap 80/80) carved the slice mechanically and
+banked the proof runner, but its committed proof output ended RESULT: MISMATCH
+on openStory. Root cause measured in run 2: the generation emitted
+`as typeof deps.storyActive` (a 5-char prefix) because typescript-eslint v8
+flags a destructured binding read only in type position; the prefix pushed the
+`setStoryActive(...)` line past printWidth 100, so prettier re-wrapped it and
+added a trailing comma — a real deviation from byte-identity (ws_equal False).
+
+Run 2 fix (mechanical, zero body rewrites): destructure `storyList` /
+`storyActive` plainly and carry the lint exemption as narrow
+`eslint-disable` directives INSIDE the deps-destructure block — which is
+inside the proof carve's drop region — so every moved body line keeps the
+ORIGINAL bytes (`typeof storyActive` plain) and prettier keeps the line
+single. The proof tolerance was NOT widened; the moved bodies got strictly
+closer to the originals.
+
+## LOC
+
+App.tsx  3592 -> 3521 lines (-71) at base 9da48d8d (before = git show; after = wc -l)
+story-wiring.ts: 237 lines (7 run functions behind StoryWiringDeps)
+moved handler bodies: 101 lines (openReading 15, openStory 9, playSentenceClip 12,
+playStoryAudio 1, openStoryWordCard 45, playStoryWordAudio 7, closeStoryWordCard 12)
+
+## Byte-identity proof (committed runner, reproducible)
+
+$ python3 state/evidence/APP-SPLIT-003J/verify_pure_move.py 9da48d8d
+exit 0 — RESULT: PURE MOVE PROVEN — 7/7 handlers exact_modulo_dedent True AND
+ws_equal True; all 7 App-side wrappers are one-line delegations; no moved
+engine command string ("story_list" "story_view" "story_audio" "word_card"
+"story_word_audio") survives inline in App.tsx; every reader state slot / ref
+/ hook and the WORDCARD-OFFSCREEN-001 focus note stayed in App.tsx.
+Full output banked beside this log: pure-move-proof.txt
+
+## 003C TDZ placement (checked, not assumed)
+
+The bundle `storyWiringDeps` is built at App.tsx:2396 — the earliest point
+where every referenced binding is in scope (playBlobUrl only arrives from the
+capture wiring just above). The seven hoisted `function` wrappers sit earlier
+(App.tsx:~1998-2025) and are invoked only from JSX event handlers, openMode
+and switchLearning; no mount-time effect or boot async path reads the bundle,
+so there is no TDZ race. The journey battery (which mounts App and drives the
+reader, below) passing is the empirical confirmation.
+
+## Gates (one checkpoint, never stacked)
+
+$ npx tsc --noEmit                     (apps/desktop)  exit 0
+$ npx vitest run                       (apps/desktop)  exit 0
+    Test Files  87 passed (87)
+         Tests  747 passed (747)   (identical to the 003I/003H baseline counts)
+$ npx eslint src/App.tsx src/app/story-wiring.ts        exit 0 (0 errors, 0 warnings)
+$ npx prettier --check src/App.tsx src/app/story-wiring.ts
+    All matched files use Prettier code style!
+  (prettier --write reports both files "(unchanged)" — formatting stable)
+
+## Pin sweep + journey coverage (stated honestly)
+
+- Source-text pins: `grep -rln "App.tsx" apps/desktop/src --include="*.test.*"`
+  lists the source-pinning tests; NONE mentions the seven moved handler names,
+  so nothing was re-pinned and no pin was weakened.
+- Journey coverage: unlike the 003I scenario slice, this slice's surface IS
+  journey-driven — src/journeys/content-confirm.journey.tsx mounts the
+  paragraph reader, taps words (pins the `word_card` + `story_word_audio`
+  invoke args incl. VOCAB-BUILDER-001 storyId) and drives the story-confirm
+  controls, all through the moved wiring, and passes in the green suite. The
+  byte-identity proof therefore rides alongside real behavioral coverage.
+
+## Ledger
+
+Code + evidence commits below; ledger commit flips task-state APP-SPLIT-003J
+ready -> done, updates the tasks/KANBAN.md row and table, and adds the 003I
+(backfill) + 003J rows to the parent slice table in state/notes/APP-SPLIT-001.md
+(003I's close had skipped that table — visible at the base as the table ending
+at 003H with stale "003A through 003H shipped" prose).
+Code commit: 4f516103 (this evidence lands immediately after).
