@@ -43,6 +43,38 @@ activities:
   - ru.sent.a2.u198
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru4-ps09-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup4.ps09.thunderstorm
+  - ru.lex.sup4.ps09.helmet
+  - ru.lex.sup4.ps09.step
+  - ru.lex.sup4.ps09.railing
+  - ru.lex.sup4.ps09.wire
+  - ru.lex.sup4.ps09.matches
+  - ru.lex.sup4.ps09.insulating
+  - ru.lex.sup4.ps09.short
+  - ru.lex.sup4.ps09.electrical
+  - ru.lex.sup4.ps09.wiring
+  - ru.lex.sup4.ps09.insulation
+  - ru.lex.sup4.ps09.icicle
+  - ru.lex.sup4.ps09.fuse
+  - ru.lex.sup4.ps09.grounding
+  - ru.lex.sup4.ps09.signal
+  - ru.lex.sup4.ps09.slipping
+  - ru.lex.sup4.ps09.siren
+  - ru.lex.sup4.ps09.hand
+  - ru.lex.sup4.ps09.road
+  - ru.lex.sup4.ps09.lightning
+  - ru.lex.sup4.ps09.overload
+  - ru.sent.sup4.ps09.01
+  - ru.sent.sup4.ps09.02
+  - ru.sent.sup4.ps09.03
+  - ru.sent.sup4.ps09.04
+  - ru.sent.sup4.ps09.05
+  - ru.sent.sup4.ps09.06
 generation_contract:
   allowed_vocab:
   - ru.lex.problems.bezopasno
@@ -53,6 +85,33 @@ generation_contract:
   - ru.sent.a2.u198
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup4.ps09.thunderstorm
+  - ru.lex.sup4.ps09.helmet
+  - ru.lex.sup4.ps09.step
+  - ru.lex.sup4.ps09.railing
+  - ru.lex.sup4.ps09.wire
+  - ru.lex.sup4.ps09.matches
+  - ru.lex.sup4.ps09.insulating
+  - ru.lex.sup4.ps09.short
+  - ru.lex.sup4.ps09.electrical
+  - ru.lex.sup4.ps09.wiring
+  - ru.lex.sup4.ps09.insulation
+  - ru.lex.sup4.ps09.icicle
+  - ru.lex.sup4.ps09.fuse
+  - ru.lex.sup4.ps09.grounding
+  - ru.lex.sup4.ps09.signal
+  - ru.lex.sup4.ps09.slipping
+  - ru.lex.sup4.ps09.siren
+  - ru.lex.sup4.ps09.hand
+  - ru.lex.sup4.ps09.road
+  - ru.lex.sup4.ps09.lightning
+  - ru.lex.sup4.ps09.overload
+  - ru.sent.sup4.ps09.01
+  - ru.sent.sup4.ps09.02
+  - ru.sent.sup4.ps09.03
+  - ru.sent.sup4.ps09.04
+  - ru.sent.sup4.ps09.05
+  - ru.sent.sup4.ps09.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

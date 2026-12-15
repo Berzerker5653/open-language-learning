@@ -43,6 +43,39 @@ activities:
   - ru.sent.a2.u188
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru4-instr9-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup4.instr9.dustpan
+  - ru.lex.sup4.instr9.broom
+  - ru.lex.sup4.instr9.laundry
+  - ru.lex.sup4.instr9.stain
+  - ru.lex.sup4.instr9.vinegar
+  - ru.lex.sup4.instr9.baking
+  - ru.lex.sup4.instr9.polishing
+  - ru.lex.sup4.instr9.tool
+  - ru.lex.sup4.instr9.spray
+  - ru.lex.sup4.instr9.scrubbing
+  - ru.lex.sup4.instr9.furniture
+  - ru.lex.sup4.instr9.remover
+  - ru.lex.sup4.instr9.ammonia
+  - ru.lex.sup4.instr9.boiling
+  - ru.lex.sup4.instr9.airing
+  - ru.lex.sup4.instr9.cloth
+  - ru.lex.sup4.instr9.small
+  - ru.lex.sup4.instr9.sink
+  - ru.lex.sup4.instr9.nozzle
+  - ru.lex.sup4.instr9.plumber
+  - ru.lex.sup4.instr9.dispenser
+  - ru.lex.sup4.instr9.emery
+  - ru.sent.sup4.instr9.01
+  - ru.sent.sup4.instr9.02
+  - ru.sent.sup4.instr9.03
+  - ru.sent.sup4.instr9.04
+  - ru.sent.sup4.instr9.05
+  - ru.sent.sup4.instr9.06
 generation_contract:
   allowed_vocab:
   - ru.lex.instructions.vyteret
@@ -53,6 +86,34 @@ generation_contract:
   - ru.sent.a2.u188
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup4.instr9.dustpan
+  - ru.lex.sup4.instr9.broom
+  - ru.lex.sup4.instr9.laundry
+  - ru.lex.sup4.instr9.stain
+  - ru.lex.sup4.instr9.vinegar
+  - ru.lex.sup4.instr9.baking
+  - ru.lex.sup4.instr9.polishing
+  - ru.lex.sup4.instr9.tool
+  - ru.lex.sup4.instr9.spray
+  - ru.lex.sup4.instr9.scrubbing
+  - ru.lex.sup4.instr9.furniture
+  - ru.lex.sup4.instr9.remover
+  - ru.lex.sup4.instr9.ammonia
+  - ru.lex.sup4.instr9.boiling
+  - ru.lex.sup4.instr9.airing
+  - ru.lex.sup4.instr9.cloth
+  - ru.lex.sup4.instr9.small
+  - ru.lex.sup4.instr9.sink
+  - ru.lex.sup4.instr9.nozzle
+  - ru.lex.sup4.instr9.plumber
+  - ru.lex.sup4.instr9.dispenser
+  - ru.lex.sup4.instr9.emery
+  - ru.sent.sup4.instr9.01
+  - ru.sent.sup4.instr9.02
+  - ru.sent.sup4.instr9.03
+  - ru.sent.sup4.instr9.04
+  - ru.sent.sup4.instr9.05
+  - ru.sent.sup4.instr9.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

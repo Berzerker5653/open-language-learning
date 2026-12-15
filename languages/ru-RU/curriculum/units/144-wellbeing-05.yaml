@@ -43,6 +43,39 @@ activities:
   - ru.sent.a2.u144
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru4-wb05-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup4.wb05.plaster
+  - ru.lex.sup4.wb05.cotton
+  - ru.lex.sup4.wb05.thermometer
+  - ru.lex.sup4.wb05.mustard
+  - ru.lex.sup4.wb05.medicine
+  - ru.lex.sup4.wb05.eye
+  - ru.lex.sup4.wb05.dose
+  - ru.lex.sup4.wb05.compress
+  - ru.lex.sup4.wb05.inhaler
+  - ru.lex.sup4.wb05.patient
+  - ru.lex.sup4.wb05.painkiller
+  - ru.lex.sup4.wb05.antibiotic
+  - ru.lex.sup4.wb05.medicinal
+  - ru.lex.sup4.wb05.injection
+  - ru.lex.sup4.wb05.swallowing
+  - ru.lex.sup4.wb05.bruise
+  - ru.lex.sup4.wb05.ligament
+  - ru.lex.sup4.wb05.corn
+  - ru.lex.sup4.wb05.heat
+  - ru.lex.sup4.wb05.rubbing
+  - ru.lex.sup4.wb05.lavage
+  - ru.lex.sup4.wb05.blood
+  - ru.sent.sup4.wb05.01
+  - ru.sent.sup4.wb05.02
+  - ru.sent.sup4.wb05.03
+  - ru.sent.sup4.wb05.04
+  - ru.sent.sup4.wb05.05
+  - ru.sent.sup4.wb05.06
 generation_contract:
   allowed_vocab:
   - ru.lex.wellbeing.lekarstvo
@@ -53,6 +86,34 @@ generation_contract:
   - ru.sent.a2.u144
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup4.wb05.plaster
+  - ru.lex.sup4.wb05.cotton
+  - ru.lex.sup4.wb05.thermometer
+  - ru.lex.sup4.wb05.mustard
+  - ru.lex.sup4.wb05.medicine
+  - ru.lex.sup4.wb05.eye
+  - ru.lex.sup4.wb05.dose
+  - ru.lex.sup4.wb05.compress
+  - ru.lex.sup4.wb05.inhaler
+  - ru.lex.sup4.wb05.patient
+  - ru.lex.sup4.wb05.painkiller
+  - ru.lex.sup4.wb05.antibiotic
+  - ru.lex.sup4.wb05.medicinal
+  - ru.lex.sup4.wb05.injection
+  - ru.lex.sup4.wb05.swallowing
+  - ru.lex.sup4.wb05.bruise
+  - ru.lex.sup4.wb05.ligament
+  - ru.lex.sup4.wb05.corn
+  - ru.lex.sup4.wb05.heat
+  - ru.lex.sup4.wb05.rubbing
+  - ru.lex.sup4.wb05.lavage
+  - ru.lex.sup4.wb05.blood
+  - ru.sent.sup4.wb05.01
+  - ru.sent.sup4.wb05.02
+  - ru.sent.sup4.wb05.03
+  - ru.sent.sup4.wb05.04
+  - ru.sent.sup4.wb05.05
+  - ru.sent.sup4.wb05.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

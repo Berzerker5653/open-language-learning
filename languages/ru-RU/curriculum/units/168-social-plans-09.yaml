@@ -43,6 +43,43 @@ activities:
   - ru.sent.a2.u168
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru4-sp09-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup4.sp09.camera
+  - ru.lex.sup4.sp09.chess
+  - ru.lex.sup4.sp09.knitting
+  - ru.lex.sup4.sp09.embroidery
+  - ru.lex.sup4.sp09.fishing
+  - ru.lex.sup4.sp09.campfire
+  - ru.lex.sup4.sp09.crossword
+  - ru.lex.sup4.sp09.swimming
+  - ru.lex.sup4.sp09.badminton
+  - ru.lex.sup4.sp09.bowling
+  - ru.lex.sup4.sp09.kick
+  - ru.lex.sup4.sp09.bait
+  - ru.lex.sup4.sp09.lure
+  - ru.lex.sup4.sp09.float
+  - ru.lex.sup4.sp09.camping
+  - ru.lex.sup4.sp09.camp
+  - ru.lex.sup4.sp09.hip
+  - ru.lex.sup4.sp09.orienteering
+  - ru.lex.sup4.sp09.aquarium
+  - ru.lex.sup4.sp09.reel
+  - ru.lex.sup4.sp09.spinning
+  - ru.lex.sup4.sp09.puzzle
+  - ru.lex.sup4.sp09.aquarist
+  - ru.lex.sup4.sp09.craft
+  - ru.lex.sup4.sp09.pyrography
+  - ru.lex.sup4.sp09.gardening
+  - ru.sent.sup4.sp09.01
+  - ru.sent.sup4.sp09.02
+  - ru.sent.sup4.sp09.03
+  - ru.sent.sup4.sp09.04
+  - ru.sent.sup4.sp09.05
+  - ru.sent.sup4.sp09.06
 generation_contract:
   allowed_vocab:
   - ru.lex.socialplans.bilety3
@@ -53,6 +90,38 @@ generation_contract:
   - ru.sent.a2.u168
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup4.sp09.camera
+  - ru.lex.sup4.sp09.chess
+  - ru.lex.sup4.sp09.knitting
+  - ru.lex.sup4.sp09.embroidery
+  - ru.lex.sup4.sp09.fishing
+  - ru.lex.sup4.sp09.campfire
+  - ru.lex.sup4.sp09.crossword
+  - ru.lex.sup4.sp09.swimming
+  - ru.lex.sup4.sp09.badminton
+  - ru.lex.sup4.sp09.bowling
+  - ru.lex.sup4.sp09.kick
+  - ru.lex.sup4.sp09.bait
+  - ru.lex.sup4.sp09.lure
+  - ru.lex.sup4.sp09.float
+  - ru.lex.sup4.sp09.camping
+  - ru.lex.sup4.sp09.camp
+  - ru.lex.sup4.sp09.hip
+  - ru.lex.sup4.sp09.orienteering
+  - ru.lex.sup4.sp09.aquarium
+  - ru.lex.sup4.sp09.reel
+  - ru.lex.sup4.sp09.spinning
+  - ru.lex.sup4.sp09.puzzle
+  - ru.lex.sup4.sp09.aquarist
+  - ru.lex.sup4.sp09.craft
+  - ru.lex.sup4.sp09.pyrography
+  - ru.lex.sup4.sp09.gardening
+  - ru.sent.sup4.sp09.01
+  - ru.sent.sup4.sp09.02
+  - ru.sent.sup4.sp09.03
+  - ru.sent.sup4.sp09.04
+  - ru.sent.sup4.sp09.05
+  - ru.sent.sup4.sp09.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

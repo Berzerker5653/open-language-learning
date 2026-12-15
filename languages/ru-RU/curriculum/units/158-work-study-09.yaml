@@ -43,6 +43,34 @@ activities:
   - ru.sent.a2.u158
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru4-ws09-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup4.ws09.to
+  - ru.lex.sup4.ws09.cheat
+  - ru.lex.sup4.ws09.exam
+  - ru.lex.sup4.ws09.attendance
+  - ru.lex.sup4.ws09.classroom
+  - ru.lex.sup4.ws09.note
+  - ru.lex.sup4.ws09.straight
+  - ru.lex.sup4.ws09.academic
+  - ru.lex.sup4.ws09.dean
+  - ru.lex.sup4.ws09.lab
+  - ru.lex.sup4.ws09.associate
+  - ru.lex.sup4.ws09.private
+  - ru.lex.sup4.ws09.university
+  - ru.lex.sup4.ws09.admission
+  - ru.lex.sup4.ws09.olympiad
+  - ru.lex.sup4.ws09.graduate
+  - ru.lex.sup4.ws09.public
+  - ru.sent.sup4.ws09.01
+  - ru.sent.sup4.ws09.02
+  - ru.sent.sup4.ws09.03
+  - ru.sent.sup4.ws09.04
+  - ru.sent.sup4.ws09.05
+  - ru.sent.sup4.ws09.06
 generation_contract:
   allowed_vocab:
   - ru.lex.workstudy.obuchenie
@@ -53,6 +81,29 @@ generation_contract:
   - ru.sent.a2.u158
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup4.ws09.to
+  - ru.lex.sup4.ws09.cheat
+  - ru.lex.sup4.ws09.exam
+  - ru.lex.sup4.ws09.attendance
+  - ru.lex.sup4.ws09.classroom
+  - ru.lex.sup4.ws09.note
+  - ru.lex.sup4.ws09.straight
+  - ru.lex.sup4.ws09.academic
+  - ru.lex.sup4.ws09.dean
+  - ru.lex.sup4.ws09.lab
+  - ru.lex.sup4.ws09.associate
+  - ru.lex.sup4.ws09.private
+  - ru.lex.sup4.ws09.university
+  - ru.lex.sup4.ws09.admission
+  - ru.lex.sup4.ws09.olympiad
+  - ru.lex.sup4.ws09.graduate
+  - ru.lex.sup4.ws09.public
+  - ru.sent.sup4.ws09.01
+  - ru.sent.sup4.ws09.02
+  - ru.sent.sup4.ws09.03
+  - ru.sent.sup4.ws09.04
+  - ru.sent.sup4.ws09.05
+  - ru.sent.sup4.ws09.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u122
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru4-trv03-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup4.trv03.seat
+  - ru.lex.sup4.trv03.air
+  - ru.lex.sup4.trv03.pilot
+  - ru.lex.sup4.trv03.chair
+  - ru.lex.sup4.trv03.armrest
+  - ru.lex.sup4.trv03.traffic
+  - ru.lex.sup4.trv03.transit
+  - ru.lex.sup4.trv03.crew
+  - ru.lex.sup4.trv03.airfield
+  - ru.lex.sup4.trv03.takeoff
+  - ru.lex.sup4.trv03.cloakroom
+  - ru.lex.sup4.trv03.security
+  - ru.lex.sup4.trv03.presentation
+  - ru.lex.sup4.trv03.speedometer
+  - ru.sent.sup4.trv03.01
+  - ru.sent.sup4.trv03.02
+  - ru.sent.sup4.trv03.03
+  - ru.sent.sup4.trv03.04
+  - ru.sent.sup4.trv03.05
+  - ru.sent.sup4.trv03.06
 generation_contract:
   allowed_vocab:
   - ru.lex.travel.samolyot
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u122
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup4.trv03.seat
+  - ru.lex.sup4.trv03.air
+  - ru.lex.sup4.trv03.pilot
+  - ru.lex.sup4.trv03.chair
+  - ru.lex.sup4.trv03.armrest
+  - ru.lex.sup4.trv03.traffic
+  - ru.lex.sup4.trv03.transit
+  - ru.lex.sup4.trv03.crew
+  - ru.lex.sup4.trv03.airfield
+  - ru.lex.sup4.trv03.takeoff
+  - ru.lex.sup4.trv03.cloakroom
+  - ru.lex.sup4.trv03.security
+  - ru.lex.sup4.trv03.presentation
+  - ru.lex.sup4.trv03.speedometer
+  - ru.sent.sup4.trv03.01
+  - ru.sent.sup4.trv03.02
+  - ru.sent.sup4.trv03.03
+  - ru.sent.sup4.trv03.04
+  - ru.sent.sup4.trv03.05
+  - ru.sent.sup4.trv03.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

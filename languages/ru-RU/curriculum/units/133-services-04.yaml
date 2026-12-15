@@ -43,6 +43,30 @@ activities:
   - ru.sent.a2.u133
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru4-srv04-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup4.srv04.sale
+  - ru.lex.sup4.srv04.mannequin
+  - ru.lex.sup4.srv04.merchandiser
+  - ru.lex.sup4.srv04.shop
+  - ru.lex.sup4.srv04.packer
+  - ru.lex.sup4.srv04.receipt
+  - ru.lex.sup4.srv04.dispatch
+  - ru.lex.sup4.srv04.receiving
+  - ru.lex.sup4.srv04.packaging
+  - ru.lex.sup4.srv04.weighing
+  - ru.lex.sup4.srv04.retail
+  - ru.lex.sup4.srv04.manufactured
+  - ru.lex.sup4.srv04.shipment
+  - ru.sent.sup4.srv04.01
+  - ru.sent.sup4.srv04.02
+  - ru.sent.sup4.srv04.03
+  - ru.sent.sup4.srv04.04
+  - ru.sent.sup4.srv04.05
+  - ru.sent.sup4.srv04.06
 generation_contract:
   allowed_vocab:
   - ru.lex.services.vozvrat
@@ -53,6 +77,25 @@ generation_contract:
   - ru.sent.a2.u133
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup4.srv04.sale
+  - ru.lex.sup4.srv04.mannequin
+  - ru.lex.sup4.srv04.merchandiser
+  - ru.lex.sup4.srv04.shop
+  - ru.lex.sup4.srv04.packer
+  - ru.lex.sup4.srv04.receipt
+  - ru.lex.sup4.srv04.dispatch
+  - ru.lex.sup4.srv04.receiving
+  - ru.lex.sup4.srv04.packaging
+  - ru.lex.sup4.srv04.weighing
+  - ru.lex.sup4.srv04.retail
+  - ru.lex.sup4.srv04.manufactured
+  - ru.lex.sup4.srv04.shipment
+  - ru.sent.sup4.srv04.01
+  - ru.sent.sup4.srv04.02
+  - ru.sent.sup4.srv04.03
+  - ru.sent.sup4.srv04.04
+  - ru.sent.sup4.srv04.05
+  - ru.sent.sup4.srv04.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula
