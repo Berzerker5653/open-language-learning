@@ -62,5 +62,78 @@ every unit `content_ref` must also appear in that unit's `generation_contract.al
    flip + KANBAN row); **no publish, no tag, no version bump** — new bytes ride the
    owner-gated republish (`REL-001`).
 
+## RESUME RECIPE (run 1, 2026-12-15) — state when this run ended
+
+Content is authored, validated and wired; the audio chain is DETACHED on BOSGAME
+(`lts-ru4-chain.service`, launched 2026-12-15 ~14:20Z; never rerun blindly — check
+`~/ru4-out/stages.log` for `RU4-CHAIN-DONE` and per-stage `*_RC`).
+
+Done in run 1 (all UNCOMMITTED in the main working tree):
+- `languages/ru-RU/lexicon/supply-2026-12-15-ru4.jsonl` — 135 rows, every reading
+  table-stressed (Zalizniak positions + pymorphy DictionaryAnalyzer attestation +
+  ru.wiktionary cross-cite 131 exact / 3 no-mark-compounds / 1 plural→singular; 0
+  contradictions), sources = registry ids only, notes carry full provenance.
+- `languages/ru-RU/sentences/supply-2026-12-15-ru4.jsonl` — 42 rows, 6 per unit,
+  exactly one U+0301 per text, cloze target verbatim (capitalized when
+  sentence-initial), ids `ru.sent.sup4.<unitkey>.NN`.
+- 7 A2 units wired (bidirectional lexclaim content_refs ⇄ allowed_vocab verified):
+  144-wellbeing-05, 188-instructions-09, 122-travel-03, 133-services-04,
+  158-work-study-09, 168-social-plans-09, 198-problems-solutions-09
+  (activity `ru.activity.a2.lexclaim-ru4-<unitkey>-01`).
+- Gates already green on content: `tools/qa_stories.py` 0 FAIL; lint pre-bake =
+  only expected media_asset_missing (1 reported, batched), 0 warnings.
+- Baseline census artifact: `~/.hermes/cache/scratch/ru4-census-base.json`
+  (frontier_A1_A2 = 634, `--chain lts-m11`, profile prof-1a922f83-a38e-4360-9936-05209a85d478).
+- BOSGAME: piper 1.9.1 venv `~/.venvs/piper-tts` + `~/.cache/piper-voices` installed;
+  gate `~/lts-qa/whisper-gate.sh` (md5-clean: qa-asr.py 97effccf…, generate 07f8a24b…);
+  sentence pilot PASSED (`ru.sent.sup4.wb05.01` ok=True 5.76s; manifest row on
+  bosgame copy carries canonical model_sha256 a0829281…b247293).
+- Chain scripts on BOSGAME: `~/ru4-chain.sh`, `~/ru4_lexlane.py`, `~/ru4_manifest.py`
+  (sources in `~/.hermes/cache/scratch/` on GamingPC).
+
+Resume steps (run 2):
+1. Poll: `ssh bosgame 'tail -4 ~/ru4-out/stages.log; grep -c . ~/ru4-out/lex-report.jsonl ~/ru4-out/asr-ru4.jsonl'`
+   — wait for `RU4-CHAIN-DONE` (expect SENT_RC=0 LEX_RC=0 MAN_RC=0 ASR_RC=0; lex lane
+   ~135 pass, ASR over all 177). If any stage rc!=0, re-run ONLY that stage's line from
+   `~/ru4-chain.sh` (each stage is idempotent except `--force` regeneration, which is fine).
+2. Collect failures: lex `ALL FAILED` ids from `~/ru4-out/lex-report.jsonl` and ASR
+   mismatches from `~/ru4-out/asr-ru4.jsonl` (parse jsonl, don't trust the summary —
+   `KeyError 'ratio'` quirk on duration rows). Remediate per lts-pack-audio-qa
+   (piper-bestof ladder; if the piper venv/voices already exist skip install; NO tempo
+   variants; a row that fails every rung gets dropped — then also remove it from its
+   unit's lexclaim refs + allowed_vocab + both shards and re-check bidirectionality).
+3. Copy back: wavs for all 177 ids (`rsync -aR` per-id from `~/LTS/languages/ru-RU/media/`)
+   into `languages/ru-RU/media/`; manifest merge on MAIN: append 42 sentence rows
+   taken from the bosgame `media/manifest.jsonl` (grep `ru.sent.sup4`) with
+   `synthesizer.model` relabeled `qwen3-tts-customvoice` → `qwen3-tts-customvoice-1.7b`,
+   and 135 lexicon rows rebuilt locally with the canonical
+   `synthesizer={"runtime":"piper","model":<voice>,"voice":<voice>}` + sha256/bytes of
+   the copied wav + `sample_rate 22050` (K-65: text byte-equal to shard reading/target).
+4. `python3 scripts/media-audit.py languages/ru-RU` must be 0/0 BEFORE any commit.
+5. Stage EXPLICIT paths only: both shards, 7 unit yamls, `media/manifest.jsonl`,
+   177 wavs, evidence dir, notes, ledger trio. Commit `feat(languages): RU rolling
+   supply batch 4 — CONTENT-SUPPLY-RU-004`.
+6. LANE gates (stash the JA sibling shards if they reappear untracked):
+   lint 0/0; `tools/vocab-budget-check.py`; `tools/validate_handoff.py
+   --require-explicit-ledger-records`; `tools/audit_learner_copy.py`;
+   `tools/qa_stories.py`; `cargo test -p lts-langpack-cli`;
+   desktop `TMPDIR=$HOME/.cache/lts-testtmp cargo test -p lts-desktop --no-default-features --features test,dev --lib`;
+   `cargo build -p lts-langpack-cli && cargo run -p lts-langpack-cli -- build
+   languages/ru-RU --out target/langpack-ru4`; dev-pack install test
+   (`LTS_DEV_PACK=<path>/ru-RU.lpkg npm --prefix apps/desktop run test -- src/tauri/invoke-bridge.test.ts`,
+   expect `ru-RU@0.5.6`). Copy ASR evidence to `state/evidence/CONTENT-SUPPLY-RU-004/`.
+7. Census re-run detached (systemd-run; ~6 min, chain `lts-m11`, same profile):
+   frontier must be >= 740 (baseline 634 + 178 rows ⇒ expect ~810). Write
+   `state/evidence/CONTENT-SUPPLY-RU-004/census-post.json` in the RU-003 shape
+   (+ `census-post.log` rc line + A2 sentence pool: pre = 107, post from `a2_sentence_pool`).
+8. `state/evidence/CONTENT-SUPPLY-RU-004/gates.log` (RU-003 gates.log shape incl. the
+   ASR summary line `ASR ru 177/177` or N/N-minus-drops with drop list).
+9. Ledger close: `state/task-state.json` content-supply-ru-004 → done (evidence paths,
+   commit hash); `tasks/KANBAN.md` standing `content-supply-ru-002+` row → next batch
+   `CONTENT-SUPPLY-RU-005 (2026-12-29)` with this batch's numbers; commit ledger.
+   NO version bump (ru stays 0.5.6), NO tag, NO publish.
+10. `kanban_complete` with summary + gates + commit hash.
+
+
 Cadence bookkeeping: on close, update the standing `content-supply-ru-002+` row in
 `tasks/KANBAN.md` with the new frontier number and name the next batch card.
