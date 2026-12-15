@@ -3,6 +3,23 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "FIX-M1-CANARY-P34-P36-001": {
+      "status": "blocked",
+      "attempts": 2,
+      "updated": "2026-12-14T23:45:00-07:00",
+      "notes": "Owner text-canary 2026-12-14 (FIX-M1-CONTENT-RU-001 round): p34+p36 BAD -> rewritten per owner words (p34 «Ско́лько сто́ит бу́лка хле́ба?» cost verb сто́ит kept per approved drill GOOD@20:21, card-body стои́т note flagged as transcription error; p36 «Откры́тый рынок открыва́ется у́тром.»). BOSGAME re-bake, qa-asr 2/2 PASS segmentation-clean, words sidecar re-timed, lane gate battery green (validate/lint 0/0 after sibling-orphan exclusion). Contract: state/notes/FIX-M1-CANARY-P34-P36-001.md; board t_868ecd22. Run 2 (board retry): run-560 battery rc=0 lines proven non-evidence (python legs piped through tail; validate_handoff/qa_stories red when actually exercised). Fixed: ROADMAP card schema (acceptance array, required_for_desktop_1_0:false, optional_tasks); lexicon coverage rows ru.lex.shopping.bulk + ru.lex.shopping.otkryvatsya (derive-ru-forms paradigms, zalizniak-CORROBORATED/ru.wiktionary stress) + unit 070 claims; drill audio: otkryvatsya qwen3 gate 0.91, bulk route-changed to piper ru_RU-ruslan-medium after systematic qwen garble (4 rerolls, bestof, documented; shipped verdict 1.00x2 «Булка.»). Full battery re-run in isolated HEAD+lane worktree by controller; results appended to gates.log.",
+      "evidence": [
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/gates.log",
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/asr-rebake.jsonl",
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/words-p3436.jsonl",
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/retime.log",
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/asr-final.jsonl",
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/asr-final-4id.jsonl",
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/bulk-piper-verdicts.jsonl",
+        "state/evidence/FIX-M1-CANARY-P34-P36-001/bulk-reroll.log"
+      ],
+      "blocker": "owner ear-gate: fresh-queue two-card audition at http://127.0.0.1:8793/ (systemd --user unit lts-canary-p3436, tailscale-reachable :8793); close ONLY on two good verdicts with no defect comment in state/evidence/FIX-M1-CANARY-P34-P36-001/verdicts.jsonl (empty as of run 2). Re-arm: systemctl --user restart lts-canary-p3436 && xdg-open http://127.0.0.1:8793/"
+    },
     "CONTENT-SUPPLY-JA-003": {
       "status": "done",
       "attempts": 0,
@@ -17,11 +34,15 @@
       ]
     },
     "CONTENT-SUPPLY-RU-003": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-12-14",
-      "notes": "READY 2026-12-14 planner pass (standing cadence row content-supply-ru-002+; the row scheduled this batch for ~2026-12-17, so it is stocked at lower board priority and dispatches after the current queue). RU frontier A1+A2 is 435 after CONTENT-SUPPLY-RU-002 (257 pre-batch, A2 sentence pool 3 -> 59). Batch 3: >=130 lex + >=40 sent with dictionary-cited stress marks (lint ru must read 0 errors 0 warnings), >=6 frontier units, census floor >=540. Contract: state/notes/CONTENT-SUPPLY-RU-003.md. Board card lts-CONTENT-SUPPLY-RU-003.",
+      "notes": "CLOSED 2026-12-14 run 2 (board t_a9eeb74c; run 1 died at the iteration cap with the shards+lex piper bake banked, consumed per its board comment). RU frontier A1+A2 435 -> 632 (floor 540; A2 sentence pool 59 -> 107; census measured twice, bands identical). 149 lex + 48 sent sup3 rows claimed across 6 unlocked A2 units (28-41 ids each); every reading/sentence surface carries exactly one combining acute (Zalizniak-2010 table + ru.wiktionary cross-citation in row notes); lint ru 0/0; qa_stories 0 FAIL; audio baked+ASR-gated 197/197 (piper ladder 149/149 first-pass + qwen3 ono_anna 48/48 on BOSGAME, one vocalization-run retake); desktop dev-pack install-path 6/6. No publish/tag/version bump — bytes ride REL-001.",
       "evidence": [
+        "state/evidence/CONTENT-SUPPLY-RU-003/gates.log",
+        "state/evidence/CONTENT-SUPPLY-RU-003/census-post.json",
+        "state/evidence/CONTENT-SUPPLY-RU-003/asr-ru3.jsonl",
+        "state/evidence/CONTENT-SUPPLY-RU-003/asr-ru3-retake.jsonl",
         "state/notes/CONTENT-SUPPLY-RU-003.md"
       ]
     },
@@ -4882,21 +4903,6 @@
       ],
       "notes": "CLOSED 2026-12-14 board t_0edb6521. Cost-verb стои́ть is stem-stressed (ru.wiktionary стоить present paradigm сто́ю/сто́ишь/сто́ит/..., https://ru.wiktionary.org/wiki/стоить accessed 2026-12-14; no form стои́т on that page) — fixed the stand-stress surfaces served on the cost lexeme: lexicon/shopping.jsonl ru.lex.shopping.stoit reading, sentences content-parity p34 text+cloze, media labels p34 token, media words p34+lex tokens. ALL EDITS ID-KEYED after measuring that the card's line claim was wrong (media/words.jsonl:2577 is the lex COST mirror, not the p14 STAND mirror — 4679 is p14). Standing стои́т (стоя́ть: p14 + labels:905 + words:4679 + manifest:5293) untouched; corroborated хлеба́ kept; p11/p37 provenance quotations kept per FIX-M11 precedent. Gate mechanism surfaced: the WRONG reading sat invisible in UNVERIFIED while the CORRECT norm tripped the wrong-head VIOLATION rule (only table placement [[3]] is a свеча string-index print) — reconciled with ONE lemma-scoped VERIFIED row in scripts/data/ru-stress-verified.jsonl (ru.wiktionary citation, checked 2026-12-14; live-asserted it refuses lemma=стоять and the lemma-None token path); table gz untouched per audit rule. Audio lane: ru.lex.shopping.stoit re-baked (generate-pack-audio feed=reading dry-run-verified, first take duration-suspect 2.16s, bake-bestof pass@3 ratio 1.0 heard 'Стоит.' 0.96s, lane tool rewrote the manifest row, disk sha256/bytes verified); ru.sent.cp.p34 clip NOT touched — measured pre-existing drift: the 2026-11-27 bake spoke the CORRECT сто́ит but хле́ба against corroborated supply хлеба́ (stress-blind ASR fold let it through) → follow-up audio card. Republish posture: new wav bytes ride the pending owner-gated ru 0.5.7 publish (O-05/REL-001; CI audio-restore was ALREADY red pre-card for both packs: catalog pins 0.5.6/0.4.13 vs HEAD 0.5.7/0.4.18). Owner escalations (not auto-fixed): A у́став SOURCE DISPUTE (served row gramota-licensed sidecar:30 'и.п. у́став' vs ru.wiktionary {сущ-ru уста́в м 1a} marking у́став regional + table [[4]] agrees wiktionary) — native pick, safe default keep served; B M12-D-002 WITHDRAWN + M12-D-003 DOWNGRADED to variant dispute in the M12 defect ledger with citations (applying either would corrupt corroborated content — the harm this card family exists to stop). Gates: venv unittest -v Ran 3 OK; battery PASS 0 new violations (tokens 5687 SUPPORTED 4982/UNVERIFIED 617/SUSPECT 45/VERIFIED 43); --explain 'сто́ит' CORROBORATED, --explain 'стои́т' --lemma 'стоять' UNVERIFIABLE_VERB_PERSONAL_FORM; cargo test -p lts-desktop --lib russian 4/0 (K-65); validate_handoff --require-explicit-ledger-records PASSED."
     },
-    "FIX-RU-STRESS-STOIT-COST-002": {
-      "status": "blocked",
-      "attempts": 3,
-      "updated": "2026-12-14",
-      "notes": "AWAITING NATIVE CANARY ROUND 2 (the only open acceptance item; machine gates cannot certify stress). Round 1 (owner, 2026-12-14 20:21-20:23 MST): drill ru.lex.shopping.stoit GOOD/APPROVED (bytes unchanged, sha a9462081909e...); both p34 sentence candidates BAD (old bake = хле́ба stress by ear; fresh v1 = mushed words 3+4 — root cause measured: generate-pack-audio.py DEFAULTS --language japanese and the attempt-1 bake passed no flag, the rejected row's own note proves it). v2 banked: --language russian bake (dry-run proves the хлеба́-marked surface reaches the bake args), per-take segmentation screen (dual raw-ASR tokenization calibrated vs the owner's three known clips; the ratio gate passed the mush at 0.91), bake-bestof --k 8 winner take 2/8, lane-tool manifest rewrite sha 832517128a93... disk-verified, cargo --lib russian 4/0. Round-2 single-card queue live on the GamingPC desktop http://127.0.0.1:8793/ (systemd unit lts-canary-002; verdicts append to state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl; re-arm: systemctl --user restart lts-canary-002 && zen-browser http://127.0.0.1:8793/). Board t_751eec10. New wav bytes ride the pending owner-gated ru 0.5.7 publish (O-05 / REL-001); nothing published.",
-      "evidence": [
-        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/gates.log",
-        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl",
-        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/bestof-v2.jsonl",
-        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/asr-v2.jsonl",
-        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/cargo-russian.log",
-        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/ru.sent.cp.p34.v2final.wav",
-        "state/notes/FIX-RU-STRESS-STOIT-COST-002.md"
-      ]
-    },
     "FIX-M12-CONTENT-RU-001": {
       "status": "done",
       "attempts": 1,
@@ -5008,6 +5014,21 @@
         "state/evidence/FIX-JA-KACHOU-READING-REBAKE-001/gates.log",
         "state/evidence/FIX-JA-KACHOU-READING-REBAKE-001/audio-invariance.txt",
         "state/evidence/FIX-JA-KACHOU-READING-REBAKE-001/asr.jsonl"
+      ]
+    },
+    "FIX-RU-STRESS-STOIT-COST-002": {
+      "status": "blocked",
+      "attempts": 3,
+      "updated": "2026-12-14",
+      "notes": "AWAITING NATIVE CANARY ROUND 2 (the only open acceptance item; machine gates cannot certify stress). Round 1 (owner, 2026-12-14 20:21-20:23 MST): drill ru.lex.shopping.stoit GOOD/APPROVED (bytes unchanged, sha a9462081909e...); both p34 sentence candidates BAD (old bake = хле́ба stress by ear; fresh v1 = mushed words 3+4 — root cause measured: generate-pack-audio.py DEFAULTS --language japanese and the attempt-1 bake passed no flag, the rejected row's own note proves it). v2 banked: --language russian bake (dry-run proves the хлеба́-marked surface reaches the bake args), per-take segmentation screen (dual raw-ASR tokenization calibrated vs the owner's three known clips; the ratio gate passed the mush at 0.91), bake-bestof --k 8 winner take 2/8, lane-tool manifest rewrite sha 832517128a93... disk-verified, cargo --lib russian 4/0. Round-2 single-card queue live on the GamingPC desktop http://127.0.0.1:8793/ (systemd unit lts-canary-002; verdicts append to state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl; re-arm: systemctl --user restart lts-canary-002 && zen-browser http://127.0.0.1:8793/). Board t_751eec10. New wav bytes ride the pending owner-gated ru 0.5.7 publish (O-05 / REL-001); nothing published.",
+      "evidence": [
+        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/gates.log",
+        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl",
+        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/bestof-v2.jsonl",
+        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/asr-v2.jsonl",
+        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/cargo-russian.log",
+        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/ru.sent.cp.p34.v2final.wav",
+        "state/notes/FIX-RU-STRESS-STOIT-COST-002.md"
       ]
     },
     "APP-SPLIT-003K": {

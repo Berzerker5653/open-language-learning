@@ -5616,6 +5616,23 @@ tasks:
   - "the allow-list arming claim is re-derived independently by a per-id drop matrix in a scratch worktree, proving every remaining cargo-audit ignore is load-bearing, and the touched-path set is proven from the commit stat rather than the commit message"
   - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract (the reviewer fixes no code)"
   required_for_desktop_1_0: false
+- id: FIX-M1-CANARY-P34-P36-001
+  milestone: M11
+  priority: P1
+  title: Owner canary p34/p36 rewrites — булка хле́ба + открывается — text, re-bake, re-timed karaoke, fresh owner audio verdicts
+  dependencies: [FIX-M1-CONTENT-RU-001]
+  read_first:
+    - state/notes/FIX-M1-CANARY-P34-P36-001.md
+    - state/notes/FIX-M1-CONTENT-RU-001.md
+    - state/evidence/FIX-RU-STRESS-STOIT-COST-002/gates.log
+  acceptance:
+  - "p34 rewritten to «Ско́лько сто́ит бу́лка хле́ба?» (cost verb сто́ит kept — the card-body стои́т parenthetical is a transcription error; the owner-approved drill GOOD@20:21 taught сто́ит; genitive corrected хлеба́→хле́ба per owner ear) and p36 to «Откры́тый рынок открыва́ется у́тром.» with gloss/labels/cloze alignment updated; the two rows are the only content-parity delta vs HEAD"
+  - "lexicon coverage: ru.lex.shopping.bulk + ru.lex.shopping.otkryvatsya rows (derive-ru-forms paradigms, zalizniak-CORROBORATED / ru.wiktionary-cited stress, unit 070 claims) with drill clips gate-passed — qa_stories uncovered_lemma for the rewritten surfaces is closed"
+  - "BOSGAME qwen-TTS re-bake of both sentence clips (--language russian), qa-asr PASS with clean 4-token segmentation on the shipped bytes, words sidecar re-timed, manifest rows lane-verbatim with full-digest disk sha verification; the bulk drill clip's audio route is documented honestly in gates.log (qwen draws systematic-garbled, piper multi-voice best-of winner gated)"
+  - "lane-scoped gates re-run by the controller on an isolated HEAD+lane tree — the run-560 battery rc=0 lines are proven non-evidence (pipe-swallowed exits + content check), so validate_handoff, langpack validate/lint, langpack test, desktop russian/install tests, qa_stories, and the stress checker are re-executed and logged in gates.log"
+  - "OPEN until closed by the owner ear-gate: two-card queue at http://127.0.0.1:8793/ (unit lts-canary-p3436); close ONLY on two good verdicts in state/evidence/FIX-M1-CANARY-P34-P36-001/verdicts.jsonl with no defect comment (👍+comment = rejection). Never re-round the same bake on rejection; escalate engine/approach per lts-pack-audio-qa"
+  required_for_desktop_1_0: false
+
 - id: APP-SPLIT-003K
   milestone: M11
   priority: P2
@@ -5669,6 +5686,7 @@ execution_scope:
   - REVIEW-APP-SPLIT-003J
   - FIX-M10-RU-ADDENDUM4-RESIDUE-001
   - FIX-RU-STRESS-STOIT-COST-002
+  - FIX-M1-CANARY-P34-P36-001
   - CONTENT-SUPPLY-JA-003
   - CONTENT-SUPPLY-RU-003
   - APP-SPLIT-003J
