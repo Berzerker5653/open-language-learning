@@ -5539,11 +5539,76 @@ tasks:
   - "the one clip is re-taken and ASR-verified on the BOSGAME runtime with the manifest text equal to the new reading and the new disk wav sha recorded in the row, and the pack-wide audio-invariance proof shows no other clip's bytes or manifest row changed"
   - "lint languages/ja-JP reports 0 errors and 0 warnings, cargo test -p lts-langpack is green, validate_handoff --require-explicit-ledger-records is green and the ledger is closed, with no publish, no tag and no version bump"
   required_for_desktop_1_0: false
+- id: CONTENT-SUPPLY-JA-003
+  milestone: M12
+  priority: P2
+  title: "JA rolling supply batch 3 - 130+ lex and 40+ sent frontier rows (standing 2-week cadence after CONTENT-SUPPLY-JA-002 closed at frontier 419)"
+  dependencies:
+  - CONTENT-SUPPLY-JA-002
+  read_first:
+  - state/notes/CONTENT-SUPPLY-JA-003.md
+  - state/evidence/ESCALATE-R15-DEPTHS-001/remedy-plan.md
+  - docs/design/SUPPLY-CADENCE-2026-11.md
+  acceptance:
+  - "at least 130 new ja.lex rows plus at least 40 new ja.sent rows, jmdict-verified, claimed across at least 6 distinct unlocked A2/B1 frontier units, audio baked and ASR-gated"
+  - "pack qa gates green with qa_stories, langpack build and the desktop dev-pack install test"
+  - "frontier census re-run with the documented JA banding in state/evidence/CONTENT-SUPPLY-JA-003/census-post.json with frontier A1+A2 at or above 520"
+  - "gates.log under state/evidence/CONTENT-SUPPLY-JA-003/ and no publish or tag"
+  required_for_desktop_1_0: false
+- id: CONTENT-SUPPLY-RU-003
+  milestone: M12
+  priority: P2
+  title: "RU rolling supply batch 3 - 130+ lex and 40+ sent frontier rows with 0-warning stress marks (standing 2-week cadence after CONTENT-SUPPLY-RU-002 closed at frontier 435)"
+  dependencies:
+  - CONTENT-SUPPLY-RU-002
+  read_first:
+  - state/notes/CONTENT-SUPPLY-RU-003.md
+  - state/evidence/ESCALATE-R15-DEPTHS-001/remedy-plan.md
+  - docs/design/SUPPLY-CADENCE-2026-11.md
+  acceptance:
+  - "at least 130 new ru.lex rows plus at least 40 new ru.sent rows with dictionary-cited stress, claimed across at least 6 distinct unlocked A2/B1 frontier units, audio baked and ASR-gated"
+  - "pack qa gates green with qa_stories, langpack build and the desktop dev-pack install test, and lint languages/ru-RU reporting 0 errors and 0 warnings"
+  - "frontier census re-run in state/evidence/CONTENT-SUPPLY-RU-003/census-post.json with frontier A1+A2 at or above 540 and the A2 sentence pool recorded"
+  - "gates.log under state/evidence/CONTENT-SUPPLY-RU-003/ and no publish or tag"
+  required_for_desktop_1_0: false
+- id: APP-SPLIT-003J
+  milestone: M11
+  priority: P2
+  title: Budgeted slice of APP-SPLIT-001 - extract the tenth measured pure-move wiring slice from App.tsx, zero behavior change
+  dependencies: []
+  read_first:
+  - state/notes/APP-SPLIT-001.md
+  - state/notes/APP-SPLIT-003J.md
+  - apps/desktop/src/App.tsx
+  acceptance:
+  - "one measured wiring cluster moves out of App.tsx into apps/desktop/src/app as a pure move with App.tsx keeping every hook and moved bodies byte-identical modulo the deps plumbing, proven by a committed proof runner"
+  - "tsc clean and the full desktop vitest suite green as one checkpoint, with before and after App.tsx LOC recorded in state/evidence/APP-SPLIT-003J/gates.log"
+  - "validate_handoff --require-explicit-ledger-records green and the ledger closed including the parent slice table, no publish, no tag and no version bump"
+  required_for_desktop_1_0: false
+- id: REVIEW-FIX-SEC-AUDIT-SERDE-001
+  milestone: M12
+  priority: P2
+  title: Two-axis review (Pocock) of the FIX-SEC-AUDIT-SERDE-001 crate re-pin and cargo-audit allow-list prune, security-gate integrity focused
+  dependencies:
+  - FIX-SEC-AUDIT-SERDE-001
+  read_first:
+  - state/notes/REVIEW-FIX-SEC-AUDIT-SERDE-001.md
+  - state/notes/FIX-SEC-AUDIT-SERDE-001.md
+  - state/evidence/FIX-SEC-AUDIT-SERDE-001/gates.log
+  acceptance:
+  - "axis A (spec) and axis B (standards) verdicts recorded in state/evidence/REVIEW-FIX-SEC-AUDIT-SERDE-001/ with file or commit evidence per finding, plus a reviewer-run verify.log and a schema-valid review-record.jsonl"
+  - "the allow-list arming claim is re-derived independently by a per-id drop matrix in a scratch worktree, proving every remaining cargo-audit ignore is load-bearing, and the touched-path set is proven from the commit stat rather than the commit message"
+  - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract (the reviewer fixes no code)"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - CONTENT-SUPPLY-JA-003
+  - CONTENT-SUPPLY-RU-003
+  - APP-SPLIT-003J
+  - REVIEW-FIX-SEC-AUDIT-SERDE-001
   - FIX-JA-KACHOU-READING-REBAKE-001
   - FIX-JA-KANA-DRIFT-ALLROWS-001
   - REVIEW-FIX-QA-STORIES-CI-WIRING-001

@@ -3,6 +3,42 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "CONTENT-SUPPLY-JA-003":     {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-14",
+      "notes": "READY 2026-12-14 planner pass (standing cadence row content-supply-ja-002+). JA frontier A1+A2 is 419 after CONTENT-SUPPLY-JA-002 (229 pre-batch, state/evidence/CONTENT-SUPPLY-JA-002/census-post.json); the cadence target is 900 so batch 3 is stocked: >=130 lex + >=40 sent jmdict-cited rows across >=6 unlocked A2/B1 frontier units, baked + ASR-gated, census floor >=520. No publish, no tag - rows ride the owner-gated republish. Contract: state/notes/CONTENT-SUPPLY-JA-003.md. Board card lts-CONTENT-SUPPLY-JA-003.",
+      "evidence": [
+        "state/notes/CONTENT-SUPPLY-JA-003.md"
+      ]
+    },
+    "CONTENT-SUPPLY-RU-003":     {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-14",
+      "notes": "READY 2026-12-14 planner pass (standing cadence row content-supply-ru-002+; the row scheduled this batch for ~2026-12-17, so it is stocked at lower board priority and dispatches after the current queue). RU frontier A1+A2 is 435 after CONTENT-SUPPLY-RU-002 (257 pre-batch, A2 sentence pool 3 -> 59). Batch 3: >=130 lex + >=40 sent with dictionary-cited stress marks (lint ru must read 0 errors 0 warnings), >=6 frontier units, census floor >=540. Contract: state/notes/CONTENT-SUPPLY-RU-003.md. Board card lts-CONTENT-SUPPLY-RU-003.",
+      "evidence": [
+        "state/notes/CONTENT-SUPPLY-RU-003.md"
+      ]
+    },
+    "APP-SPLIT-003J":     {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-14",
+      "notes": "READY 2026-12-14 planner pass - tenth budgeted pure-move slice of the parked APP-SPLIT-001 residual (parent stays triage, do NOT promote). App.tsx measured 3592 lines at 076b23d9 (5336 at parent open; 003A-I shipped nine slices). Pick by measurement at the worker's own base, wiring clusters only, never the JSX body; byte-identity proven by a committed proof runner per the 003I precedent. Contract: state/notes/APP-SPLIT-003J.md. Board card lts-APP-SPLIT-003J.",
+      "evidence": [
+        "state/notes/APP-SPLIT-003J.md"
+      ]
+    },
+    "REVIEW-FIX-SEC-AUDIT-SERDE-001":     {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-14",
+      "notes": "READY 2026-12-14 planner pass (4b review pairing, one per pass; oldest unpaired code card among this session's completions). Two-axis review of FIX-SEC-AUDIT-SERDE-001 (code d6d6a291 crate re-pin + e2ecb78f allow-list prune, evidence f139ccab, ledger 1f7a9db2) - security-gate integrity lane: the card's own premise (six October ignore ids no longer resolve) was measured FALSE mid-flight, so the reviewer independently re-derives the per-id drop matrix in a scratch worktree and proves every remaining cargo-audit ignore is load-bearing, plus touched-path proof from the commit stat. Reviewer fixes no code. Contract: state/notes/REVIEW-FIX-SEC-AUDIT-SERDE-001.md. Board card lts-REVIEW-FIX-SEC-AUDIT-SERDE-001.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-SEC-AUDIT-SERDE-001.md"
+      ]
+    },
     "FIX-JA-KANA-DRIFT-ALLROWS-001": {
       "status": "done",
       "attempts": 2,
