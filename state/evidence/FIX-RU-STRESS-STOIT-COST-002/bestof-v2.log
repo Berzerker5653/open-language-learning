@@ -1,0 +1,5 @@
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+bestof: 1/1 solved, 0 exhausted at K=8
+manifest rows updated: 1; summary -> state/evidence/FIX-RU-STRESS-STOIT-COST-002/bestof-v2.jsonl
+LADDER_DONE rc=0

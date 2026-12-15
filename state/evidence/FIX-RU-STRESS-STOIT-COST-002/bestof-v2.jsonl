@@ -1,0 +1,1 @@
+{"id": "ru.sent.cp.p34", "attempts": 2, "result": "pass@2", "takes": [{"take": 1, "stage": "segments", "flags": {"gap": {"s": 1.12, "count": 1, "threshold": 0.8}}}, {"take": 2, "ratio": 0.77, "reasons": [], "rescued": false, "heard": "Сколько ста батокин хлебаё!"}]}

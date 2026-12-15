@@ -44,5 +44,71 @@ server: audition_server.py (stdlib, RU UI one-card-at-a-time 👍/👎 + comment
 pre-handoff verification: node --check served <script> rc=0; curl page 200; GET /a/<wav> 200 full + 206 Range clen=100 (range-end honoring fixed pre-handoff); REAL browser 👍 click landed a verdict row (drill-stoit-new) -> row purged (truncate) before handoff.
 page opened on the GamingPC desktop: WAYLAND_DISPLAY=wayland-1 zen-browser http://127.0.0.1:8793/
 
---- leg 6: canary verdicts ---
-(fill in below when the reviewer finishes the round)
+--- leg 6: canary verdicts — ROUND 1 RESULTS (owner, 2026-12-14 20:21–20:23 MST, verdicts.jsonl) ---
+drill-stoit-new = GOOD (no comment)  -> drill clip APPROVED (sha a9462081909e…, disk unchanged since parent card).
+p34-v1 = BAD: "The third word is not correctly and it's mushed together with the fourth word"
+  -> word-3 (бато́н) stress/segmentation defect. v1 bake REJECTED.
+p34-ctrl = BAD: "Fourth word is not correct" -> old хле́ба stress confirmed by ear; the
+  calibration control behaved exactly as designed (ear-working signal).
+Sentence clip FAILED both candidates -> confirm-before-scale rework round (lts-pack-audio-qa).
+
+=== v2 rework block (attempt 2–3, 2026-12-14 evening, base aab4af3e..d133298a) ===
+Owner direction for this bake: (a) verify the хлеба́ marking actually reaches the TTS bake
+args; (b) fix the word-mush before resubmitting.
+
+--- leg R1: root cause of the v1 mush (measured, not assumed) ---
+The v1 row in git HEAD (sha 5c3860c380fb…, 119084 B) carries the note "speech language
+japanese": the attempt-1 bake invoked generate-pack-audio.py WITHOUT --language, and the
+script DEFAULTS to japanese — Qwen3 rendered the Russian text through its japanese pipeline.
+The fed text itself was correct (leg 2 dry-run). That is the mush + word-3 defect class.
+(a) PROVEN for v2 at the args level: rerun dry-run
+  scripts/generate-pack-audio.py --pack languages/ru-RU --dry-run --tts qwen3 --speaker ono_anna --language russian --only ru.sent.cp.p34
+  -> ru.sent.cp.p34  text (no reading declared)  Ско́лько сто́ит бато́н хлеба́?
+i.e. the exact хлеба́-marked surface reaches the engine with explicit russian language.
+
+--- leg R2: objective segmentation screen (owner requirement (b)) ---
+The ratio gate is mush-blind (v1 passed at 0.91). Calibrated dual raw-ASR tokenization
+screen (segscreen.py; calibration data calibrate.log + abprobe.log, this dir):
+  OLD-2026-11-27 control -> "батон" independent token, clean 4-token  (segmentation OK; stress was its only defect)
+  rejected v1            -> "ботой он" split (5 tokens)               (screen REJECTS)
+  rejected v2-solo take  -> "батойон" merged (3 tokens)               (screen REJECTS)
+The production take ladder enforces it per take (stage "segments", scripts/bake-bestof.py, committed HEAD).
+
+--- leg R3: v2 bake + gate + best-of ladder ---
+standalone russian-mode bake: qa-asr PASS ratio 0.88 (asr-v2.jsonl) but heard
+"Сколько стоит батойон хлебаё?" -> merged word-3 -> screen REJECT (clip preserved:
+ru.sent.cp.p34.v2.wav; ratio gate alone would have shipped the mush — screen necessity measured).
+bake-bestof --k 8 ladder (bestof-v2.log, bestof-v2.jsonl; LADDER_DONE rc=0, 1/1 solved):
+  take 1 -> REJECT at segments stage (gap 1.12 s >= 0.8 threshold)
+  take 2 -> PASS full gate + segmentation (ratio 0.77, heard "Сколько ста батокин хлебаё!")
+Ladder (lane tool ONLY, per card rule) rewrote the manifest row:
+  text="Ско́лько сто́ит бато́н хлеба́?" sha256=832517128a936c5ad35c7760f7e5016ea648278bd8d1a885d3380499c3850f83
+  bytes=153644 sr=24000 sec=3.2 voice=ono_anna generated=2026-12-14 "speech language russian"
+  "best-of-K: take 2 of up to 8 passed full gate (speaker ono_anna)"
+Disk sha/bytes = row (832517128a93…, verified 2026-12-14 21:4x MST; copy banked as
+ru.sent.cp.p34.v2final.wav). Drill sha a9462081909e… re-verified unchanged. p14 STAND rows,
+pack text, table gz and the parent sidecar row untouched.
+
+--- leg R4: cargo test -p lts-desktop --lib russian (K-65) on the v2 tree ---
+test result: ok. 4 passed; 0 failed; 0 ignored; 276 filtered out; finished in 92.33s (cargo-russian.log;
+run as systemd unit lts-cargo-ru002, MemoryMax=infinity, PATH incl. ~/.cargo/bin)
+Tree note: the sibling CONTENT-SUPPLY-RU-003 lane (board t_a9eeb74c, gave_up) leaves 197 sup3
+manifest rows + wavs uncommitted in the working set during this run (all wavs present, suite green);
+lane-scoped commits below carry ONLY this card's p34 row (git hash-object/update-index per RU-002 precedent).
+
+--- leg 5v2: canary ROUND 2 queue (one round; 👍+defect comment = rejection) ---
+Round-1 verdicts stay in verdicts.jsonl (id-keyed append, never rewritten); round-1 queue
+preserved as items-round1.json. Round 2 = ONE new card `p34-v2-final` (items.json) with the
+served v2 clip only — the drill is APPROVED (no re-audition of a passed clip) and the old-clip
+control is already adjudicated.
+Server: same audition_server.py under systemd unit lts-canary-002 (restart), 127.0.0.1:8793.
+Pre-handoff verification: page 200 renders p34-v2-final card; GET /a/ru.sent.cp.p34.v2final.wav
+200 / 153644 B / RIFF magic OK; REAL browser 👍 click landed a verdict row -> test row purged
+(rewrite preserving the 3 round-1 rows) before handoff. Page opened on the GamingPC desktop
+(zen-browser). Verdicts land in verdicts.jsonl next to this log.
+
+--- republish posture (updated; record, do NOT publish) ---
+Served ru.sent.cp.p34.wav bytes are now sha 832517128a93… (153644 B, v2), superseding attempt 1's
+5c3860c3… (119084 B, rejected). They ride the pending owner-gated ru 0.5.7 publish (O-05 /
+REL-001 row) together with the parent's drill clip and the RU/JA supply lanes. Nothing published,
+no tag, no version bump.
