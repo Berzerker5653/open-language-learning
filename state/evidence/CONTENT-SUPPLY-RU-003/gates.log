@@ -1,0 +1,167 @@
+# CONTENT-SUPPLY-RU-003 — gate log (board t_a9eeb74c, run 2 takeover, 2026-12-14)
+
+Run 1 hit the iteration cap (80/80) with the content lane drafted and the lex piper
+bake in flight; run 2 consumed the banked work, wired the units, ran the BOSGAME
+sentence bake + production ASR chain, ran this battery, and closed the ledger.
+Head at run-2 start: d133298a (JA-003 close). Lane files were the run-1 WIP
+(untracked shards) — verified row-by-row, never re-authored.
+
+## STEP 0 — measure what landed (disk-truth census, never log counters)
+- languages/ru-RU/lexicon/supply-2026-12-14-ru3.jsonl    149 rows  (acceptance >=130) OK
+- languages/ru-RU/sentences/supply-2026-12-14-ru3.jsonl   48 rows  (acceptance >=40)  OK
+- Unit spread: 6 distinct UNLOCKED A2 frontier units claim the 197 ids (28-41 ids
+  each, wave-spread; acceptance >=6 units) — 810-a2j-past-day 41, 811-a2j-past-
+  workday 35, 113-past-events-04 31, 124-travel-05 29, 125-travel-06 28,
+  165-social-plans-06 33; every id in BOTH generation_contract.allowed_vocab and an
+  activity content_refs (bidirectional assertion in the wiring pass: missing-vocab
+  [] / missing-refs [] for all six).
+- id-set arithmetic (exact): 149 lex + 48 sent = 197 = manifest sup3 rows
+  = media sup3 wavs = union of unit claims. 0 id collisions with existing pack ids.
+
+## Content quality
+- Every reading and every sentence text surface carries EXACTLY ONE combining acute
+  (programmatic count over all 197 rows: 0 violations). Stress placement derived from
+  the vendored Zalizniak-2010 paradigm table (scripts/data/ru-stress-paradigm.json.gz)
+  and cross-cited to ru.wiktionary marked headwords — each row note carries the page
+  URL, title (Викисловарь headword), license CC BY-SA 4.0 (with GFDL), access date
+  2026-12-14. One run-1 candidate (ceremony3) was DROPPED at authoring because the
+  wiktionary placement contradicted the table (table-only stress claim would have been
+  unsound).
+- cloze_targets verbatim-in-text: 0 failures (sentence-initial targets carry capitals).
+- sources[] are registry ids only (ru-original, zalizniak-2010); dictionary citations
+  live in the row notes (JA-003 sources-registry pitfall applied preemptively —
+  install validation saw 0 unresolved_reference).
+
+## Audio (lane per lts-pack-audio-qa)
+- Lexicon (149): GamingPC piper multi-voice ladder fast lane (RU-001/RU-002 recipe:
+  marked readings[] feed, early stop, tiered duration cap 1.0/1.45/1.3+0.45*vowel-
+  graphemes, production qa-asr verdict() grading, whisper large-v3-turbo gate).
+  **149/149 first-pass pass, 0 FAILED, 0 drops** (128 pass@ruslan-medium, 21
+  pass@irina-medium). Rows written synthesizer = runtime/model/voice only (schema law).
+- Sentences (48): qwen3-tts ono_anna (pack narrator per media/narrator.json) on
+  BOSGAME (unit lts-ru3-chain2; bosgame:~/LTS had no ru-RU pack — staged via explicit
+  per-source rsync scripts/ + languages/ru-RU/ minus wavs, --qwen-model
+  ~/pinned-models/qwen3-tts-customvoice --worker-python ~/venvs/qwen-tts/bin/python,
+  kokoro vendor payload already present). One-clip pilot first (26.9s ok=True), then
+  --force --jobs 3: **48/48 generated, 0 refused** (a pre-existing 48-wav pack stub
+  from run 1 was fully overwritten by this chain, regenerated=48 reused=0).
+- Authoritative production gate: scripts/qa-asr.py --lang ru --workers 8
+  (ggml-large-v3-turbo + whisper-gate.sh) over ALL 197 shipped ids on bosgame:
+  **196/197 ok, 1 MISMATCH** -> asr-ru3.jsonl. The MISMATCH = ru.sent.sup3.jpast1.02
+  first take vocalization-run (Qwen laugh prefix, heard 'Ахахаха! ... покрываюла',
+  ratio 0.85). Repair: one --force retake, production gate re-run: ok ratio 0.91
+  (asr-ru3-retake.jsonl). Final: **197/197 shipped, 0 audio-exhausted drops,
+  0 rows removed from shards/claims.**
+- Manifest identity note: the BOSGAME generator writes model='qwen3-tts-customvoice'
+  (its --qwen-model dir name); the 48 sentence rows were labeled to the pack standard
+  'qwen3-tts-customvoice-1.7b' — weights model_sha256 a0829281...b247293 is
+  byte-identical to all 1135 existing qwen3 sentence rows, so this is label
+  normalization onto the pack-standard voice-consistency identity, not a model claim.
+- K-65: every sup3 manifest text field == the shard surface (programmatic equality
+  check over 197 rows: 0 drift; lex rows carry the marked reading, sentence rows the
+  marked text the engine was fed).
+- Media sweep: media/manifest.jsonl 5713 rows vs 5713 wavs on disk — 0 wavs without
+  manifest rows, 0 sup3 rows without wavs, all sup3 sha256 recomputed against the
+  rows on copy-back (0 drift, incl. the retake row).
+
+## Pack gates (LANE tier, this tree)
+| gate | result |
+|---|---|
+| cargo run -p lts-langpack-cli -- lint languages/ru-RU | **0 errors, 0 warnings** (final bytes; the pre-copy-back probe run showed exactly the 48 not-yet-baked sentence ids as media_asset_missing and 0 warnings — stress class clean) |
+| tools/qa_stories.py (.venv) | 20 stories, 0 FAIL (WARN stress_unverified ['сидит'] pre-existing) |
+| tools/audit_learner_copy.py v1.7.0 | **0 findings** (1 finding found + fixed in-lane: travel6.travadj gloss 'travelling (adj)' — both spellings banned by the rule at audit_learner_copy.py:120; gloss -> 'passerby; passing (adj)'; no surface/audio impact, no re-bake) |
+| cargo fmt --all --check | exit 0 |
+| cargo test -p lts-langpack | exit 0, all targets green (0 failed) |
+| cargo clippy -p lts-langpack --all-targets -- -D warnings | exit 0, 0 warnings |
+| cargo test -p lts-desktop --lib -- installing_a_pack_warms + 5 JA-002 install-path tests | exit 0, 6 passed / 0 failed (177.18s) — dev-pack install validator green with the 197 new media rows + claims |
+| tools/pool_census.py --chain lts-m11 | frontier ru **632 >= 540**; A2 sentence pool **107** (was 59); measured twice, bands byte-identical -> census-post.json |
+
+Gates battery ran as systemd unit lts-ru3-gates (raw logs in the run scratch dir,
+prune 24h; the numbers above are the committed record). learner-copy exit=1 in the
+unit run predates the gloss fix; the post-fix re-run is the recorded 0 findings.
+
+## CI posture note (standing)
+These manifest rows reference wavs the published 0.5.6 archives lack -> the
+fetch-pack-audio CI leg stays red for ru until the owner-gated republish lands
+(same mechanism recorded in CONTENT-SUPPLY-RU-002 and the JA lanes). NO publish,
+NO tag, NO version bump — new bytes ride REL-001.
+
+## Ledger hygiene
+- Staged only this lane's explicit paths (2 shards, 6 unit yamls, manifest, then
+  evidence + task-state + KANBAN row). Never git add -A. Tree was clean of sibling
+  WIP at close.
+- Run 1 (iteration-cap death) left the shards + lex bake banked; its board comment
+  was the frozen contract consumed here. attempts=2 recorded in task-state.
+- Pure product-content lane: NO sim/lts.md entry (no harness/config/tooling change).
+
+## TAKEOVER-CONTENT-SUPPLY-RU-003 (board t_b2b35103) — controller re-gate + reconciliation (2026-12-15, base HEAD 89987dd4)
+
+### RECONCILIATION (run-1 checkpoint comment vs disk truth)
+- The 2026-12-14 19:32 board comment on t_a9eeb74c claims 160 lex rows (its own per-unit
+  breakdown 33/28/23/21/20/25 sums to 150 — internally inconsistent). Disk truth:
+  lexicon shard = 149 rows (jpast1 33, jpast2 27, pevents 23, travel5 21, travel6 20,
+  sp06 25), sentence shard = 48 rows (8/unit). The run-2 self-report and the task-state
+  CLOSED note (149 lex + 48 sent shipped) are correct; 160 was a drafting overcount
+  (the ceremony3 drop is documented above). Acceptance holds on the real numbers:
+  149 >= 130, 48 >= 40, 6 units. Nothing was lost between the checkpoint and the tree:
+  union of the six unit claims = 197 = shard total, 0 id collisions with existing pack ids.
+
+### CONTROLLER GATE BATTERY (re-run myself on an isolated HEAD+lane tree:
+### `git worktree add --detach 89987dd4` + the lane's dirty pack files copied in +
+### ru/ja gitignored wavs hardlinked (cp -al); CARGO_TARGET_DIR shared with main tree)
+- rc=0  cargo run -p lts-langpack-cli -- lint languages/ru-RU  -> 0 errors, 0 warnings (info lines only)
+- rc=0  tools/qa_stories.py (.venv)                            -> 20 stories, 0 FAIL
+- rc=0  cargo fmt --all --check
+- rc=0  cargo test -p lts-langpack                             -> all targets green (largest 52 passed / 0 failed)
+- rc=0  cargo test -p lts-desktop --lib russian                -> 4 passed / 0 failed (105.48s)
+- rc=0  cargo test -p lts-desktop --lib installing_a_pack_warms -> 1 passed / 0 failed (99.23s)
+- rc=0  cargo test -p lts-desktop --lib bundled_japanese_pack_installs_and_records -> 1/0 (104.92s;
+        the all-shards install validator stays green with the 197 sup3 + 2 canary drill rows present)
+Raw per-gate logs lived in the run scratch dir (prune 24h); the rc lines above are the
+committed record. Nothing in the battery was re-derived from the run-2 table above — all
+commands were re-executed on HEAD+lane bytes by this takeover.
+
+### MANIFEST + CLAIM INVARIANTS (disk recompute)
+- media/manifest.jsonl 5516 (HEAD) -> 5715 (tree): 199 new rows (197 sup3 + canary drill
+  rows ru.lex.shopping.bulk, ru.lex.shopping.otkryvatsya), 2 modified (ru.sent.cp.p34/p36
+  re-bakes), 0 removed. sha256 + byte counts recomputed from disk for all 201 new+modified
+  rows: 0 drift. K-65: every new/modified manifest text field == the pack surface
+  (marked reading / marked text) — 0 mismatches. sup3 wav<->manifest rows 197/197, no
+  orphans either direction. The 5514 untouched rows are byte-equal to HEAD.
+- Unit claims verified independently: all 197 sup3 ids claimed by exactly one of the six
+  unlocked A2 units (810:41, 811:35, 113:31, 124:29, 125:28, 165:33), each id present in
+  BOTH activity content_refs and generation_contract.allowed_vocab (bidirectional: zero
+  orphans on either side).
+- lexicon/critical3.jsonl + lexicon/synthesis4.jsonl: two ustable-homograph rows
+  (ru.lex.critical3.ustav, ru.lex.synthesis4.zamer) carry derive-ru-forms-style inflected
+  paradigm appends with no lane record; landed per the planner's explicit file inventory.
+  readings/glosses/POS byte-unchanged (forms + notes appends only), so no audio/K-65 impact.
+
+### LEDGER REPAIRS (validate_handoff --require-explicit-ledger-records was red 2x; fixed minimally)
+1. tasks/ROADMAP.yaml: FIX-M1-CANARY-P34-P36-001 had been inserted TWICE into
+   execution_scope.optional_tasks (after FIX-RU-STRESS-STOIT-COST-002 and after
+   FIX-M1-CONTENT-RU-001). Validator requires the deduped set-equal list; removed the
+   second occurrence (kept the first, next to its sibling lane entries).
+2. state/evidence/FIX-M1-CANARY-P34-P36-001/bulk-piper-verdicts.jsonl carried a
+   non-JSON `VERDICTS-END` sentinel line (bake-loop marker) that broke JSONL parsing.
+   Removed only the sentinel; all 6 verdict records preserved verbatim.
+After both: validate_handoff --require-explicit-ledger-records PASSED rc=0 (pre-existing
+WARNs only: examples fixture, 5 optional tasks without ledger records, scope note).
+
+### LANDING + PROVENANCE NOTE
+- Pack data committed as feat(content) — the two shards, 7 units, 3 lexicon files, media
+  manifest/labels/words, content-parity — per the takeover card's inventory. This commit
+  carries the FIX-M1-CANARY-P34-P36-001 pack edits (p34/p36 rewrites + re-bakes +
+  karaoke re-time, the two shopping lexicon rows + unit 070 claims) alongside the RU-003
+  supply rows; that card stays `blocked` in task-state awaiting the owner ear-gate —
+  landing the bytes does not certify the audio verdicts.
+- The canary lane's ledger-referenced evidence files (gates.log, asr-rebake/asr-final/
+  asr-final-4id.jsonl, words-p3436.jsonl, retime.log, bulk-piper-verdicts.jsonl,
+  bulk-reroll.log) and its notes contract ride the evidence commit: the task-state record
+  that the planner assigned to this lane names those paths and validate_handoff FAILs on
+  missing evidence files at the ledger commit. Its unreferenced scratch artifacts
+  (audition_server.py, items.json, NEW/REJECTED wavs, empty verdicts/abstains/resolved
+  jsonls) are left UNTRACKED and untouched for that lane to triage.
+- NO publish, NO tag, NO version bump — ru stays 0.5.6 in catalog pins; these bytes ride
+  the owner-gated republish (REL-001). The CI fetch-pack-audio ru leg stays red until
+  that republish (same posture as run 2 recorded above).

@@ -1,0 +1,4 @@
+{"id": "ru.lex.shopping.bulk", "status": "ok", "ratio": 1.0, "text": "бу́лка", "heard": "Булка."}
+{"id": "ru.sent.cp.p34", "status": "ok", "ratio": 0.91, "text": "Ско́лько сто́ит бу́лка хле́ба?", "heard": "Сколько стоит булка Хлеюба?"}
+{"id": "ru.sent.cp.p36", "status": "ok", "ratio": 0.95, "text": "Откры́тый рынок открыва́ется у́тром.", "heard": "Открыстый рынок открывается уютром."}
+{"id": "ru.lex.shopping.otkryvatsya", "status": "ok", "ratio": 0.91, "text": "открыва́ться", "heard": "Открывается!"}

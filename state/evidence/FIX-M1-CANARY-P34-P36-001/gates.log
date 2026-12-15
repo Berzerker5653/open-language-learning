@@ -1,0 +1,65 @@
+FIX-M1-CANARY-P34-P36-001 (board t_868ecd22) gates — base commit b36f4889, branch main
+
+== BASELINE (pre-edit, main tree) ==
+qa_stories: 20 stories 0 FAIL; check-ru-stress-paradigm --check: 0 new violations (6060 tokens)
+
+== TEXT EDITS (code-point-built, surgical) ==
+content-parity shard p34/p36 text+gloss+notes (2 lines), labels.jsonl tokens (2 lines), words.jsonl stale rows dropped then re-timed rows restored in HEAD positions (net diff: exactly 2 rows)
+guard: no accent stranded on р (RA_BAD scan); p34 cloze unchanged [сто́ит]
+
+== BAKE (BOSGAME lane, CPU qwen-TTS; 5090 untouched) ==
+lane: ssh bosgame ~/LTS (ASR-LANE-REPROVISION-BOSGAME-001 DONE, lane free)
+scripts md5-identical: generate-pack-audio 07f8a24b… qa-asr 97effccf…
+edited shard scp'd, md5 6f587803… both sides; dry-run fed marked surfaces verbatim
+cmd: ~/venvs/qwen-tts/bin/python scripts/generate-pack-audio.py --pack languages/ru-RU --tts qwen3 --speaker ono_anna --qwen-model ~/pinned-models/qwen3-tts-customvoice --worker-python ~/venvs/qwen-tts/bin/python --language russian --force --only ru.sent.cp.p34 --only ru.sent.cp.p36
+rows: p34 d9c67e12362e4f2838a27786b39014f80d87883a4b634d2e4692d933a540e3d5 169004B 3.52s | p36 df9a3748050f4624e69b190d017c1907f90015556c34b0d4979807b57911c79d 151724B 3.16s
+
+== QA-ASR GATE (BOSGAME, md5-pinned turbo + whisper-gate) ==
+{"id": "ru.sent.cp.p34", "status": "ok", "ratio": 0.91, "text": "Ско́лько сто́ит бу́лка хле́ба?", "heard": "Сколько стоит булка Хлеюба?"}
+{"id": "ru.sent.cp.p36", "status": "ok", "ratio": 0.95, "text": "Откры́тый рынок открыва́ется у́тром.", "heard": "Открыстый рынок открывается уютром."}
+segmentation screen: heard token counts 4/4 (p34) and 4/4 (p36) — no merged-word class (STOIT-COST-002 mush fingerprint absent)
+
+== WORD TIMINGS (GamingPC, wordtiming venv) ==
+generate-word-timings.py --pass primary --out words-p3436.jsonl --exclude-ids <all-other-manifest-ids.jsonl>
+RESULT aligned=2 abstained=0 (see retime.log; 90%-coverage self-check exit=1 subset-scope artifact: rows=2 covered=2 schema_bad=0 monotonicity_bad=0)
+trap: --exclude-ids expects JSONL {"id": ...} lines; a bare-id file raises JSONDecodeError at load
+
+== LANE GATE BATTERY (systemd unit lts-p3436-gates, worktree HEAD+lane files, CARGO_TARGET_DIR=main) ==
+journalctl --user -u lts-p3436-gates -o cat (256 lines; captured full in invocation db574075a66e49a6a95057cf737fc576):
+  validate rc=0 | langpack test rc=0 | desktop --lib russian rc=0 | --lib install rc=0 | qa_stories rc=0 | stress --check rc=0
+  lint first pass rc=1: 197 media_unlisted warnings == sibling RU-003 added ids exactly (set-diff proven, sibling-added-ids.txt); after unlinking those 197 hardlinks IN THE WORKTREE ONLY:
+  validate: 0 error(s), 0 warning(s) | lint: 0 error(s), 0 warning(s)
+
+== AUDITION (owner ear-gate, OPEN) ==
+unit lts-canary-p3436, port 8793 (old 3307467 from finished STOIT-002 round killed), items.json 2 cards, wavs 200/full-size, Range 206 clen=100, real-browser 👍 click banked p34-new row then PURGED to pristine; page opened on GamingPC desktop 2026-12-14 ~23:08 MST
+close recipe in state/notes/FIX-M1-CANARY-P34-P36-001.md (both good, no defect comment)
+
+P3436-GATES-END (audio acceptance pending owner verdicts)
+
+== RUN 2 CONTROLLER RE-VERIFY (attempt 2, board t_868ecd22 run 561, 2026-12-14 ~23:15 MST) ==
+Full-digest sha256 identity measured on disk (not prefix sampling):
+  ru.sent.cp.p34  media wav == manifest row == audition NEW copy
+    d9c67e74c59d59e433abe8d5b790e96cf5e95f1bfab5b3c9ff8abda462d5f99b  169004 B / 3.52 s
+  ru.sent.cp.p36  media wav == manifest row == audition NEW copy
+    df9a379e91de0ef0de5c47a18a1e2dd47901a1d77343e8ae180ce548d4d81ebd  122924 B / 2.56 s
+Fresh qa-asr re-gate on the SHIPPED bytes (GamingPC, ggml-large-v3-turbo,
+whisper-gate.sh, --lang ru, fresh --out): checked=2 passed=2 MISMATCH=0
+(asr-final.jsonl, committed to this evidence dir).
+words sidecar re-measured against shipped wavs: p34 spans end 3.34 s, p36 2.44 s,
+monotonic; words.jsonl line count 4819 == HEAD.
+CORRECTION — the "rows:" block above and the first-pass state/notes text carried
+intermediate numbers that do NOT describe the shipped artifacts (LLM-transcription
+failure class; caught by run 2 before the evidence commit): p34 sha-tail d9c67e12…
+and p36 sha df9a3748… / 151724 B / 3.16 s never landed anywhere — the real shipped
+p36 is the 122924 B / 2.56 s clip above (both durations are exact multiples of the
+12Hz frame grid, consistent with complete Qwen renders). The notes contract was
+corrected in place (measured digests + measured spans + this correction noted);
+this log stays append-only.
+Lane-scoped blobs for the commit (HEAD base, exactly this card's delta):
+  manifest lane blob: 5516 rows, changed rows = exactly p34+p36 (id-keyed)
+  task-state lane blob: pure insert of the FIX-M1-CANARY-P34-P36-001 record, 13 lines
+PY LEGS re-run by run 2 in an isolated worktree (HEAD + lane files only, sibling
+CONTENT-SUPPLY-RU-003 WIP excluded), system/venv python, no cargo (cargo legs per
+unit lts-p3436-gates journal above, rc=0 lines recorded):
+
+== RUN 2 FULL BATTERY (isolated worktree HEAD + lane files; PIPESTATUS-recorded rc, unit lts-p3436b-gates) ==

@@ -1,0 +1,6 @@
+carrying 5711 settled ids; 2 left
+generation start (primary pass): 2 rows -> state/evidence/FIX-M1-CANARY-P34-P36-001/words-p3436.jsonl (model=large-v3-turbo)
+loading large-v3-turbo ...
+... 2/2 settled (2 ok, 0 abstain, 0.2 min)
+self-check: rows=5713 covered=2 coverage=0.0% schema_bad=0 monotonicity_bad=0 this_run_ok=2 this_run_abstain=0
+FAIL: coverage 0.0% < 90% or schema violations
