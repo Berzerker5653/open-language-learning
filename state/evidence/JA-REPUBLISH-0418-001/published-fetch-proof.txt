@@ -1,0 +1,4 @@
+fetch-pack-audio: restoring org.openlanguage.ja-jp.reference 0.4.18 audio into /home/hunter/.hermes/cache/scratch/ja0418-published-proof/pack/ja-JP (archive ja-jp-reference-0.4.18.lpk)
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ja-jp.reference v0.4.18 at /home/hunter/.hermes/cache/scratch/ja0418-published-proof/dl/store/org.openlanguage.ja-jp.reference/0.4.18
+fetch-pack-audio: summary /home/hunter/.hermes/cache/scratch/ja0418-published-proof/pack/ja-JP: rows checked=5933 files valid=5933 files restored=5933 files already valid=0 rows failing=0
