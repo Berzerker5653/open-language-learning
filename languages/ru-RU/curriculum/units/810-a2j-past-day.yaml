@@ -50,6 +50,47 @@ activities:
   - ru.sent.sup2.jpast1.07
   - ru.lex.sup2.jpast1.utrenniy
   - ru.lex.sup2.jpast1.vecherniy
+  - ru.lex.sup3.jpast1.servant
+  - ru.lex.sup3.jpast1.clip
+  - ru.lex.sup3.jpast1.coverlet
+  - ru.lex.sup3.jpast1.cloth
+  - ru.lex.sup3.jpast1.ladle
+  - ru.lex.sup3.jpast1.skimmer
+  - ru.lex.sup3.jpast1.colander
+  - ru.lex.sup3.jpast1.pin
+  - ru.lex.sup3.jpast1.stand
+  - ru.lex.sup3.jpast1.rub
+  - ru.lex.sup3.jpast1.brush
+  - ru.lex.sup3.jpast1.beat
+  - ru.lex.sup3.jpast1.hang
+  - ru.lex.sup3.jpast1.shake
+  - ru.lex.sup3.jpast1.soak
+  - ru.lex.sup3.jpast1.rinse
+  - ru.lex.sup3.jpast1.wring
+  - ru.lex.sup3.jpast1.squeeze
+  - ru.lex.sup3.jpast1.lather
+  - ru.lex.sup3.jpast1.wash
+  - ru.lex.sup3.jpast1.pillowcase
+  - ru.lex.sup3.jpast1.saltcellar
+  - ru.lex.sup3.jpast1.peppercaster
+  - ru.lex.sup3.jpast1.grinder
+  - ru.lex.sup3.jpast1.waffleiron
+  - ru.lex.sup3.jpast1.freezer
+  - ru.lex.sup3.jpast1.starch
+  - ru.lex.sup3.jpast1.stainwash
+  - ru.lex.sup3.jpast1.boilout
+  - ru.lex.sup3.jpast1.rinseout
+  - ru.lex.sup3.jpast1.smooth
+  - ru.lex.sup3.jpast1.sewon
+  - ru.lex.sup3.jpast1.mitt
+  - ru.sent.sup3.jpast1.01
+  - ru.sent.sup3.jpast1.02
+  - ru.sent.sup3.jpast1.03
+  - ru.sent.sup3.jpast1.04
+  - ru.sent.sup3.jpast1.05
+  - ru.sent.sup3.jpast1.06
+  - ru.sent.sup3.jpast1.07
+  - ru.sent.sup3.jpast1.08
 - id: ru.activity.a2.u810-grammar
   type: encounter-read
   modality: reading
@@ -131,6 +172,47 @@ generation_contract:
   - ru.sent.sup2.jpast1.07
   - ru.lex.sup2.jpast1.utrenniy
   - ru.lex.sup2.jpast1.vecherniy
+  - ru.lex.sup3.jpast1.servant
+  - ru.lex.sup3.jpast1.clip
+  - ru.lex.sup3.jpast1.coverlet
+  - ru.lex.sup3.jpast1.cloth
+  - ru.lex.sup3.jpast1.ladle
+  - ru.lex.sup3.jpast1.skimmer
+  - ru.lex.sup3.jpast1.colander
+  - ru.lex.sup3.jpast1.pin
+  - ru.lex.sup3.jpast1.stand
+  - ru.lex.sup3.jpast1.rub
+  - ru.lex.sup3.jpast1.brush
+  - ru.lex.sup3.jpast1.beat
+  - ru.lex.sup3.jpast1.hang
+  - ru.lex.sup3.jpast1.shake
+  - ru.lex.sup3.jpast1.soak
+  - ru.lex.sup3.jpast1.rinse
+  - ru.lex.sup3.jpast1.wring
+  - ru.lex.sup3.jpast1.squeeze
+  - ru.lex.sup3.jpast1.lather
+  - ru.lex.sup3.jpast1.wash
+  - ru.lex.sup3.jpast1.pillowcase
+  - ru.lex.sup3.jpast1.saltcellar
+  - ru.lex.sup3.jpast1.peppercaster
+  - ru.lex.sup3.jpast1.grinder
+  - ru.lex.sup3.jpast1.waffleiron
+  - ru.lex.sup3.jpast1.freezer
+  - ru.lex.sup3.jpast1.starch
+  - ru.lex.sup3.jpast1.stainwash
+  - ru.lex.sup3.jpast1.boilout
+  - ru.lex.sup3.jpast1.rinseout
+  - ru.lex.sup3.jpast1.smooth
+  - ru.lex.sup3.jpast1.sewon
+  - ru.lex.sup3.jpast1.mitt
+  - ru.sent.sup3.jpast1.01
+  - ru.sent.sup3.jpast1.02
+  - ru.sent.sup3.jpast1.03
+  - ru.sent.sup3.jpast1.04
+  - ru.sent.sup3.jpast1.05
+  - ru.sent.sup3.jpast1.06
+  - ru.sent.sup3.jpast1.07
+  - ru.sent.sup3.jpast1.08
   allowed_grammar:
   - ru.grammar.a2.past-tense
   - ru.grammar.a2.past-motion-hodil

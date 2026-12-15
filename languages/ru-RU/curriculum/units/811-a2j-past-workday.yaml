@@ -36,6 +36,41 @@ activities:
   - ru.sent.sup2.jpast2.05
   - ru.sent.sup2.jpast2.06
   - ru.sent.sup2.jpast2.07
+  - ru.lex.sup3.jpast2.partner
+  - ru.lex.sup3.jpast2.duty
+  - ru.lex.sup3.jpast2.duty2
+  - ru.lex.sup3.jpast2.sidejob
+  - ru.lex.sup3.jpast2.deploy
+  - ru.lex.sup3.jpast2.instruct
+  - ru.lex.sup3.jpast2.helper
+  - ru.lex.sup3.jpast2.store
+  - ru.lex.sup3.jpast2.supply
+  - ru.lex.sup3.jpast2.foreman
+  - ru.lex.sup3.jpast2.piece
+  - ru.lex.sup3.jpast2.bonusy
+  - ru.lex.sup3.jpast2.churn
+  - ru.lex.sup3.jpast2.jobadj
+  - ru.lex.sup3.jpast2.over
+  - ru.lex.sup3.jpast2.schedule2
+  - ru.lex.sup3.jpast2.bonus2
+  - ru.lex.sup3.jpast2.incentive
+  - ru.lex.sup3.jpast2.penalty
+  - ru.lex.sup3.jpast2.discipline
+  - ru.lex.sup3.jpast2.executive
+  - ru.lex.sup3.jpast2.biztripadj
+  - ru.lex.sup3.jpast2.deputy
+  - ru.lex.sup3.jpast2.collective
+  - ru.lex.sup3.jpast2.retrain
+  - ru.lex.sup3.jpast2.requal
+  - ru.lex.sup3.jpast2.bonusproc
+  - ru.sent.sup3.jpast2.01
+  - ru.sent.sup3.jpast2.02
+  - ru.sent.sup3.jpast2.03
+  - ru.sent.sup3.jpast2.04
+  - ru.sent.sup3.jpast2.05
+  - ru.sent.sup3.jpast2.06
+  - ru.sent.sup3.jpast2.07
+  - ru.sent.sup3.jpast2.08
 - id: ru.activity.a2.u811-grammar
   type: encounter-read
   modality: reading
@@ -104,6 +139,41 @@ generation_contract:
   - ru.sent.sup2.jpast2.05
   - ru.sent.sup2.jpast2.06
   - ru.sent.sup2.jpast2.07
+  - ru.lex.sup3.jpast2.partner
+  - ru.lex.sup3.jpast2.duty
+  - ru.lex.sup3.jpast2.duty2
+  - ru.lex.sup3.jpast2.sidejob
+  - ru.lex.sup3.jpast2.deploy
+  - ru.lex.sup3.jpast2.instruct
+  - ru.lex.sup3.jpast2.helper
+  - ru.lex.sup3.jpast2.store
+  - ru.lex.sup3.jpast2.supply
+  - ru.lex.sup3.jpast2.foreman
+  - ru.lex.sup3.jpast2.piece
+  - ru.lex.sup3.jpast2.bonusy
+  - ru.lex.sup3.jpast2.churn
+  - ru.lex.sup3.jpast2.jobadj
+  - ru.lex.sup3.jpast2.over
+  - ru.lex.sup3.jpast2.schedule2
+  - ru.lex.sup3.jpast2.bonus2
+  - ru.lex.sup3.jpast2.incentive
+  - ru.lex.sup3.jpast2.penalty
+  - ru.lex.sup3.jpast2.discipline
+  - ru.lex.sup3.jpast2.executive
+  - ru.lex.sup3.jpast2.biztripadj
+  - ru.lex.sup3.jpast2.deputy
+  - ru.lex.sup3.jpast2.collective
+  - ru.lex.sup3.jpast2.retrain
+  - ru.lex.sup3.jpast2.requal
+  - ru.lex.sup3.jpast2.bonusproc
+  - ru.sent.sup3.jpast2.01
+  - ru.sent.sup3.jpast2.02
+  - ru.sent.sup3.jpast2.03
+  - ru.sent.sup3.jpast2.04
+  - ru.sent.sup3.jpast2.05
+  - ru.sent.sup3.jpast2.06
+  - ru.sent.sup3.jpast2.07
+  - ru.sent.sup3.jpast2.08
   allowed_grammar:
   - ru.grammar.a2.past-tense
   - ru.grammar.a2.past-motion-hodil

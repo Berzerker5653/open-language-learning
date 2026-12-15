@@ -34,6 +34,37 @@ activities:
   - ru.lex.sup2.mem.sumerki
   - ru.lex.sup2.mem.prazdnichnyy
   - ru.lex.sup2.mem.svadebnyy
+  - ru.lex.sup3.pevents.gettogether
+  - ru.lex.sup3.pevents.movein
+  - ru.lex.sup3.pevents.grad
+  - ru.lex.sup3.pevents.nostalg
+  - ru.lex.sup3.pevents.teen
+  - ru.lex.sup3.pevents.student
+  - ru.lex.sup3.pevents.banquet
+  - ru.lex.sup3.pevents.grad2
+  - ru.lex.sup3.pevents.firstgrader
+  - ru.lex.sup3.pevents.pe
+  - ru.lex.sup3.pevents.pioneer
+  - ru.lex.sup3.pevents.walk2
+  - ru.lex.sup3.pevents.solemn
+  - ru.lex.sup3.pevents.memorable
+  - ru.lex.sup3.pevents.nostalgadj
+  - ru.lex.sup3.pevents.schoolgirl
+  - ru.lex.sup3.pevents.teacheradj
+  - ru.lex.sup3.pevents.shock
+  - ru.lex.sup3.pevents.admire2
+  - ru.lex.sup3.pevents.solemnity
+  - ru.lex.sup3.pevents.pastexp
+  - ru.lex.sup3.pevents.jubilee
+  - ru.lex.sup3.pevents.grad4
+  - ru.sent.sup3.pevents.01
+  - ru.sent.sup3.pevents.02
+  - ru.sent.sup3.pevents.03
+  - ru.sent.sup3.pevents.04
+  - ru.sent.sup3.pevents.05
+  - ru.sent.sup3.pevents.06
+  - ru.sent.sup3.pevents.07
+  - ru.sent.sup3.pevents.08
 - id: ru.activity.a2.u113-grammar
   type: encounter-read
   modality: reading
@@ -94,6 +125,37 @@ generation_contract:
   - ru.lex.sup2.mem.sumerki
   - ru.lex.sup2.mem.prazdnichnyy
   - ru.lex.sup2.mem.svadebnyy
+  - ru.lex.sup3.pevents.gettogether
+  - ru.lex.sup3.pevents.movein
+  - ru.lex.sup3.pevents.grad
+  - ru.lex.sup3.pevents.nostalg
+  - ru.lex.sup3.pevents.teen
+  - ru.lex.sup3.pevents.student
+  - ru.lex.sup3.pevents.banquet
+  - ru.lex.sup3.pevents.grad2
+  - ru.lex.sup3.pevents.firstgrader
+  - ru.lex.sup3.pevents.pe
+  - ru.lex.sup3.pevents.pioneer
+  - ru.lex.sup3.pevents.walk2
+  - ru.lex.sup3.pevents.solemn
+  - ru.lex.sup3.pevents.memorable
+  - ru.lex.sup3.pevents.nostalgadj
+  - ru.lex.sup3.pevents.schoolgirl
+  - ru.lex.sup3.pevents.teacheradj
+  - ru.lex.sup3.pevents.shock
+  - ru.lex.sup3.pevents.admire2
+  - ru.lex.sup3.pevents.solemnity
+  - ru.lex.sup3.pevents.pastexp
+  - ru.lex.sup3.pevents.jubilee
+  - ru.lex.sup3.pevents.grad4
+  - ru.sent.sup3.pevents.01
+  - ru.sent.sup3.pevents.02
+  - ru.sent.sup3.pevents.03
+  - ru.sent.sup3.pevents.04
+  - ru.sent.sup3.pevents.05
+  - ru.sent.sup3.pevents.06
+  - ru.sent.sup3.pevents.07
+  - ru.sent.sup3.pevents.08
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

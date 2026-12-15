@@ -50,6 +50,34 @@ activities:
   - ru.lex.sup2.luggage.naryadnyy
   - ru.lex.sup2.luggage.sakvoyazh
   - ru.lex.sup2.luggage.diplomat
+  - ru.lex.sup3.travel6.lane
+  - ru.lex.sup3.travel6.avenue
+  - ru.lex.sup3.travel6.boulevard
+  - ru.lex.sup3.travel6.embank
+  - ru.lex.sup3.travel6.overpass
+  - ru.lex.sup3.travel6.bridge
+  - ru.lex.sup3.travel6.ped
+  - ru.lex.sup3.travel6.sidewalk
+  - ru.lex.sup3.travel6.curb
+  - ru.lex.sup3.travel6.under
+  - ru.lex.sup3.travel6.above
+  - ru.lex.sup3.travel6.guide
+  - ru.lex.sup3.travel6.pension
+  - ru.lex.sup3.travel6.spa
+  - ru.lex.sup3.travel6.pedadj
+  - ru.lex.sup3.travel6.guide2
+  - ru.lex.sup3.travel6.urn
+  - ru.lex.sup3.travel6.sidadj
+  - ru.lex.sup3.travel6.travadj
+  - ru.lex.sup3.travel6.railwayadj
+  - ru.sent.sup3.travel6.01
+  - ru.sent.sup3.travel6.02
+  - ru.sent.sup3.travel6.03
+  - ru.sent.sup3.travel6.04
+  - ru.sent.sup3.travel6.05
+  - ru.sent.sup3.travel6.06
+  - ru.sent.sup3.travel6.07
+  - ru.sent.sup3.travel6.08
 - id: ru.activity.a2.u125-grammar
   type: encounter-read
   modality: reading
@@ -119,6 +147,34 @@ generation_contract:
   - ru.lex.sup2.luggage.naryadnyy
   - ru.lex.sup2.luggage.sakvoyazh
   - ru.lex.sup2.luggage.diplomat
+  - ru.lex.sup3.travel6.lane
+  - ru.lex.sup3.travel6.avenue
+  - ru.lex.sup3.travel6.boulevard
+  - ru.lex.sup3.travel6.embank
+  - ru.lex.sup3.travel6.overpass
+  - ru.lex.sup3.travel6.bridge
+  - ru.lex.sup3.travel6.ped
+  - ru.lex.sup3.travel6.sidewalk
+  - ru.lex.sup3.travel6.curb
+  - ru.lex.sup3.travel6.under
+  - ru.lex.sup3.travel6.above
+  - ru.lex.sup3.travel6.guide
+  - ru.lex.sup3.travel6.pension
+  - ru.lex.sup3.travel6.spa
+  - ru.lex.sup3.travel6.pedadj
+  - ru.lex.sup3.travel6.guide2
+  - ru.lex.sup3.travel6.urn
+  - ru.lex.sup3.travel6.sidadj
+  - ru.lex.sup3.travel6.travadj
+  - ru.lex.sup3.travel6.railwayadj
+  - ru.sent.sup3.travel6.01
+  - ru.sent.sup3.travel6.02
+  - ru.sent.sup3.travel6.03
+  - ru.sent.sup3.travel6.04
+  - ru.sent.sup3.travel6.05
+  - ru.sent.sup3.travel6.06
+  - ru.sent.sup3.travel6.07
+  - ru.sent.sup3.travel6.08
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

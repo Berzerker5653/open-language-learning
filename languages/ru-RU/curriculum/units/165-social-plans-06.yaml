@@ -30,6 +30,39 @@ activities:
   - ru.lex.sup2.plans.vernisazh
   - ru.lex.sup2.plans.yarmarka
   - ru.lex.sup2.plans.debyut
+  - ru.lex.sup3.sp06.delay
+  - ru.lex.sup3.sp06.putoff
+  - ru.lex.sup3.sp06.dropin
+  - ru.lex.sup3.sp06.popin
+  - ru.lex.sup3.sp06.peek
+  - ru.lex.sup3.sp06.freeself
+  - ru.lex.sup3.sp06.wish
+  - ru.lex.sup3.sp06.talker
+  - ru.lex.sup3.sp06.treat
+  - ru.lex.sup3.sp06.celebrate
+  - ru.lex.sup3.sp06.celebrate2
+  - ru.lex.sup3.sp06.anticipation
+  - ru.lex.sup3.sp06.hassle
+  - ru.lex.sup3.sp06.touchy
+  - ru.lex.sup3.sp06.agitation2
+  - ru.lex.sup3.sp06.jubilarian
+  - ru.lex.sup3.sp06.gregarious
+  - ru.lex.sup3.sp06.bred
+  - ru.lex.sup3.sp06.treat2
+  - ru.lex.sup3.sp06.entertain
+  - ru.lex.sup3.sp06.impress2
+  - ru.lex.sup3.sp06.captivate
+  - ru.lex.sup3.sp06.stir
+  - ru.lex.sup3.sp06.embarrass
+  - ru.lex.sup3.sp06.support2
+  - ru.sent.sup3.sp06.01
+  - ru.sent.sup3.sp06.02
+  - ru.sent.sup3.sp06.03
+  - ru.sent.sup3.sp06.04
+  - ru.sent.sup3.sp06.05
+  - ru.sent.sup3.sp06.06
+  - ru.sent.sup3.sp06.07
+  - ru.sent.sup3.sp06.08
 - id: ru.activity.a2.u165-grammar
   type: encounter-read
   modality: reading
@@ -79,6 +112,39 @@ generation_contract:
   - ru.lex.sup2.plans.vernisazh
   - ru.lex.sup2.plans.yarmarka
   - ru.lex.sup2.plans.debyut
+  - ru.lex.sup3.sp06.delay
+  - ru.lex.sup3.sp06.putoff
+  - ru.lex.sup3.sp06.dropin
+  - ru.lex.sup3.sp06.popin
+  - ru.lex.sup3.sp06.peek
+  - ru.lex.sup3.sp06.freeself
+  - ru.lex.sup3.sp06.wish
+  - ru.lex.sup3.sp06.talker
+  - ru.lex.sup3.sp06.treat
+  - ru.lex.sup3.sp06.celebrate
+  - ru.lex.sup3.sp06.celebrate2
+  - ru.lex.sup3.sp06.anticipation
+  - ru.lex.sup3.sp06.hassle
+  - ru.lex.sup3.sp06.touchy
+  - ru.lex.sup3.sp06.agitation2
+  - ru.lex.sup3.sp06.jubilarian
+  - ru.lex.sup3.sp06.gregarious
+  - ru.lex.sup3.sp06.bred
+  - ru.lex.sup3.sp06.treat2
+  - ru.lex.sup3.sp06.entertain
+  - ru.lex.sup3.sp06.impress2
+  - ru.lex.sup3.sp06.captivate
+  - ru.lex.sup3.sp06.stir
+  - ru.lex.sup3.sp06.embarrass
+  - ru.lex.sup3.sp06.support2
+  - ru.sent.sup3.sp06.01
+  - ru.sent.sup3.sp06.02
+  - ru.sent.sup3.sp06.03
+  - ru.sent.sup3.sp06.04
+  - ru.sent.sup3.sp06.05
+  - ru.sent.sup3.sp06.06
+  - ru.sent.sup3.sp06.07
+  - ru.sent.sup3.sp06.08
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula
