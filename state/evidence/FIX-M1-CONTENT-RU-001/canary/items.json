@@ -1,0 +1,80 @@
+[
+ {
+  "id": "ru.sent.cp.p26",
+  "kind": "Предложение",
+  "text": "В лесу́ тихо и зе́лено.",
+  "gloss": "In the forest it is quiet and green.",
+  "note": "",
+  "prompt": "Написано и переведено правильно?"
+ },
+ {
+  "id": "ru.sent.cp.p34",
+  "kind": "Предложение · ВАЖНОЕ",
+  "text": "Ско́лько сто́ит бато́н хлеба́?",
+  "gloss": "How much does a loaf of bread cost?",
+  "note": "В аудио-тренажёре вы одобрили произношение «стои́т» (цена). В тексте строки написано «сто́ит». Что должно стоять в строке?",
+  "prompt": "Написано и переведено правильно?"
+ },
+ {
+  "id": "ru.sent.cp.p35",
+  "kind": "Предложение",
+  "text": "Я плачу́ за проду́кты ка́рточкой.",
+  "gloss": "I pay for groceries with a card.",
+  "note": "",
+  "prompt": "Написано и переведено правильно?"
+ },
+ {
+  "id": "ru.sent.cp.p36",
+  "kind": "Предложение · новый перевод",
+  "text": "Откры́тый рынок рабо́тает у́тром.",
+  "gloss": "The open-air market is open in the morning.",
+  "note": "Перевод был переписан. Английский перевод точный?",
+  "prompt": "Написано и переведено правильно?"
+ },
+ {
+  "id": "ru.sent.a1.shapka-v-parke.u004",
+  "kind": "Предложение",
+  "text": "Знакомый у входа, вход в саду́.",
+  "gloss": "An acquaintance at the entrance, the entrance in the garden.",
+  "note": "",
+  "prompt": "Написано и переведено правильно?"
+ },
+ {
+  "id": "ru.sent.a2.j2",
+  "kind": "Предложение",
+  "text": "В прошлом году́ я ездил в Москву и много гулял.",
+  "gloss": "Last year I went to Moscow (and came back) and walked a lot.",
+  "note": "",
+  "prompt": "Написано и переведено правильно?"
+ },
+ {
+  "id": "ru.sent.a2.avtobus-ne-prishol.u003",
+  "kind": "Предложение · новый перевод",
+  "text": "Дома уже был ужин, но я был очень рад.",
+  "gloss": "Dinner was already waiting at home, but I was very happy.",
+  "note": "Перевод был переписан. Английский перевод точный?",
+  "prompt": "Написано и переведено правильно?"
+ },
+ {
+  "id": "ru.lex.stories202611.baton",
+  "kind": "Слово (словарь)",
+  "text": "бато́н <span style='font-size:.6em;color:#888'>— чтение: []</span>",
+  "gloss": "baton — a long crusty white loaf",
+  "note": "Чтение исправлена с «ба́тон» на «бато́н». Правильно?",
+  "prompt": "Ударение в слове верно?"
+ },
+ {
+  "id": "story.title.walk-in-the-forest",
+  "kind": "Название рассказа",
+  "text": "«Лесу́»",
+  "gloss": "story: a walk in the forest",
+  "prompt": "Ударение в названии верно?"
+ },
+ {
+  "id": "story.title.shapka-v-parke",
+  "kind": "Название рассказа",
+  "text": "«Саду́»",
+  "gloss": "story: hat in the park (shapka v parke)",
+  "prompt": "Ударение в названии верно?"
+ }
+]

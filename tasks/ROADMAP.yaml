@@ -5301,6 +5301,22 @@ tasks:
   - "M12-D-002 and M12-D-003 are re-adjudicated in the defect ledger with citations (withdrawn/downgraded), and the у́став source dispute is escalated to the owner with both readings and their sources, not auto-fixed"
   - "full gate output lands in state/evidence/FIX-RU-STRESS-STOIT-COST-001/gates.log incl. the --explain adjudication prints"
   required_for_desktop_1_0: false
+- id: FIX-RU-STRESS-STOIT-COST-002
+  milestone: M12
+  priority: P1
+  title: p34 sentence clip speaks хле́ба vs the corroborated supply хлеба́ — clip re-baked under the russian-language lane with a segmentation screen, both стои́т-class clips certified by native canary
+  dependencies:
+  - FIX-RU-STRESS-STOIT-COST-001
+  read_first:
+  - state/notes/FIX-RU-STRESS-STOIT-COST-002.md
+  - state/evidence/FIX-RU-STRESS-STOIT-COST-001/findings.md
+  acceptance:
+  - "the ru.sent.cp.p34 manifest row is rewritten ONLY by lane tools under the exact supply text with the corroborated хлеба́ marking, its sha256/bytes verified against disk, and the audio-lane validator (cargo test -p lts-desktop --lib russian) green"
+  - "the bake args provably carry the marked surface with an explicit russian speech language (dry-run print in gates.log), and every candidate take passes a segmentation screen before human audition — the ratio gate alone shipped the mush class once"
+  - "native canary verdicts for BOTH стои́т-class clips are banked in the evidence dir with per-clip reviewer comments (whisper is stress-blind): the drill clip AND the p34 take approved; a 👍 carrying a defect comment counts as rejection"
+  - "republish posture recorded — the new wav bytes ride the pending owner-gated ru 0.5.7 wave (O-05 / REL-001); nothing published, no tag, no version bump"
+  - "p14 STAND rows, the хлеба́ pack text, the paradigm table gz and the parent card's VERIFIED sidecar row are proved untouched (id-keyed)"
+  required_for_desktop_1_0: false
 - id: FIX-M12-CONTENT-RU-001
   milestone: M12
   priority: P1
@@ -5605,6 +5621,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-STRESS-STOIT-COST-002
   - CONTENT-SUPPLY-JA-003
   - CONTENT-SUPPLY-RU-003
   - APP-SPLIT-003J
