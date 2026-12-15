@@ -13,6 +13,30 @@ generation_contract:
   - ja.lex.ent.onsen-nyuujou
   - ja.sent.concert-fun
   - ja.sent.karaoke-night
+  - ja.lex.sup4.music.ensou
+  - ja.lex.sup4.music.senritsu
+  - ja.lex.sup4.music.rizumu
+  - ja.lex.sup4.music.konsaato
+  - ja.lex.sup4.music.taiko
+  - ja.lex.sup4.music.dokusou
+  - ja.lex.sup4.music.gassou
+  - ja.lex.sup4.music.shikisha
+  - ja.lex.sup4.music.sakkyokuka
+  - ja.lex.sup4.music.okesutura
+  - ja.lex.sup4.music.piano
+  - ja.lex.sup4.music.gita
+  - ja.lex.sup4.music.utagoe
+  - ja.lex.sup4.music.merodi
+  - ja.lex.sup4.music.onte
+  - ja.lex.sup4.music.onkai
+  - ja.lex.sup4.music.hyoushi
+  - ja.lex.sup4.music.bansou
+  - ja.lex.sup4.music.gasshou
+  - ja.sent.sup4.music.01
+  - ja.sent.sup4.music.02
+  - ja.sent.sup4.music.03
+  - ja.sent.sup4.music.04
+  - ja.sent.sup4.music.05
   allowed_grammar:
   - ja.grammar.particle.de-means
   new_item_budget: 6
@@ -32,6 +56,30 @@ activities:
   - ja.sent.karaoke-night
   - ja.sent.concert-fun
   - ja.sent.karaoke-night
+  - ja.lex.sup4.music.ensou
+  - ja.lex.sup4.music.senritsu
+  - ja.lex.sup4.music.rizumu
+  - ja.lex.sup4.music.konsaato
+  - ja.lex.sup4.music.taiko
+  - ja.lex.sup4.music.dokusou
+  - ja.lex.sup4.music.gassou
+  - ja.lex.sup4.music.shikisha
+  - ja.lex.sup4.music.sakkyokuka
+  - ja.lex.sup4.music.okesutura
+  - ja.lex.sup4.music.piano
+  - ja.lex.sup4.music.gita
+  - ja.lex.sup4.music.utagoe
+  - ja.lex.sup4.music.merodi
+  - ja.lex.sup4.music.onte
+  - ja.lex.sup4.music.onkai
+  - ja.lex.sup4.music.hyoushi
+  - ja.lex.sup4.music.bansou
+  - ja.lex.sup4.music.gasshou
+  - ja.sent.sup4.music.01
+  - ja.sent.sup4.music.02
+  - ja.sent.sup4.music.03
+  - ja.sent.sup4.music.04
+  - ja.sent.sup4.music.05
 - id: ja.activity.ent-music-listen
   type: listen-and-choose
   modality: listening

@@ -12,6 +12,30 @@ generation_contract:
   - ja.lex.food.dashi
   - ja.lex.food.shouyu
   - ja.lex.health.sukoshi
+  - ja.lex.sup4.spice.mentsuyu
+  - ja.lex.sup4.spice.tare
+  - ja.lex.sup4.spice.sansho
+  - ja.lex.sup4.spice.shichimi
+  - ja.lex.sup4.spice.konbu
+  - ja.lex.sup4.spice.katsuobushi
+  - ja.lex.sup4.spice.goma
+  - ja.lex.sup4.spice.katakuriko
+  - ja.lex.sup4.spice.shinamon
+  - ja.lex.sup4.spice.natsumegu
+  - ja.lex.sup4.spice.banira
+  - ja.lex.sup4.spice.misoshiru
+  - ja.lex.sup4.spice.sunomono
+  - ja.lex.sup4.spice.yakumi
+  - ja.lex.sup4.spice.karashi
+  - ja.lex.sup4.spice.kurozu
+  - ja.lex.sup4.spice.fuumi
+  - ja.lex.sup4.spice.sanmi
+  - ja.lex.sup4.spice.umami
+  - ja.sent.sup4.spice.01
+  - ja.sent.sup4.spice.02
+  - ja.sent.sup4.spice.03
+  - ja.sent.sup4.spice.04
+  - ja.sent.sup4.spice.05
   allowed_grammar:
   - ja.grammar.particle.object-wo
   new_item_budget: 6
@@ -28,6 +52,30 @@ activities:
   - ja.lex.food.dashi
   - ja.lex.food.shouyu
   - ja.lex.health.sukoshi
+  - ja.lex.sup4.spice.mentsuyu
+  - ja.lex.sup4.spice.tare
+  - ja.lex.sup4.spice.sansho
+  - ja.lex.sup4.spice.shichimi
+  - ja.lex.sup4.spice.konbu
+  - ja.lex.sup4.spice.katsuobushi
+  - ja.lex.sup4.spice.goma
+  - ja.lex.sup4.spice.katakuriko
+  - ja.lex.sup4.spice.shinamon
+  - ja.lex.sup4.spice.natsumegu
+  - ja.lex.sup4.spice.banira
+  - ja.lex.sup4.spice.misoshiru
+  - ja.lex.sup4.spice.sunomono
+  - ja.lex.sup4.spice.yakumi
+  - ja.lex.sup4.spice.karashi
+  - ja.lex.sup4.spice.kurozu
+  - ja.lex.sup4.spice.fuumi
+  - ja.lex.sup4.spice.sanmi
+  - ja.lex.sup4.spice.umami
+  - ja.sent.sup4.spice.01
+  - ja.sent.sup4.spice.02
+  - ja.sent.sup4.spice.03
+  - ja.sent.sup4.spice.04
+  - ja.sent.sup4.spice.05
 - id: ja.activity.food-seasonings-listen
   type: listen-and-choose
   modality: listening

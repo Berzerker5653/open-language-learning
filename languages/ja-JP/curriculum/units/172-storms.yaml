@@ -12,6 +12,21 @@ generation_contract:
   - ja.lex.weather2.kaze-no-tsuyosa
   - ja.lex.weather2.tenki-amari
   - ja.sent.typhoon-prep
+  - ja.lex.sup4.storm.arashi
+  - ja.lex.sup4.storm.jisuberi
+  - ja.lex.sup4.storm.inazuma
+  - ja.lex.sup4.storm.koukiatsu
+  - ja.lex.sup4.storm.kansui
+  - ja.lex.sup4.storm.kyoufuu
+  - ja.lex.sup4.storm.zensen
+  - ja.lex.sup4.storm.fuusoku
+  - ja.lex.sup4.storm.kekkai
+  - ja.lex.sup4.storm.taiki
+  - ja.lex.sup4.storm.kasumi
+  - ja.sent.sup4.storm.01
+  - ja.sent.sup4.storm.02
+  - ja.sent.sup4.storm.03
+  - ja.sent.sup4.storm.04
   allowed_grammar:
   - ja.grammar.conjunction.noni-contrast
   new_item_budget: 6
@@ -29,6 +44,21 @@ activities:
   - ja.lex.weather2.tenki-amari
   - ja.sent.typhoon-prep
   - ja.sent.typhoon-prep
+  - ja.lex.sup4.storm.arashi
+  - ja.lex.sup4.storm.jisuberi
+  - ja.lex.sup4.storm.inazuma
+  - ja.lex.sup4.storm.koukiatsu
+  - ja.lex.sup4.storm.kansui
+  - ja.lex.sup4.storm.kyoufuu
+  - ja.lex.sup4.storm.zensen
+  - ja.lex.sup4.storm.fuusoku
+  - ja.lex.sup4.storm.kekkai
+  - ja.lex.sup4.storm.taiki
+  - ja.lex.sup4.storm.kasumi
+  - ja.sent.sup4.storm.01
+  - ja.sent.sup4.storm.02
+  - ja.sent.sup4.storm.03
+  - ja.sent.sup4.storm.04
 - id: ja.activity.weather-storms-listen
   type: listen-and-choose
   modality: listening

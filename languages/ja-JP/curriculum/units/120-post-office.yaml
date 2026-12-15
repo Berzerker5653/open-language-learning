@@ -12,6 +12,17 @@ generation_contract:
   - ja.lex.city.hyou
   - ja.lex.city.kyaku
   - ja.sent.send-letter
+  - ja.lex.sup4.post.yuubinpoke
+  - ja.lex.sup4.post.sashidashinin
+  - ja.lex.sup4.post.shishobako
+  - ja.lex.sup4.post.ouin
+  - ja.lex.sup4.post.touroku
+  - ja.lex.sup4.post.hikaeuken
+  - ja.lex.sup4.post.nifuda
+  - ja.sent.sup4.post.01
+  - ja.sent.sup4.post.02
+  - ja.sent.sup4.post.03
+  - ja.sent.sup4.post.04
   allowed_grammar:
   - ja.grammar.particle.de-means
   - ja.grammar.particle.object-wo
@@ -30,6 +41,17 @@ activities:
   - ja.lex.city.kyaku
   - ja.sent.send-letter
   - ja.sent.send-letter
+  - ja.lex.sup4.post.yuubinpoke
+  - ja.lex.sup4.post.sashidashinin
+  - ja.lex.sup4.post.shishobako
+  - ja.lex.sup4.post.ouin
+  - ja.lex.sup4.post.touroku
+  - ja.lex.sup4.post.hikaeuken
+  - ja.lex.sup4.post.nifuda
+  - ja.sent.sup4.post.01
+  - ja.sent.sup4.post.02
+  - ja.sent.sup4.post.03
+  - ja.sent.sup4.post.04
 - id: ja.activity.city-post-office-listen
   type: listen-and-choose
   modality: listening

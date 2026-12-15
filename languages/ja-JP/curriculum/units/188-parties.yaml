@@ -12,6 +12,23 @@ generation_contract:
   - ja.lex.ent.puremia
   - ja.lex.ent.joju
   - ja.sent.farewell-party
+  - ja.lex.sup4.party.paatii
+  - ja.lex.sup4.party.raikyaku
+  - ja.lex.sup4.party.kazari
+  - ja.lex.sup4.party.dashimono
+  - ja.lex.sup4.party.yokyou
+  - ja.lex.sup4.party.kinenhin
+  - ja.lex.sup4.party.hikidemono
+  - ja.lex.sup4.party.tsodoi
+  - ja.lex.sup4.party.dousoukai
+  - ja.lex.sup4.party.furumai
+  - ja.lex.sup4.party.sekijun
+  - ja.lex.sup4.party.shuugi
+  - ja.lex.sup4.party.hikigashi
+  - ja.sent.sup4.party.01
+  - ja.sent.sup4.party.02
+  - ja.sent.sup4.party.03
+  - ja.sent.sup4.party.04
   allowed_grammar:
   - ja.grammar.verb.you-ni-suru
   new_item_budget: 6
@@ -29,6 +46,23 @@ activities:
   - ja.lex.ent.joju
   - ja.sent.farewell-party
   - ja.sent.farewell-party
+  - ja.lex.sup4.party.paatii
+  - ja.lex.sup4.party.raikyaku
+  - ja.lex.sup4.party.kazari
+  - ja.lex.sup4.party.dashimono
+  - ja.lex.sup4.party.yokyou
+  - ja.lex.sup4.party.kinenhin
+  - ja.lex.sup4.party.hikidemono
+  - ja.lex.sup4.party.tsodoi
+  - ja.lex.sup4.party.dousoukai
+  - ja.lex.sup4.party.furumai
+  - ja.lex.sup4.party.sekijun
+  - ja.lex.sup4.party.shuugi
+  - ja.lex.sup4.party.hikigashi
+  - ja.sent.sup4.party.01
+  - ja.sent.sup4.party.02
+  - ja.sent.sup4.party.03
+  - ja.sent.sup4.party.04
 - id: ja.activity.ent-parties-listen
   type: listen-and-choose
   modality: listening

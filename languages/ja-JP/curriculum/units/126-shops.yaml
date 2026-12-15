@@ -12,6 +12,17 @@ generation_contract:
   - ja.lex.city.koukoku
   - ja.lex.city.chahan
   - ja.sent.pay-bill
+  - ja.lex.sup4.shops.horidashimono
+  - ja.lex.sup4.shops.sanpuru
+  - ja.lex.sup4.shops.hyakkaten
+  - ja.lex.sup4.shops.suupaa
+  - ja.lex.sup4.shops.tsurisen
+  - ja.lex.sup4.shops.setkyaku
+  - ja.sent.sup4.shops.01
+  - ja.sent.sup4.shops.02
+  - ja.sent.sup4.shops.03
+  - ja.sent.sup4.shops.04
+  - ja.sent.sup4.shops.05
   allowed_grammar:
   - ja.grammar.particle.object-wo
   new_item_budget: 6
@@ -29,6 +40,17 @@ activities:
   - ja.lex.city.chahan
   - ja.sent.pay-bill
   - ja.sent.pay-bill
+  - ja.lex.sup4.shops.horidashimono
+  - ja.lex.sup4.shops.sanpuru
+  - ja.lex.sup4.shops.hyakkaten
+  - ja.lex.sup4.shops.suupaa
+  - ja.lex.sup4.shops.tsurisen
+  - ja.lex.sup4.shops.setkyaku
+  - ja.sent.sup4.shops.01
+  - ja.sent.sup4.shops.02
+  - ja.sent.sup4.shops.03
+  - ja.sent.sup4.shops.04
+  - ja.sent.sup4.shops.05
 - id: ja.activity.city-shops-listen
   type: listen-and-choose
   modality: listening

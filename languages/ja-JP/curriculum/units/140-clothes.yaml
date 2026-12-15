@@ -12,6 +12,27 @@ generation_contract:
   - ja.lex.shopping.jacket
   - ja.lex.shopping.sukooto
   - ja.sent.buy-shirt
+  - ja.lex.sup4.clothes.tebukuro
+  - ja.lex.sup4.clothes.mafuraa
+  - ja.lex.sup4.clothes.hadagi
+  - ja.lex.sup4.clothes.fasshon
+  - ja.lex.sup4.clothes.kooto
+  - ja.lex.sup4.clothes.seetaa
+  - ja.lex.sup4.clothes.zubon
+  - ja.lex.sup4.clothes.shitagi
+  - ja.lex.sup4.clothes.epuron
+  - ja.lex.sup4.clothes.obi
+  - ja.lex.sup4.clothes.sentakumono
+  - ja.lex.sup4.clothes.ofuru
+  - ja.lex.sup4.clothes.seifuku
+  - ja.lex.sup4.clothes.sode
+  - ja.lex.sup4.clothes.eri
+  - ja.lex.sup4.clothes.momen
+  - ja.sent.sup4.clothes.01
+  - ja.sent.sup4.clothes.02
+  - ja.sent.sup4.clothes.03
+  - ja.sent.sup4.clothes.04
+  - ja.sent.sup4.clothes.05
   allowed_grammar:
   - ja.grammar.particle.object-wo
   new_item_budget: 6
@@ -29,6 +50,27 @@ activities:
   - ja.lex.shopping.sukooto
   - ja.sent.buy-shirt
   - ja.sent.buy-shirt
+  - ja.lex.sup4.clothes.tebukuro
+  - ja.lex.sup4.clothes.mafuraa
+  - ja.lex.sup4.clothes.hadagi
+  - ja.lex.sup4.clothes.fasshon
+  - ja.lex.sup4.clothes.kooto
+  - ja.lex.sup4.clothes.seetaa
+  - ja.lex.sup4.clothes.zubon
+  - ja.lex.sup4.clothes.shitagi
+  - ja.lex.sup4.clothes.epuron
+  - ja.lex.sup4.clothes.obi
+  - ja.lex.sup4.clothes.sentakumono
+  - ja.lex.sup4.clothes.ofuru
+  - ja.lex.sup4.clothes.seifuku
+  - ja.lex.sup4.clothes.sode
+  - ja.lex.sup4.clothes.eri
+  - ja.lex.sup4.clothes.momen
+  - ja.sent.sup4.clothes.01
+  - ja.sent.sup4.clothes.02
+  - ja.sent.sup4.clothes.03
+  - ja.sent.sup4.clothes.04
+  - ja.sent.sup4.clothes.05
 - id: ja.activity.shopping-clothes-listen
   type: listen-and-choose
   modality: listening

@@ -13,6 +13,31 @@ generation_contract:
   - ja.lex.body.saikin
   - ja.sent.sleep-well
   - ja.sent.insomnia
+  - ja.lex.sup4.sleep.hirune
+  - ja.lex.sup4.sleep.akumu
+  - ja.lex.sup4.sleep.makura
+  - ja.lex.sup4.sleep.moufu
+  - ja.lex.sup4.sleep.shingu
+  - ja.lex.sup4.sleep.nemuke
+  - ja.lex.sup4.sleep.mezamashi
+  - ja.lex.sup4.sleep.shinshitsu
+  - ja.lex.sup4.sleep.kaimin
+  - ja.lex.sup4.sleep.nebou
+  - ja.lex.sup4.sleep.inemuri
+  - ja.lex.sup4.sleep.nease
+  - ja.lex.sup4.sleep.nebusoku
+  - ja.lex.sup4.sleep.negaeri
+  - ja.lex.sup4.sleep.jukusui
+  - ja.lex.sup4.sleep.yofukashi
+  - ja.lex.sup4.sleep.netsuki
+  - ja.lex.sup4.sleep.mezame
+  - ja.lex.sup4.sleep.neoki
+  - ja.sent.sup4.sleep.01
+  - ja.sent.sup4.sleep.02
+  - ja.sent.sup4.sleep.03
+  - ja.sent.sup4.sleep.04
+  - ja.sent.sup4.sleep.05
+  - ja.sent.sup4.sleep.06
   allowed_grammar:
   - ja.grammar.verb.ba-conditional
   new_item_budget: 6
@@ -32,6 +57,31 @@ activities:
   - ja.sent.insomnia
   - ja.sent.sleep-well
   - ja.sent.insomnia
+  - ja.lex.sup4.sleep.hirune
+  - ja.lex.sup4.sleep.akumu
+  - ja.lex.sup4.sleep.makura
+  - ja.lex.sup4.sleep.moufu
+  - ja.lex.sup4.sleep.shingu
+  - ja.lex.sup4.sleep.nemuke
+  - ja.lex.sup4.sleep.mezamashi
+  - ja.lex.sup4.sleep.shinshitsu
+  - ja.lex.sup4.sleep.kaimin
+  - ja.lex.sup4.sleep.nebou
+  - ja.lex.sup4.sleep.inemuri
+  - ja.lex.sup4.sleep.nease
+  - ja.lex.sup4.sleep.nebusoku
+  - ja.lex.sup4.sleep.negaeri
+  - ja.lex.sup4.sleep.jukusui
+  - ja.lex.sup4.sleep.yofukashi
+  - ja.lex.sup4.sleep.netsuki
+  - ja.lex.sup4.sleep.mezame
+  - ja.lex.sup4.sleep.neoki
+  - ja.sent.sup4.sleep.01
+  - ja.sent.sup4.sleep.02
+  - ja.sent.sup4.sleep.03
+  - ja.sent.sup4.sleep.04
+  - ja.sent.sup4.sleep.05
+  - ja.sent.sup4.sleep.06
 - id: ja.activity.body-sleep-listen
   type: listen-and-choose
   modality: listening

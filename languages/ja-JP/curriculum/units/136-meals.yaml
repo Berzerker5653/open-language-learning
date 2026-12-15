@@ -12,6 +12,27 @@ generation_contract:
   - ja.lex.food.gozen
   - ja.lex.food.shokuji
   - ja.sent.dinner-together
+  - ja.lex.sup4.meals.yoshoku
+  - ja.lex.sup4.meals.teishoku
+  - ja.lex.sup4.meals.shusai
+  - ja.lex.sup4.meals.fukusai
+  - ja.lex.sup4.meals.ryourinin
+  - ja.lex.sup4.meals.shokuyoku
+  - ja.lex.sup4.meals.kanshoku
+  - ja.lex.sup4.meals.shokubunka
+  - ja.lex.sup4.meals.moritsuke
+  - ja.lex.sup4.meals.tsukurioki
+  - ja.lex.sup4.meals.gaishoku
+  - ja.lex.sup4.meals.kondate
+  - ja.lex.sup4.meals.haizen
+  - ja.lex.sup4.meals.teryouri
+  - ja.lex.sup4.meals.sousai
+  - ja.lex.sup4.meals.shikomi
+  - ja.sent.sup4.meals.01
+  - ja.sent.sup4.meals.02
+  - ja.sent.sup4.meals.03
+  - ja.sent.sup4.meals.04
+  - ja.sent.sup4.meals.05
   allowed_grammar:
   - ja.grammar.particle.topic-wa
   new_item_budget: 6
@@ -29,6 +50,27 @@ activities:
   - ja.lex.food.shokuji
   - ja.sent.dinner-together
   - ja.sent.dinner-together
+  - ja.lex.sup4.meals.yoshoku
+  - ja.lex.sup4.meals.teishoku
+  - ja.lex.sup4.meals.shusai
+  - ja.lex.sup4.meals.fukusai
+  - ja.lex.sup4.meals.ryourinin
+  - ja.lex.sup4.meals.shokuyoku
+  - ja.lex.sup4.meals.kanshoku
+  - ja.lex.sup4.meals.shokubunka
+  - ja.lex.sup4.meals.moritsuke
+  - ja.lex.sup4.meals.tsukurioki
+  - ja.lex.sup4.meals.gaishoku
+  - ja.lex.sup4.meals.kondate
+  - ja.lex.sup4.meals.haizen
+  - ja.lex.sup4.meals.teryouri
+  - ja.lex.sup4.meals.sousai
+  - ja.lex.sup4.meals.shikomi
+  - ja.sent.sup4.meals.01
+  - ja.sent.sup4.meals.02
+  - ja.sent.sup4.meals.03
+  - ja.sent.sup4.meals.04
+  - ja.sent.sup4.meals.05
 - id: ja.activity.food-meals-listen
   type: listen-and-choose
   modality: listening

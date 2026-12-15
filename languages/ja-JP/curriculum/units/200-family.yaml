@@ -13,6 +13,24 @@ generation_contract:
   - ja.lex.rel.kyoudai-ue
   - ja.sent.family-photo
   - ja.sent.siblings-get-along
+  - ja.lex.sup4.family.shinseki
+  - ja.lex.sup4.family.futago
+  - ja.lex.sup4.family.mago
+  - ja.lex.sup4.family.oi
+  - ja.lex.sup4.family.oyako
+  - ja.lex.sup4.family.dokushin
+  - ja.lex.sup4.family.komori
+  - ja.lex.sup4.family.oyafukou
+  - ja.lex.sup4.family.yome
+  - ja.lex.sup4.family.ketsuen
+  - ja.lex.sup4.family.suekko
+  - ja.lex.sup4.family.hitorikko
+  - ja.lex.sup4.family.satogaeri
+  - ja.lex.sup4.family.bekkyo
+  - ja.sent.sup4.family.01
+  - ja.sent.sup4.family.02
+  - ja.sent.sup4.family.03
+  - ja.sent.sup4.family.04
   allowed_grammar:
   - ja.grammar.particle.topic-wa
   new_item_budget: 6
@@ -32,6 +50,24 @@ activities:
   - ja.sent.siblings-get-along
   - ja.sent.family-photo
   - ja.sent.siblings-get-along
+  - ja.lex.sup4.family.shinseki
+  - ja.lex.sup4.family.futago
+  - ja.lex.sup4.family.mago
+  - ja.lex.sup4.family.oi
+  - ja.lex.sup4.family.oyako
+  - ja.lex.sup4.family.dokushin
+  - ja.lex.sup4.family.komori
+  - ja.lex.sup4.family.oyafukou
+  - ja.lex.sup4.family.yome
+  - ja.lex.sup4.family.ketsuen
+  - ja.lex.sup4.family.suekko
+  - ja.lex.sup4.family.hitorikko
+  - ja.lex.sup4.family.satogaeri
+  - ja.lex.sup4.family.bekkyo
+  - ja.sent.sup4.family.01
+  - ja.sent.sup4.family.02
+  - ja.sent.sup4.family.03
+  - ja.sent.sup4.family.04
 - id: ja.activity.rel-family-listen
   type: listen-and-choose
   modality: listening
