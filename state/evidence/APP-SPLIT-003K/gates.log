@@ -1,0 +1,147 @@
+APP-SPLIT-003K — eleventh budgeted pure-move wiring slice (settings/audio-device) — gates
+================================================================================
+Lane: apps/desktop/src/App.tsx + apps/desktop/src/app/settings-audio-wiring.ts
+      + apps/desktop/src/loading-feel.test.tsx (pin re-pin, see below)
+Base: f55b2739 (HEAD at carve start; App.tsx byte-unchanged from b36f4889, the
+      planner's measurement point — still 3521 lines).
+Branch: main. LANE tier only — no Rust touched, no cargo gates (per card).
+
+## Measured family ranking at MY base (movable statement lines, mechanical)
+
+The 003I residual ranking in the notes was stale as the card warned; re-ranked
+at f55b2739 by body statement lines per still-pure-move cluster:
+
+  1. settings/audio-device  113  (openSettings 12, changeBudget 17, setStressMode 11,
+                                  setGrammarLabelsSetting 13, loadProfilePrefs 10,
+                                  refreshMicrophones 9, refreshOutputs 13, setMicSetting 1,
+                                  pickMicrophoneSetting 5, pickPlaybackSetting 5,
+                                  setRomajiSetting 1, setKanaKeyboardSetting 1,
+                                  setExplainEnabled/Endpoint/Consent 5+5+5)   <-- PICKED
+  2. progress+writing       103  (openProgress 34, openWriting 35, submitWriting 23, showWritingHint 11)
+  3. placement               96  (openPlacement 49, nextPlacement 28, answerPlacement 19)
+  4. pack/catalog residual   88  (switchLearning alone; rest already wrappers)
+  5. kanji                   76  (openKanji 12, startKanji 19, chooseKanji 17, nextKanji 28)
+  6. shadowing               49  (openShadowing 11, shadowClipUrl 20, playShadowModel 9, playShadowWord 9)
+  7. openMode                32
+  8. session-bridge helpers  30  (showSessionBridge 16, cancelSessionBridge 6, sessionBridgeLabel 2,
+                                  prefersReducedMotion 5, activeSessionId 1)
+  9. practice residual       16  (revealPracticeReading 13, playPracticeAudio 3)
+
+The planner's note carried progress+writing 111 as the presumed winner; measured
+at this base it is 103 and settings/audio-device is 113. The pick follows the
+measurement, not the note.
+
+## LOC
+
+App.tsx  3521 -> 3477 lines (-44) at base f55b2739 (before = git show; after = wc -l)
+settings-audio-wiring.ts: 294 lines (14 run functions behind SettingsAudioWiringDeps)
+moved handler bodies: 108 lines (14 handlers; per-handler counts in
+pure-move-proof.txt beside this log)
+
+## pickMicrophoneSetting exclusion (measured, not assumed)
+
+The family's 15th body (5 lines) CANNOT be a pure move under the byte-identity
+contract: its only statement is a call broken across 4 lines in App.tsx whose
+joined single line is 99 chars — inside printWidth 100 — once dedented to
+module indent. Prettier canonically joins it there, so no prettier-stable
+dedent keeps those bytes. Excluding the handler (it stays inline in App.tsx,
+pin-tested at its original location) rather than tolerating a join; the proof
+tolerance never moved. This is why the moved total is 108 of the 113 measured.
+
+## Byte-identity proof (committed runner, reproducible)
+
+$ python3 state/evidence/APP-SPLIT-003K/verify_pure_move.py f55b2739
+exit 0 — RESULT: PURE MOVE PROVEN — 14/14 handlers exact_modulo_dedent True
+AND ws_equal True; all 14 App-side wrappers are one-line delegations to
+runX(settingsAudioWiringDeps); engine-command count accounting exact for all
+14 command strings (App.tsx lost exactly the occurrences that lived inside
+the moved bodies — shared commands like practice_plan stay); every kept hook/
+state slot/ref and the shared saveSetting + markSettingsSaved + primeSettingsReads
+wrappers + pickMicrophoneSetting remain in App.tsx.
+Full output banked beside this log: pure-move-proof.txt
+
+Independent cross-check: the committed Python proof was re-derived by a
+SEPARATE shell+awk implementation (different extractor, different destructure
+skipping, sed/diff comparison) — 14/14 OK, zero diffs.
+
+003I destructure-shape pitfall exercised live: prettier re-wrapped the
+loadProfilePrefs destructure into the third shape (`const {…} =` + newline +
+`deps;`); the committed scan drops it relative to the body list (all three
+shapes handled — the proof passed on it).
+
+003J type-only-deps trap: NOT present in this slice — no dep is read only in
+a type position (every cast in the moved bodies names an imported type, not
+`typeof X` of a state variable), so no eslint-disable directive and no
+`typeof deps.X` rewrite were needed anywhere.
+
+## 003C TDZ placement (checked, not assumed)
+
+The bundle `settingsAudioWiringDeps` is built at App.tsx:1205 — the earliest
+point where every referenced binding is in scope (the latest-referenced
+declaration is the `inv` useMemo at 855; all state slots are above; saveSetting,
+applyPlan and primeSettingsReads are hoisted function declarations). The 14
+hoisted wrappers are invoked only from JSX event handlers, switchLearning,
+switchLearning's loadProfilePrefs call, and the sibling deps bundles — no
+mount-time effect or boot async path reads the bundle. The journey battery
+(which mounts App and drives Settings, below) passing is the empirical
+confirmation.
+
+## eslint import hygiene (side effect of the move)
+
+listMicrophones, listOutputs and after were imported into App.tsx solely by
+the moved bodies; they are now unused there and were pruned from the two
+import blocks. `after` remains publicly re-exported from App.tsx via the
+independent `export { … } from "./app/primitives"` block, so sibling imports
+(App.test.tsx etc.) are untouched. Microphone/SpeakerOutput type imports stay
+(their useState hooks remain).
+
+## Gates (one checkpoint, never stacked)
+
+$ npx tsc --noEmit                     (apps/desktop)  exit 0
+$ npx eslint src/App.tsx src/app/settings-audio-wiring.ts src/loading-feel.test.tsx
+    exit 0 (0 errors, 0 warnings)
+$ npx prettier --check <same three files>
+    All matched files use Prettier code style!
+$ npx vitest run                       (apps/desktop)  exit 0
+    Test Files  87 passed (87)
+         Tests  747 passed (747)   (identical to the 003I/003J baseline counts)
+
+## Pin sweep + re-pin (the one test the card's doctrine required)
+
+Source-pinning tests (files reading src/App.tsx): ONLY src/loading-feel.test.tsx
+mentions moved names. Its two FEEL-LOADING-001 source pins went red at the
+first checkpoint run — the slice moved the pinned code, exactly the shape the
+concurrent-lane doctrine predicts. Re-pinned IN THE SAME COMMIT to the
+established 003H shape (wrapper delegation asserted in App.tsx + the
+invariant asserted in ./app/settings-audio-wiring):
+- "openSettings primes with settingsLoading and finally clears it": wrapper
+  delegates to runOpenSettings(settingsAudioWiringDeps); runOpenSettings must
+  contain setSettingsLoading(true) AND (false) — same strength.
+- "the six Settings setters mark a saved tick on success": saveSetting +
+  markSettingsSaved stay in App.tsx (unchanged pin); pickMicrophoneSetting
+  keeps the original inline pin; the four moved setters are pinned as
+  wrapper-delegates whose run bodies must route through saveSetting — same
+  strength, asserted at each body's new location. No assertion weakened;
+  nothing else in the test tree mentions the moved names (swept).
+
+## Journey coverage of the moved surface (stated honestly)
+
+YES — the moved surface IS journey-driven. src/journeys/settings-prime.
+journey.tsx clicks Settings, which runs the openSettings WRAPPER -> runOpen-
+Settings (moved body) -> primeSettingsReads -> the prime reads that invoke the
+refreshMicrophones/refreshOutputs wrappers -> moved bodies; it asserts the
+partial-failure alert and the rendered device selects. settings-scope-gating,
+kana-card-gating, keyboard, export-restore, no-speech-model, restart-resume
+and ime-mode-bubble journeys all exercise Settings-route surfaces that route
+through the moved setters. All pass inside the green suite; the byte-identity
+proof rides alongside real behavioral coverage.
+
+## Ledger
+
+task-state APP-SPLIT-003K ready -> done (this attempt 1); tasks/KANBAN.md
+app-split-003k row appended to the 003 ladder table; parent slice table in
+state/notes/APP-SPLIT-001.md gains the 003K row. validate_handoff
+--require-explicit-ledger-records: PASS at base (1 pre-existing WARN:
+STORY-LISTEN-001 optional-task ledger note) and re-run PASS at close.
+No publish, no tag, no version bump. Code/evidence/ledger commit shas are
+recorded in the task-state entry and the KANBAN.md row.

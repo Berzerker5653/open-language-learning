@@ -1,0 +1,38 @@
+base: f55b2739
+App.tsx lines before (wc -l equivalent): 3521
+App.tsx lines now  (wc -l equivalent): 3477
+handler                 orig  new  exact_modulo_dedent  ws_equal
+changeBudget               17   17  True                True
+setStressMode              11   11  True                True
+setGrammarLabelsSetting    13   13  True                True
+loadProfilePrefs           10   10  True                True
+openSettings               12   12  True                True
+refreshMicrophones          9    9  True                True
+refreshOutputs             13   13  True                True
+setMicSetting               1    1  True                True
+pickPlaybackSetting         5    5  True                True
+setRomajiSetting            1    1  True                True
+setKanaKeyboardSetting      1    1  True                True
+setExplainEnabledSetting    5    5  True                True
+setExplainEndpointSetting    5    5  True                True
+setExplainConsentSetting    5    5  True                True
+moved body lines (orig): 108
+
+wrapper changeBudget -> await runChangeBudget(settingsAudioWiringDeps, minutes);
+wrapper setStressMode -> await runSetStressMode(settingsAudioWiringDeps, mode);
+wrapper setGrammarLabelsSetting -> await runSetGrammarLabelsSetting(settingsAudioWiringDeps, on);
+wrapper loadProfilePrefs -> await runLoadProfilePrefs(settingsAudioWiringDeps, pid);
+wrapper openSettings -> await runOpenSettings(settingsAudioWiringDeps);
+wrapper refreshMicrophones -> await runRefreshMicrophones(settingsAudioWiringDeps);
+wrapper refreshOutputs -> await runRefreshOutputs(settingsAudioWiringDeps);
+wrapper setMicSetting -> await runSetMicSetting(settingsAudioWiringDeps, enabled);
+wrapper pickPlaybackSetting -> await runPickPlaybackSetting(settingsAudioWiringDeps, deviceId);
+wrapper setRomajiSetting -> await runSetRomajiSetting(settingsAudioWiringDeps, mode);
+wrapper setKanaKeyboardSetting -> await runSetKanaKeyboardSetting(settingsAudioWiringDeps, mode);
+wrapper setExplainEnabledSetting -> await runSetExplainEnabledSetting(settingsAudioWiringDeps, enabled);
+wrapper setExplainEndpointSetting -> await runSetExplainEndpointSetting(settingsAudioWiringDeps, baseUrl, model);
+wrapper setExplainConsentSetting -> await runSetExplainConsentSetting(settingsAudioWiringDeps, granted);
+engine cmd count accounting off: []
+kept state/helpers missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN
