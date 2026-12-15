@@ -105,3 +105,9 @@ in this dir (bulk.REJECTED-*, lex-asr-round1.jsonl, bulk-reroll.log, bulk-piper-
 (4) manifest.jsonl id-keyed proof: working file == HEAD + exactly the 2 changed sent rows + the
 2 new lex rows, zero sibling rows (sibling RU-003 manifest rows never landed in the working
 manifest) — whole-file staging is provably lane-scoped this time.
+
+## Run 3 (2026-12-15, board run 577) — controller close-out prep
+- Lane bytes + ledger already in HEAD: RU-003 takeover landed the pack edits + ledger-referenced evidence in c5692a46/6534dbfa (2026-12-15 00:25), card kept blocked. Audition-kit triage commit f6814b00; run-3 battery + ledger record commit d238c674 (pushed).
+- Clean-HEAD controller battery (isolated worktree 933c3c9a, .venv, dist + all-pack media hardlinked): 8/8 rc=0 — validate_handoff, langpack validate/lint/test, desktop russian/install, qa_stories, stress-paradigm (gates.log run-3/3b/3c sections). Run-2 desktop rc=101 root-caused to environment twice (missing gitignored apps/desktop/dist; ja pack media absent) — never content.
+- Shipped bytes re-verified: media wavs == manifest sha256 == audition copies (p34 d9c67e74.. 169004 B / 3.52 s; p36 df9a379e.. 122924 B / 2.56 s).
+- CLOSE RECIPE (the ONLY thing left): owner hears both cards at http://127.0.0.1:8793/ (unit lts-canary-p3436; re-arm: systemctl --user restart lts-canary-p3436). verdicts.jsonl shows both p34-new and p36-new `good` with NO defect comment -> commit verdicts.jsonl + task-state (status done, timestamps into ROADMAP acceptance + this contract) -> kanban_complete. 👍+comment counts as rejection. Never re-round the same bake on rejection; escalate engine/approach per lts-pack-audio-qa.
