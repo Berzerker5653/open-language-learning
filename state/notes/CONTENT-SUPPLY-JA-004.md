@@ -100,6 +100,18 @@ Chain script: `bosgame:~/ja4-chain.sh`.
 
 ## RESUME RECIPE (run 2)
 
+0. POST-AUTHORING FIXES (run 1 tail, langpack early signal): `cargo test -p
+   lts-langpack` on the WIP tree caught and fixed two real row defects — dropped
+   `ja.lex.sup4.sleep.kaimin2` (快眠, romaji digit + kana twin of 仮眠; row + both
+   153-sleep claim lists removed; bosgame `~/ja4-ids.txt` still lists it and the
+   chain WILL bake its wav: skip that wav + any manifest row at copy-back and
+   DELETE the wav — zero wav-without-row before commit) and set `cloze_targets =
+   ["ゆうびん受け"]` on `ja.sent.sup4.post.01` (schema requires >=1). Tree now
+   147 lex + 47 sent, claims self-checked again. The remaining langpack failures
+   are ONLY `media_asset_missing` (pending audio merge — this lane commits when it
+   clears) plus the pre-existing K-65 `media_item_without_reading` Info row
+   (contrast gemination/vowel-length ids, not this batch).
+
 1. Wait condition: `BAKE_EXIT=` in `bosgame:~/ja4-bake.log` AND `ASR_EXIT=` in
    `bosgame:~/ja4-asr.log`. Disk truth, never log counters: bake-completion test is
    per-shard missing-wav census (`media/<id>.wav` exists for every id in
