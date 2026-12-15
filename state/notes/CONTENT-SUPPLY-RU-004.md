@@ -137,3 +137,36 @@ Resume steps (run 2):
 
 Cadence bookkeeping: on close, update the standing `content-supply-ru-002+` row in
 `tasks/KANBAN.md` with the new frontier number and name the next batch card.
+
+
+## RESUME RECIPE v2 (run 2, 2026-12-15) — audio COMPLETE, gates in flight
+AUDIO DONE on BOSGAME (units lts-ru4-stage2/3b/4, all finished): sentences 42/42
+(qwen3, 3 duration rerolls re-gated ok), lexicon 131 piper first-pass + 4 qwen3
+bake-bestof winners (corn@t2 heat@t1 badminton@t4 craft@t2), 0 drops. Production
+gate over ALL 177: **ASR ru 177/177 ok** (~/ru4-out/asr-ru4.jsonl, 177 rows status=ok).
+Copy-back MERGED to main: 177 wavs + 177 manifest rows (5715->5892), sha/bytes/K-65
+sweep 0 drift, 46 qwen rows labeled -1.7b, 0 unlisted wavs. NOT YET COMMITTED.
+
+Remaining (run 3):
+1. Gates unit `lts-ru4-gates` results: ~/.hermes/cache/scratch/ru4run2/gate-*.log +
+   gates-unit.status. lint must be 0/0; handoff validator may FAIL until ledger
+   records land (step 4) — expected. desktop_install = the dev-pack install-path family.
+2. Census detached: systemd-run `python3 tools/pool_census.py . --chain lts-m11` ->
+   frontier >=740 (base 634 +177 -> ~811); write state/evidence/CONTENT-SUPPLY-RU-004/
+   census-post.json in RU-003 shape (A2 sent pool pre=107, post from a2_sentence_pool).
+3. Evidence: copy asr-ru4.jsonl + stages*.log to evidence dir; write gates.log
+   (RU-003 shape, ASR line `ASR ru 177/177`, bake-chain provenance: chain lts-ru4-chain
+   started 07:14 MST + stage2/3b/4; lexlane wave.open(str) fix; bestof4 temp-row
+   inject/strip + fix4rows note; drift NOTE: ru.lex.shopping.bulk canary row differs
+   on bake-box copy, NOT touched by this lane).
+4. Ledger: task-state content-supply-ru-004 -> done (evidence paths + commit);
+   KANBAN.md content-supply-ru-002+ row -> RU-004 closed with numbers + next batch
+   CONTENT-SUPPLY-RU-005 (2026-12-29). NO version bump (ru 0.5.6), NO tag, NO publish.
+5. Stage EXPLICIT paths only (2 shards, 7 unit yamls, media/manifest.jsonl, evidence
+   dir, notes, ledger trio). NEVER git add -A (JA-004 lane WIP lives in this tree).
+   Commit: feat(languages): RU rolling supply batch 4 — CONTENT-SUPPLY-RU-004
+6. kanban_complete t_0cc13ed0 with summary+gates+commit sha.
+
+Provenance extras this run: BOSGAME bake-bestof needs ids pre-existing in manifest
+(inject4.py/strip4.py pattern); winner rows must be rebuilt manually (fix4rows.py —
+bake-bestof reads manifest at startup, TEMP rows added later are invisible to it).
