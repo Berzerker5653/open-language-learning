@@ -1,0 +1,14 @@
+-- supply-row accounting + spot check (installed 0.4.18 archive vs HEAD manifest) --
+spot ja.lex.sup4. -> ja.lex.sup4.clothes.epuron
+spot ja.sent.sup4. -> ja.sent.sup4.clothes.01
+spot ja.lex.sup3. -> ja.lex.sup3.admin.asukii
+spot ja.sent.sup3. -> ja.sent.sup3.admin.01
+batch-row counts (installed archive): {'ja.lex.supply.a2': 233, 'ja.lex.sup3.': 158, 'ja.sent.sup3.': 49, 'ja.lex.sup4.': 140, 'ja.sent.sup4.': 47}
+sup3+sup4_rows_checked_and_verified sha+bytes: mismatches=0 net_new_vs_published_0.4.13=394
+SUPPLY_ROWS_SPOTCHECK VERIFIED
+-- ladder softening spot check (27d91274 in built pack's curriculum/goals.yaml) --
+same_band_goal_to_goal_hard_recall_meaning=0 (expected 0)
+cross_band_goal_to_goal_hard=5 (expected >0: cross-band hard gates remain)
+same_band_hard_non_recall=0 (expected 0)
+cross_band_hard_comprehension_listening=3 (expected 3: the 3 comprehension-listening anchors per 27d91274)
+LADDER_SOFTENING_SPOTCHECK VERIFIED

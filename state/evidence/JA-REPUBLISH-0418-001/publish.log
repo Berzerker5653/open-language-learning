@@ -1,0 +1,35 @@
+# JA-REPUBLISH-0418-001 — publish log (immutable release act, 2026-12-15)
+
+Release URL: https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ja-jp.reference-0.4.18
+Tag: org.openlanguage.ja-jp.reference-0.4.18 @ 0ab4eab54fa3ef4ce5c12582d45bc1724a959007
+Tag placement verified: `git ls-remote origin refs/tags/org.openlanguage.ja-jp.reference-0.4.18`
+-> 0ab4eab54fa3ef4ce5c12582d45bc1724a959007 (== pushed main head carrying manifest 0.4.18).
+
+gh release create (unit lts-ja0418-publish2, GH_EXIT=0; first attempt lts-ja0418-publish
+died on `unknown flag: --verify` in this gh build — no state created, retried without the
+flag; byte-verification done explicitly below instead).
+Note: gh release create in this version does not wait for asset upload (no --verify);
+asset state was polled and read back below.
+
+Read-back via GitHub API (release_id=483918608):
+- draft=false prerelease=false immutable=true
+- asset=ja-jp-reference-0.4.18.lpk state=uploaded size=379573546
+- GitHub asset digest sha256:6be1e14dbebaf735e2c306aab0959b9313c060b2ea2ad25dfe5a44ec173a8a06
+  == local archive sha256 == RC battery draft-catalog sha.
+
+Public re-download proof (unit lts-ja0418-redl, REDL_EXIT=0, curl -fsSL from the release
+download URL):
+- downloaded sha256 6be1e14dbebaf735e2c306aab0959b9313c060b2ea2ad25dfe5a44ec173a8a06
+- bytes=379573546
+- cmp against dist/rc-0.4.18/ja-jp-reference-0.4.18.lpk: REDOWNLOAD_BYTE_IDENTICAL
+
+Catalog pin (measured FROM THE PUBLISHED ASSET — asset API size + download-back sha):
+- version: 0.4.18
+- url: https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.18/ja-jp-reference-0.4.18.lpk
+- sha256: 6be1e14dbebaf735e2c306aab0959b9313c060b2ea2ad25dfe5a44ec173a8a06
+- size_bytes: 379573546
+repin-catalog.py asserts: exactly 4 lines changed, ja entry only, ru entry byte-identical.
+
+Rollback target: org.openlanguage.ja-jp.reference-0.4.13 remains published
+(isDraft=false, non-prerelease) — never touched (0.4.7-precedent mechanics: superseded in
+the ledger, kept published forever as rollback).

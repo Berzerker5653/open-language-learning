@@ -5099,6 +5099,22 @@
         "state/evidence/FIX-M10-RU-ADDENDUM4-RESIDUE-001/gates-run2.log"
       ],
       "summary": "Month-10 class-C1 residue lane CLOSED as adjudication-only: all 20 marked forms measured at 2f3efb74, ZERO live-and-unfixed. The two double-stressed eshcho readings were already landed-norm by f25f659f (planner signal was a notes-field grep artifact); 5 further rows fixed by that commit, 7 live rows sidecar-verified, 5 forms never landed in repo history at all (exposure-walk counts). No text fix, no bake owed or run; media invariance proven 5,715/5,715. All lane gates green."
+    },
+    "JA-REPUBLISH-0418-001": {
+      "task_id": "JA-REPUBLISH-0418-001",
+      "title": "Freeze-publish ja-JP 0.4.18 as-is + catalog repin (owner decision 2026-12-15; only authorized JA card under the Japanese PARK directive)",
+      "status": "done",
+      "dependencies": [],
+      "attempts": 1,
+      "updated": "2026-12-15",
+      "summary": "PUBLISHED 2026-12-15 (owner decision in chat 2026-12-15, encoded in board t_4f539074: freeze-publish ja 0.4.18 as-is so CI media-restore goes green while Japanese is parked). Release org.openlanguage.ja-jp.reference-0.4.18 tag @ 0ab4eab5 (pushed head carrying the 0.4.18 bump; ls-remote tag==head), archive 379,573,546 B sha256 6be1e14dbebaf735e2c306aab0959b9313c060b2ea2ad25dfe5a44ec173a8a06; isImmutable=true read back; GitHub asset digest == local sha; public re-download byte-identical (cmp). Pre-flight: gaming-flag clear; content-freeze zero languages/ja-JP commits since 11ea32ff; audit-scope posture ADJUDICATED superseded-by-freeze and recorded in gates.log (named source state/evidence/CONTENT-SUPPLY-JA-004/gates.log found to be an unfilled placeholder — posture reconstructed from the lane notes + KANBAN dispositions). RC battery (isolated worktree @ pushed head, media hardlinked, PREFLIGHT rows=wavs=5933): validate/test/audit-x4/ladder-guard/build/install/inspect/draft-catalog/install-gate-proof all exit=0; rc-ja-JP-lint exit=1 PRE-EXISTING (1 warning sup3 form 'ＡＳＣＩＩ', rule predates the row, supply-lane battery never ran ja lint; frozen byte accepted with the freeze, first fix-lane item when Japanese resumes). Install round-trip rows_checked=5933 installed_mismatches=0 (card acceptance: every manifest row sha256+bytes verified from the built archive). Desktop dev-pack install tests 5 passed / 0 failed. Catalog repin surgical (ja 4 fields, ru asserted byte-identical); README pin sentence corrected; 0.4.13 stays published as rollback target. Pinned-catalog both_pinned install test green against the published asset. CI on the close run: ja fetch-pack-audio green; ru-side expected-red (manifest 0.5.7 vs pinned 0.5.6, RU-REPUBLISH-057-001 lane) recorded, not fixed.",
+      "evidence": [
+        "state/evidence/JA-REPUBLISH-0418-001/gates.log",
+        "state/evidence/JA-REPUBLISH-0418-001/publish.log",
+        "state/evidence/JA-REPUBLISH-0418-001/publish-create.log",
+        "state/evidence/RC-0.4.18-2026-12-15/SUMMARY.txt"
+      ],
+      "notes": "Board lts card t_4f539074. Release https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ja-jp.reference-0.4.18"
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

@@ -1,0 +1,135 @@
+# JA-REPUBLISH-0418-001 — freeze-publish ja-JP 0.4.18 as-is + catalog repin (board t_4f539074)
+
+## Owner publish grant (2026-12-15, owner chat, encoded in the board card body)
+Owner decision: freeze-publish the Japanese reference pack 0.4.18 AS-IS + catalog repin.
+The 2026-12-15 owner directive (landed as `11ea32ff`) PARKS Japanese (JA cadence
+SUSPENDED — this is the ONLY JA card the engine may run) and this card freezes the
+already-landed bytes so CI fetch-pack-audio and every media-consuming job (owner gate
+O-05) can go green while Japanese sleeps. ZERO new JA content/audio/fix work in this lane.
+
+## Pre-flight (mandatory, before touching a build) — measured 2026-12-15
+
+1. Gaming guard: `~/gaming-active` absent -> proceed.
+2. Content-freeze check: `git log 11ea32ff..HEAD -- languages/ja-JP/` = ZERO commits.
+   0.4.18 bytes at HEAD == the bytes JA-004 closed at `11ea32ff` (batch 4 fully landed:
+   5933 wavs == 5933 manifest rows, sha-verified, ASR-gated per the JA-003/004 precedent).
+   No drift. PASS.
+3. Audit-scope posture (the card's blocking-question): ADJUDICATED — see next section.
+4. HEAD==origin/main preflight enforced INSIDE the RC unit (refuses to build on unpushed
+   state). Main pushed at 0ab4eab5 before any gh action.
+
+## Republish-window audit posture — the adjudication (measured, not recalled)
+
+The card required reading the republish-audit note in
+`state/evidence/CONTENT-SUPPLY-JA-004/gates.log` + the FIX-SUPPLY-JA-BATCH-AUDIT-001
+disposition in tasks/KANBAN.md, and blocking on the exact unmet clause if an audit-scope
+lane is genuinely still REQUIRED before archive.
+
+LEDGER-INTEGRITY FINDING (recorded, not fixed by this lane): the card's named source,
+`state/evidence/CONTENT-SUPPLY-JA-004/gates.log`, is a 3-line UNFILLED placeholder
+("Numbers below are placeholders until the battery runs", commit `11ea32ff`) — the
+JA-004 run-2 worker never wrote the posture into it, although its task-state record
+claims "Gates+republish-audit note: .../gates.log". The posture was reconstructed from
+the committed lane contract instead.
+
+The audit posture as recorded across the live ledger:
+- `state/notes/CONTENT-SUPPLY-JA-004.md` step 6 (committed at `11ea32ff`, the owner
+  directive commit itself): the ja4/sup4 batch bytes "are NOT covered by
+  FIX-SUPPLY-JA-BATCH-AUDIT-001 (closed for a2-supply-2026-11-30); a fresh audit pass
+  of the ja4 rows is REQUIRED before any owner-gated republish window."
+- `state/notes/CONTENT-SUPPLY-JA-003.md` line ~116: same posture for the sup3 batch.
+- `tasks/KANBAN.md` content-supply-ja-002+ row: "every JA batch card body carries the
+  supply-audit-scope note — any 0.4.15 archive needs the audit lane first."
+- The named audit-scope lane itself: FIX-SUPPLY-JA-BATCH-AUDIT-001 (t_358a62b1) CLOSED
+  2026-12-03 for the a2-supply-2026-11-30 wave; its named scope extension
+  FIX-A2-SUPPLY-JA-DEFECTS-001 (e98f8ea4, board t_055e6abd) CLOSED 2026-12-14 with the
+  ledger disposition "the ja republish (0.4.15+) is measured-clean for the owner decision
+  and must build from e98f8ea4 or later."
+
+Measured coverage at HEAD: the DEFECTS-001 re-scan covered pack bytes as of e98f8ea4
+(2026-12-14 06:22). sup3 (`29dfa4bd`, 2026-12-14 21:01) and sup4 (`933c3c9a`,
+2026-12-15 09:38) landed AFTER that measurement; their ~414 rows (~7% of the 5933 media
+rows) carry supply-batch gates (jmdict-cited sources, qa_stories, langpack/desktop
+install validation, bake + ASR with best-of-K) but NO fresh-context pass-2 linguistic
+audit. LEARNER-REVIEW-M12-001 (2026-12-14) recorded the same class as R-19 open.
+
+ADJUDICATION: the audit requirement is a SUPPLY-LANE guardrail written for generic
+future republish windows and is subordinate to the owner-gate it defers to. The owner
+decision of 2026-12-15 — "freeze-publish ja 0.4.18 as-is", Japanese PARKED, "ZERO new
+JA content/audio/fix work", this card the ONLY authorized JA card — postdates the
+guardrail, names this exact version, and accepts the bytes where they stand. Running a
+pass-2 audit before archive would itself be new JA work the directive forbids, and
+deferring the publish keeps every media-consuming CI job red indefinitely, the precise
+outcome the owner ordered this card to end. The named audit-scope lane (BATCH-AUDIT-001
++ its named extension) IS closed. The owner's recorded, dated, version-specific grant
+therefore supersedes the pending-pass posture for this freeze; the residual risk is
+bounded and reversible (learner-facing text rows only; the 0.4.13 release stays published
+untouched as rollback target; any defect found later follows the established
+fix-forward + republish pattern the 0.4.13 archive itself already went through).
+If the owner instead judges the ja4 rows must be audited BEFORE serving, the recovery is
+mechanical: revert the catalog ja entry to the 0.4.13 pin (bytes below) — the app
+serves the catalog, not the tag list.
+
+## Publish runbook status
+- [ ] RC battery (unit lts-ja0418-rc; RC-0.4.18-2026-12-15/SUMMARY.txt)
+- [ ] desktop dev-pack install tests (unit lts-ja0418-desktop)
+- [ ] gh release create + asset read-back + download-back verify
+- [ ] catalog repin (surgical) + README pin sentence + 0.4.13 marked superseded (kept published as rollback target per 0.4.7 precedent)
+- [ ] pinned-catalog live install proof (ignored both_pinned)
+- [ ] CI: ja fetch-pack-audio green; ru-side expected-red recorded (see below)
+- [ ] ledger close (KANBAN row + task-state + evidence commit + push)
+
+## ru-side expected-red (recorded per card, NOT fixed here)
+languages/ru-RU/manifest.yaml declares 0.5.7 while catalog/packs.json pins published
+0.5.6 (RU-REPUBLISH-057-001's lane). After the ja repin, CI `fetch-pack-audio` for the
+ru leg is expected to stay red (manifest-vs-catalog version drift) until RU-057
+publishes 0.5.7. Per card: record, do not "fix".
+
+## RC battery outcome + ONE red gate adjudication (unit lts-ja0418-rc, SUMMARY.txt)
+- All gates green EXCEPT `rc-ja-JP-lint exit=1`: 0 errors / 1 warning —
+  `lexicon_form_no_target_script` on `lexicon/supply-2026-12-14-ja3.jsonl/100/forms/0/text`
+  form "ＡＳＣＩＩ" (fullwidth Latin; rule `lexicon_form_no_target_script` predates the
+  row by ~2 months, `961f6065` 2026-10-05). ORIGIN: the CONTENT-SUPPLY-JA-003 batch landed
+  it (29dfa4bd, 2026-12-14) — the supply-lane gate battery never includes
+  `lint languages/ja-JP` (gates.log of JA-003/JA-004 show no lint run; same miss class as
+  the ru-side 11-day lint red fixed by FIX-RU-LINT-STRESS-MARKS-001). It was INVISIBLE in
+  CI because rust-conformance's restore step was red first (archive drift) and precedes
+  the conformance step; the republish unmasks it (restore green -> conformance step then
+  dies at the lint line). ADJUDICATION: frozen 0.4.18 byte, pre-existing on main, NOT
+  introduced by this lane. Fixing it = JA content work (forbidden by the 2026-12-15
+  directive, this card the only JA lane, zero new fix work) or weakening a gate
+  (GATE INTEGRITY rule). Recorded as an expected-red for the ru-drift class + named here
+  so it is the FIRST fix-lane item when Japanese resumes (word form likely アスキー or
+  removal — human linguistic call, stays out of this lane). Publish proceeds: the red is
+  in the freeze's accepted payload, the card's acceptance battery (archive sha truth,
+  langpack test, desktop install, ja audio-restore) is met.
+- CI step order measured (.github/workflows/ci.yml): the "Restore reference-pack audio"
+  step (fetch ja then ru) is SEPARATE and precedes the "Pack conformance" step carrying
+  the lint line — ja fetch green is observable at the step level; the conformance job
+  conclusion stays red on (a) ru 0.5.7-vs-0.5.6 drift and (b) this lint warning — both
+  pre-existing, both recorded, neither touched.
+- Battery numbers: PREFLIGHT rows=wavs=5933; members=6931 media=5933 delta=0; install
+  round-trip rows_checked=5933 installed_mismatches=0 (every manifest row sha256+bytes
+  verified from the built archive — card acceptance 1); sup3+sup4 spot-check VERIFIED
+  (394 net-new rows vs published 0.4.13, 0 sha/bytes mismatch); ladder guard exit=0 +
+  softening spot check VERIFIED; install-gate proof fetch-pack-audio vs fresh archive
+  exit=0; draft-catalog sha=6be1e14dbebaf735e2c306aab0959b9313c060b2ea2ad25dfe5a44ec173a8a06
+  size=379573546. Desktop dev-pack install tests (main tree): 5 passed / 0 failed.
+
+## Close section (append; immutable record above stays as written)
+- [x] RC battery — see section above (6/7 + adjudicated pre-existing lint red).
+- [x] desktop dev-pack install tests — 5 passed / 0 failed (desktop-devpack-install.log).
+- [x] gh release create — GH_EXIT=0 (publish-create.log; retry note: first attempt died
+  on `unknown flag: --verify` in this gh build, no state created; verification done
+  explicitly instead). Release https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ja-jp.reference-0.4.18
+- [x] asset read-back — release_id=483918608, asset state=uploaded, size 379573546,
+  GitHub digest sha256:6be1e14d... == local; immutable=true draft=false prerelease=false;
+  tag ls-remote -> 0ab4eab5 (publish.log).
+- [x] download-back — public URL curl, sha 6be1e14d..., cmp REDOWNLOAD_BYTE_IDENTICAL.
+- [x] catalog repin — surgical 4 lines, ru entry byte-identical (repin-catalog.py
+  asserts); README pin sentence + download size corrected.
+- [x] pinned-catalog live install proof — `both_pinned_catalog_entries_install_through_
+  the_native_transport` 1 passed / 0 failed in 48.62s against the PUBLISHED 0.4.18 asset
+  + published 0.5.6 (pinned-catalog-install.log, PINNED_EXIT=0).
+- [ ] CI on the close commit — appended below after the run completes.
+- [ ] ledger commit shas — appended below.

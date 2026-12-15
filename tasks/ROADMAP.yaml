@@ -5067,6 +5067,21 @@ tasks:
     - "catalog/packs.json ru entry re-pinned surgically to 0.5.4 (version/url/sha256/size only; ja entry untouched) and README catalog sentence corrected"
     - "scripts/fetch-pack-audio.sh CI-equivalent leg green against the fresh archive and the CI audio-restore leg turns green on the catalog commit"
     - "gates.log under state/evidence/RU-REPUBLISH-054-001/"
+- id: JA-REPUBLISH-0418-001
+  milestone: M12
+  priority: P0
+  required_for_desktop_1_0: false
+  title: "Freeze + publish ja-JP 0.4.18 as-is and re-pin the catalog (owner decision 2026-12-15; the ONLY authorized JA card under the Japanese PARK directive) — published 0.4.13 predates sup2-4 + the 12-14 ja fix lanes; CI fetch-pack-audio and every media-consuming job stays red until this lands"
+  dependencies: []
+  read_first:
+    - state/evidence/RC-0.4.13-2026-12-01/publish-summary.md
+    - state/notes/CONTENT-SUPPLY-JA-004.md
+  acceptance:
+    - "GitHub release org.openlanguage.ja-jp.reference-0.4.18 public non-draft non-prerelease immutable and its asset digest equals the catalog pin (re-download byte-verified)"
+    - "every manifest row sha256+bytes verified from the built archive at build time, zero drift (isolated worktree at pushed head, media hardlinked)"
+    - "langpack test green plus the 5 desktop dev-pack install-path tests green, plus the pinned-catalog install proof green against the published asset"
+    - "catalog/packs.json ja entry re-pinned surgically to 0.4.18 (version/url/sha256/size only; ru entry byte-identical, owned by RU-REPUBLISH-057-001) and README catalog sentence corrected; 0.4.13 stays published as rollback target"
+    - "audit-scope pre-flight adjudicated in gates.log with the freeze posture recorded; CI ja fetch-pack-audio green observed on the close run; ru-side expected-red recorded, not fixed"
 - id: FIX-RU-VOICE-LICENSE-001
   milestone: M8
   priority: P0
@@ -5729,6 +5744,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - JA-REPUBLISH-0418-001
   - REVIEW-APP-SPLIT-003K
   - CONTENT-SUPPLY-JA-004
   - CONTENT-SUPPLY-RU-004

@@ -1,0 +1,4 @@
+$ cargo run -q -p lts-langpack-cli -- audit-lexicon languages/ja-JP
+warning[lexicon_form_no_target_script] lexicon/supply-2026-12-14-ja3.jsonl/100/forms/0/text: form "ＡＳＣＩＩ" contains no Cyrillic/kana/CJK characters
+audit-lexicon: 0 error(s), 1 warning(s)
+EXIT=0

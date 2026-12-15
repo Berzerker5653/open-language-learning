@@ -1,0 +1,546 @@
+CHANGED curriculum/units/120-post-office.yaml
+    0.4.18: 2385 5368f2c72a91 curriculum/units/120-post-office.yaml
+    0.4.13: 1759 59c0f953a8de curriculum/units/120-post-office.yaml
+CHANGED curriculum/units/126-shops.yaml
+    0.4.18: 2338 681ad4054ea3 curriculum/units/126-shops.yaml
+    0.4.13: 1700 1bb08339f67f curriculum/units/126-shops.yaml
+CHANGED curriculum/units/131-seasonings.yaml
+    0.4.18: 2932 01d61d381902 curriculum/units/131-seasonings.yaml
+    0.4.13: 1538 a2e1a25f2609 curriculum/units/131-seasonings.yaml
+CHANGED curriculum/units/136-meals.yaml
+    0.4.18: 3006 d95c04c7badf curriculum/units/136-meals.yaml
+    0.4.13: 1760 769824036f38 curriculum/units/136-meals.yaml
+CHANGED curriculum/units/140-clothes.yaml
+    0.4.18: 3108 047ad0550987 curriculum/units/140-clothes.yaml
+    0.4.13: 1838 297f749b7a23 curriculum/units/140-clothes.yaml
+CHANGED curriculum/units/153-sleep.yaml
+    0.4.18: 3368 0be3b3fff27e curriculum/units/153-sleep.yaml
+    0.4.13: 1932 07e67e69710e curriculum/units/153-sleep.yaml
+CHANGED curriculum/units/170-seasons.yaml
+    0.4.18: 7883 c1e92a3a35b0 curriculum/units/170-seasons.yaml
+    0.4.13: 4913 c2672f982bda curriculum/units/170-seasons.yaml
+CHANGED curriculum/units/172-storms.yaml
+    0.4.18: 2769 3fe90d3992db curriculum/units/172-storms.yaml
+    0.4.13: 1909 381983e85702 curriculum/units/172-storms.yaml
+CHANGED curriculum/units/180-venues.yaml
+    0.4.18: 6166 f65e4ce76c04 curriculum/units/180-venues.yaml
+    0.4.13: 3610 60d917918791 curriculum/units/180-venues.yaml
+CHANGED curriculum/units/181-music.yaml
+    0.4.18: 3374 84c328bf7b14 curriculum/units/181-music.yaml
+    0.4.13: 1996 c5a0fe995b09 curriculum/units/181-music.yaml
+CHANGED curriculum/units/188-parties.yaml
+    0.4.18: 2718 b1e47e6e479e curriculum/units/188-parties.yaml
+    0.4.13: 1718 d8c6118e3e4d curriculum/units/188-parties.yaml
+CHANGED curriculum/units/190-gym.yaml
+    0.4.18: 6521 041e9a30cdf0 curriculum/units/190-gym.yaml
+    0.4.13: 4247 a58a4a0c8106 curriculum/units/190-gym.yaml
+CHANGED curriculum/units/200-family.yaml
+    0.4.18: 3096 07b0b152cbc7 curriculum/units/200-family.yaml
+    0.4.13: 2032 48a5e8e9d03f curriculum/units/200-family.yaml
+CHANGED curriculum/units/203-getting-along.yaml
+    0.4.18: 6749 66382050e854 curriculum/units/203-getting-along.yaml
+    0.4.13: 3951 0a6ac7a598c8 curriculum/units/203-getting-along.yaml
+CHANGED curriculum/units/623-diplomatic-style.yaml
+    0.4.18: 2237 c7df8ff76c37 curriculum/units/623-diplomatic-style.yaml
+    0.4.13: 2232 a78ecc835883 curriculum/units/623-diplomatic-style.yaml
+CHANGED curriculum/units/808-shop-find-item.yaml
+    0.4.18: 12215 ac4d66586c9a curriculum/units/808-shop-find-item.yaml
+    0.4.13: 9961 b8732458ae79 curriculum/units/808-shop-find-item.yaml
+CHANGED curriculum/units/810-city-send-parcel.yaml
+    0.4.18: 11596 34a59abba3e5 curriculum/units/810-city-send-parcel.yaml
+    0.4.13: 9470 21e66a2dca9f curriculum/units/810-city-send-parcel.yaml
+CHANGED curriculum/units/812-admin-bill-payment.yaml
+    0.4.18: 13036 97819476af9c curriculum/units/812-admin-bill-payment.yaml
+    0.4.13: 10930 2e2ad3e560c3 curriculum/units/812-admin-bill-payment.yaml
+CHANGED curriculum/units/814-food-reserve-phone.yaml
+    0.4.18: 11448 4344f69fc887 curriculum/units/814-food-reserve-phone.yaml
+    0.4.13: 9032 ff83a44b7f57 curriculum/units/814-food-reserve-phone.yaml
+CHANGED curriculum/units/816-body-clinic-phone.yaml
+    0.4.18: 11698 f6459cee539b curriculum/units/816-body-clinic-phone.yaml
+    0.4.13: 9468 095b7dcd7de4 curriculum/units/816-body-clinic-phone.yaml
+CHANGED curriculum/units/818-comm-answer-phone.yaml
+    0.4.18: 11719 798644193eda curriculum/units/818-comm-answer-phone.yaml
+    0.4.13: 9437 a8f80c9ef0da curriculum/units/818-comm-answer-phone.yaml
+CHANGED lexicon/admin.jsonl
+    0.4.18: 53237 48f688613a6d lexicon/admin.jsonl
+    0.4.13: 52569 3d0dbc90329c lexicon/admin.jsonl
+CHANGED lexicon/body.jsonl
+    0.4.18: 52798 e68df5f2ebe5 lexicon/body.jsonl
+    0.4.13: 52509 d620123a8bdd lexicon/body.jsonl
+CHANGED lexicon/edu.jsonl
+    0.4.18: 53828 b6f54eff329f lexicon/edu.jsonl
+    0.4.13: 53242 a58fd9017dde lexicon/edu.jsonl
+CHANGED lexicon/entries.jsonl
+    0.4.18: 3010 79bc27ec4d4a lexicon/entries.jsonl
+    0.4.13: 2496 3493881acf2e lexicon/entries.jsonl
+CHANGED lexicon/formal.jsonl
+    0.4.18: 54493 41e500bbf95f lexicon/formal.jsonl
+    0.4.13: 54008 2413b162a909 lexicon/formal.jsonl
+CHANGED lexicon/formal2.jsonl
+    0.4.18: 52279 d3bd59fbe5e9 lexicon/formal2.jsonl
+    0.4.13: 52110 4a6a780b6815 lexicon/formal2.jsonl
+CHANGED lexicon/politics2.jsonl
+    0.4.18: 53135 04c24863a330 lexicon/politics2.jsonl
+    0.4.13: 52143 02ca1c3cfb62 lexicon/politics2.jsonl
+CHANGED lexicon/relationships.jsonl
+    0.4.18: 52495 abc5ca1b7b1b lexicon/relationships.jsonl
+    0.4.13: 52176 3e90122ede20 lexicon/relationships.jsonl
+CHANGED lexicon/sports.jsonl
+    0.4.18: 49565 10016812b441 lexicon/sports.jsonl
+    0.4.13: 49264 0c5f4940e913 lexicon/sports.jsonl
+CHANGED manifest.yaml
+    0.4.18: 1462 aa087ea26108 manifest.yaml
+    0.4.13: 1462 3d8245899d88 manifest.yaml
+CHANGED media/ja.lex.admin.hiharai.wav
+    0.4.18: 49964 f58cc170cd4d media/ja.lex.admin.hiharai.wav
+    0.4.13: 49964 1398fd117ca6 media/ja.lex.admin.hiharai.wav
+CHANGED media/ja.lex.admin.inkan-shou.wav
+    0.4.18: 107564 38090c21f4a6 media/ja.lex.admin.inkan-shou.wav
+    0.4.13: 57644 08eb7fe04243 media/ja.lex.admin.inkan-shou.wav
+CHANGED media/ja.lex.admin.jushou-todoke.wav
+    0.4.18: 92204 863815e8e340 media/ja.lex.admin.jushou-todoke.wav
+    0.4.13: 53804 537b1485654e media/ja.lex.admin.jushou-todoke.wav
+CHANGED media/ja.lex.body.shoukouna.wav
+    0.4.18: 57644 15324c3520d7 media/ja.lex.body.shoukouna.wav
+    0.4.13: 53804 2c23cb5b6321 media/ja.lex.body.shoukouna.wav
+CHANGED media/ja.lex.edu.kachou.wav
+    0.4.18: 73004 739e92601f07 media/ja.lex.edu.kachou.wav
+    0.4.13: 53804 0e1e81d5307c media/ja.lex.edu.kachou.wav
+CHANGED media/ja.lex.formal.gankou.wav
+    0.4.18: 61484 cdd27a16e3e7 media/ja.lex.formal.gankou.wav
+    0.4.13: 69164 6d797803a922 media/ja.lex.formal.gankou.wav
+CHANGED media/ja.lex.formal.guchou.wav
+    0.4.18: 26924 fba05317aee4 media/ja.lex.formal.guchou.wav
+    0.4.13: 61484 febc53a3b33e media/ja.lex.formal.guchou.wav
+CHANGED media/ja.lex.formal2.chuuomimai.wav
+    0.4.18: 92204 b8f75a35c6ca media/ja.lex.formal2.chuuomimai.wav
+    0.4.13: 76844 966edc24a751 media/ja.lex.formal2.chuuomimai.wav
+CHANGED media/ja.lex.formal2.gankajou.wav
+    0.4.18: 42284 84c5e287821a media/ja.lex.formal2.gankajou.wav
+    0.4.13: 49964 dfc42bbf8465 media/ja.lex.formal2.gankajou.wav
+CHANGED media/ja.lex.formal2.houmonsho.wav
+    0.4.18: 53804 8ce80ef8ed4e media/ja.lex.formal2.houmonsho.wav
+    0.4.13: 76844 33dff412de76 media/ja.lex.formal2.houmonsho.wav
+CHANGED media/ja.lex.formal2.keijou.wav
+    0.4.18: 88364 9ead1c812b71 media/ja.lex.formal2.keijou.wav
+    0.4.13: 69164 394a9437d511 media/ja.lex.formal2.keijou.wav
+CHANGED media/ja.lex.politics2.bunkou.wav
+    0.4.18: 46124 f74574554845 media/ja.lex.politics2.bunkou.wav
+    0.4.13: 69164 7a43c2adebf8 media/ja.lex.politics2.bunkou.wav
+CHANGED media/ja.lex.politics2.chouan.wav
+    0.4.18: 80684 5b1753218a38 media/ja.lex.politics2.chouan.wav
+    0.4.13: 46124 92b36718189f media/ja.lex.politics2.chouan.wav
+CHANGED media/ja.lex.politics2.choushou.wav
+    0.4.18: 49964 8b3cc3dc7dbf media/ja.lex.politics2.choushou.wav
+    0.4.13: 80684 2d657745b92f media/ja.lex.politics2.choushou.wav
+CHANGED media/ja.lex.politics2.giinkai.wav
+    0.4.18: 46124 1460aadae7c7 media/ja.lex.politics2.giinkai.wav
+    0.4.13: 42284 3a857339911a media/ja.lex.politics2.giinkai.wav
+CHANGED media/ja.lex.sports.tanso-undo.wav
+    0.4.18: 138284 e75bb4c273f9 media/ja.lex.sports.tanso-undo.wav
+    0.4.13: 76844 af6f1f6de686 media/ja.lex.sports.tanso-undo.wav
+CHANGED media/ja.sent.a2sup.admin.01.wav
+    0.4.18: 172844 ba0ed919d6cc media/ja.sent.a2sup.admin.01.wav
+    0.4.13: 176684 2ea341368e33 media/ja.sent.a2sup.admin.01.wav
+CHANGED media/ja.sent.a2sup.admin.04.wav
+    0.4.18: 119084 0404db59dac9 media/ja.sent.a2sup.admin.04.wav
+    0.4.13: 135884 97d1b4a0fa29 media/ja.sent.a2sup.admin.04.wav
+CHANGED media/ja.sent.a2sup.admin.05.wav
+    0.4.18: 119084 8bcca3fcc783 media/ja.sent.a2sup.admin.05.wav
+    0.4.13: 107564 84830ba3c8e2 media/ja.sent.a2sup.admin.05.wav
+CHANGED media/ja.sent.a2sup.admin.07.wav
+    0.4.18: 115244 c6bf3875b73b media/ja.sent.a2sup.admin.07.wav
+    0.4.13: 265004 62867341ddff media/ja.sent.a2sup.admin.07.wav
+CHANGED media/ja.sent.a2sup.admin.12.wav
+    0.4.18: 230444 26fffc8fe93e media/ja.sent.a2sup.admin.12.wav
+    0.4.13: 115244 73d97f55e730 media/ja.sent.a2sup.admin.12.wav
+CHANGED media/ja.sent.a2sup.admin.15.wav
+    0.4.18: 107564 2a86bd447683 media/ja.sent.a2sup.admin.15.wav
+    0.4.13: 111404 7cb4764a0fe1 media/ja.sent.a2sup.admin.15.wav
+CHANGED media/ja.sent.a2sup.admin.17.wav
+    0.4.18: 161324 db5ca37e7b1d media/ja.sent.a2sup.admin.17.wav
+    0.4.13: 107564 2ac54b12c29d media/ja.sent.a2sup.admin.17.wav
+CHANGED media/ja.sent.a2sup.admin.18.wav
+    0.4.18: 207404 e3b5ca8f0ed0 media/ja.sent.a2sup.admin.18.wav
+    0.4.13: 153644 26eaa534bf08 media/ja.sent.a2sup.admin.18.wav
+CHANGED media/ja.sent.a2sup.admin.21.wav
+    0.4.18: 157484 48b06698185b media/ja.sent.a2sup.admin.21.wav
+    0.4.13: 153644 41c91b270591 media/ja.sent.a2sup.admin.21.wav
+CHANGED media/ja.sent.a2sup.admin.22.wav
+    0.4.18: 138284 87081e6d3058 media/ja.sent.a2sup.admin.22.wav
+    0.4.13: 142124 fe4bf11d59df media/ja.sent.a2sup.admin.22.wav
+CHANGED media/ja.sent.a2sup.city.04.wav
+    0.4.18: 103724 4a8516e173b7 media/ja.sent.a2sup.city.04.wav
+    0.4.13: 134444 e44462d0868d media/ja.sent.a2sup.city.04.wav
+CHANGED media/ja.sent.a2sup.city.05.wav
+    0.4.18: 149804 cb3291567010 media/ja.sent.a2sup.city.05.wav
+    0.4.13: 157484 5adeea3e966d media/ja.sent.a2sup.city.05.wav
+CHANGED media/ja.sent.a2sup.city.09.wav
+    0.4.18: 153644 6c3ea263c8db media/ja.sent.a2sup.city.09.wav
+    0.4.13: 142124 9d164f05c545 media/ja.sent.a2sup.city.09.wav
+CHANGED media/ja.sent.a2sup.city.12.wav
+    0.4.18: 180524 f5fd895154a8 media/ja.sent.a2sup.city.12.wav
+    0.4.13: 130604 8c8feefa24f7 media/ja.sent.a2sup.city.12.wav
+CHANGED media/ja.sent.a2sup.city.13.wav
+    0.4.18: 265004 dba608a37840 media/ja.sent.a2sup.city.13.wav
+    0.4.13: 149804 7401917a6f85 media/ja.sent.a2sup.city.13.wav
+CHANGED media/ja.sent.a2sup.comm.02.wav
+    0.4.18: 145964 02ca8dbe9e43 media/ja.sent.a2sup.comm.02.wav
+    0.4.13: 245804 7b448cabbab5 media/ja.sent.a2sup.comm.02.wav
+CHANGED media/ja.sent.a2sup.comm.07.wav
+    0.4.18: 169004 8e47f7a76f1c media/ja.sent.a2sup.comm.07.wav
+    0.4.13: 180524 2cc6fea9ab3a media/ja.sent.a2sup.comm.07.wav
+CHANGED media/ja.sent.a2sup.comm.09.wav
+    0.4.18: 126764 aba209c5478b media/ja.sent.a2sup.comm.09.wav
+    0.4.13: 161324 40588878088d media/ja.sent.a2sup.comm.09.wav
+CHANGED media/ja.sent.a2sup.comm.12.wav
+    0.4.18: 134444 b9049020d5c4 media/ja.sent.a2sup.comm.12.wav
+    0.4.13: 279404 bb3ee1de4e46 media/ja.sent.a2sup.comm.12.wav
+CHANGED media/ja.sent.a2sup.comm.13.wav
+    0.4.18: 145964 b104bf315fc6 media/ja.sent.a2sup.comm.13.wav
+    0.4.13: 157484 d7d17322cdff media/ja.sent.a2sup.comm.13.wav
+CHANGED media/ja.sent.a2sup.food.02.wav
+    0.4.18: 178124 f9497dafac34 media/ja.sent.a2sup.food.02.wav
+    0.4.13: 203564 2cd286fd5f71 media/ja.sent.a2sup.food.02.wav
+CHANGED media/ja.sent.a2sup.food.04.wav
+    0.4.18: 142124 390e92e84112 media/ja.sent.a2sup.food.04.wav
+    0.4.13: 142124 7bc2b6bf0b22 media/ja.sent.a2sup.food.04.wav
+CHANGED media/ja.sent.a2sup.food.09.wav
+    0.4.18: 126764 9bed9f490284 media/ja.sent.a2sup.food.09.wav
+    0.4.13: 119084 f564798b60ed media/ja.sent.a2sup.food.09.wav
+CHANGED media/ja.sent.a2sup.food.11.wav
+    0.4.18: 234284 2d564182416e media/ja.sent.a2sup.food.11.wav
+    0.4.13: 180524 84eb3491e01d media/ja.sent.a2sup.food.11.wav
+CHANGED media/ja.sent.a2sup.fun.05.wav
+    0.4.18: 195884 e9d281f756c3 media/ja.sent.a2sup.fun.05.wav
+    0.4.13: 199724 b63ba167df5d media/ja.sent.a2sup.fun.05.wav
+CHANGED media/ja.sent.a2sup.fun.10.wav
+    0.4.18: 145964 c5adbc2665c1 media/ja.sent.a2sup.fun.10.wav
+    0.4.13: 111404 3afa542c2320 media/ja.sent.a2sup.fun.10.wav
+CHANGED media/ja.sent.a2sup.health.04.wav
+    0.4.18: 138284 89559dfc4325 media/ja.sent.a2sup.health.04.wav
+    0.4.13: 122924 f9a36aad34fa media/ja.sent.a2sup.health.04.wav
+CHANGED media/ja.sent.a2sup.health.08.wav
+    0.4.18: 138284 b7ca9d6edb75 media/ja.sent.a2sup.health.08.wav
+    0.4.13: 176684 20f7bf408b61 media/ja.sent.a2sup.health.08.wav
+CHANGED media/ja.sent.a2sup.health.12.wav
+    0.4.18: 161324 d55cce5ec39c media/ja.sent.a2sup.health.12.wav
+    0.4.13: 176684 b028c9533e88 media/ja.sent.a2sup.health.12.wav
+CHANGED media/ja.sent.a2sup.health.15.wav
+    0.4.18: 172844 a32c6730352e media/ja.sent.a2sup.health.15.wav
+    0.4.13: 199724 a9c441375638 media/ja.sent.a2sup.health.15.wav
+CHANGED media/ja.sent.a2sup.rel.03.wav
+    0.4.18: 122924 a86b1dd56566 media/ja.sent.a2sup.rel.03.wav
+    0.4.13: 119084 87965d4be3b1 media/ja.sent.a2sup.rel.03.wav
+CHANGED media/ja.sent.a2sup.rel.10.wav
+    0.4.18: 122924 ffe243b359ae media/ja.sent.a2sup.rel.10.wav
+    0.4.13: 169004 844c6f9ed78e media/ja.sent.a2sup.rel.10.wav
+CHANGED media/ja.sent.a2sup.rel.12.wav
+    0.4.18: 142124 518ec92f5d91 media/ja.sent.a2sup.rel.12.wav
+    0.4.13: 172844 f2d3673af011 media/ja.sent.a2sup.rel.12.wav
+CHANGED media/ja.sent.a2sup.rel.13.wav
+    0.4.18: 119084 f77853f7f65a media/ja.sent.a2sup.rel.13.wav
+    0.4.13: 276524 0a0a85f619a2 media/ja.sent.a2sup.rel.13.wav
+CHANGED media/ja.sent.a2sup.rel.20.wav
+    0.4.18: 176684 98b6d90d89b9 media/ja.sent.a2sup.rel.20.wav
+    0.4.13: 226604 4bbf94893ff4 media/ja.sent.a2sup.rel.20.wav
+CHANGED media/ja.sent.a2sup.rel.22.wav
+    0.4.18: 203564 7329d367774b media/ja.sent.a2sup.rel.22.wav
+    0.4.13: 130604 450aacfe24b5 media/ja.sent.a2sup.rel.22.wav
+CHANGED media/ja.sent.a2sup.shop.01.wav
+    0.4.18: 180524 44d495891b5d media/ja.sent.a2sup.shop.01.wav
+    0.4.13: 134444 db33a95a6717 media/ja.sent.a2sup.shop.01.wav
+CHANGED media/ja.sent.a2sup.shop.03.wav
+    0.4.18: 153644 c3627ee509c3 media/ja.sent.a2sup.shop.03.wav
+    0.4.13: 138284 5bf11f296aa0 media/ja.sent.a2sup.shop.03.wav
+CHANGED media/ja.sent.a2sup.shop.07.wav
+    0.4.18: 238124 0a5e34984a8a media/ja.sent.a2sup.shop.07.wav
+    0.4.13: 249644 23d1bbb16803 media/ja.sent.a2sup.shop.07.wav
+CHANGED media/ja.sent.a2sup.shop.10.wav
+    0.4.18: 130604 d8600f0bfb08 media/ja.sent.a2sup.shop.10.wav
+    0.4.13: 126764 7065b40bbb2a media/ja.sent.a2sup.shop.10.wav
+CHANGED media/ja.sent.a2sup.shop.11.wav
+    0.4.18: 192044 fe2a7e6707f3 media/ja.sent.a2sup.shop.11.wav
+    0.4.13: 157484 50269fe099d9 media/ja.sent.a2sup.shop.11.wav
+CHANGED media/ja.sent.a2sup.shop.12.wav
+    0.4.18: 149804 25a2ed63f805 media/ja.sent.a2sup.shop.12.wav
+    0.4.13: 107564 b3e8c7cfd7de media/ja.sent.a2sup.shop.12.wav
+CHANGED media/ja.sent.a2sup.shop.15.wav
+    0.4.18: 172844 84a21c06e3bf media/ja.sent.a2sup.shop.15.wav
+    0.4.13: 157484 b38a74007969 media/ja.sent.a2sup.shop.15.wav
+CHANGED media/ja.sent.a2sup.sport.07.wav
+    0.4.18: 169004 4ddda9ac6da3 media/ja.sent.a2sup.sport.07.wav
+    0.4.13: 180524 35b0ee10c9ab media/ja.sent.a2sup.sport.07.wav
+CHANGED media/ja.sent.a2sup.sport.08.wav
+    0.4.18: 188204 bc10d0a6099e media/ja.sent.a2sup.sport.08.wav
+    0.4.13: 215084 7fd58c32ad6a media/ja.sent.a2sup.sport.08.wav
+CHANGED media/ja.sent.a2sup.sport.11.wav
+    0.4.18: 218924 5277a945dde2 media/ja.sent.a2sup.sport.11.wav
+    0.4.13: 184364 5b829efd5b6d media/ja.sent.a2sup.sport.11.wav
+CHANGED media/ja.sent.a2sup.sport.16.wav
+    0.4.18: 161324 89249df7e2d4 media/ja.sent.a2sup.sport.16.wav
+    0.4.13: 119084 10ce3a8d9183 media/ja.sent.a2sup.sport.16.wav
+CHANGED media/ja.sent.a2sup.sport.22.wav
+    0.4.18: 303404 89a858850dfe media/ja.sent.a2sup.sport.22.wav
+    0.4.13: 169004 56caf599f5f2 media/ja.sent.a2sup.sport.22.wav
+CHANGED media/ja.sent.a2sup.weather.03.wav
+    0.4.18: 176684 211530060a5a media/ja.sent.a2sup.weather.03.wav
+    0.4.13: 165164 2c18cad3882e media/ja.sent.a2sup.weather.03.wav
+CHANGED media/ja.sent.a2sup.weather.06.wav
+    0.4.18: 161324 c7b2578b3ea7 media/ja.sent.a2sup.weather.06.wav
+    0.4.13: 303404 f9da89843334 media/ja.sent.a2sup.weather.06.wav
+CHANGED media/ja.sent.a2sup.weather.08.wav
+    0.4.18: 153644 e38fcb256623 media/ja.sent.a2sup.weather.08.wav
+    0.4.13: 149804 1dd8a42aff1b media/ja.sent.a2sup.weather.08.wav
+CHANGED media/ja.sent.a2sup.weather.11.wav
+    0.4.18: 192044 62047486985b media/ja.sent.a2sup.weather.11.wav
+    0.4.13: 145964 9d927e4d5f3d media/ja.sent.a2sup.weather.11.wav
+CHANGED media/ja.sent.a2sup.weather.14.wav
+    0.4.18: 195884 eafddc9d46c7 media/ja.sent.a2sup.weather.14.wav
+    0.4.13: 188204 a6c881a88976 media/ja.sent.a2sup.weather.14.wav
+CHANGED media/ja.sent.a2sup.weather.20.wav
+    0.4.18: 157484 54468042072a media/ja.sent.a2sup.weather.20.wav
+    0.4.13: 199724 368092b726b9 media/ja.sent.a2sup.weather.20.wav
+CHANGED media/ja.sent.address-registration.wav
+    0.4.18: 103724 7f082c4c897f media/ja.sent.address-registration.wav
+    0.4.13: 84524 2397b5362a68 media/ja.sent.address-registration.wav
+CHANGED media/ja.sent.after-meal.wav
+    0.4.18: 73004 fdeec41c3697 media/ja.sent.after-meal.wav
+    0.4.13: 65324 66f3e4e3a071 media/ja.sent.after-meal.wav
+CHANGED media/ja.sent.again-please.wav
+    0.4.18: 98924 e5c472d63e6c media/ja.sent.again-please.wav
+    0.4.13: 111404 0981cdcf1b7f media/ja.sent.again-please.wav
+CHANGED media/ja.sent.book-expensive.wav
+    0.4.18: 130604 cae4fde203ba media/ja.sent.book-expensive.wav
+    0.4.13: 99884 cdedab37b390 media/ja.sent.book-expensive.wav
+CHANGED media/ja.sent.buy-bread.wav
+    0.4.18: 65324 3779b8bc4b50 media/ja.sent.buy-bread.wav
+    0.4.13: 57644 4204cb8d781c media/ja.sent.buy-bread.wav
+CHANGED media/ja.sent.can-speak.wav
+    0.4.18: 195884 8f11f5742a9b media/ja.sent.can-speak.wav
+    0.4.13: 145964 68f9a135773a media/ja.sent.can-speak.wav
+CHANGED media/ja.sent.can-understand.wav
+    0.4.18: 322604 5d1032cacb21 media/ja.sent.can-understand.wav
+    0.4.13: 207404 41c6164afbd5 media/ja.sent.can-understand.wav
+CHANGED media/ja.sent.ceremony-speech.wav
+    0.4.18: 103724 3cef988ddfa0 media/ja.sent.ceremony-speech.wav
+    0.4.13: 88364 df6ed1289ea3 media/ja.sent.ceremony-speech.wav
+CHANGED media/ja.sent.cold-tomorrow.wav
+    0.4.18: 145964 89e7d0b0f0f5 media/ja.sent.cold-tomorrow.wav
+    0.4.13: 84524 9e631d19cf1f media/ja.sent.cold-tomorrow.wav
+CHANGED media/ja.sent.come-home.wav
+    0.4.18: 103724 0aaaac87f1b9 media/ja.sent.come-home.wav
+    0.4.13: 96044 1ce024e33b73 media/ja.sent.come-home.wav
+CHANGED media/ja.sent.correspondence-portfolio.wav
+    0.4.18: 119084 328b7b600e3e media/ja.sent.correspondence-portfolio.wav
+    0.4.13: 96044 4ed14b921f70 media/ja.sent.correspondence-portfolio.wav
+CHANGED media/ja.sent.cured.wav
+    0.4.18: 161324 949b1c42fba6 media/ja.sent.cured.wav
+    0.4.13: 157484 2956b00c478c media/ja.sent.cured.wav
+CHANGED media/ja.sent.diplomatic-style.wav
+    0.4.18: 107564 07ec0b4f5e8a media/ja.sent.diplomatic-style.wav
+    0.4.13: 96044 9c0327faeb52 media/ja.sent.diplomatic-style.wav
+CHANGED media/ja.sent.dislike-coffee.wav
+    0.4.18: 119084 5b5c2cd20893 media/ja.sent.dislike-coffee.wav
+    0.4.13: 69164 6fc0e0379d76 media/ja.sent.dislike-coffee.wav
+CHANGED media/ja.sent.dont-understand.wav
+    0.4.18: 126764 070b48c98f3c media/ja.sent.dont-understand.wav
+    0.4.13: 103724 efed3d30652d media/ja.sent.dont-understand.wav
+CHANGED media/ja.sent.drink-coffee.wav
+    0.4.18: 92204 aa12f90aeb1e media/ja.sent.drink-coffee.wav
+    0.4.13: 157484 f56fe9ff5da0 media/ja.sent.drink-coffee.wav
+CHANGED media/ja.sent.eat-before-words.wav
+    0.4.18: 46124 ee2b2cede9f7 media/ja.sent.eat-before-words.wav
+    0.4.13: 84524 da532dbe4f8f media/ja.sent.eat-before-words.wav
+CHANGED media/ja.sent.eat-breakfast.wav
+    0.4.18: 107564 936b9dde4dba media/ja.sent.eat-breakfast.wav
+    0.4.13: 172844 175c8ca423d0 media/ja.sent.eat-breakfast.wav
+CHANGED media/ja.sent.excuse-me.wav
+    0.4.18: 53804 2027bc43d114 media/ja.sent.excuse-me.wav
+    0.4.13: 57644 6a1130318aae media/ja.sent.excuse-me.wav
+CHANGED media/ja.sent.family-four.wav
+    0.4.18: 99884 ad41cd98ea99 media/ja.sent.family-four.wav
+    0.4.13: 96044 681d1f7ce343 media/ja.sent.family-four.wav
+CHANGED media/ja.sent.friend-student.wav
+    0.4.18: 103724 a0e1fb462971 media/ja.sent.friend-student.wav
+    0.4.13: 96044 777fa87a4ef3 media/ja.sent.friend-student.wav
+CHANGED media/ja.sent.go-school.wav
+    0.4.18: 80684 ae87524a2058 media/ja.sent.go-school.wav
+    0.4.13: 111404 6aa9d56fd2f4 media/ja.sent.go-school.wav
+CHANGED media/ja.sent.go-station.wav
+    0.4.18: 101804 d56e7c6172b4 media/ja.sent.go-station.wav
+    0.4.13: 84524 bb53f1224064 media/ja.sent.go-station.wav
+CHANGED media/ja.sent.greet-day.wav
+    0.4.18: 111404 f5f302a8938b media/ja.sent.greet-day.wav
+    0.4.13: 46124 d2e8aef0d58d media/ja.sent.greet-day.wav
+CHANGED media/ja.sent.greet-evening.wav
+    0.4.18: 57644 da8c14692ebc media/ja.sent.greet-evening.wav
+    0.4.13: 46124 40972ca55d79 media/ja.sent.greet-evening.wav
+CHANGED media/ja.sent.greet-morning.wav
+    0.4.18: 76844 75ead51ba649 media/ja.sent.greet-morning.wav
+    0.4.13: 76844 4df3d7bf50d9 media/ja.sent.greet-morning.wav
+CHANGED media/ja.sent.greet-night.wav
+    0.4.18: 69164 88dbe0bcfd07 media/ja.sent.greet-night.wav
+    0.4.13: 57644 65020c58eb21 media/ja.sent.greet-night.wav
+CHANGED media/ja.sent.greet-teacher.wav
+    0.4.18: 84524 23bbaf0ab0bf media/ja.sent.greet-teacher.wav
+    0.4.13: 149804 c9b2dd5a4676 media/ja.sent.greet-teacher.wav
+CHANGED media/ja.sent.half-past.wav
+    0.4.18: 145964 5ec1e56609d3 media/ja.sent.half-past.wav
+    0.4.13: 65324 d2b1b397bd88 media/ja.sent.half-past.wav
+CHANGED media/ja.sent.here-it-is.wav
+    0.4.18: 96044 3f4c447fcaa5 media/ja.sent.here-it-is.wav
+    0.4.13: 34604 886f87f33469 media/ja.sent.here-it-is.wav
+CHANGED media/ja.sent.how-much.wav
+    0.4.18: 65324 d509c373a749 media/ja.sent.how-much.wav
+    0.4.13: 92204 e77a9b6f972b media/ja.sent.how-much.wav
+CHANGED media/ja.sent.hundred-yen.wav
+    0.4.18: 184364 82da408a9f3b media/ja.sent.hundred-yen.wav
+    0.4.13: 76844 78a38c085313 media/ja.sent.hundred-yen.wav
+CHANGED media/ja.sent.i-drink-water.wav
+    0.4.18: 280364 73b42294de93 media/ja.sent.i-drink-water.wav
+    0.4.13: 107564 ee639b0d02a6 media/ja.sent.i-drink-water.wav
+CHANGED media/ja.sent.i-eat-rice.wav
+    0.4.18: 92204 dcd9f8e89fe5 media/ja.sent.i-eat-rice.wav
+    0.4.13: 111404 288ccbb604a7 media/ja.sent.i-eat-rice.wav
+CHANGED media/ja.sent.invitation-formal.wav
+    0.4.18: 145964 1e401195444c media/ja.sent.invitation-formal.wav
+    0.4.13: 107564 5e4f9553978d media/ja.sent.invitation-formal.wav
+CHANGED media/ja.sent.keep-receipt.wav
+    0.4.18: 96044 5b6489078f79 media/ja.sent.keep-receipt.wav
+    0.4.13: 122924 80b642ee3323 media/ja.sent.keep-receipt.wav
+CHANGED media/ja.sent.legal-correspondence.wav
+    0.4.18: 84524 b76a8cc64244 media/ja.sent.legal-correspondence.wav
+    0.4.13: 69164 8d545cc2ef82 media/ja.sent.legal-correspondence.wav
+CHANGED media/ja.sent.like-tea.wav
+    0.4.18: 115244 8cf320e13e9f media/ja.sent.like-tea.wav
+    0.4.13: 107564 7f915e2c4960 media/ja.sent.like-tea.wav
+CHANGED media/ja.sent.my-father-teacher.wav
+    0.4.18: 84524 91ed37c8e6d1 media/ja.sent.my-father-teacher.wav
+    0.4.13: 186764 497fe91dd422 media/ja.sent.my-father-teacher.wav
+CHANGED media/ja.sent.my-name-wa.wav
+    0.4.18: 192044 bdd56025c4a2 media/ja.sent.my-name-wa.wav
+    0.4.13: 226604 68acd21f0447 media/ja.sent.my-name-wa.wav
+CHANGED media/ja.sent.name-desu.wav
+    0.4.18: 73004 ec3025b00f43 media/ja.sent.name-desu.wav
+    0.4.13: 34604 9f22147c51a1 media/ja.sent.name-desu.wav
+CHANGED media/ja.sent.nice-meet.wav
+    0.4.18: 73004 b83f527ee7a1 media/ja.sent.nice-meet.wav
+    0.4.13: 73004 8027623c312c media/ja.sent.nice-meet.wav
+CHANGED media/ja.sent.nice-to-meet.wav
+    0.4.18: 119084 1e65c318eb24 media/ja.sent.nice-to-meet.wav
+    0.4.13: 126764 3d3ece78f68e media/ja.sent.nice-to-meet.wav
+CHANGED media/ja.sent.pay-expense.wav
+    0.4.18: 73004 dba475491ec0 media/ja.sent.pay-expense.wav
+    0.4.13: 76844 8728abbbf1af media/ja.sent.pay-expense.wav
+CHANGED media/ja.sent.protest-movements.wav
+    0.4.18: 80684 958bdf72b3cd media/ja.sent.protest-movements.wav
+    0.4.13: 92204 60928c56d197 media/ja.sent.protest-movements.wav
+CHANGED media/ja.sent.public-debate.wav
+    0.4.18: 119084 304ac44f5ea1 media/ja.sent.public-debate.wav
+    0.4.13: 149804 ef356ec0403a media/ja.sent.public-debate.wav
+CHANGED media/ja.sent.rain-today.wav
+    0.4.18: 153644 74d6c821731b media/ja.sent.rain-today.wav
+    0.4.13: 96044 f1555318eeb0 media/ja.sent.rain-today.wav
+CHANGED media/ja.sent.read-book.wav
+    0.4.18: 145964 dc848b5de626 media/ja.sent.read-book.wav
+    0.4.13: 73004 46b596e4c1ba media/ja.sent.read-book.wav
+CHANGED media/ja.sent.rice-delicious.wav
+    0.4.18: 149804 1f0459813543 media/ja.sent.rice-delicious.wav
+    0.4.13: 96044 26a0c89b1156 media/ja.sent.rice-delicious.wav
+CHANGED media/ja.sent.see-you-tomorrow.wav
+    0.4.18: 61484 cdfce20df4e9 media/ja.sent.see-you-tomorrow.wav
+    0.4.13: 88364 30d14d98b88c media/ja.sent.see-you-tomorrow.wav
+CHANGED media/ja.sent.send-letter.wav
+    0.4.18: 138284 932d1d7c9a2b media/ja.sent.send-letter.wav
+    0.4.13: 165164 c1ffef2d584e media/ja.sent.send-letter.wav
+CHANGED media/ja.sent.sleep-night.wav
+    0.4.18: 88364 d11947f61849 media/ja.sent.sleep-night.wav
+    0.4.13: 109004 3e3e4d6b4016 media/ja.sent.sleep-night.wav
+CHANGED media/ja.sent.slowly-please.wav
+    0.4.18: 99884 bc9679055092 media/ja.sent.slowly-please.wav
+    0.4.13: 153644 1d8e1784af3a media/ja.sent.slowly-please.wav
+CHANGED media/ja.sent.study-japanese.wav
+    0.4.18: 88364 7d813a0f526a media/ja.sent.study-japanese.wav
+    0.4.13: 80684 63f22335b304 media/ja.sent.study-japanese.wav
+CHANGED media/ja.sent.take-prevention.wav
+    0.4.18: 122924 48fd09a9bd2a media/ja.sent.take-prevention.wav
+    0.4.13: 119084 fc3b6945ffd6 media/ja.sent.take-prevention.wav
+CHANGED media/ja.sent.thanks-polite.wav
+    0.4.18: 226604 8abace8da4ee media/ja.sent.thanks-polite.wav
+    0.4.13: 142124 64a6ab5895a9 media/ja.sent.thanks-polite.wav
+CHANGED media/ja.sent.that-is-pen.wav
+    0.4.18: 92204 7aac5a768a84 media/ja.sent.that-is-pen.wav
+    0.4.13: 84524 73b5e009f727 media/ja.sent.that-is-pen.wav
+CHANGED media/ja.sent.there-is-bag.wav
+    0.4.18: 126764 2e5776318e33 media/ja.sent.there-is-bag.wav
+    0.4.13: 96044 ca5a27580d82 media/ja.sent.there-is-bag.wav
+CHANGED media/ja.sent.there-is-cat.wav
+    0.4.18: 126764 5ef499e83a36 media/ja.sent.there-is-cat.wav
+    0.4.13: 65324 c9ab05d64c40 media/ja.sent.there-is-cat.wav
+CHANGED media/ja.sent.this-is-book.wav
+    0.4.18: 115244 f8784db3f99a media/ja.sent.this-is-book.wav
+    0.4.13: 153644 1400ff79ad58 media/ja.sent.this-is-book.wav
+CHANGED media/ja.sent.three-books.wav
+    0.4.18: 88364 576508f26561 media/ja.sent.three-books.wav
+    0.4.13: 192044 cc464599f739 media/ja.sent.three-books.wav
+CHANGED media/ja.sent.three-oclock.wav
+    0.4.18: 80684 abc8206594ee media/ja.sent.three-oclock.wav
+    0.4.13: 76844 5e436b873f1f media/ja.sent.three-oclock.wav
+CHANGED media/ja.sent.today-monday.wav
+    0.4.18: 142124 4a8bf4ef84fd media/ja.sent.today-monday.wav
+    0.4.13: 96044 0a48cc395340 media/ja.sent.today-monday.wav
+CHANGED media/ja.sent.tomorrow-tuesday.wav
+    0.4.18: 169004 5304256731cf media/ja.sent.tomorrow-tuesday.wav
+    0.4.13: 88364 50dfbc271beb media/ja.sent.tomorrow-tuesday.wav
+CHANGED media/ja.sent.two-people.wav
+    0.4.18: 49964 67c1c4bd9b72 media/ja.sent.two-people.wav
+    0.4.13: 65324 50f9457658ec media/ja.sent.two-people.wav
+CHANGED media/ja.sent.umbrella-big.wav
+    0.4.18: 119084 f2d750362d2e media/ja.sent.umbrella-big.wav
+    0.4.13: 151724 0766a3ac8af4 media/ja.sent.umbrella-big.wav
+CHANGED media/ja.sent.understand.wav
+    0.4.18: 76844 078e27c3faa9 media/ja.sent.understand.wav
+    0.4.13: 61484 a898e9df2eec media/ja.sent.understand.wav
+CHANGED media/ja.sent.wake-up.wav
+    0.4.18: 115244 0c53373ac3e3 media/ja.sent.wake-up.wav
+    0.4.13: 122924 a44c487533ea media/ja.sent.wake-up.wav
+CHANGED media/ja.sent.walk-park.wav
+    0.4.18: 99884 f6ffc5c71867 media/ja.sent.walk-park.wav
+    0.4.13: 84524 ef25e3fa46d6 media/ja.sent.walk-park.wav
+CHANGED media/ja.sent.watch-tv.wav
+    0.4.18: 80684 29709ee814e3 media/ja.sent.watch-tv.wav
+    0.4.13: 57644 e3f2e89e6417 media/ja.sent.watch-tv.wav
+CHANGED media/ja.sent.weather-good.wav
+    0.4.18: 88364 6c7387f90be4 media/ja.sent.weather-good.wav
+    0.4.13: 134444 07db2dfd007c media/ja.sent.weather-good.wav
+CHANGED media/ja.sent.what-is-this.wav
+    0.4.18: 80684 3d6bf9e2ffb4 media/ja.sent.what-is-this.wav
+    0.4.13: 107564 00dc41d527ec media/ja.sent.what-is-this.wav
+CHANGED media/ja.sent.what-time.wav
+    0.4.18: 76844 780ebeaad7c3 media/ja.sent.what-time.wav
+    0.4.13: 92204 8a6d24dbc049 media/ja.sent.what-time.wav
+CHANGED media/ja.sent.where-station.wav
+    0.4.18: 84524 945f0414db73 media/ja.sent.where-station.wav
+    0.4.13: 84524 b7e54002bb10 media/ja.sent.where-station.wav
+CHANGED media/manifest.jsonl
+    0.4.18: 4480296 4b6794f4e147 media/manifest.jsonl
+    0.4.13: 3941388 0f333d4f0307 media/manifest.jsonl
+CHANGED media/words.jsonl
+    0.4.18: 509056 6bbd19261ed7 media/words.jsonl
+    0.4.13: 508600 79ea5c5f01ca media/words.jsonl
+CHANGED sentences/a2-supply-2026-11-30.jsonl
+    0.4.18: 176543 d408b7347a80 sentences/a2-supply-2026-11-30.jsonl
+    0.4.13: 140825 d3a0cf484e32 sentences/a2-supply-2026-11-30.jsonl
+CHANGED sentences/entries.jsonl
+    0.4.18: 426496 b308b6cc4a20 sentences/entries.jsonl
+    0.4.13: 423005 6899248c2b25 sentences/entries.jsonl
+CHANGED stories/at-the-shop.yaml
+    0.4.18: 518 9f2b5027ba20 stories/at-the-shop.yaml
+    0.4.13: 509 6e34883babde stories/at-the-shop.yaml
+CHANGED stories/first-day.yaml
+    0.4.18: 548 09baa6ec0410 stories/first-day.yaml
+    0.4.13: 539 842cce82e5d5 stories/first-day.yaml
+CHANGED stories/my-day.yaml
+    0.4.18: 527 63fc88514788 stories/my-day.yaml
+    0.4.13: 518 713487254404 stories/my-day.yaml
