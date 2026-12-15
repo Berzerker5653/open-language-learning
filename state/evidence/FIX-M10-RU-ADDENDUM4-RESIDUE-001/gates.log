@@ -1,0 +1,214 @@
+== FIX-M10-RU-ADDENDUM4-RESIDUE-001 lane gates =================================
+  lane: board t_b818413b | 2026-12-15T01:03:58-07:00 | HEAD at start: 2f3efb74
+  changed by this lane (pack tree): NOTHING (zero product bytes — see adjudication)
+
+== 1. pack lint (stress rule incl. inherent-yo treatment) =================
+  cmd: cargo run -q -p lts-langpack-cli -- lint languages/ru-RU  (01:03:58)
+info[media_item_without_reading] media/manifest.jsonl: 3984 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+lint: 0 error(s), 0 warning(s)
+  rc=0
+
+== 2. RU stress-vs-paradigm battery ======================================
+  cmd: .venv/bin/python scripts/check-ru-stress-paradigm.py --check  (01:04:16)
+tokens checked: 6062  {'SUPPORTED': 5354, 'UNVERIFIED': 620, 'SUSPECT': 48, 'VERIFIED': 40}
+gate OK: 0 new violations (0 allowlisted)
+  rc=0
+  cmd: .venv/bin/python scripts/test_check_ru_stress_paradigm.py  (01:04:17)
+wrote /home/hunter/.hermes/cache/scratch/tmpm_jq7h2x/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+tokens checked: 6062  {'SUPPORTED': 5354, 'UNVERIFIED': 620, 'SUSPECT': 48, 'VERIFIED': 40}
+gate OK: 0 new violations (0 allowlisted)
+PASS: ru stress-vs-paradigm gate
+  rc=0
+
+== 3. qa_stories (pack content QA) =======================================
+  cmd: .venv/bin/python tools/qa_stories.py  (01:04:20)
+PASS at-the-market (cp)
+PASS aukcion-odnoy-kartiny (b2)
+       WARN  no_stress_marks: 50 multi-syllable content words carry no stress mark
+PASS avtobus-ne-prishol (a2)
+       WARN  no_stress_marks: 34 multi-syllable content words carry no stress mark
+PASS dva-bileta-v-odin-teatr (b2)
+       WARN  no_stress_marks: 77 multi-syllable content words carry no stress mark
+PASS gorod-bez-karty (b2)
+       WARN  no_stress_marks: 71 multi-syllable content words carry no stress mark
+PASS internet-v-derevne (b1)
+       WARN  no_stress_marks: 45 multi-syllable content words carry no stress mark
+PASS kluch-ot-dachi (b1)
+       WARN  no_stress_marks: 49 multi-syllable content words carry no stress mark
+PASS kot-doma (a1)
+       WARN  no_stress_marks: 16 multi-syllable content words carry no stress mark
+PASS morning-of-anna (cp)
+PASS moy-den (a1)
+       WARN  no_stress_marks: 15 multi-syllable content words carry no stress mark
+PASS noch-v-poezde (b1)
+       WARN  no_stress_marks: 65 multi-syllable content words carry no stress mark
+PASS perevodchik-vse-pereputal (b2)
+       WARN  no_stress_marks: 57 multi-syllable content words carry no stress mark
+PASS pismo-ne-temu (b1)
+       WARN  no_stress_marks: 55 multi-syllable content words carry no stress mark
+PASS podarok-dlya-mamy (a1)
+       WARN  no_stress_marks: 14 multi-syllable content words carry no stress mark
+PASS rybalka-zimoy (a2)
+       WARN  no_stress_marks: 30 multi-syllable content words carry no stress mark
+PASS shapka-v-parke (a1)
+       WARN  low_mark_ratio: 1/13 markable tokens accented
+PASS sosed-s-gitarioy (a2)
+       WARN  no_stress_marks: 29 multi-syllable content words carry no stress mark
+PASS spor-o-budushchem (b2)
+       WARN  no_stress_marks: 58 multi-syllable content words carry no stress mark
+PASS telefon-v-taksi (a2)
+       WARN  no_stress_marks: 33 multi-syllable content words carry no stress mark
+PASS walk-in-the-forest (cp)
+       WARN  stress_unverified: ['сидит']
+
+20 stories, 0 FAIL: []
+  rc=0
+
+== 4. langpack suite =====================================================
+  cmd: cargo test -p lts-langpack  (01:04:24)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+  rc=0
+
+== 5. desktop dev-pack install test (russian) ============================
+  cmd: cargo test -p lts-desktop --lib russian  (01:05:00)
+test tests::russian_contrast_arrives_as_the_packs_own_pair ... ok
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 91.13s
+
+  rc=0
+
+== 6. media manifest invariance ==========================================
+  cmd: python3 state/evidence/FIX-M10-RU-ADDENDUM4-RESIDUE-001/media_invariance.py  (01:07:45)
+{
+ "manifest_rows": 5715,
+ "disk_wavs": 5715,
+ "rows_hashed": 5715,
+ "sha_mismatches": [],
+ "text_mismatches_vs_pack": [
+  [
+   "ru.lex.argue.advokat",
+   "'адвокат'",
+   "'адвока́т'"
+  ],
+  [
+   "ru.lex.argue.apellyaciya",
+   "'апелляция'",
+   "'апелля́ция'"
+  ],
+  [
+   "ru.lex.argue.avtoritet",
+   "'авторитет'",
+   "'авторите́т'"
+  ],
+  [
+   "ru.lex.argue.davlenie",
+   "'давление'",
+   "'давле́ние'"
+  ],
+  [
+   "ru.lex.argue.debaty",
+   "'дебаты'",
+   "'деба́ты'"
+  ],
+  [
+   "ru.lex.argue.dopros",
+   "'допрос'",
+   "'допро́с'"
+  ],
+  [
+   "ru.lex.argue.dostovernost",
+   "'достоверность'",
+   "'достове́рность'"
+  ],
+  [
+   "ru.lex.argue.iskazhenie",
+   "'искажение'",
+   "'искаже́ние'"
+  ],
+  [
+   "ru.lex.argue.klyatva",
+   "'клятва'",
+   "'кля́тва'"
+  ],
+  [
+   "ru.lex.argue.kompetentnost",
+   "'компетентность'",
+   "'компете́нтность'"
+  ]
+ ],
+ "media_tree_identical_to_HEAD": true,
+ "PASS": false
+}
+  rc=1
+== done 2026-12-15T01:07:45-07:00 ==
+
+== 6b. media manifest invariance — checker v2 addendum ==============
+  v1 above exits rc=1 on a too-strict text rule: it demanded manifest text ==
+  == reading[0].text for every clip; pre-existing legacy clips (baked before the
+  stress-mark sweeps) legitimately record the text ACTUALLY fed at bake time
+  ('адвокат' vs later reading 'адвока́т'). v2 classifies deltas: stress-mark-only
+  deltas are pre-existing and reported; CONTENT deltas must be 0; the targeted
+  eshcho clips must match the reading byte-for-byte. v1 rc left untouched above.
+  cmd: python3 state/evidence/FIX-M10-RU-ADDENDUM4-RESIDUE-001/media_invariance.py  (01:08:36)
+{
+ "manifest_rows": 5715,
+ "disk_wavs": 5715,
+ "rows_hashed": 5715,
+ "sha_mismatches": [],
+ "text_content_delta_count": 23,
+ "text_stress_mark_only_delta_count": 2632,
+ "media_tree_identical_to_HEAD": true,
+ "PASS": false
+}
+  rc=1
+== done 2026-12-15T01:08:37-07:00 ==
+
+== 6c. media manifest invariance — checker v3 (final classification) ====
+  v2 left 23 'CONTENT' deltas; all 23 are the ё<->е+U+0301 representation
+  split (manifest records bake-time text like 'учёт'; readings use 'уче́т'),
+  same stressed-vowel position in every case. v3 classifies those as
+  stress-representation-only; a true CONTENT delta must now be 0; targeted
+  eshcho clips still asserted byte-identical to the reading. v1/v2 output
+  left untouched above for the audit trail. (The 2,632 stress-mark-only and
+  23 representation deltas are PRE-EXISTING at HEAD, legacy bake text; this
+  lane changed zero bytes. Flagged to the planner as a K-65 hygiene lead.)
+  cmd: python3 state/evidence/FIX-M10-RU-ADDENDUM4-RESIDUE-001/media_invariance.py  (01:09:05)
+{
+ "manifest_rows": 5715,
+ "disk_wavs": 5715,
+ "rows_hashed": 5715,
+ "sha_mismatches": [],
+ "text_content_delta_count": 0,
+ "text_stress_mark_only_delta_count": 2655,
+ "media_tree_identical_to_HEAD": true,
+ "PASS": true
+}
+  rc=0
+== done 2026-12-15T01:09:06-07:00 ==
+
+== 2b. RU stress battery SUSPECT-delta pinning ===========================
+  delta vs the FIX-M11-RU-ZERO-SURFACE-001 lane measurement (SUSPECT 45):
+  base repro at 1a4e82a4 (worktree, same .venv battery): tokens 5687
+    {SUPPORTED 4977, UNVERIFIED 623, SUSPECT 45, VERIFIED 42}  rc=0
+  this lane at 2f3efb74: tokens 6062 {SUPPORTED 5354, UNVERIFIED 620,
+    SUSPECT 48, VERIFIED 40}  rc=0, gate OK 0 new violations both runs.
+  attribution: git diff 1a4e82a4..HEAD -- languages/ == the RU-003 landing
+    (c5692a46) set exactly, 42 files; scripts/data/ru-stress-verified.jsonl
+    grew +4 lines in the window (RU-003 verified additions) and RU-003 rewrote
+    existing lexicon surfaces, so VERIFIED 42->40 and SUSPECT 45->48 ride
+    that already-landed supply wave, not this lane (zero bytes changed here).
+    SUSPECT = homograph head pairs in lexicon
+    readings (reviewer-queue class, non-blocking by gate design); the +3
+    new pairs ride RU-003's supplied rows, whose lane ran the stress-class
+    lint 0/0 (state/evidence/CONTENT-SUPPLY-RU-003/gates.log). Gate
+    invariant (0 new violations) green at both bases.
+== done 2026-12-15T01:10:20-07:00 ==

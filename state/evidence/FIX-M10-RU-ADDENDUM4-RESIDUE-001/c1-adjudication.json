@@ -1,0 +1,465 @@
+{
+  "head": "2f3efb7489dc580a90a4de4f7b12d3037cb8d89c",
+  "sidecar_file": "scripts/data/ru-stress-verified.jsonl",
+  "sidecar_record_count": 56,
+  "allowlist_entries": 0,
+  "rows": [
+    {
+      "marked_form": "Добр́о",
+      "codepoints": "U+0414 U+043E U+0431 U+0440 U+0301 U+043E",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [],
+      "in_allowlist": false,
+      "disposition": "RESOLVED never-landed (full-history pickaxe: only the planner card-stock commit carries these bytes; M10 ledger count derives from the sim/exposure.json walk of generated surfaces)",
+      "attribution_full_history": [
+        {
+          "commit": "89987dd4",
+          "date": "2026-12-15",
+          "subject": "ledger(planner): stock TAKEOVER-CONTENT-SUPPLY-RU-003, APP-SPLIT-003K, REVIEW-APP-SPLIT-003J, FIX-M10-RU-ADDENDUM4-RESIDUE-001 on the lts board",
+          "occurrences_added": null,
+          "occurrences_removed": null,
+          "scope": "full-history"
+        }
+      ]
+    },
+    {
+      "marked_form": "тяжелее́",
+      "codepoints": "U+0442 U+044F U+0436 U+0435 U+043B U+0435 U+0435 U+0301",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [
+        {
+          "commit": "f25f659f",
+          "date": "2026-12-03",
+          "subject": "feat(pack-ru): CONTENT-SUPPLY-RU-002 rolling supply batch 2 - 155 lex + 70 sent frontier rows across 10 unlocked A2/B1 units, 225 clips baked and ASR-gated 225/225",
+          "occurrences_added": 0,
+          "occurrences_removed": 4
+        },
+        {
+          "commit": "487461fe",
+          "date": "2026-11-08",
+          "subject": "feat(word-timing): WORD-TIMING-001 word-level ru clip timings + karaoke shadowing",
+          "occurrences_added": 1,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "d33745c0",
+          "date": "2026-10-12",
+          "subject": "feat(pack,ru-RU): baked Qwen3-TTS media manifest for all 4,775 items (K-91)",
+          "occurrences_added": 2,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "935bc28f",
+          "date": "2026-10-05",
+          "subject": "ru-RU: promote full kit candidate to languages/ru-RU (810 units, 7/7 draft)",
+          "occurrences_added": 1,
+          "occurrences_removed": 0
+        }
+      ],
+      "in_allowlist": false,
+      "disposition": "RESOLVED fixed by f25f659f",
+      "attribution_commit": "f25f659f",
+      "corrected_norm": "тяже́лее",
+      "norm_in_sidecar": false,
+      "removed_by_fix": {
+        "f25f659f": 4
+      }
+    },
+    {
+      "marked_form": "обе́д",
+      "codepoints": "U+043E U+0431 U+0435 U+0301 U+0434",
+      "live_count": 3,
+      "live_locations": [
+        "languages/ru-RU/lexicon/workstudy.jsonl:12",
+        "languages/ru-RU/lexicon/routines.jsonl:6",
+        "languages/ru-RU/lexicon/routines.jsonl:50"
+      ],
+      "in_sidecar": true,
+      "in_allowlist": false,
+      "disposition": "RESOLVED live+sidecar-verified (adjudication, no fix owed)"
+    },
+    {
+      "marked_form": "плате́ж",
+      "codepoints": "U+043F U+043B U+0430 U+0442 U+0435 U+0301 U+0436",
+      "live_count": 1,
+      "live_locations": [
+        "languages/ru-RU/lexicon/services.jsonl:17"
+      ],
+      "in_sidecar": true,
+      "in_allowlist": false,
+      "disposition": "RESOLVED live+sidecar-verified (adjudication, no fix owed)"
+    },
+    {
+      "marked_form": "счет́",
+      "codepoints": "U+0441 U+0447 U+0435 U+0442 U+0301",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [],
+      "in_allowlist": false,
+      "disposition": "RESOLVED never-landed (full-history pickaxe: only the planner card-stock commit carries these bytes; M10 ledger count derives from the sim/exposure.json walk of generated surfaces)",
+      "attribution_full_history": [
+        {
+          "commit": "89987dd4",
+          "date": "2026-12-15",
+          "subject": "ledger(planner): stock TAKEOVER-CONTENT-SUPPLY-RU-003, APP-SPLIT-003K, REVIEW-APP-SPLIT-003J, FIX-M10-RU-ADDENDUM4-RESIDUE-001 on the lts board",
+          "occurrences_added": null,
+          "occurrences_removed": null,
+          "scope": "full-history"
+        }
+      ]
+    },
+    {
+      "marked_form": "врачи́ха",
+      "codepoints": "U+0432 U+0440 U+0430 U+0447 U+0438 U+0301 U+0445 U+0430",
+      "live_count": 1,
+      "live_locations": [
+        "languages/ru-RU/lexicon/wellbeing.jsonl:10"
+      ],
+      "in_sidecar": true,
+      "in_allowlist": false,
+      "disposition": "RESOLVED live+sidecar-verified (adjudication, no fix owed)"
+    },
+    {
+      "marked_form": "вы́берите",
+      "codepoints": "U+0432 U+044B U+0301 U+0431 U+0435 U+0440 U+0438 U+0442 U+0435",
+      "live_count": 1,
+      "live_locations": [
+        "languages/ru-RU/lexicon/classroom.jsonl:3"
+      ],
+      "in_sidecar": true,
+      "in_allowlist": false,
+      "disposition": "RESOLVED live+sidecar-verified (adjudication, no fix owed)"
+    },
+    {
+      "marked_form": "побед́а",
+      "codepoints": "U+043F U+043E U+0431 U+0435 U+0434 U+0301 U+0430",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [],
+      "in_allowlist": false,
+      "disposition": "RESOLVED never-landed (full-history pickaxe: only the planner card-stock commit carries these bytes; M10 ledger count derives from the sim/exposure.json walk of generated surfaces)",
+      "attribution_full_history": [
+        {
+          "commit": "89987dd4",
+          "date": "2026-12-15",
+          "subject": "ledger(planner): stock TAKEOVER-CONTENT-SUPPLY-RU-003, APP-SPLIT-003K, REVIEW-APP-SPLIT-003J, FIX-M10-RU-ADDENDUM4-RESIDUE-001 on the lts board",
+          "occurrences_added": null,
+          "occurrences_removed": null,
+          "scope": "full-history"
+        }
+      ]
+    },
+    {
+      "marked_form": "аќция",
+      "codepoints": "U+0430 U+043A U+0301 U+0446 U+0438 U+044F",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [],
+      "in_allowlist": false,
+      "disposition": "RESOLVED never-landed (full-history pickaxe: only the planner card-stock commit carries these bytes; M10 ledger count derives from the sim/exposure.json walk of generated surfaces)",
+      "attribution_full_history": [
+        {
+          "commit": "89987dd4",
+          "date": "2026-12-15",
+          "subject": "ledger(planner): stock TAKEOVER-CONTENT-SUPPLY-RU-003, APP-SPLIT-003K, REVIEW-APP-SPLIT-003J, FIX-M10-RU-ADDENDUM4-RESIDUE-001 on the lts board",
+          "occurrences_added": null,
+          "occurrences_removed": null,
+          "scope": "full-history"
+        }
+      ]
+    },
+    {
+      "marked_form": "крова́ть",
+      "codepoints": "U+043A U+0440 U+043E U+0432 U+0430 U+0301 U+0442 U+044C",
+      "live_count": 1,
+      "live_locations": [
+        "languages/ru-RU/lexicon/home.jsonl:11"
+      ],
+      "in_sidecar": true,
+      "in_allowlist": false,
+      "disposition": "RESOLVED live+sidecar-verified (adjudication, no fix owed)"
+    },
+    {
+      "marked_form": "де́длайн",
+      "codepoints": "U+0434 U+0435 U+0301 U+0434 U+043B U+0430 U+0439 U+043D",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [
+        {
+          "commit": "f25f659f",
+          "date": "2026-12-03",
+          "subject": "feat(pack-ru): CONTENT-SUPPLY-RU-002 rolling supply batch 2 - 155 lex + 70 sent frontier rows across 10 unlocked A2/B1 units, 225 clips baked and ASR-gated 225/225",
+          "occurrences_added": 0,
+          "occurrences_removed": 1
+        },
+        {
+          "commit": "935bc28f",
+          "date": "2026-10-05",
+          "subject": "ru-RU: promote full kit candidate to languages/ru-RU (810 units, 7/7 draft)",
+          "occurrences_added": 1,
+          "occurrences_removed": 0
+        }
+      ],
+      "in_allowlist": false,
+      "disposition": "RESOLVED fixed by f25f659f",
+      "attribution_commit": "f25f659f",
+      "corrected_norm": "дедла́йн",
+      "norm_in_sidecar": true,
+      "removed_by_fix": {
+        "f25f659f": 1
+      }
+    },
+    {
+      "marked_form": "со́звон",
+      "codepoints": "U+0441 U+043E U+0301 U+0437 U+0432 U+043E U+043D",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [
+        {
+          "commit": "f25f659f",
+          "date": "2026-12-03",
+          "subject": "feat(pack-ru): CONTENT-SUPPLY-RU-002 rolling supply batch 2 - 155 lex + 70 sent frontier rows across 10 unlocked A2/B1 units, 225 clips baked and ASR-gated 225/225",
+          "occurrences_added": 0,
+          "occurrences_removed": 4
+        },
+        {
+          "commit": "487461fe",
+          "date": "2026-11-08",
+          "subject": "feat(word-timing): WORD-TIMING-001 word-level ru clip timings + karaoke shadowing",
+          "occurrences_added": 1,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "d33745c0",
+          "date": "2026-10-12",
+          "subject": "feat(pack,ru-RU): baked Qwen3-TTS media manifest for all 4,775 items (K-91)",
+          "occurrences_added": 2,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "935bc28f",
+          "date": "2026-10-05",
+          "subject": "ru-RU: promote full kit candidate to languages/ru-RU (810 units, 7/7 draft)",
+          "occurrences_added": 1,
+          "occurrences_removed": 0
+        }
+      ],
+      "in_allowlist": false,
+      "disposition": "RESOLVED fixed by f25f659f",
+      "attribution_commit": "f25f659f",
+      "corrected_norm": "созво́н",
+      "norm_in_sidecar": true,
+      "removed_by_fix": {
+        "f25f659f": 4
+      }
+    },
+    {
+      "marked_form": "трина́дцать",
+      "codepoints": "U+0442 U+0440 U+0438 U+043D U+0430 U+0301 U+0434 U+0446 U+0430 U+0442 U+044C",
+      "live_count": 1,
+      "live_locations": [
+        "languages/ru-RU/lexicon/personal.jsonl:39"
+      ],
+      "in_sidecar": true,
+      "in_allowlist": false,
+      "disposition": "RESOLVED live+sidecar-verified (adjudication, no fix owed)"
+    },
+    {
+      "marked_form": "Хоро́шее",
+      "codepoints": "U+0425 U+043E U+0440 U+043E U+0301 U+0448 U+0435 U+0435",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [],
+      "in_allowlist": false,
+      "disposition": "RESOLVED never-landed (full-history pickaxe: only the planner card-stock commit carries these bytes; M10 ledger count derives from the sim/exposure.json walk of generated surfaces)",
+      "attribution_full_history": [
+        {
+          "commit": "89987dd4",
+          "date": "2026-12-15",
+          "subject": "ledger(planner): stock TAKEOVER-CONTENT-SUPPLY-RU-003, APP-SPLIT-003K, REVIEW-APP-SPLIT-003J, FIX-M10-RU-ADDENDUM4-RESIDUE-001 on the lts board",
+          "occurrences_added": null,
+          "occurrences_removed": null,
+          "scope": "full-history"
+        }
+      ]
+    },
+    {
+      "marked_form": "прие́мная",
+      "codepoints": "U+043F U+0440 U+0438 U+0435 U+0301 U+043C U+043D U+0430 U+044F",
+      "live_count": 1,
+      "live_locations": [
+        "languages/ru-RU/lexicon/services.jsonl:47"
+      ],
+      "in_sidecar": true,
+      "in_allowlist": false,
+      "disposition": "RESOLVED live+sidecar-verified (adjudication, no fix owed)"
+    },
+    {
+      "marked_form": "непри́вычно",
+      "codepoints": "U+043D U+0435 U+043F U+0440 U+0438 U+0301 U+0432 U+044B U+0447 U+043D U+043E",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [
+        {
+          "commit": "f25f659f",
+          "date": "2026-12-03",
+          "subject": "feat(pack-ru): CONTENT-SUPPLY-RU-002 rolling supply batch 2 - 155 lex + 70 sent frontier rows across 10 unlocked A2/B1 units, 225 clips baked and ASR-gated 225/225",
+          "occurrences_added": 0,
+          "occurrences_removed": 4
+        },
+        {
+          "commit": "487461fe",
+          "date": "2026-11-08",
+          "subject": "feat(word-timing): WORD-TIMING-001 word-level ru clip timings + karaoke shadowing",
+          "occurrences_added": 1,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "d33745c0",
+          "date": "2026-10-12",
+          "subject": "feat(pack,ru-RU): baked Qwen3-TTS media manifest for all 4,775 items (K-91)",
+          "occurrences_added": 2,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "935bc28f",
+          "date": "2026-10-05",
+          "subject": "ru-RU: promote full kit candidate to languages/ru-RU (810 units, 7/7 draft)",
+          "occurrences_added": 1,
+          "occurrences_removed": 0
+        }
+      ],
+      "in_allowlist": false,
+      "disposition": "RESOLVED fixed by f25f659f",
+      "attribution_commit": "f25f659f",
+      "corrected_norm": "непривы́чно",
+      "norm_in_sidecar": true,
+      "removed_by_fix": {
+        "f25f659f": 4
+      }
+    },
+    {
+      "marked_form": "при́вычно",
+      "codepoints": "U+043F U+0440 U+0438 U+0301 U+0432 U+044B U+0447 U+043D U+043E",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [
+        {
+          "commit": "f25f659f",
+          "date": "2026-12-03",
+          "subject": "feat(pack-ru): CONTENT-SUPPLY-RU-002 rolling supply batch 2 - 155 lex + 70 sent frontier rows across 10 unlocked A2/B1 units, 225 clips baked and ASR-gated 225/225",
+          "occurrences_added": 0,
+          "occurrences_removed": 8
+        },
+        {
+          "commit": "487461fe",
+          "date": "2026-11-08",
+          "subject": "feat(word-timing): WORD-TIMING-001 word-level ru clip timings + karaoke shadowing",
+          "occurrences_added": 2,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "d33745c0",
+          "date": "2026-10-12",
+          "subject": "feat(pack,ru-RU): baked Qwen3-TTS media manifest for all 4,775 items (K-91)",
+          "occurrences_added": 4,
+          "occurrences_removed": 0
+        },
+        {
+          "commit": "935bc28f",
+          "date": "2026-10-05",
+          "subject": "ru-RU: promote full kit candidate to languages/ru-RU (810 units, 7/7 draft)",
+          "occurrences_added": 2,
+          "occurrences_removed": 0
+        }
+      ],
+      "in_allowlist": false,
+      "disposition": "RESOLVED fixed by f25f659f",
+      "attribution_commit": "f25f659f",
+      "corrected_norm": "привы́чно",
+      "norm_in_sidecar": true,
+      "removed_by_fix": {
+        "f25f659f": 8
+      }
+    },
+    {
+      "marked_form": "е́щё",
+      "codepoints": "U+0435 U+0301 U+0449 U+0451",
+      "live_count": 2,
+      "live_locations": [
+        "languages/ru-RU/lexicon/pastevents.jsonl:33",
+        "languages/ru-RU/lexicon/shopping.jsonl:7"
+      ],
+      "in_sidecar": false,
+      "in_allowlist": false,
+      "disposition": "ALREADY_FIXED at base by f25f659f; live line-hits are the notes-field fix record only; readings[0].text codepoints U+0435 U+0449 U+0451 (clean norm)",
+      "attribution_commit": "f25f659f"
+    },
+    {
+      "marked_form": "Е́щё",
+      "codepoints": "U+0415 U+0301 U+0449 U+0451",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [],
+      "in_allowlist": false,
+      "disposition": "RESOLVED zero-live (no surface at base)",
+      "attribution_full_history": []
+    },
+    {
+      "marked_form": "е́що(variant)",
+      "codepoints": "U+0435 U+0301 U+0449 U+043E",
+      "live_count": 0,
+      "live_locations": [],
+      "in_sidecar": false,
+      "attribution": [],
+      "in_allowlist": false,
+      "disposition": "RESOLVED zero-live (no surface at base)",
+      "attribution_full_history": [
+        {
+          "commit": "f25f659f",
+          "date": "2026-12-03",
+          "subject": "feat(pack-ru): CONTENT-SUPPLY-RU-002 rolling supply batch 2 - 155 lex + 70 sent frontier rows across 10 unlocked A2/B1 units, 225 clips baked and ASR-gated 225/225",
+          "occurrences_added": null,
+          "occurrences_removed": null,
+          "scope": "full-history"
+        }
+      ]
+    }
+  ],
+  "sidecar_membership_test": "exact token field",
+  "allowlist_file": "scripts/data/ru-stress-allowlist.jsonl",
+  "eshcho_field_level_proof": [
+    {
+      "id": "ru.lex.pastevents.eshche",
+      "file_line": "languages/ru-RU/lexicon/pastevents.jsonl:33",
+      "reading_text": "ещё",
+      "reading_codepoints": "U+0435 U+0449 U+0451",
+      "reading_clean": true,
+      "forms_text": "ещё",
+      "forms_clean": true
+    },
+    {
+      "id": "ru.lex.shopping.eshchyo",
+      "file_line": "languages/ru-RU/lexicon/shopping.jsonl:7",
+      "reading_text": "ещё",
+      "reading_codepoints": "U+0435 U+0449 U+0451",
+      "reading_clean": true,
+      "forms_text": "ещё",
+      "forms_clean": true
+    }
+  ],
+  "verdict": "zero unfixed C1 residue at base; both eshcho readings already norm (f25f659f); no product bytes owed"
+}

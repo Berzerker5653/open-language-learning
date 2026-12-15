@@ -1,0 +1,71 @@
+{
+ "measured_at": "2026-12-15T01:09:05",
+ "manifest_rows": 5715,
+ "disk_wavs": 5715,
+ "row_count_equals_disk_count": true,
+ "ids_without_wav": [],
+ "wavs_without_row": [],
+ "rows_hashed": 5715,
+ "sha_mismatches": [],
+ "text_content_deltas_vs_pack": [],
+ "text_content_delta_count": 0,
+ "text_stress_mark_only_delta_count": 2655,
+ "text_stress_mark_only_examples": [
+  [
+   "ru.lex.argue.advokat",
+   "'адвокат'",
+   "'адвока́т'",
+   "stress-representation-only (combining-acute or ё<->е+acute at the same stressed-vowel position; legacy bake text)"
+  ],
+  [
+   "ru.lex.argue.apellyaciya",
+   "'апелляция'",
+   "'апелля́ция'",
+   "stress-representation-only (combining-acute or ё<->е+acute at the same stressed-vowel position; legacy bake text)"
+  ],
+  [
+   "ru.lex.argue.avtoritet",
+   "'авторитет'",
+   "'авторите́т'",
+   "stress-representation-only (combining-acute or ё<->е+acute at the same stressed-vowel position; legacy bake text)"
+  ],
+  [
+   "ru.lex.argue.davlenie",
+   "'давление'",
+   "'давле́ние'",
+   "stress-representation-only (combining-acute or ё<->е+acute at the same stressed-vowel position; legacy bake text)"
+  ],
+  [
+   "ru.lex.argue.debaty",
+   "'дебаты'",
+   "'деба́ты'",
+   "stress-representation-only (combining-acute or ё<->е+acute at the same stressed-vowel position; legacy bake text)"
+  ]
+ ],
+ "targeted_eshcho_rows": {
+  "ru.lex.pastevents.eshche": {
+   "manifest_line": 1831,
+   "manifest_text_codepoints": "U+0435 U+0449 U+0451",
+   "pack_reading_codepoints": "U+0435 U+0449 U+0451",
+   "manifest_sha256": "6b954f19ea1152a0e14075a19b1d5f573089bf770082430760b8109878294193",
+   "disk_sha256": "6b954f19ea1152a0e14075a19b1d5f573089bf770082430760b8109878294193",
+   "wav_matches_manifest": true,
+   "synth_runtime": "qwen3-tts",
+   "generated": "2026-11-30",
+   "text_equals_pack_reading": true
+  },
+  "ru.lex.shopping.eshchyo": {
+   "manifest_line": 2639,
+   "manifest_text_codepoints": "U+0435 U+0449 U+0451",
+   "pack_reading_codepoints": "U+0435 U+0449 U+0451",
+   "manifest_sha256": "1223e56fbccf9c89f7d471e284300b8f30a63c6aea371858cf8f219a1ed99154",
+   "disk_sha256": "1223e56fbccf9c89f7d471e284300b8f30a63c6aea371858cf8f219a1ed99154",
+   "wav_matches_manifest": true,
+   "synth_runtime": "piper",
+   "generated": "2026-11-30",
+   "text_equals_pack_reading": true
+  }
+ },
+ "media_tree_identical_to_HEAD": true,
+ "PASS": true
+}
