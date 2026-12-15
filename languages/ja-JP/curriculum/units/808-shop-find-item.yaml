@@ -89,6 +89,26 @@ generation_contract:
   - ja.sent.sup2.shop.23
   - ja.sent.sup2.shop.24
   - ja.sent.sup2.shop.25
+  - ja.lex.sup3.shopping.okyakusama
+  - ja.lex.sup3.shopping.yasuuri
+  - ja.lex.sup3.shopping.kanban
+  - ja.lex.sup3.shopping.gakuwari
+  - ja.lex.sup3.shopping.otoku
+  - ja.lex.sup3.shopping.anka
+  - ja.lex.sup3.shopping.anken
+  - ja.lex.sup3.shopping.ihin
+  - ja.lex.sup3.shopping.ibutsu
+  - ja.lex.sup3.shopping.ikkai
+  - ja.lex.sup3.shopping.ikken
+  - ja.lex.sup3.shopping.ikko
+  - ja.lex.sup3.shopping.ichijou
+  - ja.lex.sup3.shopping.shitane
+  - ja.lex.sup3.shopping.natsumono
+  - ja.sent.sup3.shopping.01
+  - ja.sent.sup3.shopping.02
+  - ja.sent.sup3.shopping.03
+  - ja.sent.sup3.shopping.04
+  - ja.sent.sup3.shopping.05
   allowed_grammar:
   - ja.grammar.copula.polite-desu
   - ja.grammar.verb.polite-masu
@@ -185,6 +205,26 @@ activities:
   - ja.sent.sup2.shop.23
   - ja.sent.sup2.shop.24
   - ja.sent.sup2.shop.25
+  - ja.lex.sup3.shopping.okyakusama
+  - ja.lex.sup3.shopping.yasuuri
+  - ja.lex.sup3.shopping.kanban
+  - ja.lex.sup3.shopping.gakuwari
+  - ja.lex.sup3.shopping.otoku
+  - ja.lex.sup3.shopping.anka
+  - ja.lex.sup3.shopping.anken
+  - ja.lex.sup3.shopping.ihin
+  - ja.lex.sup3.shopping.ibutsu
+  - ja.lex.sup3.shopping.ikkai
+  - ja.lex.sup3.shopping.ikken
+  - ja.lex.sup3.shopping.ikko
+  - ja.lex.sup3.shopping.ichijou
+  - ja.lex.sup3.shopping.shitane
+  - ja.lex.sup3.shopping.natsumono
+  - ja.sent.sup3.shopping.01
+  - ja.sent.sup3.shopping.02
+  - ja.sent.sup3.shopping.03
+  - ja.sent.sup3.shopping.04
+  - ja.sent.sup3.shopping.05
 - id: ja.activity.shop-find-item-listen
   type: listen-and-choose
   modality: listening

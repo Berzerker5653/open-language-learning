@@ -89,6 +89,27 @@ generation_contract:
   - ja.sent.sup2.seasons.03
   - ja.sent.sup2.seasons.04
   - ja.sent.sup2.seasons.05
+  - ja.lex.sup3.seasons.yukigassen
+  - ja.lex.sup3.seasons.tatsumaki
+  - ja.lex.sup3.seasons.ochiba
+  - ja.lex.sup3.seasons.soyokaze
+  - ja.lex.sup3.seasons.akutenkou
+  - ja.lex.sup3.seasons.uryou
+  - ja.lex.sup3.seasons.amagumo
+  - ja.lex.sup3.seasons.amagu
+  - ja.lex.sup3.seasons.akisame
+  - ja.lex.sup3.seasons.hyoutenka
+  - ja.lex.sup3.seasons.natsubi
+  - ja.lex.sup3.seasons.fuyubi
+  - ja.lex.sup3.seasons.gousetsu
+  - ja.lex.sup3.seasons.uneri
+  - ja.lex.sup3.seasons.omawarisan
+  - ja.lex.sup3.seasons.otenki
+  - ja.sent.sup3.seasons.01
+  - ja.sent.sup3.seasons.02
+  - ja.sent.sup3.seasons.03
+  - ja.sent.sup3.seasons.04
+  - ja.sent.sup3.seasons.05
   allowed_grammar:
   - ja.grammar.particle.ni-destination
   new_item_budget: 6
@@ -159,6 +180,27 @@ activities:
   - ja.sent.sup2.seasons.03
   - ja.sent.sup2.seasons.04
   - ja.sent.sup2.seasons.05
+  - ja.lex.sup3.seasons.yukigassen
+  - ja.lex.sup3.seasons.tatsumaki
+  - ja.lex.sup3.seasons.ochiba
+  - ja.lex.sup3.seasons.soyokaze
+  - ja.lex.sup3.seasons.akutenkou
+  - ja.lex.sup3.seasons.uryou
+  - ja.lex.sup3.seasons.amagumo
+  - ja.lex.sup3.seasons.amagu
+  - ja.lex.sup3.seasons.akisame
+  - ja.lex.sup3.seasons.hyoutenka
+  - ja.lex.sup3.seasons.natsubi
+  - ja.lex.sup3.seasons.fuyubi
+  - ja.lex.sup3.seasons.gousetsu
+  - ja.lex.sup3.seasons.uneri
+  - ja.lex.sup3.seasons.omawarisan
+  - ja.lex.sup3.seasons.otenki
+  - ja.sent.sup3.seasons.01
+  - ja.sent.sup3.seasons.02
+  - ja.sent.sup3.seasons.03
+  - ja.sent.sup3.seasons.04
+  - ja.sent.sup3.seasons.05
 - id: ja.activity.weather-seasons-listen
   type: listen-and-choose
   modality: listening

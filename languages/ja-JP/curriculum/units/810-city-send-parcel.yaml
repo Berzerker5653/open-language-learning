@@ -86,6 +86,26 @@ generation_contract:
   - ja.sent.sup2.parcel.28
   - ja.sent.sup2.parcel.29
   - ja.sent.sup2.parcel.30
+  - ja.lex.sup3.city.juuryou
+  - ja.lex.sup3.city.koukuubin
+  - ja.lex.sup3.city.uketori
+  - ja.lex.sup3.city.inshi
+  - ja.lex.sup3.city.osan
+  - ja.lex.sup3.city.isaku
+  - ja.lex.sup3.city.isho
+  - ja.lex.sup3.city.ikkyoku
+  - ja.lex.sup3.city.ichiji
+  - ja.lex.sup3.city.ichimon
+  - ja.lex.sup3.city.eiji
+  - ja.lex.sup3.city.eisuuji
+  - ja.lex.sup3.city.yokomoji
+  - ja.lex.sup3.city.kanrishoku
+  - ja.lex.sup3.city.kyokuin
+  - ja.sent.sup3.city.01
+  - ja.sent.sup3.city.02
+  - ja.sent.sup3.city.03
+  - ja.sent.sup3.city.04
+  - ja.sent.sup3.city.05
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu
@@ -179,6 +199,26 @@ activities:
   - ja.sent.sup2.parcel.28
   - ja.sent.sup2.parcel.29
   - ja.sent.sup2.parcel.30
+  - ja.lex.sup3.city.juuryou
+  - ja.lex.sup3.city.koukuubin
+  - ja.lex.sup3.city.uketori
+  - ja.lex.sup3.city.inshi
+  - ja.lex.sup3.city.osan
+  - ja.lex.sup3.city.isaku
+  - ja.lex.sup3.city.isho
+  - ja.lex.sup3.city.ikkyoku
+  - ja.lex.sup3.city.ichiji
+  - ja.lex.sup3.city.ichimon
+  - ja.lex.sup3.city.eiji
+  - ja.lex.sup3.city.eisuuji
+  - ja.lex.sup3.city.yokomoji
+  - ja.lex.sup3.city.kanrishoku
+  - ja.lex.sup3.city.kyokuin
+  - ja.sent.sup3.city.01
+  - ja.sent.sup3.city.02
+  - ja.sent.sup3.city.03
+  - ja.sent.sup3.city.04
+  - ja.sent.sup3.city.05
 - id: ja.activity.city-send-parcel-listen
   type: listen-and-choose
   modality: listening

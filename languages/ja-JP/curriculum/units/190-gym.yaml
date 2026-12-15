@@ -87,6 +87,27 @@ generation_contract:
   - ja.sent.sup2.gym.13
   - ja.sent.sup2.gym.14
   - ja.sent.sup2.gym.15
+  - ja.lex.sup3.fitness.kitaeru
+  - ja.lex.sup3.fitness.jimu
+  - ja.lex.sup3.fitness.undoukai
+  - ja.lex.sup3.fitness.undoujou
+  - ja.lex.sup3.fitness.kyougi
+  - ja.lex.sup3.fitness.kaisuiyoku
+  - ja.lex.sup3.fitness.kinryoku
+  - ja.lex.sup3.fitness.sukoa
+  - ja.lex.sup3.fitness.keiko
+  - ja.lex.sup3.fitness.iwakan
+  - ja.lex.sup3.fitness.itten
+  - ja.lex.sup3.fitness.inshuunten
+  - ja.lex.sup3.fitness.unyushou
+  - ja.lex.sup3.fitness.tsubame
+  - ja.lex.sup3.fitness.oten
+  - ja.lex.sup3.fitness.onkei
+  - ja.sent.sup3.fitness.01
+  - ja.sent.sup3.fitness.02
+  - ja.sent.sup3.fitness.03
+  - ja.sent.sup3.fitness.04
+  - ja.sent.sup3.fitness.05
   allowed_grammar:
   - ja.grammar.particle.de-means
   new_item_budget: 6
@@ -145,6 +166,27 @@ activities:
   - ja.sent.sup2.gym.13
   - ja.sent.sup2.gym.14
   - ja.sent.sup2.gym.15
+  - ja.lex.sup3.fitness.kitaeru
+  - ja.lex.sup3.fitness.jimu
+  - ja.lex.sup3.fitness.undoukai
+  - ja.lex.sup3.fitness.undoujou
+  - ja.lex.sup3.fitness.kyougi
+  - ja.lex.sup3.fitness.kaisuiyoku
+  - ja.lex.sup3.fitness.kinryoku
+  - ja.lex.sup3.fitness.sukoa
+  - ja.lex.sup3.fitness.keiko
+  - ja.lex.sup3.fitness.iwakan
+  - ja.lex.sup3.fitness.itten
+  - ja.lex.sup3.fitness.inshuunten
+  - ja.lex.sup3.fitness.unyushou
+  - ja.lex.sup3.fitness.tsubame
+  - ja.lex.sup3.fitness.oten
+  - ja.lex.sup3.fitness.onkei
+  - ja.sent.sup3.fitness.01
+  - ja.sent.sup3.fitness.02
+  - ja.sent.sup3.fitness.03
+  - ja.sent.sup3.fitness.04
+  - ja.sent.sup3.fitness.05
 - id: ja.activity.sports-gym-listen
   type: listen-and-choose
   modality: listening

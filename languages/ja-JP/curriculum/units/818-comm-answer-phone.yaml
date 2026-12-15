@@ -86,6 +86,28 @@ generation_contract:
   - ja.sent.sup2.comm.43
   - ja.sent.sup2.comm.44
   - ja.sent.sup2.comm.45
+  - ja.lex.sup3.comm.juuden
+  - ja.lex.sup3.comm.denchi
+  - ja.lex.sup3.comm.dengen
+  - ja.lex.sup3.comm.onryou
+  - ja.lex.sup3.comm.soushin
+  - ja.lex.sup3.comm.keitaidenwa
+  - ja.lex.sup3.comm.kandenchi
+  - ja.lex.sup3.comm.kengai
+  - ja.lex.sup3.comm.outai
+  - ja.lex.sup3.comm.tensou
+  - ja.lex.sup3.comm.gobusata
+  - ja.lex.sup3.comm.rusuban
+  - ja.lex.sup3.comm.kanawanai
+  - ja.lex.sup3.comm.isei
+  - ja.lex.sup3.comm.ikuji
+  - ja.lex.sup3.comm.eiki
+  - ja.lex.sup3.comm.onpu
+  - ja.sent.sup3.comm.01
+  - ja.sent.sup3.comm.02
+  - ja.sent.sup3.comm.03
+  - ja.sent.sup3.comm.04
+  - ja.sent.sup3.comm.05
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.copula.polite-desu
@@ -176,6 +198,28 @@ activities:
   - ja.sent.sup2.comm.43
   - ja.sent.sup2.comm.44
   - ja.sent.sup2.comm.45
+  - ja.lex.sup3.comm.juuden
+  - ja.lex.sup3.comm.denchi
+  - ja.lex.sup3.comm.dengen
+  - ja.lex.sup3.comm.onryou
+  - ja.lex.sup3.comm.soushin
+  - ja.lex.sup3.comm.keitaidenwa
+  - ja.lex.sup3.comm.kandenchi
+  - ja.lex.sup3.comm.kengai
+  - ja.lex.sup3.comm.outai
+  - ja.lex.sup3.comm.tensou
+  - ja.lex.sup3.comm.gobusata
+  - ja.lex.sup3.comm.rusuban
+  - ja.lex.sup3.comm.kanawanai
+  - ja.lex.sup3.comm.isei
+  - ja.lex.sup3.comm.ikuji
+  - ja.lex.sup3.comm.eiki
+  - ja.lex.sup3.comm.onpu
+  - ja.sent.sup3.comm.01
+  - ja.sent.sup3.comm.02
+  - ja.sent.sup3.comm.03
+  - ja.sent.sup3.comm.04
+  - ja.sent.sup3.comm.05
 - id: ja.activity.comm-answer-phone-listen
   type: listen-and-choose
   modality: listening

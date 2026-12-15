@@ -83,6 +83,27 @@ generation_contract:
   - ja.sent.sup2.clinic.38
   - ja.sent.sup2.clinic.39
   - ja.sent.sup2.clinic.40
+  - ja.lex.sup3.health.shoudoku
+  - ja.lex.sup3.health.kafunshou
+  - ja.lex.sup3.health.ketsuekigata
+  - ja.lex.sup3.health.kenketsu
+  - ja.lex.sup3.health.kounetsu
+  - ja.lex.sup3.health.kekkan
+  - ja.lex.sup3.health.motenashi
+  - ja.lex.sup3.health.igakubu
+  - ja.lex.sup3.health.ikyoku
+  - ja.lex.sup3.health.inchou
+  - ja.lex.sup3.health.kakujitsu
+  - ja.lex.sup3.health.kanpouyaku
+  - ja.lex.sup3.health.ayaui
+  - ja.lex.sup3.health.kioushou
+  - ja.lex.sup3.health.kyuuketsuki
+  - ja.lex.sup3.health.kyuubyou
+  - ja.sent.sup3.health.01
+  - ja.sent.sup3.health.02
+  - ja.sent.sup3.health.03
+  - ja.sent.sup3.health.04
+  - ja.sent.sup3.health.05
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.copula.polite-desu
@@ -172,6 +193,27 @@ activities:
   - ja.sent.sup2.clinic.38
   - ja.sent.sup2.clinic.39
   - ja.sent.sup2.clinic.40
+  - ja.lex.sup3.health.shoudoku
+  - ja.lex.sup3.health.kafunshou
+  - ja.lex.sup3.health.ketsuekigata
+  - ja.lex.sup3.health.kenketsu
+  - ja.lex.sup3.health.kounetsu
+  - ja.lex.sup3.health.kekkan
+  - ja.lex.sup3.health.motenashi
+  - ja.lex.sup3.health.igakubu
+  - ja.lex.sup3.health.ikyoku
+  - ja.lex.sup3.health.inchou
+  - ja.lex.sup3.health.kakujitsu
+  - ja.lex.sup3.health.kanpouyaku
+  - ja.lex.sup3.health.ayaui
+  - ja.lex.sup3.health.kioushou
+  - ja.lex.sup3.health.kyuuketsuki
+  - ja.lex.sup3.health.kyuubyou
+  - ja.sent.sup3.health.01
+  - ja.sent.sup3.health.02
+  - ja.sent.sup3.health.03
+  - ja.sent.sup3.health.04
+  - ja.sent.sup3.health.05
 - id: ja.activity.body-clinic-phone-listen
   type: listen-and-choose
   modality: listening

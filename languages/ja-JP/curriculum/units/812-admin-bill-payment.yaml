@@ -109,6 +109,25 @@ generation_contract:
   - ja.sent.sup2.admin.33
   - ja.sent.sup2.admin.34
   - ja.sent.sup2.admin.35
+  - ja.lex.sup3.admin.denkidai
+  - ja.lex.sup3.admin.hoshounin
+  - ja.lex.sup3.admin.osumitsuki
+  - ja.lex.sup3.admin.kayowai
+  - ja.lex.sup3.admin.asukii
+  - ja.lex.sup3.admin.nigiri
+  - ja.lex.sup3.admin.ishihyouji
+  - ja.lex.sup3.admin.ishin
+  - ja.lex.sup3.admin.ichijikin
+  - ja.lex.sup3.admin.haori
+  - ja.lex.sup3.admin.untenshi
+  - ja.lex.sup3.admin.esa
+  - ja.lex.sup3.admin.itonami
+  - ja.lex.sup3.admin.endan
+  - ja.lex.sup3.admin.entotsu
+  - ja.sent.sup3.admin.01
+  - ja.sent.sup3.admin.02
+  - ja.sent.sup3.admin.03
+  - ja.sent.sup3.admin.04
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu
@@ -210,6 +229,25 @@ activities:
   - ja.sent.sup2.admin.33
   - ja.sent.sup2.admin.34
   - ja.sent.sup2.admin.35
+  - ja.lex.sup3.admin.denkidai
+  - ja.lex.sup3.admin.hoshounin
+  - ja.lex.sup3.admin.osumitsuki
+  - ja.lex.sup3.admin.kayowai
+  - ja.lex.sup3.admin.asukii
+  - ja.lex.sup3.admin.nigiri
+  - ja.lex.sup3.admin.ishihyouji
+  - ja.lex.sup3.admin.ishin
+  - ja.lex.sup3.admin.ichijikin
+  - ja.lex.sup3.admin.haori
+  - ja.lex.sup3.admin.untenshi
+  - ja.lex.sup3.admin.esa
+  - ja.lex.sup3.admin.itonami
+  - ja.lex.sup3.admin.endan
+  - ja.lex.sup3.admin.entotsu
+  - ja.sent.sup3.admin.01
+  - ja.sent.sup3.admin.02
+  - ja.sent.sup3.admin.03
+  - ja.sent.sup3.admin.04
 - id: ja.activity.admin-bill-payment-listen
   type: listen-and-choose
   modality: listening

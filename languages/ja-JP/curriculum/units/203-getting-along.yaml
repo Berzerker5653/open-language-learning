@@ -83,6 +83,28 @@ generation_contract:
   - ja.sent.sup2.relationships.18
   - ja.sent.sup2.relationships.19
   - ja.sent.sup2.relationships.20
+  - ja.lex.sup3.relations.wakareru
+  - ja.lex.sup3.relations.gakuyuu
+  - ja.lex.sup3.relations.kitaku
+  - ja.lex.sup3.relations.itazura
+  - ja.lex.sup3.relations.enkyori
+  - ja.lex.sup3.relations.kaishoku
+  - ja.lex.sup3.relations.ongaeshi
+  - ja.lex.sup3.relations.okonomiyaki
+  - ja.lex.sup3.relations.hibi
+  - ja.lex.sup3.relations.kakoi
+  - ja.lex.sup3.relations.kakushihikidashi
+  - ja.lex.sup3.relations.ingo
+  - ja.lex.sup3.relations.geta
+  - ja.lex.sup3.relations.kanousei
+  - ja.lex.sup3.relations.hedate
+  - ja.lex.sup3.relations.kankonsousai
+  - ja.lex.sup3.relations.susume
+  - ja.sent.sup3.relations.01
+  - ja.sent.sup3.relations.02
+  - ja.sent.sup3.relations.03
+  - ja.sent.sup3.relations.04
+  - ja.sent.sup3.relations.05
   allowed_grammar:
   - ja.grammar.verb.te-form-sequence
   new_item_budget: 6
@@ -143,6 +165,28 @@ activities:
   - ja.sent.sup2.relationships.18
   - ja.sent.sup2.relationships.19
   - ja.sent.sup2.relationships.20
+  - ja.lex.sup3.relations.wakareru
+  - ja.lex.sup3.relations.gakuyuu
+  - ja.lex.sup3.relations.kitaku
+  - ja.lex.sup3.relations.itazura
+  - ja.lex.sup3.relations.enkyori
+  - ja.lex.sup3.relations.kaishoku
+  - ja.lex.sup3.relations.ongaeshi
+  - ja.lex.sup3.relations.okonomiyaki
+  - ja.lex.sup3.relations.hibi
+  - ja.lex.sup3.relations.kakoi
+  - ja.lex.sup3.relations.kakushihikidashi
+  - ja.lex.sup3.relations.ingo
+  - ja.lex.sup3.relations.geta
+  - ja.lex.sup3.relations.kanousei
+  - ja.lex.sup3.relations.hedate
+  - ja.lex.sup3.relations.kankonsousai
+  - ja.lex.sup3.relations.susume
+  - ja.sent.sup3.relations.01
+  - ja.sent.sup3.relations.02
+  - ja.sent.sup3.relations.03
+  - ja.sent.sup3.relations.04
+  - ja.sent.sup3.relations.05
 - id: ja.activity.rel-getting-along-listen
   type: listen-and-choose
   modality: listening

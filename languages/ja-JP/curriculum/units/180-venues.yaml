@@ -72,6 +72,28 @@ generation_contract:
   - ja.sent.sup2.venues.08
   - ja.sent.sup2.venues.09
   - ja.sent.sup2.venues.10
+  - ja.lex.sup3.venues.chuushajou
+  - ja.lex.sup3.venues.baiten
+  - ja.lex.sup3.venues.kanransha
+  - ja.lex.sup3.venues.suizokukan
+  - ja.lex.sup3.venues.konzatsu
+  - ja.lex.sup3.venues.kyuukanbi
+  - ja.lex.sup3.venues.ennichi
+  - ja.lex.sup3.venues.nyuuenryou
+  - ja.lex.sup3.venues.gyouretsu
+  - ja.lex.sup3.venues.garou
+  - ja.lex.sup3.venues.kaisai
+  - ja.lex.sup3.venues.gakuya
+  - ja.lex.sup3.venues.kaisuuken
+  - ja.lex.sup3.venues.kaikan
+  - ja.lex.sup3.venues.engei
+  - ja.lex.sup3.venues.darashinai
+  - ja.lex.sup3.venues.amida
+  - ja.sent.sup3.venues.01
+  - ja.sent.sup3.venues.02
+  - ja.sent.sup3.venues.03
+  - ja.sent.sup3.venues.04
+  - ja.sent.sup3.venues.05
   allowed_grammar:
   - ja.grammar.particle.de-means
   new_item_budget: 6
@@ -129,6 +151,28 @@ activities:
   - ja.sent.sup2.venues.08
   - ja.sent.sup2.venues.09
   - ja.sent.sup2.venues.10
+  - ja.lex.sup3.venues.chuushajou
+  - ja.lex.sup3.venues.baiten
+  - ja.lex.sup3.venues.kanransha
+  - ja.lex.sup3.venues.suizokukan
+  - ja.lex.sup3.venues.konzatsu
+  - ja.lex.sup3.venues.kyuukanbi
+  - ja.lex.sup3.venues.ennichi
+  - ja.lex.sup3.venues.nyuuenryou
+  - ja.lex.sup3.venues.gyouretsu
+  - ja.lex.sup3.venues.garou
+  - ja.lex.sup3.venues.kaisai
+  - ja.lex.sup3.venues.gakuya
+  - ja.lex.sup3.venues.kaisuuken
+  - ja.lex.sup3.venues.kaikan
+  - ja.lex.sup3.venues.engei
+  - ja.lex.sup3.venues.darashinai
+  - ja.lex.sup3.venues.amida
+  - ja.sent.sup3.venues.01
+  - ja.sent.sup3.venues.02
+  - ja.sent.sup3.venues.03
+  - ja.sent.sup3.venues.04
+  - ja.sent.sup3.venues.05
 - id: ja.activity.ent-venues-listen
   type: listen-and-choose
   modality: listening

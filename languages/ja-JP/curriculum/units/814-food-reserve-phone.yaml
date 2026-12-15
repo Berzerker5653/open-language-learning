@@ -88,6 +88,25 @@ generation_contract:
   - ja.sent.sup2.food.48
   - ja.sent.sup2.food.49
   - ja.sent.sup2.food.50
+  - ja.lex.sup3.cooking.choumiryou
+  - ja.lex.sup3.cooking.reshipi
+  - ja.lex.sup3.cooking.musu
+  - ja.lex.sup3.cooking.futtou
+  - ja.lex.sup3.cooking.hozon
+  - ja.lex.sup3.cooking.piima
+  - ja.lex.sup3.cooking.kanzume
+  - ja.lex.sup3.cooking.keishoku
+  - ja.lex.sup3.cooking.nimono
+  - ja.lex.sup3.cooking.shushoku
+  - ja.lex.sup3.cooking.koubutsu
+  - ja.lex.sup3.cooking.zairyou
+  - ja.lex.sup3.cooking.kayu
+  - ja.lex.sup3.cooking.umeboshi
+  - ja.sent.sup3.cooking.01
+  - ja.sent.sup3.cooking.02
+  - ja.sent.sup3.cooking.03
+  - ja.sent.sup3.cooking.04
+  - ja.sent.sup3.cooking.05
   allowed_grammar:
   - ja.grammar.verb.polite-masu
   - ja.grammar.verb.tai-desu
@@ -178,6 +197,25 @@ activities:
   - ja.sent.sup2.food.48
   - ja.sent.sup2.food.49
   - ja.sent.sup2.food.50
+  - ja.lex.sup3.cooking.choumiryou
+  - ja.lex.sup3.cooking.reshipi
+  - ja.lex.sup3.cooking.musu
+  - ja.lex.sup3.cooking.futtou
+  - ja.lex.sup3.cooking.hozon
+  - ja.lex.sup3.cooking.piima
+  - ja.lex.sup3.cooking.kanzume
+  - ja.lex.sup3.cooking.keishoku
+  - ja.lex.sup3.cooking.nimono
+  - ja.lex.sup3.cooking.shushoku
+  - ja.lex.sup3.cooking.koubutsu
+  - ja.lex.sup3.cooking.zairyou
+  - ja.lex.sup3.cooking.kayu
+  - ja.lex.sup3.cooking.umeboshi
+  - ja.sent.sup3.cooking.01
+  - ja.sent.sup3.cooking.02
+  - ja.sent.sup3.cooking.03
+  - ja.sent.sup3.cooking.04
+  - ja.sent.sup3.cooking.05
 - id: ja.activity.food-reserve-phone-listen
   type: listen-and-choose
   modality: listening
