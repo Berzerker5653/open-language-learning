@@ -201,6 +201,16 @@ import {
   runFinishScenario,
   type ScenarioWiringDeps,
 } from "./app/scenario-wiring";
+import {
+  runOpenReading,
+  runOpenStory,
+  runPlaySentenceClip,
+  runPlayStoryAudio,
+  runOpenStoryWordCard,
+  runPlayStoryWordAudio,
+  runCloseStoryWordCard,
+  type StoryWiringDeps,
+} from "./app/story-wiring";
 
 export {
   after,
@@ -1986,137 +1996,32 @@ export function App() {
     }
   }
 
-  // K-13: graded reading — formative input practice. No scoring, no
-  // evidence; scaffolds fade by mastery natively, audio is media-first.
   async function openReading() {
-    setRoute("reading");
-    setStoryActive(null);
-    // Navigation drop, not a learner Close: never arms return-focus.
-    closeStoryWordCard(false);
-    // WORD-STATE-COLORING-001: refresh the kept-words list so the in-text
-    // word states (learning = mined) are honest at the moment the reader opens.
-    void refreshMine();
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      setStoryList((await inv("story_list", { profileId })) as typeof storyList);
-      setStoryError(null);
-    } catch (e) {
-      setStoryError(String(e));
-    }
+    await runOpenReading(storyWiringDeps);
   }
 
   async function openStory(id: string) {
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      setStoryActive((await inv("story_view", { profileId, storyId: id })) as typeof storyActive);
-      closeStoryWordCard(false);
-      setStoryError(null);
-    } catch (e) {
-      setStoryError(String(e));
-    }
+    await runOpenStory(storyWiringDeps, id);
   }
 
-  // ARCH-HOTSPOT-2026-11-27: ONE story_audio playback path. The reader
-  // (playStoryAudio) and the My-words drill (playMineContext) used to carry
-  // byte-identical copies of the fetch/decode/play block; only where the
-  // failure message lands differed, so that is all each caller supplies now.
   async function playSentenceClip(sentenceId: string, onError: (message: string) => void) {
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      const a = (await inv("story_audio", { profileId, sentenceId })) as {
-        wav_b64: string;
-        source: string;
-      };
-      const bytes = Uint8Array.from(atob(a.wav_b64), (c) => c.charCodeAt(0));
-      playBlobUrl(URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })));
-    } catch (e) {
-      onError(audioFailureMessage(String(e)));
-    }
+    await runPlaySentenceClip(storyWiringDeps, sentenceId, onError);
   }
 
   async function playStoryAudio(sentenceId: string) {
-    await playSentenceClip(sentenceId, setStoryError);
+    await runPlayStoryAudio(storyWiringDeps, sentenceId);
   }
 
-  // READER-FLOW-001: the word tap opens the card at that exact token.
-  // `word_card` carries the lookup (and the honest off-pack answer);
-  // `story_word_audio` answers whether the engine can slice that exact word
-  // form out of the sentence clip — when it misses, the card simply has no
-  // Play button, the app never guesses word audio.
   async function openStoryWordCard(sentenceId: string, token: string) {
-    const inv = detectInvoke();
-    // VOCAB-BUILDER-001: the tap records WHICH STORY it happened in —
-    // no active story, no lookup call (the reader is the truth of the
-    // story; the engine only shape-checks the id).
-    const storyId = storyActive?.id;
-    if (!inv || !profileId || !storyId) return;
-    // The internal close supersedes an old card — deliberately NOT an
-    // explicit close, so it never arms the return-focus (the anchor the
-    // tap just captured belongs to the NEW card).
-    closeStoryWordCard(false);
-    storyWordGenRef.current = { sentenceId, token };
-    setStoryWord({ sentenceId, token, card: null, audioUrl: null });
-    const current = () => {
-      const gen = storyWordGenRef.current;
-      return gen !== null && gen.sentenceId === sentenceId && gen.token === token;
-    };
-    try {
-      const card = (await inv("word_card", {
-        profileId,
-        sentenceId,
-        storyId,
-        token,
-      })) as WordCardView;
-      if (current()) {
-        setStoryWord((prev) => (prev ? { ...prev, card } : prev));
-      }
-    } catch (e) {
-      if (current()) setStoryError(String(e));
-    }
-    try {
-      const a = (await inv("story_word_audio", { profileId, sentenceId, token })) as {
-        wav_b64: string;
-        source: string;
-      };
-      const bytes = Uint8Array.from(atob(a.wav_b64), (c) => c.charCodeAt(0));
-      const url = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
-      if (current()) {
-        storyWordAudioRef.current = url;
-        setStoryWord((prev) => (prev ? { ...prev, audioUrl: url } : prev));
-      } else {
-        URL.revokeObjectURL(url);
-      }
-    } catch {
-      // No audio for this word form: the card renders no Play button.
-    }
+    await runOpenStoryWordCard(storyWiringDeps, sentenceId, token);
   }
 
   function playStoryWordAudio(sentenceId: string, token: string) {
-    const wc = storyWord;
-    if (wc && wc.sentenceId === sentenceId && wc.token === token && wc.audioUrl) {
-      // Retained: the clip belongs to the open card, not to one playback;
-      // `closeStoryWordCard` releases the URL (R14 one-shot rules do not
-      // own a URL this screen keeps for replays).
-      playBlobUrl(wc.audioUrl, true);
-    }
+    runPlayStoryWordAudio(storyWiringDeps, sentenceId, token);
   }
 
   function closeStoryWordCard(explicit = true) {
-    if (storyWordAudioRef.current) {
-      URL.revokeObjectURL(storyWordAudioRef.current);
-      storyWordAudioRef.current = null;
-    }
-    // WORDCARD-OFFSCREEN-001: only an EXPLICIT close (the Close button or
-    // Escape) arms return-focus; navigation supersedes (tab switch, story
-    // change) drop the card without stealing focus.
-    if (explicit && storyWordAnchorRef.current.el) {
-      storyWordAnchorRef.current.closing = true;
-    }
-    storyWordGenRef.current = null;
-    setStoryWord(null);
+    runCloseStoryWordCard(storyWiringDeps, explicit);
   }
 
   // WORDCARD-OFFSCREEN-001: focus management for the phone bottom-sheet
@@ -2480,6 +2385,30 @@ export function App() {
     setAttemptUrl,
     refreshMicrophones,
   });
+
+  // APP-SPLIT-003J: the story/reader wiring bodies moved to
+  // ./app/story-wiring (pure move, zero behavior change). App() keeps
+  // owning every hook and all reader state; `storyWiringDeps` below is built
+  // at the EARLIEST point where every referenced binding is in scope
+  // (playBlobUrl only arrives from useCaptureWiring just above — the 003C TDZ
+  // rule), and the hoisted wrappers above are called only from JSX event
+  // handlers, openMode and switchLearning, never from a boot effect.
+  const storyWiringDeps: StoryWiringDeps = {
+    profileId,
+    storyList,
+    storyActive,
+    storyWord,
+    storyWordGenRef,
+    storyWordAudioRef,
+    storyWordAnchorRef,
+    refreshMine,
+    playBlobUrl,
+    setRoute,
+    setStoryList,
+    setStoryActive,
+    setStoryWord,
+    setStoryError,
+  };
 
   // PACK-UPDATE-UX-001: `available_packs` answers a PackCandidate with no
   // version field at all (lib.rs:287-313), so the wizard can only name a
