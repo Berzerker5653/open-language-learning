@@ -5616,11 +5616,58 @@ tasks:
   - "the allow-list arming claim is re-derived independently by a per-id drop matrix in a scratch worktree, proving every remaining cargo-audit ignore is load-bearing, and the touched-path set is proven from the commit stat rather than the commit message"
   - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract (the reviewer fixes no code)"
   required_for_desktop_1_0: false
+- id: APP-SPLIT-003K
+  milestone: M11
+  priority: P2
+  title: Budgeted slice of APP-SPLIT-001 - extract the eleventh measured pure-move wiring slice from App.tsx, zero behavior change
+  dependencies: []
+  read_first:
+  - state/notes/APP-SPLIT-001.md
+  - state/notes/APP-SPLIT-003K.md
+  - apps/desktop/src/App.tsx
+  acceptance:
+  - "one measured wiring cluster moves out of App.tsx into apps/desktop/src/app as a pure move with App.tsx keeping every hook and the moved bodies byte-identical modulo the deps plumbing, proven by a committed proof runner taking the base sha"
+  - "tsc clean and the full desktop vitest suite green as one checkpoint, with before and after App.tsx LOC recorded in state/evidence/APP-SPLIT-003K/gates.log"
+  - "validate_handoff --require-explicit-ledger-records green and the ledger closed, no publish, no tag and no version bump"
+  required_for_desktop_1_0: false
+- id: REVIEW-APP-SPLIT-003J
+  milestone: M11
+  priority: P2
+  title: Two-axis review (Pocock) of the APP-SPLIT-003J story/reader wiring slice, byte-identity proof focused
+  dependencies:
+  - APP-SPLIT-003J
+  read_first:
+  - state/notes/REVIEW-APP-SPLIT-003J.md
+  - state/notes/APP-SPLIT-003J.md
+  - state/evidence/APP-SPLIT-003J/gates.log
+  acceptance:
+  - "axis A (spec) and axis B (standards) verdicts recorded in state/evidence/REVIEW-APP-SPLIT-003J/ with file or commit evidence per finding, plus a reviewer-run verify.log and a schema-valid review-record.jsonl"
+  - "the byte-identity claim is independently re-derived against base sha 4f516103^ by a reviewer-written proof pass, and the type-only-deps lint exemption placement is checked against the recorded 003J trap"
+  - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract, the reviewer fixes no code"
+  required_for_desktop_1_0: false
+- id: FIX-M10-RU-ADDENDUM4-RESIDUE-001
+  milestone: M10
+  priority: P2
+  title: Month-10 addendum-4 residue - fix the two double-stressed eshcho readings, per-row C1 zero-surface proof, administrative closure of the dead FIX-M10-CONTENT-RU-002 board lane
+  dependencies: []
+  read_first:
+  - state/notes/FIX-M10-RU-ADDENDUM4-RESIDUE-001.md
+  - state/evidence/LEARNER-REVIEW-M10-001/defect-ledger.md
+  acceptance:
+  - "the addendum-4 class C1 row list is re-measured at the card base with every row proven zero-live-surface or sidecar-verified, the per-row table banked in state/evidence/FIX-M10-RU-ADDENDUM4-RESIDUE-001/"
+  - "the two double-stressed reading surfaces are corrected to the dictionary norm with stress only on the yo character, the lint languages/ru-RU gate stays 0 errors and 0 warnings, and the media manifest text fields move with the readings per K-65"
+  - "the clips those readings own are re-baked and ASR-gated per the lts-pack-audio-qa skill with disk sha verified against the manifest rows, untouched clip shas proven unchanged, no publish and no tag"
+  - "validate_handoff --require-explicit-ledger-records green, the KANBAN row closed and a kanban_comment with the adjudication left on t_23acbf84 for planner closure"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - APP-SPLIT-003K
+  - REVIEW-APP-SPLIT-003J
+  - FIX-M10-RU-ADDENDUM4-RESIDUE-001
   - FIX-RU-STRESS-STOIT-COST-002
   - CONTENT-SUPPLY-JA-003
   - CONTENT-SUPPLY-RU-003
