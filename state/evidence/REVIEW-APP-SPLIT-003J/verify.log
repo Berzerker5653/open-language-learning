@@ -1,0 +1,366 @@
+$ git rev-parse 4f516103^
+9da48d8d60d1afc78c7be8fb30982e5a7ce6a407
+
+$ drift of the two lane files 4f516103..1825b5ae (must be empty -> BLOCK 4 legs measure the code-commit bytes)
+[empty above = identical]
+
+$ drift over 4f516103..HEAD for packages/ + pnpm-lock.yaml + eslint.config.js (worktree node_modules symlink soundness)
+[empty above = identical]
+
+$ wc -l of git-show files (lane LOC claim 3592 -> 3521)
+3592
+3521
+
+$ git show --stat of the lane trio
+
+ apps/desktop/src/App.tsx             | 153 ++++++----------------
+ apps/desktop/src/app/story-wiring.ts | 237 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 278 insertions(+), 112 deletions(-)
+
+ state/evidence/APP-SPLIT-003J/gates.log           |  82 +++++++++
+ state/evidence/APP-SPLIT-003J/pure-move-proof.txt |  24 +++
+ state/evidence/APP-SPLIT-003J/verify_pure_move.py | 205 ++++++++++++++++++++++
+ 3 files changed, 311 insertions(+)
+
+ state/notes/APP-SPLIT-001.md |  4 +++-
+ state/task-state.json        | 20 +++++++++++---------
+ tasks/KANBAN.md              |  3 ++-
+ 3 files changed, 16 insertions(+), 11 deletions(-)
+
+$ byte-unchanged 9a46faf7(003I code) -> 9da48d8d(003J base), App.tsx
+[empty above = TRUE]
+
+$ task-state.json JSON-level diff 1825b5ae^..1825b5ae
+root meta changed: {}
+SEMANTIC DIFF in: APP-SPLIT-003J fields: ['attempts', 'evidence', 'notes', 'status', 'summary']
+
+$ wrapper call-site census in App.tsx at 4f516103 (TDZ: no render-body/boot-effect call)
+1009:    closeStoryWordCard(false);
+1917:        void openReading();
+2139:    playSentenceClip,
+2865:          onOpenStory={(id) => void openStory(id)}
+2866:          onBack={() => void openReading()}
+2867:          onPlaySentence={(id) => void playStoryAudio(id)}
+2870:          onWordTap={(id, token) => void openStoryWordCard(id, token)}
+2875:          onWordPlay={(id, token) => playStoryWordAudio(id, token)}
+
+$ engine-cmd + moved-name residue outside the lane files (repo grep)
+grep: apps/: No such file or directory
+grep: packages/: No such file or directory
+(only hit = mine-wiring.ts: the playSentenceClip DEP TYPE/CALL, not a text pin: line 36 dep decl, line 195 call through deps)
+
+$ grep -rln moved names outside App/story-wiring, repo root (rerun, correct cwd)
+/home/hunter/game-dev/LTS/apps/desktop/src/app/mine-wiring.ts
+(single hit mine-wiring.ts = the dep interface + through-deps call, verified by:)
+36:  playSentenceClip: (sentenceId: string, onError: (message: string) => void) => Promise<void>;
+195:  await deps.playSentenceClip(sentenceId, deps.setMineError);
+
+$ enclosing functions of the two non-JSX wrapper call sites (App.tsx at 4f516103, awk upward nearest 2-space fn decl):
+call@1009:     closeStoryWordCard(false);  <= enclosing: 961:   async function switchLearning(packId: string) {
+call@1917:         void openReading();  <= enclosing: 1893:   function openMode(mode: HubMode) {
+==============================================================================
+BLOCK 1: REVIEWER PROOF (independent algorithm: old body = strict 2-space 'function NAME(' carve to the '  }' line; new body = col-0 'export function runNAME(' carve to the '}' line; leading drop region may contain ONLY comment lines / one 'const {...} = deps;' structural statement (any prettier wrap shape) / blank; intra-cluster 'runNAME(deps, ' -> 'NAME(' counted rewrites; dedent old by exactly 4 and new by exactly 2 (indent asserted per line, never min-common); line-by-line equality + difflib dump + whitespace-collapsed equality
+==============================================================================
+=== openReading: old_body=15 new_body=15 dropped=16 exact_identical=True ws_equal=True call_rewrites=1 destructure_shape=multi-line
+=== openStory: old_body=9 new_body=9 dropped=4 exact_identical=True ws_equal=True call_rewrites=1 destructure_shape=single-line
+=== playSentenceClip: old_body=12 new_body=12 dropped=2 exact_identical=True ws_equal=True call_rewrites=0 destructure_shape=single-line
+=== playStoryAudio: old_body=1 new_body=1 dropped=2 exact_identical=True ws_equal=True call_rewrites=1 destructure_shape=single-line
+=== openStoryWordCard: old_body=45 new_body=45 dropped=9 exact_identical=True ws_equal=True call_rewrites=1 destructure_shape=multi-line
+=== playStoryWordAudio: old_body=7 new_body=7 dropped=2 exact_identical=True ws_equal=True call_rewrites=0 destructure_shape=single-line
+=== closeStoryWordCard: old_body=12 new_body=12 dropped=2 exact_identical=True ws_equal=True call_rewrites=0 destructure_shape=single-line
+total moved body lines (old, dedented): 101
+
+=== App.tsx wrappers ===
+wrapper openReading -> ['await runOpenReading(storyWiringDeps);'] | one-line-delegation=True
+wrapper openStory -> ['await runOpenStory(storyWiringDeps, id);'] | one-line-delegation=True
+wrapper playSentenceClip -> ['await runPlaySentenceClip(storyWiringDeps, sentenceId, onError);'] | one-line-delegation=True
+wrapper playStoryAudio -> ['await runPlayStoryAudio(storyWiringDeps, sentenceId);'] | one-line-delegation=True
+wrapper openStoryWordCard -> ['await runOpenStoryWordCard(storyWiringDeps, sentenceId, token);'] | one-line-delegation=True
+wrapper playStoryWordAudio -> ['runPlayStoryWordAudio(storyWiringDeps, sentenceId, token);'] | one-line-delegation=True
+wrapper closeStoryWordCard -> ['runCloseStoryWordCard(storyWiringDeps, explicit);'] | one-line-delegation=True
+
+=== engine command residue in App.tsx (new) ===
+story_list inline occurrences in App.tsx: []
+story_view inline occurrences in App.tsx: []
+story_audio inline occurrences in App.tsx: []
+word_card inline occurrences in App.tsx: []
+story_word_audio inline occurrences in App.tsx: []
+
+=== reader state ownership in App.tsx (new) ===
+storyWord occurrences in App.tsx: 15 lines: [716, 722, 723, 727, 2033, 2034]
+storyWordGenRef occurrences in App.tsx: 2 lines: [722, 2401]
+storyWordAudioRef occurrences in App.tsx: 2 lines: [723, 2402]
+storyWordAnchorRef occurrences in App.tsx: 5 lines: [727, 2033, 2403, 2872, 2873]
+storyList occurrences in App.tsx: 3 lines: [710, 2398, 2862]
+storyActive occurrences in App.tsx: 4 lines: [711, 2138, 2399, 2863]
+storyError occurrences in App.tsx: 2 lines: [731, 2864]
+
+RESULT: REVIEWER PROOF: PURE MOVE INDEPENDENTLY PROVEN (7/7 exact)
+reviewer_proof.py exit code: 0
+==============================================================================
+BLOCK 2: HAND-AUDIT + DROP-REGION CLASSIFICATION
+==============================================================================
+HAND-AUDIT openStory: old App.tsx lines 2010-2018  <->  new story-wiring.ts lines 94-106
+  new   94 |   // storyActive: type-position read only (the `as typeof storyActive` cast).
+  new   95 |   // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  new   96 |   const { profileId, storyActive, setStoryActive, setStoryError } = deps;
+  new   97 | 
+  new   98 |   const inv = detectInvoke();
+  new   99 |   if (!inv || !profileId) return;
+  new  100 |   try {
+  new  101 |     setStoryActive((await inv("story_view", { profileId, storyId: id })) as typeof storyActive);
+  new  102 |     runCloseStoryWordCard(deps, false);
+  new  103 |     setStoryError(null);
+  new  104 |   } catch (e) {
+  new  105 |     setStoryError(String(e));
+  new  106 |   }
+
+  old 2010 |     const inv = detectInvoke();
+  old 2011 |     if (!inv || !profileId) return;
+  old 2012 |     try {
+  old 2013 |       setStoryActive((await inv("story_view", { profileId, storyId: id })) as typeof storyActive);
+  old 2014 |       closeStoryWordCard(false);
+  old 2015 |       setStoryError(null);
+  old 2016 |     } catch (e) {
+  old 2017 |       setStoryError(String(e));
+  old 2018 |     }
+
+drop-region openReading: 16 lines: ['// storyList is read only in the `as typeof storyList` cast below — a', "// type-position read that typescript-eslint v8's no-unused-vars still", '// flags (it reports per-specifier on the multi-line destructure). The', '// directive rides inside the destructure block, entirely within the', "// proof carve's drop region, so no moved body line is affected.", 'const {', 'profileId,', '// eslint-disable-next-line @typescript-eslint/no-unused-vars -- read as typeof storyList below', 'storyList,', 'refreshMine,', 'setRoute,', 'setStoryList,', 'setStoryActive,', 'setStoryError,', '} = deps;', '']
+drop-region openStory: 4 lines: ['// storyActive: type-position read only (the `as typeof storyActive` cast).', '// eslint-disable-next-line @typescript-eslint/no-unused-vars', 'const { profileId, storyActive, setStoryActive, setStoryError } = deps;', '']
+drop-region playSentenceClip: 2 lines: ['const { profileId, playBlobUrl } = deps;', '']
+drop-region playStoryAudio: 2 lines: ['const { setStoryError } = deps;', '']
+drop-region openStoryWordCard: 9 lines: ['const {', 'profileId,', 'storyActive,', 'storyWordGenRef,', 'storyWordAudioRef,', 'setStoryWord,', 'setStoryError,', '} = deps;', '']
+drop-region playStoryWordAudio: 2 lines: ['const { storyWord, playBlobUrl } = deps;', '']
+drop-region closeStoryWordCard: 2 lines: ['const { storyWordGenRef, storyWordAudioRef, storyWordAnchorRef, setStoryWord } = deps;', '']
+==============================================================================
+BLOCK 3: GATE RE-RUNS AT CODE COMMIT 4f516103 (worktree wt-003j)
+==============================================================================
+Preparing worktree (detached HEAD 4f516103)
+
+HEAD is now at 4f516103 refactor(desktop): move story/reader wiring out of App.tsx (APP-SPLIT-003J)
+== tsc --noEmit ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+TSC_RC=0
+== vitest run (full desktop) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-003j/wt-003j/apps/desktop
+
+ Test Files  87 passed (87)
+      Tests  747 passed (747)
+   Start at  00:48:40
+   Duration  14.41s (transform 62%, tests 20%, import 9%, environment 8%)
+
+  Transform  |node| transforming modules took 26.56s · 66% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+VITEST_RC=0
+== eslint story-wiring.ts (default config; eslint 9 defaults reportUnusedDisableDirectives=warn) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/App.tsx src/app/story-wiring.ts
+
+Oops! Something went wrong! :(
+
+ESLint: 10.12.0
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from /home/hunter/.hermes/cache/scratch/review-003j/wt-003j/eslint.config.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:378:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17)
+ESLINT_STRICT_RC=2
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/App.tsx src/app/story-wiring.ts
+
+Oops! Something went wrong! :(
+
+ESLint: 10.12.0
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from /home/hunter/.hermes/cache/scratch/review-003j/wt-003j/eslint.config.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:378:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17)
+ESLINT_DEFAULT_RC=2
+== prettier --check ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/App.tsx src/app/story-wiring.ts
+sh: line 1: prettier: command not found
+PRETTIER_RC=127
+GATE_RERUN_DONE
+==============================================================================
+BLOCK 4: CROSS-CHECK + VALIDATE + FULL-ENV STYLE LEGS + PLACEMENT PROBES (worktree wt-cap @ 1825b5ae; the two lane files are byte-identical to 4f516103 - proven in BLOCK 0)
+==============================================================================
+Preparing worktree (detached HEAD 1825b5ae)
+Updating files:  38% (6245/16263)
+Updating files:  39% (6343/16263)
+Updating files:  40% (6506/16263)
+Updating files:  41% (6668/16263)
+Updating files:  42% (6831/16263)
+Updating files:  43% (6994/16263)
+Updating files:  44% (7156/16263)
+Updating files:  45% (7319/16263)
+Updating files:  46% (7481/16263)
+Updating files:  47% (7644/16263)
+Updating files:  48% (7807/16263)
+Updating files:  49% (7969/16263)
+Updating files:  50% (8132/16263)
+Updating files:  51% (8295/16263)
+Updating files:  51% (8313/16263)
+Updating files:  52% (8457/16263)
+Updating files:  53% (8620/16263)
+Updating files:  54% (8783/16263)
+Updating files:  55% (8945/16263)
+Updating files:  56% (9108/16263)
+Updating files:  57% (9270/16263)
+Updating files:  58% (9433/16263)
+Updating files:  59% (9596/16263)
+Updating files:  60% (9758/16263)
+Updating files:  61% (9921/16263)
+Updating files:  62% (10084/16263)
+Updating files:  63% (10246/16263)
+Updating files:  63% (10397/16263)
+Updating files:  64% (10409/16263)
+Updating files:  65% (10571/16263)
+Updating files:  66% (10734/16263)
+Updating files:  67% (10897/16263)
+Updating files:  68% (11059/16263)
+Updating files:  69% (11222/16263)
+Updating files:  70% (11385/16263)
+Updating files:  71% (11547/16263)
+Updating files:  72% (11710/16263)
+Updating files:  73% (11872/16263)
+Updating files:  74% (12035/16263)
+Updating files:  75% (12198/16263)
+Updating files:  76% (12360/16263)
+Updating files:  77% (12523/16263)
+Updating files:  77% (12593/16263)
+Updating files:  78% (12686/16263)
+Updating files:  79% (12848/16263)
+Updating files:  80% (13011/16263)
+Updating files:  81% (13174/16263)
+Updating files:  82% (13336/16263)
+Updating files:  83% (13499/16263)
+Updating files:  84% (13661/16263)
+Updating files:  85% (13824/16263)
+Updating files:  86% (13987/16263)
+Updating files:  87% (14149/16263)
+Updating files:  88% (14312/16263)
+Updating files:  89% (14475/16263)
+Updating files:  90% (14637/16263)
+Updating files:  91% (14800/16263)
+Updating files:  92% (14962/16263)
+Updating files:  93% (15125/16263)
+Updating files:  94% (15288/16263)
+Updating files:  95% (15450/16263)
+Updating files:  96% (15613/16263)
+Updating files:  97% (15776/16263)
+Updating files:  98% (15938/16263)
+Updating files:  99% (16101/16263)
+Updating files: 100% (16263/16263)
+Updating files: 100% (16263/16263), done.
+HEAD is now at 1825b5ae ledger(APP-SPLIT-003J): close — story/reader wiring slice shipped
+=== lane committed runner cross-check (reviewer-run at 1825b5ae, base 9da48d8d) ===
+$ /home/hunter/game-dev/LTS/.venv/bin/python state/evidence/APP-SPLIT-003J/verify_pure_move.py 9da48d8d
+base: 9da48d8d
+App.tsx lines before (wc -l equivalent): 3592
+App.tsx lines now  (wc -l equivalent): 3477
+handler                 orig  new  exact_modulo_dedent  ws_equal
+openReading                15   15  True                True
+openStory                   9    9  True                True
+playSentenceClip           12   12  True                True
+playStoryAudio              1    1  True                True
+openStoryWordCard          45   45  True                True
+playStoryWordAudio          7    7  True                True
+closeStoryWordCard         12   12  True                True
+moved body lines (orig): 101
+
+wrapper openReading -> await runOpenReading(storyWiringDeps);
+wrapper openStory -> await runOpenStory(storyWiringDeps, id);
+wrapper playSentenceClip -> await runPlaySentenceClip(storyWiringDeps, sentenceId, onError);
+wrapper playStoryAudio -> await runPlayStoryAudio(storyWiringDeps, sentenceId);
+wrapper openStoryWordCard -> await runOpenStoryWordCard(storyWiringDeps, sentenceId, token);
+wrapper playStoryWordAudio -> runPlayStoryWordAudio(storyWiringDeps, sentenceId, token);
+wrapper closeStoryWordCard -> runCloseStoryWordCard(storyWiringDeps, explicit);
+engine cmds still inline in App.tsx: []
+reader state/hooks missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN
+LANE_RUNNER_RC=0
+
+=== validate_handoff at close commit 1825b5ae ===
+$ .venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14507 data files checked)
+VALIDATE_RC=0
+
+=== eslint strict leg (lane invocation shape + strict) on shipped file ===
+$ npx eslint --max-warnings 0 src/App.tsx src/app/story-wiring.ts ; npx eslint src/App.tsx src/app/story-wiring.ts
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/App.tsx src/app/story-wiring.ts
+ESLINT_STRICT_RC=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/App.tsx src/app/story-wiring.ts
+ESLINT_DEFAULT_RC=0
+$ npx prettier --check src/App.tsx src/app/story-wiring.ts
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/App.tsx src/app/story-wiring.ts
+Checking formatting...
+All matched files use Prettier code style!
+PRETTIER_RC=0
+
+=== PROBE A: openReading in-block directive REMOVED -> per-specifier error expected ===
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/app/_probeA.ts
+
+/home/hunter/.hermes/cache/scratch/review-003j/wt-cap/apps/desktop/src/app/_probeA.ts
+  67:5  error  'storyList' is assigned a value but only used as a type. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+=== PROBE B: openStory above-statement directive REMOVED -> per-specifier error expected ===
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/app/_probeB.ts
+
+/home/hunter/.hermes/cache/scratch/review-003j/wt-cap/apps/desktop/src/app/_probeB.ts
+  95:22  error  'storyActive' is assigned a value but only used as a type. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+=== PROBE C: openReading directive MOVED ABOVE the multi-line const{ -> unused-directive + error (the recorded trap) ===
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/app/_probeC.ts
+
+/home/hunter/.hermes/cache/scratch/review-003j/wt-cap/apps/desktop/src/app/_probeC.ts
+  65:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-vars')
+  68:5  error    'storyList' is assigned a value but only used as a type. Allowed unused vars must match /^_/u         @typescript-eslint/no-unused-vars
+
+✖ 2 problems (1 error, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+PROBE_C_RC=1
+CAP2_DONE
+
+=== worktree teardown ===
+git worktree remove --force + git worktree prune ran clean for wt-003j and wt-cap; live tree untouched by the reviewer (git status shows only sibling cards' untracked files).
