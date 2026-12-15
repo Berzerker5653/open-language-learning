@@ -133,3 +133,23 @@ publishes 0.5.7. Per card: record, do not "fix".
   + published 0.5.6 (pinned-catalog-install.log, PINNED_EXIT=0).
 - [ ] CI on the close commit — appended below after the run completes.
 - [ ] ledger commit shas — appended below.
+
+## CI verification — close commit run 49656906743 @ 00acf8eb (measured per STEP, gh api)
+- Acceptance met: the ja fetch-pack-audio leg is GREEN inside the "Restore reference-pack
+  audio (published archives)" step of rust-test (1..4) + rust-conformance + desktop-smoke.
+  Excerpt (rust-test (1), job 152944869512, full fetch-pack-audio.sh CI-leg against the
+  PUBLISHED 0.4.18 asset + repo catalog):
+    fetch-pack-audio: restoring org.openlanguage.ja-jp.reference 0.4.18
+    installed org.openlanguage.ja-jp.reference v0.4.18 at tmp/pack-audio/store/...
+    fetch-pack-audio: summary languages/ja-JP: rows checked=5933 files valid=5933 files restored=5933 files already valid=0 rows failing=0
+- ru-side expected-red AS PREDICTED BY THE CARD (same step, ja fetch completed first):
+    fetch-pack-audio: catalog: no single catalog/packs.json entry for org.openlanguage.ru-ru.reference 0.5.7 — the pack archive must be published (owner gate O-05) before its audio can be restored into a checkout
+  The step is RED only because the ru fetch shares the bash step; RU-REPUBLISH-057-001's
+  publish clears it. NOT touched here, per directive.
+- Unrelated pre-existing reds on this run (not catalog-touching legs; siblings were
+  already working them on main): schemas step 12 `Run python
+  scripts/test_check_ru_stress_paradigm.py` (fail-fast skips later python steps incl.
+  audit_learner_copy — the red baa7a1ad fixes on the RU-first lane), security step 6
+  `JS dependency audit`. rust-static, web, platform-compile (macos/windows) all success.
+- Close commits on main: catalog repin c02892a5, ledger daa66ef1, published-fetch proof
+  00acf8eb (ancestry: 00acf8eb is an ancestor of current origin/main tip).
