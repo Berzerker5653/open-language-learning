@@ -1,0 +1,11 @@
+      Loaded 1650 security advisories (from /home/hunter/.cargo/advisory-db)
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+Crate:     zvariant
+Version:   5.15.0
+Warning:   unmaintained
+Title:     `zvariant` is unmaintained
+Date:      2026-10-16
+ID:        RUSTSEC-2026-0370
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0370
+
+error: 1 denied warning found!
