@@ -1,0 +1,16 @@
+# REVIEW-APP-SPLIT-003K - two-axis Pocock review (SPEC + STANDARDS)
+
+Subject lane: APP-SPLIT-003K, settings/audio-device wiring slice (the eleventh measured pure-move slice of the APP-SPLIT-001 residual). Code 989c8493, evidence 7165d911, ledger 2affb96a (all on main). Board t_3d33d149 (done 2026-12-15). Lane's own proof: state/evidence/APP-SPLIT-003K/pure-move-proof.txt (base f55b2739, App.tsx 3521 -> 3477, RESULT: PURE MOVE PROVEN).
+
+## Axis A - SPEC
+- Frozen contract: state/notes/APP-SPLIT-003K.md + its ROADMAP acceptance block (read first).
+- Check the diff does exactly that: the settings/audio-device handler family moves behind SettingsAudioWiringDeps in apps/desktop/src/app/settings-audio-wiring.ts, App.tsx keeps every hook + one delegating wrapper per handler (runXxx wrappers); the family choice must be the largest still-pure-move cluster per the mechanical re-rank the notes demanded (the planner-carried 003I ranking was declared stale - verify the lane re-ranked at its own base, not that it reused old numbers); no drive-by refactors, no omissions (state slots + hooks all still in App.tsx), nothing extra moved. loading-feel.test.tsx was touched (38 lines) - check that touch is the moved-surface re-pin the contract requires, not a weakened pin.
+- Byte-identity is the claim to AUDIT, not to re-run blindly: re-derive against base sha f55b2739 with a reviewer-written pass that is a DIFFERENT ALGORITHM than the lane's verify_pure_move.py (e.g. strict drop-region classifier: above the first moved statement only comment lines / one `const {...} = deps;` in any prettier wrap shape / blanks; per-line exact-indent dedent with the indent asserted, never min-common-collapse; difflib dump of any residue). The tolerance set is dedent(2) + destructure-drop + the INTRA-CLUSTER CALL REWRITE (closeStoryWordCard(false) -> runCloseStoryWordCard(deps, false) - mechanically forced once the sibling moved; count those lines and quote each old->new pair instead of flagging them). Hand-verify at least one handler.
+
+## Axis B - STANDARDS
+- AGENTS.md / CODING_STANDARDS.md conventions; commit/ledger hygiene: code/evidence/ledger trio separation (989c8493 / 7165d911 / 2affb96a); commit messages only assert gates that actually ran; task-state evidence paths exist by the exact name.
+- The 003J type-only-deps eslint-disable placement carried into 003K: directive inside the destructure block above the flagged specifier only; no `typeof deps.X` rewrite deviation (that rewrite re-wraps under prettier and breaks byte identity).
+- Test hygiene: any pin the move superseded re-pinned in the SAME commit; vitest checkpoint log shows the moved surface's tests among the NAMES run; tail-swallowed rc lines are non-evidence - logs must be unpiped. gates.log must state honestly whether any journey drives the moved settings/audio surface.
+
+## Output
+state/evidence/REVIEW-APP-SPLIT-003K/ : verdicts.md (AXIS A / AXIS B, PASS or findings each with file/commit evidence), verify.log (independent proof pass + any gate re-runs), review-record.jsonl (schema-valid, hermes-default reviewer). Outcome: approved / approved-with-notes / changes-requested. Found defects: the reviewer fixes NO code - list each in verdicts.md and kanban_comment this card with a one-line FIX-card proposal; the planner creates them.

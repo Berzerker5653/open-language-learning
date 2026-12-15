@@ -3,6 +3,27 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
+    "REVIEW-APP-SPLIT-003K": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-15",
+      "notes": "READY stocked 2026-12-15 planner pass (board lts-REVIEW-APP-SPLIT-003K, priority 4). Review pairing for APP-SPLIT-003K (code 989c8493, evidence 7165d911, ledger 2affb96a, base f55b2739). Contract: state/notes/REVIEW-APP-SPLIT-003K.md.",
+      "evidence": []
+    },
+    "CONTENT-SUPPLY-JA-004": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-15",
+      "notes": "READY stocked 2026-12-15 planner pass per the standing cadence rule after CONTENT-SUPPLY-JA-003 CLOSED 2026-12-14 at frontier 626 (board lts-CONTENT-SUPPLY-JA-004, priority 4). Census floor >=730; supply-audit-scope note rides the contract. Contract: state/notes/CONTENT-SUPPLY-JA-004.md.",
+      "evidence": []
+    },
+    "CONTENT-SUPPLY-RU-004": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-15",
+      "notes": "READY stocked 2026-12-15 planner pass per the standing cadence rule after CONTENT-SUPPLY-RU-003 closed 2026-12-14 (ledger f55b2739) at frontier 632, A2 sentence pool 107 (board lts-CONTENT-SUPPLY-RU-004, priority 4). Census floor >=740; sources[] registry-id pitfall rides the contract. Contract: state/notes/CONTENT-SUPPLY-RU-004.md.",
+      "evidence": []
+    },
     "FIX-M1-CANARY-P34-P36-001": {
       "status": "blocked",
       "attempts": 2,
@@ -5043,11 +5064,15 @@
       "summary": "Settings/audio-device wiring slice extracted pure-move from App() into apps/desktop/src/app/settings-audio-wiring.ts (14 handlers behind SettingsAudioWiringDeps; App.tsx keeps every hook; pickMicrophoneSetting stayed inline, prettier-impossible to dedent). App.tsx 3521 -> 3477 lines; 14/14 moved bodies proven byte-identical modulo the deps plumbing by a committed runner + independent cross-check; tsc clean; vitest 87 files / 747 tests (settings-prime journey drives the moved surface)."
     },
     "REVIEW-APP-SPLIT-003J": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-15",
-      "notes": "READY stocked 2026-12-15 planner pass (board lts-REVIEW-APP-SPLIT-003J, priority 4). Review pairing for APP-SPLIT-003J (code 4f516103, evidence 0f566844, ledger 1825b5ae). Contract: state/notes/REVIEW-APP-SPLIT-003J.md.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-15 planner close from commit evidence (board t_23aceba6 done 2026-12-15 00:57 MST, result 'approved — zero defects, no FIX cards'): two-axis verdicts + independent byte-identity re-derivation 7/7 exact in state/evidence/REVIEW-APP-SPLIT-003J/, evidence commit 2f3efb74. The board record preceded the ledger flip; this entry corrects the bookkeeping.",
+      "evidence": [
+        "state/evidence/REVIEW-APP-SPLIT-003J/verdicts.md",
+        "state/evidence/REVIEW-APP-SPLIT-003J/verify.log",
+        "state/evidence/REVIEW-APP-SPLIT-003J/review-record.jsonl"
+      ]
     },
     "FIX-M10-RU-ADDENDUM4-RESIDUE-001": {
       "status": "done",
