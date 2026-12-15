@@ -5032,11 +5032,15 @@
       ]
     },
     "APP-SPLIT-003K": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-15",
-      "notes": "READY stocked 2026-12-15 planner pass (board lts-APP-SPLIT-003K, priority 4). Eleventh budgeted pure-move slice; App.tsx re-measured 3521 lines at b36f4889; pick-by-measurement (the 003I residual ranking is stale). Contract: state/notes/APP-SPLIT-003K.md.",
-      "evidence": []
+      "notes": "DONE 2026-12-15 worker run (board t_3d33d149). Eleventh budgeted pure-move slice of the parked APP-SPLIT-001 residual. Family re-ranked mechanically at the worker's own base f55b2739 (the planner-carried 003I ranking was stale as the card warned: settings/audio-device 113 > progress+writing 103 > placement 96 > pack/catalog 88 > kanji 76 > shadowing 49); settings/audio-device picked. openSettings/changeBudget/setStressMode/setGrammarLabelsSetting/loadProfilePrefs/refreshMicrophones/refreshOutputs/setMicSetting/pickPlaybackSetting/setRomajiSetting/setKanaKeyboardSetting/setExplainEnabled|Endpoint|ConsentSetting moved to apps/desktop/src/app/settings-audio-wiring.ts behind SettingsAudioWiringDeps; App.tsx keeps every hook, all settings/mic/output state, the shared saveSetting + markSettingsSaved path and one delegating hoisted wrapper per handler; pickMicrophoneSetting stays inline — measured prettier-impossible: its 5 body lines' joined form is 99 chars inside printWidth at module indent, excluded rather than tolerating a join (proof tolerance never moved). All 14 bodies byte-identical modulo dedent + deps destructure (state/evidence/APP-SPLIT-003K/verify_pure_move.py at f55b2739, 14/14 exact + ws, engine-cmd count accounting + kept-hook STAYS green), cross-checked by an independent shell/awk implementation (14/14 zero diffs). No type-position-only dep this slice (003J typeof trap absent); prettier exercised the third destructure shape on loadProfilePrefs and the committed scan handled it (003I pitfall). 003C TDZ honored: bundle at App.tsx:1205, earliest full-scope point (inv useMemo 855 latest-referenced); no boot effect reads it. The two FEEL-LOADING-001 source pins in loading-feel.test.tsx were re-pinned in the same commit to the 003H shape (wrapper + invariant at new location, same strength); no other test-tree file pins moved names (swept). src/journeys/settings-prime.journey.tsx genuinely DRIVES the moved surface (Settings click -> runOpenSettings -> primes -> moved device refresh) plus seven Settings-route gating journeys, all green. App.tsx 3521 -> 3477 lines (-44). Gates: tsc exit 0; eslint 0; prettier --check clean; full desktop vitest 87 files / 747 tests one checkpoint (identical to the 003I/003J baseline); no Rust touched. Code 989c8493; evidence 7165d911.",
+      "evidence": [
+        "state/evidence/APP-SPLIT-003K/gates.log",
+        "state/evidence/APP-SPLIT-003K/pure-move-proof.txt"
+      ],
+      "summary": "Settings/audio-device wiring slice extracted pure-move from App() into apps/desktop/src/app/settings-audio-wiring.ts (14 handlers behind SettingsAudioWiringDeps; App.tsx keeps every hook; pickMicrophoneSetting stayed inline, prettier-impossible to dedent). App.tsx 3521 -> 3477 lines; 14/14 moved bodies proven byte-identical modulo the deps plumbing by a committed runner + independent cross-check; tsc clean; vitest 87 files / 747 tests (settings-prime journey drives the moved surface)."
     },
     "REVIEW-APP-SPLIT-003J": {
       "status": "ready",

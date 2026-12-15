@@ -74,8 +74,9 @@ Do NOT stack slices before a green checkpoint; keep App.tsx owning every hook.
 | onboarding/profile/speech-model wiring (APP-SPLIT-003H) | `app/onboarding-wiring.ts` | **3659** (3902 -> 3659) | 2cbb3dad |
 | scenario session wiring (APP-SPLIT-003I) | `app/scenario-wiring.ts` | **3592** (3658 -> 3592; the 003I close recorded this table row's data in its own notes/KANBAN ledger but skipped this table — backfilled by the 003J close) | 9a46faf7 |
 | story/reader wiring (APP-SPLIT-003J) | `app/story-wiring.ts` | **3521** (3592 -> 3521; App.tsx byte-unchanged from the 003I code commit to the 003J base 9da48d8d) | 4f516103 |
+| settings/audio-device wiring (APP-SPLIT-003K) | `app/settings-audio-wiring.ts` | **3477** (3521 -> 3477; 14 handlers moved, pickMicrophoneSetting stayed inline — prettier-impossible to dedent byte-identically) | 989c8493 |
 
-Slices 003A through 003J are shipped (all recorded in the table above).
+Slices 003A through 003K are shipped (all recorded in the table above).
 Remaining residual is still
 one stateful App() — next-slice candidates if the owner opens follow-ups:
 the navigate/history effect wiring, and the remaining JSX surfaces. Not in
