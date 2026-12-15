@@ -79,8 +79,11 @@ log are benign noise (renders still log ok=True).
 
 ## RESUME RECIPE (run 3) — remaining acceptance
 
-1. Wait condition: `ASR_EXIT=` line in `bosgame:~/ja3-asr.log` (a wake cron unblocks
-   this card when it lands). Verify bake landed wavs: `find ~/LTS/languages/ja-JP/media
+1. Wait condition: `BAKE_EXIT=` in `bosgame:~/ja3-bake.log` AND `ASR_EXIT=` in
+   `bosgame:~/ja3-asr.log` (a wake cron `lts-ja3-wake` unblocks this card when they
+   land; the OOM-killed first chain `lts-ja3-chain` left a STALE `ASR_EXIT=1` pair —
+   chain2's bake step truncates both logs at start, so a fresh pair means chain2.
+   Verify bake landed wavs: `find ~/LTS/languages/ja-JP/media
    -name '*sup3*' | wc -l` must be <= 219, and never trust log counters over disk.
 2. Copy-back: rsync the 219 id wavs (`media/<id>.wav`) into main-tree
    `languages/ja-JP/media/`; extract the sup3 manifest rows from
