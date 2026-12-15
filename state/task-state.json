@@ -4,12 +4,16 @@
   "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-JA-003": {
-      "status": "ready",
+      "status": "done",
       "attempts": 0,
       "updated": "2026-12-14",
-      "notes": "READY 2026-12-14 planner pass (standing cadence row content-supply-ja-002+). JA frontier A1+A2 is 419 after CONTENT-SUPPLY-JA-002 (229 pre-batch, state/evidence/CONTENT-SUPPLY-JA-002/census-post.json); the cadence target is 900 so batch 3 is stocked: >=130 lex + >=40 sent jmdict-cited rows across >=6 unlocked A2/B1 frontier units, baked + ASR-gated, census floor >=520. No publish, no tag - rows ride the owner-gated republish. Contract: state/notes/CONTENT-SUPPLY-JA-003.md. Board card lts-CONTENT-SUPPLY-JA-003.",
+      "notes": "CLOSED 2026-12-14 run 4 (board lts-CONTENT-SUPPLY-JA-003/t_e89f8cf8). JA frontier A1+A2 419 -> 626 (floor 520): 158 lex + 49 sent sup3 rows landed across 10 A2 frontier units, 207 clips baked on BOSGAME + ASR-gated (151 first-pass + 56 best-of-K; 12 lex rows dropped: 4 duration-cap runaways + 8 exhausted at K=8). sources[] re-pointed to registry id jmdict-simplified with ent_seq in notes (was dangling compound ref — caught by install-path validator). Gates+republish-audit note: state/evidence/CONTENT-SUPPLY-JA-003/gates.log. No publish, no tag, no version bump; next batch CONTENT-SUPPLY-JA-004 named in tasks/KANBAN.md cadence row.",
       "evidence": [
-        "state/notes/CONTENT-SUPPLY-JA-003.md"
+        "state/notes/CONTENT-SUPPLY-JA-003.md",
+        "state/evidence/CONTENT-SUPPLY-JA-003/gates.log",
+        "state/evidence/CONTENT-SUPPLY-JA-003/census-post.json",
+        "state/evidence/CONTENT-SUPPLY-JA-003/asr-ja3.jsonl",
+        "state/evidence/CONTENT-SUPPLY-JA-003/ja3-bestof.jsonl"
       ]
     },
     "CONTENT-SUPPLY-RU-003": {

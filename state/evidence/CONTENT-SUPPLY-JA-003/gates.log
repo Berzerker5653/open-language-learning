@@ -1,0 +1,97 @@
+CONTENT-SUPPLY-JA-003 — CLOSEOUT GATES (run 4)
+measured 2026-12-14 MST against HEAD 66c88546 (main; lane paths staged on top, wavs gitignored)
+LANE-tier gates, scoped to touched packages. Raw logs under
+$SCRATCH/ja3-closeout/ (scratch, prunes in 24h; numbers below are the committed record).
+Runs 1-3 authored/landed content + ran the BOSGAME bake/ASR/bestof chain (see
+state/notes/CONTENT-SUPPLY-JA-003.md run-2 status + RESUME RECIPE); run 4 verified the
+chain output, repaired the sources-reference defect, ran this battery, and closed the ledger.
+
+────────────────────────────────────────────────────────────────────────
+STEP 0 — measure-what-landed (disk-truth census, never log counters)
+  languages/ja-JP/lexicon/supply-2026-12-14-ja3.jsonl     158 rows  (acceptance >=130) OK
+  languages/ja-JP/sentences/supply-2026-12-14-ja3.jsonl    49 rows  (acceptance >=40)  OK
+  Batch was authored 170 lex + 49 sent (219 ids, bosgame:~/ja3-ids.txt); 12 lex rows
+  DROPPED from the pack per lts-pack-audio-qa (ASR-exhausted lex rows leave the pack
+  entirely — shard row + both unit-claim lists + wav + manifest row):
+    4 duration-cap runaways at bake (no wav survived, ASR never attempted):
+      ja.lex.sup3.seasons.uten (18.0 s vs 3.0 cap), ja.lex.sup3.city.in (13.0 s),
+      ja.lex.sup3.cooking.houchou (3.3 s), ja.lex.sup3.cooking.daikon (5.3 s)
+    8 ASR-exhausted at K=8 (bake-bestof --k 8 --skip-done, all fails re-rolled):
+      admin.oubo, admin.tsuya, city.ittsuu, cooking.reitou, fitness.omei, health.iin,
+      shopping.kaiinshou, shopping.kazai
+  Reconcile (id-set arithmetic, exact): ASR pass 151 + bestof pass 56 = 207 =
+    shard ids (158+49) == manifest sup3 rows == media sup3 wavs == unit claims (union).
+    Zero wav-without-manifest-row, zero take-file leaks, zero sha/bytes drift.
+  Unit spread: 10 A2 frontier units claim the 207 ids (19-22 ids each, wave-spread;
+    acceptance >=6 units) — 170-seasons, 180-venues, 190-gym, 203-getting-along,
+    808-shop-find-item, 810-city-send-parcel, 812-admin-bill-payment,
+    814-food-reserve-phone, 816-body-clinic-phone, 818-comm-answer-phone; every id in
+    both generation_contract.allowed_vocab and the encounter-read content_refs.
+
+ASR chain (BOSGAME, systemd-run lts-ja3-chain2 + bestof rung):
+  bake: qwen3 ono_anna --jobs 3 (jobs>3 OOM against live gufo engine, 46 G peak).
+  qa-asr.py --lang ja --workers 8: 215 rows, 151 ok / 63 MISMATCH / 1 check-error
+    (the summary-print KeyError:'ratio' crash on duration-suspect rows is a known
+    cosmetic gate bug — jsonl was fsynced per row; parsed with .get("ratio")).
+  bake-bestof.py --k 8 --skip-done on the 64 fails: 56 pass@1..8, 8 exhausted -> dropped.
+  Verdict files committed alongside: asr-ja3.jsonl, ja3-bestof.jsonl.
+
+SOURCES-REFERENCE DEFECT (found by the gate battery, fixed in-lane):
+  Run 2 cited dictionary provenance as sources[2] = "jmdict-3.6.2:ent_seq=NNNN" — a
+  compound string that is not a pack-defined reference, so install validation raised 158
+  unresolved_reference ERRORS (langpack japanese_seed_is_install_eligible +
+  japanese_draft_seed_validates_as_scaffold + all 5 desktop install-path tests red).
+  Pack convention (validated at HEAD): sources[] carries source-registry ids defined in
+  languages/ja-JP/sources.jsonl ("jmdict-simplified" — 2968 existing rows) and the
+  ent_seq citation lives in the row's free-text notes field (function-words.jsonl
+  precedent). Fix: sources[2] -> "jmdict-simplified" on all 207 rows; the notes fields
+  already carried "ent_seq NNNN" citations from run 2 (card wording "cite the ent_seq in
+  the row source field" satisfied via the pack-standard notes citation — the sources[]
+  slot is validator-restricted to registry ids). Re-asserted after rewrite: every row
+  cites jmdict-simplified in sources AND carries its ent_seq in notes; zero colon-form
+  strings remain.
+
+GATE BATTERY (repo venv ./.venv/bin/python for python gates):
+  qa_stories --pack languages/ru-RU   exit 0   (20 stories, 0 FAIL; WARN stress_unverified ['сидит'] pre-existing)
+  qa_stories --pack languages/ja-JP   exit 0   (3 stories, 0 FAIL — FIX-JA-STORIES-QA-BAND-001 confirmed live)
+  cargo fmt --all --check             exit 0
+  cargo test -p lts-langpack          exit 0   (after sources fix; pre-fix: 2 FAIL — see defect above)
+  cargo clippy -p lts-langpack --all-targets -- -D warnings   exit 0 (clean)
+  cargo test -p lts-desktop --lib -- <the 5 JA-002 install-path tests>   exit 0
+      tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once ... ok
+      tests::lexicon_entries_covers_all_pack_lexicon_files ... ok
+      tests::plan_generation_stays_fast_on_the_reference_pack ... ok
+      tests::unit_path_names_each_node_kind_on_the_real_pack ... ok
+      tests::capstone_node_runs_the_full_ladder_on_the_reference_pack ... ok
+      5 passed; 0 failed; 275 filtered out (171.81s)
+      — the dev-pack install path that runs the unit content_ref -> allowed_vocab
+        validator the langpack suite does not cover.
+  cargo clippy -p lts-desktop --all-targets -- -D warnings    exit 0 (clean)
+  SIBLING-LANE NOTE: two install tests initially reds on the CONTENT-SUPPLY-RU-003
+  lane's UNTRACKED WIP shards (197 ru.lex.sup3.jpast1.* rows without media rows — not
+  this lane). Per the established hide-the-data-file procedure both ru3 shards were
+  md5-pinned, moved aside for the test runs only, and restored byte-identical
+  (md5 c3ebe935... / b539c4a9... verified before and after). Nothing in the RU lane was
+  modified; RU-003 must land its own media before its own gates.
+
+────────────────────────────────────────────────────────────────────────
+STEP 1 — FRONTIER CENSUS RE-RUN (acceptance: frontier A1+A2 >= 520)
+  tool:   ./.venv/bin/python tools/pool_census.py . --chain lts-m11   (exit 0)
+  banding: unit goal_id -> goals.yaml band (ja-chain mode; pool_census id regex is
+    RU-specific) — the census-day330.json method note, wired in the tool.
+  introduced-set anchored to the sole profile prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0
+    in ~/.hermes/sim-chains/lts-m11-ja-data/profiles.db (3126 scheduler rows — db
+    mtime 12-03, unchanged since JA-002; verified this run).
+  frontier_A1_A2_content_singleband (ja; lex+sent, gram excluded) = 626  >= 520  PASS
+    A1 lex+sent: total 450  pool 23      A2 lex+sent: total 1427  pool 603
+  Measured IDENTICALLY twice (pre-fix battery + post-sources-fix re-run — the citation
+  rewrite provably did not move the pool): 626.
+  delta vs post-JA-002: 419 -> 626 (+207 = exactly the landed batch rows).
+  artifact: state/evidence/CONTENT-SUPPLY-JA-003/census-post.json
+
+RE-PUBLISH-LANE NOTE (per card): nothing here is published; no tag, no version bump.
+These batch bytes are NOT covered by the FIX-SUPPLY-JA-BATCH-AUDIT-001 whole-batch audit
+(that lane closed for a2-supply-2026-11-30 only) — a fresh audit pass of the ja3 rows is
+REQUIRED before any owner-gated archive republish window. Adding manifest rows for ids
+the published archive lacks also keeps CI audio-restore red until that republish lands
+(fetch-pack-audio.sh mechanism, per lts-pack-audio-qa) — flag for the freeze/publish lane.

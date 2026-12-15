@@ -123,3 +123,17 @@ log are benign noise (renders still log ok=True).
    manifest; then evidence + ledger). NO publish, NO tag, NO version bump.
    Then `kanban_complete` (summary naming both shas). No sim/lts.md entry (pure
    product content lane).
+
+## RUN 4 STATUS — CLOSED 2026-12-14
+
+Chain completed on BOSGAME (bestof rung 19:49-20:40, 64 ids, --k 8 --skip-done:
+56 pass, 8 certified exhausted). Run 4 verified disk truth (id-set arithmetic:
+151 ASR + 56 bestof = 207 = shards = manifest = wavs = unit claims), dropped the
+12 failures fully (shard row + both claim lists + wav + manifest row), and fixed a
+sources-reference defect run 2 introduced: `sources[2]` must be a source-registry id
+("jmdict-simplified", defined in languages/ja-JP/sources.jsonl); the ent_seq citation
+lives in the row `notes` field (pack convention, function-words precedent) and was
+already there. All five acceptance bullets closed with evidence:
+state/evidence/CONTENT-SUPPLY-JA-003/ (gates.log, census-post.json frontier 626 >= 520
+measured identically twice, asr-ja3.jsonl, ja3-bestof.jsonl). RU lane's untracked WIP
+shards were md5-pinned aside during the install-test runs only and restored identical.
