@@ -1,0 +1,386 @@
+REVIEW-APP-SPLIT-003K — reviewer verification log
+================================================================================
+Reviewer: hermes-default (AI-assisted). Date: 2026-12-15 (MST).
+Subject lane: APP-SPLIT-003K settings/audio-device wiring slice.
+Code 989c8493 | evidence 7165d911 | ledger 2affb96a | board t_3d33d149.
+Lane proof base: f55b2739 (App.tsx 3521 -> 3477).
+
+Section 0 — CLAIM SURFACE (measured, not asserted)
+--------------------------------------------------------------------------------
+$ git merge-base --is-ancestor f55b2739 989c8493        -> 0 (f55b2739 IS an ancestor of the code commit)
+$ git log --oneline 989c8493..HEAD -- apps/desktop/     -> empty (no later commit touched apps/desktop;
+                                                          all reviewer re-runs at HEAD apply to the code commit)
+$ git show f55b2739:apps/desktop/src/App.tsx | wc -l    -> 3521
+$ git diff f55b2739 b36f4889 -- apps/desktop/src/App.tsx| -> 0 lines (base byte-unchanged from the planner
+                                                          measurement point, as the lane claimed)
+$ wc -l apps/desktop/src/App.tsx                        -> 3477  (LOC claim reproduced)
+Code commit touches exactly: apps/desktop/src/App.tsx (176 +-),
+  apps/desktop/src/app/settings-audio-wiring.ts (+278), apps/desktop/src/loading-feel.test.tsx (38 +-)
+Evidence commit touches exactly: state/evidence/APP-SPLIT-003K/{gates.log,pure-move-proof.txt,verify_pure_move.py}
+Ledger commit touches exactly: state/task-state.json, tasks/KANBAN.md, state/notes/APP-SPLIT-001.md
+=> trio path-clean: code=evidence=ledger separation holds exactly.
+
+Section 1 — INDEPENDENT BYTE-IDENTITY PROOF (the claim audited, not re-run)
+--------------------------------------------------------------------------------
+Reviewer-written pass, committed beside this log: reviewer_proof_003K.py
+Different ALGORITHM from the lane's verify_pure_move.py:
+  * lane carves bodies by head-prefix + first exact '  }' line; the reviewer carves
+    with a REGION-LOCAL lexical state machine (line/block comments, ' and " strings,
+    template literals incl. nested ${...}, regex literals) that finds each closer
+    wherever its OWN relative brace depth returns 0, then asserts the closer line exact.
+    (A global tokenizer is unsound on App.tsx — JSX text apostrophes; region-local
+    starts clean per function and is immune.)
+  * lane drops the destructure by scanning for the first '} = deps;' / 'deps;' line
+    (everything above dropped blind); the reviewer runs a STRICT DROP-REGION
+    CLASSIFIER: every line before the first moved statement must classify as blank,
+    comment, or ONE destructure statement in one of exactly three known prettier
+    shapes (A one-line, B block '} = deps;', C wrapped '} =' + 'deps;'), else PROOF FAIL.
+  * lane prepends '  ' and compares lists; the reviewer asserts PER LINE that the
+    orig line starts with two spaces, orig[2:] == new BYTE-for-BYTE, the per-line
+    indent delta == 2, and blank<->blank both directions; any residue gets a difflib dump.
+  * lane checks a hardcoded STAYS list; the reviewer DERIVES the keeps-set from the
+    base file: every base useState/useRef binding that is a deps-interface key must
+    still be declared in App.tsx (regex-derived, nothing hardcoded).
+Reproduce: python3 state/evidence/REVIEW-APP-SPLIT-003K/reviewer_proof_003K.py f55b2739   (exit 0)
+
+================================================================================
+Section 1 output — reviewer_proof_003K.py f55b2739 (exit 0) — INDEPENDENT REVIEWER PROOF (different algorithm)
+base sha: f55b2739   (re-derived fresh at HEAD; lane runner NOT invoked)
+method: region-local lexical tokenizing + relative-depth closers +
+        strict drop-region classifier + per-line exact-indent dedent
+==============================================================================
+
+-- 0. carve sanity: closers found by lexical depth, then asserted exact --
+
+-- 1. per-handler byte-identity (strict classifier + per-line dedent) --
+  changeBudget               orig= 17 new-moved= 17 EXACT=True destructure=A(one-line) dropped=2
+  setStressMode              orig= 11 new-moved= 11 EXACT=True destructure=A(one-line) dropped=2
+  setGrammarLabelsSetting    orig= 13 new-moved= 13 EXACT=True destructure=A(one-line) dropped=2
+  loadProfilePrefs           orig= 10 new-moved= 10 EXACT=True destructure=C(wrapped '=deps') dropped=3
+  openSettings               orig= 12 new-moved= 12 EXACT=True destructure=B(block) dropped=11
+  refreshMicrophones         orig=  9 new-moved=  9 EXACT=True destructure=A(one-line) dropped=2
+  refreshOutputs             orig= 13 new-moved= 13 EXACT=True destructure=A(one-line) dropped=2
+  setMicSetting              orig=  1 new-moved=  1 EXACT=True destructure=A(one-line) dropped=2
+  pickPlaybackSetting        orig=  5 new-moved=  5 EXACT=True destructure=A(one-line) dropped=2
+  setRomajiSetting           orig=  1 new-moved=  1 EXACT=True destructure=A(one-line) dropped=2
+  setKanaKeyboardSetting     orig=  1 new-moved=  1 EXACT=True destructure=A(one-line) dropped=2
+  setExplainEnabledSetting   orig=  5 new-moved=  5 EXACT=True destructure=A(one-line) dropped=2
+  setExplainEndpointSetting  orig=  5 new-moved=  5 EXACT=True destructure=A(one-line) dropped=2
+  setExplainConsentSetting   orig=  5 new-moved=  5 EXACT=True destructure=A(one-line) dropped=2
+  moved body lines (orig, reviewer count): 108
+
+-- 2. intra-cluster call-rewrite census (quote every old->new pair) --
+  [OK ] ZERO intra-cluster call sites among the 14 base bodies => 0 old->new call rewrites mechanically forced, none shipped; the lane's 'no intra-cluster calls' claim INDEPENDENTLY CONFIRMED
+  kept-side call sites of the moved wrappers (primeSettingsReads -> refresh*): App.tsx lines [1272, 1280, 3162] (NOT rewritten: callees stay App-owned)
+
+-- 3. wrapper shape + argument mapping (same lexical carve) --
+  [OK ] wrapper changeBudget -> single delegation 'await runChangeBudget(settingsAudioWiringDeps, minutes);' (closer exact '  }')
+  [OK ] wrapper setStressMode -> single delegation 'await runSetStressMode(settingsAudioWiringDeps, mode);' (closer exact '  }')
+  [OK ] wrapper setGrammarLabelsSetting -> single delegation 'await runSetGrammarLabelsSetting(settingsAudioWiringDeps, on);' (closer exact '  }')
+  [OK ] wrapper loadProfilePrefs -> single delegation 'await runLoadProfilePrefs(settingsAudioWiringDeps, pid);' (closer exact '  }')
+  [OK ] wrapper openSettings -> single delegation 'await runOpenSettings(settingsAudioWiringDeps);' (closer exact '  }')
+  [OK ] wrapper refreshMicrophones -> single delegation 'await runRefreshMicrophones(settingsAudioWiringDeps);' (closer exact '  }')
+  [OK ] wrapper refreshOutputs -> single delegation 'await runRefreshOutputs(settingsAudioWiringDeps);' (closer exact '  }')
+  [OK ] wrapper setMicSetting -> single delegation 'await runSetMicSetting(settingsAudioWiringDeps, enabled);' (closer exact '  }')
+  [OK ] wrapper pickPlaybackSetting -> single delegation 'await runPickPlaybackSetting(settingsAudioWiringDeps, deviceId);' (closer exact '  }')
+  [OK ] wrapper setRomajiSetting -> single delegation 'await runSetRomajiSetting(settingsAudioWiringDeps, mode);' (closer exact '  }')
+  [OK ] wrapper setKanaKeyboardSetting -> single delegation 'await runSetKanaKeyboardSetting(settingsAudioWiringDeps, mode);' (closer exact '  }')
+  [OK ] wrapper setExplainEnabledSetting -> single delegation 'await runSetExplainEnabledSetting(settingsAudioWiringDeps, enabled);' (closer exact '  }')
+  [OK ] wrapper setExplainEndpointSetting -> single delegation 'await runSetExplainEndpointSetting(settingsAudioWiringDeps, baseUrl, model);' (closer exact '  }')
+  [OK ] wrapper setExplainConsentSetting -> single delegation 'await runSetExplainConsentSetting(settingsAudioWiringDeps, granted);' (closer exact '  }')
+
+-- 4. keeps-check DERIVED from base (not hardcoded) --
+  [OK ] all 20 base useState/useRef bindings that became deps are still declared in App.tsx  missing=[]
+     state/ref deps: budget, display, packSwitchGen, profileId, setBudget, setCanRouteOutput, setDisplay, setExplainSettings, setKanaKeyboard, setMicDevice, setMicDevices, setMicEnabled, setPlaybackDevice, setPlaybackOutputs, setRomajiMode, setRoute, setSettingsDeleteArmed, setSettingsError, setSettingsExportPath, setSettingsLoading
+     function deps (App-owned, read as values): applyPlan, inv, primeSettingsReads, saveSetting
+  [OK ] kept inline in App.tsx: 'async function saveSetting<T>('
+  [OK ] kept inline in App.tsx: 'function markSettingsSaved('
+  [OK ] kept inline in App.tsx: 'async function primeSettingsReads('
+  [OK ] kept inline in App.tsx: 'async function pickMicrophoneSetting('
+  [OK ] kept inline in App.tsx: '"set_microphone_device",'
+     deps keys not matching any base state binding: applyPlan, inv, primeSettingsReads, saveSetting
+
+-- 5. deps-bundle placement (003C TDZ) --
+  [OK ] every state/ref dep declared ABOVE the bundle  violators=[]
+     applyPlan: hoisted-function@App.tsx:318 (above bundle@1205)
+     inv: const@App.tsx:871 (above bundle@1205)
+     primeSettingsReads: hoisted-function@App.tsx:1259 (BELOW bundle@1205)
+     saveSetting: hoisted-function@App.tsx:1288 (BELOW bundle@1205)
+  [OK ] every const-declared dep above the bundle (function decls hoist anyway)  below=[]
+     bundle built at App.tsx:1205; settingsAudioWiringDeps used on 16 lines: [1201, 1205, 1233, 1238, 1246, 1252, 1256, 1273, 1281, 1304, 1316, 1320, 1326, 1333, 1336, 1339]
+  [OK ] no use in a hook-wiring context (no boot-path read of the bundle)  near hook calls: []
+
+-- 6. 003J type-only-deps trap --
+  [OK ] no eslint-disable directive in settings-audio-wiring.ts
+  [OK ] no 'typeof deps.' rewrite in settings-audio-wiring.ts
+  [OK ] no eslint-disable introduced into App.tsx by the code commit
+
+-- 7. import-pruning claim --
+     'listMicrophones' current App.tsx lines: none
+     'listOutputs' current App.tsx lines: none
+     'after' occurrences in App.tsx:
+       232: after,
+       454: // drift when the plan is re-planned after each activity. It lives in a 
+       467: // planSessionRef after each activity (the refreshed plan is a new plan)
+       662: // the nav (.routes::after); its x/width are measured from the active ta
+       669: // after the first render (the profile chooser renders without routeNav;
+       887: // Progress is visited. Placed after `inv` (TDZ: boot effects may read t
+       908: // per render right after the probe slice so every referenced binding is
+       938: // K-63: these reads used to be awaited one after another, each landing 
+       1191: // built per render after every referenced binding is in scope, and thes
+       1266: // K-64: names exist only after the browser has granted microphone acces
+       1579: // home header/Today wiring slice. Built per render right after every
+       1604: // wiring slice. Built per render right after every referenced binding i
+       1606: // functions above, which fire from handlers well after render, and afte
+       2011: // plain render values + setters, built once per render after every
+       2118: // wiring slice in ./app/onboarding-wiring. Built per render right after
+       2187: // built per render after every referenced binding is in scope, and thes
+  [OK ] 'after' has no call-site use left in App.tsx
+  [OK ] module imports after/listMicrophones/listOutputs itself
+
+-- 8. family ranking re-measured at base (statement lines) --
+  settings/audio-device(15)        stmt= 107  all-body-lines= 113   changeBudget=15/17 setStressMode=9/11 setGrammarLabelsSetting=13/13 loadProfilePrefs=9/10 openSettings=11/12 refreshMicrophones=9/9 refreshOutputs=13/13 setMicSetting=1/1 pickPlaybackSetting=5/5 setRomajiSetting=1/1 setKanaKeyboardSetting=1/1 setExplainEnabledSetting=5/5 setExplainEndpointSetting=5/5 setExplainConsentSetting=5/5 pickMicrophoneSetting=5/5
+  progress+writing                 stmt=  94  all-body-lines= 103   openProgress=28/34 openWriting=35/35 submitWriting=20/23 showWritingHint=11/11
+  placement                        stmt=  92  all-body-lines=  96   openPlacement=45/49 nextPlacement=28/28 answerPlacement=19/19
+  kanji                            stmt=  76  all-body-lines=  76   openKanji=12/12 startKanji=19/19 chooseKanji=17/17 nextKanji=28/28
+  shadowing                        stmt=  46  all-body-lines=  49   openShadowing=11/11 shadowClipUrl=17/20 playShadowModel=9/9 playShadowWord=9/9
+  pack/catalog switchLearning      stmt=  86  all-body-lines=  88   switchLearning=86/88
+  openMode                         stmt=  32  all-body-lines=  32   openMode=32/32
+  (lane ranking counts ALL body lines incl comments/blank: settings/audio 113 > progress+writing 103 > placement 96 > pack/catalog 88 > kanji 76 > shadowing 49)
+
+-- 9. pickMicrophoneSetting exclusion claim (re-measured + live prettier probe) --
+  body lines=5; true joined single line = 97 chars (at module indent 99)
+  [OK ] live prettier REFORMATS the byte-identity dedent candidate (differs from the candidate) -> no prettier-stable byte-identical dedent exists for this body; the inline exclusion is JUSTIFIED:
+      --- 
+      +++ 
+      @@ -4,10 +4,6 @@
+       ): Promise<void> {
+         const { profileId, saveSetting, setMicDevice } = deps;
+       
+      -  await saveSetting<string | null>(
+      -    "set_microphone_device",
+      -    { profileId, deviceId },
+      -    setMicDevice,
+      -  );
+      +  await saveSetting<string | null>("set_microphone_device", { profileId, deviceId }, setMicDevice);
+       }
+       
+  [OK ] pickMicrophoneSetting body byte-UNCHANGED in App.tsx (nothing touched there)
+
+-- 10. engine-command accounting (independent direction) --
+  auto                       App base=3 now=2 moved-out(module)=1 -> OK
+  function                   App base=3 now=2 moved-out(module)=1 -> OK
+  get_kana_keyboard          App base=1 now=0 moved-out(module)=1 -> OK
+  get_microphone_device      App base=1 now=0 moved-out(module)=1 -> OK
+  get_microphone_enabled     App base=1 now=0 moved-out(module)=1 -> OK
+  get_playback_device        App base=1 now=0 moved-out(module)=1 -> OK
+  get_romaji_mode            App base=1 now=0 moved-out(module)=1 -> OK
+  practice_plan              App base=1 now=0 moved-out(module)=1 -> OK
+  set_display_settings       App base=2 now=0 moved-out(module)=2 -> OK
+  set_explain_consent        App base=1 now=0 moved-out(module)=1 -> OK
+  set_explain_settings       App base=2 now=0 moved-out(module)=2 -> OK
+  set_kana_keyboard          App base=1 now=0 moved-out(module)=1 -> OK
+  set_microphone_enabled     App base=1 now=0 moved-out(module)=1 -> OK
+  set_playback_device        App base=1 now=0 moved-out(module)=1 -> OK
+  set_romaji_mode            App base=1 now=0 moved-out(module)=1 -> OK
+  settings                   App base=6 now=5 moved-out(module)=1 -> OK
+  [OK ] per-string count accounting: App.tsx lost EXACTLY the moved occurrences (every quoted token in a moved body; nothing leaked back inline)
+
+RESULT: INDEPENDENT REVIEWER PROOF PASSED (14/14 byte-identical under strict classification; all side-checks green)
+
+
+================================================================================
+Section 2 — HAND-AUDIT: openSettings (independent of both scripts; quoted verbatim)
+--------------------------------------------------------------------------------
+OLD  App.tsx @ f55b2739, body of `async function openSettings()` (12 lines):
+    setRoute("settings");
+    setSettingsError(null);
+    setSettingsExportPath(null);
+    setSettingsDeleteArmed(false);
+    if (!inv || !profileId) return;
+    // FEEL-LOADING-001: six reads, no signal, until now.
+    setSettingsLoading(true);
+    try {
+      await primeSettingsReads();
+    } finally {
+      setSettingsLoading(false);
+    }
+NEW  apps/desktop/src/app/settings-audio-wiring.ts:142-166, runOpenSettings:
+  signature + block-shape(B) destructure of EXACTLY the 8 free identifiers of the old
+  body {inv, primeSettingsReads, profileId, setRoute, setSettingsDeleteArmed,
+  setSettingsError, setSettingsExportPath, setSettingsLoading} + blank line, then:
+  setRoute("settings");
+  setSettingsError(null);
+  setSettingsExportPath(null);
+  setSettingsDeleteArmed(false);
+  if (!inv || !profileId) return;
+  // FEEL-LOADING-001: six reads, no signal, until now.
+  setSettingsLoading(true);
+  try {
+    await primeSettingsReads();
+  } finally {
+    setSettingsLoading(false);
+  }
+Line-for-line: 12 -> 12, every new line = the old line minus exactly 2 leading spaces
+(verified by eye here and mechanically for all 14 by Section 1). primeSettingsReads is
+carried in deps (it stays in App.tsx), so no call rewrite was needed. Wrapper at
+App.tsx now: `async function openSettings() { await runOpenSettings(settingsAudioWiringDeps); }`.
+
+Section 3 — INTRA-CLUSTER CALL-REWRITE CENSUS (the card's tolerance)
+--------------------------------------------------------------------------------
+The reviewer proof scanned all 14 base bodies for call sites of ANY of the 15 family
+members: ZERO occurrences. Consequence: 0 old->new call rewrites were mechanically
+forced and none shipped — there is nothing to quote. The lane's docstring claim
+"This slice has no intra-cluster calls" is INDEPENDENTLY CONFIRMED. The kept-side
+sibling calls primeSettingsReads -> refreshMicrophones()/refreshOutputs() were
+correctly NOT rewritten (the wrappers keep those names in App.tsx).
+
+Section 4 — MEASURED RANKING RE-DERIVED (pick-by-measurement audit)
+--------------------------------------------------------------------------------
+The reviewer re-measured every family the lane's ranking lists, at f55b2739, with the
+lane's own metric (ALL body lines) AND a stricter statements-only metric, using the
+reviewer's independent extractor. All-body-lines column (lane number -> reviewer):
+  settings/audio-device(15) 113 -> 113   [picked; 108 moved + 5 excluded pickMicrophoneSetting]
+  progress+writing          103 -> 103   placement 96 -> 96   pack/catalog switchLearning 88 -> 88
+  kanji 76 -> 76   shadowing 49 -> 49   openMode 32 -> 32
+Statements-only metric agrees on the ordering (107 > 94 > 92 > 86 > 76 > 46 > 32).
+=> settings/audio-device is the largest still-pure-move cluster under BOTH metrics at
+   the lane's own base; the pick follows the measurement. The stale planner numbers
+   (progress+writing 111) were correctly NOT trusted.
+
+Section 5 — pickMicrophoneSetting EXCLUSION: live prettier probe
+--------------------------------------------------------------------------------
+Reviewer computed the true joined single-line form: 97 chars (99 at module indent 2)
+— reproduces the lane's "99 chars inside printWidth 100" exactly. Stronger than the
+arithmetic: the reviewer fed the exact byte-identity dedent candidate (run-function
+signature + destructure + body minus 2 spaces) to the project's own prettier
+(npx prettier --stdin-filepath probe.ts) — prettier JOINS the call into one line:
+  -  await saveSetting<string | null>(
+  -    "set_microphone_device",
+  -    { profileId, deviceId },
+  -    setMicDevice,
+  -  );
+  +  await saveSetting<string | null>("set_microphone_device", { profileId, deviceId }, setMicDevice);
+=> no prettier-stable byte-identical dedent exists for that body; keeping it inline is
+   the ONLY choice that preserves both the contract and fmt:check. The inline body is
+   byte-UNCHANGED base->now (reviewer-diffed). Exclusion measured, not assumed.
+
+Section 6 — LANE-TIER GATE RE-RUNS AT HEAD (unpiped, RCs recorded; HEAD==code-commit
+           for every reviewer-relevant path — see Section 0)
+--------------------------------------------------------------------------------
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+TSC_RC=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/App.tsx src/app/settings-audio-wiring.ts src/loading-feel.test.tsx
+ESLINT_RC=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/App.tsx src/app/settings-audio-wiring.ts src/loading-feel.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+PRETTIER_RC=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  87 passed (87)
+      Tests  747 passed (747)
+   Start at  06:25:22
+   Duration  13.05s (transform 55%, tests 22%, environment 13%, import 10%)
+
+  Transform  |node| transforming modules took 13.03s · 62% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+VITEST_RC=0
+ALL_DONE rc=0
+
+--- targeted named run of the moved surface (default dot reporter hides names; the
+    card demands the moved-surface tests among the NAMES run) ----------------------
+$ npx vitest run --reporter=verbose src/loading-feel.test.tsx src/journeys/settings-prime.journey.tsx
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 skeleton primitives (styles.css) > a pulse-named breathing keyframe exists (motion-budget legal) 1ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 skeleton primitives (styles.css) > .skeleton-row is a surface-sunk block that breathes 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 skeleton primitives (styles.css) > .skeleton-list stacks rows 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 skeleton primitives (styles.css) > Progress reservations exist with explicit min-heights 1ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 skeleton primitives (styles.css) > skeleton rows vary width so the placeholder reads as content, not a bar 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 My Words loading state > while loading, skeleton rows stand in and the stale list is hidden 6ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 My Words loading state > when not loading, the real list renders as before 1ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 Settings loading, saved tick, install pending > a loading prime announces itself with skeleton rows instead of populating silently 2ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 Settings loading, saved tick, install pending > a successful toggle shows the quiet Saved tick as a live status 1ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 Settings loading, saved tick, install pending > no tick renders when nothing was just saved 2ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 Settings loading, saved tick, install pending > the installing model's button reads Installing, is disabled, and marks aria-busy 1ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 Settings loading, saved tick, install pending > sibling model buttons disable while ANY install is in flight 1ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 pair result is styled with live semantics > success renders a notice with a polite live region 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 pair result is styled with live semantics > failure renders an alert with assertive semantics 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 pair result is styled with live semantics > the Pair request itself is single-flight: guard + disabled button in source 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 App container wires the loading flags > openWords primes with wordsLoading and finally clears it 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 App container wires the loading flags > openSettings primes with settingsLoading and finally clears it 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 App container wires the loading flags > the Progress route swaps in the reserved skeleton shell while loading 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 App container wires the loading flags > a speech install marks the model installing around the IPC call 0ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 App container wires the loading flags > the six Settings setters mark a saved tick on success 1ms
+ ✓ |node| src/loading-feel.test.tsx > FEEL-LOADING-001 App container wires the loading flags > placement first fetch is single-flight and shows a pending label 0ms
+ ✓ |dom| src/journeys/settings-prime.journey.tsx > Settings priming survives a single failed read (sweep finding 20) > a speech-catalogue failure leaves the pack rows and pickers populated 97ms
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+
+Both re-pinned FEEL-LOADING-001 tests ran under their names and passed:
+  "openSettings primes with settingsLoading and finally clears it"
+  "the six Settings setters mark a saved tick on success"
+and the journey that drives the moved surface:
+  settings-prime.journey.tsx > "a speech-catalogue failure leaves the pack rows and pickers populated"
+
+================================================================================
+Section 7 — validate_handoff re-run at HEAD (ledger hygiene)
+--------------------------------------------------------------------------------
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14510 data files checked)
+
+(exit 0 — the tail lines above show 3 optional-task WARNs at HEAD. At the lane's close
+(2affb96a) the run legitimately printed 1 (STORY-LISTEN-001) exactly as gates.log
+claims: the planner commit 45097e5c, which lands AFTER 2affb96a, added the
+`required_for_desktop_1_0: false` ROADMAP flags that turn ADV-001/WEB-001 into WARNs.
+git log 2affb96a..HEAD -- tasks/ROADMAP.yaml tools/validate_handoff.py shows only
+45097e5c; exit 0 and zero FAILs identical. The lane's claim was true at close.)
+
+Section 8 — INVENTORY SWEEP: hooks/state/refs/functions base -> now
+--------------------------------------------------------------------------------
+$ python3 (regex inventory of every useState/useRef/useMemo/useCallback/function decl
+  in apps/desktop/src/App.tsx, f55b2739 vs now):
+    hooks/refs/consts/funcs LOST base->now: NONE
+    hooks/refs/consts/funcs GAINED base->now: NONE
+Every hook and every binding name the family used is still declared in App.tsx; the
+moved bodies left no binding behind and nothing new appeared (the deps bundle and
+run-imports are object/identifier changes, not declarations of game state).
+'after' survives in App.tsx ONLY via the independent re-export block
+`export { after, ... } from "./app/primitives"` (line ~232) — sibling importers
+(App.test.tsx etc.) untouched; listMicrophones/listOutputs appear in App.tsx NOWHERE.
+
+Section 9 — 003J TRAPS AUDITED
+--------------------------------------------------------------------------------
+(1) type-only-deps eslint-disable: this slice ships ZERO eslint-disable directives
+    (grep across settings-audio-wiring.ts and the App.tsx diff: none) because no dep
+    is read only in a type position (every interface member is a plain value type;
+    the 003J typeof-cast pattern never appears). The trap was correctly NOT triggered;
+    no `typeof deps.X` rewrite exists anywhere. eslint re-run at HEAD: 0 errors.
+(2) superseded-pin re-pin: the two FEEL-LOADING-001 source pins were re-pinned in the
+    SAME commit 989c8493 (loading-feel.test.tsx is part of the code commit), to the
+    003H wrapper+new-location shape. Strength audit by reading the diff: pin 1 keeps
+    BOTH setSettingsLoading(true)/(false) assertions at the body's new location and
+    ADDS a wrapper-delegation assertion (strictly stronger). Pin 2 keeps pickMicro-
+    phoneSetting's inline pin untouched, adds wrapper-delegation assertions for the
+    four moved setters, and asserts the routing invariant at each body's new
+    location with `toContain("saveSetting<")` — a STRICTER substring than the old
+    `toContain("saveSetting")` (demands the generic call form). No assertion was
+    weakened, no pin deleted; the "six Settings setters" loop still covers all six.
+(3) destructure-shape pitfall (003I): the strict classifier saw shape A x12,
+    shape B x1 (openSettings), shape C x1 (loadProfilePrefs — the exact third shape
+    the lane's log describes prettier forcing). All handled; none required tolerance.
