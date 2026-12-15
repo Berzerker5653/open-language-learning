@@ -112,3 +112,18 @@ Served ru.sent.cp.p34.wav bytes are now sha 832517128a93… (153644 B, v2), supe
 5c3860c3… (119084 B, rejected). They ride the pending owner-gated ru 0.5.7 publish (O-05 /
 REL-001 row) together with the parent's drill clip and the RU/JA supply lanes. Nothing published,
 no tag, no version bump.
+
+--- LEDGER PROVENANCE CORRECTION (2026-12-14 22:05 MST, append-only) ---
+The ledger trio (ROADMAP card + execution_scope.optional_tasks entry + task-state record +
+KANBAN row) was staged lane-scoped per this card but landed on main inside the sibling lane's
+commit 872c6e4b ("evidence(FIX-M1-CONTENT-RU-001)") — that worker's git add of the shared
+ledger files swept this card's staged content (documented sibling-sweep hazard in
+lts-concurrent-lane-commits; shared main is never rewritten for labeling). Measured proof the
+hunks are byte-exact in that commit: git show 872c6e4b -- state/task-state.json tasks/KANBAN.md
+adds exactly one "FIX-RU-STRESS-STOIT-COST-002" record + the one "ru-stress-stoit-cost-2" row,
+and git show 872c6e4b -- tasks/ROADMAP.yaml adds "- id: FIX-RU-STRESS-STOIT-COST-002".
+Card lane commit = 0fa71710 (manifest row + evidence). Ledger content = 872c6e4b.
+After that sweep, this card's record/row were re-merged INTO the dirty worktree files
+(additive; RU-003 + FIX-M1 records preserved) so the sibling lanes' next commits cannot drop
+them. tools/validate_handoff.py --require-explicit-ledger-records on the merged tree:
+PASSED (pre-existing WARNs only; 14494 data files checked).
