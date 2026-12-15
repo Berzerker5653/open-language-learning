@@ -63,3 +63,70 @@ CONTENT-SUPPLY-RU-003 WIP excluded), system/venv python, no cargo (cargo legs pe
 unit lts-p3436-gates journal above, rc=0 lines recorded):
 
 == RUN 2 FULL BATTERY (isolated worktree HEAD + lane files; PIPESTATUS-recorded rc, unit lts-p3436b-gates) ==
+
+== RUN 3 CLEAN-HEAD BATTERY (board t_868ecd22 run 577, 2026-12-15, isolated worktree at HEAD 933c3c9a, lane fully landed there; .venv python; CARGO_TARGET_DIR shared) ==
+-- validate_handoff --require-explicit-ledger-records
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7578 data files checked)
+RC(validate_handoff)=0
+-- langpack validate
+info[media_item_without_reading] media/manifest.jsonl: 3984 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+validate(scaffold): 0 error(s), 0 warning(s)
+RC(langpack_validate)=0
+-- langpack lint
+info[media_item_without_reading] media/manifest.jsonl: 3984 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+lint: 0 error(s), 0 warning(s)
+RC(langpack_lint)=0
+-- langpack test
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+RC(langpack_test)=0
+-- desktop russian
+
+error: could not compile `lts-desktop` (lib test) due to 1 previous error
+RC(desktop_russian)=101
+-- desktop install
+
+error: could not compile `lts-desktop` (lib test) due to 1 previous error
+RC(desktop_install)=101
+-- qa_stories
+       WARN  stress_unverified: ['сидит']
+
+20 stories, 0 FAIL: []
+RC(qa_stories)=0
+-- stress-paradigm
+tokens checked: 6062  {'SUPPORTED': 5354, 'UNVERIFIED': 620, 'SUSPECT': 48, 'VERIFIED': 40}
+gate OK: 0 new violations (0 allowlisted)
+RC(stress_paradigm)=0
+P3436C-GATES-END run3
+
+== RUN 3b DESKTOP LEGS RE-RUN (same run 577; desktop legs above rc=101 root-caused to missing gitignored apps/desktop/dist for tauri::generate_context!() — environmental, not content; dist hardlinked from main tree, identical HEAD bytes) ==
+-- desktop russian
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate has been running for over 60 seconds
+..
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 89.35s
+
+RC(desktop_russian)=0
+-- desktop install
+
+test result: FAILED. 15 passed; 7 failed; 1 ignored; 0 measured; 257 filtered out; finished in 2.76s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`
+RC(desktop_install)=101
+P3436C-GATES-END run3b
+
+== RUN 3c DESKTOP LEGS, ALL-PACK MEDIA (run 3b root cause complete: install tests exercise EVERY bundled pack incl. japanese — 'no generated audio present' from empty ja media in worktree, env again not content; now hardlink every languages/*/media wav set with per-manifest id consistency) ==
+consistency: dropped 177 disk wavs not in their HEAD manifests (uncommitted sibling WIP)
+-- desktop russian
+..
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 102.62s
+
+RC(desktop_russian)=0
+-- desktop install
+.......
+test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 257 filtered out; finished in 206.43s
+
+RC(desktop_install)=0
+P3436C-GATES-END run3c

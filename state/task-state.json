@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15T14:33:23-06:00",
   "active_task": null,
   "tasks": {
     "REVIEW-APP-SPLIT-003K": {
@@ -26,9 +26,9 @@
     },
     "FIX-M1-CANARY-P34-P36-001": {
       "status": "blocked",
-      "attempts": 2,
-      "updated": "2026-12-14T23:45:00-07:00",
-      "notes": "Owner text-canary 2026-12-14 (FIX-M1-CONTENT-RU-001 round): p34+p36 BAD -> rewritten per owner words (p34 «Ско́лько сто́ит бу́лка хле́ба?» cost verb сто́ит kept per approved drill GOOD@20:21, card-body стои́т note flagged as transcription error; p36 «Откры́тый рынок открыва́ется у́тром.»). BOSGAME re-bake, qa-asr 2/2 PASS segmentation-clean, words sidecar re-timed, lane gate battery green (validate/lint 0/0 after sibling-orphan exclusion). Contract: state/notes/FIX-M1-CANARY-P34-P36-001.md; board t_868ecd22. Run 2 (board retry): run-560 battery rc=0 lines proven non-evidence (python legs piped through tail; validate_handoff/qa_stories red when actually exercised). Fixed: ROADMAP card schema (acceptance array, required_for_desktop_1_0:false, optional_tasks); lexicon coverage rows ru.lex.shopping.bulk + ru.lex.shopping.otkryvatsya (derive-ru-forms paradigms, zalizniak-CORROBORATED/ru.wiktionary stress) + unit 070 claims; drill audio: otkryvatsya qwen3 gate 0.91, bulk route-changed to piper ru_RU-ruslan-medium after systematic qwen garble (4 rerolls, bestof, documented; shipped verdict 1.00x2 «Булка.»). Full battery re-run in isolated HEAD+lane worktree by controller; results appended to gates.log.",
+      "attempts": 3,
+      "updated": "2026-12-15T14:33:23-06:00",
+      "notes": "Owner text-canary 2026-12-14 (FIX-M1-CONTENT-RU-001 round): p34+p36 BAD -> rewritten per owner words (p34 «Ско́лько сто́ит бу́лка хле́ба?» cost verb сто́ит kept per approved drill GOOD@20:21, card-body стои́т note flagged as transcription error; p36 «Откры́тый рынок открыва́ется у́тром.»). BOSGAME re-bake, qa-asr 2/2 PASS segmentation-clean, words sidecar re-timed, lane gate battery green (validate/lint 0/0 after sibling-orphan exclusion). Contract: state/notes/FIX-M1-CANARY-P34-P36-001.md; board t_868ecd22. Run 2 (board retry): run-560 battery rc=0 lines proven non-evidence (python legs piped through tail; validate_handoff/qa_stories red when actually exercised). Fixed: ROADMAP card schema (acceptance array, required_for_desktop_1_0:false, optional_tasks); lexicon coverage rows ru.lex.shopping.bulk + ru.lex.shopping.otkryvatsya (derive-ru-forms paradigms, zalizniak-CORROBORATED/ru.wiktionary stress) + unit 070 claims; drill audio: otkryvatsya qwen3 gate 0.91, bulk route-changed to piper ru_RU-ruslan-medium after systematic qwen garble (4 rerolls, bestof, documented; shipped verdict 1.00x2 «Булка.»). Full battery re-run in isolated HEAD+lane worktree by controller; results appended to gates.log. Run 3 (2026-12-15): lane bytes/ledger already landed in HEAD via RU-003 takeover c5692a46/6534dbfa (00:25, documented in its landing note; card kept blocked). Clean-HEAD controller battery at isolated worktree 933c3c9a: validate_handoff rc=0, langpack_validate rc=0, langpack_lint rc=0, langpack_test rc=0, desktop_russian rc=0, desktop_install rc=0, qa_stories rc=0, stress_paradigm rc=0 — all green. Shipped-bytes re-verified on disk (full sha256: p34 d9c67e74.. 169004 B, p36 df9a379e.. 122924 B == manifest rows == audition copies). Audition-kit evidence triage commit f6814b00. Still OPEN: owner ear-gate at http://127.0.0.1:8793/ (unit lts-canary-p3436), verdicts.jsonl empty.",
       "evidence": [
         "state/evidence/FIX-M1-CANARY-P34-P36-001/gates.log",
         "state/evidence/FIX-M1-CANARY-P34-P36-001/asr-rebake.jsonl",
@@ -5091,5 +5091,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-14T12:56:38-07:00"
+  "updated_at": "2026-12-15T14:33:23-06:00"
 }
