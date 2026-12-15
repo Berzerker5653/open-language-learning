@@ -3,7 +3,7 @@
   "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
-    "CONTENT-SUPPLY-JA-003":     {
+    "CONTENT-SUPPLY-JA-003": {
       "status": "ready",
       "attempts": 0,
       "updated": "2026-12-14",
@@ -12,7 +12,7 @@
         "state/notes/CONTENT-SUPPLY-JA-003.md"
       ]
     },
-    "CONTENT-SUPPLY-RU-003":     {
+    "CONTENT-SUPPLY-RU-003": {
       "status": "ready",
       "attempts": 0,
       "updated": "2026-12-14",
@@ -21,16 +21,18 @@
         "state/notes/CONTENT-SUPPLY-RU-003.md"
       ]
     },
-    "APP-SPLIT-003J":     {
-      "status": "ready",
-      "attempts": 0,
+    "APP-SPLIT-003J": {
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-14",
-      "notes": "READY 2026-12-14 planner pass - tenth budgeted pure-move slice of the parked APP-SPLIT-001 residual (parent stays triage, do NOT promote). App.tsx measured 3592 lines at 076b23d9 (5336 at parent open; 003A-I shipped nine slices). Pick by measurement at the worker's own base, wiring clusters only, never the JSX body; byte-identity proven by a committed proof runner per the 003I precedent. Contract: state/notes/APP-SPLIT-003J.md. Board card lts-APP-SPLIT-003J.",
+      "notes": "DONE 2026-12-14 worker runs (board t_802ce392; run 1 timed_out at the iteration cap after carving the slice + banking the proof runner with a MISMATCH proof, run 2 closed it). Tenth budgeted pure-move slice of the parked APP-SPLIT-001 residual: the story/reader family (openReading, openStory, playSentenceClip, playStoryAudio, openStoryWordCard, playStoryWordAudio, closeStoryWordCard) moved to apps/desktop/src/app/story-wiring.ts behind StoryWiringDeps; App.tsx keeps every hook, all reader state slots/refs and one delegating hoisted wrapper per handler; reader JSX untouched. All 7 bodies byte-identical modulo dedent + deps destructure (state/evidence/APP-SPLIT-003J/verify_pure_move.py at base 9da48d8d, 7/7 exact + ws); run-1 mismatch was a typeof deps.X cast letting prettier re-wrap one line, resolved by destructuring the two type-only-read deps with narrow lint directives inside the proof carve's drop region (bodies got strictly closer to the originals; proof tolerance not widened). 003C TDZ rule honored: bundle at App.tsx:2396, earliest full-scope point (playBlobUrl from the capture wiring above); no boot effect reads it. No source-text pin covered the moved handlers (test tree swept); src/journeys/content-confirm.journey.tsx drives the moved reader surface and passes. App.tsx 3592 -> 3521 lines (-71). Gates: tsc exit 0; full desktop vitest 87 files / 747 tests one checkpoint (identical counts to the 003I baseline); eslint + prettier clean; no Rust touched. Code 4f516103; evidence 0f566844.",
       "evidence": [
-        "state/notes/APP-SPLIT-003J.md"
-      ]
+        "state/evidence/APP-SPLIT-003J/gates.log",
+        "state/evidence/APP-SPLIT-003J/pure-move-proof.txt"
+      ],
+      "summary": "Story/reader wiring slice extracted pure-move from App() into apps/desktop/src/app/story-wiring.ts (7 handlers behind StoryWiringDeps; App.tsx keeps every hook). App.tsx 3592 -> 3521 lines; 7/7 moved bodies proven byte-identical modulo the deps plumbing; tsc clean; vitest 87 files / 747 tests (reader journey included)."
     },
-    "REVIEW-FIX-SEC-AUDIT-SERDE-001":     {
+    "REVIEW-FIX-SEC-AUDIT-SERDE-001": {
       "status": "ready",
       "attempts": 0,
       "updated": "2026-12-14",
