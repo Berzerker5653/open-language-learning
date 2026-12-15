@@ -33,6 +33,10 @@ const onboardingWiring = readFileSync(
   repoRoot + "apps/desktop/src/app/onboarding-wiring.ts",
   "utf8",
 );
+const settingsAudioWiring = readFileSync(
+  repoRoot + "apps/desktop/src/app/settings-audio-wiring.ts",
+  "utf8",
+);
 
 function ruleBody(selector: string): string {
   const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -255,8 +259,14 @@ describe("FEEL-LOADING-001 App container wires the loading flags", () => {
   });
 
   it("openSettings primes with settingsLoading and finally clears it", () => {
-    const fn = /async function openSettings\(\) \{[\s\S]*?\n {2}\}/.exec(appTsx);
-    expect(fn, "openSettings must exist").not.toBeNull();
+    // APP-SPLIT-003K: App keeps the hoisted wrapper; the body (and the
+    // FEEL-LOADING-001 settingsLoading discipline) lives in
+    // ./app/settings-audio-wiring — asserted at its new location, same strength.
+    const wrapper = /async function openSettings\(\) \{[\s\S]*?\n {2}\}/.exec(appTsx);
+    expect(wrapper, "openSettings wrapper must exist").not.toBeNull();
+    expect(wrapper![0]).toContain("runOpenSettings(settingsAudioWiringDeps)");
+    const fn = /export async function runOpenSettings\([\s\S]*?\n\}/.exec(settingsAudioWiring);
+    expect(fn, "runOpenSettings must exist").not.toBeNull();
     expect(fn![0]).toContain("setSettingsLoading(true)");
     expect(fn![0]).toContain("setSettingsLoading(false)");
   });
@@ -291,16 +301,30 @@ describe("FEEL-LOADING-001 App container wires the loading flags", () => {
     const helper = /async function saveSetting<T>\([\s\S]*?\n {2}\}/.exec(appTsx);
     expect(helper, "saveSetting helper must exist").not.toBeNull();
     expect(helper![0], "saveSetting must confirm the save").toContain("markSettingsSaved()");
-    for (const setter of [
-      "setMicSetting",
-      "pickMicrophoneSetting",
-      "pickPlaybackSetting",
-      "setRomajiSetting",
-      "setKanaKeyboardSetting",
-    ]) {
+    // APP-SPLIT-003K: four of these setters moved to ./app/settings-audio-wiring
+    // (App keeps the delegating wrapper); pickMicrophoneSetting stays inline in
+    // App.tsx. The "routes through saveSetting" invariant is asserted at each
+    // setter's own location, same strength.
+    for (const setter of ["pickMicrophoneSetting"]) {
       const fn = new RegExp(`async function ${setter}\\([\\s\\S]*?\\n  \\}`).exec(appTsx);
       expect(fn, `${setter} must exist`).not.toBeNull();
       expect(fn![0], `${setter} must route through saveSetting`).toContain("saveSetting");
+    }
+    for (const setter of [
+      "setMicSetting",
+      "setRomajiSetting",
+      "setKanaKeyboardSetting",
+      "pickPlaybackSetting",
+    ]) {
+      const run = "run" + setter.charAt(0).toUpperCase() + setter.slice(1);
+      const wrapper = new RegExp(`async function ${setter}\\([\\s\\S]*?\\n  \\}`).exec(appTsx);
+      expect(wrapper, `${setter} wrapper must exist`).not.toBeNull();
+      expect(wrapper![0], `${setter} must delegate`).toContain(run + "(settingsAudioWiringDeps");
+      const body = new RegExp(`export async function ${run}\\([\\s\\S]*?\\n\\}`).exec(
+        settingsAudioWiring,
+      );
+      expect(body, `${run} must exist`).not.toBeNull();
+      expect(body![0], `${setter} must route through saveSetting`).toContain("saveSetting<");
     }
     // selectSpeechModel inlines its own IPC call (distinct model-selection
     // path, not the profile settings family), so it carries the confirm
