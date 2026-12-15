@@ -98,6 +98,29 @@ Scripts on bosgame md5-identical to repo (`generate-pack-audio.py` 07f8a24b…,
 wav + manifest row ok). Smoke id already has its manifest row on bosgame.
 Chain script: `bosgame:~/ja4-chain.sh`.
 
+## RUN 2 STATUS (2026-12-15 ~08:00 MST) — chain2 ACTIVE on BOSGAME, do NOT start a third bake
+
+Run-1 chain OOM-killed 07:15 MST (kernel OOM, Mem peak 25.9G with gufo live; 3 orphan
+qwen3-tts-worker.py leaked ~25G; orphans died by 07:56). Key mechanics learned:
+`generate-pack-audio.py` writes the manifest EXACTLY ONCE at the end of the run, so the
+119 run-1 wavs have NO manifest rows, and `reusable()` requires a prior row — a relaunched
+bake therefore RE-SYNTHESIZES all 194 shard ids fresh (verified: `[gen]` lines only, no
+reuse markers, wavs rewriting live). This is the clean path: the fresh chain writes one
+complete manifest at end; all sup4 rows are single-generation. `targets()` scans
+sentences/ BEFORE lexicon/ — early progress is sentences, lex comes second.
+
+Chain2: `ssh bosgame`, unit `lts-ja4-chain2` (launched 07:57:27 MST, script
+`~/ja4-chain2.sh` = same as ja4-chain.sh with `--jobs 2` — jobs 3 is NOT safe against the
+live gufo engine at current load; 2 workers ≈ 18G, gufo ≈ 76G, host 124G). Logs
+`~/ja4-bake.log` (run-1 log preserved at `~/ja4-bake.log.run1`), `~/ja4-asr.log` /
+`~/ja4-asr.jsonl` (auto-chained after bake; ASR jsonl did NOT exist before this run).
+Observed rate jobs-2 ≈ 22-26 s/clip ≈ 5.5/min → bake done ~08:32, ASR (~195 ids, 8
+workers) done ~08:50. kaimin2 bakes too (it is in ~/ja4-ids.txt); the copy-back helper
+`state/evidence/CONTENT-SUPPLY-JA-004/copyback-ja4.py` derives the merge contract from the
+LOCAL shards (194 ids, kaimin2 absent), verifies sha + production duration_cap per row,
+rsyncs additively, appends manifest rows atomically, and `--sweep` proves
+zero-wav-without-row. Steps 2+ of the RESUME RECIPE above apply unchanged.
+
 ## RESUME RECIPE (run 2)
 
 0. POST-AUTHORING FIXES (run 1 tail, langpack early signal): `cargo test -p
