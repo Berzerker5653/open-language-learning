@@ -4,6 +4,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/tauri-env.sh
 
+# FIX-CI-DRIFT-GUARD-001 (review 2026-12-15 §3): fail loud on step-inventory
+# drift between this mirror and .github/workflows before any heavy stage runs -
+# both directions and orphans. Stdlib-only, runs under any host python3.
+echo "== CI: step inventory =="
+python3 scripts/check_ci_step_inventory.py
+
+# FIX-CI-DRIFT-GUARD-001: these two rust-static bash gates run in CI but the
+# local mirror never ran them (CI->local drift); mirrored at CI's position.
+echo "== scripts: staging script regression tests =="
+./scripts/test-stage-aligner-sidecar.sh
+./scripts/test-stage-pack-bundle.sh
+
 echo "== rust: format =="
 cargo fmt --all --check
 
@@ -65,6 +77,13 @@ for pack in examples/eo-community examples/ar-ma; do
   cargo run -q -p lts-langpack-cli -- test             "$pack"
 done
 
+# FIX-CI-DRIFT-GUARD-001: orphaned packaging-script regression tests (ran in
+# no enumeration). Hermetic ar+tar fixtures; test-finalize-appimage.sh skips
+# itself (exit 0) on hosts without gcc/linuxdeploy/sysroot WebKit.
+echo "== packaging: finalize script regression tests =="
+./scripts/test-finalize-deb.sh
+./scripts/test-finalize-appimage.sh
+
 echo "== web: dependency runner =="
 # CI uses pnpm (packageManager pin + pnpm-lock.yaml). A host without pnpm can run
 # the same checks through npm against an already-prepared root node_modules — but
@@ -111,33 +130,66 @@ for stage in fmt:check typecheck lint test build; do
 done
 
 echo "== schemas/handoff =="
-if [ ! -d .venv ]; then
-  python3 -m venv .venv
+# FIX-CI-DRIFT-GUARD-001 (review 2026-12-15 §3): the venv used to be built
+# from the HOST python (3.14 here) while CI pins 3.12 - a local "CI OK" was
+# never a measurement on the pinned interpreter. The pin is derived from the
+# workflow file (single source of truth; the drift checker's R4 pins exactly
+# this) into a versioned venv, so a mismatched old .venv is never reused.
+LTS_CI_PY_PIN=$(grep -E 'python-version:' .github/workflows/ci.yml | head -1 | tr -d '"' | awk '{print $2}')
+[[ -n "$LTS_CI_PY_PIN" ]] || { echo "FAIL: could not read the python pin from .github/workflows/ci.yml" >&2; exit 1; }
+VENV=".venv-py${LTS_CI_PY_PIN//./}"
+venv_version() { "$VENV/bin/python" -c 'import sys;print(".".join(map(str,sys.version_info[:2])))' 2>/dev/null || true; }
+if [[ "$(venv_version)" != "$LTS_CI_PY_PIN" ]]; then
+  if command -v uv >/dev/null 2>&1; then
+    uv venv --seed --python "$LTS_CI_PY_PIN" "$VENV"
+  elif command -v "python$LTS_CI_PY_PIN" >/dev/null 2>&1; then
+    "python$LTS_CI_PY_PIN" -m venv "$VENV"
+  else
+    echo "FAIL: building the CI-pinned venv needs uv or python$LTS_CI_PY_PIN on PATH" >&2
+    exit 1
+  fi
 fi
-.venv/bin/python -m pip install -q -r tools/requirements.txt
-.venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records
-.venv/bin/python -m unittest discover -s tools -p 'test_validate_handoff.py'
-.venv/bin/python scripts/test_generate_pack_audio.py
-.venv/bin/python scripts/test_fetch_pack_audio.py
-.venv/bin/python scripts/test_renormalize_pack_audio.py
-.venv/bin/python -m unittest discover -s scripts -p 'test_new_pack.py'
-.venv/bin/python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
-.venv/bin/python -m unittest discover -s scripts -p 'test_voice_guard.py'
+"$VENV/bin/python" -m pip install -q -r tools/requirements.txt
+"$VENV/bin/python" tools/validate_handoff.py --require-explicit-ledger-records
+"$VENV/bin/python" -m unittest discover -s tools -p 'test_validate_handoff.py'
+"$VENV/bin/python" scripts/test_generate_pack_audio.py
+"$VENV/bin/python" scripts/test_fetch_pack_audio.py
+"$VENV/bin/python" scripts/test_renormalize_pack_audio.py
+"$VENV/bin/python" -m unittest discover -s scripts -p 'test_new_pack.py'
+"$VENV/bin/python" -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
+"$VENV/bin/python" -m unittest discover -s scripts -p 'test_voice_guard.py'
 # FIX-M1-CONTENT-JA-001: ja-JP verb-card integrity gate + its pin tests,
 # mirroring the ci.yml schemas-job steps (wired here by
 # FIX-CI-SH-JA-LEXICON-MIRROR-001; the local runner silently skipped them).
-.venv/bin/python scripts/check_ja_lexicon.py
-.venv/bin/python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+"$VENV/bin/python" scripts/check_ja_lexicon.py
+"$VENV/bin/python" -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
 # FIX-JA-STORIES-QA-BAND-001 pins: story band resolution + loud script-skip.
-.venv/bin/python -m unittest discover -s scripts -p 'test_qa_stories.py'
+"$VENV/bin/python" -m unittest discover -s scripts -p 'test_qa_stories.py'
 # READER-FLOW-001 off-pack slice: unit tests + committed-slice integrity
 # (provenance-pinned sha256; the raw kaikki input is not committed).
-.venv/bin/python -m unittest discover -s scripts -p 'test_build_aux_lexicon.py'
-.venv/bin/python scripts/build-aux-lexicon.py --check
-.venv/bin/python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
-.venv/bin/python -m unittest discover -s tools -p 'test_audit_content_templates.py'
-.venv/bin/python tools/audit_learner_copy.py
-.venv/bin/python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+"$VENV/bin/python" -m unittest discover -s scripts -p 'test_build_aux_lexicon.py'
+"$VENV/bin/python" scripts/build-aux-lexicon.py --check
+"$VENV/bin/python" tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+"$VENV/bin/python" -m unittest discover -s tools -p 'test_audit_content_templates.py'
+"$VENV/bin/python" tools/audit_learner_copy.py
+"$VENV/bin/python" -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+# FIX-CI-DRIFT-GUARD-001 (review 2026-12-15 §3): the drift is closed in BOTH
+# directions now. The first two lines were CI-side steps the local mirror
+# never ran (a green "CI OK" printed here while the RU stress-paradigm gate
+# sat unexercised); the rest are the ten test files no enumeration invoked.
+# All hermetic: fixture packs + synthetic payloads, no network/cargo/TTS.
+"$VENV/bin/python" scripts/test_qa_asr.py
+"$VENV/bin/python" scripts/test_check_ru_stress_paradigm.py
+"$VENV/bin/python" scripts/test_bake_bestof.py
+"$VENV/bin/python" scripts/test_build_morphology_table.py
+"$VENV/bin/python" scripts/test_check_ja_reading_punct.py
+"$VENV/bin/python" scripts/test_fix_pack_transliterations.py
+"$VENV/bin/python" scripts/test_grammar_labels.py
+"$VENV/bin/python" tools/test_qa_stories.py
+"$VENV/bin/python" tools/test_readability_gate.py
+"$VENV/bin/python" tools/test_word_timing.py
+# The drift guard's own pin (R1-R5 classes; live-tree test included).
+"$VENV/bin/python" scripts/test_check_ci_step_inventory.py
 
 # The advisory gate below fails closed: any finding outside the allow-list in
 # .cargo/audit.toml exits non-zero. The secret scan mirrors the CI gitleaks job.

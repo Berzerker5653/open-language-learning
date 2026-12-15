@@ -8,6 +8,12 @@
 # config cannot remove it. This test proves the post-processing removes that
 # failure mode and changes nothing else.
 #
+# The fixture Depends mirrors what tauri emits TODAY: the auto-detected system
+# libs plus bundle.linux.deb.depends - gstreamer1.0-plugins-good since 7cd1fe49,
+# the ADR-0024 media-first WAV-demuxer hard requirement that finalize-deb.sh
+# now refuses any package without. The pre-gstreamer fixture shape was a stale
+# pin in a test nothing ran; re-pinned by FIX-CI-DRIFT-GUARD-001.
+#
 # Proven: a fixture .deb whose Depends mirrors tauri's comes back with
 # `libgtk-3-0t64 | libgtk-3-0` and no bare `libgtk-3-0` entry; the other control
 # fields and the payload member are unchanged; the three members keep their names
@@ -56,13 +62,13 @@ read_depends() {
   sed -n 's/^Depends: //p' "$w/control"
 }
 
-TAURI_LIKE="libwebkit2gtk-4.1-0, libgtk-3-0"
+TAURI_LIKE="libwebkit2gtk-4.1-0, libgtk-3-0, gstreamer1.0-plugins-good"
 DEB=$(mk_deb ltstest gz "$TAURI_LIKE" gz)
 
 "$SCRIPT" "$DEB" >"$WORK/out1.txt" || fail "finalize-deb.sh failed on the fixture"
 grep -q 'libgtk-3-0t64 | libgtk-3-0' "$WORK/out1.txt" || fail "no t64 alternative in output: $(cat "$WORK/out1.txt")"
 after=$(read_depends "$DEB")
-[[ "$after" == "libwebkit2gtk-4.1-0, libgtk-3-0t64 | libgtk-3-0" ]] || fail "Depends is '$after'"
+[[ "$after" == "libwebkit2gtk-4.1-0, libgtk-3-0t64 | libgtk-3-0, gstreamer1.0-plugins-good" ]] || fail "Depends is '$after'"
 if printf '%s\n' "$after" | tr ',' '\n' | grep -qE '^\s*libgtk-3-0\s*$'; then
   fail "a bare libgtk-3-0 entry survived: $after"
 fi
@@ -79,11 +85,11 @@ grep -c 'libgtk-3-0t64 | libgtk-3-0' <<<"$again" | grep -q '^1$' || fail "altern
 ZSTD_DEB=$(mk_deb ltstest-zst zst "$TAURI_LIKE" zst)
 "$SCRIPT" "$ZSTD_DEB" >"$WORK/out3.txt" || fail "finalize-deb.sh failed on a zstd package"
 [[ "$(cd "$WORK" && ar t "$ZSTD_DEB" | sort | tr '\n' ' ')" == "control.tar.zst data.tar.zst debian-binary " ]] || fail "zstd members changed"
-[[ "$(read_depends "$ZSTD_DEB")" == "libwebkit2gtk-4.1-0, libgtk-3-0t64 | libgtk-3-0" ]] || fail "zstd Depends not rewritten"
+[[ "$(read_depends "$ZSTD_DEB")" == "libwebkit2gtk-4.1-0, libgtk-3-0t64 | libgtk-3-0, gstreamer1.0-plugins-good" ]] || fail "zstd Depends not rewritten"
 
-OTHER=$(mk_deb ltstest-other gz "libwebkit2gtk-4.1-0, libdbus-1-3" gz)
+OTHER=$(mk_deb ltstest-other gz "libwebkit2gtk-4.1-0, libdbus-1-3, gstreamer1.0-plugins-good" gz)
 "$SCRIPT" "$OTHER" >"$WORK/out4.txt" || fail "finalize-deb.sh failed on a deb with no libgtk-3-0"
-[[ "$(read_depends "$OTHER")" == "libwebkit2gtk-4.1-0, libdbus-1-3" ]] || fail "unrelated Depends was rewritten: $(read_depends "$OTHER")"
+[[ "$(read_depends "$OTHER")" == "libwebkit2gtk-4.1-0, libdbus-1-3, gstreamer1.0-plugins-good" ]] || fail "unrelated Depends was rewritten: $(read_depends "$OTHER")"
 
 echo "not-a-deb" >"$WORK/plain.txt"
 if "$SCRIPT" "$WORK/plain.txt" >"$WORK/out5.txt" 2>"$WORK/err5.txt"; then

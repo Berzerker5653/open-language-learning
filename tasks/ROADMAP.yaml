@@ -5739,11 +5739,27 @@ tasks:
   - "every new row's sources[] entries are source-registry ids defined in languages/ru-RU/sources.jsonl, gates.log under state/evidence/CONTENT-SUPPLY-RU-004/, and no publish or tag"
   required_for_desktop_1_0: false
 
+- id: FIX-CI-DRIFT-GUARD-001
+  milestone: M12
+  priority: P1
+  title: Program review 2026-12-15 item 3 - close live both-direction CI drift, wire the 10 orphan test files, pin the local venv to the CI python, and add a step-inventory checker so drift fails loud
+  dependencies: []
+  read_first:
+  - state/notes/FIX-CI-DRIFT-GUARD-001.md
+  - state/notes/PROGRAM-REVIEW-2026-12-15.md
+  acceptance:
+  - scripts/ci.sh newly runs test_qa_asr.py, test_check_ru_stress_paradigm.py and the two staging bash gates, and the ci.yml schemas job newly runs the kanji-radicals and build_aux_lexicon tests plus build-aux-lexicon.py --check
+  - the 10 orphan test files execute in both enumerations, with the word-timing pins ported pytest-free to unittest and the finalize-deb fixture re-pinned to the current gstreamer contract
+  - ci.sh builds its venv from the python version parsed from ci.yml with no second version literal, and scripts/check_ci_step_inventory.py with its own pins is wired into both enumerations and exits 0 on the landed tree
+  - a CI schemas-job step table shows the new steps executing and state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log banks the run id, step excerpt, local test counts and the venv version proof
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-CI-DRIFT-GUARD-001
   - JA-REPUBLISH-0418-001
   - REVIEW-APP-SPLIT-003K
   - CONTENT-SUPPLY-JA-004

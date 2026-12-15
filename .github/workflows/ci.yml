@@ -403,6 +403,23 @@ jobs:
       # fallback, unknown_band net) and the loud non-Cyrillic script-skip in
       # tools/qa_stories.py must stay merge-gated (wired by FIX-QA-STORIES-CI-WIRING-001).
       - run: python -m unittest discover -s scripts -p 'test_qa_stories.py'
+      # FIX-CI-DRIFT-GUARD-001 (review 2026-12-15 §3): the step-inventory
+      # checker - fails loud on both-direction drift, orphan test files, and
+      # python-pin wiring between this job and the scripts/ci.sh mirror.
+      # Stdlib-only, so it runs before the audit steps behind it.
+      - run: python scripts/check_ci_step_inventory.py
+      - run: python scripts/test_check_ci_step_inventory.py
+      # FIX-CI-DRIFT-GUARD-001: READER-FLOW-001 off-pack steps that ran ONLY
+      # in scripts/ci.sh (the local-only drift direction); mirrored verbatim.
+      - run: python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
+      - run: python -m unittest discover -s scripts -p 'test_build_aux_lexicon.py'
+      - run: python scripts/build-aux-lexicon.py --check
+      # FIX-CI-DRIFT-GUARD-001: packaging-script regression tests (orphaned -
+      # invoked by no enumeration). test-finalize-appimage.sh SKIPs itself
+      # (exit 0) on runners without a tauri linuxdeploy cache or sysroot
+      # WebKit; the deb fixture is fully hermetic (ar+tar, no dpkg).
+      - run: ./scripts/test-finalize-deb.sh
+      - run: ./scripts/test-finalize-appimage.sh
       # R12: counted template repetition in the shipped packs, plus the
       # auditor's own invariants. A count is a review input, not a claim about
       # teaching quality.
@@ -412,3 +429,17 @@ jobs:
       # the learner reads.
       - run: python tools/audit_learner_copy.py
       - run: python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+      # FIX-CI-DRIFT-GUARD-001: the eight orphaned python test files - each
+      # pinned a real behavior but no enumeration invoked it (the checker's
+      # R1 rule now fails CI/locally if that ever happens again). Hermetic:
+      # fixture packs, synthetic payloads, pymorphy3 from requirements.txt;
+      # no network, cargo or TTS. test_voice_guard.py above was the same
+      # class caught and wired earlier.
+      - run: python scripts/test_bake_bestof.py
+      - run: python scripts/test_build_morphology_table.py
+      - run: python scripts/test_check_ja_reading_punct.py
+      - run: python scripts/test_fix_pack_transliterations.py
+      - run: python scripts/test_grammar_labels.py
+      - run: python tools/test_qa_stories.py
+      - run: python tools/test_readability_gate.py
+      - run: python tools/test_word_timing.py

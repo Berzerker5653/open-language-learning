@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-15",
-  "active_task": null,
+  "active_task": "FIX-CI-DRIFT-GUARD-001",
   "tasks": {
     "REVIEW-APP-SPLIT-003K": {
       "status": "ready",
@@ -5115,6 +5115,15 @@
         "state/evidence/RC-0.4.18-2026-12-15/SUMMARY.txt"
       ],
       "notes": "Board lts card t_4f539074. Release https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ja-jp.reference-0.4.18"
+    },
+    "FIX-CI-DRIFT-GUARD-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-15",
+      "notes": "IN PROGRESS 2026-12-15 (board t_09358bf1). Program review 2026-12-15 item 3: close live both-direction CI drift, wire 10 orphan tests, pin ci.sh venv to the ci.yml python, add scripts/check_ci_step_inventory.py drift checker. Contract: state/notes/FIX-CI-DRIFT-GUARD-001.md.",
+      "evidence": [
+        "state/notes/FIX-CI-DRIFT-GUARD-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
