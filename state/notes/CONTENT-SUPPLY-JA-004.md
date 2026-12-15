@@ -60,3 +60,88 @@ content ids are `[a-z0-9._-]` only, romanized, never a kana slug).
 
 Cadence bookkeeping: on close, update the standing `content-supply-ja-002+` row in
 `tasks/KANBAN.md` with the new frontier number and name the next batch card.
+
+## RUN 1 STATUS — bake+ASR chain RUNNING on BOSGAME (do NOT start a second bake)
+
+Run 1 (2026-12-15 ~06:25-06:55 MST) authored the content into the working tree
+(UNCOMMITTED on purpose — pack content without media manifest rows reds every
+pack-consuming test on main; the commit happens only after audio merges):
+- `languages/ja-JP/lexicon/supply-2026-12-15-ja4.jsonl` — 148 lex rows, all
+  jmdict-3.6.2-verified (ent_seq cited in each row's `notes`; `sources[]` are the
+  registry ids `jf-standard`/`ai-drafted-extension`/`jmdict-simplified` — the batch-3
+  pitfall was designed out from the start).
+- `languages/ja-JP/sentences/supply-2026-12-15-ja4.jsonl` — 47 sent rows (readings
+  kanji-free; `cloze_targets` are verbatim substrings of `text`).
+- 10 A2 frontier units claimed (wave-spread, disjoint claim sets, union == shard set,
+  195 ids, zero collisions): 120-post-office, 126-shops, 131-seasonings, 136-meals,
+  140-clothes, 153-sleep, 172-storms, 181-music, 188-parties, 200-family; every id in
+  BOTH `generation_contract.allowed_vocab` and the `type: encounter-read` activity
+  `content_refs` (programmatic self-check: both lists complete, no sup4 dupes; the one
+  content_refs duplicate in 120-post-office — `ja.sent.send-letter` — is PRE-EXISTING
+  legacy data, untouched).
+- Authoring margin for ASR drops: 148 lex vs floor 130 (18 spare), 47 sent vs floor 40
+  (7 spare). Dropped-word sentences were rejected at build time (all sentences
+  reference surviving sup4 lexemes).
+- Mid-census (run 1, claims landed, introduced-set unchanged —
+  `~/.hermes/cache/scratch/ja4-census-mid.txt`): JA frontier A1+A2 single-band
+  626 -> **821** (>= 730 floor met on the tree state; post-drop re-measure still
+  required at close, never copy 821 blind).
+- qa_stories --pack languages/ja-JP on the WIP tree: 3 stories, 0 FAIL.
+
+Bake chain: `ssh bosgame` (user `aih`), unit `lts-ja4-chain`
+(`systemctl --user status lts-ja4-chain`): bake (qwen3, ono_anna, --jobs 3 — proven
+ceiling against the live gufo engine, do not raise) `> ~/ja4-bake.log` (watch
+`BAKE_EXIT=`), then qa-asr `--lang ja --workers 8 --ids ~/ja4-ids.txt --out
+~/ja4-asr.jsonl` `> ~/ja4-asr.log` (watch `ASR_EXIT=`). Ids file `~/ja4-ids.txt` (195).
+Scripts on bosgame md5-identical to repo (`generate-pack-audio.py` 07f8a24b…,
+`qa-asr.py` 97effccf…). One-id smoke PASSED pre-launch (ja.lex.sup4.post.yuubinpoke,
+wav + manifest row ok). Smoke id already has its manifest row on bosgame.
+Chain script: `bosgame:~/ja4-chain.sh`.
+
+## RESUME RECIPE (run 2)
+
+1. Wait condition: `BAKE_EXIT=` in `bosgame:~/ja4-bake.log` AND `ASR_EXIT=` in
+   `bosgame:~/ja4-asr.log`. Disk truth, never log counters: bake-completion test is
+   per-shard missing-wav census (`media/<id>.wav` exists for every id in
+   `~/ja4-ids.txt`). Duration-cap runaways record NOTHING and may leave FAILED log
+   lines (`still exceeds … cap`); `--force` is not needed — reruns overwrite.
+2. ASR verdicts: parse `~/ja4-asr.jsonl` (`.get("ratio")` defensively — the summary
+   KeyError:'ratio' crash on duration-suspect rows is the known cosmetic bug). FAILED
+   ids -> ONE `bake-bestof.py --ids <fails> --k 8 --skip-done` rung on bosgame
+   (launch with `LD_LIBRARY_PATH=$HOME/.cache/lts-bench/whisper.cpp/build/bin`,
+   venv python `~/lts-qa/.venv/bin/python`, `--out ~/ja4-bestof.jsonl` required).
+   Still failing at K=8 -> the row LEAVES the pack (shard row + both unit-claim lists
+   in its unit yaml + wav + manifest row). Floors >=130 lex / >=40 sent must survive
+   (headroom 18/7).
+3. Copy-back to main tree `languages/ja-JP/`: the 195-id wavs (rsync, never --delete);
+   extract sup4 manifest rows from `bosgame:~/LTS/languages/ja-JP/media/manifest.jsonl`
+   and APPEND to local manifest (local HEAD has ZERO sup4 rows — assert). Record rows
+   ONLY for clips that exist on disk AND pass the duration cap; delete over-cap wavs,
+   record nothing. Media dir must hold ZERO wavs without manifest rows before commit.
+4. Gates (LANE tier, repo venv for python gates): `tools/qa_stories.py --pack
+   languages/ru-RU` AND `--pack languages/ja-JP` (run-1 already 0 FAIL on ja with the
+   shards present), `cargo fmt --all --check`, `cargo test -p lts-langpack`,
+   `cargo clippy -p lts-langpack --all-targets -- -D warnings`, `cargo test -p
+   lts-desktop --lib -- <the 5 install-path tests named in
+   state/evidence/CONTENT-SUPPLY-JA-003/gates.log>` (~180 s unit-claim validator
+   surface), `cargo clippy -p lts-desktop --all-targets -- -D warnings`. If SIBLING
+   WIP shards red the install tests, use the md5-pin/hide/restore procedure and record
+   it in gates.log.
+5. Census: `./.venv/bin/python tools/pool_census.py . --chain lts-m11` post-drop; write
+   `state/evidence/CONTENT-SUPPLY-JA-004/census-post.json` in the JA-003 shape
+   (method + introduced-set anchor prof-eb071f16-…-c6c7736f0 note included).
+   Run-1 mid-census with the FULL 195 claimed = 821; floor 730 tolerates up to 90
+   drops but re-measure, never copy.
+6. Evidence: `state/evidence/CONTENT-SUPPLY-JA-004/gates.log` incl. the
+   republish-window audit posture — these batch bytes are NOT covered by
+   FIX-SUPPLY-JA-BATCH-AUDIT-001 (closed for a2-supply-2026-11-30); a fresh audit pass
+   of the ja4 rows is REQUIRED before any owner-gated republish window; new manifest
+   rows keep CI audio-restore red until that republish (fetch-pack-audio.sh
+   mechanism). Copy `asr-ja4.jsonl` (+ `ja4-bestof.jsonl` if run) from bosgame.
+7. Ledger close: task-state flip (evidence paths must exist), `tasks/KANBAN.md`
+   `content-supply-ja-002+` row -> new frontier + name `CONTENT-SUPPLY-JA-005`,
+   `python3 tools/validate_handoff.py --require-explicit-ledger-records` green, TWO
+   commits staging ONLY this lane's explicit paths (code: 2 shards + 10 unit yamls +
+   manifest; then evidence + ledger). NO publish, NO tag, NO version bump. Then
+   `kanban_complete` (summary naming both shas). No sim/lts.md entry (pure product
+   content lane).
