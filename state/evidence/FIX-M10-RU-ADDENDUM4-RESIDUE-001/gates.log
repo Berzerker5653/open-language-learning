@@ -212,3 +212,92 @@ test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; fi
     lint 0/0 (state/evidence/CONTENT-SUPPLY-RU-003/gates.log). Gate
     invariant (0 new violations) green at both bases.
 == done 2026-12-15T01:10:20-07:00 ==
+
+== 7. validate_handoff (ledger tier) ==================================
+  (run 2; attempt 1 cited this as "section 7" in c1-adjudication.md but the
+  commit hit the 80-iteration cap before writing the section — repaired here)
+  cmd: .venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records  (01:18:25)
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14510 data files checked)
+  rc=0
+  run AT the ledger commit 63d835d0 (the commit that flipped task-state +
+  KANBAN row), i.e. the exact state this validator governs.
+== done 2026-12-15T01:19:15-07:00 ==
+
+== 8. RUN 2 INDEPENDENT VERIFICATION PASS (board t_b818413b, run 2) ====
+  base: HEAD 63d835d0 (attempt 1 shipped evidence 3a7556a0 + ledger 63d835d0
+  then timed_out at 80/80). Run 2 re-measured EVERY named lane gate instead of
+  closing on attempt 1's self-report, plus two evidence-quality repairs:
+    (a) section 7 above was missing;
+    (b) attempt 1's section 4 was a tail-only excerpt (only the last test
+        binary, "Doc-tests ... running 0 tests") — V4 below records the full
+        per-binary output.
+  Raw unpiped log of this pass: gates-run2.log (same directory).
+
+  V9. pack-tree identity attempt-1 base -> HEAD:
+      git diff --stat 2f3efb74 HEAD -- languages/  -> EMPTY (rc=0). Only
+      evidence + ledger commits sit in the window, so attempt 1's gate bases
+      are pack-equivalent to HEAD and its measurements are re-derivable here.
+  V1. lint languages/ru-RU: "lint: 0 error(s), 0 warning(s)" rc=0 (unchanged
+      info-level records: media_item_without_reading 3984, unused_source).
+  V2. RU stress-vs-paradigm battery --check: tokens checked 6062
+      {'SUPPORTED': 5354, 'UNVERIFIED': 620, 'SUSPECT': 48, 'VERIFIED': 40},
+      "gate OK: 0 new violations (0 allowlisted)" rc=0 — identical to attempt 1.
+      V2b battery unit tests + table invariant (104239 surfaces) + audit units
+      + gate: PASS rc=0.
+  V3. qa_stories: "20 stories, 0 FAIL: []" rc=0.
+  V4. cargo test -p lts-langpack (FULL): 22 test binaries, 162 passed /
+      0 failed / 1 ignored (perf_install is #[ignore]); includes
+      tests/validate.rs 52 passed — the double-stress rule test runs here. rc=0.
+  V5. cargo test -p lts-desktop --lib russian: "4 passed; 0 failed; ...
+      276 filtered out; finished in 89.45s" rc=0 (dev-pack install path).
+  V6. media manifest invariance via the COMMITTED runner
+      media_invariance.py (REPORT redirected to scratch so the banked
+      sim/media-invariance.json stays immutable): manifest_rows 5715 ==
+      disk_wavs 5715, rows_hashed 5715, sha_mismatches [], text CONTENT deltas
+      0, stress-representation-only deltas 2655, media_tree_identical_to_HEAD
+      true, PASS true, rc=0 — byte-for-byte reproduction of the banked report.
+  V8. class-C1 probe re-run at HEAD with a scratch copy of probe_c1.py
+      (canonical c1-adjudication.json untouched): 20 marked forms, sidecar 56
+      records / allowlist 0 entries — 0 FIELD-LEVEL DIFFS vs the banked JSON
+      across codepoints, live_count, file:line live_locations, in_sidecar and
+      pickaxe attribution. Reproduced split: 7 live+sidecar-verified,
+      1 live = the 2 eshcho notes-field line-hits, 12 zero-live.
+  Independent attribution check (scratch verify_attribution.py): f25f659f's own
+  diff at lexicon level shows BOTH readings rewritten
+    - readings[0].text  U+0435 U+0301 U+0449 U+0451
+    + readings[0].text  U+0435 U+0449 U+0451
+  with forms 'ещё' byte-identical on both sides (never touched), and the SAME
+  commit moving both media/manifest.jsonl text fields while sha256/bytes/
+  sample_rate stayed identical (6b954f19ea11… / 1223e56fbccf…). The K-65 claim
+  and the "clip was spoken from the clean norm, no re-bake owed" record are
+  true at diff level, not inferred.
+  Independent field-level check at HEAD (scratch verify_eshcho.py): readings
+  [0].text == U+0435 U+0449 U+0451 in both rows, 0 combining stress marks in
+  either reading, the defect bytes present ONLY inside each row's `notes`
+  field (the fix record f25f659f itself wrote), manifest text == reading
+  byte-identical for both ids. Extension beyond the card's scope: across ALL
+  lexicon shards, ZERO readings contain both a precomposed yo and a combining
+  acute — the double-stress-with-yo class is empty pack-wide; the only
+  multi-mark readings are 12 multi-word phrases carrying one stress per word
+  (legitimate).
+  CITATION CORRECTION (attempt 1 wrote "audit.rs L726-731", approximate):
+  the operative stress-lint lines are crates/langpack/src/audit.rs:728
+  (`let inherent_yo = word.contains('ё') || word.contains('Ё');`), :739
+  (`if vowels >= 2 && marks == 0 && !inherent_yo` -> the
+  lexicon_stress_missing exemption that makes the clean `ещё` reading
+  warning-free), :752 (`if marks > 1` -> `lexicon_stress_multiple`,
+  Severity::Error). Rule test: crates/langpack/tests/validate.rs:525
+  `lexicon_script_contamination_and_stress_defects_are_caught`, asserting at
+  :536-537 "double stress mark must be an error" on code
+  lexicon_stress_multiple.
+  VERDICT: attempt 1's adjudication-only close CONFIRMED at HEAD — zero
+  live-and-unfixed C1 residue, both eshcho readings landed-norm since
+  f25f659f, no bake owed, no product bytes changed. The only defects run 2
+  found were in this lane's own evidence completeness, both repaired here.

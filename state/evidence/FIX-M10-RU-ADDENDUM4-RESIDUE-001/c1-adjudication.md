@@ -127,11 +127,54 @@ lts-langpack` green; `cargo test -p lts-desktop --lib russian` 4 passed /
 276 filtered; media manifest invariance PASS (above); `validate_handoff
 --require-explicit-ledger-records` run at the ledger commit (section 7).
 
-Stress-lint treatment of the precomposed yo: rule `crates/langpack/src/audit.rs` L726–731 — a Cyrillic word
+Stress-lint treatment of the precomposed yo: rule `crates/langpack/src/audit.rs`
+L728 (`inherent_yo`), L739 (`vowels >= 2 && marks == 0 && !inherent_yo` —
+run-2 correction; attempt 1 wrote the approximate "L726–731") — a Cyrillic word
 containing `ё/Ё` sets `inherent_yo` and is exempt from `lexicon_stress_missing`
 (exactly the `ещё` reading shape: 2 vowels, zero combining marks, no warning);
-`lexicon_stress_multiple` errors on >1 combining acute — pinned by the rule
-test `lexicon_script_contamination_and_stress_defects_are_caught`
-(`crates/langpack/tests/validate.rs:525`, "double stress mark must be an
-error"). Empirically the live pack lint at this base reports 0 errors /
-0 warnings with both `ещё` readings under the same rule.
+`lexicon_stress_multiple` errors on >1 combining acute (L752) — pinned by the
+rule test `lexicon_script_contamination_and_stress_defects_are_caught`
+(`crates/langpack/tests/validate.rs:525`, assertion at :536–537 "double stress
+mark must be an error"). Empirically the live pack lint at this base reports 0
+errors / 0 warnings with both `ещё` readings under the same rule.
+
+## Run-2 verification addendum (same board card, second worker run, 2026-12-15)
+
+Attempt 1 (this document + `gates.log` §1–6c) shipped evidence `3a7556a0` and
+the ledger flip `63d835d0`, then hit the 80-iteration cap. Run 2 did **not**
+close on that self-report: it re-measured every named lane gate at HEAD
+`63d835d0` and independently re-checked the two load-bearing claims. Full
+detail in `gates.log` §7–8; raw unpiped log `gates-run2.log`.
+
+* **Pack-tree identity:** `git diff --stat 2f3efb74 HEAD -- languages/` is
+  empty — attempt 1's base is pack-equivalent to HEAD, so its measurements had
+  to reproduce, and they did.
+* **Adjudication reproduces exactly:** a scratch re-run of the committed
+  `probe_c1.py` at HEAD produced **0 field-level diffs** against
+  `c1-adjudication.json` (codepoints, live counts, `file:line` locations,
+  sidecar membership, pickaxe attributions; sidecar 56 records / allowlist 0
+  both runs).
+* **Attribution verified from the diff, not inferred:** `f25f659f` shows both
+  readings rewritten `U+0435 U+0301 U+0449 U+0451` → `U+0435 U+0449 U+0451`,
+  `forms` byte-identical across the commit, and both `manifest.jsonl` text
+  fields moved in the same commit with `sha256`/`bytes`/`sample_rate`
+  unchanged — the K-65 and no-re-bake records are diff-true.
+* **Field-level clean at HEAD:** both readings == `U+0435 U+0449 U+0451` with
+  zero combining marks; the defect bytes live only in each row's `notes`
+  fix-record. Pack-wide extension: **no lexicon reading anywhere carries both
+  a precomposed `ё` and a combining acute**, so the M10-D-040 double-stress
+  class is empty in served bytes.
+* **Gates re-run at HEAD, all rc=0:** lint ru-RU `0 error(s), 0 warning(s)`;
+  stress battery tokens 6,062 / SUSPECT 48 / `0 new violations`; battery unit
+  tests + table invariant PASS; `qa_stories` 20 stories 0 FAIL;
+  `cargo test -p lts-langpack` **162 passed / 0 failed / 1 ignored** across 22
+  binaries (attempt 1's log had only a tail excerpt); `lts-desktop --lib
+  russian` 4 passed / 276 filtered; media invariance via the committed runner
+  5,715 == 5,715 rows/wavs, sha mismatches 0, CONTENT deltas 0, PASS; and the
+  previously **missing** `validate_handoff --require-explicit-ledger-records`
+  section — `HANDOFF VALIDATION PASSED (14510 data files checked)` at the
+  ledger commit.
+
+Run-2 verdict: the adjudication-only close stands, confirmed rather than
+carried over. Nothing in this card changed product bytes; the only repairs run
+2 made were to this lane's own evidence completeness.
