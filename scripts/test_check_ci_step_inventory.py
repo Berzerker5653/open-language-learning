@@ -30,6 +30,7 @@ jobs:
           ./scripts/test-stage-aligner-sidecar.sh
           ./scripts/test-stage-pack-bundle.sh
       - run: ./scripts/smoke-desktop.sh
+      - run: python tools/sbom.py --output target/sbom/out.json
   schemas:
     steps:
       - uses: actions/setup-python@v6

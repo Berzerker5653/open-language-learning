@@ -225,7 +225,7 @@ def check(root: Path):
     for line in sh_text.splitlines():
         tokens = line.split()
         for k, token in enumerate(tokens):
-            if token == "venv" and k >= 2 and tokens[k - 2] == "-m" and tokens[k - 1] in _HOST_PY:
+            if token == "venv" and k >= 2 and tokens[k - 1] == "-m" and tokens[k - 2] in _HOST_PY:
                 findings.append(
                     "R4 pin: scripts/ci.sh builds a venv from the host interpreter "
                     "(python -m venv); use the workflows' pinned python instead"
