@@ -1,0 +1,127 @@
+# CONTENT-SUPPLY-RU-004 — gate log (board t_0cc13ed0, run 3 close, 2026-12-15)
+
+Runs 1-2 died at the dispatcher iteration cap by design (banked resume recipes in
+state/notes/CONTENT-SUPPLY-RU-004.md, consumed here). Run 3 = close per resume recipe
+v2 + the controller run-3 diagnostic (owner DIRECTIVE 2026-12-15: RU-first lock-in,
+JA parked — do not touch JA bytes). Head at run-3 start: 11ea32ff. The lane WIP
+(untracked shards + 7 unit yamls + manifest merge) was consumed as-is, never re-authored.
+
+## STEP 0 — measure what landed (disk-truth, never log counters)
+- languages/ru-RU/lexicon/supply-2026-12-15-ru4.jsonl    135 rows  (acceptance >=130) OK
+- languages/ru-RU/sentences/supply-2026-12-15-ru4.jsonl   42 rows  (acceptance >=40)  OK
+- Unit spread: 7 distinct UNLOCKED A2 frontier units (acceptance >=6) — 144-wellbeing-05
+  28, 188-instructions-09 28, 122-travel-03 20, 133-services-04 19, 158-work-study-09 23,
+  168-social-plans-09 32, 198-problems-solutions-09 27; activity
+  ru.activity.a2.lexclaim-ru4-<unitkey>-01 in each. Bidirectional claim check re-run
+  INDEPENDENTLY by run 3 (yaml read, set algebra): missing_refs / missing_vocab empty for
+  all seven; union of claims = 177 = shard total exactly, 0 orphans either direction.
+- id-set arithmetic (exact): 135 lex + 42 sent = 177 = manifest sup4 rows
+  = media sup4 wavs = union of unit claims. 0 duplicate ids in the whole 5892-row manifest.
+
+## RUN-3 ATTRIBUTION (the two run-2 reds were stale mid-copyback snapshots — neither is a defect)
+- langpack2/desktop2 install-path REDs (2 japanese_* failures) = the 07:45-07:55 battery
+  snapshot raced the copyback merge. Re-run live this run: full `cargo test -p lts-langpack`
+  rc=0 all targets; install-path family 6/6 (below). JA-004 is CLOSED (ledger 11ea32ff,
+  frontier 813) — JA bytes untouched by this lane.
+- lint "135 error(s) provenance is a required property" = gate-lint (07:54) read the
+  manifest mid-merge; the final merge (mtime 07:55:49) carries `"provenance":
+  "model-output"` on ALL 177 sup4 rows (programmatic re-check: 177/177, 0 missing anywhere
+  in the file). Live lint on the final tree: 0 errors / 0 warnings (below).
+
+## Content quality
+- Every reading carries exactly one combining acute EXCEPT ru.lex.sup4.sp09.campfire
+  'костёр', which uses the precomposed ё — the shipped pack convention for ё-stress
+  (67 pre-existing surfaces incl. sup2 кошелёк/тёплый/перекрёсток and the FIX-M10
+  еschё rows, all 0.5.6-shipped and lint-clean); ё inherently marks stress, so no
+  audio/surface change was warranted (a rewrite would have forced a re-bake for no gain).
+  Sentence surfaces: every one of the 42 texts carries >=1 U+0301; cloze targets verbatim
+  in text for all 42 (0 failures; sentence-initial targets carry capitals).
+- Stress positions: vendored Zalizniak-2010 paradigm table + pymorphy DictionaryAnalyzer
+  attestation + ru.wiktionary cross-cite (run 1: 131 exact matches, 3 marked-stress-free
+  compounds, 1 plural->singular headword, ZERO contradictions) — per-row citations live
+  in the row notes; sources[] = registry ids only (0 references outside
+  languages/ru-RU/sources.jsonl — programmatic check).
+
+## Audio (lane per lts-pack-audio-qa; bakes on BOSGAME, never the 5090)
+- Chain (run 1-2, BOSGAME user units): lts-ru4-chain (sent qwen3 ono_anna 42/42 with
+  3 duration rerolls re-gated ok; lex piper ladder 131/135 first-pass, 4 FAILED — stages
+  log LEX_RC=1) -> stage2 retakes+re-gate -> stage3 bake-bestof (qwen3, k=4) for the 4
+  exhausted lex words (corn->мозо́ль, heat->потни́ца, badminton->бадминто́н,
+  craft->би́сер — per lts-pack-audio-qa
+  inject4/strip4 temp-row pattern; winner rows rebuilt via fix4rows.py because
+  bake-bestof reads the manifest at startup) -> stage4 production re-gate over ALL 177:
+  **ASR ru 177/177 ok, 0 audio-exhausted drops** (asr-ru4.jsonl — run-3 re-parse:
+  status tally {ok: 177}, no other statuses). whisper large-v3-turbo + whisper-gate.sh.
+- Copy-back (run 2): 177 wavs + 177 manifest rows (5715 -> 5892); 46 qwen rows labeled
+  to the pack-standard 'qwen3-tts-customvoice-1.7b' (model_sha256 a0829281...b247293
+  byte-identical to the shipped sentence rows — label normalization, not a model claim);
+  lex rows synthesizer = {runtime piper / model / voice} only (schema law).
+- Run-3 disk re-sweep (authoritative, replaces the recipe's phantom
+  scripts/media-audit.py which does not exist in the repo): manifest 5892 rows vs wavs
+  on disk — 0 wavs without rows, 0 rows without wavs; sha256+bytes recomputed from disk
+  for all 177 sup4 rows: 0 drift; K-65: manifest text == pack surface (marked reading /
+  marked sentence text) for all 177: 0 mismatches.
+
+## Pack gates (LANE tier, final tree; battery = systemd-run --user unit lts-ru4-gates3,
+## raw logs in the run scratch dir, prune 24h; the numbers below are the committed record)
+| gate | result |
+|---|---|
+| cargo run -p lts-langpack-cli -- lint languages/ru-RU | **0 errors, 0 warnings** (info lines only: unused_source ru-batch-70ec683-20f994d + the standing media_item_without_reading record) |
+| tools/qa_stories.py (.venv) | 20 stories, 0 FAIL (WARN stress_unverified ['сидит'] + no_stress_marks 33 = pre-existing story-surface classes, RU-003 posture) |
+| cargo test -p lts-langpack (full suite incl. install validators) | rc=0, all targets green |
+| cargo fmt --all --check | rc=0 |
+| cargo clippy -p lts-langpack --all-targets -- -D warnings | rc=0 |
+| cargo test -p lts-desktop --lib -- installing_a_pack_warms bundled_japanese_pack_installs_and_records russian | **6 passed / 0 failed** (120.31s) — dev-pack install validator green on the ru-RU dev tree with the 177 new media rows + claims |
+| cargo run -p lts-langpack-cli -- build languages/ru-RU --out target/langpack-ru4 | rc=0 — 338,616,021 bytes, sha256 2bd19846...294406 |
+| tools/pool_census.py . --chain lts-m11 (unit lts-ru4-census3) | rc=0, frontier ru **811 >= 740**; A2 sentence pool **149** (was 107); measured twice (run-2 interim + run-3 final), bands byte-identical -> census-post.json |
+
+NOTE on the resume-recipe npm leg: `LTS_DEV_PACK=... npm --prefix apps/desktop run test
+-- src/tauri/invoke-bridge.test.ts` is a run-1 recipe phantom — no such test file exists
+(vitest: "No test files found", exit 0 vacuously; LTS_DEV_PACK appears nowhere in the
+repo). The contract's "desktop pack-install test that installs the dev pack" is the
+cargo install-path family above (6/6), which exercises DEV_PACK_CANDIDATES ->
+languages/ru-RU (org.openlanguage.ru-ru.reference) against this very tree — same
+instrumentation the RU-003 controller battery and the CONTENT-SUPPLY-RU-001/002 closes
+used. The npm leg rc was NOT counted as evidence.
+
+## Advisory tools (NOT gates — recorded for honesty, not blocking)
+- tools/vocab-budget-check.py: run-2 battery failed on invocation only (needs a positional
+  stories.json; scripts/ci.sh never invokes it). Run 3 built the artifact from the 42
+  batch sentences (stress marks stripped — the tool tokenizes raw marked text into
+  fragments). 4/7 groups OVER (budget 3 new lemmas/story; flagged: горький нога палец
+  себя диван запах обычный серый стоять убрать щётка посадить килограмм играть лежать
+  решать надеть начаться пропасть). Semantics: this budgets NEW-WORD DENSITY for
+  graded-reader story drafting (READER-FLOW-001); a frontier supply batch's purpose is
+  introducing new lemmas, so it flags supply batches by construction — the RU-003
+  accepted battery omitted it for exactly this reason.
+- tools/readability-gate.py --recheck (unmarked): rejects several sup4 sentences for
+  context-word lemmas outside the narrow band-learned model — AND rejects the SHIPPED
+  RU-003 sup3 sentences identically (задержаться погода история вкусный гость стол...),
+  proving it is calibrated for the generation pipeline, not curated supply. Not wired
+  into CI (grep: no readability reference in scripts/ci.sh or workflows) and absent from
+  the RU-003/RU-002/RU-001 accepted batteries. Recorded, not blocking. Follow-up signal
+  for curriculum: extremely common lemmas (стоять, нога, палец, играть, стол) have zero
+  ru lexicon entries — a pack-coverage gap worth a planner look at the next cadence pass.
+- tools/audit_learner_copy.py v1.7.0: exit 1, **2 findings — both in COMMITTED JA-004
+  bytes** (ja.lex.sup4.party.dashimono 'programme', ja.lex.sup4.party.furumai
+  'behaviour' — the banned-spelling rule at audit_learner_copy.py:120). RU-004 rows:
+  0 findings. NOT fixed in-lane per owner DIRECTIVE 2026-12-15 (JA parked, do not touch
+  JA bytes). Surfaced as board card t_bebf3160 (triage) so the repo-wide gate stops
+  going red per lane until the owner/planner disposes it.
+
+## CI posture note (standing)
+These manifest rows reference wavs the published 0.5.6 archives lack -> the fetch-pack-
+audio CI leg stays red for ru until the owner-gated republish lands (RU-REPUBLISH-
+057-001, owner-authorized per the run-3 controller comment; that lane has been waiting
+on exactly this battery). NO publish, NO tag, NO version bump — ru stays 0.5.6 in
+catalog pins; these bytes ride REL-001.
+
+## Ledger hygiene
+- Staged only this lane's explicit paths (2 shards, 7 unit yamls, media/manifest.jsonl,
+  then evidence + task-state + KANBAN row). Never git add -A. state/evidence/
+  FIX-M1-CANARY-P34-P36-001/*.jsonl (live audition runtime) left untracked per the
+  run-3 controller directive (commit at canary close).
+- Attempts: run 1 timed_out (content complete + bake chain detached, recipe committed
+  a20d0878), run 2 gave_up at cap (audio complete + copy-back merged, recipe v2
+  committed 2485fdd5), run 3 closed the lane. attempts=3 in task-state.
+- Pure product-content lane: NO sim/lts.md entry (no harness/config/tooling change).

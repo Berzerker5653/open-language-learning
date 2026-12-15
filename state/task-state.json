@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "active_task": null,
   "tasks": {
     "REVIEW-APP-SPLIT-003K": {
@@ -24,11 +24,17 @@
       ]
     },
     "CONTENT-SUPPLY-RU-004": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 3,
       "updated": "2026-12-15",
-      "notes": "READY stocked 2026-12-15 planner pass per the standing cadence rule after CONTENT-SUPPLY-RU-003 closed 2026-12-14 (ledger f55b2739) at frontier 632, A2 sentence pool 107 (board lts-CONTENT-SUPPLY-RU-004, priority 4). Census floor >=740; sources[] registry-id pitfall rides the contract. Contract: state/notes/CONTENT-SUPPLY-RU-004.md.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-15 run 3 (board t_0cc13ed0; runs 1-2 died at the dispatcher iteration cap with content and audio respectively banked — resume recipes committed a20d0878/2485fdd5, consumed per board comments). RU frontier A1+A2 634 -> 811 (floor 740 met; A2 sentence pool 107 -> 149; census measured twice, bands byte-identical). 135 lex + 42 sent sup4 rows claimed across 7 unlocked A2 units (19-32 ids each, bidirectional claims re-verified, 0 orphans); every reading/sentence surface dictionary-cited (vendored Zalizniak-2010 table + pymorphy attestation + ru.wiktionary cross-cite, 0 contradictions; ё-class rides the shipped precomposed convention); lint ru 0/0; qa_stories 0 FAIL; audio baked+ASR-gated 177/177 on BOSGAME (qwen3 ono_anna 42/42 with 3 duration rerolls + piper ladder 131/135 first-pass + 4 qwen3 bake-bestof k=4 repairs, 0 drops); install-path dev-pack validator 6/6; langpack build rc=0. Pack bytes a25fbf45. No publish/tag/version bump — bytes ride the owner-gated republish RU-REPUBLISH-057-001 / REL-001.",
+      "evidence": [
+        "state/evidence/CONTENT-SUPPLY-RU-004/gates.log",
+        "state/evidence/CONTENT-SUPPLY-RU-004/census-post.json",
+        "state/evidence/CONTENT-SUPPLY-RU-004/census-post.log",
+        "state/evidence/CONTENT-SUPPLY-RU-004/asr-ru4.jsonl",
+        "state/notes/CONTENT-SUPPLY-RU-004.md"
+      ]
     },
     "FIX-M1-CANARY-P34-P36-001": {
       "status": "blocked",

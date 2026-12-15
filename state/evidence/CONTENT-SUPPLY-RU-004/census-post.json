@@ -1,0 +1,153 @@
+{
+ "method": "tools/pool_census.py --chain lts-m11 re-run against the current working tree (batch rows + unit claims landed); introduced-set anchored to the lts-m11 RU sim profile prof-1a922f83-a38e-4360-9936-05209a85d478 (~/.hermes/sim-chains/lts-m11-ru-data/profiles.db) — same anchor as CONTENT-SUPPLY-RU-003/census-post.json (build-on per card contract); frontier = single-band A1/A2 unintroduced lex+sent rows (gram excluded)",
+ "measured_at": "2026-12-15",
+ "pack_tree": "CONTENT-SUPPLY-RU-004 batch landed (177 rows: 135 lex + 42 sent; 0 audio-exhausted drops; 4 piper-exhausted lex words repaired via qwen3-tts bake-bestof: мозоль/потни́ца/бадминто́н/би́сер)",
+ "measurement_reps": "run twice (run 2 07:55 MST interim + run 3 detached unit lts-ru4-census3 post-final); band dicts byte-identical across reps",
+ "ru": {
+  "frontier_A1_A2": 811,
+  "frontier_pre_batch": 634,
+  "a2_sentence_pool": 149,
+  "a2_sentence_pool_pre_batch": 107,
+  "bands": {
+   "A1": {
+    "lex": {
+     "total": 479,
+     "introduced": 477,
+     "pool": 2
+    },
+    "sent": {
+     "total": 132,
+     "introduced": 132,
+     "pool": 0
+    },
+    "gram": {
+     "total": 22,
+     "introduced": 0,
+     "pool": 22
+    }
+   },
+   "A1+A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    },
+    "gram": {
+     "total": 2,
+     "introduced": 0,
+     "pool": 2
+    }
+   },
+   "A1+B1": {
+    "lex": {
+     "total": 3,
+     "introduced": 3,
+     "pool": 0
+    }
+   },
+   "A1+ON-RAMP": {
+    "lex": {
+     "total": 23,
+     "introduced": 23,
+     "pool": 0
+    },
+    "sent": {
+     "total": 2,
+     "introduced": 2,
+     "pool": 0
+    }
+   },
+   "A2": {
+    "lex": {
+     "total": 1046,
+     "introduced": 411,
+     "pool": 635
+    },
+    "sent": {
+     "total": 395,
+     "introduced": 246,
+     "pool": 149
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "A2+B1": {
+    "lex": {
+     "total": 4,
+     "introduced": 2,
+     "pool": 2
+    }
+   },
+   "A2+B1+B2+ON-RAMP": {
+    "lex": {
+     "total": 1,
+     "introduced": 1,
+     "pool": 0
+    }
+   },
+   "B1": {
+    "lex": {
+     "total": 1044,
+     "introduced": 0,
+     "pool": 1044
+    },
+    "sent": {
+     "total": 247,
+     "introduced": 187,
+     "pool": 60
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "B2": {
+    "lex": {
+     "total": 2025,
+     "introduced": 0,
+     "pool": 2025
+    },
+    "sent": {
+     "total": 444,
+     "introduced": 0,
+     "pool": 444
+    },
+    "gram": {
+     "total": 3,
+     "introduced": 0,
+     "pool": 3
+    }
+   },
+   "ON-RAMP": {
+    "lex": {
+     "total": 25,
+     "introduced": 25,
+     "pool": 0
+    },
+    "sent": {
+     "total": 5,
+     "introduced": 5,
+     "pool": 0
+    },
+    "gram": {
+     "total": 1,
+     "introduced": 0,
+     "pool": 1
+    }
+   },
+   "UNREACHABLE": {
+    "gram": {
+     "total": 135,
+     "introduced": 0,
+     "pool": 135
+    }
+   }
+  }
+ },
+ "arithmetic": "634 pre + 177 rows = 811 exact (A2 lex pool 500+135=635, A2 sent pool 107+42=149 — every batch row counted as a single-band A2 introduction, no drops, no double-claims)",
+ "floor": "card census floor 740; met at 811"
+}

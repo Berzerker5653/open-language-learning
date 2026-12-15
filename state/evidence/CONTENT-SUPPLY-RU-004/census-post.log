@@ -1,0 +1,2 @@
+run-3 detached unit lts-ru4-census3 (2026-12-15 14:1x MST): CENSUS_RC=0; frontier_A1_A2_content_singleband=811 >= 740
+run-2 interim rep (unit lts-ru4-census, 07:55): CENSUS_RC=0; bands byte-identical to run-3

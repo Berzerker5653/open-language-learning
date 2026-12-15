@@ -170,3 +170,19 @@ Remaining (run 3):
 Provenance extras this run: BOSGAME bake-bestof needs ids pre-existing in manifest
 (inject4.py/strip4.py pattern); winner rows must be rebuilt manually (fix4rows.py —
 bake-bestof reads manifest at startup, TEMP rows added later are invisible to it).
+
+
+## CLOSED — run 3 (2026-12-15, board t_0cc13ed0)
+
+Consumed resume recipe v2 + the controller run-3 diagnostic. The two run-2 battery reds
+(JA install-path failures + the 135 lint "provenance is a required property" errors) were
+BOTH stale mid-copyback snapshots — live on the final tree: full langpack suite rc=0,
+install-path family 6/6, lint 0/0, and all 177 sup4 manifest rows verified to carry
+`"provenance": "model-output"` (no fix was needed; none was made). Run-2 scratch
+census-post-raw was re-measured fresh per contract (bands byte-identical across reps).
+Pack bytes commit **a25fbf45**; full battery + advisories (vocab-budget/readability
+non-gate evidence, the 2 out-of-lane JA learner-copy findings → triage card t_bebf3160,
+and the phantom npm/dev-pack-invocation attribution) in
+`state/evidence/CONTENT-SUPPLY-RU-004/gates.log`. Census frontier **811** ≥ 740; A2
+sentence pool 149. No publish, no tag, no version bump. Next: RU-005 due ~2026-12-29
+(planner stocks per the standing row).
