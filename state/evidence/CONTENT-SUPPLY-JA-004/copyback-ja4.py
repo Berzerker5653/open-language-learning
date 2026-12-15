@@ -29,7 +29,7 @@ MEDIA = PACK / "media"
 MANIFEST = MEDIA / "manifest.jsonl"
 LEX = PACK / "lexicon" / "supply-2026-12-15-ja4.jsonl"
 SEN = PACK / "sentences" / "supply-2026-12-15-ja4.jsonl"
-REMOTE_MEDIA = "bosgame:~/LTS/languages/ja-JP/media/"
+REMOTE_MEDIA = "bosgame:/home/aih/LTS/languages/ja-JP/media/"
 REMOTE_MANIFEST = "bosgame:~/LTS/languages/ja-JP/media/manifest.jsonl"
 
 # load production duration_cap from scripts/qa-asr.py (hyphenated -> importlib)

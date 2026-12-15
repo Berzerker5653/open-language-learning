@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-15T14:33:23-06:00",
+  "updated": "2026-12-14",
   "active_task": null,
   "tasks": {
     "REVIEW-APP-SPLIT-003K": {
@@ -11,11 +11,17 @@
       "evidence": []
     },
     "CONTENT-SUPPLY-JA-004": {
-      "status": "ready",
+      "status": "done",
       "attempts": 0,
       "updated": "2026-12-15",
-      "notes": "READY stocked 2026-12-15 planner pass per the standing cadence rule after CONTENT-SUPPLY-JA-003 CLOSED 2026-12-14 at frontier 626 (board lts-CONTENT-SUPPLY-JA-004, priority 4). Census floor >=730; supply-audit-scope note rides the contract. Contract: state/notes/CONTENT-SUPPLY-JA-004.md.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-15 run 2 (board lts-CONTENT-SUPPLY-JA-004/t_2470585a). JA frontier A1+A2 626 -> 813 (floor 730 met): 140 lex + 47 sent sup4 rows landed across 10 A2 frontier units, 187 clips baked on BOSGAME (qwen3 ono_anna, jobs 2 after the jobs-3 OOM) + ASR-gated (145 first-pass ok, 43/48 best-of-K rescued, 5 exhausted + 2 duration-cap runaways dropped per JA-003 precedent; sources[] = registry ids with ent_seq in notes). Copy-back: sha+duration-cap belts, 0 drift, sweep clean (5933 wavs == 5933 manifest rows). Gates+republish-audit note: state/evidence/CONTENT-SUPPLY-JA-004/gates.log. No publish, no tag, no version bump; next batch CONTENT-SUPPLY-JA-005 named in tasks/KANBAN.md cadence row.",
+      "evidence": [
+        "state/notes/CONTENT-SUPPLY-JA-004.md",
+        "state/evidence/CONTENT-SUPPLY-JA-004/gates.log",
+        "state/evidence/CONTENT-SUPPLY-JA-004/census-post.json",
+        "state/evidence/CONTENT-SUPPLY-JA-004/asr-ja4.jsonl",
+        "state/evidence/CONTENT-SUPPLY-JA-004/ja4-bestof.jsonl"
+      ]
     },
     "CONTENT-SUPPLY-RU-004": {
       "status": "ready",
@@ -5091,5 +5097,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-15T14:33:23-06:00"
+  "updated_at": "2026-12-14T12:56:38-07:00"
 }

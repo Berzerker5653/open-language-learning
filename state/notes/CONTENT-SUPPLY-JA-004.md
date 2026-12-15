@@ -121,6 +121,23 @@ LOCAL shards (194 ids, kaimin2 absent), verifies sha + production duration_cap p
 rsyncs additively, appends manifest rows atomically, and `--sweep` proves
 zero-wav-without-row. Steps 2+ of the RESUME RECIPE above apply unchanged.
 
+## RUN 2 CHAIN OUTCOMES (2026-12-15 ~09:45 MST)
+
+Bake (chain2, jobs 2): 192 generated + 1 reused (smoke) + 0 refused, BAKE_EXIT=1 — the
+nonzero exit is exactly the 2 duration-cap runaways (ja.lex.sup4.clothes.waishaatsu 7.7s,
+ja.lex.sup4.music.sokkyou 5.1s vs 3.0s cap; no rows recorded, JA-003 precedent). kaimin2
+baked on bosgame but is NOT in the local shard (dropped in run-1 tail) so copyback never
+fetches it. ASR (auto-chained): 193 attempted (the 2 runaways have no wav), 145 ok /
+48 MISMATCH. Best-of rung (bake-bestof --k 8 --jobs 2, lts-ja4-bestof): 43/48 rescued
+(pass@1-8), 5 exhausted: clothes.wata, music.waon, shops.reji, spice.komezu,
+storm.rai. DROPS = 5 exhausted + 2 runaways = 7 lex rows -> 140 lex + 47 sent (floors
+130/40 hold, headroom 10/7). Claim self-check post-drop: clean (187 ids == union of 10
+units, exactly 2 occurrences/id, no cross-unit dupes, yaml parses).
+
+Copy-back: copyback-ja4.py --merge (rsync additive + sha/duration-cap belts + atomic
+manifest append). Evidence committed: asr-ja4.jsonl, ja4-bestof.jsonl,
+asr-fails-ja4.txt, copyback-ja4.py, drop-exhausted-ja4.py, census-post.json, gates.log.
+
 ## RESUME RECIPE (run 2)
 
 0. POST-AUTHORING FIXES (run 1 tail, langpack early signal): `cargo test -p
