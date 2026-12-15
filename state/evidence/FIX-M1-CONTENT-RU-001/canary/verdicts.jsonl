@@ -1,0 +1,10 @@
+{"id": "ru.sent.cp.p26", "verdict": "good", "comment": "", "ts": "2026-12-14T22:08:03-0700"}
+{"id": "ru.sent.cp.p34", "verdict": "bad", "comment": "Сейчас Ударение не правильно в слове \"хлеб\". По смыслу \"батон хлеба\" не правильно. Батон - это белый хлеб. Более правильно сказать \"булка хлеба\"", "ts": "2026-12-14T22:11:58-0700"}
+{"id": "ru.sent.cp.p35", "verdict": "good", "comment": "", "ts": "2026-12-14T22:12:05-0700"}
+{"id": "ru.sent.cp.p36", "verdict": "bad", "comment": "Лучше сказать не \"работает утром\", а \"открывается утром\" или ещё правильно \"открывается с утра\"", "ts": "2026-12-14T22:13:14-0700"}
+{"id": "ru.sent.a1.shapka-v-parke.u004", "verdict": "good", "comment": "", "ts": "2026-12-14T22:13:24-0700"}
+{"id": "ru.sent.a2.j2", "verdict": "good", "comment": "", "ts": "2026-12-14T22:13:34-0700"}
+{"id": "ru.sent.a2.avtobus-ne-prishol.u003", "verdict": "good", "comment": "", "ts": "2026-12-14T22:13:42-0700"}
+{"id": "ru.lex.stories202611.baton", "verdict": "good", "comment": "", "ts": "2026-12-14T22:13:50-0700"}
+{"id": "story.title.walk-in-the-forest", "verdict": "good", "comment": "", "ts": "2026-12-14T22:13:53-0700"}
+{"id": "story.title.shapka-v-parke", "verdict": "good", "comment": "", "ts": "2026-12-14T22:13:58-0700"}
