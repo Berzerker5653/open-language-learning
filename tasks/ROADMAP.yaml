@@ -5846,6 +5846,23 @@ tasks:
   - a programmatic check-name diff vs HEAD is attached with zero renamed, dropped, or relaxed assertions; any changed pass condition is justified individually
   - one shipped scripts/capture-tripwire.sh invocation after the lane reports all three harnesses PASS with runner exit 0
   required_for_desktop_1_0: false
+- id: FIX-PATH-MOTION-HEALTH-PROXY-001
+  milestone: M12
+  priority: P2
+  title: Harness re-pin - path-motion-capture homeHealthy() drops the dead Russian Reference Pack version-skew proxy and adopts the re-pinned stable pack-loaded predicate from FIX-PATH-VISUAL-PIN-REPIN-001 before RU 0.5.7 publishes
+  dependencies:
+  - FIX-PATH-VISUAL-PIN-REPIN-001
+  read_first:
+  - state/notes/FIX-PATH-VISUAL-PIN-REPIN-001.md
+  - state/notes/CHORE-CAPTURE-CI-TRIPWIRE-001.md
+  - state/notes/FIX-PATH-MOTION-CAPTURE-REPIN-001.md
+  - state/notes/FIX-PATH-MOTION-HEALTH-PROXY-001.md
+  acceptance:
+  - scripts/path-motion-capture.mjs exits 0 with every check PASS and the green is objectively proven banner-independent against a catalogue-pinned install (no version skew, zero pack-string elements on screen)
+  - an explicit statement that the pristine harness is GREEN today plus the banner-independence measurement, with no fabricated red
+  - a programmatic check-name diff vs HEAD shows 17 to 17 identical order with zero renamed, dropped, or relaxed assertions
+  - one shipped scripts/capture-tripwire.sh invocation green afterwards with the report banked and STATUS reading OK
+  required_for_desktop_1_0: false
 - id: FIX-RU-STRESS-SUP4-BRUISE-001
   milestone: M12
   priority: P1
@@ -6170,5 +6187,6 @@ execution_scope:
   - FIX-PATH-MOTION-CAPTURE-REPIN-001
   - CHORE-CAPTURE-CI-TRIPWIRE-001
   - FIX-PATH-VISUAL-PIN-REPIN-001
+  - FIX-PATH-MOTION-HEALTH-PROXY-001
   - FIX-RU-STRESS-SUP4-BRUISE-001
   public_publication_authorized: false

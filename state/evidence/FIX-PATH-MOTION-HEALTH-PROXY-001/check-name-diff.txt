@@ -1,0 +1,12 @@
+check-name + executable-line diff, measured 2026-12-16 00:22:18 at HEAD 4963ce59, worktree diff vs HEAD:
+
+HEAD check-name count: 17
+worktree check-name count: 17
+identical lists (same order): True
+removed: []
+added:   []
+numeric-literal multiset delta: {'001': 5, '11': 1, '29': 1, '16': 2, '2026': 3, '0': 1, '12': 3, '15': 1, '3': 2}
+
+--- ONLY non-comment diff lines (git diff HEAD -- scripts/path-motion-capture.mjs) ---
+-        t.includes('Russian Reference Pack') &&
++        !t.includes('Switching languages') &&

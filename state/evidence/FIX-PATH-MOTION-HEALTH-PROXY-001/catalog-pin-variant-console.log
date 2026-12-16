@@ -1,0 +1,21 @@
+BANNER-PROBE catalog warm-up: status 200, entries ["org.openlanguage.ja-jp.reference@0.4.18","org.openlanguage.ru-ru.reference@0.5.6"]
+BANNER-PROBE installed pack versions: ["0.5.6","current"] (catalogue pins 0.5.6; repo build carries 0.5.7)
+PASS the scene seeded: one DONE unit and one honest IN PROGRESS unit — {"fully":{"done":true,"refs":"4/4"},"partial":{"done":false,"refs":"3/4"},"rounds":1}
+BANNER-PROBE initial-home {"packStringElements":0,"bodyHasPackString":false,"oldProxyPredicate":false,"newPredicate":true,"dataUnitRows":12}
+PASS RING FILL: the arc eases to a new proven fraction (stroke-dasharray transition, ~300ms) — {"arcTransition":"stroke-dasharray, stroke","arcDuration":"0.3s, 0.2s"}
+PASS a current node exists in the opened band (pulse host present) — {"currentPresent":true}
+PASS CURRENT-NODE PULSE: the current ring wears a breathing halo that iterates forever — {"haloName":"path-current-pulse","haloDuration":"2.4s","haloIterations":"infinite"}
+PASS NODE TAP: the ring has a transform transition so the press springs (not snaps) — {"ringTransition":"transform"}
+PASS SECTION EXPAND: nodes carry a keyframe entrance (rise + fade) — [{"name":"path-node-in","delay":"0s","duration":"0.24s"},{"name":"path-node-in","delay":"0.03s","duration":"0.24s"},{"name":"path-node-in","delay":"0.06s","duration":"0.24s"},{"name":"path-node-in","delay":"0.09s","duration":"0.24s"},{"name":"path-node-in","delay":"0.12s","duration":"0.24s"}]
+PASS SECTION EXPAND: the entrance cascades (delay grows along the track) — {"delays":[0,0.03,0.06,0.09,0.12]}
+PASS the done check pops in (marker keyframe present) — {"markerName":"path-marker-pop","markerDuration":"0.26s"}
+PASS section toggles have a press transition (tap affordance, 120ms family) — {"toggleTransition":"transform, background-color, border-color"}
+PASS NODE TAP: pressing the row scales the ring down (press state lands under a real CDP touch tap) — {"pressedClass":true,"pressedScale":0.9,"transform":"matrix(0.9, 0, 0, 0.9, 29, 0)","targetState":"current"}
+PASS NODE TAP: release springs the ring back to full size — {"releasedScale":1.00313,"transform":"matrix(1.00313, 0, 0, 1.00313, 29, 0)"}
+PASS SECTION EXPAND: the opened band's nodes are mid-entrance right after the tap — {"mounted":true,"firstNodeAnim":"path-node-in","firstNodeOpacityMid":"0.590817"}
+PASS SECTION COLLAPSE: the list animates out (exit keyframe plays while still mounted) — {"mounted":true,"cls":"path-nodes path-nodes--closing","anim":"path-nodes-close","dur":"0.18s"}
+PASS SECTION COLLAPSE: the list unmounts after the exit plays (no stuck ghosts) — {"stillMounted":false}
+BANNER-PROBE reduced-motion-home {"packStringElements":0,"bodyHasPackString":false,"oldProxyPredicate":false,"newPredicate":true,"dataUnitRows":12}
+PASS REDUCED MOTION: arc fill transition collapses to ~0 — {"arcDur":"1e-05s"}
+PASS REDUCED MOTION: the pulse stops breathing (one iteration, ~0 duration) — {"haloDur":"1e-05s","haloIter":"1"}
+PASS REDUCED MOTION: the entrance cascade collapses to ~0 (content simply appears) — {"nodeDur":"1e-05s"}

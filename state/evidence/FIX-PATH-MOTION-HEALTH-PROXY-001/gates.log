@@ -1,0 +1,162 @@
+# FIX-PATH-MOTION-HEALTH-PROXY-001 — gates log
+
+Board `t_4df38931` (parent board `t_6a7a05c3`). Repo /home/hunter/game-dev/LTS,
+branch main. Run 2026-12-16 00:18-… MST, single worker run, AI MODE local-only
+(qwen3.8-flash-next), owner YOLO approvals.
+
+Gaming guard: ~/gaming-active ABSENT at 00:18 (checked as first action).
+
+## [1] Premise re-verification (card body demanded: do NOT action from memory)
+
+All measured at HEAD 4963ce59 (origin/main), 2026-12-16 ~00:19 MST:
+
+- `grep -c 'Russian Reference Pack' apps/desktop/src/*.tsx` -> all files 0.
+  Repo-wide src hits: ONLY `apps/desktop/src/journeys/harness.tsx:63,619`
+  (journey fixture text — Do-NOT-list file, never ships in the serve dist).
+- `apps/desktop/src/home.tsx:383-391` — `div.notice.pack-updates` (role=status)
+  renders only when `(p.updates ?? []).length > 0`, printing
+  `{u.display_name} version {u.installed_version} ... catalogue lists
+  {u.available_version}`. (sed -n '375,395p', banked in run transcript.)
+- `apps/desktop/src/home.tsx:355-359` — the `p.packSwitching` transient renders
+  "Switching languages — the plan, goal and path below update as the new pack
+  answers." The OLD proxy accepted this state as healthy (banner + rows can
+  coexist with it).
+- `languages/ru-RU/manifest.yaml:3` display_name "Russian Reference Pack";
+  `:4` version 0.5.7.
+- `catalog/packs.json` -> org.openlanguage.ru-ru.reference **0.5.6** (ja 0.4.18).
+  `gh release list` -> newest RU release 0.5.6 (2026-12-01). RU 0.5.7 NOT
+  published yet: the skew exists TODAY, exactly as the card says, so the
+  latent red is real-but-unmaterialized, not yet a live failure.
+- `state/evidence/FIX-PATH-VISUAL-PIN-REPIN-001/attribution-probe-out.txt:22`
+  -> `elements with pack string: []` (the parent's catalogue-install phase-A2
+  datum, on the same build lineage this lane reuses).
+- serve side: `apps/desktop/src-tauri/src/serve.rs:326` routes
+  `install_catalog_pack`; `packs.rs:200` DEFAULT_CATALOG_URL fetches the repo
+  `catalog/packs.json` (cache-first; cold install refuses "no catalog cache;
+  connect once first" — packs.rs:903).
+
+## [2] The edit
+
+`scripts/path-motion-capture.mjs` — ONE executable line (proven mechanically):
+
+    git diff HEAD -- scripts/path-motion-capture.mjs | grep -E '^[+-]' \
+      | grep -v '^[+-][+-]' | grep -vE '^[+-]\s*(\*|//)'
+    -        t.includes('Russian Reference Pack') &&
+    +        !t.includes('Switching languages') &&
+
+Everything else is comment prose (call-site block + file header). Predicate
+shape copied 1:1 from `scripts/path-visual-capture.mjs` (the parent's D3):
+reject 'No language is set', reject 'could not read which language pack',
+reject 'Switching languages', require `[data-unit]` length > 0, 3-poll streak
+(loop + "navigation error: home never settled into a pack-loaded state" throw
+unchanged). All three homeHealthy() call sites share the predicate, so the
+initial streak, the post-tap navigation guard, and the reduced-motion streak
+are all re-pinned by the one edit.
+
+Check() names diff vs HEAD (programmatic; `check-name-diff.txt`):
+HEAD 17 -> worktree 17, identical lists, removed [], added [], same order.
+Numeric-literal multiset delta: {001:+5 (card ids), 2026:+3/12:+3/15:+1/16:+2/
+11:+1/29:+1 (dates), 3:+2 ("3 consecutive polls"), 0:+1 ("> 0" quoted from the
+home.tsx banner condition)} — all inside the added comments; the non-comment
+diff is the two lines above. No threshold, timeout, poll count, or selector
+moved. Tripwire floor for path-motion stays 17 and the harness still executes
+exactly 17 checks.
+
+Lane static gates: `node --check` exit 0; `npx prettier --check` exit 0
+("All matched files use Prettier code style!").
+
+## [3] Same-build proof pair (isolated tripwire build, commit 71f10d54)
+
+Build identity (measured before and after the runs — the binary+dist are the
+tripwire's own isolated artifacts, worktree tracked-clean at run start):
+
+    worktree HEAD:  71f10d54 style(evidence): drop trailing blank line ...
+    SERVE_BIN:      sha256 02c65b6a3e3cdbf8f961411b1fa684c5daec0f76dd1a0f623b20a9be4dfe2311 (banked: serve-bin-sha.txt)
+    SERVE_DIST:     tripwire worktree apps/desktop/dist (asset-manifest composite sha256 a1a6f2394f4d8a65...)
+
+Why 71f10d54 and not HEAD: `git diff d6712644..HEAD -- crates/ apps/` is NOT
+empty (12 files), so the last tripwire build is the newest binary+dist that
+exists; pristine-vs-re-pinned share it, which is what the pair requires. The
+CURRENT head gets measured by the shipped tripwire run itself in [6], which
+rebuilds from the pushed code commit — so the shipped state is gated end-to-end.
+
+- PRISTINE run (untouched 71f10d54 harness file == HEAD's file, motion
+  untouched since the parent lane): OUT_DIR=.../pristine-run/
+  exit 0, 17 PASS / 0 FAIL (`pristine-run-console.log`).
+  => the card's "pristine is GREEN today" is MEASURED, not asserted — and
+  today's green is banner-fed (skew exists per [1]); no pristine red exists
+  for this change and NONE was fabricated (card's stated exception).
+- RE-PINNED run (edited file copied into a scratch worktree at 71f10d54,
+  SERVE_BIN/SERVE_DIST identical): OUT_DIR=.../repinned-run/
+  exit 0, 17 PASS / 0 FAIL, result.json checks=17 failures=0 error=null
+  (`repinned-run-console.log`). Same binary, same dist — the only variable
+  is the harness's one predicate line.
+
+## [4] Banner-independence proof (the acceptance's objective leg)
+
+Chosen option (card: "e.g. by running it against a catalogue-pinned install
+(no version skew -> no banner) or by asserting `elements with pack string:
+[]` while the check is green; state which"): **both, in one run** — the
+re-pinned harness run against a catalogue-pinned install, with the pack-string
+DOM sample asserted green.
+
+Probe variant `path-motion-capture-catalogpin-probe.mjs` (scratch worktree
+only, NOT shipped; banked in this evidence dir for reproducibility): exactly
+two deltas over the shipped re-pinned file —
+1. `install_pack` -> `install_catalog_pack` preceded by one `catalog_packs`
+   warm-up call (cold install refuses: `422 no catalog cache; connect once
+   first` — the Languages screen normally warms it);
+2. a DOM probe at BOTH healthy points (initial home + reduced-motion home)
+   counting innermost elements containing 'Russian Reference Pack', plus
+   evaluating the pre-re-pin predicate on the spot.
+
+Run (same SERVE_BIN/SERVE_DIST as [3]) `catalog-pin-variant-console.log`:
+
+    BANNER-PROBE catalog warm-up: status 200, entries ["org.openlanguage.ja-jp.reference@0.4.18","org.openlanguage.ru-ru.reference@0.5.6"]
+    BANNER-PROBE installed pack versions: ["0.5.6","current"] (catalogue pins 0.5.6; repo build carries 0.5.7)
+    BANNER-PROBE initial-home        {"packStringElements":0,"bodyHasPackString":false,"oldProxyPredicate":false,"newPredicate":true,"dataUnitRows":12}
+    BANNER-PROBE reduced-motion-home {"packStringElements":0,"bodyHasPackString":false,"oldProxyPredicate":false,"newPredicate":true,"dataUnitRows":12}
+    PASS=17 FAIL=0, exit 0, no nav errors
+
+Reads: installed 0.5.6 == catalogue pin -> zero version skew -> the update
+banner NEVER rendered (0 pack-string elements at both healthy homes), the
+home was fully loaded (12 [data-unit] rows), the re-pinned predicate held
+true, and the OLD predicate measured FALSE on that healthy banner-free home —
+the latent red, measured. The full 17-check motion suite passed with zero
+banner anywhere in the run: the harness's green provably does not depend on
+the update banner.
+
+## [5] Scope discipline
+
+`git show --name-only` of the code commit: scripts/path-motion-capture.mjs
+only. `languages/**`, `harness.tsx`, `journeys/`, `scripts/capture-tripwire.sh`
+untouched. The catalogue (catalog/packs.json) and repo pack version were NOT
+pinned or touched — the fix is inside the guard. Sibling-lane WIP in the tree
+at run start (scripts/ux-live-walk.py, state/evidence/WORD-TIMING-001/*,
+state/evidence/ADVERSARIAL-UX-2026-12-15/) was never staged or reverted
+(stage lists in the commit show explicit paths only).
+
+## [6] Shipped tripwire (final proof at pushed origin/main) — GREEN
+
+Run 2026-12-16_002907, `bash scripts/capture-tripwire.sh` (SYNC=1,
+REF=origin/main, fresh full rebuild + clean-tree assertion):
+
+    built commit: e58e092f   <- the pushed code commit carrying this lane's re-pin
+    path-motion-capture          exit 0, checks 17 (PASS 17 / FAIL 0), floor 17 -> PASS
+    path-visual-capture          exit 0, checks 18 (PASS 18 / FAIL 0), floor 17 -> PASS
+    path-pin-consistency-capture exit 0, checks 10 (PASS 10 / FAIL 0), floor 10 -> PASS
+    TRIPWIRE GREEN — all 3 capture harnesses passed their own assertions and their check-count floors.
+    STATUS: OK 2026-12-16_002907 e58e092f   (was RED 2026-12-15_210259 71f10d54)
+
+Isolation re-proven in-report: live ~/.local/share/openlang fingerprint
+unmodified, lts-serve.service port 17631 answering before AND after, harness
+window disjoint. Report banked as
+`tripwire-report-2026-12-16_002907-at-e58e092f-GREEN.md`; the path-motion
+console log banked as `tripwire-path-motion-console.log`.
+
+Note on the STATUS flip: the 21:02 red was the path-pin-consistency
+chipPresent flake documented in the notes file; it did NOT reproduce here
+(10/10). Green data points on byte-identical trees now outnumber red
+(3 green vs 1 red across 20:30/20:36/00:29 and 21:02) — consistent with the
+one-off flake classification, not with new drift.
+

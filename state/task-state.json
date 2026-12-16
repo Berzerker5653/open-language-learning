@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "active_task": null,
   "tasks": {
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
@@ -5242,9 +5242,29 @@
         "state/evidence/ARCH-HOTSPOT-2026-12-15/gates.log",
         "state/notes/ARCH-HOTSPOT-2026-12-15.md"
       ]
+    },
+    "FIX-PATH-MOTION-HEALTH-PROXY-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "Harness re-pin, latent red closed before it could bite (board t_4df38931, child of FIX-PATH-VISUAL-PIN-REPIN-001 board t_6a7a05c3). scripts/path-motion-capture.mjs homeHealthy() demanded the literal 'Russian Reference Pack' in body.innerText; every card fact was re-verified live at 4963ce59 BEFORE editing: 0 occurrences in apps/desktop/src/*.tsx (only src hits are journeys/harness.tsx fixture text), the string reaches the DOM ONLY via the pack-UPDATE banner (home.tsx:383 gates on (p.updates ?? []).length > 0; display_name languages/ru-RU/manifest.yaml:3), catalogue pins ru 0.5.6 (catalog/packs.json + gh release list) against repo 0.5.7 — the guard was measuring VERSION SKEW inside a healthy home, the harness was green today ONLY on that skew, and RU 0.5.7 publishing + a catalogue re-pin would have thrown 'home never settled into a pack-loaded state' nightly against a healthy product. Re-pinned predicate COPIED from the D3 shape scripts/path-visual-capture.mjs carries: reject 'No language is set', reject 'could not read which language pack', reject the 'Switching languages' transient (home.tsx:355 — the old proxy ACCEPTED it), require [data-unit] rows, 3 consecutive polls — net stricter on the flicker promise. Exactly ONE executable line changed (non-comment diff = 2 lines: dead positive out, transient in); programmatic check() name diff vs HEAD 17->17 identical order removed [] added []; numeric-literal delta traces entirely to comment prose (card ids, dates, '3 consecutive polls', '> 0' quoted from the banner condition). Tripwire floor 17 untouched; the catalogue and repo version were NOT pinned. Same-build proof pair on the isolated 71f10d54 tripwire build (binary sha256 02c65b6a... banked): PRISTINE 17/17 exit 0 — pristine GREEN today is MEASURED (the card's stated exception; the latent red is unmaterialized so no red was fabricated) — and RE-PINNED 17/17 exit 0 on the identical binary+dist, the only variable the predicate. Banner-independence proof (the card's catalogue-pin option AND the zero-pack-string assertion, one run): scratch probe-variant installs the CATALOGUE-PINNED 0.5.6 (warm catalog_packs once; cold refuses 422 'no catalog cache; connect once first') -> no skew, no banner -> the re-pinned harness runs 17/17 exit 0 with packStringElements:0 / bodyHasPackString:false at BOTH healthy homes (12 data-unit rows each) while the OLD predicate measures FALSE right there — a healthy banner-free home fails the pre-re-pin guard today, measured. Shipped scripts/capture-tripwire.sh at pushed origin/main e58e092f: PATH-MOTION 17/17, PATH-VISUAL 18/18, PATH-PIN-CONSISTENCY 10/10, every exit 0, TRIPWIRE GREEN, STATUS OK 2026-12-16_002907 e58e092f (was RED at 21:02) — report tripwire-report-2026-12-16_002907-at-e58e092f-GREEN.md. Dev-only capture tooling: the code commit touches scripts/path-motion-capture.mjs only — zero product code, zero languages/**, zero tests, zero journeys; every harness invocation used an explicit OUT_DIR (each script's default is another card's evidence dir). Unrelated same-tree observation REPORTED not actioned: path-pin-consistency's next-up chipPresent flaked red once (run 21:02 at 71f10d54 vs 20:30/20:36 green, byte-identical product+harness trees) — see notes; not this lane's file. SIM entry appended to ~/.hermes/sim/lts.md.",
+      "evidence": [
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/gates.log",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/check-name-diff.txt",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/serve-bin-sha.txt",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/path-motion-capture-catalogpin-probe.mjs",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/pristine-run-console.log",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/pristine-run/result.json",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/repinned-run-console.log",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/repinned-run/result.json",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/catalog-pin-variant-console.log",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/catalog-pin-variant/result.json",
+        "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/tripwire-report-2026-12-16_002907-at-e58e092f-GREEN.md",
+        "state/notes/FIX-PATH-MOTION-HEALTH-PROXY-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-15T17:48:22-07:00"
+  "updated_at": "2026-12-16T00:36:21-07:00"
 }
