@@ -237,8 +237,10 @@ def table_invariant():
 #   state/evidence/AUDIT-RU-STRESS-TABLE-001/mismatch-table.md
 # ru.wiktionary inflection paradigms fetched 2026-12-14 via
 #   https://ru.wiktionary.org/w/api.php?action=parse&prop=text&page=<page>
-# (gramota.ru was rate-limiting 429 that day; the two SOURCE DISPUTE rows carry
-# a gramota citation from scripts/data/ru-stress-verified.jsonl instead).
+# (gramota.ru was rate-limiting 429 that day; the remaining SOURCE DISPUTE row
+# carries a gramota citation from scripts/data/ru-stress-verified.jsonl instead.
+# The former у́став dispute row was RESOLVED by FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001
+# — see the resolution pin in audit_units, step (4b).)
 AUDITED = [
     # served surface | taught lexeme | placement the SOURCE attests | citation
     ('стои́т', 'стоять', {4},
@@ -258,10 +260,9 @@ AUDITED = [
     ('шире́', 'широкий', {4},
      'SOURCE DISPUTE — ru.wiktionary.org/wiki/широкий |степень=ши́ре, while gramota.ru '
      '(Большой орфоэпический) cites ши́ре//шире́; the pack row is the licensed variant'),
-    ('у́став', 'устав', {1},
-     'SOURCE DISPUTE — gramota.ru noun paradigm и.п. у́став (sidecar row), while '
-     'ru.wiktionary.org/wiki/устав gives {{сущ-ru|уста́в|м 1a}} and marks у́став as a '
-     'regional variant; owner/native pick pending, never auto-fix'),
+    # 'у́став' (устав) was here as a SOURCE DISPUTE until FIX-RU-LEX-HOMOGRAPH-POS-
+    # REPAIR-001 (board t_670a6543, 2026-12-16) resolved it on pinned-dictionary
+    # evidence; the resolved state is pinned in audit_units step (4b).
 ]
 
 
@@ -319,6 +320,22 @@ def audit_units():
         r = m.explain(tok, lemma=lemma, table=(surface, heads, ph), vmap=vmap, an=an)
         assert r['usable_as_correction_evidence'] is False, \
             f'{tok}: the print still manufactures a fix claim ({r["verdict"]}) — {cite}'
+
+    # (4b) RESOLVED-dispute pin: 'у́став' (устав) was a SOURCE DISPUTE until
+    # FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 (board t_670a6543, 2026-12-16): the
+    # pinned Zalizniak-2010 checkout c39322c prints only 'уста́в м 1a'
+    # (Нарицательные/В.txt:52), the lexicon row ru.lex.critical3.ustav was
+    # adjudicated to that headword, and the incoherent 'у́став' lemma-'*' sidecar
+    # licence was retired with a pack-wide not-served proof
+    # (state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/retired-sidecar-row.json).
+    # explain() must therefore give the OLD placement the honest fix class (the
+    # table contradicts it and the repo now agrees the table is right); a
+    # resurrected licence (SIDEWAY_LICENSED here) or a re-served token goes RED.
+    r = m.explain('у́став', lemma='устав', table=(surface, heads, ph), vmap=vmap, an=an)
+    assert r['verdict'] == 'TABLE_CONTRADICTS' and r['usable_as_correction_evidence'] is True, \
+        f"у́став: the FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 resolution no longer holds — explain() = {r['verdict']}"
+    assert ('устав', '1') not in vmap, \
+        'the retired у́став (lemma *) ru-stress-verified licence is back — see retired-sidecar-row.json'
 
     # (5) why the prints mislead: for these bases no dictionary head that owns
     # the printed placement is the taught lexeme — the table is SURFACE-scoped

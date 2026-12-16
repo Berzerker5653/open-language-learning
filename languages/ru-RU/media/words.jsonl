@@ -456,7 +456,7 @@
 {"id": "ru.lex.critical3.translyaciya", "words": [{"w": "трансляция", "s": 0.0, "e": 1.36}]}
 {"id": "ru.lex.critical3.tribunal", "words": [{"w": "трибунал", "s": 0.0, "e": 1.36}]}
 {"id": "ru.lex.critical3.uchebnik", "words": [{"w": "учебник", "s": 0.0, "e": 1.14}]}
-{"id": "ru.lex.critical3.ustav", "words": [{"w": "у́став", "s": 0.0, "e": 1.44}]}
+{"id": "ru.lex.critical3.ustav", "words": [{"w": "уста́в", "s": 0.0, "e": 0.86}]}
 {"id": "ru.lex.critical3.utka", "words": [{"w": "утка", "s": 0.0, "e": 0.94}]}
 {"id": "ru.lex.critical3.vbros", "words": [{"w": "вброс", "s": 0.0, "e": 0.6}]}
 {"id": "ru.lex.critical3.verifikaciya", "words": [{"w": "верификация", "s": 0.0, "e": 2.38}]}
@@ -3514,7 +3514,7 @@
 {"id": "ru.lex.synthesis4.vitrina", "words": [{"w": "витрина", "s": 0.0, "e": 1.5}]}
 {"id": "ru.lex.synthesis4.vypiska", "words": [{"w": "выписка", "s": 0.0, "e": 0.86}]}
 {"id": "ru.lex.synthesis4.zaem", "words": [{"w": "заём", "s": 0.0, "e": 0.9}]}
-{"id": "ru.lex.synthesis4.zamer", "words": [{"w": "замере́", "s": 0.0, "e": 0.96}]}
+{"id": "ru.lex.synthesis4.zamer", "words": [{"w": "заме́р", "s": 0.0, "e": 0.86}]}
 {"id": "ru.lex.timeplans.aprel", "words": [{"w": "апре́ль", "s": 0.0, "e": 0.26}]}
 {"id": "ru.lex.timeplans.aromat", "words": [{"w": "арома́т", "s": 0.0, "e": 0.44}]}
 {"id": "ru.lex.timeplans.avgust", "words": [{"w": "а́вгуст", "s": 0.0, "e": 1.08}]}
