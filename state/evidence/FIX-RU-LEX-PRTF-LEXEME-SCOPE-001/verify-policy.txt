@@ -13,5 +13,6 @@
   "clip_root": [
     "/home/hunter/.hermes/cache/scratch/prtf-wt/languages/ru-RU/media"
   ],
+  "worktree_manifest_diverges_from_commits": false,
   "failures": 0
 }

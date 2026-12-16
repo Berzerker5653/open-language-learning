@@ -179,8 +179,27 @@ def main() -> int:
         ["git", "-C", ROOT, "show", f"{BASE_REV}:languages/ru-RU/media/manifest.jsonl"],
         capture_output=True, text=True, check=True,
     ).stdout.splitlines()
+    # Committed-vs-committed, not worktree-vs-commit: the claim is "this lane's
+    # commits moved no clip". The shared tree also carries another lane's
+    # UNCOMMITTED manifest re-pin (2 clips re-baked by t_670a6543), and a
+    # worktree comparison would report that lane's WIP as this lane's defect.
+    head_manifest_committed = subprocess.run(
+        ["git", "-C", ROOT, "show", f"HEAD:languages/ru-RU/media/manifest.jsonl"],
+        capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    if head_manifest_committed != head_manifest:
+        fail.append(
+            f"media/manifest.jsonl moved between {BASE_REV} and HEAD "
+            "(this lane must be forms-only)"
+        )
     with open(manifest_path, encoding="utf-8") as fh:
         now_manifest = fh.read().splitlines()
+    if now_manifest != head_manifest:
+        # Not a failure: reports the tree state so a reader can see whether the
+        # audio store this proof hashes is the committed one or a sibling's WIP.
+        worktree_manifest_diverges = True
+    else:
+        worktree_manifest_diverges = False
     if now_manifest != head_manifest:
         fail.append(
             f"media/manifest.jsonl differs from {BASE_REV} (this lane must be forms-only)"
@@ -218,6 +237,7 @@ def main() -> int:
         "surfaces_removed_vs_base": removed_seen,
         "clips_sha_verified": clips,
         "clip_root": sorted(clip_roots),
+        "worktree_manifest_diverges_from_commits": worktree_manifest_diverges,
         "failures": len(fail),
     }, indent=2))
     for f in fail:
