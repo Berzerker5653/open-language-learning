@@ -1,0 +1,2 @@
+Глаголы/Ь.txt:10050	уста́ть св нп 15a ◑III
+# copied verbatim from state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/zalizniak-source-excerpt.txt
