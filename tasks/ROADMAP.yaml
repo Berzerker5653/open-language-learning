@@ -6080,12 +6080,29 @@ tasks:
   - "the ru lane battery (langpack validate/lint/test, qa_stories, both audits, validate_handoff) exits 0, the re-run census shows the form-of-taught-lemma class emptied, and the per-skip-reason findings are banked under state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/"
   required_for_desktop_1_0: false
 
+- id: FIX-RU-FUNCTION-WORD-COVERAGE-001
+  milestone: M12
+  priority: P2
+  title: decide and record the function-word coverage policy - closed-class tokens are grammar glue out of lexicon-coverage scope - and make the two-lane census permanent
+  dependencies:
+  - FIX-RU-VOCAB-COVERAGE-001
+  read_first:
+  - state/evidence/FIX-RU-VOCAB-COVERAGE-001/classify-after-function-word.jsonl
+  - state/evidence/FIX-RU-VOCAB-COVERAGE-001/vocab_coverage_census.py
+  - state/notes/FIX-RU-FUNCTION-WORD-COVERAGE-001.md
+  acceptance:
+  - "an explicit documented exclusion exists in state/notes/FIX-RU-FUNCTION-WORD-COVERAGE-001.md with measured rationale (media invariant, dictionary basis, vocab-budget precedent, pedagogy, metric integrity, JA lookup-lane distinction), and the docs/04_LANGUAGE_PACK_SPEC.md lexicon doctrine points at it"
+  - "the permanent two-lane census tool tools/vocab_coverage_census.py reports closed-class and open-class categories separately at repo HEAD and its output is banked under state/evidence/FIX-RU-FUNCTION-WORD-COVERAGE-001/"
+  - "the ru lane battery (langpack validate/lint/test, qa_stories, both audits, validate_handoff) exits 0 and no lexicon row is edited by this card (the chto relabel constraint is honored)"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
   - FIX-RU-LEX-FORMS-GAP-CLOSE-001
+  - FIX-RU-FUNCTION-WORD-COVERAGE-001
   - FIX-RU-VOCAB-COVERAGE-001
   - FIX-APP-SPLIT-003L-STALE-CMT-001
   - FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001

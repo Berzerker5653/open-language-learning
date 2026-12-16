@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-16",
-  "active_task": null,
+  "active_task": "FIX-RU-FUNCTION-WORD-COVERAGE-001",
   "tasks": {
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
       "status": "done",
@@ -5419,6 +5419,15 @@
         "state/evidence/FIX-RU-VOCAB-COVERAGE-001/zalizniak-line-ustat.txt"
       ]
     },
+    "FIX-RU-FUNCTION-WORD-COVERAGE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "OPENED 2026-12-16 as board child t_9f375d13 of FIX-RU-VOCAB-COVERAGE-001 (t_ac13f253): 33 closed-class types = 543 of 968 untaught learner tokens (56%) at the parent census (na x100, v x95, i x87, ne x46, u x35, ...). POLICY DECISION (option B, documented exclusion, recorded not defaulted): closed-class tokens are grammar glue, out of lexicon-coverage doctrine scope - not taught as lexicon rows, not folded into taught, reported in a separate census lane. Measured rationale banked in state/notes/FIX-RU-FUNCTION-WORD-COVERAGE-001.md: (a) audit_media counts EVERY lexicon entry audio-addressable (K-90/ADR-0024) and 4652/4652 rows carry manifest rows - audio-less function-word rows would need a named validator exemption; (b) the pinned Zalizniak-2010 source is nouns+verbs and 10 of the 33 words (v, u, a, s, no, by, dlya, zhe, vdol', nad) are absent from the vendored stress table, the 23 attested positions are trivial single-vowel clitic facts with no paradigm; (c) tools/vocab-budget-check.py already pins function words as uncounted grammar glue - only counted open-class lemmas need rows; (d) clitics carry no drillable stress and do not inflect - flashcards for 'i'/'v' teach nothing a drill can reinforce; (e) 56% glue makes the headline gap metric meaningless and perversely incentivizes rows for conjunctions; (f) the JA function-word precedent (JA-FUNCTION-WORD-LOOKUP-001) is a lookup-defect lane (homophone hijack), not a coverage lane - no RU equivalent measured. IMPLEMENTATION: permanent two-lane census tools/vocab_coverage_census.py (promoted from the parent evidence scripts, same pinned authorities) + docs/04_LANGUAGE_PACK_SPEC.md lexicon doctrine bullet; 10-step ru lane battery. Constraints honored: ZERO lexicon rows edited (the sibling rule 'must NOT relabel chto back to conjunction' is honored by construction); no media/manifest change; no version bump; no publish.",
+      "evidence": [
+        "state/notes/FIX-RU-FUNCTION-WORD-COVERAGE-001.md"
+      ]
+    },
     "APP-SPLIT-003N": {
       "status": "done",
       "attempts": 1,
@@ -5450,5 +5459,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-16T15:01:37-07:00"
+  "updated_at": "2026-12-16T15:15:46-07:00"
 }
