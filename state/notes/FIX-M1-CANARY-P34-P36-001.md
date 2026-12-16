@@ -111,3 +111,19 @@ manifest) — whole-file staging is provably lane-scoped this time.
 - Clean-HEAD controller battery (isolated worktree 933c3c9a, .venv, dist + all-pack media hardlinked): 8/8 rc=0 — validate_handoff, langpack validate/lint/test, desktop russian/install, qa_stories, stress-paradigm (gates.log run-3/3b/3c sections). Run-2 desktop rc=101 root-caused to environment twice (missing gitignored apps/desktop/dist; ja pack media absent) — never content.
 - Shipped bytes re-verified: media wavs == manifest sha256 == audition copies (p34 d9c67e74.. 169004 B / 3.52 s; p36 df9a379e.. 122924 B / 2.56 s).
 - CLOSE RECIPE (the ONLY thing left): owner hears both cards at http://127.0.0.1:8793/ (unit lts-canary-p3436; re-arm: systemctl --user restart lts-canary-p3436). verdicts.jsonl shows both p34-new and p36-new `good` with NO defect comment -> commit verdicts.jsonl + task-state (status done, timestamps into ROADMAP acceptance + this contract) -> kanban_complete. 👍+comment counts as rejection. Never re-round the same bake on rejection; escalate engine/approach per lts-pack-audio-qa.
+
+## Run 4 (2026-12-15, board run 600) — round-3 BAD -> engine escalation to kokoro-ru-v2
+Owner round-3 verdicts (banked as verdicts.round3.jsonl): p34 BAD (хлеб pronunciation),
+p36 BAD (открытый + утром; heard [utjrom] class). Per remediation ladder the engine was
+escalated piper->kokoro-ru-v2 (acute-aware RUAccent G2P; stress verified in engine IPA;
+piper/espeak proven defective: espeak ignores U+0301 — у́тром rendered second-syllable).
+Shipped p34 (A/B variants) + p36 R4 takes, text unchanged for p36 (defect was engine-side);
+p34 display/taught text carries хле́ба->хлеба́ per corroborated supply + owner IPA [hlʲɪˈba].
+Gate battery run4b: all rc=0 except stress-paradigm=1 (the bruise-lane violation, unrelated
+to this lane — since resolved by a5f582bf). media wavs == manifest sha256 == R4 evidence
+copies (measured: 558691.../bdb051...). Lane committed+pushed 3d5c88a1 by orchestrator after
+run 600 died mid-handoff (lane was left dirty; commit was the run-600 recipe step 1, tree
+collision risk with the concurrent bruise lane forced immediate action). NOTE: the sweep
+tracked an empty verdicts.jsonl — at close, commit it with real round-4 verdicts as a
+modification. CLOSE RECIPE unchanged: owner 👍 both at :8793 (variants A/B for p34; 👍+comment
+=rejection) -> commit verdicts + task-state done -> kanban_complete.
