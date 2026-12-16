@@ -77,10 +77,12 @@ Do NOT stack slices before a green checkpoint; keep App.tsx owning every hook.
 | settings/audio-device wiring (APP-SPLIT-003K) | `app/settings-audio-wiring.ts` | **3477** (3521 -> 3477; 14 handlers moved, pickMicrophoneSetting stayed inline — prettier-impossible to dedent byte-identically) | 989c8493 |
 | progress+writing wiring (APP-SPLIT-003L) | `app/progress-writing-wiring.ts` | **3401** (3461 -> 3401; openProgress/openWriting/showWritingHint/submitWriting moved; zero call-rewrite tolerance — no intra-cluster calls) | 1aa8113d |
 | placement wiring (APP-SPLIT-003M) | `app/placement-wiring.ts` | **3339** (3401 -> 3339; openPlacement/answerPlacement/nextPlacement moved; zero call-rewrite tolerance — no intra-cluster calls; the 003J typeof trap fired once and rode the in-block eslint-disable) | 329f1304 |
+| kanji wiring (APP-SPLIT-003N) | `app/kanji-wiring.ts` | **3297** (3339 -> 3297; openKanji/startKanji/chooseKanji/nextKanji moved; zero call-rewrite tolerance — no intra-cluster calls; the 003J typeof trap fired twice — kanjiCards type-only in both runOpenKanji and runNextKanji — and rode the in-block eslint-disable) | cfdd2125 |
 
-Slices 003A through 003M are shipped (all recorded in the table above).
-Remaining residual (re-ranked at the 003M base 9c0d9f26): kanji 76 is the
-largest residual cohesive pure-move cluster; switchLearning 90 is a single
-monolith (carveable, cohesion call at the next base), shadowing 49, openMode
+Slices 003A through 003N are shipped (all recorded in the table above).
+Remaining residual (re-ranked at the 003N base 312b1356, counting convention:
+non-blank non-comment body statement lines): shadowing 46 is the largest
+residual cohesive pure-move cluster; switchLearning 88 is a single
+monolith (carveable, cohesion call at the next base), openMode
 32 (single), session-bridge 25; plus the navigate/history effect wiring and
 the remaining JSX surfaces. Not in any current card's scope.

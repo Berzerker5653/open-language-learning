@@ -1,0 +1,114 @@
+APP-SPLIT-003N — fourteenth measured pure-move wiring slice — GATES LOG
+Worker run, board t_386ffe6e, 2026-12-16. Base: 312b1356f54df181033d88dc5a9e6664954332b6
+(main; App.tsx 3339 lines at base == the 003M close figure — the only commits
+after 329f1304 touched ru pack data + scripts, never App.tsx).
+
+== Family ranking measured AT MY BASE (mechanical function inventory; counting
+convention: non-blank, non-comment body statement lines inside App()) ==
+  kanji            76  (openKanji 12, startKanji 19, chooseKanji 17, nextKanji 28)  <- PICKED
+  switchLearning   88  (single-handler monolith, not a cohesive family)
+  shadowing        46  (openShadowing, shadowClipUrl, playShadowModel, playShadowWord)
+  openMode         32  (single-handler dispatcher)
+  session-bridge   25  (showSessionBridge, cancelSessionBridge, sessionBridgeLabel, activeSessionId)
+(003M's figures for the same survivors counted a few comment/blank lines
+differently — switchLearning 90, shadowing 49 — the ORDER is identical and
+003M's own handoff already recorded "kanji (76) is the largest residual
+cohesive pure-move cluster". Placement is gone (extracted by 003M), so the
+003M quoted ranking's top entry is stale as instructed; this is the fresh
+re-measurement.)
+
+== The slice ==
+openKanji / startKanji / chooseKanji / nextKanji moved to
+apps/desktop/src/app/kanji-wiring.ts behind KanjiWiringDeps (14 deps: kanji
+state values + setters + profileId + setRoute + activeSessionId). App.tsx
+keeps every hook, all kanji state (incl. the kanjiCards multi-line useState
+type), kanjiAvailable, and one delegating hoisted async wrapper per handler
+(startKanji forwards `card`, chooseKanji forwards `index`). No intra-cluster
+calls -> NO call-rewrite tolerance used; strictest pure-move contract, same
+as 003L/003M.
+
+THE 003J TYPEOF TRAP FIRED AGAIN THIS SLICE, TWICE: openKanji AND nextKanji
+each read kanjiCards ONLY inside `as typeof kanjiCards` (the kanji_list cast).
+Handled per the recorded doctrine in BOTH run functions: kanjiCards IS
+destructured with the cast kept plain, and the eslint-disable-next-line
+@typescript-eslint/no-unused-vars rides INSIDE the multi-line destructure
+block above the kanjiCards specifier (the directive sits inside the proof's
+drop region, so bodies stay byte-identical and the tolerance set never
+moves). runStartKanji / runChooseKanji do not name kanjiCards at all
+(startKanji takes the card as a run-parameter typed KanjiCardItem).
+Load-bearing evidence: eslint --max-warnings 0 is clean; ESLint 10 reports
+UNUSED disable directives at warn, so an inert/misplaced directive would
+fail this very gate.
+
+003C TDZ honored: kanjiWiringDeps is built directly after the kanjiAvailable
+useState declaration — the earliest point where every referenced binding is
+in scope (setRoute, profileId, activeSessionId all declared above; every
+kanji state by L643). No boot effect reads the bundle; wrappers touch it
+only from event handlers (JSX onClick/onChoose/onNext and openMode's case
+"kanji").
+
+== Carve ==
+Mechanical (state/notes/APP-SPLIT-003N.md contract): bodies carved straight
+out of the base App.tsx by script (never hand-transcribed), dedented by 2;
+per-handler destructure lists computed from what each body actually reads
+(bare-token scan excluding property accesses; typeof-preceded occurrences
+classified type-position — this is what surfaced the kanjiCards trap in
+both run functions); App-side wrappers + import block + deps bundle emitted
+by the same script; then prettier.
+
+== Proof ==
+python3 state/evidence/APP-SPLIT-003N/verify_pure_move.py 312b1356f54df181033d88dc5a9e6664954332b6
+-> exit 0 (RESULT: PURE MOVE PROVEN; output banked at pure-move-proof.txt):
+  4/4 handlers byte-identical modulo dedent(2) + deps destructure
+  (destructure drop scanned RELATIVE to the body list; all three prettier
+  shapes handled — runStartKanji's destructure actually took the '... =' /
+  'deps;' wrap shape and the scan handled it), all 4 wrapper delegations
+  exact (await + runX(kanjiWiringDeps[, card|index])), engine-command count
+  accounting exact for kanji_list/practice_task/practice_submit (practice_task
+  stays used all over App.tsx — the accounting proves App kept exactly
+  base-minus-moved occurrences), kept state/bundle/JSX STAYS all present.
+Independent cross-check (DIFFERENT algorithm — per-line-strict dedent of the
+base body required to appear VERBATIM as one contiguous substring of the
+module text; no line-wise comparison, no destructure/deindent machinery):
+PASS for all 4 handlers (substring count == 1 each; old-shape body count in
+new App.tsx == 0 each). This cross-check uses NO typeof-cast normalization,
+which independently proves the bodies kept the plain `typeof kanjiCards`
+casts. Banked in the same pure-move-proof.txt file.
+
+== LOC ==
+App.tsx: 3339 -> 3297 (-42). Module: 175 lines.
+
+== Test-tree sweep (rendered-surface / source-pin check) ==
+The slice touches no rendered surface (JSX untouched), and the whole test
+tree was swept for pins on the moved names: NO source-text test pins the
+kanji handler bodies (unlike 003M's loading-feel pin — drill-feel.test.tsx
+only pins the <StepDots ... kanjiStage> JSX in App.tsx, which stayed). No
+test was deleted, weakened, or re-pinned; the full suite passed unchanged.
+
+== Journey coverage of the moved surface (contract item 5) ==
+YES — the moved surface IS genuinely driven, unlike several slice families
+that have none:
+- journeys/drill-dots.journey.tsx: clicks Practice modes -> "Kanji"
+  (openKanji), clicks a character (startKanji), asserts per-stage step dots
+  from the graded runner (chooseKanji/nextKanji ride the same drill), and
+  exits via "Back to plan".
+- journeys/kanji-decomp.journey.tsx: same drill route, asserts the element
+  -list rule lines across drill stages.
+Both passed in the full-suite checkpoint below.
+
+== Gates (lane tier; frontend card, no cargo) ==
+- npx tsc --noEmit: exit 0.
+- npx eslint apps/desktop/src/App.tsx apps/desktop/src/app/kanji-wiring.ts
+  --max-warnings 0: exit 0 (proves both in-block eslint-disable directives
+  are load-bearing and correctly positioned).
+- npx prettier --check both touched files: clean.
+- npx vitest run (full desktop suite, apps/desktop, ONE checkpoint): 88
+  files / 756 tests PASSED — identical to the 003M/003L close figures.
+- validate_handoff --require-explicit-ledger-records: exit 0 at the ledger
+  commit (result appended below).
+
+== validate_handoff (ledger commit) ==
+python3 tools/validate_handoff.py --require-explicit-ledger-records ->
+HANDOFF VALIDATION PASSED (14604 data files checked), exit 0. The five
+optional-task WARNs (AI-001/PLAT-002/ADV-001/WEB-001/STORY-LISTEN-001) and
+the minimal-language-pack WARN are pre-existing at HEAD.

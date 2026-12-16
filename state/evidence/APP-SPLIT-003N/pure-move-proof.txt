@@ -1,0 +1,24 @@
+base: 312b1356f54df181033d88dc5a9e6664954332b6
+App.tsx lines before (wc -l equivalent): 3339
+App.tsx lines now  (wc -l equivalent): 3297
+handler                 orig  new  exact_modulo_dedent  ws_equal
+openKanji                  12   12  True                True
+startKanji                 19   19  True                True
+chooseKanji                17   17  True                True
+nextKanji                  28   28  True                True
+moved body lines (orig): 76
+
+wrapper openKanji -> await runOpenKanji(kanjiWiringDeps);
+wrapper startKanji -> await runStartKanji(kanjiWiringDeps, card);
+wrapper chooseKanji -> await runChooseKanji(kanjiWiringDeps, index);
+wrapper nextKanji -> await runNextKanji(kanjiWiringDeps);
+engine cmd count accounting off: []
+kept state/helpers missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN
+openKanji      dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+startKanji     dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+chooseKanji    dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+nextKanji      dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+
+CROSS-CHECK: PASS
