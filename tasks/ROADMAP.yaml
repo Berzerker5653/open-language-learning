@@ -6034,11 +6034,28 @@ tasks:
   - "npx tsc --noEmit clean, eslint --max-warnings 0 on the file clean, prettier --check clean, the full desktop vitest suite green as one checkpoint, validate_handoff green, ledger closed, no publish, no tag and no version bump"
   required_for_desktop_1_0: false
 
+- id: FIX-RU-VOCAB-COVERAGE-001
+  milestone: M12
+  priority: P2
+  title: close the learner-sentence vocab-coverage gap the homograph repair exposed by adjudicating ustat and classifying the pack-wide untaught-surface census
+  dependencies:
+  - FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001
+  read_first:
+  - state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/vocab_coverage_census.py
+  - state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/vocab_coverage_census.json
+  - state/notes/FIX-RU-VOCAB-COVERAGE-001.md
+  acceptance:
+  - ustat is taught by a dictionary-cited verb row or absent from learner text, and ru.sent.a2.u178 validates
+  - the untaught-surface gap is classified with per-class counts banked under state/evidence/FIX-RU-VOCAB-COVERAGE-001 and follow-up cards opened for the classes needing content work
+  - the census re-run records before and after counts and the ru lane gate set exits 0
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-VOCAB-COVERAGE-001
   - FIX-APP-SPLIT-003L-STALE-CMT-001
   - FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001
   - FIX-RU-SUP4-BRUISE-FORMS-001
