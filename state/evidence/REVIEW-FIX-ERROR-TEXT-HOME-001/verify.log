@@ -1,0 +1,337 @@
+REVIEW-FIX-ERROR-TEXT-HOME-001 — reviewer verification log
+Reviewer: hermes-default (AI-assisted). Date: 2026-12-15 (MST).
+Subject lane: FIX-ERROR-TEXT-HOME-001 — code da72d903, ledger-open 787b7b36,
+evidence+close 60d00636; notes contract state/notes/FIX-ERROR-TEXT-HOME-001.md.
+HEAD at review time: d009c621
+Method: every load-bearing lane claim re-measured with a reviewer-written
+algorithm (see reviewer_proof_error_copy.py), lane-tier gates re-run at HEAD.
+
+$ git show --stat --format='%h %s' da72d903 787b7b36 60d00636
+[exit 0]
+da72d903 fix(ui): one errorMessage home for learner copy, raw engine text killed at the source (FIX-ERROR-TEXT-HOME-001)
+
+ apps/desktop/src/App.tsx                      | 43 +++++++++--------
+ apps/desktop/src/app/capture-wiring.ts        | 15 +++---
+ apps/desktop/src/app/error-message.test.ts    | 66 +++++++++++++++++++++++++++
+ apps/desktop/src/app/explain-wiring.ts        |  5 +-
+ apps/desktop/src/app/home-wiring.ts           |  6 +--
+ apps/desktop/src/app/mine-wiring.ts           | 24 +++++-----
+ apps/desktop/src/app/onboarding-wiring.ts     | 34 +++++++-------
+ apps/desktop/src/app/pack-wiring.ts           | 12 ++---
+ apps/desktop/src/app/practice-wiring.ts       | 18 ++++----
+ apps/desktop/src/app/primitives.ts            | 28 ++++++++++++
+ apps/desktop/src/app/scenario-wiring.ts       | 18 ++++----
+ apps/desktop/src/app/settings-audio-wiring.ts |  8 ++--
+ apps/desktop/src/app/settings-wiring.tsx      | 14 +++---
+ apps/desktop/src/app/story-wiring.ts          | 10 ++--
+ apps/desktop/src/onboarding.tsx               |  3 +-
+ 15 files changed, 202 insertions(+), 102 deletions(-)
+787b7b36 docs(ledger): open FIX-ERROR-TEXT-HOME-001 (review §5 tail, errorMessage home)
+
+ state/notes/FIX-ERROR-TEXT-HOME-001.md | 104 +++++++++++++++++++++++++++++++++
+ state/task-state.json                  |  11 +++-
+ tasks/ROADMAP.yaml                     |  14 +++++
+ 3 files changed, 128 insertions(+), 1 deletion(-)
+60d00636 evidence+ledger(FIX-ERROR-TEXT-HOME-001): gates banked — keep-list checker 11/11, tsc 0, vitest 754/754, prettier+eslint 0
+
+ state/evidence/FIX-ERROR-TEXT-HOME-001/gates.log   | 108 ++++++++++++++++++
+ .../FIX-ERROR-TEXT-HOME-001/keep_list_check.py     | 121 +++++++++++++++++++++
+ state/notes/FIX-ERROR-TEXT-HOME-001.md             |   8 ++
+ state/task-state.json                              |   8 +-
+ tasks/KANBAN.md                                    |   6 +
+ 5 files changed, 248 insertions(+), 3 deletions(-)
+
+$ git show --name-only --format= da72d903 | sort
+[exit 0]
+apps/desktop/src/app/capture-wiring.ts
+apps/desktop/src/app/error-message.test.ts
+apps/desktop/src/app/explain-wiring.ts
+apps/desktop/src/app/home-wiring.ts
+apps/desktop/src/app/mine-wiring.ts
+apps/desktop/src/app/onboarding-wiring.ts
+apps/desktop/src/app/pack-wiring.ts
+apps/desktop/src/app/practice-wiring.ts
+apps/desktop/src/app/primitives.ts
+apps/desktop/src/app/scenario-wiring.ts
+apps/desktop/src/app/settings-audio-wiring.ts
+apps/desktop/src/app/settings-wiring.tsx
+apps/desktop/src/app/story-wiring.ts
+apps/desktop/src/App.tsx
+apps/desktop/src/onboarding.tsx
+
+# 3. out-of-scope shapes across the whole lane range (expect zero matches)
+
+$ git diff --name-only 787b7b36^..60d00636 | grep -E '\.rs$|^languages/|journeys/|harness\.tsx'; echo 'grep exit 1 above == zero matches'
+[exit 0]
+grep exit 1 above == zero matches
+
+# 4. String(e) census, reviewer-measured (base 100 / after 11 / routed 91)
+
+# base tree da72d903^ (expect 100)
+$ git grep -h -E 'String\(e\)' da72d903^ -- 'apps/desktop/src' 'packages' | grep -v -E '\.test\.|journeys|__tests__' | wc -l
+[exit 0]
+100
+
+# working tree at HEAD (expect 11)
+$ grep -rn --include=*.ts --include=*.tsx 'String(e)' apps/desktop/src packages | grep -v -e '\.test\.' -e journeys | wc -l
+[exit 0]
+11
+
+$ python3 state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py
+[exit 0]
+      * Rules, in order: `Error` -> its message, anything else -> `String(e)` (what
+  apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment (records what the home replaced)
+      * `String(e)` catch bodies each rendered a failure their own way, and several
+  apps/desktop/src/app/primitives.ts: inside explainPackAbsence, the normalizer the canonical home composes
+      const message = e instanceof Error ? e.message : String(e);
+  apps/desktop/src/app/serve-probe.ts: control flow on the error text, not a message
+      if (alive && /pairing required/i.test(String(e))) setServeUnpaired(true);
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `perf:asr-skipped:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `walkthrough-error:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      note: `scenario-step:${scen.scenario_id}:error:${String(e)}`,
+  apps/desktop/src/history-screens.tsx: dev-only capture-harness driver: record() feeds the capture script, not the app UI
+      record("boot", String(e));
+  apps/desktop/src/mobile-screens.tsx: dev-only capture-harness driver: report() feeds the capture audit, not the app UI
+      error = String(e);
+  apps/desktop/src/speech-readiness.tsx: prose in a doc comment, not code
+      * means its `String(e)` payloads are already learner-readable. */
+PASS: 11 sites, all documented keeps
+[... 4 earlier line(s) elided ...]
+
+# 6. 1:1 routing map (reviewer script): removed String(e) occurrences vs added errorMessage( calls, per file
+
+ 19 String(e) removed   19 errorMessage( added   apps/desktop/src/App.tsx
+  7 String(e) removed    7 errorMessage( added   apps/desktop/src/app/capture-wiring.ts
+  2 String(e) removed    2 errorMessage( added   apps/desktop/src/app/explain-wiring.ts
+  2 String(e) removed    2 errorMessage( added   apps/desktop/src/app/home-wiring.ts
+ 11 String(e) removed   11 errorMessage( added   apps/desktop/src/app/mine-wiring.ts
+ 16 String(e) removed   16 errorMessage( added   apps/desktop/src/app/onboarding-wiring.ts
+  5 String(e) removed    5 errorMessage( added   apps/desktop/src/app/pack-wiring.ts
+  8 String(e) removed    8 errorMessage( added   apps/desktop/src/app/practice-wiring.ts
+  8 String(e) removed    8 errorMessage( added   apps/desktop/src/app/scenario-wiring.ts
+  3 String(e) removed    3 errorMessage( added   apps/desktop/src/app/settings-audio-wiring.ts
+  6 String(e) removed    6 errorMessage( added   apps/desktop/src/app/settings-wiring.tsx
+  4 String(e) removed    4 errorMessage( added   apps/desktop/src/app/story-wiring.ts
+  0 String(e) removed    1 errorMessage( added   apps/desktop/src/app/primitives.ts  (the home itself)
+  0 String(e) removed    1 errorMessage( added   apps/desktop/src/onboarding.tsx      (serve-pairing err.message)
+TOTAL: 91 String(e) occurrences removed, each replaced by exactly one errorMessage( call
+(+ the home's own definition and the onboarding err.message site = 92 routed sites).
+Arithmetic closure: 100 base - 91 routed + 2 new prose lines in primitives.ts = 11 remaining.
+The lane's banked figures (89 routed / 90 total) under-count by 2; see F-3.
+
+
+$ python3 /home/hunter/game-dev/LTS/state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/reviewer_proof_error_copy.py
+[exit 0]
+hunk pairs parsed: 95
+copy-identical after render-expression rewrite: 86
+import-only hunks skipped: 0
+RESIDUE needing explanation: 9
+
+--- apps/desktop/src/App.tsx
+  OLD: 
+  NEW:   EMPTY_PLAN,   errorMessage,
+  NORM-OLD: 
+  NORM-NEW: EMPTY_PLAN, errorMessage,
+
+--- apps/desktop/src/App.tsx
+  OLD:   EMPTY_PLAN,
+  NEW: 
+  NORM-OLD: EMPTY_PLAN,
+  NORM-NEW: 
+
+--- apps/desktop/src/App.tsx
+  OLD:         setLangError(`The language was switched, but the screens could not re-read: ${String(e)}`);
+  NEW:         setLangError(           errorMessage(e, "The language was switched, but the screens could not re-read"),         );
+  NORM-OLD: setLangError(The language was switched, but the screens could not re-read: ⟦E⟧);
+  NORM-NEW: setLangError( The language was switched, but the screens could not re-read: ⟦E⟧, );
+
+--- apps/desktop/src/app/capture-wiring.ts
+  OLD: 
+  NEW:   errorMessage,
+  NORM-OLD: 
+  NORM-NEW: errorMessage,
+
+--- apps/desktop/src/app/error-message.test.ts
+  OLD: 
+  NEW: /**  * FIX-ERROR-TEXT-HOME-001 (program review §5 tail): the pins for the ONE home  * that turns a caught `unknown` into learner-facing copy. Every sanitization  * or localization rule belongs here — never re-invented per call site.  */  describe("errorMessage — the single render home", () => {   it
+  NORM-OLD: 
+  NORM-NEW: /** * FIX-ERROR-TEXT-HOME-001 (program review §5 tail): the pins for the ONE home * that turns a caught unknown into learner-facing copy. Every sanitization * or localization rule belongs here — never re-invented per call site. */ describe("errorMessage — the single render home", () => { it("renders
+
+--- apps/desktop/src/app/pack-wiring.ts
+  OLD:     const reason = String(e).replace(/^install-catalog-pack failed:\s*/, "");
+  NEW:     const reason = errorMessage(e);
+  NORM-OLD: const reason = ⟦E⟧.replace(/^install-catalog-pack failed:\s*/, "");
+  NORM-NEW: const reason = ⟦E⟧;
+
+--- apps/desktop/src/app/primitives.ts
+  OLD: 
+  NEW: /** `<kebab-command> failed: ` — the internal command id the engine's  * `#[tauri::command]` blocking-task wrappers (`spawn_blocking(...).await  * .map_err(|e| format!("story-audio failed: {e}"))`, 28 of them) weld in  * front of the real reason. The command id is engine vocabulary, never  * copy, s
+  NORM-OLD: 
+  NORM-NEW: /** <kebab-command> failed: — the internal command id the engine's * #[tauri::command] blocking-task wrappers (spawn_blocking(...).await * .map_err(|e| format!("story-audio failed: {e}")), 28 of them) weld in * front of the real reason. The command id is engine vocabulary, never * copy, so it is cut
+
+--- apps/desktop/src/app/settings-wiring.tsx
+  OLD:       fails.push(`${label}: ${String(e)}`);
+  NEW:       fails.push(errorMessage(e, label));
+  NORM-OLD: fails.push(label: ⟦E⟧);
+  NORM-NEW: fails.push(errorMessage(e, label));
+
+--- apps/desktop/src/onboarding.tsx
+  OLD:       setError(err instanceof Error ? err.message : "Pairing failed.");
+  NEW:       setError(err instanceof Error ? errorMessage(err) : "Pairing failed.");
+  NORM-OLD: setError(err instanceof Error ? err.message : "Pairing failed.");
+  NORM-NEW: setError(err instanceof Error ? errorMessage(err) : "Pairing failed.");
+
+# 8. residue classification (the 9 hunks the proof could not fold mechanically)
+
+ 1-2. App.tsx import list (errorMessage added, EMPTY_PLAN re-sorted) — no copy.
+ 3.   App.tsx setLangError wrap for prettier (trailing comma) — copy identical.
+ 4.   capture-wiring.ts import member line — no copy.
+ 5.   error-message.test.ts is a new file — no product copy.
+ 6.   pack-wiring.ts String(e).replace(/^install-catalog-pack failed:\s*/, "")
+      -> errorMessage(e): documented rule move (contract bucket 6). Broader strip
+      + token translation; the `install cancelled` substring test still passes
+      (pinned in error-message.test.ts).
+ 7.   primitives.ts — the home itself + its comments; no render site.
+ 8.   settings-wiring.tsx `${label}: ${String(e)}` -> errorMessage(e, label):
+      dynamic prefix; normalizer cannot fold `${label}`. Semantically identical
+      (`label + ": " + message`); every soft() call passes a non-empty literal
+      label, so the falsy-context branch is unreachable at today's call sites.
+ 9.   onboarding.tsx err.message -> errorMessage(err) with the non-Error
+      "Pairing failed." fallback kept — documented delta (contract, last section).
+Zero unexplained residue.
+
+
+# 9. F-1 evidence — the pack-absence token escapes when the engine wraps it
+
+Engine paths that weld a kebab command id in front of the bare token
+(lib.rs `ok_or("no active language pack")` reached through
+`.map_err(|e| format!("<cmd> failed: {e}"))`), reviewer-derived by mapping each
+token-emitting fn to its wrapper:
+
+  lib.rs:8721 shadowing-items   <- shadowing_items_at
+  lib.rs:8921 dictation-audio   <- dictation_audio_at
+  lib.rs:9036 story-list        <- story_list_at
+  lib.rs:9102 story-view        <- story_view_at
+  lib.rs:9421 story-audio       <- dictation_audio_at
+  lib.rs:9813 word-card         <- word_card_at
+  lib.rs:10001 ime-candidates   <- ime_candidates_at
+  lib.rs:10153 story-word-audio <- story_word_audio_at
+
+17 fns emit the bare token; 8 wrapper call sites demonstrably wrap them.
+Trace of the SHIPPED code (regex literal and token list read out of
+apps/desktop/src/app/primitives.ts, not retyped):
+
+
+$ python3 state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/f1_wrapper_census.py
+[exit 0]
+functions emitting the bare token: 17
+wrappers that can wrap it: 8
+  lib.rs:8721  shadowing-items  <- shadowing_items_at
+  lib.rs:8921  dictation-audio  <- dictation_audio_at
+  lib.rs:9036  story-list  <- story_list_at
+  lib.rs:9102  story-view  <- story_view_at
+  lib.rs:9421  story-audio  <- dictation_audio_at
+  lib.rs:9813  word-card  <- word_card_at
+  lib.rs:10001  ime-candidates  <- ime_candidates_at
+  lib.rs:10153  story-word-audio  <- story_word_audio_at
+
+# 9b. F-1 trace — shipped primitives.ts rules, read not retyped
+See f1_token_hole_trace.js: regex literal and token list parsed out of apps/desktop/src/app/primitives.ts at run time, then composed exactly as errorMessage() does (explainPackAbsence first, then the command-noise strip).
+
+$ node state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/f1_token_hole_trace.js
+[exit 0]
+regex literal read from source : /^[a-z][a-z0-9]*(?:-[a-z0-9]+)+ failed:\s*/
+token list read from source    : ["no active language pack"]
+
+story-list, no pack (F-1)    -> "no active language pack"
+word-card, no pack (F-1)     -> "no active language pack"
+story-view, no pack (F-1)    -> "no active language pack"
+story-list, normal failure   -> "no such unit"
+bare token (non-IPC path)    -> "No pack is active for this profile. Choose one under Settings → Language packs."
+audio chain (delta 2)        -> "media-asset-missing: This pack does not ship audio for this item."
+
+# 10. F-2 evidence — raw engine `e.message` still reaching the learner in settings.tsx
+
+$ grep -n 'instanceof Error ? e\.message' apps/desktop/src/settings.tsx
+1038:      setLanError(e instanceof Error ? e.message : "Could not change local-network access.");
+1048:      setLanError(e instanceof Error ? e.message : "Could not refresh the PIN.");
+1067:        text: e instanceof Error ? e.message : "That PIN did not work.",
+$ grep -n 'lanError' apps/desktop/src/settings.tsx  (render proof)
+1009:  const [lanError, setLanError] = useState<string | null>(null);
+1100:      {lanError && (
+1102:          {lanError}
+Same shape the lane DID convert at onboarding.tsx:810; invisible to the lane's
+`String(e)` measurement method, so it survived the sweep.
+
+
+# 11. F-3/F-4 evidence — banked arithmetic vs measured, and a stale comment
+
+Reviewer classification of the 11 remaining String(e) lines:
+  7 CODE sites   : history-screens.tsx:124, mobile-screens.tsx:255,
+                   walkthrough.tsx:318/393/462, serve-probe.ts:32, primitives.ts:51
+  4 COMMENT lines: primitives.ts:45, primitives.ts:67, primitives.ts:71,
+                   speech-readiness.tsx:20
+state/notes/FIX-ERROR-TEXT-HOME-001.md claims "the 9 keep lines above plus 2 prose
+mentions inside errorMessage's own doc comment" and "primitives.ts x2"; measured
+primitives.ts contributes 4 lines (1 code + 3 comment). state/task-state.json says
+"6 code + 5 comment". Both splits are wrong (7 + 4); the count (11) is right.
+primitives.ts:44-47 still asserts "Every route renders its failure through
+`String(e)`, so translating once at the IPC boundary ..." — the lane made that
+false, and the kept checker labels that line "prose in the canonical home's own
+doc comment", which it is not (it is the pre-existing PACK_ABSENCE_TOKENS note).
+
+
+# 12. lane-tier gate re-runs by the reviewer at HEAD (none weakened)
+
+# tsc --noEmit  [exit 0]
+TSC_EXIT=0 (only npm notice lines on stdout). Ran at HEAD with the lane already merged; 230s wall.
+
+# vitest run (full desktop suite)  [exit 0]
+
+ × ... (88 files)
+ Test Files  88 passed (88)
+      Tests  754 passed (754)
+   Start at  19:16:04
+   Duration  10.30s (transform 37%, tests 35%, environment 16%, import 11%, worker 1%)
+VITEST_EXIT=0
+Reviewer note: reproduces the lane's banked count exactly (88 files / 754 tests =
+746 baseline + the 8 new error-message pins), so no pre-existing expectation was
+edited and no test was skipped or weakened (no it.skip / describe.skip / .only
+added by the lane: grep below).
+
+# validate_handoff --require-explicit-ledger-records  [exit 0]
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14528 data files checked)
+VALIDATE_EXIT=0
+
+$ cd apps/desktop && npx prettier --check $(cd /home/hunter/game-dev/LTS && git show --name-only --format= da72d903 -- apps/desktop | sed 's|^apps/desktop/||' | tr '\n' ' ')
+[exit 0]
+All matched files use Prettier code style!
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/App.tsx src/app/capture-wiring.ts src/app/error-message.test.ts src/app/explain-wiring.ts src/app/home-wiring.ts src/app/mine-wiring.ts src/app/onboarding-wiring.ts src/app/pack-wiring.ts src/app/practice-wiring.ts src/app/primitives.ts src/app/scenario-wiring.ts src/app/settings-audio-wiring.ts src/app/settings-wiring.tsx src/app/story-wiring.ts src/onboarding.tsx
+[... 1 earlier line(s) elided ...]
+
+$ cd apps/desktop && npx eslint src/app src/App.tsx src/onboarding.tsx
+[exit 0]
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/app src/App.tsx src/onboarding.tsx
+
+$ grep -c '  it(' apps/desktop/src/app/error-message.test.ts
+[exit 0]
+8
+
+$ git show --name-only --format= da72d903 | grep -E '\.test\.'
+[exit 0]
+apps/desktop/src/app/error-message.test.ts
+
+# 13b. no weakened/skipped tests introduced by the lane (expect 0 matches)
+
+$ git show da72d903 | grep -nE '^\+.*(it\.skip|test\.skip|describe\.skip|\.only\(|expect\.any|xit \()'
+[exit 1]
+(no matches)
