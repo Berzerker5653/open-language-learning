@@ -56,10 +56,58 @@ GATE INTEGRITY: this card names its gate-file changes (ci.sh, ci.yml).
 Nothing is removed or relaxed; step counts go strictly up.
 
 ## Acceptance
-- [ ] ci.sh + ci.yml each carry the five previously-missing steps (bullet 1-2).
-- [ ] 10 formerly-orphan tests execute green locally; counts in gates.log.
-- [ ] checker exits 0 on the landed tree; orphan or unapproved drift exits 1.
-- [ ] ci.sh venv python == ci.yml pin (version proof in gates.log).
+- [x] ci.sh + ci.yml each carry the five previously-missing steps (bullet 1-2).
+- [x] 10 formerly-orphan tests execute green locally; counts in gates.log.
+- [x] checker exits 0 on the landed tree; orphan or unapproved drift exits 1
+      (proven red in BOTH directions by a deliberate one-step removal, restored).
+- [x] ci.sh venv python == ci.yml pin (version proof in gates.log).
 - [ ] a CI schemas-job run shows the new steps executing (run id + step-table
-      excerpt banked in gates.log).
-- [ ] ledger: this notes file + task-state + ROADMAP record.
+      excerpt banked in gates.log). PARTIAL at run 2: run 49675795732 banks the
+      wiring; execution past step 12 is fail-fast-skipped by the pre-existing
+      RU-004 stress red (gates.log §8; full proof is recipe step 4 below).
+- [x] ledger: this notes file + task-state + ROADMAP record.
+
+## RUN 2 HANDOFF (2026-12-15, board run 2; run 1 died at the 80/80 iteration cap)
+All card code is merged: d938b1d3 (drift closure, 10 orphans wired both sides,
+derived python pin, checker + pins) + f542a156 (R4 token-order fix). Evidence:
+state/evidence/FIX-CI-DRIFT-GUARD-001/{gates.log,prove-red.log,
+ci-local-2026-12-15-run2.log}. The card cannot self-verify its last two legs
+because of THREE pre-existing, out-of-lane reds on main (gates.log §6-§8):
+1. RU stress row ru.lex.sup4.wb05.bruise (a25fbf45) — owned by
+   FIX-RU-STRESS-SUP4-BRUISE-001 (t_63425f07; duplicate t_4ead4655 pending
+   archive). Red-ships CI schemas step 12 and now also the local mirror.
+2. lint ja-JP warning on supply-2026-12-14-ja3.jsonl/100 form "ＡＳＣＩＩ"
+   (29dfa4bd) — follow-up card FIX-JA-SUP3-FULLWIDTH-001 created run 2.
+3. CI-only: catalog pins ru 0.5.7 while only 0.5.6 is published (owner gate
+   O-05) — owned by RU-REPUBLISH-057-001 (t_55446456). Locally invisible
+   (audio already present); red-ships 6 CI jobs' restore step.
+This card's languages/** freeze + the JA-park directive make (1)/(2)
+untouchable here; manufacturing green (allowlist, step removal, gate
+weakening) is explicitly forbidden. Block is kind=dependency on (1)+(2).
+
+### REMAINING RECIPE (run 3 — start only when BOTH t_63425f07 and
+### FIX-JA-SUP3-FULLWIDTH-001 are done)
+1. ~/gaming-active check; git pull; shared-tree sweep (git status --short;
+   foreign WIP = comment only, never revert).
+2. Re-run the guard: `python3 scripts/check_ci_step_inventory.py` on the new
+   HEAD must read drift: 0 (content lanes like to touch ci files; a fresh
+   drift finding here is a NEW card, not this one's).
+3. Full battery detached: systemd-run --user --collect --unit=lts-driftguard-ci003
+   bash -lc 'cd ~/game-dev/LTS && { bash scripts/ci.sh; echo CI_SH_EXIT=$?; }'
+   — require the final "CI OK"; bank the log as
+   state/evidence/FIX-CI-DRIFT-GUARD-001/ci-local-postfix.log; refresh the
+   gates.log §6 numbers.
+4. Poll the CI run on the last landed fix sha (gh run list --branch main);
+   bank the schemas step table into gates.log §8: step 12 SUCCESS + steps 13-35
+   EXECUTED (checker inventory, kanji/build-aux mirrors, finalize suites, the
+   8 orphan python pins) + the run id. Other-job reds may persist (O-05,
+   JS audit) — attribute, never "fix" them here.
+5. If a wired step is newly red because of the fix commits: one repair pass
+   per the contract (fix code, never weaken the pin); a red in a step this
+   card wired that is NOT covered by the three known reds = investigate first.
+6. Ledger: task-state FIX-CI-DRIFT-GUARD-001 → done (+summary, evidence paths),
+   tick the last acceptance box above; commit
+   `ledger(FIX-CI-DRIFT-GUARD-001): close — full battery CI OK + CI step-table proof`;
+   push.
+7. kanban_complete t_09358bf1 with gates+shas. The SIM entry was appended at
+   the run-2 evidence commit (tooling card) — do NOT double-append.

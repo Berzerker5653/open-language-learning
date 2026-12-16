@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-15",
-  "active_task": "FIX-CI-DRIFT-GUARD-001",
+  "active_task": null,
   "tasks": {
     "REVIEW-APP-SPLIT-003K": {
       "status": "ready",
@@ -5117,13 +5117,17 @@
       "notes": "Board lts card t_4f539074. Release https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ja-jp.reference-0.4.18"
     },
     "FIX-CI-DRIFT-GUARD-001": {
-      "status": "in_progress",
-      "attempts": 1,
+      "status": "blocked",
+      "attempts": 2,
       "updated": "2026-12-15",
-      "notes": "IN PROGRESS 2026-12-15 (board t_09358bf1). Program review 2026-12-15 item 3: close live both-direction CI drift, wire 10 orphan tests, pin ci.sh venv to the ci.yml python, add scripts/check_ci_step_inventory.py drift checker. Contract: state/notes/FIX-CI-DRIFT-GUARD-001.md.",
+      "notes": "BLOCKED 2026-12-15 run 2 (board t_09358bf1; run 1 died at the 80/80 cap). ALL CARD CODE MERGED: d938b1d3 + f542a156 - both-direction CI drift closed (5 steps added each side), 10 orphan test files wired into BOTH enumerations (all green locally, counts in gates.log), ci.sh venv derived from the ci.yml 3.12 pin (proof banked), scripts/check_ci_step_inventory.py + 9 pin tests wired into both enumerations; guard green (drift: 0) AND proven red in both directions by a deliberate one-step removal (restored). Remaining acceptance legs blocked on THREE pre-existing out-of-lane reds: RU-004 stress row (t_63425f07), lint ja-JP supply-2026-12-14-ja3 'ＡＳＣＩＩ' warning (FIX-JA-SUP3-FULLWIDTH-001), CI-only catalog-0.5.7-before-publish (O-05, t_55446456). Resume recipe: state/notes/FIX-CI-DRIFT-GUARD-001.md RUN 2 HANDOFF.",
       "evidence": [
+        "state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log",
+        "state/evidence/FIX-CI-DRIFT-GUARD-001/prove-red.log",
+        "state/evidence/FIX-CI-DRIFT-GUARD-001/ci-local-2026-12-15-run2.log",
         "state/notes/FIX-CI-DRIFT-GUARD-001.md"
-      ]
+      ],
+      "blocker": "dependency: full local ci.sh CI OK + CI step-table execution proof need t_63425f07 (FIX-RU-STRESS-SUP4-BRUISE-001) and FIX-JA-SUP3-FULLWIDTH-001 landed; card freeze forbids languages/** edits here; no gate weakening performed. Evidence: state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log"
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

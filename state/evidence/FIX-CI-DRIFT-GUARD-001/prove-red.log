@@ -1,0 +1,20 @@
+=== PROVEN-RED DEMO 1: remove ci.yml schemas step 'python scripts/test_qa_asr.py' (HEAD f542a156 worktree) ===
+R1 orphan: scripts/test_qa_asr.py runs in no CI workflow
+R3 drift: scripts/test_qa_asr.py runs in scripts/ci.sh but in no CI workflow
+CI step inventory: 2 drift finding(s)
+guard exit: 1
+
+=== restored ===
+CI step inventory: 27 test files, 36 CI steps, 34 local steps; drift: 0
+guard exit: 0
+
+=== PROVEN-RED DEMO 2 (other direction): remove ci.sh line running test_qa_asr.py ===
+181:"$VENV/bin/python" scripts/test_qa_asr.py
+R1 orphan: scripts/test_qa_asr.py runs in no local mirror scripts/ci.sh
+R2 drift: scripts/test_qa_asr.py runs in CI but never in scripts/ci.sh
+CI step inventory: 2 drift finding(s)
+guard exit: 1
+
+=== restored, final ===
+CI step inventory: 27 test files, 36 CI steps, 34 local steps; drift: 0
+guard exit: 0

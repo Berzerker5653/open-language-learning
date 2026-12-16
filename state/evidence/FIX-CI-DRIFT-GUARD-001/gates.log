@@ -1,0 +1,135 @@
+FIX-CI-DRIFT-GUARD-001 — gates.log (board t_09358bf1, run 2, 2026-12-15 MST)
+Tree: main f542a156 (card code d938b1d3 + f542a156, on base 4cf09a98)
+
+== [1] GUARD GREEN ON THE MERGED TREE ==
+$ python3 scripts/check_ci_step_inventory.py
+CI step inventory: 27 test files, 36 CI steps, 34 local steps; drift: 0
+exit 0
+(Also line 2 of every local battery run: ci.sh runs the checker first; ci.yml
+runs it as the schemas job's 17th step.)
+
+== [2] GUARD PROVEN RED BY A DELIBERATE ONE-STEP REMOVAL (both directions, then restored) ==
+Full log: prove-red.log (same dir). Worktree @ f542a156 (main tree never touched).
+Direction A — delete ci.yml line 389 (run: python scripts/test_qa_asr.py):
+  R1 orphan: scripts/test_qa_asr.py runs in no CI workflow
+  R3 drift: scripts/test_qa_asr.py runs in scripts/ci.sh but in no CI workflow
+  CI step inventory: 2 drift finding(s)   -> guard exit 1
+Direction B — delete the ci.sh line running scripts/test_qa_asr.py (line 181):
+  R1 orphan: scripts/test_qa_asr.py runs in no local mirror scripts/ci.sh
+  R2 drift: scripts/test_qa_asr.py runs in CI but never in scripts/ci.sh
+  CI step inventory: 2 drift finding(s)   -> guard exit 1
+Restored both times: drift: 0, exit 0.
+
+== [3] PYTHON PIN: SINGLE SOURCE + LOCAL VERSION PROOF ==
+CI pin: .github/workflows/ci.yml:366  python-version: "3.12"  (only literal)
+ci.sh derives it (scripts/ci.sh:138 LTS_CI_PY_PIN = grep of the workflow),
+refuses a stale/host venv, and builds .venv-py312 via uv --seed (fallback
+python3.12); a host-interpreter `python3 -m venv` in ci.sh is checker rule R4.
+$ .venv-py312/bin/python -c "import sys;print('.'.join(map(str,sys.version_info[:2])))"
+3.12                                    == ci.yml pin (host python is 3.14.x)
+
+== [4] THE 10 FORMERLY-ORPHAN TESTS, GREEN ON THE PINNED 3.12 VENV ==
+scripts/test_bake_bestof.py            Ran 4 tests   OK
+scripts/test_build_morphology_table.py Ran 11 tests  OK
+scripts/test_check_ja_reading_punct.py Ran 6 tests   OK
+scripts/test_fix_pack_transliterations.py Ran 9 tests OK
+scripts/test_grammar_labels.py         Ran 11 tests  OK
+tools/test_qa_stories.py               Ran 4 tests   OK
+tools/test_readability_gate.py         Ran 10 tests  OK
+tools/test_word_timing.py              Ran 16 tests  OK   (pytest-free unittest port, bodies byte-verified unchanged)
+scripts/test-finalize-deb.sh           exit 0  (fixture re-pinned to the current
+                                        tauri Depends contract incl. the ADR-0024
+                                        gstreamer1.0-plugins-good hard requirement;
+                                        the gate check itself untouched)
+scripts/test-finalize-appimage.sh      exit 0
+No repair pass was needed: all 10 green as wired.
+
+== [5] THE CHECKER'S OWN PINS ==
+$ .venv-py312/bin/python scripts/test_check_ci_step_inventory.py
+Ran 9 tests  OK  (fixture per-rule R1-R5 + live-tree zero-findings)
+
+== [6] FULL LOCAL BATTERY — `bash scripts/ci.sh` (systemd-run unit lts-driftguard-ci001) ==
+Full log: ci-local-2026-12-15-run2.log (same dir).
+Green: step inventory; staging gates (test-stage-aligner-sidecar +
+test-stage-pack-bundle, 12 checks); cargo fmt; clippy -D warnings;
+pack media verify-only (ja+ru); cargo test --workspace (654 tests ok);
+langpack validate ja (0/0) + lint ja (0/0)... then ci.sh STOPS RED at:
+  lint languages/ja-JP ->
+    warning[lexicon_form_no_target_script] lexicon/supply-2026-12-14-ja3.jsonl/100/forms/0/text:
+      form "ＡＳＣＩＩ" contains no Cyrillic/kana/CJK characters
+    lint: 0 error(s), 1 warning(s)     CI_SH_EXIT=1
+ATTRIBUTION (pre-existing, NOT this card): this card's diff touches zero
+languages/** files (git diff 4cf09a98..HEAD -- languages/ harness.tsx journeys/
+= empty; full diff = 9 files, all scripts/CI/ledger). The flagged row rode
+JA supply batch 3 (29dfa4bd, 2026-12-14). Follow-up card created:
+FIX-JA-SUP3-FULLWIDTH-001. Because ci.sh fails fast, the battery never
+reached the mirrored RU stress gate below; its state is banked standalone.
+
+== [7] MIRRORED RU STRESS GATE, STANDALONE REPRO (pinned venv) ==
+$ .venv-py312/bin/python scripts/test_check_ru_stress_paradigm.py   exit 1
+  tokens checked: 6280  {'SUPPORTED': 5567, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 40, 'VIOLATION': 1}
+  VIOLATION supply-2026-12-15-ru4.jsonl:16 ru.lex.sup4.wb05.bruise | "уши́б (placement attested only under ['ушиб'], taught lexeme 'ушибить')"
+  1 new violations (allowlisted: 0)
+  unit tests OK / table invariant OK (104239 surfaces) / audit units OK
+ATTRIBUTION (pre-existing, NOT this card): red in the CI schemas job since the
+row rode CONTENT-SUPPLY-RU-004 (a25fbf45) — runs 4950724802, 49656906743,
+49661074725, 49668627903, 49675795732. Owned by FIX-RU-STRESS-SUP4-BRUISE-001
+(t_63425f07; duplicate t_4ead4655 to archive). This is precisely the drift
+class the card closes: the gate was CI-only and nobody locally ever saw it;
+the mirror now shows it, loudly, before CI does.
+
+== [8] CI RUN 49675795732 (head f542a156 — first run containing this card's steps) ==
+schemas job step table (gh run view, banked 2026-12-15):
+  1-11: checkout, setup-python 3.12, pip install, validate_handoff
+        --require-explicit-ledger-records SUCCESS, validate_handoff pins,
+        test_generate_pack_audio, test_voice_guard, test_fetch_pack_audio,
+        test_renormalize_pack_audio, test_qa_asr  -> ALL EXECUTED
+  12: Run python scripts/test_check_ru_stress_paradigm.py -> FAILURE ([7])
+  13-35 SKIPPED by fail-fast: test_new_pack, check_ja_lexicon,
+        test_ja_lexicon_check, test_qa_stories(scripts),
+        check_ci_step_inventory, test_check_ci_step_inventory,
+        test_derive_kanji_radicals, test_build_aux_lexicon,
+        build-aux-lexicon.py --check, test-finalize-deb.sh,
+        test-finalize-appimage.sh, audit_content_templates x2,
+        audit_learner_copy x2, test_bake_bestof,
+        test_build_morphology_table, test_check_ja_reading_punct,
+        test_fix_pack_transliterations, test_grammar_labels,
+        test_qa_stories(tools), test_readability_gate, test_word_timing
+  => every wired step is PRESENT AND ORDERED in the job; their EXECUTION past
+  step 12 is blocked by the pre-existing red in [7], not by this card.
+  Proof of that leg is deferred to the post-fix run in the resume recipe —
+  NOT manufactured here.
+Other run reds (pre-existing, attributed):
+  - rust-test x4 + rust-conformance + desktop-smoke all die at
+    "Restore reference-pack audio (published archives)":
+    "fetch-pack-audio: catalog: no single catalog/packs.json entry for
+    org.openlanguage.ru-ru.reference 0.5.7 — the pack archive must be
+    published (owner gate O-05)". Owned by RU-REPUBLISH-057-001 (t_55446456,
+    blocked on the owner-gated canary deps). ja side green:
+    rows checked=5933 files restored=5933 rows failing=0.
+  - security "JS dependency audit": pre-existing known.
+  - rust-static SUCCESS (runs test-stage-aligner-sidecar +
+    test-stage-pack-bundle + cargo fmt/clippy); web, platform-compile
+    (macos/windows) green.
+
+== [9] SCOPE + GATE INTEGRITY ==
+Diff 4cf09a98..HEAD = ci.yml, ci.sh, scripts/check_ci_step_inventory.py,
+scripts/test_check_ci_step_inventory.py, scripts/test-finalize-deb.sh,
+tools/test_word_timing.py, notes, task-state, ROADMAP. languages/**,
+harness.tsx, journeys/ untouched (verified). No gate removed, relaxed, or
+allowlisted; step counts strictly up (ci.sh 34 local steps; ci.yml 36 CI
+steps; 27 test files covered by the checker, drift 0). The checker's
+allow-list carries only CI-only steps with in-file reasons
+(smoke-desktop.sh, sbom.py); R5 fails if those entries ever rot.
+
+== RUN-2 STATUS: HONEST PARTIAL, BLOCKED ON DEPENDENCIES ==
+Card acceptance legs ACHIEVED: guard green [1]; guard proven red + restored [2];
+python pin single-source + local proof [3]; 10 orphans wired + green + counted
+[4][5]; drift-closed wiring visible in ci.yml/ci.sh [8].
+ACHIEVEMENT-BLOCKED legs (both external, both with owners, none inside this
+card's contract or its languages/** freeze):
+  1. full local ci.sh -> CI OK  : needs t_63425f07 (RU stress row) +
+     FIX-JA-SUP3-FULLWIDTH-001 (lint ja warning). Both pre-date this card.
+  2. CI step table showing the wired steps EXECUTING to the end of the job :
+     needs t_63425f07 (schemas fail-fast at step 12).
+Resume recipe (numbered): state/notes/FIX-CI-DRIFT-GUARD-001.md.
