@@ -136,3 +136,18 @@ copy-in used `cp tasks/ROADMAP.yaml tasks/KANBAN.md state/task-state.json
 STRAY copy of task-state.json at <worktree>/tasks/task-state.json. That run
 printed 7658 checked (the stray is a .json under a scanned folder). The stray
 was deleted and the validator re-run: 7657, PASS — the number quoted above.
+
+== ADDENDUM — re-verification AT THE LEDGER COMMIT ITSELF (ccf71ad6) ==
+The battery above was measured at the code commit 7125b0da (and the main-tree
+run before it). After the ledger commit landed, the whole lane battery was
+re-run in the clean detached worktree moved to ccf71ad6 (ledger state, code
+unchanged since the code commit), with direct exit codes:
+  grep settings-wiring|settingsWiringDeps in the file ........ no output, exit 1
+  prettier --check src/app/progress-writing-wiring.ts ......... exit 0
+  eslint --max-warnings 0 src/app/progress-writing-wiring.ts .. exit 0
+  tsc --noEmit (apps/desktop) ................................. exit 0
+  vitest run (full desktop suite, one checkpoint) ............. exit 0 (88 files / 756 tests)
+  verify_pure_move.py 95356221 .............................. exit 0 (PURE MOVE PROVEN)
+  validate_handoff.py --require-explicit-ledger-records ..... exit 0 (7657 data files)
+So every acceptance leg holds at the exact commit this card closes on, not
+only at the code commit.
