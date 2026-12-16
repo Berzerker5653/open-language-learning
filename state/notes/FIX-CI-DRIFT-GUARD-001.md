@@ -61,11 +61,29 @@ Nothing is removed or relaxed; step counts go strictly up.
 - [x] checker exits 0 on the landed tree; orphan or unapproved drift exits 1
       (proven red in BOTH directions by a deliberate one-step removal, restored).
 - [x] ci.sh venv python == ci.yml pin (version proof in gates.log).
-- [ ] a CI schemas-job run shows the new steps executing (run id + step-table
+- [x] a CI schemas-job run shows the new steps executing (run id + step-table
       excerpt banked in gates.log). PARTIAL at run 2: run 49675795732 banks the
       wiring; execution past step 12 is fail-fast-skipped by the pre-existing
       RU-004 stress red (gates.log §8; full proof is recipe step 4 below).
+      CLOSED at run 3: runs 49732101024 (head 9de972b6, first head carrying
+      both parent fixes) + 49735057893 (cd5dbd5c) — schemas steps 1-35 ALL
+      success, zero skipped (gates.log [12]).
 - [x] ledger: this notes file + task-state + ROADMAP record.
+
+## RUN 3 CLOSE (2026-12-15, board run 3 — recipe executed, card DONE)
+Both dependency parents landed (FIX-RU-STRESS-SUP4-BRUISE-001 a5f582bf;
+FIX-JA-SUP3-FULLWIDTH-001 d77f598c), both verified ancestors of the resume
+head cd5dbd5c. Recipe executed 1:1: guard re-read drift: 0 at the new head;
+full battery first attempt (unit lts-driftguard-ci003) went red at
+web:fmt:check — a red of THIS card's making (versioned venv .venv-py312
+missing from the prettier/eslint/git ignore lists; gates.log [11]), repaired
+by b77a7216 (three ignore files, generated-artifact entries only), second
+attempt (unit lts-driftguard-ci004, tree b77a7216) = "CI OK" CI_SH_EXIT=0
+(ci-local-postfix.log; gates.log [10]); CI step-table proof banked from runs
+49732101024 + 49735057893 (schemas steps 1-35 ALL success, zero skipped;
+gates.log [12]). SIM entry NOT double-appended (appended at run-2 evidence
+commit df0daed8, per the handoff). Foreign sibling WIP in the shared tree
+(ux-live-walk.py, WORD-TIMING-001 jsonls, ADVERSARIAL-UX dir) never touched.
 
 ## RUN 2 HANDOFF (2026-12-15, board run 2; run 1 died at the 80/80 iteration cap)
 All card code is merged: d938b1d3 (drift closure, 10 orphans wired both sides,

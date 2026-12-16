@@ -64,6 +64,7 @@ languages/** files (git diff 4cf09a98..HEAD -- languages/ harness.tsx journeys/
 JA supply batch 3 (29dfa4bd, 2026-12-14). Follow-up card created:
 FIX-JA-SUP3-FULLWIDTH-001. Because ci.sh fails fast, the battery never
 reached the mirrored RU stress gate below; its state is banked standalone.
+> SUPERSEDED by [10] (run 3, 2026-12-15): same battery green end-to-end, CI OK.
 
 == [7] MIRRORED RU STRESS GATE, STANDALONE REPRO (pinned venv) ==
 $ .venv-py312/bin/python scripts/test_check_ru_stress_paradigm.py   exit 1
@@ -133,3 +134,73 @@ card's contract or its languages/** freeze):
   2. CI step table showing the wired steps EXECUTING to the end of the job :
      needs t_63425f07 (schemas fail-fast at step 12).
 Resume recipe (numbered): state/notes/FIX-CI-DRIFT-GUARD-001.md.
+
+== [10] FULL LOCAL BATTERY — `bash scripts/ci.sh` GREEN END-TO-END (run 3) ==
+Tree: main b77a7216 (card code d938b1d3 + f542a156 + repair b77a7216).
+systemd-run unit lts-driftguard-ci004, 2026-12-15 23:41 -> 23:59 MST.
+Full log: ci-local-postfix.log (same dir). Final lines: "CI OK", CI_SH_EXIT=0.
+All 16 stages green: step inventory (drift: 0); staging gates; cargo fmt;
+clippy -D warnings; pack media verify-only ja+ru; cargo test --workspace
+--no-default-features = 654 passed / 0 failed (69 binaries); conformance
+ja+ru+example+eo+ar (validate/lint/test/audits — lint 0 error(s) 0 warning(s)
+x5: the [6] red is gone via FIX-JA-SUP3-FULLWIDTH-001 d77f598c); packaging
+finalize suites exit 0; web fmt:check/typecheck/lint/test/build (pnpm 12.8.1);
+schemas/handoff: validate_handoff --require-explicit-ledger-records PASSED
+(14536 data files) + 22 unittest OK blocks, incl. the mirrored
+test_check_ru_stress_paradigm.py = PASS, gate OK 0 new violations, VERIFIED 44
+(the [7] VIOLATION is gone via FIX-RU-STRESS-SUP4-BRUISE-001 a5f582bf) and all
+eight orphan pins; security: cargo audit (1651 advisories x 572 crates, clean)
++ gitleaks "no leaks found". The [6] ACHIEVEMENT-BLOCKED leg is CLOSED.
+
+== [11] THE ONE NEW RED EN ROUTE — ATTRIBUTION + REPAIR (this card's own) ==
+First postfix battery attempt (unit lts-driftguard-ci003, tree cd5dbd5c) ran
+green through the packaging stage (654 rust tests, lint 0/0 x5 — [6]/[7]
+confirmed gone) and went red at `web: fmt:check`: prettier --check . flagged
+12 files — 11 inside `.venv-py312/` (pip/pymorphy3/setuptools artifacts) +
+`packages/ui/.impeccable/hook.cache.json` (editor-hook cache, .git/info/exclude
+-local). Log: ci-local-attempt-ci003-fmtred.log (same dir). ROOT CAUSE IS THIS
+CARD: d938b1d3 renamed the repo-root venv .venv -> versioned .venv-py312, but
+.prettierignore/eslint.config.js ignored only .venv/.venv-ci and .gitignore
+only .venv/ — so any tree that had ever run ci.sh formatted site-packages.
+CI was immune (web job checks out a clean tree; green at 9de972b6 and
+cd5dbd5c) — precisely the local/CI asymmetry class this card exists to police.
+REPAIR b77a7216: `.venv-*/` -> .gitignore; `.venv-*` + `.impeccable/` ->
+.prettierignore; `.venv-*/**` + `**/.impeccable/**` -> eslint.config.js ignores.
+Generated-artifact ignores only, absent from every CI checkout; zero tracked
+files left the formatter/linter view; no threshold moved. Proof: prettier
+exit 0 with the venv present, then ci004 green end-to-end on the same tree.
+
+== [12] CI STEP-TABLE PROOF — ALL WIRED STEPS EXECUTING (the [8] deferred leg) ==
+Run 49732101024 (head 9de972b6 — first main head carrying BOTH parent fixes;
+a5f582bf and d77f598c verified ancestors) AND run 49735057893 (head cd5dbd5c):
+schemas job steps 1-35 ALL success, every step EXECUTED (zero skipped).
+Step 12 test_check_ru_stress_paradigm.py SUCCESS (was the [8] FAILURE); the
+then-fail-fast-SKIPPED tail all ran green: 13 test_new_pack, 14 check_ja_lexicon,
+15 test_ja_lexicon_check, 16 test_qa_stories(scripts), 17 check_ci_step_inventory,
+18 test_check_ci_step_inventory, 19 test_derive_kanji_radicals, 20
+test_build_aux_lexicon, 21 build-aux-lexicon.py --check, 22 test-finalize-deb.sh,
+23 test-finalize-appimage.sh, 24-27 content/copy audits, 28-35 the eight orphan
+pins (bake_bestof 4, morphology_table 11, ja_reading_punct 6,
+fix_pack_transliterations 9, grammar_labels 11, qa_stories(tools) 4,
+readability_gate 10, word_timing 16 — counts from [4]).
+Other-job reds in those runs are exactly the [8]-attributed pre-existing
+classes, untouched here: rust-test x4 + rust-conformance + desktop-smoke die
+at the O-05 catalog-0.5.7 restore (t_55446456); security "JS dependency
+audit" (known). rust-static, web, schemas, platform-compile x2 green.
+
+== [13] GATE INTEGRITY @ RUN 3 ==
+Repair commit b77a7216 names its gate-file set (.gitignore, .prettierignore,
+eslint.config.js) — ignore entries for two generated-artifact classes that
+never exist in a CI checkout. ci.sh, ci.yml, the checker and its allow-list
+untouched since d938b1d3+f542a156; the guard still reads drift: 0 at b77a7216.
+This card's own commits (d938b1d3, f542a156, b77a7216 — full file list in
+gates.log history + git show) touch zero languages/**, harness.tsx or
+journeys/ paths (verified: git show --name-only on the three commits, zero
+matches; the base..HEAD range spans sibling lanes and is not this proof).
+
+== RUN-3 STATUS: ALL ACCEPTANCE LEGS ACHIEVED ==
+[1]-[5] unchanged from run 2; the [6] leg (full local ci.sh -> CI OK) CLOSED
+by [10] with [11] attribution/repair; the [8] deferred execution leg CLOSED by
+[12]. The third known red (O-05 catalog-0.5.7 before the owner-gated publish)
+is CI-only, was never needed for the local leg, and remains owned by
+t_55446456 / RU-REPUBLISH-057-001.

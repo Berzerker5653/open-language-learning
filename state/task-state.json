@@ -5184,17 +5184,18 @@
       "notes": "Board lts card t_4f539074. Release https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ja-jp.reference-0.4.18"
     },
     "FIX-CI-DRIFT-GUARD-001": {
-      "status": "blocked",
-      "attempts": 2,
+      "status": "done",
+      "attempts": 3,
       "updated": "2026-12-15",
-      "notes": "BLOCKED 2026-12-15 run 2 (board t_09358bf1; run 1 died at the 80/80 cap). ALL CARD CODE MERGED: d938b1d3 + f542a156 - both-direction CI drift closed (5 steps added each side), 10 orphan test files wired into BOTH enumerations (all green locally, counts in gates.log), ci.sh venv derived from the ci.yml 3.12 pin (proof banked), scripts/check_ci_step_inventory.py + 9 pin tests wired into both enumerations; guard green (drift: 0) AND proven red in both directions by a deliberate one-step removal (restored). Remaining acceptance legs blocked on THREE pre-existing out-of-lane reds: RU-004 stress row (t_63425f07), lint ja-JP supply-2026-12-14-ja3 'ＡＳＣＩＩ' warning (FIX-JA-SUP3-FULLWIDTH-001), CI-only catalog-0.5.7-before-publish (O-05, t_55446456). Resume recipe: state/notes/FIX-CI-DRIFT-GUARD-001.md RUN 2 HANDOFF.",
+      "notes": "DONE 2026-12-15 run 3 (board t_09358bf1). Card code d938b1d3 + f542a156 + repair b77a7216: both-direction CI drift closed (5 steps added each side), 10 orphan test files wired into BOTH enumerations (all green as wired; word-timing pytest-free unittest port, finalize-deb fixture re-pinned to the current tauri+ADR-0024 contract), ci.sh venv derived from the ci.yml 3.12 pin (.venv-py312, host-interpreter venvs refused), scripts/check_ci_step_inventory.py (R1 orphans / R2 CI->local / R3 local->CI / R4 pin derivation / R5 allow-list rot) + 9 pin tests in both enumerations; guard green (drift: 0) and proven red in both directions by one-step removals, restored. RUN 3 acceptance legs: full local battery `bash scripts/ci.sh` = CI OK, CI_SH_EXIT=0 at b77a7216 (systemd unit lts-driftguard-ci004; 654 rust tests / 0 fail, lint 0/0 x5, 22 python OK blocks, cargo audit + gitleaks clean; ci-local-postfix.log) once parents a5f582bf (RU stress) + d77f598c (ja fullwidth) landed; the ONE new red en route was this card's own: versioned venv .venv-py312 missing from prettier/eslint/git ignore lists (web:fmt:check walked site-packages locally; CI immune) - repaired by b77a7216 (.gitignore/.prettierignore/eslint.config.js, generated-artifact entries only, zero tracked files dropped from lint scope). CI step-table proof banked: runs 49732101024 (head 9de972b6, first head carrying both parent fixes) + 49735057893 (cd5dbd5c) schemas steps 1-35 ALL success, zero skipped - step 12 test_check_ru_stress_paradigm SUCCESS and the 13-35 tail incl. checker steps 17-18 and the 28-35 orphan pins all EXECUTED (gates.log [10]-[13]). Persisted pre-existing CI reds untouched per scope: O-05 catalog-0.5.7 restore x6 jobs (t_55446456), security JS dependency audit.",
       "evidence": [
         "state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log",
         "state/evidence/FIX-CI-DRIFT-GUARD-001/prove-red.log",
         "state/evidence/FIX-CI-DRIFT-GUARD-001/ci-local-2026-12-15-run2.log",
-        "state/notes/FIX-CI-DRIFT-GUARD-001.md"
-      ],
-      "blocker": "dependency: full local ci.sh CI OK + CI step-table execution proof need t_63425f07 (FIX-RU-STRESS-SUP4-BRUISE-001) and FIX-JA-SUP3-FULLWIDTH-001 landed; card freeze forbids languages/** edits here; no gate weakening performed. Evidence: state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log"
+        "state/notes/FIX-CI-DRIFT-GUARD-001.md",
+        "state/evidence/FIX-CI-DRIFT-GUARD-001/ci-local-postfix.log",
+        "state/evidence/FIX-CI-DRIFT-GUARD-001/ci-local-attempt-ci003-fmtred.log"
+      ]
     },
     "FIX-TOUCH-HOVER-LATCH-001": {
       "status": "done",
