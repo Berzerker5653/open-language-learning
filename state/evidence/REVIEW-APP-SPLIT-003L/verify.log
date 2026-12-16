@@ -1,0 +1,151 @@
+REVIEW-APP-SPLIT-003L verification log — 2026-12-16T14:15:28Z — reviewer: default (GamingPC)
+
+== sha existence verification (git log -1 for every cited sha) ==
+95356221 ledger+evidence(FIX-ERROR-TEXT-HOME-002): lane closed - successor keep-list gate shipped, F-3 arithmetic corrected, ledger flipped to done
+1aa8113d refactor(desktop): extract progress+writing wiring slice pure-move from App.tsx (APP-SPLIT-003L)
+4adee600 evidence(APP-SPLIT-003L): committed proof runner + proof output + at-base family ranking gates
+05eb3937 ledger(APP-SPLIT-003L): close twelfth pure-move slice (task-state done + KANBAN row + parent slice table)
+25bad570 ledger(FIX-JA-SUP3-FULLWIDTH-001): repair mangled fullwidth/kana tokens in task-state notes (LEDGER-JA-SUP3-NOTES-CHARS-001)
+989c8493 refactor(desktop): extract settings/audio-device wiring slice pure-move from App.tsx (APP-SPLIT-003K)
+da72d903 fix(ui): one errorMessage home for learner copy, raw engine text killed at the source (FIX-ERROR-TEXT-HOME-001)
+ebd8beed refactor(desktop): one ErrorAlert home for the learner alert block (ARCH-HOTSPOT-2026-12-15)
+
+== lane commits name-status (commit-hygiene trio separation) ==
+1aa8113d refactor(desktop): extract progress+writing wiring slice pure-move from App.tsx (APP-SPLIT-003L)
+
+M	apps/desktop/src/App.tsx
+A	apps/desktop/src/app/progress-writing-wiring.ts
+---
+4adee600 evidence(APP-SPLIT-003L): committed proof runner + proof output + at-base family ranking gates
+
+A	state/evidence/APP-SPLIT-003L/gates.log
+A	state/evidence/APP-SPLIT-003L/pure-move-proof.txt
+A	state/evidence/APP-SPLIT-003L/verify_pure_move.py
+---
+05eb3937 ledger(APP-SPLIT-003L): close twelfth pure-move slice (task-state done + KANBAN row + parent slice table)
+
+M	state/evidence/APP-SPLIT-003L/gates.log
+M	state/notes/APP-SPLIT-001.md
+M	state/task-state.json
+M	tasks/KANBAN.md
+---
+
+== lane runner RE-RUN in clean detached worktree at 4adee600 (python3 state/evidence/APP-SPLIT-003L/verify_pure_move.py 95356221) ==
+base: 95356221
+App.tsx lines before (wc -l equivalent): 3461
+App.tsx lines now  (wc -l equivalent): 3401
+handler                 orig  new  exact_modulo_dedent  ws_equal
+openProgress               34   34  True                True
+openWriting                35   35  True                True
+showWritingHint            11   11  True                True
+submitWriting              23   23  True                True
+moved body lines (orig): 103
+
+wrapper openProgress -> await runOpenProgress(progressWritingWiringDeps);
+wrapper openWriting -> await runOpenWriting(progressWritingWiringDeps);
+wrapper showWritingHint -> runShowWritingHint(progressWritingWiringDeps, kind);
+wrapper submitWriting -> await runSubmitWriting(progressWritingWiringDeps);
+engine cmd count accounting off: []
+kept state/helpers missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN
+--- diff vs banked pure-move-proof.txt (empty = byte-identical) ---
+(identical)
+
+== REVIEWER INDEPENDENT PROOF (reviewer_proof_003L.py 95356221 1aa8113d) — different algorithm, exit 0 ==
+base App.tsx: 95356221:apps/desktop/src/App.tsx
+code  module: 1aa8113d:apps/desktop/src/app/progress-writing-wiring.ts
+App.tsx wc before = 3461, after = 3401, delta = -60
+module wc = 237
+
+== per-handler strict proof (drop-region classifier + exact-indent dedent) ==
+  openProgress     base_body= 34 mod_body= 34 stmt@13 destructure=['B'] drop-errors=[] -> PASS
+  openWriting      base_body= 35 mod_body= 35 stmt@16 destructure=['B'] drop-errors=[] -> PASS
+  showWritingHint  base_body= 11 mod_body= 11 stmt@2 destructure=['A'] drop-errors=[] -> PASS
+  submitWriting    base_body= 23 mod_body= 23 stmt@15 destructure=['B'] drop-errors=[] -> PASS
+
+== intra-cluster call census ==
+  intra-cluster call-rewrite pairs found: 0
+
+== moved comment blocks above the signature (dedent(2) exact) ==
+  openProgress     base_cmt=5 mod_cmt=5 identical_modulo_dedent=True
+    first base comment: // APP-SPLIT-003B: the export/restore/delete/switch handler bodies live
+  openWriting      base_cmt=2 mod_cmt=2 identical_modulo_dedent=True
+    first base comment: // WRITE-001: typed production-writing practice. Grading and evidence
+  showWritingHint  base_cmt=0 mod_cmt=0 identical_modulo_dedent=True
+  submitWriting    base_cmt=0 mod_cmt=0 identical_modulo_dedent=True
+
+== wrapper census in App.tsx (signature byte-identity + exact one-liner) ==
+  openProgress     sig_identical=True body=['    await runOpenProgress(progressWritingWiringDeps);'] exact=True
+  openWriting      sig_identical=True body=['    await runOpenWriting(progressWritingWiringDeps);'] exact=True
+  showWritingHint  sig_identical=True body=['    runShowWritingHint(progressWritingWiringDeps, kind);'] exact=True
+  submitWriting    sig_identical=True body=['    await runSubmitWriting(progressWritingWiringDeps);'] exact=True
+
+== App.tsx change census (every +/- line classified) ==
+  added=50 removed=110
+  removed OUTSIDE the four moved handler regions (incl. their comment blocks): 0
+  added lines NOT classifiable as import/bundle/delegation/comment/blank: 0
+
+== family ranking re-measured at base (lane metric = body lines; strict metric = stmt lines) ==
+  progress+writing lane_metric=103 stmt_only= 94
+  placement        lane_metric= 96 stmt_only= 92
+  switchLearning   lane_metric= 90 stmt_only= 88
+  kanji            lane_metric= 76 stmt_only= 76
+  shadowing        lane_metric= 49 stmt_only= 46
+  session-bridge   lane_metric= 25 stmt_only= 25
+
+RESULT: INDEPENDENT PROOF PASS
+
+== call sites of the moved handlers at code commit (all event-driven) ==
+1808:        void openWriting();
+2587:            onClick={() => void openProgress()}
+2951:              <button type="button" className="btn" onClick={() => void openProgress()}>
+3006:              onSubmit={() => void submitWriting()}
+3013:              onHint={showWritingHint}
+3027:                <button type="button" className="btn" onClick={() => void openWriting()}>
+openMode() encloses 'void openWriting();' (case writing: in openMode switch, event-driven; verified via enclosing-function read at 1770-1812)
+
+== hooks retention base->code (App.tsx counts) + module hook imports ==
+useState( base=56 now=56
+useMemo( base=3 now=3
+useEffect( base=15 now=15
+useRef( base=3 now=3
+grep: warning: stray \ before "
+grep: warning: stray \ before "
+module react imports: 0 (module cannot call hooks)
+module eslint-disable directives: 0 ; typeof deps.X rewrites: 0 (003J trap correctly absent)
+bundle specifier count at code commit: 27 (gates.log claim: 27)
+
+== validate_handoff --require-explicit-ledger-records RE-RUN at 05eb3937 (clean detached worktree) ==
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7610 data files checked)
+validate_handoff exit=0
+(file-count 7610 vs the lane's banked 14543 is the recorded environment-sensitive counter caveat; exit 0 + zero FAIL set is the assertion)
+
+== reviewer gate re-runs at 05eb3937 worktree (node_modules symlinked) ==
+npx tsc --noEmit (apps/desktop): exit 0
+npm notice run 'tsc' --noEmit
+npx eslint src/App.tsx src/app/progress-writing-wiring.ts --max-warnings 0: exit 0
+npx prettier --check (both files): exit 0
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/App.tsx apps/desktop/src/app/progress-writing-wiring.ts
+Checking formatting...
+All matched files use Prettier code style!
+ Test Files  88 passed (88)
+      Tests  756 passed (756)
+vitest run: exit 0
+
+== stale-comment finding (defect F-1), module lines 67-71 ==
+
+// APP-SPLIT-003B: the export/restore/delete/switch handler bodies live
+// in ./app/settings-wiring (runProfileExport, runRestorePreview,
+// runRestoreConfirm, runProfileDelete, runProfileSwitch) — pure move,
+// zero behavior change; App() passes `settingsWiringDeps` at each
+
+== module wc at code commit: 237 (gates.log banked 243 — OBS-1)
