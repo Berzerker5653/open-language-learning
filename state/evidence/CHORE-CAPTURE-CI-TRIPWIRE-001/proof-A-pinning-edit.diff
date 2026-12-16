@@ -1,0 +1,13 @@
+diff --git a/scripts/path-motion-capture.mjs b/scripts/path-motion-capture.mjs
+index 6183ffa5..7fc30b0b 100644
+--- a/scripts/path-motion-capture.mjs
++++ b/scripts/path-motion-capture.mjs
+@@ -719,7 +719,7 @@ try {
+   );
+   check(
+     "REDUCED MOTION: the entrance cascade collapses to ~0 (content simply appears)",
+-    rm.nodeDur !== null && firstSec(rm.nodeDur) <= 0.011,
++    rm.nodeDur !== null && firstSec(rm.nodeDur) <= 0.0000001,
+     { nodeDur: rm.nodeDur },
+   );
+   await shot("path-motion-reduced", true);

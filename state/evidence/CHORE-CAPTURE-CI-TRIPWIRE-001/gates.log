@@ -1,0 +1,165 @@
+CHORE-CAPTURE-CI-TRIPWIRE-001 — gates.log (board t_845149ce, GamingPC, 2026-12-15)
+Lane: scripts/systemd/README.md, scripts/capture-tripwire.sh (new),
+      scripts/systemd/lts-capture-tripwire.{service,timer} (new),
+      state/notes/CHORE-CAPTURE-CI-TRIPWIRE-001.md (new), this evidence dir.
+NOT touched: languages/**, tests, journeys, harness.tsx, any product source,
+      scripts/path-*.mjs (the harnesses themselves — zero assertions changed).
+
+== WHAT SHIPPED ==
+1. scripts/capture-tripwire.sh — deterministic runner. Enumerates the three
+   EXISTING dev-only capture harnesses (no new harness invented), builds
+   `cargo build --bin lts-serve --features serve` + `pnpm --filter
+   @openlang/desktop build` in a detached worktree of ~/.local/state/
+   lts-capture-tripwire/worktree pinned to origin/main with its own
+   CARGO_TARGET_DIR, runs each harness with its own OUT_DIR + isolated
+   LTS_DATA_DIR, writes a dated report naming every harness with exit code and
+   PASS/FAIL counts, and exits non-zero on any FAIL / nav error / timeout /
+   missing result.json / check count below the harness's floor.
+2. scripts/systemd/lts-capture-tripwire.{service,timer} + README section.
+   Timer = the standing rule (Hermes cron is judgment-only; deterministic work
+   gets a systemd timer).
+
+== GATE TABLE ==
+bash -n scripts/capture-tripwire.sh                     exit 0
+scope grep: runner names every harness in Scope (below)  PASS
+tripwire self-proof A (deliberate pinning edit)          PASS (exit non-zero, FAIL line in report)
+tripwire self-proof B (vacuous zero-check green)         PASS (floor trips it)
+timeout path + runner exit code (re-measured this run)   PASS (RUNNER_EXIT=1)
+isolation: live data dir unmodified                      PASS (identical fingerprint)
+isolation: lts-serve unit port untouched                 PASS (17631 answering before+after)
+timer installed + enabled + future next-run               PASS (see timer-install.log)
+first real run at HEAD                                    RED BY DESIGN (2 harnesses drifted; attributed)
+lts-desktop-operations skill updated                     PASS (new 'Capture-harness tripwire' section: runner
+                                                          + timer commands, 5 pitfalls incl. the two required
+                                                          ones from t_0ed59bcb, and the never-weaken rule)
+validate_handoff --require-explicit-ledger-records        PASS (HANDOFF VALIDATION PASSED, 14529 data files
+                                                          checked, VALIDATOR_RC=0; the 5 'optional task has no
+                                                          explicit ledger record' WARNs are pre-existing)
+
+== SCOPE COVERAGE GREP (acceptance: "a grep proves the runner covers every capture script listed in Scope") ==
+$ for s in path-motion-capture path-visual-capture path-pin-consistency-capture; do grep -c "scripts/$s.mjs" scripts/capture-tripwire.sh; done
+path-motion-capture              3
+path-visual-capture              2
+path-pin-consistency-capture     2
+All three appear in the HARNESS_SCRIPTS array AND in MIN_CHECKS. The scripts/
+directory holds exactly these three path capture harnesses; none was skipped.
+
+Deliberately NOT in the per-commit CI path (card's Do-NOT list):
+$ grep -rn "capture-tripwire\|path-motion\|path-visual\|path-pin-consistency" scripts/ci.sh .github/workflows/ci.yml | wc -l
+0
+
+== CHECK-COUNT FLOORS ARE MEASURED, NOT GUESSED ==
+Highest banked green check count per harness (python over the banked
+result.json files):
+  path-motion-capture            17  state/evidence/FIX-PATH-MOTION-CAPTURE-REPIN-001/result.json (0 fails)
+  path-visual-capture            17  state/evidence/FIX-PATH-VISUAL-001-1/result.json (0 fails)
+  path-pin-consistency-capture   10  state/evidence/PATH-PIN-CONSISTENCY-001/result.json
+check() call-site counts in the current sources: 17 / 18 / 10. path-visual's
+18th site ("every dashed stub points AT its neighbour ring",
+scripts/path-visual-capture.mjs:554) is NOT in that banked run, so a future
+green run of path-visual reports 18 >= its 17 floor — the floor never causes a
+false red.
+
+== TRIPWIRE SELF-PROOF A: a deliberate pinning edit goes RED ==
+Applied in the tripwire's OWN worktree only (LTS_TRIPWIRE_SYNC=0; the repo
+checkout was never touched; the runner now hard-resets that worktree, see
+BELOW), one line:
+  scripts/path-motion-capture.mjs L722: firstSec(rm.nodeDur) <= 0.011  ->  <= 0.0000001
+(full diff: proof-A-pinning-edit.diff)
+Runner report runs/2026-12-15_185320/report.md:
+  - exit `1`, checks `17` (PASS `16` / FAIL `1`), floor `17` → **FAIL(exit 1)**
+  - FAIL REDUCED MOTION: the entrance cascade collapses to ~0 (content simply appears) — {"nodeDur":"1e-05s"}
+The FAIL line is quoted into the report by the runner, and the run exits non-zero.
+
+== TRIPWIRE SELF-PROOF B: a vacuous green is a RED ==
+Fixture (proof-B-vacuous-fixture.mjs, the exact file used) replaced
+scripts/path-pin-consistency-capture.mjs in the state worktree: it writes
+`{"checks": []}`, prints one line and `process.exit(0)`. Runner report
+runs/2026-12-15_190509/report.md:
+  exit `0`, checks `0` (PASS `0` / FAIL `0`), floor `10` → **FAIL(vacuous: 0 checks < floor 10)**
+  | scripts/path-pin-consistency-capture.mjs | 0 | 0 | 0 | 0 | 10 | FAIL(vacuous: 0 checks < floor 10) |
+So "green" with zero checks executed trips the wire. The vacuous label is
+appended to an exit failure, never substituted for it — a truncated red run
+must not be reported as merely thin (see runs/2026-12-15_185320:
+`FAIL(exit 1; vacuous: 6 checks < floor 17)`).
+
+== RUNNER EXIT CODE, re-measured on the shipped script ==
+$ LTS_TRIPWIRE_SYNC=0 LTS_HARNESS_TIMEOUT=5 ./scripts/capture-tripwire.sh
+  → all three harnesses: `- exit 124, checks NA ... → FAIL(exit 124; no result.json)`
+    plus `- orphan sweep after timeout (rc 124)` for each (timeout path works:
+    harness serves bound in 17900-17959 and their mkdtemp Chrome profiles are
+    swept ONLY on that path)
+$ echo $?
+RUNNER_EXIT=1                                   (runner-exit-proof.txt)
+
+== ISOLATION PROOF (in every report, measured) ==
+$ LTS_DATA_DIR, SERVE_BIN, SERVE_DIST the runner exports per harness:
+  LTS_DATA_DIR=/home/hunter/.local/state/lts-capture-tripwire/isolated-data
+  SERVE_BIN=…/lts-capture-tripwire/cargo-target/debug/lts-serve
+  SERVE_DIST=…/lts-capture-tripwire/worktree/apps/desktop/dist
+  (each harness additionally mkdtemps its own scratch data dir and hands THAT
+  to the serve it spawns — the env var is the belt, not the load)
+~/.local/share/openlang fingerprint (find -printf '%p|%s|%T@' | sha256sum):
+  before 33b2cd328891b67fa324b7e6bd5ffdb09cb2be34ee912b27b4fcdfc547a4ed24
+  after  33b2cd328891b67fa324b7e6bd5ffdb09cb2be34ee912b27b4fcdfc547a4ed24
+  → live data dir unmodified: **yes** (identical across all five runs today)
+lts-serve.service port read from its own ExecStart = 17631; harness window
+17900-17959 disjoint: yes; /api/capabilities answering before AND after the run.
+
+== WORKTREE HYGIENE (hardening added in this run) ==
+`git checkout --detach <ref>` KEEPS unrelated tracked modifications, so a
+red-proof fixture left in the state worktree (proofs A and B deliberately put
+one there) would have silently ridden into every scheduled run. The sync path
+now does `reset --hard` + `checkout --detach` and REFUSES to build if any
+tracked file still differs. Measured on the first run after the fix
+(runs/2026-12-15_193406):
+  - checked out `origin/main`
+  - discarded `2` tracked modification(s) a previous run left in the worktree
+  - worktree tracked files vs `origin/main`: clean
+  - built commit: `0443200b`
+Untracked/gitignored pack media and node_modules survive the reset, so the
+nightly run does not re-download 5892 wavs (measured: "media already valid").
+
+== FIRST REAL TRIPWIRE RUN AT HEAD: RED, AND THE RED IS REAL DRIFT ==
+runs/2026-12-15_193406 at 0443200b (tripwire-report-2026-12-15_193406-at-0443200b.md):
+  | scripts/path-motion-capture.mjs         | 0 | 17 | 0 | 17/17 | PASS |
+  | scripts/path-visual-capture.mjs         | 1 |  3 | 3 |  6/17 | FAIL(exit 1; vacuous: 6 checks < floor 17) |
+  | scripts/path-pin-consistency-capture.mjs| 1 |  7 | 1 |  8/10 | FAIL(exit 1; vacuous: 8 checks < floor 10) |
+Failing lines:
+  FAIL a fully-drilled letter unit is DONE on the API — {"done":[]}
+  FAIL the pinned section counts at least one proven-done unit (no 0-done-past-a-pin) — {"pinBand":"on-ramp","bandDone":0}
+  FAIL home reached a stable pack-loaded state before measurement (no load flicker) — {"healthyStreak":0}
+  capture failed: navigation error: home never settled into a pack-loaded state
+  FAIL context above the pin stays visible after the load scroll — {"nodesAbovePin":0,"visibleAbove":0,"aboveDone":0}
+path-motion (the one t_0ed59bcb re-pinned) is green on the same build, so this
+is per-harness drift, not environment.
+
+Attribution measured at 0443200b (grep counts, re-run this session):
+  pattern                  path-motion(green)  path-visual  path-pin-consistency
+  sound                    8                   0            0
+  drill matcher            (accepts sound)     L180 [meta.reading, meta.symbol]  L196 same
+  control-free press target 3                  0            0
+  no-collapsed-section guard 3                 0            0
+  homeHealthy()            4                   4            4
+CONFIRMED: both red harnesses match only meta.reading/meta.symbol — the exact
+gap FIX-LETTER-DRILLS-001 (cfaf1538) created — and neither has the
+control-free press-target logic t_0ed59bcb added. HYPOTHESIS, NOT MEASURED:
+that the same TODAY-FIRSTSCREEN-001 (6c84d2f6) start-pill cause explains
+{"healthyStreak":0} / {"nodesAbovePin":0}; homeHealthy() already exists in all
+three scripts and path-node-start appears in none of them, so that link must be
+probed before anything is re-pinned.
+Follow-up card created: t_6a7a05c3 FIX-PATH-VISUAL-PIN-REPIN-001 (child of this
+card), body carries the verbatim failing lines + this table + the correction
+comment. NO assertion was weakened anywhere to make the tripwire green: the
+tripwire's whole purpose is to report this red nightly until that card lands.
+Until then ~/.local/state/lts-capture-tripwire/STATUS reads
+`RED 2026-12-15_193406 0443200b` and the timer will keep going red — intended.
+
+== OPERATOR COMMANDS ==
+manual run:            scripts/capture-tripwire.sh            (~4 min warm build, ~15 min cold)
+read latest verdict:   cat ~/.local/state/lts-capture-tripwire/STATUS
+                       ~/.local/state/lts-capture-tripwire/latest/report.md
+timer state:           systemctl --user list-timers lts-capture-tripwire.timer
+history:               journalctl --user -u lts-capture-tripwire.service
+red-proof knob:        LTS_TRIPWIRE_SYNC=0 (keeps the worktree as-is; the timer
+                       never sets it)

@@ -3,6 +3,20 @@
   "updated": "2026-12-15",
   "active_task": null,
   "tasks": {
+    "CHORE-CAPTURE-CI-TRIPWIRE-001": {
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-12-15",
+      "notes": "Scheduled tripwire for the three dev-only path capture harnesses (board t_845149ce; the structural lesson of FIX-PATH-MOTION-CAPTURE-REPIN-001 - a capture harness nobody runs is not a gate). scripts/capture-tripwire.sh builds lts-serve --features serve + apps/desktop/dist in a detached worktree at ~/.local/state/lts-capture-tripwire/worktree pinned to origin/main (own CARGO_TARGET_DIR; reset --hard + clean-tree assertion before building, because git checkout --detach carries unrelated tracked edits and a red-proof fixture would otherwise ride into every scheduled run), restores the gitignored ru-RU pack media the way ci.sh does (ADR-0016/0024 - a clean worktree answers 422 no generated audio is present), then runs path-motion/path-visual/path-pin-consistency sequentially, each in its own OUT_DIR with isolated LTS_DATA_DIR, and exits non-zero on any FAIL, nav error, timeout, missing result.json, or check count below that harness's floor (17/17/10 = each harness's highest banked green count, not guesses). systemd user timer nightly 04:35 +15m jitter, Persistent=true, enabled with next-run 2026-12-16; skips on ~/gaming-active or the state lock. Isolation proven inside every report: ~/.local/share/openlang fingerprint identical before/after (33b2cd32...), lts-serve unit port 17631 read from its own ExecStart, disjoint from the 17900-17959 harness window and answering after the run. Self-proofs banked: deliberate pinning edit -> exit 1 with the FAIL line quoted into the report; zero-check stub exiting 0 -> FAIL(vacuous: 0 checks < floor 10); LTS_HARNESS_TIMEOUT=5 probe on the shipped script -> RUNNER_EXIT=1. First real run at 0443200b is RED BY DESIGN and the red is real drift: path-motion 17/17 PASS, path-visual 3 FAIL exit 1, path-pin-consistency 1 FAIL exit 1 - both reds still match only meta.reading/meta.symbol (the FIX-LETTER-DRILLS-001 gap, grep sound 0 vs 8) and carry zero control-free press-target logic; follow-up board t_6a7a05c3 FIX-PATH-VISUAL-PIN-REPIN-001 carries the verbatim failing lines plus the attribution table and one correction (homeHealthy() already exists in all three scripts, so healthyStreak:0 is not a missing guard). No harness assertion weakened; captures deliberately kept OUT of the per-commit CI path (grep of scripts/ci.sh + .github/workflows/ci.yml = 0 hits). bash -n 0.",
+      "evidence": [
+        "state/evidence/CHORE-CAPTURE-CI-TRIPWIRE-001/gates.log",
+        "state/evidence/CHORE-CAPTURE-CI-TRIPWIRE-001/tripwire-report-2026-12-15_193406-at-0443200b.md",
+        "state/evidence/CHORE-CAPTURE-CI-TRIPWIRE-001/proof-A-pinning-edit.diff",
+        "state/evidence/CHORE-CAPTURE-CI-TRIPWIRE-001/proof-B-vacuous-fixture.mjs",
+        "state/evidence/CHORE-CAPTURE-CI-TRIPWIRE-001/timer-install.log",
+        "state/notes/CHORE-CAPTURE-CI-TRIPWIRE-001.md"
+      ]
+    },
     "FIX-PATH-MOTION-CAPTURE-REPIN-001": {
       "status": "done",
       "attempts": 2,

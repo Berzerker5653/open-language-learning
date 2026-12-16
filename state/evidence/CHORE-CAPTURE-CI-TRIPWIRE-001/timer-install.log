@@ -1,0 +1,20 @@
+# timer install + enable evidence (measured 2026-12-15, run 593)
+
+$ XDG_RUNTIME_DIR=/run/user/1000 systemctl --user is-enabled lts-capture-tripwire.timer
+enabled
+
+$ systemctl --user list-timers --all | grep capture
+Wed 2026-12-16 04:40:06 MST             8h -                                           - lts-capture-tripwire.timer        lts-capture-tripwire.service
+
+$ diff ~/.config/systemd/user/<unit> scripts/systemd/<unit>  (installed vs repo)
+lts-capture-tripwire.service: IDENTICAL
+lts-capture-tripwire.timer: IDENTICAL
+
+$ cat ~/.local/state/lts-capture-tripwire/STATUS
+RED 2026-12-15_194018 0443200b
+
+$ last-run journal tail (systemctl --user status is inactive between runs; oneshot)
+○ lts-capture-tripwire.service - LTS capture tripwire — scheduled path/visual capture-harness gate
+     Loaded: loaded (/home/hunter/.config/systemd/user/lts-capture-tripwire.service; static)
+     Active: inactive (dead)
+TriggeredBy: ● lts-capture-tripwire.timer
