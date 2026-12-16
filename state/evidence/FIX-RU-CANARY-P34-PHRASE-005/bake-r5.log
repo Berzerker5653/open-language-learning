@@ -1,0 +1,28 @@
+FIX-RU-CANARY-P34-PHRASE-005 round-5 bake — p34 on kokoro-ru-v2 dima
+host: bosgame (BOSGAME / Strix Halo), /home/aih/.venvs/kokoro-ru/bin/python
+script: scratch p34r5-render.py (text composed from codepoints; U+0301 count asserted == 2)
+date: 2026-12-16 (first attempt aborted on a wrong local IPA-position assertion in
+the proof itself — pre-render, no audio produced; corrected proof re-ran clean as below)
+
+--- real output (successful run; HF fetch-progress and torch deprecation
+    warning lines omitted verbatim-below-truncation, kept in the terminal log) ---
+TEXT: 'Ско́лько сто́ит хлеб?'
+IPA: 'skˈolkə stˈoit xlʲˈep?'
+OOV: set()
+STRESS_OK
+WROTE /home/aih/LTS/p3436-r5/ru.sent.cp.p34.R5-kokoro-dima.wav 2.125s peak=0.558 gain=1.000
+SHA256 0039484c0096685554f2e319c4c14f9454ea4b621b7f16133e9c29d79a5d8a8e
+RENDER_DONE
+
+stress proof asserted: IPA contains exactly 3 U+02C8, sk+SM+o (ско́), st+SM+o (сто́),
+SM+ep (хлеб — monosyllable, no epenthetic vowel). RUAccent fed the U+0301 marks
+verbatim; хлеб unmarked (dictionary-unambiguous monosyllable).
+
+copy-back verified on GamingPC: sha256sum of the landed evidence copy ==
+0039484c0096685554f2e319c4c14f9454ea4b621b7f16133e9c29d79a5d8a8e == manifest row.
+media/ru.sent.cp.p34.wav == the same bytes (cp of evidence copy).
+
+engine choice note (card directive): kokoro-ru-v2 dima = the voice of the GOOD p36
+round-4 take. NO engine escalation this round — the round-4 defect was the taught
+phrase + description stress (TEXT), not the voice ("the last word they were saying
+correct in the audio clip").
