@@ -1,0 +1,66 @@
+HARDEN-ERROR-TEXT-GATE-001 - gate-tier evidence (lane tier per card acceptance 6:
+zero TS touched -> tsc/vitest N/A; the card's named checks are the checker and
+the reviewer's gate_probes.py harness).
+Repo tip at work: bb7baa0f; hardened checker committed as c0dac412.
+Shared tree held sibling WIP of t_670a6543/others (5 lexicon shards, media/manifest.jsonl,
+scripts/ux-live-walk.py, WORD-TIMING-001 data) - untouched; every lane commit here
+staged explicit paths only (see git show --stat).
+
+=== 1. python3 state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py  (at c0dac412; acceptance 5: widened gate GREEN at the commit) ===
+self-check PASS (A: literal + catch-var + split + dup detected, routed/uncaught/OBS-1 not; B: flat + wrapped + chained + guard + dup detected, routed not; count rule enforced)
+family A - String(e) or String(<catch var>) in catch scope (non-test frontend code): 11 occurrence(s) in 11 distinct line(s), 11 pinned
+  apps/desktop/src/app/primitives.ts: keep 1/1: prose in errorMessage's doc comment
+      * Rules, in order: `Error` -> its message, anything else -> `String(e)` (what
+  apps/desktop/src/app/primitives.ts: keep 1/1: prose in errorMessage's doc comment (records what the home replaced)
+      * `String(e)` catch bodies each rendered a failure their own way, and several
+  apps/desktop/src/app/primitives.ts: keep 1/1: prose in the PACK_ABSENCE_TOKENS note (FIX-ERROR-TEXT-HOME-002 F-4 refresh: names `errorMessage` as the render path, keeps the D7 rationale)
+      * of the raw `String(e)` a dead end used to print - a dead end with a way out
+  apps/desktop/src/app/primitives.ts: keep 1/1: inside caughtMessage, the normalizer the canonical home composes
+      return e instanceof Error ? e.message : String(e);
+  apps/desktop/src/app/serve-probe.ts: keep 1/1: control flow on the error text, not a message
+      if (alive && /pairing required/i.test(String(e))) setServeUnpaired(true);
+  apps/desktop/src/app/walkthrough.tsx: keep 1/1: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `perf:asr-skipped:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: keep 1/1: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `walkthrough-error:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: keep 1/1: engine telemetry note, never rendered to a learner
+      note: `scenario-step:${scen.scenario_id}:error:${String(e)}`,
+  apps/desktop/src/history-screens.tsx: keep 1/1: dev-only capture-harness driver: record() feeds the capture script, not the app UI
+      record("boot", String(e));
+  apps/desktop/src/mobile-screens.tsx: keep 1/1: dev-only capture-harness driver: report() feeds the capture audit, not the app UI
+      error = String(e);
+  apps/desktop/src/speech-readiness.tsx: keep 1/1: prose in a doc comment, not code
+      * means its `String(e)` payloads are already learner-readable. */
+family B - `.message` reads in an `instanceof` statement region (non-test frontend code): 1 occurrence(s) in 1 distinct line(s), 1 pinned
+  apps/desktop/src/app/primitives.ts: keep 1/1: inside caughtMessage, the one normalizer errorMessage composes
+      return e instanceof Error ? e.message : String(e);
+PASS: 11 + 1 occurrences, all within pinned keeps
+exit=0
+
+=== 2. python3 state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-002/gate_probes.py  (reviewer harness re-run against c0dac412; acceptance 5) ===
+worktree: /home/hunter/.hermes/cache/scratch/review-feth2-gate-probes-wt @ c0dac41274d8468003982ed0fca1879abccacae6
+
+probe                                                                   rc  result
+P1 prettier-WRAPPED ternary (charter: must be caught)                    1  gate RED (as-expected) | FAIL undocumented raw site: apps/desktop/src/probe-a.tsx: ? e.message
+P2 chained e.message.slice(0, 40) (charter: must be caught)              1  gate RED (as-expected) | FAIL undocumented raw site: apps/desktop/src/probe-b.tsx: setX(e instanceof Erro
+P3 String(e) inside a template on its own line (charter: caught by line grep)   1  gate RED (as-expected) | FAIL undocumented raw site: apps/desktop/src/probe-c.tsx: String(e)
+P4 routed errorMessage(e) sanity (charter: must NOT false-positive)      0  gate GREEN (as-expected)
+P5 guard-clause raw .message — NOT a ternary (reviewer evasion)          1  gate RED (UNEXPECTED) | FAIL undocumented raw site: apps/desktop/src/probe-e.tsx: setX(e.message);
+P6 String(err) — literal variable name `e` hardcoded (reviewer evasion)   1  gate RED (UNEXPECTED) | FAIL undocumented raw site: apps/desktop/src/probe-f.tsx: setX(String(err));
+P7 duplicate of the pinned keep line inside primitives.ts — set dedup (reviewer evasion)   1  gate RED (UNEXPECTED) | FAIL duplicate of a pinned keep beyond its count (found 2, pinned 1): apps/deskt
+
+post-cleanup checker rc=0 (PASS: 11 + 1 occurrences, all within pinned keeps)
+worktree restored clean: True
+exit=1
+
+--- reading of the harness table ---
+P1/P2/P3 RED and P4 GREEN = charter shapes unchanged (as-expected).
+P5/P6/P7 flipped GREEN->RED: this is the hardened result. The harness's
+'expected' column is frozen at the reviewer's PRE-hardening observations (the
+0s recorded the bypass that became finding F-1), so the three flips print
+'UNEXPECTED' and the harness exits 1 - that exit code IS the proof that the
+three evasions are now caught, each with its named FAIL line (P5
+'undocumented raw site: setX(e.message)', P6 'String(err)', P7 'duplicate of a
+pinned keep beyond its count (found 2, pinned 1)').
+post-cleanup checker rc=0 and 'worktree restored clean: True' show the probes
+left no residue in the throwaway worktree.
