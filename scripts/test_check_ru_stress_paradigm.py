@@ -246,9 +246,12 @@ AUDITED = [
     ('стои́т', 'стоять', {4},
      'ru.wiktionary.org/wiki/стоять — present paradigm стою́, стои́шь, стои́т, стои́м, '
      'стои́те, стоя́т'),
-    ('хлеба́', 'хлеб', {5},
-     'ru.wiktionary.org/wiki/хлеб — {{сущ-ru|хле́б|м 1c(1)}} paradigm хлеба́, хлеба́м, '
-     'хлеба́ми (бато́н хлеба́)'),
+    # 'хлеба́' (GEN sg of хлеб) was audited here until FIX-RU-CANARY-P34-PHRASE-005
+    # (board t_e1dcd983, 2026-12-16) RETRACTED the end-stressed GEN licence at its
+    # source: scripts/data/ru-stress-verified.jsonl now carries the corrected
+    # 'хле́ба' (vendored table хлеб->[[3]] AND хлеба->[[3]],
+    # gramota paradigm, native canary). The resolved state is pinned in
+    # audit_units step (4c).
     ('сахара́', 'сахар', {6},
      'ru.wiktionary.org/wiki/сахар — paradigm сахара́, сахара́м, сахара́ми (без сахара́)'),
     ('голоса́', 'голос', {6},
@@ -336,6 +339,29 @@ def audit_units():
         f"у́став: the FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 resolution no longer holds — explain() = {r['verdict']}"
     assert ('устав', '1') not in vmap, \
         'the retired у́став (lemma *) ru-stress-verified licence is back — see retired-sidecar-row.json'
+
+    # (4c) RESOLVED-dispute pin: 'хлеба́' (GEN sg of хлеб) was an audited
+    # SOURCE DISPUTE until FIX-RU-CANARY-P34-PHRASE-005 (board t_e1dcd983,
+    # 2026-12-16) retracted the end-stressed GEN licence at its source (the
+    # ru-stress-verified row rewritten to 'хле́ба': vendored table хлеб->[[3]]
+    # AND хлеба->[[3]], gramota.ru paradigm, native-speaker canary). The pack
+    # now teaches the NOMINATIVE phrase ( skol'ko stoit xleb? ), so neither GEN
+    # surface is served. explain() must therefore give the retracted end-stressed
+    # placement the honest violation class and the corrected first-stressed
+    # placement the licensed/corroborated class; a resurrected 'хлеба́' licence goes RED.
+    r = m.explain('хлеба́', lemma='хлеб', table=(surface, heads, ph), vmap=vmap, an=an)
+    assert r['verdict'] == 'TABLE_CONTRADICTS' and r['usable_as_correction_evidence'] is True, \
+        f"хлеба́: the FIX-RU-CANARY-P34-PHRASE-005 retraction no longer holds — explain() = {r['verdict']}"
+    assert ('хлеба', '5') not in vmap, \
+        'the retracted bread-genitive end-stressed ru-stress-verified licence is back — see the 2026-12-16 retraction row'
+    assert ('хлеба', '4') not in vmap, \
+        'a malformed sidecar licence stressing the consonant b (the pre-repair 2026-12-16 shape) is back — see the FIX-RU-VOCAB-COVERAGE-001 token repair note in the ru-stress-verified row'
+    r = m.explain('хле́ба', lemma='хлеб', table=(surface, heads, ph), vmap=vmap, an=an)
+    assert r['verdict'] in ('CORROBORATED', 'SIDEWAY_LICENSED') and \
+        r['usable_as_correction_evidence'] is False, \
+        f"хле́ба: the corrected GEN placement no longer reads clean — explain() = {r['verdict']}"
+    assert ('хлеба', '3') in vmap, \
+        'the corrected bread-genitive first-stressed ru-stress-verified licence (2026-12-16 retraction row) is gone'
 
     # (5) why the prints mislead: for these bases no dictionary head that owns
     # the printed placement is the taught lexeme — the table is SURFACE-scoped
