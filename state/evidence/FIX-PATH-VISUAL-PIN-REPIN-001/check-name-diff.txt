@@ -34,4 +34,3 @@
     8. the chip never doubles as a track pin
     9. the load scroll lands a little BEFORE the pin: pin in view, not glued to the top
    10. context above the pin stays visible after the load scroll
-
