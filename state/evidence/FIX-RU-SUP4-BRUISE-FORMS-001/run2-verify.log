@@ -1,0 +1,119 @@
+# FIX-RU-SUP4-BRUISE-FORMS-001 - RUN 2 CONTROLLER VERIFICATION (2026-12-16)
+
+Why this file exists: RUN 1 of this card shipped the code (`fcbe9656`, on main and
+origin/main: the lexicon row + the `scripts/derive-ru-forms.py` POS guard) and its
+evidence dir, then died at the dispatch iteration cap (80/80) before writing any
+ledger. Per the verification contract a dead run's gate table is a SELF-REPORT, so
+RUN 2 re-ran everything itself at HEAD and re-derived the acceptance from the tree.
+
+  HEAD at verification time: 50f5b6ed
+  Working tree at verification time: this lane's paths clean; foreign WIP present and
+    untouched (scripts/ux-live-walk.py, state/evidence/WORD-TIMING-001/*,
+    state/evidence/ADVERSARIAL-UX-2026-12-15/). None of them is an input to any step
+    below. Nothing was staged repo-wide; the lane commits used `git commit --only`.
+  Runner: `state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/gate-battery.sh` (the same file
+    RUN 1 used), invoked into a scratch output dir so RUN 1's committed logs stay
+    byte-unchanged (evidence logs are immutable records).
+
+## A. ru lane gate battery, re-run by the controller (10 steps)
+
+Every step exit 0; `nonzero steps: 0`. Exit table and the load-bearing lines follow
+verbatim from the fresh log (`.venv-py312/bin/python` for the python steps, cargo for
+the langpack steps):
+
+$ validate_handoff
+HANDOFF VALIDATION PASSED (14552 data files checked)
+
+$ ru_stress_gate
+tokens checked: 6280  {'SUPPORTED': 5564, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 44}
+gate OK: 0 new violations (0 allowlisted)
+
+$ ru_stress_tests
+tokens checked: 6280  {'SUPPORTED': 5564, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 44}
+PASS: ru stress-vs-paradigm gate
+
+$ derive_forms_check (determinism guard JSON)
+  "entries": 4651,
+  "touched": 0,
+  "multi_before": 4406,
+  "multi_after": 4406
+
+$ langpack_lint
+lint: 0 error(s), 0 warning(s)
+
+$ qa_stories
+20 stories, 0 FAIL: []
+
+$ audit_learner_copy
+findings: 0
+
+exit table:
+0	validate_handoff
+0	ru_stress_gate
+0	ru_stress_tests
+0	derive_forms_check
+0	langpack_validate
+0	langpack_lint
+0	langpack_test
+0	qa_stories
+0	audit_content_tpl
+0	audit_learner_copy
+nonzero steps: 0
+
+
+## B. Independent row-level proof (new in RUN 2; RUN 1 asserted it in prose)
+
+`verify_row_run2.py` (committed beside this log) re-derives the acceptance straight from
+the tree + the dictionary, trusting no earlier claim, and asserts rather than prints:
+
+  1. every surface in the repaired `forms[]` has at least one DICTIONARY-ATTESTED NOUN
+     parse (pymorphy3 2.0.6 + pymorphy3-dicts-ru; predictive parses never consulted);
+  2. zero surfaces are verb-class-only;
+  3. the surface SET equals the pymorphy3 NOUN lexeme paradigm of the taught lemma;
+  4. the primary form, `readings[0]` (checked by codepoint, so a dropped U+0301 cannot
+     pass) and `status: draft` are untouched.
+
+Cyrillic literals in the script are built from `chr()` on purpose: a non-ASCII token
+typed into a tool call is not byte-safe (transport normalization can drop a combining
+stress mark and still look like a plausible word).
+
+$ .venv-py312/bin/python verify_row_run2.py
+line: 16 | id: ru.lex.sup4.wb05.bruise | pos: noun | reading codepoints: ['0x443', '0x448', '0x438', '0x301', '0x431'] | n_forms: 10
+primary flags: ['ушиб']
+surfaces: ушиб, ушиба, ушибам, ушибами, ушибах, ушибе, ушибов, ушибом, ушибу, ушибы
+  ушиб       POS=noun/verb    VERB,perf,tran masc,sing,past,indc | NOUN,inan,masc sing,nomn
+  ушиба      POS=noun         NOUN,inan,masc sing,gent
+  ушибам     POS=noun         NOUN,inan,masc plur,datv
+  ушибами    POS=noun         NOUN,inan,masc plur,ablt
+  ушибах     POS=noun         NOUN,inan,masc plur,loct
+  ушибе      POS=noun         NOUN,inan,masc sing,loct
+  ушибов     POS=noun         NOUN,inan,masc plur,gent
+  ушибом     POS=noun         NOUN,inan,masc sing,ablt
+  ушибу      POS=noun/verb    VERB,perf,tran sing,1per,futr,indc | NOUN,inan,masc sing,datv
+  ушибы      POS=noun         NOUN,inan,masc plur,nomn | NOUN,inan,masc plur,accs
+pymorphy3 noun lexeme paradigm (10): ушиб, ушиба, ушибам, ушибами, ушибах, ушибе, ушибов, ушибом, ушибу, ушибы
+VERDICT: PASS - all 10 surfaces carry a dictionary-attested NOUN parse, zero verb-only surfaces, surface set == pymorphy3 noun lexeme paradigm, primary/reading/status untouched
+
+## C. Media / audio mirrors, re-measured by the controller (job 3)
+
+`sha256sum` of the clip on disk, the manifest row it must agree with, and a grep of the
+two label mirrors - measured live at HEAD, not inherited from RUN 1:
+
+disk  sha256=10865b58f20bc12edeed6ee5814ad7f7fcb66887c1cdaf95598d9b3ee338b2cb bytes=30764
+manifest.jsonl:5814  sha256=10865b58f20bc12edeed6ee5814ad7f7fcb66887c1cdaf95598d9b3ee338b2cb bytes=30764 seconds=0.697 text='уши́б'
+lines containing the marked reading in labels.jsonl=0, lemmas.jsonl=0
+
+VERDICT (unchanged from RUN 1, independently confirmed here): the clip's bytes and
+the manifest row agree bit-for-bit, the label mirrors carry no surface-set rows for this
+lexeme, and generate-pack-audio.py builds the clip from the PRIMARY surface plus the
+script-tagged reading - both byte-identical after a forms-only repair. No re-bake, no
+manifest edit, no labels/lemmas re-pin, no ASR re-gate.
+
+## D. Ledger written by RUN 2
+
+`tasks/ROADMAP.yaml` (this card + both follow-up cards, all optional/non-release-path),
+`state/task-state.json` (this card done with the evidence paths above; the two
+follow-ups `ready`), and the `tasks/KANBAN.md` done-row. Board card `t_3fec2078` closed
+with the shas; board children `t_670a6543`
+(FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001) and `t_c8a4fd7d` (FIX-RU-LEX-PRTF-LEXEME-SCOPE-001)
+carry the 5 + 19 remaining rows found by the census.

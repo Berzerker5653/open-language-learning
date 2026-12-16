@@ -1,0 +1,36 @@
+{
+  "row_id": "ru.lex.sup4.wb05.bruise",
+  "primary": "ушиб",
+  "top_parse_tag": "VERB,perf,tran masc,sing,past,indc",
+  "top_parse_lemma": "ушибить",
+  "unpatched_rule_would_reappend_n": 44,
+  "unpatched_rule_would_reappend_parse_count": 73,
+  "unpatched_rule_would_reappend_sample": [
+    "ушиби",
+    "ушибив",
+    "ушибившая",
+    "ушибившего",
+    "ушибившее",
+    "ушибившей",
+    "ушибившем",
+    "ушибившему",
+    "ушибившею",
+    "ушибивши",
+    "ушибившие",
+    "ушибивший"
+  ],
+  "patched_rule_added_n": 0,
+  "patched_rule_skip_reason": "pos-mismatch:VERB",
+  "check_drift_files": [],
+  "check_stats_entries": 4651,
+  "check_stats_touched": 0,
+  "check_stats_skipped": {
+    "no-new-forms": 4611,
+    "predictive-only": 10,
+    "phrase-or-unparsed": 24,
+    "pos-mismatch:GRND": 3,
+    "pos-mismatch:PRCL": 1,
+    "pos-mismatch:NOUN": 1,
+    "pos-mismatch:VERB": 1
+  }
+}

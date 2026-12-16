@@ -1,0 +1,103 @@
+FIX-RU-SUP4-BRUISE-FORMS-001 — gates log (board t_3fec2078, 2026-12-16)
+Lane: default. Card: the ru4 bruise NOUN row carried the VERB paradigm in forms[].
+
+Runner: gate-battery.sh (this dir) — identical invocations before and after, full
+step-by-step output in before-battery.log / after-battery.log, exit tables in
+before-exits.tsv / after-exits.tsv. Shared tree, siblings live: the battery touches
+no path another lane had dirty (their WIP was scripts/ux-live-walk.py,
+state/evidence/WORD-TIMING-001/*, state/evidence/ADVERSARIAL-UX-2026-12-15/ —
+none of them an input to any step below). Nothing staged repo-wide; commit was
+`git commit --only <paths>` and the staged set was verified before committing.
+
+== 0. Baseline (HEAD 25bad570, before this lane edited anything) ==
+exit table: validate_handoff 0 | ru_stress_gate 0 | ru_stress_tests 0 |
+derive_forms_check 0 | langpack_validate 0 | langpack_lint 0 | langpack_test 0 |
+qa_stories 0 | audit_content_tpl 0 | audit_learner_copy 0
+One bookkeeping artifact, stated honestly: the battery's first baseline pass invoked
+`scripts/check-ru-stress-paradigm.py` WITHOUT `--check`, which prints usage and exits 2
+(a harness error, not a repo red — the error block is visible in before-battery.log);
+the same step re-invoked with `--check` in the same pre-edit tree exited 0 with
+`tokens checked: 6280 {'SUPPORTED': 5564, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 44}`
+/ `gate OK: 0 new violations (0 allowlisted)`. The runner file in this dir already
+carries the corrected `--check` invocation.
+So the lane started green on every gate it is judged on; the defect was content, not
+a red gate (the stress gate reads only the primary form — the parent lane proved that).
+
+== 1. After the repair + generator guard (the acceptance table) ==
+validate_handoff   0   HANDOFF VALIDATION PASSED (14539 data files checked)
+ru_stress_gate     0   tokens checked 6280 {'SUPPORTED': 5564, 'UNVERIFIED': 624,
+                       'SUSPECT': 48, 'VERIFIED': 44} — 0 new violations.
+                       CLASS COUNTS BYTE-IDENTICAL TO BASELINE: the row's reading was
+                       never touched, so the stress lane's sidecar licence is unaffected.
+ru_stress_tests    0   scripts/test_check_ru_stress_paradigm.py green (acceptance leg)
+derive_forms_check 0   derive-ru-forms.py --check: entries 4651, touched 0,
+                       added_forms 0, multi_before 4406 == multi_after 4406 —
+                       drift-free with the repaired row AND the new guard.
+langpack_validate  0
+langpack_lint      0   lint: 0 error(s), 0 warning(s) (two info[] lines pre-existing)
+langpack_test      0
+qa_stories         0   20 stories, 0 FAIL
+audit_content_tpl  0
+audit_learner_copy 0
+EXTRA (not in the battery, run after): cargo test -q -p lts-langpack → 7 + 52 + 3 + 8
+tests, 0 failed.
+
+== 2. Guard effectiveness, measured not asserted (guard-proof.json) ==
+derive-ru-forms.py --check skip counters, before vs after the guard:
+  before: {'no-new-forms': 4617, 'predictive-only': 10, 'phrase-or-unparsed': 24}
+  after:  {'no-new-forms': 4611, 'predictive-only': 10, 'phrase-or-unparsed': 24,
+           'pos-mismatch:GRND': 3, 'pos-mismatch:PRCL': 1,
+           'pos-mismatch:NOUN': 1, 'pos-mismatch:VERB': 1}
+Exactly 6 rows moved out of 'no-new-forms' into 'pos-mismatch' (4617 - 6 = 4611) and
+touched stayed 0 → the guard refuses without re-deriving, i.e. drift-neutral.
+Re-contamination proof on the repaired row: replaying the OLD selection rule
+(top dictionary parse, POS ignored) wants to re-append 44 distinct verb surfaces
+(73 lexeme parse entries); the shipped derive() returns added=0 with reason
+`pos-mismatch:VERB`. Refused-row census: guard-refusals.json / guard-refusals.txt (6).
+
+== 3. Media / audio measurement (job 3) ==
+Clip: languages/ru-RU/media/ru.lex.sup4.wb05.bruise.wav
+  on-disk sha256 10865b58f20bc12edeed6ee5814ad7f7fcb66887c1cdaf95598d9b3ee338b2cb,
+  30764 bytes == manifest.jsonl:5814 row (sha256 + bytes + text 'уши́б').
+generate-pack-audio.py is the only audio consumer of forms[]: primary surface ->
+`written`, script-tagged reading -> `speak`. Primary form and readings byte-identical
+after the repair -> clip input unchanged. labels.jsonl = sentence-token labels
+(0 hits for this lexeme); lemmas.jsonl = surface->lemma map (0 hits for ушиб*).
+VERDICT: no re-bake, no manifest edit, no labels/lemmas re-pin, no ASR re-gate.
+
+== 4. Census (job 2) ==
+sweep_pos_forms.py -> sweep-summary.txt + sweep-findings.json (detail per row).
+Counters in write-up.md §4. Headline: noun-row-carrying-verb-paradigm class = 1 row
+before (this row) → 0 after; the remaining hits are 1 verb row with a noun paradigm,
+4 wrong-POS-label rows, and 19 participle-adjective rows whose PRTF lexeme spans the
+source verb's finite paradigm. Follow-ups filed (two board cards; ids in the ledger
+row and task-state notes).
+
+== RUN 2 CONTROLLER VERIFICATION (2026-12-16, HEAD 50f5b6ed) ==
+RUN 1 died at the dispatch iteration cap (80/80) with the code (fcbe9656, on main and
+origin/main) and this evidence dir shipped but NO ledger written. RUN 2 deliberately did
+NOT re-run this battery into THIS file (evidence logs are immutable records); it ran the
+identical gate-battery.sh into a scratch output dir and banked the fresh table in
+run2-verify.log, adding two legs RUN 1 only asserted in prose:
+  * verify_row_run2.py - asserts, from the tree + pymorphy3 dictionary-attested parses
+    only, that all 10 surfaces carry a NOUN parse, that ZERO verb-only surfaces remain,
+    that the surface set equals the noun lexeme paradigm of the taught lemma, and that
+    primary form / readings[0] (compared by codepoint, so a dropped U+0301 cannot pass)
+    / status: draft are intact. VERDICT PASS, exit 0.
+  * the clip's on-disk sha256 (10865b58f20bc12edeed6ee5814ad7f7fcb66887c1cdaf95598d9b3ee338b2cb)
+    and byte count (30764) re-measured against media/manifest.jsonl:5814 - identical;
+    labels.jsonl and lemmas.jsonl carry 0 lines containing the marked reading. Audio
+    verdict (no re-bake, no manifest edit, no ASR re-gate) confirmed independently.
+Fresh battery at HEAD: all 10 steps exit 0 (validate_handoff PASSED 14552 data files,
+check-ru-stress-paradigm --check, test_check_ru_stress_paradigm, derive-ru-forms --check,
+langpack validate / lint / test, qa_stories 20 stories 0 FAIL, audit_content_templates,
+audit_learner_copy findings: 0). Stress class counts byte-identical to the table above
+({'SUPPORTED': 5564, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 44}, 0 new violations)
+- the parent lane's VERIFIED sidecar licence is unaffected, exactly as expected for a
+forms-only repair. Determinism guard: entries 4651, touched 0, multi_before 4406 ==
+multi_after 4406.
+Ledger written by RUN 2: tasks/ROADMAP.yaml (this card + both follow-up cards),
+state/task-state.json (this card done with these evidence paths; both follow-ups ready),
+tasks/KANBAN.md done-row. Board t_3fec2078 closed with these shas; board children
+t_670a6543 (FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001) and t_c8a4fd7d
+(FIX-RU-LEX-PRTF-LEXEME-SCOPE-001) unblocked.

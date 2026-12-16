@@ -1,0 +1,80 @@
+[
+  {
+    "file": "languages/ru-RU/lexicon/critical3.jsonl",
+    "line": 40,
+    "id": "ru.lex.critical3.ustav",
+    "declared_pos": "adverb",
+    "primary": "устав",
+    "gloss_en": [
+      "charter, statute"
+    ],
+    "n_forms": 38,
+    "refused_top_parse_pos": "GRND",
+    "added_n": 0
+  },
+  {
+    "file": "languages/ru-RU/lexicon/sci3.jsonl",
+    "line": 45,
+    "id": "ru.lex.sci.otliv",
+    "declared_pos": "adverb",
+    "primary": "отлив",
+    "gloss_en": [
+      "low tide"
+    ],
+    "n_forms": 46,
+    "refused_top_parse_pos": "GRND",
+    "added_n": 0
+  },
+  {
+    "file": "languages/ru-RU/lexicon/study2.jsonl",
+    "line": 21,
+    "id": "ru.lex.study2.petlya",
+    "declared_pos": "adverb",
+    "primary": "петля",
+    "gloss_en": [
+      "loop"
+    ],
+    "n_forms": 41,
+    "refused_top_parse_pos": "GRND",
+    "added_n": 0
+  },
+  {
+    "file": "languages/ru-RU/lexicon/shopping.jsonl",
+    "line": 9,
+    "id": "ru.lex.shopping.dorogoy",
+    "declared_pos": "adjective",
+    "primary": "дорогой",
+    "gloss_en": [
+      "expensive"
+    ],
+    "n_forms": 10,
+    "refused_top_parse_pos": "NOUN",
+    "added_n": 0
+  },
+  {
+    "file": "languages/ru-RU/lexicon/messages.jsonl",
+    "line": 32,
+    "id": "ru.lex.messages.pravda",
+    "declared_pos": "noun",
+    "primary": "правда",
+    "gloss_en": [
+      "truth"
+    ],
+    "n_forms": 1,
+    "refused_top_parse_pos": "PRCL",
+    "added_n": 0
+  },
+  {
+    "file": "languages/ru-RU/lexicon/supply-2026-12-15-ru4.jsonl",
+    "line": 16,
+    "id": "ru.lex.sup4.wb05.bruise",
+    "declared_pos": "noun",
+    "primary": "ушиб",
+    "gloss_en": [
+      "bruise"
+    ],
+    "n_forms": 10,
+    "refused_top_parse_pos": "VERB",
+    "added_n": 0
+  }
+]
