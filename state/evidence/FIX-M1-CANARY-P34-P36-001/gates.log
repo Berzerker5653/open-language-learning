@@ -130,3 +130,301 @@ test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 257 filtered out; f
 
 RC(desktop_install)=0
 P3436C-GATES-END run3c
+
+== RUN 4 CONTROLLER BATTERY (board t_868ecd22 run 599+, 2026-12-15, isolated worktree at HEAD 77ae0dda + lane overlay: manifest/labels/words/shard text p34 хлеба́ + p34/p36 kokoro-dima wavs; dist + all-pack HEAD-manifest media hardlinked; CARGO_TARGET_DIR shared) ==
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7602 data files checked)
+RC(validate_handoff)=0
+info[media_item_without_reading] media/manifest.jsonl: 4026 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+error[schema] media/manifest.jsonl/5461/generated: "2026-12-15T23:00:00-07:00" does not match "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+error[schema] media/manifest.jsonl/5463/generated: "2026-12-15T23:00:00-07:00" does not match "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+validate(scaffold): 2 error(s), 0 warning(s)
+RC(langpack_validate)=1
+info[media_item_without_reading] media/manifest.jsonl: 4026 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+error[schema] media/manifest.jsonl/5461/generated: "2026-12-15T23:00:00-07:00" does not match "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+error[schema] media/manifest.jsonl/5463/generated: "2026-12-15T23:00:00-07:00" does not match "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+lint: 2 error(s), 0 warning(s)
+RC(langpack_lint)=1
+info[media_item_without_reading] media/manifest.jsonl: 4026 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+error[schema] media/manifest.jsonl/5461/generated: "2026-12-15T23:00:00-07:00" does not match "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+error[schema] media/manifest.jsonl/5463/generated: "2026-12-15T23:00:00-07:00" does not match "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+test: 2 error(s), 0 warning(s)
+RC(langpack_test)=1
+   Compiling aws-lc-sys v0.45.0
+   Compiling x11-dl v2.21.0
+   Compiling libdbus-sys v0.2.7
+   Compiling glib-sys v0.18.1
+   Compiling gobject-sys v0.18.0
+   Compiling gio-sys v0.18.1
+   Compiling gdk-sys v0.18.2
+   Compiling pango-sys v0.18.0
+   Compiling cairo-sys-rs v0.18.2
+   Compiling gdk-pixbuf-sys v0.18.0
+   Compiling atk-sys v0.18.2
+   Compiling soup3-sys v0.5.0
+   Compiling javascriptcore-rs-sys v1.1.1
+   Compiling lts-domain v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/domain)
+   Compiling gtk-sys v0.18.2
+   Compiling gdkx11-sys v0.18.2
+   Compiling lts-speech-api v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/speech-api)
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/apps/desktop/src-tauri)
+   Compiling gtk v0.18.2
+   Compiling webkit2gtk-sys v2.0.2
+   Compiling wry v0.57.0
+   Compiling dbus v0.9.12
+   Compiling lts-speech-runtime v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/speech-runtime)
+   Compiling lts-learner-model v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/learner-model)
+   Compiling lts-storage v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/storage)
+   Compiling lts-scheduler v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/scheduler)
+   Compiling lts-world v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/world)
+   Compiling glib v0.18.5
+   Compiling gdkwayland-sys v0.18.2
+   Compiling aws-lc-rs v1.18.1
+   Compiling rustls v0.23.46
+   Compiling gio v0.18.4
+   Compiling cairo-rs v0.18.5
+   Compiling atk v0.18.2
+   Compiling javascriptcore-rs v1.1.2
+   Compiling rustls-webpki v0.103.16
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling ureq v2.12.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling jsonschema v0.58.5
+   Compiling pango v0.18.3
+   Compiling gdk-pixbuf v0.18.5
+   Compiling soup3 v0.5.0
+   Compiling gdk v0.18.2
+   Compiling lts-langpack v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/langpack)
+   Compiling gdkx11 v0.18.2
+   Compiling lts-activity v0.1.0 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/crates/activity)
+   Compiling webkit2gtk v2.0.2
+   Compiling tao v0.37.1
+   Compiling muda v0.20.0
+   Compiling tauri-runtime v2.12.1
+   Compiling tauri-runtime-wry v2.12.1
+   Compiling tauri v2.12.1
+   Compiling tauri-plugin-single-instance v2.5.2
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 03s
+     Running unittests src/lib.rs (/home/hunter/game-dev/LTS/target/debug/deps/lts_desktop-facbaea22c554081)
+
+running 4 tests
+test tests::comprehension_listening_runs_over_a_russian_pack_sentence ... ok
+test tests::russian_contrast_arrives_as_the_packs_own_pair ... FAILED
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate ... FAILED
+test tests::the_russian_reference_packs_first_placement_question_builds ... ok
+
+failures:
+
+---- tests::russian_contrast_arrives_as_the_packs_own_pair stdout ----
+
+thread 'tests::russian_contrast_arrives_as_the_packs_own_pair' (956368) panicked at apps/desktop/src-tauri/src/lib.rs:14479:10:
+called `Result::unwrap()` on an `Err` value: "pack has 2 validation error(s); fix before build (first: \"2026-12-15T23:00:00-07:00\" does not match \"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\")"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::russian_cyrillic_practice_unlocks_the_greetings_gate stdout ----
+
+thread 'tests::russian_cyrillic_practice_unlocks_the_greetings_gate' (956369) panicked at apps/desktop/src-tauri/src/lib.rs:17954:69:
+called `Result::unwrap()` on an `Err` value: "pack has 2 validation error(s); fix before build (first: \"2026-12-15T23:00:00-07:00\" does not match \"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\")"
+
+
+failures:
+    tests::russian_contrast_arrives_as_the_packs_own_pair
+    tests::russian_cyrillic_practice_unlocks_the_greetings_gate
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 276 filtered out; finished in 2.89s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`
+RC(desktop_russian)=101
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/apps/desktop/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.96s
+     Running unittests src/lib.rs (/home/hunter/game-dev/LTS/target/debug/deps/lts_desktop-facbaea22c554081)
+
+running 23 tests
+test packs::tests::both_pinned_catalog_entries_install_through_the_native_transport ... ignored, downloads both pinned reference packs (~634 MB)
+test models::tests::fetch_failure_leaves_no_partial_install ... ok
+test models::tests::a_model_install_reports_received_bytes_and_nothing_invented ... ok
+test models::tests::install_is_checksummed_atomic_and_removable ... ok
+test packs::tests::manifest_scripts_travel_with_the_installed_pack_view ... ok
+test models::tests::directory_entry_installs_verifies_and_rejects_unsafe_archives ... ok
+test tests::finishing_onboarding_rejects_a_pack_that_is_not_installed ... ok
+test packs::tests::cancelling_after_verify_leaves_no_pack_installed ... ok
+test tests::an_installed_pack_that_is_not_bundled_appears_in_the_wizard_list ... ok
+test packs::tests::a_catalog_install_reports_each_stage_before_doing_it ... ok
+test packs::tests::cancelling_during_unpacking_leaves_no_pack_installed ... ok
+test packs::tests::a_partial_on_disk_is_verified_before_anything_is_installed ... ok
+test packs::tests::import_validates_then_installs_as_community ... ok
+test tests::community_import_installs_and_switches_learning_language ... ok
+test packs::tests::installing_an_older_version_does_not_downgrade_the_current_pointer ... ok
+test packs::tests::the_installed_fact_is_the_profile_selection_then_the_current_pointer ... ok
+test tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once has been running for over 60 seconds
+test tests::bundled_japanese_pack_installs_and_records has been running for over 60 seconds
+test tests::calibration_record_qualified_for_installed_combination_flips_to_automatic has been running for over 60 seconds
+test tests::claims_are_one_entry_per_pack_even_with_two_installed_versions has been running for over 60 seconds
+test tests::installing_a_pack_warms_its_content_for_the_first_visit has been running for over 60 seconds
+test tests::pack_claims_report_installed_pack_data_without_upgrading_trust has been running for over 60 seconds
+test tests::provenance_payload_covers_every_installed_pack_verbatim has been running for over 60 seconds
+test tests::pack_claims_report_installed_pack_data_without_upgrading_trust ... ok
+test tests::claims_are_one_entry_per_pack_even_with_two_installed_versions ... ok
+test tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once ... ok
+test tests::calibration_record_qualified_for_installed_combination_flips_to_automatic ... ok
+test tests::installing_a_pack_warms_its_content_for_the_first_visit ... ok
+test tests::bundled_japanese_pack_installs_and_records ... ok
+test tests::provenance_payload_covers_every_installed_pack_verbatim ... FAILED
+
+failures:
+
+---- tests::provenance_payload_covers_every_installed_pack_verbatim stdout ----
+
+thread 'tests::provenance_payload_covers_every_installed_pack_verbatim' (956821) panicked at apps/desktop/src-tauri/src/lib.rs:19535:73:
+called `Result::unwrap()` on an `Err` value: "pack has 2 validation error(s); fix before build (first: \"2026-12-15T23:00:00-07:00\" does not match \"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\")"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::provenance_payload_covers_every_installed_pack_verbatim
+
+test result: FAILED. 21 passed; 1 failed; 1 ignored; 0 measured; 257 filtered out; finished in 144.87s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`
+RC(desktop_install)=101
+usage: qa_stories.py [-h] [--pack PACK] [--json JSON_OUT]
+                     [--mark-floor MARK_FLOOR]
+qa_stories.py: error: unrecognized arguments: languages/ru-RU
+RC(qa_stories)=2
+tokens checked: 6280  {'SUPPORTED': 5564, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 43, 'VIOLATION': 1}
+VIOLATION supply-2026-12-15-ru4.jsonl:16 ru.lex.sup4.wb05.bruise | "уши́б (placement attested only under ['ушиб'], taught lexeme 'ушибить')"
+1 new violations (allowlisted: 0)
+RC(stress_paradigm)=1
+P3436C-GATES-END run4
+
+== RUN 4b RE-RUN (same run; generated field schema fix YYYY-MM-DD, qa_stories bare call) ==
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7602 data files checked)
+RC(validate_handoff)=0
+info[media_item_without_reading] media/manifest.jsonl: 4026 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+validate(scaffold): 0 error(s), 0 warning(s)
+RC(langpack_validate)=0
+info[media_item_without_reading] media/manifest.jsonl: 4026 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+lint: 0 error(s), 0 warning(s)
+RC(langpack_lint)=0
+info[media_item_without_reading] media/manifest.jsonl: 4026 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+test: 0 error(s), 0 warning(s)
+RC(langpack_test)=0
+PASS at-the-market (cp)
+PASS aukcion-odnoy-kartiny (b2)
+       WARN  no_stress_marks: 50 multi-syllable content words carry no stress mark
+PASS avtobus-ne-prishol (a2)
+       WARN  no_stress_marks: 34 multi-syllable content words carry no stress mark
+PASS dva-bileta-v-odin-teatr (b2)
+       WARN  no_stress_marks: 77 multi-syllable content words carry no stress mark
+PASS gorod-bez-karty (b2)
+       WARN  no_stress_marks: 71 multi-syllable content words carry no stress mark
+PASS internet-v-derevne (b1)
+       WARN  no_stress_marks: 45 multi-syllable content words carry no stress mark
+PASS kluch-ot-dachi (b1)
+       WARN  no_stress_marks: 49 multi-syllable content words carry no stress mark
+PASS kot-doma (a1)
+       WARN  no_stress_marks: 16 multi-syllable content words carry no stress mark
+PASS morning-of-anna (cp)
+PASS moy-den (a1)
+       WARN  no_stress_marks: 15 multi-syllable content words carry no stress mark
+PASS noch-v-poezde (b1)
+       WARN  no_stress_marks: 65 multi-syllable content words carry no stress mark
+PASS perevodchik-vse-pereputal (b2)
+       WARN  no_stress_marks: 57 multi-syllable content words carry no stress mark
+PASS pismo-ne-temu (b1)
+       WARN  no_stress_marks: 55 multi-syllable content words carry no stress mark
+PASS podarok-dlya-mamy (a1)
+       WARN  no_stress_marks: 14 multi-syllable content words carry no stress mark
+PASS rybalka-zimoy (a2)
+       WARN  no_stress_marks: 30 multi-syllable content words carry no stress mark
+PASS shapka-v-parke (a1)
+       WARN  low_mark_ratio: 1/13 markable tokens accented
+PASS sosed-s-gitarioy (a2)
+       WARN  no_stress_marks: 29 multi-syllable content words carry no stress mark
+PASS spor-o-budushchem (b2)
+       WARN  no_stress_marks: 58 multi-syllable content words carry no stress mark
+PASS telefon-v-taksi (a2)
+       WARN  no_stress_marks: 33 multi-syllable content words carry no stress mark
+PASS walk-in-the-forest (cp)
+       WARN  stress_unverified: ['сидит']
+
+20 stories, 0 FAIL: []
+RC(qa_stories)=0
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/apps/desktop/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.13s
+     Running unittests src/lib.rs (/home/hunter/game-dev/LTS/target/debug/deps/lts_desktop-facbaea22c554081)
+
+running 4 tests
+test tests::comprehension_listening_runs_over_a_russian_pack_sentence ... ok
+test tests::the_russian_reference_packs_first_placement_question_builds ... ok
+test tests::russian_contrast_arrives_as_the_packs_own_pair has been running for over 60 seconds
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate has been running for over 60 seconds
+test tests::russian_contrast_arrives_as_the_packs_own_pair ... ok
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 105.01s
+
+RC(desktop_russian)=0
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/p3436-r4/wt/apps/desktop/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.06s
+     Running unittests src/lib.rs (/home/hunter/game-dev/LTS/target/debug/deps/lts_desktop-facbaea22c554081)
+
+running 23 tests
+test packs::tests::both_pinned_catalog_entries_install_through_the_native_transport ... ignored, downloads both pinned reference packs (~634 MB)
+test models::tests::fetch_failure_leaves_no_partial_install ... ok
+test models::tests::install_is_checksummed_atomic_and_removable ... ok
+test models::tests::a_model_install_reports_received_bytes_and_nothing_invented ... ok
+test packs::tests::manifest_scripts_travel_with_the_installed_pack_view ... ok
+test models::tests::directory_entry_installs_verifies_and_rejects_unsafe_archives ... ok
+test tests::finishing_onboarding_rejects_a_pack_that_is_not_installed ... ok
+test packs::tests::cancelling_during_unpacking_leaves_no_pack_installed ... ok
+test packs::tests::cancelling_after_verify_leaves_no_pack_installed ... ok
+test packs::tests::a_partial_on_disk_is_verified_before_anything_is_installed ... ok
+test tests::an_installed_pack_that_is_not_bundled_appears_in_the_wizard_list ... ok
+test packs::tests::a_catalog_install_reports_each_stage_before_doing_it ... ok
+test packs::tests::import_validates_then_installs_as_community ... ok
+test tests::community_import_installs_and_switches_learning_language ... ok
+test packs::tests::installing_an_older_version_does_not_downgrade_the_current_pointer ... ok
+test packs::tests::the_installed_fact_is_the_profile_selection_then_the_current_pointer ... ok
+test tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once has been running for over 60 seconds
+test tests::bundled_japanese_pack_installs_and_records has been running for over 60 seconds
+test tests::calibration_record_qualified_for_installed_combination_flips_to_automatic has been running for over 60 seconds
+test tests::claims_are_one_entry_per_pack_even_with_two_installed_versions has been running for over 60 seconds
+test tests::installing_a_pack_warms_its_content_for_the_first_visit has been running for over 60 seconds
+test tests::pack_claims_report_installed_pack_data_without_upgrading_trust has been running for over 60 seconds
+test tests::provenance_payload_covers_every_installed_pack_verbatim has been running for over 60 seconds
+test tests::claims_are_one_entry_per_pack_even_with_two_installed_versions ... ok
+test tests::pack_claims_report_installed_pack_data_without_upgrading_trust ... ok
+test tests::calibration_record_qualified_for_installed_combination_flips_to_automatic ... ok
+test tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once ... ok
+test tests::bundled_japanese_pack_installs_and_records ... ok
+test tests::installing_a_pack_warms_its_content_for_the_first_visit ... ok
+test tests::provenance_payload_covers_every_installed_pack_verbatim ... ok
+
+test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 257 filtered out; finished in 236.25s
+
+RC(desktop_install)=0
+tokens checked: 6280  {'SUPPORTED': 5564, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 43, 'VIOLATION': 1}
+VIOLATION supply-2026-12-15-ru4.jsonl:16 ru.lex.sup4.wb05.bruise | "уши́б (placement attested only under ['ушиб'], taught lexeme 'ушибить')"
+1 new violations (allowlisted: 0)
+RC(stress_paradigm)=1
+P3436C-GATES-END run4b
