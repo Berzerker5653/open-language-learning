@@ -6096,6 +6096,23 @@ tasks:
   - "the ru lane battery (langpack validate/lint/test, qa_stories, both audits, validate_handoff) exits 0 and no lexicon row is edited by this card (the chto relabel constraint is honored)"
   required_for_desktop_1_0: false
 
+- id: FIX-RU-CORE-LEXEME-SUPPLY-001
+  milestone: M12
+  priority: P2
+  title: supply the untaught open-class lexemes as frequency-ranked A1/A2 core batches using the ustat lane template - dictionary-cited rows, table-stressed readings, ASR-gated drill clips, measured census drop
+  dependencies:
+  - FIX-RU-VOCAB-COVERAGE-001
+  - FIX-RU-FUNCTION-WORD-COVERAGE-001
+  read_first:
+  - state/evidence/FIX-RU-FUNCTION-WORD-COVERAGE-001/census-head.json
+  - scripts/derive-ru-forms.py
+  - state/notes/FIX-RU-CORE-LEXEME-SUPPLY-001.md
+  acceptance:
+  - "at least one shipped supply batch (lexicon shard + piper drill clips + manifest/words rows) where every lexeme passes the production ASR gate (qa-asr.py ggml-large-v3-turbo) and the stress gate (check-ru-stress-paradigm.py --check) with 0 new violations"
+  - "the census is re-run before and after the batch (tools/vocab_coverage_census.py) showing the measured open-class type/token drop, banked under state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-001/"
+  - "a remaining-count ledger records every lexeme not shipped this run with its block reason (no table placement / gate foreign-head attribution / deferred), and the ru lane battery exits 0"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -6103,6 +6120,7 @@ execution_scope:
   optional_tasks:
   - FIX-RU-LEX-FORMS-GAP-CLOSE-001
   - FIX-RU-FUNCTION-WORD-COVERAGE-001
+  - FIX-RU-CORE-LEXEME-SUPPLY-001
   - FIX-RU-VOCAB-COVERAGE-001
   - FIX-APP-SPLIT-003L-STALE-CMT-001
   - FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001

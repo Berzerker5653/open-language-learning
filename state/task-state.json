@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-16",
-  "active_task": null,
+  "active_task": "FIX-RU-CORE-LEXEME-SUPPLY-001",
   "tasks": {
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
       "status": "done",
@@ -5432,6 +5432,15 @@
         "state/evidence/FIX-RU-FUNCTION-WORD-COVERAGE-001/exits.tsv"
       ]
     },
+    "FIX-RU-CORE-LEXEME-SUPPLY-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "OPENED 2026-12-16 as board child t_60469cdb of FIX-RU-VOCAB-COVERAGE-001 (t_ac13f253). Working gap = open_class lane of the permanent two-lane census (census-head.json): 319 untaught learner types / 419 tokens whose lemmas no row teaches. JOB: frequency-ranked A1/A2 core-lexeme supply in ~10-20-lexeme batches, highest-frequency first, ustat template (312b1356): per-lexeme dictionary line cited by line number from the pinned Zalizniak checkout c39322c (reference-only, never reproduce dictionary text), stress from the vendored table scripts/data/ru-stress-paradigm.json.gz placement for the headword (BLOCKED+record+skip if the headword has no placement, never invent), status draft, sources [ru-original, zalizniak-2010], derive-ru-forms.py --write, piper ruslan drill clip from the marked reading + trim-silence + manifest/words rows + production ASR gate + stress-paradigm --check + langpack validate/lint/test. Each shard its own lane commit. SCOPE (decided upstream): LEXEME_SCOPE in derive-ru-forms.py (adjective rows never credit source-verb finite forms); function words excluded (FIX-RU-FUNCTION-WORD-COVERAGE-001). BATCH 1 (20 lemmas, all pre-verified SUPPORTED + dictionary-cited; see state/notes/FIX-RU-CORE-LEXEME-SUPPLY-001.md): ochen/each/which/pass/once/now/stand/second/bring/begin/sit/offer/be-able/first/loud/lie/other/long/real/many. BLOCKED/DEFERRED (remaining-count ledger): tot (no table placement), zhizn (placement [2] attested only under foreign head smert -> gate VIOLATION), reys (no placement), priitis (deferred: defective/impersonal, surface prishlos). NAMESPACE: shard supply-2026-12-16-ru5.jsonl, ids ru.lex.sup5.<slug> (cadence RU-005 due ~12-29 should take the next free namespace). Wavs gitignored; new manifest rows ride owner-gated RU-REPUBLISH-057-001 (t_55446456) - no version bump, no publish by this card. Sibling WIP (ux-live-walk.py, WORD-TIMING-001, ADVERSARIAL-UX-2026-12-15) untouched.",
+      "evidence": [
+        "state/notes/FIX-RU-CORE-LEXEME-SUPPLY-001.md"
+      ]
+    },
     "APP-SPLIT-003N": {
       "status": "done",
       "attempts": 1,
@@ -5463,5 +5472,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-16T15:25:00-07:00"
+  "updated_at": "2026-12-16T15:45:27-07:00"
 }
