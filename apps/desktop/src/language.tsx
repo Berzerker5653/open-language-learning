@@ -11,6 +11,7 @@ import { PackText } from "@openlang/ui";
 import { progressLine, type EngineProgress } from "./progress";
 
 import { grammarLabelsEnabled, type DisplaySettingsView } from "./stress";
+import { ErrorAlert } from "./feedback";
 
 export interface InstalledPack {
   pack_id: string;
@@ -280,11 +281,7 @@ export function LanguagePanel(p: LanguagePanelProps) {
           language is separate and unchanged. Installed packs work offline.
         </small>
       </p>
-      {p.error && (
-        <p role="alert" className="alert">
-          {p.error}
-        </p>
-      )}
+      {p.error && <ErrorAlert message={p.error} />}
       {p.progress && (
         // K-62: the learner watches the operation instead of wondering whether
         // the button did anything. Only a stage the engine entered is named,

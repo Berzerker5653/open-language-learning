@@ -243,6 +243,7 @@ export {
   EMPTY_PLAN,
 } from "./app/primitives";
 export type { Invoke, PackRequest, SessionPack } from "./app/primitives";
+import { ErrorAlert } from "./feedback";
 
 /**
  * Desktop UI host. UX-001 onboarding (privacy notice, local profile,
@@ -2668,11 +2669,7 @@ export function App() {
           {serveBadge}
         </p>
       ) : null}
-      {playbackError ? (
-        <p role="alert" className="alert" data-testid="playback-error">
-          {playbackError}
-        </p>
-      ) : null}
+      {playbackError ? <ErrorAlert message={playbackError} testId="playback-error" /> : null}
       {/* SESSION-CHROME-001 (U3): the thin in-session chrome rides every
           activity route while a bounded session runs, so the learner
           always sees how far into the session they are and roughly how
@@ -2894,11 +2891,7 @@ export function App() {
             answers mark known foundations, and practice skips ahead automatically.
           </p>
           <PlacementCoverageNote rows={placementCoverage} />
-          {placementError && (
-            <p role="alert" className="alert">
-              {placementError}
-            </p>
-          )}
+          {placementError && <ErrorAlert message={placementError} />}
           {placementFinished ? (
             <div className="field">
               <PlacementResultBand hits={placementHits} total={placementItems.length} />
@@ -2950,11 +2943,7 @@ export function App() {
             Characters your pack teaches, with their decomposition. Drill the meaning, then the
             reading; the scheduler brings each one back when it is due.
           </p>
-          {kanjiError && (
-            <p role="alert" className="alert">
-              {kanjiError}
-            </p>
-          )}
+          {kanjiError && <ErrorAlert message={kanjiError} />}
           {kanjiActive && kanjiTask ? (
             <div className="field">
               <StepDots
@@ -3065,11 +3054,7 @@ export function App() {
         </>
       ) : route === "writing" ? (
         <>
-          {writingTask && writingError && (
-            <p role="alert" className="alert">
-              {writingError}
-            </p>
-          )}
+          {writingTask && writingError && <ErrorAlert message={writingError} />}
           {writingTask ? (
             <WritingPractice
               task={writingTask}
@@ -3227,11 +3212,7 @@ export function App() {
         </>
       ) : practiceTarget && practiceTask ? (
         <>
-          {practiceError && (
-            <p role="alert" className="alert">
-              {practiceError}
-            </p>
-          )}
+          {practiceError && <ErrorAlert message={practiceError} />}
           {lesson && !lessonSeen ? (
             <LessonEncounter
               lesson={lesson}

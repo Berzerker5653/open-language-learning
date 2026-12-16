@@ -12,6 +12,7 @@ import { PackText } from "@openlang/ui";
 import { postServeJson } from "./ipc";
 import { errorMessage } from "./app/primitives";
 import type { InstalledPack } from "./language";
+import { ErrorAlert } from "./feedback";
 
 export interface PrivacyNotice {
   title: string;
@@ -272,11 +273,7 @@ export function Onboarding(p: OnboardingProps) {
             </ol>
           );
         })()}
-      {p.error && (
-        <p role="alert" className="alert">
-          {p.error}
-        </p>
-      )}
+      {p.error && <ErrorAlert message={p.error} />}
       {p.progress && (
         // K-62: installing a full language pack is not instant. The line names
         // the stage the engine reported; it never implies a percentage the
@@ -840,11 +837,7 @@ export function ServePairingCard() {
           Pair this device
         </button>
       </form>
-      {error ? (
-        <p role="alert" className="alert">
-          {error}
-        </p>
-      ) : null}
+      {error ? <ErrorAlert message={error} /> : null}
       <p className="meta">
         Pairing happens on the local network only — nothing leaves it. A PIN is spent on the first
         successful device.

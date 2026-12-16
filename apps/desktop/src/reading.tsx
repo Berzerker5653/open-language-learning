@@ -23,6 +23,7 @@
 import { useRef } from "react";
 import { LatinText, PackText } from "@openlang/ui";
 import { Ruby } from "./ruby";
+import { ErrorAlert } from "./feedback";
 
 export interface StorySummary {
   id: string;
@@ -530,11 +531,7 @@ export function ReadingPanel(p: ReadingPanelProps) {
         Read along at your level. Tap a word to open its card — meaning, audio, and Mine. Tap the
         rest of a sentence to hear that sentence. Reading is formative: nothing is scored or saved.
       </p>
-      {p.storyError && (
-        <p role="alert" className="alert">
-          {p.storyError}
-        </p>
-      )}
+      {p.storyError && <ErrorAlert message={p.storyError} />}
       {!p.storyActive ? (
         p.storyList.length === 0 ? (
           <p className="empty">No stories are available in this pack yet.</p>

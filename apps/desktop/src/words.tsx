@@ -14,6 +14,7 @@ import { EmptyState } from "./empty-state";
 import { useEffect, useRef, useState } from "react";
 import { useKanaIME } from "./kana-ime";
 import type { ImeCandidate } from "./ime-candidates";
+import { ErrorAlert } from "./feedback";
 
 /// FEEL-MYWORDS-001: how long the UNDO chip lives after a Remove, per the
 /// target mockup's motion legend ("the UNDO chip fades in after release and
@@ -205,11 +206,7 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
         Words you chose to keep, with where you met them. Reviews are self-graded and stay on this
         device; they never count as mastery evidence.
       </p>
-      {p.error && (
-        <p role="alert" className="alert">
-          {p.error}
-        </p>
-      )}
+      {p.error && <ErrorAlert message={p.error} />}
       {p.notice && (
         <p role="status" className="notice">
           {p.notice}

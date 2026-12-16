@@ -20,6 +20,7 @@ import type { Microphone, SpeakerOutput } from "./capture";
 import { inLtsServeMode, postServeJson } from "./ipc";
 import type { ExplainSettingsView } from "./app/explain-wiring";
 import { megabytes, type AlignerStatus, type DeviceTier } from "./language";
+import { ErrorAlert } from "./feedback";
 export type RomajiMode = "auto" | "always" | "off";
 
 /** In-app input method (issue #2 phase 1); "off" keeps the app passive. */
@@ -358,11 +359,7 @@ export function Settings(p: SettingsProps) {
           {p.saveNotice}
         </p>
       )}
-      {p.error && (
-        <p role="alert" className="alert">
-          {p.error}
-        </p>
-      )}
+      {p.error && <ErrorAlert message={p.error} />}
 
       <div className="card" id="settings-mic" data-settings-anchor="settings-mic">
         <h3>Microphone</h3>
@@ -1097,11 +1094,7 @@ export function LanAccessCard() {
       )}
       {/* FEEL-LOADING-001: `class="error"` matched no rule in styles.css —
           the failure was literally invisible. The alert treatment, once. */}
-      {lanError && (
-        <p role="alert" className="alert">
-          {lanError}
-        </p>
-      )}
+      {lanError && <ErrorAlert message={lanError} />}
       {status?.enabled && (
         <>
           <p>

@@ -7,6 +7,7 @@
 
 import { useState } from "react";
 import { PackText, usePackTextAttrs } from "@openlang/ui";
+import { ErrorAlert } from "./feedback";
 
 /** K-75 readiness tier, derived natively from the pack goal map plus
  * derived mastery. The list arrives already ordered by it: playable, then
@@ -235,11 +236,7 @@ export function ScenarioPanel(p: ScenarioPanelProps) {
             {s.situation}
           </p>
         )}
-        {p.error && (
-          <p role="alert" className="alert">
-            {p.error}
-          </p>
-        )}
+        {p.error && <ErrorAlert message={p.error} />}
         <p aria-live="polite" className="prompt" {...packAttrs}>
           {s.node.prompt}
         </p>
@@ -417,11 +414,7 @@ export function ScenarioPanel(p: ScenarioPanelProps) {
   return (
     <section aria-label="Scenarios">
       <h2>Scenarios</h2>
-      {p.error && (
-        <p role="alert" className="alert">
-          {p.error}
-        </p>
-      )}
+      {p.error && <ErrorAlert message={p.error} />}
       {p.scenarios.length === 0 && (
         <p className="empty">
           No scenarios in your packs yet. Larger language packs ship dialogue scenarios you can

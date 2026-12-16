@@ -17,6 +17,7 @@
  * profile and deleted with the profile.
  */
 import { LatinText, PackText, usePackTextAttrs } from "@openlang/ui";
+import { ErrorAlert } from "./feedback";
 
 export interface WritingPromptTarget {
   item_id: string;
@@ -132,11 +133,7 @@ export function FreeWritingPanel(p: FreeWritingPanelProps) {
           </button>
         </div>
       )}
-      {p.promptError && (
-        <p role="alert" className="alert">
-          {p.promptError}
-        </p>
-      )}
+      {p.promptError && <ErrorAlert message={p.promptError} />}
       <div className="fw-editor" role="group" aria-label="Your writing">
         <textarea
           data-testid="fw-text"
@@ -163,11 +160,7 @@ export function FreeWritingPanel(p: FreeWritingPanelProps) {
             </span>
           )}
         </div>
-        {p.checkError && (
-          <p role="alert" className="alert" data-testid="fw-check-error">
-            {p.checkError}
-          </p>
-        )}
+        {p.checkError && <ErrorAlert message={p.checkError} testId="fw-check-error" />}
       </div>
       {result && (
         <div aria-live="polite" className="card">
@@ -209,9 +202,7 @@ export function FreeWritingPanel(p: FreeWritingPanelProps) {
       <div className="fw-journal" data-testid="fw-journal">
         <h3>Writing journal</h3>
         {p.journalError ? (
-          <p role="alert" className="alert" data-testid="fw-journal-error">
-            {p.journalError}
-          </p>
+          <ErrorAlert message={p.journalError} testId="fw-journal-error" />
         ) : p.journal.length === 0 ? (
           <p className="notice">
             Your attempts will be saved here, newest first, only on this device.

@@ -14,6 +14,7 @@
 import { LatinText, PackText, usePackTextAttrs } from "@openlang/ui";
 import { shadowTargetsState } from "./speech-readiness";
 import { activeTokenIndex, alignSurfaceTokens, type WordSpan } from "./word-timing";
+import { ErrorAlert } from "./feedback";
 
 export interface ShadowTarget {
   content_id: string;
@@ -71,11 +72,7 @@ export function ShadowingPanel(p: ShadowingPanelProps) {
         Play the model audio, speak along with it, then play your recording back. Shadowing is
         formative practice: nothing is scored or saved.
       </p>
-      {p.error && (
-        <p role="alert" className="alert">
-          {p.error}
-        </p>
-      )}
+      {p.error && <ErrorAlert message={p.error} />}
       {p.audioMsg && (
         <p role="status" className="notice">
           {p.audioMsg}

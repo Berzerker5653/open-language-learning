@@ -14,6 +14,7 @@
  */
 import { LatinText, PackText, usePackTextAttrs } from "@openlang/ui";
 import type { DictationSentence } from "./dictation";
+import { ErrorAlert } from "./feedback";
 
 export interface FreeSpeakingWord {
   surface: string;
@@ -108,11 +109,7 @@ export function FreeSpeakingPanel(p: FreeSpeakingPanelProps) {
           </button>
         </div>
       )}
-      {p.promptError && (
-        <p role="alert" className="alert">
-          {p.promptError}
-        </p>
-      )}
+      {p.promptError && <ErrorAlert message={p.promptError} />}
       <div role="group" aria-label="Recording" className="btn-row">
         {p.recording ? (
           <button type="button" className="btn btn--primary" onClick={p.onStop}>
