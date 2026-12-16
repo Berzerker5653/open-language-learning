@@ -4818,3 +4818,22 @@
 {"id": "ru.sent.cp.p36", "words": [{"w": "Откры́тый", "s": 0.0, "e": 1.14}, {"w": "рынок", "s": 1.14, "e": 1.56}, {"w": "открыва́ется", "s": 1.56, "e": 2.34}, {"w": "у́тром.", "s": 2.34, "e": 2.86}]}
 {"id": "ru.sent.cp.p34", "words": [{"w": "Ско́лько", "s": 0.0, "e": 0.86}, {"w": "сто́ит", "s": 0.86, "e": 1.28}, {"w": "хлеб?", "s": 1.28, "e": 1.68}]}
 {"id": "ru.lex.wellbeing.ustat", "words": [{"w": "уста́ть", "s": 0.0, "e": 0.46}]}
+{"id": "ru.lex.sup5.ochen", "words": [{"w": "о́чень", "s": 0.0, "e": 0.35}]}
+{"id": "ru.lex.sup5.kazhdy", "words": [{"w": "ка́ждый", "s": 0.0, "e": 0.44}]}
+{"id": "ru.lex.sup5.kotoryy", "words": [{"w": "кото́рый", "s": 0.0, "e": 0.49}]}
+{"id": "ru.lex.sup5.proiti", "words": [{"w": "пройти́", "s": 0.0, "e": 0.42}]}
+{"id": "ru.lex.sup5.odnazhdy", "words": [{"w": "одна́жды", "s": 0.0, "e": 0.46}]}
+{"id": "ru.lex.sup5.teper", "words": [{"w": "тепе́рь", "s": 0.0, "e": 0.46}]}
+{"id": "ru.lex.sup5.stoyat", "words": [{"w": "стоя́ть", "s": 0.0, "e": 0.52}]}
+{"id": "ru.lex.sup5.vtoroy", "words": [{"w": "второ́й", "s": 0.0, "e": 0.46}]}
+{"id": "ru.lex.sup5.prinesti", "words": [{"w": "принести́", "s": 0.0, "e": 0.58}]}
+{"id": "ru.lex.sup5.nachatsya", "words": [{"w": "нача́ться", "s": 0.0, "e": 0.56}]}
+{"id": "ru.lex.sup5.sidet", "words": [{"w": "сиде́ть", "s": 0.0, "e": 0.57}]}
+{"id": "ru.lex.sup5.predlozhit", "words": [{"w": "предложи́ть", "s": 0.0, "e": 0.64}]}
+{"id": "ru.lex.sup5.pervyy", "words": [{"w": "пе́рвый", "s": 0.0, "e": 0.38}]}
+{"id": "ru.lex.sup5.gromkiy", "words": [{"w": "гро́мкий", "s": 0.0, "e": 0.45}]}
+{"id": "ru.lex.sup5.lezhat", "words": [{"w": "лежа́ть", "s": 0.0, "e": 0.55}]}
+{"id": "ru.lex.sup5.drugoy", "words": [{"w": "друго́й", "s": 0.0, "e": 0.43}]}
+{"id": "ru.lex.sup5.dolgii", "words": [{"w": "до́лгий", "s": 0.0, "e": 0.41}]}
+{"id": "ru.lex.sup5.nastoyashchii", "words": [{"w": "настоя́щий", "s": 0.0, "e": 0.82}]}
+{"id": "ru.lex.sup5.mnogo", "words": [{"w": "мно́го", "s": 0.0, "e": 0.41}]}
