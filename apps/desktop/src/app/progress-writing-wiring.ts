@@ -65,11 +65,9 @@ export interface ProgressWritingWiringDeps {
   writingUsedHint: boolean;
 }
 
-// APP-SPLIT-003B: the export/restore/delete/switch handler bodies live
-// in ./app/settings-wiring (runProfileExport, runRestorePreview,
-// runRestoreConfirm, runProfileDelete, runProfileSwitch) — pure move,
-// zero behavior change; App() passes `settingsWiringDeps` at each
-// call site below.
+// APP-SPLIT-003L: runOpenProgress is the progress read-ladder body moved out
+// of App(); App() passes `progressWritingWiringDeps` at the openProgress
+// wrapper call site. Same for the three writing handlers below.
 export async function runOpenProgress(deps: ProgressWritingWiringDeps): Promise<void> {
   const {
     inv,
