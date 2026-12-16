@@ -5794,6 +5794,22 @@ tasks:
   - check_ci_step_inventory.py stays green with drift 0 and its own pin tests stay green after the wiring
   - one full local bash scripts/ci.sh run banked as state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/gates.log proves the new step executed, with any pre-existing red upstream of the step attributed rather than reordered around
   required_for_desktop_1_0: false
+- id: HARDEN-ERROR-TEXT-GATE-001
+  milestone: M12
+  priority: P2
+  title: Close the three measured blind spots of the CI-wired keep-list gate (catch-variable names, non-ternary instanceof, duplicate-keep dedupe) found by REVIEW-FIX-ERROR-TEXT-HOME-002
+  dependencies: []
+  read_first:
+  - state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+  - state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-002/verdicts.md
+  - state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-002/gate_probes.py
+  acceptance:
+  - family A detects String(<X>) for any catch variable inside a catch scope, not just the literal e, and every new hit is a documented keep or routed in the same commit
+  - family B catches the non-ternary `instanceof <X> ... .message` guard-clause shape
+  - occurrence counting per (path, trimmed line) with a pinned count per keep, so a duplicate of a documented line fails at N+1
+  - both families share _flatten() and the every-run self_check() pins the new detection shapes and the routed non-false-positive shapes
+  - the widened gate is green at the commit and a re-run of the reviewer harness shows P5/P6/P7 RED; lane-tier gates only, ledger closed, no publish/tag/version bump
+  required_for_desktop_1_0: false
 - id: APP-SPLIT-003L
   milestone: M11
   priority: P2
@@ -6009,6 +6025,7 @@ execution_scope:
   - ARCH-HOTSPOT-2026-12-15
   - FIX-ERROR-TEXT-HOME-002
   - WIRE-ERROR-TEXT-GATE-CI-001
+  - HARDEN-ERROR-TEXT-GATE-001
   - APP-SPLIT-003L
   - MACOS-MIC-PLIST-001
   - DATA-DIR-WIN-001
