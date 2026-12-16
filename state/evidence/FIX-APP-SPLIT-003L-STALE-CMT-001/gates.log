@@ -1,0 +1,138 @@
+FIX-APP-SPLIT-003L-STALE-CMT-001 — GATES LOG
+Worker run, board t_1a87eda6, 2026-12-16. Base: 8d74af62 (main, tip of
+APP-SPLIT-003M's ledger commit). Code commit this lane: 7125b0da.
+
+== What was found (finding F-1 of REVIEW-APP-SPLIT-003L, board t_06c1a6ac) ==
+apps/desktop/src/app/progress-writing-wiring.ts carried a 5-line comment block
+above `export async function runOpenProgress`, at the 003L code commit
+1aa8113d it sat at lines 67-71:
+
+  // APP-SPLIT-003B: the export/restore/delete/switch handler bodies live
+  // in ./app/settings-wiring (runProfileExport, runRestorePreview,
+  // runRestoreConfirm, runProfileDelete, runProfileSwitch) — pure move,
+  // zero behavior change; App() passes `settingsWiringDeps` at each
+  // call site below.
+
+Both claims are false HERE: the file is progress-writing-wiring (not
+settings-wiring), `grep -n settingsWiringDeps` in this file hits only this
+comment, and there is no such call site below it. The block arrived verbatim
+because the 003L byte-identity carve moved it with the handler body — correct
+for the proof, wrong as documentation. Re-verified present at the worker base:
+grep hit lines 69 and 71 (the em-dash line shifted the block one line down
+versus the review's quoted range).
+
+== The fix (behavior-free) ==
+One comment block replaced by a 3-line comment true in its new location:
+runOpenProgress is the 003L progress read-ladder body moved out of App();
+App() passes `progressWritingWiringDeps` at the openProgress wrapper call site
+(App.tsx:1497 `await runOpenProgress(progressWritingWiringDeps);`), and the
+same holds for the three writing handlers below (runOpenWriting /
+runShowWritingHint / runSubmitWriting, all confirmed present below the
+signature in this file, App.tsx:1501/1505/1509).
+Diff shape — `git diff 1aa8113d..7125b0da -- <file>` shows 5 removed / 3 added
+lines, EVERY changed line starts with `//` (cat -A dump below proves no
+executable token and no non-comment byte changed):
+
+  -// APP-SPLIT-003B: the export/restore/delete/switch handler bodies live$
+  -// in ./app/settings-wiring (runProfileExport, runRestorePreview,$
+  -// runRestoreConfirm, runProfileDelete, runProfileSwitch) M-bM-^@M-^T pure move,$
+  -// zero behavior change; App() passes `settingsWiringDeps` at each$
+  -// call site below.$
+  +// APP-SPLIT-003L: runOpenProgress is the progress read-ladder body moved out$
+  +// of App(); App() passes `progressWritingWiringDeps` at the openProgress$
+  +// wrapper call site. Same for the three writing handlers below.$
+
+`git show --name-only 7125b0da` = exactly one file:
+apps/desktop/src/app/progress-writing-wiring.ts (3 insertions, 5 deletions).
+The commit-message claim above about the pure-move proof re-run was written
+BEFORE that re-run happened at the commit; it is filled in here as the actual
+measured result (see "Pure-move proof" leg) — banked per the lane rule that
+commit messages may only assert verifications that ran at commit time.
+
+== ACCEPTANCE 1: no stale reference ==
+  $ grep -n "settings-wiring\|settingsWiringDeps" apps/desktop/src/app/progress-writing-wiring.ts
+  (no output)  grep exit 1  = PASS (ran in the main tree AND in the clean
+  worktree at HEAD; see clean-worktree-battery.log line 2-3, GREP_RC=1).
+
+== ACCEPTANCE 2: the moved handler body is untouched ==
+Re-ran the COMMITTED lane proof from a clean detached worktree at my HEAD
+(7125b0da), base sha 95356221 exactly as the card specifies:
+  $ git worktree add <scratch>/t_1a87eda6-wt --detach HEAD
+  $ cd <scratch>/t_1a87eda6-wt
+  $ python3 state/evidence/APP-SPLIT-003L/verify_pure_move.py 95356221
+  exit 0 — RESULT: PURE MOVE PROVEN. Full output banked at
+  pure-move-proof-at-head.txt. Per-handler (orig / new / byte-identical
+  modulo dedent+destructure / ws-equal): openProgress 34/34/True/True,
+  openWriting 35/35/True/True, showWritingHint 11/11/True/True, submitWriting
+  23/23/True/True (103 moved body lines). Wrappers all exact one-line
+  delegations; engine-command count accounting off: []; STAYS missing: [].
+  NO region deviation was flagged, so the card's fallback (keep the block
+  byte-identical and append a correcting line) was NOT needed: the proof's
+  carve starts AT the `export async function` line and the destructure-drop
+  scan runs relative to the body list, so a comment above the signature is
+  outside the compared region — as the card predicted.
+  NOTE (App.tsx line count in the proof header reads 3339 now vs 3401 at the
+  003L close): expected — APP-SPLIT-003M landed the placement slice after
+  003L; the proof only prints the count, it asserts no LOC equality.
+
+== ACCEPTANCE 3: FE gates (lane tier) ==
+Ran TWICE: once in the main tree (which carries an unrelated sibling lane's
+WIP — see "tree state") and once in the clean detached worktree at my HEAD,
+with both node_modules symlinked in (repo root + apps/desktop) per the
+recorded worktree-gate pitfall. The worktree run is the authoritative record:
+banked verbatim at clean-worktree-battery.log, direct (unpiped) exit codes:
+  prettier --check src/app/progress-writing-wiring.ts ......... exit 0
+  eslint --max-warnings 0 src/app/progress-writing-wiring.ts .. exit 0
+  tsc --noEmit (apps/desktop project) ......................... exit 0
+  vitest run (apps/desktop FULL suite, one checkpoint) ........ exit 0
+      Test Files  88 passed (88) / Tests  756 passed (756) / 9.80s
+  (identical to the 003L lane's own 88/756 figures — no test moved or
+  re-pinned by this change)
+The main-tree run reproduced the same results (prettier 0, eslint 0, tsc 0,
+vitest 88/756, 10.0s) before the commit. tsc sanity-checked as non-vacuous:
+`npx tsc --noEmit --listFiles | grep -c 'apps/desktop/src'` = 154 project
+files loaded (tsc 7.0.2 native, ~0.6 s).
+
+== ACCEPTANCE 4: ledger, no publish ==
+Ledger = ROADMAP card + state/task-state.json record + tasks/KANBAN.md done
+row, in the evidence+ledger commit of this lane. validate_handoff.py
+--require-explicit-ledger-records run in the clean worktree at HEAD BEFORE
+the ledger edits: HANDOFF VALIDATION PASSED (7657 data files checked) —
+re-run at the final tree in the ledger commit's own section below.
+No publish, no tag, no version bump, no pack data, no Rust, no SIM entry
+(pure product-code/docs card — the harness was not touched).
+
+== tree state (concurrent-lane hygiene) ==
+First-action `git status --short` at the base showed ANOTHER lane's WIP in
+the tree, untouched and unstaged by this card, per protocol:
+  M scripts/ux-live-walk.py
+  M state/evidence/WORD-TIMING-001/abstains-ru.jsonl
+  M state/evidence/WORD-TIMING-001/resolved-ru.jsonl
+  ?? state/evidence/ADVERSARIAL-UX-2026-12-15/
+This lane staged ONLY its own paths (`git add -- <file>` then
+`git commit -F <msg-file>` in one call); `git show --name-only HEAD` confirms
+a single-file commit and the sibling WIP is still unstaged after it.
+`git status --short packages/ pnpm-lock.yaml apps/desktop/src` was empty at
+the base, so the worktree's symlinked node_modules resolutions are
+byte-equivalent to the main tree's (the recorded prerequisite for worktree
+FE gate re-runs).
+
+== Deferred ==
+Nothing deferred: all four acceptance legs measured at this lane's commits.
+== validate_handoff (ledger leg) ==
+Run in the clean detached worktree at HEAD with ONLY this lane's ledger edits
+copied in (tasks/ROADMAP.yaml, tasks/KANBAN.md, state/task-state.json, this
+evidence dir) so the sibling lane's dirty jsonl files cannot pollute the
+result:
+  $ python3 tools/validate_handoff.py --require-explicit-ledger-records
+  HANDOFF VALIDATION PASSED (7657 data files checked)   exit 0
+Same data-file count as the pre-ledger baseline run at pure HEAD (7657),
+which proves the ledger edits added no data file: the card's evidence files
+are .log/.txt and the ROADMAP/task-state/KANBAN changes are edits to files
+already counted.
+HYGIENE NOTE (self-inflicted, caught and corrected in-run): the first
+copy-in used `cp tasks/ROADMAP.yaml tasks/KANBAN.md state/task-state.json
+<worktree>/tasks/` — three sources into a directory — which silently dropped a
+STRAY copy of task-state.json at <worktree>/tasks/task-state.json. That run
+printed 7658 checked (the stray is a .json under a scanned folder). The stray
+was deleted and the validator re-run: 7657, PASS — the number quoted above.

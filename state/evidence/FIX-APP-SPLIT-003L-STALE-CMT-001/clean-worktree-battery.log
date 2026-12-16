@@ -1,0 +1,10 @@
+== clean-worktree battery, direct exit codes, at 7125b0dad4915231f63d6871c3fe104be1b3f2e8 ==
+PRETTIER_RC=0
+Checking formatting...
+All matched files use Prettier code style!
+ESLINT_RC=0
+TSC_RC=0
+VITEST_RC=0
+ Test Files  88 passed (88)
+      Tests  756 passed (756)
+   Duration  9.80s (tests 40%, transform 33%, environment 15%, import 12%, worker 1%)

@@ -5377,6 +5377,17 @@
         "state/evidence/APP-SPLIT-003M/pure-move-proof.txt",
         "state/evidence/APP-SPLIT-003M/verify_pure_move.py"
       ]
+    },
+    "FIX-APP-SPLIT-003L-STALE-CMT-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "DONE 2026-12-16 worker run (board t_1a87eda6). Finding F-1 of REVIEW-APP-SPLIT-003L (board t_06c1a6ac) closed: the 5-line APP-SPLIT-003B comment that rode the 003L byte-identity carve verbatim into apps/desktop/src/app/progress-writing-wiring.ts above `export async function runOpenProgress` claimed the export/restore/delete/switch bodies live in ./app/settings-wiring and that App() passes `settingsWiringDeps` at call sites below — false in this file (it is progress-writing-wiring; no such call site exists here). Replaced with a 3-line comment true in place (runOpenProgress is the 003L progress read-ladder body moved out of App(); App passes `progressWritingWiringDeps` at the openProgress wrapper, same for the three writing handlers). Zero behavior change: the diff is 5 removed / 3 added lines and EVERY changed line starts with `//` (cat -A dump banked); commit 7125b0da is one file, 3+/5-. ACCEPTANCE measured: (1) grep for settings-wiring|settingsWiringDeps in the file returns nothing (exit 1); (2) the committed 003L lane proof re-run from a clean detached worktree at this HEAD, `verify_pure_move.py 95356221`, exit 0 PURE MOVE PROVEN — 4/4 handlers byte-identical modulo dedent+destructure, wrapper delegation, engine-command accounting [], STAYS []; NO region deviation flagged, so the card's keep-the-block-and-append fallback was NOT needed (the proof carve starts at the signature line, above it is outside the compared region); (3) clean-worktree lane gates all exit 0 — prettier --check, eslint --max-warnings 0, tsc --noEmit (154 project files loaded, non-vacuous), full desktop vitest 88 files / 756 tests (identical to the 003L lane's figures), and the same set reproduced in the main tree pre-commit; (4) ledger closed here (ROADMAP card + this record + KANBAN done row), validate_handoff --require-explicit-ledger-records re-run at the final tree. App.tsx LOC untouched (3339 after 003M). No Rust, no pack data, no publish, no tag, no version bump. Sibling lane WIP in the tree (scripts/ux-live-walk.py, state/evidence/WORD-TIMING-001/*.jsonl, state/evidence/ADVERSARIAL-UX-2026-12-15/) was left untouched and unstaged.",
+      "evidence": [
+        "state/evidence/FIX-APP-SPLIT-003L-STALE-CMT-001/gates.log",
+        "state/evidence/FIX-APP-SPLIT-003L-STALE-CMT-001/pure-move-proof-at-head.txt",
+        "state/evidence/FIX-APP-SPLIT-003L-STALE-CMT-001/clean-worktree-battery.log"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

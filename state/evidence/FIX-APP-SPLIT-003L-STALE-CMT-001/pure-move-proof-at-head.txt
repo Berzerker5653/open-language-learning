@@ -1,0 +1,18 @@
+base: 95356221
+App.tsx lines before (wc -l equivalent): 3461
+App.tsx lines now  (wc -l equivalent): 3339
+handler                 orig  new  exact_modulo_dedent  ws_equal
+openProgress               34   34  True                True
+openWriting                35   35  True                True
+showWritingHint            11   11  True                True
+submitWriting              23   23  True                True
+moved body lines (orig): 103
+
+wrapper openProgress -> await runOpenProgress(progressWritingWiringDeps);
+wrapper openWriting -> await runOpenWriting(progressWritingWiringDeps);
+wrapper showWritingHint -> runShowWritingHint(progressWritingWiringDeps, kind);
+wrapper submitWriting -> await runSubmitWriting(progressWritingWiringDeps);
+engine cmd count accounting off: []
+kept state/helpers missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN

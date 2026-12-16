@@ -6005,12 +6005,26 @@ tasks:
   - the home is a properly adjudicated row (declared POS, dictionary-cited reading and paradigm) or the sentences are re-authored; the participle-adjective row is NOT re-widened against the recorded lexeme-scope policy
   - any reading change rides the pinned-checkout stress adjudication plus a re-baked clip with manifest sha and ASR re-gate, and the ru lane gate set plus derive-ru-forms.py --check exit 0
   required_for_desktop_1_0: false
+- id: FIX-APP-SPLIT-003L-STALE-CMT-001
+  milestone: M11
+  priority: P3
+  title: replace the stale APP-SPLIT-003B settings-wiring comment that rode the 003L byte-identity carve into progress-writing-wiring.ts (finding F-1 of REVIEW-APP-SPLIT-003L)
+  dependencies: []
+  read_first:
+  - state/evidence/REVIEW-APP-SPLIT-003L/verdicts.md
+  - apps/desktop/src/app/progress-writing-wiring.ts
+  acceptance:
+  - "grep for settings-wiring and settingsWiringDeps in apps/desktop/src/app/progress-writing-wiring.ts returns nothing, and the diff touches comment lines in that one file only (no executable token changed)"
+  - "the committed 003L lane proof python3 state/evidence/APP-SPLIT-003L/verify_pure_move.py 95356221 exits 0 from a worktree at the card HEAD, so the moved handler bodies stay byte-identical (comment-only change above the signature)"
+  - "npx tsc --noEmit clean, eslint --max-warnings 0 on the file clean, prettier --check clean, the full desktop vitest suite green as one checkpoint, validate_handoff green, ledger closed, no publish, no tag and no version bump"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-APP-SPLIT-003L-STALE-CMT-001
   - FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001
   - FIX-RU-SUP4-BRUISE-FORMS-001
   - FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001
