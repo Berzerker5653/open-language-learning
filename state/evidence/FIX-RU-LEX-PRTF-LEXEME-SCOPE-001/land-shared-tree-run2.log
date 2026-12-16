@@ -1,0 +1,52 @@
+pre-flight HEAD=d187f92e (expected 002e6fc2, or d187f92e if a prior run already fast-forwarded)
+HEAD is already at this lane's tip: a previous run fast-forwarded the branch and then died on a script bug before reconciling the working copy. Continuing from the reconcile step; nothing else was attempted by that run (update-ref was its last call).
+pre-existing staged paths: none
+sibling dirty paths before landing: ['languages/ru-RU/lexicon/critical3.jsonl', 'languages/ru-RU/lexicon/sci3.jsonl', 'languages/ru-RU/lexicon/shopping.jsonl', 'languages/ru-RU/lexicon/study2.jsonl', 'languages/ru-RU/lexicon/synthesis4.jsonl', 'languages/ru-RU/media/manifest.jsonl', 'scripts/ux-live-walk.py', 'state/evidence/WORD-TIMING-001/abstains-ru.jsonl', 'state/evidence/WORD-TIMING-001/resolved-ru.jsonl']
+owned paths showing as dirty pre-reconcile (expected after a bare fast-forward): []
+fast-forwarded refs/heads/main: 002e6fc2 -> d187f92e (CAS on 002e6fc2)
+index re-read from the new commit (no path was staged before, so nothing was lost)
+checked out 39 derived owned paths from HEAD (critical3.jsonl deliberately excluded)
+languages/ru-RU/lexicon/critical3.jsonl: rows changed by this lane at line indices [31, 32]
+languages/ru-RU/lexicon/critical3.jsonl: line 32 already holds this lane's landed row (run-2 resume); left byte-identical
+languages/ru-RU/lexicon/critical3.jsonl: line 33 already holds this lane's landed row (run-2 resume); left byte-identical
+languages/ru-RU/lexicon/critical3.jsonl: lines the sibling lane changed (untouched by this lane): [32, 33, 40]
+languages/ru-RU/lexicon/critical3.jsonl: replaced 2 row(s) in the shared tree, sibling lines left byte-identical
+sibling WIP unchanged: languages/ru-RU/lexicon/sci3.jsonl
+sibling WIP unchanged: languages/ru-RU/lexicon/shopping.jsonl
+sibling WIP unchanged: languages/ru-RU/lexicon/study2.jsonl
+sibling WIP unchanged: languages/ru-RU/lexicon/synthesis4.jsonl
+sibling WIP unchanged: languages/ru-RU/media/manifest.jsonl
+sibling WIP unchanged: scripts/ux-live-walk.py
+sibling WIP unchanged: state/evidence/WORD-TIMING-001/abstains-ru.jsonl
+sibling WIP unchanged: state/evidence/WORD-TIMING-001/resolved-ru.jsonl
+post-landing git status:
+ M languages/ru-RU/lexicon/critical3.jsonl
+ M languages/ru-RU/lexicon/sci3.jsonl
+ M languages/ru-RU/lexicon/shopping.jsonl
+ M languages/ru-RU/lexicon/study2.jsonl
+ M languages/ru-RU/lexicon/synthesis4.jsonl
+ M languages/ru-RU/media/manifest.jsonl
+ M scripts/ux-live-walk.py
+ M state/evidence/WORD-TIMING-001/abstains-ru.jsonl
+ M state/evidence/WORD-TIMING-001/resolved-ru.jsonl
+?? state/evidence/ADVERSARIAL-UX-2026-12-15/
+?? state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/
+{
+  "failures": 0,
+  "head": "d187f92e",
+  "code_sha": "423014cc",
+  "base": "002e6fc2",
+  "rows_landed": [
+    "ru.lex.critical3.podozrevaemyy",
+    "ru.lex.critical3.obvinyaemyy"
+  ],
+  "critical3_lines_this_lane": [
+    32,
+    33
+  ],
+  "critical3_lines_sibling": [
+    32,
+    33,
+    40
+  ]
+}

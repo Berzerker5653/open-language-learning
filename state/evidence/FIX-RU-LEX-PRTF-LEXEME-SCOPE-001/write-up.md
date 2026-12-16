@@ -177,12 +177,24 @@ both lanes at once.
 
 So: worktree at the parent's ledger commit (`git worktree add
 <scratch>/prtf-wt -b fix/ru-prtf-lexeme-scope 002e6fc2`), all edits and the whole
-battery there, then the identical content landed in the shared tree with explicit
-pathspecs, with `critical3.jsonl` taken from the worktree blob so the sibling's
-uncommitted `ustav` line is neither committed nor overwritten
-(`land-shared-tree.log`, `critical3-landed-verify.txt`). The shared tree keeps the
-sibling's WIP byte-for-byte, now with this card's 2 lines added on top so a later
-commit by that lane cannot silently revert them.
+battery there. **Run 1 died at its iteration budget after `git update-ref`
+(fast-forward `main` 002e6fc2→d187f92e) and before reconciling the working copy**,
+and its `land_shared_tree.py` then false-aborted: a bare fast-forward leaves the
+shared index on BASE, so porcelain reports this lane's own paths as staged — the
+guard that is correct pre-fast-forward cannot tell that artifact from human
+staging — and its `git checkout` used a hand-listed path subset that omitted the
+evidence directory. **Run 2 completed the landing** with the fixed script (banked
+here as `land_shared_tree.py`: path list derived from
+`git diff --name-only 002e6fc2 d187f92e`, resumable row surgery, per-line
+row-identity check): index re-read from HEAD, the 39 owned paths restored, the
+2-row surgery applied to `critical3.jsonl`. Run 1's abort log is banked as
+`land-shared-tree-run1-abort.log`, run 2's successful run as
+`land-shared-tree-run2.log`, and `critical3-landed-verify.txt` is run 2's
+verification (the reference to these files in §12 of the first draft pointed at
+artifacts run 1 never produced; they now exist). The shared tree keeps the
+sibling's WIP byte-for-byte — hash-stable across the landing (run-2 log),
+`ustav` line 40 sha256[:16] `9bd03e6da40078b4` — with this card's 2 lines landed
+under HEAD so a later commit by that lane cannot silently revert them.
 
 **Hotspot for the next lane:** `languages/ru-RU/lexicon/critical3.jsonl` — two
 live cards edit different lines (32–33 here, 40 there). Rebase on main first.

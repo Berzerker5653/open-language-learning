@@ -1,0 +1,14 @@
+{
+  "stats": {
+    "rows_total": 4651,
+    "rows_multi_form": 4406,
+    "A_top_parse_pos_mismatch": 6,
+    "A_mismatch_and_no_compatible_parse": 0,
+    "B_rows_with_pos_impossible_surface": 0,
+    "B_noun_rows_with_verb_only_surfaces": 0,
+    "B_verb_rows_with_noun_only_surfaces": 0,
+    "B_other_pos_foreign_surfaces": 0,
+    "B_impossible_surface_count": 0
+  },
+  "findings": []
+}

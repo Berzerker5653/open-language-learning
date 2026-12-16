@@ -1,0 +1,7 @@
+critical3 landing verification — produced by RUN 2 of FIX-RU-LEX-PRTF-LEXEME-SCOPE-001 (board t_c8a4fd7d)
+(run 1's done-row cited critical3-landed-verify.txt but died before producing it; this is that artifact, honestly labeled as run 2's)
+HEAD = d187f92e (this lane's tip, landed by run 2)
+line counts: HEAD=50 worktree=50
+line 32 ru.lex.critical3.podozrevaemyy: id_ok=True worktree==HEAD=True scope_note=True forms=39
+line 33 ru.lex.critical3.obvinyaemyy: id_ok=True worktree==HEAD=True scope_note=True forms=39
+DIVERGENT line 40 ru.lex.critical3.ustav: sibling-lane WIP marker present=True worktree-sha256[:16]=9bd03e6da40078b4 (left uncommitted and byte-untouched by this lane)

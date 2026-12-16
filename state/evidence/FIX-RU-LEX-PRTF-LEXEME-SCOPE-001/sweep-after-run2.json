@@ -1,0 +1,194 @@
+{
+  "stats": {
+    "rows_total": 4651,
+    "rows_multi_form": 4406,
+    "A_top_parse_pos_mismatch": 5,
+    "A_mismatch_and_no_compatible_parse": 3,
+    "B_rows_with_pos_impossible_surface": 5,
+    "B_noun_rows_with_verb_only_surfaces": 0,
+    "B_verb_rows_with_noun_only_surfaces": 1,
+    "B_other_pos_foreign_surfaces": 4,
+    "B_impossible_surface_count": 137
+  },
+  "findings": [
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/critical3.jsonl",
+      "line": 40,
+      "id": "ru.lex.critical3.ustav",
+      "declared_pos": "adverb",
+      "primary": "устав",
+      "gloss_en": [
+        "charter, statute"
+      ],
+      "readings": [
+        "у́став"
+      ],
+      "n_forms": 38,
+      "n_impossible": 36,
+      "impossible_sample": [
+        "устава",
+        "уставу",
+        "уставом",
+        "уставе",
+        "уставы",
+        "уставов",
+        "уставам",
+        "уставами",
+        "уставах",
+        "уставшая",
+        "уставшего",
+        "уставшее"
+      ],
+      "impossible_poses": [
+        "ADJS",
+        "GRND",
+        "INFN",
+        "NOUN",
+        "PRTF",
+        "VERB"
+      ],
+      "top_parse_pos": "GRND",
+      "primary_has_compatible_parse": false
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/sci3.jsonl",
+      "line": 45,
+      "id": "ru.lex.sci.otliv",
+      "declared_pos": "adverb",
+      "primary": "отлив",
+      "gloss_en": [
+        "low tide"
+      ],
+      "readings": [
+        "отли́в"
+      ],
+      "n_forms": 46,
+      "n_impossible": 46,
+      "impossible_sample": [
+        "отлив",
+        "отлей",
+        "отлейте",
+        "отлившая",
+        "отлившего",
+        "отлившее",
+        "отлившей",
+        "отлившем",
+        "отлившему",
+        "отлившею",
+        "отливши",
+        "отлившие"
+      ],
+      "impossible_poses": [
+        "GRND",
+        "INFN",
+        "NOUN",
+        "PRTF",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "GRND",
+      "primary_has_compatible_parse": false
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/shopping.jsonl",
+      "line": 9,
+      "id": "ru.lex.shopping.dorogoy",
+      "declared_pos": "adjective",
+      "primary": "дорогой",
+      "gloss_en": [
+        "expensive"
+      ],
+      "readings": [
+        "дорого́й"
+      ],
+      "n_forms": 10,
+      "n_impossible": 5,
+      "impossible_sample": [
+        "дорогам",
+        "дорогами",
+        "дорогах",
+        "дороге",
+        "дорогу"
+      ],
+      "impossible_poses": [
+        "NOUN"
+      ],
+      "top_parse_pos": "NOUN",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/study2.jsonl",
+      "line": 21,
+      "id": "ru.lex.study2.petlya",
+      "declared_pos": "adverb",
+      "primary": "петля",
+      "gloss_en": [
+        "loop"
+      ],
+      "readings": [
+        "пе́тля"
+      ],
+      "n_forms": 41,
+      "n_impossible": 41,
+      "impossible_sample": [
+        "петля",
+        "петли",
+        "петлив",
+        "петлившая",
+        "петлившего",
+        "петлившее",
+        "петлившей",
+        "петлившем",
+        "петлившему",
+        "петлившею",
+        "петливши",
+        "петлившие"
+      ],
+      "impossible_poses": [
+        "GRND",
+        "INFN",
+        "NOUN",
+        "PRTF",
+        "VERB"
+      ],
+      "top_parse_pos": "GRND",
+      "primary_has_compatible_parse": false
+    },
+    {
+      "direction": "verb_row_with_noun_paradigm",
+      "file": "languages/ru-RU/lexicon/synthesis4.jsonl",
+      "line": 5,
+      "id": "ru.lex.synthesis4.zamer",
+      "declared_pos": "verb",
+      "primary": "замер",
+      "gloss_en": [
+        "measurement"
+      ],
+      "readings": [
+        "замере́"
+      ],
+      "n_forms": 38,
+      "n_impossible": 9,
+      "impossible_sample": [
+        "замера",
+        "замеру",
+        "замером",
+        "замере",
+        "замеры",
+        "замеров",
+        "замерам",
+        "замерами",
+        "замерах"
+      ],
+      "impossible_poses": [
+        "NOUN"
+      ],
+      "top_parse_pos": "VERB",
+      "primary_has_compatible_parse": true
+    }
+  ]
+}
