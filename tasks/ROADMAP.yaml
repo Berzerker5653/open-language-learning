@@ -5781,6 +5781,19 @@ tasks:
   - "the primitives.ts:44-47 comment names the home as the render path keeping the D7 rationale, and the After-the-lane paragraph of state/notes/FIX-ERROR-TEXT-HOME-001.md carries the measured F-3 arithmetic (91 routed, 11 remain, 7 code + 4 comment)"
   - "tsc clean, desktop vitest green as one checkpoint, validate_handoff --require-explicit-ledger-records green, ledger closed, no publish, no tag and no version bump"
   required_for_desktop_1_0: false
+- id: WIRE-ERROR-TEXT-GATE-CI-001
+  milestone: M12
+  priority: P2
+  title: Wire the FIX-ERROR-TEXT-HOME-002 successor keep-list gate into both CI step enumerations so the raw-engine-text gate actually runs instead of being run by hand
+  dependencies: []
+  read_first:
+  - state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+  - scripts/check_ci_step_inventory.py
+  acceptance:
+  - scripts/ci.sh and the ci.yml schemas job each run the successor keep_list_check.py as a named step and a non-zero exit fails the run, wired successor-only since the immutable parent checker is red by design on this tree
+  - check_ci_step_inventory.py stays green with drift 0 and its own pin tests stay green after the wiring
+  - one full local bash scripts/ci.sh run banked as state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/gates.log proves the new step executed, with any pre-existing red upstream of the step attributed rather than reordered around
+  required_for_desktop_1_0: false
 - id: APP-SPLIT-003L
   milestone: M11
   priority: P2
@@ -5995,6 +6008,7 @@ execution_scope:
   - ARCH-HOTSPOT-2026-12-14
   - ARCH-HOTSPOT-2026-12-15
   - FIX-ERROR-TEXT-HOME-002
+  - WIRE-ERROR-TEXT-GATE-CI-001
   - APP-SPLIT-003L
   - MACOS-MIC-PLIST-001
   - DATA-DIR-WIN-001

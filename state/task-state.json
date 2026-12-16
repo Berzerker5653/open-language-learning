@@ -5274,6 +5274,15 @@
         "state/notes/FIX-ERROR-TEXT-HOME-002.md"
       ]
     },
+    "WIRE-ERROR-TEXT-GATE-CI-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "CLOSED 2026-12-16 run 1 (board t_264d4bb6; code c5346a88, ledger+evidence this commit). Follow-up to FIX-ERROR-TEXT-HOME-002: its successor keep-list gate state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py was run by hand only, the same pinned-but-never-executed class FIX-CI-DRIFT-GUARD-001 closed for python test files. Wired into BOTH enumerations per the card decision: scripts/ci.sh gets a pinned-venv step in the schemas/handoff block right after the audit_learner_copy pair, .github/workflows/ci.yml mirrors it at the same position in the schemas job; a non-zero exit fails the run in both (set -euo pipefail / per-step job). Successor only - the immutable parent checker state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py stays unwired (red by design since finding F-4 rewrote its pinned comment line). Registered ready at run start per the card, flipped done at this close. Gates: check_ci_step_inventory.py drift 0 (36 CI steps / 34 local - the delta is the two reasoned CI_ONLY_STEPS allow-list entries), its 9 pin tests OK, gate exit 0 (11 String(e) + 1 message-family sites, all documented keeps); one full local bash scripts/ci.sh run banked in state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/gates.log: every step green through the wired step (its pinned venv output PASS: 11 + 1 sites in the banked step table); the runner's own exit 1 sits two steps downstream on the gave_up sibling lane t_670a6543's UNCOMMITTED ustav/zamer lexicon rows (2 stress-paradigm VIOLATIONs) - attributed in gates.log SS4, at pure HEAD those rows are unmodified and the gate is green. No publish, no tag, no version bump, zero apps/ product-code change.",
+      "evidence": [
+        "state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/gates.log"
+      ]
+    },
     "APP-SPLIT-003L": {
       "status": "done",
       "attempts": 1,

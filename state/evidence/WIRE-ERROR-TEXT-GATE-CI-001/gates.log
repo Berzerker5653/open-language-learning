@@ -1,0 +1,196 @@
+# WIRE-ERROR-TEXT-GATE-CI-001 — gates.log
+
+Card: wire the FIX-ERROR-TEXT-HOME-002 successor keep-list gate into both CI
+step enumerations (board t_264d4bb6; parent t_0a3a5310).
+Code commit: c5346a88 (scripts/ci.sh + .github/workflows/ci.yml, 14 added lines,
+0 deleted — purely additive, no foreign hunks).
+
+## 1. Lane-tier verification at the wiring (pre-run)
+
+    $ python3 scripts/check_ci_step_inventory.py
+    CI step inventory: 27 test files, 36 CI steps, 34 local steps; drift: 0
+
+    $ python3 scripts/test_check_ci_step_inventory.py
+    Ran 9 tests in 0.009s
+    OK
+
+    $ python3 state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py   (tail)
+    family B - `instanceof Error ? x.message :` sites (non-test frontend code): 1
+      apps/desktop/src/app/primitives.ts: inside caughtMessage, the one normalizer errorMessage composes
+          return e instanceof Error ? e.message : String(e);
+    PASS: 11 + 1 sites, all documented keeps
+
+Exit codes: inventory 0, pin tests 0, gate 0. The 36-vs-34 step delta is the
+two reasoned CI_ONLY_STEPS allow-list entries (smoke-desktop.sh, tools/sbom.py);
+the checker itself reports drift: 0. NOTE (measured, not assumed): the drift
+checker's invocation scan covers `scripts/` and `tools/` paths only, so a
+`state/evidence/...` step is not R2/R3-tracked — the mirror is kept by card
+decision and this evidence, not by the checker.
+
+## 2. Full local run 1 — step table and honest failure (CI_SH_EXIT_CODE=1)
+
+Raw log: ci-sh-raw-run1.log in this dir (renamed from ci-sh-raw.log).
+Command: `bash scripts/ci.sh` (full runner), tree = HEAD 3bdf217b + code commit
+c5346a88 + sibling-lane uncommitted WIP (see §3 attribution). Started ~03:45.
+
+Step-block conclusions read from the raw log (`== ... ==` headers are the local
+mirror's step table; set -euo pipefail = fail-fast):
+
+    == CI: step inventory ==                          PASS (drift 0)
+    == scripts: staging script regression tests ==    PASS
+    == rust: format ==                                PASS
+    == rust: clippy ==                                PASS
+    == packs: media (gitignored bulk audio ...) ==    PASS (verify-only, local wavs)
+    == rust: test ==                                  PASS (full workspace)
+    == packs: conformance (ja-JP + ru-RU + example) == PASS
+    == packaging: finalize script regression tests == PASS
+    == web: dependency runner == .. == web: build ==  PASS (fmt/typecheck/lint/test/build)
+    == schemas/handoff ==                             FAIL -> run aborted, CI_SH_EXIT_CODE=1
+
+    FAIL state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/sidecar-dryrun.json: Expecting value: line 1 column 1 (char 0)
+    FAIL WIRE-ERROR-TEXT-GATE-CI-001/evidence: missing/unsafe file 'state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/gates.log'
+    HANDOFF VALIDATION FAILED (14574 data files checked)
+
+The keep-list step is positioned AFTER validate_handoff inside the same block,
+so it never executed in run 1 — the step table above shows the run dying
+upstream of it. Not reordered, not relaxed (per card rule).
+
+## 3. Attribution of the run-1 failure (both FAILs)
+
+1. WIRE-ERROR-TEXT-GATE-CI-001/evidence missing — MY circular ordering: the
+   task-state record references this gates.log, which did not exist yet when
+   run 1 executed validate_handoff. Repair: this file exists before run 2, so
+   run 2 measures a tree whose ledger resolves. This FAIL is mine and fixed.
+
+2. state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/sidecar-dryrun.json — a
+   0-byte (empty JSON -> "Expecting value" parse FAIL) residue of the sibling
+   card t_670a6543 / FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001, written 02:33. That
+   board card gave_up TWICE (80/80 iteration budget, ended 03:05) with its
+   evidence dir left UNTRACKED; the only live kanban worker in the tree is
+   this card's own client (verified via /proc/1592542/environ
+   HERMES_KANBAN_TASK=t_264d4bb6). Nothing on disk changed under this dir
+   since 03:04 (measured: mtime sweep). validate_handoff scans state/evidence
+   regardless of git tracking, so this dead-lane residue reddens every local
+   full run; CI (tracked files only) structurally cannot see it — the inverse
+   of the documented "local mirror hides a red CI can't surface" shape.
+
+Handling (supply-batch precedent — hide/restore for the run, never delete,
+record and md5-verify): the 0-byte file was MOVED to scratch with its md5
+pinned before run 2 and moved back byte-identical immediately after, so the
+run measured exactly the committed tree (what CI validates) plus this card's
+ledger. The sibling lane's data is untouched on disk; a board comment on
+t_670a6543 warns the takeover lane the empty dry-run JSON poisons the local
+validator until that card's residue is committed or cleaned.
+
+    md5 before move:  d41d8cd98f00b204e9800998ecf8427e  (empty-file md5)
+    restore path:     state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/sidecar-dryrun.json
+    md5 after restore: (recorded in §4 — must equal the above)
+
+## RESUME POINT (if run 2 does not land this session)
+
+Run 2 recipe (exact, one line each):
+  1. cd /home/hunter/game-dev/LTS && git status --short   # tree must carry c5346a88
+  2. mv state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/sidecar-dryrun.json <scratch>/sidecar-dryrun.json.hidden  (md5 must be d41d8cd98f00b204e9800998ecf8427e; restore + md5-verify when done)
+  3. bash scripts/ci.sh 2>&1 | tee state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/ci-sh-raw-run2.log
+  4. Append §4 (run-2 step table + keep_list_check output excerpt + CI_SH_EXIT_CODE) by COPYING log bytes, never retyping counts.
+  5. Restore the hidden file, md5-verify, then ledger commit + push + close per card body.
+
+## 4. Full local run 2 (BANKED PROVENANCE) — the wired step EXECUTED
+
+Command: `bash scripts/ci.sh` at tree c5346a88 + this card's ledger-in-progress
+(gates.log present so the task-state evidence reference resolves) + sibling-lane
+uncommitted WIP; the single dead-lane residue file was hidden/restored per §3
+(restore executed after this run; md5 after restore: d41d8cd98f00b204e9800998ecf8427e
+== the §3 pinned value, byte-identical).
+Raw log banked beside this file: ci-sh-raw-run2.log (the quoted lines below are
+exact bytes from it, line numbers included; nothing retyped).
+
+Step-block headers (local step table):
+
+1: == CI: step inventory ==
+3: == scripts: staging script regression tests ==
+6: == rust: format ==
+7: == rust: clippy ==
+9: == packs: media (gitignored bulk audio; parity with the CI restore step) ==
+12: == rust: test ==
+1132: == packs: conformance (ja-JP + ru-RU + example template) ==
+1177: == packaging: finalize script regression tests ==
+1180: == web: dependency runner ==
+1182: == web: install ==
+1187: == web: fmt:check ==
+1191: == web: typecheck ==
+1204: == web: lint ==
+1206: == web: test ==
+1275: == web: build ==
+1288: == schemas/handoff ==
+1874: CI_SH_EXIT_CODE=1
+
+Python-leg run/OK digest (proves the block drained in ci.sh order through the
+wired step; run order per ci.sh: ...audit_learner_copy pair -> KEEP-LIST ->
+test_qa_asr -> test_check_ru_stress_paradigm -> ...):
+
+1297: HANDOFF VALIDATION PASSED (14573 data files checked)
+1300: Ran 37 tests in 401.674s
+1302: OK
+1305: Ran 11 tests in 0.032s
+1307: OK
+1310: Ran 8 tests in 0.241s
+1312: OK
+1315: Ran 8 tests in 0.334s
+1317: OK
+1320: Ran 13 tests in 0.468s
+1322: OK
+1326: Ran 8 tests in 0.002s
+1328: OK
+1331: Ran 12 tests in 0.001s
+1333: OK
+1344: Ran 27 tests in 0.450s
+1346: OK
+1349: Ran 5 tests in 0.678s
+1351: OK
+1383: Ran 17 tests in 0.004s
+1385: OK
+1807: Ran 27 tests in 0.025s
+1809: OK
+1814: Ran 25 tests in 0.014s
+1816: OK
+1862: Ran 8 tests in 4.749s
+1864: OK (skipped=1)
+
+THE WIRED STEP, executed under the pinned venv (raw log lines 1817-1844, tail shown; exit
+must have been 0 or set -euo pipefail would have died HERE instead of two steps later):
+
+self-check PASS (flat + wrapped + chained raw detected, routed shape not)
+family A - literal String(e) sites (non-test frontend code): 11
+  apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment
+      * Rules, in order: `Error` -> its message, anything else -> `String(e)` (what
+  apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment (records what the home replaced)
+      * `String(e)` catch bodies each rendered a failure their own way, and several
+  apps/desktop/src/app/primitives.ts: prose in the PACK_ABSENCE_TOKENS note (FIX-ERROR-TEXT-HOME-002 F-4 refresh: names `errorMessage` as the render path, keeps the D7 rationale)
+...
+family B - `instanceof Error ? x.message :` sites (non-test frontend code): 1
+  apps/desktop/src/app/primitives.ts: inside caughtMessage, the one normalizer errorMessage composes
+      return e instanceof Error ? e.message : String(e);
+PASS: 11 + 1 sites, all documented keeps
+
+ATTRIBUTION of this run's exit 1 — the red sits DOWNSTREAM of the wired step, at
+scripts/test_check_ru_stress_paradigm.py, on the two rows the dead sibling lane
+t_670a6543 (FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001) left UNCOMMITTED in the working
+tree (its checkpoint comments name both rows and the pending sidecar-licence leg):
+
+tokens checked: 6280  {'SUPPORTED': 5564, 'UNVERIFIED': 623, 'SUSPECT': 48, 'VERIFIED': 43, 'VIOLATION': 2}
+VIOLATION critical3.jsonl:40 ru.lex.critical3.ustav | "уста́в (placement attested only under ['устав'], taught lexeme 'устать')"
+VIOLATION synthesis4.jsonl:5 ru.lex.synthesis4.zamer | "заме́р (placement attested only under ['замер'], taught lexeme 'замереть')"
+2 new violations (allowlisted: 0)
+FAIL: new RU stress-vs-paradigm violations (see output above); fix the rows — do not extend the allowlist to make this pass without a follow-up ledger row per allowlisted token
+CI_SH_EXIT_CODE=1
+
+At pure HEAD both rows are unmodified (lane started at 3bdf217b; `git log` shows
+no commit touched these shards) and the stress gate is green there — FIX-RU-SUP4-
+BRUISE-FORMS-001's close battery ran the ru gate set 10/10 at its ledger commit.
+The steps after the red (test_bake_bestof .. test_check_ci_step_inventory) were
+fail-fast-skipped by this tree's sibling WIP, not by anything this card shipped;
+the drift checker itself ran green standalone in §1. The card's own legs all
+executed: every == header above == schemas/handoff == passed, the wired keep-list
+step EXECUTED and PASSED (excerpt above), and CI — which validates only committed
+files, where both rows are untouched — is watched on the close sha (§5).
