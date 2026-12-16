@@ -3,6 +3,15 @@
   "updated": "2026-12-15",
   "active_task": null,
   "tasks": {
+    "FIX-JA-SUP3-FULLWIDTH-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-15",
+      "notes": "JA hygiene exception (board t_84beddae; owner-authorized class per baa7a1ad; red-unblock only, no new JA content): route (a) DATA FIX on supply draft shard languages/ja-JP/lexicon/supply-2026-12-14-ja3.jsonl row index 100 (ja.lex.sup3.admin.asukii) - dropped JMDict kanji-field fullwidth-latin form 【ＡＣＩＩ】 (no target-script chars; relabel cannot pass lexicon_form_no_target_script, rule checks characters not the script label) and promoted existing katakana アスケー to is_primary. Readings/glosses/notes untouched; audio already baked from reading アスケー (manifest note pre-dated fix) - zero published-pack impact (row not in freeze-published 0.4.18). lint ja-JP 1 warning -> 0 error 0 warning; validate/test/audit-lexicon/check_ja_lexicon(+27 pins)/audit_content_templates/build-aux-lexicon --check all exit 0. Unblocks the lint leg of FIX-CI-DRIFT-GUARD-001 (board t_09358bf1).",
+      "evidence": [
+        "state/evidence/FIX-JA-SUP3-FULLWIDTH-001/gates.log"
+      ]
+    },
     "FIX-ERROR-TEXT-HOME-001": {
       "status": "done",
       "attempts": 1,
@@ -5157,5 +5166,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-14T12:56:38-07:00"
+  "updated_at": "2026-12-15T17:48:22-07:00"
 }

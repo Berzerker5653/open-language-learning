@@ -1,0 +1,61 @@
+# FIX-JA-SUP3-FULLWIDTH-001 gate evidence (2026-12-15)
+
+Scope: hygiene fix unblocking scripts/ci.sh full battery (t_09358bf1 CI-OK leg).
+Route (a) DATA FIX per card, precedent baa7a1ad (owner-authorized JA hygiene
+exception to JA-park directive 2026-12-15). Supply-draft shard only — zero
+published-pack impact (ja 0.4.18 freeze-published as-is; this row is not in it).
+
+## Adjudication
+- Flagged: languages/ja-JP/lexicon/supply-2026-12-14-ja3.jsonl row index 100
+  (1-based line 101) = ja.lex.sup3.admin.asukii, form[0] text "ＡＳＣＩＩ"
+  mislabeled script:"kanji" (it is fullwidth latin, U+FF21 U+FF33 U+FF23 U+FF29 U+FF29).
+- Origin: JMDict 3.6.2 ent_seq 1015920 lists the fullwidth-latin "kanji" element
+  verbatim (tmp/jmdict/jmdict-eng-3.6.2.json id 1015920); the supply generator
+  took the kanji field literally. Known JMDict quirk class.
+- Rule (crates/langpack/src/audit.rs lexicon_form_no_target_script): fires when a
+  form contains no Cyrillic/kana/CJK chars — script label irrelevant, so
+  relabeling cannot pass; the fullwidth form is not a target-script surface form.
+- Audio impact: ZERO. media/manifest.jsonl row for this id baked text "アスキー"
+  (from readings), manifest note already says spoken アスキー instead of written ＡＳＣＩＩ.
+- Fullwidth sweep: row 101 is the ONLY fullwidth-latin form in the ja3 shard;
+  pack-wide lint confirms single warning across all ja-JP lexicon.
+- dist/variants/... copy of the row is a gitignored build artifact — regenerates
+  at next bake; not hand-edited.
+
+## BEFORE — lint languages/ja-JP (reproduced 2026-12-15, this run)
+$ cargo run -q -p lts-langpack-cli -- lint languages/ja-JP
+info[unused_source] sources.jsonl/3: source "commonvoice-ja-27" is not referenced by any content record
+info[unused_source] sources.jsonl/4: source "ai-drafted-kana" is not referenced by any content record
+info[unused_source] sources.jsonl/7: source "kokoro-sherpa-tts" is not referenced by any content record
+warning[lexicon_form_no_target_script] lexicon/supply-2026-12-14-ja3.jsonl/100/forms/0/text: form "ＡＳＣＩＩ" contains no Cyrillic/kana/CJK characters
+lint: 0 error(s), 1 warning(s)
+
+## BEFORE — flagged row (line 101)
+{"id": "ja.lex.sup3.admin.asukii", "status": "draft", "forms": [{"text": "ＡＳＣＩＩ", "script": "kanji", "is_primary": true}, {"text": "アスキー", "script": "katakana", "is_primary": false}], ...}
+
+## FIX (route (a) DATA FIX)
+languages/ja-JP/lexicon/supply-2026-12-14-ja3.jsonl line 101 (row index 100)
+ja.lex.sup3.admin.asukii: dropped form {"text": "ＡＳＣＩＩ", "script": "kanji"}
+(JMDict kanji-field artifact; not a target-script surface form) and promoted
+the existing katakana form アスキー to is_primary. Single row touched; nothing
+else in languages/ja-JP edited. Readings, glosses, sources, notes untouched.
+Audio already baked from reading アスキー (manifest note pre-dated the fix);
+form change has zero audio/surface impact.
+
+## AFTER — lint languages/ja-JP
+$ cargo run -q -p lts-langpack-cli -- lint languages/ja-JP
+lint: 0 error(s), 0 warning(s)   (exit 0; the 3 info[unused_source] rows are pre-existing non-blocking)
+
+## AFTER — full ja-lane gate set (this run, all exit=0)
+validate languages/ja-JP        -> validate(scaffold): 0 error(s), 0 warning(s)
+test languages/ja-JP            -> test: 0 error(s), 0 warning(s)
+audit-lexicon languages/ja-JP   -> audit-lexicon: 0 error(s), 0 warning(s)
+scripts/check_ja_lexicon.py     -> exit 0 (report-only notes pre-existing)
+test_ja_lexicon_check.py        -> Ran 27 tests OK
+tools/audit_content_templates.py languages/ja-JP -> exit 0
+scripts/build-aux-lexicon.py --check -> exit 0 (aux lexicon derives from kaikki, not pack forms)
+JSONL parse: 158 rows OK; fixed row forms [{"text": "アスキー", "script": "katakana", "is_primary": true}], exactly one primary.
+
+## Verdict
+lint ja-JP 0/0 — scripts/ci.sh packs-conformance leg no longer fails fast on
+this warning; unblocks one of the two remaining legs of t_09358bf1.
