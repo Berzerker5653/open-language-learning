@@ -1,0 +1,196 @@
+# REVIEW-FIX-ERROR-TEXT-HOME-002 — reviewer command log (unpiped commands + exit codes)
+# Reviewer: hermes-default (ai-assisted). Date 2026-12-16. Board t_9ceec629.
+# Subject: code 2872cdbb + ledger/evidence 95356221 (both on origin/main).
+# All commands run in /home/hunter/game-dev/LTS at HEAD 6fbbf39d unless noted.
+
+## 1. Successor keep-list checker re-run by the reviewer
+$ python3 state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+self-check PASS (flat + wrapped + chained raw detected, routed shape not)
+family A - literal String(e) sites (non-test frontend code): 11
+  apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment
+      * Rules, in order: `Error` -> its message, anything else -> `String(e)` (what
+  apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment (records what the home replaced)
+      * `String(e)` catch bodies each rendered a failure their own way, and several
+  apps/desktop/src/app/primitives.ts: prose in the PACK_ABSENCE_TOKENS note (FIX-ERROR-TEXT-HOME-002 F-4 refresh: names `errorMessage` as the render path, keeps the D7 rationale)
+      * of the raw `String(e)` a dead end used to print - a dead end with a way out
+  apps/desktop/src/app/primitives.ts: inside caughtMessage, the normalizer the canonical home composes
+      return e instanceof Error ? e.message : String(e);
+  apps/desktop/src/app/serve-probe.ts: control flow on the error text, not a message
+      if (alive && /pairing required/i.test(String(e))) setServeUnpaired(true);
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `perf:asr-skipped:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `walkthrough-error:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      note: `scenario-step:${scen.scenario_id}:error:${String(e)}`,
+  apps/desktop/src/history-screens.tsx: dev-only capture-harness driver: record() feeds the capture script, not the app UI
+      record("boot", String(e));
+  apps/desktop/src/mobile-screens.tsx: dev-only capture-harness driver: report() feeds the capture audit, not the app UI
+      error = String(e);
+  apps/desktop/src/speech-readiness.tsx: prose in a doc comment, not code
+      * means its `String(e)` payloads are already learner-readable. */
+family B - `instanceof Error ? x.message :` sites (non-test frontend code): 1
+  apps/desktop/src/app/primitives.ts: inside caughtMessage, the one normalizer errorMessage composes
+      return e instanceof Error ? e.message : String(e);
+PASS: 11 + 1 sites, all documented keeps
+exit=0
+
+## 2. Parent checker re-run (red BY DESIGN; documented F-4 rewrite; nothing CI-runs it)
+$ python3 state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py
+remaining String(e) sites (non-test frontend code): 11
+  apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment
+      * Rules, in order: `Error` -> its message, anything else -> `String(e)` (what
+  apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment (records what the home replaced)
+      * `String(e)` catch bodies each rendered a failure their own way, and several
+  apps/desktop/src/app/primitives.ts: !! NOT DOCUMENTED
+      * of the raw `String(e)` a dead end used to print — a dead end with a way out
+  apps/desktop/src/app/primitives.ts: !! NOT DOCUMENTED
+      return e instanceof Error ? e.message : String(e);
+  apps/desktop/src/app/serve-probe.ts: control flow on the error text, not a message
+      if (alive && /pairing required/i.test(String(e))) setServeUnpaired(true);
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `perf:asr-skipped:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      await inv("smoke_ack", { note: `walkthrough-error:${String(e)}` });
+  apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner
+      note: `scenario-step:${scen.scenario_id}:error:${String(e)}`,
+  apps/desktop/src/history-screens.tsx: dev-only capture-harness driver: record() feeds the capture script, not the app UI
+      record("boot", String(e));
+  apps/desktop/src/mobile-screens.tsx: dev-only capture-harness driver: report() feeds the capture audit, not the app UI
+      error = String(e);
+  apps/desktop/src/speech-readiness.tsx: prose in a doc comment, not code
+      * means its `String(e)` payloads are already learner-readable. */
+FAIL undocumented raw site: apps/desktop/src/app/primitives.ts: * of the raw `String(e)` a dead end used to print — a dead end with a way out
+FAIL undocumented raw site: apps/desktop/src/app/primitives.ts: return e instanceof Error ? e.message : String(e);
+FAIL stale keep (already converted, prune it): apps/desktop/src/app/primitives.ts: * Every route renders its failure through `String(e)`, so translating once at
+FAIL stale keep (already converted, prune it): apps/desktop/src/app/primitives.ts: const message = e instanceof Error ? e.message : String(e);
+exit=1
+
+## 3. CI step enumerations reference ONLY the successor
+$ grep -rn keep_list_check .github/workflows/ci.yml scripts/ci.sh
+.github/workflows/ci.yml:438:      - run: python state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+scripts/ci.sh:182:"$VENV/bin/python" state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+exit=0
+
+## 4. Nothing anywhere else executes the parent checker (only prose/evidence refs)
+$ git grep -n "FIX-ERROR-TEXT-HOME-001/keep_list_check" HEAD
+HEAD:state/evidence/FIX-ERROR-TEXT-HOME-001/gates.log:19:    $ python3 state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py; echo "exit=$?"
+HEAD:state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py:12:state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py
+HEAD:state/evidence/FIX-ERROR-TEXT-HOME-002/gates.log:80:9. `python3 state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py` → **exit 1**,
+HEAD:state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py:4:Successor to `state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py`, which is
+HEAD:state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verdicts.md:136:`state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py` (or its successor) to grep the
+HEAD:state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verify.log:38: .../FIX-ERROR-TEXT-HOME-001/keep_list_check.py     | 121 +++++++++++++++++++++
+HEAD:state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verify.log:80:$ python3 state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py
+HEAD:state/notes/FIX-ERROR-TEXT-HOME-001.md:62:`state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py` (PASS: 11 sites, all documented).
+HEAD:state/notes/WIRE-ERROR-TEXT-GATE-CI-001.md:9:  checker `state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py` is immutable
+HEAD:state/task-state.json:64:        "state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py",
+HEAD:state/task-state.json:5281:      "notes": "CLOSED 2026-12-16 run 1 (board t_264d4bb6; code c5346a88, ledger+evidence this commit). Follow-up to FIX-ERROR-TEXT-HOME-002: its successor keep-list gate state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py was run by hand only, the same pinned-but-never-executed class FIX-CI-DRIFT-GUARD-001 closed for python test files. Wired into BOTH enumerations per the card decision: scripts/ci.sh gets a pinned-venv step in the schemas/handoff block right after the audit_learner_copy pair, .github/workflows/ci.yml mirrors it at the same position in the schemas job; a non-zero exit fails the run in both (set -euo pipefail / per-step job). Successor only - the immutable parent checker state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py stays unwired (red by design since finding F-4 rewrote its pinned comment line). Registered ready at run start per the card, flipped done at this close. Gates: check_ci_step_inventory.py drift 0 (36 CI steps / 34 local - the delta is the two reasoned CI_ONLY_STEPS allow-list entries), its 9 pin tests OK, gate exit 0 (11 String(e) + 1 message-family sites, all documented keeps); one full local bash scripts/ci.sh run banked in state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/gates.log: every step green through the wired step (its pinned venv output PASS: 11 + 1 sites in the banked step table); the runner's own exit 1 sits two steps downstream on the gave_up sibling lane t_670a6543's UNCOMMITTED ustav/zamer lexicon rows (2 stress-paradigm VIOLATIONs) - attributed in gates.log SS4, at pure HEAD those rows are unmodified and the gate is green. No publish, no tag, no version bump, zero apps/ product-code change.",
+exit=0
+
+## 5. Independent recount (different algorithm: git diff hunk-pair Python parse, occurrence counts)
+$ python3 state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-002/reviewer_recount.py
+[OK ] base String(e) lines at 787b7b36: measured 100, claimed 100
+[info] base String(e) OCCURRENCES (independent measure): 100
+[OK ] removed String(e) occurrences: measured 91, claimed 91
+[OK ] added errorMessage( CALL occurrences (definition line excluded): measured 92, claimed 92
+[info] definition line(s) excluded: ['apps/desktop/src/app/primitives.ts']
+[OK ] per-file removed==added on every converted file: measured True, claimed True
+[info] per-file pairs sorted: [(19, 19), (7, 7), (2, 2), (2, 2), (11, 11), (16, 16), (5, 5), (8, 8), (8, 8), (3, 3), (6, 6), (4, 4), (0, 1)]
+[info] files with added calls but ZERO removals: {'apps/desktop/src/onboarding.tsx': 1}
+[OK ] 2872cdbb: remaining String(e) lines: measured 11, claimed 11
+[OK ] 2872cdbb: code / comment split: measured (7, 4), claimed (7, 4)
+[OK ] 2872cdbb: primitives.ts contribution: measured 4, claimed 4
+[OK ] 95356221: remaining String(e) lines: measured 11, claimed 11
+[OK ] 95356221: code / comment split: measured (7, 4), claimed (7, 4)
+[OK ] 95356221: primitives.ts contribution: measured 4, claimed 4
+[OK ] HEAD: remaining String(e) lines: measured 11, claimed 11
+[OK ] HEAD: code / comment split: measured (7, 4), claimed (7, 4)
+[OK ] HEAD: primitives.ts contribution: measured 4, claimed 4
+
+RECOUNT CLEAN
+exit=0
+
+## 6. Gate attack in a throwaway git worktree at HEAD (live tree never planted)
+$ python3 state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-002/gate_probes.py
+worktree: /home/hunter/.hermes/cache/scratch/review-feth2-gate-probes-wt @ 6fbbf39d1b9daad1024a6aa8f2b637426ab80cb4
+
+probe                                                                   rc  result
+P1 prettier-WRAPPED ternary (charter: must be caught)                    1  gate RED (as-expected) | FAIL undocumented raw site: apps/desktop/src/probe-a.tsx: ? e.message
+P2 chained e.message.slice(0, 40) (charter: must be caught)              1  gate RED (as-expected) | FAIL undocumented raw site: apps/desktop/src/probe-b.tsx: setX(e instanceof Erro
+P3 String(e) inside a template on its own line (charter: caught by line grep)   1  gate RED (as-expected) | FAIL undocumented raw site: apps/desktop/src/probe-c.tsx: String(e)
+P4 routed errorMessage(e) sanity (charter: must NOT false-positive)      0  gate GREEN (as-expected)
+P5 guard-clause raw .message — NOT a ternary (reviewer evasion)          0  gate GREEN (as-expected)
+P6 String(err) — literal variable name `e` hardcoded (reviewer evasion)   0  gate GREEN (as-expected)
+P7 duplicate of the pinned keep line inside primitives.ts — set dedup (reviewer evasion)   0  gate GREEN (as-expected)
+
+post-cleanup checker rc=0 (PASS: 11 + 1 sites, all documented keeps)
+worktree restored clean: True
+exit=0
+
+## 7. Lane-tier gates re-run by the reviewer at HEAD
+$ (cd apps/desktop && npx tsc --noEmit)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+exit=0
+$ (cd apps/desktop && npx eslint src/app/primitives.ts src/app/error-message.test.ts src/settings.tsx)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/app/primitives.ts src/app/error-message.test.ts src/settings.tsx
+exit=0
+$ (cd apps/desktop && npx prettier --check src/app/primitives.ts src/app/error-message.test.ts src/settings.tsx)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/app/primitives.ts src/app/error-message.test.ts src/settings.tsx
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+$ (cd apps/desktop && npx vitest run src/app/error-message.test.ts src/settings.test.tsx)
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  04:38:36
+   Duration  239ms (transform 46%, tests 34%, import 17%, worker 2%)
+
+exit=0
+$ (cd apps/desktop && npx vitest run)   # full desktop suite, one checkpoint
+      Tests  756 passed (756)
+   Start at  04:38:37
+   Duration  9.47s (tests 43%, transform 28%, environment 17%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 6.76s · 54% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+pipeline_status=0
+banked copy: state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-002/vitest-rerun.log (same run)
+exit=0
+
+## 8. Ledger hygiene (task-state + ROADMAP + KANBAN)
+$ python3 - (in-line check)
+active_task: None
+in_progress tasks: []
+FIX-ERROR-TEXT-HOME-002 status: done | updated: 2026-12-16 | attempts: 1
+evidence path exists: True state/evidence/FIX-ERROR-TEXT-HOME-002/gates.log
+evidence path exists: True state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+evidence path exists: True state/notes/FIX-ERROR-TEXT-HOME-002.md
+exit=0
+$ grep -c "FIX-ERROR-TEXT-HOME-002" tasks/KANBAN.md tasks/ROADMAP.yaml
+tasks/KANBAN.md:5
+tasks/ROADMAP.yaml:6
+exit=0
+
+## 9. validate_handoff after the ledger flip (re-run by the reviewer)
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN task-state: optional task FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION FAILED (14574 data files checked)
+VALIDATE_RC=1
+VALIDATE_RC=1
+
+NOTE on §9: the FAIL above is the known sibling-lane tree pollution — the gave_up lane
+t_670a6543 leaves an UNTRACKED 0-byte state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/sidecar-dryrun.json
+in the shared live tree (already attributed in state/evidence/WIRE-ERROR-TEXT-GATE-CI-001/gates.log).
+On a clean detached worktree at HEAD 6fbbf39d the same command passes:
+$ (worktree at HEAD) python3 tools/validate_handoff.py --require-explicit-ledger-records
+  HANDOFF VALIDATION PASSED / exit=0  (clean-tree check: REAL_RC=0 — see verdicts.md)
