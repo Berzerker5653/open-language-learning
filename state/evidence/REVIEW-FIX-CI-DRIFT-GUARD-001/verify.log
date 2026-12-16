@@ -1,0 +1,82 @@
+REVIEW-FIX-CI-DRIFT-GUARD-001 — reviewer verification transcript (2026-12-16, hermes-default)
+Repo /home/hunter/game-dev/LTS, review run at HEAD 05eb3937. All outputs verbatim from the
+commands as run; scratch probes under ~/.hermes/cache/scratch/review-cidrift-wt (removed after).
+Tool versions: prettier 3.9.9, eslint v10.12.0.
+
+[0] Subject + provenance
+$ git show --stat b77a7216
+  fix(ci): ignore the versioned local venv + editor-hook cache in prettier/eslint [FIX-CI-DRIFT-GUARD-001]
+   .gitignore |3 +++   .prettierignore |6 ++++++   eslint.config.js |4 ++++   (13 insertions, 0 deletions)
+$ git show --stat 4963ce59
+  ledger(FIX-CI-DRIFT-GUARD-001): close — full battery CI OK + CI step-table proof  (6 files, evidence+ledger only)
+$ git merge-base --is-ancestor b77a7216 origin/main  -> true
+$ git merge-base --is-ancestor 4963ce59 origin/main  -> true   (pushed by a sibling lane's push; no push by reviewer)
+
+[1] AXES A — measurements
+$ grep -n -iE "venv|impeccable" .gitignore
+  47:.venv/    50:.venv-*/                     (old name STILL PRESENT + new wildcard)
+$ cat -n .prettierignore | grep -nE "venv|impeccable"  ->  .venv(4)  .venv-ci(5)  .venv-*(10)  .impeccable/(11)
+$ sed -n '1,40p' eslint.config.js                     ->  .venv/**(10)  .venv-*/**(13)  **/.impeccable/**(14)
+$ grep -n venv scripts/ci.sh | head                   ->  140:VENV=".venv-py${LTS_CI_PY_PIN//./}"   (name generated from CI pin at ci.yml:python-version)
+$ git log --oneline -S 'VENV=".venv-py' -- scripts/ci.sh   -> d938b1d3 (same card, the rename commit)
+$ git show --stat d938b1d3 | grep -E "\.gitignore|\.prettierignore|eslint"   -> (empty)  [N-2 drift window inside the card]
+$ grep -rn -E "(^|[^.a-zA-Z0-9-])\.venv(/|[^-]|$)" scripts/ tools/ docs/ --exclude-dir=.git | grep -v venv-py
+  scripts/qa-audit.sh:21,29,42   "$repo/.venv/bin/python"          <-- OLD NAME STILL LIVE CALL SITES
+  scripts/qa-segments.README.md:11  .venv/bin/python scripts/qa-segments.py ...
+  scripts/qa-segments.py:18         (docstring)  .venv/bin/python scripts/qa-segments.py ...
+  (remaining hits are ~/.venvs/* home venvs - out of scope)                          [A3: sweep premise corrected]
+$ ls -d .venv* .impeccable            ->  .venv   .venv-py312   (no .impeccable on disk; editor tool cache, observed at packages/ui/.impeccable in parent gates.log [11])
+$ git ls-files | grep -E "(^|/)\.venv-[^/]*(/|$)|(^|/)\.impeccable(/|$)"   -> (zero matches)   [no tracked file leaves formatter/linter view]
+$ grep -m4 -E "\.venv|site-packages" state/evidence/FIX-CI-DRIFT-GUARD-001/ci-local-attempt-ci003-fmtred.log
+  [warn] .venv-py312/lib/python3.12/site-packages/jsonschema/benchmarks/issue232/issue.json
+  [warn] .venv-py312/lib/python3.12/site-packages/pip/_vendor/bom.cdx.json
+  [warn] .venv-py312/lib/python3.12/site-packages/pip/_vendor/urllib3/contrib/emscripten/emscripten_fetch_worker.js
+  [warn] .venv-py312/lib/python3.12/site-packages/pymorphy3_dicts_ru/data/grammemes.json     [pre-fix red class = what b77a7216 closes]
+
+[2] AXES B — gate re-runs at HEAD
+$ pnpm fmt:check        (live tree, real .venv + .venv-py312 present on disk)
+  $ prettier --check .
+  Checking formatting...
+  All matched files use Prettier code style!
+  exit=0   (real 0m6.885s)
+$ .venv-py312/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+  WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record   (pre-existing, unrelated)
+  HANDOFF VALIDATION PASSED (14543 data files checked)
+  exit=0
+$ gh api repos/Berzerker5653/open-language-learning/actions/runs/49735057893/jobs \
+    --jq '.jobs[]|select(.name|test("schemas"))|.steps[]|"step \(.number): \(.conclusion // .status)"' | uniq -c
+  38 success      [ledger claim "steps 1-35 ALL executed" re-verified live: 38/38 success, zero skipped]
+$ tail -4 state/evidence/FIX-CI-DRIFT-GUARD-001/ci-local-postfix.log
+  CI OK
+  CI_SH_EXIT=0
+
+[3] AXES B — load-bearing probes (scratch worktree HEAD 05eb3937 ONLY; live configs untouched)
+$ git worktree add --detach ~/.hermes/cache/scratch/review-cidrift-wt HEAD ; ln -s <main>/node_modules node_modules
+probes planted: .venv-py312/lib/python3.12/site-packages/probepkg/{data.json,probe.js} + .impeccable/cache.js
+  (data.json misformatted; probe.js `var unusedProbe = 1` = prettier violation + eslint no-unused-vars error; cache.js same)
+
+$ PROBE A: prettier --check .   (as-is)                       -> exit=0  ("All matched files use Prettier code style!", probes ignored)
+$ PROBE B: prettier --check .   (.venv-* + .impeccable/ lines removed from .prettierignore ONLY)
+  -> exit=1   [warn] .impeccable/cache.js
+  (probepkg NOT flagged here -> prettier also honors .gitignore by default; see N-3)
+$ PROBE C: prettier --check .   (.venv-*/ from .gitignore AND .venv-* from .prettierignore removed = exact pre-fix state for the class)
+  -> exit=1
+  [warn] .venv-py312/lib/python3.12/site-packages/probepkg/data.json
+  [warn] .venv-py312/lib/python3.12/site-packages/probepkg/probe.js
+$ PROBE D: eslint .             (as-is)                       -> exit=0  (repo lint baseline green at HEAD; probes ignored)
+$ PROBE E: eslint .             (.venv-*/** + **/.impeccable/** removed from eslint.config.js; gitignore venv line already removed in C = pre-fix state)
+  -> exit=1,  3 problems (3 errors, 0 warnings), files named:
+     .impeccable/cache.js
+     .venv-py312/lib/python3.12/site-packages/probepkg/probe.js
+$ git checkout -- .gitignore .prettierignore eslint.config.js   (worktree)  -> clean (only untracked probes + node_modules symlink remain)
+$ git status --short .gitignore .prettierignore eslint.config.js   (MAIN TREE)  -> (empty)  [live config never weakened]
+$ eslint --version -> v10.12.0 ; prettier --version -> 3.9.9
+Worktree + probes + /tmp scratch logs removed after evidence capture.
+
+[4] Parent-evidence cross-reads
+state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log [11] root-cause + repair paragraph: matches b77a7216's exact 5 lines;
+  observed trigger path packages/ui/.impeccable/hook.cache.json -> covered by .prettierignore `.impeccable/` (any depth) + eslint `**/.impeccable/**`.
+gates.log [12] CI step-table proof: live gh re-check consistent (see above).
+gates.log [13] gate-integrity: b77a7216 names its gate-file set; ci.sh/ci.yml/checker untouched by it (git show confirms).
+state/task-state.json tasks.FIX-CI-DRIFT-GUARD-001: status done, attempts 3, all 6 evidence paths exist.
+tasks/KANBAN.md:122 done-row present.
