@@ -1,0 +1,458 @@
+{
+ "очень": {
+  "lemma": "очень",
+  "role": "supply",
+  "table_positions": [
+   [
+    1
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Ь.txt",
+    "line": 1607,
+    "headword_token": "о́чень",
+    "headword_acute_pos1": 1,
+    "acute_matches_table": true,
+    "full_line": "о́чень н"
+   }
+  ]
+ },
+ "каждый": {
+  "lemma": "каждый",
+  "role": "supply",
+  "table_positions": [
+   [
+    2
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 10215,
+    "headword_token": "ка́ждый",
+    "headword_acute_pos1": 2,
+    "acute_matches_table": true,
+    "full_line": "ка́ждый мс-п <п 1a>; _сочетается только с сущ. в ед. числе_ (ка́ждый де́нь), _с_ pluralia tantum (_см. стр. 5_; ка́ждые су́тки) _и с группами из числ. и сущ._ (ка́ждые три́ дня́); мс, _склоняется как_ мо ед. _от мс-п_ ка́ждый"
+   }
+  ]
+ },
+ "который": {
+  "lemma": "который",
+  "role": "supply",
+  "table_positions": [
+   [
+    4
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 22056,
+    "headword_token": "кото́рый",
+    "headword_acute_pos1": 4,
+    "acute_matches_table": true,
+    "full_line": "кото́рый мс-п <п 1a>"
+   }
+  ]
+ },
+ "пройти": {
+  "lemma": "пройти",
+  "role": "supply",
+  "table_positions": [
+   [
+    6
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/И.txt",
+    "line": 60,
+    "headword_token": "пройти́",
+    "headword_acute_pos1": 6,
+    "acute_matches_table": true,
+    "full_line": "пройти́ св, _спряж. см._ найти́"
+   }
+  ]
+ },
+ "однажды": {
+  "lemma": "однажды",
+  "role": "supply",
+  "table_positions": [
+   [
+    4
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Ы.txt",
+    "line": 36,
+    "headword_token": "одна́жды",
+    "headword_acute_pos1": 4,
+    "acute_matches_table": true,
+    "full_line": "одна́жды н"
+   }
+  ]
+ },
+ "теперь": {
+  "lemma": "теперь",
+  "role": "supply",
+  "table_positions": [
+   [
+    4
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Ь.txt",
+    "line": 1834,
+    "headword_token": "тепе́рь",
+    "headword_acute_pos1": 4,
+    "acute_matches_table": true,
+    "full_line": "тепе́рь н"
+   }
+  ]
+ },
+ "стоять": {
+  "lemma": "стоять",
+  "role": "supply",
+  "table_positions": [
+   [
+    4
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/Ь.txt",
+    "line": 19245,
+    "headword_token": "стоя́ть",
+    "headword_acute_pos1": 4,
+    "acute_matches_table": true,
+    "full_line": "стоя́ть нсв нп 5b △ _деепр._ сто́я"
+   }
+  ]
+ },
+ "второй": {
+  "lemma": "второй",
+  "role": "supply",
+  "table_positions": [
+   [
+    5
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 7840,
+    "headword_token": "второ́й",
+    "headword_acute_pos1": 5,
+    "acute_matches_table": true,
+    "full_line": "второ́й числ.-п <п 1b>"
+   }
+  ]
+ },
+ "принести": {
+  "lemma": "принести",
+  "role": "supply",
+  "table_positions": [
+   [
+    8
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/И.txt",
+    "line": 183,
+    "headword_token": "принести́",
+    "headword_acute_pos1": 8,
+    "acute_matches_table": true,
+    "full_line": "принести́ св 7b/b (-с-)⑨, ё ◑приноси́ть"
+   }
+  ]
+ },
+ "начаться": {
+  "lemma": "начаться",
+  "role": "supply",
+  "table_positions": [
+   [
+    4
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/Я.txt",
+    "line": 3801,
+    "headword_token": "нача́ться",
+    "headword_acute_pos1": 4,
+    "acute_matches_table": true,
+    "full_line": "нача́ться св 14b/b (-н-) △ _прош. м_ начался́ ◑II(начина́ться)"
+   }
+  ]
+ },
+ "сидеть": {
+  "lemma": "сидеть",
+  "role": "supply",
+  "table_positions": [
+   [
+    4
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/Ь.txt",
+    "line": 11307,
+    "headword_token": "сиде́ть",
+    "headword_acute_pos1": 4,
+    "acute_matches_table": true,
+    "full_line": "сиде́ть нсв нп 5b △ _деепр._ си́дя"
+   }
+  ]
+ },
+ "предложить": {
+  "lemma": "предложить",
+  "role": "supply",
+  "table_positions": [
+   [
+    8
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/Ь.txt",
+    "line": 13152,
+    "headword_token": "предложи́ть",
+    "headword_acute_pos1": 8,
+    "acute_matches_table": true,
+    "full_line": "предложи́ть св 4c ◑II(предлага́ть)"
+   }
+  ]
+ },
+ "мочь": {
+  "lemma": "мочь",
+  "role": "supply",
+  "table_positions": [
+   [
+    2
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Ь.txt",
+    "line": 5480,
+    "headword_token": "мочь",
+    "headword_acute_pos1": null,
+    "acute_matches_table": false,
+    "full_line": "1/мочь ж 8a: во всю́ мо́чь; что́ е́сть мо́чи; изо все́й мо́чи; мо́чи не́т"
+   },
+   {
+    "file": "Глаголы/Ь.txt",
+    "line": 19586,
+    "headword_token": "мочь",
+    "headword_acute_pos1": null,
+    "acute_matches_table": false,
+    "full_line": "2/мочь нсв нп 8c/b (-г-)"
+   }
+  ]
+ },
+ "первый": {
+  "lemma": "первый",
+  "role": "supply",
+  "table_positions": [
+   [
+    2
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 10182,
+    "headword_token": "пе́рвый",
+    "headword_acute_pos1": 2,
+    "acute_matches_table": true,
+    "full_line": "пе́рвый числ.-п <п 1a>"
+   }
+  ]
+ },
+ "громкий": {
+  "lemma": "громкий",
+  "role": "supply",
+  "table_positions": [
+   [
+    3
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 524,
+    "headword_token": "гро́мкий",
+    "headword_acute_pos1": 3,
+    "acute_matches_table": true,
+    "full_line": "гро́мкий п 3*a/c"
+   }
+  ]
+ },
+ "лежать": {
+  "lemma": "лежать",
+  "role": "supply",
+  "table_positions": [
+   [
+    4
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/Ь.txt",
+    "line": 7509,
+    "headword_token": "лежа́ть",
+    "headword_acute_pos1": 4,
+    "acute_matches_table": true,
+    "full_line": "лежа́ть нсв нп 5b, ё △ _деепр._ лёжа"
+   }
+  ]
+ },
+ "другой": {
+  "lemma": "другой",
+  "role": "supply",
+  "table_positions": [
+   [
+    5
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 7058,
+    "headword_token": "друго́й",
+    "headword_acute_pos1": 5,
+    "acute_matches_table": true,
+    "full_line": "друго́й мс-п <п 3b>; мо"
+   }
+  ]
+ },
+ "долгий": {
+  "lemma": "долгий",
+  "role": "supply",
+  "table_positions": [
+   [
+    2
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 219,
+    "headword_token": "до́лгий",
+    "headword_acute_pos1": 2,
+    "acute_matches_table": true,
+    "full_line": "до́лгий п 3*a/c △ _сравн._ до́льше"
+   }
+  ]
+ },
+ "настоящий": {
+  "lemma": "настоящий",
+  "role": "supply",
+  "table_positions": [
+   [
+    6
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Й.txt",
+    "line": 6431,
+    "headword_token": "настоя́щий",
+    "headword_acute_pos1": 6,
+    "acute_matches_table": true,
+    "full_line": "настоя́щий п 4a"
+   }
+  ]
+ },
+ "много": {
+  "lemma": "много",
+  "role": "supply",
+  "table_positions": [
+   [
+    3
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/О.txt",
+    "line": 1258,
+    "headword_token": "мно́го",
+    "headword_acute_pos1": 3,
+    "acute_matches_table": true,
+    "full_line": "мно́го н; предик.; числ., _Р., П._ мно́г|их, _Д._ -им, _Т._ -ими, _В.=И._ (_косв. формы употребляются только с названиями предметов, поддающихся счету_) ✧ по мно́гу [//по мно́го] дне́й _и т. п._"
+   }
+  ]
+ },
+ "тот": {
+  "lemma": "тот",
+  "role": "blocked",
+  "table_positions": null,
+  "lines": [
+   {
+    "file": "Нарицательные/Т.txt",
+    "line": 1916,
+    "headword_token": "тот",
+    "headword_acute_pos1": null,
+    "acute_matches_table": false,
+    "full_line": "тот мс-п 1b △ _основа косв. форм_ т-; _мн._ те, тех, тем; _Т. ед. м, с_ тем; _см. также стр. 62_"
+   }
+  ]
+ },
+ "жизнь": {
+  "lemma": "жизнь",
+  "role": "blocked",
+  "table_positions": [
+   [
+    2
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Нарицательные/Ь.txt",
+    "line": 1620,
+    "headword_token": "жизнь",
+    "headword_acute_pos1": null,
+    "acute_matches_table": false,
+    "full_line": "жизнь ж 8a"
+   }
+  ]
+ },
+ "рейс": {
+  "lemma": "рейс",
+  "role": "blocked",
+  "table_positions": null,
+  "lines": [
+   {
+    "file": "Нарицательные/С.txt",
+    "line": 282,
+    "headword_token": "рейс",
+    "headword_acute_pos1": null,
+    "acute_matches_table": false,
+    "full_line": "1-2/рейс м 1a"
+   }
+  ]
+ },
+ "прийтись": {
+  "lemma": "прийтись",
+  "role": "deferred",
+  "table_positions": [
+   [
+    6
+   ]
+  ],
+  "lines": [
+   {
+    "file": "Глаголы/Ь.txt",
+    "line": 7,
+    "headword_token": "прийти́сь",
+    "headword_acute_pos1": 6,
+    "acute_matches_table": true,
+    "full_line": "прийти́сь св △b/b⑨: _буд._ прид|у́сь, -ётся; _прош._ при|шёлся, -шла́сь, -ше́дшийся ◑приходи́ться"
+   }
+  ]
+ }
+}

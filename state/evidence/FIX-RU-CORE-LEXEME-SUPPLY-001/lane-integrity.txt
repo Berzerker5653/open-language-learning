@@ -1,0 +1,30 @@
+SHARD rows: 19
+  ru.lex.sup5.dolgii: pos=adjective primary=['долгий'] nforms=19 reading='до́лгий'
+  ru.lex.sup5.drugoy: pos=pronoun primary=['другой'] nforms=12 reading='друго́й'
+  ru.lex.sup5.gromkiy: pos=adjective primary=['громкий'] nforms=32 reading='гро́мкий'
+  ru.lex.sup5.kazhdy: pos=pronoun primary=['каждый'] nforms=13 reading='ка́ждый'
+  ru.lex.sup5.kotoryy: pos=pronoun primary=['который'] nforms=12 reading='кото́рый'
+  ru.lex.sup5.lezhat: pos=verb primary=['лежать'] nforms=41 reading='лежа́ть'
+  ru.lex.sup5.mnogo: pos=adverb primary=['много'] nforms=1 reading='мно́го'
+  ru.lex.sup5.nachatsya: pos=verb primary=['начаться'] nforms=28 reading='нача́ться'
+  ru.lex.sup5.nastoyashchii: pos=adjective primary=['настоящий'] nforms=17 reading='настоя́щий'
+  ru.lex.sup5.ochen: pos=adverb primary=['очень'] nforms=1 reading='о́чень'
+  ru.lex.sup5.odnazhdy: pos=adverb primary=['однажды'] nforms=1 reading='одна́жды'
+  ru.lex.sup5.pervyy: pos=adjective primary=['первый'] nforms=39 reading='пе́рвый'
+  ru.lex.sup5.predlozhit: pos=verb primary=['предложить'] nforms=45 reading='предложи́ть'
+  ru.lex.sup5.prinesti: pos=verb primary=['принести'] nforms=46 reading='принести́'
+  ru.lex.sup5.proiti: pos=verb primary=['пройти'] nforms=46 reading='пройти́'
+  ru.lex.sup5.sidet: pos=verb primary=['сидеть'] nforms=41 reading='сиде́ть'
+  ru.lex.sup5.stoyat: pos=verb primary=['стоять'] nforms=42 reading='стоя́ть'
+  ru.lex.sup5.teper: pos=adverb primary=['теперь'] nforms=1 reading='тепе́рь'
+  ru.lex.sup5.vtoroy: pos=adjective primary=['второй'] nforms=11 reading='второ́й'
+
+MANIFEST sup5 rows: 19
+manifest+wav verified OK: 19/19
+
+WORDS sup5 rows: 19
+
+ORPHAN sup5 wavs on disk: none
+
+PLANNED-but-MISSING from shard: ['moch']
+UNPLANNED in shard: []

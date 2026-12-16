@@ -1,0 +1,4 @@
+ru.lex.sup5.pervyy
+ru.lex.sup5.kazhdy
+ru.lex.sup5.lezhat
+ru.lex.sup5.teper

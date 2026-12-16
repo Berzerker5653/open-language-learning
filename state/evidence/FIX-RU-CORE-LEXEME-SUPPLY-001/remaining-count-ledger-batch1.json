@@ -1,0 +1,276 @@
+{
+  "card": "FIX-RU-CORE-LEXEME-SUPPLY-001",
+  "board_task": "t_60469cdb",
+  "batch": "supply-2026-12-16-ru5 (batch 1)",
+  "pre_census": "state/evidence/FIX-RU-FUNCTION-WORD-COVERAGE-001/census-head.json",
+  "post_census": "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-001/census-post-batch1.json",
+  "open_class_lane": {
+    "pre": {
+      "types": 319,
+      "tokens": 419
+    },
+    "post": {
+      "types": 269,
+      "tokens": 312
+    },
+    "drop": {
+      "types": 50,
+      "tokens": 107
+    }
+  },
+  "per_lemma": [
+    {
+      "lemma": "очень",
+      "pre_types": 1,
+      "pre_tokens": 14,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "очень"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "каждый",
+      "pre_types": 4,
+      "pre_tokens": 10,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "каждая",
+        "каждого",
+        "каждой",
+        "каждый"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "который",
+      "pre_types": 4,
+      "pre_tokens": 7,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "которая",
+        "которого",
+        "которую",
+        "который"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "пройти",
+      "pre_types": 4,
+      "pre_tokens": 7,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "прошла",
+        "прошли",
+        "прошло",
+        "прошёл"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "однажды",
+      "pre_types": 1,
+      "pre_tokens": 6,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "однажды"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "теперь",
+      "pre_types": 1,
+      "pre_tokens": 6,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "теперь"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "стоять",
+      "pre_types": 3,
+      "pre_tokens": 6,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "стоял",
+        "стояла",
+        "стояли"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "второй",
+      "pre_types": 2,
+      "pre_tokens": 5,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "второго",
+        "второй"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "принести",
+      "pre_types": 3,
+      "pre_tokens": 5,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "принесла",
+        "принесли",
+        "принёс"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "начаться",
+      "pre_types": 3,
+      "pre_tokens": 5,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "началась",
+        "началось",
+        "начался"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "сидеть",
+      "pre_types": 4,
+      "pre_tokens": 5,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "сидела",
+        "сидели",
+        "сидеть",
+        "сидит"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "предложить",
+      "pre_types": 1,
+      "pre_tokens": 4,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "предложил"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "мочь",
+      "pre_types": 2,
+      "pre_tokens": 4,
+      "post_types": 2,
+      "post_tokens": 4,
+      "surfaces_taught": [],
+      "surfaces_remaining": [
+        "мог",
+        "может"
+      ]
+    },
+    {
+      "lemma": "первый",
+      "pre_types": 2,
+      "pre_tokens": 4,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "первое",
+        "первый"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "громкий",
+      "pre_types": 3,
+      "pre_tokens": 4,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "громкая",
+        "громкой",
+        "громче"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "лежать",
+      "pre_types": 3,
+      "pre_tokens": 4,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "лежал",
+        "лежала",
+        "лежали"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "другой",
+      "pre_types": 2,
+      "pre_tokens": 4,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "другие",
+        "другой"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "долгий",
+      "pre_types": 4,
+      "pre_tokens": 4,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "долгая",
+        "долгий",
+        "долгое",
+        "долгой"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "настоящий",
+      "pre_types": 4,
+      "pre_tokens": 4,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "настоящее",
+        "настоящим",
+        "настоящими",
+        "настоящую"
+      ],
+      "surfaces_remaining": []
+    },
+    {
+      "lemma": "много",
+      "pre_types": 1,
+      "pre_tokens": 3,
+      "post_types": 0,
+      "post_tokens": 0,
+      "surfaces_taught": [
+        "много"
+      ],
+      "surfaces_remaining": []
+    }
+  ],
+  "non_batch1_changes": []
+}

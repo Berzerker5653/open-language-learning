@@ -1,0 +1,23 @@
+ochen: AMBIG_MATCH pos=1 letter_is_expected=True cluster='o' ipa='ˈotʃʲin'
+kazhdy: AMBIG_MATCH pos=2 letter_is_expected=True cluster='ɑ' ipa='kˈɑʒdyj'
+kotoryy: AMBIG_MATCH pos=2 letter_is_expected=True cluster='o' ipa='kʌtˈoryj'
+proiti: AMBIG_MATCH pos=6 letter_is_expected=True cluster='ɪ' ipa='prʌjtʲˈɪ'
+odnazhdy: AMBIG_MATCH pos=4 letter_is_expected=True cluster='ɑ' ipa='ʌdnˈɑʒdy'
+teper: AMBIG_MATCH pos=2 letter_is_expected=True cluster='e' ipa='tʲipʲˈerɪ^'
+stoyat: AMBIG_MATCH pos=4 letter_is_expected=True cluster='a' ipa='stʌˈjatʲ'
+vtoroy: AMBIG_MATCH pos=3 letter_is_expected=True cluster='o' ipa='ftʌrˈoj'
+prinesti: AMBIG_MATCH pos=3 letter_is_expected=True cluster='ɪ' ipa='prʲinʲisʲtʲˈɪ'
+nachatsya: AMBIG_MATCH pos=2 letter_is_expected=True cluster='ɑ' ipa='natʃʲˈɑtsˌʌ'
+sidet: AMBIG_MATCH pos=4 letter_is_expected=True cluster='e' ipa='sʲidʲˈetʲ'
+predlozhit: MISMATCH pos=8 letter_is_expected=False cluster='y' ipa='prʲidɭʌʒˈytʲ'
+pervyy: AMBIG_MATCH pos=2 letter_is_expected=True cluster='e' ipa='pʲˈervyj'
+gromkiy: AMBIG_MATCH pos=3 letter_is_expected=True cluster='o' ipa='ɡrˈomkʲij'
+lezhat: AMBIG_MATCH pos=4 letter_is_expected=True cluster='ɑ' ipa='ɭʲiʒˈɑtʲ'
+drugoy: AMBIG_MATCH pos=5 letter_is_expected=True cluster='o' ipa='druɡˈoj'
+dolgii: AMBIG_MATCH pos=2 letter_is_expected=True cluster='o' ipa='dˈoɭɡʲij'
+nastoyashchii: AMBIG_MATCH pos=6 letter_is_expected=True cluster='a' ipa='nʌstʌˈjaɕij'
+mnogo: AMBIG_MATCH pos=3 letter_is_expected=True cluster='o' ipa='mnˈoɡʌ'
+moch: AMBIG_MATCH pos=2 letter_is_expected=True cluster='o' ipa='mˈotʃʲ'
+
+SUMMARY: {'AMBIG_MATCH': 19, 'MISMATCH': 1}
+NEEDS_REVIEW: ['predlozhit']
