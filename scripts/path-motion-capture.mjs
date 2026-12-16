@@ -38,6 +38,18 @@
  * asserted via unit_path engine truth, and the press targets a
  * control-free row. The motion assertions themselves are unchanged.
  *
+ * FIX-PATH-MOTION-HEALTH-PROXY-001 (2026-12-16): the homeHealthy() guard
+ * still demanded the literal 'Russian Reference Pack' in the page text — a
+ * string that reaches the DOM ONLY through the pack-UPDATE banner (installed
+ * version != catalogue pin). The harness was green on that accident alone:
+ * repo pack 0.5.7 > catalogue pin 0.5.6 rendered the banner; the day RU 0.5.7
+ * publishes and the catalogue re-pins, the banner would vanish and the guard
+ * would throw "home never settled" on a healthy home. Re-pinned to the exact
+ * predicate scripts/path-visual-capture.mjs uses since FIX-PATH-VISUAL-PIN-
+ * REPIN-001: reject the no-pack/unreadable states, reject the 'Switching
+ * languages' transient, require [data-unit] rows on screen, hold 3
+ * consecutive polls. Zero motion checks changed.
+ *
  *   usage: SERVE_BIN=<path> SERVE_DIST=<dist dir> \
  *          node scripts/path-motion-capture.mjs
  */
@@ -382,13 +394,35 @@ try {
   }
   if (!resumed) throw new Error(`navigation error: profile chooser never offered ${PROFILE}`);
 
+  // FIX-PATH-MOTION-HEALTH-PROXY-001: re-pinned proxy — the same predicate
+  // scripts/path-visual-capture.mjs carries since FIX-PATH-VISUAL-PIN-REPIN-001
+  // (copied, not re-invented). The old condition demanded the literal
+  // 'Russian Reference Pack' in the page text. DISCLOSURE-RELOCATION-001
+  // (landed 2026-11-29) removed the pack posture line from Today ON PURPOSE
+  // ("Today claims nothing about the pack" — apps/desktop/src/home.tsx); the
+  // string now reaches the DOM only via the pack-UPDATE banner, which renders
+  // only when the installed version differs from the catalogue pin
+  // (home.tsx gates div.notice.pack-updates on (p.updates ?? []).length > 0).
+  // Measured 2026-12-15/16: a catalogue-installed 0.5.6 profile renders the
+  // fully loaded path (12 data-unit rows) with ZERO 'Russian Reference Pack'
+  // text, while repo-pack 0.5.7 profiles show it solely because 0.5.7 > the
+  // 0.5.6 catalogue pin — a version-skew accident, not a pack-loaded promise.
+  // This harness passed on that accident only: the day RU 0.5.7 publishes and
+  // the catalogue re-pins, the banner disappears and the old proxy would
+  // report a perfectly healthy home as never-settled. The check's name
+  // promises a STABLE pack-loaded home with no load flicker: no no-pack /
+  // unreadable error state, no 'Switching languages' transient (which the old
+  // proxy never caught), and the path track actually on screen — held 3
+  // consecutive polls. Stricter on flicker, not weaker; all three call sites
+  // (initial streak, post-tap navigation guard, reduced-motion streak) share
+  // this predicate.
   const homeHealthy = () =>
     evaluate(`(() => {
       const t = document.body.innerText;
       return (
         !t.includes('No language is set') &&
         !t.includes('could not read which language pack') &&
-        t.includes('Russian Reference Pack') &&
+        !t.includes('Switching languages') &&
         document.querySelectorAll('[data-unit]').length > 0
       );
     })()`);
