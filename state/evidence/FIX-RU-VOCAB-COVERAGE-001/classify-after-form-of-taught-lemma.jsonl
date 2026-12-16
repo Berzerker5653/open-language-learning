@@ -1,0 +1,6 @@
+{"token": "пахла", "count": 1, "lemma": "пахнуть", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc", "taught_by_rows": ["ru.lex.stories202611.pahnut"]}
+{"token": "пахло", "count": 1, "lemma": "пахнуть", "pos": "VERB", "tag": "VERB,impf,intr neut,sing,past,indc", "taught_by_rows": ["ru.lex.stories202611.pahnut"]}
+{"token": "правду", "count": 1, "lemma": "правда", "pos": "NOUN", "tag": "NOUN,inan,femn sing,accs", "taught_by_rows": ["ru.lex.messages.pravda"]}
+{"token": "рабочую", "count": 1, "lemma": "рабочий", "pos": "ADJF", "tag": "ADJF femn,sing,accs", "taught_by_rows": ["ru.lex.study3.rabochiy"]}
+{"token": "стоил", "count": 1, "lemma": "стоить", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc", "taught_by_rows": ["ru.lex.shopping.stoit"]}
+{"token": "чего", "count": 1, "lemma": "что", "pos": "NPRO", "tag": "NPRO,neut sing,gent", "taught_by_rows": ["ru.lex.personal.chto"]}

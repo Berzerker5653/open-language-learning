@@ -1,0 +1,123 @@
+{
+ "classes": {
+  "form-of-taught-lemma": {
+   "types": 6,
+   "tokens": 6
+  },
+  "function-word": {
+   "types": 33,
+   "tokens": 543
+  },
+  "untaught-lexeme": {
+   "types": 319,
+   "tokens": 419
+  }
+ },
+ "pos_distribution": {
+  "PREP": 333,
+  "VERB": 171,
+  "CONJ": 138,
+  "ADJF": 90,
+  "NOUN": 78,
+  "PRCL": 72,
+  "ADVB": 52,
+  "INFN": 10,
+  "NUMR": 9,
+  "ADJS": 4,
+  "NPRO": 4,
+  "COMP": 3,
+  "PRTS": 3,
+  "PRTF": 1
+ },
+ "predictive_only_tokens": 0,
+ "unattested_primary_rows": [
+  {
+   "row": "ru.lex.argue3.nedoskazannost",
+   "primary": "недосказанность",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.comparisons.potomu-cto",
+   "primary": "потому что",
+   "pos": "phrase"
+  },
+  {
+   "row": "ru.lex.cult.inkulturaciya",
+   "primary": "инкультурация",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.family.u-menya",
+   "primary": "у меня",
+   "pos": "phrase"
+  },
+  {
+   "row": "ru.lex.media.print",
+   "primary": "принт",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.messages2.krome-togo",
+   "primary": "кроме того",
+   "pos": "phrase"
+  },
+  {
+   "row": "ru.lex.narration2.tochka-zreniya",
+   "primary": "точка зрения",
+   "pos": "phrase"
+  },
+  {
+   "row": "ru.lex.personal.kak-vas-zovut",
+   "primary": "как вас зовут",
+   "pos": "phrase"
+  },
+  {
+   "row": "ru.lex.prof.sluzhebka",
+   "primary": "служебка",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.prof.eskalirovat",
+   "primary": "эскалировать",
+   "pos": "verb"
+  },
+  {
+   "row": "ru.lex.prof.hedhanter",
+   "primary": "хедхантер",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.prof.vorkshop",
+   "primary": "воркшоп",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.sci.validnyy",
+   "primary": "валидный",
+   "pos": "adjective"
+  },
+  {
+   "row": "ru.lex.soc.tsifrovizatsiya",
+   "primary": "цифровизация",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.soc.faktologiya",
+   "primary": "фактология",
+   "pos": "noun"
+  },
+  {
+   "row": "ru.lex.socialplans.mozhet",
+   "primary": "может быть",
+   "pos": "phrase"
+  },
+  {
+   "row": "ru.lex.sup2.transport.radialya",
+   "primary": "радиальная линия",
+   "pos": "noun"
+  }
+ ],
+ "basis": "lexicon primary-form lexemes (normal_form via pymorphy3 2.0.6 + pymorphy3-dicts-ru, DictionaryAnalyzer-only parses), same pins as scripts/derive-ru-forms.py",
+ "total_untaught_types": 358,
+ "classified_types": 358
+}
