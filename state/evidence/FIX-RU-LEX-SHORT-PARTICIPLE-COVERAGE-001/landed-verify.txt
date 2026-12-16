@@ -1,0 +1,17 @@
+FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001 — shared-tree landing verification @ tip 2f9acb73 (base 0f22178a)
+NOTE: the first verify pass mis-compared SHA-256 disk digests against Git blob SHA-1 ids and printed
+bogus FAIL rows for paths git itself reports clean; this file supersedes that record (checker fixed,
+all comparisons below use git).
+
+OK   main fast-forwarded over base 0f22178a
+OK   shared index: nothing staged
+OK   landed worktree == tip: languages/ru-RU/lexicon/instructions.jsonl
+OK   landed worktree == tip: state/task-state.json
+OK   landed worktree == tip: tasks/KANBAN.md
+OK   landed worktree == tip: state/evidence/FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001
+OK   slomat manifest row present exactly once in the worktree file
+OK   the appended row is the tip's last manifest line (byte-identical)
+OK   manifest worktree diff == t_670a6543's own WIP lines ONLY (their bytes byte-preserved, nothing of mine staged)
+OK   sibling WIP dirty set unchanged (foreign paths untouched)
+
+RESULT: ALL OK
