@@ -1,0 +1,130 @@
+# FIX-TOUCH-HOVER-LATCH-001 gates.log (board t_9a9955b3)
+
+CSS-only batch from program review 2026-12-15 §6 (Wave A UI polish subset).
+Repo /home/hunter/game-dev/LTS @ main. Gaming guard clear at card start
+(~/gaming-active absent). Tree at start: clean except a sibling card's
+untracked evidence files (FIX-M1-CANARY-P34-P36-001 jsonl) — untouched.
+
+## Gate table (run order)
+
+| gate | result |
+| --- | --- |
+| hover_guard_check.py (kept here) | exit 0 — 0 unguarded :hover lines, 0 hex-stroke data-URIs (greps.log) |
+| prettier --check (4 touched files) | All matched files use Prettier code style! (gates-commands.log) |
+| tsc --noEmit (apps/desktop) | exit 0 (gates-commands.log) |
+| vitest run (full web suite) | 87 files / 746 tests passed (gates-commands.log) |
+| path-motion-capture re-run | NOT green — byte-identical to pristine-HEAD baseline; 2 pre-existing reds attributed below; follow-up t_0ed59bcb |
+
+## Acceptance greps
+
+`hover_guard_check.py` strips /* */ comments before scanning, brace-matches
+the single `@media (hover: hover)` guard, and flags (a) any remaining
+`:hover` occurrence outside the guard and (b) any `data:image/svg` line
+containing `%23` (url-encoded '#', the hardcoded-stroke shape). Output:
+0 / 0, exit 0. Full output in greps.log. The review's "12 :hover lines"
+count included one prose mention inside the FEEL-GLOBAL-001 comment
+(comment reworded, not a rule).
+
+## Cascade proof for the single-guard placement (a)
+
+Rules hoisted: header-nav a, .tab, .btn, .btn--primary, .btn--quiet,
+.seg-btn, .contents-chip, .profile-card, .input-mode-bubble__button,
+.memory-cal-cell (hover half), .path-node-start. Property-overlap analysis
+pair-by-pair against every rule they jump over (full selector inventory
+enumerated): the only same-specificity order-sensitive ties are
+hover-vs-:active (.tab/.btn/.btn--primary/.seg-btn/.contents-chip/
+.profile-card/.path-node-start), hover-vs-[aria-current] (.tab), and
+hover-vs-[aria-pressed] (.seg-btn — real background tie; pressed wins today,
+must keep winning). All overrides live after the guard block, and no hoisted
+rule jumped over a same-target tie: .seg-btn:first-child (border-left only,
+no overlap), .input-mode-bubble__button[aria-pressed] (declares the identical
+border-color value as the hover rule, so the order flip is a no-op),
+.memory-cal-cell:focus-visible ring rule (outline/stroke vs transform, no
+overlap). Behavior-preserving by construction.
+
+## path-motion-capture attribution (card acceptance says "re-run green")
+
+Measured: the script is RED at pristine main. Proof built this session with
+a stash cycle — same session, same machine, same seed:
+
+1. `git stash push -- packages/ui/src/styles.css` → `vite build` (HEAD CSS
+   bytes) → `SERVE_BIN=target/debug/lts-serve SERVE_DIST=apps/desktop/dist
+   CAPTURE_TAG=baseline OUT_DIR=/tmp/pmc-baseline node
+   scripts/path-motion-capture.mjs` → exit 1, 10 PASS / 1 FAIL
+   (path-motion-capture-HEAD-baseline.log)
+2. `git stash pop` → `vite build` (lane CSS bytes) → same script,
+   CAPTURE_TAG=green → exit 1, 10 PASS / 1 FAIL (path-motion-capture-lane.log)
+3. `diff` of the PASS/FAIL result lines of the two logs: EMPTY — byte-identical.
+
+The two pre-existing reds (both directions, unrelated to CSS):
+- FAIL "the done check pops in" — harness queries the first rendered
+  `.path-node--done .path-node-marker`; current seeded state does not render
+  one where the harness looks. The CSS keyframe + rule are intact
+  (styles.css path-marker-pop @2971, rule @3020).
+- "navigation error: no collapsed section to expand" — harness expects a
+  collapsed band; the current seeded profile keeps every band open.
+
+History: last recorded green 17/17 in
+state/evidence/PATH-FEEL-MOTION-001/gates.log (2026-11-23). The script is
+wired into no CI leg (grep of .github/workflows/ci.yml and scripts/ci.sh:
+0 hits), so ~3 weeks of pack/path-content growth drifted it silently.
+No gate was edited or weakened for this card. Follow-up filed as board card
+**t_0ed59bcb** (FIX-PATH-MOTION-CAPTURE-REPIN-001, child of t_9a9955b3).
+Capture PNGs/JSON land under this evidence dir (CAPTURE_TAG run artifacts).
+
+## (e) deviation — select chevron cannot take the mask recipe
+
+mask-image masks the select's ENTIRE rendered result (option text, borders);
+selects cannot host ::before/::after (UA restriction); a
+`label:has(> select)::after` host cannot track the select box because desktop
+selects shrink to intrinsic width (verified against the settings.tsx markup —
+every select is a direct label child, width varies). A wrapper element would
+make the mask recipe work but is a tsx change, which the card forbids.
+Implemented: the same 12×8 chevron as two 45-degree currentColor
+linear-gradient bands (5px arms, 1.75px stroke) on the select's own
+background — the only currentColor recipe that works on a content element.
+The remaining data-URI count in the sheet is 2, both mask-only black-stroke
+masks on the disclosure pseudo-element (0 hex strokes).
+
+Visual verification (real headless Chrome, 3x scale, standalone page against
+old/new sheets): chevron-before.png vs chevron-after.png. Notable: the OLD
+select rule actually rendered a GIANT teal arrow filling the select height
+(a viewBox-only SVG auto-sizes to the background positioning area) — the new
+bands are smaller, ink-colored, and follow the text color (disabled selects
+no longer carry hardcoded teal).
+
+## Test-pin re-pins (same commit, mandated by the CSS contract change)
+
+- button-affordance.test.ts ruleBody: `^selector` → `^\s*selector`
+  (tolerate guard indentation; the repo's documented convention, see
+  motion-contract.test.ts comment). Assertions unchanged.
+- drill-feel.test.ts: `.session-summary`/`.session-panel` two-pin loop →
+  single pin on the merged selector list.
+- settings-feel.test.tsx: select pin `background-image: url(data:svg)` →
+  `background-image: linear-gradient` + `toContain("currentColor")`;
+  disclosure pin `background-image: url(data:svg)` →
+  `mask-image: url(data:svg)` + `background-color: currentColor`.
+  Rotation/transition/layout pins all untouched.
+
+## Scope notes for the planner (not taken here)
+
+- `.progress-zero-ring` left alone per the card. Its own comment says the
+  rule is retained only for the progress-feel pin
+  (progress-feel.test.tsx:176 pins `border-radius: 50%`); the rendered
+  surface is the EMPTY-STATES-001 glyph. Re-pointing/deleting that pin is a
+  judgment call this card deliberately did not take.
+- `.card:active` (sheet ~639) and `.profile-card:active` (~891) also draw
+  pressed states but are NOT in the card's tap-highlight list; the list was
+  kept verbatim (+ the :active-drawing path-* family, which the card names
+  as a group). If the owner wants tap-flash gone app-wide, that is a one-line
+  extension — planner call.
+
+## Changed files
+
+- packages/ui/src/styles.css (the batch)
+- apps/desktop/src/button-affordance.test.ts (pin indentation convention)
+- apps/desktop/src/drill-feel.test.ts (merged-selector pin)
+- apps/desktop/src/settings-feel.test.tsx (2 chevron pins)
+- state/notes/FIX-TOUCH-HOVER-LATCH-001.md (contract + deviations)
+- tasks/ROADMAP.yaml + state/task-state.json (ledger)
+- state/evidence/FIX-TOUCH-HOVER-LATCH-001/** (this dir)

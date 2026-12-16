@@ -5753,12 +5753,26 @@ tasks:
   - ci.sh builds its venv from the python version parsed from ci.yml with no second version literal, and scripts/check_ci_step_inventory.py with its own pins is wired into both enumerations and exits 0 on the landed tree
   - a CI schemas-job step table shows the new steps executing and state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log banks the run id, step excerpt, local test counts and the venv version proof
   required_for_desktop_1_0: false
+- id: FIX-TOUCH-HOVER-LATCH-001
+  milestone: M12
+  priority: P2
+  title: Program review 2026-12-15 §6 UI polish batch - guard all hover rules in one media (hover-capable) block, add the tap-highlight reset, delete the four controller-verified dead rules, merge the duplicate session card blocks, theme the two hardcoded-hex chevrons, delete the orphan dark-scheme rule
+  dependencies: []
+  read_first:
+  - state/notes/FIX-TOUCH-HOVER-LATCH-001.md
+  - state/notes/PROGRAM-REVIEW-2026-12-15.md
+  acceptance:
+  - a comment-stripping grep shows 0 unguarded hover-selector lines and 0 hex-stroke data-URIs in packages/ui/src/styles.css, proven by the checker kept in state/evidence/FIX-TOUCH-HOVER-LATCH-001/hover_guard_check.py
+  - the web vitest suite is green and the path-motion-capture re-run is attributed against a pristine-HEAD baseline in state/evidence/FIX-TOUCH-HOVER-LATCH-001/gates.log
+  - no component tsx changes and no pack content touch this lane
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-TOUCH-HOVER-LATCH-001
   - FIX-CI-DRIFT-GUARD-001
   - JA-REPUBLISH-0418-001
   - REVIEW-APP-SPLIT-003K

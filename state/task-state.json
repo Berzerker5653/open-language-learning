@@ -5128,6 +5128,20 @@
         "state/notes/FIX-CI-DRIFT-GUARD-001.md"
       ],
       "blocker": "dependency: full local ci.sh CI OK + CI step-table execution proof need t_63425f07 (FIX-RU-STRESS-SUP4-BRUISE-001) and FIX-JA-SUP3-FULLWIDTH-001 landed; card freeze forbids languages/** edits here; no gate weakening performed. Evidence: state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log"
+    },
+    "FIX-TOUCH-HOVER-LATCH-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-15",
+      "notes": "CSS-only review §6 batch landed (board t_9a9955b3): all 11 hover rules into ONE @media (hover: hover) guard (placement preserves every load-bearing :active/[aria-*] source-order tie), tap-highlight reset on the listed controls, 4 dead rules deleted, session card blocks merged, select chevron -> currentColor gradient bands (mask-image impossible on a content element - deviation documented in notes), disclosure chevron -> mask-image + currentColor, orphan dark rule deleted. 3 superseded test pins re-pinned in the code commit. Gates: hover/hex greps 0/0 via kept checker, prettier+tsc green, vitest 746/746; path-motion-capture result lines byte-identical to a same-session pristine-HEAD baseline (2 pre-existing harness reds attributed, filed as board t_0ed59bcb).",
+      "evidence": [
+        "state/evidence/FIX-TOUCH-HOVER-LATCH-001/gates.log",
+        "state/evidence/FIX-TOUCH-HOVER-LATCH-001/greps.log",
+        "state/evidence/FIX-TOUCH-HOVER-LATCH-001/gates-commands.log",
+        "state/evidence/FIX-TOUCH-HOVER-LATCH-001/path-motion-capture-HEAD-baseline.log",
+        "state/evidence/FIX-TOUCH-HOVER-LATCH-001/path-motion-capture-lane.log",
+        "state/notes/FIX-TOUCH-HOVER-LATCH-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

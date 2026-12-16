@@ -1,0 +1,12 @@
+PASS the scene seeded: one DONE unit and one honest IN PROGRESS unit — {"drilledFully":9,"drilledPartial":8}
+PASS RING FILL: the arc eases to a new proven fraction (stroke-dasharray transition, ~300ms) — {"arcTransition":"stroke-dasharray, stroke","arcDuration":"0.3s, 0.2s"}
+PASS a current node exists in the opened band (pulse host present) — {"currentPresent":true}
+PASS CURRENT-NODE PULSE: the current ring wears a breathing halo that iterates forever — {"haloName":"path-current-pulse","haloDuration":"2.4s","haloIterations":"infinite"}
+PASS NODE TAP: the ring has a transform transition so the press springs (not snaps) — {"ringTransition":"transform"}
+PASS SECTION EXPAND: nodes carry a keyframe entrance (rise + fade) — [{"name":"path-node-in","delay":"0s","duration":"0.24s"},{"name":"path-node-in","delay":"0.03s","duration":"0.24s"},{"name":"path-node-in","delay":"0.06s","duration":"0.24s"},{"name":"path-node-in","delay":"0.09s","duration":"0.24s"},{"name":"path-node-in","delay":"0.12s","duration":"0.24s"}]
+PASS SECTION EXPAND: the entrance cascades (delay grows along the track) — {"delays":[0,0.03,0.06,0.09,0.12]}
+FAIL the done check pops in (marker keyframe present) — {"markerName":null,"markerDuration":null}
+PASS section toggles have a press transition (tap affordance, 120ms family) — {"toggleTransition":"transform, background-color, border-color"}
+PASS NODE TAP: pressing the row scales the ring down (press state lands under a real CDP touch tap) — {"pressedClass":true,"pressedScale":0.9,"transform":"matrix(0.9, 0, 0, 0.9, 0, 0)","targetState":"current"}
+PASS NODE TAP: release springs the ring back to full size — {"releasedScale":1,"transform":null}
+capture failed: navigation error: no collapsed section to expand

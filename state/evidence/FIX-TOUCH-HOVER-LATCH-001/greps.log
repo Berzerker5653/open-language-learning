@@ -1,0 +1,4 @@
+== hover_guard_check.py (FIX-TOUCH-HOVER-LATCH-001 acceptance greps)
+unguarded :hover lines: 0
+hex-stroke data-URI lines: 0
+exit: 0

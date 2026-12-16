@@ -1,0 +1,17 @@
+== prettier --check (fmt:check scope: touched files)
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check packages/ui/src/styles.css apps/desktop/src/button-affordance.test.ts apps/desktop/src/drill-feel.test.ts apps/desktop/src/settings-feel.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+exit: 0
+
+== tsc --noEmit (apps/desktop)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+exit: 0
+
+== vitest run (full web suite)
+ Test Files  87 passed (87)
+      Tests  746 passed (746)
+   Duration  9.39s (tests 45%, transform 25%, environment 18%, import 12%, worker 1%)
+exit: 0
