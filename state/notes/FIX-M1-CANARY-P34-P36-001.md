@@ -127,3 +127,38 @@ collision risk with the concurrent bruise lane forced immediate action). NOTE: t
 tracked an empty verdicts.jsonl — at close, commit it with real round-4 verdicts as a
 modification. CLOSE RECIPE unchanged: owner 👍 both at :8793 (variants A/B for p34; 👍+comment
 =rejection) -> commit verdicts + task-state done -> kanban_complete.
+
+## Round 4 verdicts (2026-12-16 08:47-08:48 MST, Ksenka) — 1 GOOD / 2 BAD
+- p36-r4 GOOD (clean, no comment). p36 lane CLOSED (text+audio approved by native ear).
+- p34A/p34G BAD — NOT an engine complaint: (1) idiomaticity: native phrasing is
+  «сколько стоит хлеб?» — reviewer directive: "Убери слово булка"; research requested.
+  (2) description defect: R4 items.json claims bread-genitive stress on the 2nd syllable
+  (хлеба́); native ear says 1st syllable — CORROBORATED: vendored Zalizniak table positions
+  хлеб->[[3]] AND хлеба->[[3]] (stress on Е = хле́ба); gramota.ru meta-dictionary paradigm
+  род. хле́ба (end-stressed хлеба́ exists only under senses 4-5: grain-on-the-root /
+  colloquial "livelihood" idioms, e.g. зарабатывать на хлеб — NOT the shopping sense).
+  The R4 "хле́ба->хлеба́ per corroborated supply + owner IPA" correction was WRONG: the
+  owner is not a native speaker and his [hlʲɪˈba] is exactly the learner error gramota
+  documents; the earlier "corroborated supply" claim must be retracted wherever it propagates.
+- Round-4 AUDIO (kokoro dima) was heard correct for the last word; the open defect is TEXT
+  (taught phrase + display stress), not engine — round 5 is a content rewrite, not a bake
+  escalation (recipes
+
+## Round 4 verdicts (2026-12-16 08:47-08:48 MST, Ksenka) — 1 GOOD / 2 BAD
+- p36-r4 GOOD (clean, no comment). p36 lane CLOSED (text+audio approved by native ear).
+- p34A/p34G BAD — NOT an engine complaint: (1) idiomaticity: native phrasing is
+  «сколько стоит хлеб?» — reviewer directive: "Убери слово булка"; research requested.
+  (2) description defect: R4 items.json claims bread-genitive stress on the 2nd syllable
+  (хлеба́); native ear says 1st syllable — CORROBORATED: vendored Zalizniak table positions
+  хлеб->[[3]] AND хлеба->[[3]] (stress on Е = хле́ба); gramota.ru meta-dictionary paradigm
+  род. хле́ба (end-stressed хлеба́ exists only under senses 4-5: grain-on-the-root /
+  colloquial "livelihood" idioms, e.g. зарабатывать на хлеб — NOT the shopping sense).
+  The R4 "хле́ба->хлеба́ per corroborated supply + owner IPA" correction was WRONG: the
+  owner is not a native speaker and his [hlʲɪˈba] is exactly the learner error gramota
+  documents; the earlier "corroborated supply" claim must be retracted wherever it propagates.
+- Round-4 AUDIO (kokoro dima) was heard correct for the last word; the open defect is TEXT
+  (taught phrase + display stress), not engine — round 5 is a content rewrite, not a bake
+  escalation (the recipe's escalate-not-re-round clause targets engine re-rounding; the
+  content basis changed, which is a legitimate new revision).
+- Next: card FIX-RU-CANARY-P34-PHRASE-005 — rewrite p34 per owner-confirmed directive,
+  stress-correct, re-bake (kokoro dima current), audition as round 5. p36 no re-take needed.
