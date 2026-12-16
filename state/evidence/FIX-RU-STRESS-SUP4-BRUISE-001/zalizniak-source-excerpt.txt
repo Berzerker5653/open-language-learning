@@ -1,0 +1,10 @@
+# Verbatim lines from the pinned vendored source (github.com/gramdict/zalizniak-2010 @ c39322c — the checkout recorded inside scripts/data/ru-stress-paradigm.json.gz). READ-ONLY citation; the vendored table and this source were NOT modified.
+
+## dictionary/Нарицательные/Б.txt:58 — the noun headword that owns the printed placement:
+уши́б м 1a
+
+## dictionary/Глаголы/Ь.txt:12175 — the paradigm-defining verb entry (past masc surface printed here):
+зашиби́ть св △b: _буд._ зашибу́, -ёт; _прош._ заши́б, -ла, -и́вший; _прич. страд._ заши́бленный ◑II
+
+## dictionary/Глаголы/Ь.txt:12186 — ушиби́ть inherits that paradigm (surface NOT printed here — the reference encoding):
+ушиби́ть св, _спряж. см._ зашиби́ть

@@ -1,0 +1,8 @@
+tokens checked: 6280  {'SUPPORTED': 5567, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 40, 'VIOLATION': 1}
+VIOLATION supply-2026-12-15-ru4.jsonl:16 ru.lex.sup4.wb05.bruise | "уши́б (placement attested only under ['ушиб'], taught lexeme 'ушибить')"
+1 new violations (allowlisted: 0)
+wrote /home/hunter/.hermes/cache/scratch/tmpwgq4h8be/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+FAIL: new RU stress-vs-paradigm violations (see output above); fix the rows — do not extend the allowlist to make this pass without a follow-up ledger row per allowlisted token

@@ -5846,6 +5846,19 @@ tasks:
   - a programmatic check-name diff vs HEAD is attached with zero renamed, dropped, or relaxed assertions; any changed pass condition is justified individually
   - one shipped scripts/capture-tripwire.sh invocation after the lane reports all three harnesses PASS with runner exit 0
   required_for_desktop_1_0: false
+- id: FIX-RU-STRESS-SUP4-BRUISE-001
+  milestone: M12
+  priority: P1
+  title: adjudicate the single ru4 wb05 bruise stress violation against the vendored Zalizniak table so the CI schemas job step 12 goes green and the steps behind it execute again
+  dependencies: []
+  read_first:
+  - state/notes/FIX-RU-STRESS-SUP4-BRUISE-001.md
+  - state/evidence/FIX-RU-STRESS-SUP4-BRUISE-001/adjudication.md
+  acceptance:
+  - the ru stress-paradigm gate exits 0 locally with 0 new violations without extending the allowlist and without touching the vendored table or the gate
+  - the disposition (row fix or lemma-scoped VERIFIED sidecar with dictionary citation) is justified in evidence against the pinned zalizniak-2010 checkout and the audio dependency is measured and stated
+  - a CI schemas run carrying the fix shows the stress-gate step succeeding and the steps behind it executing, step table banked with the run id
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6157,4 +6170,5 @@ execution_scope:
   - FIX-PATH-MOTION-CAPTURE-REPIN-001
   - CHORE-CAPTURE-CI-TRIPWIRE-001
   - FIX-PATH-VISUAL-PIN-REPIN-001
+  - FIX-RU-STRESS-SUP4-BRUISE-001
   public_publication_authorized: false

@@ -1,0 +1,7 @@
+tokens checked: 6280  {'SUPPORTED': 5567, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 41}
+gate OK: 0 new violations (0 allowlisted)
+wrote /home/hunter/.hermes/cache/scratch/tmp46_es6ph/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+audit units OK (8 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+PASS: ru stress-vs-paradigm gate

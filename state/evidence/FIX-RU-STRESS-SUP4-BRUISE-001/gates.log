@@ -1,0 +1,71 @@
+FIX-RU-STRESS-SUP4-BRUISE-001 — gates log (board t_63425f07, 2026-12-15)
+Fix sha: a5f582bf (single line appended to scripts/data/ru-stress-verified.jsonl)
+
+== 0. Pristine proof pair (fresh git worktrees; shared tree untouched) ==
+RED at parent 77ae0dda (gate-red-at-parent-77ae0dda.log), exit 1:
+VIOLATION supply-2026-12-15-ru4.jsonl:16 ru.lex.sup4.wb05.bruise | "уши́б (placement attested only under ['ушиб'], taught lexeme 'ушибить')"
+1 new violations (allowlisted: 0)
+FAIL: new RU stress-vs-paradigm violations (see output above); fix the rows — do not extend the allowlist to make this pass without a follow-up ledger row per allowlisted token
+
+GREEN at fix a5f582bf (gate-green-at-fix-pristine.log), exit 0:
+tokens checked: 6280  {'SUPPORTED': 5567, 'UNVERIFIED': 624, 'SUSPECT': 48, 'VERIFIED': 41}
+gate OK: 0 new violations (0 allowlisted)
+PASS: ru stress-vs-paradigm gate
+VERIFIED class 43 -> 44 (the licensed row); SUPPORTED/UNVERIFIED/SUSPECT unchanged.
+
+== 1. --explain adjudication at fix (explain-at-fix.log) ==
+--lemma 'ушибить': "verdict": "SIDEWAY_LICENSED",
+--lemma 'ушиб':     "verdict": "CORROBORATED",
+
+== 2. Sidecar row banked (sidecar-row.json) ==
+{"token": "уши́б", "lemma": "ушибить", "source": "Zalizniak-2010 6th ed. grammatical dict (gramdict/zalizniak-2010, checkout c39322c — the vendored table's own provenance): Глаголы/Ь.txt:12186 ушиби́ть св, спряж. см. зашиби́ть → Ь.txt:12175 зашиби́ть св △b: прош. заши́б (past masc = уши́б); noun head Нарицательные/Б.txt:58 уши́б м 1a carries the same placement", "url": "https://raw.githubusercontent.com/gramdict/zalizniak-2010/c39322c/dictionary/%D0%93%D0%BB%D0%B0%D0%B3%D0%BE%D0%BB%D1%8B/%D0%AC.txt", "checked_at": "2026-12-15", "note": "FIX-RU-STRESS-SUP4-BRUISE-001 (board t_63425f07): ru.lex.sup4.wb05.bruise is a noun row (gloss 'bruise', POS noun); the gate derives the taught lexeme mechanically from the primary surface, and pymorphy3 top-parses 'ушиб' as a 3-way score tie (verb past masc / noun nom / noun acc, all 0.333) with the verb winning by tie-break order — the VIOLATION is that wrong-head artifact, not a stress defect. The served reading уши́б is the dictionary placement itself under BOTH readings: noun (Б.txt:58, the only placement the table prints) AND ушиби́ть past masc (△b reference paradigm — the table build prints it only under the noun head because the verb entry encodes its paradigm by reference to зашиби́ть, the same class the checker docstring marks mechanically unverifiable). Lemma-scoped to ушибить: licenses ONLY this taught-lexeme attribution of the surface; any other lexeme claiming this placement (e.g. ушибать) still goes VIOLATION, and the token path never fires lemma-scoped rows (lemma is None there). Reading/clip untouched: no audio re-bake (surface already dictionary-correct as served)."}
+
+== 3. CI schemas step table — run 49732101024, head sha 9de972b6 (carries the fix line; fix sha
+   49731699212 itself was CANCELLED by the ci-CI-refs/heads/main concurrency group: sibling-lane
+   push cascade, not a failure). The run's non-schema jobs (rust-test 1-4, rust-conformance,
+   security, desktop-smoke) failed at 9de972b6 AND identically at pre-card head 77ae0dda —
+   pre-existing main reds, out of this card's scope. The schemas job is fully green:
+
+success	Set up job
+success	Run actions/checkout@v5
+success	Run actions/setup-python@v6
+success	Run python -m pip install -r tools/requirements.txt
+success	Run python tools/validate_handoff.py --require-explicit-ledger-records
+success	Run python -m unittest discover -s tools -p 'test_validate_handoff.py'
+success	Run python scripts/test_generate_pack_audio.py
+success	Run python scripts/test_voice_guard.py
+success	Run python scripts/test_fetch_pack_audio.py
+success	Run python scripts/test_renormalize_pack_audio.py
+success	Run python scripts/test_qa_asr.py
+success	Run python scripts/test_check_ru_stress_paradigm.py
+success	Run python -m unittest discover -s scripts -p 'test_new_pack.py'
+success	Run python scripts/check_ja_lexicon.py
+success	Run python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+success	Run python -m unittest discover -s scripts -p 'test_qa_stories.py'
+success	Run python scripts/check_ci_step_inventory.py
+success	Run python scripts/test_check_ci_step_inventory.py
+success	Run python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
+success	Run python -m unittest discover -s scripts -p 'test_build_aux_lexicon.py'
+success	Run python scripts/build-aux-lexicon.py --check
+success	Run ./scripts/test-finalize-deb.sh
+success	Run ./scripts/test-finalize-appimage.sh
+success	Run python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+success	Run python -m unittest discover -s tools -p 'test_audit_content_templates.py'
+success	Run python tools/audit_learner_copy.py
+success	Run python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+success	Run python scripts/test_bake_bestof.py
+success	Run python scripts/test_build_morphology_table.py
+success	Run python scripts/test_check_ja_reading_punct.py
+success	Run python scripts/test_fix_pack_transliterations.py
+success	Run python scripts/test_grammar_labels.py
+success	Run python tools/test_qa_stories.py
+success	Run python tools/test_readability_gate.py
+success	Run python tools/test_word_timing.py
+success	Post Run actions/setup-python@v6
+success	Post Run actions/checkout@v5
+success	Complete job
+
+Before/after: at 77ae0dda this same job failed AT the stress-paradigm step and every step behind
+it reported SKIPPED (measured via gh run view 49721877936). At 9de972b6 the stress step succeeds
+and everything behind it executes — ja lexicon, qa_stories, checker inventory, kanji/build-aux
+mirrors, finalize suites, orphan pins, content audits — all success. Acceptance met.
