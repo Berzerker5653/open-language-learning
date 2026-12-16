@@ -1,0 +1,95 @@
+APP-SPLIT-003L — twelfth measured pure-move wiring slice — GATES LOG
+Worker run, board t_1642b4a3, 2026-12-16. Base: 95356221 (main; App.tsx 3461
+lines at 95356221 == the planner's 25bad570 measurement, no growth in between).
+
+== Family ranking measured AT MY BASE (movable statement lines = handler body
+lines, mechanical function inventory of the 2-space-indented function
+declarations inside App()) ==
+  progress+writing  103  (openProgress 34, openWriting 35, showWritingHint 11,
+                           submitWriting 23)                            <- PICKED
+  placement          96  (openPlacement 49, answerPlacement 19, nextPlacement 28)
+  switchLearning     90  (single-handler monolith, not a cohesive family)
+  kanji              76  (openKanji 12, startKanji 19, chooseKanji 17, nextKanji 28)
+  shadowing          49  (openShadowing 11, shadowClipUrl 20, playShadowModel 9,
+                           playShadowWord 9)
+  session-bridge     25  (showSessionBridge 16, cancelSessionBridge 6,
+                           sessionBridgeLabel 2, activeSessionId 1)
+The 003K handoff named progress+writing (103) as the expected largest residual
+pure-move cluster; re-measurement at my base confirms 103 and the slice is
+STILL PURE-MOVE (proof below), so it is the picked cluster per the
+pick-the-largest-still-pure-move rule.
+
+Honesty note on the run: the first carve executed the placement family (96)
+and it, too, was proven pure (3/3 exact, App.tsx 3461 -> 3395). Before
+committing, the pick rule was re-checked against the 003K handoff figure and
+progress+writing (103) was verified mechanically to be larger AND pure; the
+tree was reverted to base (clean checkout of the two touched files only — the
+placement carve survives at the scratch level, untouched, not committed) and
+the progress+writing slice was carved, proven and gated instead. Placement
+(96) is the recorded runner-up for the next card; nothing from the placement
+attempt ships in this lane.
+
+== The slice ==
+openProgress / openWriting / showWritingHint / submitWriting moved to
+apps/desktop/src/app/progress-writing-wiring.ts behind
+ProgressWritingWiringDeps (27 deps: render values + setters + activeSessionId
++ inv). App.tsx keeps every hook, all progress/writing state, and one
+delegating hoisted wrapper per handler (async handlers await; the SYNC
+showWritingHint delegates without await — same call semantics as before).
+No intra-cluster calls -> NO call-rewrite tolerance used; this is the strictest
+pure-move contract. No dep is read only in a type position, so the 003J
+typeof/eslint-disable trap does not arise this slice (the destructure emits
+assert type-only==[]). 003C TDZ honored: progressWritingWiringDeps is built
+directly after `const inv = useMemo(...)` — the last referenced binding to come
+into scope; no boot effect reads the bundle; the wrappers touch it only from
+event handlers. setWritingTask is typed as the direct+updater callable because
+showWritingHint uses the updater form; setProgress etc. stay direct-value
+signatures.
+
+== Proof ==
+python3 state/evidence/APP-SPLIT-003L/verify_pure_move.py 95356221 -> exit 0
+(RESULT: PURE MOVE PROVEN; output banked at pure-move-proof.txt):
+  4/4 handlers byte-identical modulo dedent(2) + deps destructure (destructure
+  drop scanned RELATIVE to the body list; all three prettier shapes handled),
+  all 4 wrapper delegations exact, engine-command count accounting exact for
+  progress_summary/goal_map/memory_stats/learning_facts/writing_meters/
+  writing_task/writing_submit (writing_task + writing_submit had no other
+  App.tsx occurrence; the accounting would have caught a drift either way),
+  kept-state/bundle/JSX STAYS all present.
+Independent cross-check (DIFFERENT algorithm — per-line-strict dedent of the
+base body required to appear VERBATIM as one contiguous substring of the
+module text; no line-wise comparison): PASS for all 4 handlers.
+
+== LOC ==
+App.tsx: 3461 -> 3401 (-60). Module: 243 lines.
+
+== Gates (lane tier) ==
+- npx tsc --noEmit (apps/desktop): exit 0, zero diagnostics.
+- full desktop vitest run, ONE checkpoint: 88 files / 756 tests, ALL PASS
+  (identical to the pre-change baseline counts), duration 9.41s.
+- npx eslint App.tsx + progress-writing-wiring.ts --max-warnings 0: exit 0.
+- npx prettier --check on both touched files: All matched files use Prettier
+  code style.
+- python3 tools/validate_handoff.py --require-explicit-ledger-records: see
+  ledger section below (run at ledger close).
+No Rust, no pack data, no cargo touched (lane = frontend-only pure move).
+
+== Journey coverage of the moved surface (contract question) ==
+YES — journeys genuinely DRIVE all four moved bodies:
+- src/journeys/progress.journey.tsx drives openProgress through the live app
+  (progress_summary/goal_map/memory_stats reads).
+- src/journeys/free-writing.journey.tsx drives the writing trio through the
+  live app (writing_task fetch; openMode("writing") -> openWriting);
+  pack-install.journey.tsx pins exact writing_task args and
+  writing_submit shape end-to-end.
+The full vitest checkpoint above executed those journeys green against the
+moved bodies, so the pure move is covered at the behavior level on top of the
+byte-identity proof.
+
+== Ledger ==
+task-state flip + KANBAN done row + parent slice-table row in
+state/notes/APP-SPLIT-001.md, committed as ledger(APP-SPLIT-003L) AFTER this
+code/evidence pair. validate_handoff --require-explicit-ledger-records is run
+at the ledger commit and its output APPENDED to this file by that same commit
+(placeholder per the commit-message rule: no completed-tense claim before
+execution).
