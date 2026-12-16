@@ -1,0 +1,120 @@
+REVIEW-APP-SPLIT-003M verification log — hermes-default 2026-12-16T21:13:06Z
+
+== git sha verification ==
+329f1304 ancestor of HEAD: yes
+8d74af62 ancestor of HEAD: yes
+9c0d9f26 ancestor of 329f1304: yes
+parent of 329f1304 = 9c0d9f26353c63d348cb0374b31fe5d97543a470
+App.tsx lines: base9c0d=3401 pre-code=3401 post-code=3339
+hunk map App.tsx (code commit):
+@@ -118,6 +118,12 @@ import {
+@@ -585,6 +591,31 @@ export function App() {
+@@ -1586,108 +1617,15 @@ export function App() {
+loading-feel hunks: 2
+evidence commit files:
+state/evidence/APP-SPLIT-003M/gates.log
+state/evidence/APP-SPLIT-003M/pure-move-proof.txt
+state/evidence/APP-SPLIT-003M/verify_pure_move.py
+state/notes/APP-SPLIT-001.md
+state/notes/APP-SPLIT-003M.md
+state/task-state.json
+tasks/KANBAN.md
+tasks/ROADMAP.yaml
+
+== INDEPENDENT REVIEWER PROOF (blob-based strict drop-region classifier; different algorithm than lane runner) ==
+inputs: git blobs only
+App.tsx @base lines: 3401
+App.tsx @code  lines: 3339
+module    @code lines: 203
+
+== 1. per-handler strict drop-region + exact-dedent compare ==
+openPlacement: drop-region destructure shape=B specifiers=12 old_body=49 new_stmts=49 exact_modulo_dedent=True
+answerPlacement: drop-region destructure shape=B specifiers=9 old_body=19 new_stmts=19 exact_modulo_dedent=True
+nextPlacement: drop-region destructure shape=B specifiers=8 old_body=28 new_stmts=28 exact_modulo_dedent=True
+
+== 2. INTRA-CLUSTER CALL REWRITE census ==
+intra-cluster rewrite pairs quoted: 0 (expected 0)
+
+== 3. wrappers at code commit (byte-exact) ==
+openPlacement: signature byte-identical to base, single delegation=True  ['    await runOpenPlacement(placementWiringDeps);']
+answerPlacement: signature byte-identical to base, single delegation=True  ['    await runAnswerPlacement(placementWiringDeps, index);']
+nextPlacement: signature byte-identical to base, single delegation=True  ['    await runNextPlacement(placementWiringDeps);']
+
+== 4. deps accounting ==
+bundle keys: 16  interface keys: 16  union of destructures: 16
+bundle == interface == union: True
+openPlacement: destructure == dep-reads: True
+answerPlacement: destructure == dep-reads: True
+nextPlacement: destructure == dep-reads: True
+module eslint-disable count: 1
+directive inside destructure block above placementItems: True
+plain `as typeof placementItems` casts kept: [' * EXCEPT placementItems in runOpenPlacement (the `as typeof placementItems`', '    const planned = (await inv("placement_plan", { profileId })) as typeof placementItems;']
+`typeof deps.X` cast rewrites: 0
+
+== 5. engine-command count accounting ==
+placement_plan: base=1 moved=1 app_now=0 expect=0 ok=True
+practice_task: base=5 moved=2 app_now=3 expect=3 ok=True
+placement_submit: base=1 moved=1 app_now=0 expect=0 ok=True
+placement_coverage: base=1 moved=1 app_now=0 expect=0 ok=True
+
+== 6. kept hooks / state / STAYS ==
+useState(: base=56 code=56
+useMemo(: base=3 code=3
+useEffect(: base=15 code=15
+useRef(: base=3 code=3
+STAYS missing: []
+
+== 7. module import surface ==
+['import type { PracticeTaskView } from "../practice";', 'import { detectInvoke, errorMessage } from "./primitives";']
+
+== 8. TDZ: placementWiringDeps use sites in App.tsx @code ==
+  L597:   // hook and all placement state; `placementWiringDeps` carries exactly what the old
+  L601:   const placementWiringDeps: PlacementWiringDeps = {
+  L1620:     await runOpenPlacement(placementWiringDeps);
+  L1624:     await runAnswerPlacement(placementWiringDeps, index);
+  L1628:     await runNextPlacement(placementWiringDeps);
+
+RESULT: PURE MOVE INDEPENDENTLY PROVEN (blob-based, strict drop-region, exact dedent)
+REVIEWER_PROOF_RC=0
+
+== lane runner re-run at 8d74af62 (worktree, fresh) ==
+LANE_RC=1
+1,3c1,16
+<   File "/home/hunter/game-dev/LTS/.venv/bin/python", line 1
+<     ELF
+< SyntaxError: source code cannot contain null bytes
+---
+> base: 9c0d9f26353c63d348cb0374b31fe5d97543a470
+> App.tsx lines before (wc -l equivalent): 3401
+> App.tsx lines now  (wc -l equivalent): 3339
+> handler                 orig  new  exact_modulo_dedent  ws_equal
+> openPlacement              49   49  True                True
+> answerPlacement            19   19  True                True
+> nextPlacement              28   28  True                True
+> moved body lines (orig): 96
+> 
+> wrapper openPlacement -> await runOpenPlacement(placementWiringDeps);
+> wrapper answerPlacement -> await runAnswerPlacement(placementWiringDeps, index);
+> wrapper nextPlacement -> await runNextPlacement(placementWiringDeps);
+> engine cmd count accounting off: []
+> kept state/helpers missing from App.tsx: []
+> 
+> RESULT: PURE MOVE PROVEN
+
+== validate_handoff at 8d74af62 (clean detached worktree) ==
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7657 data files checked)
+VALIDATE_RC=0
+
+== lane-tier gate re-runs at 329f1304 (scratch worktree + BOTH node_modules symlinks; packages/+pnpm-lock.yaml+FE-configs drift base..HEAD proven empty) ==
+tsc RC=0
+eslint --max-warnings 0 RC=$  (ESLint10 warns unused directives => load-bearing proof)
+eslint --max-warnings 0 RC=0
+All matched files use Prettier code style!
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+TARGETED_RC=0
+ Test Files  88 passed (88)
+      Tests  756 passed (756)
+FULL_VITEST_RC=0
