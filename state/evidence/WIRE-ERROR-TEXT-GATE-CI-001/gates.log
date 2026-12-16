@@ -194,3 +194,52 @@ the drift checker itself ran green standalone in §1. The card's own legs all
 executed: every == header above == schemas/handoff == passed, the wired keep-list
 step EXECUTED and PASSED (excerpt above), and CI — which validates only committed
 files, where both rows are untouched — is watched on the close sha (§5).
+
+## 5. CI observation on the close sha (appended at close, same run session)
+
+Run 49784390907 (headSha 36d2a261 = this card's ledger+evidence commit; code
+c5346a88 is its parent — the close-sha run is the run to trust, per the
+blame-triage rule). schemas job: status completed, conclusion success,
+39 successful steps. The per-step conclusion table (gh api, verbatim),
+proving the wired step EXECUTED on CI and the locally-skipped tail is green
+on the committed tree (the step-12-class sibling reds are not CI-visible):
+
+1 success :: Set up job
+2 success :: Run actions/checkout@v5
+3 success :: Run actions/setup-python@v6
+4 success :: Run python -m pip install -r tools/requirements.txt
+5 success :: Run python tools/validate_handoff.py --require-explicit-ledger-records
+6 success :: Run python -m unittest discover -s tools -p 'test_validate_handoff.py'
+7 success :: Run python scripts/test_generate_pack_audio.py
+8 success :: Run python scripts/test_voice_guard.py
+9 success :: Run python scripts/test_fetch_pack_audio.py
+10 success :: Run python scripts/test_renormalize_pack_audio.py
+11 success :: Run python scripts/test_qa_asr.py
+12 success :: Run python scripts/test_check_ru_stress_paradigm.py
+13 success :: Run python -m unittest discover -s scripts -p 'test_new_pack.py'
+14 success :: Run python scripts/check_ja_lexicon.py
+15 success :: Run python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+16 success :: Run python -m unittest discover -s scripts -p 'test_qa_stories.py'
+17 success :: Run python scripts/check_ci_step_inventory.py
+18 success :: Run python scripts/test_check_ci_step_inventory.py
+19 success :: Run python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
+20 success :: Run python -m unittest discover -s scripts -p 'test_build_aux_lexicon.py'
+21 success :: Run python scripts/build-aux-lexicon.py --check
+22 success :: Run ./scripts/test-finalize-deb.sh
+23 success :: Run ./scripts/test-finalize-appimage.sh
+24 success :: Run python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+25 success :: Run python -m unittest discover -s tools -p 'test_audit_content_templates.py'
+26 success :: Run python tools/audit_learner_copy.py
+27 success :: Run python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+28 success :: Run python state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+29 success :: Run python scripts/test_bake_bestof.py
+30 success :: Run python scripts/test_build_morphology_table.py
+31 success :: Run python scripts/test_check_ja_reading_punct.py
+32 success :: Run python scripts/test_fix_pack_transliterations.py
+33 success :: Run python scripts/test_grammar_labels.py
+34 success :: Run python tools/test_qa_stories.py
+35 success :: Run python tools/test_readability_gate.py
+36 success :: Run python tools/test_word_timing.py
+71 success :: Post Run actions/setup-python@v6
+72 success :: Post Run actions/checkout@v5
+73 success :: Complete job
