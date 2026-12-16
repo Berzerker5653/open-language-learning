@@ -118,6 +118,13 @@ import {
   SESSION_BRIDGE_MS,
 } from "./app/primitives";
 import { PlacementCoverageNote } from "./app/placement-coverage";
+import {
+  runOpenProgress,
+  runOpenWriting,
+  runShowWritingHint,
+  runSubmitWriting,
+  type ProgressWritingWiringDeps,
+} from "./app/progress-writing-wiring";
 import { runSmokeHandshake } from "./app/walkthrough";
 import { useServeProbe } from "./app/serve-probe";
 import { handleHistoryPop, confirmHistoryExit, HistoryExitAsk } from "./app/history-wiring";
@@ -871,6 +878,39 @@ export function App() {
   // re-entry (kanji availability) then loops forever for any pack that
   // answers false — an RU pack, for instance.
   const inv = useMemo(() => detectInvoke(), []);
+  // APP-SPLIT-003L: the progress+writing deps bundle. Built at the EARLIEST
+  // point where every referenced binding is in scope (the 003C rule: the last
+  // of them is `inv`, the useMemo above). No boot effect reads this bundle;
+  // the hoisted wrappers below touch it only from event handlers.
+  const progressWritingWiringDeps: ProgressWritingWiringDeps = {
+    activeSessionId,
+    inv,
+    profileId,
+    setFwMeters,
+    setGoals,
+    setLearningFacts,
+    setMemoryStats,
+    setProgress,
+    setProgressError,
+    setProgressLoading,
+    setRoute,
+    setWritingCorrect,
+    setWritingDraft,
+    setWritingError,
+    setWritingExpected,
+    setWritingGraded,
+    setWritingHintKind,
+    setWritingLoaded,
+    setWritingOffer,
+    setWritingScaffold,
+    setWritingTask,
+    setWritingUsedHint,
+    writingDraft,
+    writingHintKind,
+    writingScaffold,
+    writingTask,
+    writingUsedHint,
+  };
 
   // Per-surface extraction (APP-SPLIT-001): the serve-mode probe slice
   // (pairing probe, engine-progress listener, capability report) lives in
@@ -1416,126 +1456,26 @@ export function App() {
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
   }, [step, kanaKeyboard, inv, profileId]);
-  // APP-SPLIT-003B: the export/restore/delete/switch handler bodies live
-  // in ./app/settings-wiring (runProfileExport, runRestorePreview,
-  // runRestoreConfirm, runProfileDelete, runProfileSwitch) — pure move,
-  // zero behavior change; App() passes `settingsWiringDeps` at each
-  // call site below.
+  // APP-SPLIT-003L: the progress+writing handler bodies moved to
+  // ./app/progress-writing-wiring (pure move, zero behavior change). App()
+  // keeps owning every hook and all progress/writing state;
+  // `progressWritingWiringDeps` above carries exactly what the old inline
+  // closures captured. Thin wrappers keep every JSX and openMode call site
+  // unchanged.
   async function openProgress() {
-    setRoute("progress");
-    setProgressError(null);
-    if (inv && profileId) {
-      setProgressLoading(true);
-      try {
-        setProgress((await inv("progress_summary", { profileId })) as ProgressRow[]);
-        setGoals((await inv("goal_map", { profileId })) as GoalCard[]);
-        try {
-          setMemoryStats((await inv("memory_stats", { profileId })) as MemoryStats);
-        } catch {
-          setMemoryStats(null);
-        }
-        // WARM-MOMENTS-001: a gentle-facts read failure degrades ONLY the
-        // gentle facts — the capability page itself stays honest and whole.
-        try {
-          setLearningFacts((await inv("learning_facts", { profileId })) as LearningFacts);
-        } catch {
-          setLearningFacts(null);
-        }
-        // WRITE-PRACTICE-001: the free-writing accumulation meters ride the
-        // same read; a failed read keeps them null and the strip abstains.
-        try {
-          setFwMeters((await inv("writing_meters", { profileId })) as WritingMeters);
-        } catch {
-          setFwMeters(null);
-        }
-      } catch (e) {
-        // An honest alert, never an empty "no progress yet" claim: the data
-        // may exist; the read is what failed.
-        setProgressError(errorMessage(e, "Progress could not be loaded"));
-      } finally {
-        setProgressLoading(false);
-      }
-    }
+    await runOpenProgress(progressWritingWiringDeps);
   }
 
-  // WRITE-001: typed production-writing practice. Grading and evidence
-  // recording happen natively; hints are scaffolds recorded as support.
   async function openWriting() {
-    setRoute("writing");
-    setWritingError(null);
-    setWritingLoaded(false);
-    setWritingDraft("");
-    setWritingGraded(false);
-    setWritingExpected("");
-    setWritingOffer(null);
-    setWritingScaffold({});
-    setWritingUsedHint(false);
-    setWritingHintKind(null);
-    if (inv && profileId) {
-      try {
-        const t = (await inv("writing_task", { profileId })) as {
-          item_id: string;
-          prompt_text: string;
-          answer_reading: string | null;
-          answer_romaji: string | null;
-        } | null;
-        if (t) {
-          setWritingTask({ item_id: t.item_id, prompt_text: t.prompt_text });
-          setWritingScaffold({
-            reading: t.answer_reading ?? undefined,
-            romaji: t.answer_romaji ?? undefined,
-          });
-        } else {
-          setWritingTask(null);
-        }
-        setWritingLoaded(true);
-      } catch (e) {
-        setWritingTask(null);
-        setWritingError(errorMessage(e));
-      }
-    } else {
-      setWritingTask(null);
-    }
+    await runOpenWriting(progressWritingWiringDeps);
   }
 
   function showWritingHint(kind: "reading" | "romaji") {
-    setWritingUsedHint(true);
-    setWritingHintKind(kind);
-    setWritingTask((prev) =>
-      prev
-        ? {
-            ...prev,
-            reading_hint: kind === "reading" ? writingScaffold.reading : prev.reading_hint,
-            romaji_hint: kind === "romaji" ? writingScaffold.romaji : prev.romaji_hint,
-          }
-        : prev,
-    );
+    runShowWritingHint(progressWritingWiringDeps, kind);
   }
 
   async function submitWriting() {
-    if (!writingTask) return;
-    setWritingError(null);
-    if (inv && profileId) {
-      try {
-        const grade = (await inv("writing_submit", {
-          profileId,
-          itemId: writingTask.item_id,
-          answer: writingDraft,
-          usedHint: writingUsedHint,
-          hintKind: writingHintKind,
-          sessionId: activeSessionId(),
-        })) as { correct: boolean; expected?: string; offer?: FormErrorOfferView };
-        setWritingCorrect(grade.correct);
-        setWritingExpected(grade.correct ? "" : (grade.expected ?? ""));
-        // FIX-ERR-SRS-LOOP-001-2 (D3): the offer rides the verdict but
-        // schedules nothing — it renders as an explicit choice the learner
-        // can take or leave.
-        setWritingOffer(grade.correct ? null : (grade.offer ?? null));
-        setWritingGraded(true);
-      } catch (e) {
-        setWritingError(errorMessage(e));
-      }
-    }
+    await runSubmitWriting(progressWritingWiringDeps);
   }
 
   // APP-SPLIT-003E: the practice-handler bodies moved to
