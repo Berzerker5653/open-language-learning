@@ -62,7 +62,6 @@ activities:
   - ru.lex.stories202611.baton
   - ru.lex.stories202611.goryachiy
   - ru.lex.stories202611.nakupit
-  - ru.lex.shopping.bulk
   - ru.lex.shopping.otkryvatsya
 - id: ru.activity.a1.enrich-shopping-01
   type: encounter-read
@@ -94,7 +93,6 @@ generation_contract:
   - ru.lex.stories202611.baton
   - ru.lex.stories202611.goryachiy
   - ru.lex.stories202611.nakupit
-  - ru.lex.shopping.bulk
   - ru.lex.shopping.otkryvatsya
   - ru.sent.a1.podarok-dlya-mamy.u001
   - ru.sent.a1.podarok-dlya-mamy.u002
