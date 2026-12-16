@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-16",
-  "active_task": "FIX-RU-VOCAB-COVERAGE-001",
+  "active_task": null,
   "tasks": {
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
       "status": "done",
@@ -5402,11 +5402,22 @@
       ]
     },
     "FIX-RU-VOCAB-COVERAGE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 0,
       "updated": "2026-12-16",
-      "notes": "OPENED 2026-12-16 by FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 (board t_670a6543, landed via takeover t_f409386c, code e4ad30b1) as board child t_ac13f253. Coverage census at that HEAD: learner sentence text has 2444 token types, 782 untaught by any lexicon forms[] (1698 tokens); exactly 1 newly untaught by the homograph repair - ustalat in ru.sent.a2.u178 (cloze target potomu). DECISION: teach it via a new dictionary-cited verb row ru.lex.wellbeing.ustat (dictionary line ustat' sv np 15a from the pinned zalizniak-2010 checkout already banked in parent evidence; past stress ustAL per class 15a) rather than re-wording the sentence - the sentence has baked audio anyway, so re-wording rides the same bake pipeline while losing a high-frequency A2 lexeme. Row rides the drill-clip bake + ASR gate + manifest + words.jsonl rows (reading change rules). The 782-type gap is classified per class (form-of-taught-lemma / untaught-lexeme / function-word / artifact, plus a census-tokenizer-artifact correction: the parent census tokenizes before stripping U+301 so stressed tokens split) and follow-up cards opened per class. Contract state/notes/FIX-RU-VOCAB-COVERAGE-001.md; sibling FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001 (board t_16c6bb8a) owns the short-participle stranded surfaces, no overlap.",
-      "evidence": []
+      "notes": "OPENED 2026-12-16 by FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 (board t_670a6543, landed via takeover t_f409386c, code e4ad30b1) as board child t_ac13f253. Coverage census at that HEAD: learner sentence text has 2444 token types, 782 untaught by any lexicon forms[] (1698 tokens); exactly 1 newly untaught by the homograph repair - ustalat in ru.sent.a2.u178 (cloze target potomu). DECISION: teach it via a new dictionary-cited verb row ru.lex.wellbeing.ustat (dictionary line ustat' sv np 15a from the pinned zalizniak-2010 checkout already banked in parent evidence; past stress ustAL per class 15a) rather than re-wording the sentence - the sentence has baked audio anyway, so re-wording rides the same bake pipeline while losing a high-frequency A2 lexeme. Row rides the drill-clip bake + ASR gate + manifest + words.jsonl rows (reading change rules). The 782-type gap is classified per class (form-of-taught-lemma / untaught-lexeme / function-word / artifact, plus a census-tokenizer-artifact correction: the parent census tokenizes before stripping U+301 so stressed tokens split) and follow-up cards opened per class. Contract state/notes/FIX-RU-VOCAB-COVERAGE-001.md; sibling FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001 (board t_16c6bb8a) owns the short-participle stranded surfaces, no overlap. CLOSED 2026-12-16 (run 2): after-battery 10/10 exit 0 (after/gates.log), desktop russian_contrast 1 passed/0 failed exit 0, census parent-convention 783->782 untaught types (corrected 359->358), classification + 3 follow-up board children banked (t_6109697b, t_9f375d13, t_60469cdb). Code 73f62917 faac4b10 312b1356, evidence b33d26a7.",
+      "evidence": [
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/write-up.md",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/after/gates.log",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/after/exits.tsv",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/after/desktop-russian-contrast.log",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/baseline/gates.log",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/census-baseline-head.json",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/census-after.json",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/classify-after-summary.json",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/ustat-asr-gate.jsonl",
+        "state/evidence/FIX-RU-VOCAB-COVERAGE-001/zalizniak-line-ustat.txt"
+      ]
     },
     "APP-SPLIT-003N": {
       "status": "done",
