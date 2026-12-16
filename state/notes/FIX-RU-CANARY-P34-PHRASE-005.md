@@ -56,3 +56,7 @@ ASR gate + IPA stress proof in asr-round5.jsonl + bake log banked here.
 ## Owner ear-gate (open — the card stays blocked until 👍)
 Single card p34-r5 at http://127.0.0.1:8793/ (unit lts-canary-p3436; re-arm:
 systemctl --user restart lts-canary-p3436). Close ONLY on `good` with no comment.
+
+## CLOSED (2026-12-16 16:05 MST)
+Round-5 verdict: p34-r5 GOOD, no comment, ts 2026-12-16T16:05:10-0700 — close recipe satisfied. Kokoro-dima
+re-take approved by the native ear; no further re-bake under this card.

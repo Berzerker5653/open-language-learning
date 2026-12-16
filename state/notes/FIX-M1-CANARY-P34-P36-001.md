@@ -178,3 +178,10 @@ modification. CLOSE RECIPE unchanged: owner 👍 both at :8793 (variants A/B for
   board t_e1dcd983 + t_868ecd22 close citing the verdict ts. 👍+comment = rejection.
   On BAD: never re-round kokoro (that clause targets engines); content changes
   only under a fresh owner directive, recorded on the board first.
+
+## Round 5 CLOSED (2026-12-16 16:05 MST)
+verdicts.jsonl: single line p34-r5 GOOD, no comment, ts 2026-12-16T16:05:10-0700. Recipe satisfied exactly
+(one new line, count-by-id clean; p36 banked in verdicts.round4.jsonl, no re-take).
+Both task-state records (this card + FIX-RU-CANARY-P34-PHRASE-005) flipped done in the
+same commit; both board cards completed citing verdict ts. Canary chain CLOSED —
+parent RU-REPUBLISH-057-001 loses one gate here.

@@ -60,3 +60,10 @@ copy the GOOD wavs over languages/ru-RU/media/<id>.wav, rewrite manifest rows
 (synthesizer {runtime:"kokoro", model:"kokoro-ru-v2-dima", voice:"dima"} + sha/bytes/sr,
 top-level notes for input deviations), then run the langpack build check + pack version
 bump per PACK-VERSION-BUMP. The 5 GOOD round-1 wavs stay byte-identical, untouched.
+
+## Round-2 verdicts banked (2026-12-16 16:05 MST, Ksenka) — 13 ids answered, count-by-id
+12 GOOD / 1 BAD. corn: BOTH variants good (gate satisfied for corn). BAD: ru.sent.sup4.trv03.04
+— «Ударение в словах стул и сломан неправильное» (stress wrong on стул AND сломан in the clip).
+Publish gate (all 13 ids GOOD) NOT met — one re-bake card opened (trv03.04 stress injection,
+kokoro-dima) + single-clip ear round before RU 0.5.7 publish. verdicts.jsonl stays local per
+this dir's .gitignore; this section is the banked record.
