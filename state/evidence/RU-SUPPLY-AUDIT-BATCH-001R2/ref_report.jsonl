@@ -1,0 +1,22 @@
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "denis", "heard": "Badminton.", "ratio": 0.84, "asr_ok": true, "dur": 0.95, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "denis", "heard": "Бейся!", "ratio": 0.57, "asr_ok": false, "dur": 0.72, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "denis", "heard": "Это узко.", "ratio": 0.53, "asr_ok": false, "dur": 0.79, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "denis", "heard": "Возьмите.", "ratio": 0.14, "asr_ok": false, "dur": 0.51, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.heat", "voice": "denis", "heard": "Подтяните.", "ratio": 0.7, "asr_ok": false, "dur": 0.77, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "dmitri", "heard": "Под методом.", "ratio": 0.29, "asr_ok": false, "dur": 0.74, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "dmitri", "heard": "Весер.", "ratio": 0.71, "asr_ok": false, "dur": 0.55, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "dmitri", "heard": "До новых встреч!", "ratio": 0.17, "asr_ok": false, "dur": 0.55, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "dmitri", "heard": "Mavol.", "ratio": 0.4, "asr_ok": false, "dur": 0.43, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ws09.02", "voice": "dmitri", "heard": "Это было при сдаче.", "ratio": 0.6, "asr_ok": false, "dur": 1.45, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "ruslan", "heard": "в админтон.", "ratio": 0.67, "asr_ok": false, "dur": 0.75, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "ruslan", "heard": "Би всем.", "ratio": 0.53, "asr_ok": false, "dur": 0.36, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "ruslan", "heard": "Мазал.", "ratio": 0.6, "asr_ok": false, "dur": 0.43, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.heat", "voice": "ruslan", "heard": "От Ницца.", "ratio": 0.7, "asr_ok": false, "dur": 0.51, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "dima-s115", "heard": "Бадминтон.", "ratio": 1.0, "asr_ok": true, "dur": 1.65, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "dima-s125", "heard": "Бадминтон.", "ratio": 1.0, "asr_ok": true, "dur": 1.45, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "dima-s115", "heard": "Бисер.", "ratio": 1.0, "asr_ok": true, "dur": 1.35, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "dima-s125", "heard": "Бисер.", "ratio": 1.0, "asr_ok": true, "dur": 1.25, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "dima-s115", "heard": "Отгрузка.", "ratio": 1.0, "asr_ok": true, "dur": 1.5, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "dima-s125", "heard": "Отгрузка.", "ratio": 1.0, "asr_ok": true, "dur": 1.38, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "dima-s115", "heard": "Мозол.", "ratio": 0.6, "asr_ok": false, "dur": 1.4, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "dima-s125", "heard": "Мозол.", "ratio": 0.6, "asr_ok": false, "dur": 1.32, "cap": 1.45, "dur_ok": true, "reasons": []}

@@ -1,0 +1,54 @@
+{
+ "ru.lex.sup4.wb05.corn": {
+  "ipa": "mɐzˈol",
+  "oov": []
+ },
+ "ru.lex.sup4.wb05.heat": {
+  "ipa": "pɐtʲnʲˈiʦə",
+  "oov": []
+ },
+ "ru.lex.sup4.sp09.badminton": {
+  "ipa": "bədmʲintˈon",
+  "oov": []
+ },
+ "ru.lex.sup4.sp09.craft": {
+  "ipa": "bʲˈisʲir",
+  "oov": []
+ },
+ "ru.sent.sup4.wb05.01": {
+  "ipa": "nə pˈɑlʦy byl mˈɑlʲinkʲij plˈɑstyrɪ.",
+  "oov": []
+ },
+ "ru.sent.sup4.wb05.06": {
+  "ipa": "ˈɛtət pəʦyjˈent ʧˈustvujit sʲibʲˈɑ xərɐʃˈo.",
+  "oov": []
+ },
+ "ru.sent.sup4.instr9.05": {
+  "ipa": "ɐbˈyʧnəjɪ sˈodə pəmɐɡˈɑjit ubrˈɑtʲ zˈɑpəx.",
+  "oov": []
+ },
+ "ru.sent.sup4.trv03.04": {
+  "ipa": "spʲˈinkə stˈulˈɑ bylˈɑ slˈomənə.",
+  "oov": []
+ },
+ "ru.sent.sup4.ws09.02": {
+  "ipa": "f srʲˈedu bylˈɑ pʲirʲizdˈɑʧə.",
+  "oov": []
+ },
+ "ru.sent.sup4.sp09.01": {
+  "ipa": "u dʲˈedə bylˈɑ stˈɑrəjɪ ˈudəʧkə.",
+  "oov": []
+ },
+ "ru.sent.sup4.sp09.06": {
+  "ipa": "f kɐrˈopkʲi lʲiʒˈɑl bʲˈisʲir.",
+  "oov": []
+ },
+ "ru.sent.sup4.ps09.05": {
+  "ipa": "nˈɑ stɐlʲˈe lʲiʒˈɑlʲɪ spʲˈiʧkʲɪ.",
+  "oov": []
+ },
+ "ru.lex.sup4.srv04.shipment": {
+  "ipa": "ɐdɡrˈuskə",
+  "oov": []
+ }
+}

@@ -1,0 +1,52 @@
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "denis", "heard": "Баднентон.", "ratio": 0.6, "asr_ok": false, "dur": 0.95, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "denis", "heard": "Бейся.", "ratio": 0.57, "asr_ok": false, "dur": 0.72, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "denis", "heard": "Это узко.", "ratio": 0.53, "asr_ok": false, "dur": 0.79, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "denis", "heard": "Ну, это...", "ratio": 0.2, "asr_ok": false, "dur": 0.51, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.heat", "voice": "denis", "heard": "Подняйте.", "ratio": 0.5, "asr_ok": false, "dur": 0.77, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.instr9.05", "voice": "denis", "heard": "Обычная сода помогает убрать запах.", "ratio": 1.0, "asr_ok": true, "dur": 2.47, "cap": 7.6, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ps09.05", "voice": "denis", "heard": "На столе лежали спички.", "ratio": 1.0, "asr_ok": true, "dur": 1.78, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.01", "voice": "denis", "heard": "У деда была старая удочка.", "ratio": 1.0, "asr_ok": true, "dur": 1.95, "cap": 6.25, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.06", "voice": "denis", "heard": "Коробки лежал бейся.", "ratio": 0.77, "asr_ok": true, "dur": 1.6, "cap": 4.45, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.trv03.04", "voice": "denis", "heard": "Спинка стола была сломана.", "ratio": 0.91, "asr_ok": true, "dur": 1.68, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.01", "voice": "denis", "heard": "На пальце был маленький пласты.", "ratio": 0.91, "asr_ok": true, "dur": 2.12, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.06", "voice": "denis", "heard": "Этот пациент чувствует себя хорошо.", "ratio": 1.0, "asr_ok": true, "dur": 2.52, "cap": 7.15, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ws09.02", "voice": "denis", "heard": "В среду была пересдача.", "ratio": 1.0, "asr_ok": true, "dur": 1.74, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "dima", "heard": "Бадминтон.", "ratio": 1.0, "asr_ok": true, "dur": 1.85, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "dima", "heard": "Бисер.", "ratio": 1.0, "asr_ok": true, "dur": 1.5, "cap": 1.45, "dur_ok": false, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "dima", "heard": "Отгрузка.", "ratio": 1.0, "asr_ok": true, "dur": 1.75, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "dima", "heard": "Мозол.", "ratio": 0.6, "asr_ok": false, "dur": 1.62, "cap": 1.45, "dur_ok": false, "reasons": []}
+{"id": "ru.lex.sup4.wb05.heat", "voice": "dima", "heard": "Потниться.", "ratio": 0.9, "asr_ok": true, "dur": 1.6, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.instr9.05", "voice": "dima", "heard": "Обычная сода помогает убрать запах.", "ratio": 1.0, "asr_ok": true, "dur": 3.38, "cap": 7.6, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ps09.05", "voice": "dima", "heard": "На столе лежали спички.", "ratio": 1.0, "asr_ok": true, "dur": 2.27, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.01", "voice": "dima", "heard": "У деда была старая удочка.", "ratio": 1.0, "asr_ok": true, "dur": 2.83, "cap": 6.25, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.06", "voice": "dima", "heard": "В коробке лежал бисер.", "ratio": 1.0, "asr_ok": true, "dur": 2.42, "cap": 4.45, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.trv03.04", "voice": "dima", "heard": "Спинка стула была сломана.", "ratio": 1.0, "asr_ok": true, "dur": 2.75, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.01", "voice": "dima", "heard": "На пальце был маленький пластырь.", "ratio": 1.0, "asr_ok": true, "dur": 3.0, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.06", "voice": "dima", "heard": "Этот пациент чувствует себя хорошо.", "ratio": 1.0, "asr_ok": true, "dur": 3.2, "cap": 7.15, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ws09.02", "voice": "dima", "heard": "В среду была пересдача.", "ratio": 1.0, "asr_ok": true, "dur": 2.5, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "dmitri", "heard": "Под методом.", "ratio": 0.29, "asr_ok": false, "dur": 0.74, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "dmitri", "heard": "Весер.", "ratio": 0.71, "asr_ok": false, "dur": 0.55, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "dmitri", "heard": "А до утра.", "ratio": 0.4, "asr_ok": false, "dur": 0.55, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "dmitri", "heard": "Мавон.", "ratio": 0.4, "asr_ok": false, "dur": 0.43, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.heat", "voice": "dmitri", "heard": "потниться.", "ratio": 0.9, "asr_ok": true, "dur": 0.72, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.instr9.05", "voice": "dmitri", "heard": "Обычная сода помогает убрать запах.", "ratio": 1.0, "asr_ok": true, "dur": 2.04, "cap": 7.6, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ps09.05", "voice": "dmitri", "heard": "На столе лежали спички.", "ratio": 1.0, "asr_ok": true, "dur": 1.51, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.01", "voice": "dmitri", "heard": "У деда была старая удочка.", "ratio": 1.0, "asr_ok": true, "dur": 1.74, "cap": 6.25, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.06", "voice": "dmitri", "heard": "коробки лежал в писем.", "ratio": 0.78, "asr_ok": true, "dur": 1.27, "cap": 4.45, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.trv03.04", "voice": "dmitri", "heard": "Спинка стола была сломана.", "ratio": 0.91, "asr_ok": true, "dur": 1.47, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.01", "voice": "dmitri", "heard": "На пальце был маленький пластырь.", "ratio": 1.0, "asr_ok": true, "dur": 1.74, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.06", "voice": "dmitri", "heard": "Этот пациент чувствует себя хорошо.", "ratio": 1.0, "asr_ok": true, "dur": 2.1, "cap": 7.15, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ws09.02", "voice": "dmitri", "heard": "Это было при сдаче.", "ratio": 0.6, "asr_ok": false, "dur": 1.45, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.badminton", "voice": "ruslan", "heard": "В админтон.", "ratio": 0.67, "asr_ok": false, "dur": 0.75, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.sp09.craft", "voice": "ruslan", "heard": "бисеп.", "ratio": 0.71, "asr_ok": false, "dur": 0.36, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.srv04.shipment", "voice": "ruslan", "heard": "Отгрузка.", "ratio": 1.0, "asr_ok": true, "dur": 0.57, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.corn", "voice": "ruslan", "heard": "Мазал.", "ratio": 0.6, "asr_ok": false, "dur": 0.43, "cap": 1.45, "dur_ok": true, "reasons": []}
+{"id": "ru.lex.sup4.wb05.heat", "voice": "ruslan", "heard": "от Ницца.", "ratio": 0.7, "asr_ok": false, "dur": 0.51, "cap": 2.65, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.instr9.05", "voice": "ruslan", "heard": "Обычная сода помогает убрать запах.", "ratio": 1.0, "asr_ok": true, "dur": 2.18, "cap": 7.6, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ps09.05", "voice": "ruslan", "heard": "На столе лежали спички.", "ratio": 1.0, "asr_ok": true, "dur": 1.51, "cap": 4.9, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.01", "voice": "ruslan", "heard": "У деда была старая удочка.", "ratio": 1.0, "asr_ok": true, "dur": 2.14, "cap": 6.25, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.sp09.06", "voice": "ruslan", "heard": "В коробке лежал бисер.", "ratio": 1.0, "asr_ok": true, "dur": 1.34, "cap": 4.45, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.trv03.04", "voice": "ruslan", "heard": "Спинка от стула была сломана.", "ratio": 0.96, "asr_ok": true, "dur": 1.79, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.01", "voice": "ruslan", "heard": "На пальце был маленький пластырь.", "ratio": 1.0, "asr_ok": true, "dur": 2.12, "cap": 5.35, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.wb05.06", "voice": "ruslan", "heard": "Этот пациент чувствует себя хорошо.", "ratio": 1.0, "asr_ok": true, "dur": 2.3, "cap": 7.15, "dur_ok": true, "reasons": []}
+{"id": "ru.sent.sup4.ws09.02", "voice": "ruslan", "heard": "В среду была пересдача.", "ratio": 1.0, "asr_ok": true, "dur": 1.42, "cap": 4.9, "dur_ok": true, "reasons": []}
