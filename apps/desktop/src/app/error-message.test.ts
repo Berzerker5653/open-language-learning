@@ -63,4 +63,30 @@ describe("errorMessage — the single render home", () => {
       "The card opened: pack not installed",
     );
   });
+
+  it("translates the pack-absence token even when a command wrapper welds it on", () => {
+    // FIX-ERROR-TEXT-HOME-002 (F-1, P1): translation used to run BEFORE the
+    // command-id strip, so an engine-wrapped token was stripped down to the bare
+    // token and printed raw — the dead end NO_ACTIVE_PACK exists to close. The
+    // census (state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/f1_wrapper_census.py)
+    // proves the engine wraps it from eight kebab commands; three shapes pinned.
+    expect(errorMessage(new Error("story-list failed: no active language pack"))).toBe(
+      NO_ACTIVE_PACK,
+    );
+    expect(errorMessage(new Error("word-card failed: no active language pack"))).toBe(
+      NO_ACTIVE_PACK,
+    );
+    expect(errorMessage(new Error("story-view failed: no active language pack"))).toBe(
+      NO_ACTIVE_PACK,
+    );
+  });
+
+  it("prefixes the translated sentence, never the bare wrapped token", () => {
+    expect(
+      errorMessage(
+        new Error("story-view failed: no active language pack"),
+        "The story did not open",
+      ),
+    ).toBe(`The story did not open: ${NO_ACTIVE_PACK}`);
+  });
 });

@@ -18,6 +18,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { Microphone, SpeakerOutput } from "./capture";
 import { inLtsServeMode, postServeJson } from "./ipc";
+import { errorMessage } from "./app/primitives";
 import type { ExplainSettingsView } from "./app/explain-wiring";
 import { megabytes, type AlignerStatus, type DeviceTier } from "./language";
 import { ErrorAlert } from "./feedback";
@@ -1032,7 +1033,7 @@ export function LanAccessCard() {
     try {
       setStatus((await postServeJson("/lan/enable", { enabled })) as LanStatusPayload);
     } catch (e) {
-      setLanError(e instanceof Error ? e.message : "Could not change local-network access.");
+      setLanError(e instanceof Error ? errorMessage(e) : "Could not change local-network access.");
     }
   }
 
@@ -1042,7 +1043,7 @@ export function LanAccessCard() {
       const rotated = (await postServeJson("/lan/rotate", {})) as { pin: string };
       setStatus((s) => (s ? { ...s, pin: rotated.pin } : s));
     } catch (e) {
-      setLanError(e instanceof Error ? e.message : "Could not refresh the PIN.");
+      setLanError(e instanceof Error ? errorMessage(e) : "Could not refresh the PIN.");
     }
   }
 
@@ -1061,7 +1062,7 @@ export function LanAccessCard() {
     } catch (e) {
       setPairResult({
         ok: false,
-        text: e instanceof Error ? e.message : "That PIN did not work.",
+        text: e instanceof Error ? errorMessage(e) : "That PIN did not work.",
       });
     } finally {
       setPairing(false);

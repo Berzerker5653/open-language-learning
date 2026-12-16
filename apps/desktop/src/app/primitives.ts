@@ -42,13 +42,21 @@ export const NO_ACTIVE_PACK =
   "No pack is active for this profile. Choose one under Settings → Language packs.";
 
 /** The engine's fixed tokens for "this profile has no language chosen yet".
- * Every route renders its failure through `String(e)`, so translating once at
- * the IPC boundary turns a bare token into the sentence that names the fix —
- * a dead end with a way out is not a dead end (owner 2026-10-12). */
+ * `errorMessage` is the render path for every learner-facing failure, so a
+ * bare token caught anywhere becomes the sentence that names the fix instead
+ * of the raw `String(e)` a dead end used to print — a dead end with a way out
+ * is not a dead end (owner 2026-10-12). */
 const PACK_ABSENCE_TOKENS = ["no active language pack"] as const;
 
+/** The caught-value normalizer the home composes: an `Error` contributes its
+ * message, anything else its rendered text — what the ~100 replaced catch
+ * bodies each spelled out for themselves (FIX-ERROR-TEXT-HOME-001). */
+function caughtMessage(e: unknown): string {
+  return e instanceof Error ? e.message : String(e);
+}
+
 export function explainPackAbsence(e: unknown): string {
-  const message = e instanceof Error ? e.message : String(e);
+  const message = caughtMessage(e);
   return (PACK_ABSENCE_TOKENS as readonly string[]).includes(message) ? NO_ACTIVE_PACK : message;
 }
 
@@ -69,14 +77,17 @@ const ENGINE_COMMAND_NOISE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)+ failed:\s*/;
  * localizing) error copy now has exactly one landing point.
  *
  * Rules, in order: `Error` → its message, anything else → `String(e)` (what
- * the replaced sites did); known engine tokens become honest sentences
- * (`explainPackAbsence`); a leading engine command name is stripped.
+ * the replaced sites did); a leading engine command name is stripped FIRST;
+ * known engine tokens then become honest sentences (`explainPackAbsence`) —
+ * the order is load-bearing, because the engine wraps its own tokens
+ * (`story-list failed: no active language pack`) and translating before the
+ * strip handed the learner the bare token (FIX-ERROR-TEXT-HOME-002, F-1).
  * `context` is the site's friendly prefix ("The pack list could not be
  * re-read") and renders `"<context>: <message>"` — the copy the sites already
  * carried, spelled one way.
  */
 export function errorMessage(e: unknown, context?: string): string {
-  const message = explainPackAbsence(e).replace(ENGINE_COMMAND_NOISE, "");
+  const message = explainPackAbsence(caughtMessage(e).replace(ENGINE_COMMAND_NOISE, ""));
   return context ? `${context}: ${message}` : message;
 }
 
