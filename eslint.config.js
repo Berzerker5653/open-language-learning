@@ -8,6 +8,10 @@ export default tseslint.config(
       "target/**",
       "dist/**",
       ".venv/**",
+      // FIX-CI-DRIFT-GUARD-001: versioned local venv (.venv-py312) built by
+      // ci.sh + the .impeccable editor-hook cache - generated, absent in CI.
+      ".venv-*/**",
+      "**/.impeccable/**",
       "**/dist/**",
       "apps/desktop/src-tauri/**",
       "tools/**",

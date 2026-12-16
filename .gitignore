@@ -45,6 +45,9 @@ dist-empty-states/
 dist-accumulation/
 build/
 .venv/
+# FIX-CI-DRIFT-GUARD-001: ci.sh's venv is versioned (.venv-py312) so a stale
+# host-interpreter env is never reused; the versioned name must stay ignored.
+.venv-*/
 __pycache__/
 *.pyc
 

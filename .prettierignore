@@ -3,6 +3,12 @@ target
 dist
 .venv
 .venv-ci
+# FIX-CI-DRIFT-GUARD-001: the versioned local venv (.venv-py312, built by
+# ci.sh) and the .impeccable editor-hook cache are generated artifacts that
+# never exist in a CI checkout - formatting them made the local mirror red on
+# a tree that had already run ci.sh once. The tracked file set stays checked.
+.venv-*
+.impeccable/
 pnpm-lock.yaml
 Cargo.lock
 # Provenance-tracked handoff data: never reformat (SHA256SUMS.txt).
