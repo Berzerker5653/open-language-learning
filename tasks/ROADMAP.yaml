@@ -5766,6 +5766,35 @@ tasks:
   - ci.sh builds its venv from the python version parsed from ci.yml with no second version literal, and scripts/check_ci_step_inventory.py with its own pins is wired into both enumerations and exits 0 on the landed tree
   - a CI schemas-job step table shows the new steps executing and state/evidence/FIX-CI-DRIFT-GUARD-001/gates.log banks the run id, step excerpt, local test counts and the venv version proof
   required_for_desktop_1_0: false
+- id: FIX-ERROR-TEXT-HOME-002
+  milestone: M12
+  priority: P1
+  title: Close the four findings of REVIEW-FIX-ERROR-TEXT-HOME-001 - translate after the strip in the errorMessage home, route the three settings.tsx LAN-panel raw message renders through it with the keep-list checker successor extended to the instanceof-family, refresh the now-false comment on the home, correct the live contract's arithmetic
+  dependencies:
+  - FIX-ERROR-TEXT-HOME-001
+  read_first:
+  - state/notes/FIX-ERROR-TEXT-HOME-002.md
+  - state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verdicts.md
+  acceptance:
+  - "errorMessage translates after the ENGINE_COMMAND_NOISE strip so a wrapped token becomes the learner sentence, pinned by expect(errorMessage(new Error('story-list failed: no active language pack'))).toBe(NO_ACTIVE_PACK) plus the word-card and story-view wrapper shapes, all pre-existing pins still green"
+  - "settings.tsx:1038 :1048 :1067 route through errorMessage(e) keeping the non-Error fallback literals, and a successor keep-list checker under state/evidence/FIX-ERROR-TEXT-HOME-002/ greps the instanceof Error message family and passes green at the commit"
+  - "the primitives.ts:44-47 comment names the home as the render path keeping the D7 rationale, and the After-the-lane paragraph of state/notes/FIX-ERROR-TEXT-HOME-001.md carries the measured F-3 arithmetic (91 routed, 11 remain, 7 code + 4 comment)"
+  - "tsc clean, desktop vitest green as one checkpoint, validate_handoff --require-explicit-ledger-records green, ledger closed, no publish, no tag and no version bump"
+  required_for_desktop_1_0: false
+- id: APP-SPLIT-003L
+  milestone: M11
+  priority: P2
+  title: Budgeted slice of APP-SPLIT-001 - extract the twelfth measured pure-move wiring slice from App.tsx, zero behavior change
+  dependencies: []
+  read_first:
+  - state/notes/APP-SPLIT-001.md
+  - state/notes/APP-SPLIT-003L.md
+  - apps/desktop/src/App.tsx
+  acceptance:
+  - "one measured wiring cluster moves out of App.tsx into apps/desktop/src/app as a pure move with App.tsx keeping every hook and the moved bodies byte-identical modulo the deps plumbing and the intra-cluster call rewrite, proven by a committed proof runner taking the base sha"
+  - "tsc clean and the full desktop vitest suite green as one checkpoint, with before and after App.tsx LOC recorded in state/evidence/APP-SPLIT-003L/gates.log"
+  - "validate_handoff --require-explicit-ledger-records green and the ledger closed, no publish, no tag and no version bump"
+  required_for_desktop_1_0: false
 - id: FIX-TOUCH-HOVER-LATCH-001
   milestone: M12
   priority: P2
@@ -5904,6 +5933,8 @@ execution_scope:
   - APP-SPLIT-003I
   - ARCH-HOTSPOT-2026-12-14
   - ARCH-HOTSPOT-2026-12-15
+  - FIX-ERROR-TEXT-HOME-002
+  - APP-SPLIT-003L
   - MACOS-MIC-PLIST-001
   - DATA-DIR-WIN-001
   - REVIEW-DATA-DIR-WIN-001

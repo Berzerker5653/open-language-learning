@@ -58,7 +58,7 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-15",
-      "notes": "CLOSED 2026-12-15 (board t_a5157768). Program review §5 tail landed: canonical errorMessage(e, context?) in apps/desktop/src/app/primitives.ts is now the single render home — 89 of the 100 measured String(e) lines plus the onboarding.tsx pairing err.message render route through it; 11 String(e) occurrences remain as documented keeps (6 code + 5 comment), pinned by the kept checker. Raw engine command ids (kebab-case `story-audio failed: ` and kin) are cut at the home, which also un-hides the media-asset-missing sentence behind a command wrapper. 8 new pins in apps/desktop/src/app/error-message.test.ts; zero test expectations edited. Gates: checker PASS 11/11, tsc 0, vitest 88 files / 754 tests green (746 baseline + 8), prettier+eslint 0, zero Rust/pack/harness/journeys touch.",
+      "notes": "CLOSED 2026-12-15 (board t_a5157768). Program review §5 tail landed: canonical errorMessage(e, context?) in apps/desktop/src/app/primitives.ts is now the single render home — 91 of the 100 measured String(e) lines plus the onboarding.tsx pairing err.message render route through it; 11 String(e) occurrences remain as documented keeps (7 code + 4 comment; primitives.ts contributes 4: 1 code at :51, 3 comment at :45/:67/:71) [CORRECTED 2026-12-16 planner pass per REVIEW-FIX-ERROR-TEXT-HOME-001 F-3 - the close note said 89 routed and 6 code + 5 comment; measured arithmetic 100-91+2 prose = 11 closes exactly], pinned by the kept checker. Raw engine command ids (kebab-case `story-audio failed: ` and kin) are cut at the home, which also un-hides the media-asset-missing sentence behind a command wrapper. 8 new pins in apps/desktop/src/app/error-message.test.ts; zero test expectations edited. Gates: checker PASS 11/11, tsc 0, vitest 88 files / 754 tests green (746 baseline + 8), prettier+eslint 0, zero Rust/pack/harness/journeys touch.",
       "evidence": [
         "state/evidence/FIX-ERROR-TEXT-HOME-001/gates.log",
         "state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py",
@@ -5262,6 +5262,20 @@
         "state/evidence/FIX-PATH-MOTION-HEALTH-PROXY-001/tripwire-report-2026-12-16_002907-at-e58e092f-GREEN.md",
         "state/notes/FIX-PATH-MOTION-HEALTH-PROXY-001.md"
       ]
+    },
+    "FIX-ERROR-TEXT-HOME-002": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-16",
+      "notes": "STOCKED ready 2026-12-16 planner pass (board lts-FIX-ERROR-TEXT-HOME-002, priority 1). Closes the four findings of REVIEW-FIX-ERROR-TEXT-HOME-001: F-1 P1 learner-visible wrapped-token hole (errorMessage must translate AFTER the ENGINE_COMMAND_NOISE strip; 8 kebab wrappers proven to wrap the bare token), F-2 the three settings.tsx LAN-panel raw e.message renders routed through the home + successor keep-list checker extended to the instanceof family, F-4 the now-false primitives.ts:44-47 comment, F-3 docs arithmetic correction of the live contract (91 routed / 11 remain / 7 code + 4 comment). Contract state/notes/FIX-ERROR-TEXT-HOME-002.md; findings state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verdicts.md.",
+      "evidence": []
+    },
+    "APP-SPLIT-003L": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-16",
+      "notes": "STOCKED ready 2026-12-16 planner pass (board lts-APP-SPLIT-003L, priority 4). Twelfth budgeted pure-move wiring slice of the parked APP-SPLIT-001 residual; ladder continues after 003K (settings/audio 3521->3461, review approved zero defects). App.tsx measured 3461 lines at 25bad570; worker re-ranks families at its own base. Contract state/notes/APP-SPLIT-003L.md.",
+      "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
