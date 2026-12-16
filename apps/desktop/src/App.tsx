@@ -119,6 +119,12 @@ import {
 } from "./app/primitives";
 import { PlacementCoverageNote } from "./app/placement-coverage";
 import {
+  runAnswerPlacement,
+  runNextPlacement,
+  runOpenPlacement,
+  type PlacementWiringDeps,
+} from "./app/placement-wiring";
+import {
   runOpenProgress,
   runOpenWriting,
   runShowWritingHint,
@@ -585,6 +591,31 @@ export function App() {
   const [placementCoverage, setPlacementCoverage] = useState<
     { assessment_id: string; goal_id: string; status: string; reason?: string }[]
   >([]);
+
+  // APP-SPLIT-003M: the placement handler bodies moved to
+  // ./app/placement-wiring (pure move, zero behavior change). App() keeps every
+  // hook and all placement state; `placementWiringDeps` carries exactly what the old
+  // inline closures captured. Thin wrappers keep every JSX and openMode call site
+  // unchanged. Placement: the EARLIEST point where every referenced binding is in
+  // scope (the 003C TDZ rule) - everything above this line.
+  const placementWiringDeps: PlacementWiringDeps = {
+    activeSessionId,
+    placementIdx,
+    placementItems,
+    profileId,
+    setPlacementCorrect,
+    setPlacementCorrectChoice,
+    setPlacementCoverage,
+    setPlacementError,
+    setPlacementFinished,
+    setPlacementGraded,
+    setPlacementHits,
+    setPlacementIdx,
+    setPlacementItems,
+    setPlacementLoading,
+    setPlacementTask,
+    setRoute,
+  };
   const [kanjiCards, setKanjiCards] = useState<
     {
       id: string;
@@ -1586,108 +1617,15 @@ export function App() {
   // (R04; the multi-prompt generators are ACTIVITY-MODEL-001). Evidence is
   // tagged Diagnostic natively.
   async function openPlacement() {
-    setRoute("placement");
-    setPlacementFinished(false);
-    setPlacementGraded(false);
-    setPlacementHits(0);
-    setPlacementError(null);
-    setPlacementCoverage([]);
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    // FEEL-LOADING-001: plan + first task are two round trips; the Start
-    // button disables while they run so a double tap cannot double-submit.
-    setPlacementLoading(true);
-    try {
-      const planned = (await inv("placement_plan", { profileId })) as typeof placementItems;
-      const seq = planned.flatMap((p) => [p, p]);
-      setPlacementItems(seq);
-      setPlacementIdx(0);
-      const first = seq[0];
-      if (first) {
-        setPlacementTask(
-          (await inv("practice_task", {
-            profileId,
-            contentId: first.content_id,
-            modality: first.modality,
-            revealReading: false,
-          })) as PracticeTaskView,
-        );
-      } else {
-        setPlacementTask(null);
-        setPlacementFinished(true);
-      }
-    } catch (e) {
-      setPlacementError(errorMessage(e));
-    }
-    // U05: the coverage pass is presentation, not the run — a failure here
-    // leaves the questions alone and simply says nothing extra.
-    try {
-      setPlacementCoverage(
-        (await inv("placement_coverage", { profileId })) as {
-          assessment_id: string;
-          goal_id: string;
-          status: string;
-          reason?: string;
-        }[],
-      );
-    } catch {
-      setPlacementCoverage([]);
-    } finally {
-      setPlacementLoading(false);
-    }
+    await runOpenPlacement(placementWiringDeps);
   }
 
   async function answerPlacement(index: number) {
-    const inv = detectInvoke();
-    const item = placementItems[placementIdx];
-    if (!inv || !profileId || !item) return;
-    try {
-      const g = (await inv("placement_submit", {
-        profileId,
-        assessmentId: item.assessment_id,
-        contentId: item.content_id,
-        modality: item.modality,
-        choiceIndex: index,
-        sessionId: activeSessionId(),
-      })) as { correct: boolean; correct_choice: string };
-      if (g.correct) setPlacementHits((c) => c + 1);
-      setPlacementCorrect(g.correct);
-      setPlacementCorrectChoice(g.correct_choice);
-      setPlacementGraded(true);
-    } catch (e) {
-      setPlacementError(errorMessage(e));
-    }
+    await runAnswerPlacement(placementWiringDeps, index);
   }
 
   async function nextPlacement() {
-    const inv = detectInvoke();
-    const next = placementIdx + 1;
-    setPlacementGraded(false);
-    if (next >= placementItems.length) {
-      setPlacementFinished(true);
-      setPlacementTask(null);
-      return;
-    }
-    const item = placementItems[next];
-    if (!item) {
-      setPlacementFinished(true);
-      setPlacementTask(null);
-      return;
-    }
-    setPlacementIdx(next);
-    if (!inv || !profileId) return;
-    try {
-      setPlacementTask(
-        (await inv("practice_task", {
-          profileId,
-          contentId: item.content_id,
-          modality: item.modality,
-          revealReading: false,
-        })) as PracticeTaskView,
-      );
-    } catch (e) {
-      setPlacementError(errorMessage(e));
-    }
+    await runNextPlacement(placementWiringDeps);
   }
 
   // K-16: kanji drill — WaniKani-style meaning then reading for one

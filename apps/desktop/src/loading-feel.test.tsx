@@ -37,6 +37,8 @@ const settingsAudioWiring = readFileSync(
   repoRoot + "apps/desktop/src/app/settings-audio-wiring.ts",
   "utf8",
 );
+// APP-SPLIT-003M: the placement handler bodies moved to ./app/placement-wiring.
+const placementWiring = readFileSync(repoRoot + "apps/desktop/src/app/placement-wiring.ts", "utf8");
 
 function ruleBody(selector: string): string {
   const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -343,10 +345,17 @@ describe("FEEL-LOADING-001 App container wires the loading flags", () => {
   });
 
   it("placement first fetch is single-flight and shows a pending label", () => {
-    const fn = /async function openPlacement\(\) \{[\s\S]*?\n {2}\}/.exec(appTsx);
-    expect(fn, "openPlacement must exist").not.toBeNull();
-    expect(fn![0]).toContain("setPlacementLoading(true)");
-    expect(fn![0]).toContain("setPlacementLoading(false)");
+    // APP-SPLIT-003M: the body now lives in ./app/placement-wiring; the
+    // invariant is asserted at its new location, same strength.
+    const wrapper = /async function openPlacement\(\) \{[\s\S]*?\n {2}\}/.exec(appTsx);
+    expect(wrapper, "openPlacement wrapper must exist").not.toBeNull();
+    expect(wrapper![0]).toContain("runOpenPlacement(placementWiringDeps)");
+    const open = /export async function runOpenPlacement\([\s\S]*?\n\}/.exec(placementWiring);
+    expect(open, "runOpenPlacement must exist").not.toBeNull();
+    expect(open![0], "openPlacement must confirm the single-flight flag").toContain(
+      "setPlacementLoading(true)",
+    );
+    expect(open![0]).toContain("setPlacementLoading(false)");
     expect(appTsx).toContain('placementLoading ? "Starting…" : "Start placement"');
   });
 });
