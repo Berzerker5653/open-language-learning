@@ -1,0 +1,319 @@
+{"token": "бельё", "count": 1, "lemma": "бельё", "pos": "NOUN", "tag": "NOUN,inan,neut,Sgtm sing,accs"}
+{"token": "болезненным", "count": 1, "lemma": "болезненный", "pos": "ADJF", "tag": "ADJF,Qual neut,sing,ablt"}
+{"token": "бывает", "count": 2, "lemma": "бывать", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "вдвое", "count": 1, "lemma": "вдвое", "pos": "ADVB", "tag": "ADVB"}
+{"token": "верхнюю", "count": 1, "lemma": "верхний", "pos": "ADJF", "tag": "ADJF femn,sing,accs"}
+{"token": "верёвке", "count": 1, "lemma": "верёвка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,datv"}
+{"token": "веселье", "count": 1, "lemma": "веселие", "pos": "NOUN", "tag": "NOUN,inan,neut sing,nomn"}
+{"token": "взяли", "count": 1, "lemma": "взять", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "висела", "count": 1, "lemma": "висеть", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc"}
+{"token": "влияет", "count": 1, "lemma": "влиять", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "влиял", "count": 1, "lemma": "влиять", "pos": "VERB", "tag": "VERB,impf,intr masc,sing,past,indc"}
+{"token": "вместе", "count": 1, "lemma": "вместе", "pos": "ADVB", "tag": "ADVB"}
+{"token": "воздухе", "count": 1, "lemma": "воздух", "pos": "NOUN", "tag": "NOUN,inan,masc sing,loct"}
+{"token": "воском", "count": 1, "lemma": "воск", "pos": "NOUN", "tag": "NOUN,inan,masc sing,ablt"}
+{"token": "восьмидесяти", "count": 1, "lemma": "восемьдесят", "pos": "NUMR", "tag": "NUMR gent"}
+{"token": "встречались", "count": 1, "lemma": "встречаться", "pos": "VERB", "tag": "VERB,impf,intr plur,past,indc"}
+{"token": "второго", "count": 1, "lemma": "второй", "pos": "ADJF", "tag": "ADJF,Anum neut,sing,gent"}
+{"token": "второй", "count": 4, "lemma": "второй", "pos": "ADJF", "tag": "ADJF,Anum femn,sing,gent"}
+{"token": "входить", "count": 1, "lemma": "входить", "pos": "INFN", "tag": "INFN,impf,intr"}
+{"token": "выдал", "count": 1, "lemma": "выдать", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "выезде", "count": 1, "lemma": "выезд", "pos": "NOUN", "tag": "NOUN,inan,masc sing,loct"}
+{"token": "выросла", "count": 1, "lemma": "вырасти", "pos": "VERB", "tag": "VERB,perf,intr femn,sing,past,indc"}
+{"token": "вёл", "count": 1, "lemma": "вести", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc"}
+{"token": "гнев", "count": 1, "lemma": "гнев", "pos": "NOUN", "tag": "NOUN,inan,masc sing,accs"}
+{"token": "голосовые", "count": 1, "lemma": "голосовой", "pos": "ADJF", "tag": "ADJF plur,nomn"}
+{"token": "горело", "count": 1, "lemma": "гореть", "pos": "VERB", "tag": "VERB,impf,intr neut,sing,past,indc"}
+{"token": "горькая", "count": 1, "lemma": "горький", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "готовки", "count": 1, "lemma": "готовка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,gent"}
+{"token": "готовность", "count": 1, "lemma": "готовность", "pos": "NOUN", "tag": "NOUN,inan,femn sing,accs"}
+{"token": "громкая", "count": 1, "lemma": "громкий", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "громкой", "count": 1, "lemma": "громкий", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,datv"}
+{"token": "громче", "count": 2, "lemma": "громкий", "pos": "COMP", "tag": "COMP,Qual"}
+{"token": "дважды", "count": 1, "lemma": "дважды", "pos": "ADVB", "tag": "ADVB"}
+{"token": "двигалась", "count": 1, "lemma": "двигаться", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc"}
+{"token": "движение", "count": 1, "lemma": "движение", "pos": "NOUN", "tag": "NOUN,inan,neut sing,nomn"}
+{"token": "двое", "count": 1, "lemma": "двое", "pos": "NUMR", "tag": "NUMR,Coll nomn"}
+{"token": "действительны", "count": 1, "lemma": "действительный", "pos": "ADJS", "tag": "ADJS,Qual plur"}
+{"token": "действует", "count": 2, "lemma": "действовать", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "делили", "count": 1, "lemma": "делить", "pos": "VERB", "tag": "VERB,impf,tran plur,past,indc"}
+{"token": "десятки", "count": 1, "lemma": "десятка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,gent"}
+{"token": "диван", "count": 1, "lemma": "диван", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "дивана", "count": 1, "lemma": "диван", "pos": "NOUN", "tag": "NOUN,inan,masc sing,gent"}
+{"token": "диване", "count": 1, "lemma": "диван", "pos": "NOUN", "tag": "NOUN,inan,masc sing,loct"}
+{"token": "директора", "count": 1, "lemma": "директор", "pos": "NOUN", "tag": "NOUN,anim,masc sing,gent"}
+{"token": "договорённости", "count": 1, "lemma": "договорённость", "pos": "NOUN", "tag": "NOUN,inan,femn sing,gent"}
+{"token": "договорённость", "count": 1, "lemma": "договорённость", "pos": "NOUN", "tag": "NOUN,inan,femn sing,accs"}
+{"token": "долгая", "count": 1, "lemma": "долгий", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "долгий", "count": 1, "lemma": "долгий", "pos": "ADJF", "tag": "ADJF,Qual inan,masc,sing,accs"}
+{"token": "долгое", "count": 1, "lemma": "долгий", "pos": "ADJF", "tag": "ADJF,Qual neut,sing,accs"}
+{"token": "долгой", "count": 1, "lemma": "долгий", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,gent"}
+{"token": "достала", "count": 1, "lemma": "достать", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "другие", "count": 1, "lemma": "другой", "pos": "ADJF", "tag": "ADJF,Subx,Apro plur,nomn"}
+{"token": "другой", "count": 3, "lemma": "другой", "pos": "ADJF", "tag": "ADJF,Subx,Apro femn,sing,gent"}
+{"token": "единственной", "count": 1, "lemma": "единственный", "pos": "ADJF", "tag": "ADJF femn,sing,ablt"}
+{"token": "ездил", "count": 1, "lemma": "ездить", "pos": "VERB", "tag": "VERB,impf,intr masc,sing,past,indc"}
+{"token": "жизни", "count": 1, "lemma": "жизнь", "pos": "NOUN", "tag": "NOUN,inan,femn sing,gent"}
+{"token": "жизнь", "count": 4, "lemma": "жизнь", "pos": "NOUN", "tag": "NOUN,inan,femn sing,accs"}
+{"token": "забронирован", "count": 1, "lemma": "забронировать", "pos": "PRTS", "tag": "PRTS,perf,past,pssv masc,sing"}
+{"token": "заводе", "count": 1, "lemma": "завод", "pos": "NOUN", "tag": "NOUN,inan,masc sing,loct"}
+{"token": "задержали", "count": 1, "lemma": "задержать", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "задержан", "count": 1, "lemma": "задержать", "pos": "PRTS", "tag": "PRTS,perf,past,pssv masc,sing"}
+{"token": "займёт", "count": 1, "lemma": "занять", "pos": "VERB", "tag": "VERB,perf,tran sing,3per,futr,indc"}
+{"token": "закончили", "count": 1, "lemma": "закончить", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "закреплять", "count": 1, "lemma": "закреплять", "pos": "INFN", "tag": "INFN,impf,tran"}
+{"token": "заметили", "count": 1, "lemma": "заметить", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "заняла", "count": 2, "lemma": "занять", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "запах", "count": 1, "lemma": "запах", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "зачёт", "count": 1, "lemma": "зачёт", "pos": "NOUN", "tag": "NOUN,inan,masc sing,accs"}
+{"token": "зовут", "count": 1, "lemma": "звать", "pos": "VERB", "tag": "VERB,impf,tran plur,3per,pres,indc"}
+{"token": "играли", "count": 1, "lemma": "играть", "pos": "VERB", "tag": "VERB,impf,tran plur,past,indc"}
+{"token": "искал", "count": 1, "lemma": "искать", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc"}
+{"token": "искали", "count": 1, "lemma": "искать", "pos": "VERB", "tag": "VERB,impf,tran plur,past,indc"}
+{"token": "йогурт", "count": 1, "lemma": "йогурт", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "каждая", "count": 1, "lemma": "каждый", "pos": "ADJF", "tag": "ADJF,Subx,Apro femn,sing,nomn"}
+{"token": "каждого", "count": 3, "lemma": "каждый", "pos": "ADJF", "tag": "ADJF,Subx,Apro masc,sing,gent"}
+{"token": "каждой", "count": 1, "lemma": "каждый", "pos": "ADJF", "tag": "ADJF,Subx,Apro femn,sing,gent"}
+{"token": "каждый", "count": 5, "lemma": "каждый", "pos": "ADJF", "tag": "ADJF,Subx,Apro inan,masc,sing,accs"}
+{"token": "картошку", "count": 1, "lemma": "картошка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,accs"}
+{"token": "килограмм", "count": 1, "lemma": "килограмм", "pos": "NOUN", "tag": "NOUN,inan,masc plur,gent,Coun"}
+{"token": "килограмма", "count": 1, "lemma": "килограмм", "pos": "NOUN", "tag": "NOUN,inan,masc sing,gent"}
+{"token": "кислым", "count": 1, "lemma": "кислый", "pos": "ADJF", "tag": "ADJF,Qual masc,sing,ablt"}
+{"token": "клетка", "count": 1, "lemma": "клетка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,nomn"}
+{"token": "комков", "count": 1, "lemma": "комок", "pos": "NOUN", "tag": "NOUN,inan,masc plur,gent"}
+{"token": "короткая", "count": 1, "lemma": "короткий", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "короткой", "count": 1, "lemma": "короткий", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,gent"}
+{"token": "которая", "count": 1, "lemma": "который", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph femn,sing,nomn"}
+{"token": "которого", "count": 4, "lemma": "который", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph neut,sing,gent"}
+{"token": "которую", "count": 1, "lemma": "который", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph femn,sing,accs"}
+{"token": "который", "count": 1, "lemma": "который", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph masc,sing,nomn"}
+{"token": "крови", "count": 1, "lemma": "кровь", "pos": "NOUN", "tag": "NOUN,inan,femn sing,gent"}
+{"token": "кругом", "count": 1, "lemma": "кругом", "pos": "ADVB", "tag": "ADVB,Prdx"}
+{"token": "крышкой", "count": 1, "lemma": "крышка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,ablt"}
+{"token": "лежал", "count": 2, "lemma": "лежать", "pos": "VERB", "tag": "VERB,impf,intr masc,sing,past,indc"}
+{"token": "лежала", "count": 1, "lemma": "лежать", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc"}
+{"token": "лежали", "count": 1, "lemma": "лежать", "pos": "VERB", "tag": "VERB,impf,intr plur,past,indc"}
+{"token": "лимон", "count": 1, "lemma": "лимон", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "лук", "count": 1, "lemma": "лук", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "меняет", "count": 1, "lemma": "менять", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "меняли", "count": 1, "lemma": "менять", "pos": "VERB", "tag": "VERB,impf,tran plur,past,indc"}
+{"token": "мешали", "count": 1, "lemma": "мешать", "pos": "VERB", "tag": "VERB,impf,intr plur,past,indc"}
+{"token": "микроволновке", "count": 1, "lemma": "микроволновка", "pos": "NOUN", "tag": "NOUN,inan,femn,Infr sing,datv"}
+{"token": "много", "count": 3, "lemma": "много", "pos": "ADVB", "tag": "ADVB,Prdx"}
+{"token": "мог", "count": 3, "lemma": "мочь", "pos": "VERB", "tag": "VERB,impf,intr masc,sing,past,indc"}
+{"token": "может", "count": 1, "lemma": "мочь", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "молочный", "count": 1, "lemma": "молочный", "pos": "ADJF", "tag": "ADJF,Qual masc,sing,nomn"}
+{"token": "молча", "count": 3, "lemma": "молча", "pos": "ADVB", "tag": "ADVB"}
+{"token": "молчавший", "count": 1, "lemma": "молчать", "pos": "PRTF", "tag": "PRTF,impf,intr,past,actv masc,sing,nomn"}
+{"token": "молчал", "count": 1, "lemma": "молчать", "pos": "VERB", "tag": "VERB,impf,intr masc,sing,past,indc"}
+{"token": "молчали", "count": 1, "lemma": "молчать", "pos": "VERB", "tag": "VERB,impf,intr plur,past,indc"}
+{"token": "морковь", "count": 1, "lemma": "морковь", "pos": "NOUN", "tag": "NOUN,inan,femn sing,accs"}
+{"token": "москве", "count": 1, "lemma": "москва", "pos": "NOUN", "tag": "NOUN,inan,femn,Sgtm,Geox sing,loct"}
+{"token": "москву", "count": 1, "lemma": "москва", "pos": "NOUN", "tag": "NOUN,inan,femn,Sgtm,Geox sing,accs"}
+{"token": "надел", "count": 1, "lemma": "надеть", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "надену", "count": 1, "lemma": "надеть", "pos": "VERB", "tag": "VERB,perf,tran sing,1per,futr,indc"}
+{"token": "наконец", "count": 1, "lemma": "наконец", "pos": "ADVB", "tag": "ADVB"}
+{"token": "наливает", "count": 1, "lemma": "наливать", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "напечатали", "count": 1, "lemma": "напечатать", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "настоящее", "count": 1, "lemma": "настоящий", "pos": "ADJF", "tag": "ADJF neut,sing,accs"}
+{"token": "настоящим", "count": 1, "lemma": "настоящий", "pos": "ADJF", "tag": "ADJF masc,sing,ablt"}
+{"token": "настоящими", "count": 1, "lemma": "настоящий", "pos": "ADJF", "tag": "ADJF plur,ablt"}
+{"token": "настоящую", "count": 1, "lemma": "настоящий", "pos": "ADJF", "tag": "ADJF femn,sing,accs"}
+{"token": "наступил", "count": 1, "lemma": "наступить", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "находится", "count": 1, "lemma": "находиться", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "началась", "count": 2, "lemma": "начаться", "pos": "VERB", "tag": "VERB,perf,intr femn,sing,past,indc"}
+{"token": "началось", "count": 2, "lemma": "начаться", "pos": "VERB", "tag": "VERB,perf,intr neut,sing,past,indc"}
+{"token": "начался", "count": 1, "lemma": "начаться", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "недорого", "count": 1, "lemma": "недорого", "pos": "ADVB", "tag": "ADVB"}
+{"token": "незаметна", "count": 1, "lemma": "незаметный", "pos": "ADJS", "tag": "ADJS,Qual femn,sing"}
+{"token": "никто", "count": 1, "lemma": "никто", "pos": "NPRO", "tag": "NPRO sing,nomn"}
+{"token": "ноге", "count": 1, "lemma": "нога", "pos": "NOUN", "tag": "NOUN,inan,femn sing,loct"}
+{"token": "оба", "count": 3, "lemma": "оба", "pos": "NUMR", "tag": "NUMR masc,nomn"}
+{"token": "облегчение", "count": 1, "lemma": "облегчение", "pos": "NOUN", "tag": "NOUN,inan,neut sing,nomn"}
+{"token": "обогреватель", "count": 1, "lemma": "обогреватель", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "обсуждали", "count": 1, "lemma": "обсуждать", "pos": "VERB", "tag": "VERB,impf,tran plur,past,indc"}
+{"token": "общаемся", "count": 1, "lemma": "общаться", "pos": "VERB", "tag": "VERB,impf,intr plur,1per,pres,indc"}
+{"token": "общий", "count": 1, "lemma": "общий", "pos": "ADJF", "tag": "ADJF masc,sing,nomn"}
+{"token": "объясняет", "count": 1, "lemma": "объяснять", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "обычная", "count": 1, "lemma": "обычный", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "обычно", "count": 2, "lemma": "обычно", "pos": "ADVB", "tag": "ADVB"}
+{"token": "огромной", "count": 1, "lemma": "огромный", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,gent"}
+{"token": "одинаковые", "count": 1, "lemma": "одинаковый", "pos": "ADJF", "tag": "ADJF,Qual plur,nomn"}
+{"token": "однажды", "count": 6, "lemma": "однажды", "pos": "ADVB", "tag": "ADVB"}
+{"token": "описывал", "count": 1, "lemma": "описывать", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc"}
+{"token": "оставил", "count": 1, "lemma": "оставить", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "осталась", "count": 1, "lemma": "остаться", "pos": "VERB", "tag": "VERB,perf,intr femn,sing,past,indc"}
+{"token": "остался", "count": 1, "lemma": "остаться", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "отделения", "count": 1, "lemma": "отделение", "pos": "NOUN", "tag": "NOUN,inan,neut sing,gent"}
+{"token": "открывает", "count": 1, "lemma": "открывать", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "открывал", "count": 1, "lemma": "открывать", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc"}
+{"token": "открылась", "count": 2, "lemma": "открыться", "pos": "VERB", "tag": "VERB,perf,intr femn,sing,past,indc"}
+{"token": "отмечаем", "count": 1, "lemma": "отмечать", "pos": "VERB", "tag": "VERB,impf,tran plur,1per,pres,indc"}
+{"token": "отравила", "count": 1, "lemma": "отравить", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "отремонтировали", "count": 1, "lemma": "отремонтировать", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "очень", "count": 14, "lemma": "очень", "pos": "ADVB", "tag": "ADVB"}
+{"token": "падает", "count": 1, "lemma": "падать", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "пальце", "count": 1, "lemma": "палец", "pos": "NOUN", "tag": "NOUN,inan,masc sing,loct"}
+{"token": "паркет", "count": 1, "lemma": "паркет", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "первое", "count": 1, "lemma": "первый", "pos": "ADJF", "tag": "ADJF,Anum neut,sing,accs"}
+{"token": "первый", "count": 3, "lemma": "первый", "pos": "ADJF", "tag": "ADJF,Anum masc,sing,nomn"}
+{"token": "переводил", "count": 1, "lemma": "переводить", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "перевёл", "count": 1, "lemma": "перевести", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "пересадил", "count": 1, "lemma": "пересадить", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "перестала", "count": 1, "lemma": "перестать", "pos": "VERB", "tag": "VERB,perf,intr femn,sing,past,indc"}
+{"token": "переходит", "count": 1, "lemma": "переходить", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "перешёл", "count": 1, "lemma": "перейти", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "пирогом", "count": 2, "lemma": "пирог", "pos": "NOUN", "tag": "NOUN,inan,masc sing,ablt"}
+{"token": "письменный", "count": 1, "lemma": "письменный", "pos": "ADJF", "tag": "ADJF masc,sing,nomn"}
+{"token": "питание", "count": 1, "lemma": "питание", "pos": "NOUN", "tag": "NOUN,inan,neut sing,nomn"}
+{"token": "платит", "count": 1, "lemma": "платить", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "плотным", "count": 1, "lemma": "плотный", "pos": "ADJF", "tag": "ADJF,Qual masc,sing,ablt"}
+{"token": "подачей", "count": 1, "lemma": "подача", "pos": "NOUN", "tag": "NOUN,inan,femn sing,ablt"}
+{"token": "поднял", "count": 1, "lemma": "поднять", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "подняли", "count": 1, "lemma": "поднять", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "поднять", "count": 1, "lemma": "поднять", "pos": "INFN", "tag": "INFN,perf,tran"}
+{"token": "подписал", "count": 1, "lemma": "подписать", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "подписан", "count": 1, "lemma": "подписать", "pos": "PRTS", "tag": "PRTS,perf,past,pssv masc,sing"}
+{"token": "подпишите", "count": 1, "lemma": "подписать", "pos": "VERB", "tag": "VERB,perf,tran plur,impr,excl"}
+{"token": "подстаканником", "count": 1, "lemma": "подстаканник", "pos": "NOUN", "tag": "NOUN,inan,masc sing,ablt"}
+{"token": "подумал", "count": 2, "lemma": "подумать", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "пожаловать", "count": 1, "lemma": "пожаловать", "pos": "INFN", "tag": "INFN,perf,tran"}
+{"token": "показывает", "count": 2, "lemma": "показывать", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "положи", "count": 1, "lemma": "положить", "pos": "VERB", "tag": "VERB,perf,tran sing,impr,excl"}
+{"token": "положил", "count": 1, "lemma": "положить", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "положить", "count": 1, "lemma": "положить", "pos": "INFN", "tag": "INFN,perf,tran"}
+{"token": "полчаса", "count": 1, "lemma": "полчаса", "pos": "NOUN", "tag": "NOUN,inan,neut sing,accs"}
+{"token": "понадобится", "count": 1, "lemma": "понадобиться", "pos": "VERB", "tag": "VERB,perf,intr sing,3per,futr,indc"}
+{"token": "портфель", "count": 1, "lemma": "портфель", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "посадил", "count": 1, "lemma": "посадить", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "последние", "count": 1, "lemma": "последний", "pos": "ADJF", "tag": "ADJF inan,plur,accs"}
+{"token": "последнюю", "count": 1, "lemma": "последний", "pos": "ADJF", "tag": "ADJF femn,sing,accs"}
+{"token": "посмотрел", "count": 1, "lemma": "посмотреть", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "посмотрит", "count": 1, "lemma": "посмотреть", "pos": "VERB", "tag": "VERB,perf,tran sing,3per,futr,indc"}
+{"token": "посмотрите", "count": 1, "lemma": "посмотреть", "pos": "VERB", "tag": "VERB,perf,tran plur,2per,futr,indc"}
+{"token": "поставил", "count": 1, "lemma": "поставить", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "поставьте", "count": 1, "lemma": "поставить", "pos": "VERB", "tag": "VERB,perf,tran plur,impr,excl"}
+{"token": "постелила", "count": 1, "lemma": "постелить", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "посчитали", "count": 1, "lemma": "посчитать", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "потому", "count": 2, "lemma": "потому", "pos": "ADVB", "tag": "ADVB,Dmns"}
+{"token": "почистить", "count": 1, "lemma": "почистить", "pos": "INFN", "tag": "INFN,perf,tran"}
+{"token": "пошёл", "count": 1, "lemma": "пойти", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "появилась", "count": 1, "lemma": "появиться", "pos": "VERB", "tag": "VERB,perf,intr femn,sing,past,indc"}
+{"token": "правильно", "count": 1, "lemma": "правильно", "pos": "ADVB", "tag": "ADVB"}
+{"token": "предложил", "count": 4, "lemma": "предложить", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "предпочёл", "count": 1, "lemma": "предпочесть", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "привезли", "count": 1, "lemma": "привезти", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "привёз", "count": 1, "lemma": "привезти", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "приезжает", "count": 2, "lemma": "приезжать", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "приехал", "count": 3, "lemma": "приехать", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "принесла", "count": 1, "lemma": "принести", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "принесли", "count": 1, "lemma": "принести", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "принимает", "count": 1, "lemma": "принимать", "pos": "VERB", "tag": "VERB,impf,tran sing,3per,pres,indc"}
+{"token": "принёс", "count": 3, "lemma": "принести", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "пришлось", "count": 5, "lemma": "прийтись", "pos": "VERB", "tag": "VERB,perf,intr neut,sing,past,indc"}
+{"token": "провели", "count": 1, "lemma": "провести", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "продал", "count": 1, "lemma": "продать", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "продолжали", "count": 1, "lemma": "продолжать", "pos": "VERB", "tag": "VERB,impf,tran plur,past,indc"}
+{"token": "пропал", "count": 2, "lemma": "пропасть", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "прошла", "count": 2, "lemma": "пройти", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "прошли", "count": 1, "lemma": "пройти", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "прошло", "count": 1, "lemma": "пройти", "pos": "VERB", "tag": "VERB,perf,tran neut,sing,past,indc"}
+{"token": "прошёл", "count": 3, "lemma": "пройти", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "рад", "count": 2, "lemma": "рад", "pos": "ADJS", "tag": "ADJS masc,sing"}
+{"token": "рада", "count": 1, "lemma": "рада", "pos": "NOUN", "tag": "NOUN,inan,femn sing,nomn"}
+{"token": "раз", "count": 1, "lemma": "раз", "pos": "NOUN", "tag": "NOUN,inan,masc plur,gent"}
+{"token": "раза", "count": 1, "lemma": "раз", "pos": "NOUN", "tag": "NOUN,inan,masc sing,gent"}
+{"token": "разгрузила", "count": 1, "lemma": "разгрузить", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "разделить", "count": 1, "lemma": "разделить", "pos": "INFN", "tag": "INFN,perf,tran"}
+{"token": "разливал", "count": 1, "lemma": "разливать", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc"}
+{"token": "разных", "count": 1, "lemma": "разный", "pos": "ADJF", "tag": "ADJF,Qual plur,gent"}
+{"token": "рассказывал", "count": 1, "lemma": "рассказывать", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc"}
+{"token": "рассказывала", "count": 1, "lemma": "рассказывать", "pos": "VERB", "tag": "VERB,impf,tran femn,sing,past,indc"}
+{"token": "расстроила", "count": 1, "lemma": "расстроить", "pos": "VERB", "tag": "VERB,perf,tran femn,sing,past,indc"}
+{"token": "рейс", "count": 2, "lemma": "рейс", "pos": "NOUN", "tag": "NOUN,inan,masc sing,accs"}
+{"token": "рейсов", "count": 1, "lemma": "рейс", "pos": "NOUN", "tag": "NOUN,inan,masc plur,gent"}
+{"token": "реформа", "count": 1, "lemma": "реформа", "pos": "NOUN", "tag": "NOUN,inan,femn sing,nomn"}
+{"token": "решал", "count": 1, "lemma": "решать", "pos": "VERB", "tag": "VERB,impf,tran masc,sing,past,indc"}
+{"token": "ровное", "count": 1, "lemma": "ровный", "pos": "ADJF", "tag": "ADJF,Qual neut,sing,nomn"}
+{"token": "рождения", "count": 1, "lemma": "рождение", "pos": "NOUN", "tag": "NOUN,inan,neut sing,gent"}
+{"token": "русский", "count": 1, "lemma": "русский", "pos": "ADJF", "tag": "ADJF,Subx masc,sing,nomn"}
+{"token": "сам", "count": 2, "lemma": "сам", "pos": "ADJF", "tag": "ADJF,Apro masc,sing,nomn"}
+{"token": "самый", "count": 1, "lemma": "самый", "pos": "ADJF", "tag": "ADJF,Apro masc,sing,nomn"}
+{"token": "свадьбе", "count": 1, "lemma": "свадьба", "pos": "NOUN", "tag": "NOUN,inan,femn sing,loct"}
+{"token": "свернули", "count": 1, "lemma": "свернуть", "pos": "VERB", "tag": "VERB,perf,intr plur,past,indc"}
+{"token": "сверьте", "count": 2, "lemma": "сверить", "pos": "VERB", "tag": "VERB,perf,tran plur,impr,excl"}
+{"token": "себя", "count": 1, "lemma": "себя", "pos": "NPRO", "tag": "NPRO,Anph sing,accs"}
+{"token": "сели", "count": 1, "lemma": "сель", "pos": "NOUN", "tag": "NOUN,inan,masc plur,nomn"}
+{"token": "серая", "count": 1, "lemma": "серый", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "сидела", "count": 1, "lemma": "сидеть", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc"}
+{"token": "сидели", "count": 1, "lemma": "сидеть", "pos": "VERB", "tag": "VERB,impf,intr plur,past,indc"}
+{"token": "сидеть", "count": 1, "lemma": "сидеть", "pos": "INFN", "tag": "INFN,impf,intr"}
+{"token": "сидит", "count": 2, "lemma": "сидеть", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "скользила", "count": 1, "lemma": "скользить", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc"}
+{"token": "скромно", "count": 1, "lemma": "скромно", "pos": "ADVB", "tag": "ADVB"}
+{"token": "смени", "count": 1, "lemma": "сменить", "pos": "VERB", "tag": "VERB,perf,tran sing,impr,excl"}
+{"token": "смешат", "count": 1, "lemma": "смешить", "pos": "VERB", "tag": "VERB,impf,tran plur,3per,pres,indc"}
+{"token": "снизу", "count": 1, "lemma": "снизу", "pos": "ADVB", "tag": "ADVB"}
+{"token": "снова", "count": 1, "lemma": "снова", "pos": "ADVB", "tag": "ADVB"}
+{"token": "собирать", "count": 1, "lemma": "собирать", "pos": "INFN", "tag": "INFN,impf,tran"}
+{"token": "собой", "count": 1, "lemma": "себя", "pos": "NPRO", "tag": "NPRO,Anph sing,ablt"}
+{"token": "соседним", "count": 1, "lemma": "соседний", "pos": "ADJF", "tag": "ADJF plur,datv"}
+{"token": "соус", "count": 1, "lemma": "соус", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "срочной", "count": 1, "lemma": "срочный", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,gent"}
+{"token": "ста", "count": 1, "lemma": "сто", "pos": "NUMR", "tag": "NUMR gent"}
+{"token": "становился", "count": 1, "lemma": "становиться", "pos": "VERB", "tag": "VERB,impf,intr masc,sing,past,indc"}
+{"token": "стиркой", "count": 1, "lemma": "стирка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,ablt"}
+{"token": "стоял", "count": 3, "lemma": "стоять", "pos": "VERB", "tag": "VERB,impf,intr masc,sing,past,indc"}
+{"token": "стояла", "count": 2, "lemma": "стоять", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc"}
+{"token": "стояли", "count": 1, "lemma": "стоять", "pos": "VERB", "tag": "VERB,impf,intr plur,past,indc"}
+{"token": "странный", "count": 1, "lemma": "странный", "pos": "ADJF", "tag": "ADJF,Qual masc,sing,nomn"}
+{"token": "стресс", "count": 1, "lemma": "стресс", "pos": "NOUN", "tag": "NOUN,inan,masc sing,nomn"}
+{"token": "строгая", "count": 1, "lemma": "строгий", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "стук", "count": 1, "lemma": "стук", "pos": "NOUN", "tag": "NOUN,inan,masc sing,accs"}
+{"token": "сюда", "count": 1, "lemma": "сюда", "pos": "ADVB", "tag": "ADVB"}
+{"token": "такие", "count": 1, "lemma": "такой", "pos": "ADJF", "tag": "ADJF,Apro plur,nomn"}
+{"token": "такими", "count": 1, "lemma": "такой", "pos": "ADJF", "tag": "ADJF,Apro plur,ablt"}
+{"token": "такого", "count": 1, "lemma": "такой", "pos": "ADJF", "tag": "ADJF,Apro neut,sing,gent"}
+{"token": "темноты", "count": 1, "lemma": "темнота", "pos": "NOUN", "tag": "NOUN,inan,femn,Sgtm sing,gent"}
+{"token": "теперь", "count": 6, "lemma": "теперь", "pos": "ADVB", "tag": "ADVB"}
+{"token": "техники", "count": 1, "lemma": "техника", "pos": "NOUN", "tag": "NOUN,inan,femn sing,gent"}
+{"token": "течь", "count": 1, "lemma": "течь", "pos": "NOUN", "tag": "NOUN,inan,femn sing,nomn"}
+{"token": "тихий", "count": 2, "lemma": "тихий", "pos": "ADJF", "tag": "ADJF,Qual inan,masc,sing,accs"}
+{"token": "тихо", "count": 2, "lemma": "тихо", "pos": "ADVB", "tag": "ADVB"}
+{"token": "тише", "count": 1, "lemma": "тихий", "pos": "COMP", "tag": "COMP,Qual"}
+{"token": "того", "count": 2, "lemma": "тот", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph neut,sing,gent"}
+{"token": "той", "count": 2, "lemma": "тот", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph femn,sing,gent"}
+{"token": "тот", "count": 5, "lemma": "тот", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph masc,sing,nomn"}
+{"token": "третий", "count": 3, "lemma": "третий", "pos": "ADJF", "tag": "ADJF,Anum masc,sing,nomn"}
+{"token": "трое", "count": 1, "lemma": "трое", "pos": "NUMR", "tag": "NUMR,Coll inan,accs"}
+{"token": "троих", "count": 2, "lemma": "трое", "pos": "NUMR", "tag": "NUMR,Coll gent"}
+{"token": "троллейбусе", "count": 1, "lemma": "троллейбус", "pos": "NOUN", "tag": "NOUN,inan,masc sing,loct"}
+{"token": "ту", "count": 1, "lemma": "тот", "pos": "ADJF", "tag": "ADJF,Subx,Apro,Anph femn,sing,accs"}
+{"token": "туда", "count": 2, "lemma": "туда", "pos": "ADVB", "tag": "ADVB,Dmns"}
+{"token": "тёрке", "count": 1, "lemma": "тёрка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,datv"}
+{"token": "убрали", "count": 1, "lemma": "убрать", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "убрать", "count": 1, "lemma": "убрать", "pos": "INFN", "tag": "INFN,perf,tran"}
+{"token": "увидел", "count": 2, "lemma": "увидеть", "pos": "VERB", "tag": "VERB,perf,tran masc,sing,past,indc"}
+{"token": "узкий", "count": 1, "lemma": "узкий", "pos": "ADJF", "tag": "ADJF,Qual masc,sing,nomn"}
+{"token": "узнали", "count": 1, "lemma": "узнать", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "умели", "count": 1, "lemma": "уметь", "pos": "VERB", "tag": "VERB,impf,intr plur,past,indc"}
+{"token": "упало", "count": 1, "lemma": "упасть", "pos": "VERB", "tag": "VERB,perf,intr neut,sing,past,indc"}
+{"token": "уснули", "count": 1, "lemma": "уснуть", "pos": "VERB", "tag": "VERB,perf,intr plur,past,indc"}
+{"token": "уснём", "count": 1, "lemma": "уснуть", "pos": "VERB", "tag": "VERB,perf,intr plur,1per,futr,indc"}
+{"token": "успела", "count": 1, "lemma": "успеть", "pos": "VERB", "tag": "VERB,perf,intr femn,sing,past,indc"}
+{"token": "устная", "count": 1, "lemma": "устный", "pos": "ADJF", "tag": "ADJF,Qual femn,sing,nomn"}
+{"token": "устранили", "count": 1, "lemma": "устранить", "pos": "VERB", "tag": "VERB,perf,tran plur,past,indc"}
+{"token": "устроился", "count": 1, "lemma": "устроиться", "pos": "VERB", "tag": "VERB,perf,intr masc,sing,past,indc"}
+{"token": "усы", "count": 1, "lemma": "ус", "pos": "NOUN", "tag": "NOUN,inan,masc plur,accs"}
+{"token": "уходит", "count": 1, "lemma": "уходить", "pos": "VERB", "tag": "VERB,impf,intr sing,3per,pres,indc"}
+{"token": "уходишь", "count": 1, "lemma": "уходить", "pos": "VERB", "tag": "VERB,perf,tran sing,2per,futr,indc"}
+{"token": "учителей", "count": 1, "lemma": "учитель", "pos": "NOUN", "tag": "NOUN,anim,masc plur,gent"}
+{"token": "учитель", "count": 1, "lemma": "учитель", "pos": "NOUN", "tag": "NOUN,anim,masc sing,nomn"}
+{"token": "учу", "count": 1, "lemma": "учить", "pos": "VERB", "tag": "VERB,impf,tran sing,1per,pres,indc"}
+{"token": "фотографировали", "count": 1, "lemma": "фотографировать", "pos": "VERB", "tag": "VERB,impf,tran plur,past,indc"}
+{"token": "царила", "count": 1, "lemma": "царить", "pos": "VERB", "tag": "VERB,impf,intr femn,sing,past,indc"}
+{"token": "чата", "count": 1, "lemma": "чат", "pos": "NOUN", "tag": "NOUN,inan,masc,Slng sing,gent"}
+{"token": "чате", "count": 1, "lemma": "чат", "pos": "NOUN", "tag": "NOUN,inan,masc,Slng sing,loct"}
+{"token": "честно", "count": 1, "lemma": "честно", "pos": "ADVB", "tag": "ADVB"}
+{"token": "четвёртой", "count": 1, "lemma": "четвёртый", "pos": "ADJF", "tag": "ADJF,Anum femn,sing,gent"}
+{"token": "щётка", "count": 1, "lemma": "щётка", "pos": "NOUN", "tag": "NOUN,inan,femn sing,nomn"}

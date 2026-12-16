@@ -1,0 +1,1444 @@
+{
+ "rows": {
+  "ru.lex.messages.pravda": {
+   "file": "languages/ru-RU/lexicon/messages.jsonl",
+   "pos_before": "noun",
+   "pos_after": "noun",
+   "gender_dropped": false,
+   "n_forms_before": 1,
+   "n_forms_after": 10,
+   "added": [
+    {
+     "surface": "правд",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434"
+     ],
+     "tag": "NOUN,inan,femn plur,gent",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правдам",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x430",
+      "0x43c"
+     ],
+     "tag": "NOUN,inan,femn plur,datv",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правдами",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x430",
+      "0x43c",
+      "0x438"
+     ],
+     "tag": "NOUN,inan,femn plur,ablt",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правдах",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x430",
+      "0x445"
+     ],
+     "tag": "NOUN,inan,femn plur,loct",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правде",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x435"
+     ],
+     "tag": "NOUN,inan,femn sing,datv",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правдой",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x43e",
+      "0x439"
+     ],
+     "tag": "NOUN,inan,femn sing,ablt",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правдою",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x43e",
+      "0x44e"
+     ],
+     "tag": "NOUN,inan,femn sing,ablt,V-oy",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правду",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x443"
+     ],
+     "tag": "NOUN,inan,femn sing,accs",
+     "lemma": "правда"
+    },
+    {
+     "surface": "правды",
+     "codepoints": [
+      "0x43f",
+      "0x440",
+      "0x430",
+      "0x432",
+      "0x434",
+      "0x44b"
+     ],
+     "tag": "NOUN,inan,femn sing,gent",
+     "lemma": "правда"
+    }
+   ],
+   "dropped": [],
+   "held_for_register": [],
+   "lexeme_evidence": {
+    "noun-lexeme": {
+     "lexeme_source_tag": "NOUN,inan,femn sing,nomn",
+     "lexeme_source_lemma": "правда",
+     "lexeme_size": 13,
+     "scope": [
+      "NOUN"
+     ]
+    }
+   },
+   "added_norm": [
+    "правд",
+    "правдам",
+    "правдами",
+    "правдах",
+    "правде",
+    "правдой",
+    "правдою",
+    "правду",
+    "правды"
+   ]
+  },
+  "ru.lex.personal.chto": {
+   "file": "languages/ru-RU/lexicon/personal.jsonl",
+   "pos_before": "conjunction",
+   "pos_after": "pronoun",
+   "gender_dropped": false,
+   "n_forms_before": 2,
+   "n_forms_after": 5,
+   "added": [
+    {
+     "surface": "чего",
+     "codepoints": [
+      "0x447",
+      "0x435",
+      "0x433",
+      "0x43e"
+     ],
+     "tag": "NPRO,neut sing,gent",
+     "lemma": "что"
+    },
+    {
+     "surface": "чем",
+     "codepoints": [
+      "0x447",
+      "0x435",
+      "0x43c"
+     ],
+     "tag": "NPRO,neut sing,ablt",
+     "lemma": "что"
+    },
+    {
+     "surface": "чему",
+     "codepoints": [
+      "0x447",
+      "0x435",
+      "0x43c",
+      "0x443"
+     ],
+     "tag": "NPRO,neut sing,datv",
+     "lemma": "что"
+    },
+    {
+     "surface": "чём",
+     "codepoints": [
+      "0x447",
+      "0x451",
+      "0x43c"
+     ],
+     "tag": "NPRO,neut sing,loct",
+     "lemma": "что"
+    }
+   ],
+   "dropped": [
+    {
+     "surface": "што",
+     "tag_of_only_parses": "['CONJ Dist']"
+    }
+   ],
+   "held_for_register": [
+    {
+     "surface": "чаво",
+     "tag": "NPRO,neut sing,gent,Slng",
+     "style": [
+      "Slng"
+     ]
+    },
+    {
+     "surface": "чё",
+     "tag": "NPRO,neut sing,nomn,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "чё",
+     "tag": "NPRO,neut sing,accs,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "чо",
+     "tag": "NPRO,neut sing,nomn,Infr,Dist",
+     "style": [
+      "Infr",
+      "Dist"
+     ]
+    },
+    {
+     "surface": "чо",
+     "tag": "NPRO,neut sing,accs,Infr,Dist",
+     "style": [
+      "Infr",
+      "Dist"
+     ]
+    },
+    {
+     "surface": "шо",
+     "tag": "NPRO,neut sing,nomn,Slng,Dist",
+     "style": [
+      "Slng",
+      "Dist"
+     ]
+    },
+    {
+     "surface": "шо",
+     "tag": "NPRO,neut sing,accs,Slng,Dist",
+     "style": [
+      "Slng",
+      "Dist"
+     ]
+    }
+   ],
+   "lexeme_evidence": {
+    "npro-lexeme": {
+     "lexeme_source_tag": "NPRO,neut sing,accs",
+     "lexeme_source_lemma": "что",
+     "lexeme_size": 13,
+     "scope": [
+      "ADJF",
+      "NPRO"
+     ]
+    }
+   },
+   "added_norm": [
+    "чего",
+    "чем",
+    "чему",
+    "чём"
+   ]
+  },
+  "ru.lex.shopping.stoit": {
+   "file": "languages/ru-RU/lexicon/shopping.jsonl",
+   "pos_before": "verb",
+   "pos_after": "verb",
+   "gender_dropped": false,
+   "n_forms_before": 3,
+   "n_forms_after": 21,
+   "added": [
+    {
+     "surface": "стоив",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432"
+     ],
+     "tag": "GRND,impf,tran past",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившая",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x430",
+      "0x44f"
+     ],
+     "tag": "PRTF,impf,tran,past,actv femn,sing,nomn",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившего",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x435",
+      "0x433",
+      "0x43e"
+     ],
+     "tag": "PRTF,impf,tran,past,actv masc,sing,gent",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившее",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x435",
+      "0x435"
+     ],
+     "tag": "PRTF,impf,tran,past,actv neut,sing,nomn",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившей",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x435",
+      "0x439"
+     ],
+     "tag": "PRTF,impf,tran,past,actv femn,sing,gent",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившем",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x435",
+      "0x43c"
+     ],
+     "tag": "PRTF,impf,tran,past,actv masc,sing,loct",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившему",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x435",
+      "0x43c",
+      "0x443"
+     ],
+     "tag": "PRTF,impf,tran,past,actv masc,sing,datv",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившею",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x435",
+      "0x44e"
+     ],
+     "tag": "PRTF,impf,tran,past,actv femn,sing,ablt,V-ey",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоивши",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x438"
+     ],
+     "tag": "GRND,impf,tran past,V-sh",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившие",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x438",
+      "0x435"
+     ],
+     "tag": "PRTF,impf,tran,past,actv plur,nomn",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоивший",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x438",
+      "0x439"
+     ],
+     "tag": "PRTF,impf,tran,past,actv masc,sing,nomn",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившим",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x438",
+      "0x43c"
+     ],
+     "tag": "PRTF,impf,tran,past,actv masc,sing,ablt",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившими",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x438",
+      "0x43c",
+      "0x438"
+     ],
+     "tag": "PRTF,impf,tran,past,actv plur,ablt",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоивших",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x438",
+      "0x445"
+     ],
+     "tag": "PRTF,impf,tran,past,actv plur,gent",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоившую",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x432",
+      "0x448",
+      "0x443",
+      "0x44e"
+     ],
+     "tag": "PRTF,impf,tran,past,actv femn,sing,accs",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоил",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x43b"
+     ],
+     "tag": "VERB,impf,tran masc,sing,past,indc",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоила",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x43b",
+      "0x430"
+     ],
+     "tag": "VERB,impf,tran femn,sing,past,indc",
+     "lemma": "стоить"
+    },
+    {
+     "surface": "стоили",
+     "codepoints": [
+      "0x441",
+      "0x442",
+      "0x43e",
+      "0x438",
+      "0x43b",
+      "0x438"
+     ],
+     "tag": "VERB,impf,tran plur,past,indc",
+     "lemma": "стоить"
+    }
+   ],
+   "dropped": [],
+   "held_for_register": [],
+   "lexeme_evidence": {
+    "tran-lexeme/past-only": {
+     "lexeme_source_tag": "VERB,impf,tran sing,3per,pres,indc",
+     "lexeme_source_lemma": "стоить",
+     "lexeme_size": 70,
+     "scope": [
+      "GRND",
+      "INFN",
+      "PRTF",
+      "PRTS",
+      "VERB"
+     ]
+    }
+   },
+   "added_norm": [
+    "стоив",
+    "стоившая",
+    "стоившего",
+    "стоившее",
+    "стоившей",
+    "стоившем",
+    "стоившему",
+    "стоившею",
+    "стоивши",
+    "стоившие",
+    "стоивший",
+    "стоившим",
+    "стоившими",
+    "стоивших",
+    "стоившую",
+    "стоил",
+    "стоила",
+    "стоили"
+   ]
+  },
+  "ru.lex.stories202611.pahnut": {
+   "file": "languages/ru-RU/lexicon/stories202611.jsonl",
+   "pos_before": "verb",
+   "pos_after": "verb",
+   "gender_dropped": false,
+   "n_forms_before": 29,
+   "n_forms_after": 50,
+   "added": [
+    {
+     "surface": "пах",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445"
+     ],
+     "tag": "VERB,impf,intr masc,sing,past,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахла",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43b",
+      "0x430"
+     ],
+     "tag": "VERB,impf,intr femn,sing,past,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахли",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43b",
+      "0x438"
+     ],
+     "tag": "VERB,impf,intr plur,past,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахло",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43b",
+      "0x43e"
+     ],
+     "tag": "VERB,impf,intr neut,sing,past,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнем",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x435",
+      "0x43c"
+     ],
+     "tag": "VERB,impf,intr plur,1per,pres,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнет",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x435",
+      "0x442"
+     ],
+     "tag": "VERB,impf,intr sing,3per,pres,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнете",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x435",
+      "0x442",
+      "0x435"
+     ],
+     "tag": "VERB,impf,intr plur,2per,pres,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнешь",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x435",
+      "0x448",
+      "0x44c"
+     ],
+     "tag": "VERB,impf,intr sing,2per,pres,indc",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущая",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x430",
+      "0x44f"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv femn,sing,nomn",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущего",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x435",
+      "0x433",
+      "0x43e"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv masc,sing,gent",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущее",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x435",
+      "0x435"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv neut,sing,nomn",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущей",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x435",
+      "0x439"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv femn,sing,gent",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущем",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x435",
+      "0x43c"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv masc,sing,loct",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущему",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x435",
+      "0x43c",
+      "0x443"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv masc,sing,datv",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущею",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x435",
+      "0x44e"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt,V-ey",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущие",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x438",
+      "0x435"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv plur,nomn",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущий",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x438",
+      "0x439"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv masc,sing,nomn",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущим",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x438",
+      "0x43c"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv masc,sing,ablt",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущими",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x438",
+      "0x43c",
+      "0x438"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv plur,ablt",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущих",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x438",
+      "0x445"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv plur,gent",
+     "lemma": "пахнуть"
+    },
+    {
+     "surface": "пахнущую",
+     "codepoints": [
+      "0x43f",
+      "0x430",
+      "0x445",
+      "0x43d",
+      "0x443",
+      "0x449",
+      "0x443",
+      "0x44e"
+     ],
+     "tag": "PRTF,impf,intr,pres,actv femn,sing,accs",
+     "lemma": "пахнуть"
+    }
+   ],
+   "dropped": [],
+   "held_for_register": [
+    {
+     "surface": "пахнул",
+     "tag": "VERB,impf,intr masc,sing,past,indc,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахнула",
+     "tag": "VERB,impf,intr femn,sing,past,indc,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахнуло",
+     "tag": "VERB,impf,intr neut,sing,past,indc,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахнули",
+     "tag": "VERB,impf,intr plur,past,indc,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахший",
+     "tag": "PRTF,impf,intr,past,actv masc,sing,nomn,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшего",
+     "tag": "PRTF,impf,intr,past,actv masc,sing,gent,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшему",
+     "tag": "PRTF,impf,intr,past,actv masc,sing,datv,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшего",
+     "tag": "PRTF,impf,intr,past,actv anim,masc,sing,accs,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахший",
+     "tag": "PRTF,impf,intr,past,actv inan,masc,sing,accs,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшим",
+     "tag": "PRTF,impf,intr,past,actv masc,sing,ablt,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшем",
+     "tag": "PRTF,impf,intr,past,actv masc,sing,loct,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшая",
+     "tag": "PRTF,impf,intr,past,actv femn,sing,nomn,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшей",
+     "tag": "PRTF,impf,intr,past,actv femn,sing,gent,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшей",
+     "tag": "PRTF,impf,intr,past,actv femn,sing,datv,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшую",
+     "tag": "PRTF,impf,intr,past,actv femn,sing,accs,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшей",
+     "tag": "PRTF,impf,intr,past,actv femn,sing,ablt,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшею",
+     "tag": "PRTF,impf,intr,past,actv femn,sing,ablt,V-ey,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшей",
+     "tag": "PRTF,impf,intr,past,actv femn,sing,loct,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшее",
+     "tag": "PRTF,impf,intr,past,actv neut,sing,nomn,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшего",
+     "tag": "PRTF,impf,intr,past,actv neut,sing,gent,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшему",
+     "tag": "PRTF,impf,intr,past,actv neut,sing,datv,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшее",
+     "tag": "PRTF,impf,intr,past,actv neut,sing,accs,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшим",
+     "tag": "PRTF,impf,intr,past,actv neut,sing,ablt,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшем",
+     "tag": "PRTF,impf,intr,past,actv neut,sing,loct,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшие",
+     "tag": "PRTF,impf,intr,past,actv plur,nomn,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахших",
+     "tag": "PRTF,impf,intr,past,actv plur,gent,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшим",
+     "tag": "PRTF,impf,intr,past,actv plur,datv,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахших",
+     "tag": "PRTF,impf,intr,past,actv anim,plur,accs,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшие",
+     "tag": "PRTF,impf,intr,past,actv inan,plur,accs,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахшими",
+     "tag": "PRTF,impf,intr,past,actv plur,ablt,Infr",
+     "style": [
+      "Infr"
+     ]
+    },
+    {
+     "surface": "пахших",
+     "tag": "PRTF,impf,intr,past,actv plur,loct,Infr",
+     "style": [
+      "Infr"
+     ]
+    }
+   ],
+   "lexeme_evidence": {
+    "impf-lexeme": {
+     "lexeme_source_tag": "INFN,impf,intr",
+     "lexeme_source_lemma": "пахнуть",
+     "lexeme_size": 100,
+     "scope": [
+      "GRND",
+      "INFN",
+      "PRTF",
+      "PRTS",
+      "VERB"
+     ]
+    }
+   },
+   "added_norm": [
+    "пах",
+    "пахла",
+    "пахли",
+    "пахло",
+    "пахнем",
+    "пахнет",
+    "пахнете",
+    "пахнешь",
+    "пахнущая",
+    "пахнущего",
+    "пахнущее",
+    "пахнущей",
+    "пахнущем",
+    "пахнущему",
+    "пахнущею",
+    "пахнущие",
+    "пахнущий",
+    "пахнущим",
+    "пахнущими",
+    "пахнущих",
+    "пахнущую"
+   ]
+  },
+  "ru.lex.study3.rabochiy": {
+   "file": "languages/ru-RU/lexicon/study3.jsonl",
+   "pos_before": "noun",
+   "pos_after": "adjective",
+   "gender_dropped": false,
+   "n_forms_before": 8,
+   "n_forms_after": 17,
+   "added": [
+    {
+     "surface": "рабоч",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447"
+     ],
+     "tag": "ADJS,Qual masc,sing",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабоча",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x430"
+     ],
+     "tag": "ADJS,Qual femn,sing",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабочая",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x430",
+      "0x44f"
+     ],
+     "tag": "ADJF femn,sing,nomn",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабоче",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x435"
+     ],
+     "tag": "ADJS,Qual neut,sing",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабочее",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x435",
+      "0x435"
+     ],
+     "tag": "ADJF neut,sing,nomn",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабочей",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x435",
+      "0x439"
+     ],
+     "tag": "ADJF femn,sing,gent",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабочею",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x435",
+      "0x44e"
+     ],
+     "tag": "ADJF femn,sing,ablt,V-ey",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабочи",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x438"
+     ],
+     "tag": "ADJS,Qual plur",
+     "lemma": "рабочий"
+    },
+    {
+     "surface": "рабочую",
+     "codepoints": [
+      "0x440",
+      "0x430",
+      "0x431",
+      "0x43e",
+      "0x447",
+      "0x443",
+      "0x44e"
+     ],
+     "tag": "ADJF femn,sing,accs",
+     "lemma": "рабочий"
+    }
+   ],
+   "dropped": [],
+   "held_for_register": [],
+   "lexeme_evidence": {
+    "adjf-lexeme": {
+     "lexeme_source_tag": "ADJF masc,sing,nomn",
+     "lexeme_source_lemma": "рабочий",
+     "lexeme_size": 31,
+     "scope": [
+      "ADJF",
+      "ADJS",
+      "COMP",
+      "PRTF"
+     ]
+    }
+   },
+   "added_norm": [
+    "рабоч",
+    "рабоча",
+    "рабочая",
+    "рабоче",
+    "рабочее",
+    "рабочей",
+    "рабочею",
+    "рабочи",
+    "рабочую"
+   ]
+  }
+ },
+ "gate_assertions": {
+  "six_surfaces_covered_and_pos_legal": {
+   "пахла": {
+    "row": "ru.lex.stories202611.pahnut",
+    "row_pos": "verb",
+    "in_forms": true,
+    "surface_pos_in_row_compat": true,
+    "surface_tags": [
+     "VERB,impf,intr femn,sing,past,indc"
+    ]
+   },
+   "пахло": {
+    "row": "ru.lex.stories202611.pahnut",
+    "row_pos": "verb",
+    "in_forms": true,
+    "surface_pos_in_row_compat": true,
+    "surface_tags": [
+     "VERB,impf,intr neut,sing,past,indc"
+    ]
+   },
+   "правду": {
+    "row": "ru.lex.messages.pravda",
+    "row_pos": "noun",
+    "in_forms": true,
+    "surface_pos_in_row_compat": true,
+    "surface_tags": [
+     "NOUN,inan,femn sing,accs"
+    ]
+   },
+   "рабочую": {
+    "row": "ru.lex.study3.rabochiy",
+    "row_pos": "adjective",
+    "in_forms": true,
+    "surface_pos_in_row_compat": true,
+    "surface_tags": [
+     "ADJF femn,sing,accs"
+    ]
+   },
+   "стоил": {
+    "row": "ru.lex.shopping.stoit",
+    "row_pos": "verb",
+    "in_forms": true,
+    "surface_pos_in_row_compat": true,
+    "surface_tags": [
+     "VERB,impf,tran masc,sing,past,indc"
+    ]
+   },
+   "чего": {
+    "row": "ru.lex.personal.chto",
+    "row_pos": "pronoun",
+    "in_forms": true,
+    "surface_pos_in_row_compat": true,
+    "surface_tags": [
+     "NPRO,neut sing,gent",
+     "ADVB,Ques"
+    ]
+   }
+  },
+  "generator_wants_nothing": {
+   "ru.lex.messages.pravda": {
+    "added": 0,
+    "skip": "pos-mismatch:PRCL"
+   },
+   "ru.lex.personal.chto": {
+    "added": 0,
+    "skip": "pos-mismatch:CONJ"
+   },
+   "ru.lex.shopping.stoit": {
+    "added": 0,
+    "skip": "no-new-forms"
+   },
+   "ru.lex.stories202611.pahnut": {
+    "added": 0,
+    "skip": "no-new-forms"
+   },
+   "ru.lex.study3.rabochiy": {
+    "added": 0,
+    "skip": "pos-mismatch:NOUN"
+   }
+  },
+  "head_to_tree_diff": {
+   "ru.lex.messages.pravda": {
+    "file": "languages/ru-RU/lexicon/messages.jsonl",
+    "changed_records": 1,
+    "changed_fields": [
+     "forms",
+     "notes"
+    ]
+   },
+   "ru.lex.personal.chto": {
+    "file": "languages/ru-RU/lexicon/personal.jsonl",
+    "changed_records": 1,
+    "changed_fields": [
+     "forms",
+     "notes",
+     "part_of_speech"
+    ]
+   },
+   "ru.lex.shopping.stoit": {
+    "file": "languages/ru-RU/lexicon/shopping.jsonl",
+    "changed_records": 1,
+    "changed_fields": [
+     "forms",
+     "notes"
+    ]
+   },
+   "ru.lex.stories202611.pahnut": {
+    "file": "languages/ru-RU/lexicon/stories202611.jsonl",
+    "changed_records": 1,
+    "changed_fields": [
+     "forms",
+     "notes"
+    ]
+   },
+   "ru.lex.study3.rabochiy": {
+    "file": "languages/ru-RU/lexicon/study3.jsonl",
+    "changed_records": 1,
+    "changed_fields": [
+     "forms",
+     "notes",
+     "part_of_speech"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,69 @@
+### 1. shipped derive() skip reason per row (the counterintuitive 'green')
+{"surface": "пахла", "row": "ru.lex.stories202611.pahnut", "declared_pos": "verb", "n_forms": 50, "derive_added": 0, "derive_skip_reason": "no-new-forms"}
+{"surface": "пахло", "row": "ru.lex.stories202611.pahnut", "declared_pos": "verb", "n_forms": 50, "derive_added": 0, "derive_skip_reason": "no-new-forms"}
+{"surface": "правду", "row": "ru.lex.messages.pravda", "declared_pos": "noun", "n_forms": 10, "derive_added": 0, "derive_skip_reason": "pos-mismatch:PRCL"}
+{"surface": "рабочую", "row": "ru.lex.study3.rabochiy", "declared_pos": "adjective", "n_forms": 17, "derive_added": 0, "derive_skip_reason": "pos-mismatch:NOUN"}
+{"surface": "стоил", "row": "ru.lex.shopping.stoit", "declared_pos": "verb", "n_forms": 21, "derive_added": 0, "derive_skip_reason": "no-new-forms"}
+{"surface": "чего", "row": "ru.lex.personal.chto", "declared_pos": "pronoun", "n_forms": 5, "derive_added": 0, "derive_skip_reason": "pos-mismatch:CONJ"}
+
+### 2. lexeme structure behind each skip
+--- пахла <- пахнуть (ru.lex.stories202611.pahnut)
+    all parses of the row primary surface: [('пахнуть', 'INFN,perf,intr', 'пахнуть', 0.5, 'DictionaryAnalyzer'), ('пахнуть', 'INFN,impf,intr', 'пахнуть', 0.5, 'DictionaryAnalyzer')]
+    top-parse lexeme (29 surfaces, THE ONE derive walks): пахни пахните пахну пахнув пахнувшая пахнувшего пахнувшее пахнувшей пахнувшем пахнувшему пахнувшею пахнувши пахнувшие пахнувший пахнувшим пахнувшими пахнувших пахнувшую пахнул пахнула пахнули пахнуло пахнут пахнуть пахнём пахнёмте пахнёт пахнёте пахнёшь
+    all parses of the learner surface: [('пахла', 'VERB,impf,intr femn,sing,past,indc', 'пахнуть', 1.0, 'DictionaryAnalyzer')]
+    learner surface's own lexeme (58 surfaces): пах пахла пахли пахло пахнем пахнет пахнете пахнешь пахни пахните пахну пахнув пахнувшая пахнувшего пахнувшее пахнувшей пахнувшем пахнувшему пахнувшею пахнувши пахнувшие пахнувший пахнувшим пахнувшими пахнувших пахнувшую пахнул пахнула пахнули пахнуло пахнут пахнуть пахнущая пахнущего пахнущее пахнущей пахнущем пахнущему пахнущею пахнущие пахнущий пахнущим пахнущими пахнущих пахнущую пахшая пахшего пахшее пахшей пахшем пахшему пахшею пахшие пахший пахшим пахшими пахших пахшую
+    surface inside the walked lexeme? False
+
+--- пахло <- пахнуть (ru.lex.stories202611.pahnut)
+    all parses of the row primary surface: [('пахнуть', 'INFN,perf,intr', 'пахнуть', 0.5, 'DictionaryAnalyzer'), ('пахнуть', 'INFN,impf,intr', 'пахнуть', 0.5, 'DictionaryAnalyzer')]
+    top-parse lexeme (29 surfaces, THE ONE derive walks): пахни пахните пахну пахнув пахнувшая пахнувшего пахнувшее пахнувшей пахнувшем пахнувшему пахнувшею пахнувши пахнувшие пахнувший пахнувшим пахнувшими пахнувших пахнувшую пахнул пахнула пахнули пахнуло пахнут пахнуть пахнём пахнёмте пахнёт пахнёте пахнёшь
+    all parses of the learner surface: [('пахло', 'VERB,impf,intr neut,sing,past,indc', 'пахнуть', 1.0, 'DictionaryAnalyzer')]
+    learner surface's own lexeme (58 surfaces): пах пахла пахли пахло пахнем пахнет пахнете пахнешь пахни пахните пахну пахнув пахнувшая пахнувшего пахнувшее пахнувшей пахнувшем пахнувшему пахнувшею пахнувши пахнувшие пахнувший пахнувшим пахнувшими пахнувших пахнувшую пахнул пахнула пахнули пахнуло пахнут пахнуть пахнущая пахнущего пахнущее пахнущей пахнущем пахнущему пахнущею пахнущие пахнущий пахнущим пахнущими пахнущих пахнущую пахшая пахшего пахшее пахшей пахшем пахшему пахшею пахшие пахший пахшим пахшими пахших пахшую
+    surface inside the walked lexeme? False
+
+--- правду <- правда (ru.lex.messages.pravda)
+    all parses of the row primary surface: [('правда', 'PRCL', 'правда', 0.3333, 'DictionaryAnalyzer'), ('правда', 'NOUN,inan,femn sing,nomn', 'правда', 0.3333, 'DictionaryAnalyzer'), ('правда', 'CONJ,Prnt', 'правда', 0.3333, 'DictionaryAnalyzer')]
+    top-parse lexeme (1 surfaces, THE ONE derive walks): правда
+    all parses of the learner surface: [('правду', 'NOUN,inan,femn sing,accs', 'правда', 1.0, 'DictionaryAnalyzer')]
+    learner surface's own lexeme (10 surfaces): правд правда правдам правдами правдах правде правдой правдою правду правды
+    surface inside the walked lexeme? False
+
+--- рабочую <- рабочий (ru.lex.study3.rabochiy)
+    all parses of the row primary surface: [('рабочий', 'NOUN,anim,masc sing,nomn', 'рабочий', 0.4444, 'DictionaryAnalyzer'), ('рабочий', 'ADJF masc,sing,nomn', 'рабочий', 0.3333, 'DictionaryAnalyzer'), ('рабочий', 'ADJF inan,masc,sing,accs', 'рабочий', 0.2222, 'DictionaryAnalyzer')]
+    top-parse lexeme (8 surfaces, THE ONE derive walks): рабочего рабочем рабочему рабочие рабочий рабочим рабочими рабочих
+    all parses of the learner surface: [('рабочую', 'ADJF femn,sing,accs', 'рабочий', 1.0, 'DictionaryAnalyzer')]
+    learner surface's own lexeme (17 surfaces): рабоч рабоча рабочая рабоче рабочего рабочее рабочей рабочем рабочему рабочею рабочи рабочие рабочий рабочим рабочими рабочих рабочую
+    surface inside the walked lexeme? False
+
+--- стоил <- стоит (ru.lex.shopping.stoit)
+    all parses of the row primary surface: [('стоит', 'VERB,impf,intr,Impe sing,pres,indc', 'стоить', 0.3333, 'DictionaryAnalyzer'), ('стоит', 'VERB,impf,tran sing,3per,pres,indc', 'стоить', 0.3333, 'DictionaryAnalyzer'), ('стоит', 'VERB,impf,intr sing,3per,pres,indc', 'стоять', 0.3333, 'DictionaryAnalyzer')]
+    top-parse lexeme (3 surfaces, THE ONE derive walks): стоило стоит стоить
+    all parses of the learner surface: [('стоил', 'VERB,impf,tran masc,sing,past,indc', 'стоить', 1.0, 'DictionaryAnalyzer')]
+    learner surface's own lexeme (42 surfaces): стоив стоившая стоившего стоившее стоившей стоившем стоившему стоившею стоивши стоившие стоивший стоившим стоившими стоивших стоившую стоил стоила стоили стоило стоим стоит стоите стоить стоишь стой стойте стою стоя стоят стоящая стоящего стоящее стоящей стоящем стоящему стоящею стоящие стоящий стоящим стоящими стоящих стоящую
+    surface inside the walked lexeme? False
+
+--- чего <- что (ru.lex.personal.chto)
+    all parses of the row primary surface: [('что', 'CONJ', 'что', 0.922, 'DictionaryAnalyzer'), ('что', 'PRCL', 'что', 0.0305, 'DictionaryAnalyzer'), ('что', 'NPRO,neut sing,accs', 'что', 0.0203, 'DictionaryAnalyzer'), ('что', 'NPRO,neut sing,nomn', 'что', 0.0169, 'DictionaryAnalyzer'), ('что', 'ADVB,Ques', 'что', 0.0102, 'DictionaryAnalyzer')]
+    top-parse lexeme (2 surfaces, THE ONE derive walks): что што
+    all parses of the learner surface: [('чего', 'NPRO,neut sing,gent', 'что', 0.9231, 'DictionaryAnalyzer'), ('чего', 'ADVB,Ques', 'чего', 0.0769, 'DictionaryAnalyzer')]
+    learner surface's own lexeme (9 surfaces): чаво чего чем чему чо что чё чём шо
+    surface inside the walked lexeme? False
+
+### 3. register grammemes on the surfaces this lane withheld (hand-adjudication)
+    lexeme[что / NPRO] register-tagged surfaces:
+      чаво         NPRO,neut sing,gent,Slng
+      чо           NPRO,neut sing,nomn,Infr,Dist
+      чё           NPRO,neut sing,nomn,Infr
+      шо           NPRO,neut sing,nomn,Slng,Dist
+
+### 4. why the generator layer must NOT be widened (contamination measurements)
+    a) pymorphy3 stores the verb 'чтить' (to honour) under the lemma string 'честь':
+       parse[INFN,impf,tran normal_form=честь score=0.0278] lexeme carries 26 VERB surfaces: чла чли чло чти чтите чту чтут чтущая чтущего чтущее ...
+       -> a same-lemma lexeme walk would import them into the noun row ru.lex.future2.chest (honor).
+    b) the cost row's surface tops-parses across two different lexemes:
+       [('стоит', 'VERB,impf,intr,Impe sing,pres,indc', 'стоить', 0.3333, 'DictionaryAnalyzer'), ('стоит', 'VERB,impf,tran sing,3per,pres,indc', 'стоить', 0.3333, 'DictionaryAnalyzer'), ('стоит', 'VERB,impf,intr sing,3per,pres,indc', 'стоять', 0.3333, 'DictionaryAnalyzer')]
+       the standing verb стоять parse would import стоял/стоящий/стой into a 'costs, is worth' row;
+       FIX-RU-STRESS-STOIT-COST-001 already drew that lexeme line for this very row.
+    c) repo-wide blast radius of widening (probe3_census.py, banked in blast-radius.json):
+       same-lemma walk would touch 52 rows / +811 surfaces; POS-compatible-parse walk
+       would touch 162 further rows / +1051 surfaces — none of it adjudicated.

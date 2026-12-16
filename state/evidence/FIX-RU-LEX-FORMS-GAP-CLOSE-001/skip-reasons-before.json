@@ -1,0 +1,62 @@
+[
+ {
+  "surface": "пахла",
+  "row": "ru.lex.stories202611.pahnut",
+  "at_commit": "HEAD",
+  "declared_pos": "verb",
+  "n_forms_at_commit": 29,
+  "surface_in_row_forms": false,
+  "derive_added": 0,
+  "derive_skip_reason": "no-new-forms"
+ },
+ {
+  "surface": "пахло",
+  "row": "ru.lex.stories202611.pahnut",
+  "at_commit": "HEAD",
+  "declared_pos": "verb",
+  "n_forms_at_commit": 29,
+  "surface_in_row_forms": false,
+  "derive_added": 0,
+  "derive_skip_reason": "no-new-forms"
+ },
+ {
+  "surface": "правду",
+  "row": "ru.lex.messages.pravda",
+  "at_commit": "HEAD",
+  "declared_pos": "noun",
+  "n_forms_at_commit": 1,
+  "surface_in_row_forms": false,
+  "derive_added": 0,
+  "derive_skip_reason": "pos-mismatch:PRCL"
+ },
+ {
+  "surface": "рабочую",
+  "row": "ru.lex.study3.rabochiy",
+  "at_commit": "HEAD",
+  "declared_pos": "noun",
+  "n_forms_at_commit": 8,
+  "surface_in_row_forms": false,
+  "derive_added": 0,
+  "derive_skip_reason": "no-new-forms"
+ },
+ {
+  "surface": "стоил",
+  "row": "ru.lex.shopping.stoit",
+  "at_commit": "HEAD",
+  "declared_pos": "verb",
+  "n_forms_at_commit": 3,
+  "surface_in_row_forms": false,
+  "derive_added": 0,
+  "derive_skip_reason": "no-new-forms"
+ },
+ {
+  "surface": "чего",
+  "row": "ru.lex.personal.chto",
+  "at_commit": "HEAD",
+  "declared_pos": "conjunction",
+  "n_forms_at_commit": 2,
+  "surface_in_row_forms": false,
+  "derive_added": 0,
+  "derive_skip_reason": "no-new-forms"
+ }
+]

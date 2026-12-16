@@ -1,0 +1,888 @@
+{
+ "commit": "HEAD",
+ "rows_total": 4652,
+ "derive_skip_reasons": {
+  "no-new-forms": 4611,
+  "phrase-or-unparsed": 24,
+  "predictive-only": 10,
+  "pos-mismatch": 7
+ },
+ "pos_mismatch_refusals": [
+  {
+   "row": "ru.lex.critical3.ustav",
+   "primary": "устав",
+   "pos_declared": "noun"
+  },
+  {
+   "row": "ru.lex.messages.pravda",
+   "primary": "правда",
+   "pos_declared": "noun"
+  },
+  {
+   "row": "ru.lex.sci.otliv",
+   "primary": "отлив",
+   "pos_declared": "noun"
+  },
+  {
+   "row": "ru.lex.shopping.dorogoy",
+   "primary": "дорогой",
+   "pos_declared": "adjective"
+  },
+  {
+   "row": "ru.lex.study2.petlya",
+   "primary": "петля",
+   "pos_declared": "noun"
+  },
+  {
+   "row": "ru.lex.sup4.wb05.bruise",
+   "primary": "ушиб",
+   "pos_declared": "noun"
+  },
+  {
+   "row": "ru.lex.synthesis4.zamer",
+   "primary": "замер",
+   "pos_declared": "noun"
+  }
+ ],
+ "rows_whose_primary_spans_multiple_same_lemma_lexemes": {
+  "count": 90,
+  "rows": [
+   {
+    "row": "ru.lex.argue3.neskolko",
+    "primary": "несколько",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "несколько/ADVB",
+     "несколько/NUMR"
+    ]
+   },
+   {
+    "row": "ru.lex.argue3.edva",
+    "primary": "едва",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "едва/ADVB",
+     "едва/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.argue3.primerno",
+    "primary": "примерно",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "примерно/ADVB",
+     "примерно/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.argue3.okolo",
+    "primary": "около",
+    "pos_declared": "preposition",
+    "same_lemma_lexemes": [
+     "около/ADVB",
+     "около/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.argue3.svershu",
+    "primary": "свыше",
+    "pos_declared": "preposition",
+    "same_lemma_lexemes": [
+     "свыше/ADVB",
+     "свыше/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.argue3.nemnogo",
+    "primary": "немного",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "немного/ADVB",
+     "немного/NUMR"
+    ]
+   },
+   {
+    "row": "ru.lex.argue3.chut",
+    "primary": "чуть",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "чуть/ADVB",
+     "чуть/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.argue4.pik",
+    "primary": "пик",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "пик/ADJF",
+     "пик/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.city.priyamo",
+    "primary": "прямо",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "прямо/ADVB",
+     "прямо/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.city.tam",
+    "primary": "там",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "там/ADVB",
+     "там/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.city.pochti",
+    "primary": "почти",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "почти/ADVB",
+     "почти/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.city.konechno",
+    "primary": "конечно",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "конечно/CONJ",
+     "конечно/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.city.vperyod",
+    "primary": "вперёд",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "вперёд/ADVB",
+     "вперёд/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.comparisons.uzhe",
+    "primary": "уже",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "уже/ADVB",
+     "уже/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.comparisons.vyshe",
+    "primary": "выше",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "выше/ADVB",
+     "выше/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.comparisons.svezhee",
+    "primary": "свежее",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "свежий/ADJF",
+     "свежий/COMP"
+    ]
+   },
+   {
+    "row": "ru.lex.comparisons.chtoby",
+    "primary": "чтобы",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "чтобы/CONJ",
+     "чтобы/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.cult.postmodern",
+    "primary": "постмодерн",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "постмодерн/ADJF",
+     "постмодерн/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.cult.zalost",
+    "primary": "жалость",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "жалость/NOUN",
+     "жалость/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.everyday.eto",
+    "primary": "это",
+    "pos_declared": "particle",
+    "same_lemma_lexemes": [
+     "это/NPRO",
+     "это/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.experiences.prezhde",
+    "primary": "прежде",
+    "pos_declared": "preposition",
+    "same_lemma_lexemes": [
+     "прежде/ADVB",
+     "прежде/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.experiences.prosto",
+    "primary": "просто",
+    "pos_declared": "particle",
+    "same_lemma_lexemes": [
+     "просто/ADVB",
+     "просто/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.family.est",
+    "primary": "есть",
+    "pos_declared": "verb",
+    "same_lemma_lexemes": [
+     "есть/INFN",
+     "есть/INTJ"
+    ]
+   },
+   {
+    "row": "ru.lex.feelings.protiv",
+    "primary": "против",
+    "pos_declared": "preposition",
+    "same_lemma_lexemes": [
+     "против/ADVB",
+     "против/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.feelings.pohozhe",
+    "primary": "похоже",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "похоже/ADVB",
+     "похоже/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.food.golodny",
+    "primary": "голодный",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "голодный/ADJF",
+     "голодный/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.food.skolko",
+    "primary": "сколько",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "сколько/ADVB",
+     "сколько/CONJ",
+     "сколько/NUMR"
+    ]
+   },
+   {
+    "row": "ru.lex.future.inache",
+    "primary": "иначе",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "иначе/ADVB",
+     "иначе/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.future2.plyus",
+    "primary": "плюс",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "плюс/CONJ",
+     "плюс/NOUN",
+     "плюс/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.future2.minus",
+    "primary": "минус",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "минус/CONJ",
+     "минус/NOUN",
+     "минус/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.future2.strast",
+    "primary": "страсть",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "страсть/ADVB",
+     "страсть/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.future2.chest",
+    "primary": "честь",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "честь/INFN",
+     "честь/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.greetings.spasibo",
+    "primary": "спасибо",
+    "pos_declared": "interjection",
+    "same_lemma_lexemes": [
+     "спасибо/INTJ",
+     "спасибо/NOUN",
+     "спасибо/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.greetings.pozhaluysta",
+    "primary": "пожалуйста",
+    "pos_declared": "particle",
+    "same_lemma_lexemes": [
+     "пожалуйста/INTJ",
+     "пожалуйста/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.greetings.da",
+    "primary": "да",
+    "pos_declared": "particle",
+    "same_lemma_lexemes": [
+     "да/CONJ",
+     "да/INTJ",
+     "да/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.greetings.net",
+    "primary": "нет",
+    "pos_declared": "predicative",
+    "same_lemma_lexemes": [
+     "нет/INTJ",
+     "нет/PRCL",
+     "нет/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.housing.teplo",
+    "primary": "тепло",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "тепло/ADVB",
+     "тепло/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.learning.pravo",
+    "primary": "право",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "право/CONJ",
+     "право/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.messages.privet",
+    "primary": "привет",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "привет/INTJ",
+     "привет/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.messages.pravda",
+    "primary": "правда",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "правда/CONJ",
+     "правда/NOUN",
+     "правда/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.messages.sozvon",
+    "primary": "созвон",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "созвон/ADVB",
+     "созвон/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.messages.poka",
+    "primary": "пока",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "пока/ADVB",
+     "пока/CONJ",
+     "пока/INTJ"
+    ]
+   },
+   {
+    "row": "ru.lex.messages2.odnako",
+    "primary": "однако",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "однако/CONJ",
+     "однако/INTJ"
+    ]
+   },
+   {
+    "row": "ru.lex.messages2.navernoe",
+    "primary": "наверное",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "наверное/ADVB",
+     "наверное/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.messages2.po-moemu",
+    "primary": "по-моему",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "по-моему/ADVB",
+     "по-моему/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.messages2.navernyaka",
+    "primary": "наверняка",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "наверняка/ADVB",
+     "наверняка/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.messages2.ves",
+    "primary": "весь",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "весь/ADJF",
+     "весь/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.messages2.verno",
+    "primary": "верно",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "верно/ADVB",
+     "верно/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.messages2.tochno",
+    "primary": "точно",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "точно/ADVB",
+     "точно/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.narration2.vokrug",
+    "primary": "вокруг",
+    "pos_declared": "preposition",
+    "same_lemma_lexemes": [
+     "вокруг/ADVB",
+     "вокруг/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.narration2.strakh",
+    "primary": "страх",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "страх/ADVB",
+     "страх/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.narration2.sled",
+    "primary": "след",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "след/NOUN",
+     "след/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.neg.vstrechnyy",
+    "primary": "встречный",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "встречный/ADJF",
+     "встречный/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.pastevents.znat",
+    "primary": "знать",
+    "pos_declared": "verb",
+    "same_lemma_lexemes": [
+     "знать/CONJ",
+     "знать/INFN",
+     "знать/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.pastevents.posle",
+    "primary": "после",
+    "pos_declared": "preposition",
+    "same_lemma_lexemes": [
+     "после/ADVB",
+     "после/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.pastevents.kogda",
+    "primary": "когда",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "когда/ADVB",
+     "когда/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.pastevents.poka",
+    "primary": "пока",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "пока/ADVB",
+     "пока/CONJ",
+     "пока/INTJ"
+    ]
+   },
+   {
+    "row": "ru.lex.pastevents.eshche",
+    "primary": "ещё",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "ещё/ADVB",
+     "ещё/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.pastevents.uz",
+    "primary": "уже",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "уже/ADVB",
+     "уже/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.pastevents.vyhodnye",
+    "primary": "выходные",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "выходной/ADJF",
+     "выходной/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.personal.chto",
+    "primary": "что",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "что/ADVB",
+     "что/CONJ",
+     "что/NPRO",
+     "что/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.personal.gde",
+    "primary": "где",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "где/ADVB",
+     "где/CONJ"
+    ]
+   },
+   {
+    "row": "ru.lex.personal.kak",
+    "primary": "как",
+    "pos_declared": "conjunction",
+    "same_lemma_lexemes": [
+     "как/ADVB",
+     "как/CONJ",
+     "как/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.personal.skolko",
+    "primary": "сколько",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "сколько/ADVB",
+     "сколько/CONJ",
+     "сколько/NUMR"
+    ]
+   },
+   {
+    "row": "ru.lex.problems.beda",
+    "primary": "беда",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "беда/NOUN",
+     "беда/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.problems.nedostatochno",
+    "primary": "недостаточно",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "недостаточно/ADVB",
+     "недостаточно/NUMR"
+    ]
+   },
+   {
+    "row": "ru.lex.problems.dostatochno",
+    "primary": "достаточно",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "достаточно/ADVB",
+     "достаточно/NUMR"
+    ]
+   },
+   {
+    "row": "ru.lex.problems2.podat",
+    "primary": "подать",
+    "pos_declared": "verb",
+    "same_lemma_lexemes": [
+     "подать/INFN",
+     "подать/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.prof.golovnoy",
+    "primary": "головной",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "головной/ADJF",
+     "головной/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.routines.vykhodnye",
+    "primary": "выходные",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "выходной/ADJF",
+     "выходной/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.shopping.tolko",
+    "primary": "только",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "только/ADVB",
+     "только/CONJ",
+     "только/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.shopping.eshchyo",
+    "primary": "ещё",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "ещё/ADVB",
+     "ещё/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.shopping.chernyy",
+    "primary": "чёрный",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "чёрный/ADJF",
+     "чёрный/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.shopping.krasnyy",
+    "primary": "красный",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "красный/ADJF",
+     "красный/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.shopping.horosho",
+    "primary": "хорошо",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "хорошо/ADVB",
+     "хорошо/PRCL",
+     "хорошо/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.shopping.ploho",
+    "primary": "плохо",
+    "pos_declared": "predicative",
+    "same_lemma_lexemes": [
+     "плохо/ADVB",
+     "плохо/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.shopping.nichego",
+    "primary": "ничего",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "ничего/ADVB",
+     "ничего/NPRO",
+     "ничего/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.socialplans.soglasno",
+    "primary": "согласно",
+    "pos_declared": "preposition",
+    "same_lemma_lexemes": [
+     "согласно/ADVB",
+     "согласно/PREP"
+    ]
+   },
+   {
+    "row": "ru.lex.stories202611.rasti",
+    "primary": "расти",
+    "pos_declared": "verb",
+    "same_lemma_lexemes": [
+     "расти/INFN",
+     "расти/VERB"
+    ]
+   },
+   {
+    "row": "ru.lex.study.kub",
+    "primary": "куб",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "куб/ADJF",
+     "куб/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.study3.prostoy",
+    "primary": "простой",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "простой/ADJF",
+     "простой/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.study3.rabochiy",
+    "primary": "рабочий",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "рабочий/ADJF",
+     "рабочий/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.sup2.mem.vek",
+    "primary": "век",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "век/ADVB",
+     "век/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.sup2.route.politseyskiy",
+    "primary": "полицейский",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "полицейский/ADJF",
+     "полицейский/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.sup2.jpast1.zubnoy",
+    "primary": "зубной",
+    "pos_declared": "adjective",
+    "same_lemma_lexemes": [
+     "зубной/ADJF",
+     "зубной/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.sup3.travel6.travadj",
+    "primary": "проезжий",
+    "pos_declared": "noun",
+    "same_lemma_lexemes": [
+     "проезжий/ADJF",
+     "проезжий/NOUN"
+    ]
+   },
+   {
+    "row": "ru.lex.travel2.zhalko",
+    "primary": "жалко",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "жалко/ADVB",
+     "жалко/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.travel2.spasibo2",
+    "primary": "спасибо",
+    "pos_declared": "interjection",
+    "same_lemma_lexemes": [
+     "спасибо/INTJ",
+     "спасибо/NOUN",
+     "спасибо/PRCL"
+    ]
+   },
+   {
+    "row": "ru.lex.wellbeing.ploho",
+    "primary": "плохо",
+    "pos_declared": "predicative",
+    "same_lemma_lexemes": [
+     "плохо/ADVB",
+     "плохо/PRED"
+    ]
+   },
+   {
+    "row": "ru.lex.wellbeing.horosho2",
+    "primary": "хорошо",
+    "pos_declared": "adverb",
+    "same_lemma_lexemes": [
+     "хорошо/ADVB",
+     "хорошо/PRCL",
+     "хорошо/PRED"
+    ]
+   }
+  ]
+ },
+ "blanket_widening_measurement": {
+  "definition": "variant A = union of Parse.lexeme over every dictionary parse of the primary surface whose normal_form equals the top parse's",
+  "rows_gaining_surfaces": 52,
+  "surfaces_added": 811,
+  "rows_where_the_union_crosses_the_row_POS_scope": 26,
+  "surfaces_outside_the_row_POS_scope": 321
+ }
+}

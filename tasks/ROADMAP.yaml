@@ -6064,11 +6064,28 @@ tasks:
   - the census re-run records before and after counts and the ru lane gate set exits 0
   required_for_desktop_1_0: false
 
+- id: FIX-RU-LEX-FORMS-GAP-CLOSE-001
+  milestone: M12
+  priority: P2
+  title: close the six learner surfaces that are forms of taught lexemes but absent from every forms[] and explain why derive-ru-forms skipped them
+  dependencies:
+  - FIX-RU-VOCAB-COVERAGE-001
+  read_first:
+  - scripts/derive-ru-forms.py
+  - state/evidence/FIX-RU-VOCAB-COVERAGE-001/classify-after-form-of-taught-lemma.jsonl
+  - state/notes/FIX-RU-LEX-FORMS-GAP-CLOSE-001.md
+  acceptance:
+  - "each of the six surfaces (pahla, pahlo, pravdu, rabochuyu, stoil, chevo) is covered by its own lexeme's row forms[]"
+  - "scripts/derive-ru-forms.py --check exits 0 and scripts/test_check_ru_stress_paradigm.py exits 0"
+  - "the ru lane battery (langpack validate/lint/test, qa_stories, both audits, validate_handoff) exits 0, the re-run census shows the form-of-taught-lemma class emptied, and the per-skip-reason findings are banked under state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-LEX-FORMS-GAP-CLOSE-001
   - FIX-RU-VOCAB-COVERAGE-001
   - FIX-APP-SPLIT-003L-STALE-CMT-001
   - FIX-RU-LEX-SHORT-PARTICIPLE-COVERAGE-001

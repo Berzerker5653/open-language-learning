@@ -1,0 +1,33 @@
+{"token": "а", "count": 23, "lemma": "а", "pos": "CONJ", "tag": "CONJ"}
+{"token": "без", "count": 4, "lemma": "без", "pos": "PREP", "tag": "PREP"}
+{"token": "будто", "count": 1, "lemma": "будто", "pos": "CONJ", "tag": "CONJ"}
+{"token": "бы", "count": 14, "lemma": "бы", "pos": "PRCL", "tag": "PRCL"}
+{"token": "в", "count": 95, "lemma": "в", "pos": "PREP", "tag": "PREP"}
+{"token": "вдоль", "count": 1, "lemma": "вдоль", "pos": "PREP", "tag": "PREP"}
+{"token": "видно", "count": 1, "lemma": "видно", "pos": "CONJ", "tag": "CONJ,Prnt"}
+{"token": "во", "count": 3, "lemma": "в", "pos": "PREP", "tag": "PREP Vpre"}
+{"token": "для", "count": 6, "lemma": "для", "pos": "PREP", "tag": "PREP"}
+{"token": "до", "count": 10, "lemma": "до", "pos": "PREP", "tag": "PREP"}
+{"token": "же", "count": 3, "lemma": "же", "pos": "PRCL", "tag": "PRCL"}
+{"token": "за", "count": 14, "lemma": "за", "pos": "PREP", "tag": "PREP"}
+{"token": "зато", "count": 1, "lemma": "зато", "pos": "CONJ", "tag": "CONJ"}
+{"token": "и", "count": 87, "lemma": "и", "pos": "CONJ", "tag": "CONJ"}
+{"token": "куда", "count": 2, "lemma": "куда", "pos": "CONJ", "tag": "CONJ"}
+{"token": "между", "count": 1, "lemma": "между", "pos": "PREP", "tag": "PREP"}
+{"token": "на", "count": 100, "lemma": "на", "pos": "PREP", "tag": "PREP"}
+{"token": "над", "count": 1, "lemma": "над", "pos": "PREP", "tag": "PREP"}
+{"token": "не", "count": 46, "lemma": "не", "pos": "PRCL", "tag": "PRCL"}
+{"token": "ни", "count": 9, "lemma": "ни", "pos": "PRCL", "tag": "PRCL"}
+{"token": "но", "count": 19, "lemma": "но", "pos": "CONJ", "tag": "CONJ"}
+{"token": "о", "count": 8, "lemma": "о", "pos": "PREP", "tag": "PREP"}
+{"token": "об", "count": 3, "lemma": "о", "pos": "PREP", "tag": "PREP Vpre"}
+{"token": "от", "count": 4, "lemma": "от", "pos": "PREP", "tag": "PREP"}
+{"token": "по", "count": 10, "lemma": "по", "pos": "PREP", "tag": "PREP"}
+{"token": "под", "count": 2, "lemma": "под", "pos": "PREP", "tag": "PREP"}
+{"token": "про", "count": 7, "lemma": "про", "pos": "PREP", "tag": "PREP"}
+{"token": "равно", "count": 1, "lemma": "равно", "pos": "CONJ", "tag": "CONJ"}
+{"token": "с", "count": 23, "lemma": "с", "pos": "PREP", "tag": "PREP"}
+{"token": "так", "count": 1, "lemma": "так", "pos": "CONJ", "tag": "CONJ"}
+{"token": "то", "count": 2, "lemma": "то", "pos": "CONJ", "tag": "CONJ"}
+{"token": "у", "count": 35, "lemma": "у", "pos": "PREP", "tag": "PREP"}
+{"token": "через", "count": 6, "lemma": "через", "pos": "PREP", "tag": "PREP"}
