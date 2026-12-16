@@ -32,6 +32,18 @@ Generation rules (deterministic):
     entries, and anything the parse key cannot normalize are skipped;
   - the top parse must be dictionary-attested (`DictionaryAnalyzer`) —
     pymorphy's predictive suffix model is refused, same gate as the sidecar;
+  - the top parse's part of speech must be compatible with the row's declared
+    `part_of_speech` (see POS_CLASS_COMPAT). A homograph surface can top-parse
+    as the wrong lexeme — pymorphy3 2.0.6 ranks 'ушиб' (noun 'bruise' vs verb
+    past masc of 'ушибить') as a 3-way score tie at 0.333333 and the verb wins
+    the tie-break, which appended a whole verb paradigm to a NOUN row
+    (ru.lex.sup4.wb05.bruise, fixed by FIX-RU-SUP4-BRUISE-FORMS-001). Such rows
+    are now REFUSED (skip reason `pos-mismatch`): no paradigm beats no
+    paradigm, and a wrong-POS paradigm teaches the learner surfaces that cannot
+    occur for the taught word. Choosing a POS-compatible parse instead (and so
+    deriving the *right* paradigm for these rows) is deliberately out of scope
+    — it changes pack content row by row and belongs with the per-row
+    adjudication recorded in state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/;
   - the whole lexeme paradigm (`Parse.lexeme`) is kept; surfaces whose
     normalization (lowercase, U+0301-stripped, NFC — mirroring the app's
     `normalize_writing_token`) equals an already-listed form's are skipped;
@@ -65,6 +77,32 @@ PROVENANCE = (
     "tables; dictionary-attested lexeme paradigm only, predictive "
     "parses refused); morphologically derived, human review pending."
 )
+
+# Declared lexicon `part_of_speech` -> pymorphy3 POS classes whose lexeme may
+# legitimately supply that row's surfaces. Classes are exactly pymorphy3's
+# OpenCorpora PARTS_OF_SPEECH (pymorphy3/tagset.py): NOUN ADJF ADJS COMP VERB
+# INFN PRTF PRTS GRND NUMR ADVB NPRO PRED PREP CONJ PRCL INTJ.
+# FIX-RU-SUP4-BRUISE-FORMS-001 (board t_3fec2078): the guard that uses this map
+# refuses a paradigm whose POS contradicts the row. The same surface under two
+# lexemes (homograph) is exactly the contamination class, so the map is
+# generous about same-word classes (a comparative COMP inside an adjective row
+# and a short participle PRTS inside a verb row are ordinary paradigm members)
+# and conservative about `adverb`, whose census hits were nouns and participles
+# wearing the wrong label (state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/).
+# A POS this map does not know (phrase/other/unset) stays unguarded.
+POS_CLASS_COMPAT: dict[str, set[str]] = {
+    "noun": {"NOUN"},
+    "verb": {"VERB", "INFN", "PRTF", "PRTS", "GRND"},
+    "adjective": {"ADJF", "ADJS", "COMP", "PRTF", "GRND"},
+    "adverb": {"ADVB", "PRED"},
+    "numeral": {"NUMR"},
+    "pronoun": {"NPRO", "ADJF"},
+    "preposition": {"PREP"},
+    "conjunction": {"CONJ"},
+    "particle": {"PRCL"},
+    "interjection": {"INTJ"},
+    "predicative": {"PRED", "ADVB"},
+}
 
 
 def norm(text: str) -> str:
@@ -107,6 +145,12 @@ def derive(morph, entry: dict) -> tuple[list[dict], str]:
     top = parsed[0]
     if type(top.methods_stack[0][0]).__name__ != "DictionaryAnalyzer":
         return [], "predictive-only"
+    # POS guard (FIX-RU-SUP4-BRUISE-FORMS-001): refuse a paradigm whose POS
+    # contradicts the row's declared part of speech. See POS_CLASS_COMPAT.
+    allowed = POS_CLASS_COMPAT.get(entry.get("part_of_speech") or "")
+    top_pos = getattr(top.tag, "POS", None)
+    if allowed is not None and top_pos is not None and str(top_pos) not in allowed:
+        return [], f"pos-mismatch:{top_pos}"
     seen = {norm(f.get("text", "")) for f in entry.get("forms", [])}
     added: list[dict] = []
     for p in top.lexeme:
