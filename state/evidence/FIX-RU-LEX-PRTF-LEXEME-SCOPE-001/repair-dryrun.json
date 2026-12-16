@@ -1,0 +1,2621 @@
+{
+  "scope": [
+    "ADJF",
+    "ADJS",
+    "COMP",
+    "PRTF"
+  ],
+  "rows": [
+    {
+      "file": "languages/ru-RU/lexicon/argue4.jsonl",
+      "line": 26,
+      "id": "ru.lex.argue4.vveshennyy",
+      "primary": "взвешенный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 46,
+      "n_forms_after": 26,
+      "n_removed": 20,
+      "removed": [
+        {
+          "surface": "взвесив",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "взвесивши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "взвесил",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесила",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесили",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесило",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесимте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесить",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "взвесишь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесь",
+          "poses": [
+            "NOUN",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесьте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвесят",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "взвешен",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "взвешена",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "взвешено",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "взвешены",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "взвешу",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/argue4.jsonl",
+      "line": 28,
+      "id": "ru.lex.argue4.produmannyy",
+      "primary": "продуманный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 46,
+      "n_forms_after": 26,
+      "n_removed": 20,
+      "removed": [
+        {
+          "surface": "продумав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "продумавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "продумаем",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумаемте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумает",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумаете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумаешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумай",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумайте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продуман",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "продумана",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "продумано",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "продуманы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "продумать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "продумаю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "продумают",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/critical2.jsonl",
+      "line": 16,
+      "id": "ru.lex.critical2.sderzhannyy",
+      "primary": "сдержанный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 45,
+      "n_forms_after": 27,
+      "n_removed": 18,
+      "removed": [
+        {
+          "surface": "сдержав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "сдержавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "сдержал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержана",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "сдержано",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "сдержаны",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "сдержат",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "сдержи",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержимте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержишь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сдержу",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/critical3.jsonl",
+      "line": 32,
+      "id": "ru.lex.critical3.podozrevaemyy",
+      "primary": "подозреваемый",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 58,
+      "n_forms_after": 39,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "подозревав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "подозревавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "подозреваем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозреваема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "подозреваемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "подозреваемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "подозревает",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозреваете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозреваешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревай",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревайте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "подозреваю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревают",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "подозревая",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/critical3.jsonl",
+      "line": 33,
+      "id": "ru.lex.critical3.obvinyaemyy",
+      "primary": "обвиняемый",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 58,
+      "n_forms_after": 39,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "обвиняв",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обвинявши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обвиняем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обвиняемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обвиняемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обвиняет",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняй",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняйте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвинял",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняла",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняли",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняло",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвинять",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "обвиняю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняют",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обвиняя",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/instructions.jsonl",
+      "line": 13,
+      "id": "ru.lex.instructions.slomannyi",
+      "primary": "сломанный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 46,
+      "n_forms_after": 26,
+      "n_removed": 20,
+      "removed": [
+        {
+          "surface": "сломав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "сломавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "сломаем",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломаемте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломает",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломаете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломаешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломай",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломайте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломан",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "сломана",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "сломано",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "сломаны",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "сломать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "сломаю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "сломают",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/neg3.jsonl",
+      "line": 40,
+      "id": "ru.lex.neg.obyazyvayushchiy",
+      "primary": "обязывающий",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 96,
+      "n_forms_after": 65,
+      "n_removed": 31,
+      "removed": [
+        {
+          "surface": "обязуем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязуема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обязуемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обязуемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обязует",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязуете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязуешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязуй",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязуйте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязую",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязуют",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязуя",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обязывав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обязывавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обязываем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязываема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обязываемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обязываемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обязывает",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязываете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязываешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывай",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывайте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "обязываю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывают",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обязывая",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/neg4.jsonl",
+      "line": 5,
+      "id": "ru.lex.neg.utochnyayushchiy",
+      "primary": "уточняющий",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 58,
+      "n_forms_after": 39,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "уточняв",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "уточнявши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "уточняем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "уточняемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "уточняемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "уточняет",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняй",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняйте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточнял",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняла",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняли",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняло",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточнять",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "уточняю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняют",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "уточняя",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/neg4.jsonl",
+      "line": 15,
+      "id": "ru.lex.neg.obobshchayushchiy",
+      "primary": "обобщающий",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 58,
+      "n_forms_after": 39,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "обобщав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обобщавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обобщаем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщаема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обобщаемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обобщаемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обобщает",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщаете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщаешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщай",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщайте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "обобщаю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщают",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обобщая",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/prof.jsonl",
+      "line": 32,
+      "id": "ru.lex.prof.zaverennyy",
+      "primary": "заверенный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 47,
+      "n_forms_after": 26,
+      "n_removed": 21,
+      "removed": [
+        {
+          "surface": "заверен",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "заверена",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "заверено",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "заверены",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "заверив",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "заверивши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "заверил",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверила",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверили",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверило",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверимте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверить",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "заверишь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверьте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "заверя",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "заверят",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/prof3.jsonl",
+      "line": 6,
+      "id": "ru.lex.prof.utverzhdennyy",
+      "primary": "утверждённый",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 45,
+      "n_forms_after": 26,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "утверди",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердив",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "утвердивши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "утвердил",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердила",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердили",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердило",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердимте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердить",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "утвердишь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утвердят",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "утверждена",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "утверждено",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "утверждены",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "утверждён",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "утвержу",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/prof3.jsonl",
+      "line": 7,
+      "id": "ru.lex.prof.soglasovannyy",
+      "primary": "согласованный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 46,
+      "n_forms_after": 27,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "согласовав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "согласовавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "согласовал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласовала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласовали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласовало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласован",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "согласована",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "согласовано",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "согласованы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "согласовать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "согласуемте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласует",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласуете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласуешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласуй",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласуйте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласую",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "согласуют",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/prof4.jsonl",
+      "line": 33,
+      "id": "ru.lex.prof.trudoustroennyy",
+      "primary": "трудоустроенный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 46,
+      "n_forms_after": 26,
+      "n_removed": 20,
+      "removed": [
+        {
+          "surface": "трудоустроен",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "трудоустроена",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "трудоустроено",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "трудоустроены",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "трудоустроив",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "трудоустроивши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "трудоустроил",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроила",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроили",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроило",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроимте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроить",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "трудоустроишь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустрой",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустройте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустрою",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "трудоустроят",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/sci.jsonl",
+      "line": 11,
+      "id": "ru.lex.sci.vozobnovlyaemyy",
+      "primary": "возобновляемый",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 58,
+      "n_forms_after": 39,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "возобновляв",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "возобновлявши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "возобновляем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "возобновляемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "возобновляемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "возобновляет",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляй",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляйте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновлял",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляла",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляли",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляло",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновлять",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "возобновляю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляют",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "возобновляя",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/sci4.jsonl",
+      "line": 27,
+      "id": "ru.lex.sci.garantirovannyy",
+      "primary": "гарантированный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 76,
+      "n_forms_after": 53,
+      "n_removed": 23,
+      "removed": [
+        {
+          "surface": "гарантировав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "гарантировавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "гарантировал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантировала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантировали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантировало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантирована",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "гарантировано",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "гарантированы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "гарантировать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "гарантируем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "гарантируемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "гарантируемте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "гарантирует",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируй",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируйте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантирую",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируют",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "гарантируя",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/soc2.jsonl",
+      "line": 16,
+      "id": "ru.lex.soc.obespechennyy",
+      "primary": "обеспеченный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 46,
+      "n_forms_after": 26,
+      "n_removed": 20,
+      "removed": [
+        {
+          "surface": "обеспечат",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечен",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обеспечена",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обеспечено",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обеспечены",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "обеспечив",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обеспечивши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "обеспечил",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечила",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечили",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечило",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечимте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечить",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "обеспечишь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечу",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "обеспечьте",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/soc2.jsonl",
+      "line": 37,
+      "id": "ru.lex.soc.centralizovannyy",
+      "primary": "централизованный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 76,
+      "n_forms_after": 53,
+      "n_removed": 23,
+      "removed": [
+        {
+          "surface": "централизовав",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "централизовавши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "централизовал",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизовала",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизовали",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизовало",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизована",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "централизовано",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "централизованы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "централизовать",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "централизуем",
+          "poses": [
+            "PRTS",
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуема",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "централизуемо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "централизуемте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуемы",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "централизует",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуете",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуешь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуй",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуйте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизую",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуют",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "централизуя",
+          "poses": [
+            "GRND"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/soc3.jsonl",
+      "line": 27,
+      "id": "ru.lex.soc.zasekrechennyy",
+      "primary": "засекреченный",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 45,
+      "n_forms_after": 26,
+      "n_removed": 19,
+      "removed": [
+        {
+          "surface": "засекретив",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "засекретивши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "засекретил",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретила",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретили",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретило",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретить",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "засекретишь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекреть",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретьте",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекретят",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "засекречен",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "засекречена",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "засекречено",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "засекречены",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "засекречу",
+          "poses": [
+            "VERB"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    },
+    {
+      "file": "languages/ru-RU/lexicon/soc4.jsonl",
+      "line": 31,
+      "id": "ru.lex.soc.primirimyy",
+      "primary": "примиримый",
+      "top_parse_pos": "PRTF",
+      "n_forms_before": 75,
+      "n_forms_after": 52,
+      "n_removed": 23,
+      "removed": [
+        {
+          "surface": "примирена",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "примирено",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "примирены",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "примири",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирив",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "примиривши",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "примирил",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирила",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирили",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирило",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирим",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирима",
+          "poses": [
+            "NOUN",
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "примиримо",
+          "poses": [
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "примиримы",
+          "poses": [
+            "NOUN",
+            "PRTS"
+          ]
+        },
+        {
+          "surface": "примирит",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирите",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирить",
+          "poses": [
+            "INFN"
+          ]
+        },
+        {
+          "surface": "примиришь",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирю",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примиря",
+          "poses": [
+            "GRND"
+          ]
+        },
+        {
+          "surface": "примирят",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примиряют",
+          "poses": [
+            "VERB"
+          ]
+        },
+        {
+          "surface": "примирён",
+          "poses": [
+            "PRTS"
+          ]
+        }
+      ],
+      "reappend_would_break_drift": []
+    }
+  ],
+  "totals": {
+    "adjective_prtf_rows": 19,
+    "rows_repaired": 19,
+    "surfaces_removed": 391,
+    "surfaces_kept": 680
+  }
+}

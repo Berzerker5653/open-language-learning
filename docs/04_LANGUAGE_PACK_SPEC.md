@@ -203,6 +203,18 @@ Each lexical entry should support:
   `language/orthography.yaml` are what curriculum orthography references point
   at. Two vocabularies for one idea is a known inconsistency pending a
   reconciliation pass — do not add a third.
+- A generated `forms[]` surface must stay inside the **row's own lexeme scope**:
+  credit a surface only when the dictionary attests it in a category the declared
+  part of speech can actually inflect to. Russian participles used as adjectives
+  are the case that forced this rule — their morphology lexeme spans the source
+  verb, so an unscoped append credited the adjective card with the verb's finite
+  paradigm (the взвешенный "balanced" row listing взвесил "he weighed"). Since
+  writing-practice credit is forms-list-driven, that tells the learner a verb
+  form is the word the card teaches. Scope map, exclusions and reasoning:
+  `LEXEME_SCOPE` in `scripts/derive-ru-forms.py`;
+  `state/notes/FIX-RU-LEX-PRTF-LEXEME-SCOPE-001.md`. `derive-ru-forms.py --check`
+  keeps committed content and the generator in agreement, so a removed class
+  cannot silently come back on the next `--write`.
 - source/provenance IDs;
 - review/trust status.
 

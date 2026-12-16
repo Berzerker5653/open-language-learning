@@ -1,0 +1,21 @@
+{
+  "head_credited_surfaces": 72765,
+  "repaired_credited_surfaces": 72548,
+  "surfaces_no_longer_credited": 217,
+  "learner_text_token_types": 2444,
+  "stranded_in_learner_text": 2
+}
+  STRANDED сломан <- languages/ru-RU/sentences/supply-2026-11-30.jsonl
+  STRANDED сломана <- languages/ru-RU/sentences/supply-2026-11-30.jsonl, languages/ru-RU/sentences/supply-2026-12-15-ru4.jsonl
+  (unused by pack text) возобновляв
+  (unused by pack text) возобновлявши
+  (unused by pack text) возобновляем
+  (unused by pack text) возобновляема
+  (unused by pack text) возобновляемо
+  (unused by pack text) возобновляемы
+  (unused by pack text) возобновляет
+  (unused by pack text) возобновляете
+  (unused by pack text) возобновляешь
+  (unused by pack text) возобновляй
+  (unused by pack text) возобновляйте
+  (unused by pack text) возобновлял

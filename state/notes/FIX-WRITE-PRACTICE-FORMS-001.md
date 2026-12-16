@@ -18,6 +18,11 @@ chips and flagged the real inflections книгу/дома «not in dictionary»
   sidecar's gate. Deterministic: added surfaces sorted, deduped by the app's
   normalization (lowercase + U+0301-stripped), only touched JSONL lines are
   re-serialized, `--check` proves idempotence.
+  **Superseded in part** by FIX-RU-LEX-PRTF-LEXEME-SCOPE-001: "the whole lexeme"
+  was too wide for `part_of_speech: adjective` rows, because a participle's
+  lexeme spans its source verb (19 rows ended up crediting finite verb forms).
+  Lexeme members are now scoped per declared POS by `LEXEME_SCOPE`; see
+  `state/notes/FIX-RU-LEX-PRTF-LEXEME-SCOPE-001.md`.
 - (b) copy softening: NOT applied. The learner-visible free-writing copy never
   promised inflection ("The app checks what a dictionary can check…"; unknown
   tokens stay "not in dictionary", never "wrong") — with (a) landed the copy is

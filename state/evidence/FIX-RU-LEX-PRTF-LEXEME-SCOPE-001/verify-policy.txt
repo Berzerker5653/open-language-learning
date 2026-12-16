@@ -1,0 +1,17 @@
+{
+  "scope": [
+    "ADJF",
+    "ADJS",
+    "COMP",
+    "PRTF"
+  ],
+  "base_rev": "002e6fc2",
+  "participle_adjective_rows_checked": 19,
+  "credited_surfaces_checked": 661,
+  "surfaces_removed_vs_base": 391,
+  "clips_sha_verified": 19,
+  "clip_root": [
+    "/home/hunter/.hermes/cache/scratch/prtf-wt/languages/ru-RU/media"
+  ],
+  "failures": 0
+}

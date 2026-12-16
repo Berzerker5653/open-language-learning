@@ -44,11 +44,56 @@ Generation rules (deterministic):
     deriving the *right* paradigm for these rows) is deliberately out of scope
     — it changes pack content row by row and belongs with the per-row
     adjudication recorded in state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/;
-  - the whole lexeme paradigm (`Parse.lexeme`) is kept; surfaces whose
-    normalization (lowercase, U+0301-stripped, NFC — mirroring the app's
+  - lexeme members are kept only inside the declared POS's surface scope (see
+    LEXEME_SCOPE); a declared POS absent from that map keeps the whole lexeme
+    paradigm (`Parse.lexeme`) as before. Surfaces whose normalization
+    (lowercase, U+0301-stripped, NFC — mirroring the app's
     `normalize_writing_token`) equals an already-listed form's are skipped;
   - added surfaces are sorted (locale-independent codepoint order) so the
     output is deterministic and a re-run is idempotent.
+
+Lexeme scope policy (FIX-RU-LEX-PRTF-LEXEME-SCOPE-001, board t_c8a4fd7d)
+------------------------------------------------------------------------
+A participle used as an adjective tops-parses as PRTF, which `POS_CLASS_COMPAT`
+correctly accepts for an adjective row — but pymorphy3's `Parse.lexeme` for such
+a participle spans the WHOLE source verb, so an unscoped append credited the
+adjective card with the verb's finite paradigm: the взвешенный row ("balanced,
+weighed") listed взвесил / взвесит / взвесить, the обвиняемый row ("defendant")
+listed обвиняет / обвинять, and so on, 19 rows in total. That is not a homograph
+tie (the parent card FIX-RU-SUP4-BRUISE-FORMS-001 fixed that class with the
+`pos-mismatch` guard); it is a LEXEME SCOPE error, and the guard could not see
+it because the lexeme itself, not the row's POS label, is what overreaches.
+
+Policy DECIDED here: a `part_of_speech: adjective` row credits ADJECTIVAL
+surfaces only — {ADJF, ADJS, COMP, PRTF}:
+
+  - ADJF / PRTF: the full adjectival and full participial paradigm, which is
+    what the row actually teaches, including the participle's own active
+    past/present forms (взвесивший, обвиняющий) and every case/number/gender
+    form of the taught surface (обвиняемого, взвешенную) — this is what keeps
+    substantivised participles (обвиняемый "defendant") writable;
+  - ADJS / COMP: short adjectives and comparatives (сдержан, примирим).
+
+Excluded from an adjective row, even though they sit in the same lexeme:
+
+  - VERB / INFN — finite verb forms and the infinitive (взвесил, гарантировать):
+    surfaces of the source verb. The consumers (`used_targets`,
+    `build_writing_tasks`) credit a written token to a card only when it equals
+    a listed surface, so keeping them asserts "взвесил is a form of the word
+    this card teaches" — a false claim about the taught lexeme, not a harmless
+    bonus;
+  - GRND — the gerund (взвесив, обязывая): an adverbial form of the verb, never
+    an inflection of the adjective;
+  - PRTS — the short participle (взвешена, обвиняема): the verb's passive
+    voice paradigm. It is also outside the POS classes the repo's own census
+    accepts for an adjective row (POS_CLASS_COMPAT["adjective"]), so scoping it
+    out keeps generator, content and census agreeing on one rule.
+
+Consequence measured by this card, and accepted: a learner who writes a
+source-verb surface (взвесил) no longer lights the participle-adjective card.
+If the pack wants that verb credited, the verb needs its own lexicon row —
+which is what a lexicon is for (state/evidence/FIX-RU-LEX-PRTF-LEXEME-SCOPE-001/
+write-up.md records the stranded-surface census).
 
 Only touched lines are re-serialized; untouched lines keep their bytes.
 
@@ -105,6 +150,23 @@ POS_CLASS_COMPAT: dict[str, set[str]] = {
 }
 
 
+# Declared lexicon `part_of_speech` -> the pymorphy3 POS classes a lexeme
+# MEMBER may itself parse as to be credited as one of that row's surfaces.
+# FIX-RU-LEX-PRTF-LEXEME-SCOPE-001 (board t_c8a4fd7d): a participle's
+# `Parse.lexeme` spans the whole source verb, so the POS_CLASS_COMPAT top-parse
+# guard cannot stop a compatible participle from importing the verb's finite
+# paradigm. This map scopes what a row may credit; it is deliberately NARROWER
+# than POS_CLASS_COMPAT (which answers "may this lexeme supply the row at all"
+# and stays untouched), and it is deliberately keyed by the same declared POS
+# so the row, the generator and the census apply one rule. A declared POS
+# absent here keeps the previous whole-lexeme behavior — no unadjudicated row
+# changes content. See the module docstring for the full decision and its
+# consequence for writing-practice credit.
+LEXEME_SCOPE: dict[str, set[str]] = {
+    "adjective": {"ADJF", "ADJS", "COMP", "PRTF"},
+}
+
+
 def norm(text: str) -> str:
     """Mirror the app's normalize_writing_token(Cyrillic): strip whitespace,
     strip U+0301, lowercase."""
@@ -151,12 +213,20 @@ def derive(morph, entry: dict) -> tuple[list[dict], str]:
     top_pos = getattr(top.tag, "POS", None)
     if allowed is not None and top_pos is not None and str(top_pos) not in allowed:
         return [], f"pos-mismatch:{top_pos}"
+    # Lexeme scope (FIX-RU-LEX-PRTF-LEXEME-SCOPE-001): within a compatible
+    # lexeme, a member is credited only if its own parse sits in the declared
+    # POS's surface scope. Unscoped POS keeps whole-lexeme behavior.
+    scope = LEXEME_SCOPE.get(entry.get("part_of_speech") or "")
     seen = {norm(f.get("text", "")) for f in entry.get("forms", [])}
     added: list[dict] = []
     for p in top.lexeme:
         text = p.word
         if not text or not is_single_cyrillic_token(text):
             continue
+        if scope is not None:
+            member_pos = getattr(p.tag, "POS", None)
+            if member_pos is None or str(member_pos) not in scope:
+                continue
         n = norm(text)
         if not n or n in seen:
             continue
