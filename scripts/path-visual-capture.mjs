@@ -31,6 +31,33 @@
  * rendered node, and at most ONE 'You are here' caption may exist even
  * when the engine marks several units current. OUT_DIR retargets the
  * evidence dir so this card's shots land under their own card id.
+ *
+ * FIX-PATH-VISUAL-PIN-REPIN-001 (2026-12-15) — three drifts re-pinned,
+ * all measured against a fresh build (see the card's gates.log):
+ *  1. drill matcher: FIX-LETTER-DRILLS-001 (cfaf1538, 2026-11-27, days
+ *     after this harness's last green) rotated letter drills into
+ *     sound-mode prompts — т/н choices arrive romanized, so a matcher
+ *     reading only symbol/reading never answered them, no unit ever
+ *     reached engine DONE, and both API scene checks failed red. The
+ *     matcher now also accepts the ref's own `sound` (same fix as
+ *     FIX-PATH-MOTION-CAPTURE-REPIN-001 in path-motion-capture.mjs).
+ *  2. seed check pinned to engine truth: drills are driven in bounded
+ *     rounds until unit_path ITSELF reports target0 done and target1
+ *     honest-partial, replacing "drill each ref once and hope".
+ *  3. install + health proxy: install_catalog_pack floats with the
+ *     published catalog (it installed 0.5.6 while the repo seed is
+ *     0.5.7) — the harness must gate the build it runs next to, so it
+ *     now installs the repo pack like its two sibling harnesses. And
+ *     the homeHealthy() 'Russian Reference Pack' text condition is dead:
+ *     DISCLOSURE-RELOCATION-001 (2026-11-29) removed the pack posture
+ *     line from Today by design; the string now survives only via the
+ *     pack-UPDATE banner (installed != catalogue pin) — a version-skew
+ *     accident, not a pack-loaded promise. The check now asserts what
+ *     its name promises: no no-pack/unreadable errors, no 'Switching
+ *     languages' transient, and the track actually rendered, stable
+ *     over 3 consecutive polls.
+ * No check name was renamed, dropped, or relaxed in this card; see the
+ * card's gates.log for the per-check diff and justification.
  */
 import { spawn } from "node:child_process";
 import {
@@ -115,8 +142,13 @@ let chrome = null;
 let chromeDir = null;
 try {
   serve = await startServe();
-  await api("catalog_packs", {}); // warm the live catalog into the isolated data dir
-  const imp = await api("install_catalog_pack", { packId: PACK_ID });
+  // FIX-PATH-VISUAL-PIN-REPIN-001: install the repo pack this harness runs
+  // next to (like path-motion / path-pin-consistency already do), not the
+  // floating published catalogue. The tripwire gates the build under test;
+  // the catalogue was serving 0.5.6 against a 0.5.7 seed (measured
+  // 2026-12-15), which also starved the old homeHealthy proxy of its
+  // update-banner string.
+  const imp = await api("install_pack", { packId: PACK_ID });
   if (imp.status !== 200) throw new Error(`install_pack failed: ${JSON.stringify(imp)}`);
   const prof = await api("create_profile", { displayName: PROFILE });
   if (prof.status !== 200) throw new Error(`create_profile failed: ${JSON.stringify(prof)}`);
@@ -128,11 +160,13 @@ try {
 
   // ---- targeted seeding (the PATH-WHATSNEXT-001 proven pattern): submit
   // correct practice for exactly the refs the installed pack declares per
-  // unit, using the pack's own symbol/reading strings. The FIRST unlocked
-  // unit is drilled fully (every ref proven → DONE); the SECOND is drilled
-  // all-but-its-last ref (started but unproven → IN PROGRESS, and the
-  // untouched ref stays in the introduction pool so the PIN lands on that
-  // half-visited unit — the owner's exact scene, honestly rendered). ----
+  // unit, using the pack's own symbol/reading/sound strings. The FIRST
+  // unlocked unit is drilled fully (every ref proven → DONE); the SECOND
+  // is drilled all-but-its-last ref (started but unproven → IN PROGRESS,
+  // and the untouched ref stays in the introduction pool so the PIN lands
+  // on that half-visited unit — the owner's exact scene, honestly
+  // rendered). FIX-PATH-VISUAL-PIN-REPIN-001: rounds are bounded and the
+  // scene is accepted ONLY when unit_path (engine truth) says it is true. ----
   const orthById = new Map();
   {
     const orthDir = join(REPO, "languages/ru-RU/orthography");
@@ -141,7 +175,7 @@ try {
         if (!line.trim()) continue;
         try {
           const e = JSON.parse(line);
-          if (e?.id) orthById.set(e.id, { symbol: e.symbol, reading: e.reading });
+          if (e?.id) orthById.set(e.id, { symbol: e.symbol, reading: e.reading, sound: e.sound });
         } catch {
           // skip malformed lines
         }
@@ -177,7 +211,18 @@ try {
       const t = task.value?.task ?? task.value ?? {};
       if (!Array.isArray(t.choices)) continue;
       const meta = orthById.get(ref);
-      const idx = [meta.reading, meta.symbol]
+      // FIX-PATH-VISUAL-PIN-REPIN-001: also accept the ref's own `sound`.
+      // FIX-LETTER-DRILLS-001 (cfaf1538, 2026-11-27, days after this
+      // harness's last green) rotates letter drills into "which letter
+      // makes this sound?" prompts whose choices are ROMANIZED — т
+      // renders as the choice "t", so the old reading/symbol matchers
+      // never matched it and т/н went permanently unanswered (measured at
+      // the 2026-12-15 tripwire red: exactly ru.orth.cyrillic.t and
+      // ru.orth.cyrillic.n failed while every other ref flipped).
+      // Accepting the orthography row's OWN sound cannot mis-grade (only
+      // that ref's own sound grades correct here) and fails SAFE: a row
+      // with no sound just stays unmatched.
+      const idx = [meta.reading, meta.symbol, meta.sound]
         .map((want) => t.choices.findIndex((c) => c === want))
         .find((i) => i >= 0);
       if (idx < 0) continue;
@@ -204,18 +249,36 @@ try {
     })
     .slice(0, 2);
   if (targets.length < 2) throw new Error(`seeding needs two drillable units, got ${targets}`);
-  const fully = unitRefs.get(targets[0]);
-  const partial = unitRefs.get(targets[1]).slice(0, -1); // last ref stays unproven
-  const drilledFully = [];
-  for (const r of fully) if (await drill(r)) drilledFully.push(r);
-  const drilledPartial = [];
-  for (const r of partial) if (await drill(r)) drilledPartial.push(r);
+  // FIX-PATH-VISUAL-PIN-REPIN-001: drive the scene to ENGINE truth —
+  // bounded rounds of correct submissions until unit_path ITSELF reports
+  // target0 DONE and target1 an honest partial (>=1 proven, < total). The
+  // old one-pass "drill each ref, count successes" seeding could only
+  // report what the API never granted, turning a matcher-drift seed
+  // failure into four scene-check failures (the 2026-12-15 red).
+  const uniq = (xs) => [...new Set(xs)];
+  const pathNode = async (unitId) =>
+    ((await api("unit_path", { profileId })).value ?? []).find((n) => n.unit_id === unitId) ?? null;
+  const fullyRefs = uniq(unitRefs.get(targets[0]));
+  const partialRefs = uniq(unitRefs.get(targets[1])).slice(0, -1); // last ref stays unproven
+  let seedRounds = 0;
+  for (let round = 0; round < 4; round++) {
+    seedRounds = round + 1;
+    for (const r of [...fullyRefs, ...partialRefs]) {
+      if (!(await drill(r))) console.log(`seed: ref ${r} did not flip on round ${round}`);
+    }
+    const nFull = await pathNode(targets[0]);
+    const nPart = await pathNode(targets[1]);
+    if (nFull?.done && !nPart?.done && (nPart?.refs_done ?? 0) >= 1) break;
+  }
+  const seedFullNode = await pathNode(targets[0]);
+  const seedPartNode = await pathNode(targets[1]);
   result.seed = {
     unitFully: targets[0],
-    drilledFully,
+    fullyEngineRefs: `${seedFullNode?.refs_done}/${seedFullNode?.refs_total}`,
+    fullyEngineDone: seedFullNode?.done ?? false,
     unitPartial: targets[1],
-    drilledPartial,
-    partialTotal: unitRefs.get(targets[1]).length,
+    partialEngineRefs: `${seedPartNode?.refs_done}/${seedPartNode?.refs_total}`,
+    rounds: seedRounds,
   };
 
   // ---- API: the engine's honest picture. ----
@@ -351,13 +414,28 @@ try {
   }
   if (!resumed) throw new Error(`navigation error: profile chooser never offered ${PROFILE}`);
 
+  // FIX-PATH-VISUAL-PIN-REPIN-001: re-pinned proxy. The old condition
+  // demanded the literal 'Russian Reference Pack' in the page text.
+  // DISCLOSURE-RELOCATION-001 (landed 2026-11-29) removed the pack
+  // posture line from Today ON PURPOSE ("Today claims nothing about the
+  // pack's review posture" — apps/desktop/src/home.tsx); the string now
+  // reaches the DOM only via the pack-UPDATE banner, which renders when
+  // the installed version differs from the catalogue pin. Measured
+  // 2026-12-15: a catalogue-installed 0.5.6 profile renders the fully
+  // loaded path (12 data-unit rows) with ZERO 'Russian Reference Pack'
+  // text, while repo-pack 0.5.7 profiles show it solely because 0.5.7 >
+  // the 0.5.6 catalogue pin — a version-skew accident, not a pack-loaded
+  // promise. The check's name promises a STABLE pack-loaded home with no
+  // load flicker: no no-pack/unreadable error state, no 'Switching
+  // languages' transient (which the old proxy never caught), and the
+  // path track actually on screen — held 3 consecutive polls.
   const homeHealthy = () =>
     evaluate(`(() => {
       const t = document.body.innerText;
       return (
         !t.includes('No language is set') &&
         !t.includes('could not read which language pack') &&
-        t.includes('Russian Reference Pack') &&
+        !t.includes('Switching languages') &&
         document.querySelectorAll('[data-unit]').length > 0
       );
     })()`);
@@ -410,6 +488,15 @@ try {
       bannerName: banner?.querySelector('.path-section-name')?.textContent?.trim() ?? "",
       bannerCefr: banner?.querySelector('.path-section-cefr')?.textContent?.trim() ?? "",
       sectionCount: banner?.querySelector('.path-section-count')?.textContent?.trim() ?? "",
+      // FIX-PATH-VISUAL-PIN-REPIN-001 (TODAY-SLIM-001 re-pin, see the
+      // section-counter check): the counted tail row and the band's
+      // actually-rendered rows are now part of the measured DOM.
+      bandRowCount: banner?.closest('.path-section')?.querySelectorAll('.path-node').length ?? null,
+      tailPresent: Boolean(banner?.closest('.path-section')?.querySelector('.path-later-units')),
+      tailStatedHidden:
+        banner?.closest('.path-section')?.querySelector('.path-later-units')?.getAttribute('data-hidden') ?? null,
+      tailText:
+        banner?.closest('.path-section')?.querySelector('.path-later-units')?.textContent?.trim() ?? null,
     };
   })()`);
   check("every open-section node renders a ring", dom.ringCount > 0, { ringCount: dom.ringCount });
@@ -437,11 +524,33 @@ try {
     dom.bannerName + " / " + dom.bannerCefr,
   );
   const claimedDone = Number((dom.sectionCount.match(/^(\d+)\//) ?? [])[1] ?? NaN);
-  check(
-    "the section counter counts PROVEN-DONE only (matches the API's done nodes)",
-    Number.isFinite(claimedDone) && claimedDone >= 1 && claimedDone === bandDone,
-    { domCounter: dom.sectionCount, apiBandDone: bandDone },
-  );
+  // FIX-PATH-VISUAL-PIN-REPIN-001: re-pinned for TODAY-SLIM-001
+  // (455ea8c7, 2026-11-29): a band states its progress ONCE — while rows
+  // hide behind the counted tail (".path-later-units", "+ N later units")
+  // the header MUST NOT render a done-count (apps/desktop/src/home.tsx
+  // gates .path-section-count on laterUnits === 0; the pre-Nov-29 harness
+  // read it as always-present). The owner property this check guards — a
+  // section must never state a wrong or doubled done-count — is asserted
+  // per SCENE (branch chosen by API truth, no either-way escape): with a
+  // tail, no done-count may exist and the tail's stated hidden count must
+  // equal the API's units-not-shown for the band; with every row on
+  // screen, the counter must equal the API's proven-done nodes.
+  const bandTotal = nodes.filter((n) => n.band === pinBand).length;
+  const rowsShown = dom.bandRowCount ?? -1;
+  const tailHidden = Number(dom.tailStatedHidden);
+  const passCounter =
+    bandTotal > rowsShown && rowsShown > 0
+      ? dom.sectionCount === "" && dom.tailPresent && tailHidden === bandTotal - rowsShown
+      : Number.isFinite(claimedDone) && claimedDone >= 1 && claimedDone === bandDone;
+  check("the section counter counts PROVEN-DONE only (matches the API's done nodes)", passCounter, {
+    domCounter: dom.sectionCount,
+    apiBandDone: bandDone,
+    bandUnitsApi: bandTotal,
+    bandRowsRendered: dom.bandRowCount,
+    tailPresent: dom.tailPresent,
+    tailStatedHidden: dom.tailStatedHidden,
+    tailText: dom.tailText,
+  });
 
   // ---- FIX-PATH-VISUAL-001-1 gates: measure the actual bounding boxes
   // of every ring and every label element (the owner's two phone

@@ -7,8 +7,11 @@
  * raw CDP — no new deps). The card's claims, measured HERE — notably this
  * script never scrolls the page itself: the app's own auto-scroll on load
  * is what gets measured.
- *   1. seed the owner's exact scene (complaint 10): ONE fully-drilled unit
- *      (DONE) and ONE three-of-four unit (IN PROGRESS 3/4);
+ *   1. seed the owner's scene (complaint 10): proven DONE work, honest
+ *      IN PROGRESS work, and the pin riding the progress — with the
+ *      next-up offer naming a DIFFERENT unit than the pin, so the chip
+ *      branch this card gates on actually runs (see the FIX-PATH-VISUAL-
+ *      PIN-REPIN-001 note below for why the scene's units moved);
  *   2. exactly ONE 'You are here' caption exists in the DOM, and it rides
  *      the unit the frontend pin rule picks — the first in-progress unit
  *      in ladder order, else the first not-done unit — NOT the plan's
@@ -26,6 +29,39 @@
  * Every measured value lands in result.json; any failed assertion exits
  * non-zero, so this file IS the gate. Navigation errors ride INTO the
  * result (MOBILE-UX-001 rule).
+ *
+ * FIX-PATH-VISUAL-PIN-REPIN-001 (2026-12-15) — three drifts re-pinned,
+ * all measured against a fresh build (see the card's gates.log):
+ *  1. drill matcher: FIX-LETTER-DRILLS-001 (cfaf1538, 2026-11-27, 13 days
+ *     after this harness's last green) rotated letter drills into
+ *     sound-mode prompts — т/н choices arrive romanized, so a matcher
+ *     reading only symbol/reading never answered them. Measured at the
+ *     tripwire red: the seed "succeeded" while NO unit reached engine
+ *     DONE — check 1 passed on its own drill tally (inferred green) and
+ *     the pin then fell to row 0, failing "context above the pin" with
+ *     {"nodesAbovePin":0}. The matcher now accepts the orthography row's
+ *     own `sound`, seeding is driven to ENGINE truth (unit_path says
+ *     done/partial), and check 1 asserts engine truth too.
+ *  2. scene: with nothing proven done the pin sat on the ladder's FIRST
+ *     unit, where "context above the pin" is structurally unsatisfiable;
+ *     and with the 2026-12 seed (both leading letter units drilled, one
+ *     partial) current_offer names the SAME half-drilled unit the pin
+ *     rule picks — so the chip branch went unexercised and the run
+ *     measured only 8 checks against the tripwire's floor of 10 (vacuous
+ *     FAIL by design). The scene now completes BOTH leading letter units
+ *     and starts the on-ramp REVIEW unit: the review unit keeps the pin
+ *     (first in-progress in ladder order) while the plan offers fresh
+ *     introduction material — the pin-vs-offer divergence this card's
+ *     promise and the banked green (PATH-PIN-CONSISTENCY-001 result.json:
+ *     pin on the review unit, chip naming r-v-u-kh) actually gated.
+ *  3. homeHealthy(): the 'Russian Reference Pack' text condition is dead —
+ *     DISCLOSURE-RELOCATION-001 (2026-11-29) removed the pack posture line
+ *     from Today by design; the string survives only via the pack-UPDATE
+ *     banner (installed != catalogue pin), a version-skew accident. The
+ *     check now asserts its name: no no-pack/unreadable errors, no
+ *     'Switching languages' transient, the track rendered, 3-poll stable.
+ * No check name was renamed, dropped, or relaxed in this card; see the
+ * card's gates.log for the per-check diff and justification.
  *
  *   usage: SERVE_BIN=<path> SERVE_DIST=<dist dir> \
  *          node scripts/path-pin-consistency-capture.mjs
@@ -145,10 +181,14 @@ try {
   result.profileId = profileId;
 
   // ---- targeted seeding (the PATH-WHATSNEXT-001 proven pattern): drill
-  // the FIRST unlocked unit fully (every ref proven → DONE) and the
-  // SECOND all-but-its-last ref (started but unproven → IN PROGRESS).
-  // This is the owner's scene: real progress exists, and the pin must
-  // land on that progress, not drift past it. ----
+  // the FIRST TWO unlocked letter units fully (every ref proven → DONE)
+  // and start the on-ramp review unit (one ref proven → honest IN
+  // PROGRESS). This is the owner's scene with today's engine: real
+  // progress exists, the pin lands on that progress (first in-progress
+  // in ladder order — the review unit), and the plan's next-up offer
+  // names fresh introduction material elsewhere, which is what makes the
+  // chip branch this card gates run. Rounds are bounded and the scene is
+  // accepted ONLY when unit_path (engine truth) says it is true. ----
   const orthById = new Map();
   {
     const orthDir = join(REPO, "languages/ru-RU/orthography");
@@ -157,7 +197,7 @@ try {
         if (!line.trim()) continue;
         try {
           const e = JSON.parse(line);
-          if (e?.id) orthById.set(e.id, { symbol: e.symbol, reading: e.reading });
+          if (e?.id) orthById.set(e.id, { symbol: e.symbol, reading: e.reading, sound: e.sound });
         } catch {
           // skip malformed lines
         }
@@ -193,7 +233,16 @@ try {
       const t = task.value?.task ?? task.value ?? {};
       if (!Array.isArray(t.choices)) continue;
       const meta = orthById.get(ref);
-      const idx = [meta.reading, meta.symbol]
+      // FIX-PATH-VISUAL-PIN-REPIN-001: also accept the ref's own `sound`.
+      // FIX-LETTER-DRILLS-001 (cfaf1538, 2026-11-27) rotates letter drills
+      // into "which letter makes this sound?" prompts whose choices are
+      // ROMANIZED — т renders as the choice "t", so the old
+      // reading/symbol matchers never matched it and т/н went permanently
+      // unanswered (measured at the 2026-12-15 tripwire red). Accepting
+      // the orthography row's OWN sound cannot mis-grade (only that ref's
+      // own sound grades correct here) and fails SAFE: a row with no
+      // sound just stays unmatched.
+      const idx = [meta.reading, meta.symbol, meta.sound]
         .map((want) => t.choices.findIndex((c) => c === want))
         .find((i) => i >= 0);
       if (idx < 0) continue;
@@ -220,18 +269,48 @@ try {
     })
     .slice(0, 2);
   if (targets.length < 2) throw new Error(`seeding needs two drillable units, got ${targets}`);
-  const fully = unitRefs.get(targets[0]);
-  const partial = unitRefs.get(targets[1]).slice(0, -1); // last ref stays unproven
-  const drilledFully = [];
-  for (const r of fully) if (await drill(r)) drilledFully.push(r);
-  const drilledPartial = [];
-  for (const r of partial) if (await drill(r)) drilledPartial.push(r);
+  // FIX-PATH-VISUAL-PIN-REPIN-001: the half-drilled unit must be the
+  // on-ramp REVIEW unit, not a letter unit. Measured 2026-12-15: today's
+  // current_offer names the frontier letter unit, so a partial letter
+  // unit equals the pin (no chip, chip branch unexercised, 8 checks <
+  // floor 10 = vacuous red). Starting the review unit instead keeps the
+  // pin on it (first in-progress) while the plan offers fresh
+  // introduction material — the divergence the banked green scene had.
+  // If the pack renames this unit, check 1 fails loudly for a future
+  // re-pin rather than silently measuring the wrong scene.
+  const REVIEW_UNIT = "ru.unit.on-ramp.cyrillic-stress-review";
+  const reviewRefs = unitRefs.get(REVIEW_UNIT) ?? [];
+  if (reviewRefs.length === 0)
+    throw new Error(`review unit ${REVIEW_UNIT} has no drillable refs in the installed pack`);
+  const uniq = (xs) => [...new Set(xs)];
+  const pathNode = async (unitId) =>
+    ((await api("unit_path", { profileId })).value ?? []).find((n) => n.unit_id === unitId) ?? null;
+  const fullyRefsA = uniq(unitRefs.get(targets[0]));
+  const fullyRefsB = uniq(unitRefs.get(targets[1]));
+  let seedRounds = 0;
+  for (let round = 0; round < 4; round++) {
+    seedRounds = round + 1;
+    for (const r of [...fullyRefsA, ...fullyRefsB, reviewRefs[0]]) {
+      if (!(await drill(r))) console.log(`seed: ref ${r} did not flip on round ${round}`);
+    }
+    const nA = await pathNode(targets[0]);
+    const nB = await pathNode(targets[1]);
+    const nR = await pathNode(REVIEW_UNIT);
+    if (nA?.done && nB?.done && !nR?.done && (nR?.refs_done ?? 0) >= 1) break;
+  }
+  const seedA = await pathNode(targets[0]);
+  const seedB = await pathNode(targets[1]);
+  const seedR = await pathNode(REVIEW_UNIT);
   result.seed = {
-    unitFully: targets[0],
-    drilledFully,
-    unitPartial: targets[1],
-    drilledPartial,
-    partialTotal: unitRefs.get(targets[1]).length,
+    unitDoneA: targets[0],
+    doneAEngineRefs: `${seedA?.refs_done}/${seedA?.refs_total}`,
+    doneAEngineDone: seedA?.done ?? false,
+    unitDoneB: targets[1],
+    doneBEngineRefs: `${seedB?.refs_done}/${seedB?.refs_total}`,
+    doneBEngineDone: seedB?.done ?? false,
+    unitPartial: REVIEW_UNIT,
+    partialEngineRefs: `${seedR?.refs_done}/${seedR?.refs_total}`,
+    rounds: seedRounds,
   };
 
   // ---- API: the engine's picture + the rule the frontend must honor. ----
@@ -248,13 +327,15 @@ try {
     expectedPinUnit: wantPin,
     offer,
   };
+  // FIX-PATH-VISUAL-PIN-REPIN-001: engine truth, not the harness's own
+  // drill tally. The old pass condition (drills reported correct > 0)
+  // went GREEN at the 2026-12-15 tripwire while the API showed ZERO done
+  // units and the pin sat on row 0 — an inferred green, the exact
+  // anti-pattern FIX-PATH-MOTION-CAPTURE-REPIN-001 fixed in path-motion.
   check(
     "the scene seeded: one DONE unit and one honest IN PROGRESS unit",
-    drilledFully.length > 0 && drilledPartial.length > 0,
-    {
-      drilledFully: drilledFully.length,
-      drilledPartial: drilledPartial.length,
-    },
+    result.api.done.length >= 1 && result.api.inProgress.length >= 1,
+    { done: result.api.done, inProgress: result.api.inProgress },
   );
   check("the pin rule has an answer for this scene", wantPin !== null, { wantPin });
 
@@ -352,13 +433,24 @@ try {
   }
   if (!resumed) throw new Error(`navigation error: profile chooser never offered ${PROFILE}`);
 
+  // FIX-PATH-VISUAL-PIN-REPIN-001: re-pinned proxy — see the identical
+  // note in scripts/path-visual-capture.mjs. The old condition demanded
+  // the literal 'Russian Reference Pack' in the page text; since
+  // DISCLOSURE-RELOCATION-001 (2026-11-29) Today claims nothing about
+  // the pack, so the string only reaches the DOM via the pack-UPDATE
+  // banner (installed != catalogue pin) — measured as a version-skew
+  // accident, not a pack-loaded promise. The check's name promises a
+  // STABLE pack-loaded home with no load flicker: no no-pack/unreadable
+  // error state, no 'Switching languages' transient (which the old proxy
+  // never caught), and the path track actually on screen — held 3
+  // consecutive polls.
   const homeHealthy = () =>
     evaluate(`(() => {
       const t = document.body.innerText;
       return (
         !t.includes('No language is set') &&
         !t.includes('could not read which language pack') &&
-        t.includes('Russian Reference Pack') &&
+        !t.includes('Switching languages') &&
         document.querySelectorAll('[data-unit]').length > 0
       );
     })()`);
