@@ -76,10 +76,11 @@ Do NOT stack slices before a green checkpoint; keep App.tsx owning every hook.
 | story/reader wiring (APP-SPLIT-003J) | `app/story-wiring.ts` | **3521** (3592 -> 3521; App.tsx byte-unchanged from the 003I code commit to the 003J base 9da48d8d) | 4f516103 |
 | settings/audio-device wiring (APP-SPLIT-003K) | `app/settings-audio-wiring.ts` | **3477** (3521 -> 3477; 14 handlers moved, pickMicrophoneSetting stayed inline — prettier-impossible to dedent byte-identically) | 989c8493 |
 | progress+writing wiring (APP-SPLIT-003L) | `app/progress-writing-wiring.ts` | **3401** (3461 -> 3401; openProgress/openWriting/showWritingHint/submitWriting moved; zero call-rewrite tolerance — no intra-cluster calls) | 1aa8113d |
+| placement wiring (APP-SPLIT-003M) | `app/placement-wiring.ts` | **3339** (3401 -> 3339; openPlacement/answerPlacement/nextPlacement moved; zero call-rewrite tolerance — no intra-cluster calls; the 003J typeof trap fired once and rode the in-block eslint-disable) | 329f1304 |
 
-Slices 003A through 003L are shipped (all recorded in the table above).
-Remaining residual (re-ranked at the 003L base 95356221): placement 96
-(mechanically proven pure in-lane, not shipped — see the 003L gates.log),
-switchLearning 90 (single monolith), kanji 76, shadowing 49, session-bridge
-25; plus the navigate/history effect wiring and the remaining JSX surfaces.
-Not in any current card's scope.
+Slices 003A through 003M are shipped (all recorded in the table above).
+Remaining residual (re-ranked at the 003M base 9c0d9f26): kanji 76 is the
+largest residual cohesive pure-move cluster; switchLearning 90 is a single
+monolith (carveable, cohesion call at the next base), shadowing 49, openMode
+32 (single), session-bridge 25; plus the navigate/history effect wiring and
+the remaining JSX surfaces. Not in any current card's scope.

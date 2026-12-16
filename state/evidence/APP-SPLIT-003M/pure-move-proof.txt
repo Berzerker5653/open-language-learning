@@ -1,0 +1,16 @@
+base: 9c0d9f26353c63d348cb0374b31fe5d97543a470
+App.tsx lines before (wc -l equivalent): 3401
+App.tsx lines now  (wc -l equivalent): 3339
+handler                 orig  new  exact_modulo_dedent  ws_equal
+openPlacement              49   49  True                True
+answerPlacement            19   19  True                True
+nextPlacement              28   28  True                True
+moved body lines (orig): 96
+
+wrapper openPlacement -> await runOpenPlacement(placementWiringDeps);
+wrapper answerPlacement -> await runAnswerPlacement(placementWiringDeps, index);
+wrapper nextPlacement -> await runNextPlacement(placementWiringDeps);
+engine cmd count accounting off: []
+kept state/helpers missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN

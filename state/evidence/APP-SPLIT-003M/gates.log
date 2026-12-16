@@ -1,0 +1,134 @@
+APP-SPLIT-003M — thirteenth measured pure-move wiring slice — GATES LOG
+Worker run, board t_7e3b17cd, 2026-12-16. Base: 9c0d9f26353c63d348cb0374b31fe5d97543a470
+(main; App.tsx 3401 lines at base == the 003L close figure — no other lane grew
+App.tsx between 1aa8113d and this base).
+
+== Family ranking measured AT MY BASE (movable statement lines = handler body
+lines, mechanical function inventory of the 2-space-indented function
+declarations inside App()) ==
+  placement          96  (openPlacement 49, answerPlacement 19, nextPlacement 28)  <- PICKED
+  switchLearning     90  (single-handler monolith, not a cohesive family)
+  kanji              76  (openKanji 12, startKanji 19, chooseKanji 17, nextKanji 28)
+  shadowing          49  (openShadowing 11, shadowClipUrl 20, playShadowModel 9, playShadowWord 9)
+  openMode           32  (single-handler dispatcher)
+  session-bridge     25  (showSessionBridge 16, cancelSessionBridge 6, sessionBridgeLabel 2, activeSessionId 1)
+placement (96) is the largest still-pure-move cluster and exactly matches the
+003L handoff's recorded runner-up figure ("placement (96, mechanically proven
+pure in this lane) is the largest residual pure-move cluster").
+
+== The slice ==
+openPlacement / answerPlacement / nextPlacement moved to
+apps/desktop/src/app/placement-wiring.ts behind PlacementWiringDeps (16 deps:
+placement state values + setters + profileId + activeSessionId + setRoute).
+App.tsx keeps every hook, all placement state (incl. the placementItems /
+placementCoverage multi-line useState types), and one delegating hoisted
+wrapper per handler (all three async handlers await; answerPlacement forwards
+`index` through the wrapper). No intra-cluster calls -> NO call-rewrite
+tolerance used; this is the strictest pure-move contract.
+
+The 003J TYPEOF TRAP FIRED THIS SLICE: openPlacement reads placementItems
+only inside `as typeof placementItems` (the placement_plan cast). Handled per
+the recorded doctrine: placementItems IS destructured in runOpenPlacement
+with the cast kept plain, and the eslint-disable-next-line
+@typescript-eslint/no-unused-vars rides INSIDE the multi-line destructure
+block above the placementItems specifier (the directive sits inside the
+proof's drop region, so bodies stay byte-identical and the tolerance set
+never moves). In runAnswerPlacement / runNextPlacement placementItems is a
+value read (indexing / .length) and carries no directive.
+Load-bearing evidence: eslint --max-warnings 0 is clean; ESLint 10 reports
+UNUSED disable directives at warn, so an inert/misplaced directive would
+fail this very gate.
+
+003C TDZ honored: placementWiringDeps is built directly after the
+placementCoverage useState declaration — the earliest point where every
+referenced binding is in scope (setRoute L263, profileId L306, all placement
+state by L587, activeSessionId is a hoisted function declaration). No boot
+effect reads the bundle; wrappers touch it only from event handlers
+(JSX onClick/onChoose/onNext and openMode's case "placement").
+
+== Carve ==
+Mechanical: bodies carved straight out of App.tsx at the base sha by a script
+(never hand-transcribed), dedented by 2; per-handler destructure lists
+computed from what each body actually reads (bare-token scan excluding
+property accesses; typeof-preceded occurrences classified type-position,
+which is what surfaced the placementItems trap); App-side wrappers + import
+block + deps bundle emitted by the same script; then prettier.
+
+== Proof ==
+python3 state/evidence/APP-SPLIT-003M/verify_pure_move.py 9c0d9f26353c63d348cb0374b31fe5d97543a470 -> exit 0
+(RESULT: PURE MOVE PROVEN; output banked at pure-move-proof.txt):
+  3/3 handlers byte-identical modulo dedent(2) + deps destructure
+  (destructure drop scanned RELATIVE to the body list; all three prettier
+  shapes handled), all 3 wrapper delegations exact (await + runX(deps[, index])),
+  engine-command count accounting exact for placement_plan/practice_task/
+  placement_submit/placement_coverage (practice_task stays used all over
+  App.tsx — the accounting proves App kept exactly base-minus-moved
+  occurrences), kept state/bundle/JSX STAYS all present.
+Independent cross-check (DIFFERENT algorithm — per-line-strict dedent of the
+base body required to appear VERBATIM as one contiguous substring of the
+module text; no line-wise comparison, no destructure/deindent machinery):
+PASS for all 3 handlers (substring count == 1 each). This cross-check uses
+NO typeof-cast normalization, which independently proves the bodies kept the
+plain `typeof placementItems` cast.
+
+== LOC ==
+App.tsx: 3401 -> 3339 (-62). Module: 203 lines.
+
+== Test-tree sweep (rendered-surface / source-pin check) ==
+The slice touches no rendered surface (JSX untouched), but the whole test
+tree was swept for pins on the moved names. One source-text pin hit:
+loading-feel.test.tsx "placement first fetch is single-flight and shows a
+pending label" pinned the openPlacement BODY (setPlacementLoading(true)/(false)
+by regex) — RED at the first checkpoint exactly as the doctrine predicts.
+Re-pinned IN THE SAME COMMIT to the 003K/003H wrapper-plus-new-location
+shape: wrapper must delegate to runOpenPlacement(placementWiringDeps), the
+single-flight flag pair asserted on runOpenPlacement in placement-wiring.ts,
+and the JSX label pin kept verbatim. Same strength, nothing weakened. No
+other test-tree file names the moved handlers (journeys drive behavior
+through the live app, not through source text).
+
+== Gates (lane tier) ==
+- npx tsc --noEmit (apps/desktop): exit 0, zero diagnostics.
+- npx eslint src/App.tsx src/app/placement-wiring.ts src/loading-feel.test.tsx
+  --max-warnings 0: exit 0 (also proves the one eslint-disable directive is
+  load-bearing — an unused directive warns).
+- npx prettier --check on all three touched files: All matched files use
+  Prettier code style.
+- full desktop vitest run, ONE checkpoint: 88 files / 756 tests, ALL PASS
+  (identical to the pre-change baseline counts), duration 9.41s.
+- python3 tools/validate_handoff.py --require-explicit-ledger-records: see
+  ledger section below (run at ledger close).
+No Rust, no pack data, no cargo touched (lane = frontend-only pure move).
+
+== Journey coverage of the moved surface (contract question) ==
+YES — src/journeys/ru-placement.journey.tsx genuinely DRIVES all three moved
+bodies through the live app: hub click opens Placement (runs the moved
+openPlacement body -> placement_plan / practice_task / placement_coverage),
+answer clicks grade through the moved answerPlacement body (placement_submit
+args pinned), and advance runs the moved nextPlacement body (second
+practice_task fetch). The full vitest checkpoint above executed that journey
+green against the moved bodies, so the pure move is covered at the behavior
+level on top of the byte-identity proof.
+
+== Ledger ==
+task-state record + KANBAN done row + parent slice-table row in
+state/notes/APP-SPLIT-001.md, committed as ledger(APP-SPLIT-003M) AFTER this
+code commit. validate_handoff --require-explicit-ledger-records is run at
+the ledger commit and its output APPENDED to this file by that same commit
+(placeholder per the commit-message rule: no completed-tense claim before
+execution).
+
+== APPEND (ledger commit): validate_handoff --require-explicit-ledger-records at ledger close ==
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14587 data files checked)
+VALIDATE EXIT: 0
+(14587-file count == the count the FIX-RU-LEX takeover recorded at 9c0d9f26: run
+on the full main tree, not a reduced worktree; the 0-byte sidecar-dryrun.json
+pre-existing FAIL flagged on the card by the planner was fixed by takeover
+t_f409386c before this run - no hide/restore needed, run was green as-is.)
