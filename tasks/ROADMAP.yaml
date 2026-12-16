@@ -5523,6 +5523,19 @@ tasks:
   - "one hotspot is fixed with a small behavior-preserving diff and lane gates green, or filed as a note with a follow-up card suggestion"
   - "App.tsx is untouched per the APP-SPLIT-003 lane note"
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-12-15
+  milestone: M11
+  priority: P3
+  title: "architecture hygiene pass: duplication scan of 14-day hot files, fix one pure-move hotspot or file a note"
+  dependencies: []
+  read_first:
+  - state/evidence/ARCH-HOTSPOT-2026-12-15/gates.log
+  - state/notes/ARCH-HOTSPOT-2026-12-15.md
+  acceptance:
+  - "the scan ranking (churn counts + dup windows per file pair) is recorded in the evidence log"
+  - "one hotspot is fixed with a small behavior-preserving diff and lane gates green, or filed as a note with a follow-up card suggestion"
+  - "no public API renamed; zero test files edited"
+  required_for_desktop_1_0: false
 - id: FIX-CI-SH-JA-LEXICON-MIRROR-001
   milestone: M12
   priority: P2
@@ -5860,6 +5873,7 @@ execution_scope:
   - REVIEW-FIX-QA-STORIES-CI-WIRING-001
   - APP-SPLIT-003I
   - ARCH-HOTSPOT-2026-12-14
+  - ARCH-HOTSPOT-2026-12-15
   - MACOS-MIC-PLIST-001
   - DATA-DIR-WIN-001
   - REVIEW-DATA-DIR-WIN-001
