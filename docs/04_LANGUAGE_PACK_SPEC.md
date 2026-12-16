@@ -218,6 +218,19 @@ Each lexical entry should support:
 - source/provenance IDs;
 - review/trust status.
 
+Closed-class items — function words (prepositions, conjunctions, particles,
+pronouns, interjections; the census classifier's `CLOSED` POS set) — are
+grammar glue, not vocabulary, and are **out of lexicon-coverage scope**: they
+are not taught as lexicon rows (glue is taught through exposure in every
+sentence and through the grammar-concepts layer), and they are never folded
+into "taught" either. The vocab-coverage census (`tools/
+vocab_coverage_census.py`) reports them in a separate closed-class lane;
+coverage metrics count the open-class lane only. Decision record with
+measured rationale: `state/notes/FIX-RU-FUNCTION-WORD-COVERAGE-001.md`. The
+content-supply precedent is the same: `tools/vocab-budget-check.py` whitelists
+function words as uncounted grammar glue, and only counted open-class lemmas
+need lexicon rows.
+
 Do not embed proprietary dictionary text without compatible rights.
 
 ## Grammar
