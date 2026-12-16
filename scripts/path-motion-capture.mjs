@@ -26,6 +26,18 @@
  * The RED-vs-GREEN diff of this script's result.json (before: no
  * animation styles computed; after: all present) is the card's proof.
  *
+ * FIX-PATH-MOTION-CAPTURE-REPIN-001 (2026-12-15): a month of content
+ * supply silently broke two NAVIGATION/SEED assumptions (never a motion
+ * regression — every animation rule was intact): the seed check inferred
+ * "DONE unit" from drill counts while a sound-mode letter drill
+ * (FIX-LETTER-DRILLS-001) went unanswered, so no unit ever reached
+ * engine-done and the done-marker check had no subject; and the press tap
+ * picked the pinned row, where the TODAY-FIRSTSCREEN-001 start pill now
+ * rides, so the tap launched a session and the band-toggle pass queried
+ * an unmounted path. Both are now pinned to explicit state: the scene is
+ * asserted via unit_path engine truth, and the press targets a
+ * control-free row. The motion assertions themselves are unchanged.
+ *
  *   usage: SERVE_BIN=<path> SERVE_DIST=<dist dir> \
  *          node scripts/path-motion-capture.mjs
  */
@@ -146,7 +158,7 @@ try {
         if (!line.trim()) continue;
         try {
           const e = JSON.parse(line);
-          if (e?.id) orthById.set(e.id, { symbol: e.symbol, reading: e.reading });
+          if (e?.id) orthById.set(e.id, { symbol: e.symbol, reading: e.reading, sound: e.sound });
         } catch {
           // skip malformed lines
         }
@@ -181,10 +193,22 @@ try {
       if (task.status !== 200) continue;
       const t = task.value?.task ?? task.value ?? {};
       if (!Array.isArray(t.choices)) continue;
+      // FIX-PATH-MOTION-CAPTURE-REPIN-001: FIX-LETTER-DRILLS-001 (landed
+      // 2026-11-27, after this harness's last green) rotates the letter
+      // drill into sound-mode prompts — for the false-friend letters т and
+      // н the choices arrive romanized (т → ["t","a","o","m"], н → ["a","o","n","m"]).
+      // Accept the choice that IS the ref itself: symbol, reading, or sound.
+      // Safety of accepting `sound`: across all 34 orthography rows no two
+      // `symbol` values collide, and `sound` duplicates only on the literal
+      // "no sound of its own" (soft sign, hard sign, stress mark) — prose that
+      // is never offered as a choice. Even a wrong pick is graded by
+      // practice_submit (correct:false -> that ref stays unproven), so a
+      // collision could only waste an attempt and end in an honest RED, never
+      // a false GREEN.
       const meta = orthById.get(ref);
-      const idx = [meta.reading, meta.symbol]
-        .map((want) => t.choices.findIndex((c) => c === want))
-        .find((i) => i >= 0);
+      const idx = t.choices.findIndex(
+        (c) => c === meta.symbol || c === meta.reading || (meta.sound && c === meta.sound),
+      );
       if (idx < 0) continue;
       const g = await api("practice_submit", {
         profileId,
@@ -209,17 +233,50 @@ try {
     })
     .slice(0, 2);
   if (targets.length < 2) throw new Error(`seeding needs two drillable units, got ${targets}`);
-  const fully = unitRefs.get(targets[0]);
-  const partial = unitRefs.get(targets[1]).slice(0, -1);
-  const drilledFully = [];
-  for (const r of fully) if (await drill(r)) drilledFully.push(r);
-  const drilledPartial = [];
-  for (const r of partial) if (await drill(r)) drilledPartial.push(r);
-  result.seed = { unitFully: targets[0], unitPartial: targets[1] };
+  // ---- FIX-PATH-MOTION-CAPTURE-REPIN-001 re-pin: the scene is asserted
+  // against ENGINE truth, not drill counts. The old code treated "some
+  // drills answered" as a DONE+PARTIAL scene; a letter whose drill prompt
+  // the old matcher could not answer left the unit silently at 3/4 refs,
+  // no unit ever went engine-done, and the done-marker check below lost
+  // its subject (the markerName:null red). Drive drills until unit_path
+  // itself reports target0 proven-done and target1 honest-partial —
+  // bounded rounds; if the engine never flips, the check FAILS with the
+  // measured refs. Honest red, never an inferred green. ----
+  const uniq = (xs) => [...new Set(xs)];
+  const fullyWanted = uniq(unitRefs.get(targets[0]));
+  const partialWanted = uniq(unitRefs.get(targets[1])).slice(0, -1);
+  const pathNode = async (id) =>
+    ((await api("unit_path", { profileId })).value ?? []).find((n) => n.unit_id === id) ?? null;
+  let scene = { fully: null, partial: null, round: 0 };
+  for (let round = 0; round < 4; round++) {
+    for (const r of fullyWanted) await drill(r);
+    for (const r of partialWanted) await drill(r);
+    const fullyNode = await pathNode(targets[0]);
+    const partialNode = await pathNode(targets[1]);
+    scene = { fully: fullyNode, partial: partialNode, round };
+    if (fullyNode?.done && partialNode && !partialNode.done && partialNode.refs_done >= 1) break;
+    await sleep(250);
+  }
+  const { fully: fullyNode, partial: partialNode } = scene;
+  result.seed = {
+    unitFully: targets[0],
+    unitPartial: targets[1],
+    fullyRefs: `${fullyNode?.refs_done ?? 0}/${fullyNode?.refs_total ?? 0}`,
+    partialRefs: `${partialNode?.refs_done ?? 0}/${partialNode?.refs_total ?? 0}`,
+    rounds: scene.round + 1,
+  };
   check(
     "the scene seeded: one DONE unit and one honest IN PROGRESS unit",
-    drilledFully.length > 0 && drilledPartial.length > 0,
-    { drilledFully: drilledFully.length, drilledPartial: drilledPartial.length },
+    Boolean(fullyNode?.done && partialNode && !partialNode.done && partialNode.refs_done >= 1),
+    {
+      fully: fullyNode
+        ? { done: fullyNode.done, refs: `${fullyNode.refs_done}/${fullyNode.refs_total}` }
+        : null,
+      partial: partialNode
+        ? { done: partialNode.done, refs: `${partialNode.refs_done}/${partialNode.refs_total}` }
+        : null,
+      rounds: scene.round + 1,
+    },
   );
 
   // ---- browser: the real app on a phone viewport. ----
@@ -444,13 +501,22 @@ try {
   // pointer-event press class and the browser's own :active). The ring
   // must scale under 1 while the finger is down, then spring back. The
   // target must be a node INSIDE the viewport — off-viewport touch points
-  // hit nothing — tagged so press and release measure the SAME node. ----
+  // hit nothing — tagged so press and release measure the SAME node.
+  // FIX-PATH-MOTION-CAPTURE-REPIN-001: the target is also CONTROL-FREE.
+  // TODAY-FIRSTSCREEN-001 (landed 2026-11-23, after this harness's last
+  // green) rides a "Start today's plan" pill on the pinned frontier row —
+  // exactly the node the old in-progress→current→first fallback picked —
+  // so the tap hit the pill, launched a session, and the band-toggle pass
+  // below queried an unmounted path (the "no collapsed section to
+  // expand" red). A control-free row is still a real ring under a real
+  // touch; it simply cannot navigate by construction. ----
   const target = await evaluate(`(() => {
     const inVp = (r) => r.top >= 8 && r.bottom <= window.innerHeight - 8 && r.width > 0;
     const vis = [...document.querySelectorAll('.path-node')].filter((li) => inVp(li.getBoundingClientRect()));
-    const li = vis.find((n) => n.getAttribute('data-state') === 'in-progress')
-      ?? vis.find((n) => n.getAttribute('data-state') === 'current')
-      ?? vis[0];
+    const bare = vis.filter((n) => !n.querySelector("button, a"));
+    const li = bare.find((n) => n.getAttribute('data-state') === 'in-progress')
+      ?? bare.find((n) => n.getAttribute('data-state') === 'current')
+      ?? bare[0];
     if (!li) return null;
     li.dataset.pressProbe = '1';
     const r = li.getBoundingClientRect();
@@ -461,7 +527,7 @@ try {
       visibleNodes: vis.length,
     };
   })()`);
-  if (!target) throw new Error("navigation error: no in-viewport path node to press");
+  if (!target) throw new Error("navigation error: no in-viewport control-free path node to press");
   await touch("touchStart", target.x, target.y);
   await sleep(240); // past the press-in transition
   const pressed = await evaluate(`(() => {
@@ -498,6 +564,14 @@ try {
   );
 
   await shot("path-motion-idle", true);
+
+  // FIX-PATH-MOTION-CAPTURE-REPIN-001 navigation guard: the band-toggle
+  // pass below queries .path-section-toggle, which unmounts the moment a
+  // tap navigates away — pre-re-pin, that is how the pill-tap surfaced as
+  // the misleading "no collapsed section to expand". Assert home is still
+  // mounted so a future navigation failure names itself honestly.
+  if (!(await homeHealthy()))
+    throw new Error("navigation error: tap pass left home (a tap landed on a control, not a row)");
 
   // ---- section expand/collapse behavior + the SEEEN collapse exit. ----
   const collapsePlan = await evaluate(`(() => {
