@@ -5275,11 +5275,15 @@
       ]
     },
     "APP-SPLIT-003L": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-16",
-      "notes": "STOCKED ready 2026-12-16 planner pass (board lts-APP-SPLIT-003L, priority 4). Twelfth budgeted pure-move wiring slice of the parked APP-SPLIT-001 residual; ladder continues after 003K (settings/audio 3521->3461, review approved zero defects). App.tsx measured 3461 lines at 25bad570; worker re-ranks families at its own base. Contract state/notes/APP-SPLIT-003L.md.",
-      "evidence": []
+      "notes": "DONE 2026-12-16 worker run (board t_1642b4a3). Twelfth budgeted pure-move slice of the parked APP-SPLIT-001 residual. Family re-ranked mechanically at the worker base 95356221 (App.tsx 3461 lines, same as the planner's 25bad570 measurement): progress+writing 103 > placement 96 > switchLearning 90 (single monolith) > kanji 76 > shadowing 49 > session-bridge 25; progress+writing picked (003K's handoff figure re-confirmed). openProgress/openWriting/showWritingHint/submitWriting moved to apps/desktop/src/app/progress-writing-wiring.ts behind ProgressWritingWiringDeps; App.tsx keeps every hook, all progress/writing state, one delegating wrapper per handler (sync showWritingHint delegates without await). Zero call-rewrite tolerance used (no intra-cluster calls); no type-position-only dep, so the 003J typeof trap absent. 003C TDZ: bundle directly after the inv useMemo, earliest full-scope point. Committed proof runner at base 95356221 exit 0 (4/4 byte-identical modulo dedent + deps destructure, wrapper delegation, engine-command count accounting, STAYS), cross-checked by an independent verbatim-substring implementation (PASS). The FEEL-LOADING-001 loading pins stayed green untouched (JSX-side); journeys progress.journey/free-writing.journey/pack-install.journey genuinely DRIVE the moved surface. App.tsx 3461 -> 3401 (-60). Run honesty: the first carve landed on placement (96) and was proven pure in-session; the pick-the-largest rule was re-checked against the ranking and the tree reverted before any commit (placement recorded as next-slice runner-up, nothing of it ships). No Rust/pack data. No publish, no tag, no version bump.",
+      "evidence": [
+        "state/evidence/APP-SPLIT-003L/gates.log",
+        "state/evidence/APP-SPLIT-003L/pure-move-proof.txt",
+        "state/evidence/APP-SPLIT-003L/verify_pure_move.py"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
