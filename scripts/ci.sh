@@ -173,6 +173,13 @@ fi
 "$VENV/bin/python" -m unittest discover -s tools -p 'test_audit_content_templates.py'
 "$VENV/bin/python" tools/audit_learner_copy.py
 "$VENV/bin/python" -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+# WIRE-ERROR-TEXT-GATE-CI-001: the FIX-ERROR-TEXT-HOME-002 successor keep-list
+# gate ran only by hand since its close — the same "pinned but never executed"
+# class the drift guard closed for test files. Wired into BOTH enumerations:
+# a new raw String(e) or `instanceof Error ? x.message :` site outside the
+# pinned keeps now fails the run. Stdlib + grep only; run under the pinned venv
+# for byte-parity with the CI schemas job (CI's `python` IS the pinned 3.12).
+"$VENV/bin/python" state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
 # FIX-CI-DRIFT-GUARD-001 (review 2026-12-15 §3): the drift is closed in BOTH
 # directions now. The first two lines were CI-side steps the local mirror
 # never ran (a green "CI OK" printed here while the RU stress-paradigm gate

@@ -429,6 +429,13 @@ jobs:
       # the learner reads.
       - run: python tools/audit_learner_copy.py
       - run: python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+      # WIRE-ERROR-TEXT-GATE-CI-001: the FIX-ERROR-TEXT-HOME-002 successor
+      # keep-list gate ran only by hand since its close - the same "pinned but
+      # never executed" class the drift guard closed for test files. Mirrored
+      # in BOTH enumerations (local scripts/ci.sh runs it too): a new raw
+      # String(e) or `instanceof Error ? x.message :` site outside the pinned
+      # keeps fails the run. Stdlib + grep only, cwd-independent.
+      - run: python state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
       # FIX-CI-DRIFT-GUARD-001: the eight orphaned python test files - each
       # pinned a real behavior but no enumeration invoked it (the checker's
       # R1 rule now fails CI/locally if that ever happens again). Hermetic:
