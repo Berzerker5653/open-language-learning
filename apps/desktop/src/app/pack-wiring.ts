@@ -15,7 +15,7 @@ import type {
   PackClaims,
 } from "../language";
 import type { EngineProgress } from "../progress";
-import { loadSessionPack, type Invoke } from "./primitives";
+import { errorMessage, loadSessionPack, type Invoke } from "./primitives";
 
 /** Every dependency of the pack/session/claims refresh slice: plain render
  *  values + setters (no hooks). Mirrors exactly what the old inline
@@ -106,7 +106,7 @@ export async function runUpdateFromCatalog(deps: PackWiringDeps, id: string): Pr
   try {
     await inv("install_catalog_pack", { packId: id });
   } catch (e) {
-    deps.setOnboardError(`Could not update that pack: ${String(e)}`);
+    deps.setOnboardError(errorMessage(e, "Could not update that pack"));
     return;
   } finally {
     deps.setInstallingPack(null);
@@ -138,7 +138,7 @@ export async function runInstallCatalogPack(deps: PackWiringDeps, packId: string
     } | null;
     if (res?.receipt) deps.setInstallReceipt(res.receipt);
   } catch (e) {
-    const reason = String(e).replace(/^install-catalog-pack failed:\s*/, "");
+    const reason = errorMessage(e);
     deps.setInstallOutcome(
       reason.includes("install cancelled")
         ? { kind: "cancelled", pack_id: packId, message: reason }
@@ -152,7 +152,7 @@ export async function runInstallCatalogPack(deps: PackWiringDeps, packId: string
   } catch (e) {
     // The write succeeded; only the re-read failed — say so, and let the
     // receipt/outcome already on screen stand.
-    deps.setLangError(`The pack list could not be re-read: ${String(e)}`);
+    deps.setLangError(errorMessage(e, "The pack list could not be re-read"));
   }
 }
 
@@ -173,13 +173,13 @@ export async function runImportPack(deps: PackWiringDeps, dataB64: string): Prom
     await inv("import_pack", { dataB64 });
     deps.setLangError(null);
   } catch (e) {
-    deps.setLangError(String(e));
+    deps.setLangError(errorMessage(e));
   } finally {
     deps.setEngineProgress(null);
   }
   try {
     await runRefreshLanguages(deps);
   } catch (e) {
-    deps.setLangError(`The pack list could not be re-read: ${String(e)}`);
+    deps.setLangError(errorMessage(e, "The pack list could not be re-read"));
   }
 }

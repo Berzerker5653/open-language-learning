@@ -36,6 +36,7 @@ import {
 } from "../capture";
 import {
   detectInvoke,
+  errorMessage,
   packAttemptRequest,
   packRequest,
   toB64,
@@ -224,7 +225,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
       // K-78: no invented cause. The engine's sentence already names whose
       // media is missing (the installed pack version, O-05 republish rides
       // that gap) — repeat it verbatim, do not dress it in a second copy.
-      setAudioMsg(`${audioFailureMessage(String(e))} Text practice still works.`);
+      setAudioMsg(`${audioFailureMessage(errorMessage(e))} Text practice still works.`);
     }
   }
 
@@ -415,7 +416,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
       setFreePromptError(null);
     } catch (e) {
       setFreePrompt(null);
-      setFreePromptError(String(e));
+      setFreePromptError(errorMessage(e));
     }
   }
 
@@ -458,7 +459,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
       setFwPromptError(null);
     } catch (e) {
       setFwPrompt(null);
-      setFwPromptError(String(e));
+      setFwPromptError(errorMessage(e));
     }
   }
 
@@ -472,7 +473,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     } catch (e) {
       // A failed read is an error, never the empty-state story (K-76/K-78).
       setFwJournal([]);
-      setFwJournalError(`The writing journal could not be loaded: ${String(e)}`);
+      setFwJournalError(errorMessage(e, "The writing journal could not be loaded"));
     }
   }
 
@@ -508,7 +509,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
       await fetchWritingJournal();
       await fetchWritingMeters();
     } catch (e) {
-      setFwCheckError(String(e));
+      setFwCheckError(errorMessage(e));
     } finally {
       setFwSubmitting(false);
     }
@@ -642,12 +643,12 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
             // back before reporting, and name what actually failed.
             opened.stream.getTracks().forEach((t) => t.stop());
             void ctx.close();
-            unsupported = `Audio capture is not supported here: ${String(e)}`;
+            unsupported = errorMessage(e, "Audio capture is not supported here");
             throw e;
           }
         });
       } catch (e) {
-        setAudioMsg(unsupported ?? `Microphone unavailable: ${String(e)}`);
+        setAudioMsg(unsupported ?? errorMessage(e, "Microphone unavailable"));
         return;
       }
       if (!cap) {

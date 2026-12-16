@@ -17,7 +17,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { Story, StorySummary, WordCardView } from "../reading";
 import { audioFailureMessage } from "../speech-readiness";
-import { detectInvoke } from "./primitives";
+import { detectInvoke, errorMessage } from "./primitives";
 
 /** READER-FLOW-001: the open word card — which sentence, which raw token,
  *  the `word_card` answer (`card` null while loading) and the word-audio
@@ -86,7 +86,7 @@ export async function runOpenReading(deps: StoryWiringDeps): Promise<void> {
     setStoryList((await inv("story_list", { profileId })) as typeof storyList);
     setStoryError(null);
   } catch (e) {
-    setStoryError(String(e));
+    setStoryError(errorMessage(e));
   }
 }
 
@@ -102,7 +102,7 @@ export async function runOpenStory(deps: StoryWiringDeps, id: string): Promise<v
     runCloseStoryWordCard(deps, false);
     setStoryError(null);
   } catch (e) {
-    setStoryError(String(e));
+    setStoryError(errorMessage(e));
   }
 }
 
@@ -127,7 +127,7 @@ export async function runPlaySentenceClip(
     const bytes = Uint8Array.from(atob(a.wav_b64), (c) => c.charCodeAt(0));
     playBlobUrl(URL.createObjectURL(new Blob([bytes], { type: "audio/wav" })));
   } catch (e) {
-    onError(audioFailureMessage(String(e)));
+    onError(audioFailureMessage(errorMessage(e)));
   }
 }
 
@@ -183,7 +183,7 @@ export async function runOpenStoryWordCard(
       setStoryWord((prev) => (prev ? { ...prev, card } : prev));
     }
   } catch (e) {
-    if (current()) setStoryError(String(e));
+    if (current()) setStoryError(errorMessage(e));
   }
   try {
     const a = (await inv("story_word_audio", { profileId, sentenceId, token })) as {

@@ -19,7 +19,7 @@ import type { ImportOutcome, ImportPreview, KanaKeyboardMode, RomajiMode } from 
 import type { ProfileSummary } from "../onboarding";
 import type { Invoke } from "./primitives";
 import type { ExplainSettingsView } from "./explain-wiring";
-import { EMPTY_PLAN } from "./primitives";
+import { EMPTY_PLAN, errorMessage } from "./primitives";
 
 /** The session-queue snapshot App keeps in a ref. Mirrors the ref's
  *  inline type in App.tsx; this slice only ever writes `null` to it. */
@@ -91,7 +91,7 @@ export async function runSettingsPrimes(deps: SettingsPrimeDeps): Promise<void> 
     try {
       await run();
     } catch (e) {
-      fails.push(`${label}: ${String(e)}`);
+      fails.push(errorMessage(e, label));
     }
   };
   await soft("microphone and writing settings", async () => {
@@ -120,7 +120,7 @@ export async function runProfileExport(deps: SettingsWiringDeps): Promise<void> 
   try {
     deps.setSettingsExportPath((await inv("profile_export", { profileId })) as string);
   } catch (e) {
-    deps.setSettingsError(String(e));
+    deps.setSettingsError(errorMessage(e));
   }
 }
 
@@ -140,7 +140,7 @@ export async function runRestorePreview(deps: SettingsWiringDeps): Promise<void>
     deps.setRestoreChecked({ path, preview });
   } catch (e) {
     deps.setRestoreChecked(null);
-    deps.setSettingsError(String(e));
+    deps.setSettingsError(errorMessage(e));
   }
 }
 
@@ -157,7 +157,7 @@ export async function runRestoreConfirm(deps: SettingsWiringDeps): Promise<void>
     // The restored profile is in the picker without a restart.
     deps.setProfiles((await inv("list_profiles")) as ProfileSummary[]);
   } catch (e) {
-    deps.setSettingsError(String(e));
+    deps.setSettingsError(errorMessage(e));
   }
 }
 
@@ -171,7 +171,7 @@ export async function runProfileDelete(deps: SettingsWiringDeps): Promise<void> 
   try {
     await inv("profile_delete", { profileId });
   } catch (e) {
-    deps.setSettingsError(String(e));
+    deps.setSettingsError(errorMessage(e));
     return;
   }
   // The profile no longer exists: back to the wizard, clean state.
@@ -234,6 +234,6 @@ export async function runProfileSwitch(deps: SettingsWiringDeps): Promise<void> 
   } catch (e) {
     // Honest failure: stay where we are with an error, never strand the
     // learner on an empty picker.
-    deps.setSettingsError(`The profile list could not be loaded: ${String(e)}`);
+    deps.setSettingsError(errorMessage(e, "The profile list could not be loaded"));
   }
 }

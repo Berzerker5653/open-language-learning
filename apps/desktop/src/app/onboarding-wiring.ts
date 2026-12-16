@@ -25,7 +25,7 @@ import { readFileB64, type InstalledPack, type SpeechModel, type DeviceTier } fr
 import type { SpeechPref } from "../settings";
 import type { DisplaySettingsView } from "../stress";
 import type { EngineProgress } from "../progress";
-import type { Invoke } from "./primitives";
+import { errorMessage, type Invoke } from "./primitives";
 
 /** Every dependency of the onboarding wiring slice: plain render values +
  *  setters + App-owned callbacks (no hooks). Mirrors exactly what the old
@@ -88,7 +88,7 @@ export async function runInstallSpeechModel(
     await inv("install_model", { modelId });
     setLangError(null);
   } catch (e) {
-    setLangError(String(e));
+    setLangError(errorMessage(e));
   } finally {
     setEngineProgress(null);
     setInstallingSpeechModel(null);
@@ -96,7 +96,7 @@ export async function runInstallSpeechModel(
   try {
     await runRefreshSpeech(deps);
   } catch (e) {
-    setLangError(`The speech model list could not be re-read: ${String(e)}`);
+    setLangError(errorMessage(e, "The speech model list could not be re-read"));
   }
 }
 
@@ -111,12 +111,12 @@ export async function runDeleteSpeechModel(
     await inv("delete_model", { modelId });
     setLangError(null);
   } catch (e) {
-    setLangError(String(e));
+    setLangError(errorMessage(e));
   }
   try {
     await runRefreshSpeech(deps);
   } catch (e) {
-    setLangError(`The speech model list could not be re-read: ${String(e)}`);
+    setLangError(errorMessage(e, "The speech model list could not be re-read"));
   }
 }
 
@@ -167,12 +167,12 @@ export async function runSelectSpeechModel(
     await inv("set_speech_model", { modelId });
     markSettingsSaved();
   } catch (e) {
-    setLangError(String(e));
+    setLangError(errorMessage(e));
   }
   try {
     await runRefreshSpeech(deps);
   } catch (e) {
-    setLangError(`The speech model list could not be re-read: ${String(e)}`);
+    setLangError(errorMessage(e, "The speech model list could not be re-read"));
   }
 }
 
@@ -202,7 +202,7 @@ export async function runCreateProfile(deps: OnboardingWiringDeps): Promise<void
       setDisplayName(p.display_name);
     } catch (e) {
       setOnboardError(
-        `Could not create the local profile: ${String(e)} You can try again; nothing was sent off this device.`,
+        `${errorMessage(e, "Could not create the local profile")} You can try again; nothing was sent off this device.`,
       );
       return;
     }
@@ -233,7 +233,7 @@ export async function runInstallOnboardingPack(
       // the pack list is what makes the minute-long wait visible (K-69).
       await inv("install_pack", { packId: id });
     } catch (e) {
-      setOnboardError(`Could not install that pack: ${String(e)}`);
+      setOnboardError(errorMessage(e, "Could not install that pack"));
       return;
     } finally {
       setInstallingPack(null);
@@ -280,7 +280,7 @@ export async function runLocatePackOnboarding(
     setPacks((await inv("available_packs")) as PackCandidate[]);
     setSelectedPack(imported.pack_id);
   } catch (e) {
-    setOnboardError(`That pack file could not be installed: ${String(e)}`);
+    setOnboardError(errorMessage(e, "That pack file could not be installed"));
   } finally {
     setInstallingPack(null);
     setEngineProgress(null);
@@ -300,14 +300,14 @@ export async function runRefreshModelCatalog(deps: OnboardingWiringDeps): Promis
   try {
     await inv("refresh_model_catalog");
   } catch (e) {
-    setLangError(`The model list could not be refreshed: ${String(e)}`);
+    setLangError(errorMessage(e, "The model list could not be refreshed"));
   } finally {
     setCatalogBusy(false);
   }
   try {
     await runRefreshSpeech(deps);
   } catch (e) {
-    setLangError(`The speech model list could not be re-read: ${String(e)}`);
+    setLangError(errorMessage(e, "The speech model list could not be re-read"));
   }
 }
 
@@ -338,7 +338,7 @@ export async function runSelectPackSpeechModel(
     setSpeechPref(next);
     markSettingsSaved();
   } catch (e) {
-    setLangError(String(e));
+    setLangError(errorMessage(e));
   }
 }
 
@@ -383,7 +383,7 @@ export async function runInstallSpeechComponents(deps: OnboardingWiringDeps): Pr
       await inv("install_model", { modelId: c.id });
     }
   } catch (e) {
-    setOnboardError(`Speech download failed: ${String(e)}`);
+    setOnboardError(errorMessage(e, "Speech download failed"));
   } finally {
     setSpeechInstalling(false);
     setEngineProgress(null);
@@ -421,7 +421,7 @@ export async function runFinishOnboarding(
     } catch (e) {
       // Worth stopping for: nothing was recorded, so the same button is the
       // retry.
-      setOnboardError(`Setup could not be completed: ${String(e)}`);
+      setOnboardError(errorMessage(e, "Setup could not be completed"));
       return;
     }
     // Same entry invariant as resume — the profile exists from here on, so a
@@ -469,7 +469,7 @@ export async function runToggleProfileHidden(
     await inv("set_profile_hidden", { profileId: id, hidden });
     setProfiles((await inv("list_profiles")) as ProfileSummary[]);
   } catch (e) {
-    setOnboardError(`Could not update this profile: ${String(e)}`);
+    setOnboardError(errorMessage(e, "Could not update this profile"));
   }
 }
 
@@ -499,7 +499,7 @@ export async function runResumeProfile(deps: OnboardingWiringDeps, id: string): 
   try {
     p = (await inv("resume_profile", { profileId: id })) as ProfileSummary;
   } catch (e) {
-    setOnboardError(`Could not resume this profile: ${String(e)}`);
+    setOnboardError(errorMessage(e, "Could not resume this profile"));
     return;
   }
   setProfileId(p.id);

@@ -10,6 +10,7 @@ import { useState, type FormEvent } from "react";
 import { progressLine, type EngineProgress } from "./progress";
 import { PackText } from "@openlang/ui";
 import { postServeJson } from "./ipc";
+import { errorMessage } from "./app/primitives";
 import type { InstalledPack } from "./language";
 
 export interface PrivacyNotice {
@@ -807,7 +808,7 @@ export function ServePairingCard() {
       // normal flow, which passes the gate.
       window.location.reload();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Pairing failed.");
+      setError(err instanceof Error ? errorMessage(err) : "Pairing failed.");
       setPairing(false);
     }
   }

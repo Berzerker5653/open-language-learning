@@ -111,10 +111,11 @@ import { audioFailureMessage } from "./speech-readiness";
 // serve-banner.test.tsx) keep working unchanged.
 import {
   detectInvoke,
+  EMPTY_PLAN,
+  errorMessage,
   NO_ACTIVE_PACK,
   packRequest,
   SESSION_BRIDGE_MS,
-  EMPTY_PLAN,
 } from "./app/primitives";
 import { PlacementCoverageNote } from "./app/placement-coverage";
 import { runSmokeHandshake } from "./app/walkthrough";
@@ -832,7 +833,7 @@ export function App() {
         // cannot be read the learner must be told, and creating a new
         // local profile stays reachable from the welcome step.
         setOnboardError(
-          `Existing profiles could not be checked: ${String(e)} You can create a new local profile, or restart the app to try again.`,
+          `${errorMessage(e, "Existing profiles could not be checked")} You can create a new local profile, or restart the app to try again.`,
         );
       }
       try {
@@ -980,7 +981,7 @@ export function App() {
       await inv("switch_pack", { profileId, packId });
       setLangError(null);
     } catch (e) {
-      setLangError(String(e));
+      setLangError(errorMessage(e));
       return;
     }
     const gen = ++packSwitchGen.current;
@@ -1058,7 +1059,9 @@ export function App() {
       await loadProfilePrefs(profileId);
     } catch (e) {
       if (gen === packSwitchGen.current) {
-        setLangError(`The language was switched, but the screens could not re-read: ${String(e)}`);
+        setLangError(
+          errorMessage(e, "The language was switched, but the screens could not re-read"),
+        );
       }
     } finally {
       if (gen === packSwitchGen.current) setPackSwitching(false);
@@ -1296,7 +1299,7 @@ export function App() {
       apply((await inv(cmd, args)) as T);
       markSettingsSaved();
     } catch (e) {
-      setSettingsError(String(e));
+      setSettingsError(errorMessage(e));
     }
   }
 
@@ -1447,7 +1450,7 @@ export function App() {
       } catch (e) {
         // An honest alert, never an empty "no progress yet" claim: the data
         // may exist; the read is what failed.
-        setProgressError(`Progress could not be loaded: ${String(e)}`);
+        setProgressError(errorMessage(e, "Progress could not be loaded"));
       } finally {
         setProgressLoading(false);
       }
@@ -1487,7 +1490,7 @@ export function App() {
         setWritingLoaded(true);
       } catch (e) {
         setWritingTask(null);
-        setWritingError(String(e));
+        setWritingError(errorMessage(e));
       }
     } else {
       setWritingTask(null);
@@ -1529,7 +1532,7 @@ export function App() {
         setWritingOffer(grade.correct ? null : (grade.offer ?? null));
         setWritingGraded(true);
       } catch (e) {
-        setWritingError(String(e));
+        setWritingError(errorMessage(e));
       }
     }
   }
@@ -1673,7 +1676,7 @@ export function App() {
         setPlacementFinished(true);
       }
     } catch (e) {
-      setPlacementError(String(e));
+      setPlacementError(errorMessage(e));
     }
     // U05: the coverage pass is presentation, not the run — a failure here
     // leaves the questions alone and simply says nothing extra.
@@ -1711,7 +1714,7 @@ export function App() {
       setPlacementCorrectChoice(g.correct_choice);
       setPlacementGraded(true);
     } catch (e) {
-      setPlacementError(String(e));
+      setPlacementError(errorMessage(e));
     }
   }
 
@@ -1742,7 +1745,7 @@ export function App() {
         })) as PracticeTaskView,
       );
     } catch (e) {
-      setPlacementError(String(e));
+      setPlacementError(errorMessage(e));
     }
   }
 
@@ -1760,7 +1763,7 @@ export function App() {
     try {
       setKanjiCards((await inv("kanji_list", { profileId })) as typeof kanjiCards);
     } catch (e) {
-      setKanjiError(String(e));
+      setKanjiError(errorMessage(e));
     }
   }
 
@@ -1782,7 +1785,7 @@ export function App() {
       );
     } catch (e) {
       setKanjiTask(null);
-      setKanjiError(String(e));
+      setKanjiError(errorMessage(e));
     }
   }
 
@@ -1802,7 +1805,7 @@ export function App() {
       setKanjiCorrectChoice(g.correct_choice);
       setKanjiGraded(true);
     } catch (e) {
-      setKanjiError(String(e));
+      setKanjiError(errorMessage(e));
     }
   }
 
@@ -1823,7 +1826,7 @@ export function App() {
         );
       } catch (e) {
         setKanjiTask(null);
-        setKanjiError(String(e));
+        setKanjiError(errorMessage(e));
       }
       return;
     }
@@ -1833,7 +1836,7 @@ export function App() {
     try {
       setKanjiCards((await inv("kanji_list", { profileId })) as typeof kanjiCards);
     } catch (e) {
-      setKanjiError(String(e));
+      setKanjiError(errorMessage(e));
     }
   }
 
@@ -1893,7 +1896,7 @@ export function App() {
       setShadowIdx(0);
       setShadowError(null);
     } catch (e) {
-      setShadowError(String(e));
+      setShadowError(errorMessage(e));
     }
   }
 
@@ -1933,7 +1936,7 @@ export function App() {
       setAudioMsg(null);
       playBlobUrl(url, true, { onTime: setShadowTime });
     } catch (e) {
-      setAudioMsg(audioFailureMessage(e instanceof Error ? e.message : String(e)));
+      setAudioMsg(audioFailureMessage(errorMessage(e)));
     }
   }
 
@@ -1948,7 +1951,7 @@ export function App() {
       setAudioMsg(null);
       playBlobUrl(url, true, { startAt: span.s, stopAt: span.e, onTime: setShadowTime });
     } catch (e) {
-      setAudioMsg(audioFailureMessage(e instanceof Error ? e.message : String(e)));
+      setAudioMsg(audioFailureMessage(errorMessage(e)));
     }
   }
 
@@ -2174,7 +2177,7 @@ export function App() {
       })) as PracticeTaskView;
       setPracticeTask(task);
     } catch (e) {
-      setPracticeError(String(e));
+      setPracticeError(errorMessage(e));
     }
   }
 

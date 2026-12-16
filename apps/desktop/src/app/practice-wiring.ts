@@ -17,7 +17,7 @@ import type { PracticeTaskView } from "../practice";
 import type { DictationResult } from "../dictation";
 import type { MineItem } from "../words";
 import { audioFailureMessage, isMediaMissing } from "../speech-readiness";
-import { detectInvoke, type Invoke } from "./primitives";
+import { detectInvoke, errorMessage, type Invoke } from "./primitives";
 import type { HomeWiringDeps } from "./home-wiring";
 import { runAdvanceSession } from "./home-wiring";
 
@@ -82,7 +82,7 @@ export async function runOpenPractice(
       deps.setMineNotice(null);
       deps.setMineReview({ item: found, revealed: false });
     } catch (e) {
-      deps.setMineError(String(e));
+      deps.setMineError(errorMessage(e));
     }
     return;
   }
@@ -151,15 +151,15 @@ export async function runOpenPractice(
           // no recording; the engine's own sentence says so, and anything
           // unexpected surfaces its raw text rather than a canned claim.
           deps.setPracticeAudioError(
-            isMediaMissing(String(e))
-              ? `${audioFailureMessage(String(e))} Text practice still works.`
-              : `Audio failed: ${String(e)}. Text practice still works.`,
+            isMediaMissing(errorMessage(e))
+              ? `${audioFailureMessage(errorMessage(e))} Text practice still works.`
+              : `${errorMessage(e, "Audio failed")}. Text practice still works.`,
           );
         }
       }
     } catch (e) {
       deps.setPracticeTask(null);
-      deps.setPracticeError(String(e));
+      deps.setPracticeError(errorMessage(e));
     }
   } else {
     deps.setPracticeTask(null);
@@ -183,7 +183,7 @@ export async function runChoosePractice(deps: PracticeWiringDeps, index: number)
     deps.setPracticeCorrectChoice(g.correct_choice);
     deps.setPracticeGraded(true);
   } catch (e) {
-    deps.setPracticeError(String(e));
+    deps.setPracticeError(errorMessage(e));
   }
 }
 
@@ -207,7 +207,7 @@ export async function runCheckPractice(deps: PracticeWiringDeps): Promise<void> 
     deps.setPracticeCorrectChoice(g.correct_choice);
     deps.setPracticeGraded(true);
   } catch (e) {
-    deps.setPracticeError(String(e));
+    deps.setPracticeError(errorMessage(e));
   }
 }
 
@@ -224,7 +224,7 @@ export async function runFinishPractice(deps: PracticeWiringDeps): Promise<void>
     try {
       deps.applyPlan((await inv("practice_plan", { profileId, minutes: budget })) as SessionPlan);
     } catch (e) {
-      deps.setPracticeError(`The plan could not be refreshed: ${String(e)}`);
+      deps.setPracticeError(errorMessage(e, "The plan could not be refreshed"));
     }
   }
   // A session keeps working the activities it started with; the refreshed

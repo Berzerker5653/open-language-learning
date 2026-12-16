@@ -52,6 +52,34 @@ export function explainPackAbsence(e: unknown): string {
   return (PACK_ABSENCE_TOKENS as readonly string[]).includes(message) ? NO_ACTIVE_PACK : message;
 }
 
+/** `<kebab-command> failed: ` — the internal command id the engine's
+ * `#[tauri::command]` blocking-task wrappers (`spawn_blocking(...).await
+ * .map_err(|e| format!("story-audio failed: {e}"))`, 28 of them) weld in
+ * front of the real reason. The command id is engine vocabulary, never
+ * copy, so it is cut here once instead of per call site. The hyphen is
+ * load-bearing: single-word prose roots the engine writes itself
+ * (`fetch failed: …`, `install failed`) keep their wording. */
+const ENGINE_COMMAND_NOISE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)+ failed:\s*/;
+
+/**
+ * FIX-ERROR-TEXT-HOME-001 (program review §5 tail): the ONE home that turns a
+ * caught `unknown` into learner-facing copy. Before it, ~100 copy-pasted
+ * `String(e)` catch bodies each rendered a failure their own way, and several
+ * printed engine internals straight to the learner. Sanitizing (and, later,
+ * localizing) error copy now has exactly one landing point.
+ *
+ * Rules, in order: `Error` → its message, anything else → `String(e)` (what
+ * the replaced sites did); known engine tokens become honest sentences
+ * (`explainPackAbsence`); a leading engine command name is stripped.
+ * `context` is the site's friendly prefix ("The pack list could not be
+ * re-read") and renders `"<context>: <message>"` — the copy the sites already
+ * carried, spelled one way.
+ */
+export function errorMessage(e: unknown, context?: string): string {
+  const message = explainPackAbsence(e).replace(ENGINE_COMMAND_NOISE, "");
+  return context ? `${context}: ${message}` : message;
+}
+
 /**
  * The pack a session practises with, resolved from the profile itself.
  * `active_pack` returns the ids the profile selected at onboarding: the

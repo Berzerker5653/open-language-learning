@@ -11,7 +11,7 @@
  * switchLearning and the deps bundles below — no boot effect reads this bundle.
  * Same pattern as APP-SPLIT-003A..J.
  */
-import { after, type Invoke } from "./primitives";
+import { after, errorMessage, type Invoke } from "./primitives";
 import { listMicrophones, listOutputs, type Microphone, type SpeakerOutput } from "../capture";
 import type { SessionPlan } from "../home";
 import type { DisplaySettingsView } from "../stress";
@@ -74,7 +74,7 @@ export async function runChangeBudget(
       // plan around it; otherwise the learner keeps the old budget.
       setBudget(previous);
       setSettingsError(
-        `The study budget could not be saved: ${String(e)}. Reverted to ${previous} minutes.`,
+        `${errorMessage(e, "The study budget could not be saved")}. Reverted to ${previous} minutes.`,
       );
     }
   }
@@ -95,7 +95,7 @@ export async function runSetStressMode(
   } catch (e) {
     // The engine did not answer, so `display` never changed — the toggle
     // on screen still shows the real stored value. Say the write failed.
-    setSettingsError(`The stress-mark setting could not be saved: ${String(e)}`);
+    setSettingsError(errorMessage(e, "The stress-mark setting could not be saved"));
   }
 }
 
@@ -116,7 +116,7 @@ export async function runSetGrammarLabelsSetting(
       })) as DisplaySettingsView,
     );
   } catch (e) {
-    setSettingsError(`The grammar-label setting could not be saved: ${String(e)}`);
+    setSettingsError(errorMessage(e, "The grammar-label setting could not be saved"));
   }
 }
 

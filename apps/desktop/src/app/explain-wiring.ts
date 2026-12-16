@@ -6,6 +6,7 @@
  * scheduler evidence — and the provider is off unless the learner typed an
  * endpoint AND granted consent.
  */
+import { errorMessage } from "./primitives";
 
 export interface ExplainSettingsView {
   ai_enabled: boolean;
@@ -72,7 +73,7 @@ async function request(d: ExplainDeps): Promise<ExplainStatus> {
     return { kind: "ready", text };
   } catch (e) {
     // Honest and quiet: the core app behaves exactly as it did before AI.
-    return { kind: "unavailable", notice: String(e) };
+    return { kind: "unavailable", notice: errorMessage(e) };
   }
 }
 
@@ -104,7 +105,7 @@ export async function runExplainConsentAccept(d: ExplainDeps): Promise<ExplainSt
   try {
     await d.inv("set_explain_consent", { profileId: d.profileId, granted: true });
   } catch (e) {
-    return { kind: "unavailable", notice: `consent could not be stored: ${String(e)}` };
+    return { kind: "unavailable", notice: errorMessage(e, "consent could not be stored") };
   }
   return request(d);
 }

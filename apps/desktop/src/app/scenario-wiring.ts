@@ -18,7 +18,7 @@ import type {
   ScenarioSummaryView,
   ScenarioView,
 } from "../scenario";
-import type { Invoke } from "./primitives";
+import { errorMessage, type Invoke } from "./primitives";
 
 /** Every dependency of the scenario wiring slice: plain render values +
  *  setters (no hooks). Mirrors exactly what the old inline closures in
@@ -59,7 +59,7 @@ export async function runOpenScenarios(deps: ScenarioWiringDeps): Promise<void> 
       setScenarioList((await inv("scenario_list", { profileId })) as ScenarioSummaryView[]);
     } catch (e) {
       setScenarioList([]);
-      setScenarioError(String(e));
+      setScenarioError(errorMessage(e));
     }
   }
 }
@@ -84,7 +84,7 @@ export async function runStartScenario(
   try {
     setScenarioActive((await inv("scenario_start", { profileId, scenarioId })) as ScenarioView);
   } catch (e) {
-    setScenarioError(String(e));
+    setScenarioError(errorMessage(e));
   }
 }
 
@@ -103,7 +103,7 @@ export async function runAttemptScenario(deps: ScenarioWiringDeps, intent: strin
     setScenarioStep({ result: step.result, recovery: step.recovery, completed: step.completed });
     setScenarioActive(step.view);
   } catch (e) {
-    setScenarioError(String(e));
+    setScenarioError(errorMessage(e));
   }
 }
 
@@ -121,7 +121,7 @@ export async function runSupportScenario(deps: ScenarioWiringDeps, level: number
       })) as ScenarioView,
     );
   } catch (e) {
-    setScenarioError(String(e));
+    setScenarioError(errorMessage(e));
   }
 }
 
@@ -144,7 +144,7 @@ export async function runRecoveryScenario(
       })) as ScenarioView,
     );
   } catch (e) {
-    setScenarioError(String(e));
+    setScenarioError(errorMessage(e));
   }
 }
 
@@ -175,7 +175,7 @@ export async function runTransferScenario(
       })) as ScenarioView,
     );
   } catch (e) {
-    setScenarioError(String(e));
+    setScenarioError(errorMessage(e));
   }
 }
 
@@ -203,7 +203,7 @@ export async function runTransferAnswerScenario(
     setScenarioTransferResult(res.result);
     setScenarioActive(res.view);
   } catch (e) {
-    setScenarioError(String(e));
+    setScenarioError(errorMessage(e));
   }
 }
 
@@ -232,6 +232,6 @@ export async function runFinishScenario(deps: ScenarioWiringDeps): Promise<void>
     setScenarioStep(null);
     setScenarioList((await inv("scenario_list", { profileId })) as ScenarioSummaryView[]);
   } catch (e) {
-    setScenarioError(String(e));
+    setScenarioError(errorMessage(e));
   }
 }

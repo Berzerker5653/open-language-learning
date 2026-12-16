@@ -23,7 +23,7 @@ import {
   type SessionView,
   type UnitPathNode,
 } from "../home";
-import type { Invoke } from "./primitives";
+import { errorMessage, type Invoke } from "./primitives";
 
 /** The session queue snapshot taken when the learner begins (App-owned ref). */
 export interface SessionQueue {
@@ -261,7 +261,7 @@ export async function runStartCapstoneSession(deps: HomeWiringDeps, node: UnitPa
       correct: 0,
       friendly: bandHeader(node.band ?? "other").friendly ?? node.band ?? "Section",
       band: node.band ?? "other",
-      error: String(e),
+      error: errorMessage(e),
     });
   }
 }
@@ -298,7 +298,7 @@ export async function runFinishCapstoneSession(deps: HomeWiringDeps) {
       correct: 0,
       friendly: header.friendly ?? header.label,
       band: c.band,
-      error: String(e),
+      error: errorMessage(e),
     });
   }
 }

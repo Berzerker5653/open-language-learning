@@ -16,7 +16,7 @@ import type { Dispatch, SetStateAction } from "react";
 import type { Story } from "../reading";
 import type { ErrorReviewCardView, FormErrorOfferView } from "../error-review";
 import type { MineItem } from "../words";
-import { detectInvoke } from "./primitives";
+import { detectInvoke, errorMessage } from "./primitives";
 
 /** Every dependency of the Mine wiring slice: plain render values +
  *  setters + App-owned callbacks (no hooks). Mirrors exactly what the old
@@ -104,7 +104,7 @@ export async function runRefreshMine(deps: MineWiringDeps): Promise<void> {
     deps.setMineCount(items.length);
     deps.setMineError(null);
   } catch (e) {
-    deps.setMineError(String(e));
+    deps.setMineError(errorMessage(e));
   }
 }
 
@@ -155,7 +155,7 @@ export async function runAddMine(deps: MineWiringDeps, sourceCitation?: string):
     deps.setMineSource("");
     await runRefreshMine(deps);
   } catch (e) {
-    deps.setMineError(String(e));
+    deps.setMineError(errorMessage(e));
   }
 }
 
@@ -184,7 +184,7 @@ export async function runMineFromStory(
     }
     await runRefreshMine(deps);
   } catch (e) {
-    deps.setStoryError(String(e));
+    deps.setStoryError(errorMessage(e));
   }
 }
 
@@ -223,7 +223,7 @@ export async function runToggleContentConfirm(
         : prev,
     );
   } catch (e) {
-    deps.setStoryError(String(e));
+    deps.setStoryError(errorMessage(e));
   }
 }
 
@@ -235,7 +235,7 @@ export async function runRemoveMine(deps: MineWiringDeps, id: string): Promise<v
     await inv("mine_remove", { profileId, itemId: id });
     await runRefreshMine(deps);
   } catch (e) {
-    deps.setMineError(String(e));
+    deps.setMineError(errorMessage(e));
   }
 }
 
@@ -248,7 +248,7 @@ export async function runGradeMine(deps: MineWiringDeps, again: boolean): Promis
     deps.setMineReview(null);
     await runRefreshMine(deps);
   } catch (e) {
-    deps.setMineError(String(e));
+    deps.setMineError(errorMessage(e));
   }
 }
 
@@ -271,7 +271,7 @@ export async function runAcceptErrorOffer(
       prev.includes(offer.ledger_id) ? prev : [...prev, offer.ledger_id],
     );
   } catch (e) {
-    fail(String(e));
+    fail(errorMessage(e));
   }
 }
 
@@ -282,7 +282,7 @@ export async function runRefreshErrorReviews(deps: MineWiringDeps): Promise<void
   try {
     deps.setErrCards((await inv("error_review_queue", { profileId })) as ErrorReviewCardView[]);
   } catch (e) {
-    deps.setErrError(String(e));
+    deps.setErrError(errorMessage(e));
   }
 }
 
@@ -305,7 +305,7 @@ export async function runGradeErrorReview(deps: MineWiringDeps, again: boolean):
     deps.setErrReview(null);
     await runRefreshErrorReviews(deps);
   } catch (e) {
-    deps.setErrError(String(e));
+    deps.setErrError(errorMessage(e));
   }
 }
 
@@ -327,7 +327,7 @@ export async function runStartMineReview(deps: MineWiringDeps): Promise<void> {
     deps.setMineNotice(null);
     deps.setMineReview({ item: first, revealed: false });
   } catch (e) {
-    deps.setMineError(String(e));
+    deps.setMineError(errorMessage(e));
   }
 }
 
@@ -349,7 +349,7 @@ export async function runStartNewMineReview(deps: MineWiringDeps): Promise<void>
     deps.setMineNotice(null);
     deps.setMineReview({ item: first, revealed: false });
   } catch (e) {
-    deps.setMineError(String(e));
+    deps.setMineError(errorMessage(e));
   }
 }
 
