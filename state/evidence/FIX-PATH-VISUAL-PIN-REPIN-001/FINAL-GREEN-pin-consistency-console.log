@@ -1,0 +1,10 @@
+PASS the scene seeded: one DONE unit and one honest IN PROGRESS unit — {"done":["ru.unit.on-ramp.cyrillic-a-o-m-t","ru.unit.on-ramp.cyrillic-k-e-n-s"],"inProgress":[{"unit":"ru.unit.on-ramp.cyrillic-stress-review","refs_done":9,"refs_total":36}]}
+PASS the pin rule has an answer for this scene — {"wantPin":"ru.unit.on-ramp.cyrillic-stress-review"}
+PASS home reached a stable pack-loaded state before measurement (no load flicker) — {"healthyStreak":3}
+PASS exactly ONE 'You are here' pin exists on the track — {"pinCount":1,"pinUnit":"ru.unit.on-ramp.cyrillic-stress-review","engineCurrent":["ru.unit.on-ramp.cyrillic-r-v-u-kh","ru.unit.on-ramp.cyrillic-b-p-d-g","ru.unit.on-ramp.cyrillic-stress-review"]}
+PASS the pin marks WHERE THE LEARNER IS — the rule's unit, not the plan's suggestion — {"domPin":"ru.unit.on-ramp.cyrillic-stress-review","ruleExpected":"ru.unit.on-ramp.cyrillic-stress-review","engineCurrent":["ru.unit.on-ramp.cyrillic-r-v-u-kh","ru.unit.on-ramp.cyrillic-b-p-d-g","ru.unit.on-ramp.cyrillic-stress-review"]}
+PASS the next-up affordance matches the rule: chip iff the offer names ANOTHER unit than the pin — {"chipPresent":true,"chipExpected":true,"offerUnit":"ru.unit.on-ramp.cyrillic-r-v-u-kh","pinUnit":"ru.unit.on-ramp.cyrillic-stress-review","chipText":"Next up: Printed Cyrillic: Р р, В в, У у, Х х · ~3 min"}
+PASS the next-up chip lives in the header strip, ABOVE the track — {"chipAboveTrack":true}
+PASS the chip never doubles as a track pin — {"pinUnit":"ru.unit.on-ramp.cyrillic-stress-review","offerUnit":"ru.unit.on-ramp.cyrillic-r-v-u-kh"}
+PASS the load scroll lands a little BEFORE the pin: pin in view, not glued to the top — {"pinTop":393,"pinInView":true}
+PASS context above the pin stays visible after the load scroll — {"nodesAbovePin":9,"visibleAbove":6,"aboveDone":2}

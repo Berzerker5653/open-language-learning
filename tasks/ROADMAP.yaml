@@ -5817,6 +5817,22 @@ tasks:
   - the report names every enumerated harness with its exit code and PASS/FAIL counts, a deliberate pinning edit makes the runner exit non-zero with the FAIL line in the log, and a zero-check green trips that harness's minimum check floor
   - the run never touches the owner's live data dir or the lts-serve unit's port, proven by the environment the runner sets plus the before/after fingerprint and the port probe inside the report
   required_for_desktop_1_0: false
+- id: FIX-PATH-VISUAL-PIN-REPIN-001
+  milestone: M12
+  priority: P2
+  title: Harness re-pin - path-visual-capture and path-pin-consistency-capture seed scenes, drill matchers, pack install, and health plus section-counter proxies pinned to the current RU seed state (the capture-tripwire red at origin/main)
+  dependencies:
+  - CHORE-CAPTURE-CI-TRIPWIRE-001
+  read_first:
+  - state/notes/FIX-PATH-VISUAL-PIN-REPIN-001.md
+  - state/notes/CHORE-CAPTURE-CI-TRIPWIRE-001.md
+  - state/notes/FIX-PATH-MOTION-CAPTURE-REPIN-001.md
+  acceptance:
+  - both harnesses exit 0 with every check PASS against a freshly built lts-serve --features serve plus apps/desktop/dist, and both result.json files are banked in state/evidence/FIX-PATH-VISUAL-PIN-REPIN-001/
+  - gates.log carries the red-at-HEAD pristine-harness run on the same build, names each re-pinned expectation, and attributes each drift to its landed commit
+  - a programmatic check-name diff vs HEAD is attached with zero renamed, dropped, or relaxed assertions; any changed pass condition is justified individually
+  - one shipped scripts/capture-tripwire.sh invocation after the lane reports all three harnesses PASS with runner exit 0
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6126,4 +6142,5 @@ execution_scope:
   - FIX-JA-SUP3-FULLWIDTH-001
   - FIX-PATH-MOTION-CAPTURE-REPIN-001
   - CHORE-CAPTURE-CI-TRIPWIRE-001
+  - FIX-PATH-VISUAL-PIN-REPIN-001
   public_publication_authorized: false

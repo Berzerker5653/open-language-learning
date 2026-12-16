@@ -1,0 +1,7 @@
+FAIL a fully-drilled letter unit is DONE on the API — {"done":[]}
+PASS a three-of-four unit is IN PROGRESS with an honest partial fill — [{"unit":"ru.unit.on-ramp.cyrillic-a-o-m-t","refs_done":3,"refs_total":4},{"unit":"ru.unit.on-ramp.cyrillic-k-e-n-s","refs_done":3,"refs_total":4},{"unit":"ru.unit.on-ramp.cyrillic-stress-review","refs_done":6,"refs_total":36}]
+PASS the pin sits on a unit the learner started (never past real progress) — [{"unit":"ru.unit.on-ramp.cyrillic-a-o-m-t","in_progress":true,"refs_done":3,"refs_total":4},{"unit":"ru.unit.on-ramp.cyrillic-k-e-n-s","in_progress":true,"refs_done":3,"refs_total":4},{"unit":"ru.unit.on-ramp.cyrillic-r-v-u-kh","in_progress":false,"refs_done":0,"refs_total":4},{"unit":"ru.unit.on-ramp.cyrillic-b-p-d-g","in_progress":false,"refs_done":0,"refs_total":7},{"unit":"ru.unit.on-ramp.cyrillic-stress-review","in_progress":true,"refs_done":6,"refs_total":36}]
+PASS units ahead of the visited pair stay locked — {"lockedSample":["ru.unit.on-ramp.greetings-01","ru.unit.on-ramp.greetings-02"]}
+FAIL the pinned section counts at least one proven-done unit (no 0-done-past-a-pin) — {"pinBand":"on-ramp","bandDone":0}
+FAIL home reached a stable pack-loaded state before measurement (no load flicker) — {"healthyStreak":0}
+capture failed: navigation error: home never settled into a pack-loaded state

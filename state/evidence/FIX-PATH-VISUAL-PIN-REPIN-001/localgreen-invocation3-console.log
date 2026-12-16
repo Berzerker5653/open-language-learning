@@ -1,0 +1,72 @@
+# LTS capture tripwire — 2026-12-15_203020
+
+- repo: /home/hunter/game-dev/LTS
+- ref: origin/main (sync=0)
+- state dir: /home/hunter/.local/state/lts-capture-tripwire
+
+## isolation: live data dir before
+
+- `/home/hunter/.local/share/openlang` fingerprint: `33b2cd328891b67fa324b7e6bd5ffdb09cb2be34ee912b27b4fcdfc547a4ed24`
+- `lts-serve.service` port: `17631` (state before: answering)
+- harness port window `17900-17959` disjoint from it: `yes`
+
+## build (clean worktree at origin/main)
+
+- built commit: `3759097c`
+
+## pack media (gitignored bulk audio; same two calls ci.sh makes)
+
+- `languages/ru-RU`: media already valid in the worktree
+- `pnpm install --frozen-lockfile`
+- `pnpm --filter @openlang/desktop build` (apps/desktop/dist)
+- `cargo build --bin lts-serve --features serve` (CARGO_TARGET_DIR=/home/hunter/.local/state/lts-capture-tripwire/cargo-target)
+
+## harnesses (each in its own OUT_DIR, sequential: they share the 17900-17959 port window)
+
+- env per harness: `LTS_DATA_DIR=/home/hunter/.local/state/lts-capture-tripwire/isolated-data` (harnesses override with their own mkdtemp), `SERVE_BIN=/home/hunter/.local/state/lts-capture-tripwire/cargo-target/debug/lts-serve`, `SERVE_DIST=/home/hunter/.local/state/lts-capture-tripwire/worktree/apps/desktop/dist`, `OUT_DIR=/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/<harness>`
+- harness OUT_DIR note: each script's built-in default is another card's evidence dir (path-motion -> `state/evidence/PATH-FEEL-MOTION-001`), so overriding OUT_DIR is mandatory, not cosmetic.
+
+| harness | exit | PASS | FAIL | checks | min | verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+
+### scripts/path-motion-capture.mjs
+
+```
+```
+
+- exit `0`, checks `17` (PASS `17` / FAIL `0`), floor `17` → **PASS**
+- artifacts: `/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/path-motion-capture` (result.json + PNGs), console log `/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/path-motion-capture.log`
+
+### scripts/path-visual-capture.mjs
+
+```
+```
+
+- exit `0`, checks `18` (PASS `18` / FAIL `0`), floor `17` → **PASS**
+- artifacts: `/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/path-visual-capture` (result.json + PNGs), console log `/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/path-visual-capture.log`
+
+### scripts/path-pin-consistency-capture.mjs
+
+```
+```
+
+- exit `0`, checks `10` (PASS `10` / FAIL `0`), floor `10` → **PASS**
+- artifacts: `/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/path-pin-consistency-capture` (result.json + PNGs), console log `/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/path-pin-consistency-capture.log`
+
+| harness | exit | PASS | FAIL | checks | min | verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| scripts/path-motion-capture.mjs | 0 | 17 | 0 | 17 | 17 | PASS |
+| scripts/path-visual-capture.mjs | 0 | 18 | 0 | 18 | 17 | PASS |
+| scripts/path-pin-consistency-capture.mjs | 0 | 10 | 0 | 10 | 10 | PASS |
+
+## isolation: after
+
+- `/home/hunter/.local/share/openlang` fingerprint: `33b2cd328891b67fa324b7e6bd5ffdb09cb2be34ee912b27b4fcdfc547a4ed24`
+- live data dir unmodified: **yes**
+- `lts-serve.service` port 17631 after the run: answering (before: answering)
+- harnesses ran with `LTS_DATA_DIR=/home/hunter/.local/state/lts-capture-tripwire/isolated-data`, `SERVE_BIN=/home/hunter/.local/state/lts-capture-tripwire/cargo-target/debug/lts-serve`, `SERVE_DIST=/home/hunter/.local/state/lts-capture-tripwire/worktree/apps/desktop/dist`
+
+**TRIPWIRE GREEN** — all 3 capture harnesses passed their own assertions and their check-count floors.
+
+report: `/home/hunter/.local/state/lts-capture-tripwire/runs/2026-12-15_203020/report.md`
+GREENRUN2_EXIT=0

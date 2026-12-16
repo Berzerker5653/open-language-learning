@@ -1,0 +1,45 @@
+### PHASE A2 (catalog 0.5.6, OLD matcher, drill-diag + pack-string element probe)
+install_catalog_pack: 200 0.5.6
+pack version: 0.5.6 parsed units: 20
+targets: [
+  'ru.unit.on-ramp.cyrillic-a-o-m-t',
+  'ru.unit.on-ramp.cyrillic-k-e-n-s'
+]
+OLD-matcher drill failures: [
+ {
+  "unit": "ru.unit.on-ramp.cyrillic-a-o-m-t",
+  "ref": "ru.orth.cyrillic.t",
+  "e": "no usable task"
+ },
+ {
+  "unit": "ru.unit.on-ramp.cyrillic-k-e-n-s",
+  "ref": "ru.orth.cyrillic.n",
+  "e": "no usable task"
+ }
+]
+unit_path: cyrillic-a-o-m-t done=false ip=true refs=3/4 cur=true | cyrillic-k-e-n-s done=false ip=true refs=2/4 cur=true | cyrillic-r-v-u-kh done=false ip=false refs=0/4 cur=false | cyrillic-b-p-d-g done=false ip=false refs=0/7 cur=true | cyrillic-l-z-zh-i done=false ip=false refs=0/4 cur=false | cyrillic-y-short-i-yo-yu done=false ip=false refs=0/5 cur=false | cyrillic-ya-eh-f done=false ip=false refs=0/3 cur=false | cyrillic-ts-ch-sh done=false ip=false refs=0/4 cur=false | cyrillic-shch-soft-hard done=false ip=false refs=0/4 cur=false | cyrillic-stress-review done=false ip=true refs=5/36 cur=true
+resumed: true
+elements with pack string: []
+DOM: {"packStr":false,"units":12,"pinCount":1,"pinUnit":"ru.unit.on-ramp.cyrillic-a-o-m-t","pinTop":394,"pinInView":true,"nodesAbovePin":0,"visibleAbove":0,"aboveDone":0,"chipPresent":false,"chipText":null}
+innerText len: 1435
+serveLog: "lts-serve listening on http://127.0.0.1:17863 (trusted network only)\n"
+======================================================================
+### PHASE B2 (repo 0.5.7, FIXED matcher; scene1 then scene2)
+pack version: 0.5.7 parsed units: 20
+targets: [
+  'ru.unit.on-ramp.cyrillic-a-o-m-t',
+  'ru.unit.on-ramp.cyrillic-k-e-n-s'
+]
+drive ru.unit.on-ramp.cyrillic-a-o-m-t round 0: refs=4/4 done=true fails=0
+drive ru.unit.on-ramp.cyrillic-k-e-n-s round 0: refs=3/4 done=false fails=0
+SCENE1 unit_path: cyrillic-a-o-m-t done=true ip=false refs=4/4 cur=false | cyrillic-k-e-n-s done=false ip=true refs=3/4 cur=true | cyrillic-r-v-u-kh done=false ip=false refs=0/4 cur=true | cyrillic-b-p-d-g done=false ip=false refs=0/7 cur=true | cyrillic-l-z-zh-i done=false ip=false refs=0/4 cur=false | cyrillic-y-short-i-yo-yu done=false ip=false refs=0/5 cur=false | cyrillic-ya-eh-f done=false ip=false refs=0/3 cur=false | cyrillic-ts-ch-sh done=false ip=false refs=0/4 cur=false | cyrillic-shch-soft-hard done=false ip=false refs=0/4 cur=false | cyrillic-stress-review done=false ip=true refs=7/36 cur=true
+SCENE1 offer: {"kind":"introduction","unit_id":"ru.unit.on-ramp.cyrillic-k-e-n-s","title":"Printed Cyrillic: К к, Е е, Н н, С с","minutes":3,"total_due":0}
+SCENE1 resumed: true
+SCENE1 DOM: {"packStr":true,"units":12,"pinCount":1,"pinUnit":"ru.unit.on-ramp.cyrillic-k-e-n-s","pinTop":394,"pinInView":true,"nodesAbovePin":1,"visibleAbove":1,"aboveDone":1,"chipPresent":false,"chipText":null}
+drive ru.unit.on-ramp.cyrillic-k-e-n-s round 0: refs=4/4 done=true fails=0
+stress first-ref drill: ru.orth.cyrillic.stress-mark true
+SCENE2 unit_path: cyrillic-a-o-m-t done=true ip=false refs=4/4 cur=false | cyrillic-k-e-n-s done=true ip=false refs=4/4 cur=false | cyrillic-r-v-u-kh done=false ip=false refs=0/4 cur=true | cyrillic-b-p-d-g done=false ip=false refs=0/7 cur=true | cyrillic-l-z-zh-i done=false ip=false refs=0/4 cur=false | cyrillic-y-short-i-yo-yu done=false ip=false refs=0/5 cur=false | cyrillic-ya-eh-f done=false ip=false refs=0/3 cur=false | cyrillic-ts-ch-sh done=false ip=false refs=0/4 cur=false | cyrillic-shch-soft-hard done=false ip=false refs=0/4 cur=false | cyrillic-stress-review done=false ip=true refs=9/36 cur=true
+SCENE2 offer: {"kind":"introduction","unit_id":"ru.unit.on-ramp.cyrillic-r-v-u-kh","title":"Printed Cyrillic: Р р, В в, У у, Х х","minutes":3,"total_due":0}
+SCENE2 resumed: true
+SCENE2 DOM: {"packStr":true,"units":12,"pinCount":1,"pinUnit":"ru.unit.on-ramp.cyrillic-stress-review","pinTop":393,"pinInView":true,"nodesAbovePin":9,"visibleAbove":6,"aboveDone":2,"chipPresent":true,"chipText":"Next up: Printed Cyrillic: Р р, В в, У у, Х х · ~3 min"}
+PROBE3_EXIT=0

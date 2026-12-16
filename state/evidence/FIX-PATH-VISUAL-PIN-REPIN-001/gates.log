@@ -1,0 +1,292 @@
+FIX-PATH-VISUAL-PIN-REPIN-001 — gates.log
+board t_6a7a05c3 | lane commit d6712644 (code) | 2026-12-15
+scope: scripts/path-visual-capture.mjs + scripts/path-pin-consistency-capture.mjs ONLY
+       (dev-only capture tooling; zero product code, zero languages/**, zero tests, zero journeys)
+
+Do-NOT list honoured (measured):
+  git diff --name-only 3759097c..HEAD -- scripts/path-motion-capture.mjs \
+      scripts/capture-tripwire.sh scripts/systemd/  ->  0 files
+
+Every harness run below used an explicit OUT_DIR (or the runner's per-harness
+OUT_DIR). No script ever ran against its built-in default, which is another
+card's evidence dir.
+
+================================================================================
+1. SAME-BUILD PROOF PAIR (see same-build-identity.txt for the byte-level proof)
+================================================================================
+
+PRISTINE RED — shipped runner, harnesses untouched at HEAD 3759097c
+  report: tripwire-report-2026-12-15_201628-at-3759097c-pristine-red.md
+  run dir: ~/.local/state/lts-capture-tripwire/runs/2026-12-15_201628
+  "- built commit: 3759097c"   LTS_TRIPWIRE_SYNC=0
+  STATUS file: "RED 2026-12-15_201628 3759097c"
+
+  | harness                          | exit | PASS | FAIL | checks | floor | verdict |
+  | scripts/path-motion-capture.mjs  | 0    | 17   | 0    | 17     | 17    | PASS    |
+  | scripts/path-visual-capture.mjs  | 1    | 3    | 3    | 6      | 17    | FAIL(vacuous) |
+  | scripts/path-pin-consistency.mjs | 1    | 7    | 1    | 8      | 10    | FAIL(vacuous) |
+
+  per-harness logs: path-visual-pristine-red.log, path-pin-consistency-pristine-red.log
+  console: pristine-red-invocation-console.log
+
+RE-PINNED GREEN — the SAME binary + dist (no rebuild), edited harnesses only
+  report: tripwire-report-2026-12-15_203020-at-3759097c-REPINNED-GREEN-samebuild.md
+          (console: localgreen-invocation3-console.log)
+  iteration kept for the record: the first same-build green attempt got
+  pin-consistency 10/10 but path-visual 17/18 — the section-counter check was
+  still reading the pre-TODAY-SLIM-001 DOM (D5). That run is banked as
+  tripwire-report-2026-12-15_202110-at-3759097c-localgreen-pin10-visual17of18.md
+  + path-visual-invocation2-17of18.log, so the re-pin of D5 is itself evidenced
+  rather than asserted.
+  "- built commit: 3759097c"   LTS_TRIPWIRE_SYNC=0
+
+  | harness                          | exit | PASS | FAIL | checks | floor | verdict |
+  | scripts/path-motion-capture.mjs  | 0    | 17   | 0    | 17     | 17    | PASS    |
+  | scripts/path-visual-capture.mjs  | 0    | 18   | 0    | 18     | 17    | PASS    |
+  | scripts/path-pin-consistency.mjs | 0    | 10   | 0    | 10     | 10    | PASS    |
+
+  Only variable between runs 201628 and 203020: the two harness files.
+
+FINAL CONFIRMATION — shipped runner at the PUSHED origin/main, sync=1, full rebuild
+  report: tripwire-report-2026-12-15_203633-at-d6712644-FINAL-GREEN.md
+  console: final-green-run-console.log  ("FINALRUN_EXIT=0")
+  "- ref: origin/main (sync=1)"  "- built commit: d6712644"
+  "- worktree tracked files vs origin/main: clean"
+
+  | harness                          | exit | PASS | FAIL | checks | floor | verdict |
+  | scripts/path-motion-capture.mjs  | 0    | 17   | 0    | 17     | 17    | PASS    |
+  | scripts/path-visual-capture.mjs  | 0    | 18   | 0    | 18     | 17    | PASS    |
+  | scripts/path-pin-consistency.mjs | 0    | 10   | 0    | 10     | 10    | PASS    |
+
+  grep -c "^  FAIL" on all three console logs: 0 / 0 / 0
+  runner exit 0, STATUS file now: "OK 2026-12-15_203633 d6712644"
+  isolation re-proven in the report: live ~/.local/share/openlang fingerprint
+  33b2cd32... identical before/after; lts-serve unit port 17631 answering after;
+  harness port window 17900-17959 disjoint.
+
+  d6712644 touches ONLY the two harness .mjs files, so this run's Rust binary and
+  desktop dist are built from identical inputs to the pair above — the green is
+  the same product build, not a newer one.
+
+================================================================================
+2. EACH DRIFT, NAMED AND ATTRIBUTED TO ITS LANDED COMMIT
+================================================================================
+
+D1  drill matcher accepted only meta.reading / meta.symbol
+    landed cause: cfaf1538 FIX-LETTER-DRILLS-001 (2026-11-27) — letter drills
+    became "which letter makes this sound?" prompts whose choices are ROMANIZED
+    (т renders as choice "t"), so the matcher never answered т/н.
+    measured at the pristine red (path-visual-pristine-red.log):
+        FAIL a fully-drilled letter unit is DONE on the API — {"done":[]}
+      while the same run shows the SAME units stuck at partial:
+        {"unit":"ru.unit.on-ramp.cyrillic-a-o-m-t","refs_done":3,"refs_total":4}
+        {"unit":"ru.unit.on-ramp.cyrillic-k-e-n-s","refs_done":3,"refs_total":4}
+      (3/4, not 4/4 — the two sound-mode letter refs are exactly the ones that
+      never flipped), which then cascades into
+        FAIL the pinned section counts at least one proven-done unit (no
+        0-done-past-a-pin) — {"pinBand":"on-ramp","bandDone":0}
+    re-pin: matcher accepts [meta.reading, meta.symbol, meta.sound]. Fail-safe:
+    only a ref's OWN sound can grade correct for that ref; a row with no sound
+    field stays unmatched. Matches path-motion's already-shipped re-pin.
+    attribution cross-check: cfaf1538 landed 13 days after pin-consistency's
+    last green (2026-11-25 aadcda3c) and 5 days after path-visual's last touch
+    (2026-11-28 7e46c381) — both harnesses drifted silently.
+
+D2  seeding trusted the harness's own drill tally instead of engine truth
+    measured at the pristine red (path-pin-consistency-pristine-red.log):
+        PASS the scene seeded: one DONE unit and one honest IN PROGRESS unit —
+             {"drilledFully":9,"drilledPartial":8}
+      ...while the API showed ZERO done units. An INFERRED GREEN: the check
+      asserted the harness's submission count, not what the engine granted. With
+      nothing proven done, the pin fell to the ladder's first row and the card's
+      own promise became structurally unsatisfiable:
+        FAIL context above the pin stays visible after the load scroll —
+             {"nodesAbovePin":0,"visibleAbove":0,"aboveDone":0}
+    re-pin: bounded rounds until unit_path ITSELF reports target DONE / target
+    honest-partial; check 1 asserts result.api.done / result.api.inProgress.
+    FINAL GREEN measurement of that same check:
+        done: [cyrillic-a-o-m-t, cyrillic-k-e-n-s]
+        inProgress: [{cyrillic-stress-review, refs_done 9, refs_total 36}]
+      and the previously-red check is green with real work above the pin:
+        {"nodesAbovePin":9,"visibleAbove":6,"aboveDone":2}
+
+D3  homeHealthy() demanded the literal string 'Russian Reference Pack' in
+    body.innerText — a proxy that went dead-on-arrival inside a healthy home
+    landed cause: DISCLOSURE-RELOCATION-001 (2026-11-29) removed the pack
+    posture line from Today on purpose. Re-verified in product code THIS run:
+        grep -c 'Russian Reference Pack' apps/desktop/src/*.tsx  ->  0
+    The string reaches the DOM ONLY via the pack-UPDATE banner, which renders
+    from version skew — apps/desktop/src/home.tsx:383-389 gates
+    `div.notice.pack-updates` on `(p.updates ?? []).length > 0` and prints
+    `{u.display_name} version {u.installed_version} ... catalogue lists
+    {u.available_version}`; display_name comes from
+    languages/ru-RU/manifest.yaml:3. So a healthy catalogue-installed 0.5.6
+    profile shows the fully rendered path (12 [data-unit] rows) with ZERO
+    occurrences of the string, and a repo-pack 0.5.7 profile shows it only
+    because 0.5.7 != catalogue 0.5.6. The check was measuring version skew.
+    re-pin: the check now asserts what its NAME promises — no 'No language is
+    set', no 'could not read which language pack', NEW rejection of the
+    'Switching languages' transient (real: apps/desktop/src/home.tsx:355 — a
+    state the OLD proxy accepted as healthy), and [data-unit] rows rendered;
+    held 3 consecutive polls (unchanged streak requirement).
+    NET ON THE PROMISE: stricter, not weaker (one dead condition removed, one
+    live bad-state condition added).
+    FINAL GREEN: {"healthyStreak":3} in both harnesses.
+
+D4  path-visual installed the floating published catalogue pack
+    install_catalog_pack serves whatever the published catalogue pins (measured
+    0.5.6 against a 0.5.7 repo seed) — the tripwire must gate the build it runs
+    next to. re-pin: install_pack (the repo pack), which path-motion and
+    path-pin-consistency already used. This is also what makes D3's version-skew
+    string impossible to depend on.
+
+D5  path-visual's section-counter check encoded the pre-TODAY-SLIM-001 DOM
+    landed cause: 455ea8c7 TODAY-SLIM-001 (2026-11-29) — "a band states its
+    progress ONCE". Re-verified in product code THIS run:
+        apps/desktop/src/home.tsx:1584  {doneCount > 0 && laterUnits === 0 ? (
+        apps/desktop/src/home.tsx:1585    <span className="path-section-count">
+      i.e. with rows hidden behind the counted tail there is deliberately NO
+      done-count element to read, and the tail itself states the hidden count
+      (home.tsx:1834-1836: className="path-later-units" data-hidden={laterUnits}).
+    re-pin: same name, per-scene assertion chosen by API truth (not by whichever
+    branch happens to pass). FINAL GREEN measurement:
+        {"domCounter":"","apiBandDone":1,"bandUnitsApi":21,"bandRowsRendered":12,
+         "tailPresent":true,"tailStatedHidden":"9",
+         "tailText":"+ 9 later units in Getting started"}
+      tail scene -> no counter rendered AND tailStatedHidden(9) == bandTotal(21)
+      - rowsShown(12), asserted numerically.
+
+D6  pin-consistency's scene could not exercise the chip branch (vacuous FAIL)
+    With the 2026-12 seed, current_offer names the SAME half-drilled unit the
+    pin rule picks, so chipPresent is legitimately false and the two
+    chip-conditional checks never run: 8 checks executed against the tripwire's
+    floor of 10 -> FAIL(vacuous) BY DESIGN even though every executed check
+    passed. Today's offer semantics arrive with TODAY-FIRSTSCREEN-001
+    (6c84d2f6, 2026-11-23); the first-attributable product change for the
+    offer/pin convergence measured here is that plan surface (the harness-side
+    half is D2).
+    re-pin: the scene this card was actually written to gate — both leading
+    letter units proven DONE + the on-ramp REVIEW unit started. The review unit
+    keeps the pin (first in-progress in ladder order) while the plan offers
+    fresh introduction material, so pin != offer and the chip branch runs. This
+    RESTORES the card's own banked green (PATH-PIN-CONSISTENCY-001 result.json:
+    pin on the review unit, chip naming r-v-u-kh); it does not invent an easier
+    scene. FINAL GREEN:
+        {"chipPresent":true,"chipExpected":true,
+         "offerUnit":"ru.unit.on-ramp.cyrillic-r-v-u-kh",
+         "pinUnit":"ru.unit.on-ramp.cyrillic-stress-review",
+         "chipText":"Next up: Printed Cyrillic: Р р, В в, У у, Х х · ~3 min"}
+
+================================================================================
+3. ASSERTION AUDIT — nothing renamed, dropped, or relaxed
+================================================================================
+
+Programmatic check() name diff vs HEAD 3759097c (check-name-diff.txt):
+  path-visual-capture.mjs          18 -> 18   removed=[] added=[] order identical
+  path-pin-consistency-capture.mjs 10 -> 10   removed=[] added=[] order identical
+  (banked pristine copies path-visual-capture.head.mjs /
+   path-pin-consistency-capture.head.mjs verified name-identical to git 3759097c)
+
+Programmatic PASS-CONDITION diff (parse each check(name, expr, measured) and
+compare the boolean expression) — EXACTLY TWO pass conditions changed:
+
+  C1 "the scene seeded: one DONE unit and one honest IN PROGRESS unit"   (pin)
+     HEAD: drilledFully.length > 0 && drilledPartial.length > 0        (harness's own tally)
+     NOW : result.api.done.length >= 1 && result.api.inProgress.length >= 1  (engine truth)
+     -> STRICTER. This is the assertion that lied at the red (passed with
+        drilledFully:9 while the engine had zero DONE units). Justified by D2.
+
+  C2 "the section counter counts PROVEN-DONE only (matches the API's done nodes)" (visual)
+     HEAD: Number.isFinite(claimedDone) && claimedDone >= 1 && claimedDone === bandDone
+     NOW : scene-branched by API truth:
+           band has MORE units than rendered rows (a counted tail exists)
+             -> dom.sectionCount === "" AND tailPresent
+                AND Number(tailStatedHidden) === bandTotal - rowsShown
+           every row on screen
+             -> the ORIGINAL condition, unchanged
+     -> NOT WEAKENED. The branch is selected by engine truth (which scene the
+        band is in), never by which branch passes, so there is no either-way
+        escape. The guarded owner property — a section never states a wrong or
+        doubled done-count — is asserted in both shapes: with a tail the product
+        deliberately states no count (home.tsx:1584 cited in D5) and the harness
+        asserts the hidden-count number instead. Justified by D5.
+
+All other 26 pass conditions are byte-identical to HEAD.
+Numeric-literal delta vs HEAD (numeric-delta.txt) traces entirely to comment
+prose (dates, card ids) and the seed-round bound — no threshold, timeout,
+viewport, or geometry constant moved.
+
+NO PRODUCT DEFECT FOUND IN THIS LANE. Every red was a harness encoding a DOM/API
+shape that has since shipped differently, or an inferred-green seed assertion.
+No new card required.
+
+================================================================================
+4. LANE GATES
+================================================================================
+
+  node --check scripts/path-visual-capture.mjs          OK
+  node --check scripts/path-pin-consistency-capture.mjs OK
+  git diff --name-only 3759097c..HEAD                   scripts/path-pin-consistency-capture.mjs
+                                                        scripts/path-visual-capture.mjs
+  grep -rn 'path-visual-capture\|path-pin-consistency-capture' scripts/ci.sh
+        .github/workflows/ci.yml                        0 hits (kept out of per-commit CI)
+  tripwire timer: unchanged from parent card, still installed+enabled; after the
+  final run STATUS reads "OK 2026-12-15_203633 d6712644" (was
+  "RED 2026-12-15_201628 3759097c")
+
+OPEN ITEM HANDED TO THE PLANNER (not executed here — path-motion is this card's
+parent's lane and on the Do-NOT list): scripts/path-motion-capture.mjs still
+carries the dead 'Russian Reference Pack' innerText proxy in its own
+homeHealthy(). It is green today ONLY because repo 0.5.7 != catalogue 0.5.6.
+When RU 0.5.7 publishes and the catalogue re-pins, the update banner disappears
+and path-motion will go RED against a perfectly healthy home. A future card
+should apply this lane's D3 proxy re-pin to it.
+
+================================================================================
+5. ARTIFACT INDEX (this directory)
+================================================================================
+
+THE ACCEPTANCE result.json PAIR (both harnesses, exit 0, every check PASS,
+  measured against the freshly built lts-serve --features serve +
+  apps/desktop/dist at origin/main d6712644):
+  result-path-visual-FINAL-GREEN.json            18 checks / 0 failures / error null
+  result-pin-consistency-FINAL-GREEN.json        10 checks / 0 failures / error null
+  their screenshots: FINAL-GREEN-path-visual-path-journey-full.png,
+    FINAL-GREEN-path-visual-path-journey-pin-region.png,
+    FINAL-GREEN-pin-consistency-path-pin-full.png,
+    FINAL-GREEN-pin-consistency-path-pin-region.png
+  per-harness console: FINAL-GREEN-path-visual-console.log,
+    FINAL-GREEN-pin-consistency-console.log
+
+PRISTINE RED (same build, harnesses at HEAD 3759097c):
+  tripwire-report-2026-12-15_201628-at-3759097c-pristine-red.md   runner report
+  path-visual-pristine-red.log          the 6 executed checks, 3 FAIL verbatim
+  path-pin-consistency-pristine-red.log the 8 executed checks, 1 FAIL verbatim
+                                        + the inferred-green PASS at drilledFully:9
+  pristine-red-invocation-console.log   invocation console + STATUS read-back
+
+RE-PINNED GREEN (same binary + dist, no rebuild):
+  tripwire-report-2026-12-15_203020-at-3759097c-REPINNED-GREEN-samebuild.md
+  localgreen-invocation3-console.log
+  intermediate iteration (path-visual 17/18 before the D5 re-pin):
+    tripwire-report-2026-12-15_202110-at-3759097c-localgreen-pin10-visual17of18.md
+    localgreen-invocation2-console.log
+    path-visual-invocation2-17of18.log
+    result-path-visual-invocation2-17of18.json   (the 17/18 result, kept)
+    result-pin-consistency-invocation2.json      (10/10 from that same attempt)
+
+FINAL CONFIRMATION AT PUSHED MAIN (sync=1, full rebuild):
+  tripwire-report-2026-12-15_203633-at-d6712644-FINAL-GREEN.md   runner report
+  final-green-run-console.log   ends "FINALRUN_EXIT=0"
+
+AUDITS AND ATTRIBUTION:
+  check-name-diff.txt      programmatic check() name diff vs HEAD 3759097c
+  numeric-delta.txt        numeric-literal delta (comments + seed-round bound only)
+  same-build-identity.txt  binary/dist identity for the proof pair
+  attribution-probe.mjs    the API/DOM probe used to measure the drifts BEFORE
+                           editing (runs against a SERVE_BIN/SERVE_DIST)
+  attribution-probe-out.txt its output, including the phase-A reproduction of the
+                           red and the round-0 green with the `sound` matcher
+  path-visual-capture.head.mjs / path-pin-consistency-capture.head.mjs
+                           pristine HEAD copies (verified name-identical to
+                           git 3759097c) so the diff is reproducible offline

@@ -1,0 +1,31 @@
+Same-build identity — FIX-PATH-VISUAL-PIN-REPIN-001
+
+THE PAIR (both runs built the identical commit, so the binary and the dist
+bundle are the same bytes; the ONLY variable is the harness under test):
+
+  PRISTINE RED      run 2026-12-15_201628  built commit 3759097c  LTS_TRIPWIRE_SYNC=0
+                    -> path-visual 3 PASS / 3 FAIL exit 1; path-pin-consistency 7 PASS / 1 FAIL exit 1
+  RE-PINNED GREEN   run 2026-12-15_203020  built commit 3759097c  LTS_TRIPWIRE_SYNC=0
+                    -> path-visual 18/18, path-pin-consistency 10/10, path-motion 17/17, exit 0
+
+  Both reports print "- built commit: 3759097c" (scripts/capture-tripwire.sh
+  stamps `git -C $WORKTREE rev-parse --short HEAD` after its clean-tree
+  assertion), so the same CARGO_TARGET_DIR output and the same
+  apps/desktop/dist served both runs.
+
+FINAL CONFIRMATION RUN (shipped harnesses from origin/main, sync=1):
+  run 2026-12-15_203633  built commit d6712644  -> all three PASS, runner exit 0
+
+Why the d6712644 build is byte-equivalent to the 3759097c build:
+  git diff --name-only 3759097c d6712644 = ['scripts/path-pin-consistency-capture.mjs', 'scripts/path-visual-capture.mjs']
+  i.e. the re-pin touches ONLY capture-harness .mjs files. Zero changes under
+  crates/ (the lts-serve Rust sources) or apps/desktop/ (the dist bundle), so
+  `cargo build --bin lts-serve --features serve` and `pnpm --filter
+  @openlang/desktop build` consume identical inputs.
+
+Measured post-run on the live build directory (2026-12-15, after run 203633):
+  SERVE_BIN  /home/hunter/.local/state/lts-capture-tripwire/cargo-target/debug/lts-serve
+             sha256 bd34c028aa2cdae739d83006693e8f4797716ff2678ea89a29a6cbcfba9297dd
+  SERVE_DIST /home/hunter/.local/state/lts-capture-tripwire/worktree/apps/desktop/dist
+             index.html sha256 776bbd2766b889c7d4c8dc1daaeb7f2d7c00176d2b36a1675fea1ed6bbd82cd6
+             assets: ['event-Cs4tbPx2.js', 'index-BIci6WiN.js', 'index-M2SQRimY.css']
