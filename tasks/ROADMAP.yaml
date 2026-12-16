@@ -5766,12 +5766,26 @@ tasks:
   - the web vitest suite is green and the path-motion-capture re-run is attributed against a pristine-HEAD baseline in state/evidence/FIX-TOUCH-HOVER-LATCH-001/gates.log
   - no component tsx changes and no pack content touch this lane
   required_for_desktop_1_0: false
+- id: FIX-ERROR-TEXT-HOME-001
+  milestone: M12
+  priority: P2
+  title: Program review 2026-12-15 §5 tail - canonical errorMessage helper in app/primitives.ts as the single render home, every learner-facing String(e) catch body routed through it, raw engine command-name text killed at the home
+  dependencies: []
+  read_first:
+  - state/notes/FIX-ERROR-TEXT-HOME-001.md
+  - state/notes/PROGRAM-REVIEW-2026-12-15.md
+  acceptance:
+  - errorMessage(e, context?) exists in apps/desktop/src/app/primitives.ts as the single home and the grep for String(e) in non-test frontend code shows only the legitimate keeps, each with its one-line rationale in state/notes/FIX-ERROR-TEXT-HOME-001.md
+  - the desktop tsc and vitest suites are green with the changed error copy reviewed in the lane diff, and state/evidence/FIX-ERROR-TEXT-HOME-001/gates.log banks the greps, the site counts and the suite results
+  - zero Rust changes and no languages, harness or journeys file touched this lane
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-ERROR-TEXT-HOME-001
   - FIX-TOUCH-HOVER-LATCH-001
   - FIX-CI-DRIFT-GUARD-001
   - JA-REPUBLISH-0418-001

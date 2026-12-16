@@ -1,8 +1,17 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-15",
-  "active_task": null,
+  "active_task": "FIX-ERROR-TEXT-HOME-001",
   "tasks": {
+    "FIX-ERROR-TEXT-HOME-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-15",
+      "notes": "Board t_a5157768 in flight. Program review §5 tail — canonical errorMessage(e, context?) in apps/desktop/src/app/primitives.ts as the single render home; 91 of the 100 measured String(e) sites routed through it, 9 legitimate keeps documented with rationales, engine kebab-command-name prefix stripped at the home. Contract: state/notes/FIX-ERROR-TEXT-HOME-001.md.",
+      "evidence": [
+        "state/notes/FIX-ERROR-TEXT-HOME-001.md"
+      ]
+    },
     "REVIEW-APP-SPLIT-003K": {
       "status": "ready",
       "attempts": 0,
