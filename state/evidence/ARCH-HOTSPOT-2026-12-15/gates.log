@@ -1,0 +1,43 @@
+ARCH-HOTSPOT-2026-12-15 gates + scan evidence (board card t_f896af39)
+Fixed, not filed. Code commit: ebd8beed (12 files, +54/-98, net -67 lines).
+
+== SCAN (14-day hot files) ==
+git log --name-only --since='14 days' (state/, docs/, tasks/, languages/ churn
+excluded): top product code = apps/desktop/src/App.tsx (6 touches), then the
+app/*-wiring.ts slice family (2 touches each); packages/ data-server/ = 1.
+Cross-file duplication scan: normalized 7-8 line sliding-window hash over
+apps/desktop/src + packages/ui/src (.ts/.tsx, tests/journeys excluded from the
+"product" read, journeys reported separately). Ranking:
+  44  App.tsx <-> app/capture-wiring.ts   [FALSE POSITIVE: deps-interface
+      literal vs slice destructure — the slice pattern's own mirror; no fix]
+  30  journeys/ru-modality <-> journeys/upperband-sequence  [test lane; note 3]
+   9  journeys/free-speaking <-> journeys/free-writing      [test lane; note 3]
+   5+ dictation <-> pronunciation (record button row; note 5)
+   5  error-review <-> words / free-speaking <-> free-writing (alert+notice)
+Cross-cutting count over *.tsx (the chosen hotspot):
+  `role="alert" className="alert"` occurrences: 22 in 11 files
+  `role="status" className="notice"` occurrences: 4 in 4 files (note 4)
+Intra-file scan of App.tsx: only 2 repeated regions (note 1).
+
+== FIX ==
+apps/desktop/src/feedback.tsx: ErrorAlert(message, testId?) — renders exactly
+<p role="alert" className="alert" [data-testid=T]>{message}</p>, returns null
+on falsy message (DOM-identical to the replaced `{x && (<p>..)}` and
+`{x ? (<p>..) : null}` guards). Converted 20/22 sites (incl. 3 testid sites:
+playback-error, fw-check-error, fw-journal-error). Left inline by design: 2
+sites composing a Retry <button> child (App.tsx progress + writing).
+No public API renamed; ErrorAlert is app-internal (no package export change).
+Zero test files edited; every role=/data-testid= query unchanged.
+
+== GATES (lane tier: web/desktop TS; no cargo touched) ==
+pnpm -r typecheck                         all packages Done, exit 0
+pnpm -r test                              desktop 88 files / 754 tests passed
+                                            ui 2/10, shared 1/2 — all green
+eslint <12 touched files>                 clean
+prettier --check <12 touched files>       "All matched files use Prettier style"
+git diff --check                          clean
+NOTE: repo-wide `pnpm fmt:check` is red on this box but NOT on this diff —
+all 12 offenders are untracked local artifacts (.venv-py312/** site-packages
++ packages/ui/.impeccable/hook.cache.json); none are git-tracked. Not
+introduced by this card; nothing deleted.
+Before/after alert-block literal sites: 22 -> 2 (the 2 documented Retry sites).

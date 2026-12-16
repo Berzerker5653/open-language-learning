@@ -5215,6 +5215,16 @@
         "state/evidence/FIX-PATH-VISUAL-PIN-REPIN-001/attribution-probe-out.txt",
         "state/notes/FIX-PATH-VISUAL-PIN-REPIN-001.md"
       ]
+    },
+    "ARCH-HOTSPOT-2026-12-15": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-15",
+      "notes": "Hygiene pass: 14-day hot-file duplication scan (normalized window hashing). Hotspot fixed: the learner alert block (role=alert/className=alert) was hand-rolled 22 times in 11 screens; extracted apps/desktop/src/feedback.tsx ErrorAlert (byte-identical markup, optional data-testid passthrough) and folded 20 sites; the 2 Retry-button-composing sites stay inline by design. Net -67 lines, zero test edits, no public API renamed. tsc green; vitest desktop 754/754, ui 10/10, shared 2/2. Residuals noted (App.tsx entanglement continues via APP-SPLIT-003, journeys continueSession hoist, notice block, dictation/pronunciation button row). Code ebd8beed.",
+      "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-15/gates.log",
+        "state/notes/ARCH-HOTSPOT-2026-12-15.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
