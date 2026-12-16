@@ -128,3 +128,20 @@ no longer carry hardcoded teal).
 - state/notes/FIX-TOUCH-HOVER-LATCH-001.md (contract + deviations)
 - tasks/ROADMAP.yaml + state/task-state.json (ledger)
 - state/evidence/FIX-TOUCH-HOVER-LATCH-001/** (this dir)
+
+## Run-2 independent re-verification (recovery run 583, 2026-12-15)
+
+Attempt 1 timed out at iteration budget with both lane commits complete and
+push pending. This run re-ran every machine gate from scratch at HEAD
+(f3e55f26, tree clean except the sibling FIX-M1-CANARY-P34-P36-001 untracked
+jsonl — untouched) instead of trusting the banked logs:
+
+- hover_guard_check.py: 0 unguarded :hover lines, 0 hex-stroke data-URIs, exit 0
+- vitest run (apps/desktop): 87 files / 746 tests passed — matches banked counts
+- tsc --noEmit (apps/desktop): exit 0
+- vite build from HEAD sources (171ms) then path-motion-capture re-run
+  (CAPTURE_TAG=head-recheck-fresh, OUT_DIR under scratch): exit 1, and the
+  PASS/FAIL result lines diff EMPTY against path-motion-capture-lane.log —
+  byte-identical at HEAD, consistent with the pristine-baseline attribution
+  above. The 2 harness reds stay owned by follow-up t_0ed59bcb; no gate
+  weakened, no expectation changed in this lane.
