@@ -1,0 +1,140 @@
+# FIX-ERROR-TEXT-HOME-002 — lane gates (run 1, closed)
+
+Board `t_0a3a5310` (idempotency `lts-FIX-ERROR-TEXT-HOME-002`). Contract
+`state/notes/FIX-ERROR-TEXT-HOME-002.md`; findings
+`state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verdicts.md`. Date 2026-12-16.
+Lane-tier gates only (no workspace sweeps, no publish, no tag, no version bump).
+
+## What shipped, per finding
+
+- **F-1 (P1)** `apps/desktop/src/app/primitives.ts` `errorMessage` now composes
+  `explainPackAbsence(caughtMessage(e).replace(ENGINE_COMMAND_NOISE, ""))` — the
+  strip runs FIRST, the token table runs on the STRIPPED message. The caught-`unknown`
+  normalizer moved into one file-private `caughtMessage(e)` (it was duplicated
+  verbatim once in `explainPackAbsence` and would have needed a second copy here);
+  behaviour is unchanged for every non-wrapped shape. Zero call-site churn: the diff
+  touches no `errorMessage(` caller.
+  Pins (`apps/desktop/src/app/error-message.test.ts`, +2 `it` blocks / +4 assertions):
+  the `story-list`, `word-card` and `story-view` wrapper shapes from the reviewer
+  census each `toBe(NO_ACTIVE_PACK)`, plus the prefixed wrapper shape
+  `errorMessage(new Error("story-view failed: no active language pack"), "The story
+  did not open")` → `` `The story did not open: ${NO_ACTIVE_PACK}` ``. All 8
+  pre-existing pins untouched and green.
+- **F-2 (P2)** `apps/desktop/src/settings.tsx` LAN-access panel: `onToggle`,
+  `onRotate`, `onPair` now render `errorMessage(e)` on the `Error` branch, with the
+  non-`Error` fallback literals kept verbatim
+  (`"Could not change local-network access."`, `"Could not refresh the PIN."`,
+  `"That PIN did not work."`) so an object throw still cannot print
+  `[object Object]`. One import added. Render sites (`<ErrorAlert message={lanError}/>`,
+  the `pairResult.text` line) unchanged.
+- **F-4 (P3)** `primitives.ts` `PACK_ABSENCE_TOKENS` comment rewritten: it names
+  `errorMessage` as the render path (the sentence that claimed "every route renders
+  through `String(e)`… at the IPC boundary" has been false since the parent lane)
+  and keeps the D7 rationale verbatim. The successor checker labels that line as the
+  `PACK_ABSENCE_TOKENS` note (the parent checker mislabelled it "the canonical
+  home's own doc comment").
+- **F-3 (docs)** `state/notes/FIX-ERROR-TEXT-HOME-001.md` "After the lane" paragraph
+  corrected with a dated block (see MEASUREMENTS for the independent re-measure).
+  `task-state.json` was already reconciled by the 2026-12-16 planner pass — not
+  double-edited (this card's own record only). The parent lane's `gates.log` left
+  immutable.
+
+## Gate log (unpiped where the exit code matters; `${PIPESTATUS[0]}` recorded)
+
+1. `python3 state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py` → **exit 0**
+   `self-check PASS (flat + wrapped + chained raw detected, routed shape not)`
+   family A (literal `String(e)`) **11 sites, all documented keeps** — 7 code
+   (walkthrough telemetry ×3, serve-probe control flow, the two dev capture drivers,
+   `caughtMessage`) + 4 comment (`primitives.ts` ×3, `speech-readiness.tsx` ×1);
+   family B (`instanceof Error ? <x>.message :`) **1 site** — `caughtMessage`, the
+   single normalizer the home composes.
+2. **Failure path of the new gate proved, not asserted.** A scratch
+   `apps/desktop/src/__probe-lane-raw.tsx` carrying
+   `e instanceof Error ? e.message : "nope"` →
+   `FAIL undocumented raw site: apps/desktop/src/__probe-lane-raw.tsx: …`
+   **exit 1**; the file was deleted in the same command (`ls` confirmed gone,
+   `git status --short` clean of it). The built-in `self_check()` additionally proves
+   the detector still sees a prettier-WRAPPED ternary and a chained
+   `e.message.slice(0, 60)`, and does NOT flag a routed `errorMessage(e)` site — so a
+   broken pattern fails the gate instead of reporting a false clean.
+3. `npx tsc --noEmit` (apps/desktop) → **exit 0**.
+4. `npx vitest run src/app/error-message.test.ts` → **exit 0**, `Tests 10 passed`
+   (8 inherited + 2 new `it` blocks).
+5. `npx vitest run` FULL desktop suite, one checkpoint → **exit 0**,
+   `Test Files 88 passed (88)` / `Tests 756 passed (756)` — the parent lane's 754
+   plus this card's 2 pins, zero pre-existing reds, zero skips introduced. Banked
+   as `vitest-full.log` beside this file (measured at the shipped tree, after the
+   ledger flip, so it matches the commit being closed).
+   Re-run after the prettier fix: `src/app/error-message.test.ts` +
+   `src/settings.test.tsx` → **exit 0**, `Tests 36 passed`.
+6. `npx prettier --check <4 touched files>` → first run **exit 1** on
+   `error-message.test.ts` (this card's own long assertion line), fixed with
+   `npx prettier --write` on that one file, re-check → **exit 0**
+   "All matched files use Prettier code style!".
+7. `npx eslint src/app/primitives.ts src/app/error-message.test.ts src/settings.tsx`
+   → **exit 0**, no output.
+8. `python3 tools/validate_handoff.py --require-explicit-ledger-records` →
+   **exit 0** `HANDOFF VALIDATION PASSED (14543 data files checked)` (4 pre-existing
+   `WARN … optional task … has no explicit ledger record` lines, unchanged from HEAD).
+   See the appendix below for the post-ledger re-run.
+9. `python3 state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py` → **exit 1**,
+   exactly as designed and why the successor is the live gate: F-4 rewrote the
+   comment line that checker pins, and the normalizer line it pinned is now the
+   `caughtMessage` body. The parent file is lane evidence and stays untouched; the
+   successor carries the re-pinned keeps (its docstring and the corrected note both
+   say the parent is no longer the gate).
+
+## MEASUREMENTS grounding the F-3 docs claims (re-derived from git, not copied from prose)
+
+`git grep -n String(e) <rev> -- apps/desktop/src packages` minus
+`.test./.journey/__tests__/journeys/`, and `git diff --unified=0 da72d903^ da72d903`
+(non-test files, added lines that read `errorMessage(` excluding import lines):
+
+- base `787b7b36` (= `da72d903^`): **100** non-test `String(e)` lines.
+- removed by the lane: **91**; added `errorMessage(` calls: **92** — the one extra is
+  `onboarding.tsx`'s `err.message` render, outside the `String(e)` family.
+- per-file removed = per-file added on every converted file:
+  `19, 7, 2, 2, 11, 16, 5, 8, 8, 3, 6, 4` (sum 91) — so the 1:1 routing holds.
+- `HEAD` before this card: **11** remaining, splitting **7 code + 4 comment**, with
+  `primitives.ts` contributing **4** (1 code, 3 comment).
+- Arithmetic closes: 100 − 91 + 2 new prose lines = 11. This card's own edits add and
+  remove zero `String(e)` occurrences (the `caughtMessage` doc comment deliberately
+  does not re-cite the idiom), so the corrected numbers also hold on the shipped tree
+  — gate 1 above measures exactly 11.
+
+## Scope / hygiene
+
+- Diff: `apps/desktop/src/app/primitives.ts`, `apps/desktop/src/app/error-message.test.ts`,
+  `apps/desktop/src/settings.tsx` (product code) + this evidence dir,
+  `state/notes/FIX-ERROR-TEXT-HOME-001.md`, `state/task-state.json`,
+  `tasks/KANBAN.md`. Zero Rust, zero `languages/**`, zero journeys/harness, no
+  dependency changes.
+- Sibling WIP in the tree at lane start (`scripts/ux-live-walk.py`,
+  `state/evidence/WORD-TIMING-001/*`, untracked
+  `state/evidence/ADVERSARIAL-UX-2026-12-15/`, untracked
+  `state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/`) was NOT staged, touched or reverted;
+  every commit here names its paths explicitly (no `git add -A`).
+- Deferred: none. A settings-DOM behavioural pin for the LAN failure path would need
+  `userEvent` + a serve-mode fetch double (the existing LAN tests are static-render
+  only); F-2's acceptance is the routing plus the checker, which is what ran.
+- SIM: one entry appended to `~/.hermes/sim/lts.md` (this card ships a new gate
+  instrument, i.e. tooling beyond product code).
+
+## APPENDIX — post-ledger re-runs (appended at close; earlier sections unchanged)
+
+- Ledger flip applied (`state/task-state.json` FIX-ERROR-TEXT-HOME-002 → `done`,
+  attempts 1, evidence = this `gates.log` + the successor checker + the notes
+  contract; `tasks/KANBAN.md` done row + the planner next-order line marked CLOSED).
+  `git diff state/task-state.json` was inspected hunk-by-hunk: one hunk, this card's
+  entry only — no foreign edit.
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records` (AFTER the
+  ledger flip, evidence paths on disk) → **exit 0**
+  `HANDOFF VALIDATION PASSED (14543 data files checked)`. `active_task` stayed `null`
+  and zero tasks are `in_progress` (this card went `ready` → `done` inside one run).
+- `python3 state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py` → **exit 0**,
+  `PASS: 11 + 1 sites, all documented keeps`.
+- Formatting scope note: the markdown this card edited
+  (`state/notes/FIX-ERROR-TEXT-HOME-001.md`, `state/notes/FIX-ERROR-TEXT-HOME-002.md`,
+  `tasks/KANBAN.md`) sits under `.prettierignore` (`state`, `tasks`), so it is outside
+  `pnpm fmt:check`; gate 6 covers the code files, which is where a red could bite.
+

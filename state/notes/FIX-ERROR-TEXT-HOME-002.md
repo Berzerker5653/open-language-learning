@@ -19,3 +19,15 @@ Keep every existing pin green (the strip/prefix/media-chain semantics must not m
 
 ## Gates (lane tier) + budget
 npx tsc --noEmit; desktop vitest targeted (errorMessage pins) + full suite as ONE checkpoint; prettier fmt:check on touched files; `python3 tools/validate_handoff.py --require-explicit-ledger-records` green; ledger close (task-state flip to done with this card's evidence paths, KANBAN next-order row). No publish, no tag, no version bump. One 45-min run; if it will not fit, bank the legs done, write the numbered resume recipe into this file, block transient.
+
+## CLOSED 2026-12-16 (run 1, no resume needed)
+All four legs shipped in one run. Code `2872cdbb`; ledger + evidence in the commit
+carrying this file's change. Every acceptance item and its measured result, including
+the successor checker's green run (11 family-A + 1 family-B sites) and its PROVEN-RED
+failure path, is in `state/evidence/FIX-ERROR-TEXT-HOME-002/gates.log`. One deviation
+worth naming for the next reader: the card's F-2 wording said to "add the
+`instanceof Error ? \w+.message :` family to its grep" - the successor does that scan
+with a whitespace-flattened string match instead of a grep regex, because a
+line-based grep silently misses a ternary prettier wraps across lines (the checker's
+own `self_check()` pins both shapes). No call-site churn beyond the three LAN sites
+the card named; zero Rust; no publish, tag or version bump.

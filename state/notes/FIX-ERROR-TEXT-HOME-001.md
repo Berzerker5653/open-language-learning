@@ -60,8 +60,29 @@ lines above plus 2 prose mentions inside `errorMessage`'s own doc comment (they 
 defect the home replaces). A kept checker pins the exact set, with each keep's reason, and FAILs
 on a new raw site or on a stale entry:
 `state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py` (PASS: 11 sites, all documented).
-Of the 100 measured lines, **89 were routed through the home**; `onboarding.tsx:810` (an
-`err.message` render, outside the `String(e)` family) joins them, so 90 sites now share one home.
+Of the 100 measured lines, **91 were routed through the home** (see the dated correction below;
+the first version of this paragraph said 89/90 and was wrong); `onboarding.tsx:810` (an
+`err.message` render, outside the `String(e)` family) joins them, so **92** sites now share one
+home.
+
+> **CORRECTED 2026-12-16 by FIX-ERROR-TEXT-HOME-002 (review finding F-3).** The arithmetic this
+> paragraph originally printed under-reported by two: "89 of the 100 … Total 90", keeps classified
+> "6 code + 5 comment", and "`primitives.ts` ×2". Re-measured by the reviewer
+> (`state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verdicts.md`, F-3) — and consistent with the
+> site table above, whose 9 keeps plus 91 routed lines is the whole 100:
+>
+> - **91** `String(e)` occurrences removed, each replaced 1:1 by an `errorMessage(` call
+>   (per-file removed-count equals added-call count in every file: 19/7/2/2/11/16/5/8/8/3/6/4).
+> - The arithmetic closes exactly: **100 − 91 routed + 2 new prose lines in `primitives.ts` =
+>   11 remaining**, and the live 11 split **7 code + 4 comment**, with `primitives.ts`
+>   contributing **4** lines (1 code in the caught-`unknown` normalizer, 3 comment lines).
+> - The count 11 and the checker's per-line reasons were always right; only this paragraph's
+>   prose splits were not. `gates.log` stays as banked (immutable lane evidence).
+>
+> The live gate is now the successor `state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py`:
+> it keeps this family's keep list AND greps the `instanceof Error ? <x>.message :` family the
+> `String(e)` instrument could not see (finding F-2, three LAN-panel sites in `settings.tsx`).
+> The parent file remains untouched as lane evidence and is no longer the gate.
 
 Learner-facing surfaces reached (all render the string they are given): language/pack errors
 (`setLangError` in App/onboarding/pack-wiring), settings (`setSettingsError`,

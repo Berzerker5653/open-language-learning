@@ -5264,11 +5264,15 @@
       ]
     },
     "FIX-ERROR-TEXT-HOME-002": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-16",
-      "notes": "STOCKED ready 2026-12-16 planner pass (board lts-FIX-ERROR-TEXT-HOME-002, priority 1). Closes the four findings of REVIEW-FIX-ERROR-TEXT-HOME-001: F-1 P1 learner-visible wrapped-token hole (errorMessage must translate AFTER the ENGINE_COMMAND_NOISE strip; 8 kebab wrappers proven to wrap the bare token), F-2 the three settings.tsx LAN-panel raw e.message renders routed through the home + successor keep-list checker extended to the instanceof family, F-4 the now-false primitives.ts:44-47 comment, F-3 docs arithmetic correction of the live contract (91 routed / 11 remain / 7 code + 4 comment). Contract state/notes/FIX-ERROR-TEXT-HOME-002.md; findings state/evidence/REVIEW-FIX-ERROR-TEXT-HOME-001/verdicts.md.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-16 run 1 (board t_0a3a5310; code 2872cdbb, ledger+evidence this commit). All four findings of REVIEW-FIX-ERROR-TEXT-HOME-001 closed. F-1 (P1): errorMessage in apps/desktop/src/app/primitives.ts now strips ENGINE_COMMAND_NOISE FIRST and translates the pack-absence token on the stripped message (engine command wrappers weld the bare token on: 8 kebab wrappers census-proven), so errorMessage(new Error(\"story-list failed: no active language pack\")) is NO_ACTIVE_PACK; the duplicated caught-unknown normalizer became one file-private caughtMessage; zero call-site churn, all 8 inherited pins green plus 2 new pins (story-list/word-card/story-view shapes + prefixed shape). F-2: the three settings.tsx LAN-panel sites (onToggle/onRotate/onPair) render errorMessage(e) with the non-Error fallback literals kept; the successor gate state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py greps both the String(e) family (11 sites: 7 code + 4 comment, all documented) and the new `instanceof Error ? <x>.message :` family (1 site: caughtMessage), self-tests its own detector, and was PROVEN RED on a planted raw site. F-4: the PACK_ABSENCE_TOKENS comment now names errorMessage as the render path (keeps the D7 rationale) and the successor checker labels that line correctly. F-3: the \"After the lane\" paragraph of state/notes/FIX-ERROR-TEXT-HOME-001.md carries a dated correction re-measured from git - 91 of the 100 routed 1:1, 92 sites share the home, 100-91+2=11 remaining (7 code + 4 comment, primitives.ts x4); that card's task-state note was already reconciled by the 2026-12-16 planner pass and was NOT double-edited here. Gates: tsc 0; full desktop vitest 88 files / 756 tests 0 (754 + 2 pins); targeted 10/10 and 36/36; prettier and eslint clean; validate_handoff --require-explicit-ledger-records PASSED. No publish, no tag, no version bump.",
+      "evidence": [
+        "state/evidence/FIX-ERROR-TEXT-HOME-002/gates.log",
+        "state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py",
+        "state/notes/FIX-ERROR-TEXT-HOME-002.md"
+      ]
     },
     "APP-SPLIT-003L": {
       "status": "ready",
