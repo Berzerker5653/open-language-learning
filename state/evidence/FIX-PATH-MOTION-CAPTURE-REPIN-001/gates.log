@@ -1,0 +1,183 @@
+FIX-PATH-MOTION-CAPTURE-REPIN-001 — acceptance gates (2026-12-15)
+
+HEAD under test: 6d03797f (main). The change is scripts/path-motion-capture.mjs only —
+dev-only capture tooling, not product code (not wired into CI: `grep -rn path-motion
+scripts/ci.sh .github/workflows/ci.yml` = 0, which is exactly how the drift stayed silent).
+
+BOARD RUN 587 (this file) is an INDEPENDENT RE-VERIFICATION of the green claim run 586 left
+uncommitted when it exhausted its iteration budget at the commit step: the harness edit, the
+attribution probes and this evidence dir were re-measured here from scratch, not trusted.
+Run 587 rebuilt everything, ran the harness twice on the fresh build, AND reproduced the
+pristine-harness RED on the same build/HEAD by stash-cycling the harness file — so the red and
+the green here share one binary and one dist.
+
+== Gate 0: fresh build at HEAD (the green run cannot be a stale binary/dist) ==============
+$ cargo build --bin lts-serve --features serve   -> Finished dev profile in 36.16 s (exit 0)
+$ npm run -s build (apps/desktop)                -> ✓ built in 172 ms (exit 0)
+target/debug/lts-serve and apps/desktop/dist/index.html both re-stamped 2026-12-15 18:11 —
+after the newest Rust commit (ff18cc08 2026-12-13) and the newest web commit (da72d903).
+
+== Gate 1: the two reds REPRODUCE at HEAD with the PRISTINE harness (stash-cycle) =========
+$ git stash push -m "repin-harness-verify-red" scripts/path-motion-capture.mjs   # evidence dir survives
+$ SERVE_BIN=target/debug/lts-serve SERVE_DIST=apps/desktop/dist \
+    OUT_DIR=<scratch>/repin-red-at-head node scripts/path-motion-capture.mjs
+$ echo ${PIPESTATUS[0]}
+1
+  -> 10 PASS / 1 FAIL, then the terminal navigation error — exactly the card's description:
+       FAIL the done check pops in (marker keyframe present) — {"markerName":null,"markerDuration":null}
+       capture failed: navigation error: no collapsed section to expand
+     (11 result lines printed; the run aborts before the collapse + reduced-motion passes)
+  -> note the press PASS on the PRISTINE run: {"pressedScale":0.9,"transform":"matrix(0.9, 0, 0, 0.9, 0, 0)"}
+     and release {"releasedScale":1,"transform":null} — the pill row measured a different
+     surface than the ring; the GREEN run measures the ring's own transform and spring-back.
+$ git stash pop   # harness re-pin restored
+
+This is the same red FIX-TOUCH-HOVER-LATCH-001 proved pre-existing (byte-identical HEAD
+baseline vs lane logs: state/evidence/FIX-TOUCH-HOVER-LATCH-001/path-motion-capture-HEAD-baseline.log
+and -lane.log, re-verified byte-identical again in that lane's run-2). Last known green before
+this re-pin: 17/17, state/evidence/PATH-FEEL-MOTION-001/gates.log (2026-11-23).
+
+== Gate 2: the acceptance command, GREEN at HEAD with the re-pinned harness ===============
+$ SERVE_BIN=target/debug/lts-serve SERVE_DIST=apps/desktop/dist CAPTURE_TAG=green \
+    OUT_DIR=state/evidence/FIX-PATH-MOTION-CAPTURE-REPIN-001 node scripts/path-motion-capture.mjs
+$ echo ${PIPESTATUS[0]}
+0
+RESULT: exit 0 — 17/17 checks PASS, 0 failures, error=null.
+Run twice for stability: (a) into a scratch OUT_DIR → 17 PASS / 0 FAIL / exit 0;
+(b) into this card's evidence dir (the result.json + PNGs banked here) → 17 PASS / 0 FAIL /
+exit 0. The only cross-run differences are mid-animation timing samples: releasedScale 1.00314
+(run a) vs 1.00313 (run b), firstNodeOpacityMid 0.591052 (a) vs 0.506352 (b) — samples of a
+running transition, not thresholds. The result lines below are transcribed from run (b) verbatim
+(programmatically diffed against its stdout: 17/17 byte-identical).
+
+ENV NOTES (deviation from the card's verbatim command, recorded so nobody repeats it blind):
+ - OUT_DIR is REQUIRED. Its default is state/evidence/PATH-FEEL-MOTION-001 — the ORIGINAL
+   card's banked evidence; running the card's command verbatim overwrites that card's
+   result.json + PNGs. This lane writes only inside its own evidence dir.
+ - CAPTURE_TAG is inert for this harness (`grep -n CAPTURE_TAG scripts/path-motion-capture.mjs`
+   = 0 matches); other capture scripts honour it. Kept in the command as the card labels it.
+
+== Result lines (the green run's own stdout) ==============================================
+PASS the scene seeded: one DONE unit and one honest IN PROGRESS unit — {"fully":{"done":true,"refs":"4/4"},"partial":{"done":false,"refs":"3/4"},"rounds":1}
+PASS RING FILL: the arc eases to a new proven fraction (stroke-dasharray transition, ~300ms) — {"arcTransition":"stroke-dasharray, stroke","arcDuration":"0.3s, 0.2s"}
+PASS a current node exists in the opened band (pulse host present) — {"currentPresent":true}
+PASS CURRENT-NODE PULSE: the current ring wears a breathing halo that iterates forever — {"haloName":"path-current-pulse","haloDuration":"2.4s","haloIterations":"infinite"}
+PASS NODE TAP: the ring has a transform transition so the press springs (not snaps) — {"ringTransition":"transform"}
+PASS SECTION EXPAND: nodes carry a keyframe entrance (rise + fade) — [{"name":"path-node-in","delay":"0s","duration":"0.24s"},{"name":"path-node-in","delay":"0.03s","duration":"0.24s"},{"name":"path-node-in","delay":"0.06s","duration":"0.24s"},{"name":"path-node-in","delay":"0.09s","duration":"0.24s"},{"name":"path-node-in","delay":"0.12s","duration":"0.24s"}]
+PASS SECTION EXPAND: the entrance cascades (delay grows along the track) — {"delays":[0,0.03,0.06,0.09,0.12]}
+PASS the done check pops in (marker keyframe present) — {"markerName":"path-marker-pop","markerDuration":"0.26s"}
+PASS section toggles have a press transition (tap affordance, 120ms family) — {"toggleTransition":"transform, background-color, border-color"}
+PASS NODE TAP: pressing the row scales the ring down (press state lands under a real CDP touch tap) — {"pressedClass":true,"pressedScale":0.9,"transform":"matrix(0.9, 0, 0, 0.9, 29, 0)","targetState":"current"}
+PASS NODE TAP: release springs the ring back to full size — {"releasedScale":1.00313,"transform":"matrix(1.00313, 0, 0, 1.00313, 29, 0)"}
+PASS SECTION EXPAND: the opened band's nodes are mid-entrance right after the tap — {"mounted":true,"firstNodeAnim":"path-node-in","firstNodeOpacityMid":"0.506352"}
+PASS SECTION COLLAPSE: the list animates out (exit keyframe plays while still mounted) — {"mounted":true,"cls":"path-nodes path-nodes--closing","anim":"path-nodes-close","dur":"0.18s"}
+PASS SECTION COLLAPSE: the list unmounts after the exit plays (no stuck ghosts) — {"stillMounted":false}
+PASS REDUCED MOTION: arc fill transition collapses to ~0 — {"arcDur":"1e-05s"}
+PASS REDUCED MOTION: the pulse stops breathing (one iteration, ~0 duration) — {"haloDur":"1e-05s","haloIter":"1"}
+PASS REDUCED MOTION: the entrance cascade collapses to ~0 (content simply appears) — {"nodeDur":"1e-05s"}
+Measured scene: unitFully ru.unit.on-ramp.cyrillic-a-o-m-t refs 4/4 engine-DONE, unitPartial
+ru.unit.on-ramp.cyrillic-k-e-n-s refs 3/4 not-done (1 seeding round). Press target: control-free
+current-state row; pressed scale 0.9 → release spring-back ~1.003. Marker: path-marker-pop 0.26s.
+
+== THE TWO RE-PINNED EXPECTATIONS and why they drifted ====================================
+
+1. "the scene seeded: one DONE unit and one honest IN PROGRESS unit"
+   WAS: inferred from drill counts — `drilledFully.length > 0 && drilledPartial.length > 0`,
+        i.e. "some drills answered" was treated as a DONE + PARTIAL scene.
+   NOW: pinned to ENGINE truth. Drills are driven (unique refs, ≤4 rounds) until `unit_path`
+        itself reports target0 `done:true` with `refs_done == refs_total` and target1
+        `done:false` with `refs_done >= 1`; the check's measured block carries the engine's own
+        refs strings, and if the engine never flips the check FAILS with the measured refs.
+        STRICTER than before, never weaker.
+   WHY IT DRIFTED: FIX-LETTER-DRILLS-001 (cfaf1538, landed 2026-11-27 — four days AFTER this
+        harness's last green on 2026-11-23) rotated letter drills into sound-mode prompts for
+        the false-friend letters. For ru.orth.cyrillic.t and ru.orth.cyrillic.n the choices
+        arrive ROMANIZED (т → ["t","a","o","m"], н → ["a","o","n","m"]; attribution/drill-diag.json
+        records idxReading:-1 idxSymbol:-1 submit:null for exactly those two refs while every
+        other letter in both units submitted correct:true). The old matcher accepted only the
+        ortho row's `symbol`/`reading`, so those refs were never proven: the "fully drilled"
+        unit stayed at refs_done 3/4 done:false (attribution/path-digest.json), no engine-DONE
+        node existed in the open band, and the UNCHANGED
+        `.path-node--done .path-node-marker` query legitimately found no subject →
+        markerName:null. The CSS was never implicated (styles.css path-marker-pop @2971 +
+        ARCH-HOTSPOT-002 rule @3020 intact — and the green run measures the pop live:
+        path-marker-pop 0.26s).
+        MATCHER FIX: it now also accepts the ref's own `sound` string — answering the prompt the
+        CURRENT engine actually asks. languages/ru-RU/orthography rows carry sound:"t" / sound:"n";
+        over all 34 rows no two `symbol` values collide and the only repeated `sound` value is
+        the literal "no sound of its own" on 3 digraph rows (which can never appear as a
+        choice), so accepting `sound` cannot select a distractor. The engine agreeing (refs 4/4,
+        done flipped) is the proof the submitted choice was correct.
+
+2. The node-tap press target + the band-toggle pass navigation
+   WAS: press target = first visible `.path-node` matching in-progress → current → any.
+   NOW: that candidate list is filtered to CONTROL-FREE rows (no `button`/`a` descendant), and
+        a `homeHealthy()` navigation guard (pre-existing helper, harness line 380 — no new
+        abstraction) runs before the band-toggle pass so any future tap-navigation failure names
+        itself honestly instead of surfacing as a misleading collapse error. Still a real CDP
+        touch on a real ring, still measuring scale < 1 then spring-back.
+   WHY IT DRIFTED: TODAY-FIRSTSCREEN-001 (6c84d2f6, landed 2026-11-23 — the same day as, and
+        after, the harness's last green) rides a "Start today's plan" pill
+        (`className="path-node-start"`, apps/desktop/src/home.tsx:1772) on the PINNED frontier
+        row — precisely the node the old in-progress/current fallback picked. The touch hit the
+        pill, startPlan() navigated to the session screen, every `.path-section-toggle`
+        unmounted, and the collapse step reported "navigation error: no collapsed section to
+        expand". attribution/dom-digest.json shows the real scaffold once no navigation happens:
+        on-ramp band open + A1/A2/B1/B2 closed with aria-expanded="false" — the collapse query
+        was correct all along.
+
+== MOTION ASSERTIONS: UNCHANGED, checked programmatically =================================
+`git show HEAD:scripts/path-motion-capture.mjs` vs the re-pinned file: 17 check() call sites,
+identical names in identical order (diff of the extracted name lists is EMPTY). The
+numeric-literal multiset diff between the two versions shows additions ONLY in the new
+header/comment prose (dates 2026/12/15/11/23/27, card-number "001") and in the new seeding loop
+(4 rounds, 250 ms settle, refs_done >= 1). No motion threshold, selector or check name changed.
+
+== Scope + one ledger repair ===============================================================
+Product code: ZERO. languages/**: ZERO. tests: ZERO. journeys: ZERO. harness.tsx: ZERO.
+Only scripts/path-motion-capture.mjs, plus this card's notes/evidence/ledger rows.
+
+LEDGER REPAIR (not this card's scope, but it failed every lane's gate including this one):
+main at 6d03797f carried a state/task-state.json record for FIX-JA-SUP3-FULLWIDTH-001 with NO
+tasks/ROADMAP.yaml entry — measured: `git show HEAD:tasks/ROADMAP.yaml | grep -c
+FIX-JA-SUP3-FULLWIDTH-001` = 0, and a programmatic cross-check shows it is the ONLY task-state
+record without a ROADMAP entry — so `python3 tools/validate_handoff.py` failed at HEAD with
+`FAIL task-state: unknown task FIX-JA-SUP3-FULLWIDTH-001`. This lane restores that card's
+ROADMAP registration (+ its optional_tasks entry), transcribed from that card's OWN banked
+evidence state/evidence/FIX-JA-SUP3-FULLWIDTH-001/gates.log — no claims invented. Its
+tasks/KANBAN.md done-row is still missing; left for the planner / that card's own follow-up
+rather than paraphrasing another lane's work here.
+
+== Gate summary ===========================================================================
+node --check scripts/path-motion-capture.mjs      exit 0
+npx prettier --check (harness)                    exit 0 ("All matched files use Prettier code style!")
+python3 tools/validate_handoff.py                 exit 0 (HANDOFF VALIDATION PASSED, 14528 data files checked)
+harness, PRISTINE version @ HEAD + fresh build    exit 1  (10 PASS / 1 FAIL + nav error)  ← the reds
+harness, re-pinned    @ HEAD + fresh build        exit 0  (17/17 PASS) × 2 runs           ← the greens
+ROADMAP shape: yaml.safe_load OK, 0 duplicate ids,
+  set(optional_tasks) == {required_for_desktop_1_0: false} exactly, every acceptance item a str
+vitest/tsc: NOT re-run — zero product-code, test or journey files changed in this lane
+  (FIX-TOUCH-HOVER-LATCH-001 banked tsc 0 + vitest 87 files / 746 tests green at cbc9fd2c,
+  and 0b7641db..6d03797f touched only the ja supply shard, primitives.ts/error copy, and docs).
+
+== Fresh-context review pass (pipeline convention) ==================================================
+A fresh-eyes reviewer read the full diff (no shared context with this lane) and independently
+re-derived the supporting facts: the engine gates `done` as `refs_done == refs_total`
+(apps/desktop/src-tauri/src/lib.rs, UnitPathNodeView), the 17 check names diff empty, the
+orthography `symbol` values unique across 34 rows with one duplicated `sound` literal
+("no sound of its own" on soft sign / hard sign / stress mark), and the pinned row's pill really
+being a <button> whose click calls startPlan() while the `.path-node` <li> itself carries only
+onPointer* press handlers (home.tsx:1641–1656) — so "control-free row cannot navigate by
+construction" is true as shipped.
+  ONE BLOCKING FINDING, FIXED before commit: the new in-code comment overclaimed that
+"every on-ramp letter's symbol/sound values are unique, so the match cannot collide" — `sound` is
+NOT unique (the 3-row prose literal). The comment now states the real invariant plus the
+fail-safe that makes it moot: practice_submit grades every answer (correct:false leaves the ref
+unproven), so a wrong `sound` pick can only burn an attempt and end in honest RED, never a false
+GREEN. Behavior unchanged (comment-only); re-verified on the final file:
+run (c) scratch OUT_DIR → 17 PASS / 0 FAIL / exit 0 (samples: releasedScale 1.00313,
+firstNodeOpacityMid 0.591087), node --check 0, prettier 0.
+  One pre-existing, out-of-scope observation left as a planner note (NOT touched here): the
+release-spring check defaults a missing probe ring to scale 1, so it could vacuously pass if the
+pressed row unmounted mid-measure; the new homeHealthy() guard and every downstream check would
+still take the run red. A stricter version would assert the probe element still exists.

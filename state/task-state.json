@@ -3,6 +3,18 @@
   "updated": "2026-12-15",
   "active_task": null,
   "tasks": {
+    "FIX-PATH-MOTION-CAPTURE-REPIN-001": {
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-12-15",
+      "notes": "Harness re-pin (board t_0ed59bcb): the two reds at pristine main attributed by API+DOM probes and re-pinned without touching a motion assertion. (1) The scene check inferred DONE from drill counts; FIX-LETTER-DRILLS-001 (cfaf1538, 2026-11-27) sound-mode letter drills for \u0442/\u043d went unanswered by the old symbol/reading matcher, units sat at refs_done 3/4 and the done-marker check had no subject - seeding now drives drills until unit_path itself reports target0 done (refs_done==refs_total) and target1 honest-partial, matcher also accepts the ref's own sound. (2) The press tap picked the pinned frontier row where TODAY-FIRSTSCREEN-001 (6c84d2f6, 2026-11-23) rides the start pill (button.path-node-start -> startPlan(), home.tsx:1772), launched a session, and the band-toggle pass queried an unmounted path - the target is now a control-free row plus a homeHealthy navigation guard. Board run 587 re-verified independently on ONE fresh build (cargo lts-serve --features serve + npm build) at 6d03797f: pristine harness RED 10 PASS/1 FAIL markerName:null + 'no collapsed section to expand' exit 1 (log banked) vs re-pinned harness GREEN 17/17 exit 0 twice; check-name lists HEAD vs re-pinned diff empty, numeric-literal diff only in comments and the seeding loop. Only scripts/path-motion-capture.mjs changed; validate_handoff 0 (this lane also restored FIX-JA-SUP3-FULLWIDTH-001's missing ROADMAP registration - main was validator-red at HEAD), node --check 0, prettier 0.",
+      "evidence": [
+        "state/evidence/FIX-PATH-MOTION-CAPTURE-REPIN-001/gates.log",
+        "state/evidence/FIX-PATH-MOTION-CAPTURE-REPIN-001/result.json",
+        "state/evidence/FIX-PATH-MOTION-CAPTURE-REPIN-001/path-motion-pristine-harness-red-at-6d03797f.log",
+        "state/notes/FIX-PATH-MOTION-CAPTURE-REPIN-001.md"
+      ]
+    },
     "FIX-JA-SUP3-FULLWIDTH-001": {
       "status": "done",
       "attempts": 1,

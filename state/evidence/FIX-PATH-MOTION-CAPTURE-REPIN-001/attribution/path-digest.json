@@ -1,0 +1,168 @@
+{
+  "targets": [
+    "ru.unit.on-ramp.cyrillic-a-o-m-t",
+    "ru.unit.on-ramp.cyrillic-k-e-n-s"
+  ],
+  "refsOf": {
+    "t0": [
+      "ru.orth.cyrillic.a",
+      "ru.orth.cyrillic.o",
+      "ru.orth.cyrillic.m",
+      "ru.orth.cyrillic.t",
+      "ru.orth.cyrillic.a",
+      "ru.orth.cyrillic.o",
+      "ru.orth.cyrillic.m",
+      "ru.orth.cyrillic.t",
+      "ru.orth.cyrillic.a",
+      "ru.orth.cyrillic.o",
+      "ru.orth.cyrillic.m",
+      "ru.orth.cyrillic.t"
+    ],
+    "t1": [
+      "ru.orth.cyrillic.k",
+      "ru.orth.cyrillic.e",
+      "ru.orth.cyrillic.n",
+      "ru.orth.cyrillic.s",
+      "ru.orth.cyrillic.k",
+      "ru.orth.cyrillic.e",
+      "ru.orth.cyrillic.n",
+      "ru.orth.cyrillic.s",
+      "ru.orth.cyrillic.k",
+      "ru.orth.cyrillic.e",
+      "ru.orth.cyrillic.n",
+      "ru.orth.cyrillic.s"
+    ]
+  },
+  "drilled": {
+    "nFully": 9,
+    "nPartial": 8
+  },
+  "pathTotal": 823,
+  "bands": {
+    "on-ramp": {
+      "total": 21,
+      "done": 0,
+      "open": 10,
+      "locked": 11,
+      "ids": [
+        "ru.unit.on-ramp.greetings-01",
+        "ru.unit.on-ramp.greetings-02",
+        "ru.unit.on-ramp.self-introduction-01",
+        "ru.unit.on-ramp.self-introduction-02",
+        "ru.unit.on-ramp.classroom-01",
+        "ru.unit.on-ramp.classroom-02"
+      ]
+    },
+    "A1": {
+      "total": 91,
+      "done": 0,
+      "open": 0,
+      "locked": 91,
+      "ids": [
+        "ru.unit.a1.personal-details-01",
+        "ru.unit.a1.personal-details-02",
+        "ru.unit.a1.personal-details-03",
+        "ru.unit.a1.personal-details-04",
+        "ru.unit.a1.personal-details-05",
+        "ru.unit.a1.personal-details-06"
+      ]
+    },
+    "A2": {
+      "total": 103,
+      "done": 0,
+      "open": 0,
+      "locked": 103,
+      "ids": [
+        "ru.unit.a2.past-events-01",
+        "ru.unit.a2.past-events-02",
+        "ru.unit.a2.past-events-03",
+        "ru.unit.a2.past-events-04",
+        "ru.unit.a2.past-events-05",
+        "ru.unit.a2.past-events-06"
+      ]
+    },
+    "B1": {
+      "total": 204,
+      "done": 0,
+      "open": 0,
+      "locked": 204,
+      "ids": [
+        "ru.unit.b1.narration-sequence-01",
+        "ru.unit.b1.narration-sequence-02",
+        "ru.unit.b1.narration-sequence-03",
+        "ru.unit.b1.narration-sequence-04",
+        "ru.unit.b1.narration-sequence-05",
+        "ru.unit.b1.narration-sequence-06"
+      ]
+    },
+    "B2": {
+      "total": 404,
+      "done": 0,
+      "open": 0,
+      "locked": 404,
+      "ids": [
+        "ru.unit.b2.argue-01",
+        "ru.unit.b2.argue-02",
+        "ru.unit.b2.argue-03",
+        "ru.unit.b2.argue-04",
+        "ru.unit.b2.argue-05",
+        "ru.unit.b2.argue-05b"
+      ]
+    }
+  },
+  "targetsState": [
+    {
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "unit_id": "ru.unit.on-ramp.cyrillic-a-o-m-t",
+      "title": "Printed Cyrillic: А а, О о, М м, Т т",
+      "summary": "Your first four printed letters: learn name and sound, recognize and write.",
+      "band": "on-ramp",
+      "kind": "letters",
+      "locked": false,
+      "done": false,
+      "current": true,
+      "review_due": false,
+      "due_count": 0,
+      "in_progress": true,
+      "refs_done": 3,
+      "refs_total": 4,
+      "unlock_hint": null
+    },
+    {
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "unit_id": "ru.unit.on-ramp.cyrillic-k-e-n-s",
+      "title": "Printed Cyrillic: К к, Е е, Н н, С с",
+      "summary": "These printed letters: learn name and sound, recognize and write.",
+      "band": "on-ramp",
+      "kind": "letters",
+      "locked": false,
+      "done": false,
+      "current": true,
+      "review_due": false,
+      "due_count": 0,
+      "in_progress": true,
+      "refs_done": 3,
+      "refs_total": 4,
+      "unlock_hint": null
+    }
+  ],
+  "sampleNode": {
+    "pack_id": "org.openlanguage.ru-ru.reference",
+    "unit_id": "ru.unit.on-ramp.greetings-01",
+    "title": "First polite greetings",
+    "summary": "Learn five fixed greetings; match meanings and write them.",
+    "band": "on-ramp",
+    "kind": "words",
+    "locked": true,
+    "done": false,
+    "current": false,
+    "review_due": false,
+    "due_count": 0,
+    "in_progress": false,
+    "refs_done": 0,
+    "refs_total": 6,
+    "unlock_hint": "finish \"Recognize and copy every printed Cyrillic letter and read the stress mark.\""
+  },
+  "doneCount": 0,
+  "lockedCount": 813
+}

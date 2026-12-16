@@ -1,0 +1,382 @@
+{
+  "ru.orth.cyrillic.a": {
+    "meta": {
+      "symbol": "а",
+      "reading": "sound a — name а"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "о",
+          "м",
+          "т",
+          "а"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 3,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "о",
+          "м",
+          "т",
+          "а"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 3,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      }
+    ]
+  },
+  "ru.orth.cyrillic.o": {
+    "meta": {
+      "symbol": "о",
+      "reading": "sound o — name о"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "о",
+          "м",
+          "т"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 1,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "о",
+          "м",
+          "т"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 1,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      }
+    ]
+  },
+  "ru.orth.cyrillic.m": {
+    "meta": {
+      "symbol": "м",
+      "reading": "sound m — name эм"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "о",
+          "т",
+          "м"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 3,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "о",
+          "т",
+          "м"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 3,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      }
+    ]
+  },
+  "ru.orth.cyrillic.t": {
+    "meta": {
+      "symbol": "т",
+      "reading": "sound t — name тэ"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "t",
+          "a",
+          "o",
+          "m"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": -1
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "t",
+          "a",
+          "o",
+          "m"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": -1
+      }
+    ]
+  },
+  "ru.orth.cyrillic.k": {
+    "meta": {
+      "symbol": "к",
+      "reading": "sound k — name ка"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "к",
+          "о",
+          "м"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 1,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "к",
+          "о",
+          "м"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 1,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      }
+    ]
+  },
+  "ru.orth.cyrillic.e": {
+    "meta": {
+      "symbol": "е",
+      "reading": "sound ye or eh — name е"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "о",
+          "м",
+          "е"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 3,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "о",
+          "м",
+          "е"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 3,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      }
+    ]
+  },
+  "ru.orth.cyrillic.n": {
+    "meta": {
+      "symbol": "н",
+      "reading": "sound n — name эн"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "a",
+          "o",
+          "n",
+          "m"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": -1
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "a",
+          "o",
+          "n",
+          "m"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": -1
+      }
+    ]
+  },
+  "ru.orth.cyrillic.s": {
+    "meta": {
+      "symbol": "с",
+      "reading": "sound s — name эс"
+    },
+    "attempts": [
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "с",
+          "о",
+          "м"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 1,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "prompt": null,
+        "choices": [
+          "а",
+          "с",
+          "о",
+          "м"
+        ],
+        "error": null,
+        "idxReading": -1,
+        "idxSymbol": 1,
+        "submit": {
+          "status": 200,
+          "correct": true,
+          "error": null,
+          "keys": [
+            "correct",
+            "correct_choice"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "sectionCount": 5,
+  "sections": [
+    {
+      "band": "on-ramp",
+      "expanded": "true",
+      "countRow": null,
+      "mountedNodes": [
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-a-o-m-t",
+          "state": "current",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-k-e-n-s",
+          "state": "current",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-r-v-u-kh",
+          "state": "current",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-b-p-d-g",
+          "state": "current",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-l-z-zh-i",
+          "state": "ready",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-y-short-i-yo-yu",
+          "state": "ready",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-ya-eh-f",
+          "state": "ready",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-ts-ch-sh",
+          "state": "ready",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-shch-soft-hard",
+          "state": "ready",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.cyrillic-stress-review",
+          "state": "current",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.greetings-01",
+          "state": "locked",
+          "marker": true
+        },
+        {
+          "unit": "ru.unit.on-ramp.greetings-02",
+          "state": "locked",
+          "marker": true
+        }
+      ]
+    },
+    {
+      "band": "A1",
+      "expanded": "false",
+      "countRow": null,
+      "mountedNodes": []
+    },
+    {
+      "band": "A2",
+      "expanded": "false",
+      "countRow": null,
+      "mountedNodes": []
+    },
+    {
+      "band": "B1",
+      "expanded": "false",
+      "countRow": null,
+      "mountedNodes": []
+    },
+    {
+      "band": "B2",
+      "expanded": "false",
+      "countRow": null,
+      "mountedNodes": []
+    }
+  ],
+  "doneMounted": 0,
+  "doneMarkerMounted": 0
+}
