@@ -119,6 +119,13 @@ import {
 } from "./app/primitives";
 import { PlacementCoverageNote } from "./app/placement-coverage";
 import {
+  runChooseKanji,
+  runNextKanji,
+  runOpenKanji,
+  runStartKanji,
+  type KanjiWiringDeps,
+} from "./app/kanji-wiring";
+import {
   runAnswerPlacement,
   runNextPlacement,
   runOpenPlacement,
@@ -641,6 +648,29 @@ export function App() {
   // available — a failed capability read must not quietly delete a mode, and
   // the mode screen itself reports the real error.
   const [kanjiAvailable, setKanjiAvailable] = useState(true);
+
+  // APP-SPLIT-003N: the kanji drill handler bodies moved to
+  // ./app/kanji-wiring (pure move, zero behavior change). App() keeps every
+  // hook and all kanji state; `kanjiWiringDeps` carries exactly what the old
+  // inline closures captured. Thin wrappers keep every JSX and openMode call
+  // site unchanged. Kanji: the EARLIEST point where every referenced binding
+  // is in scope (the 003C TDZ rule) - everything above this line.
+  const kanjiWiringDeps: KanjiWiringDeps = {
+    activeSessionId,
+    kanjiActive,
+    kanjiCards,
+    kanjiStage,
+    profileId,
+    setKanjiActive,
+    setKanjiCards,
+    setKanjiCorrect,
+    setKanjiCorrectChoice,
+    setKanjiError,
+    setKanjiGraded,
+    setKanjiStage,
+    setKanjiTask,
+    setRoute,
+  };
   // SETTINGS-001: engine-backed settings state. micEnabled mirrors the
   // stored `microphone-enabled`; it gates getUserMedia at the capture
   // site, so a wrong value here is a privacy bug, not a cosmetic one.
@@ -1632,91 +1662,19 @@ export function App() {
   // character; grading and evidence go native on the two existing
   // dimensions, and the scheduler decides when it resurfaces.
   async function openKanji() {
-    setRoute("kanji");
-    setKanjiActive(null);
-    setKanjiStage(null);
-    setKanjiTask(null);
-    setKanjiError(null);
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      setKanjiCards((await inv("kanji_list", { profileId })) as typeof kanjiCards);
-    } catch (e) {
-      setKanjiError(errorMessage(e));
-    }
+    await runOpenKanji(kanjiWiringDeps);
   }
 
   async function startKanji(card: (typeof kanjiCards)[number]) {
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    setKanjiActive(card);
-    setKanjiStage("meaning");
-    setKanjiGraded(false);
-    setKanjiError(null);
-    try {
-      setKanjiTask(
-        (await inv("practice_task", {
-          profileId,
-          contentId: card.id,
-          modality: "recall-meaning",
-          revealReading: false,
-        })) as PracticeTaskView,
-      );
-    } catch (e) {
-      setKanjiTask(null);
-      setKanjiError(errorMessage(e));
-    }
+    await runStartKanji(kanjiWiringDeps, card);
   }
 
   async function chooseKanji(index: number) {
-    const inv = detectInvoke();
-    if (!inv || !profileId || !kanjiActive || !kanjiStage) return;
-    try {
-      const g = (await inv("practice_submit", {
-        profileId,
-        contentId: kanjiActive.id,
-        modality: kanjiStage === "meaning" ? "recall-meaning" : "orthography-recognition",
-        choiceIndex: index,
-        revealReading: false,
-        sessionId: activeSessionId(),
-      })) as { correct: boolean; correct_choice: string };
-      setKanjiCorrect(g.correct);
-      setKanjiCorrectChoice(g.correct_choice);
-      setKanjiGraded(true);
-    } catch (e) {
-      setKanjiError(errorMessage(e));
-    }
+    await runChooseKanji(kanjiWiringDeps, index);
   }
 
   async function nextKanji() {
-    const inv = detectInvoke();
-    if (!inv || !profileId || !kanjiActive) return;
-    setKanjiGraded(false);
-    if (kanjiStage === "meaning") {
-      setKanjiStage("reading");
-      try {
-        setKanjiTask(
-          (await inv("practice_task", {
-            profileId,
-            contentId: kanjiActive.id,
-            modality: "orthography-recognition",
-            revealReading: false,
-          })) as PracticeTaskView,
-        );
-      } catch (e) {
-        setKanjiTask(null);
-        setKanjiError(errorMessage(e));
-      }
-      return;
-    }
-    setKanjiActive(null);
-    setKanjiStage(null);
-    setKanjiTask(null);
-    try {
-      setKanjiCards((await inv("kanji_list", { profileId })) as typeof kanjiCards);
-    } catch (e) {
-      setKanjiError(errorMessage(e));
-    }
+    await runNextKanji(kanjiWiringDeps);
   }
 
   function playPracticeAudio() {
