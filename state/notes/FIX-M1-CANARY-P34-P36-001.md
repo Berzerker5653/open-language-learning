@@ -142,23 +142,39 @@ modification. CLOSE RECIPE unchanged: owner 👍 both at :8793 (variants A/B for
   documents; the earlier "corroborated supply" claim must be retracted wherever it propagates.
 - Round-4 AUDIO (kokoro dima) was heard correct for the last word; the open defect is TEXT
   (taught phrase + display stress), not engine — round 5 is a content rewrite, not a bake
-  escalation (recipes
-
-## Round 4 verdicts (2026-12-16 08:47-08:48 MST, Ksenka) — 1 GOOD / 2 BAD
-- p36-r4 GOOD (clean, no comment). p36 lane CLOSED (text+audio approved by native ear).
-- p34A/p34G BAD — NOT an engine complaint: (1) idiomaticity: native phrasing is
-  «сколько стоит хлеб?» — reviewer directive: "Убери слово булка"; research requested.
-  (2) description defect: R4 items.json claims bread-genitive stress on the 2nd syllable
-  (хлеба́); native ear says 1st syllable — CORROBORATED: vendored Zalizniak table positions
-  хлеб->[[3]] AND хлеба->[[3]] (stress on Е = хле́ба); gramota.ru meta-dictionary paradigm
-  род. хле́ба (end-stressed хлеба́ exists only under senses 4-5: grain-on-the-root /
-  colloquial "livelihood" idioms, e.g. зарабатывать на хлеб — NOT the shopping sense).
-  The R4 "хле́ба->хлеба́ per corroborated supply + owner IPA" correction was WRONG: the
-  owner is not a native speaker and his [hlʲɪˈba] is exactly the learner error gramota
-  documents; the earlier "corroborated supply" claim must be retracted wherever it propagates.
-- Round-4 AUDIO (kokoro dima) was heard correct for the last word; the open defect is TEXT
-  (taught phrase + display stress), not engine — round 5 is a content rewrite, not a bake
   escalation (the recipe's escalate-not-re-round clause targets engine re-rounding; the
   content basis changed, which is a legitimate new revision).
 - Next: card FIX-RU-CANARY-P34-PHRASE-005 — rewrite p34 per owner-confirmed directive,
   stress-correct, re-bake (kokoro dima current), audition as round 5. p36 no re-take needed.
+
+## Round 5 ({card FIX-RU-CANARY-P34-PHRASE-005, board t_e1dcd983}, 2026-12-16) — p34 rewritten to the native phrase; p36 stays closed
+- Round-4 stress retraction now MEASURED, not recalled: vendored Zalizniak table
+  (scripts/data/ru-stress-paradigm.json.gz) positions хлеб->[[3]] and хлеба́->[[3]]
+  — identical placement, i.e. the genitive stresses the Е = хле́ба. The
+  2026-11-29 sidecar row that read a gramota search-page hit as "GEN sg end-stressed"
+  was WRONG; it is rewritten on record in scripts/data/ru-stress-verified.jsonl
+  (retraction kept visible in its note). Dictionary corroboration: gramota.ru
+  meta-dictionary paradigm род. хле́ба (end-stressed form only for
+  grain-on-the-root / colloquial-livelihood senses).
+- p34 text -> «Ско́лько сто́ит хлеб?» (nominative хлеб — monosyllabic, unmarkable;
+  gloss "How much is bread?"; labels сто́ит impf.pres + хлеб? nom.sg; cloze
+  сто́ит unchanged). булка pruned entirely: lexicon row ru.lex.shopping.bulk,
+  unit 070 story-words + allowed_vocab claims, media row + drill wav (no other
+  row justified it; owner directive «Убери слово булка»). otkryvatsya stays —
+  justified by the GOOD p36.
+- Audio: kokoro-ru-v2 dima (same voice as the GOOD p36 take; NO engine re-round —
+  round-4 defect was text). Engine IPA skˈolkə stˈoit xlʲˈep? stress-proof asserted
+  (primary stresses on ско-/сто-, хлеб = its only vowel; no epenthetic vowel);
+  qa-asr PASS ratio 1.00, heard «Сколько стоит хлеб?» EXACT; clip 2.125 s
+  sha256 0039484c0096685554f2e319c4c14f9454ea4b621b7f16133e9c29d79a5d8a8e;
+  words sidecar re-timed 3 tokens monotonic 0.0/0.86/1.28/1.68 (< 2.125 s).
+  Evidence: state/evidence/FIX-RU-CANARY-P34-PHRASE-005/.
+- Audition: single card p34-r5 at http://127.0.0.1:8793/ (unit lts-canary-p3436;
+  re-arm: systemctl --user restart lts-canary-p3436). Round-4 verdicts banked to
+  verdicts.round4.jsonl (1 GOOD p36 + 2 BAD p34 content); fresh empty
+  verdicts.jsonl drives round-5 resume. p36 card removed — GOOD, closed.
+- CLOSE RECIPE (both cards on the ONE verdict): verdicts.jsonl shows p34-r5
+  `good` with NO comment -> bank verdicts, task-state both done + this contract,
+  board t_e1dcd983 + t_868ecd22 close citing the verdict ts. 👍+comment = rejection.
+  On BAD: never re-round kokoro (that clause targets engines); content changes
+  only under a fresh owner directive, recorded on the board first.

@@ -5388,6 +5388,18 @@
         "state/evidence/FIX-APP-SPLIT-003L-STALE-CMT-001/pure-move-proof-at-head.txt",
         "state/evidence/FIX-APP-SPLIT-003L-STALE-CMT-001/clean-worktree-battery.log"
       ]
+    },
+    "FIX-RU-CANARY-P34-PHRASE-005": {
+      "status": "blocked",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "Owner canary round 5 (board t_e1dcd983, successor of FIX-M1-CANARY-P34-P36-001): p34 rewritten to the native «Ско́лько сто́ит хлеб?» per the reviewer directive «Убери слово булка. Просто скажи сколько стоит хлеб?»; wrong round-4 genitive claim (хлеба́) retracted — measured vendored Zalizniak хлеб->[[3]] AND хлеба́->[[3]] (stress on the Е = хле́ба), sidecar ru-stress-verified.jsonl row rewritten on record with retraction visible. булка row + unit 070 claims + drill clip pruned (no justification). Re-take on kokoro-ru-v2 dima (no engine re-round; IPA stress proof asserted), qa-asr PASS ratio 1.00 heard the exact question, words re-timed, lane battery green (gates.log). Single-card ear-gate live at :8793 (unit lts-canary-p3436); close only on 👍-no-comment — bank verdicts + both this and the parent record done citing the verdict ts.",
+      "blocker": "owner ear-gate (Ksenka): p34-r5 card at http://127.0.0.1:8793/ — close ONLY on good verdict with no defect comment; re-arm systemctl --user restart lts-canary-p3436",
+      "evidence": [
+        "state/evidence/FIX-RU-CANARY-P34-PHRASE-005/gates.log",
+        "state/evidence/FIX-RU-CANARY-P34-PHRASE-005/asr-round5.jsonl",
+        "state/notes/FIX-RU-CANARY-P34-PHRASE-005.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

@@ -5661,6 +5661,21 @@ tasks:
   - "OPEN until closed by the owner ear-gate: two-card queue at http://127.0.0.1:8793/ (unit lts-canary-p3436); close ONLY on two good verdicts in state/evidence/FIX-M1-CANARY-P34-P36-001/verdicts.jsonl with no defect comment (👍+comment = rejection). Never re-round the same bake on rejection; escalate engine/approach per lts-pack-audio-qa"
   required_for_desktop_1_0: false
 
+- id: FIX-RU-CANARY-P34-PHRASE-005
+  milestone: M11
+  priority: P1
+  title: Owner canary round 5 — p34 rewritten to the native «Ско́лько сто́ит хлеб?», bread-genitive stress claim retracted, kokoro-dima re-take, single-card ear-gate
+  dependencies: []
+  read_first:
+    - state/notes/FIX-RU-CANARY-P34-PHRASE-005.md
+    - state/notes/FIX-M1-CANARY-P34-P36-001.md
+  acceptance:
+  - "ru.sent.cp.p34 rewritten to the native phrase (bread nominative — monosyllabic so unmarkable; cost verb kept first-syllable-stressed per the approved drill), gloss, labels tokens, cloze alignment and the media manifest row updated on the shipped bytes; булка pruned from the lexicon shard, both unit 070 claims and the drill clip set since no remaining row justifies it"
+  - "the wrong bread-genitive stress claim is retracted everywhere it propagated — the ru-stress-verified sidecar row rewritten to the dictionary form with the vendored Zalizniak measurement and paradigm citations, plus the sentence row notes, manifest row notes, parent lane notes and the audition items; immutable evidence logs stay unrewritten with the correction pointer in the notes"
+  - "p34 re-baked on the current engine kokoro-ru-v2 dima with an asserted engine-IPA stress proof, qa-asr PASS on the shipped bytes, words sidecar re-timed, and the lane gate battery logged in state/evidence/FIX-RU-CANARY-P34-PHRASE-005/gates.log"
+  - "OPEN until closed by the owner ear-gate: single p34 card at http://127.0.0.1:8793/ (unit lts-canary-p3436); close ONLY on a good verdict with no defect comment (👍+comment = rejection); engines are never re-rounded on rejection — content changes only under a fresh owner directive"
+  required_for_desktop_1_0: false
+
 - id: APP-SPLIT-003K
   milestone: M11
   priority: P2
@@ -6041,6 +6056,7 @@ execution_scope:
   - FIX-M10-RU-ADDENDUM4-RESIDUE-001
   - FIX-RU-STRESS-STOIT-COST-002
   - FIX-M1-CANARY-P34-P36-001
+  - FIX-RU-CANARY-P34-PHRASE-005
   - CONTENT-SUPPLY-JA-003
   - CONTENT-SUPPLY-RU-003
   - APP-SPLIT-003J
