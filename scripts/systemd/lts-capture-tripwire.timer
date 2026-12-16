@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the LTS capture-harness tripwire nightly
+
+[Timer]
+# 04:35 local, clear of the 04:15 game-dev backup window; Persistent=true so a
+# laptop/desktop that was off overnight still runs the missed capture.
+OnCalendar=*-*-* 04:35:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

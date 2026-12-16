@@ -1,0 +1,23 @@
+[Unit]
+Description=LTS capture tripwire — scheduled path/visual capture-harness gate
+# WHY: scripts/path-motion-capture.mjs sat red at pristine main for ~3 weeks
+# because nothing outside a human card ran it. This unit is what runs it.
+# Kept OFF .github/workflows/ci.yml on purpose: headless Chrome + a built
+# lts-serve is minutes of work per commit, and that cost trade is the owner's.
+
+[Service]
+Type=oneshot
+# %h is the installing user's home, so the unit works for anyone whose checkout
+# sits at ~/game-dev/LTS. Anywhere else: `systemctl --user edit
+# lts-capture-tripwire.service` and override WorkingDirectory/ExecStart.
+WorkingDirectory=%h/game-dev/LTS
+ExecStart=%h/game-dev/LTS/scripts/capture-tripwire.sh
+# pnpm + cargo build of the pinned commit, then three sequential headless
+# Chrome captures (the script caps each at 900s itself).
+TimeoutStartSec=3600
+# Polite: a nightly tripwire must not out-prioritise a lane's cargo build.
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+# The script needs the user's browser + D-Bus-free headless Chrome only; no
+# DISPLAY (unlike lts-preview-update, it never touches the desktop session).
