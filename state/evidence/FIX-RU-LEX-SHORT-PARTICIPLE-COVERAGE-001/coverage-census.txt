@@ -1,0 +1,15 @@
+{
+  "base_ref": "002e6fc2",
+  "credited_at_base": 72765,
+  "credited_now": 72568,
+  "surfaces_dropped_by_scope_repair_still_uncredited": 197,
+  "learner_text_token_types": 2444,
+  "stranded_in_learner_text": 0,
+  "learner_text_tokens_credited_now": 1662,
+  "learner_text_tokens_credited_now_pct": 68.0
+}
+  probe сломан: credited_now=True in_dropped=False
+  probe сломана: credited_now=True in_dropped=False
+  probe сломано: credited_now=True in_dropped=False
+  probe сломаны: credited_now=True in_dropped=False
+  probe сломать: credited_now=True in_dropped=False

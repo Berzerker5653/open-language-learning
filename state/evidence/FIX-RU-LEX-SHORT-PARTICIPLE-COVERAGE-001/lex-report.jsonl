@@ -1,0 +1,1 @@
+{"id": "ru.lex.instructions.slomat", "text": "слома́ть", "feed": "сломать", "result": "pass@ru_RU-ruslan-medium", "tried": [{"voice": "ru_RU-ruslan-medium", "heard": "сломать.", "ratio": 1.0, "sec": 0.57, "cap": false, "normalize": "loudness normalized, gain 0.70x to active rms 0.15, peak ceiling 0.70"}]}
