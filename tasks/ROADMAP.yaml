@@ -5905,12 +5905,58 @@ tasks:
   - the disposition (row fix or lemma-scoped VERIFIED sidecar with dictionary citation) is justified in evidence against the pinned zalizniak-2010 checkout and the audio dependency is measured and stated
   - a CI schemas run carrying the fix shows the stress-gate step succeeding and the steps behind it executing, step table banked with the run id
   required_for_desktop_1_0: false
+- id: FIX-RU-SUP4-BRUISE-FORMS-001
+  milestone: M12
+  priority: P1
+  title: repair the ru4 bruise noun row whose forms list carried the homograph verb paradigm, and make derive-ru-forms.py refuse a POS-contradicting paradigm
+  dependencies:
+  - FIX-RU-STRESS-SUP4-BRUISE-001
+  read_first:
+  - state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/write-up.md
+  - state/evidence/FIX-RU-STRESS-SUP4-BRUISE-001/adjudication.md
+  acceptance:
+  - the row's forms list is noun-paradigm only and every retained surface has a dictionary-attested noun parse (predictive parses refused)
+  - scripts/derive-ru-forms.py refuses a top parse whose POS class contradicts the row's declared part_of_speech, and the guard is measured drift-neutral on committed content
+  - a whole-ru-lexicon census of the same contamination class is banked with counters plus per-row detail, and a follow-up card exists for every class this card cannot repair on its own authority
+  - the ru lane gate set plus the stress-paradigm sidecar test exit 0, and the media and audio impact is measured from the generator rather than assumed
+  required_for_desktop_1_0: false
+- id: FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001
+  milestone: M12
+  priority: P2
+  title: adjudicate five ru lexicon rows whose POS label, reading and forms list contradict each other (zamer, dorogoy, ustav, otliv, petlya)
+  dependencies:
+  - FIX-RU-SUP4-BRUISE-FORMS-001
+  read_first:
+  - state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/write-up.md
+  - state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/sweep-findings.json
+  acceptance:
+  - each row's declared POS, reading and forms list agree with each other and with a dictionary citation, and each row stays status draft
+  - any reading change is adjudicated against the vendored Zalizniak-2010 table at its pinned checkout and re-bakes its clip with the manifest sha and ASR re-gate; a forms-only change states zero audio impact with the measurement
+  - the ru lane gate set exits 0 and the forms-contamination sweep counters drop by exactly the rows repaired
+  required_for_desktop_1_0: false
+- id: FIX-RU-LEX-PRTF-LEXEME-SCOPE-001
+  milestone: M12
+  priority: P2
+  title: decide and enforce what surfaces a participle-adjective ru row may credit in forms, since 19 such rows currently credit their source verb's finite paradigm
+  dependencies:
+  - FIX-RU-SUP4-BRUISE-FORMS-001
+  read_first:
+  - state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/write-up.md
+  - state/evidence/FIX-RU-SUP4-BRUISE-FORMS-001/sweep-findings.json
+  acceptance:
+  - the lexeme-scope policy is written down where the next content author reads it and implemented as a deterministic filter in scripts/derive-ru-forms.py
+  - the 19 participle-adjective rows match the policy and derive-ru-forms.py --check is green against the new rule (content and generator agree)
+  - the ru lane gate set including the writing-practice inflected-forms pin exits 0 and the sweep counters are re-banked
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-SUP4-BRUISE-FORMS-001
+  - FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001
+  - FIX-RU-LEX-PRTF-LEXEME-SCOPE-001
   - FIX-ERROR-TEXT-HOME-001
   - FIX-TOUCH-HOVER-LATCH-001
   - FIX-CI-DRIFT-GUARD-001
