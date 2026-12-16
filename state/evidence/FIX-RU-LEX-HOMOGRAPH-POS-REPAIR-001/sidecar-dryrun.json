@@ -1,0 +1,32 @@
+{
+  "retired": {
+    "token": "у́став",
+    "lemma": "*",
+    "source": "gramota.ru (существительное устав: и.п. у́став, р.п. уста́ва)",
+    "url": "https://gramota.ru/poisk?query=устав&mode=all",
+    "checked_at": "2026-11-30",
+    "note": "RUN 5 row fix licensed (token path — the vendored table carries no noun-устав paradigm at all): gramota noun paradigm marks и.п. `у́став`; RUN 4 adjudicated the NOUN charter sense (gloss 'charter, statute'; old forms were the устать participle mess). Sense note: noun only — the adverbial participle устав (устать) is a different lexeme."
+  },
+  "retire_token_placement": 1,
+  "retire_proof_token_unserved_in_pack": [],
+  "added": [
+    {
+      "token": "заме́р",
+      "lemma": "замереть",
+      "source": "Zalizniak-2010 6th ed. grammatical dict (gramdict/zalizniak-2010, checkout c39322c — the vendored table's own provenance): noun head Нарицательные/Р.txt:511 `заме́р м 1a` is the only placement the table prints for base `замер` (positions [4]); homograph head the gate derives: Глаголы/Ь.txt:11790 `замере́ть св нп 9b/c① △ _прич. прош._ за́ме́рший ◑II(замира́ть)`",
+      "url": "https://raw.githubusercontent.com/gramdict/zalizniak-2010/c39322c/dictionary/%D0%9D%D0%B0%D1%80%D0%B8%D1%86%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5/%D0%A0.txt",
+      "checked_at": "2026-12-16",
+      "note": "FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 (board t_670a6543): ru.lex.synthesis4.zamer is a noun row; The row teaches the NOUN (gloss 'measurement'; the pack's own sentence ru.sent.b2.u522 'Это замер.'/'This is a measurement.'; unit 520-synthesis4-01's noun field) and its forms[] are the noun paradigm. pymorphy3 2.0.6 top-parses the primary surface 'замер' as VERB,perf,intr masc,sing,past of замереть (score 0.5) over the two noun parses (0.25 each), so the gate attributes the reading to the verb head and calls the dictionary's own noun placement a wrong-lexeme reading. The verb past masculine of замереть is stem-stressed (за́мер, the table prints the past participle за́ме́рший at the same line) — i.e. the verb does NOT claim this end-stressed placement at all; the placement belongs to the noun head and to nothing else. --explain 'заме́р' --lemma 'замер' = CORROBORATED. Lemma-scoped to замереть: licenses ONLY this taught-lexeme attribution of the surface; any other lexeme claiming placement [4] still goes VIOLATION, and the token path never fires lemma-scoped rows (lemma is None there). Audio: the reading CHANGED on this card, so the drill clip was re-baked on the adjudicated placement (media/manifest.jsonl row re-pinned, ASR-gated)."
+    },
+    {
+      "token": "уста́в",
+      "lemma": "устать",
+      "source": "Zalizniak-2010 6th ed. grammatical dict (gramdict/zalizniak-2010, checkout c39322c — the vendored table's own provenance): noun head Нарицательные/В.txt:52 `уста́в м 1a` is the only placement the table prints for base `устав` (positions [4]); homograph head the gate derives: Глаголы/Ь.txt:10050 `уста́ть св нп 15a ◑III`",
+      "url": "https://raw.githubusercontent.com/gramdict/zalizniak-2010/c39322c/dictionary/%D0%9D%D0%B0%D1%80%D0%B8%D1%86%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5/%D0%92.txt",
+      "checked_at": "2026-12-16",
+      "note": "FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 (board t_670a6543): ru.lex.critical3.ustav is a noun row; The row teaches the NOUN (gloss 'charter, statute'; unit 476-critical3-07's noun field) and its forms[] are the noun paradigm. pymorphy3 2.0.6 top-parses 'устав' as GRND,perf,intr past of устать (score 0.5) over the two noun parses (0.333/0.167), so the gate attributes the reading to устать's gerund and calls the dictionary's own noun placement a wrong-lexeme reading. The gerund is a different lexeme from the taught noun — and it is precisely the lexeme whose participle/past paradigm this row wrongly carried before this card. --explain 'уста́в' --lemma 'устав' = CORROBORATED. This licence REPLACES the retired `у́став` (lemma '*') row whose gramota quote the pinned dictionary contradicts. Lemma-scoped to устать: licenses ONLY this taught-lexeme attribution of the surface; any other lexeme claiming placement [4] still goes VIOLATION, and the token path never fires lemma-scoped rows (lemma is None there). Audio: the reading CHANGED on this card, so the drill clip was re-baked on the adjudicated placement (media/manifest.jsonl row re-pinned, ASR-gated)."
+    }
+  ],
+  "rows_before": 57,
+  "rows_after": 58
+}

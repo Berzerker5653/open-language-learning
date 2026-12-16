@@ -1,0 +1,2 @@
+ru.lex.synthesis4.zamer
+ru.lex.critical3.ustav

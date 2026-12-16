@@ -1,0 +1,32 @@
+[
+ {
+  "file": "ru.lex.critical3.ustav__kokoro-dima.wav",
+  "seconds": 1.65,
+  "cap": 1.45,
+  "pass": false,
+  "stage": "duration",
+  "reasons": [
+   "duration-suspect (1.65s > 1.45s cap)"
+  ]
+ },
+ {
+  "file": "ru.lex.critical3.ustav__kokoro-masha.wav",
+  "seconds": 1.75,
+  "cap": 1.45,
+  "pass": false,
+  "stage": "duration",
+  "reasons": [
+   "duration-suspect (1.75s > 1.45s cap)"
+  ]
+ },
+ {
+  "file": "ru.lex.critical3.ustav__kokoro-sveta.wav",
+  "seconds": 1.675,
+  "cap": 1.45,
+  "pass": false,
+  "stage": "duration",
+  "reasons": [
+   "duration-suspect (1.68s > 1.45s cap)"
+  ]
+ }
+]

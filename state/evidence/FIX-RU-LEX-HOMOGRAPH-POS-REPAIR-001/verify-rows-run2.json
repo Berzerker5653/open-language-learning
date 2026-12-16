@@ -1,0 +1,625 @@
+{
+ "card": "FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001",
+ "rows_verified": 78,
+ "n_checks": 78,
+ "failures": [],
+ "findings": [
+  {
+   "surface": "устал",
+   "used_in": "languages/ru-RU/sentences/entries.jsonl",
+   "normal_forms": [
+    "усталый",
+    "устать"
+   ],
+   "classification": "foreign-lexeme surface evicted from this row; pre-existing vocab-coverage gap, owned by FIX-RU-VOCAB-COVERAGE-001 (board t_ac13f253)"
+  }
+ ],
+ "checks": [
+  {
+   "check": "ru.lex.critical3.ustav: every surface is a form of устав in class noun",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.critical3.ustav: forms[] == dictionary lexeme paradigm of устав",
+   "ok": true,
+   "detail": {
+    "stored_only": [],
+    "lexeme_only": []
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: gender matches the dictionary parse",
+   "ok": true,
+   "detail": {
+    "parse": "masc",
+    "row": "masculine"
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: status is draft",
+   "ok": true,
+   "detail": "draft"
+  },
+  {
+   "check": "ru.lex.critical3.ustav: provenance names the card",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.critical3.ustav: POS matches the adjudication",
+   "ok": true,
+   "detail": "noun"
+  },
+  {
+   "check": "ru.lex.critical3.ustav: exactly one reading",
+   "ok": true,
+   "detail": [
+    {
+     "text": "уста́в",
+     "script": "cyrillic"
+    }
+   ]
+  },
+  {
+   "check": "ru.lex.critical3.ustav: reading placement 4 is table-attested under head устав",
+   "ok": true,
+   "detail": {
+    "placements": [
+     [
+      4
+     ]
+    ],
+    "heads": [
+     "устав"
+    ]
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: reading base == primary base",
+   "ok": true,
+   "detail": {
+    "reading": "уста́в",
+    "primary": "устав"
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: has a media manifest row",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.critical3.ustav: wav sha == manifest sha",
+   "ok": true,
+   "detail": {
+    "wav": "0f4bba929e76af273fcb39389984c7936fff5d5cfcb03f608917c8838018f2ce",
+    "manifest": "0f4bba929e76af273fcb39389984c7936fff5d5cfcb03f608917c8838018f2ce"
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: manifest text == adjudicated reading (rebaked)",
+   "ok": true,
+   "detail": {
+    "manifest": "уста́в",
+    "row": "уста́в"
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: wav really changed against the pre-lane baseline",
+   "ok": true,
+   "detail": {
+    "before": "9b63a502a6719ac4fbc7fded21cfb4f548a8e61a4d05bebe0a6c51533303e852"
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: pre-lane clip carried the reading this card replaced",
+   "ok": true,
+   "detail": {
+    "head_text": "у́став",
+    "now": "уста́в"
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: word timings time the manifest text monotonically",
+   "ok": true,
+   "detail": {
+    "tokens": [
+     "уста́в"
+    ],
+    "manifest_text": "уста́в",
+    "seconds": 0.88
+   }
+  },
+  {
+   "check": "ru.lex.critical3.ustav: no deleted surface of the TAUGHT lexeme is stranded in learner text",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.critical3.ustav: foreign-lexeme stranding recorded as a finding for FIX-RU-VOCAB-COVERAGE-001 (board t_ac13f253)",
+   "ok": true,
+   "detail": [
+    {
+     "surface": "устал",
+     "used_in": "languages/ru-RU/sentences/entries.jsonl",
+     "normal_forms": [
+      "усталый",
+      "устать"
+     ],
+     "classification": "foreign-lexeme surface evicted from this row; pre-existing vocab-coverage gap, owned by FIX-RU-VOCAB-COVERAGE-001 (board t_ac13f253)"
+    }
+   ]
+  },
+  {
+   "check": "ru.lex.sci.otliv: every surface is a form of отлив in class noun",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.sci.otliv: forms[] == dictionary lexeme paradigm of отлив",
+   "ok": true,
+   "detail": {
+    "stored_only": [],
+    "lexeme_only": []
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: gender matches the dictionary parse",
+   "ok": true,
+   "detail": {
+    "parse": "masc",
+    "row": "masculine"
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: status is draft",
+   "ok": true,
+   "detail": "draft"
+  },
+  {
+   "check": "ru.lex.sci.otliv: provenance names the card",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.sci.otliv: POS matches the adjudication",
+   "ok": true,
+   "detail": "noun"
+  },
+  {
+   "check": "ru.lex.sci.otliv: exactly one reading",
+   "ok": true,
+   "detail": [
+    {
+     "text": "отли́в"
+    }
+   ]
+  },
+  {
+   "check": "ru.lex.sci.otliv: reading placement 4 is table-attested under head отлив",
+   "ok": true,
+   "detail": {
+    "placements": [
+     [
+      4
+     ]
+    ],
+    "heads": [
+     "отлив",
+     "отливный"
+    ]
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: reading base == primary base",
+   "ok": true,
+   "detail": {
+    "reading": "отли́в",
+    "primary": "отлив"
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: has a media manifest row",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.sci.otliv: wav sha == manifest sha",
+   "ok": true,
+   "detail": {
+    "wav": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a",
+    "manifest": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a"
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: audio untouched (wav sha == pre-lane baseline)",
+   "ok": true,
+   "detail": {
+    "wav": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a",
+    "baseline": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a"
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: manifest row untouched (sha + text)",
+   "ok": true,
+   "detail": {
+    "manifest": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a",
+    "baseline": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a",
+    "text": "отлив",
+    "head_text": "отлив"
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: word timings time the manifest text monotonically",
+   "ok": true,
+   "detail": {
+    "tokens": [
+     "отлив"
+    ],
+    "manifest_text": "отлив",
+    "seconds": 0.43
+   }
+  },
+  {
+   "check": "ru.lex.sci.otliv: no deleted surface of the TAUGHT lexeme is stranded in learner text",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.study2.petlya: every surface is a form of петля in class noun",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.study2.petlya: forms[] == dictionary lexeme paradigm of петля",
+   "ok": true,
+   "detail": {
+    "stored_only": [],
+    "lexeme_only": []
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: gender matches the dictionary parse",
+   "ok": true,
+   "detail": {
+    "parse": "femn",
+    "row": "feminine"
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: status is draft",
+   "ok": true,
+   "detail": "draft"
+  },
+  {
+   "check": "ru.lex.study2.petlya: provenance names the card",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.study2.petlya: POS matches the adjudication",
+   "ok": true,
+   "detail": "noun"
+  },
+  {
+   "check": "ru.lex.study2.petlya: exactly one reading",
+   "ok": true,
+   "detail": [
+    {
+     "text": "пе́тля"
+    }
+   ]
+  },
+  {
+   "check": "ru.lex.study2.petlya: reading placement 2 is table-attested under head петля",
+   "ok": true,
+   "detail": {
+    "placements": [
+     [
+      2
+     ],
+     [
+      5
+     ]
+    ],
+    "heads": [
+     "петля"
+    ]
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: reading base == primary base",
+   "ok": true,
+   "detail": {
+    "reading": "пе́тля",
+    "primary": "петля"
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: has a media manifest row",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.study2.petlya: wav sha == manifest sha",
+   "ok": true,
+   "detail": {
+    "wav": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7",
+    "manifest": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7"
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: audio untouched (wav sha == pre-lane baseline)",
+   "ok": true,
+   "detail": {
+    "wav": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7",
+    "baseline": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7"
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: manifest row untouched (sha + text)",
+   "ok": true,
+   "detail": {
+    "manifest": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7",
+    "baseline": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7",
+    "text": "петля",
+    "head_text": "петля"
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: word timings time the manifest text monotonically",
+   "ok": true,
+   "detail": {
+    "tokens": [
+     "петля"
+    ],
+    "manifest_text": "петля",
+    "seconds": 0.72
+   }
+  },
+  {
+   "check": "ru.lex.study2.petlya: no deleted surface of the TAUGHT lexeme is stranded in learner text",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: every surface is a form of замер in class noun",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: forms[] == dictionary lexeme paradigm of замер",
+   "ok": true,
+   "detail": {
+    "stored_only": [],
+    "lexeme_only": []
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: gender matches the dictionary parse",
+   "ok": true,
+   "detail": {
+    "parse": "masc",
+    "row": "masculine"
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: status is draft",
+   "ok": true,
+   "detail": "draft"
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: provenance names the card",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: POS matches the adjudication",
+   "ok": true,
+   "detail": "noun"
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: exactly one reading",
+   "ok": true,
+   "detail": [
+    {
+     "text": "заме́р",
+     "script": "cyrillic"
+    }
+   ]
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: reading placement 4 is table-attested under head замер",
+   "ok": true,
+   "detail": {
+    "placements": [
+     [
+      4
+     ]
+    ],
+    "heads": [
+     "замер"
+    ]
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: reading base == primary base",
+   "ok": true,
+   "detail": {
+    "reading": "заме́р",
+    "primary": "замер"
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: has a media manifest row",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: wav sha == manifest sha",
+   "ok": true,
+   "detail": {
+    "wav": "0a5e2de38d85b6acc369a8bab74842506eed75cd8faee278e738537399a60085",
+    "manifest": "0a5e2de38d85b6acc369a8bab74842506eed75cd8faee278e738537399a60085"
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: manifest text == adjudicated reading (rebaked)",
+   "ok": true,
+   "detail": {
+    "manifest": "заме́р",
+    "row": "заме́р"
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: wav really changed against the pre-lane baseline",
+   "ok": true,
+   "detail": {
+    "before": "19df44d811311b05beec258852d7ae81991a752f6b82ebd5d6dd67add6027595"
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: pre-lane clip carried the reading this card replaced",
+   "ok": true,
+   "detail": {
+    "head_text": "замере́",
+    "now": "заме́р"
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: word timings time the manifest text monotonically",
+   "ok": true,
+   "detail": {
+    "tokens": [
+     "заме́р"
+    ],
+    "manifest_text": "заме́р",
+    "seconds": 1.04
+   }
+  },
+  {
+   "check": "ru.lex.synthesis4.zamer: no deleted surface of the TAUGHT lexeme is stranded in learner text",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: every surface is a form of дорогой in class adjective",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: forms[] == dictionary lexeme paradigm of дорогой",
+   "ok": true,
+   "detail": {
+    "stored_only": [],
+    "lexeme_only": []
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: gender matches the dictionary parse",
+   "ok": true,
+   "detail": {
+    "parse": "masc",
+    "row": "masculine"
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: status is draft",
+   "ok": true,
+   "detail": "draft"
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: provenance names the card",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: POS matches the adjudication",
+   "ok": true,
+   "detail": "adjective"
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: exactly one reading",
+   "ok": true,
+   "detail": [
+    {
+     "text": "дорого́й",
+     "script": "cyrillic"
+    }
+   ]
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: reading placement 6 is table-attested under head дорогой",
+   "ok": true,
+   "detail": {
+    "placements": [
+     [
+      4
+     ],
+     [
+      6
+     ]
+    ],
+    "heads": [
+     "дорогой",
+     "недорогой"
+    ]
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: reading base == primary base",
+   "ok": true,
+   "detail": {
+    "reading": "дорого́й",
+    "primary": "дорогой"
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: has a media manifest row",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: wav sha == manifest sha",
+   "ok": true,
+   "detail": {
+    "wav": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f",
+    "manifest": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f"
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: audio untouched (wav sha == pre-lane baseline)",
+   "ok": true,
+   "detail": {
+    "wav": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f",
+    "baseline": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f"
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: manifest row untouched (sha + text)",
+   "ok": true,
+   "detail": {
+    "manifest": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f",
+    "baseline": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f",
+    "text": "дорого́й",
+    "head_text": "дорого́й"
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: word timings time the manifest text monotonically",
+   "ok": true,
+   "detail": {
+    "tokens": [
+     "дорого́й"
+    ],
+    "manifest_text": "дорого́й",
+    "seconds": 0.43
+   }
+  },
+  {
+   "check": "ru.lex.shopping.dorogoy: no deleted surface of the TAUGHT lexeme is stranded in learner text",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

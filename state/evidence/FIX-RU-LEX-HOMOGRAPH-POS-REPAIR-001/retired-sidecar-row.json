@@ -1,0 +1,8 @@
+{
+  "token": "у́став",
+  "lemma": "*",
+  "source": "gramota.ru (существительное устав: и.п. у́став, р.п. уста́ва)",
+  "url": "https://gramota.ru/poisk?query=устав&mode=all",
+  "checked_at": "2026-11-30",
+  "note": "RUN 5 row fix licensed (token path — the vendored table carries no noun-устав paradigm at all): gramota noun paradigm marks и.п. `у́став`; RUN 4 adjudicated the NOUN charter sense (gloss 'charter, statute'; old forms were the устать participle mess). Sense note: noun only — the adverbial participle устав (устать) is a different lexeme."
+}

@@ -1,0 +1,720 @@
+{
+  "stats": {
+    "rows_total": 4651,
+    "rows_multi_form": 4406,
+    "A_top_parse_pos_mismatch": 6,
+    "A_mismatch_and_no_compatible_parse": 0,
+    "B_rows_with_pos_impossible_surface": 19,
+    "B_noun_rows_with_verb_only_surfaces": 0,
+    "B_verb_rows_with_noun_only_surfaces": 0,
+    "B_other_pos_foreign_surfaces": 19,
+    "B_impossible_surface_count": 342
+  },
+  "findings": [
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/argue4.jsonl",
+      "line": 26,
+      "id": "ru.lex.argue4.vveshennyy",
+      "declared_pos": "adjective",
+      "primary": "взвешенный",
+      "gloss_en": [
+        "balanced, weighed"
+      ],
+      "readings": [
+        "взве́шенный"
+      ],
+      "n_forms": 46,
+      "n_impossible": 18,
+      "impossible_sample": [
+        "взвесил",
+        "взвесила",
+        "взвесили",
+        "взвесило",
+        "взвесим",
+        "взвесимте",
+        "взвесит",
+        "взвесите",
+        "взвесить",
+        "взвесишь",
+        "взвесь",
+        "взвесьте"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "NOUN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/argue4.jsonl",
+      "line": 28,
+      "id": "ru.lex.argue4.produmannyy",
+      "declared_pos": "adjective",
+      "primary": "продуманный",
+      "gloss_en": [
+        "well-thought-out"
+      ],
+      "readings": [
+        "проду́манный"
+      ],
+      "n_forms": 46,
+      "n_impossible": 18,
+      "impossible_sample": [
+        "продумаем",
+        "продумаемте",
+        "продумает",
+        "продумаете",
+        "продумаешь",
+        "продумай",
+        "продумайте",
+        "продумал",
+        "продумала",
+        "продумали",
+        "продумало",
+        "продуман"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/critical2.jsonl",
+      "line": 16,
+      "id": "ru.lex.critical2.sderzhannyy",
+      "declared_pos": "adjective",
+      "primary": "сдержанный",
+      "gloss_en": [
+        "restrained"
+      ],
+      "readings": [
+        "сде́ржанный"
+      ],
+      "n_forms": 45,
+      "n_impossible": 16,
+      "impossible_sample": [
+        "сдержал",
+        "сдержала",
+        "сдержали",
+        "сдержало",
+        "сдержана",
+        "сдержано",
+        "сдержаны",
+        "сдержат",
+        "сдержать",
+        "сдержи",
+        "сдержим",
+        "сдержимте"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/critical3.jsonl",
+      "line": 32,
+      "id": "ru.lex.critical3.podozrevaemyy",
+      "declared_pos": "adjective",
+      "primary": "подозреваемый",
+      "gloss_en": [
+        "suspect"
+      ],
+      "readings": [
+        "подозрева́емый"
+      ],
+      "n_forms": 58,
+      "n_impossible": 16,
+      "impossible_sample": [
+        "подозреваем",
+        "подозреваема",
+        "подозреваемо",
+        "подозреваемы",
+        "подозревает",
+        "подозреваете",
+        "подозреваешь",
+        "подозревай",
+        "подозревайте",
+        "подозревал",
+        "подозревала",
+        "подозревали"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/critical3.jsonl",
+      "line": 33,
+      "id": "ru.lex.critical3.obvinyaemyy",
+      "declared_pos": "adjective",
+      "primary": "обвиняемый",
+      "gloss_en": [
+        "defendant"
+      ],
+      "readings": [
+        "обвиня́емый"
+      ],
+      "n_forms": 58,
+      "n_impossible": 16,
+      "impossible_sample": [
+        "обвиняем",
+        "обвиняема",
+        "обвиняемо",
+        "обвиняемы",
+        "обвиняет",
+        "обвиняете",
+        "обвиняешь",
+        "обвиняй",
+        "обвиняйте",
+        "обвинял",
+        "обвиняла",
+        "обвиняли"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/instructions.jsonl",
+      "line": 13,
+      "id": "ru.lex.instructions.slomannyi",
+      "declared_pos": "adjective",
+      "primary": "сломанный",
+      "gloss_en": [
+        "broken"
+      ],
+      "readings": [
+        "сло́манный"
+      ],
+      "n_forms": 46,
+      "n_impossible": 18,
+      "impossible_sample": [
+        "сломаем",
+        "сломаемте",
+        "сломает",
+        "сломаете",
+        "сломаешь",
+        "сломай",
+        "сломайте",
+        "сломал",
+        "сломала",
+        "сломали",
+        "сломало",
+        "сломан"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/neg3.jsonl",
+      "line": 40,
+      "id": "ru.lex.neg.obyazyvayushchiy",
+      "declared_pos": "adjective",
+      "primary": "обязывающий",
+      "gloss_en": [
+        "binding"
+      ],
+      "readings": [
+        "обязыва́ющий"
+      ],
+      "n_forms": 96,
+      "n_impossible": 27,
+      "impossible_sample": [
+        "обязуем",
+        "обязуема",
+        "обязуемо",
+        "обязуемы",
+        "обязует",
+        "обязуете",
+        "обязуешь",
+        "обязуй",
+        "обязуйте",
+        "обязую",
+        "обязуют",
+        "обязываем"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/neg4.jsonl",
+      "line": 5,
+      "id": "ru.lex.neg.utochnyayushchiy",
+      "declared_pos": "adjective",
+      "primary": "уточняющий",
+      "gloss_en": [
+        "clarifying"
+      ],
+      "readings": [
+        "уточня́ющий"
+      ],
+      "n_forms": 58,
+      "n_impossible": 16,
+      "impossible_sample": [
+        "уточняем",
+        "уточняема",
+        "уточняемо",
+        "уточняемы",
+        "уточняет",
+        "уточняете",
+        "уточняешь",
+        "уточняй",
+        "уточняйте",
+        "уточнял",
+        "уточняла",
+        "уточняли"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/neg4.jsonl",
+      "line": 15,
+      "id": "ru.lex.neg.obobshchayushchiy",
+      "declared_pos": "adjective",
+      "primary": "обобщающий",
+      "gloss_en": [
+        "generalizing"
+      ],
+      "readings": [
+        "обобща́ющий"
+      ],
+      "n_forms": 58,
+      "n_impossible": 16,
+      "impossible_sample": [
+        "обобщаем",
+        "обобщаема",
+        "обобщаемо",
+        "обобщаемы",
+        "обобщает",
+        "обобщаете",
+        "обобщаешь",
+        "обобщай",
+        "обобщайте",
+        "обобщал",
+        "обобщала",
+        "обобщали"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/prof.jsonl",
+      "line": 32,
+      "id": "ru.lex.prof.zaverennyy",
+      "declared_pos": "adjective",
+      "primary": "заверенный",
+      "gloss_en": [
+        "certified"
+      ],
+      "readings": [
+        "заве́ренный"
+      ],
+      "n_forms": 47,
+      "n_impossible": 18,
+      "impossible_sample": [
+        "заверен",
+        "заверена",
+        "заверено",
+        "заверены",
+        "заверил",
+        "заверила",
+        "заверили",
+        "заверило",
+        "заверим",
+        "заверимте",
+        "заверит",
+        "заверите"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/prof3.jsonl",
+      "line": 6,
+      "id": "ru.lex.prof.utverzhdennyy",
+      "declared_pos": "adjective",
+      "primary": "утверждённый",
+      "gloss_en": [
+        "approved"
+      ],
+      "readings": [
+        "утверждённый"
+      ],
+      "n_forms": 45,
+      "n_impossible": 17,
+      "impossible_sample": [
+        "утверди",
+        "утвердил",
+        "утвердила",
+        "утвердили",
+        "утвердило",
+        "утвердим",
+        "утвердимте",
+        "утвердит",
+        "утвердите",
+        "утвердить",
+        "утвердишь",
+        "утвердят"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/prof3.jsonl",
+      "line": 7,
+      "id": "ru.lex.prof.soglasovannyy",
+      "declared_pos": "adjective",
+      "primary": "согласованный",
+      "gloss_en": [
+        "agreed, approved"
+      ],
+      "readings": [
+        "согласо́ванный"
+      ],
+      "n_forms": 46,
+      "n_impossible": 17,
+      "impossible_sample": [
+        "согласовал",
+        "согласовала",
+        "согласовали",
+        "согласовало",
+        "согласован",
+        "согласована",
+        "согласовано",
+        "согласованы",
+        "согласовать",
+        "согласуемте",
+        "согласует",
+        "согласуете"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/prof4.jsonl",
+      "line": 33,
+      "id": "ru.lex.prof.trudoustroennyy",
+      "declared_pos": "adjective",
+      "primary": "трудоустроенный",
+      "gloss_en": [
+        "employed"
+      ],
+      "readings": [
+        "трудоустро́енный"
+      ],
+      "n_forms": 46,
+      "n_impossible": 18,
+      "impossible_sample": [
+        "трудоустроен",
+        "трудоустроена",
+        "трудоустроено",
+        "трудоустроены",
+        "трудоустроил",
+        "трудоустроила",
+        "трудоустроили",
+        "трудоустроило",
+        "трудоустроим",
+        "трудоустроимте",
+        "трудоустроит",
+        "трудоустроите"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/sci.jsonl",
+      "line": 11,
+      "id": "ru.lex.sci.vozobnovlyaemyy",
+      "declared_pos": "adjective",
+      "primary": "возобновляемый",
+      "gloss_en": [
+        "renewable"
+      ],
+      "readings": [
+        "возобновля́емый"
+      ],
+      "n_forms": 58,
+      "n_impossible": 16,
+      "impossible_sample": [
+        "возобновляем",
+        "возобновляема",
+        "возобновляемо",
+        "возобновляемы",
+        "возобновляет",
+        "возобновляете",
+        "возобновляешь",
+        "возобновляй",
+        "возобновляйте",
+        "возобновлял",
+        "возобновляла",
+        "возобновляли"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/sci4.jsonl",
+      "line": 27,
+      "id": "ru.lex.sci.garantirovannyy",
+      "declared_pos": "adjective",
+      "primary": "гарантированный",
+      "gloss_en": [
+        "guaranteed"
+      ],
+      "readings": [
+        "гаранти́рованный"
+      ],
+      "n_forms": 76,
+      "n_impossible": 20,
+      "impossible_sample": [
+        "гарантировал",
+        "гарантировала",
+        "гарантировали",
+        "гарантировало",
+        "гарантирована",
+        "гарантировано",
+        "гарантированы",
+        "гарантировать",
+        "гарантируем",
+        "гарантируема",
+        "гарантируемо",
+        "гарантируемте"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/soc2.jsonl",
+      "line": 16,
+      "id": "ru.lex.soc.obespechennyy",
+      "declared_pos": "adjective",
+      "primary": "обеспеченный",
+      "gloss_en": [
+        "well-off, provided for"
+      ],
+      "readings": [
+        "обеспе́ченный"
+      ],
+      "n_forms": 46,
+      "n_impossible": 18,
+      "impossible_sample": [
+        "обеспечат",
+        "обеспечен",
+        "обеспечена",
+        "обеспечено",
+        "обеспечены",
+        "обеспечил",
+        "обеспечила",
+        "обеспечили",
+        "обеспечило",
+        "обеспечим",
+        "обеспечимте",
+        "обеспечит"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/soc2.jsonl",
+      "line": 37,
+      "id": "ru.lex.soc.centralizovannyy",
+      "declared_pos": "adjective",
+      "primary": "централизованный",
+      "gloss_en": [
+        "centralized"
+      ],
+      "readings": [
+        "централизо́ванный"
+      ],
+      "n_forms": 76,
+      "n_impossible": 20,
+      "impossible_sample": [
+        "централизовал",
+        "централизовала",
+        "централизовали",
+        "централизовало",
+        "централизована",
+        "централизовано",
+        "централизованы",
+        "централизовать",
+        "централизуем",
+        "централизуема",
+        "централизуемо",
+        "централизуемте"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/soc3.jsonl",
+      "line": 27,
+      "id": "ru.lex.soc.zasekrechennyy",
+      "declared_pos": "adjective",
+      "primary": "засекреченный",
+      "gloss_en": [
+        "classified"
+      ],
+      "readings": [
+        "засе́креченный"
+      ],
+      "n_forms": 45,
+      "n_impossible": 17,
+      "impossible_sample": [
+        "засекретил",
+        "засекретила",
+        "засекретили",
+        "засекретило",
+        "засекретим",
+        "засекретит",
+        "засекретите",
+        "засекретить",
+        "засекретишь",
+        "засекреть",
+        "засекретьте",
+        "засекретят"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    },
+    {
+      "direction": "other_pos_foreign_surfaces",
+      "file": "languages/ru-RU/lexicon/soc4.jsonl",
+      "line": 31,
+      "id": "ru.lex.soc.primirimyy",
+      "declared_pos": "adjective",
+      "primary": "примиримый",
+      "gloss_en": [
+        "reconcilable"
+      ],
+      "readings": [
+        "прими́римый"
+      ],
+      "n_forms": 75,
+      "n_impossible": 20,
+      "impossible_sample": [
+        "примирена",
+        "примирено",
+        "примирены",
+        "примири",
+        "примирил",
+        "примирила",
+        "примирили",
+        "примирило",
+        "примирим",
+        "примирима",
+        "примиримо",
+        "примиримы"
+      ],
+      "impossible_poses": [
+        "INFN",
+        "NOUN",
+        "PRTS",
+        "VERB"
+      ],
+      "top_parse_pos": "PRTF",
+      "primary_has_compatible_parse": true
+    }
+  ]
+}

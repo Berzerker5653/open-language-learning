@@ -1,0 +1,7 @@
+{"stage": "g2p", "word": "уста́в", "ipa": "ustˈɑf"}
+{"voice": "masha", "pth": "/home/aih/kokoro-work/kokoro-ru-v2-base.pth", "ipa": "ustˈɑf", "stress_marker_index": 3, "nucleus_indices": [4], "stress_immediately_before_the_a_nucleus": true, "stress_not_on_first_segment": true, "seconds": 1.75, "path": "/home/aih/lts-qa/out-homograph-pos/ru.lex.critical3.ustav__kokoro-masha.wav"}
+{"voice": "sveta", "pth": "/home/aih/kokoro-work/kokoro-ru-v2-base.pth", "ipa": "ustˈɑf", "stress_marker_index": 3, "nucleus_indices": [4], "stress_immediately_before_the_a_nucleus": true, "stress_not_on_first_segment": true, "seconds": 1.675, "path": "/home/aih/lts-qa/out-homograph-pos/ru.lex.critical3.ustav__kokoro-sveta.wav"}
+{"voice": "dima", "pth": "/home/aih/kokoro-work/kokoro-ru-v2-dima.pth", "ipa": "ustˈɑf", "stress_marker_index": 3, "nucleus_indices": [4], "stress_immediately_before_the_a_nucleus": true, "stress_not_on_first_segment": true, "seconds": 1.65, "path": "/home/aih/lts-qa/out-homograph-pos/ru.lex.critical3.ustav__kokoro-dima.wav"}
+{"n": 3, "sha256": {"masha": "b9cfbea65c10bfeba99b1dad024deba2b9c27656b84d733d1eb37315341cc585", "sveta": "75552031d5b9fc5d3bf7771b89a1444fa5c8677f399fa6a10cc289cb2927081d", "dima": "38adb5110e0fbc5af13fdb6a2ed1f9db476943471af9cfc7dfd18caa95221520"}}
+3bbee5bc05cfa182afc365b9116eaed8355f939c3c0af8aa0e43fdc45343ca15  /home/aih/kokoro-work/kokoro-ru-v2-base.pth
+658ae47e24224257ea9f83c88ea7743c5c9f0922c6bc339805ffebcfdbcb2b24  /home/aih/kokoro-work/kokoro-ru-v2-dima.pth

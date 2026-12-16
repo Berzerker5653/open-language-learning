@@ -1,0 +1,35 @@
+{
+  "rows_total": 4651,
+  "rows_multi_form": 4406,
+  "A_top_parse_pos_mismatch": 5,
+  "A_mismatch_and_no_compatible_parse": 3,
+  "B_rows_with_pos_impossible_surface": 24,
+  "B_noun_rows_with_verb_only_surfaces": 0,
+  "B_verb_rows_with_noun_only_surfaces": 1,
+  "B_other_pos_foreign_surfaces": 23,
+  "B_impossible_surface_count": 479
+}
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/argue4.jsonl:26 ru.lex.argue4.vveshennyy pos=adjective primary='взвешенный' gloss=['balanced, weighed'] n_forms=46 impossible=18 top_parse_pos=PRTF sample=['взвесил', 'взвесила', 'взвесили', 'взвесило', 'взвесим', 'взвесимте']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/argue4.jsonl:28 ru.lex.argue4.produmannyy pos=adjective primary='продуманный' gloss=['well-thought-out'] n_forms=46 impossible=18 top_parse_pos=PRTF sample=['продумаем', 'продумаемте', 'продумает', 'продумаете', 'продумаешь', 'продумай']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/critical2.jsonl:16 ru.lex.critical2.sderzhannyy pos=adjective primary='сдержанный' gloss=['restrained'] n_forms=45 impossible=16 top_parse_pos=PRTF sample=['сдержал', 'сдержала', 'сдержали', 'сдержало', 'сдержана', 'сдержано']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/critical3.jsonl:32 ru.lex.critical3.podozrevaemyy pos=adjective primary='подозреваемый' gloss=['suspect'] n_forms=58 impossible=16 top_parse_pos=PRTF sample=['подозреваем', 'подозреваема', 'подозреваемо', 'подозреваемы', 'подозревает', 'подозреваете']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/critical3.jsonl:33 ru.lex.critical3.obvinyaemyy pos=adjective primary='обвиняемый' gloss=['defendant'] n_forms=58 impossible=16 top_parse_pos=PRTF sample=['обвиняем', 'обвиняема', 'обвиняемо', 'обвиняемы', 'обвиняет', 'обвиняете']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/critical3.jsonl:40 ru.lex.critical3.ustav pos=adverb primary='устав' gloss=['charter, statute'] n_forms=38 impossible=36 top_parse_pos=GRND sample=['устава', 'уставу', 'уставом', 'уставе', 'уставы', 'уставов']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/instructions.jsonl:13 ru.lex.instructions.slomannyi pos=adjective primary='сломанный' gloss=['broken'] n_forms=46 impossible=18 top_parse_pos=PRTF sample=['сломаем', 'сломаемте', 'сломает', 'сломаете', 'сломаешь', 'сломай']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/neg3.jsonl:40 ru.lex.neg.obyazyvayushchiy pos=adjective primary='обязывающий' gloss=['binding'] n_forms=96 impossible=27 top_parse_pos=PRTF sample=['обязуем', 'обязуема', 'обязуемо', 'обязуемы', 'обязует', 'обязуете']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/neg4.jsonl:5 ru.lex.neg.utochnyayushchiy pos=adjective primary='уточняющий' gloss=['clarifying'] n_forms=58 impossible=16 top_parse_pos=PRTF sample=['уточняем', 'уточняема', 'уточняемо', 'уточняемы', 'уточняет', 'уточняете']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/neg4.jsonl:15 ru.lex.neg.obobshchayushchiy pos=adjective primary='обобщающий' gloss=['generalizing'] n_forms=58 impossible=16 top_parse_pos=PRTF sample=['обобщаем', 'обобщаема', 'обобщаемо', 'обобщаемы', 'обобщает', 'обобщаете']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/prof.jsonl:32 ru.lex.prof.zaverennyy pos=adjective primary='заверенный' gloss=['certified'] n_forms=47 impossible=18 top_parse_pos=PRTF sample=['заверен', 'заверена', 'заверено', 'заверены', 'заверил', 'заверила']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/prof3.jsonl:6 ru.lex.prof.utverzhdennyy pos=adjective primary='утверждённый' gloss=['approved'] n_forms=45 impossible=17 top_parse_pos=PRTF sample=['утверди', 'утвердил', 'утвердила', 'утвердили', 'утвердило', 'утвердим']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/prof3.jsonl:7 ru.lex.prof.soglasovannyy pos=adjective primary='согласованный' gloss=['agreed, approved'] n_forms=46 impossible=17 top_parse_pos=PRTF sample=['согласовал', 'согласовала', 'согласовали', 'согласовало', 'согласован', 'согласована']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/prof4.jsonl:33 ru.lex.prof.trudoustroennyy pos=adjective primary='трудоустроенный' gloss=['employed'] n_forms=46 impossible=18 top_parse_pos=PRTF sample=['трудоустроен', 'трудоустроена', 'трудоустроено', 'трудоустроены', 'трудоустроил', 'трудоустроила']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/sci.jsonl:11 ru.lex.sci.vozobnovlyaemyy pos=adjective primary='возобновляемый' gloss=['renewable'] n_forms=58 impossible=16 top_parse_pos=PRTF sample=['возобновляем', 'возобновляема', 'возобновляемо', 'возобновляемы', 'возобновляет', 'возобновляете']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/sci3.jsonl:45 ru.lex.sci.otliv pos=adverb primary='отлив' gloss=['low tide'] n_forms=46 impossible=46 top_parse_pos=GRND sample=['отлив', 'отлей', 'отлейте', 'отлившая', 'отлившего', 'отлившее']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/sci4.jsonl:27 ru.lex.sci.garantirovannyy pos=adjective primary='гарантированный' gloss=['guaranteed'] n_forms=76 impossible=20 top_parse_pos=PRTF sample=['гарантировал', 'гарантировала', 'гарантировали', 'гарантировало', 'гарантирована', 'гарантировано']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/shopping.jsonl:9 ru.lex.shopping.dorogoy pos=adjective primary='дорогой' gloss=['expensive'] n_forms=10 impossible=5 top_parse_pos=NOUN sample=['дорогам', 'дорогами', 'дорогах', 'дороге', 'дорогу']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/soc2.jsonl:16 ru.lex.soc.obespechennyy pos=adjective primary='обеспеченный' gloss=['well-off, provided for'] n_forms=46 impossible=18 top_parse_pos=PRTF sample=['обеспечат', 'обеспечен', 'обеспечена', 'обеспечено', 'обеспечены', 'обеспечил']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/soc2.jsonl:37 ru.lex.soc.centralizovannyy pos=adjective primary='централизованный' gloss=['centralized'] n_forms=76 impossible=20 top_parse_pos=PRTF sample=['централизовал', 'централизовала', 'централизовали', 'централизовало', 'централизована', 'централизовано']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/soc3.jsonl:27 ru.lex.soc.zasekrechennyy pos=adjective primary='засекреченный' gloss=['classified'] n_forms=45 impossible=17 top_parse_pos=PRTF sample=['засекретил', 'засекретила', 'засекретили', 'засекретило', 'засекретим', 'засекретит']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/soc4.jsonl:31 ru.lex.soc.primirimyy pos=adjective primary='примиримый' gloss=['reconcilable'] n_forms=75 impossible=20 top_parse_pos=PRTF sample=['примирена', 'примирено', 'примирены', 'примири', 'примирил', 'примирила']
+  [other_pos_foreign_surfaces] languages/ru-RU/lexicon/study2.jsonl:21 ru.lex.study2.petlya pos=adverb primary='петля' gloss=['loop'] n_forms=41 impossible=41 top_parse_pos=GRND sample=['петля', 'петли', 'петлив', 'петлившая', 'петлившего', 'петлившее']
+  [verb_row_with_noun_paradigm] languages/ru-RU/lexicon/synthesis4.jsonl:5 ru.lex.synthesis4.zamer pos=verb primary='замер' gloss=['measurement'] n_forms=38 impossible=9 top_parse_pos=VERB sample=['замера', 'замеру', 'замером', 'замере', 'замеры', 'замеров']

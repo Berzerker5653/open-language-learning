@@ -1,0 +1,152 @@
+# FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 — run-2 (TAKEOVER) gates & verification log
+
+Card: TAKEOVER-FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 (board t_f409386c), landing
+the finished-but-uncommitted lane of t_670a6543 (gave_up 2/2 at 2026-12-16
+~03:05). Base HEAD: e0a554ad. Branch: main (shared tree). This file is the NEW
+takeover record; the dead runs' files are untouched (never truncated).
+
+## 0. First-action tree state (per worker protocol)
+
+git log -5 top: e0a554ad / f5dcc049 / a284a681 / 561f3317 / 87fe25b3.
+Dirty paths vs lane attribution:
+- languages/ru-RU/lexicon/{critical3,sci3,shopping,study2,synthesis4}.jsonl — MINE (lane)
+- languages/ru-RU/media/manifest.jsonl — MINE (lane)
+- scripts/ux-live-walk.py + state/evidence/ADVERSARIAL-UX-2026-12-15/ — FOREIGN (other session; untouched, unstaged)
+- state/evidence/WORD-TIMING-001/{abstains-ru,resolved-ru}.jsonl (+1 line each) — NOT attributable to this lane: both lines name `ru.sent.cp.p34` (a SENTENCE clip, WORD-TIMING retry-pass output); this lane's ids are `ru.lex.critical3.ustav` / `ru.lex.synthesis4.zamer` and the lane ran its timing pass with a PRIVATE --evidence-dir (state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/wt/). LEAVED UNSTAGED for their real lane.
+- state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/ — MINE (untracked evidence dir of the dead runs)
+
+## 1. Row-set reconcile (acceptance 1)
+
+Per-shard diff vs HEAD: exactly ONE changed line per shard; asserted changed
+line id == card row id per file (synthesis4:5 zamer, shopping:9 dorogoy,
+critical3:40 ustav, sci3:45 otliv, study2:21 petlya). NO extra lexicon rows
+swept in. Field-level diff of each row (see write-up.md tables): POS/gender/
+readings/forms/notes only; all rows `status: draft`; forms sizes 10/18/10/10/12
+match the dead-run checkpoints.
+Independent verification re-run by this takeover:
+  .venv-py312/bin/python state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/verify_rows.py
+  -> exit 0, **checks=78 failures=0** (`verify-rows-run2.json/.err`).
+POS guard re-verified: enumerate_refusals.py re-run -> exactly the 7 guarded
+rows incl. zamer (`guard-refusals-run2.json/.txt`); `derive-ru-forms.py --check`
+exit 0 in the battery (entries 4652, touched 0).
+
+## 2. media/manifest.jsonl — hunk attribution + surgery
+
+`git diff --numstat` on arrival: **139/139**, but only 2 clips were re-baked.
+Record-level diff (parse both blobs by id): exactly 2 records changed
+(ustav, zamer) — re-bake re-pin fields sha256/bytes/seconds/text/generated/
+notes, all consistent with bestof/asr evidence files. The other 137 were
+REORDERING churn: HEAD carries the sup4.instr9 supply tail unsorted; the
+re-bake tool rewrote the file in sorted order. Sibling-lane rows must not be
+reflowed by this lane -> the takeover re-applied HEAD's exact line order and
+kept only the 2 re-baked records. Post-surgery numstat: **2/2**.
+Defect fixed per the dead run's checkpoint-2 recipe (step 1, never applied
+before the cap killed it): ustav `synthesizer.voice` ono_anna -> **serena**
+(the measured renderer; bake-bestof wrote the note but not the field).
+Audio identity (re-measured here, not trusted from the dead run):
+- ustav wav sha 0f4bba92… == manifest row (serena pass@5, 0.88 s)
+- zamer wav sha 0a5e2de3… == manifest row (ono_anna pass@8, 1.04 s)
+- forms-only rows dorogoy/otliv/petlya: wav sha == HEAD manifest blob sha
+  (disk==HEAD, disk==WT, 3/3) => provably untouched audio.
+- before/after rebake evidence chains: wav-before-rebake.json (==HEAD),
+  wav-after-rebake.json (mid-ladder ono_anna take), takes-abandoned/ (7 ustav
+  rejects), bestof*.jsonl, asr-rebake.jsonl, kokoro-ru-v2-gate.json (measured
+  rung, duration-suspect).
+
+## 3. media/words.jsonl — word-timing sidecar re-timed (checkpoint-2 step 2)
+
+HEAD rows for the 2 re-baked ids carried the OLD tokens (`у́став` e=1.44,
+`замере́` e=0.96) against NEW clips (0.88/1.04 s) — verify_rows check-6 was
+the pre-merge red (2 failures in the dead run's numbers).
+Run (scoped per checkpoint-2, private --evidence-dir so nothing touches the
+sibling WORD-TIMING-001 reports):
+  env -u PYTHONPATH ~/.venvs/wordtiming-ja/bin/python scripts/generate-word-timings.py
+    --pack languages/ru-RU --lang ru
+    --evidence-dir state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/wt
+    --exclude-ids state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/wt-exclude-ids-run2.jsonl
+    --out state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/wt-new-rows.jsonl
+**Defect found in the dead run's prepared exclude file**: `wt-exclude-ids.jsonl`
+wrongly excluded BOTH re-bake targets (5892 = all-but-none ids incl. ustav &
+zamer), so run 1 of the pair processed the one un-settled id left —
+`ru.lex.instructions.slomat`, a SIBLING lane's clip (FIX-RU-LEX-SHORT-
+PARTICIPLE-COVERAGE-001, already committed ff6fd2c5). That clip's timing row is
+banked raw in wt-new-rows.jsonl + wt/resolved-ru.jsonl and was **NOT merged**
+into media/words.jsonl (not this lane's path; sibling lane owns it).
+Takeover rebuilt the file as `wt-exclude-ids-run2.jsonl` = original minus the
+2 targets; run 2 then carried 5891 settled, processed exactly the 2 targets:
+2 ok, 0 abstain, schema_bad 0, monotonicity_bad 0 (exit 1 = the generator's
+coverage self-check on a private 3-row out file — expected artifact of the
+scoped-pilot shape, not a content failure).
+Merge into media/words.jsonl: in-place row replacement, order preserved, final
+`git diff --numstat` = **2/2**; ustav `уста́в` s0 e0.86, zamer `заме́р` s0 e0.86
+(both <= clip seconds, token == manifest text). Pre-merge sidecar backed up to
+`words-head-backup.jsonl` (sha256 a8378148… == HEAD blob, verified).
+
+## 4. Stress sidecar (checkpoint-2 step 3) + test-registry correction
+
+sidecar_update.py dry-run exit 0 (regenerates `sidecar-dryrun.json` VALID —
+this also fixes the 0-byte JSON trap flagged by t_264d4bb6 that parse-failed
+validate_handoff repo-wide), then --apply exit 0:
+`scripts/data/ru-stress-verified.jsonl` 57 -> 58 rows; retired `у́став` lemma-`*`
+row preserved in `retired-sidecar-row.json`; not-served pack-wide proof `[]`;
+2 lemma-scoped licences added with pinned-checkout citations; the real
+allowlist untouched (empty stays empty).
+**Gate defect found + fixed (documented correction):** battery step
+`ru_stress_tests` was RED — `scripts/test_check_ru_stress_paradigm.py` AUDITED
+registry still pinned the OLD sidecar state ('owner/native pick pending',
+usable_as_correction_evidence=False). The lane retired that licence on pinned-
+dictionary evidence, so the entry's premise no longer holds. The entry was
+replaced by an explicit RESOLUTION PIN (audit_units step 4b): explain('у́став')
+must now be the honest TABLE_CONTRADICTS class AND the retired licence must not
+resurrect. No guard weakened — the pin is strictly louder than removal.
+Re-run appended to gates.log: exit 0 (audit units OK, 7 audited bases, gate OK
+0 new violations; classes SUPPORTED 5567 / UNVERIFIED 622 / SUSPECT 48 /
+VERIFIED 44).
+
+## 5. Lane battery (checkpoint-2 step 4) — `gates.log` + `exits.tsv` in this dir
+
+`bash state/evidence/FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001/gate-battery.sh .`
+(the parent lane's battery, identical invocations), run by this takeover AFTER
+all content edits above:
+| step | exit |
+|---|---|
+| validate_handoff --require-explicit-ledger-records | 0 |
+| ru_stress_gate (--check) | 0 |
+| ru_stress_tests | 1 first pass (stale dispute registry) -> **0 after documented fix** (re-run appended in gates.log/exits.tsv) |
+| derive_forms_check | 0 (entries 4652, touched 0) |
+| langpack validate | 0 |
+| langpack lint | 0 (**0 errors / 0 warnings**, only pre-existing info lines) |
+| langpack test | 0 |
+| qa_stories | 0 (20 stories PASS) |
+| audit_content_templates | 0 |
+| audit_learner_copy | 0 |
+== 10/10 steps exit 0 (9 first-pass + 1 re-run after the §4 documented correction).
+
+Sweep re-bank (checkpoint-2 step 4): `sweep_pos_forms.py` re-run at this tree
+-> `sweep-run2.json/.txt`; comparison table vs the dead run's before/after is
+in write-up.md §sweep — every counter delta attributable to this lane (5 rows,
+137 surfaces) + sibling lanes 423014cc (19 rows, 342) and ff6fd2c5 (+1 row).
+
+## 6. Desktop dev-pack-install (content change — unit suite not sufficient)
+
+`cargo test -p lts-desktop --lib russian` -> **4 passed / 0 failed** (91.7 s):
+comprehension_listening_runs_over_a_russian_pack_sentence,
+the_russian_reference_packs_first_placement_question_builds,
+russian_contrast_arrives_as_the_packs_own_pair,
+russian_cyrillic_practice_unlocks_the_greetings_gate — all install the repo ru
+pack through the production path (install_reference_pack_fast: cached archive
+bytes from the repo tree + `lts_langpack::archive::install` + store
+record_installation) over the repaired content.
+`cargo test -p lts-desktop --lib beginner_plan_never_serves` -> **1 passed / 0
+failed** (102.2 s): beginner_plan_never_serves_a_locked_units_content (also a
+full ru-ru.reference install + plan path). Desktop dev-pack-install total:
+**5/5 green on the repaired pack.**
+
+## 7. Foreign-WIP disposition & SIM
+
+scripts/ux-live-walk.py, state/evidence/ADVERSARIAL-UX-2026-12-15/,
+state/evidence/WORD-TIMING-001/* — never staged (see §0 attribution).
+SIM: pure product content + its evidence/ledger — no harness/config/skills
+touch beyond the test-registry correction, which is content-gating product code
+under scripts/, not agent tooling -> no ~/.hermes/sim/lts.md entry.
+Publish posture: no pack version bump, no publish, no tag (card).

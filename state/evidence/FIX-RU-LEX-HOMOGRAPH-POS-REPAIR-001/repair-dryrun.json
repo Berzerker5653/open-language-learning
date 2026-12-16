@@ -1,0 +1,1561 @@
+{
+  "card": "FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001",
+  "board": "t_670a6543",
+  "rows": [
+    {
+      "row_id": "ru.lex.synthesis4.zamer",
+      "shard": "languages/ru-RU/lexicon/synthesis4.jsonl",
+      "line": 5,
+      "pos": {
+        "old": "verb",
+        "new": "noun"
+      },
+      "gender": {
+        "old": null,
+        "new": "masculine"
+      },
+      "reading": {
+        "old": "замере́",
+        "old_base": "замере",
+        "old_placement": 6,
+        "new": "заме́р",
+        "new_placement": 4,
+        "table_placements_for_new_base": [
+          [
+            4
+          ]
+        ],
+        "table_heads_for_new_placement": [
+          "замер"
+        ]
+      },
+      "donor_parse": "NOUN,inan,masc sing,nomn",
+      "dictionary_gender": "masc",
+      "lemma": "замер",
+      "n_forms": {
+        "old": 38,
+        "new": 10
+      },
+      "new_forms": [
+        "замер",
+        "замера",
+        "замерам",
+        "замерами",
+        "замерах",
+        "замере",
+        "замеров",
+        "замером",
+        "замеру",
+        "замеры"
+      ],
+      "added": [],
+      "removed": [
+        "замерев",
+        "замереть",
+        "замерла",
+        "замерли",
+        "замерло",
+        "замершая",
+        "замершего",
+        "замершее",
+        "замершей",
+        "замершем",
+        "замершему",
+        "замершею",
+        "замерши",
+        "замершие",
+        "замерший",
+        "замершим",
+        "замершими",
+        "замерших",
+        "замершую",
+        "замри",
+        "замрите",
+        "замру",
+        "замрут",
+        "замрём",
+        "замрёмте",
+        "замрёт",
+        "замрёте",
+        "замрёшь"
+      ],
+      "removal_evidence": [
+        {
+          "surface": "замерев",
+          "poses": [
+            "GRND"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замереть",
+          "poses": [
+            "INFN"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замерла",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замерли",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замерло",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершая",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершего",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершее",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершей",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершем",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершему",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершею",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замерши",
+          "poses": [
+            "GRND"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершие",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замерший",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершим",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершими",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замерших",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замершую",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замри",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замрите",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замру",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замрут",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замрём",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замрёмте",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замрёт",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замрёте",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "замрёшь",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        }
+      ],
+      "parses_of_primary": [
+        {
+          "tag": "VERB,perf,intr masc,sing,past,indc",
+          "pos": "VERB",
+          "score": 0.5,
+          "lemma": "замереть"
+        },
+        {
+          "tag": "NOUN,inan,masc sing,nomn",
+          "pos": "NOUN",
+          "score": 0.25,
+          "lemma": "замер"
+        },
+        {
+          "tag": "NOUN,inan,masc sing,accs",
+          "pos": "NOUN",
+          "score": 0.25,
+          "lemma": "замер"
+        }
+      ]
+    },
+    {
+      "row_id": "ru.lex.shopping.dorogoy",
+      "shard": "languages/ru-RU/lexicon/shopping.jsonl",
+      "line": 9,
+      "pos": {
+        "old": "adjective",
+        "new": "adjective"
+      },
+      "gender": {
+        "old": "masculine",
+        "new": "masculine"
+      },
+      "reading": {
+        "unchanged": "дорого́й"
+      },
+      "donor_parse": "ADJF,Qual masc,sing,nomn",
+      "dictionary_gender": "masc",
+      "lemma": "дорогой",
+      "n_forms": {
+        "old": 10,
+        "new": 18
+      },
+      "new_forms": [
+        "дорогой",
+        "дорог",
+        "дорога",
+        "дорогая",
+        "дороги",
+        "дорогие",
+        "дорогим",
+        "дорогими",
+        "дорогих",
+        "дорого",
+        "дорогого",
+        "дорогое",
+        "дорогом",
+        "дорогому",
+        "дорогою",
+        "дорогую",
+        "дороже",
+        "подороже"
+      ],
+      "added": [
+        "дорогая",
+        "дорогие",
+        "дорогим",
+        "дорогими",
+        "дорогих",
+        "дорого",
+        "дорогого",
+        "дорогое",
+        "дорогом",
+        "дорогому",
+        "дорогую",
+        "дороже",
+        "подороже"
+      ],
+      "removed": [
+        "дорогам",
+        "дорогами",
+        "дорогах",
+        "дороге",
+        "дорогу"
+      ],
+      "removal_evidence": [
+        {
+          "surface": "дорогам",
+          "poses": [
+            "NOUN"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "дорогами",
+          "poses": [
+            "NOUN"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "дорогах",
+          "poses": [
+            "NOUN"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "дороге",
+          "poses": [
+            "NOUN"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "дорогу",
+          "poses": [
+            "NOUN"
+          ],
+          "target_class_parses": []
+        }
+      ],
+      "parses_of_primary": [
+        {
+          "tag": "NOUN,inan,femn sing,ablt",
+          "pos": "NOUN",
+          "score": 0.407407,
+          "lemma": "дорога"
+        },
+        {
+          "tag": "ADJF,Qual femn,sing,gent",
+          "pos": "ADJF",
+          "score": 0.185185,
+          "lemma": "дорогой"
+        },
+        {
+          "tag": "ADJF,Qual femn,sing,ablt",
+          "pos": "ADJF",
+          "score": 0.111111,
+          "lemma": "дорогой"
+        },
+        {
+          "tag": "ADVB",
+          "pos": "ADVB",
+          "score": 0.074074,
+          "lemma": "дорогой"
+        },
+        {
+          "tag": "ADJF,Qual masc,sing,nomn",
+          "pos": "ADJF",
+          "score": 0.074074,
+          "lemma": "дорогой"
+        },
+        {
+          "tag": "ADJF,Qual femn,sing,loct",
+          "pos": "ADJF",
+          "score": 0.074074,
+          "lemma": "дорогой"
+        },
+        {
+          "tag": "ADJF,Qual inan,masc,sing,accs",
+          "pos": "ADJF",
+          "score": 0.037037,
+          "lemma": "дорогой"
+        },
+        {
+          "tag": "ADJF,Qual femn,sing,datv",
+          "pos": "ADJF",
+          "score": 0.037037,
+          "lemma": "дорогой"
+        }
+      ]
+    },
+    {
+      "row_id": "ru.lex.critical3.ustav",
+      "shard": "languages/ru-RU/lexicon/critical3.jsonl",
+      "line": 40,
+      "pos": {
+        "old": "adverb",
+        "new": "noun"
+      },
+      "gender": {
+        "old": null,
+        "new": "masculine"
+      },
+      "reading": {
+        "old": "у́став",
+        "old_base": "устав",
+        "old_placement": 1,
+        "new": "уста́в",
+        "new_placement": 4,
+        "table_placements_for_new_base": [
+          [
+            4
+          ]
+        ],
+        "table_heads_for_new_placement": [
+          "устав"
+        ]
+      },
+      "donor_parse": "NOUN,inan,masc sing,nomn",
+      "dictionary_gender": "masc",
+      "lemma": "устав",
+      "n_forms": {
+        "old": 38,
+        "new": 10
+      },
+      "new_forms": [
+        "устав",
+        "устава",
+        "уставам",
+        "уставами",
+        "уставах",
+        "уставе",
+        "уставов",
+        "уставом",
+        "уставу",
+        "уставы"
+      ],
+      "added": [],
+      "removed": [
+        "уставшая",
+        "уставшего",
+        "уставшее",
+        "уставшей",
+        "уставшем",
+        "уставшему",
+        "уставшею",
+        "уставши",
+        "уставшие",
+        "уставший",
+        "уставшим",
+        "уставшими",
+        "уставших",
+        "уставшую",
+        "устал",
+        "устала",
+        "устали",
+        "устало",
+        "устанем",
+        "устанемте",
+        "устанет",
+        "устанете",
+        "устанешь",
+        "устану",
+        "устанут",
+        "устань",
+        "устаньте",
+        "устать"
+      ],
+      "removal_evidence": [
+        {
+          "surface": "уставшая",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшего",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшее",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшей",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшем",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшему",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшею",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставши",
+          "poses": [
+            "GRND"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшие",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставший",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшим",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшими",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставших",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "уставшую",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устал",
+          "poses": [
+            "ADJS",
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устала",
+          "poses": [
+            "ADJS",
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устали",
+          "poses": [
+            "NOUN",
+            "VERB"
+          ],
+          "target_class_parses": [
+            "усталь NOUN,inan,femn plur,accs",
+            "усталь NOUN,inan,femn plur,nomn",
+            "усталь NOUN,inan,femn sing,datv",
+            "усталь NOUN,inan,femn sing,gent",
+            "усталь NOUN,inan,femn sing,loct"
+          ]
+        },
+        {
+          "surface": "устало",
+          "poses": [
+            "ADJS",
+            "ADVB",
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устанем",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устанемте",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устанет",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устанете",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устанешь",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устану",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устанут",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устань",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устаньте",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "устать",
+          "poses": [
+            "INFN"
+          ],
+          "target_class_parses": []
+        }
+      ],
+      "parses_of_primary": [
+        {
+          "tag": "GRND,perf,intr past",
+          "pos": "GRND",
+          "score": 0.5,
+          "lemma": "устать"
+        },
+        {
+          "tag": "NOUN,inan,masc sing,accs",
+          "pos": "NOUN",
+          "score": 0.333333,
+          "lemma": "устав"
+        },
+        {
+          "tag": "NOUN,inan,masc sing,nomn",
+          "pos": "NOUN",
+          "score": 0.166666,
+          "lemma": "устав"
+        }
+      ]
+    },
+    {
+      "row_id": "ru.lex.sci.otliv",
+      "shard": "languages/ru-RU/lexicon/sci3.jsonl",
+      "line": 45,
+      "pos": {
+        "old": "adverb",
+        "new": "noun"
+      },
+      "gender": {
+        "old": null,
+        "new": "masculine"
+      },
+      "reading": {
+        "unchanged": "отли́в"
+      },
+      "donor_parse": "NOUN,inan,masc sing,nomn",
+      "dictionary_gender": "masc",
+      "lemma": "отлив",
+      "n_forms": {
+        "old": 46,
+        "new": 10
+      },
+      "new_forms": [
+        "отлив",
+        "отлива",
+        "отливам",
+        "отливами",
+        "отливах",
+        "отливе",
+        "отливов",
+        "отливом",
+        "отливу",
+        "отливы"
+      ],
+      "added": [
+        "отлива",
+        "отливам",
+        "отливами",
+        "отливах",
+        "отливе",
+        "отливов",
+        "отливом",
+        "отливу",
+        "отливы"
+      ],
+      "removed": [
+        "отлей",
+        "отлейте",
+        "отлившая",
+        "отлившего",
+        "отлившее",
+        "отлившей",
+        "отлившем",
+        "отлившему",
+        "отлившею",
+        "отливши",
+        "отлившие",
+        "отливший",
+        "отлившим",
+        "отлившими",
+        "отливших",
+        "отлившую",
+        "отлил",
+        "отлила",
+        "отлили",
+        "отлило",
+        "отлит",
+        "отлита",
+        "отлитая",
+        "отлито",
+        "отлитого",
+        "отлитое",
+        "отлитой",
+        "отлитом",
+        "отлитому",
+        "отлитою",
+        "отлитую",
+        "отлиты",
+        "отлитые",
+        "отлитый",
+        "отлитым",
+        "отлитыми",
+        "отлитых",
+        "отлить",
+        "отолью",
+        "отольют",
+        "отольём",
+        "отольёмте",
+        "отольёт",
+        "отольёте",
+        "отольёшь"
+      ],
+      "removal_evidence": [
+        {
+          "surface": "отлей",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлейте",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившая",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившего",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившее",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившей",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившем",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившему",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившею",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отливши",
+          "poses": [
+            "GRND"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившие",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отливший",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившим",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившими",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отливших",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлившую",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлил",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлила",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлили",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлило",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлит",
+          "poses": [
+            "PRTS"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлита",
+          "poses": [
+            "PRTS"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитая",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлито",
+          "poses": [
+            "PRTS"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитого",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитое",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитой",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитом",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитому",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитою",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитую",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлиты",
+          "poses": [
+            "PRTS"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитые",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитый",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитым",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитыми",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлитых",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отлить",
+          "poses": [
+            "INFN"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отолью",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отольют",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отольём",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отольёмте",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отольёт",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отольёте",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "отольёшь",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        }
+      ],
+      "parses_of_primary": [
+        {
+          "tag": "GRND,perf,tran past",
+          "pos": "GRND",
+          "score": 0.333333,
+          "lemma": "отлить"
+        },
+        {
+          "tag": "NOUN,inan,masc sing,nomn",
+          "pos": "NOUN",
+          "score": 0.333333,
+          "lemma": "отлив"
+        },
+        {
+          "tag": "NOUN,inan,masc sing,accs",
+          "pos": "NOUN",
+          "score": 0.333333,
+          "lemma": "отлив"
+        }
+      ]
+    },
+    {
+      "row_id": "ru.lex.study2.petlya",
+      "shard": "languages/ru-RU/lexicon/study2.jsonl",
+      "line": 21,
+      "pos": {
+        "old": "adverb",
+        "new": "noun"
+      },
+      "gender": {
+        "old": null,
+        "new": "feminine"
+      },
+      "reading": {
+        "unchanged": "пе́тля"
+      },
+      "donor_parse": "NOUN,inan,femn sing,nomn",
+      "dictionary_gender": "femn",
+      "lemma": "петля",
+      "n_forms": {
+        "old": 41,
+        "new": 12
+      },
+      "new_forms": [
+        "петля",
+        "петель",
+        "петле",
+        "петлей",
+        "петлею",
+        "петли",
+        "петлю",
+        "петлям",
+        "петлями",
+        "петлях",
+        "петлёй",
+        "петлёю"
+      ],
+      "added": [
+        "петель",
+        "петле",
+        "петлей",
+        "петлею",
+        "петлям",
+        "петлями",
+        "петлях",
+        "петлёй",
+        "петлёю"
+      ],
+      "removed": [
+        "петлив",
+        "петлившая",
+        "петлившего",
+        "петлившее",
+        "петлившей",
+        "петлившем",
+        "петлившему",
+        "петлившею",
+        "петливши",
+        "петлившие",
+        "петливший",
+        "петлившим",
+        "петлившими",
+        "петливших",
+        "петлившую",
+        "петлил",
+        "петлила",
+        "петлили",
+        "петлило",
+        "петлим",
+        "петлит",
+        "петлите",
+        "петлить",
+        "петлишь",
+        "петлят",
+        "петлящая",
+        "петлящего",
+        "петлящее",
+        "петлящей",
+        "петлящем",
+        "петлящему",
+        "петлящею",
+        "петлящие",
+        "петлящий",
+        "петлящим",
+        "петлящими",
+        "петлящих",
+        "петлящую"
+      ],
+      "removal_evidence": [
+        {
+          "surface": "петлив",
+          "poses": [
+            "GRND"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившая",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившего",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившее",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившей",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившем",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившему",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившею",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петливши",
+          "poses": [
+            "GRND"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившие",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петливший",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившим",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившими",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петливших",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлившую",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлил",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлила",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлили",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлило",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлим",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлит",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлите",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлить",
+          "poses": [
+            "INFN"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлишь",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлят",
+          "poses": [
+            "VERB"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящая",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящего",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящее",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящей",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящем",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящему",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящею",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящие",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящий",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящим",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящими",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящих",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        },
+        {
+          "surface": "петлящую",
+          "poses": [
+            "PRTF"
+          ],
+          "target_class_parses": []
+        }
+      ],
+      "parses_of_primary": [
+        {
+          "tag": "GRND,impf,intr pres",
+          "pos": "GRND",
+          "score": 0.5,
+          "lemma": "петлить"
+        },
+        {
+          "tag": "NOUN,inan,femn sing,nomn",
+          "pos": "NOUN",
+          "score": 0.5,
+          "lemma": "петля"
+        }
+      ]
+    }
+  ]
+}

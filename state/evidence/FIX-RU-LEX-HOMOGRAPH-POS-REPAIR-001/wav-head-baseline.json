@@ -1,0 +1,57 @@
+[
+ {
+  "id": "ru.lex.synthesis4.zamer",
+  "file": "media/ru.lex.synthesis4.zamer.wav",
+  "head_sha": "19df44d811311b05beec258852d7ae81991a752f6b82ebd5d6dd67add6027595",
+  "head_bytes": 96044,
+  "head_text": "замере́",
+  "head_generated": "2026-11-30",
+  "wav_sha": "037548da11c731a675f99378848a8fce481ceb285a20eacae545e4927085a136",
+  "wav_bytes": 53804,
+  "seconds": 2.0
+ },
+ {
+  "id": "ru.lex.shopping.dorogoy",
+  "file": "media/ru.lex.shopping.dorogoy.wav",
+  "head_sha": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f",
+  "head_bytes": 18988,
+  "head_text": "дорого́й",
+  "head_generated": "2026-11-29",
+  "wav_sha": "67c7c45366003377e9cefd14c7d97c861b07ec10a8898e9a7826a0af84d27c0f",
+  "wav_bytes": 18988,
+  "seconds": 0.43
+ },
+ {
+  "id": "ru.lex.critical3.ustav",
+  "file": "media/ru.lex.critical3.ustav.wav",
+  "head_sha": "9b63a502a6719ac4fbc7fded21cfb4f548a8e61a4d05bebe0a6c51533303e852",
+  "head_bytes": 69164,
+  "head_text": "у́став",
+  "head_generated": "2026-11-30",
+  "wav_sha": "e1064c360bd1f76ba9be55423e5e5686880e81235359cf188d2bf5f06472f219",
+  "wav_bytes": 84524,
+  "seconds": 1.44
+ },
+ {
+  "id": "ru.lex.sci.otliv",
+  "file": "media/ru.lex.sci.otliv.wav",
+  "head_sha": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a",
+  "head_bytes": 18988,
+  "head_text": "отлив",
+  "head_generated": "2026-11-29",
+  "wav_sha": "dcdd8558c10c864b6f3aae94b6262504dece0d216572822f267a6f5f6f2b9d9a",
+  "wav_bytes": 18988,
+  "seconds": 0.43
+ },
+ {
+  "id": "ru.lex.study2.petlya",
+  "file": "media/ru.lex.study2.petlya.wav",
+  "head_sha": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7",
+  "head_bytes": 34604,
+  "head_text": "петля",
+  "head_generated": "2026-10-12",
+  "wav_sha": "5011c32db59255a7461f6702dde5598697908bebfb6582bc3b5ddb2269b4baa7",
+  "wav_bytes": 34604,
+  "seconds": 0.72
+ }
+]

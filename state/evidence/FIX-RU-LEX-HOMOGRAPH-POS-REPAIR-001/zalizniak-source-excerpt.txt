@@ -1,0 +1,21 @@
+# Verbatim lines from the pinned Zalizniak-2010 checkout used by
+# scripts/data/ru-stress-paradigm.json.gz (provenance recorded inside the table:
+# 'github gramdict/zalizniak-2010, checkout c39322c'). Read-only clone:
+#   git clone https://github.com/gramdict/zalizniak-2010.git
+#   git -C zalizniak-2010 rev-parse HEAD -> c39322cb50aec024dd46aa182796520f77bf3dab
+#   (remote https://github.com/gramdict/zalizniak-2010.git); source untouched by this lane.
+# Read with: grep -n in <file>, printed here as <file>:<line> <verbatim>.
+# All five cards' lexemes, plus the homograph heads that caused the contamination.
+
+Нарицательные/Р.txt:511	заме́р м 1a
+Нарицательные/В.txt:52	уста́в м 1a
+Нарицательные/В.txt:142	отли́в м 1a
+Нарицательные/Я.txt:3061	пе́тля ж 2*a [//__петля́__ ж 2*d]
+Нарицательные/Й.txt:7055	доро́гой н
+Нарицательные/Й.txt:7056	дорого́й п 3b/c △ _кф_ до́рог, дорога́, до́рого, до́роги
+Глаголы/Ь.txt:11790	замере́ть св нп 9b/c① △ _прич. прош._ за́ме́рший ◑II(замира́ть)
+Глаголы/Ь.txt:10050	уста́ть св нп 15a ◑III
+Глаголы/Ь.txt:13956	отли́ть св 11*b/c[①] ◑III
+Глаголы/Ь.txt:18914	петля́ть нсв нп 1a
+Нарицательные/А.txt:397	доро́га ж 3a
+Глаголы/Ь.txt:19290	замеря́ть нсв 1a [//__заме́ривать__] ◑4

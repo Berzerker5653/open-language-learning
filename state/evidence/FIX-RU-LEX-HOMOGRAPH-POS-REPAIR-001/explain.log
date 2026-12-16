@@ -1,0 +1,243 @@
+# scripts/check-ru-stress-paradigm.py --explain, run by FIX-RU-LEX-HOMOGRAPH-POS-REPAIR-001 at working-tree state (5 rows repaired).
+# Every Cyrillic token below is MEASURED from the row / the vendored table, never typed here:
+# tokens come from the 5 repaired rows' readings + the retired sidecar token.
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "замер",
+ "claimed_placements": [
+  4
+ ],
+ "table_placements_for_base": [
+  [
+   4
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "замереть",
+  "tag": "ГЛ,сов,неперех мр,ед,прош,изъяв"
+ },
+ "verb_personal_form": true,
+ "verdict": "CORROBORATED",
+ "usable_as_correction_evidence": false,
+ "advice": "the table attests the served placement itself — there is no stress defect to file here"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "$token",
+ "claimed_placements": [],
+ "table_placements_for_base": [
+  [
+   4
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "$tokenеть",
+  "tag": "ГЛ,сов,неперех мр,ед,прош,изъяв"
+ },
+ "verb_personal_form": true,
+ "verdict": "NO_ACCENT_MARKED",
+ "usable_as_correction_evidence": false,
+ "advice": "the token carries no combining acute, so it claims no stress — nothing to check"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "дорогой",
+ "claimed_placements": [
+  6
+ ],
+ "table_placements_for_base": [
+  [
+   4
+  ],
+  [
+   6
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "дорога",
+  "tag": "СУЩ,неод,жр ед,тв"
+ },
+ "verb_personal_form": false,
+ "verdict": "CORROBORATED",
+ "usable_as_correction_evidence": false,
+ "advice": "the table attests the served placement itself — there is no stress defect to file here"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "$token",
+ "claimed_placements": [],
+ "table_placements_for_base": [
+  [
+   4
+  ],
+  [
+   6
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "дорога",
+  "tag": "СУЩ,неод,жр ед,тв"
+ },
+ "verb_personal_form": false,
+ "verdict": "NO_ACCENT_MARKED",
+ "usable_as_correction_evidence": false,
+ "advice": "the token carries no combining acute, so it claims no stress — nothing to check"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "устав",
+ "claimed_placements": [
+  4
+ ],
+ "table_placements_for_base": [
+  [
+   4
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "устать",
+  "tag": "ДЕЕПР,сов,неперех прош"
+ },
+ "verb_personal_form": false,
+ "verdict": "CORROBORATED",
+ "usable_as_correction_evidence": false,
+ "advice": "the table attests the served placement itself — there is no stress defect to file here"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "$token",
+ "claimed_placements": [],
+ "table_placements_for_base": [
+  [
+   4
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "устать",
+  "tag": "ДЕЕПР,сов,неперех прош"
+ },
+ "verb_personal_form": false,
+ "verdict": "NO_ACCENT_MARKED",
+ "usable_as_correction_evidence": false,
+ "advice": "the token carries no combining acute, so it claims no stress — nothing to check"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "отлив",
+ "claimed_placements": [
+  4
+ ],
+ "table_placements_for_base": [
+  [
+   4
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "отлить",
+  "tag": "ДЕЕПР,сов,перех прош"
+ },
+ "verb_personal_form": false,
+ "verdict": "CORROBORATED",
+ "usable_as_correction_evidence": false,
+ "advice": "the table attests the served placement itself — there is no stress defect to file here"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "$token",
+ "claimed_placements": [],
+ "table_placements_for_base": [
+  [
+   4
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "отлить",
+  "tag": "ДЕЕПР,сов,перех прош"
+ },
+ "verb_personal_form": false,
+ "verdict": "NO_ACCENT_MARKED",
+ "usable_as_correction_evidence": false,
+ "advice": "the token carries no combining acute, so it claims no stress — nothing to check"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "петля",
+ "claimed_placements": [
+  2
+ ],
+ "table_placements_for_base": [
+  [
+   2
+  ],
+  [
+   5
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "петлить",
+  "tag": "ДЕЕПР,несов,неперех наст"
+ },
+ "verb_personal_form": false,
+ "sidecar_row": {
+  "token": "$token",
+  "lemma": "*",
+  "source": "gramota.ru (Большой орфоэпический словарь; variant петля́ also cited)",
+  "url": "https://gramota.ru/poisk?query=петля&mode=all",
+  "checked_at": "2026-11-29",
+  "note": "RUN 2 spotcheck: gramota `$token` (+ variant петля́). pymorphy reports the taught lexeme as `петлить`, so the reading-path check blamed a correct reading (gate lemma-guess artifact). Row stress is CORRECT."
+ },
+ "verdict": "SIDEWAY_LICENSED",
+ "usable_as_correction_evidence": false,
+ "advice": "this placement has an externally-cited row in scripts/data/ru-stress-verified.jsonl (quote its source/url); the vendored table does not attest it and may not contradict it"
+}
+===== --explain $token (token path, lemma None) =====
+{
+ "surface": "$token",
+ "base": "$token",
+ "claimed_placements": [],
+ "table_placements_for_base": [
+  [
+   2
+  ],
+  [
+   5
+  ]
+ ],
+ "in_heads": true,
+ "placement_convention": "1-based CHARACTER index of the accented letter in the accent-stripped base (по́лка=[2], сто́ит=[3], стои́т=[4])",
+ "top_parse": {
+  "normal_form": "петлить",
+  "tag": "ДЕЕПР,несов,неперех наст"
+ },
+ "verb_personal_form": false,
+ "verdict": "NO_ACCENT_MARKED",
+ "usable_as_correction_evidence": false,
+ "advice": "the token carries no combining acute, so it claims no stress — nothing to check"
+}

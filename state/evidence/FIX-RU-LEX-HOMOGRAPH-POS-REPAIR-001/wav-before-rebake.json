@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ru.lex.critical3.ustav",
+  "wav_sha": "9b63a502a6719ac4fbc7fded21cfb4f548a8e61a4d05bebe0a6c51533303e852",
+  "wav_bytes": 69164,
+  "manifest_sha": "9b63a502a6719ac4fbc7fded21cfb4f548a8e61a4d05bebe0a6c51533303e852",
+  "manifest_bytes": 69164,
+  "text": "у́став",
+  "match": true
+ },
+ {
+  "id": "ru.lex.synthesis4.zamer",
+  "wav_sha": "19df44d811311b05beec258852d7ae81991a752f6b82ebd5d6dd67add6027595",
+  "wav_bytes": 96044,
+  "manifest_sha": "19df44d811311b05beec258852d7ae81991a752f6b82ebd5d6dd67add6027595",
+  "manifest_bytes": 96044,
+  "text": "замере́",
+  "match": true
+ }
+]

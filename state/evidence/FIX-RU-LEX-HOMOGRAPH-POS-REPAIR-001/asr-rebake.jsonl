@@ -1,0 +1,2 @@
+{"id": "ru.lex.critical3.ustav", "status": "MISMATCH", "text": "уста́в", "reasons": ["duration-suspect (1.76s > 1.45s cap)"]}
+{"id": "ru.lex.synthesis4.zamer", "status": "MISMATCH", "ratio": 0.53, "text": "заме́р", "heard": "Замейлур."}

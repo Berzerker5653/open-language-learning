@@ -1,0 +1,8 @@
+{"refused_rows": 7}
+  [GRND] languages/ru-RU/lexicon/critical3.jsonl:40 ru.lex.critical3.ustav pos=noun primary='устав' n_forms=10 gloss=['charter, statute']
+  [GRND] languages/ru-RU/lexicon/sci3.jsonl:45 ru.lex.sci.otliv pos=noun primary='отлив' n_forms=10 gloss=['low tide']
+  [GRND] languages/ru-RU/lexicon/study2.jsonl:21 ru.lex.study2.petlya pos=noun primary='петля' n_forms=12 gloss=['loop']
+  [NOUN] languages/ru-RU/lexicon/shopping.jsonl:9 ru.lex.shopping.dorogoy pos=adjective primary='дорогой' n_forms=18 gloss=['expensive']
+  [PRCL] languages/ru-RU/lexicon/messages.jsonl:32 ru.lex.messages.pravda pos=noun primary='правда' n_forms=1 gloss=['truth']
+  [VERB] languages/ru-RU/lexicon/supply-2026-12-15-ru4.jsonl:16 ru.lex.sup4.wb05.bruise pos=noun primary='ушиб' n_forms=10 gloss=['bruise']
+  [VERB] languages/ru-RU/lexicon/synthesis4.jsonl:5 ru.lex.synthesis4.zamer pos=noun primary='замер' n_forms=10 gloss=['measurement']

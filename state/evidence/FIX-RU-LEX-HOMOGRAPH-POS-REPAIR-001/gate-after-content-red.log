@@ -1,0 +1,4 @@
+tokens checked: 6280  {'SUPPORTED': 5564, 'UNVERIFIED': 623, 'SUSPECT': 48, 'VERIFIED': 43, 'VIOLATION': 2}
+VIOLATION critical3.jsonl:40 ru.lex.critical3.ustav | "уста́в (placement attested only under ['устав'], taught lexeme 'устать')"
+VIOLATION synthesis4.jsonl:5 ru.lex.synthesis4.zamer | "заме́р (placement attested only under ['замер'], taught lexeme 'замереть')"
+2 new violations (allowlisted: 0)
