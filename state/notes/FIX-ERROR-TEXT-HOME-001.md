@@ -55,6 +55,14 @@ files → **100 lines, all in `apps/desktop/src`**, classified by what they rend
 | local `String(e).replace(/^install-catalog-pack failed:\s*/, "")` | 1 | `errorMessage(e)` (rule moved into the home) |
 | **legitimate keeps** | 9 | documented below |
 
+After the lane: **11 `String(e)` occurrences remain in non-test frontend code** — the 9 keep
+lines above plus 2 prose mentions inside `errorMessage`'s own doc comment (they describe the
+defect the home replaces). A kept checker pins the exact set, with each keep's reason, and FAILs
+on a new raw site or on a stale entry:
+`state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py` (PASS: 11 sites, all documented).
+Of the 100 measured lines, **89 were routed through the home**; `onboarding.tsx:810` (an
+`err.message` render, outside the `String(e)` family) joins them, so 90 sites now share one home.
+
 Learner-facing surfaces reached (all render the string they are given): language/pack errors
 (`setLangError` in App/onboarding/pack-wiring), settings (`setSettingsError`,
 `settings-audio-wiring`), practice/plan (`setPracticeError`), my-words and story

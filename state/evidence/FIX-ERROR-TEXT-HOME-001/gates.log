@@ -1,0 +1,108 @@
+# FIX-ERROR-TEXT-HOME-001 — lane gates (frontend-only card, zero Rust changes)
+
+Lane tier per program rules (review §5 tail; apps/desktop frontend touched, no crates touched).
+All commands run in /home/hunter/game-dev/LTS on main, lane base `cbc9fd2c`
+(FIX-TOUCH-HOVER-LATCH-001 close), ledger-open commit `787b7b36`.
+Run date 2026-12-15 (MST).
+
+## 1. Acceptance grep + kept checker
+
+Before the lane (measured on the base tree):
+
+    $ grep -rn 'String(e)' apps/desktop/src packages --include=*.ts --include=*.tsx \
+        | grep -v -E '\.test\.|\.journeys|__tests__|/journeys/' | wc -l
+    100
+
+After the lane — `set*Error(String(e))`-shaped sites: **0**. Remaining `String(e)` occurrences in
+non-test frontend code: **11**, all documented keeps (6 code sites + 5 comment/prose lines):
+
+    $ python3 state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py; echo "exit=$?"
+    remaining String(e) sites (non-test frontend code): 11
+      apps/desktop/src/app/primitives.ts: prose in the canonical home's own doc comment
+      apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment (records what the home replaced)
+      apps/desktop/src/app/primitives.ts: prose in errorMessage's doc comment
+      apps/desktop/src/app/primitives.ts: inside explainPackAbsence, the normalizer the canonical home composes
+      apps/desktop/src/app/serve-probe.ts: control flow on the error text, not a message
+      apps/desktop/src/app/walkthrough.tsx: engine telemetry note, never rendered to a learner   (x3)
+      apps/desktop/src/history-screens.tsx: dev-only capture-harness driver: record() feeds the capture script, not the app UI
+      apps/desktop/src/mobile-screens.tsx: dev-only capture-harness driver: report() feeds the capture audit, not the app UI
+      apps/desktop/src/speech-readiness.tsx: prose in a doc comment, not code
+    PASS: 11 sites, all documented keeps
+    exit=0
+
+Checker negative path (observed, not synthesized): while the lane was landing, the checker
+exited 1 with `FAIL undocumented raw site: apps/desktop/src/app/primitives.ts: * Rules, in order:
+`Error` -> its message ...` plus `FAIL stale keep (already converted, prune it)` because its
+pinned prose line disagreed with the source's arrow glyph. That run exercised both failure
+branches (undocumented site + stale entry) on the real code path; the pin was then normalized
+(`norm()` folds the arrow) and the gate re-run green as above.
+
+Routed through the home: 89 of the 100 measured `String(e)` lines, plus one further raw render
+found by hand outside that family — `onboarding.tsx:810`
+`setError(err instanceof Error ? err.message : "Pairing failed.")` → Error branch now goes through
+`errorMessage(err)` (the non-`Error` fallback stays: an object/string throw must not print
+`[object Object]` on a pairing screen). Total learner-facing sites sharing one home: 90.
+
+## 2. TypeScript
+
+    $ cd apps/desktop && npx tsc --noEmit; echo $?
+    0
+
+(exit read without a pipe; the log carried only the two `npm notice` lines.)
+
+## 3. Vitest
+
+Targeted first (the new pins + the two suites that assert error copy):
+
+    $ npx vitest run src/app/error-message.test.ts src/App.test.tsx src/speech-readiness.test.tsx; echo $?
+    exit=0
+     Test Files  3 passed (3)
+          Tests  19 passed (19)
+
+Full desktop suite:
+
+    $ npx vitest run; echo $?
+    vitest exit=0
+     Test Files  88 passed (88)
+          Tests  754 passed (754)
+
+Baseline at the base commit was 746 tests (FIX-TOUCH-HOVER-LATCH-001 gates.log). 746 + 8 new
+`error-message.test.ts` pins = 754 — every pre-existing test still passes unchanged; no test
+expectation needed editing, because every converted site keeps its previous copy verbatim
+(prefixes and suffixes included). The snapshot/text surfaces the card asked to review: no
+snapshot file and no test asserting engine-internal error text changed; the only copy-affecting
+rules (`<kebab-command> failed: ` strip, pack-absence token on non-IPC paths) are pinned by the
+new test file rather than by edited expectations.
+
+## 4. Prettier / ESLint
+
+    $ npx prettier --check <14 changed files + apps/desktop/src/app/error-message.test.ts>; echo $?
+    All matched files use Prettier code style!
+    exit=0
+
+    $ npx eslint apps/desktop/src/app apps/desktop/src/App.tsx apps/desktop/src/onboarding.tsx; echo $?
+    exit=0
+
+## 5. Scope proof
+
+    $ git diff --name-only cbc9fd2c..HEAD (lane commits)  -> only:
+      apps/desktop/src/App.tsx, apps/desktop/src/onboarding.tsx, apps/desktop/src/app/*.ts(x)
+      state/notes/FIX-ERROR-TEXT-HOME-001.md, state/evidence/FIX-ERROR-TEXT-HOME-001/*,
+      tasks/ROADMAP.yaml, state/task-state.json, tasks/KANBAN.md
+
+Zero `.rs` files, zero `languages/**` pack bytes, zero `harness.tsx`, zero `journeys/**` touched.
+Ledger validation (`python3 tools/validate_handoff.py --require-explicit-ledger-records`) result
+is appended below by the ledger commit.
+
+## 6. Ledger validator
+
+    $ python3 tools/validate_handoff.py --require-explicit-ledger-records
+      WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+      WARN task-state: optional task AI-001 has no explicit ledger record
+      WARN task-state: optional task PLAT-002 has no explicit ledger record
+      WARN task-state: optional task ADV-001 has no explicit ledger record
+      WARN task-state: optional task WEB-001 has no explicit ledger record
+      WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+      WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+      HANDOFF VALIDATION PASSED (14524 data files checked)
+    exit=0

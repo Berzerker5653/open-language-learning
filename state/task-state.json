@@ -1,14 +1,16 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-15",
-  "active_task": "FIX-ERROR-TEXT-HOME-001",
+  "active_task": null,
   "tasks": {
     "FIX-ERROR-TEXT-HOME-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-15",
-      "notes": "Board t_a5157768 in flight. Program review §5 tail — canonical errorMessage(e, context?) in apps/desktop/src/app/primitives.ts as the single render home; 91 of the 100 measured String(e) sites routed through it, 9 legitimate keeps documented with rationales, engine kebab-command-name prefix stripped at the home. Contract: state/notes/FIX-ERROR-TEXT-HOME-001.md.",
+      "notes": "CLOSED 2026-12-15 (board t_a5157768). Program review §5 tail landed: canonical errorMessage(e, context?) in apps/desktop/src/app/primitives.ts is now the single render home — 89 of the 100 measured String(e) lines plus the onboarding.tsx pairing err.message render route through it; 11 String(e) occurrences remain as documented keeps (6 code + 5 comment), pinned by the kept checker. Raw engine command ids (kebab-case `story-audio failed: ` and kin) are cut at the home, which also un-hides the media-asset-missing sentence behind a command wrapper. 8 new pins in apps/desktop/src/app/error-message.test.ts; zero test expectations edited. Gates: checker PASS 11/11, tsc 0, vitest 88 files / 754 tests green (746 baseline + 8), prettier+eslint 0, zero Rust/pack/harness/journeys touch.",
       "evidence": [
+        "state/evidence/FIX-ERROR-TEXT-HOME-001/gates.log",
+        "state/evidence/FIX-ERROR-TEXT-HOME-001/keep_list_check.py",
         "state/notes/FIX-ERROR-TEXT-HOME-001.md"
       ]
     },
