@@ -286,9 +286,87 @@ header nav[aria-label="Primary"] a {
   font-size: 0.9375rem;
 }
 
-header nav[aria-label="Primary"] a:hover {
-  color: var(--accent);
-  text-decoration: underline;
+/* FIX-TOUCH-HOVER-LATCH-001 (program review 2026-12-15 §6): every
+   Hover treatment in this sheet now lives in this ONE guard. On touch
+   the hover fill/lift LATCHES after tap (the stuck profile-card lift was
+   the visible one) while the 17 :active rules already draw the real
+   pressed states. Single block, placed at the first hover site so every
+   :active / [aria-pressed] / [aria-current] override stays AFTER its
+   hover rule in source order — the specificity ties are load-bearing
+   (see the FEEL-GLOBAL-001 note on .btn). */
+@media (hover: hover) {
+  header nav[aria-label="Primary"] a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .tab:hover {
+    color: var(--ink);
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--surface-sunk);
+    border-color: var(--ink-faint);
+  }
+
+  .btn--primary:hover:not(:disabled) {
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
+  }
+
+  .btn--quiet:hover:not(:disabled) {
+    background: var(--surface-sunk);
+  }
+
+  .seg-btn:hover {
+    background: var(--surface-sunk);
+  }
+
+  .contents-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* FEEL-ONBOARD-001: cards answer the pointer — hover lifts 1px with a
+     deeper edge; the pinned :active press (declared below, outside the
+     guard) still wins. */
+  .profile-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 6px rgb(36 31 24 / 0.08);
+  }
+
+  .input-mode-bubble__button:hover {
+    border-color: var(--accent);
+  }
+
+  /* FIX-TOUCH-HOVER-LATCH-001: the hover half of the old
+     hover+focus-visible combo on the calendar cell; the keyboard half
+     stayed unguarded where the combo lived. */
+  .memory-cal-cell:hover {
+    transform: scale(1.15);
+  }
+
+  .path-node-start:hover {
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
+  }
+}
+
+/* FIX-TOUCH-HOVER-LATCH-001: these controls draw their own :active
+   pressed states, so the gray UA tap flash only doubles them. */
+.btn,
+.tab,
+.seg-btn,
+.contents-chip,
+.path-section-toggle,
+.path-next-up,
+.path-later-units,
+.path-jump-to-pin,
+.path-node,
+.path-node-start,
+.path-node-capstone-start {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* route tabs (interactive route switcher) */
@@ -317,10 +395,6 @@ header nav[aria-label="Primary"] a:hover {
     color var(--dur) var(--ease-out),
     background var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
-}
-
-.tab:hover {
-  color: var(--ink);
 }
 
 .tab:active {
@@ -397,14 +471,10 @@ main {
     filter var(--dur-fast) var(--ease-out);
 }
 
-.btn:hover:not(:disabled) {
-  background: var(--surface-sunk);
-  border-color: var(--ink-faint);
-}
-
 /* FEEL-GLOBAL-001: the chunky press from the global-states target mock —
-   2px down in 120ms. These sit AFTER the hover rules so source order wins
-   the specificity tie while a mouse press always coexists with :hover. */
+   2px down in 120ms. These sit AFTER the (hover: hover) guard at the top
+   of the controls section so source order wins the specificity tie while
+   a mouse press always coexists with the hover state. */
 .btn:not(:disabled):active {
   transform: translateY(2px);
 }
@@ -413,11 +483,6 @@ main {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-}
-
-.btn--primary:hover:not(:disabled) {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
 }
 
 .btn--primary:not(:disabled):active {
@@ -432,10 +497,6 @@ main {
   background: var(--surface);
   border-color: var(--line-strong);
   color: var(--ink);
-}
-
-.btn--quiet:hover:not(:disabled) {
-  background: var(--surface-sunk);
 }
 
 .btn:disabled {
@@ -483,10 +544,6 @@ main {
 
 .seg-btn:first-child {
   border-left: 0;
-}
-
-.seg-btn:hover {
-  background: var(--surface-sunk);
 }
 
 .seg-btn:active {
@@ -554,9 +611,31 @@ select {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   padding: 0.5rem 2.25rem 0.5rem 0.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2314615e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* FIX-TOUCH-HOVER-LATCH-001 (review SS6): the teal data-URI chevron is
+     replaced by two 45-degree currentColor bands (5px arms on a 12x8 box,
+     the old SVG's geometry). A background image can never take
+     currentColor, so the hardcoded stroke stayed teal on disabled
+     selects; mask-image cannot host it either — a mask would clip the
+     select's own text and border. Bands are the only currentColor recipe
+     that works on a content element. */
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.0547rem),
+      currentColor calc(50% - 0.0547rem) calc(50% + 0.0547rem),
+      transparent calc(50% + 0.0547rem)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.0547rem),
+      currentColor calc(50% - 0.0547rem) calc(50% + 0.0547rem),
+      transparent calc(50% + 0.0547rem)
+    );
   background-repeat: no-repeat;
-  background-position: right 0.75rem center;
+  background-position:
+    right 1.125rem center,
+    right 0.8125rem center;
+  background-size: 0.3125rem 0.3125rem;
   transition:
     border-color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
@@ -669,9 +748,17 @@ details.prose-note > summary::before {
   width: 0.75rem;
   height: 0.75rem;
   margin-right: 0.4rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23756c5d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
+  /* FIX-TOUCH-HOVER-LATCH-001 (review SS6): mask-image + currentColor —
+     the drawn chevron now follows the summary's text color (it was a
+     hardcoded brown hex) and survives forced colors, where a background
+     image would be forced away. -webkit- prefix for webkitgtk. */
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   transition: transform var(--dur) var(--ease-out);
 }
 
@@ -728,11 +815,6 @@ details.prose-note[open] > p {
     color var(--dur-fast) var(--ease-out),
     background var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
-}
-
-.contents-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent-ink);
 }
 
 .contents-chip:active {
@@ -838,21 +920,6 @@ details.prose-note > p {
   background: var(--accent-soft);
 }
 
-/* UI-HYGIENE-001 (market audit U2): the AI-content honesty line is a
-   small monospace badge (NuanceDeck idiom), not greeting prose; the
-   tooltip carries the full policy. */
-.badge--mono {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.pack-posture-badge {
-  vertical-align: middle;
-  cursor: help;
-}
-
 /* UI-HYGIENE-001 (market audit U13): the profile chooser renders one
    aligned card per real profile — initials avatar, pack line, last
    studied, one-line state. Cards align on the shared content width. */
@@ -880,14 +947,9 @@ details.prose-note > p {
     box-shadow var(--dur-fast) var(--ease-out);
 }
 
-/* FEEL-ONBOARD-001: cards answer the pointer — hover lifts 1px with a
-   deeper edge; the pinned :active press (declared after) still wins. */
-.profile-card:hover {
-  transform: translateY(-1px);
-  border-color: var(--line-strong);
-  box-shadow: 0 2px 6px rgb(36 31 24 / 0.08);
-}
-
+/* FEEL-ONBOARD-001: the pinned press (the guarded hover lift now lives
+   in the (hover: hover) block above, so a tap can never leave it stuck).
+   Declared after the guard — source order keeps the press winning ties. */
 .profile-card:active {
   transform: translateY(1px);
   border-color: var(--line-strong);
@@ -1780,15 +1842,10 @@ th:last-child {
   color: var(--accent);
 }
 
-.input-mode-bubble__button:hover {
-  border-color: var(--accent);
-}
-
-@media (prefers-color-scheme: dark) {
-  .input-mode-bubble__button {
-    box-shadow: 0 2px 8px rgb(0 0 0 / 40%);
-  }
-}
+/* FIX-TOUCH-HOVER-LATCH-001: the __button hover rule moved into the
+   (hover: hover) guard, and the one-off prefers-color-scheme shadow
+   override is deleted — the palette is light-only by owner convention
+   (program review 2026-12-15 §6). */
 
 /* ------------------------------------------- WORD-TIMING-001 karaoke text */
 /* Pack surfaces with word timings render each timed word as a pressable
@@ -1907,15 +1964,9 @@ th:last-child {
    the drill mock's "quiet outline, single primary action"). Same card
    skin for both states; card-in is the mock's fade + 0.98->1 scale — a
    calm close, never a celebration. */
-.session-summary {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.1rem 1.2rem;
-  margin: 1.25rem 0;
-  animation: card-in var(--dur) var(--ease-out);
-}
-
+/* FIX-TOUCH-HOVER-LATCH-001: the two byte-identical blocks merged into
+   one selector list — the sheet's own ARCH-HOTSPOT convention. */
+.session-summary,
 .session-panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1942,17 +1993,6 @@ th:last-child {
   font-size: 1.25rem;
   color: var(--ink);
 }
-.notice-line {
-  display: block;
-}
-
-/* U6: dues expressed as a time budget, and the predicted interval
-   printed inside a review grade button. */
-.plan-due-budget {
-  margin: 0.1rem 0 0.5rem;
-  color: var(--ink-soft);
-}
-
 .grade-preview {
   color: var(--ink-soft);
   font-weight: 400;
@@ -2043,15 +2083,17 @@ th:last-child {
 }
 
 /* focus ring: the mock's teal outline cell (stroke, so it traces the
-   rounded rect); declared BEFORE the combined scale rule so the
-   rule-body pin test reads THIS body for :focus-visible alone. */
+   rounded rect); declared BEFORE the second :focus-visible scale rule so
+   the rule-body pin test reads THIS body for :focus-visible alone. */
 .memory-cal-cell:focus-visible {
   outline: none;
   stroke: var(--accent-ink);
   stroke-width: 2;
 }
 
-.memory-cal-cell:hover,
+/* FIX-TOUCH-HOVER-LATCH-001: keyboard half of the split combo rule — the
+   scale stays reachable without hover (the hover half moved into the
+   (hover: hover) guard). */
 .memory-cal-cell:focus-visible {
   transform: scale(1.15);
 }
@@ -2601,11 +2643,6 @@ th:last-child {
   transition:
     background var(--dur-fast) ease,
     border-color var(--dur-fast) ease;
-}
-
-.path-node-start:hover {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
 }
 
 .path-node-start:active {

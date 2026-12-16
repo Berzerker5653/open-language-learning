@@ -15,9 +15,12 @@ const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const css = readFileSync(repoRoot + "packages/ui/src/styles.css", "utf8");
 
 function ruleBody(selector: string): string {
-  // match a top-level rule for exactly this selector
+  // match a rule for exactly this selector, at top level OR inside @media
+  // (FIX-TOUCH-HOVER-LATCH-001 moved the :hover rules into the
+  // (hover: hover) guard, so the anchor tolerates leading spaces — the
+  // same convention motion-contract.test.ts documents)
   const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const m = new RegExp(`^${esc}\\s*\\{([^}]*)\\}`, "m").exec(css);
+  const m = new RegExp(`^\\s*${esc}\\s*\\{([^}]*)\\}`, "m").exec(css);
   expect(m, `styles.css must define a "${selector}" rule`).not.toBeNull();
   return m![1] ?? "";
 }

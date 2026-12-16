@@ -74,16 +74,17 @@ describe("FEEL-DRILL-001 graded-choice reveal", () => {
 });
 
 describe("FEEL-DRILL-001 end-of-session cards", () => {
-  for (const sel of [".session-summary", ".session-panel"]) {
-    it(`${sel} gains the calm warm card rules (they had none)`, () => {
-      const body = ruleBody(sel);
-      expect(body).toContain("background: var(--surface)");
-      expect(body).toContain("border: 1px solid var(--line)");
-      expect(body).toContain("border-radius: var(--radius)");
-      expect(body).toMatch(/padding:\s*[\d.]+rem/);
-      expect(body).toMatch(/animation:\s*card-in\s+var\(--dur\)/);
-    });
-  }
+  // FIX-TOUCH-HOVER-LATCH-001: .session-summary and .session-panel were
+  // byte-identical blocks; merged into one selector list (the sheet's
+  // ARCH-HOTSPOT convention). Pin reads the merged rule once for both.
+  it("the session cards gain the calm warm card rules (they had none)", () => {
+    const body = ruleBody(".session-summary,\n.session-panel");
+    expect(body).toContain("background: var(--surface)");
+    expect(body).toContain("border: 1px solid var(--line)");
+    expect(body).toContain("border-radius: var(--radius)");
+    expect(body).toMatch(/padding:\s*[\d.]+rem/);
+    expect(body).toMatch(/animation:\s*card-in\s+var\(--dur\)/);
+  });
   it("the card-in keyframe is the fade + 0.98 to 1 scale from the mock legend", () => {
     const m = /@keyframes card-in\s*\{([\s\S]*?)\n\}/.exec(css);
     expect(m, "styles.css must define @keyframes card-in").not.toBeNull();

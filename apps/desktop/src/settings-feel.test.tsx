@@ -48,8 +48,12 @@ describe("FEEL-SETTINGS-001 desktop select styling", () => {
     const body = topLevelRuleBody("select");
     expect(body).toContain("appearance: none");
     expect(body).toContain("-webkit-appearance: none");
-    // drawn chevron replaces the UA arrow (inline SVG, no UA chrome)
-    expect(body).toMatch(/background-image:\s*url\(["']?data:image\/svg\+xml/);
+    // FIX-TOUCH-HOVER-LATCH-001: the UA arrow is replaced by a drawn
+    // currentColor chevron (two 45-degree linear-gradient bands — a
+    // data-URI background can never take currentColor, and a mask would
+    // clip the select's own content). Theme-safe by construction.
+    expect(body).toMatch(/background-image:\s*linear-gradient/);
+    expect(body).toContain("currentColor");
     expect(body).toContain("background-repeat: no-repeat");
     expect(body).toContain("background-color: var(--surface)");
     expect(body).toContain("color: var(--ink)");
@@ -86,8 +90,14 @@ describe("FEEL-SETTINGS-001 disclosure expand motion", () => {
   });
 
   it("a drawn chevron rotates 180 degrees when the disclosure opens", () => {
+    // FIX-TOUCH-HOVER-LATCH-001: mask-image + currentColor replaces the
+    // hardcoded-hex data-URI background (theme- and forced-colors-safe;
+    // the old pin asserted background-image data-URIs).
     expect(ruleBody("details.prose-note > summary::before")).toMatch(
-      /background-image:\s*url\(["']?data:image\/svg\+xml/,
+      /mask-image:\s*url\(["']?data:image\/svg\+xml/,
+    );
+    expect(ruleBody("details.prose-note > summary::before")).toContain(
+      "background-color: currentColor",
     );
     const open = ruleBody("details.prose-note[open] > summary::before");
     expect(open).toContain("transform: rotate(180deg)");
