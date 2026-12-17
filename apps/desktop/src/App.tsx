@@ -367,8 +367,6 @@ export function App() {
   const [freePromptError, setFreePromptError] = useState<string | null>(null);
   const [freeOffset, setFreeOffset] = useState(0);
   const [freeResult, setFreeResult] = useState<FreeSpeakingScore | null>(null);
-  const [recording, setRecording] = useState(false);
-  const [attemptUrl, setAttemptUrl] = useState<string | null>(null);
   // ACCUMULATION-METERS-001 (U11): null until the world_state read lands —
   // the Today-header worlds meter abstains on a pending read.
   const [, setEnvironments] = useState<WorldEnvironment[] | null>(null);
@@ -377,17 +375,6 @@ export function App() {
   // R14: a failed playback must be something the learner can see, not a
   // silent Audio error in the console.
   const [playbackError, setPlaybackError] = useState<string | null>(null);
-  // F-07 (run L1): while a listening clip plays, the play button carries a
-  // pressed state and a status region says "playing" — start/stop must be
-  // perceivable without sight of the waveform.
-  const [clipPlaying, setClipPlaying] = useState(false);
-  // R14: a retained recording URL lives until it is replaced or this screen
-  // goes away. Nothing else may revoke it while state still holds it.
-  useEffect(() => {
-    return () => {
-      if (attemptUrl) URL.revokeObjectURL(attemptUrl);
-    };
-  }, [attemptUrl]);
   const [goals, setGoals] = useState<GoalCard[]>([]);
   // PROGRESS-STATS-001: memory instruments for the progress route; null
   // until read, and a failed read stays silent (the strip is an extra,
@@ -2115,12 +2102,16 @@ export function App() {
   }, [selectedPack]);
 
   // APP-SPLIT-003F: the audio capture & scoring wiring slice (playBlobUrl,
-  // the pronunciation/dictation/free-speaking/free-writing handlers, the mic
+  // the pronunciation/dictation/free-speaking handlers, the mic
   // capture owner + its device-release effects) lives in
-  // ./app/capture-wiring — pure move, zero behavior change. App keeps owning
-  // all state; the hook owns only this slice's refs, effects and bodies.
-  // Built at the earliest point where every dep is in scope (pronDemo lands
+  // ./app/capture-wiring — pure move, zero behavior change. Built at the
+  // earliest point where every dep is in scope (pronDemo lands
   // just above), so no mount effect can see the bundle before assignment.
+  // SPLIT-REACT-SURFACES-001-C: slice 1 moved the free-writing handlers +
+  // state to ./app/free-writing-slice; slice 2 makes capture-wiring OWN
+  // recording/attemptUrl/clipPlaying (moved verbatim from App, R14 revoke
+  // effect included) — the hook returns their reads and is no longer a pure
+  // App-state pass-through.
   const {
     playBlobUrl,
     recordAttempt,
@@ -2131,6 +2122,9 @@ export function App() {
     newDictationSentence,
     playReference,
     captureAttemptProps,
+    recording,
+    attemptUrl,
+    clipPlaying,
   } = useCaptureWiring({
     inv,
     profileId,
@@ -2147,10 +2141,7 @@ export function App() {
     freeOffset,
     freePrompt,
     practiceTask,
-    recording,
-    attemptUrl,
     setRoute,
-    setClipPlaying,
     setPlaybackError,
     setAudioMsg,
     setPronResult,
@@ -2163,8 +2154,6 @@ export function App() {
     setFreeResult,
     setFreePrompt,
     setFreePromptError,
-    setRecording,
-    setAttemptUrl,
     refreshMicrophones,
   });
 

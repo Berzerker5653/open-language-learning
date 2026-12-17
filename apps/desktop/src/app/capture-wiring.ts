@@ -13,10 +13,12 @@
  *
  * SPLIT-REACT-SURFACES-001-C (review §5 phase 3): the free-writing handlers
  * and their 10 useStates moved to ./free-writing-slice — that slice OWNS its
- * state (the ladder's end-state change); the remaining capture surfaces keep
- * the App-owned-state deps shape until their own slices land.
+ * state (the ladder's end-state change). Slice 2: this surface also OWNS
+ * recording/attemptUrl/clipPlaying (moved verbatim from App, R14 revoke
+ * effect included) and returns their reads; the remaining deps fields keep
+ * the App-owned-state shape until their own slices land.
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { OnboardingStep } from "../onboarding";
 import type { InstalledPack } from "../language";
 import type { PracticeTaskView } from "../practice";
@@ -71,10 +73,7 @@ export interface CaptureWiringDeps {
   freeOffset: number;
   freePrompt: DictationSentence | null;
   practiceTask: PracticeTaskView | null;
-  recording: boolean;
-  attemptUrl: string | null;
   setRoute: (v: "dictation" | "free-speaking" | "free-writing") => void;
-  setClipPlaying: (v: boolean) => void;
   setPlaybackError: (v: string | null) => void;
   setAudioMsg: (v: string | null) => void;
   setPronResult: (v: PronunciationResult | null) => void;
@@ -87,8 +86,6 @@ export interface CaptureWiringDeps {
   setFreeResult: (v: FreeSpeakingScore | null) => void;
   setFreePrompt: (v: DictationSentence | null) => void;
   setFreePromptError: (v: string | null) => void;
-  setRecording: (v: boolean) => void;
-  setAttemptUrl: (v: string | null) => void;
   refreshMicrophones: () => Promise<void>;
 }
 
@@ -114,10 +111,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     freeOffset,
     freePrompt,
     practiceTask,
-    recording,
-    attemptUrl,
     setRoute,
-    setClipPlaying,
     setPlaybackError,
     setAudioMsg,
     setPronResult,
@@ -130,10 +124,26 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     setFreeResult,
     setFreePrompt,
     setFreePromptError,
-    setRecording,
-    setAttemptUrl,
     refreshMicrophones,
   } = deps;
+
+  // SPLIT-REACT-SURFACES-001-C (review §5 phase 3, slice 2): the capture
+  // surface OWNS its own recording/attempt/playback state — moved verbatim
+  // from App() (comments travel with their state; the module stopped being
+  // a pure App-state pass-through).
+  const [recording, setRecording] = useState(false);
+  const [attemptUrl, setAttemptUrl] = useState<string | null>(null);
+  // F-07 (run L1): while a listening clip plays, the play button carries a
+  // pressed state and a status region says "playing" — start/stop must be
+  // perceivable without sight of the waveform.
+  const [clipPlaying, setClipPlaying] = useState(false);
+  // R14: a retained recording URL lives until it is replaced or this screen
+  // goes away. Nothing else may revoke it while state still holds it.
+  useEffect(() => {
+    return () => {
+      if (attemptUrl) URL.revokeObjectURL(attemptUrl);
+    };
+  }, [attemptUrl]);
 
   function playBlobUrl(
     url: string,
@@ -633,6 +643,9 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     recordAttempt,
     stopAndCheck,
     captureAttemptProps,
+    recording,
+    attemptUrl,
+    clipPlaying,
     openDictation,
     openFreeSpeaking,
     newFreePrompt,
