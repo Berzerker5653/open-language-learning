@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-16",
-  "active_task": "FIX-CI-JS-DEPENDENCY-AUDIT-001",
+  "updated": "2026-12-17",
+  "active_task": null,
   "tasks": {
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
       "status": "done",
@@ -5551,14 +5551,17 @@
       "notes": "DONE 2026-12-16 (board t_c32d4dbb; single run). Two-axis Pocock review of FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 (code cef94f7e, evidence 6520fc9f, ledger e1c36551). Outcome approved-with-notes, ZERO defects in the reviewed diff, no FIX cards against the reviewed lane. AXIS A PASS: design decision recorded with the parent census constraint set and BOTH contamination proofs (chest INFN lexeme; stoit standing-verb import) as explicit constraints; implementation is the card's option A only - a READ-ONLY --report-lexeme-siblings mode, no lexicon content change; git show cef94f7e additive-only (+308/-0) = docstring section + REGISTER_GRMEMES + four helpers (_dict_attested/_is_register_parse/_member_pos/_sorted_uniq) + report_lexeme_siblings() + one main() branch; derive() byte-identical. Measurements reproduced at review HEAD (regenerated report byte-identical to banked evidence): 87 identity-keyed rows (46 census-keyed + 41 identity-only incl. both proof rows ru.lex.shopping.stoit and ru.lex.stories202611.pahnut); 5 blob rows (stoit/pomeshaet/urezat/izmenit/otstoyat); V1 26/+446, V2 24/+423, V3m 22/+360, V3l 19/+329; register filter reproduces the parent adjudication exactly (+0 on pahnut and chto; 41 withheld member entries / 23 unique); ru.lex.family.est gloss 'there is; have' vs 58-surface EAT-verb top lexeme, all guard stacks +0; rescue_candidates 0. AXIS B PASS: reporting mode never writes (read-only open, no process(write)); --check exit 0 (touched 0, added_forms 0, multi 4423==4423); two report runs byte-identical; DictionaryAnalyzer-only parses; POS_CLASS_COMPAT/LEXEME_SCOPE modeled not modified; REGISTER_GRMEMES consulted only by reporting, never by derive()/process()/--write; ledger consistent (ROADMAP card required_for_desktop_1_0 false paired into optional_tasks + task-state done + KANBAN done row + all six evidence paths exist); no pack/audio/version/publish (3 commits touch only scripts/ state/ tasks/). NOTE (out of scope, benign): validate_handoff at lane close was exit 1 with a SINGLE pre-existing FAIL (done-canary dependency on blocked FIX-M1-CONTENT-RU-001), proven pre-existing by the lane's detached-worktree addendum - no SECOND FAIL, the lane added no violations; that edge was independently repaired after close by sibling t_5894c4f6 (FIX-M1-CANARY-LEDGER-PREREQ-001, f5902053+77a190c1), so validate_handoff is exit 0 / 0 FAIL at review HEAD 8b34af6f (reviewer re-run). Evidence: state/evidence/REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/ (verdicts.md, verify.py/verify.log 71/71, gates-rerun.log, review-record.jsonl); contract state/notes/REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md."
     },
     "FIX-CI-JS-DEPENDENCY-AUDIT-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "notes": "OPEN 2026-12-16 (board t_e364caa7): the CI security job's JS dependency audit (pnpm install --frozen-lockfile + pnpm audit --audit-level=high) is the sole red on every recent main run - recorded pre-existing in RU-REPUBLISH-057-001 gates.log section (i) at ab1b1c80/0ef1c5bc; 27 consecutive runs re-measured, red in every one, and the fail-fast red kept the Rust advisory audit + SBOM steps from ever executing there. Reproduced locally at c01a5595 (pnpm 12.8.1/node 26): 4 advisories - vite GHSA-p4f5-76q4-ffq7 critical (>=8.3.0 <8.3.7), ws GHSA-37g9-w4hg-h9qr high (>=8.0.0 <8.23.0), semver GHSA-rfgr-cjwv-66j6 moderate (>=7.0.0 <7.8.6), minimatch GHSA-3924-r96c-gp9w low (>=11.0.6 <=11.0.9). ALL FOUR bumpable inside parent declared ranges (registry measured 2026-12-16) - triage option (a), NO allow-list entries, no suppression. Fix: apps/desktop vite pin 8.3.3 -> 8.3.8 (direct dep; measured dedupe of all 14 paths to one vite@8.3.8 resolution, no override needed) + pnpm-workspace.yaml overrides ws ^8.23.3 (happy-dom declares ^8.21.0; sole ws consumer) + scoped @typescript-eslint/typescript-estree>semver ^7.8.6 (declares ^7.7.3; sole semver consumer) + pre-existing minimatch floor >=11.0.1 -> >=11.0.10 (resolves 11.0.13). pnpm 12.8.1 auto-added ws@8.23.3 to minimumReleaseAgeExclude (pnpm bookkeeping, eslint@10.12.0 precedent). Local gates at the fix tree: pnpm audit 0 vulns exit 0 (was 4/exit 1), --audit-level=high exit 0, frozen-lockfile exit 0, fmt/lint/typecheck exit 0; test+build per gates.log. Latent security-job steps verified green locally: cargo audit --deny warnings exit 0 (572 deps), tools/sbom.py exit 0 (789 components CycloneDX 1.5). Card-first: this ledger opens before the code commit. Contract: state/notes/FIX-CI-JS-DEPENDENCY-AUDIT-001.md.",
       "blocker": null,
       "evidence": [
+        "state/evidence/FIX-CI-JS-DEPENDENCY-AUDIT-001/close-note.md",
+        "state/evidence/FIX-CI-JS-DEPENDENCY-AUDIT-001/ci-attribution-49983636399.txt",
         "state/notes/FIX-CI-JS-DEPENDENCY-AUDIT-001.md"
-      ]
+      ],
+      "summary": "Closed 2026-12-17 from commit evidence: code b5a7379c (pushed) cleared all four pnpm advisories by bump inside parent declared ranges (vite 8.3.8, ws override ^8.23.3, scoped semver ^7.8.6, minimatch >=11.0.10 resolves 11.0.13); CI run 49983636399 @ b5a7379c completed/success with the security job fully green (gitleaks + JS audit + Rust audit + SBOM), re-verified from the run source. Ledger close was deferred by ae8c2a8b pending a quiet tree; landed here. Board card t_e364caa7 misfiled on the websites board, gave_up after 2 gateway-drain infra crashes exit 130 - commented, no re-dispatch. Evidence file-name substitution recorded in close-note.md. Separate new red: gitleaks 1060 findings at b7b177a4 (run 49998664221) - FIX card needed, outside this card window."
     },
     "SPLIT-RUST-LIBRS-001": {
       "status": "done",
@@ -5613,5 +5616,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-17T00:12:00-07:00"
+  "updated_at": "2026-12-17T01:03:32-07:00"
 }
