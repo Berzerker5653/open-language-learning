@@ -29,10 +29,10 @@ const settingsTsx = readFileSync(repoRoot + "apps/desktop/src/settings.tsx", "ut
 // APP-SPLIT-003G: the openWords body moved to the Mine wiring module; the
 // FEEL-LOADING-001 prime/finally invariant is re-pinned across the seam.
 const mineWiring = readFileSync(repoRoot + "apps/desktop/src/app/mine-wiring.ts", "utf8");
-const onboardingWiring = readFileSync(
-  repoRoot + "apps/desktop/src/app/onboarding-wiring.ts",
-  "utf8",
-);
+// SPLIT-REACT-SURFACES-001-C: the onboarding handlers moved to the slice
+// hook ./app/onboarding-slice (onboarding-wiring.ts deleted); the
+// FEEL-LOADING-001 invariants are re-pinned across the seam, same strength.
+const onboardingSlice = readFileSync(repoRoot + "apps/desktop/src/app/onboarding-slice.ts", "utf8");
 const settingsAudioWiring = readFileSync(
   repoRoot + "apps/desktop/src/app/settings-audio-wiring.ts",
   "utf8",
@@ -281,16 +281,16 @@ describe("FEEL-LOADING-001 App container wires the loading flags", () => {
   });
 
   it("a speech install marks the model installing around the IPC call", () => {
-    // APP-SPLIT-003H: App keeps the hoisted wrapper; the body (and the
-    // FEEL-LOADING-001 installing-flag discipline) lives in
-    // ./app/onboarding-wiring.
-    const wrapper = /async function installSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
-      appTsx,
+    // SPLIT-REACT-SURFACES-001-C: the App-side pass-through wrapper is gone —
+    // useOnboardingSlice OWNS the handler, so the FEEL-LOADING-001
+    // installing-flag discipline is asserted inside ./app/onboarding-slice
+    // at the same strength. (Superseded pin: App wrapper delegating to
+    // runInstallSpeechModel(onboardingWiringDeps, modelId).)
+    expect(appTsx, "App must construct the onboarding slice").toContain("useOnboardingSlice(");
+    const fn = /async function installSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
+      onboardingSlice,
     );
-    expect(wrapper, "installSpeechModel wrapper must exist").not.toBeNull();
-    expect(wrapper![0]).toContain("runInstallSpeechModel(onboardingWiringDeps, modelId)");
-    const fn = /export async function runInstallSpeechModel\([\s\S]*?\n\}/.exec(onboardingWiring);
-    expect(fn, "runInstallSpeechModel must exist").not.toBeNull();
+    expect(fn, "installSpeechModel must exist").not.toBeNull();
     expect(fn![0]).toContain("setInstallingSpeechModel(modelId)");
     expect(fn![0]).toMatch(/finally[\s\S]*setInstallingSpeechModel\(null\)/);
   });
@@ -330,17 +330,13 @@ describe("FEEL-LOADING-001 App container wires the loading flags", () => {
     }
     // selectSpeechModel inlines its own IPC call (distinct model-selection
     // path, not the profile settings family), so it carries the confirm
-    // itself. APP-SPLIT-003H: the body now lives in ./app/onboarding-wiring;
+    // itself. SPLIT-REACT-SURFACES-001-C: the App-side pass-through wrapper
+    // is gone — the body lives in ./app/onboarding-slice (useOnboardingSlice);
     // the invariant is asserted at its new location, same strength.
-    const wrapper = /async function selectSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
-      appTsx,
+    const select = /async function selectSpeechModel\(modelId: string\) \{[\s\S]*?\n {2}\}/.exec(
+      onboardingSlice,
     );
-    expect(wrapper, "selectSpeechModel wrapper must exist").not.toBeNull();
-    expect(wrapper![0]).toContain("runSelectSpeechModel(onboardingWiringDeps, modelId)");
-    const select = /export async function runSelectSpeechModel\([\s\S]*?\n\}/.exec(
-      onboardingWiring,
-    );
-    expect(select, "runSelectSpeechModel must exist").not.toBeNull();
+    expect(select, "selectSpeechModel must exist").not.toBeNull();
     expect(select![0], "selectSpeechModel must confirm the save").toContain("markSettingsSaved()");
   });
 

@@ -4,7 +4,6 @@ import {
   Onboarding,
   ServePairingCard,
   type OnboardingStep,
-  type SpeechComponent,
   type PackCandidate,
   type PrivacyNotice,
   type ProfileSummary,
@@ -47,8 +46,6 @@ import {
   type CatalogEntry,
   type InstalledPack,
   type PackClaims,
-  type SpeechModel,
-  type DeviceTier,
   type AlignerStatus,
   type InstallOutcome,
   type InstallReceipt,
@@ -84,7 +81,6 @@ import {
   type ImportPreview,
   type RomajiMode,
   type KanaKeyboardMode,
-  type SpeechPref,
 } from "./settings";
 import {
   inAppKeyboardForScripts,
@@ -188,23 +184,10 @@ import {
   runReviewMineNow,
   type MineWiringDeps,
 } from "./app/mine-wiring";
-import {
-  runInstallSpeechModel,
-  runDeleteSpeechModel,
-  runRefreshSpeech,
-  runSelectSpeechModel,
-  runCreateProfile,
-  runInstallOnboardingPack,
-  runLocatePackOnboarding,
-  runRefreshModelCatalog,
-  runSelectPackSpeechModel,
-  runLoadSpeechComponents,
-  runInstallSpeechComponents,
-  runFinishOnboarding,
-  runToggleProfileHidden,
-  runResumeProfile,
-  type OnboardingWiringDeps,
-} from "./app/onboarding-wiring";
+// SPLIT-REACT-SURFACES-001-C: the onboarding slice hook (owns the speech/
+// mic/profileName state + the wizard/profile/speech handlers) replaced the
+// run*(deps) pass-through module ./app/onboarding-wiring (deleted).
+import { useOnboardingSlice } from "./app/onboarding-slice";
 import {
   runOpenScenarios,
   runStartScenario,
@@ -306,7 +289,6 @@ export function App() {
   // Home must render neutral in this window — a pack-absent warning is only
   // honest on a SETTLED no-pack state, never on a read that is still running.
   const [packsPending, setPacksPending] = useState(false);
-  const [profileName, setProfileName] = useState("");
   const [profiles, setProfiles] = useState<ProfileSummary[]>([]);
   // UI-HYGIENE-001: archived profiles stay out of the chooser unless the
   // learner asks to see them (so they can be un-archived).
@@ -391,21 +373,8 @@ export function App() {
   const [installReceipt, setInstallReceipt] = useState<InstallReceipt | null>(null);
   const [alignerStatus, setAlignerStatus] = useState<AlignerStatus | null>(null);
   const [buildIdentity, setBuildIdentity] = useState<BuildIdentity | null>(null);
-  const [speechModels, setSpeechModels] = useState<SpeechModel[]>([]);
-  // FEEL-LOADING-001: the model whose install_model transfer is in flight;
-  // the Download button must not stay live through a hundreds-of-MB pull.
-  const [installingSpeechModel, setInstallingSpeechModel] = useState<string | null>(null);
-  const [speechModel, setSpeechModel] = useState<string>("off");
-  // K-98 (ADR-0042): device default + per-locale overrides, and the model-list
-  // refresh in flight. Optional surfaces — Settings renders nothing if absent.
-  const [speechPref, setSpeechPref] = useState<SpeechPref | null>(null);
-  const [catalogBusy, setCatalogBusy] = useState(false);
-  const [deviceTier, setDeviceTier] = useState<DeviceTier | null>(null);
   const [onboardError, setOnboardError] = useState<string | null>(null);
   const [installingPack, setInstallingPack] = useState<string | null>(null);
-  const [micChosen, setMicChosen] = useState(false);
-  const [speechComponents, setSpeechComponents] = useState<SpeechComponent[]>([]);
-  const [speechInstalling, setSpeechInstalling] = useState(false);
   const [writingTask, setWritingTask] = useState<WritingTaskView | null>(null);
   const [writingScaffold, setWritingScaffold] = useState<{
     reading?: string;
@@ -973,6 +942,70 @@ export function App() {
     serveMicNamesAvailable,
   } = useServeProbe(inv);
 
+  // SPLIT-REACT-SURFACES-001-C: the onboarding slice OWNS its speech/mic/
+  // profileName state — the 10 useStates moved here from the App-level
+  // declarations and the 14 wizard/profile/speech handler bodies + the 2
+  // App-local wizard handlers moved here from onboarding-wiring (deleted).
+  // step/profiles/onboardError stay App-owned (settings-wiring, walkthrough
+  // and the boot effect write them too), so the slice borrows their setters.
+  // Built after useServeProbe (setEngineProgress dep) and before every JSX
+  // read of the owned state (the 003C TDZ rule).
+  const {
+    profileName,
+    micChosen,
+    speechModels,
+    installingSpeechModel,
+    speechModel,
+    speechPref,
+    catalogBusy,
+    deviceTier,
+    speechComponents,
+    speechInstalling,
+    setProfileName,
+    installSpeechModel,
+    deleteSpeechModel,
+    refreshSpeech,
+    selectSpeechModel,
+    createProfile,
+    install,
+    locatePackOnboarding,
+    refreshModelCatalog,
+    selectPackSpeechModel,
+    installSpeechComponents,
+    finishOnboarding,
+    toggleProfileHidden,
+    resumeProfile,
+    skipPackChoice,
+    chooseMicrophone,
+  } = useOnboardingSlice({
+    profileId,
+    selectedPack,
+    setStep,
+    setProfiles,
+    setOnboardError,
+    setProfileId,
+    setDisplayName,
+    setInstalled,
+    setPacks,
+    setSelectedPack,
+    setInstallingPack,
+    setEngineProgress,
+    setLangError,
+    setNextGoal,
+    setFirstRunSteps,
+    setPathNodes,
+    setNextOffer,
+    setEnvironments,
+    setDisplay,
+    setPacksPending,
+    applyPlan,
+    loadProfilePrefs,
+    refreshMine,
+    refreshLanguages,
+    refreshInstalled,
+    markSettingsSaved,
+  });
+
   // TODAY-SLIM-001: Today's single status line rides the gentle-facts read
   // (WARM-MOMENTS voice), so it is fetched on profile open, not only when
   // Progress is visited. Placed after `inv` (TDZ: boot effects may read the
@@ -1208,85 +1241,6 @@ export function App() {
     // so the probe re-runs exactly once per pack change (U01's acceptance)
     // and never on typing or unrelated display state.
   }, [inv, profileId, selectedPack]);
-
-  async function installSpeechModel(modelId: string) {
-    await runInstallSpeechModel(onboardingWiringDeps, modelId);
-  }
-
-  async function deleteSpeechModel(modelId: string) {
-    await runDeleteSpeechModel(onboardingWiringDeps, modelId);
-  }
-
-  async function refreshSpeech() {
-    await runRefreshSpeech(onboardingWiringDeps);
-  }
-
-  async function selectSpeechModel(modelId: string) {
-    await runSelectSpeechModel(onboardingWiringDeps, modelId);
-  }
-
-  async function createProfile() {
-    await runCreateProfile(onboardingWiringDeps);
-  }
-
-  async function install(id: string) {
-    await runInstallOnboardingPack(onboardingWiringDeps, id);
-  }
-
-  async function locatePackOnboarding(file: File) {
-    await runLocatePackOnboarding(onboardingWiringDeps, file);
-  }
-
-  // Choosing a learning language is not a gate: skipping leaves the profile
-  // with no active pack, and Settings sets it later.
-  function skipPackChoice() {
-    setOnboardError(null);
-    setSelectedPack(null);
-    setStep("microphone");
-  }
-
-  async function refreshModelCatalog() {
-    await runRefreshModelCatalog(onboardingWiringDeps);
-  }
-
-  async function selectPackSpeechModel(locale: string, modelId: string | null) {
-    await runSelectPackSpeechModel(onboardingWiringDeps, locale, modelId);
-  }
-
-  async function loadSpeechComponents() {
-    await runLoadSpeechComponents(onboardingWiringDeps);
-  }
-
-  // K-72: "yes" to the microphone does not end setup — it chains into
-  // the speech setup step, so the downloads are handled (or consciously
-  // skipped) the moment the learner opts into speaking.
-  function chooseMicrophone() {
-    setMicChosen(true);
-    setStep("speech-setup");
-    void loadSpeechComponents();
-  }
-
-  async function installSpeechComponents() {
-    await runInstallSpeechComponents(onboardingWiringDeps);
-  }
-
-  async function finishOnboarding(micEnabled: boolean) {
-    await runFinishOnboarding(onboardingWiringDeps, micEnabled);
-  }
-
-  async function toggleProfileHidden(id: string, hidden: boolean) {
-    await runToggleProfileHidden(onboardingWiringDeps, id, hidden);
-  }
-
-  // APP-SPLIT-003H: the onboarding/profile/speech-model wiring bodies moved
-  // to ./app/onboarding-wiring (pure move, zero behavior change). App()
-  // keeps owning every hook and all state; `onboardingWiringDeps` below is
-  // built per render after every referenced binding is in scope, and these
-  // hoisted wrappers are only called from JSX event handlers, so no boot
-  // effect can read the bundle before assignment (the 003C TDZ rule).
-  async function resumeProfile(id: string) {
-    await runResumeProfile(onboardingWiringDeps, id);
-  }
 
   // APP-SPLIT-003K: the settings/audio-device handler bodies moved to
   // ./app/settings-audio-wiring (pure move, zero behavior change). App() keeps
@@ -1940,52 +1894,6 @@ export function App() {
     setStoryError,
     setStoryActive,
     setAcceptedOffers,
-  };
-
-  // APP-SPLIT-003H: props bundle for the onboarding/profile/speech-model
-  // wiring slice in ./app/onboarding-wiring. Built per render right after
-  // every referenced binding is in scope; the hoisted wrappers are called
-  // only from JSX event handlers (the boot effect never touches them), so
-  // there is no TDZ race.
-  const onboardingWiringDeps: OnboardingWiringDeps = {
-    inv,
-    profileId,
-    profileName,
-    selectedPack,
-    speechComponents,
-    speechPref,
-    setOnboardError,
-    setProfiles,
-    setProfileId,
-    setDisplayName,
-    setStep,
-    setPacks,
-    setInstalled,
-    setSelectedPack,
-    setInstallingPack,
-    setEngineProgress,
-    setLangError,
-    setSpeechModels,
-    setSpeechModel,
-    setSpeechPref,
-    setDeviceTier,
-    setCatalogBusy,
-    setInstallingSpeechModel,
-    setSpeechInstalling,
-    setSpeechComponents,
-    setNextGoal,
-    setFirstRunSteps,
-    setPathNodes,
-    setNextOffer,
-    setEnvironments,
-    setDisplay,
-    setPacksPending,
-    applyPlan,
-    loadProfilePrefs,
-    refreshMine,
-    refreshLanguages,
-    refreshInstalled,
-    markSettingsSaved,
   };
 
   // READ-001: revealing a faded scaffold refetches the task with the
