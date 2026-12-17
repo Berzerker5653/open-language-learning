@@ -1,0 +1,151 @@
+== part A: row-level diff (SPEC + content invariants) ==
+  ok   adjudication-report.json mentions expected surface 'пахла'
+  ok   adjudication-report.json mentions expected surface 'пахло'
+  ok   adjudication-report.json mentions expected surface 'правду'
+  ok   adjudication-report.json mentions expected surface 'рабочую'
+  ok   adjudication-report.json mentions expected surface 'стоил'
+  ok   adjudication-report.json mentions expected surface 'чего'
+  ok   adjudication-report.json mentions expected surface 'што'
+-- ru.lex.stories202611.pahnut
+  ok   HEAD row identical to 5051e846 (no post-commit drift)
+  ok   status draft before AND after
+  ok   sources untouched
+  ok   readings byte-identical
+  ok   primary surface byte-identical
+  ok   glosses untouched
+  ok   generation block untouched
+  ok   POS before == verb
+  ok   POS after == verb
+  ok   forms count before == 29
+  ok   forms count after == 50
+  ok   added count == 21
+  ok   removed count == 0
+  ok   expected learner surface 'пахла' present in forms[]
+  ok   expected learner surface 'пахло' present in forms[]
+  ok   no U+0301/U+0300 marks on any form (found [])
+  ok   readings keep stress marks where they had them (unchanged field)
+-- ru.lex.messages.pravda
+  ok   HEAD row identical to 5051e846 (no post-commit drift)
+  ok   status draft before AND after
+  ok   sources untouched
+  ok   readings byte-identical
+  ok   primary surface byte-identical
+  ok   glosses untouched
+  ok   generation block untouched
+  ok   POS before == noun
+  ok   POS after == noun
+  ok   forms count before == 1
+  ok   forms count after == 10
+  ok   added count == 9
+  ok   removed count == 0
+  ok   expected learner surface 'правду' present in forms[]
+  ok   no U+0301/U+0300 marks on any form (found [])
+  ok   readings keep stress marks where they had them (unchanged field)
+-- ru.lex.study3.rabochiy
+  ok   HEAD row identical to 5051e846 (no post-commit drift)
+  ok   status draft before AND after
+  ok   sources untouched
+  ok   readings byte-identical
+  ok   primary surface byte-identical
+  ok   glosses untouched
+  ok   generation block untouched
+  ok   POS before == noun
+  ok   POS after == adjective
+  ok   forms count before == 8
+  ok   forms count after == 17
+  ok   added count == 9
+  ok   removed count == 0
+  ok   expected learner surface 'рабочую' present in forms[]
+  ok   no U+0301/U+0300 marks on any form (found [])
+  ok   readings keep stress marks where they had them (unchanged field)
+-- ru.lex.shopping.stoit
+  ok   HEAD row identical to 5051e846 (no post-commit drift)
+  ok   status draft before AND after
+  ok   sources untouched
+  ok   readings byte-identical
+  ok   primary surface byte-identical
+  ok   glosses untouched
+  ok   generation block untouched
+  ok   POS before == verb
+  ok   POS after == verb
+  ok   forms count before == 3
+  ok   forms count after == 21
+  ok   added count == 18
+  ok   removed count == 0
+  ok   expected learner surface 'стоил' present in forms[]
+  ok   no U+0301/U+0300 marks on any form (found [])
+  ok   readings keep stress marks where they had them (unchanged field)
+-- ru.lex.personal.chto
+  ok   HEAD row identical to 5051e846 (no post-commit drift)
+  ok   status draft before AND after
+  ok   sources untouched
+  ok   readings byte-identical
+  ok   primary surface byte-identical
+  ok   glosses untouched
+  ok   generation block untouched
+  ok   POS before == conjunction
+  ok   POS after == pronoun
+  ok   forms count before == 2
+  ok   forms count after == 5
+  ok   added count == 4
+  ok   removed count == 1
+  ok   expected learner surface 'чего' present in forms[]
+  ok   removed set == ['што'] only (got ['што'])
+  ok   no U+0301/U+0300 marks on any form (found [])
+  ok   readings keep stress marks where they had them (unchanged field)
+  ok   rabochiy gender kept masculine (dorogoy shape)
+  ok   precedent ru.lex.shopping.dorogoy is adjective/masculine
+  ok   withheld register surface 'чё' absent from chto forms[]
+  ok   withheld register surface 'чо' absent from chto forms[]
+  ok   withheld register surface 'чаво' absent from chto forms[]
+  ok   withheld register surface 'шо' absent from chto forms[]
+  ok   held p-a-kh-sh-i* series absent (found [])
+== part B: pymorphy3 dictionary-attested probe ==
+  (imported POS_CLASS_COMPAT + LEXEME_SCOPE + REGISTER_GRMEMES=['Dist', 'Infr', 'Slng'])
+-- ru.lex.stories202611.pahnut (pos=verb, lemma='пахнуть')
+  ok   all 21 added surfaces dictionary-attested, same-lemma, POS inside POS_CLASS_COMPAT
+-- ru.lex.messages.pravda (pos=noun, lemma='правда')
+  ok   all 9 added surfaces dictionary-attested, same-lemma, POS inside POS_CLASS_COMPAT
+-- ru.lex.study3.rabochiy (pos=adjective, lemma='рабочий')
+  ok   all 9 added surfaces dictionary-attested, same-lemma, POS inside POS_CLASS_COMPAT + LEXEME_SCOPE
+-- ru.lex.shopping.stoit (pos=verb, lemma='стоит')
+  ok   all 18 added surfaces dictionary-attested, same-lemma, POS inside POS_CLASS_COMPAT
+-- ru.lex.personal.chto (pos=pronoun, lemma='что')
+  ok   all 4 added surfaces dictionary-attested, same-lemma, POS inside POS_CLASS_COMPAT
+  ok   shto dictionary POS set == ['CONJ'] (got ['CONJ'])
+  ok   shto carries Dist register tag (grammemes: ['CONJ', 'Dist'])
+  ok   shto has no NPRO parse (foreign to the adjudicated pronoun row)
+  ok   withheld 'чё': dictionary parses carry a register grammeme (gr=['Infr'])
+  ok   withheld 'чо': dictionary parses carry a register grammeme (gr=['Dist', 'Infr'])
+  ok   withheld 'чаво': dictionary parses carry a register grammeme (gr=['Slng'])
+  ok   withheld 'шо': dictionary parses carry a register grammeme (gr=['Dist', 'Slng'])
+== part C: shto pack-wide occurrence sweep ==
+  ok   grep for shto under languages/ -> 0 hits (found 0: [])
+  ok   'пахла' (ru.lex.stories202611.pahnut) occurs in pack learner text (sentences/ stories/; files: ['sentences/entries.jsonl'])
+  ok   'пахло' (ru.lex.stories202611.pahnut) occurs in pack learner text (sentences/ stories/; files: ['sentences/content-parity-2026-10-12.jsonl'])
+  ok   'правду' (ru.lex.messages.pravda) occurs in pack learner text (sentences/ stories/; files: ['sentences/supply-2026-12-03.jsonl'])
+  ok   'рабочую' (ru.lex.study3.rabochiy) occurs in pack learner text (sentences/ stories/; files: ['sentences/supply-2026-11-30.jsonl'])
+  ok   'стоил' (ru.lex.shopping.stoit) occurs in pack learner text (sentences/ stories/; files: ['sentences/supply-2026-11-30.jsonl'])
+  ok   'чего' (ru.lex.personal.chto) occurs in pack learner text (sentences/ stories/; files: ['sentences/entries.jsonl'])
+== part D: ledger consistency ==
+  ok   task-state.json has a FIX-RU-LEX-FORMS-GAP-CLOSE-001 entry
+  ok   task-state status == done (got 'done')
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/findings.md
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/write-up.md
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/gates.log
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/exits.tsv
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/adjudication-report.json
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/under-collection-census.json
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/lexeme-probe.txt
+  ok   evidence path exists: state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/skip-reasons-before.json
+  ok   evidence path exists: state/notes/FIX-RU-LEX-FORMS-GAP-CLOSE-001.md
+  ok   KANBAN.md mentions the card
+  ok   KANBAN.md carries a done-section header or CLOSED row for the card
+  ok   ROADMAP.yaml has a card entry
+  ok   state/notes/FIX-RU-LEX-FORMS-GAP-CLOSE-001.md exists
+  ok   skip-reasons-before.json covers all six surfaces (missing [])
+  ok   stoit added surfaces match the banked adjudication report exactly
+  ok   no standing-verb surface imported into stoit (stem 'стоя'; added 18 surfaces)
+
+  note: stoit tran-lexeme measurement: 42 unique members, ALL normal_form='stoit' infinitive; 15 of them are standing-verb surfaces (stoyat + the whole stoyashch* participle family) -- the merged cross-word class the findings named; the adjudication's past-only scope added only the 18 cost-verb past series and kept every one of them out of forms[]
+== RESULT: 0 failure(s) ==

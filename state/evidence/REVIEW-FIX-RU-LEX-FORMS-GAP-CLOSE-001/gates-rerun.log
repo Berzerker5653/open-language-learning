@@ -1,0 +1,48 @@
+== REVIEW gate re-run 2026-12-16T17:37:02-07:00 at e1c36551 ==
+
+== GATE 1: derive-ru-forms.py --check
+{
+  "entries": 4671,
+  "touched": 0,
+  "added_forms": 0,
+  "skipped": {
+    "no-new-forms": 4628,
+    "predictive-only": 10,
+    "phrase-or-unparsed": 24,
+    "pos-mismatch:GRND": 3,
+    "pos-mismatch:PRCL": 1,
+    "pos-mismatch:CONJ": 1,
+    "pos-mismatch:NOUN": 2,
+    "pos-mismatch:VERB": 2
+  },
+  "multi_before": 4423,
+  "multi_after": 4423
+}
+-- exit 0
+
+== GATE 2: test_check_ru_stress_paradigm.py
+tokens checked: 6314  {'SUPPORTED': 5603, 'UNVERIFIED': 622, 'SUSPECT': 48, 'VERIFIED': 41}
+gate OK: 0 new violations (0 allowlisted)
+wrote /home/hunter/.hermes/cache/scratch/tmp950n114s/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+audit units OK (6 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+PASS: ru stress-vs-paradigm gate
+-- exit 0
+
+== GATE 3: lts-langpack-cli validate languages/ru-RU
+info[media_item_without_reading] media/manifest.jsonl: 4026 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+validate(scaffold): 0 error(s), 0 warning(s)
+-- exit 0
+
+== GATE 4: validate_handoff --require-explicit-ledger-records
+FAIL task-state: FIX-M1-CANARY-P34-P36-001 has incomplete prerequisite FIX-M1-CONTENT-RU-001
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION FAILED (14622 data files checked)
+-- exit 1

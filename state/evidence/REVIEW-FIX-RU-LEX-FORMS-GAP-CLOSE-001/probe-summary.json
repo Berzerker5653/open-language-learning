@@ -1,0 +1,628 @@
+{
+ "ru.lex.stories202611.pahnut": [
+  {
+   "surface": "пах",
+   "pos_tags": [
+    "NOUN",
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пах",
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахла",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахли",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахло",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнем",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнет",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнете",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнешь",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущая",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущего",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущее",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущей",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущем",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущему",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущею",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущие",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущий",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущим",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущими",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущих",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "пахнущую",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "пахнуть"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  }
+ ],
+ "ru.lex.messages.pravda": [
+  {
+   "surface": "правд",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правдам",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правдами",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правдах",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правде",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правдой",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правдою",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правду",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "правды",
+   "pos_tags": [
+    "NOUN"
+   ],
+   "lexeme_normal_forms": [
+    "правда"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  }
+ ],
+ "ru.lex.study3.rabochiy": [
+  {
+   "surface": "рабоч",
+   "pos_tags": [
+    "ADJS"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабоча",
+   "pos_tags": [
+    "ADJS"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабочая",
+   "pos_tags": [
+    "ADJF"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабоче",
+   "pos_tags": [
+    "ADJS"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабочее",
+   "pos_tags": [
+    "ADJF"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабочей",
+   "pos_tags": [
+    "ADJF"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабочею",
+   "pos_tags": [
+    "ADJF"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабочи",
+   "pos_tags": [
+    "ADJS"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "рабочую",
+   "pos_tags": [
+    "ADJF"
+   ],
+   "lexeme_normal_forms": [
+    "рабочий"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  }
+ ],
+ "ru.lex.shopping.stoit": [
+  {
+   "surface": "стоив",
+   "pos_tags": [
+    "GRND"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившая",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившего",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившее",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившей",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившем",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившему",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившею",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоивши",
+   "pos_tags": [
+    "GRND"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившие",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоивший",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившим",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившими",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоивших",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоившую",
+   "pos_tags": [
+    "PRTF"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоил",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоила",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "стоили",
+   "pos_tags": [
+    "VERB"
+   ],
+   "lexeme_normal_forms": [
+    "стоить"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  }
+ ],
+ "ru.lex.personal.chto": [
+  {
+   "surface": "чего",
+   "pos_tags": [
+    "ADVB",
+    "NPRO"
+   ],
+   "lexeme_normal_forms": [
+    "чего",
+    "что"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "чем",
+   "pos_tags": [
+    "CONJ",
+    "NPRO"
+   ],
+   "lexeme_normal_forms": [
+    "чем",
+    "что"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "чему",
+   "pos_tags": [
+    "NPRO"
+   ],
+   "lexeme_normal_forms": [
+    "что"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  },
+  {
+   "surface": "чём",
+   "pos_tags": [
+    "NPRO"
+   ],
+   "lexeme_normal_forms": [
+    "что"
+   ],
+   "dictionary_attested_same_lemma_pos_ok": true
+  }
+ ]
+}
