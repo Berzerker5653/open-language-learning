@@ -79,3 +79,10 @@ No gates re-run (NO-REVERIFY; code at 9a9fba65 untouched). Board: blocked
 needs_input - owner decision: accept 123 as content-lane close (pacing
 target already carded as FIX-M2-SUPPLY-RU-001) vs re-scope. See gates.log
 RUN 4 section for numbers.
+
+## OWNER DECISION (2026-12-16, war-room thread): ACCEPT 123 — card closes
+Owner verbatim: "yes 123 is fine we can mark that done." Per the RUN-3 handoff option A:
+123 uniques is accepted as the RU content-lane close; the pacing target rides
+FIX-M2-SUPPLY-RU-001 (takeover cards t_1e715fd8/t_12a2dc67/t_b51ca6e7 + review t_8561cfed
+all done — the engine-side fix shipped). All content-lane work was already shipped+gated
+(code 04bdd7c8 + 9a9fba65; ledger 80fb8720). Board card completed same day; task-state flipped.
