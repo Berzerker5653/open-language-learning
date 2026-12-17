@@ -1,0 +1,36 @@
+SPLIT-REACT-SURFACES-001-C — phase 3 slice-hook ladder run log
+Board t_c32d4ce1, run 661, 2026-12-17. Base b7b177a4 (001-B closed).
+Contract: state/notes/SPLIT-REACT-SURFACES-001.md (phase-3 run log +
+RESUME POINT). This file accumulates per-slice sections; never truncate.
+
+== Slice 1: useFreeWritingSlice (code e30882ef) ==
+New apps/desktop/src/app/free-writing-slice.ts (160 lines): owns the 10
+fw* useStates (verbatim from App base L376-390, incl. both doc comments)
++ the 6 free-writing handler bodies (verbatim from capture-wiring base
+L430-523, incl. the WRITE-PRACTICE-001 comment). FreeWritingSliceDeps =
+3 fields (profileId/selectedPack/setRoute) — measured: every handler
+calls detectInvoke() locally. Return surface: 9 state reads + setFwText +
+setFwMeters + 3 public fns (fwOffset + 7 setters internal — measured no
+external readers). capture-wiring: -13 deps fields (47→34), -6
+functions, -3 return names, -4 type imports (zero remaining uses
+measured); doc corrected. NAME TRAP honoured: newFreePrompt/
+fetchFreePrompt are free-speaking's and stay. App: hook built before
+progressWritingWiringDeps (003C TDZ — that bundle reads setFwMeters);
+deps literal -13 lines; destructure -3 names; FreeWritingPanel props /
+WritingMetersStrip / openFreeWriting call site unchanged. Test-tree sweep:
+free-writing.test.tsx + the journey drive the live DOM — no wiring-shape
+pins, nothing to re-pin.
+
+== Slice 2: capture absorbs its own state (code 61398a2d) ==
+recording/attemptUrl/clipPlaying useStates + the R14 revokeObjectURL
+effect moved verbatim App→capture-wiring (F-07 + R14 comments travel
+with their state). CaptureWiringDeps -5 fields (34→29); hook returns
+the 3 reads; App destructures at the same call site; JSX readers
+unchanged. Effect-order note: the revoke effect is the only effect whose
+dep array contains attemptUrl (cleanup reads only attemptUrl) — cannot
+interact with the cancel effect; suite-verified.
+
+== Run 661 outcome ==
+Slices 1-2 shipped + gated; slices 3-4 (onboarding 38, settings 24+14)
+remain — RESUME POINT in the contract is the frozen run-2 recipe. Card
+blocked partial per the 45-min budget protocol.

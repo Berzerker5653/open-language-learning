@@ -287,6 +287,47 @@ deps literal + hoisted wrapper fns disappear with it. Re-measure each
 surface's coupling at the worker's own base before carving — the card's
 field counts have already drifted twice (CaptureWiringDeps 54→46→47).
 
+### Slice 1 + 2 run record (run 661, 2026-12-17)
+
+Shipped: open `76ac175d`, code 1 `e30882ef` (slice 1), code 2 `61398a2d`
+(slice 2). Both carves ran through mechanical scripts with boundary
+assertions; moved bodies verbatim (slice 1: App L376-390 + cw L430-523;
+slice 2: the 3 capture useStates + R14 effect + F-07 comment — comments
+travel with their state). Trajectory (measured): CaptureWiringDeps 47
+→ 34 → 29 top-level fields; App.tsx 3,296 → 3,269 lines;
+useState 173 → 160; free-writing-slice.ts 160 lines. Gates at each
+code commit's tree state (no pipes): full vitest 88 files/756 tests green
+BOTH times (base totals — zero regressions); tsc --noEmit exit 0 — slice 1
+proven live by negative control (probe TS2322 → exit 1, clean → 0);
+eslint --max-warnings 0 + prettier green on touched files. Script-bug
+record: the slice-1 App pass had a back-jump (`i=9` instead of `i=49`) that
+hung the kernel at the 300s cap — post-kill tree verification showed the
+slice module written + cw rewritten + App untouched (no half-edited file);
+the App pass re-ran clean.
+
+Remaining: slice 3 (onboarding — OnboardingWiringDeps 38) + slice 4
+(settings — SettingsAudioWiringDeps 24 + SettingsPrimeDeps 14).
+
+## RESUME POINT (run 2 frozen contract)
+
+1. `git log --oneline -5 && git status --short` — this card's WIP is
+   COMMITTED (open 76ac175d, code e30882ef + 61398a2d); a dirty tree here
+   belongs to another lane — comment, never touch it.
+2. Slice 3: re-measure onboarding-wiring.ts (539 lines at b7b177a4) +
+   OnboardingWiringDeps (38 top-level fields) + the App onboarding deps
+   literal; move the onboarding useState set + handler bodies into a slice
+   hook per the slice-1 shape (deps shrink to cross-slice inputs; TDZ rule:
+   build the hook before any bundle/effect that reads its returns).
+3. Slice 4: same for settings — settings.tsx (1,152 lines at b7b177a4),
+   settings-audio-wiring.ts (24 fields) + settings-wiring.tsx
+   SettingsPrimeDeps (14 fields).
+4. Gates per slice (FE lane tier): tsc --noEmit + full vitest + prettier +
+   eslint --max-warnings 0 on touched files. Evidence: APPEND sections to
+   slice-c.log + gates.log (immutable records — never truncate).
+5. Close: ledger close commit + task-state flip (the SPLIT-REACT-SURFACES-001
+   entry is still the 001A record) + KANBAN row; planner pairs
+   REVIEW-SPLIT-REACT-SURFACES-001-C per the two-axis pattern.
+
 ## Hard rules (every phase)
 
 - Phase 1: pure moves + re-exports only; NO behavior change, NO signature

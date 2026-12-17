@@ -77,3 +77,21 @@ state/evidence/WORD-TIMING-001/* (two modified jsonl), state/evidence/
 ADVERSARIAL-UX-2026-12-15/ + ADVERSARIAL-UX-2026-12-16/ (untracked dirs).
 Staged paths for this lane: apps/desktop/src/App.tsx,
 apps/desktop/src/app/capture-wiring.ts, apps/desktop/src/app/route-chrome.tsx.
+== SPLIT-REACT-SURFACES-001 phase 3 (001-C) run 661 — 2026-12-17 ==
+Slice gate batteries, each re-run at its code commit's tree state (no
+pipes; exit codes captured directly):
+- slice 1 (code e30882ef): tsc --noEmit exit 0 — NEGATIVE CONTROL: probe
+  file src/__tsc_probe.ts (const probe: number = "not-a-number") →
+  TS2322 exit 1; probe removed → exit 0 (proves the gate reads
+  src/). vitest run: 88 files / 756 tests passed, exit 0 (base totals —
+  zero regressions; the free-writing journey drives the live DOM). eslint
+  --max-warnings 0 exit 0 (App.tsx, capture-wiring.ts,
+  free-writing-slice.ts). prettier --check exit 0 (same three files).
+- slice 2 (code 61398a2d): tsc --noEmit exit 0; vitest run 88 files / 756
+  tests passed, exit 0; eslint --max-warnings 0 exit 0 (App.tsx,
+  capture-wiring.ts); prettier --write + --check exit 0 (same two files).
+Measured trajectory: CaptureWiringDeps 47 → 34 (slice 1, fw* fields)
+→ 29 (slice 2, capture's own state) top-level fields; App.tsx 3,296
+→ 3,269 lines; useState 173 → 160; new
+app/free-writing-slice.ts 160 lines. Sibling WIP untouched (ux-live-walk.py,
+WORD-TIMING jsonl, ADVERSARIAL-UX dirs — never staged).
