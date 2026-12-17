@@ -768,6 +768,29 @@ comment superseded it before publish. The 0.5.4/0.5.3/0.5.2 ru archives stay
 published as rollback targets; the ja-JP 0.4.7 pin is unchanged (its 0.4.13
 republish is owned by board t_42794c24).
 
+**ru-RU 0.5.7 published 2026-12-16** (RU-REPUBLISH-057-001, board t_55446456;
+owner grant 2026-12-16 21:24 MST "Yeah go ahead and publish.", recorded
+verbatim on the board card and in
+`state/evidence/RU-REPUBLISH-057-001/publish.log`). Payload over 0.5.6
+(tag 6c4e2f43): 22 ru content commits — the RU-002/RU-003/RU-004 rolling
+supply batches (422 sup2/sup3 wavs + 177 sup4), the sup5 open-class lexeme
+batch 1 (19), slomat/ustat drill rows, the M12 defect rows, the p34 native
+phrase rewrite + p36/p34 canary re-takes, the homograph POS adjudication
+re-bakes, and the стои́т→сто́ит stress fix; member accounting 6248 → 6876
+(621 truly new wavs, 11 re-baked wavs each with its manifest row rewritten
+tag..HEAD, 0 removed). RC battery
+`state/evidence/RC-0.5.7-2026-12-16/SUMMARY.txt`: 7 gates exit=0; archive
+338,473,380 bytes sha256 `5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79`;
+media 5912 == manifest rows 5912; install round-trip 5912/5912 with 0
+mismatches; `scripts/fetch-pack-audio.sh --pack-dir languages/ru-RU` against
+the built archive exit=0; trv03.04 spot check and the 21/21 flagged-id carry
+VERIFIED. Publish read-back: release_id 485841257, draft=false,
+prerelease=false, tag landed on pushed main 1ac14100; GitHub digest ==
+local == public download-back byte-identical. The catalog pin was re-set
+from the PUBLISHED asset (4-line surgical repin; ja-JP entry untouched), and
+0.5.6 was marked SUPERSEDED via release-body edit — kept published as the
+rollback target. Desktop dev-pack install tests: 83 + 1 passed, 0 failed.
+
 **ja-JP 0.4.13 published 2026-12-01** (JA-REPUBLISH-013-001, board t_42794c24;
 owner grant 2026-12-01 "Publish both now", recorded verbatim on the board card
 and in `state/evidence/RC-0.4.13-2026-12-01/publish-summary.md`). The catalog
