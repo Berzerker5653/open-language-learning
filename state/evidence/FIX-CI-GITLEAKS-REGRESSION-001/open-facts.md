@@ -123,3 +123,11 @@ exist.
    banked (ci-attribution file + gates.log + findings-classification.csv).
 4. Ledger close commit -> push -> its CI run green (zero new reds vs the
    recorded 49983636399 state).
+
+## Closeout attribution (orchestrator, 2026-12-17 ~03:45 MST)
+
+- Green run: 50027360454 @ 76ab0a8f (fix commit) — completed, conclusion success; security job success; ZERO non-green jobs across the run. The fail-fast-skipped steps (JS audit, Rust audit, SBOM) are restored to executing.
+- Independent re-verification (orchestrator, from disk, not from the worker's report): classification CSV = 2294 rows, every verdict false-positive-evidence-text, every ruleID generic-api-key, 0 duplicate (commit,file,startLine) keys, file scope = exactly the 7 RU-VOICE-SWEEP-001 evidence files across commits 9700f970 + 6c116dd4; independent credential-format re-sweep (ghp_ / sk- / AKIA / xox / AIza / glpat / npm_ / PEM-header) over all sweep evidence files = 0 hits. Zero real secrets CONFIRMED at a second seat; the card's stop-branch stays untriggered.
+- Reconciliation note: the worker's "12,456 key values" is scoped to the 7 flagged files; a whole-directory count finds 12,624 — the 168 extras live in 2 NON-flagged files (build-calib-input.py, calib-analysis.json) and are calibration pair labels (e.g. "R1-old-voice::ru.lex.sup4.wb05.corn"), zero credential shapes. The allowlist path scope (state/evidence/RU-VOICE-SWEEP-001/.*) covers the whole directory, so those are excluded from generic-api-key too — consistent with the documented review-by 2026-03-17.
+- Acceptance check: (1) security green at the fix commit — PASS (run 50027360454, per-job above); (2) every finding classified, per-finding table in evidence — PASS (2294-row CSV committed); stop-branch not triggered — PASS (zero real secrets, independently re-swept); (3) narrowest documented exclusion with dated justification — PASS (.gitleaks.toml: ONE rule x ONE evidence dir, review-by 2026-03-17, defaults extended not replaced, scratch-repo validated); (4) zero new reds — PASS (whole-run success vs the recorded green state, run 49983636399 attribution file).
+- Close path: run 671 exhausted the iteration cap (80/80) AFTER banking classification + fix + CI verification; orchestrator closed inline per the publish/JS-audit precedent. Card: t_a31306dd (board lts).
