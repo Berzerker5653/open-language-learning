@@ -76,6 +76,7 @@ export interface CaptureWiringDeps {
   fwText: string;
   fwSubmitting: boolean;
   practiceTask: PracticeTaskView | null;
+  recording: boolean;
   attemptUrl: string | null;
   setRoute: (v: "dictation" | "free-speaking" | "free-writing") => void;
   setClipPlaying: (v: boolean) => void;
@@ -105,6 +106,11 @@ export interface CaptureWiringDeps {
   refreshMicrophones: () => Promise<void>;
 }
 
+/** SPLIT-REACT-SURFACES-001-B: the capture routes whose record stamps ride
+ *  captureRouteRef — the inline union extracted so recordOn and the ref
+ *  share one name. */
+export type CaptureRoute = "pronunciation" | "dictation" | "free-speaking" | "practice-speaking";
+
 export function useCaptureWiring(deps: CaptureWiringDeps) {
   const {
     inv,
@@ -126,6 +132,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     fwText,
     fwSubmitting,
     practiceTask,
+    recording,
     attemptUrl,
     setRoute,
     setClipPlaying,
@@ -580,9 +587,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     rate: number;
   }
   const captureOwner = useRef(new CaptureOwner<Capture>()).current;
-  const captureRouteRef = useRef<
-    "pronunciation" | "dictation" | "free-speaking" | "practice-speaking"
-  >("pronunciation");
+  const captureRouteRef = useRef<CaptureRoute>("pronunciation");
 
   function recordAttempt() {
     void (async () => {
@@ -702,6 +707,34 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     }
   }
 
+  /** SPLIT-REACT-SURFACES-001-B (review §5 phase 2): the ×4 copy-pasted
+   *  record closures App.tsx rode on its capture panels, folded into the
+   *  module that owns the route stamp — stamp the route, then record. */
+  function recordOn(route: CaptureRoute) {
+    return () => {
+      captureRouteRef.current = route;
+      recordAttempt();
+    };
+  }
+
+  /** The five-prop capture bundle every capture-capable practice panel
+   *  receives (×4 copy-pasted prop clusters folded): recording state,
+   *  attempt presence, and the record/stop/play controls. Recorded
+   *  deviation: the three panels' ternary-form onPlayAttempt normalizes
+   *  to this if-form — React ignores handler return values, so rendered
+   *  output is unchanged. */
+  function captureAttemptProps(route: CaptureRoute) {
+    return {
+      recording,
+      hasAttempt: attemptUrl !== null,
+      onRecord: recordOn(route),
+      onStop: stopAndCheck,
+      onPlayAttempt: () => {
+        if (attemptUrl) playBlobUrl(attemptUrl, true);
+      },
+    };
+  }
+
   // L01: capture belongs to the flow that opened it. Leaving the screen
   // (route/step), switching or leaving the profile, changing installed packs,
   // or turning the microphone off abandons an in-flight recording: the device
@@ -721,6 +754,7 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     playBlobUrl,
     recordAttempt,
     stopAndCheck,
+    captureAttemptProps,
     openDictation,
     openFreeSpeaking,
     newFreePrompt,

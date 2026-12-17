@@ -175,6 +175,7 @@ import {
   type PracticeWiringDeps,
 } from "./app/practice-wiring";
 import { useCaptureWiring } from "./app/capture-wiring";
+import { AudioNotice, PRACTICE_MODE_ROUTES } from "./app/route-chrome";
 import {
   startMinePreviewProbe,
   runRefreshMine,
@@ -2132,7 +2133,7 @@ export function App() {
     submitFreeWriting,
     newDictationSentence,
     playReference,
-    captureRouteRef,
+    captureAttemptProps,
   } = useCaptureWiring({
     inv,
     profileId,
@@ -2153,6 +2154,7 @@ export function App() {
     fwText,
     fwSubmitting,
     practiceTask,
+    recording,
     attemptUrl,
     setRoute,
     setClipPlaying,
@@ -2424,629 +2426,544 @@ export function App() {
     setRoute,
   };
 
-  return (
-    <AppShell
-      productName="Open Language Learning Platform"
-      nav={[]}
-      packDirection={activeRecord?.rtl ? "rtl" : "ltr"}
-      packLocale={activeRecord?.locale}
-      contentClassName="app-enter"
-      routeNav={
-        <nav ref={routesRef} aria-label="Routes" className="routes">
-          {/* K-81 option A (owner 2026-10-10): five destinations. The modes
-              behind Practice are unchanged routes; the hub replaced tabs. */}
-          <button
-            type="button"
-            className="tab"
-            aria-current={route === "practice" ? "page" : undefined}
-            onClick={() => {
-              setPracticeTarget(null);
-              setRoute("practice");
-            }}
-          >
-            Today
-          </button>
-          <button
-            type="button"
-            className="tab"
-            aria-current={
-              route === "hub" ||
-              route === "pronunciation" ||
-              route === "dictation" ||
-              route === "free-speaking" ||
-              route === "writing" ||
-              route === "free-writing" ||
-              route === "scenarios" ||
-              route === "shadowing" ||
-              route === "reading" ||
-              route === "kanji" ||
-              route === "placement"
-                ? "page"
-                : undefined
-            }
-            onClick={() => setRoute("hub")}
-          >
-            Practice
-          </button>
-          <button
-            type="button"
-            className="tab"
-            aria-current={route === "words" ? "page" : undefined}
-            onClick={() => void openWords()}
-          >
-            My Words
-          </button>
-          <button
-            type="button"
-            className="tab"
-            aria-current={route === "progress" ? "page" : undefined}
-            onClick={() => void openProgress()}
-          >
-            Progress
-          </button>
-          <button
-            type="button"
-            className="tab"
-            aria-current={route === "settings" ? "page" : undefined}
-            onClick={() => void openSettings()}
-          >
-            Settings
-          </button>
-        </nav>
-      }
-    >
-      {/* WEB-SERVE-001 scope 4 labels the browser bridge honestly; per
-          SERVE-BANNER-001 (market meta rule) the full capability lines
-          moved to Settings > About this build. Only a genuinely degraded
-          capability rides the screen: at most this one quiet line, and
-          only when the server's own report blocks the microphone here. */}
-      {serveBadge ? (
-        <p role="status" className="meta" data-testid="serve-badge">
-          {serveBadge}
-        </p>
-      ) : null}
-      {playbackError ? <ErrorAlert message={playbackError} testId="playback-error" /> : null}
-      {/* SESSION-CHROME-001 (U3): the thin in-session chrome rides every
-          activity route while a bounded session runs, so the learner
-          always sees how far into the session they are and roughly how
-          much longer it holds. */}
-      {session ? (
-        <SessionChrome
-          done={session.done}
-          total={session.total}
-          remainingSeconds={session.remainingSeconds ?? null}
-          status={session.status}
-        />
-      ) : null}
-      {route === "hub" ? (
-        <PracticeHub
-          onOpen={openMode}
-          kanjiAvailable={kanjiAvailable}
-          updates={packUpdates}
-          onOpenLanguagePacks={() => setRoute("settings")}
-          noPack={activeIds.length === 0 && !packsUnknown && !packsPending}
-        />
-      ) : route === "pronunciation" ? (
-        <>
-          {audioMsg && (
-            <p role="status" className="notice">
-              {audioMsg}
-            </p>
-          )}
-          {pronDemo ? (
-            <PronunciationPractice
-              shortText={pronDemo.short_text}
-              longText={pronDemo.long_text}
-              description={pronDemo.description}
-              featureId={pronDemo.feature_id}
-              measure={pronDemo.measure}
-              result={pronResult}
-              recording={recording}
-              hasAttempt={attemptUrl !== null}
-              onRecord={() => {
-                captureRouteRef.current = "pronunciation";
-                recordAttempt();
-              }}
-              onStop={stopAndCheck}
-              onPlayReference={(w) => void playReference(w)}
-              onPlayAttempt={() => attemptUrl && playBlobUrl(attemptUrl, true)}
+  /** SPLIT-REACT-SURFACES-001-B (review §5 phase 2): the route ternary
+   *  becomes a switch — arm bodies moved verbatim, arm ORDER unchanged: the
+   *  14 route arms keep precedence over the state arms exactly as the ternary
+   *  ordered them, so rendered output stays pinned (a11y / session-chrome
+   *  tests + journeys). Route "practice" has no route arm and falls through
+   *  to the state arms (the Today tab). */
+  function renderRoute() {
+    switch (route) {
+      case "hub":
+        return (
+          <PracticeHub
+            onOpen={openMode}
+            kanjiAvailable={kanjiAvailable}
+            updates={packUpdates}
+            onOpenLanguagePacks={() => setRoute("settings")}
+            noPack={activeIds.length === 0 && !packsUnknown && !packsPending}
+          />
+        );
+      case "pronunciation":
+        return (
+          <>
+            <AudioNotice message={audioMsg} />
+            {pronDemo ? (
+              <PronunciationPractice
+                shortText={pronDemo.short_text}
+                longText={pronDemo.long_text}
+                description={pronDemo.description}
+                featureId={pronDemo.feature_id}
+                measure={pronDemo.measure}
+                result={pronResult}
+                {...captureAttemptProps("pronunciation")}
+                onPlayReference={(w) => void playReference(w)}
+              />
+            ) : (
+              <section aria-label="Pronunciation">
+                <h1>Pronunciation</h1>
+                <p className="empty">
+                  The selected pack declares no pronunciation contrasts yet, so there is nothing to
+                  practice here.
+                </p>
+              </section>
+            )}
+          </>
+        );
+      case "dictation":
+        return (
+          <>
+            <AudioNotice message={audioMsg} />
+            <DictationPractice
+              target={dictTarget}
+              onTargetChange={setDictTarget}
+              sentence={dictSentence}
+              onNewSentence={() => newDictationSentence()}
+              result={dictResult}
+              {...captureAttemptProps("dictation")}
+              kanaInput={inAppInputOn}
+              imeCandidates={imeCandidates}
+              acceptedOffers={acceptedOffers}
+              onAcceptOffer={(o) => void acceptErrorOffer(o, setAudioMsg)}
             />
-          ) : (
-            <section aria-label="Pronunciation">
-              <h1>Pronunciation</h1>
-              <p className="empty">
-                The selected pack declares no pronunciation contrasts yet, so there is nothing to
-                practice here.
-              </p>
-            </section>
-          )}
-        </>
-      ) : route === "dictation" ? (
-        <>
-          {audioMsg && (
-            <p role="status" className="notice">
-              {audioMsg}
-            </p>
-          )}
-          <DictationPractice
-            target={dictTarget}
-            onTargetChange={setDictTarget}
-            sentence={dictSentence}
-            onNewSentence={() => newDictationSentence()}
-            result={dictResult}
+          </>
+        );
+      case "free-speaking":
+        return (
+          <>
+            <AudioNotice message={audioMsg} />
+            <FreeSpeakingPanel
+              prompt={freePrompt}
+              promptError={freePromptError}
+              result={freeResult}
+              {...captureAttemptProps("free-speaking")}
+              onNewPrompt={newFreePrompt}
+            />
+          </>
+        );
+      case "free-writing":
+        return (
+          <FreeWritingPanel
+            prompt={fwPrompt}
+            promptError={fwPromptError}
+            value={fwText}
+            onChange={setFwText}
+            onSubmit={() => void submitFreeWriting()}
+            onNewPrompt={newWritingPrompt}
+            result={fwResult}
+            submitting={fwSubmitting}
+            checkError={fwCheckError}
+            journal={fwJournal}
+            journalError={fwJournalError}
+          />
+        );
+      case "shadowing":
+        return (
+          <ShadowingPanel
+            items={shadowItems}
+            index={shadowIdx}
+            error={shadowError}
+            audioMsg={audioMsg}
             recording={recording}
-            hasAttempt={attemptUrl !== null}
-            onRecord={() => {
-              captureRouteRef.current = "dictation";
-              recordAttempt();
-            }}
+            attemptUrl={attemptUrl}
+            playTime={shadowTime}
+            playing={clipPlaying}
+            onRetry={() => void openShadowing()}
+            onOpenSetup={() => void openSettings()}
+            onPlayModel={() => void playShadowModel()}
+            onRecord={recordAttempt}
             onStop={stopAndCheck}
-            onPlayAttempt={() => attemptUrl && playBlobUrl(attemptUrl, true)}
-            kanaInput={inAppInputOn}
-            imeCandidates={imeCandidates}
-            acceptedOffers={acceptedOffers}
-            onAcceptOffer={(o) => void acceptErrorOffer(o, setAudioMsg)}
+            onPlayAttempt={() => {
+              if (attemptUrl) playBlobUrl(attemptUrl, true);
+            }}
+            onPlayWord={(span) => void playShadowWord(span)}
+            onStep={(delta) => {
+              // Changing item retires the retained clip (WORD-TIMING-001).
+              releaseShadowClip();
+              setShadowIdx((i) => Math.max(0, Math.min((shadowItems?.length ?? 0) - 1, i + delta)));
+            }}
           />
-        </>
-      ) : route === "free-speaking" ? (
-        <>
-          {audioMsg && (
-            <p role="status" className="notice">
-              {audioMsg}
+        );
+      case "reading":
+        return (
+          <ReadingPanel
+            storyList={storyList}
+            storyActive={storyActive}
+            storyError={storyError}
+            onOpenStory={(id) => void openStory(id)}
+            onBack={() => void openReading()}
+            onPlaySentence={(id) => void playStoryAudio(id)}
+            wordCard={storyWord}
+            wordAudioAvailable={storyWord !== null && storyWord.audioUrl !== null}
+            onWordTap={(id, token) => void openStoryWordCard(id, token)}
+            onWordAnchor={(el) => {
+              storyWordAnchorRef.current.el = el;
+              storyWordAnchorRef.current.closing = false;
+            }}
+            onWordPlay={(id, token) => playStoryWordAudio(id, token)}
+            onWordClose={closeStoryWordCard}
+            onMine={(surface, reading, gloss) => void mineFromStory(surface, reading, gloss)}
+            profileName={displayName}
+            minedSurfaces={mineItems.map((m) => m.surface)}
+            grammarLabels={grammarLabelsEnabled(display)}
+            onConfirm={(id) => void toggleContentConfirm(id)}
+            onUnconfirm={(id) => void toggleContentConfirm(id)}
+          />
+        );
+      case "words":
+        return (
+          <>
+            <MyWordsPanel
+              items={mineItems}
+              loading={wordsLoading}
+              flashId={mineFlashId}
+              review={mineReview}
+              intervalPreview={minePreview}
+              error={mineError}
+              notice={mineNotice}
+              onPlayContext={(sentenceId) => void playMineContext(sentenceId)}
+              draft={{
+                surface: mineSurface,
+                reading: mineReading,
+                gloss: mineGloss,
+                source: mineSource,
+              }}
+              kanaInput={inAppInputOn}
+              imeCandidates={imeCandidates}
+              onDraftChange={(field, value) =>
+                field === "surface"
+                  ? setMineSurface(value)
+                  : field === "reading"
+                    ? setMineReading(value)
+                    : field === "gloss"
+                      ? setMineGloss(value)
+                      : setMineSource(value)
+              }
+              onAdd={() => void addMine()}
+              onRemove={(id) => void removeMine(id)}
+              onGrade={(again) => void gradeMine(again)}
+              onStartReview={startMineReview}
+              onReviewNow={(id) => reviewMineNow(id)}
+              onStartNewReview={() => void startNewMineReview()}
+              onReveal={() => setMineReview((r) => (r ? { ...r, revealed: true } : r))}
+            />
+            <ErrorReviewPanel
+              cards={errCards}
+              review={errReview}
+              error={errError}
+              notice={errNotice}
+              onStartReview={startErrorReview}
+              onReveal={() => setErrReview((r) => (r ? { ...r, revealed: true } : r))}
+              onGrade={(again) => void gradeErrorReview(again)}
+            />
+          </>
+        );
+      case "placement":
+        return (
+          <section aria-label="Placement">
+            <h1>Placement</h1>
+            <p className="empty">
+              Low-stakes checks on what you may already know — two quick questions per goal. Correct
+              answers mark known foundations, and practice skips ahead automatically.
             </p>
-          )}
-          <FreeSpeakingPanel
-            prompt={freePrompt}
-            promptError={freePromptError}
-            result={freeResult}
-            recording={recording}
-            hasAttempt={attemptUrl !== null}
-            onRecord={() => {
-              captureRouteRef.current = "free-speaking";
-              recordAttempt();
-            }}
-            onStop={stopAndCheck}
-            onPlayAttempt={() => attemptUrl && playBlobUrl(attemptUrl, true)}
-            onNewPrompt={newFreePrompt}
-          />
-        </>
-      ) : route === "free-writing" ? (
-        <FreeWritingPanel
-          prompt={fwPrompt}
-          promptError={fwPromptError}
-          value={fwText}
-          onChange={setFwText}
-          onSubmit={() => void submitFreeWriting()}
-          onNewPrompt={newWritingPrompt}
-          result={fwResult}
-          submitting={fwSubmitting}
-          checkError={fwCheckError}
-          journal={fwJournal}
-          journalError={fwJournalError}
-        />
-      ) : route === "shadowing" ? (
-        <ShadowingPanel
-          items={shadowItems}
-          index={shadowIdx}
-          error={shadowError}
-          audioMsg={audioMsg}
-          recording={recording}
-          attemptUrl={attemptUrl}
-          playTime={shadowTime}
-          playing={clipPlaying}
-          onRetry={() => void openShadowing()}
-          onOpenSetup={() => void openSettings()}
-          onPlayModel={() => void playShadowModel()}
-          onRecord={recordAttempt}
-          onStop={stopAndCheck}
-          onPlayAttempt={() => {
-            if (attemptUrl) playBlobUrl(attemptUrl, true);
-          }}
-          onPlayWord={(span) => void playShadowWord(span)}
-          onStep={(delta) => {
-            // Changing item retires the retained clip (WORD-TIMING-001).
-            releaseShadowClip();
-            setShadowIdx((i) => Math.max(0, Math.min((shadowItems?.length ?? 0) - 1, i + delta)));
-          }}
-        />
-      ) : route === "reading" ? (
-        <ReadingPanel
-          storyList={storyList}
-          storyActive={storyActive}
-          storyError={storyError}
-          onOpenStory={(id) => void openStory(id)}
-          onBack={() => void openReading()}
-          onPlaySentence={(id) => void playStoryAudio(id)}
-          wordCard={storyWord}
-          wordAudioAvailable={storyWord !== null && storyWord.audioUrl !== null}
-          onWordTap={(id, token) => void openStoryWordCard(id, token)}
-          onWordAnchor={(el) => {
-            storyWordAnchorRef.current.el = el;
-            storyWordAnchorRef.current.closing = false;
-          }}
-          onWordPlay={(id, token) => playStoryWordAudio(id, token)}
-          onWordClose={closeStoryWordCard}
-          onMine={(surface, reading, gloss) => void mineFromStory(surface, reading, gloss)}
-          profileName={displayName}
-          minedSurfaces={mineItems.map((m) => m.surface)}
-          grammarLabels={grammarLabelsEnabled(display)}
-          onConfirm={(id) => void toggleContentConfirm(id)}
-          onUnconfirm={(id) => void toggleContentConfirm(id)}
-        />
-      ) : route === "words" ? (
-        <>
-          <MyWordsPanel
-            items={mineItems}
-            loading={wordsLoading}
-            flashId={mineFlashId}
-            review={mineReview}
-            intervalPreview={minePreview}
-            error={mineError}
-            notice={mineNotice}
-            onPlayContext={(sentenceId) => void playMineContext(sentenceId)}
-            draft={{
-              surface: mineSurface,
-              reading: mineReading,
-              gloss: mineGloss,
-              source: mineSource,
-            }}
-            kanaInput={inAppInputOn}
-            imeCandidates={imeCandidates}
-            onDraftChange={(field, value) =>
-              field === "surface"
-                ? setMineSurface(value)
-                : field === "reading"
-                  ? setMineReading(value)
-                  : field === "gloss"
-                    ? setMineGloss(value)
-                    : setMineSource(value)
-            }
-            onAdd={() => void addMine()}
-            onRemove={(id) => void removeMine(id)}
-            onGrade={(again) => void gradeMine(again)}
-            onStartReview={startMineReview}
-            onReviewNow={(id) => reviewMineNow(id)}
-            onStartNewReview={() => void startNewMineReview()}
-            onReveal={() => setMineReview((r) => (r ? { ...r, revealed: true } : r))}
-          />
-          <ErrorReviewPanel
-            cards={errCards}
-            review={errReview}
-            error={errError}
-            notice={errNotice}
-            onStartReview={startErrorReview}
-            onReveal={() => setErrReview((r) => (r ? { ...r, revealed: true } : r))}
-            onGrade={(again) => void gradeErrorReview(again)}
-          />
-        </>
-      ) : route === "placement" ? (
-        <section aria-label="Placement">
-          <h1>Placement</h1>
-          <p className="empty">
-            Low-stakes checks on what you may already know — two quick questions per goal. Correct
-            answers mark known foundations, and practice skips ahead automatically.
-          </p>
-          <PlacementCoverageNote rows={placementCoverage} />
-          {placementError && <ErrorAlert message={placementError} />}
-          {placementFinished ? (
-            <div className="field">
-              <PlacementResultBand hits={placementHits} total={placementItems.length} />
+            <PlacementCoverageNote rows={placementCoverage} />
+            {placementError && <ErrorAlert message={placementError} />}
+            {placementFinished ? (
+              <div className="field">
+                <PlacementResultBand hits={placementHits} total={placementItems.length} />
+                <div className="btn-row">
+                  <button
+                    type="button"
+                    className="btn btn--primary"
+                    onClick={() => void openPlacement()}
+                  >
+                    Run again
+                  </button>
+                </div>
+              </div>
+            ) : placementTask ? (
+              <>
+                <StepDots
+                  total={placementItems.length}
+                  current={placementIdx}
+                  label="Placement question"
+                />
+                <PracticeRunner
+                  task={placementTask}
+                  graded={placementGraded}
+                  correct={placementCorrect}
+                  correctChoice={placementCorrectChoice}
+                  onChoose={(i) => void answerPlacement(i)}
+                  onNext={() => void nextPlacement()}
+                  stress={stressEnabled(display)}
+                />
+              </>
+            ) : (
               <div className="btn-row">
                 <button
                   type="button"
                   className="btn btn--primary"
+                  disabled={placementLoading}
+                  aria-busy={placementLoading || undefined}
                   onClick={() => void openPlacement()}
                 >
-                  Run again
+                  {placementLoading ? "Starting…" : "Start placement"}
                 </button>
               </div>
-            </div>
-          ) : placementTask ? (
-            <>
-              <StepDots
-                total={placementItems.length}
-                current={placementIdx}
-                label="Placement question"
-              />
-              <PracticeRunner
-                task={placementTask}
-                graded={placementGraded}
-                correct={placementCorrect}
-                correctChoice={placementCorrectChoice}
-                onChoose={(i) => void answerPlacement(i)}
-                onNext={() => void nextPlacement()}
-                stress={stressEnabled(display)}
-              />
-            </>
-          ) : (
-            <div className="btn-row">
-              <button
-                type="button"
-                className="btn btn--primary"
-                disabled={placementLoading}
-                aria-busy={placementLoading || undefined}
-                onClick={() => void openPlacement()}
-              >
-                {placementLoading ? "Starting…" : "Start placement"}
-              </button>
-            </div>
-          )}
-        </section>
-      ) : route === "kanji" ? (
-        <section aria-label="Kanji">
-          <h1>Kanji</h1>
-          <p className="empty">
-            Characters your pack teaches, with their decomposition. Drill the meaning, then the
-            reading; the scheduler brings each one back when it is due.
-          </p>
-          {kanjiError && <ErrorAlert message={kanjiError} />}
-          {kanjiActive && kanjiTask ? (
-            <div className="field">
-              <StepDots
-                total={2}
-                current={kanjiStage === "meaning" ? 0 : 1}
-                label="Kanji drill stage"
-              />
-              <PackText tag="p" className="prompt">
-                {kanjiActive.character}
-              </PackText>
-              <p>
-                <small>
-                  <span>{kanjiDecomposition?.label}</span>
-                  {kanjiDecomposition?.showParts ? (
-                    <>
-                      {" "}
-                      <PackText tag="span">{kanjiDecomposition.parts.join(" + ")}</PackText>
-                    </>
-                  ) : null}
-                  {kanjiActive.mnemonic ? (
-                    <>
-                      {" — "}
-                      <em dir="ltr">{kanjiActive.mnemonic}</em>
-                    </>
-                  ) : null}
-                </small>
-              </p>
-              <PracticeRunner
-                task={kanjiTask}
-                graded={kanjiGraded}
-                correct={kanjiCorrect}
-                correctChoice={kanjiCorrectChoice}
-                heading={kanjiStage === "meaning" ? "What does it mean?" : "How do you read it?"}
-                onChoose={(i) => void chooseKanji(i)}
-                stress={stressEnabled(display)}
-                onNext={() => void nextKanji()}
-              />
-            </div>
-          ) : kanjiCards.length ? (
-            <ul className="story-list">
-              {kanjiCards.map((c) => (
-                <li key={c.id}>
-                  <button type="button" className="btn" onClick={() => void startKanji(c)}>
-                    <PackText tag="span">{c.character}</PackText>{" "}
-                    <small>
-                      {(c.meaning_due ?? c.reading_due)
-                        ? `due ${c.meaning_due ?? c.reading_due}`
-                        : "new"}
-                    </small>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
+            )}
+          </section>
+        );
+      case "kanji":
+        return (
+          <section aria-label="Kanji">
+            <h1>Kanji</h1>
             <p className="empty">
-              Your current pack teaches no kanji, so there is nothing to drill here.
+              Characters your pack teaches, with their decomposition. Drill the meaning, then the
+              reading; the scheduler brings each one back when it is due.
             </p>
-          )}
-        </section>
-      ) : route === "progress" ? (
-        <>
-          {progressError && (
-            <p role="alert" className="alert">
-              {progressError}
-              <button type="button" className="btn" onClick={() => void openProgress()}>
-                Retry
-              </button>
-            </p>
-          )}
-          {/* FEEL-LOADING-001: the four Progress reads land at different
+            {kanjiError && <ErrorAlert message={kanjiError} />}
+            {kanjiActive && kanjiTask ? (
+              <div className="field">
+                <StepDots
+                  total={2}
+                  current={kanjiStage === "meaning" ? 0 : 1}
+                  label="Kanji drill stage"
+                />
+                <PackText tag="p" className="prompt">
+                  {kanjiActive.character}
+                </PackText>
+                <p>
+                  <small>
+                    <span>{kanjiDecomposition?.label}</span>
+                    {kanjiDecomposition?.showParts ? (
+                      <>
+                        {" "}
+                        <PackText tag="span">{kanjiDecomposition.parts.join(" + ")}</PackText>
+                      </>
+                    ) : null}
+                    {kanjiActive.mnemonic ? (
+                      <>
+                        {" — "}
+                        <em dir="ltr">{kanjiActive.mnemonic}</em>
+                      </>
+                    ) : null}
+                  </small>
+                </p>
+                <PracticeRunner
+                  task={kanjiTask}
+                  graded={kanjiGraded}
+                  correct={kanjiCorrect}
+                  correctChoice={kanjiCorrectChoice}
+                  heading={kanjiStage === "meaning" ? "What does it mean?" : "How do you read it?"}
+                  onChoose={(i) => void chooseKanji(i)}
+                  stress={stressEnabled(display)}
+                  onNext={() => void nextKanji()}
+                />
+              </div>
+            ) : kanjiCards.length ? (
+              <ul className="story-list">
+                {kanjiCards.map((c) => (
+                  <li key={c.id}>
+                    <button type="button" className="btn" onClick={() => void startKanji(c)}>
+                      <PackText tag="span">{c.character}</PackText>{" "}
+                      <small>
+                        {(c.meaning_due ?? c.reading_due)
+                          ? `due ${c.meaning_due ?? c.reading_due}`
+                          : "new"}
+                      </small>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="empty">
+                Your current pack teaches no kanji, so there is nothing to drill here.
+              </p>
+            )}
+          </section>
+        );
+      case "progress":
+        return (
+          <>
+            {progressError && (
+              <p role="alert" className="alert">
+                {progressError}
+                <button type="button" className="btn" onClick={() => void openProgress()}>
+                  Retry
+                </button>
+              </p>
+            )}
+            {/* FEEL-LOADING-001: the four Progress reads land at different
               moments and used to reflow the page as each arrived. While any
               is in flight one reserved shell holds every section's height in
               final order — the content lands settled, and the page never
               jumps under the learner. */}
-          {progressLoading ? (
-            <div className="progress-skeleton" role="status" aria-label="Loading progress">
-              <div className="skeleton-block skeleton-block--facts" />
-              <div className="skeleton-block skeleton-block--summary" />
-              <div className="skeleton-block skeleton-block--stats" />
-              <div className="skeleton-block skeleton-block--map" />
-              <div className="skeleton-block skeleton-block--tree" />
-            </div>
-          ) : (
-            !progressError && (
-              <>
-                {/* WARM-MOMENTS-001: memory, not debt — above the capability
+            {progressLoading ? (
+              <div className="progress-skeleton" role="status" aria-label="Loading progress">
+                <div className="skeleton-block skeleton-block--facts" />
+                <div className="skeleton-block skeleton-block--summary" />
+                <div className="skeleton-block skeleton-block--stats" />
+                <div className="skeleton-block skeleton-block--map" />
+                <div className="skeleton-block skeleton-block--tree" />
+              </div>
+            ) : (
+              !progressError && (
+                <>
+                  {/* WARM-MOMENTS-001: memory, not debt — above the capability
                   answers, below nothing; it abstains when the wire failed. */}
-                <GentleFacts facts={learningFacts} />
-                <CanDoSummary goals={goals} rows={progress} nextGoal={nextGoal} />
-                {/* PROGRESS-STATS-001 (U14): instruments above the tree.
+                  <GentleFacts facts={learningFacts} />
+                  <CanDoSummary goals={goals} rows={progress} nextGoal={nextGoal} />
+                  {/* PROGRESS-STATS-001 (U14): instruments above the tree.
                     FEEL-PROGRESS-001: a learner the engine's OWN lifetime
                     facts place at zero (days_active and units_done both 0)
                     gets the designed honest zero-state instead of a strip
                     of abstentions; a failed facts read never triggers it. */}
-                {learningFacts &&
-                learningFacts.days_active === 0 &&
-                learningFacts.units_done === 0 ? (
-                  <ProgressZeroState onStart={() => setRoute("practice")} />
-                ) : memoryStats ? (
-                  <MemoryStatsStrip stats={memoryStats} />
-                ) : null}
-                <WritingMetersStrip meters={fwMeters} />
-                <GoalMap goals={goals} />
-                <ProgressView rows={progress} />
-              </>
-            )
-          )}
-        </>
-      ) : route === "writing" ? (
-        <>
-          {writingTask && writingError && <ErrorAlert message={writingError} />}
-          {writingTask ? (
-            <WritingPractice
-              task={writingTask}
-              draft={writingDraft}
-              graded={writingGraded}
-              correct={writingCorrect}
-              expected={writingExpected}
-              onDraft={setWritingDraft}
-              onSubmit={() => void submitWriting()}
-              stress={stressEnabled(display)}
-              romanizationNoun={
-                (activeRecord?.locale ?? "").toLowerCase().startsWith("ru")
-                  ? "transliteration"
-                  : "romaji"
-              }
-              onHint={showWritingHint}
-              kanaInput={inAppInputOn}
-              imeCandidates={imeCandidates}
-              offer={writingOffer}
-              offerAccepted={writingOffer ? acceptedOffers.includes(writingOffer.ledger_id) : false}
-              onAcceptOffer={(o) => void acceptErrorOffer(o, setWritingError)}
+                  {learningFacts &&
+                  learningFacts.days_active === 0 &&
+                  learningFacts.units_done === 0 ? (
+                    <ProgressZeroState onStart={() => setRoute("practice")} />
+                  ) : memoryStats ? (
+                    <MemoryStatsStrip stats={memoryStats} />
+                  ) : null}
+                  <WritingMetersStrip meters={fwMeters} />
+                  <GoalMap goals={goals} />
+                  <ProgressView rows={progress} />
+                </>
+              )
+            )}
+          </>
+        );
+      case "writing":
+        return (
+          <>
+            {writingTask && writingError && <ErrorAlert message={writingError} />}
+            {writingTask ? (
+              <WritingPractice
+                task={writingTask}
+                draft={writingDraft}
+                graded={writingGraded}
+                correct={writingCorrect}
+                expected={writingExpected}
+                onDraft={setWritingDraft}
+                onSubmit={() => void submitWriting()}
+                stress={stressEnabled(display)}
+                romanizationNoun={
+                  (activeRecord?.locale ?? "").toLowerCase().startsWith("ru")
+                    ? "transliteration"
+                    : "romaji"
+                }
+                onHint={showWritingHint}
+                kanaInput={inAppInputOn}
+                imeCandidates={imeCandidates}
+                offer={writingOffer}
+                offerAccepted={
+                  writingOffer ? acceptedOffers.includes(writingOffer.ledger_id) : false
+                }
+                onAcceptOffer={(o) => void acceptErrorOffer(o, setWritingError)}
+              />
+            ) : writingError ? (
+              // A failed read is an error, never the empty-state story: the
+              // pack may well have targets. (K-76/K-78 discipline.)
+              <section aria-label="Writing practice">
+                <h1>Writing practice</h1>
+                <p role="alert" className="alert">
+                  {writingError}
+                  <button type="button" className="btn" onClick={() => void openWriting()}>
+                    Retry
+                  </button>
+                </p>
+              </section>
+            ) : writingLoaded ? (
+              <section aria-label="Writing practice">
+                <h1>Writing practice</h1>
+                <p className="empty">
+                  No new writing targets in this pack right now. Practice other activities to unlock
+                  more, or install a larger language pack.
+                </p>
+              </section>
+            ) : (
+              <section aria-label="Writing practice">
+                <h1>Writing practice</h1>
+                <p className="empty">Loading…</p>
+              </section>
+            )}
+          </>
+        );
+      case "scenarios":
+        return (
+          <ScenarioPanel
+            scenarios={scenarioList}
+            active={scenarioActive}
+            lastStep={scenarioStep}
+            outcome={scenarioOutcome}
+            error={scenarioError}
+            onStart={(id) => void startScenario(id)}
+            onAttempt={(intent) => void attemptScenario(intent)}
+            onSupport={(level) => void supportScenario(level)}
+            onRecovery={(id) => void recoveryScenario(id)}
+            onTransfer={(id) => void transferScenario(id)}
+            onTransferAnswer={(answer) => void transferAnswerScenario(answer)}
+            transferResult={scenarioTransferResult}
+            onFinish={() => void finishScenario()}
+            onBack={() => void openScenarios()}
+          />
+        );
+      case "settings":
+        return (
+          <>
+            <LanguagePanel
+              installed={installed}
+              activeIds={activeIds}
+              catalog={catalog}
+              catalogStatus={catalogStatus}
+              error={langError}
+              onSwitch={(id) => void switchLearning(id)}
+              onInstallCatalog={(id) => void installCatalogPack(id)}
+              onImport={(b64) => void importPack(b64)}
+              display={display}
+              onSelectStressMode={(m) => void setStressMode(m)}
+              onToggleGrammarLabels={(on) => void setGrammarLabelsSetting(on)}
+              claims={claims}
+              progress={engineProgress}
+              outcome={installOutcome}
+              receipt={installReceipt}
+              onCancelInstall={() => void cancelInstall()}
             />
-          ) : writingError ? (
-            // A failed read is an error, never the empty-state story: the
-            // pack may well have targets. (K-76/K-78 discipline.)
-            <section aria-label="Writing practice">
-              <h1>Writing practice</h1>
-              <p role="alert" className="alert">
-                {writingError}
-                <button type="button" className="btn" onClick={() => void openWriting()}>
-                  Retry
-                </button>
-              </p>
-            </section>
-          ) : writingLoaded ? (
-            <section aria-label="Writing practice">
-              <h1>Writing practice</h1>
-              <p className="empty">
-                No new writing targets in this pack right now. Practice other activities to unlock
-                more, or install a larger language pack.
-              </p>
-            </section>
-          ) : (
-            <section aria-label="Writing practice">
-              <h1>Writing practice</h1>
-              <p className="empty">Loading…</p>
-            </section>
-          )}
-        </>
-      ) : route === "scenarios" ? (
-        <ScenarioPanel
-          scenarios={scenarioList}
-          active={scenarioActive}
-          lastStep={scenarioStep}
-          outcome={scenarioOutcome}
-          error={scenarioError}
-          onStart={(id) => void startScenario(id)}
-          onAttempt={(intent) => void attemptScenario(intent)}
-          onSupport={(level) => void supportScenario(level)}
-          onRecovery={(id) => void recoveryScenario(id)}
-          onTransfer={(id) => void transferScenario(id)}
-          onTransferAnswer={(answer) => void transferAnswerScenario(answer)}
-          transferResult={scenarioTransferResult}
-          onFinish={() => void finishScenario()}
-          onBack={() => void openScenarios()}
-        />
-      ) : route === "settings" ? (
-        <>
-          <LanguagePanel
-            installed={installed}
-            activeIds={activeIds}
-            catalog={catalog}
-            catalogStatus={catalogStatus}
-            error={langError}
-            onSwitch={(id) => void switchLearning(id)}
-            onInstallCatalog={(id) => void installCatalogPack(id)}
-            onImport={(b64) => void importPack(b64)}
-            display={display}
-            onSelectStressMode={(m) => void setStressMode(m)}
-            onToggleGrammarLabels={(on) => void setGrammarLabelsSetting(on)}
-            claims={claims}
-            progress={engineProgress}
-            outcome={installOutcome}
-            receipt={installReceipt}
-            onCancelInstall={() => void cancelInstall()}
-          />
-          <Settings
-            microphoneEnabled={micEnabled}
-            onSetMicrophone={(v) => void setMicSetting(v)}
-            microphoneDevice={micDevice}
-            microphoneDevices={micDevices}
-            onPickMicrophone={(id) => void pickMicrophoneSetting(id)}
-            onDetectMicrophones={() => void refreshMicrophones()}
-            romajiMode={romajiMode}
-            onSetRomajiMode={(m) => void setRomajiSetting(m)}
-            kanaKeyboard={kanaKeyboard}
-            onSetKanaKeyboard={(m) => void setKanaKeyboardSetting(m)}
-            explainSettings={explainSettings}
-            onSetExplainEnabled={(v) => void setExplainEnabledSetting(v)}
-            onSetExplainEndpoint={(url, model) => void setExplainEndpointSetting(url, model)}
-            onSetExplainConsent={(v) => void setExplainConsentSetting(v)}
-            packDeclaresKanaKeyboard={packDeclaresKanaKeyboard}
-            packDeclaresRomanizationDisplay={packDeclaresRomanizationDisplay}
-            micDetectUnavailableReason={micDetectUnavailableReason}
-            speechModel={speechModel}
-            speechModels={speechModels}
-            onSelectSpeechModel={(id) => void selectSpeechModel(id)}
-            onInstallModel={(id) => void installSpeechModel(id)}
-            onDeleteModel={(id) => void deleteSpeechModel(id)}
-            aligner={alignerStatus}
-            deviceTier={deviceTier}
-            speechPref={speechPref}
-            speechPackLocales={[
-              ...new Set(installed.map((ip) => ip.locale).filter(Boolean)),
-            ].sort()}
-            onSelectPackSpeechModel={(locale, modelId) =>
-              void selectPackSpeechModel(locale, modelId)
-            }
-            onRefreshCatalog={() => void refreshModelCatalog()}
-            catalogBusy={catalogBusy}
-            buildIdentity={buildIdentity}
-            exportPath={settingsExportPath}
-            onExport={() => void runProfileExport(settingsWiringDeps)}
-            restorePath={restorePath}
-            restorePreview={
-              restoreChecked && restoreChecked.path === restorePath.trim()
-                ? restoreChecked.preview
-                : null
-            }
-            restoreOutcome={restoreOutcome}
-            onRestorePathChange={(path) => {
-              setRestorePath(path);
-              setRestoreOutcome(null);
-            }}
-            onPreviewRestore={() => void runRestorePreview(settingsWiringDeps)}
-            onConfirmRestore={() => void runRestoreConfirm(settingsWiringDeps)}
-            deleteArmed={settingsDeleteArmed}
-            onArmDelete={() => setSettingsDeleteArmed(true)}
-            onCancelDelete={() => setSettingsDeleteArmed(false)}
-            playbackDevice={playbackDevice}
-            playbackOutputs={playbackOutputs}
-            canRouteOutput={canRouteOutput}
-            onPickPlaybackDevice={(id) => void pickPlaybackSetting(id)}
-            onConfirmDelete={() => void runProfileDelete(settingsWiringDeps)}
-            switchArmed={settingsSwitchArmed}
-            onArmSwitch={() => setSettingsSwitchArmed(true)}
-            onCancelSwitch={() => setSettingsSwitchArmed(false)}
-            onConfirmSwitch={() => void runProfileSwitch(settingsWiringDeps)}
-            error={settingsError}
-            loading={settingsLoading}
-            saveNotice={settingsSaveNotice}
-            installingModelId={installingSpeechModel}
-            serveNotice={serveNotice}
-          />
-        </>
-      ) : practiceTarget && practiceTask ? (
+            <Settings
+              microphoneEnabled={micEnabled}
+              onSetMicrophone={(v) => void setMicSetting(v)}
+              microphoneDevice={micDevice}
+              microphoneDevices={micDevices}
+              onPickMicrophone={(id) => void pickMicrophoneSetting(id)}
+              onDetectMicrophones={() => void refreshMicrophones()}
+              romajiMode={romajiMode}
+              onSetRomajiMode={(m) => void setRomajiSetting(m)}
+              kanaKeyboard={kanaKeyboard}
+              onSetKanaKeyboard={(m) => void setKanaKeyboardSetting(m)}
+              explainSettings={explainSettings}
+              onSetExplainEnabled={(v) => void setExplainEnabledSetting(v)}
+              onSetExplainEndpoint={(url, model) => void setExplainEndpointSetting(url, model)}
+              onSetExplainConsent={(v) => void setExplainConsentSetting(v)}
+              packDeclaresKanaKeyboard={packDeclaresKanaKeyboard}
+              packDeclaresRomanizationDisplay={packDeclaresRomanizationDisplay}
+              micDetectUnavailableReason={micDetectUnavailableReason}
+              speechModel={speechModel}
+              speechModels={speechModels}
+              onSelectSpeechModel={(id) => void selectSpeechModel(id)}
+              onInstallModel={(id) => void installSpeechModel(id)}
+              onDeleteModel={(id) => void deleteSpeechModel(id)}
+              aligner={alignerStatus}
+              deviceTier={deviceTier}
+              speechPref={speechPref}
+              speechPackLocales={[
+                ...new Set(installed.map((ip) => ip.locale).filter(Boolean)),
+              ].sort()}
+              onSelectPackSpeechModel={(locale, modelId) =>
+                void selectPackSpeechModel(locale, modelId)
+              }
+              onRefreshCatalog={() => void refreshModelCatalog()}
+              catalogBusy={catalogBusy}
+              buildIdentity={buildIdentity}
+              exportPath={settingsExportPath}
+              onExport={() => void runProfileExport(settingsWiringDeps)}
+              restorePath={restorePath}
+              restorePreview={
+                restoreChecked && restoreChecked.path === restorePath.trim()
+                  ? restoreChecked.preview
+                  : null
+              }
+              restoreOutcome={restoreOutcome}
+              onRestorePathChange={(path) => {
+                setRestorePath(path);
+                setRestoreOutcome(null);
+              }}
+              onPreviewRestore={() => void runRestorePreview(settingsWiringDeps)}
+              onConfirmRestore={() => void runRestoreConfirm(settingsWiringDeps)}
+              deleteArmed={settingsDeleteArmed}
+              onArmDelete={() => setSettingsDeleteArmed(true)}
+              onCancelDelete={() => setSettingsDeleteArmed(false)}
+              playbackDevice={playbackDevice}
+              playbackOutputs={playbackOutputs}
+              canRouteOutput={canRouteOutput}
+              onPickPlaybackDevice={(id) => void pickPlaybackSetting(id)}
+              onConfirmDelete={() => void runProfileDelete(settingsWiringDeps)}
+              switchArmed={settingsSwitchArmed}
+              onArmSwitch={() => setSettingsSwitchArmed(true)}
+              onCancelSwitch={() => setSettingsSwitchArmed(false)}
+              onConfirmSwitch={() => void runProfileSwitch(settingsWiringDeps)}
+              error={settingsError}
+              loading={settingsLoading}
+              saveNotice={settingsSaveNotice}
+              installingModelId={installingSpeechModel}
+              serveNotice={serveNotice}
+            />
+          </>
+        );
+    }
+    // State arms, ternary order: a started practice or the inter-activity
+    // bridge outranks the Home fallback.
+    if (practiceTarget && practiceTask) {
+      return (
         <>
           {practiceError && <ErrorAlert message={practiceError} />}
           {lesson && !lessonSeen ? (
@@ -3160,16 +3077,7 @@ export function App() {
                     : () => void revealPracticeReading()
                 }
                 speakCheck={practiceSpeakCheck}
-                recording={recording}
-                hasAttempt={attemptUrl !== null}
-                onRecord={() => {
-                  captureRouteRef.current = "practice-speaking";
-                  recordAttempt();
-                }}
-                onStop={stopAndCheck}
-                onPlayAttempt={() => {
-                  if (attemptUrl) playBlobUrl(attemptUrl, true);
-                }}
+                {...captureAttemptProps("practice-speaking")}
               />
             </>
           )}
@@ -3194,7 +3102,10 @@ export function App() {
             </div>
           ) : null}
         </>
-      ) : sessionBridge ? (
+      );
+    }
+    if (sessionBridge) {
+      return (
         // SESSION-FLOW-COPY-001: the inter-activity bridge. Announced
         // (role=status), visible, and cancellable — the pause control rides
         // here too, so the auto-advance is never something the learner has
@@ -3218,7 +3129,10 @@ export function App() {
             </button>
           </div>
         </section>
-      ) : practiceTarget ? (
+      );
+    }
+    if (practiceTarget) {
+      return (
         <section aria-label="Practice">
           <p className="empty">
             This activity is not ready to practice yet.
@@ -3234,39 +3148,124 @@ export function App() {
             </button>
           </div>
         </section>
-      ) : (
-        <Home
-          displayName={displayName}
-          activePack={activePack}
-          noPack={activeIds.length === 0 && !packsUnknown && !packsPending}
-          packsUnknown={packsUnknown}
-          packsPending={packsPending}
-          onChooseLanguage={() => setRoute("settings")}
-          onExplore={() => setRoute("hub")}
-          updates={packUpdates}
-          plan={plan}
-          packSwitching={packSwitching}
-          activeBudget={budget}
-          onBudget={(m) => void changeBudget(m)}
-          // TODAY-SLIM-001: environments/Worlds and firstRunSteps no longer
-          // have a Today surface (path owns "what next" and gating);
-          // onStart left with the per-activity list — the frontier pill is
-          // the single start affordance. The gentle day-count rides `facts`.
-          myWordsCount={mineCount}
-          facts={learningFacts}
-          nextGoal={nextGoal}
-          pathNodes={pathNodes}
-          nextOffer={nextOffer}
-          onStartSession={() => void runStartSession(sessionWiringDeps)}
-          session={session}
-          sessionOutcome={sessionOutcome}
-          onResumeSession={() => runResumeSession(sessionWiringDeps)}
-          onStopSession={() => runCloseSession(sessionWiringDeps, "stopped")}
-          onDismissSessionSummary={() => setSessionOutcome(null)}
-          onStartCapstone={(node) => void runStartCapstoneSession(sessionWiringDeps, node)}
-          capstoneResult={capstoneResult}
+      );
+    }
+    return (
+      <Home
+        displayName={displayName}
+        activePack={activePack}
+        noPack={activeIds.length === 0 && !packsUnknown && !packsPending}
+        packsUnknown={packsUnknown}
+        packsPending={packsPending}
+        onChooseLanguage={() => setRoute("settings")}
+        onExplore={() => setRoute("hub")}
+        updates={packUpdates}
+        plan={plan}
+        packSwitching={packSwitching}
+        activeBudget={budget}
+        onBudget={(m) => void changeBudget(m)}
+        // TODAY-SLIM-001: environments/Worlds and firstRunSteps no longer
+        // have a Today surface (path owns "what next" and gating);
+        // onStart left with the per-activity list — the frontier pill is
+        // the single start affordance. The gentle day-count rides `facts`.
+        myWordsCount={mineCount}
+        facts={learningFacts}
+        nextGoal={nextGoal}
+        pathNodes={pathNodes}
+        nextOffer={nextOffer}
+        onStartSession={() => void runStartSession(sessionWiringDeps)}
+        session={session}
+        sessionOutcome={sessionOutcome}
+        onResumeSession={() => runResumeSession(sessionWiringDeps)}
+        onStopSession={() => runCloseSession(sessionWiringDeps, "stopped")}
+        onDismissSessionSummary={() => setSessionOutcome(null)}
+        onStartCapstone={(node) => void runStartCapstoneSession(sessionWiringDeps, node)}
+        capstoneResult={capstoneResult}
+      />
+    );
+  }
+
+  return (
+    <AppShell
+      productName="Open Language Learning Platform"
+      nav={[]}
+      packDirection={activeRecord?.rtl ? "rtl" : "ltr"}
+      packLocale={activeRecord?.locale}
+      contentClassName="app-enter"
+      routeNav={
+        <nav ref={routesRef} aria-label="Routes" className="routes">
+          {/* K-81 option A (owner 2026-10-10): five destinations. The modes
+              behind Practice are unchanged routes; the hub replaced tabs. */}
+          <button
+            type="button"
+            className="tab"
+            aria-current={route === "practice" ? "page" : undefined}
+            onClick={() => {
+              setPracticeTarget(null);
+              setRoute("practice");
+            }}
+          >
+            Today
+          </button>
+          <button
+            type="button"
+            className="tab"
+            aria-current={PRACTICE_MODE_ROUTES.has(route) ? "page" : undefined}
+            onClick={() => setRoute("hub")}
+          >
+            Practice
+          </button>
+          <button
+            type="button"
+            className="tab"
+            aria-current={route === "words" ? "page" : undefined}
+            onClick={() => void openWords()}
+          >
+            My Words
+          </button>
+          <button
+            type="button"
+            className="tab"
+            aria-current={route === "progress" ? "page" : undefined}
+            onClick={() => void openProgress()}
+          >
+            Progress
+          </button>
+          <button
+            type="button"
+            className="tab"
+            aria-current={route === "settings" ? "page" : undefined}
+            onClick={() => void openSettings()}
+          >
+            Settings
+          </button>
+        </nav>
+      }
+    >
+      {/* WEB-SERVE-001 scope 4 labels the browser bridge honestly; per
+          SERVE-BANNER-001 (market meta rule) the full capability lines
+          moved to Settings > About this build. Only a genuinely degraded
+          capability rides the screen: at most this one quiet line, and
+          only when the server's own report blocks the microphone here. */}
+      {serveBadge ? (
+        <p role="status" className="meta" data-testid="serve-badge">
+          {serveBadge}
+        </p>
+      ) : null}
+      {playbackError ? <ErrorAlert message={playbackError} testId="playback-error" /> : null}
+      {/* SESSION-CHROME-001 (U3): the thin in-session chrome rides every
+          activity route while a bounded session runs, so the learner
+          always sees how far into the session they are and roughly how
+          much longer it holds. */}
+      {session ? (
+        <SessionChrome
+          done={session.done}
+          total={session.total}
+          remainingSeconds={session.remainingSeconds ?? null}
+          status={session.status}
         />
-      )}
+      ) : null}
+      {renderRoute()}
       <HistoryExitAsk
         ask={historyExitAsk}
         onKeep={() => setHistoryExitAsk(null)}
