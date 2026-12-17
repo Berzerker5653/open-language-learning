@@ -25,6 +25,7 @@ const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const css = readFileSync(repoRoot + "packages/ui/src/styles.css", "utf8");
 const appTsx = readFileSync(repoRoot + "apps/desktop/src/App.tsx", "utf8");
 const homeTsx = readFileSync(repoRoot + "apps/desktop/src/home.tsx", "utf8");
+const goalMapTsx = readFileSync(repoRoot + "apps/desktop/src/goal-map.tsx", "utf8");
 const memoryTsx = readFileSync(repoRoot + "apps/desktop/src/memory-stats.tsx", "utf8");
 
 function ruleBody(selector: string): string {
@@ -83,10 +84,16 @@ describe("FEEL-PROGRESS-001 bar glide (mock legend: grow from last shown value)"
   });
 
   it("both instrument sites render through the shared DimProgress component", () => {
-    expect(homeTsx, "goal-dimension bars must ride DimProgress").toContain("<DimProgress");
+    // SPLIT-REACT-SURFACES-001 phase 1 (review §5): the goal-dimension call
+    // site moved from home.tsx to goal-map.tsx as a pure move; the superseded
+    // pin scanned home.tsx for "<DimProgress". The invariant is unchanged —
+    // the bars ride the shared component, never a raw inline svg.
+    expect(goalMapTsx, "goal-dimension bars must ride DimProgress").toContain("<DimProgress");
     expect(memoryTsx, "band-retention bars must ride DimProgress").toContain("<DimProgress");
     // the raw inline svgs are gone from both call sites
     expect(memoryTsx).not.toContain('className="dim-progress"');
+    expect(goalMapTsx).not.toContain('className="dim-progress"');
+    expect(homeTsx).not.toContain("<DimProgress");
     expect(homeTsx).not.toContain('className="dim-progress"');
   });
 });
