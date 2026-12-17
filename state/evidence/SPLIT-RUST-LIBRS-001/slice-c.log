@@ -1,0 +1,56 @@
+base sha: 08555a05
+lib.rs lines  base=24836  head=24338   home.rs=525
+
+=== per-item byte identity (modulo pub(crate) prefix + rustfmt re-wraps) ===
+item                                 base    mod      mode  exact
+POLICY_YAML                             4      5 rewrap     True
+WEAK_CONFIDENCE                         3      3 exact      True
+parse_goal_modality                    12     12 exact      True
+split_item_id                           5      5 exact      True
+lexicon_texts                           7     11 rewrap     True
+jsonl_dir_texts                        26     26 exact      True
+LEXICON_CACHE                           9      9 exact      True
+lexicon_entries                         6     10 rewrap     True
+lexicon_index                          17     17 exact      True
+parse_lexicon_entries                  14     14 exact      True
+orth_entries                           34     34 exact      True
+orth_script_case                       30     30 exact      True
+case_vocabulary_leak                   22     22 exact      True
+orth_confusable_stagger_violations     27     27 exact      True
+kanji_entries                          19     19 exact      True
+contrast_entries                       19     19 exact      True
+pack_has_stress_marks                   8      8 exact      True
+DisplaySettings                        13     13 exact      True
+display_settings                        4      4 exact      True
+display_settings_at                    30     33 rewrap     True
+set_display_settings                    8      8 exact      True
+set_display_settings_at                23     23 exact      True
+LexEntry                               34     34 exact      True
+PhraseSlot                             11     11 exact      True
+OrthEntry                              35     35 exact      True
+KanjiEntry                             13     13 exact      True
+ContrastEntry                          19     19 exact      True
+ContrastItem                            4      4 exact      True
+ContrastProduction                      7      7 exact      True
+re-wrap set (4 items): ['POLICY_YAML', 'display_settings_at', 'lexicon_entries', 'lexicon_texts']
+
+banner block (826..828) byte-identical in home.rs: True
+
+lib.rs removal exactness (base - carved range): glue lines verified separately
+
+command-table span (macro..SERVE_COMMAND_NAMES): 169 lines, byte-identical=True
+desktop-only list (5 idents) equal=True
+shared list (111 idents) equal=True
+
+all 29 carved definitions gone from head lib.rs: True
+neighbour fn orth_confusable_pair     still defined in head? True (want True)
+neighbour fn lesson_plan_at           still defined in head? True (want True)
+neighbour fn practice_eligible        still defined in head? True (want True)
+neighbour struct PracticeQueueEntry       still defined in head? True (want True)
+neighbour struct PlanItemView             still defined in head? True (want True)
+neighbour struct PlanView                 still defined in head? True (want True)
+
+mod home;                  present=True (want True)
+home glob re-export        present=True (want True)
+
+RESULT: PURE MOVE PROVEN
