@@ -5561,12 +5561,16 @@
       ]
     },
     "SPLIT-RUST-LIBRS-001": {
-      "status": "ready",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-16",
-      "notes": "OPEN 2026-12-16 (board t_7c204ea5, recreated from archived t_02610c8f which carried workspace_kind=scratch). Slice A of the review §1 lib.rs decomposition ladder in flight: util.rs + packdata.rs pure-move extraction from the 26,152-line lib.rs, byte-identity proof + cargo gates per slice. Status 'ready' (not in_progress) because the active slot is owned by FIX-CI-JS-DEPENDENCY-AUDIT-001 — that lane's ledger close never landed (code b5a7379c committed, evidence dir untracked, board card not running); flagged for planner reconciliation. Contract: state/notes/SPLIT-RUST-LIBRS-001.md.",
-      "evidence": [],
-      "summary": "Slice A: extract util.rs + packdata.rs from lib.rs as pure moves behind pub(crate) re-exports; lts_command_table! untouched; committed byte-identity proof + cargo gates per slice."
+      "evidence": [
+        "state/evidence/SPLIT-RUST-LIBRS-001/slice-a.log",
+        "state/evidence/SPLIT-RUST-LIBRS-001/gates.log",
+        "state/notes/SPLIT-RUST-LIBRS-001.md"
+      ],
+      "notes": "CLOSED 2026-12-16 (board t_7c204ea5, run 656); code 03e23dfd. Slice A of the review §1 lib.rs decomposition ladder shipped as a proven pure move: util.rs (dimension_kebab/fnv1a/now_secs/rfc3339_utc + the rfc3339 conversion test) and packdata.rs (PackGoals/PackGoal/PackPrereq fields pub(crate); parse_dimension/parse_state) carved out of lib.rs behind pub(crate) re-exports, so every bare reference, crate:: path, and the tests-mod use super::* resolve unchanged. lts_command_table! contents, wire_commands/wire_serve_commands, and command registration order are byte-identical (169-line macro..SERVE_COMMAND_NAMES span + 5 desktop-only / 111 shared name lists equal base 1082ded7 vs head). lib.rs 26,152 -> 26,023 lines; util.rs 78 + packdata.rs 70. All six gates green: cargo fmt --all --check, cargo check (default + --features serve), cargo test --workspace (69 binaries / 654 tests / 0 failed), serve walk-test every_serve_command_name_resolves_through_the_wiring, verify_pure_move.py exit 0 at base 1082ded7, validate_handoff exit 0. LADDER CONTINUES: planner to stock the next slice (SPLIT-RUST-LIBRS-001-B, pick-by-measurement - re-rank the 21 banner sections at the next worker's base, never past ~1.5k prod lines per module) and pair REVIEW-SPLIT-RUST-LIBRS-001-A per the two-axis pattern. Open-time sibling flag stands (separate from this card): active slot was owned by FIX-CI-JS-DEPENDENCY-AUDIT-001, whose ledger close never landed (code b5a7379c, evidence untracked) - planner reconciliation. Contract: state/notes/SPLIT-RUST-LIBRS-001.md.",
+      "summary": "Slice A DONE (code 03e23dfd): util.rs + packdata.rs extracted from lib.rs as proven pure moves behind pub(crate) re-exports; lts_command_table! + registration order byte-identical; all six gates green; ladder continues as SPLIT-RUST-LIBRS-001-B."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
