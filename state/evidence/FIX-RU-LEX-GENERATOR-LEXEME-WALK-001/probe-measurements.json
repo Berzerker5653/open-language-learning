@@ -1,0 +1,6772 @@
+{
+ "summary": {
+  "rows_total": 4671,
+  "rows_single_same_lemma_lexeme": 4550,
+  "rows_multi_same_lemma_lexemes": 87,
+  "flagged_v1": 26,
+  "flagged_v2": 24,
+  "flagged_v3m": 22,
+  "flagged_v3l": 19,
+  "v1_surfaces": 446,
+  "v2_surfaces": 423,
+  "v3m_surfaces": 360,
+  "v3l_surfaces": 329,
+  "rows_with_blob_lexemes": 5,
+  "rescue_candidates": 0,
+  "register_withheld_surfaces": 41,
+  "rows_no_dict_parse": 10,
+  "rows_unparsable_key": 24,
+  "identity_multi_missed_by_census_nfpos_key": 41
+ },
+ "identity_only_rows": [
+  "ru.lex.cult.kampaniya",
+  "ru.lex.everyday.stul",
+  "ru.lex.feelings.vyglyadet",
+  "ru.lex.food.sol",
+  "ru.lex.future.pomeshaet",
+  "ru.lex.home.pol",
+  "ru.lex.housing.stul",
+  "ru.lex.instructions.narezat",
+  "ru.lex.narration2.lyubov",
+  "ru.lex.neg.otkazyvat",
+  "ru.lex.neg.otkazat",
+  "ru.lex.neg.nastavat",
+  "ru.lex.neg.otstoyat",
+  "ru.lex.neg.razyasnit",
+  "ru.lex.pastevents.pisat",
+  "ru.lex.personal.yazyk",
+  "ru.lex.problems.popravit",
+  "ru.lex.prof.kovorking",
+  "ru.lex.rel.byt",
+  "ru.lex.rel.pochita",
+  "ru.lex.routines.prosypatsya",
+  "ru.lex.routines.uzhinat",
+  "ru.lex.routines.pisat",
+  "ru.lex.shopping.pokupat",
+  "ru.lex.shopping.stoit",
+  "ru.lex.soc.urezat",
+  "ru.lex.socialplans.perenesti",
+  "ru.lex.socialplans.podtverdit",
+  "ru.lex.socialplans.izmenit",
+  "ru.lex.stories202611.utverzhdat",
+  "ru.lex.stories202611.pahnut",
+  "ru.lex.stories202611.vyhodit",
+  "ru.lex.study4.nahodka",
+  "ru.lex.summary2.list",
+  "ru.lex.supply.cook.skovoroda",
+  "ru.lex.sup3.jpast1.brush",
+  "ru.lex.sup3.jpast2.instruct",
+  "ru.lex.synthesis2.blok",
+  "ru.lex.timeplans.perenesti",
+  "ru.lex.travel2.yazyk",
+  "ru.lex.work.brak"
+ ],
+ "rows": [
+  {
+   "row": "ru.lex.argue3.neskolko",
+   "primary": "несколько",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "somewhat, a few"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "несколько",
+    "tag": "ADVB",
+    "normal_form": "несколько",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.argue3.okolo",
+   "primary": "около",
+   "pos_declared": "preposition",
+   "glosses_en": [
+    "about"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "около",
+    "tag": "PREP",
+    "normal_form": "около",
+    "lexeme_size": 2,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 2,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.argue3.nemnogo",
+   "primary": "немного",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "a little"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "немного",
+    "tag": "ADVB",
+    "normal_form": "немного",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 4,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.argue4.pik",
+   "primary": "пик",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "peak"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "пик",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "пик",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.cult.postmodern",
+   "primary": "постмодерн",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "postmodernism"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "постмодерн",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "постмодерн",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.cult.kampaniya",
+   "primary": "кампания",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "campaign"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "кампания",
+    "tag": "NOUN,inan,femn sing,nomn",
+    "normal_form": "кампания",
+    "lexeme_size": 9,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 9,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 4,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.cult.zalost",
+   "primary": "жалость",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "pity, compassion"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "жалость",
+    "tag": "NOUN,inan,femn sing,nomn",
+    "normal_form": "жалость",
+    "lexeme_size": 7,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 7,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.everyday.eto",
+   "primary": "это",
+   "pos_declared": "particle",
+   "glosses_en": [
+    "this; that (unchanging identification word in this lesson)"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "это",
+    "tag": "PRCL",
+    "normal_form": "это",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.everyday.stul",
+   "primary": "стул",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "chair"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "стул",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "стул",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [
+      "стульев",
+      "стулья",
+      "стульям",
+      "стульями",
+      "стульях"
+     ],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "v2_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "v3m_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "v3l_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.family.est",
+   "primary": "есть",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "there is; have"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "есть",
+    "tag": "INFN,impf,tran",
+    "normal_form": "есть",
+    "lexeme_size": 58,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 58,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.feelings.vyglyadet",
+   "primary": "выглядеть",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to look"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "выглядеть",
+    "tag": "INFN,perf,tran",
+    "normal_form": "выглядеть",
+    "lexeme_size": 28,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 28,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 41,
+     "v2_surfaces": [
+      "выглядя",
+      "выглядящая",
+      "выглядящего",
+      "выглядящее",
+      "выглядящей",
+      "выглядящем",
+      "выглядящему",
+      "выглядящею",
+      "выглядящие",
+      "выглядящий",
+      "выглядящим",
+      "выглядящими",
+      "выглядящих",
+      "выглядящую"
+     ],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "выглядя",
+    "выглядящая",
+    "выглядящего",
+    "выглядящее",
+    "выглядящей",
+    "выглядящем",
+    "выглядящему",
+    "выглядящею",
+    "выглядящие",
+    "выглядящий",
+    "выглядящим",
+    "выглядящими",
+    "выглядящих",
+    "выглядящую"
+   ],
+   "v2_adds": [
+    "выглядя",
+    "выглядящая",
+    "выглядящего",
+    "выглядящее",
+    "выглядящей",
+    "выглядящем",
+    "выглядящему",
+    "выглядящею",
+    "выглядящие",
+    "выглядящий",
+    "выглядящим",
+    "выглядящими",
+    "выглядящих",
+    "выглядящую"
+   ],
+   "v3m_adds": [
+    "выглядя",
+    "выглядящая",
+    "выглядящего",
+    "выглядящее",
+    "выглядящей",
+    "выглядящем",
+    "выглядящему",
+    "выглядящею",
+    "выглядящие",
+    "выглядящий",
+    "выглядящим",
+    "выглядящими",
+    "выглядящих",
+    "выглядящую"
+   ],
+   "v3l_adds": [
+    "выглядя",
+    "выглядящая",
+    "выглядящего",
+    "выглядящее",
+    "выглядящей",
+    "выглядящем",
+    "выглядящему",
+    "выглядящею",
+    "выглядящие",
+    "выглядящий",
+    "выглядящим",
+    "выглядящими",
+    "выглядящих",
+    "выглядящую"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.food.sol",
+   "primary": "соль",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "salt"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "соль",
+    "tag": "NOUN,inan,femn sing,accs",
+    "normal_form": "соль",
+    "lexeme_size": 7,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 7,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.food.golodny",
+   "primary": "голодный",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "hungry"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "голодный",
+    "tag": "ADJF,Qual masc,sing,nomn",
+    "normal_form": "голодный",
+    "lexeme_size": 34,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 34,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.food.skolko",
+   "primary": "сколько",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "how much, how many"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "сколько",
+    "tag": "ADVB",
+    "normal_form": "сколько",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 6,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.future.pomeshaet",
+   "primary": "помешает",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "will hinder"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "помешает",
+    "tag": "VERB,perf,intr sing,3per,futr,indc",
+    "normal_form": "помешать",
+    "lexeme_size": 29,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 46,
+     "v2_surfaces": [
+      "помешан",
+      "помешана",
+      "помешанная",
+      "помешанного",
+      "помешанное",
+      "помешанной",
+      "помешанном",
+      "помешанному",
+      "помешанною",
+      "помешанную",
+      "помешанные",
+      "помешанный",
+      "помешанным",
+      "помешанными",
+      "помешанных",
+      "помешано",
+      "помешаны"
+     ],
+     "foreign_members": [
+      {
+       "surface": "помешанный",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанного",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанному",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанного",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанный",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанным",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанном",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанная",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанную",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанною",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанное",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанного",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанному",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанное",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанным",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанном",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанные",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанных",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанным",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанных",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанные",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанными",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанных",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешан",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешана",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешано",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешаны",
+       "normal_form": "помешанный"
+      }
+     ]
+    },
+    {
+     "is_top": true,
+     "size": 29,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "помешан",
+    "помешана",
+    "помешанная",
+    "помешанного",
+    "помешанное",
+    "помешанной",
+    "помешанном",
+    "помешанному",
+    "помешанною",
+    "помешанную",
+    "помешанные",
+    "помешанный",
+    "помешанным",
+    "помешанными",
+    "помешанных",
+    "помешано",
+    "помешаны"
+   ],
+   "v2_adds": [
+    "помешан",
+    "помешана",
+    "помешанная",
+    "помешанного",
+    "помешанное",
+    "помешанной",
+    "помешанном",
+    "помешанному",
+    "помешанною",
+    "помешанную",
+    "помешанные",
+    "помешанный",
+    "помешанным",
+    "помешанными",
+    "помешанных",
+    "помешано",
+    "помешаны"
+   ],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [
+    {
+     "lexeme_is_top": false,
+     "size": 46,
+     "foreign_count": 31,
+     "foreign_members": [
+      {
+       "surface": "помешанный",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанного",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанному",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанного",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанный",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанным",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанном",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанная",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанную",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанною",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанной",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанное",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанного",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанному",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанное",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанным",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанном",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанные",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанных",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанным",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанных",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанные",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанными",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешанных",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешан",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешана",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешано",
+       "normal_form": "помешанный"
+      },
+      {
+       "surface": "помешаны",
+       "normal_form": "помешанный"
+      }
+     ]
+    }
+   ],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.future2.plyus",
+   "primary": "плюс",
+   "pos_declared": "conjunction",
+   "glosses_en": [
+    "plus"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "плюс",
+    "tag": "CONJ",
+    "normal_form": "плюс",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.future2.minus",
+   "primary": "минус",
+   "pos_declared": "conjunction",
+   "glosses_en": [
+    "minus"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "минус",
+    "tag": "CONJ",
+    "normal_form": "минус",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.future2.strast",
+   "primary": "страсть",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "passion"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "страсть",
+    "tag": "ADVB",
+    "normal_form": "страсть",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.future2.chest",
+   "primary": "честь",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "honor"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "честь",
+    "tag": "NOUN,inan,femn,Sgtm sing,accs",
+    "normal_form": "честь",
+    "lexeme_size": 3,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 3,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 27,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.home.pol",
+   "primary": "пол",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "floor"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "пол",
+    "tag": "NOUN,anim,masc,Name sing,nomn",
+    "normal_form": "пол",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.housing.stul",
+   "primary": "стул",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "chair"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "стул",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "стул",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [
+      "стульев",
+      "стулья",
+      "стульям",
+      "стульями",
+      "стульях"
+     ],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "v2_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "v3m_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "v3l_adds": [
+    "стульев",
+    "стулья",
+    "стульям",
+    "стульями",
+    "стульях"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.housing.teplo",
+   "primary": "тепло",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "heat"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "тепло",
+    "tag": "ADVB,Prdx",
+    "normal_form": "тепло",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.instructions.narezat",
+   "primary": "нарезать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to cut up"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "нарезать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "нарезать",
+    "lexeme_size": 58,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 46,
+     "v2_surfaces": [
+      "нарежем",
+      "нарежемте",
+      "нарежет",
+      "нарежете",
+      "нарежешь",
+      "нарежу",
+      "нарежут",
+      "нарежь",
+      "нарежьте",
+      "нарезан",
+      "нарезана",
+      "нарезанная",
+      "нарезанного",
+      "нарезанное",
+      "нарезанной",
+      "нарезанном",
+      "нарезанному",
+      "нарезанною",
+      "нарезанную",
+      "нарезанные",
+      "нарезанный",
+      "нарезанным",
+      "нарезанными",
+      "нарезанных",
+      "нарезано",
+      "нарезаны"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 58,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "нарежем",
+    "нарежемте",
+    "нарежет",
+    "нарежете",
+    "нарежешь",
+    "нарежу",
+    "нарежут",
+    "нарежь",
+    "нарежьте",
+    "нарезан",
+    "нарезана",
+    "нарезанная",
+    "нарезанного",
+    "нарезанное",
+    "нарезанной",
+    "нарезанном",
+    "нарезанному",
+    "нарезанною",
+    "нарезанную",
+    "нарезанные",
+    "нарезанный",
+    "нарезанным",
+    "нарезанными",
+    "нарезанных",
+    "нарезано",
+    "нарезаны"
+   ],
+   "v2_adds": [
+    "нарежем",
+    "нарежемте",
+    "нарежет",
+    "нарежете",
+    "нарежешь",
+    "нарежу",
+    "нарежут",
+    "нарежь",
+    "нарежьте",
+    "нарезан",
+    "нарезана",
+    "нарезанная",
+    "нарезанного",
+    "нарезанное",
+    "нарезанной",
+    "нарезанном",
+    "нарезанному",
+    "нарезанною",
+    "нарезанную",
+    "нарезанные",
+    "нарезанный",
+    "нарезанным",
+    "нарезанными",
+    "нарезанных",
+    "нарезано",
+    "нарезаны"
+   ],
+   "v3m_adds": [
+    "нарежем",
+    "нарежемте",
+    "нарежет",
+    "нарежете",
+    "нарежешь",
+    "нарежу",
+    "нарежут",
+    "нарежь",
+    "нарежьте",
+    "нарезан",
+    "нарезана",
+    "нарезанная",
+    "нарезанного",
+    "нарезанное",
+    "нарезанной",
+    "нарезанном",
+    "нарезанному",
+    "нарезанною",
+    "нарезанную",
+    "нарезанные",
+    "нарезанный",
+    "нарезанным",
+    "нарезанными",
+    "нарезанных",
+    "нарезано",
+    "нарезаны"
+   ],
+   "v3l_adds": [
+    "нарежем",
+    "нарежемте",
+    "нарежет",
+    "нарежете",
+    "нарежешь",
+    "нарежу",
+    "нарежут",
+    "нарежь",
+    "нарежьте",
+    "нарезан",
+    "нарезана",
+    "нарезанная",
+    "нарезанного",
+    "нарезанное",
+    "нарезанной",
+    "нарезанном",
+    "нарезанному",
+    "нарезанною",
+    "нарезанную",
+    "нарезанные",
+    "нарезанный",
+    "нарезанным",
+    "нарезанными",
+    "нарезанных",
+    "нарезано",
+    "нарезаны"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.learning.pravo",
+   "primary": "право",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "right"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "право",
+    "tag": "NOUN,inan,neut sing,accs",
+    "normal_form": "право",
+    "lexeme_size": 9,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 9,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.messages.privet",
+   "primary": "привет",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "hi"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "привет",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "привет",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.messages.pravda",
+   "primary": "правда",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "truth"
+   ],
+   "current_derive_reason": "pos-mismatch:PRCL",
+   "top_parse": {
+    "word": "правда",
+    "tag": "PRCL",
+    "normal_form": "правда",
+    "lexeme_size": 1,
+    "pos_accepted": false
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.messages.sozvon",
+   "primary": "созвон",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "arranged phone call"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "созвон",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "созвон",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.messages2.odnako",
+   "primary": "однако",
+   "pos_declared": "conjunction",
+   "glosses_en": [
+    "however"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "однако",
+    "tag": "CONJ,Prnt",
+    "normal_form": "однако",
+    "lexeme_size": 2,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 2,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.messages2.ves",
+   "primary": "весь",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "all, whole"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "весь",
+    "tag": "ADJF,Subx,Apro inan,masc,sing,accs",
+    "normal_form": "весь",
+    "lexeme_size": 13,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 7,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 13,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.narration2.strakh",
+   "primary": "страх",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "fear"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "страх",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "страх",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.narration2.lyubov",
+   "primary": "любовь",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "love"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "любовь",
+    "tag": "NOUN,inan,femn sing,nomn",
+    "normal_form": "любовь",
+    "lexeme_size": 12,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 12,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 7,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.narration2.sled",
+   "primary": "след",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "trace, footstep"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "след",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "след",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.neg.otkazyvat",
+   "primary": "отказывать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to refuse (impf.)"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "отказывать",
+    "tag": "INFN,impf,intr",
+    "normal_form": "отказывать",
+    "lexeme_size": 42,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [
+      "отказываема",
+      "отказываемая",
+      "отказываемо",
+      "отказываемого",
+      "отказываемое",
+      "отказываемой",
+      "отказываемом",
+      "отказываемому",
+      "отказываемою",
+      "отказываемую",
+      "отказываемы",
+      "отказываемые",
+      "отказываемый",
+      "отказываемым",
+      "отказываемыми",
+      "отказываемых"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 42,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "отказываема",
+    "отказываемая",
+    "отказываемо",
+    "отказываемого",
+    "отказываемое",
+    "отказываемой",
+    "отказываемом",
+    "отказываемому",
+    "отказываемою",
+    "отказываемую",
+    "отказываемы",
+    "отказываемые",
+    "отказываемый",
+    "отказываемым",
+    "отказываемыми",
+    "отказываемых"
+   ],
+   "v2_adds": [
+    "отказываема",
+    "отказываемая",
+    "отказываемо",
+    "отказываемого",
+    "отказываемое",
+    "отказываемой",
+    "отказываемом",
+    "отказываемому",
+    "отказываемою",
+    "отказываемую",
+    "отказываемы",
+    "отказываемые",
+    "отказываемый",
+    "отказываемым",
+    "отказываемыми",
+    "отказываемых"
+   ],
+   "v3m_adds": [
+    "отказываема",
+    "отказываемая",
+    "отказываемо",
+    "отказываемого",
+    "отказываемое",
+    "отказываемой",
+    "отказываемом",
+    "отказываемому",
+    "отказываемою",
+    "отказываемую",
+    "отказываемы",
+    "отказываемые",
+    "отказываемый",
+    "отказываемым",
+    "отказываемыми",
+    "отказываемых"
+   ],
+   "v3l_adds": [
+    "отказываема",
+    "отказываемая",
+    "отказываемо",
+    "отказываемого",
+    "отказываемое",
+    "отказываемой",
+    "отказываемом",
+    "отказываемому",
+    "отказываемою",
+    "отказываемую",
+    "отказываемы",
+    "отказываемые",
+    "отказываемый",
+    "отказываемым",
+    "отказываемыми",
+    "отказываемых"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.neg.otkazat",
+   "primary": "отказать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to refuse (pf.)"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "отказать",
+    "tag": "INFN,perf,tran",
+    "normal_form": "отказать",
+    "lexeme_size": 46,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 46,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 29,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.neg.nastavat",
+   "primary": "настаивать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to insist"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "настаивать",
+    "tag": "INFN,impf,intr",
+    "normal_form": "настаивать",
+    "lexeme_size": 42,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [
+      "настаиваема",
+      "настаиваемая",
+      "настаиваемо",
+      "настаиваемого",
+      "настаиваемое",
+      "настаиваемой",
+      "настаиваемом",
+      "настаиваемому",
+      "настаиваемою",
+      "настаиваемую",
+      "настаиваемы",
+      "настаиваемые",
+      "настаиваемый",
+      "настаиваемым",
+      "настаиваемыми",
+      "настаиваемых"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 42,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "настаиваема",
+    "настаиваемая",
+    "настаиваемо",
+    "настаиваемого",
+    "настаиваемое",
+    "настаиваемой",
+    "настаиваемом",
+    "настаиваемому",
+    "настаиваемою",
+    "настаиваемую",
+    "настаиваемы",
+    "настаиваемые",
+    "настаиваемый",
+    "настаиваемым",
+    "настаиваемыми",
+    "настаиваемых"
+   ],
+   "v2_adds": [
+    "настаиваема",
+    "настаиваемая",
+    "настаиваемо",
+    "настаиваемого",
+    "настаиваемое",
+    "настаиваемой",
+    "настаиваемом",
+    "настаиваемому",
+    "настаиваемою",
+    "настаиваемую",
+    "настаиваемы",
+    "настаиваемые",
+    "настаиваемый",
+    "настаиваемым",
+    "настаиваемыми",
+    "настаиваемых"
+   ],
+   "v3m_adds": [
+    "настаиваема",
+    "настаиваемая",
+    "настаиваемо",
+    "настаиваемого",
+    "настаиваемое",
+    "настаиваемой",
+    "настаиваемом",
+    "настаиваемому",
+    "настаиваемою",
+    "настаиваемую",
+    "настаиваемы",
+    "настаиваемые",
+    "настаиваемый",
+    "настаиваемым",
+    "настаиваемыми",
+    "настаиваемых"
+   ],
+   "v3l_adds": [
+    "настаиваема",
+    "настаиваемая",
+    "настаиваемо",
+    "настаиваемого",
+    "настаиваемое",
+    "настаиваемой",
+    "настаиваемом",
+    "настаиваемому",
+    "настаиваемою",
+    "настаиваемую",
+    "настаиваемы",
+    "настаиваемые",
+    "настаиваемый",
+    "настаиваемым",
+    "настаиваемыми",
+    "настаиваемых"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.neg.otstoyat",
+   "primary": "отстоять",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to firmly defend"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "отстоять",
+    "tag": "INFN,perf,tran",
+    "normal_form": "отстоять",
+    "lexeme_size": 46,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 46,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 42,
+     "v2_surfaces": [
+      "отстоя",
+      "отстоящая",
+      "отстоящего",
+      "отстоящее",
+      "отстоящей",
+      "отстоящем",
+      "отстоящему",
+      "отстоящею",
+      "отстоящие",
+      "отстоящий",
+      "отстоящим",
+      "отстоящими",
+      "отстоящих",
+      "отстоящую"
+     ],
+     "foreign_members": [
+      {
+       "surface": "отстоя",
+       "normal_form": "отстой"
+      }
+     ]
+    }
+   ],
+   "v1_adds": [
+    "отстоя",
+    "отстоящая",
+    "отстоящего",
+    "отстоящее",
+    "отстоящей",
+    "отстоящем",
+    "отстоящему",
+    "отстоящею",
+    "отстоящие",
+    "отстоящий",
+    "отстоящим",
+    "отстоящими",
+    "отстоящих",
+    "отстоящую"
+   ],
+   "v2_adds": [
+    "отстоя",
+    "отстоящая",
+    "отстоящего",
+    "отстоящее",
+    "отстоящей",
+    "отстоящем",
+    "отстоящему",
+    "отстоящею",
+    "отстоящие",
+    "отстоящий",
+    "отстоящим",
+    "отстоящими",
+    "отстоящих",
+    "отстоящую"
+   ],
+   "v3m_adds": [
+    "отстоящая",
+    "отстоящего",
+    "отстоящее",
+    "отстоящей",
+    "отстоящем",
+    "отстоящему",
+    "отстоящею",
+    "отстоящие",
+    "отстоящий",
+    "отстоящим",
+    "отстоящими",
+    "отстоящих",
+    "отстоящую"
+   ],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [
+    {
+     "lexeme_is_top": false,
+     "size": 42,
+     "foreign_count": 1,
+     "foreign_members": [
+      {
+       "surface": "отстоя",
+       "normal_form": "отстой"
+      }
+     ]
+    }
+   ],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.neg.vstrechnyy",
+   "primary": "встречный",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "counter- (adj.)"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "встречный",
+    "tag": "ADJF,Qual inan,masc,sing,accs",
+    "normal_form": "встречный",
+    "lexeme_size": 21,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 21,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.neg.razyasnit",
+   "primary": "разъяснить",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to explain, clarify"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "разъяснить",
+    "tag": "INFN,perf,tran",
+    "normal_form": "разъяснить",
+    "lexeme_size": 46,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 46,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 28,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.pastevents.pisat",
+   "primary": "писать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to write"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "писать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "писать",
+    "lexeme_size": 59,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 42,
+     "v2_surfaces": [
+      "писаем",
+      "писает",
+      "писаете",
+      "писаешь",
+      "писай",
+      "писайте",
+      "писаю",
+      "писают",
+      "писающая",
+      "писающего",
+      "писающее",
+      "писающей",
+      "писающем",
+      "писающему",
+      "писающею",
+      "писающие",
+      "писающий",
+      "писающим",
+      "писающими",
+      "писающих",
+      "писающую",
+      "писая"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 59,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "v2_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "v3m_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "v3l_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.pastevents.znat",
+   "primary": "знать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to know"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "знать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "знать",
+    "lexeme_size": 75,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 3,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 75,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 7,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.pastevents.vyhodnye",
+   "primary": "выходные",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "weekend"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "выходные",
+    "tag": "NOUN,inan,masc plur,accs",
+    "normal_form": "выходной",
+    "lexeme_size": 8,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 16,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.personal.chto",
+   "primary": "что",
+   "pos_declared": "pronoun",
+   "glosses_en": [
+    "what"
+   ],
+   "current_derive_reason": "pos-mismatch:CONJ",
+   "top_parse": {
+    "word": "что",
+    "tag": "CONJ",
+    "normal_form": "что",
+    "lexeme_size": 2,
+    "pos_accepted": false
+   },
+   "n_same_lemma_lexemes_identity": 3,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 9,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 4,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 2,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "чаво",
+    "чо",
+    "чё",
+    "шо"
+   ],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [
+    {
+     "surface": "чаво",
+     "pos": "NPRO",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "чё",
+     "pos": "NPRO",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "чё",
+     "pos": "NPRO",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "чо",
+     "pos": "NPRO",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "чо",
+     "pos": "NPRO",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "шо",
+     "pos": "NPRO",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "шо",
+     "pos": "NPRO",
+     "lexeme_is_top": false
+    }
+   ],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.personal.kak",
+   "primary": "как",
+   "pos_declared": "conjunction",
+   "glosses_en": [
+    "how"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "как",
+    "tag": "CONJ",
+    "normal_form": "как",
+    "lexeme_size": 3,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 3,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.personal.skolko",
+   "primary": "сколько",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "how many; how much"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "сколько",
+    "tag": "ADVB",
+    "normal_form": "сколько",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 6,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.personal.yazyk",
+   "primary": "язык",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "language"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "язык",
+    "tag": "NOUN,inan,masc sing,accs",
+    "normal_form": "язык",
+    "lexeme_size": 11,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 11,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.problems.beda",
+   "primary": "беда",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "trouble, misfortune"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "беда",
+    "tag": "NOUN,inan,femn sing,nomn",
+    "normal_form": "беда",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.problems.nedostatochno",
+   "primary": "недостаточно",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "not enough"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "недостаточно",
+    "tag": "ADVB",
+    "normal_form": "недостаточно",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 4,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.problems.dostatochno",
+   "primary": "достаточно",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "enough"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "достаточно",
+    "tag": "ADVB,Prdx",
+    "normal_form": "достаточно",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 4,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.problems.popravit",
+   "primary": "поправить",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to amend, fix up"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "поправить",
+    "tag": "INFN,perf,tran",
+    "normal_form": "поправить",
+    "lexeme_size": 46,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 46,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 29,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.problems2.podat",
+   "primary": "подать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to submit, hand in"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "подать",
+    "tag": "INFN,perf,tran",
+    "normal_form": "подать",
+    "lexeme_size": 46,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 46,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 7,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.prof.golovnoy",
+   "primary": "головной",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "head, main"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "головной",
+    "tag": "ADJF femn,sing,gent",
+    "normal_form": "головной",
+    "lexeme_size": 16,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 16,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.prof.kovorking",
+   "primary": "коворкинг",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "coworking"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "коворкинг",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "коворкинг",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.rel.byt",
+   "primary": "быт",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "everyday life"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "быт",
+    "tag": "NOUN,inan,masc,Sgtm sing,nomn",
+    "normal_form": "быт",
+    "lexeme_size": 5,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.rel.pochita",
+   "primary": "почитать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to respect"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "почитать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "почитать",
+    "lexeme_size": 58,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 58,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 46,
+     "v2_surfaces": [
+      "почитаемте",
+      "почитан",
+      "почитана",
+      "почитанная",
+      "почитанного",
+      "почитанное",
+      "почитанной",
+      "почитанном",
+      "почитанному",
+      "почитанною",
+      "почитанную",
+      "почитанные",
+      "почитанный",
+      "почитанным",
+      "почитанными",
+      "почитанных",
+      "почитано",
+      "почитаны"
+     ],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "почитаемте",
+    "почитан",
+    "почитана",
+    "почитанная",
+    "почитанного",
+    "почитанное",
+    "почитанной",
+    "почитанном",
+    "почитанному",
+    "почитанною",
+    "почитанную",
+    "почитанные",
+    "почитанный",
+    "почитанным",
+    "почитанными",
+    "почитанных",
+    "почитано",
+    "почитаны"
+   ],
+   "v2_adds": [
+    "почитаемте",
+    "почитан",
+    "почитана",
+    "почитанная",
+    "почитанного",
+    "почитанное",
+    "почитанной",
+    "почитанном",
+    "почитанному",
+    "почитанною",
+    "почитанную",
+    "почитанные",
+    "почитанный",
+    "почитанным",
+    "почитанными",
+    "почитанных",
+    "почитано",
+    "почитаны"
+   ],
+   "v3m_adds": [
+    "почитаемте",
+    "почитан",
+    "почитана",
+    "почитанная",
+    "почитанного",
+    "почитанное",
+    "почитанной",
+    "почитанном",
+    "почитанному",
+    "почитанною",
+    "почитанную",
+    "почитанные",
+    "почитанный",
+    "почитанным",
+    "почитанными",
+    "почитанных",
+    "почитано",
+    "почитаны"
+   ],
+   "v3l_adds": [
+    "почитаемте",
+    "почитан",
+    "почитана",
+    "почитанная",
+    "почитанного",
+    "почитанное",
+    "почитанной",
+    "почитанном",
+    "почитанному",
+    "почитанною",
+    "почитанную",
+    "почитанные",
+    "почитанный",
+    "почитанным",
+    "почитанными",
+    "почитанных",
+    "почитано",
+    "почитаны"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.routines.prosypatsya",
+   "primary": "просыпаться",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to wake up"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "просыпаться",
+    "tag": "INFN,impf,intr",
+    "normal_form": "просыпаться",
+    "lexeme_size": 41,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 41,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 34,
+     "v2_surfaces": [
+      "просыпемся",
+      "просыпемтесь",
+      "просыпетесь",
+      "просыпется",
+      "просыпешься",
+      "просыплюсь",
+      "просыпься",
+      "просыпьтесь",
+      "просыпятся"
+     ],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "просыпемся",
+    "просыпемтесь",
+    "просыпетесь",
+    "просыпется",
+    "просыпешься",
+    "просыплемся",
+    "просыплемтесь",
+    "просыплетесь",
+    "просыплется",
+    "просыплешься",
+    "просыплюсь",
+    "просыплются",
+    "просыпься",
+    "просыпьтесь",
+    "просыпятся"
+   ],
+   "v2_adds": [
+    "просыпемся",
+    "просыпемтесь",
+    "просыпетесь",
+    "просыпется",
+    "просыпешься",
+    "просыплюсь",
+    "просыпься",
+    "просыпьтесь",
+    "просыпятся"
+   ],
+   "v3m_adds": [
+    "просыпемся",
+    "просыпемтесь",
+    "просыпетесь",
+    "просыпется",
+    "просыпешься",
+    "просыплюсь",
+    "просыпься",
+    "просыпьтесь",
+    "просыпятся"
+   ],
+   "v3l_adds": [
+    "просыпемся",
+    "просыпемтесь",
+    "просыпетесь",
+    "просыпется",
+    "просыпешься",
+    "просыплюсь",
+    "просыпься",
+    "просыпьтесь",
+    "просыпятся"
+   ],
+   "register_withheld": [
+    {
+     "surface": "просыплемся",
+     "pos": "VERB",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "просыплешься",
+     "pos": "VERB",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "просыплетесь",
+     "pos": "VERB",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "просыплется",
+     "pos": "VERB",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "просыплются",
+     "pos": "VERB",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "просыплемся",
+     "pos": "VERB",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "просыплемтесь",
+     "pos": "VERB",
+     "lexeme_is_top": false
+    }
+   ],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.routines.uzhinat",
+   "primary": "ужинать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to have dinner"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "ужинать",
+    "tag": "INFN,impf,intr",
+    "normal_form": "ужинать",
+    "lexeme_size": 42,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [
+      "ужинаема",
+      "ужинаемая",
+      "ужинаемо",
+      "ужинаемого",
+      "ужинаемое",
+      "ужинаемой",
+      "ужинаемом",
+      "ужинаемому",
+      "ужинаемою",
+      "ужинаемую",
+      "ужинаемы",
+      "ужинаемые",
+      "ужинаемый",
+      "ужинаемым",
+      "ужинаемыми",
+      "ужинаемых"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 42,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "ужинаема",
+    "ужинаемая",
+    "ужинаемо",
+    "ужинаемого",
+    "ужинаемое",
+    "ужинаемой",
+    "ужинаемом",
+    "ужинаемому",
+    "ужинаемою",
+    "ужинаемую",
+    "ужинаемы",
+    "ужинаемые",
+    "ужинаемый",
+    "ужинаемым",
+    "ужинаемыми",
+    "ужинаемых"
+   ],
+   "v2_adds": [
+    "ужинаема",
+    "ужинаемая",
+    "ужинаемо",
+    "ужинаемого",
+    "ужинаемое",
+    "ужинаемой",
+    "ужинаемом",
+    "ужинаемому",
+    "ужинаемою",
+    "ужинаемую",
+    "ужинаемы",
+    "ужинаемые",
+    "ужинаемый",
+    "ужинаемым",
+    "ужинаемыми",
+    "ужинаемых"
+   ],
+   "v3m_adds": [
+    "ужинаема",
+    "ужинаемая",
+    "ужинаемо",
+    "ужинаемого",
+    "ужинаемое",
+    "ужинаемой",
+    "ужинаемом",
+    "ужинаемому",
+    "ужинаемою",
+    "ужинаемую",
+    "ужинаемы",
+    "ужинаемые",
+    "ужинаемый",
+    "ужинаемым",
+    "ужинаемыми",
+    "ужинаемых"
+   ],
+   "v3l_adds": [
+    "ужинаема",
+    "ужинаемая",
+    "ужинаемо",
+    "ужинаемого",
+    "ужинаемое",
+    "ужинаемой",
+    "ужинаемом",
+    "ужинаемому",
+    "ужинаемою",
+    "ужинаемую",
+    "ужинаемы",
+    "ужинаемые",
+    "ужинаемый",
+    "ужинаемым",
+    "ужинаемыми",
+    "ужинаемых"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.routines.pisat",
+   "primary": "писать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to write"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "писать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "писать",
+    "lexeme_size": 59,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 42,
+     "v2_surfaces": [
+      "писаем",
+      "писает",
+      "писаете",
+      "писаешь",
+      "писай",
+      "писайте",
+      "писаю",
+      "писают",
+      "писающая",
+      "писающего",
+      "писающее",
+      "писающей",
+      "писающем",
+      "писающему",
+      "писающею",
+      "писающие",
+      "писающий",
+      "писающим",
+      "писающими",
+      "писающих",
+      "писающую",
+      "писая"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 59,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "v2_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "v3m_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "v3l_adds": [
+    "писаем",
+    "писает",
+    "писаете",
+    "писаешь",
+    "писай",
+    "писайте",
+    "писаю",
+    "писают",
+    "писающая",
+    "писающего",
+    "писающее",
+    "писающей",
+    "писающем",
+    "писающему",
+    "писающею",
+    "писающие",
+    "писающий",
+    "писающим",
+    "писающими",
+    "писающих",
+    "писающую",
+    "писая"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.routines.vykhodnye",
+   "primary": "выходные",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "weekend"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "выходные",
+    "tag": "NOUN,inan,masc plur,accs",
+    "normal_form": "выходной",
+    "lexeme_size": 8,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 16,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.shopping.pokupat",
+   "primary": "покупать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to buy"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "покупать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "покупать",
+    "lexeme_size": 58,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 58,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 46,
+     "v2_surfaces": [
+      "покупаемте",
+      "покупан",
+      "покупана",
+      "покупанная",
+      "покупанного",
+      "покупанное",
+      "покупанной",
+      "покупанном",
+      "покупанному",
+      "покупанною",
+      "покупанную",
+      "покупанные",
+      "покупанный",
+      "покупанным",
+      "покупанными",
+      "покупанных",
+      "покупано",
+      "покупаны"
+     ],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "покупаемте",
+    "покупан",
+    "покупана",
+    "покупанная",
+    "покупанного",
+    "покупанное",
+    "покупанной",
+    "покупанном",
+    "покупанному",
+    "покупанною",
+    "покупанную",
+    "покупанные",
+    "покупанный",
+    "покупанным",
+    "покупанными",
+    "покупанных",
+    "покупано",
+    "покупаны"
+   ],
+   "v2_adds": [
+    "покупаемте",
+    "покупан",
+    "покупана",
+    "покупанная",
+    "покупанного",
+    "покупанное",
+    "покупанной",
+    "покупанном",
+    "покупанному",
+    "покупанною",
+    "покупанную",
+    "покупанные",
+    "покупанный",
+    "покупанным",
+    "покупанными",
+    "покупанных",
+    "покупано",
+    "покупаны"
+   ],
+   "v3m_adds": [
+    "покупаемте",
+    "покупан",
+    "покупана",
+    "покупанная",
+    "покупанного",
+    "покупанное",
+    "покупанной",
+    "покупанном",
+    "покупанному",
+    "покупанною",
+    "покупанную",
+    "покупанные",
+    "покупанный",
+    "покупанным",
+    "покупанными",
+    "покупанных",
+    "покупано",
+    "покупаны"
+   ],
+   "v3l_adds": [
+    "покупаемте",
+    "покупан",
+    "покупана",
+    "покупанная",
+    "покупанного",
+    "покупанное",
+    "покупанной",
+    "покупанном",
+    "покупанному",
+    "покупанною",
+    "покупанную",
+    "покупанные",
+    "покупанный",
+    "покупанным",
+    "покупанными",
+    "покупанных",
+    "покупано",
+    "покупаны"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.shopping.tolko",
+   "primary": "только",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "only"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "только",
+    "tag": "ADVB",
+    "normal_form": "только",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 2,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.shopping.chernyy",
+   "primary": "чёрный",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "black"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "чёрный",
+    "tag": "ADJF,Qual masc,sing,nomn",
+    "normal_form": "чёрный",
+    "lexeme_size": 21,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 21,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.shopping.krasnyy",
+   "primary": "красный",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "red"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "красный",
+    "tag": "ADJF,Qual masc,sing,nomn",
+    "normal_form": "красный",
+    "lexeme_size": 34,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 34,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.shopping.stoit",
+   "primary": "стоит",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "costs, is worth"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "стоит",
+    "tag": "VERB,impf,intr,Impe sing,pres,indc",
+    "normal_form": "стоить",
+    "lexeme_size": 3,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 42,
+     "v2_surfaces": [
+      "стоим",
+      "стоите",
+      "стоишь",
+      "стой",
+      "стойте",
+      "стою",
+      "стоя",
+      "стоят",
+      "стоящая",
+      "стоящего",
+      "стоящее",
+      "стоящей",
+      "стоящем",
+      "стоящему",
+      "стоящею",
+      "стоящие",
+      "стоящий",
+      "стоящим",
+      "стоящими",
+      "стоящих",
+      "стоящую"
+     ],
+     "foreign_members": [
+      {
+       "surface": "стоят",
+       "normal_form": "стоять"
+      },
+      {
+       "surface": "стоящий",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящего",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящему",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящего",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящий",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящим",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящем",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящая",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящую",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящею",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящее",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящего",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящему",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящее",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящим",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящем",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящие",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящих",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящим",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящих",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящие",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящими",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящих",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоя",
+       "normal_form": "стоя"
+      }
+     ]
+    },
+    {
+     "is_top": true,
+     "size": 3,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "стоим",
+    "стоите",
+    "стоишь",
+    "стой",
+    "стойте",
+    "стою",
+    "стоя",
+    "стоят",
+    "стоящая",
+    "стоящего",
+    "стоящее",
+    "стоящей",
+    "стоящем",
+    "стоящему",
+    "стоящею",
+    "стоящие",
+    "стоящий",
+    "стоящим",
+    "стоящими",
+    "стоящих",
+    "стоящую"
+   ],
+   "v2_adds": [
+    "стоим",
+    "стоите",
+    "стоишь",
+    "стой",
+    "стойте",
+    "стою",
+    "стоя",
+    "стоят",
+    "стоящая",
+    "стоящего",
+    "стоящее",
+    "стоящей",
+    "стоящем",
+    "стоящему",
+    "стоящею",
+    "стоящие",
+    "стоящий",
+    "стоящим",
+    "стоящими",
+    "стоящих",
+    "стоящую"
+   ],
+   "v3m_adds": [
+    "стоим",
+    "стоите",
+    "стоишь",
+    "стой",
+    "стойте",
+    "стою"
+   ],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [
+    {
+     "lexeme_is_top": false,
+     "size": 42,
+     "foreign_count": 29,
+     "foreign_members": [
+      {
+       "surface": "стоят",
+       "normal_form": "стоять"
+      },
+      {
+       "surface": "стоящий",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящего",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящему",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящего",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящий",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящим",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящем",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящая",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящую",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящею",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящей",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящее",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящего",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящему",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящее",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящим",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящем",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящие",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящих",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящим",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящих",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящие",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящими",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоящих",
+       "normal_form": "стоящий"
+      },
+      {
+       "surface": "стоя",
+       "normal_form": "стоя"
+      }
+     ]
+    }
+   ],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.soc.urezat",
+   "primary": "урезать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to cut, curtail"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "урезать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "урезать",
+    "lexeme_size": 58,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 46,
+     "v2_surfaces": [
+      "урежем",
+      "урежемте",
+      "урежет",
+      "урежете",
+      "урежешь",
+      "урежу",
+      "урежут",
+      "урежь",
+      "урежьте",
+      "урезан",
+      "урезана",
+      "урезанная",
+      "урезанного",
+      "урезанное",
+      "урезанной",
+      "урезанном",
+      "урезанному",
+      "урезанною",
+      "урезанную",
+      "урезанные",
+      "урезанный",
+      "урезанным",
+      "урезанными",
+      "урезанных",
+      "урезано",
+      "урезаны"
+     ],
+     "foreign_members": [
+      {
+       "surface": "урезанный",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанного",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанному",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанного",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанный",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанным",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанном",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанная",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанную",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанною",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанное",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанного",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанному",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанное",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанным",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанном",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанные",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанных",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанным",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанных",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанные",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанными",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанных",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезан",
+       "normal_form": "урезанный"
+      }
+     ]
+    },
+    {
+     "is_top": true,
+     "size": 58,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "урежем",
+    "урежемте",
+    "урежет",
+    "урежете",
+    "урежешь",
+    "урежу",
+    "урежут",
+    "урежь",
+    "урежьте",
+    "урезан",
+    "урезана",
+    "урезанная",
+    "урезанного",
+    "урезанное",
+    "урезанной",
+    "урезанном",
+    "урезанному",
+    "урезанною",
+    "урезанную",
+    "урезанные",
+    "урезанный",
+    "урезанным",
+    "урезанными",
+    "урезанных",
+    "урезано",
+    "урезаны"
+   ],
+   "v2_adds": [
+    "урежем",
+    "урежемте",
+    "урежет",
+    "урежете",
+    "урежешь",
+    "урежу",
+    "урежут",
+    "урежь",
+    "урежьте",
+    "урезан",
+    "урезана",
+    "урезанная",
+    "урезанного",
+    "урезанное",
+    "урезанной",
+    "урезанном",
+    "урезанному",
+    "урезанною",
+    "урезанную",
+    "урезанные",
+    "урезанный",
+    "урезанным",
+    "урезанными",
+    "урезанных",
+    "урезано",
+    "урезаны"
+   ],
+   "v3m_adds": [
+    "урежем",
+    "урежемте",
+    "урежет",
+    "урежете",
+    "урежешь",
+    "урежу",
+    "урежут",
+    "урежь",
+    "урежьте",
+    "урезана",
+    "урезано",
+    "урезаны"
+   ],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [
+    {
+     "lexeme_is_top": false,
+     "size": 46,
+     "foreign_count": 28,
+     "foreign_members": [
+      {
+       "surface": "урезанный",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанного",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанному",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанного",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанный",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанным",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанном",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанная",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанную",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанною",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанной",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанное",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанного",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанному",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанное",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанным",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанном",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанные",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанных",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанным",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанных",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанные",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанными",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезанных",
+       "normal_form": "урезанный"
+      },
+      {
+       "surface": "урезан",
+       "normal_form": "урезанный"
+      }
+     ]
+    }
+   ],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.socialplans.perenesti",
+   "primary": "переносить",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to postpone, move"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "переносить",
+    "tag": "INFN,perf,tran",
+    "normal_form": "переносить",
+    "lexeme_size": 45,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 57,
+     "v2_surfaces": [
+      "переносима",
+      "переносимая",
+      "переносимо",
+      "переносимого",
+      "переносимое",
+      "переносимой",
+      "переносимом",
+      "переносимому",
+      "переносимою",
+      "переносимую",
+      "переносимы",
+      "переносимые",
+      "переносимый",
+      "переносимым",
+      "переносимыми",
+      "переносимых",
+      "перенося",
+      "переносящая",
+      "переносящего",
+      "переносящее",
+      "переносящей",
+      "переносящем",
+      "переносящему",
+      "переносящею",
+      "переносящие",
+      "переносящий",
+      "переносящим",
+      "переносящими",
+      "переносящих",
+      "переносящую"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 45,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "v2_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "v3m_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "v3l_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.socialplans.podtverdit",
+   "primary": "подтверждать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to confirm"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "подтверждать",
+    "tag": "INFN,impf,intr",
+    "normal_form": "подтверждать",
+    "lexeme_size": 42,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [
+      "подтверждаема",
+      "подтверждаемая",
+      "подтверждаемо",
+      "подтверждаемого",
+      "подтверждаемое",
+      "подтверждаемой",
+      "подтверждаемом",
+      "подтверждаемому",
+      "подтверждаемою",
+      "подтверждаемую",
+      "подтверждаемы",
+      "подтверждаемые",
+      "подтверждаемый",
+      "подтверждаемым",
+      "подтверждаемыми",
+      "подтверждаемых"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 42,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "подтверждаема",
+    "подтверждаемая",
+    "подтверждаемо",
+    "подтверждаемого",
+    "подтверждаемое",
+    "подтверждаемой",
+    "подтверждаемом",
+    "подтверждаемому",
+    "подтверждаемою",
+    "подтверждаемую",
+    "подтверждаемы",
+    "подтверждаемые",
+    "подтверждаемый",
+    "подтверждаемым",
+    "подтверждаемыми",
+    "подтверждаемых"
+   ],
+   "v2_adds": [
+    "подтверждаема",
+    "подтверждаемая",
+    "подтверждаемо",
+    "подтверждаемого",
+    "подтверждаемое",
+    "подтверждаемой",
+    "подтверждаемом",
+    "подтверждаемому",
+    "подтверждаемою",
+    "подтверждаемую",
+    "подтверждаемы",
+    "подтверждаемые",
+    "подтверждаемый",
+    "подтверждаемым",
+    "подтверждаемыми",
+    "подтверждаемых"
+   ],
+   "v3m_adds": [
+    "подтверждаема",
+    "подтверждаемая",
+    "подтверждаемо",
+    "подтверждаемого",
+    "подтверждаемое",
+    "подтверждаемой",
+    "подтверждаемом",
+    "подтверждаемому",
+    "подтверждаемою",
+    "подтверждаемую",
+    "подтверждаемы",
+    "подтверждаемые",
+    "подтверждаемый",
+    "подтверждаемым",
+    "подтверждаемыми",
+    "подтверждаемых"
+   ],
+   "v3l_adds": [
+    "подтверждаема",
+    "подтверждаемая",
+    "подтверждаемо",
+    "подтверждаемого",
+    "подтверждаемое",
+    "подтверждаемой",
+    "подтверждаемом",
+    "подтверждаемому",
+    "подтверждаемою",
+    "подтверждаемую",
+    "подтверждаемы",
+    "подтверждаемые",
+    "подтверждаемый",
+    "подтверждаемым",
+    "подтверждаемыми",
+    "подтверждаемых"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.socialplans.izmenit",
+   "primary": "изменять",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to change"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "изменять",
+    "tag": "INFN,impf,intr",
+    "normal_form": "изменять",
+    "lexeme_size": 42,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [
+      "изменяема",
+      "изменяемая",
+      "изменяемо",
+      "изменяемого",
+      "изменяемое",
+      "изменяемой",
+      "изменяемом",
+      "изменяемому",
+      "изменяемою",
+      "изменяемую",
+      "изменяемы",
+      "изменяемые",
+      "изменяемый",
+      "изменяемым",
+      "изменяемыми",
+      "изменяемых"
+     ],
+     "foreign_members": [
+      {
+       "surface": "изменяемый",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемого",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемому",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемого",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемый",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемым",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемом",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемая",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемую",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемою",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемое",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемого",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемому",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемое",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемым",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемом",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемые",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемых",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемым",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемых",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемые",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемыми",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемых",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяема",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемо",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемы",
+       "normal_form": "изменяемый"
+      }
+     ]
+    },
+    {
+     "is_top": true,
+     "size": 42,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "изменяема",
+    "изменяемая",
+    "изменяемо",
+    "изменяемого",
+    "изменяемое",
+    "изменяемой",
+    "изменяемом",
+    "изменяемому",
+    "изменяемою",
+    "изменяемую",
+    "изменяемы",
+    "изменяемые",
+    "изменяемый",
+    "изменяемым",
+    "изменяемыми",
+    "изменяемых"
+   ],
+   "v2_adds": [
+    "изменяема",
+    "изменяемая",
+    "изменяемо",
+    "изменяемого",
+    "изменяемое",
+    "изменяемой",
+    "изменяемом",
+    "изменяемому",
+    "изменяемою",
+    "изменяемую",
+    "изменяемы",
+    "изменяемые",
+    "изменяемый",
+    "изменяемым",
+    "изменяемыми",
+    "изменяемых"
+   ],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [
+    {
+     "lexeme_is_top": false,
+     "size": 58,
+     "foreign_count": 30,
+     "foreign_members": [
+      {
+       "surface": "изменяемый",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемого",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемому",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемого",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемый",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемым",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемом",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемая",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемую",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемою",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемой",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемое",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемого",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемому",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемое",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемым",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемом",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемые",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемых",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемым",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемых",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемые",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемыми",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемых",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяема",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемо",
+       "normal_form": "изменяемый"
+      },
+      {
+       "surface": "изменяемы",
+       "normal_form": "изменяемый"
+      }
+     ]
+    }
+   ],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.stories202611.utverzhdat",
+   "primary": "утверждать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to assert, maintain"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "утверждать",
+    "tag": "INFN,impf,intr",
+    "normal_form": "утверждать",
+    "lexeme_size": 42,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [
+      "утверждаема",
+      "утверждаемая",
+      "утверждаемо",
+      "утверждаемого",
+      "утверждаемое",
+      "утверждаемой",
+      "утверждаемом",
+      "утверждаемому",
+      "утверждаемою",
+      "утверждаемую",
+      "утверждаемы",
+      "утверждаемые",
+      "утверждаемый",
+      "утверждаемым",
+      "утверждаемыми",
+      "утверждаемых"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 42,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "утверждаема",
+    "утверждаемая",
+    "утверждаемо",
+    "утверждаемого",
+    "утверждаемое",
+    "утверждаемой",
+    "утверждаемом",
+    "утверждаемому",
+    "утверждаемою",
+    "утверждаемую",
+    "утверждаемы",
+    "утверждаемые",
+    "утверждаемый",
+    "утверждаемым",
+    "утверждаемыми",
+    "утверждаемых"
+   ],
+   "v2_adds": [
+    "утверждаема",
+    "утверждаемая",
+    "утверждаемо",
+    "утверждаемого",
+    "утверждаемое",
+    "утверждаемой",
+    "утверждаемом",
+    "утверждаемому",
+    "утверждаемою",
+    "утверждаемую",
+    "утверждаемы",
+    "утверждаемые",
+    "утверждаемый",
+    "утверждаемым",
+    "утверждаемыми",
+    "утверждаемых"
+   ],
+   "v3m_adds": [
+    "утверждаема",
+    "утверждаемая",
+    "утверждаемо",
+    "утверждаемого",
+    "утверждаемое",
+    "утверждаемой",
+    "утверждаемом",
+    "утверждаемому",
+    "утверждаемою",
+    "утверждаемую",
+    "утверждаемы",
+    "утверждаемые",
+    "утверждаемый",
+    "утверждаемым",
+    "утверждаемыми",
+    "утверждаемых"
+   ],
+   "v3l_adds": [
+    "утверждаема",
+    "утверждаемая",
+    "утверждаемо",
+    "утверждаемого",
+    "утверждаемое",
+    "утверждаемой",
+    "утверждаемом",
+    "утверждаемому",
+    "утверждаемою",
+    "утверждаемую",
+    "утверждаемы",
+    "утверждаемые",
+    "утверждаемый",
+    "утверждаемым",
+    "утверждаемыми",
+    "утверждаемых"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.stories202611.pahnut",
+   "primary": "пахнуть",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to smell"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "пахнуть",
+    "tag": "INFN,perf,intr",
+    "normal_form": "пахнуть",
+    "lexeme_size": 29,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 29,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "пахшая",
+    "пахшего",
+    "пахшее",
+    "пахшей",
+    "пахшем",
+    "пахшему",
+    "пахшею",
+    "пахшие",
+    "пахший",
+    "пахшим",
+    "пахшими",
+    "пахших",
+    "пахшую"
+   ],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [
+    {
+     "surface": "пахший",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшего",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшему",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшего",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахший",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшим",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшем",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшая",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшей",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшей",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшую",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшей",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшею",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшей",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшее",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшего",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшему",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшее",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшим",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшем",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшие",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахших",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшим",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахших",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшие",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахшими",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    },
+    {
+     "surface": "пахших",
+     "pos": "PRTF",
+     "lexeme_is_top": false
+    }
+   ],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.stories202611.vyhodit",
+   "primary": "выходить",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to leave, go out"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "выходить",
+    "tag": "INFN,impf,intr",
+    "normal_form": "выходить",
+    "lexeme_size": 41,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 45,
+     "v2_surfaces": [
+      "выходимте",
+      "выхожен",
+      "выхожена",
+      "выхоженная",
+      "выхоженного",
+      "выхоженное",
+      "выхоженной",
+      "выхоженном",
+      "выхоженному",
+      "выхоженною",
+      "выхоженную",
+      "выхоженные",
+      "выхоженный",
+      "выхоженным",
+      "выхоженными",
+      "выхоженных",
+      "выхожено",
+      "выхожены"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 41,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "выходимте",
+    "выхожен",
+    "выхожена",
+    "выхоженная",
+    "выхоженного",
+    "выхоженное",
+    "выхоженной",
+    "выхоженном",
+    "выхоженному",
+    "выхоженною",
+    "выхоженную",
+    "выхоженные",
+    "выхоженный",
+    "выхоженным",
+    "выхоженными",
+    "выхоженных",
+    "выхожено",
+    "выхожены"
+   ],
+   "v2_adds": [
+    "выходимте",
+    "выхожен",
+    "выхожена",
+    "выхоженная",
+    "выхоженного",
+    "выхоженное",
+    "выхоженной",
+    "выхоженном",
+    "выхоженному",
+    "выхоженною",
+    "выхоженную",
+    "выхоженные",
+    "выхоженный",
+    "выхоженным",
+    "выхоженными",
+    "выхоженных",
+    "выхожено",
+    "выхожены"
+   ],
+   "v3m_adds": [
+    "выходимте",
+    "выхожен",
+    "выхожена",
+    "выхоженная",
+    "выхоженного",
+    "выхоженное",
+    "выхоженной",
+    "выхоженном",
+    "выхоженному",
+    "выхоженною",
+    "выхоженную",
+    "выхоженные",
+    "выхоженный",
+    "выхоженным",
+    "выхоженными",
+    "выхоженных",
+    "выхожено",
+    "выхожены"
+   ],
+   "v3l_adds": [
+    "выходимте",
+    "выхожен",
+    "выхожена",
+    "выхоженная",
+    "выхоженного",
+    "выхоженное",
+    "выхоженной",
+    "выхоженном",
+    "выхоженному",
+    "выхоженною",
+    "выхоженную",
+    "выхоженные",
+    "выхоженный",
+    "выхоженным",
+    "выхоженными",
+    "выхоженных",
+    "выхожено",
+    "выхожены"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.study.kub",
+   "primary": "куб",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "cube"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "куб",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "куб",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.study3.prostoy",
+   "primary": "простой",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "simple"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "простой",
+    "tag": "ADJF,Qual femn,sing,gent",
+    "normal_form": "простой",
+    "lexeme_size": 44,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 44,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.study3.rabochiy",
+   "primary": "рабочий",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "working (adj)"
+   ],
+   "current_derive_reason": "pos-mismatch:NOUN",
+   "top_parse": {
+    "word": "рабочий",
+    "tag": "NOUN,anim,masc sing,nomn",
+    "normal_form": "рабочий",
+    "lexeme_size": 8,
+    "pos_accepted": false
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 17,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.study4.nahodka",
+   "primary": "находка",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "finding"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "находка",
+    "tag": "NOUN,inan,femn sing,nomn",
+    "normal_form": "находка",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 6,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.summary2.list",
+   "primary": "лист",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "sheet, leaf"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "лист",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "лист",
+    "lexeme_size": 15,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 15,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.supply.cook.skovoroda",
+   "primary": "сковорода",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "frying pan"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "сковорода",
+    "tag": "NOUN,inan,femn sing,nomn",
+    "normal_form": "сковорода",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 9,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.sup2.mem.vek",
+   "primary": "век",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "century"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "век",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "век",
+    "lexeme_size": 11,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 11,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.sup2.route.politseyskiy",
+   "primary": "полицейский",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "police officer"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "полицейский",
+    "tag": "NOUN,anim,masc sing,nomn",
+    "normal_form": "полицейский",
+    "lexeme_size": 8,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 13,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.sup2.jpast1.zubnoy",
+   "primary": "зубной",
+   "pos_declared": "adjective",
+   "glosses_en": [
+    "dental"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "зубной",
+    "tag": "ADJF femn,sing,gent",
+    "normal_form": "зубной",
+    "lexeme_size": 16,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 16,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.sup3.jpast1.brush",
+   "primary": "подметать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to sweep"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "подметать",
+    "tag": "INFN,perf,tran",
+    "normal_form": "подметать",
+    "lexeme_size": 46,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 58,
+     "v2_surfaces": [
+      "подметаема",
+      "подметаемая",
+      "подметаемо",
+      "подметаемого",
+      "подметаемое",
+      "подметаемой",
+      "подметаемом",
+      "подметаемому",
+      "подметаемою",
+      "подметаемую",
+      "подметаемы",
+      "подметаемые",
+      "подметаемый",
+      "подметаемым",
+      "подметаемыми",
+      "подметаемых",
+      "подметающая",
+      "подметающего",
+      "подметающее",
+      "подметающей",
+      "подметающем",
+      "подметающему",
+      "подметающею",
+      "подметающие",
+      "подметающий",
+      "подметающим",
+      "подметающими",
+      "подметающих",
+      "подметающую",
+      "подметая"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 46,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "подметаема",
+    "подметаемая",
+    "подметаемо",
+    "подметаемого",
+    "подметаемое",
+    "подметаемой",
+    "подметаемом",
+    "подметаемому",
+    "подметаемою",
+    "подметаемую",
+    "подметаемы",
+    "подметаемые",
+    "подметаемый",
+    "подметаемым",
+    "подметаемыми",
+    "подметаемых",
+    "подметающая",
+    "подметающего",
+    "подметающее",
+    "подметающей",
+    "подметающем",
+    "подметающему",
+    "подметающею",
+    "подметающие",
+    "подметающий",
+    "подметающим",
+    "подметающими",
+    "подметающих",
+    "подметающую",
+    "подметая"
+   ],
+   "v2_adds": [
+    "подметаема",
+    "подметаемая",
+    "подметаемо",
+    "подметаемого",
+    "подметаемое",
+    "подметаемой",
+    "подметаемом",
+    "подметаемому",
+    "подметаемою",
+    "подметаемую",
+    "подметаемы",
+    "подметаемые",
+    "подметаемый",
+    "подметаемым",
+    "подметаемыми",
+    "подметаемых",
+    "подметающая",
+    "подметающего",
+    "подметающее",
+    "подметающей",
+    "подметающем",
+    "подметающему",
+    "подметающею",
+    "подметающие",
+    "подметающий",
+    "подметающим",
+    "подметающими",
+    "подметающих",
+    "подметающую",
+    "подметая"
+   ],
+   "v3m_adds": [
+    "подметаема",
+    "подметаемая",
+    "подметаемо",
+    "подметаемого",
+    "подметаемое",
+    "подметаемой",
+    "подметаемом",
+    "подметаемому",
+    "подметаемою",
+    "подметаемую",
+    "подметаемы",
+    "подметаемые",
+    "подметаемый",
+    "подметаемым",
+    "подметаемыми",
+    "подметаемых",
+    "подметающая",
+    "подметающего",
+    "подметающее",
+    "подметающей",
+    "подметающем",
+    "подметающему",
+    "подметающею",
+    "подметающие",
+    "подметающий",
+    "подметающим",
+    "подметающими",
+    "подметающих",
+    "подметающую",
+    "подметая"
+   ],
+   "v3l_adds": [
+    "подметаема",
+    "подметаемая",
+    "подметаемо",
+    "подметаемого",
+    "подметаемое",
+    "подметаемой",
+    "подметаемом",
+    "подметаемому",
+    "подметаемою",
+    "подметаемую",
+    "подметаемы",
+    "подметаемые",
+    "подметаемый",
+    "подметаемым",
+    "подметаемыми",
+    "подметаемых",
+    "подметающая",
+    "подметающего",
+    "подметающее",
+    "подметающей",
+    "подметающем",
+    "подметающему",
+    "подметающею",
+    "подметающие",
+    "подметающий",
+    "подметающим",
+    "подметающими",
+    "подметающих",
+    "подметающую",
+    "подметая"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.sup3.jpast2.instruct",
+   "primary": "инструктировать",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to brief"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "инструктировать",
+    "tag": "INFN,impf,tran",
+    "normal_form": "инструктировать",
+    "lexeme_size": 74,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 46,
+     "v2_surfaces": [
+      "инструктировав",
+      "инструктируемте"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 74,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "инструктировав",
+    "инструктируемте"
+   ],
+   "v2_adds": [
+    "инструктировав",
+    "инструктируемте"
+   ],
+   "v3m_adds": [
+    "инструктировав",
+    "инструктируемте"
+   ],
+   "v3l_adds": [
+    "инструктировав",
+    "инструктируемте"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.sup3.travel6.travadj",
+   "primary": "проезжий",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "passerby; passing (adj)"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "проезжий",
+    "tag": "NOUN,anim,masc sing,nomn",
+    "normal_form": "проезжий",
+    "lexeme_size": 8,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 13,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 8,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.sup5.mnogo",
+   "primary": "много",
+   "pos_declared": "adverb",
+   "glosses_en": [
+    "many, much; a lot of"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "много",
+    "tag": "ADVB,Prdx",
+    "normal_form": "много",
+    "lexeme_size": 1,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": true,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 4,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 1,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.synthesis2.blok",
+   "primary": "блок",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "block"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "блок",
+    "tag": "NOUN,inan,masc sing,nomn",
+    "normal_form": "блок",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.timeplans.perenesti",
+   "primary": "переносить",
+   "pos_declared": "verb",
+   "glosses_en": [
+    "to postpone"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "переносить",
+    "tag": "INFN,perf,tran",
+    "normal_form": "переносить",
+    "lexeme_size": 45,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 57,
+     "v2_surfaces": [
+      "переносима",
+      "переносимая",
+      "переносимо",
+      "переносимого",
+      "переносимое",
+      "переносимой",
+      "переносимом",
+      "переносимому",
+      "переносимою",
+      "переносимую",
+      "переносимы",
+      "переносимые",
+      "переносимый",
+      "переносимым",
+      "переносимыми",
+      "переносимых",
+      "перенося",
+      "переносящая",
+      "переносящего",
+      "переносящее",
+      "переносящей",
+      "переносящем",
+      "переносящему",
+      "переносящею",
+      "переносящие",
+      "переносящий",
+      "переносящим",
+      "переносящими",
+      "переносящих",
+      "переносящую"
+     ],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 45,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "v2_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "v3m_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "v3l_adds": [
+    "переносима",
+    "переносимая",
+    "переносимо",
+    "переносимого",
+    "переносимое",
+    "переносимой",
+    "переносимом",
+    "переносимому",
+    "переносимою",
+    "переносимую",
+    "переносимы",
+    "переносимые",
+    "переносимый",
+    "переносимым",
+    "переносимыми",
+    "переносимых",
+    "перенося",
+    "переносящая",
+    "переносящего",
+    "переносящее",
+    "переносящей",
+    "переносящем",
+    "переносящему",
+    "переносящею",
+    "переносящие",
+    "переносящий",
+    "переносящим",
+    "переносящими",
+    "переносящих",
+    "переносящую"
+   ],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.travel2.yazyk",
+   "primary": "язык",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "language"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "язык",
+    "tag": "NOUN,inan,masc sing,accs",
+    "normal_form": "язык",
+    "lexeme_size": 11,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": false,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": true,
+     "size": 11,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  },
+  {
+   "row": "ru.lex.work.brak",
+   "primary": "брак",
+   "pos_declared": "noun",
+   "glosses_en": [
+    "defective goods"
+   ],
+   "current_derive_reason": "no-new-forms",
+   "top_parse": {
+    "word": "брак",
+    "tag": "NOUN,inan,masc sing,accs",
+    "normal_form": "брак",
+    "lexeme_size": 10,
+    "pos_accepted": true
+   },
+   "n_same_lemma_lexemes_identity": 2,
+   "census_nfpos_keyed_multi": false,
+   "sibling_lexemes": [
+    {
+     "is_top": true,
+     "size": 10,
+     "v2_surfaces": [],
+     "foreign_members": []
+    },
+    {
+     "is_top": false,
+     "size": 5,
+     "v2_surfaces": [],
+     "foreign_members": []
+    }
+   ],
+   "v1_adds": [],
+   "v2_adds": [],
+   "v3m_adds": [],
+   "v3l_adds": [],
+   "register_withheld": [],
+   "blob_lexemes": [],
+   "rescue_candidate": false
+  }
+ ]
+}
