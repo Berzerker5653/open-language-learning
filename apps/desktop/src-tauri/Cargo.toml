@@ -42,6 +42,10 @@ lts-langpack.workspace = true
 lts-storage.workspace = true
 lts-scheduler.workspace = true
 lts-learner-model.workspace = true
+# REFACTOR-RUST-INFRA-001 S1: verify.rs re-exports lts_security::digests::
+# hex_sha256 (the workspace's single digest home) instead of carrying a
+# third copy of it inside the desktop crate.
+lts-security.workspace = true
 serde_yaml.workspace = true
 lts-activity.workspace = true
 lts-world.workspace = true

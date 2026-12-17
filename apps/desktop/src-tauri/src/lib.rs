@@ -10,12 +10,14 @@
 mod explain;
 use explain::{explain_card, explain_settings, set_explain_consent, set_explain_settings};
 mod models;
+mod netfetch;
 mod packcache;
 mod packdata;
 mod packs;
 mod progress;
 mod scenarios;
 mod util;
+mod verify;
 pub(crate) use packdata::{PackGoal, PackGoals, PackPrereq, parse_dimension, parse_state};
 pub(crate) use util::{dimension_kebab, fnv1a, now_secs, rfc3339_utc};
 

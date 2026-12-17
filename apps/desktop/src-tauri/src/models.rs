@@ -11,7 +11,9 @@
 //!   `installed.json` so trust never travels across versions
 //!   (docs/17 "never carry trust forward").
 
+use crate::netfetch;
 use crate::progress::Progress;
+use crate::verify::{hash_matches, is_sha256_hex, stream_sha256};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::fs;
@@ -106,6 +108,33 @@ pub const DEFAULT_MODEL_CATALOG_URL: &str = "https://raw.githubusercontent.com/B
 /// bigger is a mistake or an attack and is rejected unread.
 const REMOTE_CATALOG_MAX_BYTES: u64 = 4 * 1024 * 1024;
 
+/// Hosts the model catalog may be fetched from, checked for the start URL
+/// *and* every redirect hop (REFACTOR-RUST-INFRA-001 S1). The catalog URL
+/// is a compile-time constant (`DEFAULT_MODEL_CATALOG_URL`), so the fetch
+/// pins it to its home instead of the https-only treatment the
+/// operator-configurable pack catalog gets; the sync test
+/// `the_default_catalog_url_stays_on_its_pinned_hosts` fails if the
+/// constant ever moves without this list being updated in the same change.
+const MODEL_CATALOG_HOSTS: [&str; 1] = ["raw.githubusercontent.com"];
+
+/// Hosts a model payload may sit on, checked for the start URL *and* every
+/// redirect hop (REFACTOR-RUST-INFRA-001 S1). `remote_payload_pinned`
+/// already pins catalog start URLs to github.com / huggingface.co (https,
+/// no userinfo, no port); what redirects added is the CDN tail — measured
+/// 2026-12-16 (curl): a huggingface.co resolve URL 302s to a regional
+/// xet-bridge host (`us.aws.cdn.hf.co`), and GitHub release assets 302 to
+/// the `githubusercontent.com` CDNs. Matching is suffix-aware
+/// (`crate::netfetch`): a host passes when it equals a listed domain or is
+/// a subdomain of one — every listed domain is artifact-provider-controlled,
+/// so its subdomains are too, and the regional CDNs are hosts no exact
+/// list can enumerate.
+const MODEL_PAYLOAD_HOSTS: [&str; 4] = [
+    "github.com",
+    "githubusercontent.com",
+    "huggingface.co",
+    "hf.co",
+];
+
 fn remote_catalog_path(data: &Path) -> PathBuf {
     models_root(data).join("catalog-remote.json")
 }
@@ -191,12 +220,6 @@ fn remote_payload_pinned(entry: &ModelEntry) -> bool {
     })
 }
 
-fn is_sha256_hex(s: &str) -> bool {
-    s.len() == 64
-        && s.bytes()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-}
-
 /// Age past which the startup path re-checks the public catalog on its own.
 const REMOTE_CATALOG_MAX_AGE_DAYS: u64 = 7;
 
@@ -218,23 +241,44 @@ pub fn remote_catalog_is_stale(data: &Path, now: std::time::SystemTime) -> bool 
 
 /// Fetch the public catalog and, if it validates, cache it for
 /// `load_catalog_at`. Returns the model count on success.
+///
+/// Transport (REFACTOR-RUST-INFRA-001 S1): the shared per-hop redirect
+/// policy — ureq never follows a redirect itself, every `Location` is
+/// re-resolved through `netfetch::url_policy` against the pinned catalog
+/// host. The 10s per-request timeout, the status-200 gate, the size cap
+/// and every error string are unchanged.
 pub fn refresh_remote_catalog(data: &Path, url: &str) -> Result<usize, String> {
-    let response = ureq::get(url)
-        .timeout(std::time::Duration::from_secs(10))
-        .call()
-        .map_err(|e| format!("catalog fetch failed: {e}"))?;
-    if response.status() != 200 {
-        return Err(format!("catalog fetch returned {}", response.status()));
-    }
-    let mut body = Vec::new();
-    response
-        .into_reader()
-        .take(REMOTE_CATALOG_MAX_BYTES + 1)
-        .read_to_end(&mut body)
-        .map_err(|e| format!("catalog read failed: {e}"))?;
-    if body.len() as u64 > REMOTE_CATALOG_MAX_BYTES {
-        return Err("catalog body exceeds the size cap".to_string());
-    }
+    let agent = netfetch::agent();
+    let mut hops: Vec<String> = Vec::new();
+    let body = loop {
+        let next = netfetch::url_policy(url, &hops, &MODEL_CATALOG_HOSTS)?
+            .pop()
+            .expect("url_policy never returns an empty chain");
+        let response = agent
+            .get(next.as_str())
+            .timeout(std::time::Duration::from_secs(10))
+            .call()
+            .map_err(|e| format!("catalog fetch failed: {e}"))?;
+        if !(300..400).contains(&response.status()) {
+            if response.status() != 200 {
+                return Err(format!("catalog fetch returned {}", response.status()));
+            }
+            let mut body = Vec::new();
+            response
+                .into_reader()
+                .take(REMOTE_CATALOG_MAX_BYTES + 1)
+                .read_to_end(&mut body)
+                .map_err(|e| format!("catalog read failed: {e}"))?;
+            if body.len() as u64 > REMOTE_CATALOG_MAX_BYTES {
+                return Err("catalog body exceeds the size cap".to_string());
+            }
+            break body;
+        }
+        let loc = response
+            .header("location")
+            .ok_or("redirect without location")?;
+        hops.push(loc.to_string());
+    };
     let catalog: Catalog =
         serde_json::from_slice(&body).map_err(|e| format!("catalog is not valid JSON: {e}"))?;
     validate_remote_catalog(&catalog)?;
@@ -654,25 +698,6 @@ fn extract_dir_entry(
     Ok(manifest)
 }
 
-/// SHA-256 of a file, read in chunks — never a whole-file buffer.
-fn stream_sha256(path: &Path) -> Result<String, String> {
-    let mut file = fs::File::open(path).map_err(|e| e.to_string())?;
-    let mut hasher = Sha256::new();
-    let mut buf = [0u8; 1 << 16];
-    loop {
-        let n = file.read(&mut buf).map_err(|e| e.to_string())?;
-        if n == 0 {
-            break;
-        }
-        hasher.update(&buf[..n]);
-    }
-    Ok(format!("{:x}", hasher.finalize()))
-}
-
-fn hash_matches(path: &Path, want: &str) -> Result<bool, String> {
-    Ok(stream_sha256(path)? == want)
-}
-
 /// Verify an installed model still matches its recorded checksums
 /// (guards against silent corruption; mismatch => treat as missing).
 pub fn verify_installed(data: &Path, entry: &ModelEntry) -> Result<bool, String> {
@@ -711,34 +736,52 @@ pub fn delete_model(data: &Path, entry: &ModelEntry) -> Result<(), String> {
 /// cumulative received bytes through `on_progress` (K-73). The pinned size
 /// caps the stream, and nothing about the fraction is guessed: every percent
 /// comes from bytes the transport actually delivered.
+///
+/// Transport (REFACTOR-RUST-INFRA-001 S1): the shared per-hop redirect
+/// policy — ureq never follows a redirect itself, every `Location` is
+/// re-resolved through `netfetch::url_policy` against the payload host
+/// allowlist. The pinned-size cap, the measured progress and every error
+/// string are unchanged.
 pub fn stream_download(
     f: &ModelFile,
     dest: &Path,
     on_progress: &mut dyn FnMut(u64),
 ) -> Result<(), String> {
-    let resp = ureq::get(&f.url)
-        .call()
-        .map_err(|e| format!("download {}: {e}", f.url))?;
-    let mut out = fs::File::create(dest).map_err(|e| format!("{}: {e}", f.path))?;
-    let mut reader = resp.into_reader();
-    let mut got = 0u64;
-    let mut buf = [0u8; 1 << 16];
+    let agent = netfetch::agent();
+    let mut hops: Vec<String> = Vec::new();
     loop {
-        let n = reader
-            .read(&mut buf)
-            .map_err(|e| format!("read {}: {e}", f.url))?;
-        if n == 0 {
-            break;
+        let next = netfetch::url_policy(&f.url, &hops, &MODEL_PAYLOAD_HOSTS)?
+            .pop()
+            .expect("url_policy never returns an empty chain");
+        let resp = agent
+            .get(next.as_str())
+            .call()
+            .map_err(|e| format!("download {}: {e}", f.url))?;
+        if !(300..400).contains(&resp.status()) {
+            let mut out = fs::File::create(dest).map_err(|e| format!("{}: {e}", f.path))?;
+            let mut reader = resp.into_reader();
+            let mut got = 0u64;
+            let mut buf = [0u8; 1 << 16];
+            loop {
+                let n = reader
+                    .read(&mut buf)
+                    .map_err(|e| format!("read {}: {e}", f.url))?;
+                if n == 0 {
+                    break;
+                }
+                got += n as u64;
+                if got > f.size_bytes {
+                    return Err(format!("download exceeded pinned size for {}", f.path));
+                }
+                out.write_all(&buf[..n])
+                    .map_err(|e| format!("{}: {e}", f.path))?;
+                on_progress(got);
+            }
+            return Ok(());
         }
-        got += n as u64;
-        if got > f.size_bytes {
-            return Err(format!("download exceeded pinned size for {}", f.path));
-        }
-        out.write_all(&buf[..n])
-            .map_err(|e| format!("{}: {e}", f.path))?;
-        on_progress(got);
+        let loc = resp.header("location").ok_or("redirect without location")?;
+        hops.push(loc.to_string());
     }
-    Ok(())
 }
 
 /// Device-level choice of which ASR/pronunciation model to use. Models are
@@ -874,6 +917,42 @@ mod tests {
             availability: None,
             role: Some("recognition".into()),
         }
+    }
+
+    /// REFACTOR-RUST-INFRA-001 S1: the catalog URL is a compile-time
+    /// constant and the refresh pins it to `MODEL_CATALOG_HOSTS`; if the
+    /// constant ever moves, this fails in review instead of at a
+    /// learner's first refresh. The negative half proves the policy runs
+    /// before any socket: an off-list URL is refused without a network
+    /// round-trip.
+    #[test]
+    fn the_default_catalog_url_stays_on_its_pinned_hosts() {
+        netfetch::checked_start(DEFAULT_MODEL_CATALOG_URL, &MODEL_CATALOG_HOSTS)
+            .expect("DEFAULT_MODEL_CATALOG_URL must stay on a pinned host");
+        let dir = tempfile::tempdir().unwrap();
+        let err =
+            refresh_remote_catalog(dir.path(), "https://evil.example/models.json").unwrap_err();
+        assert!(err.contains("not allowlisted"), "{err}");
+    }
+
+    /// REFACTOR-RUST-INFRA-001 S1: the payload allowlist is enforced at
+    /// the start URL before any socket is opened — a ModelFile that
+    /// somehow slipped past `remote_payload_pinned` still cannot fetch
+    /// from an arbitrary host, and the refused fetch creates no file.
+    #[test]
+    fn stream_download_refuses_an_off_allowlist_host_before_connecting() {
+        let f = ModelFile {
+            path: "f.bin".into(),
+            url: "https://evil.example/f.bin".into(),
+            sha256: "a".repeat(64),
+            size_bytes: 10,
+            dir: false,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("f.bin.part");
+        let err = stream_download(&f, &dest, &mut |_| {}).unwrap_err();
+        assert!(err.contains("not allowlisted"), "{err}");
+        assert!(!dest.exists());
     }
 
     /// Test fetch that writes a fixed payload to the part path and reports

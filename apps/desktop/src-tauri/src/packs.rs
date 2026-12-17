@@ -16,9 +16,10 @@
 //! - the last good catalog is cached, so browsing and reinstalling work
 //!   offline after any successful fetch.
 
+use crate::netfetch::{CANCELLED, agent, fetch_capped, url_policy};
+use crate::verify::{hex_sha256, is_sha256_hex};
 use base64::Engine as _;
 use serde::{Deserialize, Serialize};
-use sha2::{Digest, Sha256};
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -43,10 +44,6 @@ const ALLOWED_HOSTS: [&str; 3] = [
     "objects.githubusercontent.com",
     "release-assets.githubusercontent.com",
 ];
-// Initial request plus at most this many redirects; enforced by
-// `url_policy`, which `fetch_capped` drives on every live hop.
-const MAX_REDIRECT_HOPS: usize = 5;
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PackEntry {
     pub pack_id: String,
@@ -121,10 +118,6 @@ pub struct InstalledPack {
     pub settings_capabilities: Vec<String>,
 }
 
-fn is_hex64(s: &str) -> bool {
-    s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())
-}
-
 /// Reverse-domain pack ids only; keeps ids out of path shape.
 pub fn valid_pack_id(s: &str) -> bool {
     let parts: Vec<&str> = s.split('.').collect();
@@ -141,7 +134,7 @@ pub fn validate_entry(e: &PackEntry) -> Result<(), String> {
     if e.version.is_empty() || e.display_name.is_empty() || e.author.is_empty() {
         return Err(format!("entry {} missing version/name/author", e.pack_id));
     }
-    if !is_hex64(&e.sha256) {
+    if !is_sha256_hex(&e.sha256) {
         return Err(format!("entry {} sha256 not 64 hex chars", e.pack_id));
     }
     if e.size_bytes == 0 || e.size_bytes > lts_langpack::archive::MAX_TOTAL_BYTES {
@@ -185,7 +178,7 @@ pub fn load_cache(data: &Path) -> Option<PackCatalog> {
 pub fn fetch_catalog(url: &str) -> Result<PackCatalog, String> {
     // The catalog itself is small and fast: no byte progress to measure and
     // no transfer the learner would try to cancel.
-    let bytes = fetch_capped(url, MAX_CATALOG_BYTES, false, &mut |_| {}, &|| false)
+    let bytes = fetch_capped(url, MAX_CATALOG_BYTES, &[], &mut |_| {}, &|| false)
         .map_err(|e| format!("catalog fetch failed: {e}"))?;
     let catalog: PackCatalog =
         serde_json::from_slice(&bytes).map_err(|e| format!("catalog invalid: {e}"))?;
@@ -276,142 +269,6 @@ pub fn catalog_view_profile_with(
         })
         .unwrap_or_default();
     (views, status.to_string())
-}
-
-/// Resolve one redirect hop under the fetch policy: stay on https, and
-/// for pack downloads stay on the allowlisted GitHub release hosts.
-/// ureq 2.x follows redirects without re-validating the destination, so
-/// every hop passes through here (a compromised or misconfigured host
-/// cannot bounce the client to an arbitrary server).
-fn next_hop(
-    current: &url::Url,
-    location: &str,
-    require_allowlisted: bool,
-) -> Result<url::Url, String> {
-    let next = current
-        .join(location)
-        .map_err(|_| "bad redirect location")?;
-    if next.scheme() != "https" {
-        return Err("redirect left https".into());
-    }
-    if require_allowlisted {
-        let host = next.host_str().ok_or("redirect has no host")?;
-        if !ALLOWED_HOSTS.contains(&host) {
-            return Err(format!("redirect host {host} not allowlisted"));
-        }
-    }
-    Ok(next)
-}
-
-/// Check the start URL under the same rules the hops are checked under:
-/// https always, allowlisted host when the download requires it.
-fn checked_start(start: &str, require_allowlisted: bool) -> Result<url::Url, String> {
-    let url = url::Url::parse(start).map_err(|_| "bad url")?;
-    if url.scheme() != "https" {
-        return Err("url must be https".into());
-    }
-    if require_allowlisted {
-        let host = url.host_str().ok_or("url has no host")?;
-        if !ALLOWED_HOSTS.contains(&host) {
-            return Err(format!("host {host} not allowlisted"));
-        }
-    }
-    Ok(url)
-}
-
-/// The redirect policy as a pure function: `start` plus the `location`
-/// values a server returned, resolved one hop at a time into the full
-/// chain. Rules: https on the start URL and every hop; every host
-/// allowlisted (start and hops) when `require_allowlisted`; at most
-/// `MAX_REDIRECT_HOPS` redirects. No socket is involved, so the tests
-/// can replay a scripted chain offline — and `fetch_capped` replays
-/// every live `Location` back through this same function, so the
-/// scripted chain is exactly the chain a real download walks (R01).
-pub(crate) fn url_policy(
-    start: &str,
-    hops: &[String],
-    require_allowlisted: bool,
-) -> Result<Vec<url::Url>, String> {
-    let mut chain = vec![checked_start(start, require_allowlisted)?];
-    for (i, loc) in hops.iter().enumerate() {
-        if i >= MAX_REDIRECT_HOPS {
-            return Err("too many redirects".into());
-        }
-        chain.push(next_hop(&chain[i], loc, require_allowlisted)?);
-    }
-    Ok(chain)
-}
-
-/// GET with per-hop policy and a hard size cap. `require_allowlisted`
-/// enforces the GitHub host allowlist on every hop (pack downloads);
-/// the operator-configured catalog URL is only held to https. ureq
-/// never follows a redirect itself (`redirects(0)`): each `Location`
-/// goes through `url_policy`, and only the re-resolved chain head is
-/// ever requested. `on_bytes` sees the running total actually read and
-/// `cancelled` is consulted before every hop and every read chunk, so
-/// a cancel stops the transfer at the next byte boundary.
-fn fetch_capped(
-    start: &str,
-    max_bytes: u64,
-    require_allowlisted: bool,
-    on_bytes: &mut dyn FnMut(u64),
-    cancelled: &dyn Fn() -> bool,
-) -> Result<Vec<u8>, String> {
-    let agent = ureq::AgentBuilder::new().redirects(0).build();
-    let mut hops: Vec<String> = Vec::new();
-    loop {
-        if cancelled() {
-            return Err(CANCELLED.into());
-        }
-        let url = url_policy(start, &hops, require_allowlisted)?
-            .pop()
-            .expect("url_policy never returns an empty chain");
-        let resp = agent
-            .get(url.as_str())
-            .call()
-            .map_err(|e| format!("fetch failed: {e}"))?;
-        if !(300..400).contains(&resp.status()) {
-            return read_capped(resp.into_reader(), max_bytes, on_bytes, cancelled);
-        }
-        let loc = resp.header("location").ok_or("redirect without location")?;
-        hops.push(loc.to_string());
-    }
-}
-
-/// The one error string every cancelled install shares; the renderer turns
-/// it into the "cancelled, nothing was installed" state rather than a
-/// generic failure.
-pub const CANCELLED: &str = "install cancelled";
-
-/// Drain a response body under the hard size cap: the read aborts the
-/// moment the running total passes `max_bytes`, so an oversized body
-/// never lands in memory in full. Separate from the socket so tests can
-/// drive it with an in-memory reader. `on_bytes` is called with the real
-/// cumulative count after every chunk (measured progress, never a timer),
-/// and `cancelled` is consulted before every chunk.
-fn read_capped(
-    mut reader: impl Read,
-    max_bytes: u64,
-    on_bytes: &mut dyn FnMut(u64),
-    cancelled: &dyn Fn() -> bool,
-) -> Result<Vec<u8>, String> {
-    let mut bytes = Vec::new();
-    let mut buf = [0u8; 1 << 16];
-    loop {
-        if cancelled() {
-            return Err(CANCELLED.into());
-        }
-        let n = reader.read(&mut buf).map_err(|e| format!("read: {e}"))?;
-        if n == 0 {
-            break;
-        }
-        bytes.extend_from_slice(&buf[..n]);
-        if bytes.len() as u64 > max_bytes {
-            return Err("response exceeded size limit".into());
-        }
-        on_bytes(bytes.len() as u64);
-    }
-    Ok(bytes)
 }
 
 /// Sidecar binding a partial download to the one catalog artifact those
@@ -638,20 +495,21 @@ fn drain_into_file(
 }
 
 /// `fetch_capped` with resumable bytes on disk (I05). The transport rules are
-/// unchanged and still enforced per hop: https start, the GitHub allowlist on
-/// the start URL and every `Location`, at most `MAX_REDIRECT_HOPS`, `cancelled`
-/// honored before every hop and every chunk. The difference is that a retry
+/// unchanged and still enforced per hop: https start, the caller's host
+/// allowlist on the start URL and every `Location`, at most
+/// `netfetch::MAX_REDIRECT_HOPS`, `cancelled` honored before every hop and
+/// every chunk. The difference is that a retry
 /// sends `Range: bytes=<n>-` for the prefix it already holds and accepts that
 /// prefix only if the server answers `206`; the completed file is then checked
 /// against the pinned digest and size before the caller sees it.
 fn fetch_capped_resumable(
     entry: &PackEntry,
-    require_allowlisted: bool,
+    allowed_hosts: &[&str],
     partial: &PartialDownload,
     on_bytes: &mut dyn FnMut(u64),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<Vec<u8>, String> {
-    let agent = ureq::AgentBuilder::new().redirects(0).build();
+    let agent = agent();
     let mut hops: Vec<String> = Vec::new();
     let have = partial.usable(entry);
     // A previous attempt already landed every pinned byte (a crash between the
@@ -664,7 +522,7 @@ fn fetch_capped_resumable(
         if cancelled() {
             return Err(CANCELLED.into());
         }
-        let url = url_policy(&entry.url, &hops, require_allowlisted)?
+        let url = url_policy(&entry.url, &hops, allowed_hosts)?
             .pop()
             .expect("url_policy never returns an empty chain");
         let mut req = agent.get(url.as_str());
@@ -767,12 +625,6 @@ fn fetch_percent(done: u64, pinned: u64) -> u8 {
         return 0;
     }
     ((done.min(pinned) * 100) / pinned).min(100) as u8
-}
-
-fn hex_sha256(bytes: &[u8]) -> String {
-    let mut h = Sha256::new();
-    h.update(bytes);
-    h.finalize().iter().map(|b| format!("{b:02x}")).collect()
 }
 
 // K-62: the progress type lives in its own module so pack installs and model
@@ -955,7 +807,7 @@ pub fn install_from_catalog_report(
                 ));
             }
         };
-        fetch_capped_resumable(entry, true, &partial, &mut on_bytes, &cancelled)
+        fetch_capped_resumable(entry, &ALLOWED_HOSTS, &partial, &mut on_bytes, &cancelled)
     };
     let bytes = match fetch {
         Ok(b) => b,
@@ -1382,6 +1234,9 @@ pub fn switch_pack(data: &Path, profile_id: &str, pack_id: &str) -> Result<(), S
 #[cfg(test)]
 mod tests {
     use super::*;
+    // read_capped moved to netfetch.rs (S1); these tests still drive it
+    // directly with in-memory readers, so the test module imports it.
+    use crate::netfetch::read_capped;
 
     // SETTINGS-PACK-CAPABILITY-001: the installed-pack view carries the
     // manifest's declared script ids to the renderer verbatim, so feature
@@ -1682,119 +1537,6 @@ mod tests {
         assert_eq!(views[0].installed_version, None);
     }
 
-    #[test]
-    fn redirect_hops_stay_on_allowlisted_hosts_for_downloads() {
-        let github = url::Url::parse("https://github.com/o/r/releases/download/v/p.lpk").unwrap();
-        // The documented GitHub page -> asset CDN hop is allowed.
-        let cdn = next_hop(&github, "https://objects.githubusercontent.com/x", true).unwrap();
-        assert_eq!(cdn.host_str().unwrap(), "objects.githubusercontent.com");
-        // A bounce to an arbitrary host is rejected (the loophole ureq 2.x
-        // would otherwise follow silently).
-        assert!(next_hop(&github, "https://evil.example/p.lpk", true).is_err());
-        // Downgrade to http is rejected.
-        assert!(next_hop(&github, "http://objects.githubusercontent.com/x", true).is_err());
-        // Relative Locations resolve against the current url.
-        let rel = next_hop(&github, "/redirect/x", true).unwrap();
-        assert_eq!(rel.host_str().unwrap(), "github.com");
-        // The operator-configured catalog URL is held to https only.
-        let cat = url::Url::parse("https://example.org/packs.json").unwrap();
-        let moved = next_hop(&cat, "https://cdn.example.org/packs.json", false).unwrap();
-        assert_eq!(moved.host_str().unwrap(), "cdn.example.org");
-        assert!(next_hop(&cat, "http://cdn.example.org/packs.json", false).is_err());
-    }
-    /// R01 acceptance: the redirect rules live in one pure function that
-    /// `fetch_capped` replays every live `Location` through, so these
-    /// scripted chains are exactly what a real download walks — with no
-    /// socket, no timing, and no flakiness.
-    #[test]
-    fn scripted_redirect_chains_are_accepted_or_refused_hop_by_hop() {
-        let start = "https://github.com/Berzerker5653/open-language-learning/releases/download/org.openlanguage.ja-jp.reference-0.4.0/ja-jp-reference-0.4.0.lpk";
-        // What GitHub actually answers today for a release-download URL:
-        // a 302 to the release-asset CDN. Both pinned catalog entries take
-        // this hop, so refusing it is what broke native install (R01).
-        let asset_cdn = "https://release-assets.githubusercontent.com/github-production-release-asset/1/2?Expires=1&Signature=x";
-        let chain = url_policy(start, &[asset_cdn.into()], true)
-            .expect("GitHub's asset hop is allowlisted");
-        assert_eq!(chain.len(), 2);
-        assert_eq!(chain[0].host_str().unwrap(), "github.com");
-        assert_eq!(
-            chain[1].host_str().unwrap(),
-            "release-assets.githubusercontent.com"
-        );
-
-        // The full documented chain still works too: the long-standing
-        // object CDN redirecting on to the current release-asset CDN.
-        let chain = url_policy(
-            start,
-            &[
-                "https://objects.githubusercontent.com/github-production-release-asset/1/2?x=1".into(),
-                "https://release-assets.githubusercontent.com/github-production-release-asset/1/2?Expires=1&Signature=x".into(),
-            ],
-            true,
-        )
-        .expect("github -> objects -> release-assets is accepted");
-        assert_eq!(chain.len(), 3);
-        assert_eq!(
-            chain[1].host_str().unwrap(),
-            "objects.githubusercontent.com"
-        );
-        assert_eq!(
-            chain[2].host_str().unwrap(),
-            "release-assets.githubusercontent.com"
-        );
-
-        // A bounce to an arbitrary host, even after an allowed first hop.
-        assert!(
-            url_policy(
-                start,
-                &[asset_cdn.into(), "https://evil.example/p.lpk".into()],
-                true
-            )
-            .is_err()
-        );
-        // An https -> http downgrade mid-chain is refused.
-        assert!(
-            url_policy(
-                start,
-                &["http://release-assets.githubusercontent.com/x".into()],
-                true
-            )
-            .is_err()
-        );
-        // A relative Location stays on the current host.
-        let moved = url_policy(asset_cdn, &["/other/path".into()], true).unwrap();
-        assert_eq!(
-            moved[1].as_str(),
-            "https://release-assets.githubusercontent.com/other/path"
-        );
-        // The hop budget is enforced: at the limit it resolves, one more is
-        // refused instead of followed (a loop cannot spin the client).
-        let looping = "https://github.com/o/r/redirect".to_string();
-        assert!(url_policy(start, &vec![looping.clone(); MAX_REDIRECT_HOPS], true).is_ok());
-        assert!(url_policy(start, &vec![looping; MAX_REDIRECT_HOPS + 1], true).is_err());
-        // The start URL is held to the same rules as a hop: no off-allowlist
-        // host, no plaintext.
-        assert!(url_policy("https://evil.example/p.lpk", &[], true).is_err());
-        assert!(url_policy("http://github.com/o/r/x", &[], true).is_err());
-        // The operator-configured catalog is https-only, not host-locked.
-        assert!(
-            url_policy(
-                "https://example.org/packs.json",
-                &["https://cdn.example.org/packs.json".into()],
-                false
-            )
-            .is_ok()
-        );
-        assert!(
-            url_policy(
-                "https://example.org/packs.json",
-                &["http://cdn.example.org/packs.json".into()],
-                false
-            )
-            .is_err()
-        );
-    }
-
     /// R01 acceptance: the URLs actually shipped in `catalog/packs.json`
     /// pass the transport policy a download walks, including GitHub's real
     /// asset hop. If the catalog ever points at http or off-allowlist, this
@@ -1809,9 +1551,10 @@ mod tests {
         let mut ids = Vec::new();
         for e in &catalog.packs {
             validate_entry(e).unwrap_or_else(|why| panic!("{}: {why}", e.pack_id));
-            let chain = url_policy(&e.url, &[asset_cdn.into()], true).unwrap_or_else(|why| {
-                panic!("{}: transport policy refused {}: {why}", e.pack_id, e.url)
-            });
+            let chain =
+                url_policy(&e.url, &[asset_cdn.into()], &ALLOWED_HOSTS).unwrap_or_else(|why| {
+                    panic!("{}: transport policy refused {}: {why}", e.pack_id, e.url)
+                });
             assert_eq!(chain[0].host_str().unwrap(), "github.com");
             assert_eq!(
                 chain[1].host_str().unwrap(),
