@@ -1,0 +1,76 @@
+REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 — reviewer verification
+target: FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 (code cef94f7e, evidence 6520fc9f, ledger e1c36551)
+==============================================================================
+[01] PASS  derive() byte-identical (parent vs commit)  (42 lines)
+[02] PASS  diff is additive-only (0 deletions)  (+308/-0)
+[03] PASS  symbol present: def _dict_attested
+[04] PASS  symbol present: def _is_register_parse
+[05] PASS  symbol present: def _member_pos
+[06] PASS  symbol present: def _sorted_uniq
+[07] PASS  symbol present: REGISTER_GRMEMES =
+[08] PASS  symbol present: def report_lexeme_siblings
+[09] PASS  symbol present: --report-lexeme-siblings
+[10] PASS  REGISTER_GRMEMES == ('Infr','Slng','Dist')  (('Infr', 'Slng', 'Dist'))
+[11] PASS  POS_CLASS_COMPAT definition present in both (not removed)
+[12] PASS  LEXEME_SCOPE definition present in both (not removed)
+[13] PASS  REGISTER_GRMEMES not referenced inside derive()
+[14] PASS  REGISTER_GRMEMES not referenced inside process()
+[15] PASS  report fn never opens a file for writing
+[16] PASS  report fn calls process() (would write) — it must not
+[17] PASS  --check exit 0  (exit 0)
+[18] PASS  --check touched == 0  (0)
+[19] PASS  --check added_forms == 0  (0)
+[20] PASS  --check multi_before == multi_after  (4423==4423)
+[21] PASS  --check entries == 4671  (4671)
+[22] PASS  --report-lexeme-siblings exit 0 (run A)  (exit 0)
+[23] PASS  --report-lexeme-siblings exit 0 (run B)  (exit 0)
+[24] PASS  two report runs byte-identical (determinism)
+[25] PASS  regenerated report == banked evidence report (byte-identical)  (banked 259641B vs regen 259641B)
+[26] PASS  check-ru-stress-paradigm.py --check exit 0  (exit 0)
+[27] PASS  rows_total == 4671  (4671)
+[28] PASS  identity-keyed multi-lexeme class == 87  (87)
+[29] PASS  census-keyed subset == 46  (46)
+[30] PASS  identity-only subset == 41  (41)
+[31] PASS  46 + 41 == 87
+[32] PASS  V1 flagged rows == 26  (26)
+[33] PASS  V1 surfaces == +446  (446)
+[34] PASS  V2 flagged rows == 24  (24)
+[35] PASS  V2 surfaces == +423  (423)
+[36] PASS  V3M flagged rows == 22  (22)
+[37] PASS  V3M surfaces == +360  (360)
+[38] PASS  V3L flagged rows == 19  (19)
+[39] PASS  V3L surfaces == +329  (329)
+[40] PASS  blob rows == the named 5  (['ru.lex.future.pomeshaet', 'ru.lex.neg.otstoyat', 'ru.lex.shopping.stoit', 'ru.lex.soc.urezat', 'ru.lex.socialplans.izmenit'])
+[41] PASS  rows_with_blob_lexemes == 5  (5)
+[42] PASS  proof row ru.lex.shopping.stoit is identity-only
+[43] PASS  proof row ru.lex.stories202611.pahnut is identity-only
+[44] PASS  ru.lex.stories202611.pahnut v2_adds == [] (register filter +0)  ([])
+[45] PASS  ru.lex.personal.chto v2_adds == [] (register filter +0)  ([])
+[46] PASS  register_withheld member entries == 41  (41)
+[47] PASS  register_withheld unique surfaces == 23  (23)
+[48] PASS  est row present
+[49] PASS  est gloss == 'there is; have'  (there is; have)
+[50] PASS  est all guard stacks +0
+[51] PASS  est top lexeme carries the 58-surface EAT paradigm  (58)
+[52] PASS  rescue_candidates == 0  (0)
+[53] PASS  ROADMAP card for the FIX lane exists
+[54] PASS  FIX card required_for_desktop_1_0 is False
+[55] PASS  FIX card paired into execution_scope.optional_tasks
+[56] PASS  task-state entry for the FIX lane exists
+[57] PASS  task-state status == done  (done)
+[58] PASS  every task-state evidence path exists on disk  ([])
+[59] PASS  KANBAN.md has a done row for the FIX lane
+[60] PASS  evidence dir exists
+[61] PASS  design notes file exists
+[62] PASS  evidence file banked: gates.log
+[63] PASS  evidence file banked: exits.tsv
+[64] PASS  evidence file banked: findings.md
+[65] PASS  evidence file banked: probe_guarded_walk.py
+[66] PASS  evidence file banked: probe-measurements.json
+[67] PASS  evidence file banked: report-lexeme-siblings.json
+[68] PASS  lane commits touch only scripts/ state/ tasks/  ([])
+[69] PASS  no pack/audio/version files touched  ([])
+[70] PASS  validate_handoff exit 0 at review HEAD  (exit 0)
+[71] PASS  validate_handoff reports no FAIL at review HEAD  ([])
+==============================================================================
+TOTAL: 71 pass / 0 fail / 71 checks

@@ -1,0 +1,81 @@
+REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 — reviewer gate re-verification
+============================================================================
+Reviewer: hermes-default (ai-assisted). Review board t_c32d4dbb. Date 2026-12-16.
+Review HEAD: 8b34af6f (evidence(FIX-RU-AUDIT-R2-TRV03-04-001)).
+Target lane: FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 (board t_00449661) —
+  code cef94f7e, evidence 6520fc9f, ledger e1c36551, all ancestors of HEAD.
+
+Independent re-runs (reviewer, not the lane's battery). Every command below was
+executed by the reviewer at review HEAD; outputs are the real command output.
+
+------------------------------------------------------------------------------
+GATE 1 — scripts/derive-ru-forms.py --check
+  cmd: .venv-py312/bin/python scripts/derive-ru-forms.py --check
+  exit: 0
+  output:
+    entries 4671, touched 0, added_forms 0
+    skipped: no-new-forms 4628, predictive-only 10, phrase-or-unparsed 24,
+             pos-mismatch:GRND 3, pos-mismatch:PRCL 1, pos-mismatch:CONJ 1,
+             pos-mismatch:NOUN 2, pos-mismatch:VERB 2
+    multi_before 4423 == multi_after 4423
+  -> --write/--check behavior unchanged by the reporting mode (derive() untouched).
+
+------------------------------------------------------------------------------
+GATE 2 — scripts/derive-ru-forms.py --report-lexeme-siblings (read-only mode)
+  cmd A: .venv-py312/bin/python scripts/derive-ru-forms.py --report-lexeme-siblings  -> exit 0
+  cmd B: (same, second consecutive run)                                              -> exit 0
+  determinism: run A bytes == run B bytes (BYTE-IDENTICAL).
+  banked-vs-regen: reviewer-regenerated report bytes == banked evidence report
+    state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/report-lexeme-siblings.json
+    (259641 B == 259641 B, byte-identical). The committed report is exactly what
+    the current code produces.
+
+------------------------------------------------------------------------------
+GATE 3 — scripts/check-ru-stress-paradigm.py --check
+  cmd: .venv-py312/bin/python scripts/check-ru-stress-paradigm.py --check
+  exit: 0
+  output: tokens checked 6314 {SUPPORTED 5603, UNVERIFIED 622, SUSPECT 48,
+          VERIFIED 41}; gate OK: 0 new violations (0 allowlisted).
+
+------------------------------------------------------------------------------
+GATE 4 — tools/validate_handoff.py --require-explicit-ledger-records
+  cmd: python3 tools/validate_handoff.py --require-explicit-ledger-records
+  exit at review HEAD 8b34af6f: 0  (HANDOFF VALIDATION PASSED, 14630 data files)
+  FAIL lines at review HEAD: none.
+
+  STATE TRANSITION (recorded for ledger accuracy, NOT a defect of the reviewed
+  lane):
+  - At the lane's own close (HEAD 66b46d7f, ledger e1c36551) validate_handoff
+    exited 1 with a SINGLE FAIL:
+      "FAIL task-state: FIX-M1-CANARY-P34-P36-001 has incomplete prerequisite
+       FIX-M1-CONTENT-RU-001"
+    The lane proved this PRE-EXISTING via a detached worktree at HEAD (same exit
+    1, identical single FAIL line) — see the ADDENDUM in the lane's gates.log.
+    No SECOND FAIL: the lane's ledger records (ROADMAP card + optional_tasks
+    pairing + task-state done entry + KANBAN row) added no violations.
+  - That pre-existing canary dependency edge was subsequently repaired by the
+    SIBLING lane t_5894c4f6 (FIX-M1-CANARY-LEDGER-PREREQ-001, commits f5902053
+    ledger + 77a190c1 post-ledger proof), which dropped the stale edge. Hence
+    validate_handoff is fully GREEN at review HEAD 8b34af6f (reviewer re-run:
+    exit 0, 0 FAIL). The reviewed lane is blameless for both the red and the
+    green; the card body's "single pre-existing FAIL" premise was accurate at
+    close time.
+
+------------------------------------------------------------------------------
+LANE BATTERY (the lane's own, banked in its evidence dir — not re-run by reviewer)
+  state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/exits.tsv:
+    1 validate_handoff | 0 ru_stress_gate | 0 ru_stress_tests | 0 derive_forms_check
+    0 langpack_validate | 0 langpack_lint | 0 langpack_test | 0 qa_stories
+    0 audit_content_tpl | 0 audit_learner_copy
+  = 9/10 exit 0; the single nonzero step is validate_handoff (the pre-existing
+  red at close time, proven in the lane's gates.log addendum; since repaired).
+
+------------------------------------------------------------------------------
+REVIEWER VERIFY SCRIPT
+  state/evidence/REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/verify.py
+  -> verify.log: 71 pass / 0 fail / 71 checks, exit 0.
+  Covers: additive-only diff + derive() byte-identity + symbol/register-filter
+  wiring; all four gates above; every headline measurement (87/46/41, V1 26/+446,
+  V2 24/+423, V3m 22/+360, V3l 19/+329, 5 blobs, both proof rows identity-only,
+  pahnut/chto +0, 41 withheld/23 unique, est 58-surface top lexeme + all stacks
+  +0, rescue 0); ledger consistency; validate_handoff at review HEAD.
