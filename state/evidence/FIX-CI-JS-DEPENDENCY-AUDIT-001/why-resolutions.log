@@ -1,0 +1,8 @@
+== pnpm why vite ==
+vite@8.3.8
+== pnpm why ws ==
+ws@8.23.3
+== pnpm why semver ==
+semver@7.8.6
+== pnpm why minimatch ==
+minimatch@11.0.13

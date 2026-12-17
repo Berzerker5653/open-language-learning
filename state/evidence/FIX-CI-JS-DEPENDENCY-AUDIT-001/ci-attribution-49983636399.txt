@@ -1,0 +1,19 @@
+CI attribution — FIX-CI-JS-DEPENDENCY-AUDIT-001 (recorded by orchestrator inline closeout, 2026-12-16 ~23:0x MST)
+Run 49983636399 @ b5a7379c (fix commit): status=completed conclusion=success
+Per-job:
+  platform-compile (macos-latest) | success
+  security | success
+  platform-compile (windows-latest) | success
+  rust-test (1) | success
+  web | success
+  schemas | success
+  desktop-smoke | success
+  rust-test (3) | success
+  rust-test (2) | success
+  rust-static | success
+  rust-conformance | success
+  rust-test (4) | success
+  platform-bundles | skipped
+Acceptance: security job SUCCESS — the four pnpm advisories (vite GHSA-p4f5-76q4-ffq7, ws GHSA-37g9-w4hg-h9qr, semver GHSA-rfgr-cjwv-66j6, minimatch GHSA-3924-r96c-gp9w) cleared by bump, zero allow-list entries, zero suppression.
+Prior state: the same audit step failed 27 consecutive main runs (last: run 49977270933 @ 0ef1c5bc, security=failure, pre-existing); its fail-fast red kept cargo-audit + SBOM steps from executing — both verified green locally per ledger notes (572 deps / 789 SBOM components).
+Zero new reds: whole-run conclusion success (vs the recorded pre-existing state in RU-REPUBLISH-057-001 gates.log section i).

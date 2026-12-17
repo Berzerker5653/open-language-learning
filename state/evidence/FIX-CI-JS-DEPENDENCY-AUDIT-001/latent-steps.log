@@ -1,0 +1,11 @@
+== cargo audit --deny warnings (fix tree; CI security job step 7, never executed on main while the JS audit failed first) ==
+== ran 2026-12-17T05:25:11Z at f370ab07 + uncommitted JS fix (Cargo.lock untouched by this lane) ==
+    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+      Loaded 1654 security advisories (from /home/hunter/.cargo/advisory-db)
+    Updating crates.io index
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+CARGO_AUDIT_EXIT=0
+
+== python3 tools/sbom.py (CI security job step 8) ==
+target/sbom/FIX-CI-JS-DEPENDENCY-AUDIT-001-fixtree.cdx.json: 796 components (564 cargo, 232 npm, 19 first-party)
+SBOM_EXIT=0

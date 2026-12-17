@@ -1,0 +1,14 @@
+$ pnpm -r typecheck
+packages/learner-ui typecheck$ tsc --noEmit
+packages/schemas typecheck$ tsc --noEmit
+packages/scenario-ui typecheck$ tsc --noEmit
+packages/shared typecheck$ tsc --noEmit
+packages/scenario-ui typecheck: Done
+packages/ui typecheck$ tsc --noEmit
+packages/schemas typecheck: Done
+packages/learner-ui typecheck: Done
+packages/shared typecheck: Done
+packages/ui typecheck: Done
+apps/desktop typecheck$ tsc --noEmit
+apps/desktop typecheck: Done
+TYPECHECK_EXIT=0

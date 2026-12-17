@@ -1,0 +1,382 @@
+security	Set up job	﻿2026-12-17T04:38:47.6380210Z Current runner version: '2.338.2'
+security	Set up job	2026-12-17T04:38:47.6405969Z ##[group]Runner Image Provisioner
+security	Set up job	2026-12-17T04:38:47.6406991Z Hosted Compute Agent
+security	Set up job	2026-12-17T04:38:47.6408036Z Version: 20261111.635
+security	Set up job	2026-12-17T04:38:47.6408713Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+security	Set up job	2026-12-17T04:38:47.6409535Z Build Date: 2026-11-11T01:49:01Z
+security	Set up job	2026-12-17T04:38:47.6410237Z Worker ID: {c53ba461-531e-43e1-8932-ce75574ccc15}
+security	Set up job	2026-12-17T04:38:47.6410983Z Region: northcentralus
+security	Set up job	2026-12-17T04:38:47.6411628Z Cloud: Azure
+security	Set up job	2026-12-17T04:38:47.6412174Z ##[endgroup]
+security	Set up job	2026-12-17T04:38:47.6413918Z ##[group]Operating System
+security	Set up job	2026-12-17T04:38:47.6414618Z Ubuntu
+security	Set up job	2026-12-17T04:38:47.6415204Z 24.04.5
+security	Set up job	2026-12-17T04:38:47.6415790Z LTS
+security	Set up job	2026-12-17T04:38:47.6416308Z ##[endgroup]
+security	Set up job	2026-12-17T04:38:47.6416899Z ##[group]Runner Image
+security	Set up job	2026-12-17T04:38:47.6417795Z Image: ubuntu-24.04
+security	Set up job	2026-12-17T04:38:47.6418427Z Version: 20261129.29.1
+security	Set up job	2026-12-17T04:38:47.6419994Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+security	Set up job	2026-12-17T04:38:47.6421845Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+security	Set up job	2026-12-17T04:38:47.6422882Z ##[endgroup]
+security	Set up job	2026-12-17T04:38:47.6424129Z ##[group]GITHUB_TOKEN Permissions
+security	Set up job	2026-12-17T04:38:47.6426303Z Contents: read
+security	Set up job	2026-12-17T04:38:47.6426935Z Metadata: read
+security	Set up job	2026-12-17T04:38:47.6427970Z Packages: read
+security	Set up job	2026-12-17T04:38:47.6428610Z ##[endgroup]
+security	Set up job	2026-12-17T04:38:47.6430878Z Secret source: Actions
+security	Set up job	2026-12-17T04:38:47.6432084Z Cache mode: write
+security	Set up job	2026-12-17T04:38:47.6433099Z Prepare workflow directory
+security	Set up job	2026-12-17T04:38:47.6788176Z Prepare all required actions
+security	Set up job	2026-12-17T04:38:47.6836883Z Getting action download info
+security	Set up job	2026-12-17T04:38:48.0487861Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+security	Set up job	2026-12-17T04:38:48.2241152Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+security	Set up job	2026-12-17T04:38:48.5578221Z Download action repository 'actions/setup-node@v5' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+security	Set up job	2026-12-17T04:38:48.6995338Z Download action repository 'dtolnay/rust-toolchain@1.97.1' (SHA:da2b554c362a8fbda0a607a8a294b84449b1f5a4)
+security	Set up job	2026-12-17T04:38:48.8363452Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+security	Set up job	2026-12-17T04:38:49.1617098Z Complete job name: security
+security	Run actions/checkout@v5	﻿2026-12-17T04:38:49.2682433Z ##[group]Run actions/checkout@v5
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2683856Z with:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2684674Z   fetch-depth: 0
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2685679Z   repository: Berzerker5653/open-language-learning
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2694220Z   token: ***
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2695083Z   ssh-strict: true
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2695952Z   ssh-user: git
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2696813Z   persist-credentials: true
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2697890Z   clean: true
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2698773Z   sparse-checkout-cone-mode: true
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2699808Z   fetch-tags: false
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2700670Z   show-progress: true
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2701571Z   lfs: false
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2702376Z   submodules: false
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2703268Z   set-safe-directory: true
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2704263Z   allow-unsafe-pr-checkout: false
+security	Run actions/checkout@v5	2026-12-17T04:38:49.2705608Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5733062Z Syncing repository: Berzerker5653/open-language-learning
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5736639Z ##[group]Getting Git version info
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5846707Z Working directory is '/home/runner/work/open-language-learning/open-language-learning'
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5851707Z [command]/usr/bin/git version
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5854355Z git version 2.56.1
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5861029Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5871922Z Temporarily overriding HOME='/home/runner/work/_temp/a615f6b5-d752-4cac-b362-0323ac00251f' before making global git config changes
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5876795Z Adding repository directory to the temporary git global config as a safe directory
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5881654Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-language-learning/open-language-learning
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5938854Z Deleting the contents of '/home/runner/work/open-language-learning/open-language-learning'
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5945271Z ##[group]Initializing the repository
+security	Run actions/checkout@v5	2026-12-17T04:38:49.5950979Z [command]/usr/bin/git init /home/runner/work/open-language-learning/open-language-learning
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6096225Z hint: Using 'master' as the name for the initial branch. This default branch name
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6100172Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6103523Z hint: to use in all of your new repositories, which will suppress this warning,
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6111505Z hint: call:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6113216Z hint:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6115022Z hint: 	git config --global init.defaultBranch <name>
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6117085Z hint:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6119690Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6123342Z hint: 'development'. The just-created branch can be renamed via this command:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6125598Z hint:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6126629Z hint: 	git branch -m <name>
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6128240Z hint:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6130357Z hint: Disable this message with "git config set advice.defaultBranchName false"
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6134274Z Initialized empty Git repository in /home/runner/work/open-language-learning/open-language-learning/.git/
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6141815Z [command]/usr/bin/git remote add origin https://github.com/Berzerker5653/open-language-learning
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6200981Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6202502Z ##[group]Disabling automatic garbage collection
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6204850Z [command]/usr/bin/git config --local gc.auto 0
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6244841Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6246359Z ##[group]Setting up auth
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6256703Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6320560Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6852258Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+security	Run actions/checkout@v5	2026-12-17T04:38:49.6924554Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+security	Run actions/checkout@v5	2026-12-17T04:38:49.7222512Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+security	Run actions/checkout@v5	2026-12-17T04:38:49.7269944Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+security	Run actions/checkout@v5	2026-12-17T04:38:49.7518408Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+security	Run actions/checkout@v5	2026-12-17T04:38:49.7600936Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:38:49.7602504Z ##[group]Fetching the repository
+security	Run actions/checkout@v5	2026-12-17T04:38:49.7614464Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9310022Z From https://github.com/Berzerker5653/open-language-learning
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9311868Z  * [new branch]        main       -> origin/main
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9312575Z  * [new tag]           open-language-learning-platform-0.4.0-alpha.1 -> open-language-learning-platform-0.4.0-alpha.1
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9313832Z  * [new tag]           open-language-learning-platform-0.5.0-alpha.1 -> open-language-learning-platform-0.5.0-alpha.1
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9314992Z  * [new tag]           org.openlanguage.ja-jp.reference-0.2.0 -> org.openlanguage.ja-jp.reference-0.2.0
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9315751Z  * [new tag]           org.openlanguage.ja-jp.reference-0.3.0 -> org.openlanguage.ja-jp.reference-0.3.0
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9316514Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.0 -> org.openlanguage.ja-jp.reference-0.4.0
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9317992Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.1 -> org.openlanguage.ja-jp.reference-0.4.1
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9318858Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.13 -> org.openlanguage.ja-jp.reference-0.4.13
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9319683Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.18 -> org.openlanguage.ja-jp.reference-0.4.18
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9320475Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.2 -> org.openlanguage.ja-jp.reference-0.4.2
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9321478Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.3 -> org.openlanguage.ja-jp.reference-0.4.3
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9322237Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.4 -> org.openlanguage.ja-jp.reference-0.4.4
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9323276Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.5 -> org.openlanguage.ja-jp.reference-0.4.5
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9324505Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.6 -> org.openlanguage.ja-jp.reference-0.4.6
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9325473Z  * [new tag]           org.openlanguage.ja-jp.reference-0.4.7 -> org.openlanguage.ja-jp.reference-0.4.7
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9326207Z  * [new tag]           org.openlanguage.ru-ru.reference-0.2.0 -> org.openlanguage.ru-ru.reference-0.2.0
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9326912Z  * [new tag]           org.openlanguage.ru-ru.reference-0.3.0 -> org.openlanguage.ru-ru.reference-0.3.0
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9327884Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.0 -> org.openlanguage.ru-ru.reference-0.4.0
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9328607Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.1 -> org.openlanguage.ru-ru.reference-0.4.1
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9329321Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.2 -> org.openlanguage.ru-ru.reference-0.4.2
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9330029Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.3 -> org.openlanguage.ru-ru.reference-0.4.3
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9330740Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.4 -> org.openlanguage.ru-ru.reference-0.4.4
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9331679Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.5 -> org.openlanguage.ru-ru.reference-0.4.5
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9332391Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.6 -> org.openlanguage.ru-ru.reference-0.4.6
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9333096Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.7 -> org.openlanguage.ru-ru.reference-0.4.7
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9334062Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.8 -> org.openlanguage.ru-ru.reference-0.4.8
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9334768Z  * [new tag]           org.openlanguage.ru-ru.reference-0.4.9 -> org.openlanguage.ru-ru.reference-0.4.9
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9335504Z  * [new tag]           org.openlanguage.ru-ru.reference-0.5.2 -> org.openlanguage.ru-ru.reference-0.5.2
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9336500Z  * [new tag]           org.openlanguage.ru-ru.reference-0.5.3 -> org.openlanguage.ru-ru.reference-0.5.3
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9337785Z  * [new tag]           org.openlanguage.ru-ru.reference-0.5.4 -> org.openlanguage.ru-ru.reference-0.5.4
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9338539Z  * [new tag]           org.openlanguage.ru-ru.reference-0.5.6 -> org.openlanguage.ru-ru.reference-0.5.6
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9339254Z  * [new tag]           org.openlanguage.ru-ru.reference-0.5.7 -> org.openlanguage.ru-ru.reference-0.5.7
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9340577Z [command]/usr/bin/git branch --list --remote origin/main
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9369535Z   origin/main
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9379194Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9414583Z 0ef1c5bc3af50f5991d46adabe8c48da8d26dda4
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9419814Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9420822Z ##[group]Determining the checkout info
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9422291Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9426482Z [command]/usr/bin/git sparse-checkout disable
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9504084Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9543909Z ##[group]Checking out the ref
+security	Run actions/checkout@v5	2026-12-17T04:38:55.9547735Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+security	Run actions/checkout@v5	2026-12-17T04:38:56.9891650Z Updating files:  27% (4710/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.2685578Z Updating files:  28% (4720/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.2903960Z Updating files:  29% (4888/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.3241048Z Updating files:  30% (5057/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.3347990Z Updating files:  31% (5226/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.3481630Z Updating files:  32% (5394/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.3652056Z Updating files:  33% (5563/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.3912353Z Updating files:  34% (5731/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.3988120Z Updating files:  35% (5900/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.4451732Z Updating files:  36% (6068/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.6673758Z Updating files:  37% (6237/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:57.9763225Z Updating files:  38% (6405/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:58.0042439Z Updating files:  38% (6562/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:58.3532773Z Updating files:  39% (6574/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:58.4560228Z Updating files:  40% (6742/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:58.4631350Z Updating files:  41% (6911/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:58.5536064Z Updating files:  42% (7080/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:58.8196889Z Updating files:  43% (7248/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:58.9729011Z Updating files:  44% (7417/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:59.1336712Z Updating files:  44% (7506/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:59.4576525Z Updating files:  45% (7585/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:59.5573423Z Updating files:  46% (7754/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:59.5670016Z Updating files:  47% (7922/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:59.6608652Z Updating files:  48% (8091/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:59.9559375Z Updating files:  49% (8259/16855)
+security	Run actions/checkout@v5	2026-12-17T04:38:59.9730839Z Updating files:  50% (8428/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:00.2623452Z Updating files:  50% (8436/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:00.6390049Z Updating files:  51% (8597/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:00.8153206Z Updating files:  52% (8765/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:00.8446472Z Updating files:  53% (8934/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:00.9744872Z Updating files:  54% (9102/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:01.0410614Z Updating files:  54% (9233/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:01.1503778Z Updating files:  55% (9271/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:01.2976058Z Updating files:  56% (9439/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:01.5511486Z Updating files:  57% (9608/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:01.5612022Z Updating files:  58% (9776/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:01.7873097Z Updating files:  59% (9945/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:01.9740525Z Updating files:  60% (10113/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.0745092Z Updating files:  60% (10204/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.0813067Z Updating files:  61% (10282/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.2410132Z Updating files:  62% (10451/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.5751459Z Updating files:  63% (10619/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.7236055Z Updating files:  64% (10788/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.7332353Z Updating files:  65% (10956/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.9319058Z Updating files:  66% (11125/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:02.9731777Z Updating files:  67% (11293/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:03.2702635Z Updating files:  67% (11318/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:03.4735805Z Updating files:  68% (11462/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:03.4805896Z Updating files:  69% (11630/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:03.5961194Z Updating files:  70% (11799/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:03.8596072Z Updating files:  71% (11968/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:03.9734196Z Updating files:  72% (12136/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:04.2450067Z Updating files:  72% (12188/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:04.3475641Z Updating files:  73% (12305/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:04.3556522Z Updating files:  74% (12473/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:04.5486485Z Updating files:  75% (12642/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:04.8642366Z Updating files:  76% (12810/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:04.9775111Z Updating files:  77% (12979/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.2393786Z Updating files:  77% (13027/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.3845041Z Updating files:  78% (13147/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.4180788Z Updating files:  79% (13316/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.4415196Z Updating files:  80% (13484/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.4725740Z Updating files:  81% (13653/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.4940293Z Updating files:  82% (13822/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.5220718Z Updating files:  83% (13990/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.5479459Z Updating files:  84% (14159/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.6090541Z Updating files:  85% (14327/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.6389853Z Updating files:  86% (14496/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.6564264Z Updating files:  87% (14664/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.6660643Z Updating files:  88% (14833/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.6810569Z Updating files:  89% (15001/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.6929912Z Updating files:  90% (15170/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.7150692Z Updating files:  91% (15339/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.7398001Z Updating files:  92% (15507/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.7743449Z Updating files:  93% (15676/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.8181597Z Updating files:  94% (15844/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.8484682Z Updating files:  95% (16013/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.8626385Z Updating files:  96% (16181/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.8724642Z Updating files:  97% (16350/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.8912052Z Updating files:  98% (16518/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.9067747Z Updating files:  99% (16687/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.9068508Z Updating files: 100% (16855/16855)
+security	Run actions/checkout@v5	2026-12-17T04:39:05.9069233Z Updating files: 100% (16855/16855), done.
+security	Run actions/checkout@v5	2026-12-17T04:39:06.0565498Z Switched to a new branch 'main'
+security	Run actions/checkout@v5	2026-12-17T04:39:06.0568238Z branch 'main' set up to track 'origin/main'.
+security	Run actions/checkout@v5	2026-12-17T04:39:06.0689841Z ##[endgroup]
+security	Run actions/checkout@v5	2026-12-17T04:39:06.0744635Z [command]/usr/bin/git log -1 --format=%H
+security	Run actions/checkout@v5	2026-12-17T04:39:06.0783100Z 0ef1c5bc3af50f5991d46adabe8c48da8d26dda4
+security	Secret scan (gitleaks)	﻿2026-12-17T04:39:06.3059985Z ##[group]Run curl -sL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz
+security	Secret scan (gitleaks)	2026-12-17T04:39:06.3061013Z ^[[36;1mcurl -sL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz^[[0m
+security	Secret scan (gitleaks)	2026-12-17T04:39:06.3062000Z ^[[36;1m./gitleaks detect --source . --redact^[[0m
+security	Secret scan (gitleaks)	2026-12-17T04:39:06.3124557Z shell: /usr/bin/bash -e {0}
+security	Secret scan (gitleaks)	2026-12-17T04:39:06.3124848Z ##[endgroup]
+security	Secret scan (gitleaks)	2026-12-17T04:39:07.1645697Z 
+security	Secret scan (gitleaks)	2026-12-17T04:39:07.1646356Z     ○
+security	Secret scan (gitleaks)	2026-12-17T04:39:07.1646775Z     │╲
+security	Secret scan (gitleaks)	2026-12-17T04:39:07.1647022Z     │ ○
+security	Secret scan (gitleaks)	2026-12-17T04:39:07.1647275Z     ○ ░
+security	Secret scan (gitleaks)	2026-12-17T04:39:07.1647837Z     ░    gitleaks
+security	Secret scan (gitleaks)	2026-12-17T04:39:07.1647992Z 
+security	Secret scan (gitleaks)	2026-12-17T04:42:06.0417896Z ^[[90m4:42AM^[[0m ^[[32mINF^[[0m ^[[1m1776 commits scanned.^[[0m
+security	Secret scan (gitleaks)	2026-12-17T04:42:06.0418903Z ^[[90m4:42AM^[[0m ^[[32mINF^[[0m ^[[1mscanned ~4512602684 bytes (4.51 GB) in 2m59s^[[0m
+security	Secret scan (gitleaks)	2026-12-17T04:42:06.0419453Z ^[[90m4:42AM^[[0m ^[[32mINF^[[0m ^[[1mno leaks found^[[0m
+security	Run pnpm/action-setup@v4	﻿2026-12-17T04:42:06.1176175Z ##[group]Run pnpm/action-setup@v4
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1176737Z with:
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1176964Z   dest: ~/setup-pnpm
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1177193Z   run_install: null
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1177653Z   cache: false
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1177969Z   cache_dependency_path: pnpm-lock.yaml
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1178265Z   package_json_file: package.json
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1178536Z   standalone: false
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.1178750Z ##[endgroup]
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.2751017Z ##[group]Running self-installer...
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.7306022Z (node:2446) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.7308194Z (Use `node --trace-deprecation ...` to show where the warning was created)
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:06.8538930Z Progress: resolved 1, reused 0, downloaded 0, added 0
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:07.0128806Z Packages: +3
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:07.0149727Z +++
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:07.6492342Z Progress: resolved 15, reused 0, downloaded 3, added 3, done
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:07.6670599Z .../.pnpm/pnpm@12.8.1/node_modules/pnpm preinstall$ node install.js
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:10.7233336Z .../.pnpm/pnpm@12.8.1/node_modules/pnpm preinstall: Done
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:10.7239595Z .../.pnpm/pnpm@12.8.1/node_modules/pnpm postinstall$ node install.js
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:10.7865572Z .../.pnpm/pnpm@12.8.1/node_modules/pnpm postinstall: Done
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:12.2496365Z 
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:12.2496933Z dependencies:
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:12.2497220Z + pnpm 12.8.1 (12.29.0 is available)
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:12.2497665Z 
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:12.2521908Z Done in 5.7s
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:12.3278571Z ##[endgroup]
+security	Run pnpm/action-setup@v4	2026-12-17T04:42:12.3279196Z Installation Completed!
+security	Run actions/setup-node@v5	﻿2026-12-17T04:42:12.3471337Z ##[group]Run actions/setup-node@v5
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3471646Z with:
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3471847Z   node-version: 26
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3472060Z   cache: pnpm
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3472267Z   always-auth: false
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3472487Z   check-latest: false
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3474850Z   token: ***
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3475078Z   package-manager-cache: true
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3475325Z env:
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3475584Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.3475898Z ##[endgroup]
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.5428877Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.5434494Z (node:2476) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.5435820Z (Use `node --trace-deprecation ...` to show where the warning was created)
+security	Run actions/setup-node@v5	2026-12-17T04:42:12.5438482Z ##[group]Environment details
+security	Run actions/setup-node@v5	2026-12-17T04:42:15.9052090Z node: v26.13.1
+security	Run actions/setup-node@v5	2026-12-17T04:42:15.9052406Z npm: 11.20.0
+security	Run actions/setup-node@v5	2026-12-17T04:42:15.9052708Z yarn: 1.22.22
+security	Run actions/setup-node@v5	2026-12-17T04:42:15.9054304Z ##[endgroup]
+security	Run actions/setup-node@v5	2026-12-17T04:42:15.9081470Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+security	Run actions/setup-node@v5	2026-12-17T04:42:15.9257826Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+security	Run actions/setup-node@v5	2026-12-17T04:42:16.0375448Z Cache hit for: node-cache-Linux-x64-pnpm-320969ede9294314ec185e9fc1c05b9a2f5d578c976622eb073219100c731c5a
+security	Run actions/setup-node@v5	2026-12-17T04:42:16.0486507Z (node:2476) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+security	Run actions/setup-node@v5	2026-12-17T04:42:16.8121714Z Received 47849548 of 47849548 (100.0%), 71.6 MBs/sec
+security	Run actions/setup-node@v5	2026-12-17T04:42:16.8122953Z Cache Size: ~46 MB (47849548 B)
+security	Run actions/setup-node@v5	2026-12-17T04:42:16.8162272Z [command]/usr/bin/tar -xf /home/runner/work/_temp/070c80e6-fa79-4171-9d65-e44549c28408/cache.tzst -P -C /home/runner/work/open-language-learning/open-language-learning --use-compress-program unzstd
+security	Run actions/setup-node@v5	2026-12-17T04:42:17.3216986Z Cache restored successfully
+security	Run actions/setup-node@v5	2026-12-17T04:42:17.3249161Z Cache restored from key: node-cache-Linux-x64-pnpm-320969ede9294314ec185e9fc1c05b9a2f5d578c976622eb073219100c731c5a
+﻿2026-12-17T04:42:17.3462883Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-17T04:42:17.3463294Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+2026-12-17T04:42:17.3463617Z ^[[36;1mpnpm audit --audit-level=high^[[0m
+2026-12-17T04:42:17.3506961Z shell: /usr/bin/bash -e {0}
+2026-12-17T04:42:17.3507235Z env:
+2026-12-17T04:42:17.3507775Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-17T04:42:17.3508146Z ##[endgroup]
+2026-12-17T04:42:17.3792933Z Scope: all 7 workspace projects
+2026-12-17T04:42:17.3953587Z ? Verifying lockfile against supply-chain policies (204 entries)...
+2026-12-17T04:42:17.4865393Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-17T04:42:17.4866779Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-17T04:42:17.4898161Z   Virtual store is at:             node_modules/.pnpm
+2026-12-17T04:42:19.1113958Z ✓ Lockfile passes supply-chain policies (204 entries in 1.7s)
+2026-12-17T04:42:19.1114985Z Lockfile is up to date, resolution step is skipped
+2026-12-17T04:42:19.1142743Z Packages: +150
+2026-12-17T04:42:19.1143526Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-17T04:42:19.1262836Z Progress: resolved 150, reused 150, downloaded 0, added 150, done
+2026-12-17T04:42:19.1846428Z 
+2026-12-17T04:42:19.1847302Z devDependencies:
+2026-12-17T04:42:19.1848430Z + @eslint/js 10.0.1
+2026-12-17T04:42:19.1848843Z + eslint 10.12.0
+2026-12-17T04:42:19.1849241Z + prettier 3.9.9
+2026-12-17T04:42:19.1849715Z + typescript-eslint 8.71.0
+2026-12-17T04:42:19.1850006Z 
+2026-12-17T04:42:19.1858315Z Done in 1.8s using pnpm v12.8.1
+2026-12-17T04:42:20.1423808Z ┌─────────────────────┬────────────────────────────────────────────────────────────────────────┐
+2026-12-17T04:42:20.1425441Z │ critical            │ Vite: Network-exposed development server permits remote code execution │
+2026-12-17T04:42:20.1426931Z ├─────────────────────┼────────────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1428130Z │ Package             │ vite                                                                   │
+2026-12-17T04:42:20.1429027Z ├─────────────────────┼────────────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1429899Z │ Vulnerable versions │ >=8.3.0 <8.3.7                                                         │
+2026-12-17T04:42:20.1430854Z ├─────────────────────┼────────────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1431684Z │ Patched versions    │ >=8.3.7                                                                │
+2026-12-17T04:42:20.1432575Z ├─────────────────────┼────────────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1433471Z │ Paths               │ packages__learner-ui>vitest>vite                                       │
+2026-12-17T04:42:20.1434421Z │                     │                                                                        │
+2026-12-17T04:42:20.1435261Z │                     │ packages__learner-ui>vitest>@vitest/mocker>vite                        │
+2026-12-17T04:42:20.1435946Z │                     │                                                                        │
+2026-12-17T04:42:20.1436571Z │                     │ apps__desktop>@vitejs/plugin-react>vite                                │
+2026-12-17T04:42:20.1437206Z │                     │                                                                        │
+2026-12-17T04:42:20.1437938Z │                     │ ... Found 14 paths, run `pnpm why vite` for more information           │
+2026-12-17T04:42:20.1438626Z ├─────────────────────┼────────────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1439397Z │ More info           │ https://github.com/advisories/GHSA-p4f5-76q4-ffq7                      │
+2026-12-17T04:42:20.1440205Z └─────────────────────┴────────────────────────────────────────────────────────────────────────┘
+2026-12-17T04:42:20.1440856Z ┌─────────────────────┬──────────────────────────────────────────────────────────────────┐
+2026-12-17T04:42:20.1441961Z │ high                │ ws: Memory exhaustion DoS via unbounded automatic pong responses │
+2026-12-17T04:42:20.1442664Z ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1443259Z │ Package             │ ws                                                               │
+2026-12-17T04:42:20.1444065Z ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1444698Z │ Vulnerable versions │ >=8.0.0 <8.23.0                                                  │
+2026-12-17T04:42:20.1445376Z ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1445998Z │ Patched versions    │ >=8.23.0                                                         │
+2026-12-17T04:42:20.1446647Z ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1447305Z │ Paths               │ packages__learner-ui>vitest>happy-dom>ws                         │
+2026-12-17T04:42:20.1448301Z │                     │                                                                  │
+2026-12-17T04:42:20.1448886Z │                     │ apps__desktop>happy-dom>ws                                       │
+2026-12-17T04:42:20.1449472Z │                     │                                                                  │
+2026-12-17T04:42:20.1450055Z │                     │ apps__desktop>vitest>happy-dom>ws                                │
+2026-12-17T04:42:20.1450642Z │                     │                                                                  │
+2026-12-17T04:42:20.1451223Z │                     │ ... Found 7 paths, run `pnpm why ws` for more information        │
+2026-12-17T04:42:20.1451888Z ├─────────────────────┼──────────────────────────────────────────────────────────────────┤
+2026-12-17T04:42:20.1452539Z │ More info           │ https://github.com/advisories/GHSA-37g9-w4hg-h9qr                │
+2026-12-17T04:42:20.1453962Z └─────────────────────┴──────────────────────────────────────────────────────────────────┘
+2026-12-17T04:42:20.1454382Z 4 vulnerabilities found
+2026-12-17T04:42:20.1454737Z Severity: 1 low | 1 moderate | 1 high | 1 critical
+2026-12-17T04:42:20.1486824Z ##[error]Process completed with exit code 1.
+security	Post Run pnpm/action-setup@v4	﻿2026-12-17T04:42:20.1593907Z Post job cleanup.
+security	Post Run pnpm/action-setup@v4	2026-12-17T04:42:20.3125930Z Pruning is unnecessary.
+security	Post Run actions/checkout@v5	﻿2026-12-17T04:42:20.3304001Z Post job cleanup.
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4303676Z [command]/usr/bin/git version
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4348994Z git version 2.56.1
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4393683Z Temporarily overriding HOME='/home/runner/work/_temp/fa6b56fd-8de5-4927-80da-a88c62a7f38c' before making global git config changes
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4395608Z Adding repository directory to the temporary git global config as a safe directory
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4400729Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-language-learning/open-language-learning
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4449243Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4506404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4972561Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4977552Z http.https://github.com/.extraheader
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.4986862Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.5052328Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.5437627Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+security	Post Run actions/checkout@v5	2026-12-17T04:42:20.5519081Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+security	Complete job	﻿2026-12-17T04:42:20.6006351Z Cleaning up orphan processes
+security	Complete job	2026-12-17T04:42:20.6474388Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
