@@ -12,6 +12,11 @@ pub mod leximport;
 pub mod migrate;
 pub mod pack;
 pub mod schema;
+mod timings;
+mod validate_gates;
+mod validate_ids;
+mod validate_media;
+mod validate_schema;
 
 pub use diagnose::{Diagnostic, Severity};
 pub use pack::{
