@@ -5133,11 +5133,12 @@
       ]
     },
     "FIX-RU-STRESS-STOIT-COST-002": {
-      "status": "blocked",
+      "status": "done",
       "attempts": 3,
-      "updated": "2026-12-14",
-      "notes": "AWAITING NATIVE CANARY ROUND 2 (the only open acceptance item; machine gates cannot certify stress). Round 1 (owner, 2026-12-14 20:21-20:23 MST): drill ru.lex.shopping.stoit GOOD/APPROVED (bytes unchanged, sha a9462081909e...); both p34 sentence candidates BAD (old bake = хле́ба stress by ear; fresh v1 = mushed words 3+4 — root cause measured: generate-pack-audio.py DEFAULTS --language japanese and the attempt-1 bake passed no flag, the rejected row's own note proves it). v2 banked: --language russian bake (dry-run proves the хлеба́-marked surface reaches the bake args), per-take segmentation screen (dual raw-ASR tokenization calibrated vs the owner's three known clips; the ratio gate passed the mush at 0.91), bake-bestof --k 8 winner take 2/8, lane-tool manifest rewrite sha 832517128a93... disk-verified, cargo --lib russian 4/0. Round-2 single-card queue live on the GamingPC desktop http://127.0.0.1:8793/ (systemd unit lts-canary-002; verdicts append to state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl; re-arm: systemctl --user restart lts-canary-002 && zen-browser http://127.0.0.1:8793/). Board t_751eec10. New wav bytes ride the pending owner-gated ru 0.5.7 publish (O-05 / REL-001); nothing published.",
+      "updated": "2026-12-17",
+      "notes": "CLOSED 2026-12-17 (planner reconciliation of board card t_751eec10, closed 2026-12-16 16:16 MST as SUPERSEDED with evidence; no re-bake owed). Acceptance chain, all recorded artifacts: (1) drill clip ru.lex.shopping.stoit GOOD/APPROVED by the owner ear round 1 (2026-12-14 20:21-20:23 MST; state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl; clip sha a9462081909e...); (2) the round-2 genitive re-stress premise was retracted 2026-12-16 with vendored-Zalizniak proof (the genitive keeps root stress; commits faac4b10 sidecar repair + 6d4b4e99 p34 native rewrite), so no re-bake of the old p34 sentence is owed and the sentence itself was replaced; (3) the replacement p34 take was certified by the owner ear round 5: verdict p34-r5 GOOD no-comment @ 2026-12-16T16:05:10-0700 (state/evidence/FIX-M1-CANARY-P34-P36-001/verdicts.jsonl; canary close b96dafdc); (4) republish posture: the round-5 bytes ride the ru 0.5.7 wave (state/evidence/RU-REPUBLISH-057-001/gates.log references p34-r5 GOOD no-comment); (5) p14 STAND rows proved untouched by the round-1 id-keyed measurement. Both cost-verb clips now carry approved native-canary verdicts (drill round 1; p34 round 5 via the native rewrite). Close-note: state/evidence/FIX-RU-STRESS-STOIT-COST-002/close-note.md. Full history: state/notes/FIX-RU-STRESS-STOIT-COST-002.md.",
       "evidence": [
+        "state/evidence/FIX-RU-STRESS-STOIT-COST-002/close-note.md",
         "state/evidence/FIX-RU-STRESS-STOIT-COST-002/gates.log",
         "state/evidence/FIX-RU-STRESS-STOIT-COST-002/verdicts.jsonl",
         "state/evidence/FIX-RU-STRESS-STOIT-COST-002/bestof-v2.jsonl",
