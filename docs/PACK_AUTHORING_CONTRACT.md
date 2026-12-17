@@ -7,6 +7,12 @@ machine-checkable sources of truth are `crates/langpack/src/layout.rs`
 (every rule below is enforced by one of its commands). If this document
 and those disagree, they win — fix this document.
 
+**Co-shipping rule (owner, 2026-12-17):** whenever an app feature needs
+pack content, the schema and this contract update ship with it. Community
+packs must never lag the app — a feature that needs pack content is not
+done until its pack side exists here. §Explanations below is the current
+instance of the rule.
+
 For the ordered route — what to run, in what order, and what an honest finished
 state looks like — start at `docs/QUICKSTART_PACK_AUTHORING.md`.
 
@@ -121,6 +127,117 @@ Repair tooling: `scripts/fix-pack-transliterations.py --pack <pack-dir>`
 regenerates romaji from the entry's own kana reading and never copies a
 sibling row's spelling (`--check` is the default, `--write` rewrites the
 shards, `--report <csv>` lists every repair).
+
+## Explanations (pack-authored content for the Explain button)
+
+The Explain control works fully offline with zero configuration: every
+explanation the app can show is pack content. AI providers stay an optional
+fallback only for content a pack does not carry (EXPLAIN-PACK-001) — a pack
+that authors explanations never needs one. This section is the pack side of
+the co-shipping rule above: the schema field, the authoring rules, and the
+templates, so one read of this contract is enough to produce them.
+
+### Where explanations live
+
+| Content type | Path | Field |
+| --- | --- | --- |
+| Vocabulary | `lexicon/*.jsonl` | optional `explanation` |
+| Sentences | `sentences/*.jsonl` | optional `explanation` |
+| Letter/character items | `orthography/*.jsonl`, `kanji/entries.jsonl` | optional `explanation` |
+
+One optional string per record (`minLength: 1`), schema 0.2, additive: packs
+authored before explanations existed stay valid with no migration (decision
+record: `state/notes/PACK-SPEC-EXPLAIN-001.md`).
+
+Explanations are written in the pack's **metalanguage** — the learner's
+language, a `source_locales` entry of the manifest — not in the target
+language alone. A French pack for Spanish speakers explains in Spanish; a
+Russian pack for English speakers explains in English. When an item carries
+no `explanation`, the app falls back to the item's other authored surfaces
+(glosses, mnemonic); it never invents content.
+
+### What makes a good explanation
+
+A gloss says *what something means*; an explanation says *why*. The test: it
+answers "why is this the right answer?" — and, first and hardest, "why is
+the answer I picked wrong?"
+
+1. **Wrong-answer side first (the headline use case).** Explanations are
+   read most often right after a wrong pick. Name the confusion the item
+   invites and the concrete distinction that separates it from the wrong
+   option.
+2. **Right-answer side.** What the item is/means, plus the one concrete
+   fact that makes it stick (sound anchor, gender, particle role, glyph
+   shape).
+3. **Short.** One to three sentences. Feedback, not a lecture.
+4. **Stage-honest.** The rule below.
+
+### The pedagogical stage rule (owner, 2026-12-17)
+
+**Explanations stay at or below the learner's current stage.**
+
+- **Alphabet stage:** anchor sounds in examples from the learner's own
+  language — `х` = the *ch* in *Bach*, `У` = the *oo* in *moon*. Never use
+  target-language reference words: a learner who cannot read the script yet
+  cannot read a reference word in it, transliterated or not — that is
+  circular.
+- **Later stages:** use only words the course has already taught. If an
+  explanation needs a word the learner has not met yet, rewrite the
+  explanation — never raise the stage.
+
+The stage rule is authoring guidance, not a machine gate: no validator can
+tell an English anchor from a Russian one. The human review kit checks it.
+
+### Wrong-answer feedback template
+
+Write every explanation on an item that appears in a multiple-choice card so
+it reads as the answer to "why isn't my pick right?":
+
+> **[What the item is / means.] [Why the tempting wrong answer is wrong —
+> name the concrete distinction.] [Stage-honest hook: a learner-language
+> sound or image anchor at alphabet stage; only already-taught words
+> afterwards.]**
+
+### Worked example
+
+Three items from one pack — Russian for English speakers (metalanguage
+`en-US`, the reference pack's own posture). Each explanation does the
+wrong-answer work first and stays inside the stage rule. Fields beyond the
+ones shown are elided (`...`); the full row shape is in the schema.
+
+**Letter item** — `orthography/cyrillic.jsonl`. The learner cannot read
+Cyrillic yet, so the sound anchor must be English (stage rule):
+
+```json
+{"id": "ru.orth.cyrillic.kh", "status": "draft", "symbol": "х", "sound": "kh", "reading": "sound kh — name ха",
+ "explanation": "The Russian х is not the English h: it is scraped from the throat, like the ch in the German name Bach. If your answer sounded like the h in hat, you picked the English sound, not this letter.",
+ "sources": ["ru-original"]}
+```
+
+**Vocabulary item** — `lexicon/food.jsonl`. хлеб "bread". The wrong answers
+named here (молоко, вода) are taught before this unit — that assumption is
+the stage rule in action:
+
+```json
+{"id": "ru.lex.food.hleb", "status": "draft", "forms": [{"text": "хлеб", "is_primary": true}],
+ "glosses": {"en-US": ["bread"]},
+ "explanation": "Хлеб means bread — the loaf you spread butter on. It is not молоко (milk) or вода (water): if your pick was a drink, you answered a different word.",
+ "sources": ["ru-original"]}
+```
+
+**Sentence item** — `sentences/entries.jsonl`. До свидания! "Goodbye!".
+здравствуйте is the greeting taught alongside it, so naming it as the wrong
+answer is legal at this stage:
+
+```json
+{"id": "ru.sent.on-ramp.farewell", "status": "draft", "text": "До свидания!", "gloss": "Goodbye!", "cloze_targets": ["До свидания"],
+ "explanation": "До свидания is what you say when leaving — literally 'until we see each other'. It is not здравствуйте: if your pick was a greeting, you answered the moment you arrive, not the moment you leave.",
+ "sources": ["ru-original"]}
+```
+
+Note what none of the three does: restate the gloss and stop. The gloss says
+*bread*; the explanation says why the answer is bread and which pick would
+be wrong — that is the whole feature.
 
 ## Media: the pack carries 100% of its audio (ADR-0016/0023/0024)
 
@@ -388,7 +505,9 @@ file set the table allows; the CI template enforces the gates.
 `tools/pack-templates/example-pack/` is a **reading example and a `lint`
 starting point, not an installable pack**: manifest, one goal with an
 assessment, one grammar concept, three lexicon entries, one sentence with a
-cloze target, and one unit exercising encounter/recall/cloze/dictation.
+cloze target, and one unit exercising encounter/recall/cloze/dictation. Its
+lexicon and sentence rows carry `explanation` slots (§Explanations) so the
+shape is visible where authors look first.
 Measured at this head: `validate` 0 errors / 0 warnings, `lint` 0 / 0, and
 install-mode `test` fails with `media_manifest_absent` — it has four
 audio-addressable items and no `media/manifest.jsonl`. CI runs `lint` over it,

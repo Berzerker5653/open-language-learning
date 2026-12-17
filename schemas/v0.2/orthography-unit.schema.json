@@ -53,6 +53,11 @@
       "description": "LETTER-UNIT-MODEL-001 rule 4: single glyphs (typically Latin lookalikes: В→B, Н→H, Р→P, С→C, У→Y) that a learner of THIS script will confuse with this letter. Drives confusable-pair discrimination and the sequencing stagger: confusable letters must never be introduced back-to-back."
     },
     "mnemonic": { "type": "string", "description": "Optional memory story shown on introduction." },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "PACK-SPEC-EXPLAIN-001: optional pack-authored explanation for the Explain control — offline, deterministic; wrong-answer feedback is the headline use case. Written in the pack's metalanguage (the learner's language) and kept at or below the learner's current stage: at alphabet stage, anchor sounds in learner-language examples, never target-language reference words the learner cannot read yet. Absent = the app falls back to the item's other authored surfaces. Rules and worked examples: docs/PACK_AUTHORING_CONTRACT.md §Explanations."
+    },
     "teaching_order": { "type": "integer", "minimum": 0 },
     "similar_to": {
       "type": "array",

@@ -15,6 +15,9 @@ reviewer checks the unit against.
 - New grammar concept ids:
 - New sentences (with cloze targets):
 - Kanji/characters (with radicals + mnemonic status):
+- Explanations for this unit's new items (vocabulary/sentence/letter):
+  written at or below the learner's stage — alphabet-stage sound anchors use
+  the learner's own language (docs/PACK_AUTHORING_CONTRACT.md §Explanations):
 - Register / formality constraints:
 
 ## Sources (each must exist in `sources.jsonl`)

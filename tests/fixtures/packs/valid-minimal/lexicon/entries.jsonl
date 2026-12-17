@@ -1,1 +1,1 @@
-{"id":"es.lex.greet.hola","status":"draft","forms":[{"text":"hola","is_primary":true}],"glosses":{"en-US":["hello"]},"sources":["test-source"]}
+{"id":"es.lex.greet.hola","status":"draft","forms":[{"text":"hola","is_primary":true}],"glosses":{"en-US":["hello"]},"explanation":"A greeting you give when you meet someone — not a farewell. If you picked goodbye, you answered the opposite moment.","sources":["test-source"]}

@@ -145,6 +145,13 @@ is refused by the scaffold generator and by `tools/audit_learner_copy.py`
 Unicameral scripts (kana included) carry no `forms` and no case dimension at
 all — hiragana and katakana are parallel sets of entities, not cases.
 
+An optional `explanation` (PACK-SPEC-EXPLAIN-001) carries the letter's
+pack-authored wrong-answer feedback for the Explain control. At alphabet
+stage the sound anchor must be in the learner's own language (х = ch in
+Bach), never a target-language reference word the learner cannot read yet
+(docs/PACK_AUTHORING_CONTRACT.md §Explanations). The same optional field
+exists on sentence rows and kanji rows.
+
 ## Phonology/prosody
 
 Declare features the teaching system may care about:
@@ -186,6 +193,9 @@ Each lexical entry should support:
 - forms;
 - readings;
 - meanings/glosses;
+- optional `explanation` — pack-authored, offline explanation for the Explain
+  control; wrong-answer feedback is the headline use case, written at or below
+  the learner's current stage (docs/PACK_AUTHORING_CONTRACT.md §Explanations);
 - part of speech or language-appropriate category;
 - register;
 - variants;

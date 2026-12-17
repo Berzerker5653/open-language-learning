@@ -81,6 +81,9 @@ Standard: "Language-level (band) coverage" in
 - Assessments: `assessments/definitions.jsonl`.
 - Every content record cites `sources:` ids that exist in `sources.jsonl`.
 - Every third-party or derived asset needs an entry in `licenses.jsonl`.
+- Explanations: optional `explanation` on vocabulary, sentence, and
+  letter/character rows — wrong-answer feedback written at or below the
+  learner's stage (docs/PACK_AUTHORING_CONTRACT.md §Explanations).
 
 IDs follow the content-ID grammar (`domain.kind.topic...`, ≥2 segments;
 see `schemas/v0.2/README.md`). File-local record ids (source/license

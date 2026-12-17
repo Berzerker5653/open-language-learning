@@ -32,6 +32,11 @@
       "items": { "type": "string", "minLength": 1 }
     },
     "mnemonic": { "type": "string", "minLength": 1, "description": "Optional mnemonic story; labelled with its review status in the UI." },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "PACK-SPEC-EXPLAIN-001: optional pack-authored explanation for the Explain control — offline, deterministic; wrong-answer feedback is the headline use case. Written in the pack's metalanguage (the learner's language) and kept at or below the learner's current stage: at alphabet stage, anchor sounds in learner-language examples, never target-language reference words the learner cannot read yet. Absent = the app falls back to the item's other authored surfaces. Rules and worked examples: docs/PACK_AUTHORING_CONTRACT.md §Explanations."
+    },
     "sources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
     "notes": { "type": "string" },
     "generation": { "$ref": "https://openlanguage.invalid/schemas/v0.2/common.schema.json#/$defs/generation" },
