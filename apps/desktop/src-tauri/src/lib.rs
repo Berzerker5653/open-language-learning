@@ -969,13 +969,11 @@ fn lexicon_index(
     let root = data.join("packs").join(pack_id).join(version);
     // Poison tolerance as in `packcache`: a panic in one parse must not take
     // every later lexicon read down with it.
-    let mut cache = LEXICON_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(&root) {
-        return Ok(std::sync::Arc::clone(hit));
-    }
-    let entries = std::sync::Arc::new(parse_lexicon_entries(data, pack_id, version)?);
-    cache.insert(root, std::sync::Arc::clone(&entries));
-    Ok(entries)
+    packcache::cached(&LEXICON_CACHE, &root, || {
+        Ok(std::sync::Arc::new(parse_lexicon_entries(
+            data, pack_id, version,
+        )?))
+    })
 }
 
 /// One read of `lexicon/*.jsonl`, in file-name order. Malformed lines are
@@ -1031,7 +1029,11 @@ pub(crate) struct OrthEntry {
 
 /// Parse an installed pack's `orthography/*.jsonl` units. A pack
 /// without orthography instruction is not an error: empty list.
-fn orth_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<OrthEntry>, String> {
+fn orth_entries(
+    data: &Path,
+    pack_id: &str,
+    version: &str,
+) -> Result<std::sync::Arc<Vec<OrthEntry>>, String> {
     let dir = data
         .join("packs")
         .join(pack_id)
@@ -1039,7 +1041,7 @@ fn orth_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<OrthEnt
         .join("orthography");
     let mut out = Vec::new();
     let Ok(rd) = std::fs::read_dir(&dir) else {
-        return Ok(out);
+        return Ok(std::sync::Arc::new(out));
     };
     let mut files: Vec<_> = rd
         .filter_map(|e| e.ok())
@@ -1057,7 +1059,7 @@ fn orth_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<OrthEnt
                 .filter_map(packrows::orth_entry),
         );
     }
-    Ok(out)
+    Ok(std::sync::Arc::new(out))
 }
 
 /// LETTER-UNIT-MODEL-001 (design authority
@@ -1158,22 +1160,29 @@ pub(crate) struct KanjiEntry {
 
 /// Parse an installed pack's `kanji/entries.jsonl`. A pack without
 /// character instruction is not an error: empty list.
-fn kanji_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<KanjiEntry>, String> {
+fn kanji_entries(
+    data: &Path,
+    pack_id: &str,
+    version: &str,
+) -> Result<std::sync::Arc<Vec<KanjiEntry>>, String> {
     let text = match jsonl_dir_texts(data, pack_id, version, "kanji") {
         Ok(texts) => texts.join("\n"),
         // A pack without character instruction is not an error.
-        Err(_) => return Ok(Vec::new()),
+        Err(_) => return Ok(std::sync::Arc::new(Vec::new())),
     };
-    Ok(packrows::read_jsonl::<packrows::KanjiRow>(&text)
-        .into_iter()
-        .filter_map(packrows::kanji_entry)
-        .collect())
+    Ok(std::sync::Arc::new(
+        packrows::read_jsonl::<packrows::KanjiRow>(&text)
+            .into_iter()
+            .filter_map(packrows::kanji_entry)
+            .collect(),
+    ))
 }
 
 /// A phonological contrast reduced to what the discrimination runner
 /// needs (K-10). Packs declare the contrast set; the engine plays one
 /// member and offers all members as choices. It never interprets the
 /// phonology itself (language neutrality, docs/00).
+#[derive(Clone)]
 pub(crate) struct ContrastEntry {
     pub(crate) id: String,
     pub(crate) description: String,
@@ -1189,6 +1198,7 @@ pub(crate) struct ContrastEntry {
     pub(crate) status: String,
 }
 
+#[derive(Clone)]
 pub(crate) struct ContrastItem {
     pub(crate) text: String,
 }
@@ -1207,16 +1217,18 @@ fn contrast_entries(
     data: &Path,
     pack_id: &str,
     version: &str,
-) -> Result<Vec<ContrastEntry>, String> {
+) -> Result<std::sync::Arc<Vec<ContrastEntry>>, String> {
     let text = match jsonl_dir_texts(data, pack_id, version, "phonology") {
         Ok(texts) => texts.join("\n"),
         // A pack without perceptual training is not an error.
-        Err(_) => return Ok(Vec::new()),
+        Err(_) => return Ok(std::sync::Arc::new(Vec::new())),
     };
-    Ok(packrows::read_jsonl::<packrows::ContrastRow>(&text)
-        .into_iter()
-        .filter_map(packrows::contrast_entry)
-        .collect())
+    Ok(std::sync::Arc::new(
+        packrows::read_jsonl::<packrows::ContrastRow>(&text)
+            .into_iter()
+            .filter_map(packrows::contrast_entry)
+            .collect(),
+    ))
 }
 
 /// K-41: true when any reading in the pack carries a U+0301 combining
@@ -1701,7 +1713,7 @@ fn progression_items(
             .iter()
             .map(|e| e.id.clone())
             .collect();
-        let orth: Vec<OrthEntry> = orth_entries(data, &pack_id, &version)?;
+        let orth = orth_entries(data, &pack_id, &version)?;
         let orth_ids: std::collections::HashSet<String> =
             orth.iter().map(|e| e.id.clone()).collect();
         let contrast_ids: std::collections::HashSet<String> =
@@ -2172,7 +2184,7 @@ fn add_new_item_candidates(
             // K-04: script-instruction units join the new-item stream
             // so a brand-new profile can start learning the alphabet
             // immediately (the zero-knowledge on-ramp).
-            for entry in &orth {
+            for entry in orth.iter() {
                 if locked.contains(&entry.id) {
                     continue;
                 }
@@ -2201,7 +2213,7 @@ fn add_new_item_candidates(
             // ladder position. (The RU content lane now claims all eight
             // shipped contrasts into the on-ramp cyrillic units, so the
             // beginner minimal pairs keep seeding.)
-            for entry in contrast_entries(data, &pack_id, &version)? {
+            for entry in contrast_entries(data, &pack_id, &version)?.iter() {
                 if locked.contains(&entry.id) {
                     continue;
                 }
@@ -2282,7 +2294,7 @@ fn add_new_item_candidates(
             // for both drills (meaning = recall-meaning, reading =
             // orthography-recognition); SRS due reviews then resurface
             // drilled characters through the existing scheduler path.
-            for entry in kanji_entries(data, &pack_id, &version)? {
+            for entry in kanji_entries(data, &pack_id, &version)?.iter() {
                 if locked.contains(&entry.id) {
                     continue;
                 }
@@ -2329,15 +2341,12 @@ fn pack_content_ids(
     version: &str,
 ) -> std::sync::Arc<std::collections::HashSet<String>> {
     let root = data.join("packs").join(pack_id).join(version);
-    let mut cache = PACK_CONTENT_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(&root) {
-        return std::sync::Arc::clone(hit);
-    }
-    let mut ids = std::collections::HashSet::new();
-    collect_content_ids(&root, &mut ids);
-    let ids = std::sync::Arc::new(ids);
-    cache.insert(root, std::sync::Arc::clone(&ids));
-    ids
+    packcache::cached(&PACK_CONTENT_CACHE, &root, || {
+        let mut ids = std::collections::HashSet::new();
+        collect_content_ids(&root, &mut ids);
+        Ok(std::sync::Arc::new(ids))
+    })
+    .expect("the content-id scan skips unreadable files and cannot fail")
 }
 
 /// One depth-first pass over a pack version directory: every `"id"` field
@@ -2881,15 +2890,19 @@ fn build_plan_view(
             }
         }
         if let Ok(entries) = orth_entries(data, &pack_id, &version) {
-            for e in entries {
-                display.entry(e.id).or_insert((e.symbol, None, e.reading));
+            for e in entries.iter() {
+                display
+                    .entry(e.id.clone())
+                    .or_insert((e.symbol.clone(), None, e.reading.clone()));
             }
         }
         if let Ok(entries) = contrast_entries(data, &pack_id, &version) {
-            for e in entries {
-                display
-                    .entry(e.id)
-                    .or_insert((e.items[0].text.clone(), None, e.description));
+            for e in entries.iter() {
+                display.entry(e.id.clone()).or_insert((
+                    e.items[0].text.clone(),
+                    None,
+                    e.description.clone(),
+                ));
             }
         }
         if let Ok(entries) = sentence_entries(data, &pack_id, &version) {
@@ -3516,7 +3529,7 @@ fn capstone_plan_at(
         }
     }
     if let Ok(entries) = orth_entries(data, pack_id, &version) {
-        for e in entries {
+        for e in entries.iter() {
             surface_of
                 .entry(e.id.clone())
                 .or_insert((e.symbol.clone(), Some(e.reading.clone())));
@@ -4399,13 +4412,8 @@ static CLAIM_CACHE: std::sync::LazyLock<
 /// so the install (or the startup prime) pays for it rather than every
 /// Languages visit. Store-backed fields stay outside the memo — see above.
 fn claims_for(root: &Path) -> ContentClaims {
-    let mut cache = CLAIM_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(root) {
-        return hit.clone();
-    }
-    let claims = content_claims(root);
-    cache.insert(root.to_path_buf(), claims.clone());
-    claims
+    packcache::cached(&CLAIM_CACHE, root, || Ok(content_claims(root)))
+        .expect("the claim scan is infallible by signature")
 }
 
 /// The content-derived half of a pack's claim report: every count, posture
@@ -5231,13 +5239,10 @@ static MEDIA_IDS_CACHE: std::sync::LazyLock<
 > = std::sync::LazyLock::new(|| std::sync::Mutex::new(Default::default()));
 
 fn media_ids(pack_dir: &Path) -> std::sync::Arc<std::collections::HashSet<String>> {
-    let mut cache = MEDIA_IDS_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(pack_dir) {
-        return std::sync::Arc::clone(hit);
-    }
-    let ids = std::sync::Arc::new(media_ids_uncached(pack_dir));
-    cache.insert(pack_dir.to_path_buf(), std::sync::Arc::clone(&ids));
-    ids
+    packcache::cached(&MEDIA_IDS_CACHE, pack_dir, || {
+        Ok(std::sync::Arc::new(media_ids_uncached(pack_dir)))
+    })
+    .expect("the media-id scan is infallible by signature")
 }
 
 fn media_ids_uncached(pack_dir: &Path) -> std::collections::HashSet<String> {
@@ -5663,8 +5668,9 @@ fn pronunciation_check_at(
     let contrast = contrast_id_for_unit(&attempt.short_unit).and_then(|cid| {
         contrast_entries(data, &attempt.pack_id, &version)
             .ok()?
-            .into_iter()
+            .iter()
             .find(|e| e.id == cid)
+            .cloned()
     });
     let declared = contrast
         .as_ref()
@@ -6491,13 +6497,11 @@ fn writing_tasks(
     version: &str,
 ) -> Result<std::sync::Arc<Vec<lts_activity::writing::WritingTask>>, String> {
     let root = data.join("packs").join(pack_id).join(version);
-    let mut cache = WRITING_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(&root) {
-        return Ok(std::sync::Arc::clone(hit));
-    }
-    let tasks = std::sync::Arc::new(build_writing_tasks(data, pack_id, version)?);
-    cache.insert(root, std::sync::Arc::clone(&tasks));
-    Ok(tasks)
+    packcache::cached(&WRITING_CACHE, &root, || {
+        Ok(std::sync::Arc::new(build_writing_tasks(
+            data, pack_id, version,
+        )?))
+    })
 }
 
 /// Resolve the profile's active pack, then take the shared target list for it.
@@ -7428,15 +7432,15 @@ fn kanji_list_at(data: &Path, profile_id: &str) -> Result<Vec<KanjiCard>, String
             .map(|r| r.due_at.clone())
     };
     Ok(entries
-        .into_iter()
+        .iter()
         .map(|e| KanjiCard {
             meaning_due: due(&e.id, "recall-meaning"),
             reading_due: due(&e.id, "orthography-recognition"),
-            id: e.id,
-            character: e.character,
-            radicals: e.radicals,
-            mnemonic: e.mnemonic,
-            status: e.status,
+            id: e.id.clone(),
+            character: e.character.clone(),
+            radicals: e.radicals.clone(),
+            mnemonic: e.mnemonic.clone(),
+            status: e.status.clone(),
         })
         .collect())
 }
@@ -7753,7 +7757,11 @@ pub(crate) struct StoryEntry {
     pub(crate) status: String,
 }
 
-fn story_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<StoryEntry>, String> {
+fn story_entries(
+    data: &Path,
+    pack_id: &str,
+    version: &str,
+) -> Result<std::sync::Arc<Vec<StoryEntry>>, String> {
     let dir = data
         .join("packs")
         .join(pack_id)
@@ -7761,7 +7769,7 @@ fn story_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<StoryE
         .join("stories");
     let mut out = Vec::new();
     let Ok(rd) = std::fs::read_dir(&dir) else {
-        return Ok(out); // packs without stories simply offer none
+        return Ok(std::sync::Arc::new(out)); // packs without stories simply offer none
     };
     let mut files: Vec<_> = rd
         .filter_map(|e| e.ok())
@@ -7784,7 +7792,7 @@ fn story_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<StoryE
             out.push(entry);
         }
     }
-    Ok(out)
+    Ok(std::sync::Arc::new(out))
 }
 
 #[derive(Serialize)]
@@ -7809,13 +7817,13 @@ fn story_list_at(data: &Path, profile_id: &str) -> Result<Vec<StorySummary>, Str
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
         .ok_or("pack not installed")?;
     Ok(story_entries(data, pack_id, &version)?
-        .into_iter()
+        .iter()
         .map(|s| StorySummary {
             sentence_count: s.sentences.len(),
-            id: s.id,
-            title: s.title,
-            description: s.description,
-            status: s.status,
+            id: s.id.clone(),
+            title: s.title.clone(),
+            description: s.description.clone(),
+            status: s.status.clone(),
         })
         .collect())
 }
@@ -8078,8 +8086,9 @@ fn story_view_at(data: &Path, profile_id: &str, story_id: &str) -> Result<StoryV
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
         .ok_or("pack not installed")?;
     let story = story_entries(data, pack_id, &version)?
-        .into_iter()
+        .iter()
         .find(|s| s.id == story_id)
+        .cloned()
         .ok_or("unknown story")?;
     let sentences = sentence_entries(data, pack_id, &version)?;
     let lex = lexicon_entries(data, pack_id, &version).unwrap_or_default();
@@ -9699,9 +9708,9 @@ fn establish_kana_literacy(
     now_secs: u64,
 ) -> Result<(), String> {
     let kana: Vec<String> = orth_entries(data, pack_id, version)?
-        .into_iter()
+        .iter()
         .filter(|e| is_kana_script(&e.symbol))
-        .map(|e| e.id)
+        .map(|e| e.id.clone())
         .collect();
     if kana.is_empty() {
         return Ok(());
@@ -10132,7 +10141,11 @@ pub(crate) struct GrammarEntry {
 
 /// Every `grammar/concepts.jsonl` row of an installed pack. A pack without a
 /// grammar directory is not an error: it declares none.
-fn grammar_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<GrammarEntry>, String> {
+fn grammar_entries(
+    data: &Path,
+    pack_id: &str,
+    version: &str,
+) -> Result<std::sync::Arc<Vec<GrammarEntry>>, String> {
     let text = jsonl_dir_texts(data, pack_id, version, "grammar")?.join("\n");
     let mut out = Vec::new();
     for line in text.lines() {
@@ -10143,7 +10156,7 @@ fn grammar_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<Gram
             out.push(row);
         }
     }
-    Ok(out)
+    Ok(std::sync::Arc::new(out))
 }
 
 /// R11: one content record as the learner is shown it — the material itself,
@@ -10564,52 +10577,45 @@ static ASSESSMENT_CACHE: std::sync::LazyLock<
 /// Every unit the pack declares, in file-name order. A malformed unit is
 /// skipped rather than failing the whole plan, as it always was.
 fn pack_units(root: &Path) -> std::sync::Arc<Vec<PackUnit>> {
-    let mut cache = UNIT_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(root) {
-        return std::sync::Arc::clone(hit);
-    }
-    let mut units: Vec<PackUnit> = Vec::new();
-    let units_dir = root.join("curriculum/units");
-    if let Ok(rd) = std::fs::read_dir(&units_dir) {
-        let mut paths: Vec<_> = rd.filter_map(|e| e.ok().map(|e| e.path())).collect();
-        paths.sort();
-        for p in paths {
-            if p.extension().and_then(|e| e.to_str()) != Some("yaml") {
-                continue;
-            }
-            let Ok(t) = std::fs::read_to_string(&p) else {
-                continue;
-            };
-            if let Ok(u) = serde_yaml::from_str::<PackUnit>(&t) {
-                units.push(u);
+    packcache::cached(&UNIT_CACHE, root, || {
+        let mut units: Vec<PackUnit> = Vec::new();
+        let units_dir = root.join("curriculum/units");
+        if let Ok(rd) = std::fs::read_dir(&units_dir) {
+            let mut paths: Vec<_> = rd.filter_map(|e| e.ok().map(|e| e.path())).collect();
+            paths.sort();
+            for p in paths {
+                if p.extension().and_then(|e| e.to_str()) != Some("yaml") {
+                    continue;
+                }
+                let Ok(t) = std::fs::read_to_string(&p) else {
+                    continue;
+                };
+                if let Ok(u) = serde_yaml::from_str::<PackUnit>(&t) {
+                    units.push(u);
+                }
             }
         }
-    }
-    let units = std::sync::Arc::new(units);
-    cache.insert(root.to_path_buf(), std::sync::Arc::clone(&units));
-    units
+        Ok(std::sync::Arc::new(units))
+    })
+    .expect("the unit scan skips malformed files and cannot fail")
 }
 
 /// The pack's declared assessments. A malformed definition is still an error
 /// for the caller — and is never cached, so a repaired pack is readable next
 /// time.
 fn pack_assessments(root: &Path) -> Result<std::sync::Arc<Vec<PackAssessment>>, String> {
-    let mut cache = ASSESSMENT_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(root) {
-        return Ok(std::sync::Arc::clone(hit));
-    }
-    let text =
-        std::fs::read_to_string(root.join("assessments/definitions.jsonl")).unwrap_or_default();
-    let mut assessments: Vec<PackAssessment> = Vec::new();
-    for line in text.lines() {
-        if line.trim().is_empty() {
-            continue;
+    packcache::cached(&ASSESSMENT_CACHE, root, || {
+        let text =
+            std::fs::read_to_string(root.join("assessments/definitions.jsonl")).unwrap_or_default();
+        let mut assessments: Vec<PackAssessment> = Vec::new();
+        for line in text.lines() {
+            if line.trim().is_empty() {
+                continue;
+            }
+            assessments.push(serde_json::from_str(line).map_err(|e| format!("assessment: {e}"))?);
         }
-        assessments.push(serde_json::from_str(line).map_err(|e| format!("assessment: {e}"))?);
-    }
-    let assessments = std::sync::Arc::new(assessments);
-    cache.insert(root.to_path_buf(), std::sync::Arc::clone(&assessments));
-    Ok(assessments)
+        Ok(std::sync::Arc::new(assessments))
+    })
 }
 
 /// U05: one pass over the active pack's declared assessments that both plans
@@ -11376,38 +11382,34 @@ fn writing_lexicon_at(
     script: WritingScript,
 ) -> Result<std::sync::Arc<WritingLexicon>, String> {
     let root = data.join("packs").join(pack_id).join(version);
-    let mut cache = WRITING_LEX_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(&root) {
-        return Ok(std::sync::Arc::clone(hit));
-    }
-    let text = lexicon_texts(data, pack_id, version)?.join("\n");
-    let mut lex = WritingLexicon {
-        forms: Default::default(),
-        by_item: Default::default(),
-    };
-    for row in packrows::read_jsonl::<packrows::LexRow>(&text) {
-        let Some(id) = row.id else {
-            continue;
+    packcache::cached(&WRITING_LEX_CACHE, &root, || {
+        let text = lexicon_texts(data, pack_id, version)?.join("\n");
+        let mut lex = WritingLexicon {
+            forms: Default::default(),
+            by_item: Default::default(),
         };
-        if lts_domain::ContentId::parse(&id).is_err() {
-            continue;
-        }
-        let mut accepted = Vec::new();
-        for f in &row.forms {
-            let Some(t) = f.text.as_deref().filter(|t| !t.is_empty()) else {
+        for row in packrows::read_jsonl::<packrows::LexRow>(&text) {
+            let Some(id) = row.id else {
                 continue;
             };
-            let norm = normalize_writing_token(script, t);
-            lex.forms.insert(norm.clone());
-            accepted.push(norm);
+            if lts_domain::ContentId::parse(&id).is_err() {
+                continue;
+            }
+            let mut accepted = Vec::new();
+            for f in &row.forms {
+                let Some(t) = f.text.as_deref().filter(|t| !t.is_empty()) else {
+                    continue;
+                };
+                let norm = normalize_writing_token(script, t);
+                lex.forms.insert(norm.clone());
+                accepted.push(norm);
+            }
+            if !accepted.is_empty() {
+                lex.by_item.insert(id, accepted);
+            }
         }
-        if !accepted.is_empty() {
-            lex.by_item.insert(id, accepted);
-        }
-    }
-    let lex = std::sync::Arc::new(lex);
-    cache.insert(root, std::sync::Arc::clone(&lex));
-    Ok(lex)
+        Ok(std::sync::Arc::new(lex))
+    })
 }
 
 fn writing_prompt_at(
@@ -21354,7 +21356,7 @@ transfer_variants:
         assert!(!stories.is_empty(), "the reference pack must ship stories");
 
         let mut report: Vec<String> = Vec::new();
-        for story in &stories {
+        for story in stories.iter() {
             for sid in &story.sentences {
                 let Some(sent) = sentences.iter().find(|e| e.id == *sid) else {
                     continue;

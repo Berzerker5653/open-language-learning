@@ -41,21 +41,36 @@ pub fn warm(root: &Path) {
     let _ = entry(root);
 }
 
-fn entry(root: &Path) -> Result<Entry, String> {
-    // Poison tolerance: a panic inside a loader must not take every later pack
-    // read down with it. Entries are inserted whole, so the map is never left
-    // half-updated. Load failures are deliberately not cached: a missing or
-    // half-installed pack is something the caller can repair and retry.
-    let mut cache = CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(root) {
+/// The one home of the process-wide memo pattern (REFACTOR-RUST-INFRA-001
+/// S3): lock, check, compute under the lock, insert whole, return. Poison
+/// tolerance: a panic inside a loader must not take every later read down
+/// with it. Entries are inserted whole, so the map is never left
+/// half-updated. Load failures are deliberately NOT cached: a missing or
+/// half-installed pack is something the caller can repair and retry, and a
+/// cached empty answer would hide that. Infallible loaders wrap their value
+/// in `Ok` and `expect` the never-firing error.
+pub(crate) fn cached<T: Clone>(
+    cache: &Mutex<HashMap<PathBuf, T>>,
+    root: &Path,
+    load: impl FnOnce() -> Result<T, String>,
+) -> Result<T, String> {
+    let mut guard = cache.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(hit) = guard.get(root) {
         return Ok(hit.clone());
     }
-    let pack = Arc::new(lts_langpack::Pack::load_dir(root).map_err(|e| format!("pack load: {e}"))?);
-    let runtime =
-        Arc::new(ActivityRuntime::from_pack(&pack).map_err(|e| format!("activity load: {e}"))?);
-    let entry = (Arc::clone(&pack), Arc::clone(&runtime));
-    cache.insert(root.to_path_buf(), entry.clone());
-    Ok(entry)
+    let value = load()?;
+    guard.insert(root.to_path_buf(), value.clone());
+    Ok(value)
+}
+
+fn entry(root: &Path) -> Result<Entry, String> {
+    cached(&CACHE, root, || {
+        let pack =
+            Arc::new(lts_langpack::Pack::load_dir(root).map_err(|e| format!("pack load: {e}"))?);
+        let runtime =
+            Arc::new(ActivityRuntime::from_pack(&pack).map_err(|e| format!("activity load: {e}"))?);
+        Ok((Arc::clone(&pack), Arc::clone(&runtime)))
+    })
 }
 
 #[cfg(test)]
@@ -138,5 +153,23 @@ mod tests {
             pack(&missing).is_err(),
             "and retrying the prime changes nothing"
         );
+    }
+
+    /// The generalized helper's own contract — the invariant every migrated
+    /// cache inherits from `entry()`: a failed load leaves nothing behind,
+    /// and a repeated key is served one shared value without re-running
+    /// the load.
+    #[test]
+    fn cached_never_caches_a_failure_and_shares_hits() {
+        let cache: Mutex<HashMap<PathBuf, Arc<u32>>> = Mutex::new(HashMap::new());
+        let root = Path::new("/never-created/immutable-key");
+        assert!(cached(&cache, root, || Err("load failed".to_string())).is_err());
+        assert!(
+            cache.lock().unwrap().is_empty(),
+            "a failed load leaves nothing cached"
+        );
+        let first = cached(&cache, root, || Ok(Arc::new(7))).unwrap();
+        let second = cached(&cache, root, || panic!("a hit must not re-run the load")).unwrap();
+        assert!(Arc::ptr_eq(&first, &second), "one shared value per root");
     }
 }

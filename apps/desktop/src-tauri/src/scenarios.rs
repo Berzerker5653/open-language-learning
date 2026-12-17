@@ -487,13 +487,10 @@ static COPY_CACHE: std::sync::LazyLock<
 > = std::sync::LazyLock::new(|| std::sync::Mutex::new(HashMap::new()));
 
 fn copy_index(root: &Path) -> std::sync::Arc<PackCopyIndex> {
-    let mut cache = COPY_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(root) {
-        return std::sync::Arc::clone(hit);
-    }
-    let idx = std::sync::Arc::new(PackCopyIndex::load(root));
-    cache.insert(root.to_path_buf(), std::sync::Arc::clone(&idx));
-    idx
+    crate::packcache::cached(&COPY_CACHE, root, || {
+        Ok(std::sync::Arc::new(PackCopyIndex::load(root)))
+    })
+    .expect("the copy-index load never fails (documented module contract)")
 }
 
 /// The goal-graph facts the readiness tier is derived from. Split out from

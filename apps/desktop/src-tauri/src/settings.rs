@@ -662,22 +662,19 @@ pub(crate) static PACK_GOALS_CACHE: std::sync::LazyLock<
 > = std::sync::LazyLock::new(|| std::sync::Mutex::new(Default::default()));
 
 pub(crate) fn pack_goals(root: &Path) -> std::sync::Arc<Vec<PackGoal>> {
-    let mut cache = PACK_GOALS_CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(hit) = cache.get(root) {
-        return std::sync::Arc::clone(hit);
-    }
-    let mut goals: Vec<PackGoal> = Vec::new();
-    for path in pack_goal_files(root) {
-        let Ok(text) = std::fs::read_to_string(&path) else {
-            continue;
-        };
-        if let Ok(doc) = serde_yaml::from_str::<PackGoals>(&text) {
-            goals.extend(doc.goals);
+    crate::packcache::cached(&PACK_GOALS_CACHE, root, || {
+        let mut goals: Vec<PackGoal> = Vec::new();
+        for path in pack_goal_files(root) {
+            let Ok(text) = std::fs::read_to_string(&path) else {
+                continue;
+            };
+            if let Ok(doc) = serde_yaml::from_str::<PackGoals>(&text) {
+                goals.extend(doc.goals);
+            }
         }
-    }
-    let goals = std::sync::Arc::new(goals);
-    cache.insert(root.to_path_buf(), std::sync::Arc::clone(&goals));
-    goals
+        Ok(std::sync::Arc::new(goals))
+    })
+    .expect("the goal scan skips malformed files and cannot fail")
 }
 
 #[cfg(test)]
