@@ -1,0 +1,90 @@
+SPLIT-REACT-SURFACES-001-B (review §5 phase 2, route view map) — slice-b run log
+Board t_3b6624fa, run 660. Base e0e5c633 (001A close). Ledger open 1cb96c1d.
+
+== Step 1 — shared-block extraction by MEASUREMENT (card step 1) ==
+
+The card's placeholder names (AudioNotice / recordOn) returned ZERO hits at
+base (re-verified this run). The real copy-pasted shapes, measured inside the
+route-ternary region (base 2521-3269; re-measured post-fold 2509-3215):
+
+  shape                                            count  sites
+  {audioMsg && <p role="status" className=notice>}  3     pronunciation 2531,
+                                                           dictation 2566,
+                                                           free-speaking 2593
+  onRecord={() => { captureRouteRef.current = R;          4     2546 / 2579 /
+                   recordAttempt(); }}                            2604 / 3165
+  capture prop bundle (recording/hasAttempt/             4     the 3 panels +
+    onRecord/onStop/onPlayAttempt)                            practice 3163
+  nav Practice-tab 11-term route === … || … chain        1     2452-2466
+
+Folded (recorded in the contract's phase-2 run log):
+  - record closures + prop bundle -> app/capture-wiring.ts: new exported
+    CaptureRoute type, recordOn(route) closure factory, captureAttemptProps(route)
+    returning the 5-prop bundle. The route stamp now rides inside the module
+    that OWNS captureRouteRef. deps gained one read field (recording: boolean).
+  - notice block + nav route set -> NEW app/route-chrome.tsx: AudioNotice({message})
+    renders the pinned role="status" className="notice" paragraph (falsy message
+    -> null, same output as the old `audioMsg &&` guard); PRACTICE_MODE_ROUTES
+    Set (the 11 routes behind the Practice tab).
+  - 4 sites now spread {...captureAttemptProps("<route>")}; shadowing NOT folded
+    (measured different shape: passes audioMsg/recording/attemptUrl as panel
+    props, bare onRecord=recordAttempt with no route stamp, if-form onPlayAttempt).
+
+Allowed deviation (recorded): the 3 panels' ternary-form onPlayAttempt
+(`attemptUrl && playBlobUrl(...)`) normalizes to the practice arm's if-form
+inside captureAttemptProps — React ignores handler return values, rendered
+output unchanged.
+
+== Step 2 — route ternary -> renderRoute() switch (card step 2) ==
+
+Mechanical transform (committed runner: /home/hunter/.hermes/cache/scratch/
+lts-001b-switch.py; generate-never-hand-transcribe per APP-SPLIT-003):
+  - re-found the ternary bounds in the CURRENT (post-fold) App.tsx;
+  - parsed 14 route arms (hub + 13 `) : route === "x" ? (` separators) + 4
+    state arms (practiceTarget&&practiceTask / sessionBridge / practiceTarget /
+    Home fallback) at the exact 6-space separator indent — every boundary
+    asserted (17 separators, 13 route, arm-order label list, state order);
+  - moved each arm body VERBATIM into `case "x": return (<body>);` / sequential
+    `if` returns, preserving ternary order: the 14 route arms keep precedence
+    over the state arms exactly as the ternary ordered them;
+  - inserted `function renderRoute()` immediately before App's JSX return and
+    replaced the whole region with `{renderRoute()}` (same DOM position — after
+    SessionChrome, before HistoryExitAsk).
+  - route "practice" has NO route arm and falls through to the state arms (the
+    Today tab), exactly as before.
+
+Transform bug caught + repaired in-run: the first emitter swallowed the NEXT
+separator line into each arm body (off-by-one on the body end bound). Detected
+by tsc (TS1005 at every `case`), repaired by dropping the 17 stray 6-space
+`) : ` lines inside renderRoute (asserted count 17; the 3 legitimate
+`) : null}` JSX lines outside the function were left untouched). prettier
+re-indented afterwards. Final structure verified by eye: switch cases + the
+3 `if` state arms + Home fallback; call site `{renderRoute()}` in place.
+
+Per-route wrapper modules: DELIBERATELY deferred to 001-C (rationale in the
+contract) — each arm reads 5-50 App-local bindings; wrapper modules this run
+would mean 14 new pass-through Deps interfaces, the exact proliferation review
+§5 complains about. 001-C's slice hooks (which OWN state) are the right home
+for per-route module boundaries.
+
+== Line counts ==
+  App.tsx            3,297 -> 3,296 (fold -53, switch +~52: net -1; the win is
+                                structural — nested ternary -> named switch)
+  capture-wiring.ts    734 ->   768 (+recordOn/captureAttemptProps/CaptureRoute)
+  route-chrome.tsx       — ->    36 (new shared wrapper module)
+
+== Gates (FE lane tier, re-run at final tree state) ==
+  npx tsc --noEmit                         exit 0
+  npx vitest run                           88 files / 756 tests passed (0 fail)
+  npx prettier --check (touched + ledger)  clean
+  npx eslint --max-warnings 0 (touched)    exit 0
+  validate_handoff --require-explicit-ledger-records  PASSED (14657 data files;
+    the single WARN — STORY-LISTEN-001 optional-task ledger — is pre-existing,
+    not this lane's)
+
+Sibling WIP in the tree (NOT touched, NOT staged — shared-tree rule):
+scripts/ux-live-walk.py, state/evidence/WORD-TIMING-001/* (two modified jsonl),
+state/evidence/ADVERSARIAL-UX-2026-12-15/ + ADVERSARIAL-UX-2026-12-16/
+(untracked dirs). Staged paths for this lane:
+apps/desktop/src/App.tsx, apps/desktop/src/app/capture-wiring.ts,
+apps/desktop/src/app/route-chrome.tsx.

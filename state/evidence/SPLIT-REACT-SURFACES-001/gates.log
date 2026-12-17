@@ -38,3 +38,42 @@ modified jsonl), state/evidence/ADVERSARIAL-UX-2026-12-15/ +
 ADVERSARIAL-UX-2026-12-16/ (untracked dirs). Staged paths for this lane:
 apps/desktop/src/home.tsx, apps/desktop/src/path-view.tsx,
 apps/desktop/src/goal-map.tsx, apps/desktop/src/progress-feel.test.tsx.
+
+================================================================================
+SPLIT-REACT-SURFACES-001 slice 001-B (review §5 phase 2) — gates (FE lane tier)
+Board: lts / t_3b6624fa, run 660. Base e0e5c633; ledger open 1cb96c1d.
+Tree state at the code commit. Section appended — the 001A record above is
+untouched.
+
+Gates at the FINAL tree state (after the renderRoute() switch + prettier):
+
+1. npx tsc --noEmit (apps/desktop)            -> exit 0 (re-measured WITHOUT
+   pipes at the final state: exit 0, zero error lines — the pipe-exit trap
+   above does not apply to this measurement)
+2. npx vitest run (apps/desktop, full suite)  -> exit 0
+   Test Files  88 passed (88)   [57 *.test.tsx + 31 journeys]
+   Tests       756 passed (756)   — same totals as the 001A base: zero
+   regressions; rendered output stays pinned (a11y + session-chrome +
+   journeys all green through the ternary->switch conversion)
+3. npx prettier --check (touched: App.tsx, capture-wiring.ts, route-chrome.tsx
+   + ledger md: notes, KANBAN)                -> "All matched files use
+   Prettier code style!" on both runs
+4. npx eslint --max-warnings 0 (3 touched files) -> exit 0 (re-measured
+   without pipes: exit 0, zero error lines)
+5. validate_handoff --require-explicit-ledger-records -> PASSED (14657 data
+   files checked; the single WARN — STORY-LISTEN-001 optional task lacking an
+   explicit ledger record — is pre-existing and not this lane's)
+
+No byte-identity proof applies to this slice: the card explicitly classes 001-B
+as NOT a pure move (per-route wrappers may restructure props; rendered output
+stays pinned). The safety net is the pinned test surface: full vitest 756/756.
+
+Transform record + the caught-and-repaired emitter off-by-one + the measured
+shared-block table: state/evidence/SPLIT-REACT-SURFACES-001/slice-b.log.
+Contract: state/notes/SPLIT-REACT-SURFACES-001.md (phase-2 run log).
+
+Sibling WIP at THIS run (NOT touched, NOT staged): scripts/ux-live-walk.py,
+state/evidence/WORD-TIMING-001/* (two modified jsonl), state/evidence/
+ADVERSARIAL-UX-2026-12-15/ + ADVERSARIAL-UX-2026-12-16/ (untracked dirs).
+Staged paths for this lane: apps/desktop/src/App.tsx,
+apps/desktop/src/app/capture-wiring.ts, apps/desktop/src/app/route-chrome.tsx.

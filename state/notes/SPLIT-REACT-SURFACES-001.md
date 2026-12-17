@@ -117,7 +117,7 @@ own base.
 ### Measured baseline at e0e5c633 (re-measured; supersedes the card line refs)
 
 - App.tsx: 3,297 lines. Route ternary region: 2521 (`{route === "hub" ? (`)
-  through 3269 (closing `      )}`). 13 route arms in ternary order: hub 2521,
+  through 3269 (closing `      )}`). 14 route arms in ternary order: hub 2521,
   pronunciation 2529, dictation 2564, free-speaking 2591, free-writing 2613,
   shadowing 2627, reading 2652, words 2676, placement 2722, kanji 2775,
   progress 2842, writing 2891, scenarios 2943, settings 2960. State arms:
@@ -162,13 +162,13 @@ own base.
    `PRACTICE_MODE_ROUTES` (the 11-route Set behind the Practice nav tab).
 3. **Ternary → `renderRoute()` switch** (the card's "or switch" branch): a
    `function renderRoute()` declared inside App before the JSX return,
-   `switch (route)` for the 13 route arms (arm bodies moved VERBATIM), then
+   `switch (route)` for the 14 route arms (arm bodies moved VERBATIM), then
    the 4 state arms as sequential `if` returns preserving ternary order —
    route arms keep precedence over the state arms exactly as the ternary
    ordered them, so rendered output is pinned by a11y/session-chrome tests +
    journeys. Call site: `{renderRoute()}`.
    **Per-route wrapper modules deferred, deliberately:** each arm reads 5-50
-   App-local bindings; wrapper modules this run would mean 13 new Deps
+   App-local bindings; wrapper modules this run would mean 14 new Deps
    interfaces — the exact pass-through proliferation review §5 complains
    about. 001-C's slice hooks (which OWN state) are the right home for
    per-route module boundaries; building throwaway prop plumbing now would
@@ -210,6 +210,30 @@ their surfaces. 001-C DEPENDS ON 001-B (both touch App.tsx + capture-wiring.ts
 4. `npx eslint` on the touched files
 5. `python3 state/evidence/SPLIT-REACT-SURFACES-001/verify_pure_move.py <base-sha>` → exit 0
 6. `python3 tools/validate_handoff.py --require-explicit-ledger-records` → exit 0
+
+## Close record (001-B — 2026-12-17, board t_3b6624fa, run 660)
+
+Shipped: open `1cb96c1d`, code `c1a28742`. Shared blocks extracted BY
+MEASUREMENT (notice block ×3 + record closures ×4 + capture prop bundle ×4
+sites + nav 11-term route chain ×1) into capture-wiring.ts (`CaptureRoute` /
+`recordOn` / `captureAttemptProps`; deps +1 read field `recording`) + new
+`app/route-chrome.tsx` (`AudioNotice` / `PRACTICE_MODE_ROUTES`). Route ternary
+(2521-3269 at base: 14 route arms + 4 state arms) → `renderRoute()` switch —
+bodies moved verbatim by the mechanical runner, ternary order preserved, call
+site at the same DOM position. Per-route wrapper modules deliberately deferred
+to 001-C (rationale in the phase-2 run log above). NOT a pure move (card-
+classified): rendered output stays pinned — vitest 88 files / 756 tests green
+(base totals, zero regressions), tsc --noEmit + eslint --max-warnings 0 +
+prettier green at the final tree state (re-measured without pipes). Evidence:
+`state/evidence/SPLIT-REACT-SURFACES-001/slice-b.log` + `gates.log`.
+Corrections recorded in-run: route-arm count is 14 (hub + 13 separators), not
+13 as first drafted; the transform emitter's off-by-one (each arm body
+swallowed the next separator) was caught by tsc at emission and repaired with
+an asserted 17-line drop (slice-b.log).
+
+Ladder continues: 001-C (slice hooks — board `t_c32d4ce1`, depends on this
+card; same App.tsx/capture-wiring file set). Planner pairs
+REVIEW-SPLIT-REACT-SURFACES-001-B per the two-axis pattern.
 
 ## Resume recipe (if a run dies mid-carve)
 
