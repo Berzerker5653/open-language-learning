@@ -61,3 +61,89 @@ stream==memory).
 
 Cargo changes: apps/desktop/src-tauri/Cargo.toml +1 dep (lts-security.workspace,
 the verify.rs re-export target); Cargo.lock +1 line (same dependency edge).
+
+================================================================================
+REFACTOR-RUST-INFRA-001 — slice S2 (packrows.rs: read_jsonl + typed row structs)
+Board: lts / t_7bb492c0 (run 664 authored the diff, iteration budget exhausted
+pre-commit; run 665 re-measured, verified, gated, closed) | 2026-12-17
+Base 5c3d28ef | code 83bde006 | close: this commit
+Lane: desktop Rust shared-infra dedup (review §2), S2.
+Shared tree respected: first action `git log --oneline -5 && git status
+--short`; explicit-path staging only; sibling WIP (scripts/ux-live-walk.py,
+WORD-TIMING evidence, ADVERSARIAL-UX dirs) never staged or touched.
+
+Scope measurement corrections (measurement wins; recorded in the notes file):
+- Review §2's "13 hand-written serde_json::Value extractors" measured as 19
+  lenient reader sites at the base (16 lib.rs + 3 scenarios.rs
+  PackCopyIndex.load — the scenarios 3 re-verified independently at close:
+  three from_str::<Value> loops + the gloss_label Value signature).
+- orth_entries measured 95 lines (1191-1285), not 103.
+- StoryEntry's reader is YAML (stories/*.yaml, serde_yaml::Value), not JSONL
+  — typed via StoryRow + serde_yaml::from_str, the one non-JSONL member.
+- 3 strict fail-closed readers ruled out of scope (they map_err/ok_or into
+  user-visible errors, they never skip-malformed): "bad contrasts.jsonl" (x2),
+  "contrast missing id" (x2), "bad sentences entries" (x1) — they remain by
+  design at lib.rs ~5952/6626/6858 at the code commit.
+
+Gates (all at the code commit 83bde006):
+1. cargo fmt --all --check — PASS
+2. cargo clippy -p lts-desktop --all-targets -- -D warnings — PASS (0 warnings)
+3. cargo test --workspace — detached systemd-run unit lts-s2-gate-workspace,
+   S2_WS_EXIT: 0; 661 passed / 0 failed / 3 ignored — totals IDENTICAL to the
+   S1 workspace baseline (pure refactor: no net test change; the pick_reading
+   test adapted in place). The 3 ignores verified by name as the
+   pre-existing ones (packs pinned-catalog download ~634 MB;
+   pack_update_timing ~318 MB network archive; controller probe). Zero
+   FAILED/panicked lines. The lenient-parse tests — the slice's semantic
+   spec — all green.
+   Run hygiene: run 664 left TWO concurrent cargo test runs orphaned on this
+   tree (forbidden pattern — the test-execution phase is not serialized
+   across processes); run 665 killed both and re-ran the suite alone.
+4. validate_handoff --require-explicit-ledger-records — PASSED (14,657 data
+   files; run at the close tree, exit 0; warnings are the pre-existing
+   categories: optional-task records + the standing scope warning).
+
+Duplication tallies (before = base 5c3d28ef, after = code 83bde006):
+- lenient hand-written Value-extractor sites (lib.rs + scenarios.rs):
+  19 -> 0. After-state verification (exact commands):
+  * scenarios.rs: grep -c 'serde_json::Value' = 0 — the jsonl_lines helper
+    deleted; PackCopyIndex.load + gloss_label typed via LexRow / OrthRow /
+    GrammarEntry.
+  * lib.rs: grep -n 'serde_json::Value' = 13 mentions, fully accounted —
+    2 settings Null constructors (set_microphone_device_at:1384 /
+    set_playback_device_at:1432; S4 slice territory — settings writes, not
+    content extractors), the 3 strict fail-closed readers above (out of
+    scope by measurement), 8 mod-tests fixture helpers (mod tests starts
+    lib.rs:12615; hits at 16877, 17235, 17257, 17280, 17325, 19219, 19346,
+    20864).
+  * packrows.rs: 1 mention (the module doc comment naming the old pattern).
+  => hand-written lenient extractors in non-test code: ZERO.
+- read_jsonl<T: DeserializeOwned> definitions: 0 -> 1 (packrows.rs:39 — the
+  single lenient-parse contract: a line that is not valid JSON or not valid
+  T is skipped; one bad line never fails a sharded pack file read).
+- typed row shapes with per-field #[serde(default)]: 0 -> 20 (FormRow,
+  ReadingRow, SlotRow, LexRow, OrthFormRow, OrthRow, KanjiRow,
+  ContrastItemRow, ProductionRow, ContrastRow, SentenceRow, StoryRow, IdRow,
+  GoalIdRow, MediaManifestRow, ClaimRow, SourceRow, SourceLicenseRow,
+  SourceAccessRow, SourceUseRow).
+- row->entry conversions carrying the audited per-field fallbacks: 0 -> 7
+  (lex_entry, orth_entry, kanji_entry, contrast_entry, sentence_entry,
+  story_entry, source_claim) + typed pick_reading + lex_first_gloss helper.
+
+Fallback audit (the card's list, verified against packrows.rs):
+- status defaults "draft" where the extractor defaulted it (lex/orth/
+  contrast/sentence/story); kanji status REQUIRED — a missing one skips the
+  row (unchanged semantics).
+- sound falls back to reading (orth_entry, empty-filtered before fallback —
+  as before).
+- empty-string filters stay exactly where they were: orth symbol/reading
+  required non-empty; sentence text required but NOT empty-filtered; cloze
+  targets keep empty strings; writing-prompt gloss unfiltered; contrast
+  items need >=2 non-empty member texts.
+- ContentId::parse gating on every id-carrying family unchanged (malformed
+  id -> row skipped, as before).
+
+Result: slice S2 closed at code 83bde006. Ladder handoff: S3 cached<T>(cache,
+root, load) generalizing packcache.rs::entry() (never-cache-failures
+invariant; its test is the spec) + Arc-returning orth/kanji/contrast/
+story/grammar loaders, per the resume recipe in the notes file.

@@ -5588,14 +5588,15 @@
     },
     "REFACTOR-RUST-INFRA-001": {
       "status": "done",
-      "attempts": 1,
-      "updated": "2026-12-16",
-      "notes": "CLOSED 2026-12-16 (board t_3158fdc8, run 658); code d2203df0, ledger open 27dcfb8d. S1 (SECURITY-HYGIENE) of the review §2 ladder shipped as a proven move: netfetch.rs (CANCELLED + redirects(0) agent + next_hop/checked_start/url_policy + fetch_capped/read_capped + MAX_REDIRECT_HOPS carved from packs.rs; hosts parameterized, empty list = https-only; suffix-aware matching with dot-boundary lookalike guard covers the measured huggingface.co -> us.aws.cdn.hf.co xet-bridge CDN chain) + verify.rs (is_sha256_hex canonical lowercase — closes the packs-validate/models-verify case split where an uppercase pin could validate then never match; stream_sha256/hash_matches moved from models.rs; hex_sha256 RE-EXPORTED from lts_security::digests after measuring a third byte-identical copy there — review counted two, measurement wins, contract decision #3 amended). models.rs refresh_remote_catalog + stream_download gained the per-hop redirect policy they never had (ureq 2.12.1 default redirects:5 hole closed; MODEL_CATALOG_HOSTS pinned to the compile-time constant with a sync test); user-visible error strings byte-identical (TS pins 'install cancelled' / 'catalog fetch failed'). Gates: fmt --check / check (0 warnings) / clippy -D warnings / test -p lts-desktop 285-0-2 (ignores pre-existing) / test --workspace 69 binaries 661-0-3 (sibling baseline 654 + 7 new = exact). Ladder continues: planner to stock the S2 card (read_jsonl<T: DeserializeOwned> + typed entry structs) per the resume recipe in state/notes/REFACTOR-RUST-INFRA-001.md — line refs re-measure at that run's base.",
+      "attempts": 2,
+      "updated": "2026-12-17",
+      "notes": "CLOSED 2026-12-17 (board t_7bb492c0, runs 664-665); code 83bde006. S2 of the review §2 ladder shipped as a proven pure move: packrows.rs — one read_jsonl<T: DeserializeOwned> lenient-parse contract + 20 typed row shapes with per-field #[serde(default)] + 7 audited row->entry conversions (status defaults draft, kanji status required, sound falls back to reading, empty-string filters kept/added exactly, sentence text/cloze targets/writing gloss unfiltered) + typed pick_reading. The 19 lenient serde_json::Value extractor sites (16 lib.rs + 3 scenarios.rs PackCopyIndex.load; the review counted 13) all migrated — after-state: zero hand-written lenient extractors in non-test code (remaining lib.rs Value mentions fully accounted: 2 settings Null constructors [S4 territory], 3 strict fail-closed readers ruled out of scope by measurement, 8 mod-tests fixtures). StoryEntry's reader is YAML (stories/*.yaml) — typed via StoryRow + serde_yaml::from_str, the one non-JSONL member. orth_entries measured 95 lines (1191-1285), not 103. Lenient-parse tests are the spec and stayed green: workspace 661/0/3 identical to the S1 baseline; ignores pre-existing (verified by name). Gates: fmt --check / clippy -p lts-desktop --all-targets -D warnings (0 warnings) / test --workspace EXIT=0 (systemd-run unit; run 665 killed run 664's two orphaned concurrent cargo test runs — forbidden pattern — and re-ran the suite serially). Ladder continues: S3 cached<T>(cache, root, load) + Arc-returning loaders per the resume recipe in state/notes/REFACTOR-RUST-INFRA-001.md — line refs re-measure at that run's base.",
       "blocker": null,
       "evidence": [
         "state/notes/REFACTOR-RUST-INFRA-001.md",
         "state/evidence/REFACTOR-RUST-INFRA-001/gates.log",
-        "state/evidence/REFACTOR-RUST-INFRA-001/slice-s1.log"
+        "state/evidence/REFACTOR-RUST-INFRA-001/slice-s1.log",
+        "state/evidence/REFACTOR-RUST-INFRA-001/slice-s2.log"
       ]
     },
     "SPLIT-REACT-SURFACES-001": {

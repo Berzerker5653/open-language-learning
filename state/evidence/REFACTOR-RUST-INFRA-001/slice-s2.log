@@ -1,0 +1,52 @@
+REFACTOR-RUST-INFRA-001 — slice S2 run record (2026-12-17, board t_7bb492c0,
+runs 664 + 665)
+
+Scope shipped: S2 of the review §2 ladder — packrows.rs: the one
+read_jsonl<T: DeserializeOwned> lenient-parse contract + typed row structs +
+the audited row->entry conversions. S3-S5 (cached<T> / settings helpers /
+Ctx::open) remain on the ladder; the resume recipe lives in
+state/notes/REFACTOR-RUST-INFRA-001.md.
+
+Run sequence:
+1. Run 664 (timed out, iteration budget): measured at base 5c3d28ef — the
+   review's "13 hand-written serde_json::Value extractors" = 19 lenient
+   reader sites (16 lib.rs + 3 scenarios.rs PackCopyIndex.load);
+   orth_entries 95 lines (1191-1285) not 103; StoryEntry's reader is YAML
+   (stories/*.yaml) not JSONL; 3 strict fail-closed readers measured out of
+   scope ("bad contrasts.jsonl" x2, "contrast missing id" x2, "bad sentences
+   entries" — they map_err/ok_or into user-visible errors, never
+   skip-malformed). Wrote packrows.rs, migrated all 19 sites, adapted the
+   pick_reading test, updated the notes file. Left the full diff UNCOMMITTED
+   (its last heartbeat: "cargo check clippy test workspace" next) and timed
+   out; it also left two concurrent cargo test runs orphaned on the tree.
+2. Run 665 (this close): first action git log/status per the worker
+   protocol; confirmed the uncommitted S2 diff intact on HEAD 5c3d28ef and
+   the notes update; killed run 664's two orphaned concurrent cargo test
+   processes (forbidden pattern — the test-execution phase is not serialized
+   across processes; whisper-sidecar races produce spurious verdicts);
+   re-measured the base (5c3d28ef — same base run 664 measured at);
+   reviewed packrows.rs against the card's fallback audit list (status
+   default draft, kanji status required, sound falls back to reading,
+   empty-string filters kept/added exactly, sentence text + cloze targets +
+   writing gloss unfiltered).
+3. Gates at the code commit 83bde006: fmt --all --check PASS; clippy
+   -p lts-desktop --all-targets -D warnings PASS (0 warnings); test
+   --workspace via detached systemd-run unit lts-s2-gate-workspace
+   S2_WS_EXIT: 0 — 661 passed / 0 failed / 3 ignored, totals identical to
+   the S1 baseline (pure refactor; the 3 ignores verified by name as the
+   pre-existing ones: packs pinned-catalog download ~634 MB,
+   pack_update_timing ~318 MB network archive, controller probe). The
+   lenient-parse tests — the slice's semantic spec — all green.
+4. Measurement vs recipe: scenarios.rs's 3 lenient sites re-verified
+   independently (3 from_str::<Value> loops + the gloss_label Value
+   signature = 4 mentions); lib.rs after-state fully accounted (2 settings
+   Null constructors = S4 territory, 3 strict readers out of scope, 8
+   mod-tests fixtures) — zero hand-written lenient extractors in non-test
+   code. The notes file carries the corrections (measurement wins).
+5. Ledger close: gates.log S2 addendum + this slice log + notes S2 row +
+   task-state done record + KANBAN row; validate_handoff
+   --require-explicit-ledger-records exit 0 at the close tree.
+
+Result: slice S2 closed at code 83bde006. Ladder handoff: S3
+cached<T>(cache, root, load) generalizing packcache.rs::entry() + Arc-
+returning orth/kanji/contrast/story/grammar loaders per the resume recipe.

@@ -17,8 +17,8 @@ were never extracted. The slice ladder, in card order:
 
 | slice | what | status |
 | --- | --- | --- |
-| S1 | `netfetch.rs` + `verify.rs` — one capped-GET-with-redirect-policy helper + one sha256/hex/stream-verify helper (**SECURITY-HYGIENE**) | this run |
-| S2 | `read_jsonl<T: DeserializeOwned>` + typed entry structs; migrate the 13 hand-written `serde_json::Value` extractors (orth_entries' 103 lines first); lenient-parse tests are the spec | remaining |
+| S1 | `netfetch.rs` + `verify.rs` — one capped-GET-with-redirect-policy helper + one sha256/hex/stream-verify helper (**SECURITY-HYGIENE**) | closed 2026-12-16 (t_3158fdc8) |
+| S2 | `read_jsonl<T: DeserializeOwned>` + typed entry structs; migrate the hand-written `serde_json::Value` extractors (orth_entries first); lenient-parse tests are the spec | closed 2026-12-17 (t_7bb492c0, runs 664-665) |
 | S3 | `cached<T>(cache, root, load)` generalizing `packcache.rs::entry()` (never-cache-failures invariant); migrate the duplicated cache statics; Arc-returning orth/kanji/contrast/story/grammar loaders | remaining |
 | S4 | `read_setting_str`/`write_setting_str` (+bool/device variants) collapsing the `*_at` pairs and wrapper commands; error strings byte-identical (grep the TS side first) | remaining |
 | S5 | `Ctx::open(data, profile_id)` collapsing the `Store::open` + `current_version` + `active_pack` preamble; both existing error strings kept as defined-once variants | remaining |
@@ -150,13 +150,24 @@ Re-measure at the next run's base (line refs below are the review's, taken
 before the lib.rs slice-A carve; where measurement disagrees, measurement
 wins and the correction is recorded here):
 
-1. **S2** — one `read_jsonl<T: DeserializeOwned>` helper + `LexEntry`/
-   `OrthEntry`/`KanjiEntry`/`ContrastEntry`/`StoryEntry`/`SentenceEntry`
-   structs with `#[serde(default)]`; migrate the 13 hand-written
-   `serde_json::Value` extractors (orth_entries' 103 lines first). Audit every
-   struct against today's per-field fallbacks (status default draft, sound
-   falls back to reading, empty-string filters); the lenient-parse tests are
-   the spec and stay green.
+1. ~~**S2**~~ — **DONE 2026-12-17 (t_7bb492c0).** Measurement corrections
+   (measurement wins, per the rule above): the review's "13 hand-written
+   `serde_json::Value` extractors" measured as **19 lenient reader sites**
+   (16 in lib.rs + 3 in scenarios.rs `PackCopyIndex.load`); `orth_entries`
+   measured **95 lines** (1191–1285), not 103; `StoryEntry`'s reader is
+   **YAML** (`stories/*.yaml`, `serde_yaml::Value`), not JSONL — typed via
+   `StoryRow` + `serde_yaml::from_str`, the one non-JSONL member of the
+   slice. Three **strict fail-closed** readers were measured and ruled out
+   of scope (they `map_err`/`ok_or` into user-visible errors, they do not
+   skip-malformed): lib.rs `"bad contrasts.jsonl"`/`"contrast missing id"`
+   (×2 sites) and `"bad sentences entries"`. Shipped as `packrows.rs`:
+   `read_jsonl<T>` + row structs (`LexRow`/`OrthRow`/`KanjiRow`/
+   `ContrastRow`/`SentenceRow`/`StoryRow`/`IdRow`/`GoalIdRow`/
+   `MediaManifestRow`/`ClaimRow`/`SourceRow`) + the audited per-field
+   fallback conversions (`lex_entry`, `orth_entry`, `kanji_entry`,
+   `contrast_entry`, `sentence_entry`, `story_entry`, `source_claim`) +
+   typed `pick_reading`. Evidence: `state/evidence/REFACTOR-RUST-INFRA-001/
+   gates.log` S2 addendum.
 2. **S3** — `cached<T>(cache, root, load)` generalizing `packcache.rs::entry()`
    (keep the never-cache-failures invariant — its test is the spec); migrate
    the ~10 duplicated `LazyLock<...Mutex<HashMap>>` statics (re-grep: the
