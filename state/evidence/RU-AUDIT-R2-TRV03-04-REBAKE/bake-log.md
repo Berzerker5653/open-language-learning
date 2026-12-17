@@ -157,3 +157,11 @@ Per card body + builder PIN close-time note + R2-decision.md:
    integrity check).
 4. Run the langpack build check + PACK-VERSION-BUMP per R2-decision.md; flip
    RU-SUPPLY-AUDIT-001 gate (all 13 GOOD) there.
+## 9. CLOSE executed (2026-12-16, controller-inline)
+Ear round: GOOD no-comment 2026-12-16T21:12:37-07:00 (verdicts.jsonl). §8 recipe applied in
+full: v2 wav (2250d805…a4) copied to pack + 12 R2 GOOD wavs (corn=v1); 13 manifest rows
+rewritten (disk truth, date-only generated, canary-precedent synthesizer shape, provenance
+notes incl. this card's adjudication chain); battery green (validate_handoff PASSED, langpack
+validate/lint/test 0 errors, stress gate PASS, census 5912==5912, integrity 13/13); no further
+version bump (manifest.yaml already 0.5.7 = publish target). Full record: R2-decision.md
+"Round-2 CLOSE executed". Final sha named in card comments for the republish spot-check.

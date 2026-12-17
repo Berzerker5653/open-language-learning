@@ -67,3 +67,31 @@ bump per PACK-VERSION-BUMP. The 5 GOOD round-1 wavs stay byte-identical, untouch
 Publish gate (all 13 ids GOOD) NOT met — one re-bake card opened (trv03.04 stress injection,
 kokoro-dima) + single-clip ear round before RU 0.5.7 publish. verdicts.jsonl stays local per
 this dir's .gitignore; this section is the banked record.
+
+## Round-2 CLOSE executed (2026-12-16 ~21:30 MST, controller-inline per bake-log §8)
+Ear round answer: ru.sent.sup4.trv03.04 v2 re-bake GOOD no-comment 2026-12-16T21:12:37-07:00
+(REBAKE verdicts.jsonl). **Gate MET: 13/13 ids GOOD.** Applied application recipe:
+- Wavs copied to languages/ru-RU/media/: 12 ids from this dir (corn = corn__v1.wav; both
+  variants were GOOD, pack row is the v1 id), trv03.04 from the REBAKE dir v2 ship candidate
+  (sha256 2250d8056c6edc7e7da05bd2f409a956e2013faf0faa3523d239bf6facdc70a4 — named here per
+  bake-log §8 step 3 for the RU-REPUBLISH-057-001 archive spot-check). The flunked R2 trv03.04
+  wav was NOT copied (builder trap-pin honored). The 5 GOOD round-1 wavs untouched.
+- 13 manifest rows rewritten in place: sha256/bytes/seconds from disk truth, generated
+  "2026-12-16" (date-only per schema law), synthesizer per manifest precedent for the same
+  engine+voice as the R4 canary rows {runtime kokoro, model kokoro-ru-v2, model_sha256
+  658ae47e…db2b24, voice kokoro-ru-v2-dima} — the recipe's shorthand "kokoro-ru-v2-dima/dima"
+  names the same pair; model_sha256 sourced from the canary-row precedent (no independent sha
+  recorded in R2 evidence; same kokoro-ru-v2 model file). Top-level notes per row: provenance +
+  input-deviation record; trv03.04 note carries the full stress adjudication citation chain;
+  sp09.06 note records the render-level IPA injection (в кОробке). Non-target rows verified
+  byte-identical vs HEAD; re-serialization exact; census 5912 rows == 5912 wavs; integrity
+  13/13 sha match. Pack wavs are gitignored by design (.gitignore:26) — the bundle is staged
+  from the working tree at publish, hence the sha naming above.
+- Version: languages/ru-RU/manifest.yaml already at 0.5.7 (bumped ff18cc08, the 12-03 lane
+  close) — the publish target; NO further bump applied (PACK-VERSION-BUMP-001 is the unrelated
+  desktop profile-selection gap card, measured not assumed).
+- Battery at close: validate_handoff --require-explicit-ledger-records PASSED (14632 files);
+  langpack validate/lint/test languages/ru-RU all 0 errors; ru stress-vs-paradigm gate PASS;
+  media census + row-level sha integrity as above.
+- Board: t_7fdc6b23 (re-bake) + t_881e86fd (audit) completed with evidence; verdicts.jsonl
+  files stay local per this dir's .gitignore — this section is the banked record.
