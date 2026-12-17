@@ -1,0 +1,36 @@
+# gitleaks configuration for the LTS repository.
+#
+# FIX-CI-GITLEAKS-REGRESSION-001 (2026-12-17): the CI security job's gitleaks
+# step (8.30.1, `detect --source . --redact` over full history) went red when
+# RU-VOICE-SWEEP-001 evidence landed (introducing commit 9700f970; first red
+# run 49987067692 @ ae8c2a8b; 1060 findings at card-filing head b7b177a4,
+# 2294 at head 6c116dd4). The generic-api-key rule fires on the
+# machine-generated voice-sweep records: each JSONL row carries a field named
+# `key` whose value is a dot-separated pack content id (clip/lexicon
+# identifiers in the ru.contrast.* / ru.lex.* namespaces); numeric-suffix ids
+# clear the rule's 10-char + entropy-3.5 bars, and the rule's own built-in
+# allowlist exempts only digit-free values. Measured before excluding: all
+# 12,456 key values across the seven files are content-id shaped, and a
+# credential-format sweep (GitHub PAT / OpenAI / AWS / Slack / Google /
+# GitLab / npm / PEM-header shapes) over the same files AND over the whole
+# regression window diff found zero real secrets. No history rewrite; no
+# rule disabled.
+#
+# Exclusion = the narrowest documented mechanism (gitleaks v8.30.1
+# [[allowlists]] with targetRules, validated against config.go semantics and
+# in a scratch repo before landing): ONE rule, ONE card-specific evidence
+# directory. Every other rule still scans that directory; this rule still
+# scans everything else. The default global allowlists are untouched
+# (extend() appends). This file itself is skipped by the default global
+# allowlist (gitleaks\.toml path).
+#
+# Review by: 2026-03-17 (quarterly). If RU-VOICE-SWEEP-family evidence ever
+# carries a genuine credential shape, re-scope this entry — do not widen it.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "FIX-CI-GITLEAKS-REGRESSION-001 (2026-12-17): generic-api-key false positives on RU-VOICE-SWEEP-001 voice-sweep evidence - machine-generated JSONL/JSON records whose key field carries dot-separated pack content ids (clip/lexicon identifiers); 12456/12456 values verified content-id shaped, zero credential-format hits in files or window diff; review by 2026-03-17"
+targetRules = ["generic-api-key"]
+paths = ['''state/evidence/RU-VOICE-SWEEP-001/.*''']
