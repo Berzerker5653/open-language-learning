@@ -6113,11 +6113,27 @@ tasks:
   - "a remaining-count ledger records every lexeme not shipped this run with its block reason (no table placement / gate foreign-head attribution / deferred), and the ru lane battery exits 0"
   required_for_desktop_1_0: false
 
+- id: FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
+  milestone: M12
+  priority: P3
+  title: design the derive-ru-forms.py lexeme-walk widening that cannot import cross-word paradigms - recorded decision plus reporting mode for the next adjudication batch
+  dependencies:
+  - FIX-RU-LEX-FORMS-GAP-CLOSE-001
+  read_first:
+  - state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/under-collection-census.json
+  - scripts/derive-ru-forms.py
+  - state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md
+  acceptance:
+  - "a recorded design decision in state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md with the parent census numbers as the constraint set and both contamination proofs as explicit constraints"
+  - "if implementation lands: derive-ru-forms.py --check exits 0, the ru lane battery is green (a pre-existing validate_handoff red is recorded with its detached-worktree proof per the FIX-RU-CORE-LEXEME-SUPPLY-001 precedent), and the census re-run shows measured movement; otherwise the reporting-mode output is banked under state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
   - FIX-RU-LEX-FORMS-GAP-CLOSE-001
   - FIX-RU-FUNCTION-WORD-COVERAGE-001
   - FIX-RU-CORE-LEXEME-SUPPLY-001

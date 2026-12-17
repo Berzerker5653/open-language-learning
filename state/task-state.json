@@ -5477,9 +5477,23 @@
         "state/evidence/FIX-RU-LEX-FORMS-GAP-CLOSE-001/skip-reasons-before.json",
         "state/notes/FIX-RU-LEX-FORMS-GAP-CLOSE-001.md"
       ]
+    },
+    "FIX-RU-LEX-GENERATOR-LEXEME-WALK-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "OPENED 2026-12-16 as board child t_00449661 of FIX-RU-LEX-FORMS-GAP-CLOSE-001 (t_6109697b) - design lane for the derive-ru-forms.py lexeme-walk widening. DECISION (measured at HEAD 66b46d7f, 4671 rows): widening REJECTED - per-row adjudication stays the doctrine; the generator gains a read-only --report-lexeme-siblings mode (third mutually-exclusive flag; --write/--check byte-identical, derive() untouched) as the standing input for the next adjudication batch. Constraint set re-measured: the parent census keyed lexemes by (normal_form, POS) and structurally MISSED 41 same-POS rows - including both contamination-proof rows (ru.lex.shopping.stoit, ru.lex.stories202611.pahnut); the identity-keyed class is 87 rows. The card's constraint set (V1: same-lemma walk + POS_CLASS_COMPAT + LEXEME_SCOPE) still projects +446 surfaces/26 rows INCLUDING proven cross-word imports: 5 rows carry merged-blob lexemes (stoit(tran) 42-surface lexeme carries the standing verb's стоя*/стоят into a 'costs' row; pomeshaet/urezat/izmenit carry ADJF-outranking -анн-/-ем- series; otstoyat carries отстоя) - same-POS, so no POS/register filter bounds the walk. Cohesion guards (V3m/V3l) block the blobs but inherit the dictionary's ranking artifacts (отказываемая cohesive vs изменяемая foreign - identical series shapes, opposite verdicts; стой/стоишь rank under стоить, so even V3m imports the standing imperative into the costs row) and still project +360/+329 unadjudicated surfaces. Meaning-level homographs defeat every stack: ru.lex.family.est (gloss 'there is; have') carries the 58-surface EAT-verb paradigm - dictionary-attested, POS-compatible, cohesion-clean; flagged for the adjudication batch, not fixed here. Register-filter decision: belongs in generator doctrine for any FUTURE widening (V2 reproduces the parent adjudication exactly - +0 on pahnut and chto); shipped as REGISTER_GRMEMES, consulted only by reporting projections, NOT wired into --write. LEXEME_SCOPE untouched (PRTF decision survives). Adjudication-batch population: 24 V2-positive rows / +423 surfaces; 5 blob rows never blindly widen; rescue_candidates 0 (pravda/chto fully adjudicated). GATES: --check exit 0 (multi 4423==4423); report exit 0 + deterministic (two runs byte-identical) + summary matches the independent banked probe on every shared key; ru lane battery 9/10 exit 0 - validate_handoff exit 1 PRE-EXISTING at HEAD 66b46d7f (detached-worktree proof; same single FAIL the supply lane flagged on t_868ecd22: FIX-M1-CANARY-P34-P36-001 has incomplete prerequisite FIX-M1-CONTENT-RU-001, blocked) - sibling ledger issue, out of this card's scope, re-flagged. Design record: state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md. No content change, no audio impact, no version bump, no publish.",
+      "evidence": [
+        "state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md",
+        "state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/gates.log",
+        "state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/exits.tsv",
+        "state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/report-lexeme-siblings.json",
+        "state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/probe-measurements.json",
+        "state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/probe_guarded_walk.py"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-16T16:48:56-07:00"
+  "updated_at": "2026-12-16T17:15:26-07:00"
 }
