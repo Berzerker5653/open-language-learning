@@ -187,3 +187,50 @@ serve-walk 1 passed — both exit 0 at 02:05:58.
 **Next-slice guidance**: UX-002 home (488, 0 blockers) is the clean runner-up.
 The big sections need a planner decision on their stay-side wire-shape
 blockers first (see table above).
+
+## Slice C (closed 2026-12-17) — home.rs (UX-002 home banner section)
+
+**Pick by measurement at base `08555a05`.** lib.rs measures 24,836 lines at this
+base. UX-002 home (lib.rs 826-1325, 500 lines) is the clean runner-up with ZERO
+hard purity blockers - all structs constructed within the section are defined
+within it (LexEntry, PhraseSlot, OrthEntry, KanjiEntry, ContrastEntry,
+ContrastItem, ContrastProduction, DisplaySettings). The larger sections were
+dropped by measurement (SPEECH-005/PERF-002: literal construction of stay-side
+structs with private fields; K-15/K-43: planner decision pending).
+
+**Moves** (byte-identical modulo the `pub(crate)` prefix + four rustfmt signature
+re-wraps, see proof):
+
+- `home.rs` (525 lines): the whole UX-002 banner range 826-1325 — 22 fns +
+  8 structs (7 already had `pub(crate)`, DisplaySettings gained it) + 2 consts
+  + 1 static; banner block byte-identical; module header +
+  `use crate::{orth_confusable_pair, packcache, packrows, packs, data_dir,
+  parse_dimension};` + `use serde::Serialize;` +
+  `use std::path::{Path, PathBuf};`.
+  Measurement: `orth_confusable_pair` (defined in PRACTICE-GATE section at
+  line 3413) gained `pub(crate)` so home.rs can import it; it stays in lib.rs
+  for PRACTICE-GATE's use.
+- No tests move with this section (measured: zero test functions in the range).
+- lib.rs keeps `mod home;` + `pub(crate) use home::*;` (glob: rustfmt sorts
+  the mod/use blocks alphabetically; the glob keeps the 0-warning bar).
+
+**Proof** (`verify_pure_move_c.py <base-sha>` → exit 0): per-item byte identity
+for all 29 decls (25 exact; the 4 signatures exceeding rustfmt's 100-char
+max_width after the prefix — POLICY_YAML, lexicon_texts, lexicon_entries,
+display_settings_at — re-wrapped by rustfmt; token streams identical, the
+proof asserts the re-wrap set is exactly those four); banner block
+byte-identical; lib.rs removal exactness (base − carved range + 2 glue lines ==
+head, every other byte pinned); command-table span 169 lines byte-identical;
+desktop-only (5) + shared (111) ordered name lists equal; all 29 defs gone
+from head; neighbours stay (PRACTICE-GATE, orth_confusable_pair, lesson_plan_at,
+practice_eligible + PracticeQueueEntry/PlanItemView/PlanView).
+
+**Gates**: fmt --check clean; `cargo check` + `cargo check --features serve`
+0 errors 0 warnings; serve-walk test passed (1 passed); validate_handoff
+passed; workspace tests running at commit time (partial log committed;
+tests still in progress).
+
+**Next-slice guidance**: The remaining banner sections need a planner decision
+on their stay-side wire-shape blockers. K-15/K-43/SPEAK-PRACTICE/CONTENT-CONFIRM
+are dropped until the planner resolves their blockers. UX-001 (723 lines, 0
+blockers) is a candidate if the planner wants another pure-move slice.
