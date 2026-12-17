@@ -189,6 +189,104 @@ pass-through wrapper fns and the 10 per-render deps literals disappear with
 their surfaces. 001-C DEPENDS ON 001-B (both touch App.tsx + capture-wiring.ts
 — wave-grouping sequential rule: same file set, never parallel).
 
+## Phase 3 (001-C) run log — base `b7b177a4` (board t_c32d4ce1, run 661)
+
+### Measured baseline at b7b177a4 (re-measured; supersedes the card line refs)
+
+- App.tsx: 3,296 lines, 173 useState (001-B net -1). fw* set = exactly the
+  10 useStates at L379-390 (fwPrompt/fwPromptError/fwOffset/fwText/fwResult/
+  fwSubmitting/fwJournal/fwCheckError/fwJournalError/fwMeters) — the card's
+  list is accurate, no hidden eleventh.
+- `*Deps` field counts under the contract's ORIGINAL convention = top-level
+  interface fields only (nested object-typed fields — e.g. CaptureWiringDeps'
+  `pronDemo` 8 — are not counted; a raw regex over-counts them, which is how
+  the card's "54" arose). At this base: 16 interfaces / 315 top-level fields
+  (parent base 314 + 001-B's `recording`). Per interface: CaptureWiringDeps
+  **47** (card premise 54 stale; the note's 46 superseded by 001-B),
+  OnboardingWiringDeps 38, MineWiringDeps 31, PracticeWiringDeps 27,
+  ProgressWritingWiringDeps 27, SettingsAudioWiringDeps 24, PackWiringDeps
+  18, HomeWiringDeps 17, PlacementWiringDeps 16, KanjiWiringDeps 14,
+  SettingsPrimeDeps 14, StoryWiringDeps 14, HistoryPopDeps 11,
+  ScenarioWiringDeps 10, ExplainDeps 4, MinePreviewProbeDeps 3.
+- settings.tsx: 1,152 lines (card's re-measure confirmed).
+- fw wiring coupling (measured, drives slice 1): the fw* setters ride into
+  `useCaptureWiring`'s deps literal (App L2150-2185: 4 reads + 9 writes = 13
+  fields); `setFwMeters` additionally rides `progressWritingWiringDeps`
+  (App L951). FreeWritingPanel props App L2506-2518; WritingMetersStrip
+  App L2788; `void openFreeWriting()` App L1702. The 6 free-writing function
+  bodies live at capture-wiring L430-523 (WRITE-PRACTICE-001 comment
+  included) and ALL call `detectInvoke()` LOCALLY — the slice's external
+  deps reduce to profileId/selectedPack/setRoute. NAME TRAP (measured):
+  `newFreePrompt`/`fetchFreePrompt` are FREE-SPEAKING's next-prompt pair
+  (read freeOffset/freePrompt) — they stay in capture-wiring; only the
+  writing functions move.
+
+### Slice 1 design decisions (worker, recorded per decision-ownership)
+
+1. New module `apps/desktop/src/app/free-writing-slice.ts` exporting
+   `useFreeWritingSlice(deps: FreeWritingSliceDeps)`. Deps = 3 fields
+   (profileId, selectedPack, setRoute typed as capture-wiring's existing
+   setRoute dep). The slice OWNS the 10 fw* useStates (moved verbatim from
+   App L379-390) — the end-state change: the module is no longer a run*(deps)
+   pass-through, it owns its state.
+2. Moved VERBATIM (bodies byte-identical, not restructured):
+   openFreeWriting, newWritingPrompt, fetchWritingPrompt, fetchWritingJournal,
+   fetchWritingMeters, submitFreeWriting (capture-wiring L436-523 incl. the
+   WRITE-PRACTICE-001 doc comment). capture-wiring keeps its free-speaking
+   pair (trap above) and drops: the 13 fw deps fields (47→34 top-level),
+   the 13 destructure lines, the 6 functions, the 3 return-object names
+   (openFreeWriting/newWritingPrompt/submitFreeWriting), and the four
+   ../free-writing type imports (measured zero remaining uses there).
+3. Slice return surface (measured minimal): the 9 state reads App still
+   renders (fwPrompt/fwPromptError/fwText/fwResult/fwSubmitting/fwCheckError/
+   fwJournal/fwJournalError/fwMeters) + setFwText (panel onChange L2510) +
+   setFwMeters (progressWritingWiringDeps L951 — the literal line survives
+   textually, now fed by the slice) + the 3 public fns. fwOffset + the other
+   7 setters stay INTERNAL (measured: no reader outside the moved code).
+4. Hook placement = immediately after the `inv` useMemo (App L942 region),
+   BEFORE progressWritingWiringDeps (L947) — the 003C TDZ rule: that bundle
+   reads the slice's setFwMeters, so the slice must be constructed first;
+   the slice's own deps (setRoute L277, selectedPack L306, profileId L320)
+   are in scope well before. Call sites of the moved fns are event handlers
+   / panel props only (L1702, L2511-2512) — no boot effect reads them.
+5. App.tsx edits: 10 useStates deleted; slice destructure added at (4);
+   useCaptureWiring destructure loses the 3 fn names (newFreePrompt stays);
+   deps literal loses the 13 fw lines; import for ./app/free-writing-slice
+   added. FreeWritingPanel props, WritingMetersStrip, L1702 unchanged (same
+   names in App scope). Rendered output pinned by the full suite + the
+   free-writing journey (measured: drives the live DOM, no useCaptureWiring
+   mocks; free-writing.test.tsx carries no wiring-shape pins — nothing to
+   re-pin).
+6. NOT byte-identical (card-classified phase 3): function bodies move
+   verbatim but the module boundary is new; safety net = full vitest (88
+   files) + journeys (31) + tsc + eslint + prettier.
+
+### Slice 2 recipe (capture absorbs attemptUrl/recording/clipPlaying) — measured at b7b177a4
+
+- Move the 3 useStates (App L391 recording, L392 attemptUrl, L404 clipPlaying)
+  + the revokeObjectURL cleanup effect (L405-411, R14 comment) INTO
+  capture-wiring.ts; it already writes all 3 via deps (setClipPlaying in
+  playBlobUrl's settle, setRecording in recordAttempt/stopAndCheck + the
+  cancel effect L745, setAttemptUrl in the record path) and reads
+  recording/attemptUrl in the analyzer paths.
+- Deps lost: recording, attemptUrl, setClipPlaying, setRecording,
+  setAttemptUrl (5 fields; 34→29 top-level). Return surface gains the 3
+  reads; App destructures them from useCaptureWiring (call site L2137
+  precedes every JSX read at L2527-2537 + L3035).
+- CAUTION (measured): the revoke effect must ride WITH the state (moved
+  state without its cleanup effect leaks object URLs); keep the R14 comment.
+  setClipPlaying is also written via playBlobUrl's settle() — internal after
+  the move.
+
+### Slices 3-4 recipe (onboarding 38, settings 24+14)
+
+Same shape as slice 1, in the card's order: the wiring module's Deps shrink
+to genuine cross-slice inputs (inv/profileId/route/setters the surface does
+not own), the surface's useState set moves into the module, and the App-side
+deps literal + hoisted wrapper fns disappear with it. Re-measure each
+surface's coupling at the worker's own base before carving — the card's
+field counts have already drifted twice (CaptureWiringDeps 54→46→47).
+
 ## Hard rules (every phase)
 
 - Phase 1: pure moves + re-exports only; NO behavior change, NO signature
