@@ -5559,6 +5559,14 @@
       "evidence": [
         "state/notes/FIX-CI-JS-DEPENDENCY-AUDIT-001.md"
       ]
+    },
+    "SPLIT-RUST-LIBRS-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "OPEN 2026-12-16 (board t_7c204ea5, recreated from archived t_02610c8f which carried workspace_kind=scratch). Slice A of the review §1 lib.rs decomposition ladder in flight: util.rs + packdata.rs pure-move extraction from the 26,152-line lib.rs, byte-identity proof + cargo gates per slice. Status 'ready' (not in_progress) because the active slot is owned by FIX-CI-JS-DEPENDENCY-AUDIT-001 — that lane's ledger close never landed (code b5a7379c committed, evidence dir untracked, board card not running); flagged for planner reconciliation. Contract: state/notes/SPLIT-RUST-LIBRS-001.md.",
+      "evidence": [],
+      "summary": "Slice A: extract util.rs + packdata.rs from lib.rs as pure moves behind pub(crate) re-exports; lts_command_table! untouched; committed byte-identity proof + cargo gates per slice."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

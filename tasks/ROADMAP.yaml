@@ -6250,6 +6250,20 @@ tasks:
   - "every advisory from the reproduced pnpm audit list is either bumped within the lockfile compatibility rules or carries a dated reviewed-justification allowlist entry with a re-check-by date; no silent suppression and no wholesale audit-off"
   - "zero new reds introduced - the full run conclusion or a per-job comparison against the recorded pre-existing state (RU-REPUBLISH-057-001 gates.log section i), with the web job scope re-run locally at the fix tree"
   required_for_desktop_1_0: false
+- id: SPLIT-RUST-LIBRS-001
+  milestone: M11
+  priority: P2
+  title: Decompose the 26k-line lib.rs into per-concept modules along its 21 banner sections - slice ladder; slice A extracts util.rs + packdata.rs pure-move with byte-identity proof
+  dependencies: []
+  read_first:
+  - state/notes/SPLIT-RUST-LIBRS-001.md
+  - state/notes/PROGRAM-REVIEW-2026-12-15.md
+  - apps/desktop/src-tauri/src/lib.rs
+  acceptance:
+  - "Slice A: util.rs (fnv1a/dimension_kebab/now_secs/rfc3339_utc) + packdata.rs (PackGoals/PackGoal/PackPrereq/parse_dimension/parse_state) extracted as pure moves behind pub(crate) re-exports in lib.rs; lts_command_table! contents and command registration order byte-identical; the rfc3339 test moved with its section"
+  - "cargo fmt --check + cargo check + cargo test --workspace green at the slice commit; the serve-feature command-table walk test green"
+  - "Byte-identity proof committed and exit 0 at the base sha (verify_pure_move.py), evidence under state/evidence/SPLIT-RUST-LIBRS-001/"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6298,6 +6312,7 @@ execution_scope:
   - APP-SPLIT-003N
   - APP-SPLIT-003M
   - APP-SPLIT-003L
+  - SPLIT-RUST-LIBRS-001
   - MACOS-MIC-PLIST-001
   - DATA-DIR-WIN-001
   - REVIEW-DATA-DIR-WIN-001
