@@ -1,0 +1,51 @@
+FIX-M1-CANARY-LEDGER-PREREQ-001 — gates.log (lane tier: validate_handoff ONLY — ledger-only lane, no cargo/tsc legs)
+Date: 2026-12-16, run 1 (board t_5894c4f6, child of t_1963fb31).
+Gaming note: ~/gaming-active PRESENT at run time; this lane is pure-Python
+validator runs + ledger edits only — no GPU/inference work, guard purpose untouched.
+
+== BEFORE (HEAD 9aaecea0 + sibling WIP present, untouched) ==
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+EXIT=1
+FAIL task-state: FIX-M1-CANARY-P34-P36-001 has incomplete prerequisite FIX-M1-CONTENT-RU-001
+HANDOFF VALIDATION FAILED (14623 data files checked)
+(the single pre-existing FAIL; the WARN lines are pre-existing optional-task advisories)
+Isolation history (reviewer t_1963fb31, re-confirmed on the card): exit 0 at 684058c0
+(forms-gap ledger close), exit 1 INTRODUCED by canary close b96dafdc (2026-12-16),
+exit 1 at e1c36551..HEAD, same single FAIL. Already flagged on t_868ecd22
+(comment 2026-12-16 16:50) and re-flagged by the GENERATOR-LEXEME-WALK lane.
+
+== FIX APPLIED ==
+- tasks/ROADMAP.yaml: FIX-M1-CANARY-P34-P36-001 dependencies [FIX-M1-CONTENT-RU-001] -> []
+  with a dated inline note; FIX-M1-CANARY-LEDGER-PREREQ-001 ROADMAP card appended at the
+  end of the tasks list (required_for_desktop_1_0: false) and prepended into
+  execution_scope.optional_tasks in the same commit.
+- state/task-state.json: done entry for FIX-M1-CANARY-LEDGER-PREREQ-001 (evidence = this
+  dir); updated_at bumped. Canary + CONTENT-RU-001 entries untouched (proof below).
+- tasks/KANBAN.md: done row added.
+- state/notes/FIX-M1-CANARY-LEDGER-PREREQ-001.md: notes contract.
+
+== AFTER (working tree, all lane edits in place, pre-commit; HEAD still 9aaecea0) ==
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+EXIT=0
+FAIL lines: 0
+HANDOFF VALIDATION PASSED (14623 data files checked)
+(the pre-existing WARN lines are unchanged optional-task advisories; the single
+canary prerequisite FAIL is gone, no new FAILs)
+
+== ACCEPTANCE 2 PROOF (protected paths untouched, measured pre-commit) ==
+$ git diff HEAD -- state/evidence/FIX-M1-CANARY-P34-P36-001/verdicts.jsonl | wc -c
+0
+(empty — verdicts.jsonl byte-identical; the whole canary evidence dir shows no diff)
+$ git diff HEAD -- tasks/ROADMAP.yaml tasks/KANBAN.md state/task-state.json | grep '^-[^-]'
+-  "updated_at": "2026-12-16T17:47:48-07:00"
+-  dependencies: [FIX-M1-CONTENT-RU-001]
+(2 deletion lines, both this lane's: the bumped updated_at + the dropped stale edge.
+No sibling line patched away.)
+Content-RU-001 task-state entry: the edit script asserted every pre-existing entry
+semantically identical to HEAD (json round-trip compare, sorted-key dumps) —
+FIX-M1-CONTENT-RU-001 still status=blocked, its entry untouched.
+No other ROADMAP card lists the canary as a dependency (grep: only the canary's own
+id line, two read_first pointers to its notes file, and the optional_tasks list).
+
+== POST-LEDGER-COMMIT RE-RUN (acceptance 1, committed-tree proof) ==
+(pending — appended after the ledger commit)
