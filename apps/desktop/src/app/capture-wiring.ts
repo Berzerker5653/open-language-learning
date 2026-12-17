@@ -2,14 +2,19 @@
  * APP-SPLIT-003F: the audio capture & scoring wiring slice, moved out of
  * App() without behavior change. App.tsx still owns every hook holding
  * state and all render output; this module owns the bodies of the slice's
- * handlers (playBlobUrl, the pronunciation/dictation/free-speaking/free-
- * writing openers, prompt fetches, graded submits, and the
+ * handlers (playBlobUrl, the pronunciation/dictation/free-speaking
+ * openers, prompt fetches, graded submits, and the
  * analyzeWav/analyzeDictation/analyzeSpeaking/analyzeFreeSpeaking scorers)
  * plus the slice's own two refs (captureOwner, captureRouteRef) and its
  * two device-release effects. Every line below is the code that previously
  * lived inline in App(), verbatim: the App-owned closure captures were
  * replaced by one explicit deps object, and the effect dep arrays are
  * unchanged. Zero behavior change.
+ *
+ * SPLIT-REACT-SURFACES-001-C (review §5 phase 3): the free-writing handlers
+ * and their 10 useStates moved to ./free-writing-slice — that slice OWNS its
+ * state (the ladder's end-state change); the remaining capture surfaces keep
+ * the App-owned-state deps shape until their own slices land.
  */
 import { useEffect, useRef } from "react";
 import type { OnboardingStep } from "../onboarding";
@@ -17,12 +22,6 @@ import type { InstalledPack } from "../language";
 import type { PracticeTaskView } from "../practice";
 import type { DictationResult, DictationSentence } from "../dictation";
 import type { FreeSpeakingScore } from "../free-speaking";
-import type {
-  WritingCheckResult,
-  WritingJournalEntry,
-  WritingMeters,
-  WritingPrompt,
-} from "../free-writing";
 import { EMPTY_PITCH, type PronunciationResult } from "../pronunciation";
 import { audioFailureMessage } from "../speech-readiness";
 import { playClip } from "../playback";
@@ -71,10 +70,6 @@ export interface CaptureWiringDeps {
   dictOffset: number;
   freeOffset: number;
   freePrompt: DictationSentence | null;
-  fwOffset: number;
-  fwPrompt: WritingPrompt | null;
-  fwText: string;
-  fwSubmitting: boolean;
   practiceTask: PracticeTaskView | null;
   recording: boolean;
   attemptUrl: string | null;
@@ -92,15 +87,6 @@ export interface CaptureWiringDeps {
   setFreeResult: (v: FreeSpeakingScore | null) => void;
   setFreePrompt: (v: DictationSentence | null) => void;
   setFreePromptError: (v: string | null) => void;
-  setFwOffset: (v: number) => void;
-  setFwResult: (v: WritingCheckResult | null) => void;
-  setFwCheckError: (v: string | null) => void;
-  setFwPrompt: (v: WritingPrompt | null) => void;
-  setFwPromptError: (v: string | null) => void;
-  setFwJournal: (v: WritingJournalEntry[]) => void;
-  setFwJournalError: (v: string | null) => void;
-  setFwMeters: (v: WritingMeters | null) => void;
-  setFwSubmitting: (v: boolean) => void;
   setRecording: (v: boolean) => void;
   setAttemptUrl: (v: string | null) => void;
   refreshMicrophones: () => Promise<void>;
@@ -127,10 +113,6 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     dictOffset,
     freeOffset,
     freePrompt,
-    fwOffset,
-    fwPrompt,
-    fwText,
-    fwSubmitting,
     practiceTask,
     recording,
     attemptUrl,
@@ -148,15 +130,6 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     setFreeResult,
     setFreePrompt,
     setFreePromptError,
-    setFwOffset,
-    setFwResult,
-    setFwCheckError,
-    setFwPrompt,
-    setFwPromptError,
-    setFwJournal,
-    setFwJournalError,
-    setFwMeters,
-    setFwSubmitting,
     setRecording,
     setAttemptUrl,
     refreshMicrophones,
@@ -427,101 +400,6 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     }
   }
 
-  // WRITE-PRACTICE-001: free writing. The prompt comes from the encounter-
-  // gated lexicon pool (same gate as dictation), the check is purely
-  // mechanical/offline, and the journal + meters are accumulation surfaces
-  // re-read after each attempt. This route performs NO mastery/scheduler
-  // write: the Rust contract test pins the store, the journey denylist pins
-  // the wire — the private journal rows are the only write.
-  function openFreeWriting() {
-    setRoute("free-writing");
-    setFwOffset(0);
-    setFwResult(null);
-    setFwCheckError(null);
-    void fetchWritingPrompt(0);
-    void fetchWritingJournal();
-  }
-
-  function newWritingPrompt() {
-    const next = fwOffset + 1;
-    setFwOffset(next);
-    setFwResult(null);
-    void fetchWritingPrompt(next);
-  }
-
-  async function fetchWritingPrompt(offset: number) {
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      const req = await packRequest<WritingPrompt>(inv, selectedPack, "writing_prompt", {
-        profileId,
-        offset,
-      });
-      if (!req.ok) {
-        setFwPrompt(null);
-        setFwPromptError(req.error);
-        return;
-      }
-      setFwPrompt(req.value);
-      setFwPromptError(null);
-    } catch (e) {
-      setFwPrompt(null);
-      setFwPromptError(errorMessage(e));
-    }
-  }
-
-  async function fetchWritingJournal() {
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      const rows = await inv("writing_journal", { profileId, limit: 20 });
-      setFwJournal(rows as WritingJournalEntry[]);
-      setFwJournalError(null);
-    } catch (e) {
-      // A failed read is an error, never the empty-state story (K-76/K-78).
-      setFwJournal([]);
-      setFwJournalError(errorMessage(e, "The writing journal could not be loaded"));
-    }
-  }
-
-  async function fetchWritingMeters() {
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      setFwMeters((await inv("writing_meters", { profileId })) as WritingMeters);
-    } catch {
-      // The Progress strip abstains on a failed read; it never invents a zero.
-      setFwMeters(null);
-    }
-  }
-
-  async function submitFreeWriting() {
-    const inv = detectInvoke();
-    if (!inv || !profileId || fwSubmitting) return;
-    setFwSubmitting(true);
-    setFwCheckError(null);
-    try {
-      const req = await packAttemptRequest<WritingCheckResult>(inv, selectedPack, "writing_check", {
-        profile_id: profileId,
-        targets: (fwPrompt?.targets ?? []).map((t) => t.item_id),
-        text: fwText,
-      });
-      if (!req.ok) {
-        setFwCheckError(req.error);
-        return;
-      }
-      setFwResult(req.value);
-      // Journal and meters are accumulation surfaces: refresh once the check
-      // lands so the screen never replays a pre-attempt snapshot.
-      await fetchWritingJournal();
-      await fetchWritingMeters();
-    } catch (e) {
-      setFwCheckError(errorMessage(e));
-    } finally {
-      setFwSubmitting(false);
-    }
-  }
-
   // The recording goes to `free_speaking_check` — the engine's own abstention
   // vocabulary answers (missing aligner, model off, rejected quality, dead
   // sidecar), and the result lands in state this screen alone renders. The
@@ -758,9 +636,6 @@ export function useCaptureWiring(deps: CaptureWiringDeps) {
     openDictation,
     openFreeSpeaking,
     newFreePrompt,
-    openFreeWriting,
-    newWritingPrompt,
-    submitFreeWriting,
     newDictationSentence,
     playReference,
     captureRouteRef,

@@ -39,14 +39,7 @@ import { MemoryStatsStrip, ProgressZeroState, type MemoryStats } from "./memory-
 import { PronunciationPractice, type PronunciationResult } from "./pronunciation";
 import { DictationPractice, type DictationResult, type DictationSentence } from "./dictation";
 import { FreeSpeakingPanel, type FreeSpeakingScore } from "./free-speaking";
-import {
-  FreeWritingPanel,
-  WritingMetersStrip,
-  type WritingCheckResult,
-  type WritingJournalEntry,
-  type WritingMeters,
-  type WritingPrompt,
-} from "./free-writing";
+import { FreeWritingPanel, WritingMetersStrip } from "./free-writing";
 import {
   LanguagePanel,
   installedPacksDeclareSetting,
@@ -176,6 +169,7 @@ import {
 } from "./app/practice-wiring";
 import { useCaptureWiring } from "./app/capture-wiring";
 import { AudioNotice, PRACTICE_MODE_ROUTES } from "./app/route-chrome";
+import { useFreeWritingSlice } from "./app/free-writing-slice";
 import {
   startMinePreviewProbe,
   runRefreshMine,
@@ -373,21 +367,6 @@ export function App() {
   const [freePromptError, setFreePromptError] = useState<string | null>(null);
   const [freeOffset, setFreeOffset] = useState(0);
   const [freeResult, setFreeResult] = useState<FreeSpeakingScore | null>(null);
-  // WRITE-PRACTICE-001: free-writing — prompt from the encounter-gated
-  // lexicon pool, the feedback is mechanical/offline, and the journal is
-  // the learner's own (device-local, deleted with the profile).
-  const [fwPrompt, setFwPrompt] = useState<WritingPrompt | null>(null);
-  const [fwPromptError, setFwPromptError] = useState<string | null>(null);
-  const [fwOffset, setFwOffset] = useState(0);
-  const [fwText, setFwText] = useState("");
-  const [fwResult, setFwResult] = useState<WritingCheckResult | null>(null);
-  const [fwSubmitting, setFwSubmitting] = useState(false);
-  const [fwJournal, setFwJournal] = useState<WritingJournalEntry[]>([]);
-  const [fwCheckError, setFwCheckError] = useState<string | null>(null);
-  const [fwJournalError, setFwJournalError] = useState<string | null>(null);
-  // ACCUMULATION pattern: null until the read lands — the Progress meters
-  // strip abstains on a pending read, never invents a zero.
-  const [fwMeters, setFwMeters] = useState<WritingMeters | null>(null);
   const [recording, setRecording] = useState(false);
   const [attemptUrl, setAttemptUrl] = useState<string | null>(null);
   // ACCUMULATION-METERS-001 (U11): null until the world_state read lands —
@@ -940,6 +919,27 @@ export function App() {
   // re-entry (kanji availability) then loops forever for any pack that
   // answers false — an RU pack, for instance.
   const inv = useMemo(() => detectInvoke(), []);
+  // SPLIT-REACT-SURFACES-001-C: the free-writing slice OWNS its fw* state —
+  // the 10 useStates moved here from the App-level declarations and the 6
+  // handler bodies moved verbatim from capture-wiring. Built BEFORE
+  // progressWritingWiringDeps below, which reads setFwMeters from it (the
+  // 003C TDZ rule).
+  const {
+    fwPrompt,
+    fwPromptError,
+    fwText,
+    fwResult,
+    fwSubmitting,
+    fwCheckError,
+    fwJournal,
+    fwJournalError,
+    fwMeters,
+    setFwText,
+    setFwMeters,
+    openFreeWriting,
+    newWritingPrompt,
+    submitFreeWriting,
+  } = useFreeWritingSlice({ profileId, selectedPack, setRoute });
   // APP-SPLIT-003L: the progress+writing deps bundle. Built at the EARLIEST
   // point where every referenced binding is in scope (the 003C rule: the last
   // of them is `inv`, the useMemo above). No boot effect reads this bundle;
@@ -2128,9 +2128,6 @@ export function App() {
     openDictation,
     openFreeSpeaking,
     newFreePrompt,
-    openFreeWriting,
-    newWritingPrompt,
-    submitFreeWriting,
     newDictationSentence,
     playReference,
     captureAttemptProps,
@@ -2149,10 +2146,6 @@ export function App() {
     dictOffset,
     freeOffset,
     freePrompt,
-    fwOffset,
-    fwPrompt,
-    fwText,
-    fwSubmitting,
     practiceTask,
     recording,
     attemptUrl,
@@ -2170,15 +2163,6 @@ export function App() {
     setFreeResult,
     setFreePrompt,
     setFreePromptError,
-    setFwOffset,
-    setFwResult,
-    setFwCheckError,
-    setFwPrompt,
-    setFwPromptError,
-    setFwJournal,
-    setFwJournalError,
-    setFwMeters,
-    setFwSubmitting,
     setRecording,
     setAttemptUrl,
     refreshMicrophones,
