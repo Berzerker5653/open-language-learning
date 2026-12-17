@@ -112,6 +112,71 @@ a11y.test.tsx + session-chrome.test.tsx + the full vitest suite are the safety
 net. Re-measure the ternary bounds and the shared-block shapes at the worker's
 own base.
 
+## Phase 2 (001-B) run log — base `e0e5c633` (board t_3b6624fa, run 660)
+
+### Measured baseline at e0e5c633 (re-measured; supersedes the card line refs)
+
+- App.tsx: 3,297 lines. Route ternary region: 2521 (`{route === "hub" ? (`)
+  through 3269 (closing `      )}`). 13 route arms in ternary order: hub 2521,
+  pronunciation 2529, dictation 2564, free-speaking 2591, free-writing 2613,
+  shadowing 2627, reading 2652, words 2676, placement 2722, kanji 2775,
+  progress 2842, writing 2891, scenarios 2943, settings 2960. State arms:
+  `practiceTarget && practiceTask` 3049, `sessionBridge` 3197,
+  `practiceTarget` 3221, fallback `<Home>` 3237-3268.
+- route union (App.tsx 276-291): 15 values; the ternary arms 13 — `"practice"`
+  has NO route arm and falls through to the state arms (the nav's Today tab).
+- Shared blocks MEASURED inside the region (the card's placeholder names had
+  zero hits; these are the real copy-pasted shapes):
+
+| shape | count | sites (absolute lines) |
+| --- | --- | --- |
+| `{audioMsg && <p role="status" className="notice">{audioMsg}</p>}` | 3 | 2531-2535 pronunciation, 2566-2570 dictation, 2593-2597 free-speaking |
+| `onRecord={() => { captureRouteRef.current = R; recordAttempt(); }}` | 4 | 2546-2549 pronunciation, 2579-2582 dictation, 2604-2607 free-speaking, 3165-3168 practice-speaking |
+| capture prop bundle `recording`/`hasAttempt`/`onRecord`/`onStop`/`onPlayAttempt` | 4 full-bundle sites | the 3 panels above + the practice arm 3163-3173 |
+| nav Practice-tab 11-term `route === … \|\| …` chain | 1 | 2452-2466 |
+
+  NOT folded (measured different shapes, no duplication): shadowing passes
+  `audioMsg`/`recording`/`attemptUrl`/`playTime`/`playing` as panel PROPS
+  (the panel renders its own notice), its `onRecord={recordAttempt}` is bare
+  (no captureRouteRef stamp — stamping it would change stopAndCheck's
+  analyzer routing), and its onPlayAttempt is an if-form. The 4 single-route
+  nav aria-current checks (practice/words/progress/settings) are distinct
+  buttons, not a copy-paste. `tab: route === "practice" ? "" : route` (2245)
+  is a one-line label mapping, not a block.
+
+### Design decisions (worker, recorded per decision-ownership)
+
+1. **Record closures fold into capture-wiring.ts** (the card's first-choice
+   home): `useCaptureWiring` gains `recordOn(route)` — a closure factory that
+   stamps `captureRouteRef.current` then calls `recordAttempt()` — and
+   `captureAttemptProps(route)` returning the full 5-prop bundle
+   (`recording`, `hasAttempt`, `onRecord`, `onStop`, `onPlayAttempt`). The
+   route stamp moves inside the module that OWNS the ref. The 4 sites spread
+   `{...captureAttemptProps("<route>")}`. Allowed deviation: the 3 panels'
+   ternary-form `onPlayAttempt` normalizes to the practice arm's if-form
+   (semantically identical — React ignores handler return values).
+2. **Notice block + nav route set fold into a new shared wrapper module**
+   `app/route-chrome.tsx`: `AudioNotice({ message })` renders the pinned
+   `role="status" className="notice"` paragraph (null when no message — the
+   `audioMsg &&` guard becomes an internal falsy check, same output), and
+   `PRACTICE_MODE_ROUTES` (the 11-route Set behind the Practice nav tab).
+3. **Ternary → `renderRoute()` switch** (the card's "or switch" branch): a
+   `function renderRoute()` declared inside App before the JSX return,
+   `switch (route)` for the 13 route arms (arm bodies moved VERBATIM), then
+   the 4 state arms as sequential `if` returns preserving ternary order —
+   route arms keep precedence over the state arms exactly as the ternary
+   ordered them, so rendered output is pinned by a11y/session-chrome tests +
+   journeys. Call site: `{renderRoute()}`.
+   **Per-route wrapper modules deferred, deliberately:** each arm reads 5-50
+   App-local bindings; wrapper modules this run would mean 13 new Deps
+   interfaces — the exact pass-through proliferation review §5 complains
+   about. 001-C's slice hooks (which OWN state) are the right home for
+   per-route module boundaries; building throwaway prop plumbing now would
+   be re-worked there. The switch removes the nested-ternary structure the
+   review targeted; the 45-min budget governs the rest.
+4. `captureRouteRef` leaves App's destructure once all 4 stamps ride
+   recordOn (the hook keeps returning it — the wiring module's own surface).
+
 ## Phase 3 (001-C): slice-hook ladder — recipe
 
 One surface per slice, NOT byte-identical, guarded by the full vitest suite
