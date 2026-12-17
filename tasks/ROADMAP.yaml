@@ -6163,6 +6163,21 @@ tasks:
   - "ledger ceremony for this card in the same commit set - ROADMAP entry with required_for_desktop_1_0 false paired into execution_scope.optional_tasks, task-state done entry with existing evidence paths, KANBAN done row, notes contract"
   required_for_desktop_1_0: false
 
+- id: REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
+  milestone: M12
+  priority: P2
+  title: "Two-axis review (Pocock) of the FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 lexeme-walk widening rejection and read-only --report-lexeme-siblings mode"
+  dependencies:
+  - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
+  read_first:
+  - state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md
+  - state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/findings.md
+  acceptance:
+  - "axis A (spec) and axis B (standards) verdicts recorded in state/evidence/REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/ with a reviewer-run verify.log and a schema-valid review-record.jsonl"
+  - "the additive-only diff (+308/-0, derive() byte-identical), the READ-ONLY reporting mode, and every underpinning measurement (87/46/41 identity-keyed class, 5 blob rows, V1 26/+446, V2 24/+423, register filter +0 on pahnut/chto, est 58-surface homograph) independently reproduced at review HEAD"
+  - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract (the reviewer fixes no code)"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -6494,4 +6509,5 @@ execution_scope:
   - FIX-PATH-MOTION-HEALTH-PROXY-001
   - FIX-RU-STRESS-SUP4-BRUISE-001
   - REVIEW-FIX-RU-LEX-FORMS-GAP-CLOSE-001
+  - REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
   public_publication_authorized: false
