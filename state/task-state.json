@@ -5594,9 +5594,19 @@
         "state/evidence/REFACTOR-RUST-INFRA-001/gates.log",
         "state/evidence/REFACTOR-RUST-INFRA-001/slice-s1.log"
       ]
+    },
+    "SPLIT-REACT-SURFACES-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "notes": "OPEN 2026-12-16 (board t_6c94d62e, run 659 in flight; recreated from archived t_4e67bd35 which carried workspace_kind=scratch, zero comments on the original). Review section 5 React surface ladder (PROGRAM-REVIEW-2026-12-15.md + Wave B sequencing): phase 1 = home.tsx (2,026 lines, 3 concepts) pure-move split into path-view.tsx + goal-map.tsx with home.tsx re-exports (this run, 001A); phase 2 = route view map with shared-block extraction by measurement first (001-B); phase 3 = slice hooks owning their state (001-C). End-state CHANGED per review: modules become slice hooks that own state, not run*(deps) pass-throughs. Card-premise corrections measured at base 384051c4 and recorded in the notes contract: AudioNotice/recordOn names return zero hits (shared blocks exist under different shapes - 001-B identifies by measurement); CaptureWiringDeps = 46 fields (not 54); route ternary now ~2521-3060 in a 3,297-line App.tsx (card's 2685-3477 stale); settings.tsx grown to 1,152 lines; App.tsx useState 173 confirmed; 16 *Deps interfaces / 314 fields. Active-slot note: task-state active_task remains FIX-CI-JS-DEPENDENCY-AUDIT-001 (its ledger close never landed - planner reconciliation flagged at SPLIT-RUST-LIBRS-001 close); this card opens ready per the validator rule, the board card is the live record. Contract: state/notes/SPLIT-REACT-SURFACES-001.md.",
+      "blocker": null,
+      "evidence": [
+        "state/notes/SPLIT-REACT-SURFACES-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-16T23:52:00-07:00"
+  "updated_at": "2026-12-17T00:20:00-07:00"
 }

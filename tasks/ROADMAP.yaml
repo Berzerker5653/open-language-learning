@@ -6294,12 +6294,29 @@ tasks:
   - "cargo fmt --check + clippy -p lts-desktop --all-targets -D warnings + cargo test -p lts-desktop + cargo test --workspace green at the slice commit; before/after grep counts tallied in state/evidence/REFACTOR-RUST-INFRA-001/gates.log"
   - "S2-S5 (read_jsonl typed structs / cached<T> + Arc loaders / settings helpers / Ctx::open) are later runs of the same ladder, not this commit"
   required_for_desktop_1_0: false
+- id: SPLIT-REACT-SURFACES-001
+  milestone: M11
+  priority: P2
+  title: React surface ladder (program review 2026-12-15 section 5) - slice 001A splits home.tsx into path-view.tsx + goal-map.tsx as proven pure moves with re-exports; 001-B route view map; 001-C slice hooks that own their state
+  dependencies: []
+  read_first:
+  - state/notes/SPLIT-REACT-SURFACES-001.md
+  - state/notes/PROGRAM-REVIEW-2026-12-15.md
+  - apps/desktop/src/home.tsx
+  - apps/desktop/src/App.tsx
+  acceptance:
+  - "001A: home.tsx (2,026 lines, 3 concepts) splits into path-view.tsx + goal-map.tsx as proven pure moves with home.tsx re-exports; moved bodies byte-identical modulo the two export keywords the module boundary needs; every previously exported symbol stays importable from ./home"
+  - "Byte-identity proof runner committed under state/evidence/SPLIT-REACT-SURFACES-001/ and exit 0 at the base sha"
+  - "tsc --noEmit + full vitest run (57 test files + 31 journeys) + prettier + eslint green at the slice commit (FE lane tier)"
+  - "001-B (route view map, shared-block extraction by measurement first) and 001-C (slice-hook ladder) are later runs of the same ladder, not this commit"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - SPLIT-REACT-SURFACES-001
   - FIX-CI-JS-DEPENDENCY-AUDIT-001
   - FIX-M1-CANARY-LEDGER-PREREQ-001
   - LEDGER-FIX-CANARY-DEP-EDGE-001

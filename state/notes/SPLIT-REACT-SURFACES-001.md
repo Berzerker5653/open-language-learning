@@ -1,0 +1,155 @@
+# SPLIT-REACT-SURFACES-001 — React surface split + route view map + slice-hook ladder (review §5)
+
+Board: lts / `t_6c94d62e` (recreated 2026-12-16 from archived `t_4e67bd35` — the
+original carried `workspace_kind=scratch`, which would have handed the worker a
+temp dir instead of the repo; zero comments on the original). Parent contract:
+`state/notes/PROGRAM-REVIEW-2026-12-15.md` §5 + the sequencing note (Wave B).
+Precedent discipline: APP-SPLIT-003A..K + SPLIT-RUST-LIBRS-001 — pure moves
+with byte-identity proof for phase 1. The ladder's END-STATE is CHANGED per the
+review: modules stop being `run*(deps)` pass-throughs and become slice hooks
+that OWN their state.
+
+## Goal
+
+home.tsx measures 2,026 lines and holds 3 concepts (session+plan core, unit
+path view, goal map). App.tsx measures 3,297 lines with 173 useState, a route
+ternary at ~2521-3060, and 16 `*Deps` interfaces totaling 314 fields. Ladder:
+phase 1 = pure split (001A, this run), phase 2 = route view map (001-B),
+phase 3 = slice hooks (001-C).
+
+## Measured baseline (base `384051c4`) — corrections to the card premises
+
+Where the card premise and measurement disagree, the measurement wins; the
+correction is recorded here (SPLIT-RUST-LIBRS-001 precedent):
+
+| card/review claim | measured at base | disposition |
+| --- | --- | --- |
+| home.tsx 2,026 lines, 3 concepts | 2,026 lines ✓ | accurate |
+| PathView 1244-1866 | PathView is 1244-1860; GoalMap's doc comment occupies 1862-1866 | carve ranges adjusted |
+| App.tsx ternary 2685-3477 | route ternary now ~2521-3060 (file is 3,297 lines; `route === "hub"` starts 2521, last route branch `settings` at 2960, then practiceTarget/sessionBridge/practiceTarget/fallback arms to ~3060) | 001-B re-measures at its base |
+| AudioNotice ×3, recordOn(route) ×7 copy-pastes | BOTH names return ZERO hits | the shared blocks exist but under different names/shapes (`Notice`×6 + `notice`×5 tokens in the ternary region); 001-B identifies them by measurement, never by the stale names |
+| capture Deps 54 fields | CaptureWiringDeps = 46 fields | corrected |
+| 11 `*Deps` interfaces / ~257 fields | 16 interfaces / 314 fields (per-interface: CaptureWiringDeps 46, OnboardingWiringDeps 38, MineWiringDeps 31, PracticeWiringDeps 27, ProgressWritingWiringDeps 27, SettingsAudioWiringDeps 24, PackWiringDeps 18, HomeWiringDeps 17, PlacementWiringDeps 16, KanjiWiringDeps 14, SettingsPrimeDeps 14, StoryWiringDeps 14, HistoryPopDeps 11, ScenarioWiringDeps 10, MinePreviewProbeDeps 3, ExplainDeps 4) | corrected |
+| settings.tsx 690-line component | 1,152 lines | grown; 001-C re-measures |
+| App.tsx 173 useState | 173 ✓ | accurate |
+| free-writing 9 half-coupled useStates | FreeWritingPanel is presentational; the slice lives as App-level fw* state (fwPrompt/fwText/fwSubmitting/fwPromptError/fwOffset/fwResult/fwJournal/fwCheckError/fwJournalError/fwMeters…) | 001-C re-measures the exact set at its base |
+
+## Phase 1 (001A — this run): home.tsx split
+
+Carve ranges (base line numbers, boundary-verified against the file):
+
+- `path-view.tsx` = 926-1860 (UnitPathNode doc comment through PathView's
+  closing brace — one contiguous block: UnitPathNode/NextOffer/offerLabel/
+  pathSections/pathOrderRank/PATH_FUTURE_WINDOW/pathTailCutoff/pathNodeState/
+  PATH_KIND_NAMES/PathGlyph/PATH_SWAY_AMP_PX/PATH_ROW_PITCH_PX/pathSway/
+  pathTypedLetterGlyph/PathLockGlyph/CapstoneResult/PathView).
+- `goal-map.tsx` = 812-924 (GoalDimension/GoalPrereq/GoalCard/STATE_LABELS/
+  BAND_HEADERS/bandHeader) + 1862-2026 (GoalMap doc comment through
+  GoalBandList at EOF).
+- home.tsx keeps 1-810 (doc + edited import block + session/plan core:
+  PlannedItem…ProgressView) and re-exports the moved surface.
+
+Measured coupling (drives the import headers — measurement, not recall):
+
+- `pathSections` reads `BAND_HEADERS` (base L1009); `PathView` reads
+  `bandHeader` (L1450, L1533) → path-view.tsx imports
+  `{ BAND_HEADERS, bandHeader } from "./goal-map"`. Both consts were PRIVATE
+  in home.tsx; `BAND_HEADERS` and `STATE_LABELS` (also read by kept-core
+  ProgressView, L797) gain the `export` keyword in goal-map.tsx — the ONLY two
+  byte-identity deviations allowed in the carve.
+- `GoalBandList` reads `modalityLabel` (×2) → goal-map.tsx imports
+  `{ modalityLabel } from "./home"`. CIRCULAR home ↔ goal-map, but
+  evaluation-safe: modalityLabel is a hoisted function declaration, and
+  neither module calls across the cycle at top level (verified: goal-map's
+  top level is declarations only).
+- `GoalBandList` reads `DimProgress` → goal-map.tsx imports `./dim-progress`.
+- PathView is the SOLE consumer of the react hooks in home.tsx (useEffect×6 /
+  useRef×2 / useState×6 / CSSProperties×1 — kept core measures ZERO) →
+  home.tsx drops its react import line entirely; `PackText`/`EmptyState`
+  imports stay (8/3 kept-core uses).
+- Kept core references to moved symbols: `bandHeader` (L329), `STATE_LABELS`
+  (L797), `GoalCard` type (L694 CanDoSummary), `UnitPathNode`/`CapstoneResult`/
+  `NextOffer` types + `offerLabel`/`PathView` (HomeProps/Home) → home.tsx
+  imports `{ bandHeader, STATE_LABELS, type GoalCard } from "./goal-map"` and
+  `{ offerLabel, PathView, type CapstoneResult, type NextOffer,
+  type UnitPathNode } from "./path-view"`.
+
+Re-export surface (`verbatimModuleSyntax: true` — interfaces go through
+`export type {}`): every symbol previously exported from home.tsx stays
+importable from `./home`. Measured external importers of moved symbols:
+UnitPathNode (8 files), GoalCard (5), NextOffer (3), CapstoneResult (2),
+GoalMap (2), PathView (2), bandHeader (2), PATH_FUTURE_WINDOW / pathNodeState /
+pathSections / pathTailCutoff / pathTypedLetterGlyph (1 each). Previously
+exported but externally unused symbols are re-exported anyway for exact
+surface preservation: GoalDimension, GoalPrereq, offerLabel, PATH_KIND_NAMES,
+PATH_SWAY_AMP_PX, PATH_ROW_PITCH_PX, pathSway. Private symbols (pathOrderRank,
+PathGlyph, PathLockGlyph, GoalBandList) were never part of home's external
+surface and are NOT re-exported; STATE_LABELS/BAND_HEADERS are exported from
+goal-map.tsx for sibling-module + kept-core consumption only.
+
+Proof (`state/evidence/SPLIT-REACT-SURFACES-001/verify_pure_move.py
+<base-sha>`, exit 0 = proven):
+
+1. per-cluster byte-identity: base home.tsx 812-924 + 1862-2026 vs goal-map.tsx
+   body, and 926-1860 vs path-view.tsx body — allowed deviations ONLY the two
+   `export ` keyword additions; module header + import blocks excluded;
+2. removal exactness: every deleted byte range in home.tsx is one of the carved
+   clusters plus their separator blank lines (811, 925, 1861) or the edited
+   import lines (10, 12); nothing else deleted;
+3. kept core 14-810 byte-identical; doc comment 1-8 byte-identical;
+4. re-export surface: every symbol in the base home.tsx export list is still
+   exported from head home.tsx (value vs type kind preserved).
+
+## Phase 2 (001-B): route view map — recipe
+
+FIRST extract the shared blocks by MEASUREMENT (the card's AudioNotice/
+recordOn names are stale — zero hits; locate the actual copy-pasted notice/
+record shapes inside the ternary region and fold them into capture-wiring or a
+shared wrapper module), THEN the route ternary (~2521-3060 at base) becomes a
+route→component map or switch with per-route wrapper modules. Not a pure move:
+per-route wrappers may restructure props, but rendered output stays pinned —
+a11y.test.tsx + session-chrome.test.tsx + the full vitest suite are the safety
+net. Re-measure the ternary bounds and the shared-block shapes at the worker's
+own base.
+
+## Phase 3 (001-C): slice-hook ladder — recipe
+
+One surface per slice, NOT byte-identical, guarded by the full vitest suite
+(57 test files) + journeys (31 journey files). Order per the card:
+useFreeWritingSlice first (the App-level fw* state set), then capture-wiring
+absorbs its own attemptUrl/recording/clipPlaying, then onboarding, then
+settings. Target: every `*Deps` interface under ~10 fields (measured today:
+CaptureWiringDeps 46, OnboardingWiringDeps 38, MineWiringDeps 31…); the ~55
+pass-through wrapper fns and the 10 per-render deps literals disappear with
+their surfaces. 001-C DEPENDS ON 001-B (both touch App.tsx + capture-wiring.ts
+— wave-grouping sequential rule: same file set, never parallel).
+
+## Hard rules (every phase)
+
+- Phase 1: pure moves + re-exports only; NO behavior change, NO signature
+  changes; byte-identity proof per slice.
+- Shared tree: stage explicit paths only; NEVER `git add -A`; first action of
+  every run `git log --oneline -5 && git status --short`.
+- Gates per slice (FE lane tier): `npx tsc --noEmit` + `npx vitest run` (full)
+  + prettier + eslint green on the touched files (apps/desktop).
+- Evidence: `state/evidence/SPLIT-REACT-SURFACES-001/slice-<letter>.log` +
+  `gates.log` + the committed proof runner.
+- Review pairing: every code-changing close gets one `REVIEW-<CARD>` two-axis
+  card (planner step 4b) — axis (a) spec, axis (b) standards.
+
+## Gates (001A)
+
+1. `npx tsc --noEmit` (apps/desktop)
+2. `npx vitest run` (apps/desktop) — full suite: 57 test files + 31 journeys
+3. `npx prettier --check` on the touched files
+4. `npx eslint` on the touched files
+5. `python3 state/evidence/SPLIT-REACT-SURFACES-001/verify_pure_move.py <base-sha>` → exit 0
+6. `python3 tools/validate_handoff.py --require-explicit-ledger-records` → exit 0
+
+## Resume recipe (if a run dies mid-carve)
+
+1. `git status --short` — home.tsx/path-view.tsx/goal-map.tsx WIP is THIS
+   card's carve: finish → gate → commit it; never revert it blind.
+2. The carve + proof scripts live in `state/evidence/SPLIT-REACT-SURFACES-001/`.
+3. Base sha for the proof = the commit before the code commit
+   (`git log --oneline -5`).
