@@ -67,3 +67,42 @@ registration order are byte-identical (169-line span + 5 desktop-only /
 Note: gate 6 for slice B is run against the ledger-closed state (record
 updated with slice-B evidence paths + close notes) - see the ledger commit
 that follows this addendum.
+============================================================
+SPLIT-RUST-LIBRS-001 SLICE A - RAW-LOG RE-BANK ADDENDUM (FIX-SPLIT-LIBRS-A-RAWLOG-001)
+date: 2026-12-17 (MST)
+card: t_554ad5d4 (FIX-SPLIT-LIBRS-A-RAWLOG-001); review: REVIEW-SPLIT-RUST-LIBRS-001-A
+verdicts: state/evidence/REVIEW-SPLIT-RUST-LIBRS-001-A/verdicts.md
+
+Slice A (03e23dfd) banked its raw cargo logs under the generic names
+test-workspace.log and test-serve-walk.log. Slice B's commit a3f4683c
+OVERWROTE both files with its own runs (workspace 654 -> 661 passed;
+serve-walk 297 -> 304 filtered out), so the slice-A section's "full log:"
+references above no longer resolve at HEAD to the bytes they cite. Evidence
+logs are immutable records; this fix is additive only - nothing existing is
+rewritten.
+
+Re-banked from git history (bytes copied verbatim from 03e23dfd, never
+re-typed; sha256 of each new file == sha256 of the git-show bytes):
+- test-workspace-slice-a.log  sha256
+  2edbcc4fefc7774305ebc95a7f24e672519aa1e21f8a51be6b86fd2cd80860d6
+  re-derived from the re-banked file: 69 "test result: ok" lines, 654
+  passed, 0 failed, 3 ignored.
+- test-serve-walk-slice-a.log sha256
+  745478d2c2f4074019485daea761ec5cfa6664f001eb22d8f2855c35388aa4bd
+  re-derived: serve::tests::every_serve_command_name_resolves_through_the_wiring
+  ... ok; 1 passed, 0 failed, 0 ignored.
+
+Reference mapping for the slice-A section above (the generic names at HEAD
+stay untouched as slice B's record):
+- GATE 3 "full log: test-workspace.log"  -> test-workspace-slice-a.log
+- GATE 4 "log: test-serve-walk.log"      -> test-serve-walk-slice-a.log
+
+Convention rule (added to state/notes/SPLIT-RUST-LIBRS-001.md hard rules):
+each slice banks its raw test logs under slice-specific names
+(test-workspace-<letter>.log, test-serve-walk-<letter>.log) so a later
+slice's commit can never overwrite an earlier slice's banked evidence.
+
+This addendum is append-only: every existing line of gates.log stays
+byte-identical. (gates.log had no trailing newline at this point; the
+addendum's leading newline terminates the prior last line - no existing
+content was removed or altered.)

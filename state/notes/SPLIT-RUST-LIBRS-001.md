@@ -33,6 +33,11 @@ complete gate and `lts_command_table!` resolves unchanged.
   via the macro's expanded name list) + `gates.log`.
 - Shared tree: stage explicit paths only; NEVER `git add -A`; first action of
   every run `git log --oneline -5 && git status --short`.
+- Each slice banks its raw test logs under slice-specific names
+  (`test-workspace-<letter>.log`, `test-serve-walk-<letter>.log`) so a later
+  slice's commit can never overwrite an earlier slice's banked evidence
+  (added by FIX-SPLIT-LIBRS-A-RAWLOG-001, 2026-12-17; slice A's generic-named
+  logs were overwritten by slice B's commit a3f4683c).
 
 ## Slice A (this run) — util.rs + packdata.rs
 
