@@ -6250,6 +6250,20 @@ tasks:
   - "every advisory from the reproduced pnpm audit list is either bumped within the lockfile compatibility rules or carries a dated reviewed-justification allowlist entry with a re-check-by date; no silent suppression and no wholesale audit-off"
   - "zero new reds introduced - the full run conclusion or a per-job comparison against the recorded pre-existing state (RU-REPUBLISH-057-001 gates.log section i), with the web job scope re-run locally at the fix tree"
   required_for_desktop_1_0: false
+- id: FIX-CI-GITLEAKS-REGRESSION-001
+  milestone: M12
+  priority: P1
+  title: CI security job gitleaks red on main - classify the RU-VOICE-SWEEP evidence findings (generic-api-key on content-id fields) real-vs-false-positive and clear the security job with the narrowest documented exclusion
+  dependencies: []
+  read_first:
+  - state/notes/FIX-CI-GITLEAKS-REGRESSION-001.md
+  - state/evidence/FIX-CI-JS-DEPENDENCY-AUDIT-001/ci-attribution-49983636399.txt
+  acceptance:
+  - "the security job is green on a CI run at the fix commit, with the run id and per-job attribution banked in state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/"
+  - "every finding classified real-vs-false-positive with the per-finding table in evidence; any real secret owner-escalated for rotation before any exclusion lands"
+  - "exclusion via the narrowest documented mechanism with dated justification comments; no wholesale audit-off, no silent suppression"
+  - "zero new reds introduced - per-job comparison against the recorded green state (run 49983636399 attribution file)"
+  required_for_desktop_1_0: false
 - id: SPLIT-RUST-LIBRS-001
   milestone: M11
   priority: P2
@@ -6318,6 +6332,7 @@ execution_scope:
   optional_tasks:
   - SPLIT-REACT-SURFACES-001
   - FIX-CI-JS-DEPENDENCY-AUDIT-001
+  - FIX-CI-GITLEAKS-REGRESSION-001
   - FIX-M1-CANARY-LEDGER-PREREQ-001
   - LEDGER-FIX-CANARY-DEP-EDGE-001
   - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001

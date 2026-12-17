@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-17",
-  "active_task": null,
+  "active_task": "FIX-CI-GITLEAKS-REGRESSION-001",
   "tasks": {
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
       "status": "done",
@@ -5616,9 +5616,20 @@
         "state/evidence/SPLIT-REACT-SURFACES-001/slice-c.log"
       ],
       "summary": "Slice 001-C shipped (review §5 phase 3): all four surfaces' modules own their state — FreeWritingSliceDeps 3, CaptureWiringDeps 47->29, OnboardingSliceDeps 26 (was 38), SettingsSliceDeps 10 (was 24); onboarding-wiring.ts + settings-audio-wiring.ts deleted. Gates green at every code commit (vitest 88/756, tsc, eslint, prettier). Open 76ac175d; code e30882ef + 61398a2d + 663105db + d00f3967. Residual (001-D candidate): settings-wiring.tsx prime/export family (SettingsPrimeDeps 14)."
+    },
+    "FIX-CI-GITLEAKS-REGRESSION-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-17",
+      "blocker": null,
+      "summary": null,
+      "notes": "OPEN 2026-12-17 (board t_a31306dd): the CI security job's gitleaks step is red on every main run whose history includes 9700f970 (RU-VOICE-SWEEP-001 P2 evidence) - first red run measured 49987067692 @ ae8c2a8b (card premise corrected: NOT b7b177a4-first); 1060 findings at card-filing head b7b177a4 (run 49998664221), 2294 at head 6c116dd4 (+1234 from P3 6c116dd4). Local CI-equivalent repro (gitleaks 8.30.1, clean hardlink clone, full history): ALL findings are one rule (generic-api-key) in 7 files of state/evidence/RU-VOICE-SWEEP-001/ - machine-generated voice-sweep records whose key field carries dot-separated pack content ids; 12,456/12,456 values verified content-id shaped, credential-format sweep zero hits in the files AND the whole window diff = ZERO real secrets, no rotation, no history rewrite. Fix: repo-root .gitleaks.toml (extend defaults) with ONE rule-targeted path-scoped allowlist entry + dated justification (review by 2026-03-17); mechanism empirically validated in a scratch repo (suppresses in-scope, preserves out-of-scope + other rules, auto-discovered - no CI workflow change). Contract state/notes/FIX-CI-GITLEAKS-REGRESSION-001.md; open facts state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/open-facts.md. Acceptance = security job green at the fix commit + per-finding classification table in evidence + zero new reds vs the recorded run 49983636399 state.",
+      "evidence": [
+        "state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/open-facts.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-17T01:03:32-07:00"
+  "updated_at": "2026-12-17T03:00:42-07:00"
 }
