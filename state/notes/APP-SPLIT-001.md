@@ -86,3 +86,10 @@ residual cohesive pure-move cluster; switchLearning 88 is a single
 monolith (carveable, cohesion call at the next base), openMode
 32 (single), session-bridge 25; plus the navigate/history effect wiring and
 the remaining JSX surfaces. Not in any current card's scope.
+
+## CLOSED 2026-12-16 (administrative, orchestrator) — ladder complete
+- 15 slice cards shipped and done: APP-SPLIT-002 + 003A..003N (pure-move wiring extractions into apps/desktop/src/app/*.ts).
+- Every slice passed its in-lane mechanical battery (byte-identity proof runner vs base sha + tsc + full desktop vitest + eslint/prettier + validate_handoff).
+- The three slices that shipped without a dedicated review card (003F, 003I, 003N) received retrospective two-axis reviews on 2026-12-16 — ALL APPROVE, zero defects, no FIX cards: ~/lts-review-appsplit003f-2026-12-16.md (561/561 lines byte-identical at ZERO tolerance), ~/lts-review-appsplit003i-2026-12-16.md (independent different-algorithm proof), ~/lts-review-appsplit003n-2026-12-16.md (byte-identity proven by THREE independent algorithms agreeing, 76/76 body lines EXACT).
+- Measured end-state at HEAD 8e93e18f: App.tsx ~5300 -> 3297 lines; handler families live in per-surface wiring modules.
+- Residual candidates remain open only by owner intent (planner do-not-dispatch stands). required_for_desktop_1_0: false — 1.0 gate unaffected.
