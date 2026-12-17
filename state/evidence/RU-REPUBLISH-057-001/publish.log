@@ -1,0 +1,47 @@
+# RU-REPUBLISH-057-001 — publish log (immutable release act, 2026-12-16)
+
+## Preconditions
+freeze recheck: ru content commits 9f7e9929..HEAD = 0 (must be 0)
+bump ff18cc08 (manifest 0.5.7) IS ancestor of origin/main: OK
+origin/main head: 1ac141008a63a04861e5fed01e346e397b7ac3d6
+local archive: /home/hunter/game-dev/LTS/dist/rc-0.5.7/ru-ru-reference-0.5.7.lpk
+local sha256: 5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79
+local size:   338473380
+## gh release create
+GH_EXIT=0
+https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ru-ru.reference-0.5.7
+GH_EXIT=0
+
+## asset upload poll + read-back
+asset state after poll: uploaded (iterations: 1)
+release_id=485841257 name=RU reference pack 0.5.7 draft=false prerelease=false target=main asset=ru-ru-reference-0.5.7.lpk size=338473380 digest=sha256:5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79
+read-back sha (GitHub-computed digest): 5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79
+read-back size (asset API):             338473380
+DIGEST_MATCHES_LOCAL: OK
+SIZE_MATCHES_LOCAL: OK
+
+## public download-back (measure FROM the published asset)
+CURL_EXIT=0
+downloaded sha256: 5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79
+downloaded bytes:  338473380
+cmp vs local archive: REDOWNLOAD_BYTE_IDENTICAL
+
+## tag placement
+$ git ls-remote origin refs/tags/org.openlanguage.ru-ru.reference-0.5.7
+1ac141008a63a04861e5fed01e346e397b7ac3d6	refs/tags/org.openlanguage.ru-ru.reference-0.5.7
+
+## 0.5.6 superseded (body edit; release NOT deleted, assets kept — 0.4.7 precedent)
+PREV_BODY_FETCH_EXIT=0
+https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ru-ru.reference-0.5.6
+EDIT_EXIT=0
+--- read-back (first 2 lines) ---
+SUPERSEDED — replaced by RU reference pack 0.5.7 (RU-REPUBLISH-057-001, owner directive 2026-12-15 RU-first lock-in); use org.openlanguage.ru-ru.reference-0.5.7. Kept published as rollback target.
+
+
+## RESULT
+Release URL: https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ru-ru.reference-0.5.7
+Tag: org.openlanguage.ru-ru.reference-0.5.7
+Asset sha256 (published, download-back): 5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79
+Asset size (published asset API):        338473380
+Catalog pin source: MEASURED FROM PUBLISHED ASSET (download-back sha + asset API size)
+PUBLISH_DONE

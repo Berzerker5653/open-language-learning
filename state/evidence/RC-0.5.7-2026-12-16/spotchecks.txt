@@ -1,0 +1,16 @@
+== card spot checks (owner comment 2026-12-16 21:24) ==
+TRV03.04 SPOTCHECK VERIFIED: installed sha 2250d8056c6edc7e… want 2250d8056c6edc7e…
+FLAGGED_ID_CARRY VERIFIED: 21/21 flagged ids present in archive
+media accounting: changed=11 added=628 removed=0
+MEDIA_INVARIANCE VERIFIED: all 11 changed wavs have their manifest row rewritten tag..HEAD
+  changed: ru.sent.cp.p34.wav
+  changed: ru.sent.cp.p36.wav
+  changed: ru.sent.sup.services.06.wav
+  changed: ru.sent.cp.p39.wav
+  changed: ru.lex.instructions.gotovo.wav
+  changed: ru.lex.critical3.ustav.wav
+  changed: ru.lex.shopping.stoit.wav
+  changed: ru.lex.synthesis4.zamer.wav
+  changed: ru.lex.routines.vykhodnye.wav
+  changed: ru.lex.instructions.akkuratno.wav
+  changed: ru.sent.cp.p09.wav

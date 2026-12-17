@@ -1,0 +1,49 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-pub-ru057/work (detached at ab1b1c808c27b66c304b8bf85229a1ccb306df51; built from pushed main head ab1b1c808c27b66c304b8bf85229a1ccb306df51)
+HEAD=ab1b1c808c27b66c304b8bf85229a1ccb306df51
+freeze anchor=9f7e9929 (latest ru content commit at dispatch); ru content commits anchor..HEAD = 0
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifest as shipped ---
+70ec20988cb6f5b29f150200831dbe5f616e96d0f0f879355f8cad597aead0da  languages/ru-RU/manifest.yaml
+version: "0.5.7"
+  content_license: "CC0-1.0"
+VERSION_STAMP_OK 0.5.7
+rc-ru-validate                               exit=0
+rc-ru-lint                                   exit=0
+rc-ru-test                                   exit=0
+rc-ru-audit-curriculum                       exit=0
+rc-ru-audit-lexicon                          exit=0
+rc-ru-audit-licenses                         exit=0
+rc-ru-audit-sources                          exit=0
+rc-build-ru                                  exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/ru-ru-reference-0.5.7.lpk
+bytes=338473380
+5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79  /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/ru-ru-reference-0.5.7.lpk
+rc-inspect-ru                                exit=0
+archive members=6876 media_members=5912
+manifest_rows=5912 media_members=5912 delta=0
+words_sidecar_member=1
+--- ru-RU: PUBLISHED 0.5.6 (KEEP as rollback) -> CANDIDATE 0.5.7 (bytes + 12-hex hash + path) ---
+published 0.5.6 members = 6248   candidate 0.5.7 members = 6876
+identical (size+hash)   = 6184
+added in 0.5.7:
+102044 0039484c0096 media/ru.sent.cp.p34.wav
+102257 1db6ae9aedec lexicon/neg4.jsonl
+103724 3662b0127dad media/ru.sent.sup2.mem.07.wav
+103724 3fb372e04a3c media/ru.sent.sup2.transport.07.wav
+rc-install-ru                                exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/store-ru/org.openlanguage.ru-ru.reference /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/store-ru/org.openlanguage.ru-ru.reference/0.5.7 /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/store-ru/org.openlanguage.ru-ru.reference/current 
+current pointer: 0.5.7
+media files in installed tree: 5912
+sidecar in installed tree: 1
+rows_checked=5912 installed_mismatches=0
+TRV03.04 SPOTCHECK VERIFIED: installed sha 2250d8056c6edc7e… want 2250d8056c6edc7e…
+FLAGGED_ID_CARRY VERIFIED: 21/21 flagged ids present in archive
+MEDIA_INVARIANCE VERIFIED: all 11 changed wavs have their manifest row rewritten tag..HEAD
+rc-draft-catalog                             exit=0
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "sha256": "5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79",
+      "size_bytes": 338473380,
+      "version": "0.5.7"
+install-gate-proof(fetch-script)             exit=0
+5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79  /home/hunter/game-dev/LTS/dist/rc-0.5.7/ru-ru-reference-0.5.7.lpk
+RC_RU_DONE

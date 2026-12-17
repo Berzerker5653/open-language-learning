@@ -1,0 +1,4 @@
+$ cargo run -q -p lts-langpack-cli -- catalog <ru-0.5.7.lpk> --file /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/packs.json ...
+catalog: /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/ru-ru-reference-0.5.7.lpk -> org.openlanguage.ru-ru.reference v0.5.7
+wrote /home/hunter/.hermes/cache/scratch/lts-pub-ru057/work/dist/rc-ru057/packs.json (1 entries)
+EXIT=0

@@ -1,0 +1,182 @@
+# RU-REPUBLISH-057-001 — gates.log
+# Publish ru-RU 0.5.7 + catalog repin. Board t_55446456 (lts). 2026-12-16.
+# Playbook: skill lts-pack-audio-qa references/pack-release-publication.md.
+
+## (0) Authorization
+OWNER DIRECTIVE 2026-12-15 (RU-first lock-in): publish is owner-authorized ONCE
+all three dependency cards are CLOSED — closure IS the authorization.
+OWNER SIGN-OFF (verbatim, board comment 2026-12-16 21:24 MST, war-room):
+  "Yeah go ahead and publish."
+Recorded in: this file, state/evidence/RC-0.5.7-2026-12-16/build-rc-ru-0.5.7.sh
+header, state/evidence/RU-REPUBLISH-057-001/publish.log, and the repin commit
+message (0ef1c5bc).
+
+## (a) Dependency closes (all CLOSED, shas recorded)
+- CONTENT-SUPPLY-RU-004 (board t_0cc13ed0): CLOSED, ledger 0ab4eab5
+  (2026-12-15 14:19) — 135 lex + 42 sent sup4 rows, lint ru 0/0, census 811>=740.
+- FIX-RU-STRESS-STOIT-COST-002 (board t_751eec10): CLOSED superseded-with-evidence
+  — drill стои́т GOOD @ native ear 2026-12-14 20:21; p34 replaced by native-phrase
+  rewrite (p34-r5 GOOD no-comment 2026-12-16T16:05); joint close with
+  FIX-M1-CANARY-P34-P36-001 in ledger b96dafdc (2026-12-16 16:11). Its
+  task-state entry retains the historical blocked status; the stale planning
+  edge is dropped from the ROADMAP card's dependencies with a dated note
+  (LEDGER-FIX-CANARY-DEP-EDGE-001 pattern) — the стои́т→сто́ит fix bed75909 +
+  p34 rewrite 6d4b4e99 ride in 0.5.7 regardless.
+- FIX-M1-CANARY-P34-P36-001 (board t_868ecd22): CLOSED round-5, joint ledger
+  b96dafdc; owner ear-gate verdicts recorded.
+- Audit gate (board t_881e86fd, RU-SUPPLY-AUDIT-001 + R2): CLOSED ab1b1c80
+  (2026-12-16 21:16) — 13/13 ids GOOD incl. trv03.04 v2 re-bake
+  (native ear 2026-12-16 21:12:37, final sha 2250d805…a4).
+
+## (b) Content freeze
+Freeze semantics (controller note 2026-12-15): no content commits DURING the
+publish run; the newest landed batch IS the anchor.
+- Anchor 9f7e9929 (media close, the newest ru content commit at dispatch).
+- ru content commits anchor..HEAD at the publish run: 0 (re-checked inside
+  publish.sh precondition; PASS).
+- Payload grew since tag 6c4e2f43 (0.5.6) via merged content lanes the card
+  did NOT block on (per the controller note): 22 ru content commits —
+  RU-002/RU-003/RU-004 supply batches, sup5 open-class batch 1, M12 defect
+  rows, p34/p36 canary re-takes, homograph adjudication, стои́т→сто́ит fix.
+  Full battery re-run over the enlarged set (below).
+
+## (c) RC battery — state/evidence/RC-0.5.7-2026-12-16/ (SUMMARY.txt)
+Isolated worktree detached at pushed head ab1b1c80 (HEAD == origin/main
+preflight PASS), media hardlinked from the main tree (gitignored bytes).
+- PREFLIGHT: manifest rows 5912 == media wavs 5912. PASS
+- Manifest as shipped: version "0.5.7", schema 0.2, CC0-1.0; sha
+  70ec2098…da (VERSION_STAMP_OK 0.5.7).
+- 7 gates exit=0: validate, lint, test, audit-curriculum, audit-lexicon,
+  audit-licenses, audit-sources.
+- Build: rc-build-ru exit=0. Archive dist/rc-ru057/ru-ru-reference-0.5.7.lpk
+  bytes=338473380 sha256=5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79.
+- Inspect: rc-inspect-ru exit=0; members 6876, media members 5912 ==
+  manifest rows 5912 (delta 0); words sidecar present.
+- Install round-trip: rc-install-ru exit=0; store current pointer 0.5.7;
+  installed wavs 5912; rows checked 5912, installed mismatches 0.
+- Archive integrity vs manifest (card step c): every manifest row sha256+bytes
+  matched the installed tree (0 mismatches) — media invariance 0 drift.
+- Spot checks (owner comment 2026-12-16 21:24):
+  * trv03.04 final re-bake: installed sha 2250d8056c6edc7e… == manifest — VERIFIED.
+  * FLAGGED_ID_CARRY: 21/21 flagged ids present in the archive — VERIFIED
+    (slomat, ustat, five forms-gap rows, 19 sup5 ids).
+  * MEDIA_INVARIANCE: all 11 changed wavs have their manifest row rewritten
+    tag..HEAD — VERIFIED.
+- Member accounting vs published 0.5.6 (baseline members-ru.txt, 6248 lines):
+  published 6248 -> candidate 6876; identical 6184; 628 new paths; 0 removed.
+  Truly-new wavs 621 (== 5912-5291 manifest delta): 225 sup2 (RU-002 era),
+  197 sup3 (RU-003 era), 177 sup4 (RU-004), 19 sup5, 2 slomat/ustat, 1 other.
+  11 re-baked wavs, per-wav attribution (commit that last touched the row):
+    ru.sent.cp.p34          6d4b4e99 (p34 native «сколько стоит хлеб?» rewrite)
+    ru.sent.cp.p36          3d5c88a1 (canary round-4 kokoro re-take)
+    ru.sent.sup.services.06 ff18cc08 (paused-lane ru re-takes)
+    ru.sent.cp.p39          af826c12 (M12 defect rows re-bake)
+    ru.lex.instructions.gotovo af826c12 (M12)
+    ru.lex.critical3.ustav  e4ad30b1 (homograph POS adjudication)
+    ru.lex.shopping.stoit   bed75909 (стои́т→сто́ит stress fix)
+    ru.lex.synthesis4.zamer e4ad30b1 (homograph)
+    ru.lex.routines.vykhodnye ff18cc08 (re-take)
+    ru.lex.instructions.akkuratno ff18cc08 (re-take)
+    ru.sent.cp.p09          af826c12 (M12)
+  53 data files changed (lexicon/sentence/curriculum shards + manifest.yaml +
+  media/manifest.jsonl + words.jsonl + labels.jsonl) — supply lanes + fix lanes.
+- Draft catalog (rc-draft-catalog exit=0): ru 0.5.7 / sha 5feb5e4e… / 338473380.
+- Install-gate proof: scripts/fetch-pack-audio.sh --pack-dir languages/ru-RU
+  against the BUILT archive exit=0 (rows restored from the candidate bytes).
+- Archive copied to durable main tree: dist/rc-0.5.7/ru-ru-reference-0.5.7.lpk
+  (sha re-verified 5feb5e4e… after copy).
+
+## (d) Pack test + desktop dev-pack install tests
+- langpack gates green inside the battery (validate/test/lint/audits above).
+- Desktop dev-pack tests (unit lts-ru057-desktop, main tree):
+  * cargo test -p lts-desktop --lib pack: 83 passed, 0 failed, 1 ignored
+    (195.66s-class run; DESKTOP_PACK_EXIT=0).
+  * cargo test -p lts-desktop --lib russian_reference: 1 passed, 0 failed
+    (DESKTOP_RU_EXIT=0).
+  Log: state/evidence/RC-0.5.7-2026-12-16/desktop-devpack-install.log.
+
+## (e) Publish (immutable release)
+- Head pushed BEFORE create: 1ac14100 (evidence playbooks; manifest bump
+  ff18cc08 ancestor — verified in publish.sh precondition).
+- gh release create org.openlanguage.ru-ru.reference-0.5.7
+  dist/rc-0.5.7/ru-ru-reference-0.5.7.lpk (GH_EXIT=0; this gh build has no
+  --verify flag — asset state polled instead).
+- Asset poll: state=uploaded (iteration 1). Read-back: release_id=485841257,
+  draft=false, prerelease=false, target=main, asset size=338473380,
+  digest=sha256:5feb5e4e…ed79 == local sha. DIGEST_MATCHES_LOCAL OK;
+  SIZE_MATCHES_LOCAL OK.
+- Public download-back (curl, public release asset): sha256 5feb5e4e…ed79,
+  bytes 338473380, cmp vs local archive: REDOWNLOAD_BYTE_IDENTICAL.
+- Tag placement: git ls-remote origin refs/tags/org.openlanguage.ru-ru.reference-0.5.7
+  -> 1ac141008a63a04861e5fed01e346e397b7ac3d6 (== pushed head at create).
+- Release URL: https://github.com/Berzerker5653/open-language-learning/releases/tag/org.openlanguage.ru-ru.reference-0.5.7
+- Full log: state/evidence/RU-REPUBLISH-057-001/publish.log (+ publish-create.log).
+
+## (f) Catalog repin (surgical, measured from the PUBLISHED asset)
+- python3 state/evidence/RU-REPUBLISH-057-001/repin-catalog.py catalog/packs.json
+  5feb5e4e83092fc7400aef79d8f8c9495e47cfcda50be07e7956609d8947ed79 338473380
+  (values from the download-back sha + asset-API size — NOT from disk).
+- Assertions PASS: JSON parses; pack-id set identical; per-entry field diff
+  confined to {version,url,sha256,size_bytes}; ja-JP entry byte-identical;
+  whole-file unified diff == exactly 4 −/+ lines.
+- Commit 0ef1c5bc (repin + README pin sentence ~338 MB + docs/13 provenance
+  paragraph). ja-JP 0.4.18 untouched.
+
+## (g) 0.5.6 superseded (0.4.7 precedent mechanics)
+- gh release edit org.openlanguage.ru-ru.reference-0.5.6 --notes-file
+  (original body prepended with): "SUPERSEDED — replaced by RU reference pack
+  0.5.7 (RU-REPUBLISH-057-001, owner directive 2026-12-15 RU-first lock-in);
+  use org.openlanguage.ru-ru.reference-0.5.7. Kept published as rollback target."
+- Release NOT deleted; assets kept; read-back first line verified.
+- Rollback targets: ru 0.5.6 (and earlier 0.5.4/0.5.3) stay published.
+
+## (h) Pinned-catalog install test
+- cargo test -p lts-desktop --lib both_pinned_catalog_entries_install_through_the_native_transport
+  -- --ignored (unit lts-ru057-pinned5, main tree at 0ef1c5bc):
+  1 passed, 0 failed (45.94s). PINNED_EXIT=0.
+  Log: state/evidence/RC-0.5.7-2026-12-16/pinned-catalog-install.log.
+  (Both pinned entries — ru 0.5.7 + ja 0.4.18 — install through the native
+  transport against the live catalog.)
+
+## (i) CI verification (card step i)
+- Pushed: refs/heads/main -> 0ef1c5bc (repin). Tag was created by the release
+  act (ls-remote-verified above); refs/tags/* push not required (release already
+  placed it server-side).
+- CI run 49977270933 @ 0ef1c5bc (headSha 0ef1c5bc3af50f5991d46adabe8c48da8d26dda4):
+  per-job attribution appended below once the run concludes.
+- EXPECTED-RED note (superseded): the card's older "ja stays red until the
+  owner decides" assumption is STALE — JA 0.4.18 was published and pinned by
+  JA-REPUBLISH-0418-001 (2026-12-15/16), so the ja audio-restore leg is green.
+  The ru drift (manifest 0.5.7 vs catalog pin 0.5.6) reddened every
+  media-consuming job since ~2026-12-04 (gate O-05); this publish + repin
+  clears it.
+- PRE-EXISTING RED (recorded, NOT this lane's): the security job's
+  "JS dependency audit" step (pnpm audit) fails identically at ab1b1c80
+  (run 49974377258) and at 0ef1c5bc — a JS dependency advisory issue on
+  main, independent of pack publishing (gitleaks secret scan passes; this
+  lane touches no JS dependency). Flagged for the planner; not "fixed" here.
+
+- CI conclusion + per-job attribution (run 49977270933 — appended at closeout
+  2026-12-16 ~22:15 MST by the orchestrator after run 651's iteration-cap
+  timeout; the run concluded after checkpoint comment 343):
+  - GREEN (lane-relevant): rust-static, web, platform-compile (macos-latest),
+    platform-compile (windows-latest), rust-conformance, desktop-smoke,
+    rust-test (1..4), schemas. platform-bundles: skipped (not a failure).
+  - RED: security job — the pre-existing "JS dependency audit" (pnpm audit)
+    recorded above: fails identically at ab1b1c80 (run 49974377258). A JS
+    dependency advisory on main, independent of pack publishing; flagged for
+    the planner, NOT this lane (gitleaks passes).
+  - Attribution: zero reds attributable to RU-REPUBLISH-057-001. The ru-side
+    audio-restore drift (reddening every media-consuming job since ~2026-12-04,
+    gate O-05) is CLEARED by the repin — web / desktop-smoke / rust-test green.
+  - Run conclusion: failure (single pre-existing security red). Lane verdict:
+    publish + repin verified green on every lane-relevant job.
+
+## (j) Ledger close
+- tasks/KANBAN.md done row + tasks/ROADMAP.yaml card (RU-REPUBLISH-057-001,
+  deps CONTENT-SUPPLY-RU-004 / FIX-RU-STRESS-STOIT-COST-002 /
+  FIX-M1-CANARY-P34-P36-001, paired into execution_scope.optional_tasks) +
+  state/task-state.json done entry + state/notes/RU-REPUBLISH-057-001.md.
+- Commit shas: recorded in the card completion handoff.
+- SIM: nothing appended to ~/.hermes/sim/lts.md — tooling unchanged (pack-data
+  publish card, per the card's SIM clause).
