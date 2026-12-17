@@ -13,6 +13,7 @@ mod models;
 mod netfetch;
 mod packcache;
 mod packdata;
+mod packrows;
 mod packs;
 mod progress;
 mod scenarios;
@@ -854,49 +855,49 @@ fn split_item_id(id: &str) -> Option<(String, lts_domain::ActivityModality)> {
 
 /// A lexicon entry reduced to what the UI and the practice runner need.
 #[derive(serde::Serialize, Clone)]
-struct LexEntry {
-    id: String,
-    surface: String,
-    reading: Option<String>,
-    romaji: Option<String>,
-    gloss: String,
+pub(crate) struct LexEntry {
+    pub(crate) id: String,
+    pub(crate) surface: String,
+    pub(crate) reading: Option<String>,
+    pub(crate) romaji: Option<String>,
+    pub(crate) gloss: String,
     /// K-42: review posture from the pack record (`status`), shown
     /// wherever content is presented; never affects grading/scheduling.
-    status: String,
+    pub(crate) status: String,
     /// K-44: first-class phrase records (`kind: "phrase"`) carry slot
     /// info: the fixed frame plus the variable parts a learner can
     /// swap. Data-driven — packs declare slots; the engine never
     /// parses the language itself.
-    kind: String,
-    slots: Vec<PhraseSlot>,
+    pub(crate) kind: String,
+    pub(crate) slots: Vec<PhraseSlot>,
     /// JA-FUNCTION-WORD-LOOKUP-001: the pack's declared part-of-speech
     /// label, used only for the closed-class tie-break in span lookup
     /// (never for grading or scheduling).
-    pos: Option<String>,
+    pub(crate) pos: Option<String>,
     /// Every non-transliteration (script-tagged) reading the pack
     /// declares. Span resolution matches a sentence's declared reading
     /// against ANY of these, so a reading annotation that writes the
     /// topic particle in its orthographic form (は for the word read
     /// わ) still resolves to the particle entry.
-    readings: Vec<String>,
+    pub(crate) readings: Vec<String>,
     /// IN-APP-IME-001 phase 2: every declared form of the entry that is
     /// NOT the primary surface and differs from it (a kanji form beside
     /// a kana surface, a variant spelling). Pure pack data — the IME
     /// candidate list is assembled from these, never from a baked-in
     /// word table in the engine.
-    alt_forms: Vec<String>,
+    pub(crate) alt_forms: Vec<String>,
 }
 
 /// K-44: one variable part of a phrase, as declared by the pack.
 #[derive(serde::Serialize, Clone)]
-struct PhraseSlot {
+pub(crate) struct PhraseSlot {
     /// Exact substring of the surface form this slot occupies.
-    text: String,
+    pub(crate) text: String,
     /// What may replace it (pack-declared alternatives; may be empty
     /// when the pack only marks the slot).
-    alternatives: Vec<String>,
+    pub(crate) alternatives: Vec<String>,
     /// Optional human label ("the verb", "the time of day").
-    label: Option<String>,
+    pub(crate) label: Option<String>,
 }
 
 /// Read every `lexicon/*.jsonl` of an installed pack, sorted for
@@ -934,39 +935,9 @@ fn jsonl_dir_texts(
         .collect()
 }
 
-/// Pack-declared readings, ranked for the two jobs the app has: showing a
-/// pronunciation hint, and choosing the string to hand the speech engine.
-///
-/// A reading carrying `transliteration_system` is a romanization, not a
-/// pronunciation, so it is never returned. Otherwise the reading written in
-/// a *different* script from the primary form is the one that explains a
-/// logographic surface — and it is also the only form the bake engine is
-/// ever fed (K-65: the declared reading, never the surface or a romaji).
-///
-/// Which scripts exist is the pack's business: nothing here names a script
-/// (the reading-selection `"hiragana"` literal this replaced was itself a
-/// language rule living in the engine — K-67 moves that kind of choice into
-/// pack data).
-fn pick_reading(
-    readings: Option<&Vec<serde_json::Value>>,
-    primary_script: Option<&str>,
-) -> Option<String> {
-    let usable: Vec<&serde_json::Value> = readings?
-        .iter()
-        .filter(|r| r.get("transliteration_system").is_none())
-        .collect();
-    let chosen = usable
-        .iter()
-        .find(|r| {
-            primary_script.is_some_and(|s| r.get("script").and_then(|v| v.as_str()) != Some(s))
-        })
-        .or(usable.first())?;
-    chosen
-        .get("text")
-        .and_then(|v| v.as_str())
-        .filter(|t| !t.is_empty())
-        .map(String::from)
-}
+// Pack-declared readings are ranked by `packrows::pick_reading` (the one
+// home of that rule since REFACTOR-RUST-INFRA-001 S2); the lexicon,
+// writing-task, and dictation readers all call it there.
 
 /// K-63-follow: the lexicon of an installed pack lives in an immutable version
 /// directory, so parsing it is shared for the life of the process — the same
@@ -1005,149 +976,19 @@ fn lexicon_index(
     Ok(entries)
 }
 
-/// One read of `lexicon/*.jsonl`, in file-name order.
+/// One read of `lexicon/*.jsonl`, in file-name order. Malformed lines are
+/// skipped by the shared lenient reader (`packrows::read_jsonl`); ids are
+/// validated as content ids so they can never become path components.
 fn parse_lexicon_entries(
     data: &Path,
     pack_id: &str,
     version: &str,
 ) -> Result<Vec<LexEntry>, String> {
     let text = lexicon_texts(data, pack_id, version)?.join("\n");
-    let mut out = Vec::new();
-    for line in text.lines() {
-        let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
-            continue;
-        };
-        let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() {
-            continue;
-        }
-        let Some(forms) = entry.get("forms").and_then(|v| v.as_array()) else {
-            continue;
-        };
-        let primary = forms
-            .iter()
-            .find(|f| {
-                f.get("is_primary")
-                    .and_then(|b| b.as_bool())
-                    .unwrap_or(false)
-            })
-            .or(forms.first());
-        let Some(surface) = primary
-            .and_then(|f| f.get("text").and_then(|t| t.as_str()))
-            .filter(|t| !t.is_empty())
-        else {
-            continue;
-        };
-        let reading = pick_reading(
-            entry.get("readings").and_then(|v| v.as_array()),
-            primary
-                .and_then(|f| f.get("script"))
-                .and_then(|s| s.as_str()),
-        );
-        let Some(gloss) = entry
-            .get("glosses")
-            .and_then(|g| g.as_object())
-            .and_then(|o| o.values().next())
-            .and_then(|v| v.as_array())
-            .and_then(|a| a.first())
-            .and_then(|v| v.as_str())
-            .filter(|t| !t.is_empty())
-        else {
-            continue;
-        };
-        let romaji = entry
-            .get("readings")
-            .and_then(|v| v.as_array())
-            .and_then(|a| {
-                a.iter()
-                    .find(|r| r.get("transliteration_system").is_some())
-                    .and_then(|r| r.get("text").and_then(|t| t.as_str()))
-                    .map(String::from)
-            });
-        // K-44: phrase records declare slots — variable parts of the
-        // surface form. A slot's `text` must occur verbatim in the
-        // surface (same verbatim rule as sentence cloze targets);
-        // malformed slots are skipped, never guessed at.
-        let kind = entry
-            .get("kind")
-            .and_then(|v| v.as_str())
-            .unwrap_or("word")
-            .to_string();
-        let slots: Vec<PhraseSlot> = entry
-            .get("slots")
-            .and_then(|v| v.as_array())
-            .map(|a| {
-                a.iter()
-                    .filter_map(|s| {
-                        let text = s.get("text").and_then(|t| t.as_str())?;
-                        if text.is_empty() || !surface.contains(text) {
-                            return None;
-                        }
-                        Some(PhraseSlot {
-                            text: text.to_string(),
-                            alternatives: s
-                                .get("alternatives")
-                                .and_then(|v| v.as_array())
-                                .map(|alts| {
-                                    alts.iter()
-                                        .filter_map(|x| x.as_str().map(String::from))
-                                        .collect()
-                                })
-                                .unwrap_or_default(),
-                            label: s.get("label").and_then(|l| l.as_str()).map(String::from),
-                        })
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
-        let readings: Vec<String> = entry
-            .get("readings")
-            .and_then(|v| v.as_array())
-            .map(|a| {
-                a.iter()
-                    .filter(|r| r.get("transliteration_system").is_none())
-                    .filter_map(|r| r.get("text").and_then(|t| t.as_str()))
-                    .filter(|t| !t.is_empty())
-                    .map(String::from)
-                    .collect()
-            })
-            .unwrap_or_default();
-        // IN-APP-IME-001 phase 2: the entry's other declared forms (kanji
-        // forms beside a kana surface, variants) in declaration order,
-        // duplicates and the surface itself excluded. The IME candidate
-        // lookup reads exactly these — a candidate always traces back to
-        // the entry id that carries it.
-        let mut alt_forms: Vec<String> = forms
-            .iter()
-            .filter_map(|f| f.get("text").and_then(|t| t.as_str()))
-            .filter(|t| !t.is_empty() && *t != surface)
-            .map(String::from)
-            .collect();
-        alt_forms.dedup();
-        out.push(LexEntry {
-            id: id.to_string(),
-            surface: surface.to_string(),
-            reading,
-            romaji,
-            gloss: gloss.to_string(),
-            status: entry
-                .get("status")
-                .and_then(|v| v.as_str())
-                .unwrap_or("draft")
-                .to_string(),
-            kind,
-            slots,
-            pos: entry
-                .get("part_of_speech")
-                .and_then(|v| v.as_str())
-                .map(String::from),
-            readings,
-            alt_forms,
-        });
-    }
-    Ok(out)
+    Ok(packrows::read_jsonl::<packrows::LexRow>(&text)
+        .into_iter()
+        .filter_map(packrows::lex_entry)
+        .collect())
 }
 
 /// An orthography unit reduced to what the script-instruction runner
@@ -1155,35 +996,35 @@ fn parse_lexicon_entries(
 /// never interprets `script` beyond Unicode-script detection for the
 /// kana-literacy roll-up (language neutrality, docs/00).
 #[derive(Clone)]
-struct OrthEntry {
-    id: String,
-    symbol: String,
-    reading: String,
-    status: String,
+pub(crate) struct OrthEntry {
+    pub(crate) id: String,
+    pub(crate) symbol: String,
+    pub(crate) reading: String,
+    pub(crate) status: String,
     /// K-66: the pack's own instruction sequence for this symbol
     /// (`orthography/*.jsonl` `teaching_order`). None when the pack
     /// does not sequence it; the pack's order, never an app-side one.
-    teaching_order: Option<i64>,
+    pub(crate) teaching_order: Option<i64>,
     /// LETTER-UNIT-MODEL-001: a letter entity is { form, name, sound } —
     /// one grapheme, one sound, with a spoken name. `sound` defaults to
     /// the reading when the pack does not separate the two; the drill
     /// dimensions key on sound↔symbol, never on letter-property metadata.
-    sound: String,
+    pub(crate) sound: String,
     /// The pack's script id for this row (`script`), used to resolve the
     /// script's `case` declaration (bicameral | unicameral).
-    script: String,
+    pub(crate) script: String,
     /// Rule 4: glyphs (typically Latin lookalikes) this letter will be
     /// confused with; drives confusable-pair drills and sequencing.
-    confusable_with: Vec<String>,
+    pub(crate) confusable_with: Vec<String>,
     /// ORTHO-LETTER-UNITS-001: the letter's written forms (e.g. ["А", "а"])
     /// in the pack's display order. One entity per letter, forms as
     /// attributes — a per-case row (-upper/-lower) is a schema-level
     /// authoring bug, not a letter. Empty = single-form letter.
-    forms: Vec<String>,
+    pub(crate) forms: Vec<String>,
     /// ENCOUNTER-BEFORE-TEST-001: the pack's own teaching copy for this
     /// symbol ("False friend: looks like your В…" / "Friendly letter:…").
     /// Text-only: shown in the lesson encounter panel, never audio-consumed.
-    mnemonic: Option<String>,
+    pub(crate) mnemonic: Option<String>,
 }
 
 /// Parse an installed pack's `orthography/*.jsonl` units. A pack
@@ -1208,78 +1049,11 @@ fn orth_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<OrthEnt
         let Ok(text) = std::fs::read_to_string(&path) else {
             continue;
         };
-        for line in text.lines() {
-            let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
-                continue;
-            };
-            let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
-                continue;
-            };
-            if lts_domain::ContentId::parse(id).is_err() {
-                continue;
-            }
-            let (Some(symbol), Some(reading)) = (
-                entry.get("symbol").and_then(|v| v.as_str()),
-                entry.get("reading").and_then(|v| v.as_str()),
-            ) else {
-                continue;
-            };
-            if symbol.is_empty() || reading.is_empty() {
-                continue;
-            }
-            out.push(OrthEntry {
-                id: id.to_string(),
-                symbol: symbol.to_string(),
-                reading: reading.to_string(),
-                status: entry
-                    .get("status")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("draft")
-                    .to_string(),
-                teaching_order: entry.get("teaching_order").and_then(|v| v.as_i64()),
-                sound: entry
-                    .get("sound")
-                    .and_then(|v| v.as_str())
-                    .filter(|s| !s.is_empty())
-                    .unwrap_or(reading)
-                    .to_string(),
-                script: entry
-                    .get("script")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("")
-                    .to_string(),
-                confusable_with: entry
-                    .get("confusable_with")
-                    .and_then(|v| v.as_array())
-                    .map(|a| {
-                        a.iter()
-                            .filter_map(|x| x.as_str())
-                            .filter(|s| !s.is_empty())
-                            .map(str::to_string)
-                            .collect()
-                    })
-                    .unwrap_or_default(),
-                forms: entry
-                    .get("forms")
-                    .and_then(|v| v.as_array())
-                    .map(|a| {
-                        a.iter()
-                            .filter_map(|f| {
-                                f.get("symbol")
-                                    .and_then(|s| s.as_str())
-                                    .filter(|s| !s.is_empty())
-                                    .map(str::to_string)
-                            })
-                            .collect()
-                    })
-                    .unwrap_or_default(),
-                mnemonic: entry
-                    .get("mnemonic")
-                    .and_then(|v| v.as_str())
-                    .filter(|s| !s.is_empty())
-                    .map(str::to_string),
-            });
-        }
+        out.extend(
+            packrows::read_jsonl::<packrows::OrthRow>(&text)
+                .into_iter()
+                .filter_map(packrows::orth_entry),
+        );
     }
     Ok(out)
 }
@@ -1370,14 +1144,14 @@ fn orth_confusable_stagger_violations(
 /// needs (Heisig/WaniKani-style). Packs declare the decomposition and
 /// prompts; the engine drills meaning/reading recognition and never
 /// interprets the language itself (language neutrality, docs/00).
-struct KanjiEntry {
-    id: String,
-    character: String,
-    meanings: Vec<String>,
-    readings: Vec<String>,
-    radicals: Vec<String>,
-    mnemonic: Option<String>,
-    status: String,
+pub(crate) struct KanjiEntry {
+    pub(crate) id: String,
+    pub(crate) character: String,
+    pub(crate) meanings: Vec<String>,
+    pub(crate) readings: Vec<String>,
+    pub(crate) radicals: Vec<String>,
+    pub(crate) mnemonic: Option<String>,
+    pub(crate) status: String,
 }
 
 /// Parse an installed pack's `kanji/entries.jsonl`. A pack without
@@ -1388,90 +1162,41 @@ fn kanji_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<KanjiE
         // A pack without character instruction is not an error.
         Err(_) => return Ok(Vec::new()),
     };
-    let mut out = Vec::new();
-    for line in text.lines() {
-        let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
-            continue;
-        };
-        let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() {
-            continue;
-        }
-        let str_array = |key: &str| -> Vec<String> {
-            entry
-                .get(key)
-                .and_then(|v| v.as_array())
-                .map(|a| {
-                    a.iter()
-                        .filter_map(|s| s.as_str())
-                        .filter(|s| !s.is_empty())
-                        .map(String::from)
-                        .collect()
-                })
-                .unwrap_or_default()
-        };
-        let (Some(character), Some(status)) = (
-            entry.get("character").and_then(|v| v.as_str()),
-            entry.get("status").and_then(|v| v.as_str()),
-        ) else {
-            continue;
-        };
-        let (meanings, readings, radicals) = (
-            str_array("meanings"),
-            str_array("readings"),
-            str_array("radicals"),
-        );
-        if character.is_empty() || meanings.is_empty() || readings.is_empty() {
-            continue;
-        }
-        out.push(KanjiEntry {
-            id: id.to_string(),
-            character: character.to_string(),
-            meanings,
-            readings,
-            radicals,
-            mnemonic: entry
-                .get("mnemonic")
-                .and_then(|v| v.as_str())
-                .filter(|s| !s.is_empty())
-                .map(String::from),
-            status: status.to_string(),
-        });
-    }
-    Ok(out)
+    Ok(packrows::read_jsonl::<packrows::KanjiRow>(&text)
+        .into_iter()
+        .filter_map(packrows::kanji_entry)
+        .collect())
 }
 
 /// A phonological contrast reduced to what the discrimination runner
 /// needs (K-10). Packs declare the contrast set; the engine plays one
 /// member and offers all members as choices. It never interprets the
 /// phonology itself (language neutrality, docs/00).
-struct ContrastEntry {
-    id: String,
-    description: String,
+pub(crate) struct ContrastEntry {
+    pub(crate) id: String,
+    pub(crate) description: String,
     /// The phonological feature the pack declares this contrast drills
     /// (e.g. `ru.phon.obstruent-voicing`); empty when the pack omits it.
     /// Instruction and analysis dispatch read this instead of the engine
     /// assuming a language.
-    feature_id: String,
-    items: Vec<ContrastItem>,
+    pub(crate) feature_id: String,
+    pub(crate) items: Vec<ContrastItem>,
     /// Optional production-scoring target declared by the pack (language-
     /// neutral number; the engine never infers phonology).
-    production: Option<ContrastProduction>,
-    status: String,
+    pub(crate) production: Option<ContrastProduction>,
+    pub(crate) status: String,
 }
 
-struct ContrastItem {
-    text: String,
+pub(crate) struct ContrastItem {
+    pub(crate) text: String,
 }
 
 #[derive(Clone)]
-struct ContrastProduction {
-    measure: String,
-    expected_ratio: f64,
-    tolerance_low: f64,
-    tolerance_high: f64,
+pub(crate) struct ContrastProduction {
+    pub(crate) measure: String,
+    pub(crate) expected_ratio: f64,
+    pub(crate) tolerance_low: f64,
+    pub(crate) tolerance_high: f64,
 }
 
 /// Parse an installed pack's `phonology/contrasts.jsonl`. A pack
@@ -1486,69 +1211,10 @@ fn contrast_entries(
         // A pack without perceptual training is not an error.
         Err(_) => return Ok(Vec::new()),
     };
-    let mut out = Vec::new();
-    for line in text.lines() {
-        let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
-            continue;
-        };
-        let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() {
-            continue;
-        }
-        let Some(items) = entry.get("items").and_then(|v| v.as_array()) else {
-            continue;
-        };
-        let items: Vec<ContrastItem> = items
-            .iter()
-            .filter_map(|i| i.get("text").and_then(|t| t.as_str()))
-            .filter(|t| !t.is_empty())
-            .map(|t| ContrastItem {
-                text: t.to_string(),
-            })
-            .collect();
-        if items.len() < 2 {
-            continue;
-        }
-        let production = entry.get("production").and_then(|p| {
-            let measure = p.get("measure").and_then(|m| m.as_str())?.to_string();
-            let expected_ratio = p.get("expected_ratio").and_then(|v| v.as_f64())?;
-            Some(ContrastProduction {
-                measure,
-                expected_ratio,
-                tolerance_low: p
-                    .get("tolerance_low")
-                    .and_then(|v| v.as_f64())
-                    .unwrap_or(0.85),
-                tolerance_high: p
-                    .get("tolerance_high")
-                    .and_then(|v| v.as_f64())
-                    .unwrap_or(1.25),
-            })
-        });
-        out.push(ContrastEntry {
-            id: id.to_string(),
-            description: entry
-                .get("description")
-                .and_then(|v| v.as_str())
-                .unwrap_or("phonological contrast")
-                .to_string(),
-            feature_id: entry
-                .get("feature_id")
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_string(),
-            items,
-            production,
-            status: entry
-                .get("status")
-                .and_then(|v| v.as_str())
-                .unwrap_or("draft")
-                .to_string(),
-        });
-    }
-    Ok(out)
+    Ok(packrows::read_jsonl::<packrows::ContrastRow>(&text)
+        .into_iter()
+        .filter_map(packrows::contrast_entry)
+        .collect())
 }
 
 /// K-41: true when any reading in the pack carries a U+0301 combining
@@ -3332,13 +2998,10 @@ fn collect_content_ids(dir: &Path, ids: &mut std::collections::HashSet<String>) 
         let Ok(text) = std::fs::read_to_string(&path) else {
             continue;
         };
-        for line in text.lines() {
-            let Ok(value) = serde_json::from_str::<serde_json::Value>(line) else {
-                continue;
-            };
-            if let Some(id) = value.get("id").and_then(|v| v.as_str()) {
-                if lts_domain::ContentId::parse(id).is_ok() {
-                    ids.insert(id.to_string());
+        for row in packrows::read_jsonl::<packrows::IdRow>(&text) {
+            if let Some(id) = row.id {
+                if lts_domain::ContentId::parse(&id).is_ok() {
+                    ids.insert(id);
                 }
             }
         }
@@ -5166,15 +4829,9 @@ fn pack_assessed_goal_ids(root: &Path) -> std::collections::HashSet<String> {
         Ok(t) => t,
         Err(_) => return ids,
     };
-    for line in text.lines() {
-        let line = line.trim();
-        if line.is_empty() {
-            continue;
-        }
-        if let Ok(v) = serde_json::from_str::<serde_json::Value>(line) {
-            if let Some(g) = v.get("goal_id").and_then(|g| g.as_str()) {
-                ids.insert(g.to_string());
-            }
+    for row in packrows::read_jsonl::<packrows::GoalIdRow>(&text) {
+        if let Some(g) = row.goal_id {
+            ids.insert(g);
         }
     }
     ids
@@ -5197,24 +4854,15 @@ fn jsonl_claims(root: &Path, rel: &str) -> (usize, std::collections::BTreeMap<St
     };
     let mut total = 0;
     let mut postures = std::collections::BTreeMap::new();
-    for line in text.lines() {
-        let line = line.trim();
-        if line.is_empty() {
-            continue;
-        }
-        let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else {
-            continue;
-        };
-        if v.get("id").and_then(|i| i.as_str()).is_none() {
+    for row in packrows::read_jsonl::<packrows::ClaimRow>(&text) {
+        if row.id.is_none() {
             continue;
         }
         total += 1;
-        let posture = v
-            .get("status")
-            .or_else(|| v.get("review_status"))
-            .and_then(|s| s.as_str())
-            .unwrap_or("unlabeled")
-            .to_string();
+        let posture = row
+            .status
+            .or(row.review_status)
+            .unwrap_or_else(|| "unlabeled".to_string());
         *postures.entry(posture).or_insert(0) += 1;
     }
     (total, postures)
@@ -5339,29 +4987,29 @@ struct PostureRow {
 }
 
 #[derive(Clone, Serialize)]
-struct ProvenanceClaim {
-    id: String,
-    title: String,
-    url: String,
-    license: String,
-    access: String,
+pub(crate) struct ProvenanceClaim {
+    pub(crate) id: String,
+    pub(crate) title: String,
+    pub(crate) url: String,
+    pub(crate) license: String,
+    pub(crate) access: String,
     /// `license.text_url`: where the full licence text lives, as declared.
-    license_text_url: String,
+    pub(crate) license_text_url: String,
     /// `use.attribution_text`: the exact text the pack asks to see. Empty
     /// when the row declares no specific wording; the surface falls back to
     /// the title and never composes an attribution string of its own.
-    attribution_text: String,
-    retrieved: String,
-    content_hash: String,
+    pub(crate) attribution_text: String,
+    pub(crate) retrieved: String,
+    pub(crate) content_hash: String,
     /// `access.notes`, verbatim. Pinned versions live here (and sometimes in
     /// `title`); they are rendered as declared, never parsed or reformatted.
-    access_notes: String,
+    pub(crate) access_notes: String,
     /// `use.notes`, verbatim: duties the pack attaches to its own use.
-    use_notes: String,
+    pub(crate) use_notes: String,
     /// `use.attribution_required`, schema-defaulting to true.
-    attribution_required: bool,
+    pub(crate) attribution_required: bool,
     /// `use.redistribution_allowed`, defaulting to false when undeclared.
-    redistribution_allowed: bool,
+    pub(crate) redistribution_allowed: bool,
 }
 
 #[derive(Serialize)]
@@ -5442,18 +5090,14 @@ fn content_claims(root: &Path) -> ContentClaims {
             let Ok(text) = std::fs::read_to_string(&f) else {
                 continue;
             };
-            let Ok(doc) = serde_yaml::from_str::<serde_yaml::Value>(&text) else {
+            let Ok(doc) = serde_yaml::from_str::<packrows::StoryRow>(&text) else {
                 continue;
             };
-            if doc.get("id").and_then(|i| i.as_str()).is_none() {
+            if doc.id.is_none() {
                 continue;
             }
             story_total += 1;
-            let posture = doc
-                .get("status")
-                .and_then(|s| s.as_str())
-                .unwrap_or("unlabeled")
-                .to_string();
+            let posture = doc.status.unwrap_or_else(|| "unlabeled".to_string());
             *story_postures.entry(posture).or_insert(0) += 1;
         }
     }
@@ -5506,66 +5150,15 @@ fn content_claims(root: &Path) -> ContentClaims {
     push("phonological contrasts", contrast_postures);
     push("stories", story_postures);
 
-    // Provenance: sources.jsonl entries are the pack's own claims
-    // about where its content came from.
     let mut provenance = Vec::new();
     if let Ok(text) = std::fs::read_to_string(root.join("sources.jsonl")) {
-        for line in text.lines() {
-            let line = line.trim();
-            if line.is_empty() {
-                continue;
-            }
-            let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else {
-                continue;
-            };
-            let g = |k: &str| {
-                v.get(k)
-                    .and_then(|x| x.as_str())
-                    .unwrap_or_default()
-                    .to_string()
-            };
-            let gs = |a: &str, b: &str| {
-                v.get(a)
-                    .and_then(|x| x.get(b))
-                    .and_then(|x| x.as_str())
-                    .unwrap_or_default()
-                    .to_string()
-            };
-            let gb = |a: &str, b: &str, d: bool| {
-                v.get(a)
-                    .and_then(|x| x.get(b))
-                    .and_then(|x| x.as_bool())
-                    .unwrap_or(d)
-            };
-            if g("id").is_empty() {
-                continue;
-            }
-            provenance.push(ProvenanceClaim {
-                id: g("id"),
-                title: g("title"),
-                url: g("url"),
-                license: v
-                    .get("license")
-                    .and_then(|l| l.get("spdx"))
-                    .and_then(|s| s.as_str())
-                    .unwrap_or_default()
-                    .to_string(),
-                access: v
-                    .get("access")
-                    .and_then(|a| a.get("mode"))
-                    .and_then(|m| m.as_str())
-                    .unwrap_or_default()
-                    .to_string(),
-                license_text_url: gs("license", "text_url"),
-                attribution_text: gs("use", "attribution_text"),
-                retrieved: g("retrieved"),
-                content_hash: g("content_hash"),
-                access_notes: gs("access", "notes"),
-                use_notes: gs("use", "notes"),
-                attribution_required: gb("use", "attribution_required", true),
-                redistribution_allowed: gb("use", "redistribution_allowed", false),
-            });
-        }
+        // Provenance: sources.jsonl entries are the pack's own claims
+        // about where its content came from.
+        provenance.extend(
+            packrows::read_jsonl::<packrows::SourceRow>(&text)
+                .into_iter()
+                .filter_map(packrows::source_claim),
+        );
     }
 
     (
@@ -6218,14 +5811,11 @@ fn checked_unit(raw: &str) -> Result<String, String> {
 fn media_file(pack_dir: &Path, unit: &str) -> PathBuf {
     let dir = pack_dir.join("media");
     if let Ok(text) = std::fs::read_to_string(dir.join("manifest.jsonl")) {
-        for line in text.lines().filter(|l| !l.trim().is_empty()) {
-            let Ok(row) = serde_json::from_str::<serde_json::Value>(line) else {
-                continue;
-            };
-            if row["id"].as_str() != Some(unit) {
+        for row in packrows::read_jsonl::<packrows::MediaManifestRow>(&text) {
+            if row.id.as_deref() != Some(unit) {
                 continue;
             }
-            if let Some(file) = row["file"].as_str() {
+            if let Some(file) = row.file {
                 // Rows are pack-root-relative (`media/<name>`, enforced by the
                 // media-asset schema). A pack is untrusted data, so re-check
                 // that no row can climb out of the pack's media directory.
@@ -6293,11 +5883,9 @@ fn media_ids_uncached(pack_dir: &Path) -> std::collections::HashSet<String> {
     let mut out = std::collections::HashSet::new();
     let dir = pack_dir.join("media");
     if let Ok(text) = std::fs::read_to_string(dir.join("manifest.jsonl")) {
-        for line in text.lines().filter(|l| !l.trim().is_empty()) {
-            if let Ok(row) = serde_json::from_str::<serde_json::Value>(line) {
-                if let Some(id) = row["id"].as_str() {
-                    out.insert(id.to_string());
-                }
+        for row in packrows::read_jsonl::<packrows::IdRow>(&text) {
+            if let Some(id) = row.id {
+                out.insert(id);
             }
         }
         return out;
@@ -7571,70 +7159,50 @@ fn build_writing_tasks(
     version: &str,
 ) -> Result<Vec<lts_activity::writing::WritingTask>, String> {
     let text = lexicon_texts(data, pack_id, version)?.join("\n");
-    fn field<'a>(v: &'a serde_json::Value, key: &str) -> Option<&'a str> {
-        v.get(key).and_then(|x| x.as_str())
-    }
     let mut tasks = Vec::new();
-    for line in text.lines() {
-        let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
+    for row in packrows::read_jsonl::<packrows::LexRow>(&text) {
+        let Some(id) = row.id else {
             continue;
         };
-        let Some(id) = field(&entry, "id") else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() {
+        if lts_domain::ContentId::parse(&id).is_err() {
             continue;
         }
-        let Some(forms) = entry.get("forms").and_then(|v| v.as_array()) else {
-            continue;
-        };
-        let primary = forms
+        let primary = row
+            .forms
             .iter()
-            .find(|f| {
-                f.get("is_primary")
-                    .and_then(|b| b.as_bool())
-                    .unwrap_or(false)
-            })
-            .or(forms.first());
+            .find(|f| f.is_primary.unwrap_or(false))
+            .or(row.forms.first());
         let Some(answer) = primary
-            .and_then(|f| field(f, "text"))
+            .and_then(|f| f.text.as_deref())
             .filter(|t| !t.is_empty())
         else {
             continue;
         };
-        let accepted: Vec<String> = forms
+        let accepted: Vec<String> = row
+            .forms
             .iter()
-            .filter_map(|f| field(f, "text"))
+            .filter_map(|f| f.text.as_deref())
             .filter(|t| *t != answer)
             .map(String::from)
             .collect();
-        let Some(prompt_text) = entry
-            .get("glosses")
-            .and_then(|g| g.as_object())
-            .and_then(|o| o.values().next())
-            .and_then(|v| v.as_array())
-            .and_then(|a| a.first())
-            .and_then(|v| v.as_str())
+        let Some(prompt_text) = packrows::lex_first_gloss(&row.glosses)
             .filter(|t| !t.is_empty())
+            .map(String::from)
         else {
             continue;
         };
-        let readings = entry.get("readings").and_then(|v| v.as_array());
-        let answer_reading = pick_reading(
-            entry.get("readings").and_then(|v| v.as_array()),
-            primary.and_then(|f| field(f, "script")),
-        );
-        let answer_romaji = readings.as_ref().and_then(|a| {
-            a.iter()
-                .find(|r| r.get("transliteration_system").is_some())
-                .and_then(|r| field(r, "text"))
-                .map(String::from)
-        });
+        let answer_reading =
+            packrows::pick_reading(&row.readings, primary.and_then(|f| f.script.as_deref()));
+        let answer_romaji = row
+            .readings
+            .iter()
+            .find(|r| r.transliteration_system.is_some())
+            .and_then(|r| r.text.clone());
         tasks.push(lts_activity::writing::WritingTask {
-            item_id: id.to_string(),
+            item_id: id,
             answer: answer.to_string(),
             accepted,
-            prompt_text: prompt_text.to_string(),
+            prompt_text,
             answer_reading,
             answer_romaji,
         });
@@ -8691,14 +8259,14 @@ fn shadowing_items_at(data: &Path, profile_id: &str) -> Result<Vec<ShadowItem>, 
 /// Language-neutral: the engine blanks declared cloze targets or plays
 /// the sentence for dictation; it never parses the language.
 #[derive(Debug, Clone)]
-struct SentenceEntry {
-    id: String,
-    text: String,
-    reading: Option<String>,
-    romaji: Option<String>,
-    gloss: Option<String>,
-    cloze_targets: Vec<String>,
-    status: String,
+pub(crate) struct SentenceEntry {
+    pub(crate) id: String,
+    pub(crate) text: String,
+    pub(crate) reading: Option<String>,
+    pub(crate) romaji: Option<String>,
+    pub(crate) gloss: Option<String>,
+    pub(crate) cloze_targets: Vec<String>,
+    pub(crate) status: String,
 }
 
 fn sentence_entries(
@@ -8707,52 +8275,10 @@ fn sentence_entries(
     version: &str,
 ) -> Result<Vec<SentenceEntry>, String> {
     let text = jsonl_dir_texts(data, pack_id, version, "sentences")?.join("\n");
-    let mut out = Vec::new();
-    for line in text.lines() {
-        let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
-            continue;
-        };
-        let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() {
-            continue;
-        }
-        let Some(sent) = entry.get("text").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        out.push(SentenceEntry {
-            id: id.to_string(),
-            text: sent.to_string(),
-            reading: entry
-                .get("reading")
-                .and_then(|v| v.as_str())
-                .map(String::from),
-            romaji: entry
-                .get("romaji")
-                .and_then(|v| v.as_str())
-                .map(String::from),
-            gloss: entry
-                .get("gloss")
-                .and_then(|v| v.as_str())
-                .map(String::from),
-            cloze_targets: entry
-                .get("cloze_targets")
-                .and_then(|v| v.as_array())
-                .map(|a| {
-                    a.iter()
-                        .filter_map(|t| t.as_str().map(String::from))
-                        .collect()
-                })
-                .unwrap_or_default(),
-            status: entry
-                .get("status")
-                .and_then(|v| v.as_str())
-                .unwrap_or("draft")
-                .to_string(),
-        });
-    }
-    Ok(out)
+    Ok(packrows::read_jsonl::<packrows::SentenceRow>(&text)
+        .into_iter()
+        .filter_map(packrows::sentence_entry)
+        .collect())
 }
 
 /// K-12 cloze: one declared target is blanked deterministically per
@@ -8858,12 +8384,12 @@ fn dictation_audio_at(
 /// it records NO evidence — "graded" means ordered by learner-known
 /// content and scaffolded by the READ-001 reader, not scored.
 #[derive(Debug, Clone)]
-struct StoryEntry {
-    id: String,
-    title: String,
-    description: Option<String>,
-    sentences: Vec<String>,
-    status: String,
+pub(crate) struct StoryEntry {
+    pub(crate) id: String,
+    pub(crate) title: String,
+    pub(crate) description: Option<String>,
+    pub(crate) sentences: Vec<String>,
+    pub(crate) status: String,
 }
 
 fn story_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<StoryEntry>, String> {
@@ -8890,43 +8416,12 @@ fn story_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<StoryE
         let Ok(text) = std::fs::read_to_string(&path) else {
             continue;
         };
-        let Ok(doc) = serde_yaml::from_str::<serde_yaml::Value>(&text) else {
+        let Ok(doc) = serde_yaml::from_str::<packrows::StoryRow>(&text) else {
             continue;
         };
-        let Some(id) = doc.get("id").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() {
-            continue;
+        if let Some(entry) = packrows::story_entry(doc) {
+            out.push(entry);
         }
-        let sentences = doc
-            .get("sentences")
-            .and_then(|v| v.as_sequence())
-            .map(|a| {
-                a.iter()
-                    .filter_map(|s| s.as_str().map(String::from))
-                    .filter(|s| lts_domain::ContentId::parse(s).is_ok())
-                    .collect()
-            })
-            .unwrap_or_default();
-        out.push(StoryEntry {
-            id: id.to_string(),
-            title: doc
-                .get("title")
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_string(),
-            description: doc
-                .get("description")
-                .and_then(|v| v.as_str())
-                .map(String::from),
-            sentences,
-            status: doc
-                .get("status")
-                .and_then(|v| v.as_str())
-                .unwrap_or("draft")
-                .to_string(),
-        });
     }
     Ok(out)
 }
@@ -10737,12 +10232,10 @@ fn pack_sentence_text(data: &Path, pack_id: &str, content_id: &str) -> Option<St
     }
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))?;
     if let Ok(texts) = jsonl_dir_texts(data, pack_id, &version, "sentences") {
-        for line in texts.iter().flat_map(|t| t.lines()) {
-            let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
-                continue;
-            };
-            if entry.get("id").and_then(|v| v.as_str()) == Some(content_id) {
-                return entry.get("text").and_then(|v| v.as_str()).map(String::from);
+        let text = texts.join("\n");
+        for row in packrows::read_jsonl::<packrows::SentenceRow>(&text) {
+            if row.id.as_deref() == Some(content_id) {
+                return row.text;
             }
         }
     }
@@ -10750,22 +10243,17 @@ fn pack_sentence_text(data: &Path, pack_id: &str, content_id: &str) -> Option<St
     // id (a lexicon id) as context; resolve it against the pack's own
     // lexicon rows instead of leaving the drill payload bare.
     if let Ok(texts) = jsonl_dir_texts(data, pack_id, &version, "lexicon") {
-        for line in texts.iter().flat_map(|t| t.lines()) {
-            let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
-                continue;
-            };
-            if entry.get("id").and_then(|v| v.as_str()) != Some(content_id) {
+        let text = texts.join("\n");
+        for row in packrows::read_jsonl::<packrows::LexRow>(&text) {
+            if row.id.as_deref() != Some(content_id) {
                 continue;
             }
-            let Some(forms) = entry.get("forms").and_then(|v| v.as_array()) else {
-                continue;
-            };
-            let pick = forms
+            let pick = row
+                .forms
                 .iter()
-                .find(|f| f.get("is_primary").and_then(|v| v.as_bool()) == Some(true))
-                .or_else(|| forms.first())
-                .and_then(|f| f.get("text"))
-                .and_then(|v| v.as_str());
+                .find(|f| f.is_primary == Some(true))
+                .or_else(|| row.forms.first())
+                .and_then(|f| f.text.as_deref());
             if let Some(text) = pick {
                 return Some(text.to_string());
             }
@@ -11273,12 +10761,12 @@ struct PackUnitActivity {
 /// R11: a grammar concept the pack declares, enough for the app to show the
 /// explanation an authored encounter points at.
 #[derive(serde::Deserialize, Clone)]
-struct GrammarEntry {
-    id: String,
+pub(crate) struct GrammarEntry {
+    pub(crate) id: String,
     #[serde(default)]
-    name: String,
+    pub(crate) name: String,
     #[serde(default)]
-    definition: String,
+    pub(crate) definition: String,
 }
 
 /// Every `grammar/concepts.jsonl` row of an installed pack. A pack without a
@@ -12094,12 +11582,9 @@ async fn speech_audio(pack_id: String, content_id: String) -> Result<SpeechAudio
 /// convention (a curated recording, as in `ja-demo`).
 fn declared_media_provenance(pack_dir: &Path, unit: &str) -> Option<&'static str> {
     let text = std::fs::read_to_string(pack_dir.join("media/manifest.jsonl")).ok()?;
-    for line in text.lines() {
-        let Ok(value) = serde_json::from_str::<serde_json::Value>(line) else {
-            continue;
-        };
-        if value["id"].as_str() == Some(unit) {
-            return match value["provenance"].as_str() {
+    for row in packrows::read_jsonl::<packrows::MediaManifestRow>(&text) {
+        if row.id.as_deref() == Some(unit) {
+            return match row.provenance.as_deref() {
                 Some("model-output") => Some("model-output"),
                 Some("licensed-recording") => Some("licensed-recording"),
                 _ => None,
@@ -12539,26 +12024,16 @@ fn writing_lexicon_at(
         forms: Default::default(),
         by_item: Default::default(),
     };
-    for line in text.lines() {
-        let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
+    for row in packrows::read_jsonl::<packrows::LexRow>(&text) {
+        let Some(id) = row.id else {
             continue;
         };
-        let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() {
+        if lts_domain::ContentId::parse(&id).is_err() {
             continue;
         }
-        let Some(forms) = entry.get("forms").and_then(|v| v.as_array()) else {
-            continue;
-        };
         let mut accepted = Vec::new();
-        for f in forms {
-            let Some(t) = f
-                .get("text")
-                .and_then(|v| v.as_str())
-                .filter(|t| !t.is_empty())
-            else {
+        for f in &row.forms {
+            let Some(t) = f.text.as_deref().filter(|t| !t.is_empty()) else {
                 continue;
             };
             let norm = normalize_writing_token(script, t);
@@ -12566,7 +12041,7 @@ fn writing_lexicon_at(
             accepted.push(norm);
         }
         if !accepted.is_empty() {
-            lex.by_item.insert(id.to_string(), accepted);
+            lex.by_item.insert(id, accepted);
         }
     }
     let lex = std::sync::Arc::new(lex);
@@ -12597,37 +12072,26 @@ fn writing_prompt_at(
         .and_then(|l| writing_script_for_locale(&l))
         .ok_or("pack-locale-unknown")?;
     let mut pool: Vec<WritingPromptTarget> = Vec::new();
-    for line in text.lines() {
-        let Ok(entry) = serde_json::from_str::<serde_json::Value>(line) else {
+    for row in packrows::read_jsonl::<packrows::LexRow>(&text) {
+        let Some(id) = row.id else {
             continue;
         };
-        let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
-            continue;
-        };
-        if lts_domain::ContentId::parse(id).is_err() || !practice_eligible(id, &met, &locked) {
+        if lts_domain::ContentId::parse(&id).is_err() || !practice_eligible(&id, &met, &locked) {
             continue;
         }
-        let Some(surface) = entry
-            .get("forms")
-            .and_then(|v| v.as_array())
-            .and_then(|a| a.first())
-            .and_then(|f| f.get("text"))
-            .and_then(|v| v.as_str())
+        let Some(surface) = row
+            .forms
+            .first()
+            .and_then(|f| f.text.as_deref())
             .filter(|t| !t.is_empty())
         else {
             continue;
         };
-        let gloss = entry
-            .get("glosses")
-            .and_then(|g| g.as_object())
-            .and_then(|o| o.values().next())
-            .and_then(|v| v.as_array())
-            .and_then(|a| a.first())
-            .and_then(|v| v.as_str())
+        let gloss = packrows::lex_first_gloss(&row.glosses)
             .unwrap_or("")
             .to_string();
         pool.push(WritingPromptTarget {
-            item_id: id.to_string(),
+            item_id: id,
             surface: surface.to_string(),
             gloss,
         });
@@ -17406,32 +16870,46 @@ activities:
 
     #[test]
     fn pick_reading_ranks_by_structure_and_never_returns_a_transliteration() {
-        let readings = vec![
+        // S2 (REFACTOR-RUST-INFRA-001): the fixtures keep their exact JSON
+        // shapes; they are parsed into the typed rows the reader now uses.
+        // Every assertion below is semantically identical to the pre-S2
+        // version — the fixture representation changed, the spec did not.
+        let rows = |fixtures: Vec<serde_json::Value>| -> Vec<packrows::ReadingRow> {
+            fixtures
+                .iter()
+                .map(|v| {
+                    serde_json::from_value(v.clone())
+                        .expect("fixture row parses as a typed reading")
+                })
+                .collect()
+        };
+        let readings = rows(vec![
             serde_json::json!({"text": "roman", "transliteration_system": "system-x"}),
             serde_json::json!({"text": "same-script", "script": "logographic"}),
             serde_json::json!({"text": "phonetic", "script": "syllabic"}),
-        ];
+        ]);
         assert_eq!(
-            pick_reading(Some(&readings), Some("logographic")).as_deref(),
+            packrows::pick_reading(&readings, Some("logographic")).as_deref(),
             Some("phonetic"),
             "the reading in another script explains the written form"
         );
-        let only_same = vec![
+        let only_same = rows(vec![
             serde_json::json!({"text": "same", "script": "logographic"}),
             serde_json::json!({"text": "roman", "transliteration_system": "system-x"}),
-        ];
+        ]);
         assert_eq!(
-            pick_reading(Some(&only_same), Some("logographic")).as_deref(),
+            packrows::pick_reading(&only_same, Some("logographic")).as_deref(),
             Some("same")
         );
-        let only_romanization =
-            vec![serde_json::json!({"text": "roman", "transliteration_system": "system-x"})];
+        let only_romanization = rows(vec![
+            serde_json::json!({"text": "roman", "transliteration_system": "system-x"}),
+        ]);
         assert_eq!(
-            pick_reading(Some(&only_romanization), Some("logographic")),
+            packrows::pick_reading(&only_romanization, Some("logographic")),
             None,
             "a romanization is never a reading"
         );
-        assert_eq!(pick_reading(None, Some("logographic")), None);
+        assert_eq!(packrows::pick_reading(&[], Some("logographic")), None);
     }
 
     #[test]

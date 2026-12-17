@@ -312,56 +312,54 @@ impl PackCopyIndex {
     pub fn load(root: &Path) -> Self {
         let mut idx = Self::default();
         for file in data_files(root, "lexicon") {
-            for line in jsonl_lines(&file) {
-                let Ok(doc) = serde_json::from_str::<serde_json::Value>(&line) else {
+            let Ok(text) = std::fs::read_to_string(&file) else {
+                continue;
+            };
+            for row in crate::packrows::read_jsonl::<crate::packrows::LexRow>(&text) {
+                let Some(id) = row.id.as_deref() else {
                     continue;
                 };
-                let Some(id) = doc.get("id").and_then(|i| i.as_str()) else {
-                    continue;
-                };
-                if let Some(name) = gloss_label(&doc) {
+                if let Some(name) = gloss_label(&row) {
                     idx.names.entry(id.to_string()).or_insert(name);
                 }
             }
         }
         for file in data_files(root, "grammar") {
-            for line in jsonl_lines(&file) {
-                let Ok(doc) = serde_json::from_str::<serde_json::Value>(&line) else {
-                    continue;
-                };
-                let id = doc.get("id").and_then(|i| i.as_str()).unwrap_or("");
-                if let Some(name) = doc.get("name").and_then(|n| n.as_str()) {
-                    let name = name.trim();
-                    if !id.is_empty() && !name.is_empty() {
-                        idx.names.entry(id.to_string()).or_insert(name.to_string());
-                    }
+            let Ok(text) = std::fs::read_to_string(&file) else {
+                continue;
+            };
+            for row in crate::packrows::read_jsonl::<crate::GrammarEntry>(&text) {
+                let name = row.name.trim();
+                if !row.id.is_empty() && !name.is_empty() {
+                    idx.names.entry(row.id).or_insert(name.to_string());
                 }
             }
         }
         for file in data_files(root, "orthography") {
-            for line in jsonl_lines(&file) {
-                let Ok(doc) = serde_json::from_str::<serde_json::Value>(&line) else {
+            let Ok(text) = std::fs::read_to_string(&file) else {
+                continue;
+            };
+            for row in crate::packrows::read_jsonl::<crate::packrows::OrthRow>(&text) {
+                let (Some(id), Some(symbol)) = (row.id, row.symbol) else {
                     continue;
                 };
-                let id = doc.get("id").and_then(|i| i.as_str()).unwrap_or("");
-                let symbol = doc.get("symbol").and_then(|s| s.as_str()).unwrap_or("");
                 if id.is_empty() || symbol.is_empty() {
                     continue;
                 }
-                let script = doc.get("script").and_then(|s| s.as_str()).unwrap_or("");
-                let reading = doc.get("reading").and_then(|s| s.as_str()).unwrap_or("");
+                let script = row.script.unwrap_or_default();
+                let reading = row.reading.unwrap_or_default();
                 let mut name = String::new();
                 if !script.is_empty() {
-                    name.push_str(script);
+                    name.push_str(&script);
                     name.push(' ');
                 }
-                name.push_str(symbol);
+                name.push_str(&symbol);
                 if !reading.is_empty() && reading != symbol {
                     name.push_str(" (");
-                    name.push_str(reading);
+                    name.push_str(&reading);
                     name.push(')');
                 }
-                idx.names.entry(id.to_string()).or_insert(name);
+                idx.names.entry(id).or_insert(name);
             }
         }
         for file in data_files(root, "curriculum/units") {
@@ -438,22 +436,15 @@ fn data_files(root: &Path, dir: &str) -> Vec<std::path::PathBuf> {
     out
 }
 
-fn jsonl_lines(file: &std::path::Path) -> Vec<String> {
-    std::fs::read_to_string(file)
-        .map(|t| t.lines().map(str::to_string).collect())
-        .unwrap_or_default()
-}
-
 /// Learner-facing name from a lexicon entry's glosses: prefer the app UI
 /// locale's gloss, else any gloss the pack ships; cut at the first clause
 /// boundary and keep it short enough to read inside a lock line.
-fn gloss_label(doc: &serde_json::Value) -> Option<String> {
-    let glosses = doc.get("glosses")?.as_object()?;
-    let list = glosses
+fn gloss_label(row: &crate::packrows::LexRow) -> Option<String> {
+    let list = row
+        .glosses
         .get("en-US")
-        .or_else(|| glosses.values().next())
-        .and_then(|v| v.as_array());
-    let first = list?.first()?.as_str()?.trim();
+        .or_else(|| row.glosses.values().next())?;
+    let first = list.first()?.trim();
     let head = first.split(';').next().unwrap_or("").trim();
     short_label(head, 48)
 }
