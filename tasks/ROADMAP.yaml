@@ -5648,7 +5648,12 @@ tasks:
   milestone: M11
   priority: P1
   title: Owner canary p34/p36 rewrites — булка хле́ба + открывается — text, re-bake, re-timed karaoke, fresh owner audio verdicts
-  dependencies: [FIX-M1-CONTENT-RU-001]
+  # 2026-12-16 FIX-M1-CANARY-LEDGER-PREREQ-001: stale planning edge dropped -
+  # the owner-approved round-5 canary close (verdicts.jsonl 2026-12-16) supersedes
+  # it; the canary's shipped content-parity work does not depend on
+  # FIX-M1-CONTENT-RU-001's remaining owner decision, which stays open there.
+  # See state/notes/FIX-M1-CANARY-LEDGER-PREREQ-001.md.
+  dependencies: []
   read_first:
     - state/notes/FIX-M1-CANARY-P34-P36-001.md
     - state/notes/FIX-M1-CONTENT-RU-001.md
@@ -6143,11 +6148,27 @@ tasks:
   - "if implementation lands: derive-ru-forms.py --check exits 0, the ru lane battery is green (a pre-existing validate_handoff red is recorded with its detached-worktree proof per the FIX-RU-CORE-LEXEME-SUPPLY-001 precedent), and the census re-run shows measured movement; otherwise the reporting-mode output is banked under state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/"
   required_for_desktop_1_0: false
 
+- id: FIX-M1-CANARY-LEDGER-PREREQ-001
+  milestone: M11
+  priority: P2
+  title: Reconcile the stale dependency edge red-ing validate_handoff at HEAD - the owner-approved canary close supersedes the planning edge (ledger-only repair)
+  dependencies: []
+  read_first:
+  - state/notes/FIX-M1-CANARY-LEDGER-PREREQ-001.md
+  - state/evidence/FIX-M1-CANARY-LEDGER-PREREQ-001/gates.log
+  acceptance:
+  - "tools/validate_handoff.py --require-explicit-ledger-records exits 0 at the final tree (the single pre-existing FAIL gone, no new FAILs introduced), re-run after the ledger commit to prove the committed tree is green"
+  - "the stale edge is dropped from the FIX-M1-CANARY-P34-P36-001 ROADMAP entry with a dated note explaining why - the owner-approved close supersedes the planning edge"
+  - "the owner canary verdicts (state/evidence/FIX-M1-CANARY-P34-P36-001/verdicts.jsonl) and FIX-M1-CONTENT-RU-001's blocked status are untouched (git diff of those paths empty)"
+  - "ledger ceremony for this card in the same commit set - ROADMAP entry with required_for_desktop_1_0 false paired into execution_scope.optional_tasks, task-state done entry with existing evidence paths, KANBAN done row, notes contract"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-M1-CANARY-LEDGER-PREREQ-001
   - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
   - FIX-RU-LEX-FORMS-GAP-CLOSE-001
   - FIX-RU-FUNCTION-WORD-COVERAGE-001
