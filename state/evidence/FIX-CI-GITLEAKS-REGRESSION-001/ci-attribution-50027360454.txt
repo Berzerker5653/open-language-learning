@@ -1,0 +1,34 @@
+CI attribution — FIX-CI-GITLEAKS-REGRESSION-001 (banked by run 672 worker, 2026-12-17 ~03:33 MST, fetched from the run source via gh api)
+
+== Fix commit run ==
+Run 50027360454 @ 76ab0a8f (fix commit): status=completed conclusion=success
+Per-job (gh api .../runs/50027360454/jobs):
+  web                              | success
+  rust-test (1)                    | success
+  platform-compile (windows)       | success
+  platform-compile (macos)         | success
+  rust-test (3)                    | success
+  rust-static                      | success
+  rust-conformance                 | success
+  rust-test (2)                    | success
+  desktop-smoke                    | success
+  rust-test (4)                    | success
+  schemas                          | success
+  security                         | success   <-- gitleaks step green; fail-fast-skipped JS-audit / Rust-audit / SBOM steps restored to executing
+  platform-bundles                 | skipped
+
+== Baseline comparison (acceptance: zero new reds) ==
+Run 49983636399 @ b5a7379c (recorded green state, FIX-CI-JS-DEPENDENCY-AUDIT-001):
+  identical 13-job set; conclusions: 12 success + platform-bundles skipped.
+Per-job diff 49983636399 -> 50027360454: EMPTY (same jobs, same conclusions).
+Zero new reds introduced.
+
+== Close-commit run ==
+Run 50031871337 @ 442ec310 (ledger close commit): created 2026-12-17 10:29:36 UTC,
+status queued at attribution time; worker verifies completion before card close
+(see open-facts.md run-672 addendum for the final result).
+
+== Local re-scan at the fix tree ==
+rescan-fixtree-76ab0a8f.log (same directory): clean hardlink clone at 76ab0a8f,
+gitleaks 8.30.1, CI-shape command `detect --source . --redact`: 1816 commits,
+5.75 GB, 2m31s, NO LEAKS, exit 0.

@@ -1,0 +1,26 @@
+# FIX-CI-GITLEAKS-REGRESSION-001 — local full-history re-scan at the FIX tree
+# (run 672 worker, 2026-12-17 ~03:31 MST)
+#
+# Method (CI-equivalent): clean hardlink clone of the repo at the fix commit
+# 76ab0a8f (git clone --local; HEAD verified 76ab0a8fa2007c52e34691618b8357d58748ab9d,
+# working tree clean), full history, no sibling WIP. Tool: gitleaks 8.30.1
+# (~/.local/bin/gitleaks — exact CI-pinned version). Command = the CI security
+# job's step shape (.github/workflows/ci.yml line 329):
+#   gitleaks detect --source . --redact
+#
+# Result: NO LEAKS, exit 0. The .gitleaks.toml allowlist (commit 76ab0a8f)
+# clears the red on the real tree, not only in the scratch-repo probe.
+# This is the "local full-history scan of the fix tree must report 0 findings
+# BEFORE push" verification the fix commit promised but run 671 died before
+# banking.
+
+$ gitleaks detect --source . --redact --no-banner
+3:29AM INF Unknown SCM platform. Use --platform to include links in findings. host=
+3:31AM INF 1816 commits scanned.
+3:31AM INF scanned ~5747140871 bytes (5.75 GB) in 2m31s
+3:31AM INF no leaks found
+$ echo $?
+0
+
+# Contrast (run 671, pre-fix tree 6c116dd4, same tool/command/clone method):
+#   leaks found: 2294, exit 1 (open-facts.md section 3).

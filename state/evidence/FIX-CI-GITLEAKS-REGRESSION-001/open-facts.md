@@ -131,3 +131,31 @@ exist.
 - Reconciliation note: the worker's "12,456 key values" is scoped to the 7 flagged files; a whole-directory count finds 12,624 — the 168 extras live in 2 NON-flagged files (build-calib-input.py, calib-analysis.json) and are calibration pair labels (e.g. "R1-old-voice::ru.lex.sup4.wb05.corn"), zero credential shapes. The allowlist path scope (state/evidence/RU-VOICE-SWEEP-001/.*) covers the whole directory, so those are excluded from generic-api-key too — consistent with the documented review-by 2026-03-17.
 - Acceptance check: (1) security green at the fix commit — PASS (run 50027360454, per-job above); (2) every finding classified, per-finding table in evidence — PASS (2294-row CSV committed); stop-branch not triggered — PASS (zero real secrets, independently re-swept); (3) narrowest documented exclusion with dated justification — PASS (.gitleaks.toml: ONE rule x ONE evidence dir, review-by 2026-03-17, defaults extended not replaced, scratch-repo validated); (4) zero new reds — PASS (whole-run success vs the recorded green state, run 49983636399 attribution file).
 - Close path: run 671 exhausted the iteration cap (80/80) AFTER banking classification + fix + CI verification; orchestrator closed inline per the publish/JS-audit precedent. Card: t_a31306dd (board lts).
+
+
+## Run 672 addendum (worker retry, 2026-12-17 ~03:33 MST)
+
+Run 671 (iteration cap 80/80) shipped the classification + fix + CI verification
+but died before banking the fix-tree re-scan and the per-job attribution file;
+the orchestrator then committed the evidence (5a444ee1) and ledger close
+(442ec310) inline. Run 672 (this worker) completed the two missing artifacts
+and the close-commit verification:
+
+1. **Local full-history re-scan at the fix tree** (the verification the fix
+   commit 76ab0a8f promised "before push" but never banked): clean hardlink
+   clone at 76ab0a8f, gitleaks 8.30.1, CI-shape command `detect --source .
+   --redact` — 1816 commits, 5.75 GB, 2m31s, **no leaks found, exit 0**
+   (rescan-fixtree-76ab0a8f.log). The allowlist clears the red on the real
+   tree, not only in the scratch-repo probe.
+2. **Per-job CI attribution file** banked: ci-attribution-50027360454.txt —
+   run 50027360454 @ 76ab0a8f per-job table (fetched from the run source),
+   per-job diff vs the recorded green baseline run 49983636399 = EMPTY
+   (identical 13-job set, 12 success + platform-bundles skipped) -> zero new
+   reds confirmed at the job level, not just the whole-run conclusion.
+3. **Close-commit run**: 50031871337 @ 442ec310 (ledger close) was queued at
+   attribution time; result appended below once completed.
+4. Ledger re-validated at HEAD before this commit: `validate_handoff.py
+   --require-explicit-ledger-records` PASSED (14666 data files; the three
+   optional-task WARNs are pre-existing and unrelated).
+
+Close-commit run result (appended after completion):
