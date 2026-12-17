@@ -1,0 +1,282 @@
+REVIEW-SPLIT-RUST-LIBRS-001-B verify.log — reviewer re-derivations (hermes-default, 2026-12-17)
+Review card t_20a85f4f; subject code a3f4683c; base 208080b4; ledger close c0a0eabb.
+All probes ran on sha256-grounded RENAMED copies in a scratch detached worktree at a3f4683c
+(git worktree add --detach /home/hunter/.hermes/cache/scratch/review-b-t20a85f4f/wt a3f4683c),
+never the live tree. Reviewer fixed NO code.
+
+[provenance + grounding]
+subject  a3f4683cdd31e6b5b895c24ce8b2dfe5f0ae993c  (code+evidence, 2026-12-17 02:12:39 -0700,
+         "refactor(desktop,SPLIT-RUST-LIBRS-001): slice B — extract settings.rs from lib.rs (pure move)")
+base     208080b47ece751e61511fc55716e522372ca0fd  (= a3f4683c^, git rev-parse confirmed)
+ledger   c0a0eabb1c114ea86a1194dbcbd5e8f3b29391bf  (state/task-state.json + tasks/KANBAN.md only)
+probe copies (sha256sum; matches `git show <sha>:<path>` bytes per BLOCK 0):
+  lib_base.rs       977287820b1a94959cf63f6d2f88e1aef22c189f942b81005ac237b01041649b  matches-git=True  25503 lines (wc -l)
+  lib_head.rs       a47f63cf178c11ff3ccee0c9af7e2bc1fa4576ade25ce2949aee28731499c004  matches-git=True  24833 lines (wc -l)
+  settings_head.rs  4423eadbfd2582789d70692b939e6e72cfbbf0a8e3a8f235f50e4bfe0821dc78  matches-git=True  717 lines (wc -l)
+
+[1] reviewer proof — state/evidence/REVIEW-SPLIT-RUST-LIBRS-001-B/review_verify_b.py
+$ python3 review_verify_b.py <copies> 208080b4 a3f4683c <wt>
+exit 0 — RESULT: PURE MOVE INDEPENDENTLY RE-DERIVED. Full output:
+REVIEW-SPLIT-RUST-LIBRS-001-B independent proof
+base=208080b4 head=a3f4683c
+
+=== BLOCK 0 - grounding: probe copies vs git bytes (sha256) ===
+  lib_base.rs        sha256=977287820b1a9495 matches-git=True
+  lib_head.rs        sha256=a47f63cf178c11ff matches-git=True
+  settings_head.rs   sha256=4423eadbfd258278 matches-git=True
+  wc -l: base=25503 head=24833 settings=717 (claims: 25503 / 24833 / 717)
+
+  tokenized base/head/settings in 0.2s (152833/148399/4770 tokens)
+
+=== BLOCK 1 - per-declaration identity (token streams + prefix transform) ===
+  manifest: 42 decls = 39 fns + 2 structs + 1 statics
+  byte-exact: 36/42; rewrap (token-identical only): 6
+  rewrap set: ['microphone_device_at', 'profile_import_at', 'profile_import_preview_at', 'set_kana_keyboard_at', 'set_microphone_enabled_at', 'set_romaji_mode_at']
+  rewrap set within known six: True (used 6 of 6; lane claims exactly 6)
+  >100-char sig justification holds for exactly the six: True
+
+=== BLOCK 2 - moved test + stayed tests ===
+  moved test: base 1-indexed 19388..19417, settings 1-indexed 687..716, 30 lines,
+  byte-for-byte incl. leading whitespace: True
+  settings test-mod wrapper #[cfg(test)]   present=True
+  settings test-mod wrapper mod tests {    present=True
+  settings test-mod wrapper use super::*;  present=True
+  moved test still present in head lib.rs: False (want False)
+  stayed test settings_microphone_and_romaji_round_trip            present in head: True (want True)
+  stayed test profile_export_writes_bundle_and_delete_is_one_shot  present in head: True (want True)
+  stayed test a_supported_backup_restores_saved_words_and_history  present in head: True (want True)
+  neighbour fn data_dir               still defined in head: True (want True)
+  neighbour fn create_local_profile   still defined in head: True (want True)
+  neighbour fn parse_goal_modality    still defined in head: True (want True)
+  neighbour fn split_item_id          still defined in head: True (want True)
+  neighbour fn derive_pairs           still defined in head: True (want True)
+  neighbour fn band_sort_key          still defined in head: True (want True)
+  neighbour fn lesson_plan_at         still defined in head: True (want True)
+  neighbour fn practice_eligible      still defined in head: True (want True)
+  neighbour fn resume_profile_at      still defined in head: True (want True)
+  neighbour fn pack_goal_files        still defined in head: True (want True)
+  neighbour struct ProfileInfo     still defined in head: True (want True)
+  neighbour struct PackUnit        still defined in head: True (want True)
+
+=== BLOCK 3 - banner block + measured pick ===
+  banner block base 1-indexed 1312..1318, settings 1-indexed 19..25, byte-identical: True
+  measured pick: section 1-indexed 1312..1952 = 641 lines (contract 1312-1952 = 641): True
+  all 42 base item ranges inside the measured section 1312..1952: True
+
+=== BLOCK 4 - whole-file reconstruction + opcode classification ===
+  two-pointer reconstruction head == base - deletions + glue: True (24834 vs 24834 split lines)
+  head glue counts: 'mod settings;' x1, 'pub(crate) use settings::*;' x1 (want 1/1)
+  SequenceMatcher (autojunk=False): 9 opcodes (0.2s)
+  opcode detail (tag, base 1-indexed range, head 1-indexed range):
+    equal   base 1..19 head 1..19
+    insert  base 20..19 head 20..20
+    equal   base 20..22 head 21..23
+    insert  base 23..22 head 24..24
+    equal   base 23..1309 head 25..1311
+    delete  base 1310..1950 head 1312..1311
+    equal   base 1951..19387 head 1312..18748
+    delete  base 19388..19418 head 18749..18748
+    equal   base 19419..25504 head 18749..24834
+  opcodes: replace=0 (want 0); delete-outside-expected=2; insert-anomaly=0
+  deletion coverage (informational): expected 672 lines, opcode-covered 669; SequenceMatcher's
+    match over repeated '}'/blank lines is not unique - the deterministic
+    two-pointer reconstruction above is the authoritative alignment check.
+    delete-outside opcode base 1310..1950: outside lines [(1310, '}'), (1311, '')]
+    delete-outside opcode base 19388..19418: outside lines [(19418, '')]
+  opcode gate (zero replace, zero insert anomaly): True
+
+=== BLOCK 5 - settings.rs structural accounting ===
+  module-doc header: 11 lines (1..11)
+  use block: 5 lines; crate names 11 + std names 2; set == contract 13: True
+  imported names never referenced in the body (dead-import check): none
+  declaration order: settings file == base lib.rs (ground truth, both derived): True
+  ITEMS manifest transcription == base order: True
+  declaration region: 42 ranges, single-blank separators: True
+  forward classification: 718 lines, unclassified=0 (header/use/banner/decl/test/blank/wrapper)
+
+=== BLOCK 6 - command table + name lists ===
+  span base 1-indexed 12363..12531 = 169 lines; head 11724..11892 = 169 lines (claimed 169): True
+  span byte-identical base vs head: True
+  desktop-only list (token-scanned): 5 idents base, 5 head, ordered-equal: True
+    ['smoke_ack', 'install_pack', 'install_model', 'install_catalog_pack', 'import_pack']
+  shared list (token-scanned): 111 idents base, 111 head, ordered-equal: True
+    first/last: ['app_mode', 'build_identity', 'privacy_notice'] ... ['error_review_accept', 'error_review_queue', 'error_review_grade']
+  #[tauri::command] counts: base=112 head=98 settings=14; conserved base==head+settings: True
+  tauri::command attrs inside the carved section: 14
+
+=== BLOCK 7 - wiring / forced-rewrite census ===
+  worktree HEAD == head commit: True (a3f4683c)
+  head lib.rs lines matching \bsettings\b: 7
+    20: mod settings;
+    24: pub(crate) use settings::*;
+    1231: /// K-41: per-profile display settings. `stress-mode`: "auto" (default,
+    6785: /// plain reading aid). Settings come from profile settings; reveals
+    6835: let settings = lts_activity::ReaderSettings {
+    6844: &settings,
+    6983: // user settings); other scripts keep the plain reading aid.
+  non-glue \bsettings\b comment lines (allowed, enumerated): 3
+    1231: /// K-41: per-profile display settings. `stress-mode`: "auto" (default,
+    6785: /// plain reading aid). Settings come from profile settings; reveals
+    6983: // user settings); other scripts keep the plain reading aid.
+  non-glue \bsettings\b CODE lines (each must be a pre-existing base line,
+    e.g. a local variable named 'settings' - not a reference to the module): 2
+    6835: let settings = lts_activity::ReaderSettings {  (pre-existing in base: True)
+    6844: &settings,  (pre-existing in base: True)
+  repo-wide git grep 'settings::' at a3f4683c: 1 hits, 0 excluding the glue re-export line
+  repo-wide git grep 'crate::settings' at a3f4683c: 0 hits, 0 excluding the glue re-export line
+  forced-rewrite families: 0 - whole-file reconstruction is byte-exact (zero lib.rs bytes
+  changed outside the carve) and zero settings:: paths exist (zero call-style rewrites);
+  old-new pairs quoted: none exist.
+
+=== BLOCK 8 - test census ===
+  mod-tests flat fns: base=228 (1-indexed 12615..25503), head=227, settings=1
+  notes anchor (228 flat test fns at base): True; conservation head==base-1: True; settings==1: True
+  head mod-tests fns referencing moved names: 7
+    fn a_supported_backup_restores_saved_words_and_history() {   -> ['profile_export_at', 'profile_import_at', 'profile_import_preview_at']
+    fn capstone_node_runs_the_full_ladder_on_the_reference_pack( -> ['pack_goals']
+    fn claimed_orphan_lexicon_words_seed_new_material_for_a_b1_b -> ['pack_goals']
+    fn learning_facts_counts_days_and_units_and_never_the_capsto -> ['pack_goals']
+    fn profile_export_writes_bundle_and_delete_is_one_shot() {   -> ['profile_delete_at', 'profile_export_at']
+    fn settings_microphone_and_romaji_round_trip() {             -> ['kana_keyboard_at', 'microphone_device_at', 'microphone_enabled_at', 'playback_device_at', 'romaji_mode_at', 'set_kana_keyboard_at', 'set_microphone_device_at', 'set_microphone_enabled_at', 'set_playback_device_at', 'set_romaji_mode_at']
+    fn simulated_word_listening_practice_unlocks_the_hard_compre -> ['pack_goals', 'prereq_satisfied']
+  named stayers among them: ['settings_microphone_and_romaji_round_trip', 'profile_export_writes_bundle_and_delete_is_one_shot', 'a_supported_backup_restores_saved_words_and_history'] (a stayer may stay for fixture coupling without naming a moved fn)
+
+=== BLOCK 9 - negative control (the proof is not vacuous) ===
+  string-literal byte corruption inside the moved test DETECTED: True (want True)
+  identifier corruption inside a carved fn body DETECTED: True (want True)
+
+RESULT: PURE MOVE INDEPENDENTLY RE-DERIVED
+
+[2] lane proof re-run at the code commit (scratch worktree at a3f4683c)
+$ cd <wt> && python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move_b.py 208080b4
+exit 0 — RESULT: PURE MOVE PROVEN. Output:
+base sha: 208080b4
+lib.rs lines  base=25504  head=24834   settings.rs=718
+
+=== per-item byte identity (modulo pub(crate) prefix + 6 known signature re-wraps) ===
+item                                 base    mod      mode  exact
+microphone_enabled_at                  13     13 exact      True
+set_microphone_enabled_at              12     16 rewrap     True
+get_microphone_enabled                  4      4 exact      True
+set_microphone_enabled                  4      4 exact      True
+microphone_device_at                   14     17 rewrap     True
+set_microphone_device_at               19     19 exact      True
+get_microphone_device                   4      4 exact      True
+set_microphone_device                   7      7 exact      True
+playback_device_at                     15     15 exact      True
+set_playback_device_at                 18     18 exact      True
+get_playback_device                     4      4 exact      True
+set_playback_device                     7      7 exact      True
+romaji_mode_at                         15     15 exact      True
+set_romaji_mode_at                     12     16 rewrap     True
+get_romaji_mode                         4      4 exact      True
+set_romaji_mode                         4      4 exact      True
+kana_keyboard_at                       16     16 exact      True
+set_kana_keyboard_at                   12     16 rewrap     True
+get_kana_keyboard                       4      4 exact      True
+set_kana_keyboard                       4      4 exact      True
+profile_export_at                      34     34 exact      True
+profile_export                          4      4 exact      True
+ImportPreview                          20     20 exact      True
+parse_mode                              7      7 exact      True
+read_bundle                             6      6 exact      True
+preview_bundle                         45     45 exact      True
+resolve_bundle_path                    24     24 exact      True
+profile_import_preview_at               5      9 rewrap     True
+profile_import_preview                  4      4 exact      True
+ImportOutcome                          12     12 exact      True
+profile_import_at                      37     41 rewrap     True
+profile_import                          4      4 exact      True
+profile_delete_at                      10     10 exact      True
+profile_delete                          4      4 exact      True
+is_kana_script                         11     11 exact      True
+goal_derived_state                     27     27 exact      True
+prereq_satisfied                       24     24 exact      True
+goal_is_locked                         10     10 exact      True
+unit_goal_locked                       36     36 exact      True
+goal_locked_new_content                50     50 exact      True
+PACK_GOALS_CACHE                        7      7 exact      True
+pack_goals                             18     18 exact      True
+re-wrap set within known six: True (used: 6)
+
+moved test (doc+attr+fn) byte-for-byte: True  (30 lines)
+banner block (1312..1318) byte-identical in settings.rs: True
+
+lib.rs removal exactness (base - carved ranges + glue == head): True
+
+command-table span (macro..SERVE_COMMAND_NAMES): 169 lines, byte-identical=True
+desktop-only list (5 idents) equal=True
+shared list (111 idents) equal=True
+
+all 42 carved definitions gone from head lib.rs: True
+neighbour fn data_dir                 still defined in head? True (want True)
+neighbour fn create_local_profile     still defined in head? True (want True)
+neighbour fn parse_goal_modality      still defined in head? True (want True)
+neighbour fn split_item_id            still defined in head? True (want True)
+neighbour fn derive_pairs             still defined in head? True (want True)
+neighbour fn band_sort_key            still defined in head? True (want True)
+neighbour fn lesson_plan_at           still defined in head? True (want True)
+neighbour fn practice_eligible        still defined in head? True (want True)
+neighbour fn resume_profile_at        still defined in head? True (want True)
+neighbour fn pack_goal_files          still defined in head? True (want True)
+neighbour struct ProfileInfo              still defined in head? True (want True)
+neighbour struct PackUnit                 still defined in head? True (want True)
+stayed test settings_microphone_and_romaji_round_trip            present? True (want True)
+stayed test profile_export_writes_bundle_and_delete_is_one_shot  present? True (want True)
+stayed test a_supported_backup_restores_saved_words_and_history  present? True (want True)
+moved test still present in head lib.rs? False (want False)
+
+mod settings;              present=True (want True)
+settings glob re-export    present=True (want True)
+
+RESULT: PURE MOVE PROVEN
+
+[3] validate_handoff re-run at live HEAD
+$ cd /home/hunter/game-dev/LTS && python3 tools/validate_handoff.py --require-explicit-ledger-records
+exit 0. Output (tail):
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14666 data files checked)
+
+[4] privacy probe (OBS-2 adjudication) — scratch/privacy_probe.rs
+$ rustc privacy_probe.rs && ./privacy_probe
+Clean compile (no E0616 private-field, no E0425 not-found errors): "ok id=14".
+A child module of the crate root CAN construct a root struct with private fields, read
+private fields, and call private fns. The notes' stay-reason "cross-module private-field
+access would not compile" is technically inaccurate; the operative coupling for
+settings_microphone_and_romaji_round_trip is name resolution (unqualified
+create_local_profile is not in settings.rs scope; adding an import would break the moved
+test's byte identity). The stay DECISION is correct under the pure-move rule.
+
+[5] banked raw-log recount (slice-B run, generic names, untouched since a3f4683c)
+$ grep -c '^test result' test-workspace.log        -> 69
+$ grep -oE '[0-9]+ passed' | awk sum               -> 661 passed total
+$ grep -oE '[0-9]+ failed' | awk sum               -> 0 failed total
+$ grep -oE '[0-9]+ ignored' | awk sum              -> 3 ignored total
+$ grep -c 'result: FAILED' test-workspace.log      -> 0
+tail: WORKSPACE_EXIT=0 (end 2026-12-17T02:05:11-07:00)
+$ grep 'test result' test-serve-walk.log           -> "test result: ok. 1 passed; 0 failed; ..."
+named test lines: 1 (serve::tests::every_serve_command_name_resolves_through_the_wiring)
+$ git log a3f4683c..HEAD -- test-workspace.log test-serve-walk.log -> (empty: untouched since)
+
+[6] gates.log append-only check (re-verified at review time)
+$ git show a3f4683c:.../gates.log | wc -c          -> 4577
+$ git show HEAD:.../gates.log | wc -c              -> 6701
+$ git show HEAD:.../gates.log | head -c 4577 | cmp - <(git show a3f4683c:.../gates.log)
+-> identical (PREFIX-OK); the FIX t_554ad5d4 addendum appends after.
+
+[7] glob-rationale count re-measurement (OBS-2b / axis A resolution-shape bullet)
+Names referenced ONLY from lib.rs cfg(test) mod (zero prod refs in lib.rs): 14
+  (microphone_enabled_at, set_microphone_enabled_at, microphone_device_at,
+   set_microphone_device_at, playback_device_at, set_playback_device_at, romaji_mode_at,
+   set_romaji_mode_at, kana_keyboard_at, set_kana_keyboard_at, profile_export_at,
+   profile_import_preview_at, profile_import_at, profile_delete_at)
+Names with ZERO references anywhere in head lib.rs (consumed inside settings.rs prod): 7
+  (ImportPreview, ImportOutcome, parse_mode, read_bundle, preview_bundle,
+   resolve_bundle_path, PACK_GOALS_CACHE)
+=> exactly 21 names an explicit lib.rs re-export list would leave unused under plain
+`cargo check` — matches the commit/notes count of 21. Wording "referenced only from
+cfg(test) code" strictly covers the 14; the 7 are unreferenced in lib.rs entirely.
+mod-tests boundary in head lib.rs: line 11976 (#[cfg(test)] / mod tests {).
