@@ -6279,6 +6279,21 @@ tasks:
   - "BEFORE/AFTER parity: langpack validate --json over both reference packs in both modes at the pre-refactor sha and the post-refactor commit diffs empty; both runs recorded in state/evidence/REFACTOR-PACK-VALIDATE-001/gates.log"
   - "tests/validate.rs per-gate-family split is slice 2+, not this card"
   required_for_desktop_1_0: false
+- id: REFACTOR-RUST-INFRA-001
+  milestone: M11
+  priority: P2
+  title: Rust shared-infra dedup (review slice 2) - S1 extracts netfetch.rs (one capped-GET redirect policy, hosts parameterized) + verify.rs (one sha256/hex/stream helper); S2-S5 ladder follows one slice per run
+  dependencies: []
+  read_first:
+  - state/notes/REFACTOR-RUST-INFRA-001.md
+  - state/notes/PROGRAM-REVIEW-2026-12-15.md
+  - apps/desktop/src-tauri/src/packs.rs
+  - apps/desktop/src-tauri/src/models.rs
+  acceptance:
+  - "S1 (security hygiene): netfetch.rs + verify.rs are the single home of the fetch policy and the sha256 surface; packs.rs and models.rs carry zero copies; models.rs fetches gain per-hop redirect validation with their own host allowlists; user-visible error strings byte-identical (pins listed in the notes contract)"
+  - "cargo fmt --check + clippy -p lts-desktop --all-targets -D warnings + cargo test -p lts-desktop + cargo test --workspace green at the slice commit; before/after grep counts tallied in state/evidence/REFACTOR-RUST-INFRA-001/gates.log"
+  - "S2-S5 (read_jsonl typed structs / cached<T> + Arc loaders / settings helpers / Ctx::open) are later runs of the same ladder, not this commit"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6329,6 +6344,7 @@ execution_scope:
   - APP-SPLIT-003L
   - SPLIT-RUST-LIBRS-001
   - REFACTOR-PACK-VALIDATE-001
+  - REFACTOR-RUST-INFRA-001
   - MACOS-MIC-PLIST-001
   - DATA-DIR-WIN-001
   - REVIEW-DATA-DIR-WIN-001
