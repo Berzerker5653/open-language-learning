@@ -48,4 +48,15 @@ No other ROADMAP card lists the canary as a dependency (grep: only the canary's 
 id line, two read_first pointers to its notes file, and the optional_tasks list).
 
 == POST-LEDGER-COMMIT RE-RUN (acceptance 1, committed-tree proof) ==
-(pending — appended after the ledger commit)
+Ledger commit: f5902053 (ledger) on top of 905f009a (evidence), base 9aaecea0.
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records  # main tree, after the ledger commit
+MAIN_TREE_EXIT=0
+HANDOFF VALIDATION PASSED (14623 data files checked)
+$ git worktree add <scratch>/wt-prereq --detach f5902053 && cd <scratch>/wt-prereq \
+    && python3 tools/validate_handoff.py --require-explicit-ledger-records
+DETACHED_WT_EXIT=0
+HANDOFF VALIDATION PASSED (7693 data files checked)
+(the data-file count is environment-sensitive — a fresh worktree lacks the
+gitignored pack media; the exit code and FAIL set are authoritative: FAIL
+lines = 0 in both runs)
+COMMITTED TREE IS GREEN. Worktree removed + pruned afterwards.
