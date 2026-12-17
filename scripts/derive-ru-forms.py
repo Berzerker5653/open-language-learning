@@ -97,9 +97,42 @@ write-up.md records the stranded-surface census).
 
 Only touched lines are re-serialized; untouched lines keep their bytes.
 
+Lexeme-walk widening — DESIGN DECISION (FIX-RU-LEX-GENERATOR-LEXEME-WALK-001,
+board t_00449661)
+-------------------------------------------------------------------------------
+This card measured whether derive() may walk MORE than the top parse's lexeme
+(a same-lemma widening: every dictionary parse of the primary surface whose
+normal_form equals the top parse's). DECISION: the widening is REJECTED and
+per-row adjudication stays the doctrine; the generator gains a READ-ONLY
+REPORTING mode instead (`--report-lexeme-siblings`). Measured at this HEAD:
+the class is 87 rows keyed by LEXEME IDENTITY (the parent census keyed by
+(normal_form, POS) and so missed 41 same-POS rows — including ru.lex.shopping.
+stoit and ru.lex.stories202611.pahnut themselves); the card's constraint set
+(same-lemma walk + POS_CLASS_COMPAT + LEXEME_SCOPE) still projects +446
+surfaces / 26 rows INCLUDING proven cross-word imports — pymorphy3's
+dictionary merges paradigms under one normal_form (the stoit(tran) 42-surface
+lexeme carries the standing verb's стоя*/стоят surfaces into a "costs" row;
+pomeshaet/urezat/izmenit carry foreign -анн-/-ем- participle series), so no
+POS-class or register filter can bound the walk, and the dictionary's own
+parse-back is internally inconsistent (otkazyvat's passive series is cohesive,
+izmenit's identical-shaped series is not). A cohesion guard blocks the blobs
+but still projects +329 unadjudicated surfaces, and meaning-level homographs
+(ru.lex.family.est, gloss "there is; have", credited the 58-surface EAT-verb
+paradigm — dictionary-attested, POS-compatible, cohesion-clean) are invisible
+to any morphological rule. Full measurement, the four guard stacks (V1/V2/
+V3m/V3l), and the register-filter decision (belongs in generator doctrine for
+any future widening — V2 reproduces the parent adjudication exactly, +0 on
+pahnut and chto — but is NOT wired into --write) are recorded in
+state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md. The reporting mode is
+the standing input for the next adjudication batch: per-row gloss, sibling
+lexemes with surfaces, guarded-walk projections, register-withheld and
+blob/foreign-member flags. --write and --check behavior is byte-identical.
+
 Usage:
     .venv/bin/python scripts/derive-ru-forms.py --write   # regenerate forms[]
     .venv/bin/python scripts/derive-ru-forms.py --check   # exit 1 on drift
+    .venv/bin/python scripts/derive-ru-forms.py --report-lexeme-siblings
+        # read-only JSON report for the adjudication batch; never writes
 """
 
 from __future__ import annotations
@@ -165,6 +198,19 @@ POS_CLASS_COMPAT: dict[str, set[str]] = {
 LEXEME_SCOPE: dict[str, set[str]] = {
     "adjective": {"ADJF", "ADJS", "COMP", "PRTF"},
 }
+
+# FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 (board t_00449661): the register
+# grammemes the per-row adjudication withholds — the parent card
+# (FIX-RU-LEX-FORMS-GAP-CLOSE-001) applied this filter by hand and banked
+# every withheld surface. The lexeme-walk widening this card measured was
+# REJECTED (module docstring + state/notes/FIX-RU-LEX-GENERATOR-LEXEME-
+# WALK-001.md), so this constant feeds ONLY the read-only reporting mode's
+# projections; no --write path consults it. The decision recorded there: the
+# register filter belongs in generator doctrine for any FUTURE widening
+# (measured: it reproduces the parent adjudication exactly — +0 on pahnut
+# and chto), because an automatic walk must not be able to re-import
+# surfaces adjudication deliberately withheld.
+REGISTER_GRMEMES = ("Infr", "Slng", "Dist")
 
 
 def norm(text: str) -> str:
@@ -299,12 +345,274 @@ def process(write: bool) -> tuple[dict, list[str]]:
     return stats, drift_files
 
 
+def _dict_attested(parses) -> list:
+    return [p for p in parses
+            if type(p.methods_stack[0][0]).__name__ == "DictionaryAnalyzer"]
+
+
+def _is_register_parse(p) -> bool:
+    s = str(p.tag)
+    return any(g in s for g in REGISTER_GRMEMES)
+
+
+def _member_pos(p) -> str | None:
+    pos = getattr(p.tag, "POS", None)
+    return str(pos) if pos is not None else None
+
+
+def _sorted_uniq(seq) -> list[str]:
+    out: list[str] = []
+    for s in seq:
+        if s not in out:
+            out.append(s)
+    return sorted(out)
+
+
+def report_lexeme_siblings() -> dict:
+    """FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 — READ-ONLY reporting mode.
+
+    Flags every lexicon row whose primary surface's dictionary parses span
+    more than one pymorphy3 lexeme sharing the top parse's normal_form, and
+    projects what a same-lemma lexeme-walk widening of derive() would add
+    under four guard stacks:
+
+      V1  = same-lemma walk + POS_CLASS_COMPAT member filter + LEXEME_SCOPE
+            (the widening card's stated constraint set);
+      V2  = V1 + the adjudication register filter (REGISTER_GRMEMES withheld);
+      V3m = V2 + member-level cohesion (a member whose own best dictionary
+            parse has normal_form != the top parse's is dropped);
+      V3l = V2 + lexeme-level cohesion (a sibling lexeme with ANY foreign
+            member is excluded wholesale).
+
+    Lexemes are keyed by IDENTITY (frozenset of member surfaces), not by
+    (normal_form, POS) the way the parent census keyed them: same-POS
+    paradigm fragments (aspect pairs, passive-participle series, the
+    stoit(tran) blob) share one (normal_form, POS) key and are invisible to
+    that definition. Rows whose top parse derive() REFUSES (pos-mismatch /
+    predictive-only) are still reported, with a rescue_candidate flag when a
+    sibling lexeme carries V2-compatible surfaces.
+
+    This function never writes: it exists so the next adjudication batch
+    works from a measured, per-row input list instead of re-deriving the
+    class by hand. The widening itself was REJECTED — see the module
+    docstring's design-decision section and
+    state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md.
+    """
+    from pymorphy3 import MorphAnalyzer
+
+    morph = MorphAnalyzer()
+    parse_cache: dict[str, list] = {}
+
+    def parsed(word: str) -> list:
+        if word not in parse_cache:
+            parse_cache[word] = morph.parse(word)
+        return parse_cache[word]
+
+    def best_dict_parse(word: str):
+        dicts = _dict_attested(parsed(word))
+        return dicts[0] if dicts else None
+
+    stats = {
+        "rows_total": 0,
+        "rows_unparsable_key": 0,
+        "rows_no_dict_parse": 0,
+        "rows_single_same_lemma_lexeme": 0,
+        "rows_multi_same_lemma_lexemes": 0,
+        "rows_multi_also_census_nfpos_keyed": 0,
+        "rows_multi_identity_only": 0,
+        "flagged_v1": 0,
+        "flagged_v2": 0,
+        "flagged_v3m": 0,
+        "flagged_v3l": 0,
+        "v1_surfaces": 0,
+        "v2_surfaces": 0,
+        "v3m_surfaces": 0,
+        "v3l_surfaces": 0,
+        "rows_with_blob_lexemes": 0,
+        "rescue_candidates": 0,
+        "register_withheld_surfaces": 0,
+    }
+    flagged: list[dict] = []
+
+    for path in sorted(glob.glob(LEXICON_GLOB)):
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                entry = json.loads(line)
+                stats["rows_total"] += 1
+                primary = primary_text(entry)
+                if primary is None:
+                    stats["rows_no_dict_parse"] += 1
+                    continue
+                key = primary.replace(ACUTE, "")
+                if not is_single_cyrillic_token(key):
+                    stats["rows_unparsable_key"] += 1
+                    continue
+                dicts = _dict_attested(parsed(key))
+                if not dicts:
+                    stats["rows_no_dict_parse"] += 1
+                    continue
+                top = dicts[0]
+                declared = entry.get("part_of_speech") or ""
+                allowed = POS_CLASS_COMPAT.get(declared)
+                scope = LEXEME_SCOPE.get(declared)
+                top_pos = _member_pos(top)
+                top_accepted = (allowed is None or top_pos is None
+                                or top_pos in allowed)
+                _added, reason = derive(morph, entry)
+                cur_reason = reason or "no-new-forms"
+
+                # group same-normal_form dictionary parses by lexeme IDENTITY
+                groups: dict[frozenset, list] = {}
+                for p in dicts:
+                    if p.normal_form != top.normal_form:
+                        continue
+                    lid = frozenset(m.word for m in p.lexeme)
+                    groups.setdefault(lid, []).append(p)
+                top_lid = frozenset(m.word for m in top.lexeme)
+
+                if len(groups) <= 1:
+                    stats["rows_single_same_lemma_lexeme"] += 1
+                    continue
+                stats["rows_multi_same_lemma_lexemes"] += 1
+                nfpos = {(p.normal_form, _member_pos(p)) for p in dicts
+                         if p.normal_form == top.normal_form}
+                census_keyed = len(nfpos) > 1
+                if census_keyed:
+                    stats["rows_multi_also_census_nfpos_keyed"] += 1
+                else:
+                    stats["rows_multi_identity_only"] += 1
+
+                seen = {norm(f.get("text", ""))
+                        for f in entry.get("forms", [])}
+                lex_reports = []
+                v1_all: list[str] = []
+                v2_all: list[str] = []
+                v3m_all: list[str] = []
+                v3l_all: list[str] = []
+                register_withheld: list[dict] = []
+                blob_lexemes: list[dict] = []
+                for lid, member_parses in sorted(
+                        groups.items(), key=lambda kv: sorted(kv[0])):
+                    rep = member_parses[0]
+                    lex_v1: list[str] = []
+                    lex_v2: list[str] = []
+                    lex_foreign: list[dict] = []
+                    for m in rep.lexeme:
+                        w = m.word
+                        if not w or not is_single_cyrillic_token(w):
+                            continue
+                        pos = _member_pos(m)
+                        n = norm(w)
+                        if not n or n in seen:
+                            continue
+                        if allowed is not None and (pos is None
+                                                    or pos not in allowed):
+                            continue
+                        if scope is not None and (pos is None
+                                                  or pos not in scope):
+                            continue
+                        lex_v1.append(n)
+                        if _is_register_parse(m):
+                            register_withheld.append(
+                                {"surface": w, "pos": pos,
+                                 "lexeme_is_top": lid == top_lid})
+                            continue
+                        lex_v2.append(n)
+                        bp = best_dict_parse(w)
+                        if (bp is not None
+                                and bp.normal_form != top.normal_form):
+                            lex_foreign.append({"surface": w,
+                                                "normal_form": bp.normal_form})
+                    foreign_set = {norm(f["surface"]) for f in lex_foreign}
+                    lex_reports.append({
+                        "is_top": lid == top_lid,
+                        "size": len(lid),
+                        "surfaces": sorted(lid),
+                        "v2_surfaces": _sorted_uniq(lex_v2),
+                        "foreign_members": lex_foreign,
+                    })
+                    v1_all.extend(lex_v1)
+                    v2_all.extend(lex_v2)
+                    v3m_all.extend([s for s in lex_v2 if s not in foreign_set])
+                    if not lex_foreign:
+                        v3l_all.extend(lex_v2)
+                    else:
+                        blob_lexemes.append({
+                            "lexeme_is_top": lid == top_lid,
+                            "size": len(lid),
+                            "foreign_count": len(lex_foreign),
+                            "foreign_members": lex_foreign,
+                        })
+
+                v1u = _sorted_uniq(v1_all)
+                v2u = _sorted_uniq(v2_all)
+                v3mu = _sorted_uniq(v3m_all)
+                v3lu = _sorted_uniq(v3l_all)
+                flagged.append({
+                    "row": entry["id"],
+                    "primary": primary,
+                    "pos_declared": declared,
+                    "glosses_en": (entry.get("glosses") or {}).get("en-US"),
+                    "current_derive_reason": cur_reason,
+                    "top_parse": {
+                        "word": top.word,
+                        "tag": str(top.tag),
+                        "normal_form": top.normal_form,
+                        "lexeme_size": len(top_lid),
+                        "pos_accepted": top_accepted,
+                    },
+                    "n_same_lemma_lexemes_identity": len(groups),
+                    "census_nfpos_keyed_multi": census_keyed,
+                    "sibling_lexemes": lex_reports,
+                    "v1_adds": v1u,
+                    "v2_adds": v2u,
+                    "v3m_adds": v3mu,
+                    "v3l_adds": v3lu,
+                    "register_withheld": register_withheld,
+                    "blob_lexemes": blob_lexemes,
+                    "rescue_candidate": (not top_accepted) and bool(v2u),
+                })
+                stats["flagged_v1"] += 1 if v1u else 0
+                stats["flagged_v2"] += 1 if v2u else 0
+                stats["flagged_v3m"] += 1 if v3mu else 0
+                stats["flagged_v3l"] += 1 if v3lu else 0
+                stats["v1_surfaces"] += len(v1u)
+                stats["v2_surfaces"] += len(v2u)
+                stats["v3m_surfaces"] += len(v3mu)
+                stats["v3l_surfaces"] += len(v3lu)
+                stats["rows_with_blob_lexemes"] += 1 if blob_lexemes else 0
+                stats["rescue_candidates"] += \
+                    1 if flagged[-1]["rescue_candidate"] else 0
+                stats["register_withheld_surfaces"] += len(register_withheld)
+
+    flagged.sort(key=lambda r: r["row"])
+    return {
+        "report": "lexeme-sibling report (read-only; FIX-RU-LEX-GENERATOR-"
+                  "LEXEME-WALK-001)",
+        "decision": "same-lemma lexeme-walk widening REJECTED; per-row "
+                    "adjudication stays the doctrine; this report is the "
+                    "standing input for the next adjudication batch. See "
+                    "state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md",
+        "summary": stats,
+        "rows": flagged,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true", help="regenerate forms[]")
     mode.add_argument("--check", action="store_true", help="exit 1 if committed lexicon has drifted")
+    mode.add_argument("--report-lexeme-siblings", action="store_true",
+                      help="read-only JSON report of same-lemma sibling-lexeme rows "
+                           "(FIX-RU-LEX-GENERATOR-LEXEME-WALK-001); never writes")
     args = ap.parse_args()
+
+    if args.report_lexeme_siblings:
+        print(json.dumps(report_lexeme_siblings(), ensure_ascii=False, indent=1))
+        return 0
 
     stats, drift_files = process(write=args.write)
     print(json.dumps(stats, ensure_ascii=False, indent=2))
