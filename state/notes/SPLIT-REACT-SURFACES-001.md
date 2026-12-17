@@ -153,3 +153,35 @@ their surfaces. 001-C DEPENDS ON 001-B (both touch App.tsx + capture-wiring.ts
 2. The carve + proof scripts live in `state/evidence/SPLIT-REACT-SURFACES-001/`.
 3. Base sha for the proof = the commit before the code commit
    (`git log --oneline -5`).
+
+## Close record (001A — 2026-12-17, board t_6c94d62e, run 659)
+
+Shipped and closed as a proven pure move: open `8e0f4201`, code `2d6655d5`.
+home.tsx 2,026 → 841 lines; path-view.tsx 945 (base 926-1860) + goal-map.tsx
+290 (base 812-924 + 1862-2026) carved by the committed carve script with 19
+boundary assertions; home.tsx re-exports preserve all 42 previous exports
+with kinds (verbatimModuleSyntax: interfaces via `export type`).
+
+Proof: `verify_pure_move.py 8e0f4201` → 9/9 checks PASS, exit 0 — cluster
+bodies byte-identical modulo the two sanctioned `export` keywords, doc lines
+1-8 + core 14-810 byte-identical, import removals exact, 25 declaration
+removal checks, export surface complete. NEGATIVE CONTROL recorded: one-byte
+corruption (pathSway → pathSwayX) → proof exit 1; deterministic re-carve →
+green (the proof can fail).
+
+Test-tree sweep (the moved-surface pin class): exactly one text-scan pin
+(progress-feel.test.tsx DimProgress) went red on the first full run
+(1 failed / 755 passed); re-pinned to goal-map.tsx in the same commit,
+invariant unchanged, superseded pin documented in the test comment,
+negative pins kept and strengthened → 756/756.
+
+Gates (re-run at the final tree state): tsc --noEmit exit 0; vitest run
+88 files / 756 tests; prettier --check clean; eslint clean. Evidence:
+`state/evidence/SPLIT-REACT-SURFACES-001/` (carve_slice_a.py,
+verify_pure_move.py, slice-a.log, gates.log).
+
+Ladder continues: 001-B (route view map — shared-block extraction by
+measurement first; the card's AudioNotice/recordOn names are stale) and
+001-C (slice hooks; depends on 001-B — shared App.tsx/capture-wiring file
+set, wave-grouping sequential rule). Recipes above. Planner pairs each
+close with one REVIEW card per the two-axis pattern.

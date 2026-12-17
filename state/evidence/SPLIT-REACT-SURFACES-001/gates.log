@@ -1,0 +1,40 @@
+SPLIT-REACT-SURFACES-001 slice 001A — gates (FE lane tier)
+Board: lts / t_6c94d62e, run 659. Tree state at the code commit.
+
+Gates re-run at the FINAL tree state (after the negative-control corrupt +
+deterministic re-carve restored the files — the recorded gates correspond to
+the committed bytes):
+
+1. npx tsc --noEmit (apps/desktop)            -> exit 0
+2. npx vitest run (apps/desktop, full suite)  -> exit 0
+   Test Files  88 passed (88)   [57 *.test.tsx + 31 journeys]
+   Tests       756 passed (756)
+   Duration    ~9.5-10s
+3. npx prettier --check (4 touched files: home.tsx, path-view.tsx,
+   goal-map.tsx, progress-feel.test.tsx)      -> exit 0 (printWidth 100 config)
+4. npx eslint (same 4 files)                  -> exit 0 (no unused-import,
+   no-cycle, or sort findings; the home<->goal-map import cycle is not
+   lint-flagged and is evaluation-safe — hoisted function declaration)
+5. verify_pure_move.py 8e0f4201               -> exit 0 (see slice-a.log;
+   negative control demonstrated exit 1 on a one-byte corruption)
+6. validate_handoff --require-explicit-ledger-records -> recorded at the
+   ledger commits (open 8e0f4201: exit 0; close: see the close commit note)
+
+FIRST RUN (before the re-pin) for the record: vitest 1 failed | 755 passed —
+the single red was progress-feel.test.tsx's home.tsx text-scan pin on the
+moved DimProgress call site (the moved-surface pin class); re-pinned in the
+same commit, not weakened. GATE INTEGRITY: no test or gate script was
+edited to make a gate pass — the re-pin moves the pin to the new file with
+the invariant unchanged and adds two negative pins.
+
+PIPE-EXIT TRAP (recorded so the log is not misread): the first re-run
+captured `$?` after `| grep -v "npm notice"` and printed tsc_exit=1 /
+eslint_exit=1 — grep's exit code (1 = all lines filtered = zero errors), not
+the gate's. Re-measured without pipes: tsc exit 0, eslint exit 0.
+
+Sibling WIP in the tree at this run (NOT touched, NOT staged — shared-tree
+rule): scripts/ux-live-walk.py, state/evidence/WORD-TIMING-001/* (two
+modified jsonl), state/evidence/ADVERSARIAL-UX-2026-12-15/ +
+ADVERSARIAL-UX-2026-12-16/ (untracked dirs). Staged paths for this lane:
+apps/desktop/src/home.tsx, apps/desktop/src/path-view.tsx,
+apps/desktop/src/goal-map.tsx, apps/desktop/src/progress-feel.test.tsx.

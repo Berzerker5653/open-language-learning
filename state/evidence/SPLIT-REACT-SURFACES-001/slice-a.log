@@ -1,0 +1,53 @@
+SPLIT-REACT-SURFACES-001 slice 001A — home.tsx split (review §5 phase 1)
+Board: lts / t_6c94d62e, run 659. Base sha: 8e0f4201 (ledger open; home.tsx
+identical to 384051c4 — last writer e38ee4ec UX-JARGON-SWEEP-001, verified
+clean in tree before carving).
+
+== Line counts ==
+home.tsx      2,026 -> 841
+path-view.tsx (new)   945   (base range 926-1860 + 10-line module header)
+goal-map.tsx  (new)   290   (base ranges 812-924 + 1862-2026 + 11-line header)
+
+== Carve ==
+Script: state/evidence/SPLIT-REACT-SURFACES-001/carve_slice_a.py (committed
+with this evidence). Extracts the measured ranges from `git show <base>` —
+never hand-transcribed — with 19 boundary assertions (all passed). The two
+sanctioned deviations: `const STATE_LABELS`/`const BAND_HEADERS` gain the
+`export` keyword in goal-map.tsx (both were private in home.tsx; STATE_LABELS
+is read by kept-core ProgressView L797, BAND_HEADERS by path-view's
+pathSections L1009).
+
+== Proof ==
+Runner: state/evidence/SPLIT-REACT-SURFACES-001/verify_pure_move.py <base-sha>
+(independent extraction+comparison, not a rebuild). Output at base 8e0f4201:
+
+[PASS] A. goal-map.tsx body == base 812-924 + 1862-2026 (modulo 2 export keywords)
+[PASS] A2. the two export keywords are the ONLY deviations
+[PASS] B. path-view.tsx body == base 926-1860
+[PASS] C1. home.tsx doc lines 1-8 byte-identical
+[PASS] C2. home.tsx core (PlannedItem..EOF) == base 14-810
+[PASS] C3. PackText + EmptyState import lines kept byte-identical
+[PASS] C4. react + DimProgress import lines removed from home.tsx
+[PASS] D. no moved declaration line survives in home.tsx (25 checked)
+[PASS] E. re-export surface complete (42 base exports, same kinds)
+
+PROOF PASSED: pure move proven at base 8e0f4201 — exit 0
+
+NEGATIVE CONTROL (the proof must be able to fail): one byte corrupted
+(pathSway -> pathSwayX in path-view.tsx) -> proof exit 1 with 2 FAIL checks;
+deterministic re-carve restored -> all 9 checks PASS again. Recorded here so
+the green above is not a vacuous pass.
+
+== Test-tree sweep (the moved-surface pin class) ==
+Grepped the whole test tree for text scans of home.tsx: exactly ONE file
+(progress-feel.test.tsx) reads home.tsx as source text. Its
+"both instrument sites render through the shared DimProgress component" pin
+scanned home.tsx for "<DimProgress" — the goal-dimension call site moved to
+goal-map.tsx, so the pin went red (measured: 1 failed / 755 passed on the
+first full run). Re-pinned IN THE SAME COMMIT to the new file with the
+invariant unchanged (goal-dimension bars ride the shared component, never a
+raw inline svg); superseded pin documented in the test comment; negative pins
+kept and strengthened (home.tsx must now contain NEITHER the call site NOR
+the raw class; goal-map.tsx must not contain the raw class). No other test
+file references home.tsx as text; journey files drive the live DOM and are
+unaffected by a module relocation (render output identical — 756/756 green).
