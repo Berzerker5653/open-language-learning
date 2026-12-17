@@ -6237,11 +6237,26 @@ tasks:
   - "defects, if any, enumerated in the review record and filed as follow-up FIX cards with their own notes contract (the reviewer fixes no code)"
   required_for_desktop_1_0: false
 
+- id: FIX-CI-JS-DEPENDENCY-AUDIT-001
+  milestone: M12
+  priority: P1
+  title: CI security job JS dependency audit red on main - triage the four pnpm advisories (vite critical, ws high, semver moderate, minimatch low) by bump or dated reviewed justification, security job green at the fix commit
+  dependencies: []
+  read_first:
+  - state/notes/FIX-CI-JS-DEPENDENCY-AUDIT-001.md
+  - state/evidence/RU-REPUBLISH-057-001/gates.log
+  acceptance:
+  - "the security job is green on a CI run at the fix commit, with the run id and per-job attribution banked in state/evidence/FIX-CI-JS-DEPENDENCY-AUDIT-001/gates.log, including the Rust advisory audit and SBOM steps that the fail-fast red kept from executing"
+  - "every advisory from the reproduced pnpm audit list is either bumped within the lockfile compatibility rules or carries a dated reviewed-justification allowlist entry with a re-check-by date; no silent suppression and no wholesale audit-off"
+  - "zero new reds introduced - the full run conclusion or a per-job comparison against the recorded pre-existing state (RU-REPUBLISH-057-001 gates.log section i), with the web job scope re-run locally at the fix tree"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-CI-JS-DEPENDENCY-AUDIT-001
   - FIX-M1-CANARY-LEDGER-PREREQ-001
   - LEDGER-FIX-CANARY-DEP-EDGE-001
   - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
