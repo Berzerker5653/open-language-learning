@@ -58,7 +58,6 @@ import {
 } from "./error-review";
 import { PracticeRunner, type PracticeTaskView } from "./practice";
 import { ExplainPanel } from "./explain";
-import type { ExplainSettingsView } from "./app/explain-wiring";
 import { LessonEncounter, stagePositionLabel, type LessonPlan } from "./lesson";
 import { installHistoryNav, type AppLocation, type HistoryNav } from "./history-nav";
 import { describeKanjiDecomposition } from "./kanji-decomposition";
@@ -79,7 +78,6 @@ import {
   type BuildIdentity,
   type ImportOutcome,
   type ImportPreview,
-  type RomajiMode,
   type KanaKeyboardMode,
 } from "./settings";
 import {
@@ -91,7 +89,6 @@ import {
 import type { ImeCandidate } from "./ime-candidates";
 import { LEXICON_CANDIDATES_METHOD_ID } from "./ime-candidates";
 import { InputModeBubble } from "./kana-ime";
-import { type Microphone, type SpeakerOutput } from "./capture";
 import { audioFailureMessage } from "./speech-readiness";
 
 // Per-surface extraction (APP-SPLIT-001): the pure helpers below live in
@@ -209,23 +206,10 @@ import {
   runCloseStoryWordCard,
   type StoryWiringDeps,
 } from "./app/story-wiring";
-import {
-  runChangeBudget,
-  runSetStressMode,
-  runSetGrammarLabelsSetting,
-  runLoadProfilePrefs,
-  runOpenSettings,
-  runRefreshMicrophones,
-  runRefreshOutputs,
-  runSetMicSetting,
-  runPickPlaybackSetting,
-  runSetRomajiSetting,
-  runSetKanaKeyboardSetting,
-  runSetExplainEnabledSetting,
-  runSetExplainEndpointSetting,
-  runSetExplainConsentSetting,
-  type SettingsAudioWiringDeps,
-} from "./app/settings-audio-wiring";
+// SPLIT-REACT-SURFACES-001-C: the settings/audio-device slice hook (owns the
+// settings state + the handler bodies) replaced the run*(deps) pass-through
+// module ./app/settings-audio-wiring (deleted).
+import { useSettingsSlice } from "./app/settings-slice";
 
 export {
   after,
@@ -295,7 +279,6 @@ export function App() {
   const [chooserShowHidden, setChooserShowHidden] = useState(false);
   const [profileId, setProfileId] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState("");
-  const [budget, setBudget] = useState(5);
   const [plan, setPlan] = useState<SessionPlan>(EMPTY_PLAN);
   // Review finding R04: the engine needs an attempt identity to tell a
   // retry apart from genuine variation. One id per presented plan: retries
@@ -611,20 +594,6 @@ export function App() {
   // stored `microphone-enabled`; it gates getUserMedia at the capture
   // site, so a wrong value here is a privacy bug, not a cosmetic one.
   const [micEnabled, setMicEnabled] = useState(false);
-  // K-64: the stored capture device (null = system default) plus the list the
-  // browser will name. Labels only exist once access has been granted, so an
-  // empty list is expected on a fresh profile and the copy says so.
-  const [micDevice, setMicDevice] = useState<string | null>(null);
-  const [micDevices, setMicDevices] = useState<Microphone[]>([]);
-  // K-88: the output device this profile plays on (null = system default).
-  const [playbackDevice, setPlaybackDevice] = useState<string | null>(null);
-  const [playbackOutputs, setPlaybackOutputs] = useState<SpeakerOutput[]>([]);
-  const [canRouteOutput, setCanRouteOutput] = useState(false);
-  const [romajiMode, setRomajiMode] = useState<RomajiMode>("auto");
-  const [kanaKeyboard, setKanaKeyboard] = useState<KanaKeyboardMode>("off");
-  // G4-EXPLAIN-001: the opt-in explain provider settings (null until primed).
-  const [explainSettings, setExplainSettings] = useState<ExplainSettingsView | null>(null);
-  const [settingsExportPath, setSettingsExportPath] = useState<string | null>(null);
   // R06: restoring is preview-first. `restoreChecked` remembers exactly which
   // path was checked, so editing the field drops a stale preview instead of
   // letting a confirm write a file the learner never saw.
@@ -636,12 +605,6 @@ export function App() {
   const [restoreOutcome, setRestoreOutcome] = useState<ImportOutcome | null>(null);
   const [settingsDeleteArmed, setSettingsDeleteArmed] = useState(false);
   const [settingsSwitchArmed, setSettingsSwitchArmed] = useState(false);
-  const [settingsError, setSettingsError] = useState<string | null>(null);
-  // FEEL-LOADING-001: the six prime reads of openSettings land at their own
-  // pace and used to populate the page silently; the tick confirms the six
-  // toggles/selects whose IPC write used to fire with no feedback. The
-  // timer ref clears the tick without leaving pending state in a render.
-  const [settingsLoading, setSettingsLoading] = useState(false);
   const [settingsSaveNotice, setSettingsSaveNotice] = useState<string | null>(null);
   const saveTickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -650,6 +613,61 @@ export function App() {
     if (saveTickTimer.current) clearTimeout(saveTickTimer.current);
     saveTickTimer.current = setTimeout(() => setSettingsSaveNotice(null), 2500);
   }
+
+  // SPLIT-REACT-SURFACES-001-C: the settings slice OWNS the settings/audio-
+  // device state — the 12 useStates moved here from the App-level declarations
+  // and the 15 handler bodies + saveSetting moved here from
+  // settings-audio-wiring (deleted). micEnabled/display/settingsDeleteArmed/
+  // route stay App-owned (walkthrough, the boot/pack-switch effects and
+  // settings-wiring write them too). Built after markSettingsSaved and before
+  // the onboarding slice, which borrows loadProfilePrefs from it (003C TDZ).
+  const {
+    budget,
+    micDevice,
+    micDevices,
+    playbackDevice,
+    playbackOutputs,
+    canRouteOutput,
+    romajiMode,
+    kanaKeyboard,
+    explainSettings,
+    settingsExportPath,
+    settingsError,
+    settingsLoading,
+    setMicDevice,
+    setPlaybackDevice,
+    setRomajiMode,
+    setKanaKeyboard,
+    setExplainSettings,
+    setSettingsError,
+    setSettingsExportPath,
+    changeBudget,
+    setStressMode,
+    setGrammarLabelsSetting,
+    loadProfilePrefs,
+    openSettings,
+    refreshMicrophones,
+    refreshOutputs,
+    setMicSetting,
+    pickMicrophoneSetting,
+    pickPlaybackSetting,
+    setRomajiSetting,
+    setKanaKeyboardSetting,
+    setExplainEnabledSetting,
+    setExplainEndpointSetting,
+    setExplainConsentSetting,
+  } = useSettingsSlice({
+    profileId,
+    packSwitchGen,
+    applyPlan,
+    primeSettingsReads,
+    setRoute,
+    display,
+    setDisplay,
+    setMicEnabled,
+    setSettingsDeleteArmed,
+    markSettingsSaved,
+  });
 
   const [practiceDraft, setPracticeDraft] = useState("");
   // A route change, a wizard step change, a lesson page and an activity-card
@@ -1242,148 +1260,18 @@ export function App() {
     // and never on typing or unrelated display state.
   }, [inv, profileId, selectedPack]);
 
-  // APP-SPLIT-003K: the settings/audio-device handler bodies moved to
-  // ./app/settings-audio-wiring (pure move, zero behavior change). App() keeps
-  // owning every hook, all settings/microphone/output state, `saveSetting` and
-  // `markSettingsSaved`; `settingsAudioWiringDeps` below carries exactly what the
-  // old inline closures captured. Thin wrappers keep every JSX and bundle call
-  // site unchanged. Placement: the EARLIEST point where every referenced binding
-  // is in scope (the 003C TDZ rule) — everything above this line.
-  const settingsAudioWiringDeps: SettingsAudioWiringDeps = {
-    applyPlan,
-    budget,
-    display,
-    inv,
-    packSwitchGen,
-    primeSettingsReads,
-    profileId,
-    saveSetting,
-    setBudget,
-    setCanRouteOutput,
-    setDisplay,
-    setExplainSettings,
-    setKanaKeyboard,
-    setMicDevice,
-    setMicDevices,
-    setMicEnabled,
-    setPlaybackDevice,
-    setPlaybackOutputs,
-    setRomajiMode,
-    setRoute,
-    setSettingsDeleteArmed,
-    setSettingsError,
-    setSettingsExportPath,
-    setSettingsLoading,
-  };
-
-  async function changeBudget(minutes: number) {
-    await runChangeBudget(settingsAudioWiringDeps, minutes);
-  }
-
-  // K-41: stress-mark visibility toggle (display setting only).
-  async function setStressMode(mode: "auto" | "on" | "off") {
-    await runSetStressMode(settingsAudioWiringDeps, mode);
-  }
-
-  // GRAMMAR-LABELS-001: the one global show/hide for the interlinear
-  // grammar labels (display setting only — grading and scheduling never
-  // see it). The stress-mode key is sent unchanged so the write cannot
-  // clobber it.
-  async function setGrammarLabelsSetting(on: boolean) {
-    await runSetGrammarLabelsSetting(settingsAudioWiringDeps, on);
-  }
-
-  // SETTINGS-001: Settings controls are engine-backed; values come from
-  // and go back to the store via the new commands — no UI-only setting.
-  async function loadProfilePrefs(pid: string) {
-    await runLoadProfilePrefs(settingsAudioWiringDeps, pid);
-  }
-
-  async function openSettings() {
-    await runOpenSettings(settingsAudioWiringDeps);
-  }
+  // SPLIT-REACT-SURFACES-001-C: the settings/audio-device handler bodies moved
+  // to the useSettingsSlice hook (app/settings-slice.ts), which OWNS the
+  // budget/microphone/output/romaji/kana/explain/settings state and is
+  // destructured above. App keeps primeSettingsReads — the settings-wiring
+  // bridge openSettings primes — and markSettingsSaved; the rest of the family
+  // is the slice's.
 
   async function primeSettingsReads() {
     // APP-SPLIT-003B: the prime-read bodies live in
     // ./app/settings-wiring — pure move, zero behavior change. The deps
     // bundle is built per render at the bottom of App().
     await runSettingsPrimes(settingsWiringDeps);
-  }
-
-  // K-64: names exist only after the browser has granted microphone access
-  // once, and a session with no microphone (or no permission handler) can
-  // refuse the query outright. That must leave Settings intact: the picker
-  // stays empty and the copy explains why. The timeout is not politeness —
-  // WebKitGTK is entitled to sit on a device query it can never answer, and a
-  // settings nicety is not allowed to freeze the app.
-  async function refreshMicrophones() {
-    await runRefreshMicrophones(settingsAudioWiringDeps);
-  }
-
-  // K-88: outputs, same discipline as microphones — WebKitGTK is entitled
-  // to sit on a device query it can never answer, so the race and the empty
-  // list are legal answers. The capability probe is what the Settings copy
-  // branches on: we never show a picker this runtime cannot honour.
-  async function refreshOutputs() {
-    await runRefreshOutputs(settingsAudioWiringDeps);
-  }
-
-  // K-MODULARIZE: one tiny save path for the engine-backed settings toggles
-  // below — the same guard, clear-error, apply-and-confirm shape was repeated
-  // verbatim in five handlers. `saveSetting` is that shape; each handler is
-  // now one line.
-  async function saveSetting<T>(
-    cmd: string,
-    args: Record<string, unknown>,
-    apply: (result: T) => void,
-  ) {
-    if (!inv || !profileId) return;
-    setSettingsError(null);
-    try {
-      apply((await inv(cmd, args)) as T);
-      markSettingsSaved();
-    } catch (e) {
-      setSettingsError(errorMessage(e));
-    }
-  }
-
-  async function setMicSetting(enabled: boolean) {
-    await runSetMicSetting(settingsAudioWiringDeps, enabled);
-  }
-
-  async function pickMicrophoneSetting(deviceId: string | null) {
-    await saveSetting<string | null>(
-      "set_microphone_device",
-      { profileId, deviceId },
-      setMicDevice,
-    );
-  }
-
-  async function pickPlaybackSetting(deviceId: string | null) {
-    await runPickPlaybackSetting(settingsAudioWiringDeps, deviceId);
-  }
-
-  async function setRomajiSetting(mode: RomajiMode) {
-    await runSetRomajiSetting(settingsAudioWiringDeps, mode);
-  }
-
-  // Issue #2 phase 1: the in-app kana keyboard is a profile setting that
-  // never touches the system layout.
-  async function setKanaKeyboardSetting(mode: KanaKeyboardMode) {
-    await runSetKanaKeyboardSetting(settingsAudioWiringDeps, mode);
-  }
-
-  // G4-EXPLAIN-001: the opt-in explanation provider. Off by default; the
-  // endpoint is exactly what the learner typed (no vendor is baked in), the
-  // first send is consent-gated, and consent is revocable right here.
-  async function setExplainEnabledSetting(enabled: boolean) {
-    await runSetExplainEnabledSetting(settingsAudioWiringDeps, enabled);
-  }
-  async function setExplainEndpointSetting(baseUrl: string, model: string) {
-    await runSetExplainEndpointSetting(settingsAudioWiringDeps, baseUrl, model);
-  }
-  async function setExplainConsentSetting(granted: boolean) {
-    await runSetExplainConsentSetting(settingsAudioWiringDeps, granted);
   }
 
   // IME-TOGGLE-UX-001: resolve the active pack's in-app keyboard from its
