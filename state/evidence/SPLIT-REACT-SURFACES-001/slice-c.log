@@ -34,3 +34,53 @@ interact with the cancel effect; suite-verified.
 Slices 1-2 shipped + gated; slices 3-4 (onboarding 38, settings 24+14)
 remain — RESUME POINT in the contract is the frozen run-2 recipe. Card
 blocked partial per the 45-min budget protocol.
+
+== SPLIT-REACT-SURFACES-001 phase 3 (001-C) runs 662-663 — 2026-12-17 ==
+
+Slice 3 (onboarding — run 662, code 663105db): useOnboardingSlice
+(app/onboarding-slice.ts, 546 lines) replaces onboarding-wiring.ts
+(539 lines at b7b177a4, deleted). The slice OWNS the 10
+speech/mic/profileName useStates + the wizard/profile/speech handler
+bodies + the 2 App-local wizard handlers (skipPackChoice,
+chooseMicrophone); step/profiles/onboardError stay App-owned
+(settings-wiring, walkthrough and the boot effect write them too).
+OnboardingWiringDeps 38 -> OnboardingSliceDeps 26 cross-slice inputs.
+App.tsx 3,269 -> 3,177 lines. Gates at the commit (run 662's report at
+663105db's tree state): tsc --noEmit 0, eslint --max-warnings 0,
+prettier clean, full vitest 88 files/756 tests green. Run 662 died at
+the iteration cap (80/80) mid-slice-4, leaving the settings WIP in the
+tree (settings-slice.ts new, settings-audio-wiring.ts deleted, App.tsx
++ loading-feel.test.tsx edited); the scratch revert scripts were never
+applied — run 663 verified the WIP intact and finished it.
+
+Slice 4 (settings audio family — run 663, code d00f3967):
+useSettingsSlice (app/settings-slice.ts, 324 lines) replaces
+settings-audio-wiring.ts (278 lines, deleted) and absorbs the
+App-inline pickMicrophoneSetting + shared saveSetting family. The
+slice OWNS the 12 settings/audio useStates (budget, micDevice/
+micDevices, playbackDevice/playbackOutputs, canRouteOutput, romajiMode,
+kanaKeyboard, explainSettings, settingsExportPath, settingsError,
+settingsLoading) + 15 handler bodies + the internal saveSetting path;
+every handler calls detectInvoke() locally (the free-writing
+precedent), so inv is not a dep. SettingsSliceDeps = the 10 genuine
+cross-slice inputs (SettingsAudioWiringDeps 24 -> 10 top-level).
+loading-feel.test.tsx re-pinned across the seam at the same strength
+(openSettings settingsLoading discipline, saveSetting confirm, the
+five setters); superseded pins documented in the test comments.
+App.tsx drops the 3 now-unused import lines (ExplainSettingsView; the
+RomajiMode specifier; Microphone/SpeakerOutput — eslint-flagged on the
+first pass; measured zero remaining uses in App). App.tsx 3,177 ->
+3,065 lines; occurrences of "= useState" in App.tsx at d00f3967: 137.
+
+Ladder end-state (measured): App.tsx 3,296 (b7b177a4) -> 3,065
+(d00f3967); all four surfaces' modules own their state.
+
+Remaining on the settings surface (measured at d00f3967; planner
+triage, 001-D candidate): settings-wiring.tsx (239 lines) —
+SettingsPrimeDeps 14 + SettingsWiringDeps (extends prime) — the
+boot-prime + export/restore/delete/switch family (App literal
+settingsWiringDeps + bridge primeSettingsReads + the five profile
+call sites). Not carved by 001-C: its interface hierarchy serves five
+cross-family call sites and its fields are borrowed setters/handlers
+the settings slice now RETURNS — carving it = reshaping
+settings-wiring.tsx's deps hierarchy, not a useStates move.

@@ -310,6 +310,9 @@ Remaining: slice 3 (onboarding — OnboardingWiringDeps 38) + slice 4
 
 ## RESUME POINT (run 2 frozen contract)
 
+> CONSUMED 2026-12-17 by runs 662-663: slice 3 = 663105db, slice 4 =
+> d00f3967 (settings audio family); see Close record (001-C) at the file end.
+
 1. `git log --oneline -5 && git status --short` — this card's WIP is
    COMMITTED (open 76ac175d, code e30882ef + 61398a2d); a dirty tree here
    belongs to another lane — comment, never touch it.
@@ -413,3 +416,51 @@ measurement first; the card's AudioNotice/recordOn names are stale) and
 001-C (slice hooks; depends on 001-B — shared App.tsx/capture-wiring file
 set, wave-grouping sequential rule). Recipes above. Planner pairs each
 close with one REVIEW card per the two-axis pattern.
+
+## Close record (001-C — 2026-12-17, board t_c32d4ce1, runs 661-663)
+
+Shipped: open 76ac175d; code e30882ef + 61398a2d (slices 1-2, run 661),
+663105db (slice 3, run 662), d00f3967 (slice 4, run 663). The
+card's four-surface order delivered — every surface's module now OWNS
+its state (the end-state change):
+
+- slice 1: useFreeWritingSlice (app/free-writing-slice.ts, 160 lines)
+  owns the 10 fw* useStates + 6 handler bodies; FreeWritingSliceDeps 3.
+- slice 2: capture-wiring owns recording/attemptUrl/clipPlaying + the
+  R14 revoke effect; CaptureWiringDeps 47 -> 34 -> 29.
+- slice 3: useOnboardingSlice (app/onboarding-slice.ts, 546 lines)
+  replaces onboarding-wiring.ts (deleted); owns the 10
+  speech/mic/profileName useStates + handler bodies; OnboardingWiringDeps
+  38 -> OnboardingSliceDeps 26.
+- slice 4: useSettingsSlice (app/settings-slice.ts, 324 lines)
+  replaces settings-audio-wiring.ts (deleted) + absorbs the App-inline
+  pickMicrophoneSetting/saveSetting family; owns the 12 settings/audio
+  useStates + 15 handlers; SettingsAudioWiringDeps 24 ->
+  SettingsSliceDeps 10.
+
+NOT byte-identical (card-classified phase 3): safety net = the full
+suite — vitest 88 files/756 tests green at every code commit (base
+totals, zero regressions), tsc --noEmit (slice 1 proven live by
+negative control), eslint --max-warnings 0, prettier green at each
+commit's tree state. App.tsx 3,296 (b7b177a4) -> 3,065 (d00f3967).
+
+Residual (measured at d00f3967; planner triage, 001-D candidate): the
+settings surface's settings-wiring.tsx (239 lines — SettingsPrimeDeps
+14 + SettingsWiringDeps extending it) is the boot-prime +
+export/restore/delete/switch family, NOT a useStates-move slice: its
+interface hierarchy serves five cross-family call sites and its fields
+are borrowed setters/handlers the settings slice now returns. The
+frozen run-2 recipe listed it under slice 4 ("24+14"); run 663
+measured the entanglement and recorded it here instead of carving
+under budget pressure. The other surfaces' *Deps (Mine 31, Practice
+27, ProgressWriting 27, Pack 18, Home 17, Placement 16, Kanji 14,
+Story 14, HistoryPop 11, Scenario 10) are later ladder rungs, outside
+this card's four-surface order.
+
+Run hygiene: run 662 died at the iteration cap mid-slice-4 leaving the
+settings WIP in the tree (intact — the scratch revert scripts were
+never applied); run 663 verified, gated, committed (d00f3967) and
+closed. Review pairing: planner pairs REVIEW-SPLIT-REACT-SURFACES-001-C
+per the two-axis pattern (step 4b) — the worker context's board CLI is
+mutation-blocked ("delegate_task child contexts cannot mutate Kanban
+tasks or boards"), so pairing cannot happen from inside the run.

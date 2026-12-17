@@ -95,3 +95,22 @@ Measured trajectory: CaptureWiringDeps 47 → 34 (slice 1, fw* fields)
 → 3,269 lines; useState 173 → 160; new
 app/free-writing-slice.ts 160 lines. Sibling WIP untouched (ux-live-walk.py,
 WORD-TIMING jsonl, ADVERSARIAL-UX dirs — never staged).
+
+== SPLIT-REACT-SURFACES-001 phase 3 (001-C) run 663 — 2026-12-17 ==
+
+Slice 4 gates at the code commit d00f3967's tree state (no pipes; exit
+codes captured directly): tsc --noEmit exit 0; vitest run 88 files /
+756 tests passed, exit 0 (baseline totals — zero regressions; duration
+9.45s); eslint --max-warnings 0 exit 0 (App.tsx, settings-slice.ts,
+loading-feel.test.tsx — first pass flagged 4 unused type imports in
+App.tsx, removed, re-run green); prettier --check exit 0 (same three
+files). Slice 3 (663105db) gates: run 662's report at its commit (tsc
+0, eslint 0, prettier clean, vitest 88/756) — not re-run per
+NO-REVERIFY; run 663's full-suite run at d00f3967 (a descendant of
+663105db) passes on the combined tree, covering both commits' code.
+Measured trajectory: App.tsx 3,296 (b7b177a4) -> 3,269 (61398a2d) ->
+3,177 (663105db) -> 3,065 (d00f3967); onboarding-slice.ts 546 lines
+new (slice 3); settings-slice.ts 324 lines new + settings-audio-
+wiring.ts 278 lines deleted (slice 4). Sibling WIP untouched
+(ux-live-walk.py, WORD-TIMING jsonl, ADVERSARIAL-UX dirs — never
+staged).
