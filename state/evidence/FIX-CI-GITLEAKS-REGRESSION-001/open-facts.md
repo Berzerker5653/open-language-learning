@@ -158,4 +158,23 @@ and the close-commit verification:
    --require-explicit-ledger-records` PASSED (14666 data files; the three
    optional-task WARNs are pre-existing and unrelated).
 
-Close-commit run result (appended after completion):
+Close-commit / final-head run record (run 672, completed 2026-12-17 ~03:56 MST):
+
+- Run 50031871337 @ 442ec310 (orchestrator ledger close): CANCELLED by the
+  run-672 evidence push (cancel-in-progress) before completing -- superseded.
+- Run 50032563557 @ e4126a0c (run-672 evidence head): attempt 1 completed
+  FAILURE -- security job, gitleaks DOWNLOAD step only: "gzip: stdin: not in
+  gzip format" / "tar: Error is not recoverable" (the curl of the pinned
+  gitleaks 8.30.1 tarball returned a non-gzip body; transient GitHub
+  release-download infra blip; the scan never executed). NOT caused by the
+  evidence-only commit; the identical workflow was green at the fix commit
+  (50027360454) and every other job of this run passed (12 success,
+  platform-bundles skipped). Attempt 2 (gh run rerun --failed, security job
+  only): completed SUCCESS -- whole-run conclusion success, security job
+  success. Final head e4126a0c is CI-green.
+- Zero-new-reds verdict: the 13-job set is identical across the fix-commit
+  run (50027360454), the cancelled close run, and the final-head run; the
+  only red anywhere in this window was the transient gitleaks-download
+  infra failure, resolved by re-run. Acceptance stands as recorded above
+  (the fix-commit run 50027360454 green is the authoritative security-green
+  evidence; the final head is confirmed green on re-run).
