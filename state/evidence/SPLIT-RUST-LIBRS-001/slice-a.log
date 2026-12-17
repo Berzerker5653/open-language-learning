@@ -1,0 +1,73 @@
+SPLIT-RUST-LIBRS-001 SLICE A - pure-move evidence
+date: 2026-12-16T23:08:04-07:00
+branch: main   base sha: 1082ded7 (ledger-open commit; pre-carve lib.rs)
+
+=== line counts (wc -l) ===
+lib.rs base (1082ded7): 26152
+lib.rs head (carved):   26023
+util.rs (new):          78
+packdata.rs (new):      70
+
+=== moved items ===
+util.rs:     dimension_kebab, fnv1a, now_secs, rfc3339_utc (+ rfc3339 conversion test, moved with subject)
+packdata.rs: PackGoals, PackGoal, PackPrereq (fields pub(crate)), parse_dimension, parse_state
+stayed in lib.rs: reason/kind/state/band_kebab, parse_goal_modality, split_item_id, derive_pairs, goal_derived_state, band_sort_key (later slices)
+
+=== byte-identity proof (verify_pure_move.py 1082ded7) ===
+base sha: 1082ded7
+lib.rs lines  base=26153  head=26024   util.rs=79   packdata.rs=71
+
+=== per-item byte-identity (modulo the pub(crate) visibility prefix) ===
+item                                 base    mod  prefixed  exact
+fn dimension_kebab(                    19     19         1  True
+fn fnv1a(                              10     10         1  True
+fn now_secs(                            6      6         1  True
+fn rfc3339_utc(                        24     24         1  True
+struct PackGoals {                      4      4         2  True
+struct PackGoal {                      16     16         9  True
+struct PackPrereq {                     7      7         5  True
+fn parse_dimension(                    21     21         1  True
+fn parse_state(                        12     12         1  True
+test rfc3339_conversion                 5      5 -          True
+
+=== command-table region + expanded name list ===
+command-table span (macro..SERVE_COMMAND_NAMES): 169 lines, byte-identical=True
+desktop-only list (5 idents) equal=True
+  smoke_ack, install_pack, install_model, install_catalog_pack, import_pack
+shared list (111 idents) equal=True
+  first3=app_mode, build_identity, privacy_notice  last=error_review_grade
+
+=== definition presence / absence in head lib.rs ===
+carved fn dimension_kebab      still defined in head? False (want False)
+carved fn fnv1a                still defined in head? False (want False)
+carved fn now_secs             still defined in head? False (want False)
+carved fn rfc3339_utc          still defined in head? False (want False)
+carved fn parse_dimension      still defined in head? False (want False)
+carved fn parse_state          still defined in head? False (want False)
+carved struct PackGoals        still defined in head? False (want False)
+carved struct PackGoal         still defined in head? False (want False)
+carved struct PackPrereq       still defined in head? False (want False)
+neighbour fn parse_goal_modality  still defined in head? True (want True)
+neighbour fn split_item_id        still defined in head? True (want True)
+neighbour fn goal_derived_state   still defined in head? True (want True)
+neighbour fn derive_pairs         still defined in head? True (want True)
+neighbour fn band_sort_key        still defined in head? True (want True)
+
+=== glue present in head lib.rs ===
+mod packdata;          present=True (want True)
+mod util;              present=True (want True)
+packdata re-export     present=True (want True)
+util re-export         present=True (want True)
+
+RESULT: PURE MOVE PROVEN
+proof exit=0
+
+=== cargo test summary ===
+gate 3 cargo test --workspace: exit 0 (69 ok binaries, 0 failed, 654 tests passed)
+gate 4 serve walk: serve::tests::every_serve_command_name_resolves_through_the_wiring ... ok (1 passed)
+
+=== command-table byte-identity (macro expanded name list) ===
+macro_rules! lts_command_table .. SERVE_COMMAND_NAMES span: 169 lines byte-identical base vs head
+desktop-only list (5 idents): smoke_ack, install_pack, install_model, install_catalog_pack, import_pack - identical
+shared list (111 idents): app_mode .. error_review_grade - identical, order preserved
+total command names: 116 (5 desktop-only + 111 shared) - registration order preserved

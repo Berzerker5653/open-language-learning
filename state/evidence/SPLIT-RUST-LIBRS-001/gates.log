@@ -1,0 +1,31 @@
+SPLIT-RUST-LIBRS-001 SLICE A - gate battery
+date: 2026-12-16 (MST)
+branch: main   base sha: 1082ded7 (ledger-open; pre-carve lib.rs)
+tree: shared /home/hunter/game-dev/LTS (lane edits isolated to lib.rs/util.rs/packdata.rs + evidence)
+
+GATE 1  cargo fmt --all --check .................................... exit 0
+        (cargo fmt -p lts-desktop first normalized the carve: collapsed the
+         blank-line runs left where items were removed; no code change)
+GATE 2a cargo check ................................................ exit 0  (0 errors, 0 warnings)
+GATE 2b cargo check --features serve -p lts-desktop ................ exit 0  (0 errors, 0 warnings)
+GATE 3  cargo test --workspace  (detached systemd-run unit
+        lts-split-librs-test-a) ..................................... exit 0
+        69 ok test binaries, 0 failed, 654 tests passed;  full log: test-workspace.log
+GATE 4  cargo test -p lts-desktop --features serve
+        serve::tests::every_serve_command_name_resolves_through_the_wiring
+        ............................................................ exit 0  (1 passed; log: test-serve-walk.log)
+GATE 5  python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move.py 1082ded7
+        ............................................................ exit 0  (PURE MOVE PROVEN)
+GATE 6  python3 tools/validate_handoff.py --require-explicit-ledger-records
+        ............................................................ exit 0  (PASSED, 14649 data files)
+
+RESULT: all six slice-A gates green. Slice A is a proven pure move -
+lib.rs 26,152 -> ~26,024 lines; util.rs (4 fns + 1 test) and packdata.rs
+(3 structs + 2 parsers) carved out behind pub(crate) re-exports; the
+lts_command_table! macro, wire_commands/wire_serve_commands, and command
+registration order are byte-identical (169-line span + 5 desktop-only /
+111 shared name lists equal base vs head).
+
+Note: this validate_handoff run is against the ledger-open state (task record
+status=ready, evidence=[]). It is re-run after the ledger close (status=done +
+evidence paths) to confirm the close is valid.
