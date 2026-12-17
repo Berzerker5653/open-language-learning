@@ -47,7 +47,11 @@ slice (grep evidence in `state/evidence/REFACTOR-RUST-INFRA-001/gates.log`);
   (`hex_sha256(&bytes) != entry.sha256`, packs.rs:711) and `hex_sha256`
   emits lowercase — so an uppercase catalog pin passes validation and then
   can NEVER match at download time. A latent validate/verify inconsistency,
-  not just duplication.
+  not just duplication. Measured further at slice time: `hex_sha256` itself
+  existed a THIRD time — `lts_security::digests::hex_sha256` (crates/security)
+  carries a byte-identical body and the same NIST vectors; the review counted
+  two copies inside the desktop crate, measurement wins, and verify.rs
+  re-exports the security crate's function instead of carrying a copy.
 - **Measured redirect reality (curl, 2026-12-16):**
   `https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin`
   → 302 → `https://us.aws.cdn.hf.co/xet-bridge-us/...` (regional xet-bridge
@@ -101,6 +105,11 @@ slice (grep evidence in `state/evidence/REFACTOR-RUST-INFRA-001/gates.log`);
    catalogs are machine-generated lowercase, no test or fixture pins
    uppercase, recorded in gates.log), `hex_sha256` (in-memory, from packs),
    `stream_sha256` (on-disk, from models), `hash_matches` (from models).
+   AMENDED at implementation (measurement): `hex_sha256` is not carried by
+   verify.rs at all — `lts_security::digests::hex_sha256` (crates/security)
+   proved to be a byte-identical third copy, so verify.rs re-exports it, the
+   desktop crate gains the `lts-security` workspace dependency, and the
+   single home stays the workspace security crate.
 4. **models.rs fetch sites keep their I/O contracts and error strings** while
    gaining the policy: each runs a `redirects(0)` loop that resolves every
    hop through `netfetch::url_policy` before requesting it.

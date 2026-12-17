@@ -1,0 +1,56 @@
+REFACTOR-RUST-INFRA-001 — slice S1 run record (2026-12-16, board t_3158fdc8, run 658)
+
+Scope shipped: S1 of the review §2 ladder — netfetch.rs + verify.rs, the
+SECURITY-HYGIENE slice. S2-S5 (read_jsonl / cached<T> / settings helpers /
+Ctx::open) remain on the ladder; the resume recipe with the re-measurement
+rule lives in state/notes/REFACTOR-RUST-INFRA-001.md.
+
+Run sequence:
+1. Env check: ~/gaming-active absent; HEAD 5d23af58; dirty tree = sibling WIP
+   only (left untouched throughout).
+2. Recon: packs.rs/models.rs fetch+verify inventory, ureq 2.12.1 redirect
+   semantics (default redirects:5, no destination re-validation), measured HF
+   redirect chain (huggingface.co -> us.aws.cdn.hf.co via curl), TS error-string
+   pins ("install cancelled", "catalog fetch failed"), lib.rs call sites (both
+   refresh callers pass the compile-time DEFAULT_MODEL_CATALOG_URL).
+3. Ledger open commit 27dcfb8d: notes contract + ROADMAP card + task-state
+   ready + KANBAN now-row (validate_handoff PASSED).
+4. Implementation (assertion-guarded edits; every replacement verified
+   unique before applying):
+   - netfetch.rs: CANCELLED / agent() / next_hop / checked_start / url_policy /
+     fetch_capped / read_capped / MAX_REDIRECT_HOPS carved from packs.rs;
+     require_allowlisted:bool -> allowed_hosts:&[&str]; empty list = https-only;
+     suffix-aware host matching with dot-boundary lookalike guard.
+   - verify.rs: is_sha256_hex (canonical lowercase), stream_sha256 +
+     hash_matches moved from models.rs; hex_sha256 RE-EXPORTED from
+     lts_security::digests after measuring a third byte-identical copy there
+     (review counted two — measurement wins; contract decision #3 amended and
+     desktop Cargo.toml/lock gained the lts-security dep edge).
+   - models.rs: refresh_remote_catalog + stream_download rewritten as
+     redirects(0) policy loops (MODEL_CATALOG_HOSTS / MODEL_PAYLOAD_HOSTS)
+     with I/O contracts, timeouts, status gates, caps and error strings
+     unchanged; local digest helpers deleted in favor of crate::verify.
+   - packs.rs: policy block deleted; resumable path parameterized
+     (ALLOWED_HOSTS at the call site); fetch_catalog passes &[]; the two
+     policy tests moved to netfetch; read_capped-driven progress/cancel tests
+     kept via test-module import; catalog-acceptance test now passes
+     &ALLOWED_HOSTS.
+   - lib.rs: +mod netfetch; +mod verify (alphabetical slots).
+5. Gates: fmt --check / check (0 warnings) / clippy -D warnings / test
+   -p lts-desktop (285/0/2) / test --workspace (69 binaries, 661/0/3,
+   systemd-run EXIT=0) — all green; tallies in gates.log.
+
+Mid-flight corrections (recorded for honesty):
+- First check pass failed: bare ALLOWED_HOSTS at two call sites needed &;
+  models.rs had a SECOND legitimate Sha256 use (zip-member extraction
+  streaming hash + two tests) that the sha2 import removal missed — import
+  restored; read_capped made pub(crate) so the packs tests stay byte-identical;
+  one unused-import warning fixed by moving the read_capped import into the
+  test module. Re-run: all green.
+- The review's lib.rs line count (26,152) vs current measurement (26,023 at
+  base, post slice-A carve): measurement wins; the notes contract carries the
+  correction.
+
+Result: slice S1 closed at code d2203df0. Ladder handoff: planner to stock the
+S2 card (read_jsonl<T: DeserializeOwned> + typed entry structs) per the resume
+recipe — line refs re-measure at that run's base.

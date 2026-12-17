@@ -1,0 +1,63 @@
+REFACTOR-RUST-INFRA-001 — slice S1 (netfetch.rs + verify.rs) gates
+Board: lts / t_3158fdc8 (recreated 2026-12-16 from archived t_14ce592c) | run 658
+Base 5d23af58 | ledger open 27dcfb8d | code d2203df0 | close: this commit
+Lane: desktop Rust shared-infra dedup (review §2), SECURITY-HYGIENE slice S1.
+Shared tree respected: first action `git log --oneline -5 && git status --short`;
+explicit-path staging only; sibling WIP (scripts/ux-live-walk.py, WORD-TIMING
+evidence, ADVERSARIAL-UX dirs) never staged or touched.
+
+Gates (all at the code commit d2203df0):
+1. cargo fmt --all --check — PASS
+2. cargo check -p lts-desktop --all-targets — PASS, 0 warnings
+3. cargo clippy -p lts-desktop --all-targets -- -D warnings — PASS
+4. cargo test -p lts-desktop — 285 passed / 0 failed / 2 ignored (415s; both
+   ignores pre-existing: lib.rs controller probe, packs.rs ~634MB pinned-
+   download evidence test — #[ignore] inventory unchanged base vs head)
+5. cargo test --workspace — 69 binaries / 661 passed / 0 failed / 3 ignored;
+   detached systemd-run unit, EXIT=0 (405s desktop lane inside). Sibling
+   baseline at 94fedce5 was 654 passed; 654 + 7 new tests = 661 exactly.
+6. NIST vectors re-verified against sha256sum on this tree (2026-12-16):
+   sha256("")    = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+   sha256("abc") = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+7. validate_handoff --require-explicit-ledger-records — PASSED (14,657 data files; run at the close tree, exit 0).
+
+Duplication tallies (before = base 27dcfb8d, after = code d2203df0):
+- is_hex64 defs+uses (packs):                 2 -> 0  (canonical: verify::is_sha256_hex, lowercase-only)
+- is_sha256_hex def (models):                 1 -> 0
+- stream_sha256 def (models):                 1 -> 0
+- hash_matches def (models):                  1 -> 0
+- hex_sha256 def (packs):                     1 -> 0  (re-export of lts_security::digests —
+                                                     measured THIRD byte-identical copy; the
+                                                     review counted two, measurement wins,
+                                                     contract decision #3 amended)
+- next_hop/checked_start/url_policy defs:     3 -> 0  (netfetch.rs)
+- fetch_capped/read_capped defs (packs):      2 -> 0  (netfetch.rs; packs tests still drive
+                                                     read_capped via a test-module import)
+- ureq::get calls (models):                   2 -> 0  (both sites now policy loops; the two
+                                                     remaining "ureq" mentions in models.rs
+                                                     are doc comments)
+- redirects(0) builder sites: packs 2 code sites + models 0 -> netfetch::agent() single site
+- CANCELLED def (packs):                      1 -> 0  (netfetch.rs; the TS-pinned string
+                                                     "install cancelled" byte-identical)
+- MAX_REDIRECT_HOPS def (packs):              1 -> 0  (netfetch.rs)
+
+Security note (the slice's reason to exist): models.rs fetches previously
+trusted ureq 2.12.1's default `redirects: 5` to ANY destination with zero
+per-hop validation; refresh_remote_catalog and stream_download now re-validate
+every hop (https + suffix-aware host allowlist + 5-hop budget) through
+netfetch::url_policy. Catalog sha256 pins canonicalized to lowercase — the
+validate/verify case split (uppercase pin validates, then can never match the
+exact lowercase download comparison) is gone. Redirect reality measured by
+curl 2026-12-16: huggingface.co resolve -> 302 -> us.aws.cdn.hf.co (regional
+xet-bridge CDN, NOT a huggingface.co subdomain) — hence the suffix rule; an
+exact-host allowlist would break real model installs.
+
+Test inventory: base 243 #[test] in packs/models/lib (31+14+198) -> now 250
+(29+16+198+5+2): the two packs policy tests moved to netfetch (hosts parameter
+substituted, semantics identical), +7 new (netfetch: provider-CDN+lookalikes,
+empty-allowlist https-only, read_capped cap/cancel; models: catalog-host sync,
+stream_download start-host refusal before any socket; verify: hex rule, NIST+
+stream==memory).
+
+Cargo changes: apps/desktop/src-tauri/Cargo.toml +1 dep (lts-security.workspace,
+the verify.rs re-export target); Cargo.lock +1 line (same dependency edge).

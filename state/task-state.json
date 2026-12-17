@@ -5584,13 +5584,15 @@
       "summary": "CLOSED: review §4 split ladder shipped as a proven pure move — 16 ordered check_* families + timings.rs carve + audit three-way; pre/post CLI-validate parity diffs empty; workspace suite green."
     },
     "REFACTOR-RUST-INFRA-001": {
-      "status": "ready",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-16",
-      "notes": "OPEN 2026-12-16 (board t_3158fdc8, recreated from archived t_14ce592c which carried workspace_kind=scratch). Review §2 slice ladder for apps/desktop/src-tauri/src shared infrastructure: S1 netfetch.rs + verify.rs (this run - SECURITY-HYGIENE: one capped-GET redirect policy with hosts as a parameter, models.rs fetches gain the per-hop validation ureq's default redirects:5 policy never gave them; one sha256/hex/stream helper with the stricter lowercase rule canonical); S2 read_jsonl + typed entry structs; S3 cached<T> + Arc-returning loaders; S4 settings helpers; S5 Ctx::open. One slice per run; design decisions frozen in state/notes/REFACTOR-RUST-INFRA-001.md.",
+      "notes": "CLOSED 2026-12-16 (board t_3158fdc8, run 658); code d2203df0, ledger open 27dcfb8d. S1 (SECURITY-HYGIENE) of the review §2 ladder shipped as a proven move: netfetch.rs (CANCELLED + redirects(0) agent + next_hop/checked_start/url_policy + fetch_capped/read_capped + MAX_REDIRECT_HOPS carved from packs.rs; hosts parameterized, empty list = https-only; suffix-aware matching with dot-boundary lookalike guard covers the measured huggingface.co -> us.aws.cdn.hf.co xet-bridge CDN chain) + verify.rs (is_sha256_hex canonical lowercase — closes the packs-validate/models-verify case split where an uppercase pin could validate then never match; stream_sha256/hash_matches moved from models.rs; hex_sha256 RE-EXPORTED from lts_security::digests after measuring a third byte-identical copy there — review counted two, measurement wins, contract decision #3 amended). models.rs refresh_remote_catalog + stream_download gained the per-hop redirect policy they never had (ureq 2.12.1 default redirects:5 hole closed; MODEL_CATALOG_HOSTS pinned to the compile-time constant with a sync test); user-visible error strings byte-identical (TS pins 'install cancelled' / 'catalog fetch failed'). Gates: fmt --check / check (0 warnings) / clippy -D warnings / test -p lts-desktop 285-0-2 (ignores pre-existing) / test --workspace 69 binaries 661-0-3 (sibling baseline 654 + 7 new = exact). Ladder continues: planner to stock the S2 card (read_jsonl<T: DeserializeOwned> + typed entry structs) per the resume recipe in state/notes/REFACTOR-RUST-INFRA-001.md — line refs re-measure at that run's base.",
       "blocker": null,
       "evidence": [
-        "state/notes/REFACTOR-RUST-INFRA-001.md"
+        "state/notes/REFACTOR-RUST-INFRA-001.md",
+        "state/evidence/REFACTOR-RUST-INFRA-001/gates.log",
+        "state/evidence/REFACTOR-RUST-INFRA-001/slice-s1.log"
       ]
     }
   },
