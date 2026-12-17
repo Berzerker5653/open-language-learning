@@ -1,0 +1,1150 @@
+{
+ "hard_piper_rows": 72,
+ "counts": {
+  "CONFIRMED": 47,
+  "BORDER_ON_REF": 4,
+  "TURBO_ONLY": 21,
+  "REF_ERROR": 0
+ },
+ "confirmed": [
+  {
+   "key": "ru.lex.argue2.pogreshnost",
+   "text": "погрешность",
+   "turbo_minwr": 0.923,
+   "turbo_details": [
+    {
+     "tok": "погрешность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.923
+    }
+   ],
+   "ref_heard": "погрешности.",
+   "ref_minwr": 0.923,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.argue4.nazhim",
+   "text": "нажим",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "нажим",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Ножи.",
+   "ref_minwr": 0.667,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.critical.model",
+   "text": "модель",
+   "turbo_minwr": 0.833,
+   "turbo_details": [
+    {
+     "tok": "модель",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.833
+    }
+   ],
+   "ref_heard": "Мадео.",
+   "ref_minwr": 0.364,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.critical2.shkola",
+   "text": "школа",
+   "turbo_minwr": 0.727,
+   "turbo_details": [
+    {
+     "tok": "школа",
+     "kind": "low-ratio",
+     "r": 0.727
+    }
+   ],
+   "ref_heard": "Что?",
+   "ref_minwr": 0.5,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.cult.chuzhoy",
+   "text": "чужой",
+   "turbo_minwr": 0.6,
+   "turbo_details": [
+    {
+     "tok": "чужой",
+     "kind": "low-ratio",
+     "r": 0.6
+    }
+   ],
+   "ref_heard": "Шоу-зой!",
+   "ref_minwr": 0.4,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.cult.obshchnost",
+   "text": "общность",
+   "turbo_minwr": 0.889,
+   "turbo_details": [
+    {
+     "tok": "общность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.889
+    }
+   ],
+   "ref_heard": "общности.",
+   "ref_minwr": 0.889,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.experiences.sovest",
+   "text": "со́весть",
+   "turbo_minwr": 0.889,
+   "turbo_details": [
+    {
+     "tok": "совесть",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.889
+    }
+   ],
+   "ref_heard": "Совести.",
+   "ref_minwr": 0.889,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.family.u-menya",
+   "text": "у меня́",
+   "turbo_minwr": 0.0,
+   "turbo_details": [
+    {
+     "tok": "у",
+     "kind": "low-ratio",
+     "r": 0.0
+    }
+   ],
+   "ref_heard": "меня.",
+   "ref_minwr": 0.0,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.instructions.shag",
+   "text": "шаг",
+   "turbo_minwr": 0.8,
+   "turbo_details": [
+    {
+     "tok": "шаг",
+     "kind": "del-strong",
+     "-": 1,
+     "r": 0.8
+    }
+   ],
+   "ref_heard": "Ша.",
+   "ref_minwr": 0.8,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.learning.slovar",
+   "text": "словарь",
+   "turbo_minwr": 0.625,
+   "turbo_details": [
+    {
+     "tok": "словарь",
+     "kind": "low-ratio",
+     "r": 0.625
+    }
+   ],
+   "ref_heard": "Словаре.",
+   "ref_minwr": 0.625,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.messages.otpravit",
+   "text": "отправля́ть",
+   "turbo_minwr": 0.917,
+   "turbo_details": [
+    {
+     "tok": "отправлять",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.917
+    }
+   ],
+   "ref_heard": "Отправляйте.",
+   "ref_minwr": 0.917,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.narration2.pogoda",
+   "text": "пого́да",
+   "turbo_minwr": 0.8,
+   "turbo_details": [
+    {
+     "tok": "погода",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.8
+    }
+   ],
+   "ref_heard": "Вагона.",
+   "ref_minwr": 0.5,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.nature.les",
+   "text": "лес",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "лес",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Ильяс.",
+   "ref_minwr": 0.4,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.neg.parafraze",
+   "text": "парафраз",
+   "turbo_minwr": 0.545,
+   "turbo_details": [
+    {
+     "tok": "парафраз",
+     "kind": "low-ratio",
+     "r": 0.545
+    }
+   ],
+   "ref_heard": "Профраз.",
+   "ref_minwr": 0.667,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.neg.slogan",
+   "text": "слоган",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "слоган",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Слаган.",
+   "ref_minwr": 0.667,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.numbers-time.shest",
+   "text": "шесть",
+   "turbo_minwr": 0.909,
+   "turbo_details": [
+    {
+     "tok": "шесть",
+     "kind": "ins-strong",
+     "+": 1,
+     "r": 0.909
+    }
+   ],
+   "ref_heard": "6.",
+   "ref_minwr": 0.909,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.problems.trudnost",
+   "text": "тру́дность",
+   "turbo_minwr": 0.9,
+   "turbo_details": [
+    {
+     "tok": "трудность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.9
+    }
+   ],
+   "ref_heard": "трудности.",
+   "ref_minwr": 0.9,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.prof.sshivka",
+   "text": "сшивка",
+   "turbo_minwr": 0.909,
+   "turbo_details": [
+    {
+     "tok": "сшивка",
+     "kind": "del-strong",
+     "-": 1,
+     "r": 0.909
+    }
+   ],
+   "ref_heard": "Шивка.",
+   "ref_minwr": 0.909,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.rel.vernost",
+   "text": "верность",
+   "turbo_minwr": 0.857,
+   "turbo_details": [
+    {
+     "tok": "верность",
+     "kind": "ins-strong",
+     "+": 3,
+     "r": 0.857
+    }
+   ],
+   "ref_heard": "верности.",
+   "ref_minwr": 0.9,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.services.sdavat",
+   "text": "сдава́ть",
+   "turbo_minwr": 0.875,
+   "turbo_details": [
+    {
+     "tok": "сдавать",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.875
+    }
+   ],
+   "ref_heard": "Сдавайте.",
+   "ref_minwr": 0.875,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.soc.glasnost",
+   "text": "гласность",
+   "turbo_minwr": 0.9,
+   "turbo_details": [
+    {
+     "tok": "гласность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.9
+    }
+   ],
+   "ref_heard": "Согласность.",
+   "ref_minwr": 0.9,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.soc.skeptsitsizm",
+   "text": "скептицизм",
+   "turbo_minwr": 0.96,
+   "turbo_details": [
+    {
+     "tok": "скептицизм",
+     "kind": "del-strong",
+     "-": 1,
+     "r": 0.96
+    }
+   ],
+   "ref_heard": "Скетицизм.",
+   "ref_minwr": 0.96,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.soc.skvoznoy",
+   "text": "сквозной",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "сквозной",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Сказной.",
+   "ref_minwr": 0.667,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.socialplans.podskazat",
+   "text": "подсказа́ть",
+   "turbo_minwr": 0.824,
+   "turbo_details": [
+    {
+     "tok": "подсказать",
+     "kind": "del-strong",
+     "-": 3,
+     "r": 0.824
+    }
+   ],
+   "ref_heard": "сказать.",
+   "ref_minwr": 0.824,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.study.beskonechnost",
+   "text": "бесконечность",
+   "turbo_minwr": 0.944,
+   "turbo_details": [
+    {
+     "tok": "бесконечность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.944
+    }
+   ],
+   "ref_heard": "бесконечности,",
+   "ref_minwr": 0.944,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.style.vulgarnej",
+   "text": "вульгарный",
+   "turbo_minwr": 0.8,
+   "turbo_details": [
+    {
+     "tok": "вульгарный",
+     "kind": "del-strong",
+     "-": 3,
+     "r": 0.8
+    }
+   ],
+   "ref_heard": "был гарный.",
+   "ref_minwr": 0.8,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.summary.shtrih",
+   "text": "штрих",
+   "turbo_minwr": 0.8,
+   "turbo_details": [
+    {
+     "tok": "штрих",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.8
+    }
+   ],
+   "ref_heard": "Повтори их.",
+   "ref_minwr": 0.429,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.summary2.mera",
+   "text": "мера",
+   "turbo_minwr": 0.727,
+   "turbo_details": [
+    {
+     "tok": "мера",
+     "kind": "low-ratio",
+     "r": 0.727
+    }
+   ],
+   "ref_heard": "мерах.",
+   "ref_minwr": 0.727,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.docs.banderol",
+   "text": "бандеро́ль",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "бандероль",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Вандеролл.",
+   "ref_minwr": 0.526,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.jpast2.kopir",
+   "text": "копи́р",
+   "turbo_minwr": 0.545,
+   "turbo_details": [
+    {
+     "tok": "копир",
+     "kind": "low-ratio",
+     "r": 0.545
+    }
+   ],
+   "ref_heard": "Копи.",
+   "ref_minwr": 0.545,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.luggage.domkrat",
+   "text": "домкра́т",
+   "turbo_minwr": 0.727,
+   "turbo_details": [
+    {
+     "tok": "домкрат",
+     "kind": "del-strong",
+     "-": 3,
+     "r": 0.727
+    },
+    {
+     "tok": "домкрат",
+     "kind": "low-ratio",
+     "r": 0.727
+    }
+   ],
+   "ref_heard": "Дам крат.",
+   "ref_minwr": 0.727,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.luggage.kanistra",
+   "text": "кани́стра",
+   "turbo_minwr": 0.941,
+   "turbo_details": [
+    {
+     "tok": "канистра",
+     "kind": "del-strong",
+     "-": 1,
+     "r": 0.941
+    }
+   ],
+   "ref_heard": "Каниста.",
+   "ref_minwr": 0.941,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.luggage.portmone",
+   "text": "портмоне́",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "портмоне",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Патмэне.",
+   "ref_minwr": 0.588,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.plans.povestka",
+   "text": "пове́стка",
+   "turbo_minwr": 0.941,
+   "turbo_details": [
+    {
+     "tok": "повестка",
+     "kind": "del-strong",
+     "-": 1,
+     "r": 0.941
+    }
+   ],
+   "ref_heard": "Повеста.",
+   "ref_minwr": 0.941,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.plans.vernisazh",
+   "text": "верниса́ж",
+   "turbo_minwr": 0.706,
+   "turbo_details": [
+    {
+     "tok": "вернисаж",
+     "kind": "low-ratio",
+     "r": 0.706
+    }
+   ],
+   "ref_heard": "Верни Саш.",
+   "ref_minwr": 0.706,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.route.zhezl",
+   "text": "жезл",
+   "turbo_minwr": 0.286,
+   "turbo_details": [
+    {
+     "tok": "жезл",
+     "kind": "low-ratio",
+     "r": 0.286
+    }
+   ],
+   "ref_heard": "Жизнь.",
+   "ref_minwr": 0.25,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup2.transport.rels",
+   "text": "рельс",
+   "turbo_minwr": 0.909,
+   "turbo_details": [
+    {
+     "tok": "рельс",
+     "kind": "ins-strong",
+     "+": 1,
+     "r": 0.909
+    }
+   ],
+   "ref_heard": "Верился.",
+   "ref_minwr": 0.533,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup4.instr9.remover",
+   "text": "пятновыводи́тель",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "пятновыводитель",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Пятно выводите.",
+   "ref_minwr": 0.667,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.sup4.ws09.associate",
+   "text": "доце́нт",
+   "turbo_minwr": 0.727,
+   "turbo_details": [
+    {
+     "tok": "доцент",
+     "kind": "del-strong",
+     "-": 3,
+     "r": 0.727
+    },
+    {
+     "tok": "доцент",
+     "kind": "low-ratio",
+     "r": 0.727
+    }
+   ],
+   "ref_heard": "До цен!",
+   "ref_minwr": 0.727,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.supply.problems.neispravnost",
+   "text": "неиспра́вность",
+   "turbo_minwr": 0.933,
+   "turbo_details": [
+    {
+     "tok": "неисправность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.933
+    }
+   ],
+   "ref_heard": "Неисправности.",
+   "ref_minwr": 0.933,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.supply.problems.polomka",
+   "text": "поло́мка",
+   "turbo_minwr": 0.833,
+   "turbo_details": [
+    {
+     "tok": "поломка",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.833
+    }
+   ],
+   "ref_heard": "А ломка?",
+   "ref_minwr": 0.833,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.synthesis2.feleton",
+   "text": "фельетон",
+   "turbo_minwr": 0.737,
+   "turbo_details": [
+    {
+     "tok": "фельетон",
+     "kind": "low-ratio",
+     "r": 0.737
+    }
+   ],
+   "ref_heard": "Филито.",
+   "ref_minwr": 0.667,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.synthesis4.kolllazh",
+   "text": "коллаж",
+   "turbo_minwr": 0.545,
+   "turbo_details": [
+    {
+     "tok": "коллаж",
+     "kind": "low-ratio",
+     "r": 0.545
+    }
+   ],
+   "ref_heard": "Калгаша.",
+   "ref_minwr": 0.615,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.synthesis4.ssuda",
+   "text": "ссуда",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "ссуда",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Суд.",
+   "ref_minwr": 0.5,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.wellbeing.bolit",
+   "text": "боле́ть",
+   "turbo_minwr": 0.875,
+   "turbo_details": [
+    {
+     "tok": "болеть",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.875
+    }
+   ],
+   "ref_heard": "Валейте.",
+   "ref_minwr": 0.625,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.workstudy.dolzhnost",
+   "text": "до́лжность",
+   "turbo_minwr": 0.9,
+   "turbo_details": [
+    {
+     "tok": "должность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.9
+    }
+   ],
+   "ref_heard": "должности.",
+   "ref_minwr": 0.9,
+   "ref_tier": "HARD"
+  },
+  {
+   "key": "ru.lex.writing.shtamp",
+   "text": "штамп",
+   "turbo_minwr": 0.75,
+   "turbo_details": [
+    {
+     "tok": "штамп",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.75
+    }
+   ],
+   "ref_heard": "Пям!",
+   "ref_minwr": 0.444,
+   "ref_tier": "HARD"
+  }
+ ],
+ "border_on_ref": [
+  {
+   "key": "ru.lex.messages.sozvon",
+   "text": "созво́н",
+   "turbo_minwr": 0.727,
+   "turbo_details": [
+    {
+     "tok": "созвон",
+     "kind": "low-ratio",
+     "r": 0.727
+    }
+   ],
+   "ref_heard": "Созвом.",
+   "ref_minwr": 0.833,
+   "ref_tier": "BORDER"
+  },
+  {
+   "key": "ru.lex.stories202611.poetessa",
+   "text": "поэте́сса",
+   "turbo_minwr": 0.875,
+   "turbo_details": [
+    {
+     "tok": "поэтесса",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.875
+    }
+   ],
+   "ref_heard": "Патеса.",
+   "ref_minwr": 0.75,
+   "ref_tier": "BORDER"
+  },
+  {
+   "key": "ru.lex.sup2.docs.skorosshivatel",
+   "text": "скоросшива́тель",
+   "turbo_minwr": 0.923,
+   "turbo_details": [
+    {
+     "tok": "скоросшиватель",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.923
+    }
+   ],
+   "ref_heard": "с крошевателем.",
+   "ref_minwr": 0.786,
+   "ref_tier": "BORDER"
+  },
+  {
+   "key": "ru.lex.travel2.bankomat",
+   "text": "банкома́т",
+   "turbo_minwr": 0.933,
+   "turbo_details": [
+    {
+     "tok": "банкомат",
+     "kind": "del-strong",
+     "-": 1,
+     "r": 0.933
+    }
+   ],
+   "ref_heard": "Бакамат.",
+   "ref_minwr": 0.8,
+   "ref_tier": "BORDER"
+  }
+ ],
+ "turbo_only": [
+  {
+   "key": "ru.lex.comparisons.vyshe",
+   "text": "вы́ше",
+   "turbo_minwr": 0.8,
+   "turbo_details": [
+    {
+     "tok": "выше",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.8
+    }
+   ],
+   "ref_heard": "Выше.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.critical2.nakal",
+   "text": "накал",
+   "turbo_minwr": 0.833,
+   "turbo_details": [
+    {
+     "tok": "накал",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.833
+    }
+   ],
+   "ref_heard": "накал",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.culture.zritel",
+   "text": "зритель",
+   "turbo_minwr": 0.842,
+   "turbo_details": [
+    {
+     "tok": "зритель",
+     "kind": "ins-strong",
+     "+": 3,
+     "r": 0.842
+    }
+   ],
+   "ref_heard": "Зрите!",
+   "ref_minwr": 0.933,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.messages2.mechtat",
+   "text": "мечта́ть",
+   "turbo_minwr": 0.909,
+   "turbo_details": [
+    {
+     "tok": "мечтать",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.909
+    }
+   ],
+   "ref_heard": "мечтать",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.neg.snishoditelnost",
+   "text": "снисходительность",
+   "turbo_minwr": 0.93,
+   "turbo_details": [
+    {
+     "tok": "снисходительность",
+     "kind": "ins-strong",
+     "+": 3,
+     "r": 0.93
+    }
+   ],
+   "ref_heard": "снисходительность,",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.shopping.pokupatel",
+   "text": "покупа́тель",
+   "turbo_minwr": 0.909,
+   "turbo_details": [
+    {
+     "tok": "покупатель",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.909
+    }
+   ],
+   "ref_heard": "покупатель.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.summary2.vmesto",
+   "text": "вместо",
+   "turbo_minwr": 0.571,
+   "turbo_details": [
+    {
+     "tok": "вместо",
+     "kind": "low-ratio",
+     "r": 0.571
+    }
+   ],
+   "ref_heard": "вместо",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.feelings1.vnimatelnost",
+   "text": "внима́тельность",
+   "turbo_minwr": 0.938,
+   "turbo_details": [
+    {
+     "tok": "внимательность",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.938
+    }
+   ],
+   "ref_heard": "внимательность.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.luggage.fen",
+   "text": "фен",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "фен",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "Фен.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.luggage.nozh",
+   "text": "нож",
+   "turbo_minwr": 0.667,
+   "turbo_details": [
+    {
+     "tok": "нож",
+     "kind": "low-ratio",
+     "r": 0.667
+    }
+   ],
+   "ref_heard": "НОШ.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.luggage.prichal",
+   "text": "прича́л",
+   "turbo_minwr": 0.9,
+   "turbo_details": [
+    {
+     "tok": "причал",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.9
+    }
+   ],
+   "ref_heard": "Причал.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.luggage.yashchik",
+   "text": "я́щик",
+   "turbo_minwr": 0.909,
+   "turbo_details": [
+    {
+     "tok": "ящик",
+     "kind": "ins-strong",
+     "+": 1,
+     "r": 0.909
+    }
+   ],
+   "ref_heard": "Ящик",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.route.shosse",
+   "text": "шоссе́",
+   "turbo_minwr": 0.714,
+   "turbo_details": [
+    {
+     "tok": "шоссе",
+     "kind": "low-ratio",
+     "r": 0.714
+    }
+   ],
+   "ref_heard": "Шоссе.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.route.tupik",
+   "text": "тупи́к",
+   "turbo_minwr": 0.8,
+   "turbo_details": [
+    {
+     "tok": "тупик",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.8
+    }
+   ],
+   "ref_heard": "тупик.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.transport.eskalator",
+   "text": "эскала́тор",
+   "turbo_minwr": 0.471,
+   "turbo_details": [
+    {
+     "tok": "эскалатор",
+     "kind": "low-ratio",
+     "r": 0.471
+    }
+   ],
+   "ref_heard": "Эскалатор.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup2.transport.proezdnoy",
+   "text": "проездно́й",
+   "turbo_minwr": 0.421,
+   "turbo_details": [
+    {
+     "tok": "проездной",
+     "kind": "low-ratio",
+     "r": 0.421
+    }
+   ],
+   "ref_heard": "Проездной.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup3.jpast1.coverlet",
+   "text": "покрыва́ло",
+   "turbo_minwr": 0.875,
+   "turbo_details": [
+    {
+     "tok": "покрывало",
+     "kind": "del-strong",
+     "-": 2,
+     "r": 0.875
+    }
+   ],
+   "ref_heard": "покрывало.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup3.jpast2.piece",
+   "text": "сде́льный",
+   "turbo_minwr": 0.842,
+   "turbo_details": [
+    {
+     "tok": "сдельный",
+     "kind": "ins-strong",
+     "+": 3,
+     "r": 0.842
+    }
+   ],
+   "ref_heard": "Сдельный.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.sup4.sp09.aquarist",
+   "text": "аквариуми́ст",
+   "turbo_minwr": 0.571,
+   "turbo_details": [
+    {
+     "tok": "аквариумист",
+     "kind": "low-ratio",
+     "r": 0.571
+    }
+   ],
+   "ref_heard": "аквариумист.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.synthesis.almanah",
+   "text": "альманах",
+   "turbo_minwr": 0.714,
+   "turbo_details": [
+    {
+     "tok": "альманах",
+     "kind": "low-ratio",
+     "r": 0.714
+    }
+   ],
+   "ref_heard": "Альманах.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  },
+  {
+   "key": "ru.lex.wellbeing.nasmork",
+   "text": "на́сморк",
+   "turbo_minwr": 0.923,
+   "turbo_details": [
+    {
+     "tok": "насморк",
+     "kind": "del-strong",
+     "-": 1,
+     "r": 0.923
+    }
+   ],
+   "ref_heard": "Насморк.",
+   "ref_minwr": 1.0,
+   "ref_tier": "CLEAN"
+  }
+ ],
+ "ref_error": []
+}

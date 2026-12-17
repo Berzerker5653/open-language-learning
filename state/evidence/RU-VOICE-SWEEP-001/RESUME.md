@@ -50,3 +50,14 @@ The card blocks transient until the BOSGAME chain finishes; a wake cron
    silent re-bake).
 7. Commit evidence-only with explicit paths (.gitignore excludes
    qa-asr.py + bosgame-stage/). Then kanban_complete with summary+metadata.
+
+## RUN 3 COMPLETE (2026-12-17, attempt 3)
+
+Chain verified DONE (marker 02:22:27 MST; 5,897/5,897 settled; tier
+reconciles=true, missing/malformed/duplicate = 0). Chain outputs pulled
+into this dir. P3 owner report written: owner-report.md. Ear-sampling
+queue (496 entries) written: ear-sampling-queue.jsonl. Backlog POS
+characterization: backlog-top50-pos.json. Constraint 3 re-verified
+against the population run: 5/5 R1 ear-approved GOODs CLEAN. Card
+completed with the P3 report; NO re-bakes (P4 = future owner-gated card).
+This RESUME.md is spent — do not re-execute its recipe.

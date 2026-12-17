@@ -1,0 +1,10 @@
+[2026-12-16 22:17:39 -0700] RUNNING
+[2026-12-17 02:17:46 -0700] turbo pass exited; rows=5897
+[2026-12-17 02:17:46 -0700] SETTLED:5897
+{"rows_tiered": 5897, "missing_keys": 0, "malformed_lines": 0, "duplicate_keys": 0, "by_screen": {"A-qwen3": {"total": 4511, "HARD": 381, "BORDER": 294, "CLEAN": 3836, "ERROR": 0}, "B-piper": {"total": 1371, "HARD": 72, "BORDER": 126, "CLEAN": 1173, "ERROR": 0}, "?": {"total": 14, "HARD": 3, "BORDER": 0, "CLEAN": 11, "ERROR": 0}, "C-silero": {"total": 1, "HARD": 0, "BORDER": 0, "CLEAN": 1, "ERROR": 0}}, "s2_flags": 1, "reconciles": true}
+{"n_hard": 72, "n_control_hits": 0, "control_keys": [], "controls_already_hard": [], "n_subset": 72}
+[2026-12-17 02:18:42 -0700] confirm: subset=72 workers=4 (MemAvailable 21G)
+start: 72 rows (0 settled carried), model=/home/aih/.cache/lts-bench/ggml-large-v3.bin, workers=4, thr=0.6
+DONE
+{"hard_piper": 72, "counts": {"CONFIRMED": 47, "BORDER_ON_REF": 4, "TURBO_ONLY": 21, "REF_ERROR": 0}}
+[2026-12-17 02:22:27 -0700] DONE
