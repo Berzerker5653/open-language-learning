@@ -147,3 +147,97 @@ Result: slice S2 closed at code 83bde006. Ladder handoff: S3 cached<T>(cache,
 root, load) generalizing packcache.rs::entry() (never-cache-failures
 invariant; its test is the spec) + Arc-returning orth/kanji/contrast/
 story/grammar loaders, per the resume recipe in the notes file.
+
+================================================================================
+REFACTOR-RUST-INFRA-001 — slice S3 (cached<T> helper + cache-statics migration
++ Arc-returning loaders)
+Board: lts / t_f992f160 (run 673, single run) | 2026-12-17
+Base f5c5f925 | code 54742d7b | close: this commit
+Lane: desktop Rust shared-infra dedup (review §2), S3.
+Shared tree respected: first action `git log --oneline -5 && git status
+--short`; explicit-path staging only; sibling WIP (scripts/ux-live-walk.py,
+WORD-TIMING evidence, ADVERSARIAL-UX dirs) never staged or touched.
+
+Scope measurement (measurement wins; corrections recorded in the notes file):
+- The review's line refs 1026/2353/3382/5474/6365/7620/9676/11796/11800/12611
+  are stale post-carve; re-grepped at base f5c5f925.
+- Poison-tolerant lock sites (`unwrap_or_else(|e| e.into_inner())`) at base:
+  18 (lib.rs 15, packcache.rs 1, scenarios.rs 1, settings.rs 1). Exactly 10
+  are the identical lock/check/compute/insert bodies the review counted — its
+  count of 10 CONFIRMED: LEXICON_CACHE, PACK_CONTENT_CACHE, CLAIM_CACHE,
+  MEDIA_IDS_CACHE, WRITING_CACHE, UNIT_CACHE, ASSESSMENT_CACHE,
+  WRITING_LEX_CACHE (lib.rs) + COPY_CACHE (scenarios.rs) + PACK_GOALS_CACHE
+  (settings.rs).
+- Ruled out by measurement (recorded, not migrated):
+  * AUX_INDEX_CACHE: OnceLock (not LazyLock); entries carry a stat
+    fingerprint (len+mtime) because the aux slice is REPLACABLE in place
+    under auxdata/lexicon — a plain immutable-root memo would serve stale
+    bytes; the parse deliberately runs outside the lock (2 sites).
+  * AUX_INDEX_BUILDS: test-only per-path rebuild counter (2 sites,
+    #[cfg(test)]).
+  * installing_a_pack_warms_its_content_for_the_first_visit: two direct
+    static assertions on LEXICON_CACHE/CLAIM_CACHE (test observation, not a
+    memo body).
+  * ARCHIVE_CACHE: mod-tests, String key + Vec<u8> — a different shape,
+    test-only helper (1 site).
+- The review bullet's "Arc-returning cached indices" wording: the card body
+  + the ladder item scope S3 to Arc-returning ONLY (no new loader caches) —
+  recorded here and in the notes file.
+
+Shipped (code 54742d7b, 4 product files, 34 exact-match driver edits):
+- packcache.rs::cached<T: Clone>(cache, root, load) — the one home of the
+  memo pattern; entry() a thin caller. Never-cache-failures invariant kept;
+  its two tests byte-identical (the spec) + one new direct helper test
+  (cached_never_caches_a_failure_and_shares_hits: a failed load caches
+  nothing; a hit shares one value without re-running the load).
+- 10 production statics migrated onto cached() (bodies above); the static
+  declarations remain (per-cache state) — the dedup is the bodies.
+- orth/kanji/contrast/story/grammar loaders -> Result<Arc<Vec<T>>, String>.
+  ~31 call sites audited (all lib.rs; the loaders are root-module-private):
+  read-only sites unchanged (deref); `for x in &Arc<Vec<T>>` does NOT
+  compile (E0277, rustc-probed before editing) — the 2 such sites moved to
+  .iter(); `&Arc<Vec<T>>` -> `&[T]` coercion compiles at arg sites (rustc-
+  probed) — the 4 learned_kana_set callers unchanged; consuming sites keep
+  per-call clones (card-sanctioned): display maps x2, kanji_list_at,
+  story_list_at, story_view_at (.cloned(); StoryEntry already Clone), kana
+  list, pronunciation contrast (.cloned()); ContrastEntry + ContrastItem
+  gained #[derive(Clone)] for the one consuming caller.
+
+Gates (all at the code commit 54742d7b):
+1. cargo fmt --all --check — PASS
+2. cargo clippy -p lts-desktop --all-targets -- -D warnings — PASS (0
+   warnings; one type error on the first pass — a dropped Arc::new in
+   copy_index — caught here, fixed, re-gated)
+3. cargo test -p lts-desktop packcache — 3/3 PASS (the 2 invariant spec
+   tests + the new helper test)
+4. cargo test --workspace — detached systemd-run unit lts-s3-gate-workspace,
+   S3_WS_EXIT: 0 (7m32s wall / 52m35s CPU); 662 passed / 0 failed / 3
+   ignored = the S2 baseline 661/0/3 + exactly the 1 new helper test. The 3
+   ignores verified by name as the pre-existing ones (pinned-catalog native
+   transport; probe_real_store_word_attachment; pack_update_timing). Zero
+   FAILED/panicked lines in the journal. Serialization: pgrep-checked before
+   launch — no concurrent cargo test on the tree.
+5. validate_handoff --require-explicit-ledger-records — PASSED (exit 0; run
+   at the close tree; warnings are the pre-existing categories: optional-
+   task records + the standing scope warning).
+
+Duplication tallies (before = base f5c5f925, after = code 54742d7b):
+- Hand-rolled lock/check/compute/insert memo bodies in production code:
+  10 -> 0. Exact commands:
+  * git grep -c "unwrap_or_else(|e| e.into_inner())" <sha> --
+    apps/desktop/src-tauri/src: base 18 -> code 8. The 8 survivors fully
+    accounted: the cached() helper itself (packcache.rs, 1) + the ruled-out
+    sites (lib.rs 7: AUX_INDEX_CACHE 2, AUX_INDEX_BUILDS test counter 2,
+    warm-test observations 2, ARCHIVE_CACHE test 1).
+  * cached() call sites: git grep -n "packcache::cached(\|cached(&" code --
+    apps/desktop/src-tauri/src -> lib.rs 8 + scenarios.rs 1 + settings.rs 1
+    + packcache.rs 4 (the entry() call + 3 test calls) = 14 (10 migrations
+    + entry + 3 tests).
+- Loader return shapes: git grep -n "fn orth_entries\|fn kanji_entries\|fn
+  contrast_entries\|fn story_entries\|fn grammar_entries" code --
+  apps/desktop/src-tauri/src/lib.rs -> all 5 signatures now
+  Result<std::sync::Arc<Vec<...>>, String>.
+
+Result: slice S3 closed at code 54742d7b. Ladder handoff: S4
+read_setting_str/write_setting_str + S5 Ctx::open per the resume recipe in
+the notes file.

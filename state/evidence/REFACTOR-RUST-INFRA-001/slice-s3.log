@@ -1,0 +1,55 @@
+REFACTOR-RUST-INFRA-001 — slice S3 run record (2026-12-17, board t_f992f160,
+run 673)
+
+Scope shipped: S3 of the review §2 ladder — packcache.rs::cached<T>(cache,
+root, load): the one home of the poison-tolerant memo pattern; all 10
+same-body production LazyLock cache statics migrated onto it; the five
+content loaders (orth/kanji/contrast/story/grammar) Arc-returning. S4-S5
+(settings helpers / Ctx::open) remain on the ladder; the resume recipe lives
+in state/notes/REFACTOR-RUST-INFRA-001.md.
+
+Run sequence (single run, no iteration-cap death):
+1. First action per worker protocol: git log --oneline -5 && git status
+   --short — tree dirty with SIBLING WIP only (scripts/ux-live-walk.py,
+   WORD-TIMING evidence jsonl, ADVERSARIAL-UX dirs); never staged or touched.
+2. Re-measured at base f5c5f925 (the review-era line refs are stale
+   post-carve): 18 poison-tolerant lock sites
+   (`unwrap_or_else(|e| e.into_inner())`); exactly 10 are the review's
+   identical lock/check/compute/insert bodies (8 lib.rs + scenarios COPY +
+   settings PACK_GOALS) — the review's count of 10 CONFIRMED. Ruled out by
+   measurement (recorded in the notes file): AUX_INDEX_CACHE (OnceLock +
+   stat fingerprint — the aux slice is replaceable in place under
+   auxdata/lexicon, so a plain immutable-root memo would serve stale bytes;
+   parse deliberately outside the lock), AUX_INDEX_BUILDS (test-only
+   counter), the warm test's two direct static assertions, ARCHIVE_CACHE
+   (mod-tests, String key + Vec<u8>).
+3. Audited every caller of the five loaders (~31 sites, all lib.rs — the
+   loaders are root-module-private): consumers read only. Two rustc probes
+   settled the adaptation patterns empirically before editing:
+   `for x in &Arc<Vec<T>>` does NOT compile (E0277) -> the 2 for-over-Arc
+   sites moved to .iter(); `&Arc<Vec<T>>` -> `&[T]` DOES coerce at fn-arg
+   sites -> the 4 learned_kana_set callers unchanged. Consuming sites keep
+   per-call clones (card-sanctioned): the two display maps, kanji_list_at,
+   story_list_at, story_view_at (.cloned(); StoryEntry already Clone), the
+   kana list, and the pronunciation contrast resolution (.cloned();
+   ContrastEntry/ContrastItem gained #[derive(Clone)] for it).
+4. Implemented via an exact-match driver script in the scratch dir (34
+   edits, assert-count-1 each): cached<T> helper + entry() thin caller +
+   new helper spec test (a failed load caches nothing; a hit shares one
+   value without re-running the load); 10 static migrations; 5 loader
+   signatures + bodies; 12 caller adaptations; 2 derives. The two invariant
+   tests are byte-identical (the spec). One type error caught by clippy on
+   the first pass (dropped Arc::new in copy_index) — fixed, re-gated.
+5. Gates: cargo fmt --all --check PASS; cargo clippy -p lts-desktop
+   --all-targets -- -D warnings PASS (0 warnings); cargo test -p lts-desktop
+   packcache 3/3; cargo test --workspace as detached systemd-run unit
+   lts-s3-gate-workspace (serialization pgrep-checked before launch — no
+   concurrent cargo test): S3_WS_EXIT: 0 — 662 passed / 0 failed / 3
+   ignored (= S2 baseline 661/0/3 + exactly the 1 new helper test; ignores
+   verified by name as the pre-existing ones).
+6. Code commit 54742d7b (explicit paths: packcache.rs, lib.rs, scenarios.rs,
+   settings.rs); ledger (notes corrections + this log + gates.log addendum +
+   KANBAN row + task-state record) committed separately.
+
+SIM: no entry — pure product-code card (apps/desktop/src-tauri/src) plus the
+repo's own ledger files; no harness/config/skills/tooling change.

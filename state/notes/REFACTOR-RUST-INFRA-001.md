@@ -19,7 +19,7 @@ were never extracted. The slice ladder, in card order:
 | --- | --- | --- |
 | S1 | `netfetch.rs` + `verify.rs` — one capped-GET-with-redirect-policy helper + one sha256/hex/stream-verify helper (**SECURITY-HYGIENE**) | closed 2026-12-16 (t_3158fdc8) |
 | S2 | `read_jsonl<T: DeserializeOwned>` + typed entry structs; migrate the hand-written `serde_json::Value` extractors (orth_entries first); lenient-parse tests are the spec | closed 2026-12-17 (t_7bb492c0, runs 664-665) |
-| S3 | `cached<T>(cache, root, load)` generalizing `packcache.rs::entry()` (never-cache-failures invariant); migrate the duplicated cache statics; Arc-returning orth/kanji/contrast/story/grammar loaders | remaining |
+| S3 | `cached<T>(cache, root, load)` generalizing `packcache.rs::entry()` (never-cache-failures invariant); migrate the duplicated cache statics; Arc-returning orth/kanji/contrast/story/grammar loaders | closed 2026-12-17 (t_f992f160, run 673) |
 | S4 | `read_setting_str`/`write_setting_str` (+bool/device variants) collapsing the `*_at` pairs and wrapper commands; error strings byte-identical (grep the TS side first) | remaining |
 | S5 | `Ctx::open(data, profile_id)` collapsing the `Store::open` + `current_version` + `active_pack` preamble; both existing error strings kept as defined-once variants | remaining |
 
@@ -168,13 +168,35 @@ wins and the correction is recorded here):
    `contrast_entry`, `sentence_entry`, `story_entry`, `source_claim`) +
    typed `pick_reading`. Evidence: `state/evidence/REFACTOR-RUST-INFRA-001/
    gates.log` S2 addendum.
-2. **S3** — `cached<T>(cache, root, load)` generalizing `packcache.rs::entry()`
-   (keep the never-cache-failures invariant — its test is the spec); migrate
-   the ~10 duplicated `LazyLock<...Mutex<HashMap>>` statics (re-grep: the
-   review's line refs 1026/2353/3382/5474/6365/7620/9676/11796/11800/12611
-   are stale post-carve); make orth/kanji/contrast/story/grammar loaders
-   Arc-returning (verify no caller mutates returned Vecs — consumers read
-   only).
+2. ~~**S3**~~ — **DONE 2026-12-17 (t_f992f160, run 673; code 54742d7b).**
+   Measurement corrections (measurement wins, per the rule above): re-grepped
+   at base f5c5f925 — **18** poison-tolerant lock sites total
+   (`unwrap_or_else(|e| e.into_inner())`), of which exactly **10** are the
+   identical lock/check/compute/insert bodies the review counted (its line
+   refs are stale post-carve, its count is confirmed): LEXICON_CACHE /
+   PACK_CONTENT_CACHE / CLAIM_CACHE / MEDIA_IDS_CACHE / WRITING_CACHE /
+   UNIT_CACHE / ASSESSMENT_CACHE / WRITING_LEX_CACHE (lib.rs) + COPY_CACHE
+   (scenarios.rs) + PACK_GOALS_CACHE (settings.rs) — all migrated onto
+   `packcache::cached<T: Clone>(cache, root, load)`; `entry()` is now a thin
+   caller. Ruled out by measurement (recorded, not migrated):
+   `AUX_INDEX_CACHE` (OnceLock, not LazyLock; entries carry a stat
+   fingerprint because the aux slice is REPLACABLE in place under
+   `auxdata/lexicon` — a plain immutable-root memo would serve stale bytes;
+   the parse deliberately runs outside the lock), `AUX_INDEX_BUILDS`
+   (test-only counter), the warm test's two direct static assertions (test
+   observation of LEXICON/CLAIM_CACHE), `ARCHIVE_CACHE` (mod-tests, String
+   key + `Vec<u8>` — a different shape, not the PathBuf/Arc memo). The
+   review bullet's "Arc-returning cached indices" wording: the card body +
+   this ladder scope S3 to **Arc-returning only** (no new loader caches) —
+   the five loaders are now `Result<Arc<Vec<T>>, String>`; ~31 call sites
+   audited: read-only sites unchanged (deref); `for x in &Arc<Vec<T>>` does
+   NOT compile (E0277, rustc-probed) — the two such sites moved to `.iter()`;
+   `&Arc<Vec<T>>` → `&[T]` coercion compiles at arg sites (the four
+   `learned_kana_set` callers unchanged); consuming sites keep per-call
+   clones (card-sanctioned) — `ContrastEntry`/`ContrastItem` gained
+   `#[derive(Clone)]` for the one consuming caller. Evidence:
+   `state/evidence/REFACTOR-RUST-INFRA-001/gates.log` S3 addendum +
+   `slice-s3.log`.
 3. **S4** — `read_setting_str`/`write_setting_str` (+bool/device variants)
    collapsing the 6 near-identical `*_at` pairs and 12 wrapper commands; grep
    the TS side first and keep error messages byte-identical.
