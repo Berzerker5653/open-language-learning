@@ -6163,6 +6163,20 @@ tasks:
   - "ledger ceremony for this card in the same commit set - ROADMAP entry with required_for_desktop_1_0 false paired into execution_scope.optional_tasks, task-state done entry with existing evidence paths, KANBAN done row, notes contract"
   required_for_desktop_1_0: false
 
+- id: LEDGER-FIX-CANARY-DEP-EDGE-001
+  milestone: M11
+  priority: P2
+  title: Duplicate of FIX-M1-CANARY-LEDGER-PREREQ-001 - closed as a dedup record after re-verifying the stale canary edge repair is green at HEAD (ledger-only)
+  dependencies: []
+  read_first:
+  - state/notes/LEDGER-FIX-CANARY-DEP-EDGE-001.md
+  - state/evidence/LEDGER-FIX-CANARY-DEP-EDGE-001/gates.log
+  acceptance:
+  - "the decision is recorded in the task-state notes - option (a), the stale planning edge on the DONE canary card dropped as historical sequencing bookkeeping; the repair itself shipped via sibling card FIX-M1-CANARY-LEDGER-PREREQ-001 (ledger f5902053, evidence 77a190c1) and this card verified it instead of re-repairing"
+  - "tools/validate_handoff.py --require-explicit-ledger-records exits 0 at HEAD 35ae0451 with zero FAIL lines (working tree under both interpreters + detached committed-tree worktree), no new FAILs"
+  - "this card ledger ceremony in one chore(ledger) commit - ROADMAP entry with required_for_desktop_1_0 false paired into execution_scope.optional_tasks, task-state done entry with existing evidence paths, KANBAN done row, notes contract; canary verdicts, FIX-M1-CONTENT-RU-001 blocked status and the validator untouched"
+  required_for_desktop_1_0: false
+
 - id: REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
   milestone: M12
   priority: P2
@@ -6184,6 +6198,7 @@ execution_scope:
   required_flag: required_for_desktop_1_0
   optional_tasks:
   - FIX-M1-CANARY-LEDGER-PREREQ-001
+  - LEDGER-FIX-CANARY-DEP-EDGE-001
   - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
   - FIX-RU-LEX-FORMS-GAP-CLOSE-001
   - FIX-RU-FUNCTION-WORD-COVERAGE-001

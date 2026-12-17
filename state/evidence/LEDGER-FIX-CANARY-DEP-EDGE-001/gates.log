@@ -1,0 +1,38 @@
+LEDGER-FIX-CANARY-DEP-EDGE-001 — gates (lane tier: validate_handoff only)
+Card class: ledger-only duplicate close; no code, content, or audio change.
+Measured 2026-12-16 (MST) at HEAD 35ae0451.
+
+[1] Pre-edit working tree (HEAD 35ae0451 + sibling dirty WIP present, untouched):
+  .venv-py312/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+    -> exit 0
+  python3 tools/validate_handoff.py --require-explicit-ledger-records
+    -> exit 0
+  FAIL lines: 0
+  "HANDOFF VALIDATION PASSED (14631 data files checked)"
+  The card's target FAIL (FIX-M1-CANARY-P34-P36-001 has incomplete
+  prerequisite FIX-M1-CONTENT-RU-001) is GONE — repaired by sibling card
+  FIX-M1-CANARY-LEDGER-PREREQ-001: ledger f5902053 + evidence 77a190c1,
+  both ancestors of HEAD and on origin/main (git merge-base --is-ancestor).
+
+[2] Detached committed-tree worktree at 35ae0451:
+  git worktree add <scratch> --detach HEAD
+  .venv-py312/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+    -> exit 0
+  FAIL lines: 0
+  "HANDOFF VALIDATION PASSED (7701 data files checked)"
+  (lower data-file count = known environment-sensitive counter for a fresh
+  worktree; the audit is the exit code + FAIL set, per repo convention.)
+
+[3] Post-edit working tree (this card ledger records added: ROADMAP entry +
+    optional_tasks pairing, task-state done record, KANBAN done row;
+    insertion-only, git diff +31/-0 across the three shared ledger files):
+  .venv-py312/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+    -> exit 0
+  FAIL lines: 0
+  "HANDOFF VALIDATION PASSED (14631 data files checked)"
+  Proves this card own records are schema-valid (read_first paths exist,
+  optional_tasks pairing present, dependencies [] present, updated an ISO date).
+  The post-edit working tree is byte-identical to the tree being committed for
+  every path in this commit (sibling WIP stays unstaged), so the committed tree
+  inherits these numbers; the post-commit re-run is reported in the board
+  completion summary (single-commit-by-design, no second evidence commit).

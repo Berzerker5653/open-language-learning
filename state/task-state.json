@@ -5503,6 +5503,16 @@
         "state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/probe_guarded_walk.py"
       ]
     },
+    "LEDGER-FIX-CANARY-DEP-EDGE-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-16",
+      "evidence": [
+        "state/evidence/LEDGER-FIX-CANARY-DEP-EDGE-001/gates.log",
+        "state/notes/LEDGER-FIX-CANARY-DEP-EDGE-001.md"
+      ],
+      "notes": "DONE 2026-12-16 (board t_2883089a; single run, ledger-only duplicate close; opened by t_00449661 carrying the single pre-existing validate_handoff FAIL at HEAD: FIX-M1-CANARY-P34-P36-001 has incomplete prerequisite FIX-M1-CONTENT-RU-001). DECISION RECORDED per the card requirement - option (a): the stale planning edge on the DONE canary card is historical sequencing bookkeeping and is dropped; the owner-approved round-5 canary close supersedes it. Option (b) NOT taken: FIX-M1-CONTENT-RU-001's blocker is an owner decision not this lane's to clear; its blocked status untouched. Option (c) observed: the validator was never weakened or skipped. The repair itself had ALREADY SHIPPED before this card ran - sibling card FIX-M1-CANARY-LEDGER-PREREQ-001 (board t_5894c4f6) dropped the edge with a dated note (ledger f5902053) and proved the committed tree green (evidence 77a190c1); both shas are ancestors of HEAD and on origin/main (measured with git merge-base --is-ancestor). This card therefore re-measured instead of re-repairing: validate_handoff --require-explicit-ledger-records exit 0 at HEAD 35ae0451 with zero FAIL lines - working tree under .venv-py312/bin/python AND system python3, plus a detached committed-tree worktree at 35ae0451 (exit 0; the fresh-worktree data-file count is the known environment-sensitive counter, the exit code + FAIL set are the audit). Numbers banked in state/evidence/LEDGER-FIX-CANARY-DEP-EDGE-001/gates.log; decision record in state/notes/LEDGER-FIX-CANARY-DEP-EDGE-001.md. Protected paths untouched: canary verdicts.jsonl, FIX-M1-CONTENT-RU-001 task-state entry, tools/validate_handoff.py, and the sibling dirty WIP (ux-live-walk.py, WORD-TIMING-001, ADVERSARIAL-UX-2026-12-15) unstaged throughout. No content/audio/code change; single chore(ledger) commit."
+    },
     "FIX-M1-CANARY-LEDGER-PREREQ-001": {
       "status": "done",
       "attempts": 1,
@@ -5527,5 +5537,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-16T19:33:25-07:00"
+  "updated_at": "2026-12-16T19:41:54-07:00"
 }
