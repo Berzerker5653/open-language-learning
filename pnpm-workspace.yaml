@@ -4,6 +4,7 @@ packages:
 
 minimumReleaseAgeExclude:
   - eslint@10.12.0
+  - ws@8.23.3
 
 onlyBuiltDependencies:
   - esbuild
@@ -14,6 +15,25 @@ overrides:
   # spawning; patched >=7.1.0. Transitive via eslint (dev-only); 7.x is
   # API-compatible, so an override is the surgical fix (FIX-CI-SECURITY-CROSSSPAWN-001).
   cross-spawn: "^7.1.2"
-  minimatch: ">=11.0.1"
+  # GHSA-3924-r96c-gp9w (low): minimatch shared-matcher cache-key weighting
+  # bypassable via proto keys; patched >=11.0.10. The earlier floor >=11.0.1
+  # resolved 11.0.9, now inside the vulnerable range; floor raised, resolves
+  # 11.0.13. Transitive via eslint / @typescript-eslint / @eslint/config-array
+  # (dev-only). Reviewed 2026-12-16 (FIX-CI-JS-DEPENDENCY-AUDIT-001);
+  # re-check-by 2027-03-16.
+  minimatch: ">=11.0.10"
   happy-dom: ">=21.0.4"
   "vitest>happy-dom": ">=21.0.4"
+  # GHSA-37g9-w4hg-h9qr (high): ws memory-exhaustion DoS via unbounded
+  # automatic pong responses; patched >=8.23.0. Transitive via happy-dom
+  # (dev-only; happy-dom declares ws ^8.21.0 — the override stays inside that
+  # major), resolves 8.23.3. Reviewed 2026-12-16
+  # (FIX-CI-JS-DEPENDENCY-AUDIT-001); re-check-by 2027-03-16.
+  ws: "^8.23.3"
+  # GHSA-rfgr-cjwv-66j6 (moderate): semver ReDoS in range parsing; patched
+  # >=7.8.6. The graph's only semver consumer is
+  # @typescript-eslint/typescript-estree (declares semver ^7.7.3 — override
+  # stays inside that range), resolves 7.8.6. Scoped so a future non-eslint
+  # semver consumer is not silently force-bumped. Reviewed 2026-12-16
+  # (FIX-CI-JS-DEPENDENCY-AUDIT-001); re-check-by 2027-03-16.
+  "@typescript-eslint/typescript-estree>semver": "^7.8.6"
