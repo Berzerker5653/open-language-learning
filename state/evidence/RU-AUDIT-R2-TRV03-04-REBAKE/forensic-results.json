@@ -1,0 +1,23 @@
+{
+  "r2_literal_A": {
+    "ipa": "spʲˈinkə stulˈa bylˈa slɐmɐˈnə.",
+    "len_chars": 31,
+    "frames": 64200,
+    "corr_vs_R2wav": 0.9952
+  },
+  "engine_pred_B": {
+    "ipa": "spʲˈinkə stˈulˈɑ bylˈɑ slˈomənə.",
+    "len_chars": 32,
+    "frames": 66000,
+    "corr_vs_R2wav": -0.0762
+  },
+  "hand_correct": {
+    "ipa": "spʲˈinkə stˈulə bylˈɑ slɐmɐnˈɑ.",
+    "len_chars": 31,
+    "frames": 64200,
+    "corr_vs_R2wav": 0.011
+  },
+  "determinism_r2_literal": 0.9938,
+  "baseline_hand_vs_R2wav": 0.011,
+  "baseline_A_vs_B": -0.0757
+}

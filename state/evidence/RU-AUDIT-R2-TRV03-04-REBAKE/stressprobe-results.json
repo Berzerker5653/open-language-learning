@@ -1,0 +1,58 @@
+{
+  "shipped_final_stress": {
+    "ipa": "spʲˈinkə stˈulə bylˈɑ slɐmɐnˈɑ.",
+    "dur": 2.675,
+    "lastword_energy": {
+      "speech_end_s": 2.15,
+      "region_s": [
+        1.1,
+        2.15
+      ],
+      "argmax_s": 1.14,
+      "argmax_frac_of_region": 0.038,
+      "region_rms_max": 0.1093,
+      "region_rms_mean": 0.0542
+    }
+  },
+  "swapped_first_stress": {
+    "ipa": "spʲˈinkə stˈulə bylˈɑ slˈɐmɐnɑ.",
+    "dur": 2.725,
+    "lastword_energy": {
+      "speech_end_s": 2.08,
+      "region_s": [
+        1.03,
+        2.08
+      ],
+      "argmax_s": 1.28,
+      "argmax_frac_of_region": 0.238,
+      "region_rms_max": 0.1162,
+      "region_rms_mean": 0.0547
+    }
+  },
+  "hand_correct_final_shipped": {
+    "lastword_energy": {
+      "speech_end_s": 2.15,
+      "region_s": [
+        1.1,
+        2.15
+      ],
+      "argmax_s": 1.14,
+      "argmax_frac_of_region": 0.038,
+      "region_rms_max": 0.1112,
+      "region_rms_mean": 0.0557
+    }
+  },
+  "engine_orig": {
+    "lastword_energy": {
+      "speech_end_s": 2.13,
+      "region_s": [
+        1.08,
+        2.13
+      ],
+      "argmax_s": 1.33,
+      "argmax_frac_of_region": 0.238,
+      "region_rms_max": 0.2639,
+      "region_rms_mean": 0.1273
+    }
+  }
+}
