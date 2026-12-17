@@ -1,0 +1,4 @@
+post ru-RU scaffold: exit=0
+post ru-RU install: exit=0
+post ja-JP scaffold: exit=0
+post ja-JP install: exit=0

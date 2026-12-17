@@ -1,0 +1,84 @@
+REFACTOR-PACK-VALIDATE-001 — gates.log
+Board t_d48bcca6 (recreated from archived t_2bebeb29), run 657.
+Base eac87db2 | ledger open 4eba372e | code 94fedce5 | close: this commit
+Lane: default @ /home/hunter/game-dev/LTS (branch main).
+
+== LANE-tier gates (committed tree 94fedce5) ==
+1. cargo fmt --all --check: PASS
+2. cargo check -p lts-langpack: PASS (0 errors, 0 warnings)
+3. cargo clippy -p lts-langpack --all-targets -- -D warnings: PASS
+4. cargo check --workspace: PASS (all dependent crates — desktop
+   src-tauri, langpack-cli, domain, world, scheduler, activity —
+   compile against the refactored API; public surface unchanged)
+5. cargo test -p lts-langpack: PASS — 20 binaries, 154 passed,
+   0 failed, 1 ignored. The ignored test is pre-existing by design
+   (tests/perf_install.rs:74, #[ignore = "requires a ~318 MB
+   network-fetched pack archive ... measurement evidence, not a CI
+   gate"]). Includes tests/validate.rs — the 1,163-line spec suite
+   (52 tests) — plus tests/audit.rs, tests/word_timings.rs,
+   tests/grammar_labels.rs, tests/unit_gates.rs and the rest.
+
+== Parity: pre/post diagnostics-set identity (card acceptance) ==
+Protocol: `langpack validate <pack> --mode <m> --json` over BOTH
+reference packs (languages/ru-RU, languages/ja-JP) in BOTH modes
+(scaffold, install). PRE binary: release build at eac87db2 in a
+detached worktree (shared CARGO_TARGET_DIR). POST binary: release
+build at 94fedce5 (committed tree). Identical pack bytes and working
+tree for both runs; no writer active (gaming guard off, no bake units,
+languages/ clean at open).
+
+PRE runs (pre-<pack>-<mode>.json; pre-exits.log):
+  pre ru-RU scaffold: exit=0
+  pre ru-RU install:  exit=0
+  pre ja-JP scaffold: exit=0
+  pre ja-JP install:  exit=0
+POST runs (post-<pack>-<mode>.json; post-exits.log):
+  post ru-RU scaffold: exit=0
+  post ru-RU install:  exit=0
+  post ja-JP scaffold: exit=0
+  post ja-JP install:  exit=0
+
+Diagnostic-output diffs (parity-diff-<pack>-<mode>.txt): ALL FOUR
+EMPTY (0 bytes) — full JSON diagnostic output byte-identical, PRE vs
+POST. Content note: both packs validate clean (errors=0, warnings=0);
+ru-RU scaffold carries the `media_item_without_reading` info
+diagnostic (deterministic asset-id list) in BOTH runs; install mode
+ran against the source checkout with media bytes present (5,912 /
+5,933 .wav files on disk).
+
+Exit codes: identical 4/4 (parity-exits-diff.txt empty). Note: the
+raw unit log line "EXITS_DIFFER" is a logging artifact — the raw
+exit logs differ only in their "pre "/"post " prefix labels; the
+normalized comparison (prefix stripped) is empty, recorded here.
+
+VERDICT: PARITY_ALL_OK — diagnostics-set identity proven.
+
+== Workspace suite ==
+cargo test --workspace (detached unit lts-rpv-post; full log
+~/.hermes/cache/scratch/lts-rpv-post.log): PASS — 69/69 binaries ok,
+654 passed, 0 failed, 3 ignored (pre-existing measurement gates),
+WORKSPACE_TEST_EXIT=0.
+
+== Line budget (card acceptance: no lib file over ~800 prod lines in
+the touched set) ==
+Measured at 94fedce5 (wc -l):
+  pack.rs 739 | validate_ids.rs 640 | audit/audit_licenses.rs 578 |
+  audit/audit_media.rs 452 | validate_gates.rs 349 |
+  audit/audit_lexicon.rs 288 | validate_schema.rs 190 | timings.rs 86 |
+  validate_media.rs 43 | lib.rs 24 | audit.rs 15
+All under 800. PASS. (validate() itself: 844 lines -> ~45-line
+ordered call list.)
+
+== Handoff validation ==
+python3 tools/validate_handoff.py --require-explicit-ledger-records:
+  PASSED (14,657 data files; run against the close tree immediately
+  before the close commit — the only delta is this line itself).
+
+== Scope notes ==
+- tests/validate.rs per-gate-family split: slice 2+ (explicitly out of
+  this card's scope).
+- The yaml-depth guard was already adjacent to parse_document at base
+  (card premise measured): no move, recorded in the contract.
+- Shared reference machinery (references/RefCollector/array) stayed in
+  pack.rs: crate-shared API (audit_sources consumes `references`);
+  moving it would churn the audit lane for no line-budget gain.

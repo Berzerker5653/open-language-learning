@@ -1,0 +1,4 @@
+pre ru-RU scaffold: exit=0
+pre ru-RU install: exit=0
+pre ja-JP scaffold: exit=0
+pre ja-JP install: exit=0
