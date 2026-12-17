@@ -1,0 +1,143 @@
+REVIEW-SPLIT-RUST-LIBRS-001-A - reviewer verification log
+date: 2026-12-17 (MST)
+reviewer: hermes-default (board card t_0c083993, run 668)
+subject: SPLIT-RUST-LIBRS-001 slice A, code 03e23dfd, ledger eac87db2; base 1082ded7 (= 03e23dfd^)
+method: independent proof (review_verify.py, DIFFERENT algorithm than the lane's
+  verify_pure_move.py - strict unique-signature derivation + brace-depth ranges,
+  whole-file lib.rs reconstruction, git-diff hunk reconciliation, two-way module
+  classification, regex-tokenized name lists, exact-indent test assertion,
+  difflib residue dump), run on sha256-grounded RENAMED copies in a scratch
+  worktree (git worktree add --detach <scratch>/wt-review-librs-a 03e23dfd),
+  never the live tree. Reviewer fixed NO code.
+
+commands (all in the scratch worktree unless noted):
+  python3 probe/review_verify.py probe 1082ded7 03e23dfd .   -> exit 0 (below)
+  python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move.py 1082ded7 -> exit 0 (lane-proof reproduction, below)
+  python3 tools/validate_handoff.py --require-explicit-ledger-records  (live tree HEAD) -> exit 0 (tail, bottom)
+
+============================================================
+BLOCK 1 - reviewer independent proof (probe/review_verify.py, full output)
+============================================================
+=== grounding: probe copies vs git bytes (sha256) ===
+  lib_base.rs sha256=dc0c3be18b629b11 matches-git=True
+  lib_head.rs sha256=25d28ca47324b2d7 matches-git=True
+  util_head.rs sha256=4ef61898ec93fe35 matches-git=True
+  packdata_head.rs sha256=63119229fc4e9090 matches-git=True
+
+=== line counts (wc -l convention) ===
+  lib base: 26152 (claimed 26152) OK
+  lib head: 26023 (claimed 26023) OK
+  util: 78 (claimed 78) OK
+  packdata: 70 (claimed 70) OK
+
+=== strict item derivation (unique exact signature + brace depth) ===
+  fn dimension_kebab     base= 19 mod= 19 prefixed=1 exact=True
+  fn parse_dimension     base= 21 mod= 21 prefixed=1 exact=True
+  fn parse_state         base= 12 mod= 12 prefixed=1 exact=True
+  fn fnv1a               base= 10 mod= 10 prefixed=1 exact=True
+  struct PackGoals       base=  4 mod=  4 prefixed=2 exact=True
+  struct PackGoal        base= 16 mod= 16 prefixed=9 exact=True
+  struct PackPrereq      base=  7 mod=  7 prefixed=5 exact=True
+  fn now_secs            base=  6 mod=  6 prefixed=1 exact=True
+  fn rfc3339_utc         base= 24 mod= 24 prefixed=1 exact=True
+  test rfc3339          base=  5 mod=  5 byte-exact=True indent-exact=True
+
+=== deletion-hunk reconciliation (git diff, base coordinates) ===
+  hunks: 6 total, 5 with deletions, 1 with insertions
+  hunk base range [829..870] items=2 deleted_lines=42
+  hunk base range [884..896] items=1 deleted_lines=13
+  hunk base range [2156..2195] items=4 deleted_lines=40
+  hunk base range [12941..12972] items=2 deleted_lines=32
+  hunk base range [13727..13732] items=1 deleted_lines=6
+
+=== whole-file reconstruction: head == base - deletions + glue ===
+  reconstructed == head lib.rs byte-for-byte: True (26024 vs 26024 split lines)
+  4 glue lines present exactly once each in head: OK
+
+=== module files: two-way classification (every line explained) ===
+  util.rs: header=4 covered_item_lines=68 total=79 unclassified=0
+  packdata.rs: header=5 covered_item_lines=60 total=71 unclassified=0
+
+=== command region (brace-depth spans + regex name lists) ===
+  macro      span 118 lines, byte-identical=True
+  wire       span 12 lines, byte-identical=True
+  wire_serve span 7 lines, byte-identical=True
+  macro-start..SERVE_COMMAND_NAMES region: 169 lines (claimed 169), byte-identical=True
+  desktop-only  5 idents, ordered-equal=True first=smoke_ack last=import_pack
+  shared        111 idents, ordered-equal=True first=app_mode last=error_review_grade
+  total command names: 116 (claimed 116)
+
+=== carved definitions gone from head; neighbours stay ===
+  carved fns/structs absent from head lib.rs: True
+  neighbours stay in lib.rs (9): True
+  derive_pairs/band_sort_key absent from util.rs+packdata.rs: True
+
+RESULT: PURE MOVE INDEPENDENTLY PROVEN
+  residue dumped: False (must be False)
+  failures: 0
+
+============================================================
+BLOCK 2 - lane proof re-run at the code commit (reproduction of the lane claim)
+  state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move.py 1082ded7, cwd = scratch
+  worktree at 03e23dfd; exit 0
+============================================================
+base sha: 1082ded7
+lib.rs lines  base=26153  head=26024   util.rs=79   packdata.rs=71
+
+=== per-item byte-identity (modulo the pub(crate) visibility prefix) ===
+item                                 base    mod  prefixed  exact
+fn dimension_kebab(                    19     19         1  True
+fn fnv1a(                              10     10         1  True
+fn now_secs(                            6      6         1  True
+fn rfc3339_utc(                        24     24         1  True
+struct PackGoals {                      4      4         2  True
+struct PackGoal {                      16     16         9  True
+struct PackPrereq {                     7      7         5  True
+fn parse_dimension(                    21     21         1  True
+fn parse_state(                        12     12         1  True
+test rfc3339_conversion                 5      5 -          True
+
+=== command-table region + expanded name list ===
+command-table span (macro..SERVE_COMMAND_NAMES): 169 lines, byte-identical=True
+desktop-only list (5 idents) equal=True
+  smoke_ack, install_pack, install_model, install_catalog_pack, import_pack
+shared list (111 idents) equal=True
+  first3=app_mode, build_identity, privacy_notice  last=error_review_grade
+
+=== definition presence / absence in head lib.rs ===
+carved fn dimension_kebab      still defined in head? False (want False)
+carved fn fnv1a                still defined in head? False (want False)
+carved fn now_secs             still defined in head? False (want False)
+carved fn rfc3339_utc          still defined in head? False (want False)
+carved fn parse_dimension      still defined in head? False (want False)
+carved fn parse_state          still defined in head? False (want False)
+carved struct PackGoals        still defined in head? False (want False)
+carved struct PackGoal         still defined in head? False (want False)
+carved struct PackPrereq       still defined in head? False (want False)
+neighbour fn parse_goal_modality  still defined in head? True (want True)
+neighbour fn split_item_id        still defined in head? True (want True)
+neighbour fn goal_derived_state   still defined in head? True (want True)
+neighbour fn derive_pairs         still defined in head? True (want True)
+neighbour fn band_sort_key        still defined in head? True (want True)
+
+=== glue present in head lib.rs ===
+mod packdata;          present=True (want True)
+mod util;              present=True (want True)
+packdata re-export     present=True (want True)
+util re-export         present=True (want True)
+
+RESULT: PURE MOVE PROVEN
+
+============================================================
+BLOCK 3 - validate_handoff at live HEAD (2026-12-17, live tree; retro-confirms
+  the ledger-close claim 'validate_handoff exit 0' - the re-run output the slice-A
+  gates.log note promised was never banked; see verdicts OBS-2). Exit code and
+  zero-FAIL set are the audited claims; the data-file count is
+  environment-sensitive. Last 6 lines:
+============================================================
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14657 data files checked)
