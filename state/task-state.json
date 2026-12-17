@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-17",
-  "active_task": "FIX-CI-GITLEAKS-REGRESSION-001",
+  "active_task": null,
   "tasks": {
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
       "status": "done",
@@ -5618,14 +5618,18 @@
       "summary": "Slice 001-C shipped (review §5 phase 3): all four surfaces' modules own their state — FreeWritingSliceDeps 3, CaptureWiringDeps 47->29, OnboardingSliceDeps 26 (was 38), SettingsSliceDeps 10 (was 24); onboarding-wiring.ts + settings-audio-wiring.ts deleted. Gates green at every code commit (vitest 88/756, tsc, eslint, prettier). Open 76ac175d; code e30882ef + 61398a2d + 663105db + d00f3967. Residual (001-D candidate): settings-wiring.tsx prime/export family (SettingsPrimeDeps 14)."
     },
     "FIX-CI-GITLEAKS-REGRESSION-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-17",
       "blocker": null,
-      "summary": null,
-      "notes": "OPEN 2026-12-17 (board t_a31306dd): the CI security job's gitleaks step is red on every main run whose history includes 9700f970 (RU-VOICE-SWEEP-001 P2 evidence) - first red run measured 49987067692 @ ae8c2a8b (card premise corrected: NOT b7b177a4-first); 1060 findings at card-filing head b7b177a4 (run 49998664221), 2294 at head 6c116dd4 (+1234 from P3 6c116dd4). Local CI-equivalent repro (gitleaks 8.30.1, clean hardlink clone, full history): ALL findings are one rule (generic-api-key) in 7 files of state/evidence/RU-VOICE-SWEEP-001/ - machine-generated voice-sweep records whose key field carries dot-separated pack content ids; 12,456/12,456 values verified content-id shaped, credential-format sweep zero hits in the files AND the whole window diff = ZERO real secrets, no rotation, no history rewrite. Fix: repo-root .gitleaks.toml (extend defaults) with ONE rule-targeted path-scoped allowlist entry + dated justification (review by 2026-03-17); mechanism empirically validated in a scratch repo (suppresses in-scope, preserves out-of-scope + other rules, auto-discovered - no CI workflow change). Contract state/notes/FIX-CI-GITLEAKS-REGRESSION-001.md; open facts state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/open-facts.md. Acceptance = security job green at the fix commit + per-finding classification table in evidence + zero new reds vs the recorded run 49983636399 state.",
+      "summary": "CLOSED 2026-12-17 (board t_a31306dd; orchestrator inline closeout after run 671 exhausted the iteration cap 80/80 \u2014 worker banked classification + fix + CI verification before death). Classification: ALL 2294 findings at head 6c116dd4 (1060 at card-filing head b7b177a4) are FALSE POSITIVES \u2014 one rule (generic-api-key) over 7 RU-VOICE-SWEEP-001 evidence files whose key field carries dot-separated pack content ids; 12,456/12,456 flagged-file values content-id-shaped; credential-format sweep zero hits in files AND window diff = ZERO real secrets; stop-branch not triggered, no rotation, no history rewrite. Fix: repo-root .gitleaks.toml \u2014 ONE rule-targeted path-scoped allowlist entry + dated justification (review-by 2026-03-17), defaults extended not replaced, scratch-repo validated (76ab0a8f). CI: run 50027360454 @ 76ab0a8f completed SUCCESS \u2014 security job green, zero non-green jobs, fail-fast-skipped JS/Rust audit + SBOM steps restored. Orchestrator independent re-verification from disk: CSV 2294 rows all false-positive-evidence-text/generic-api-key with 0 duplicate keys and exact 7-file scope; independent credential-format re-sweep 0 hits; 168 extra non-content-id key values in 2 NON-flagged directory files are calibration pair labels (benign, inside the documented path scope). Worker's card-premise correction stands: first red = run 49987067692 @ ae8c2a8b, introducing commit 9700f970 (sweep P2 evidence), not b7b177a4. Closeout attribution + acceptance check in open-facts.md.",
+      "notes": "OPEN 2026-12-17 (board t_a31306dd): the CI security job's gitleaks step is red on every main run whose history includes 9700f970 (RU-VOICE-SWEEP-001 P2 evidence) - first red run measured 49987067692 @ ae8c2a8b (card premise corrected: NOT b7b177a4-first); 1060 findings at card-filing head b7b177a4 (run 49998664221), 2294 at head 6c116dd4 (+1234 from P3 6c116dd4). Local CI-equivalent repro (gitleaks 8.30.1, clean hardlink clone, full history): ALL findings are one rule (generic-api-key) in 7 files of state/evidence/RU-VOICE-SWEEP-001/ - machine-generated voice-sweep records whose key field carries dot-separated pack content ids; 12,456/12,456 values verified content-id shaped, credential-format sweep zero hits in the files AND the whole window diff = ZERO real secrets, no rotation, no history rewrite. Fix: repo-root .gitleaks.toml (extend defaults) with ONE rule-targeted path-scoped allowlist entry + dated justification (review by 2026-03-17); mechanism empirically validated in a scratch repo (suppresses in-scope, preserves out-of-scope + other rules, auto-discovered - no CI workflow change). Contract state/notes/FIX-CI-GITLEAKS-REGRESSION-001.md; open facts state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/open-facts.md. Acceptance = security job green at the fix commit + per-finding classification table in evidence + zero new reds vs the recorded run 49983636399 state. CLOSE 2026-12-17 (orchestrator inline after run 671 iteration-cap): classification complete 2294/2294 FP (zero real secrets, independently re-verified), .gitleaks.toml allowlist landed 76ab0a8f, CI green run 50027360454 (security success, zero non-green), acceptance 4/4 checked in open-facts.md.",
       "evidence": [
-        "state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/open-facts.md"
+        "state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/open-facts.md",
+        "state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/findings-classification.csv",
+        "state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/findings-classification.md",
+        ".gitleaks.toml",
+        "state/notes/FIX-CI-GITLEAKS-REGRESSION-001.md"
       ]
     }
   },
