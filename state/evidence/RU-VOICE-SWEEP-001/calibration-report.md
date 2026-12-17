@@ -71,3 +71,11 @@ Class breakdown of the 4 misses: vowel-quality (corn/мозоль — ASR hears 
 - Small n: 16 bad / 21 good. Rates are indicative, not population-grade. The 4 missed classes are structural (ASR-invisible), not threshold-tunable.
 - Whisper nondeterminism: single pass per clip; population run keeps raw heard text for audit.
 - Round-3 p34/p36 identity: sha256 mismatch vs piper-ruslan STRESSDEFECT wavs resolved by canary notes (run-1: round-3 takes were qwen3 re-bakes, d9c67e74/df9a379e; STRESSDEFECT wavs are the ORIGINAL piper clips).
+
+---
+
+## CORRECTIONS (appended 2026-12-16 ~23:05 MST by run 2 — original text kept visible, not rewritten)
+
+**C1. The S4 mark-table-mismatch FINDING on ru.sent.cp.p14 ("Text-mark defect; citation gate confirms; fix is a future card") is REFUTED by the citation gate — no text defect, no fix card, no re-bake.**
+
+The citation gate (citation-gate.py -> citations-batch1.jsonl / citations-summary.json; ru.wiktionary.org API fetched 2026-12-16) adjudicated the flagged mark стои́т (base стоит, placement [4]): explain() verdict UNVERIFIABLE_VERB_PERSONAL_FORM — the documented known class (c). Zalizniak never prints verb personal forms as surfaces, so the string `стоит` carries only the COST verb headword (стОит [3]); the STANDING стои́т [4] is a personal form the table never prints. The same misreading is on record having manufactured 2 false month-12 fix claims, both on this word (check-ru-stress-paradigm.py `unverifiable_verb` + `explain` docstrings; AUDIT-RU-STRESS-TABLE-001). The ru.wiktionary homograph page (https://ru.wiktionary.org/wiki/стоит, `{{Омонимы|ru|2|омографы=1}}`) attests BOTH readings — сто́ит [3] and стои́т [4] — source recorded per flag. Verdict: the p14 manifest text is CORRECT as served (standing sense). The mark-table-mismatch tier count (1 row) is a table-scope artifact, not a content defect. The P1 sentence "citation gate confirms" was a prediction written before the gate ran; the gate ran in run 2 and refuted it. This is exactly why constraint 1 makes the citation path a HARD GATE before any stress flag can trigger a re-bake recommendation.

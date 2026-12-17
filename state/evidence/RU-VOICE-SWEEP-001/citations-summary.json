@@ -1,0 +1,326 @@
+{
+ "generated_at": "2026-12-17T05:39:21Z",
+ "batch": 1,
+ "priority_total": 99,
+ "processed": 99,
+ "resolved": 47,
+ "resolution_rate": 0.475,
+ "by_class": {
+  "p14-marked": {
+   "total": 3,
+   "resolved": 1
+  },
+  "s3-risk": {
+   "total": 21,
+   "resolved": 21
+  },
+  "citation-tier": {
+   "total": 75,
+   "resolved": 25
+  }
+ },
+ "by_method": {
+  "unresolved": 52,
+  "wiktionary-form-page": 44,
+  "wiktionary-lemma-page": 3
+ },
+ "citation_tier_total_unique_forms": 1083,
+ "citation_tier_priority_covered": 75,
+ "citation_tier_resolved_this_batch": 25,
+ "citation_tier_backlog_after_batch": 1058,
+ "fetch_errors": [
+  "антенну",
+  "вокзала",
+  "кухне",
+  "принёс",
+  "соседа",
+  "билета"
+ ],
+ "no_attestation": [
+  "Сто́л",
+  "ко́мнате",
+  "сказал",
+  "нашёл",
+  "пришлось",
+  "работе",
+  "оказалась",
+  "оказался",
+  "рассказал",
+  "входа",
+  "смеялись",
+  "столе",
+  "доме",
+  "полке",
+  "пришло",
+  "встретились",
+  "гуляли",
+  "ехали",
+  "зовут",
+  "идёт",
+  "историю",
+  "картину",
+  "купил",
+  "новую",
+  "писала",
+  "пишу",
+  "плохая",
+  "получилось",
+  "приехал",
+  "пришёл",
+  "прошёл",
+  "работает",
+  "работу",
+  "решили",
+  "случилось",
+  "стало",
+  "стоял",
+  "субботу",
+  "театре",
+  "вечеринку",
+  "знаю",
+  "комнате",
+  "ошибку",
+  "придёт",
+  "работал",
+  "вечеру"
+ ],
+ "p14_correction": {
+  "row": "ru.sent.cp.p14",
+  "base": "стоит",
+  "explain_verdict": "UNVERIFIABLE_VERB_PERSONAL_FORM",
+  "variants_attested": [
+   {
+    "variant": "сто́ит",
+    "placement": [
+     3
+    ]
+   },
+   {
+    "variant": "стои́т",
+    "placement": [
+     4
+    ]
+   }
+  ],
+  "standing_attested": true,
+  "cost_attested": true,
+  "resolution": "P1 CLAIM REFUTED BY CITATION GATE. The P1 S4 finding called the p14 manifest mark (base 'stoit', placement [4]) a text-mark defect because the table's only attested reading is placement [3]. That is known class (c): Zalizniak never prints verb personal forms as surfaces, so the string 'stoit' carries only the COST verb headword (placement [3]); the STANDING form (placement [4]) is a personal form the table never prints (see check-ru-stress-paradigm.py unverifiable_verb docstring + AUDIT-RU-STRESS-TABLE-001: this exact misreading manufactured 2 false month-12 fix claims, both on this word). ru.wiktionary homograph page attests both readings with sources recorded per flag. The manifest text is CORRECT as served: no text defect, no fix card, no re-bake. Calibration-report.md carries a dated correction appended to the original finding (log kept visible, not rewritten).",
+  "sources": [
+   "https://ru.wiktionary.org/wiki/%D1%81%D1%82%D0%BE%D0%B8%D1%82"
+  ]
+ },
+ "s3_multi_reading_tokens": [
+  {
+   "form": "замок",
+   "variants": [
+    {
+     "variant": "за́мок",
+     "placement": [
+      2
+     ]
+    },
+    {
+     "variant": "замо́к",
+     "placement": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "form": "опера",
+   "variants": [
+    {
+     "variant": "о́пера",
+     "placement": [
+      1
+     ]
+    },
+    {
+     "variant": "опера́",
+     "placement": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "form": "творог",
+   "variants": [
+    {
+     "variant": "тво́рог",
+     "placement": [
+      3
+     ]
+    },
+    {
+     "variant": "творо́г",
+     "placement": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "form": "потом",
+   "variants": [
+    {
+     "variant": "пото́м",
+     "placement": [
+      4
+     ]
+    },
+    {
+     "variant": "по́том",
+     "placement": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "form": "писать",
+   "variants": [
+    {
+     "variant": "писа́ть",
+     "placement": [
+      4
+     ]
+    },
+    {
+     "variant": "Писа́ть",
+     "placement": [
+      4
+     ]
+    },
+    {
+     "variant": "пи́сать",
+     "placement": [
+      2
+     ]
+    },
+    {
+     "variant": "Пи́сать",
+     "placement": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "form": "носки",
+   "variants": [
+    {
+     "variant": "носки́",
+     "placement": [
+      5
+     ]
+    },
+    {
+     "variant": "но́ски",
+     "placement": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "form": "договор",
+   "variants": [
+    {
+     "variant": "догово́р",
+     "placement": [
+      6
+     ]
+    },
+    {
+     "variant": "до́говор",
+     "placement": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "form": "пережитое",
+   "variants": [
+    {
+     "variant": "пережито́е",
+     "placement": [
+      8
+     ]
+    },
+    {
+     "variant": "пе́режитое",
+     "placement": [
+      2
+     ]
+    },
+    {
+     "variant": "пережи́тое",
+     "placement": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "form": "выходить",
+   "variants": [
+    {
+     "variant": "вы́ходить",
+     "placement": [
+      2
+     ]
+    },
+    {
+     "variant": "выходи́ть",
+     "placement": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "form": "клаксон",
+   "variants": [
+    {
+     "variant": "кла́ксо́н",
+     "placement": [
+      3,
+      6
+     ]
+    },
+    {
+     "variant": "кла́ксон",
+     "placement": [
+      3
+     ]
+    },
+    {
+     "variant": "клаксо́н",
+     "placement": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "form": "тупик",
+   "variants": [
+    {
+     "variant": "ту́пик",
+     "placement": [
+      2
+     ]
+    },
+    {
+     "variant": "тупи́к",
+     "placement": [
+      4
+     ]
+    }
+   ]
+  }
+ ]
+}

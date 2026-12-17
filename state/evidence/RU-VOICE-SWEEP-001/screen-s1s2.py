@@ -198,7 +198,10 @@ def main():
     if os.path.exists(args.out):
         for l in open(args.out, encoding="utf-8"):
             if l.strip():
-                done.add(json.loads(l)["key"])
+                try:
+                    done.add(json.loads(l)["key"])
+                except Exception:
+                    pass  # torn line: key treated as unsettled, will re-run
     rows = [r for r in rows if r["key"] not in done]
     if args.limit:
         rows = rows[:args.limit]
