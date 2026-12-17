@@ -29,3 +29,41 @@ registration order are byte-identical (169-line span + 5 desktop-only /
 Note: this validate_handoff run is against the ledger-open state (task record
 status=ready, evidence=[]). It is re-run after the ledger close (status=done +
 evidence paths) to confirm the close is valid.
+
+============================================================
+SPLIT-RUST-LIBRS-001 SLICE B - gate battery
+date: 2026-12-17 (MST)
+branch: main   base sha: 208080b4 (ledger-close; pre-carve lib.rs)
+runs: 666 (measurement pick, carve, proof, detached battery),
+      667 (resume: gate re-confirmation at the identical tree + close)
+tree: shared /home/hunter/game-dev/LTS (lane edits isolated to lib.rs/settings.rs + evidence)
+
+GATE 1  cargo fmt --all --check .................................... exit 0
+        (re-run run 667 on the identical tree)
+GATE 2a cargo check ................................................ exit 0  (0 errors, 0 warnings;
+        run 667 re-ran with a forced lts-desktop recompile - zero warning/error lines)
+GATE 2b cargo check --features serve -p lts-desktop ................ exit 0  (0 errors, 0 warnings; same re-run)
+GATE 3  cargo test --workspace  (detached systemd-run unit
+        lts-split-librs-001b-tests, serial) ........................ exit 0
+        69 ok test binaries, 661 passed, 0 failed, 3 ignored;  full log: test-workspace.log
+GATE 4  cargo test -p lts-desktop --features serve
+        serve::tests::every_serve_command_name_resolves_through_the_wiring
+        ............................................................ exit 0  (1 passed; log: test-serve-walk.log)
+GATE 5  python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move_b.py 208080b4
+        ............................................................ exit 0  (PURE MOVE PROVEN;
+        run 666 first pass, re-run at close in run 667 - output banked in slice-b.log)
+GATE 6  python3 tools/validate_handoff.py --require-explicit-ledger-records
+        ............................................................ exit 0  (after the ledger
+        close update - task-state record + KANBAN row carry the slice-B evidence)
+
+RESULT: all six slice-B gates green. Slice B is a proven pure move -
+lib.rs 25,503 -> 24,833 lines (wc -l); settings.rs (717 lines: the whole
+SETTINGS-001 banner range incl. the goal-lock family + PACK_GOALS_CACHE)
+carved out behind `mod settings;` + `pub(crate) use settings::*;`; the
+lts_command_table! macro, wire_commands/wire_serve_commands, and command
+registration order are byte-identical (169-line span + 5 desktop-only /
+111 shared name lists equal base 208080b4 vs head).
+
+Note: gate 6 for slice B is run against the ledger-closed state (record
+updated with slice-B evidence paths + close notes) - see the ledger commit
+that follows this addendum.

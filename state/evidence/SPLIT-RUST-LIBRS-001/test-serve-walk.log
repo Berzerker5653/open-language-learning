@@ -1,92 +1,32 @@
-   Compiling form_urlencoded v1.2.3
-   Compiling serde_json v1.0.157
-   Compiling tokio-macros v2.7.2
-   Compiling serde v1.0.230
-   Compiling tracing v0.1.44
    Compiling aws-lc-sys v0.45.0
-   Compiling uuid v1.27.0
    Compiling glib-sys v0.18.1
    Compiling gobject-sys v0.18.0
    Compiling gio-sys v0.18.1
    Compiling gdk-sys v0.18.2
+   Compiling gdk-pixbuf-sys v0.18.0
    Compiling pango-sys v0.18.0
    Compiling cairo-sys-rs v0.18.2
-   Compiling gdk-pixbuf-sys v0.18.0
    Compiling atk-sys v0.18.2
-   Compiling soup3-sys v0.5.0
    Compiling javascriptcore-rs-sys v1.1.1
-   Compiling gdkx11-sys v0.18.2
-   Compiling gtk-sys v0.18.2
+   Compiling soup3-sys v0.5.0
    Compiling x11-dl v2.21.0
    Compiling libdbus-sys v0.2.7
+   Compiling gtk-sys v0.18.2
+   Compiling gdkx11-sys v0.18.2
    Compiling gtk v0.18.2
    Compiling webkit2gtk-sys v2.0.2
-   Compiling polling v3.11.0
-   Compiling url v2.5.9
-   Compiling serde_with v3.24.0
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
    Compiling wry v0.57.0
-   Compiling tempfile v3.27.0
-   Compiling rusqlite v0.41.1
-   Compiling axum-core v0.5.6
-   Compiling serde_path_to_error v0.1.20
-   Compiling if-addrs v0.15.0
    Compiling dbus v0.9.12
-   Compiling async-io v2.6.0
-   Compiling cfb v0.14.0
-   Compiling tokio v1.54.1
-   Compiling dpi v0.1.2
-   Compiling lts-domain v0.1.0 (/home/hunter/game-dev/LTS/crates/domain)
-   Compiling ahash v0.8.12
-   Compiling plist v1.10.1
-   Compiling serde_yaml v0.9.34+deprecated
-   Compiling zcheapstr v1.1.0
-   Compiling enumflags2 v0.7.12
-   Compiling zvariant_utils v4.2.0
-   Compiling fluent-uri v0.4.1
-   Compiling email_address v0.2.9
-   Compiling keyboard-types v0.8.3
-   Compiling serde_urlencoded v0.7.1
-   Compiling urlpattern v0.6.0
-   Compiling schemars v0.8.22
-   Compiling async-signal v0.2.14
-   Compiling lts-world v0.1.0 (/home/hunter/game-dev/LTS/crates/world)
-   Compiling lts-scheduler v0.1.0 (/home/hunter/game-dev/LTS/crates/scheduler)
-   Compiling async-process v2.5.0
-   Compiling infer v0.22.0
-   Compiling jsonptr v0.7.1
-   Compiling referencing v0.58.5
-   Compiling jsonschema-value v0.58.5
-   Compiling serialize-to-javascript v0.1.2
-   Compiling lts-storage v0.1.0 (/home/hunter/game-dev/LTS/crates/storage)
-   Compiling zvariant v5.15.0
-   Compiling json-patch v4.2.0
    Compiling glib v0.18.5
-   Compiling tauri-utils v2.10.1
-   Compiling lts-learner-model v0.1.0 (/home/hunter/game-dev/LTS/crates/learner-model)
-   Compiling lts-speech-api v0.1.0 (/home/hunter/game-dev/LTS/crates/speech-api)
-   Compiling lts-speech-runtime v0.1.0 (/home/hunter/game-dev/LTS/crates/speech-runtime)
    Compiling gdkwayland-sys v0.18.2
-   Compiling zbus_names v4.3.4
-   Compiling zbus v5.19.0
-   Compiling tokio-util v0.7.19
-   Compiling tower v0.5.3
-   Compiling tower-http v0.6.11
-   Compiling h2 v0.4.19
    Compiling gio v0.18.4
    Compiling cairo-rs v0.18.5
    Compiling atk v0.18.2
    Compiling javascriptcore-rs v1.1.2
    Compiling aws-lc-rs v1.18.1
    Compiling rustls v0.23.46
-   Compiling hyper v1.11.1
-   Compiling tauri-build v2.7.1
-   Compiling tauri-codegen v2.7.1
    Compiling rustls-webpki v0.103.16
-   Compiling hyper-util v0.1.21
-   Compiling tauri v2.12.1
-   Compiling tauri-macros v2.7.1
-   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
-   Compiling axum v0.8.9
    Compiling tokio-rustls v0.26.6
    Compiling rustls-platform-verifier v0.7.1
    Compiling ureq v2.12.1
@@ -105,25 +45,26 @@
    Compiling muda v0.20.0
    Compiling tauri-runtime v2.12.1
    Compiling tauri-runtime-wry v2.12.1
+   Compiling tauri v2.12.1
    Compiling tauri-plugin-single-instance v2.5.2
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.02s
-     Running unittests src/lib.rs (target/debug/deps/lts_desktop-7fedf054c90ba76b)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.72s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-3def3cbc8f2bc7d2)
 
 running 1 test
 test serve::tests::every_serve_command_name_resolves_through_the_wiring ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 297 filtered out; finished in 0.91s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 304 filtered out; finished in 0.91s
 
-     Running unittests src/main.rs (target/debug/deps/lts_desktop-68410eb4b8029c88)
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-
-     Running unittests src/bin/lts-serve.rs (target/debug/deps/lts_serve-c4a51a289a59ab6e)
+     Running unittests src/main.rs (target/debug/deps/lts_desktop-a5ae19cc5dee5cc7)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-SERVE_WALK_EXIT=0 (end 2026-12-16T23:05:15-07:00)
+     Running unittests src/bin/lts-serve.rs (target/debug/deps/lts_serve-5b6c741007d71d9e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+SERVE_WALK_EXIT=0 (end 2026-12-17T02:05:58-07:00)

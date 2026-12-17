@@ -1,0 +1,158 @@
+SPLIT-RUST-LIBRS-001 SLICE B - pure-move evidence
+date: 2026-12-17T02:12:20-07:00
+branch: main   base sha: 208080b4 (ledger-close commit; pre-carve lib.rs)
+runs: 666 (measurement pick, carve, first proof pass, detached battery),
+      667 (resume: gates 1/2a/2b re-confirmed at the identical tree, proof
+      re-run at close, battery results banked, ledger close)
+
+=== line counts (wc -l) ===
+lib.rs base (208080b4): 25503
+lib.rs head (carved):   24833
+settings.rs (new):      717
+
+=== moved items ===
+settings.rs: the whole SETTINGS-001 banner range (lib.rs 1312-1952 at base,
+  641 lines; banner comment block byte-identical) = 39 fns +
+  ImportPreview/ImportOutcome (fields pub(crate)) + PACK_GOALS_CACHE static:
+    microphone family:  microphone_enabled_at, set_microphone_enabled_at,
+      get/set_microphone_enabled, microphone_device_at, set_microphone_device_at,
+      get/set_microphone_device
+    playback family:    playback_device_at, set_playback_device_at,
+      get/set_playback_device
+    script families:    romaji_mode_at, set_romaji_mode_at, get/set_romaji_mode,
+      kana_keyboard_at, set_kana_keyboard_at, get/set_kana_keyboard,
+      is_kana_script
+    profile bundle:     profile_export_at, profile_export, parse_mode,
+      read_bundle, preview_bundle, resolve_bundle_path,
+      profile_import_preview_at, profile_import_preview, profile_import_at,
+      profile_import, profile_delete_at, profile_delete
+    goal-lock family (physically inside the banner range, base lines
+      1781-1934; moved with it): goal_derived_state, prereq_satisfied,
+      goal_is_locked, unit_goal_locked, goal_locked_new_content,
+      PACK_GOALS_CACHE, pack_goals
+  module header + imports: use crate::{data_dir, now_secs, pack_goal_files,
+  parse_dimension, parse_state, resume_profile_at, rfc3339_utc, PackGoal,
+  PackGoals, PackPrereq, PackUnit}; + use std::path::{Path, PathBuf};
+  + moved test profile_import_path_must_live_inside_the_data_dir
+  (byte-for-byte, 30 lines - subject resolve_bundle_path moves; test is
+  self-contained).
+stayed in lib.rs (measured coupling, not incidental):
+  settings_microphone_and_romaji_round_trip (calls onboarding
+  create_local_profile + reads private ProfileInfo.id - cross-module
+  private-field access); profile_export_writes_bundle_and_delete_is_one_shot
+  + a_supported_backup_restores_saved_words_and_history (fixture-coupled:
+  install_reference_pack_fast/install_bundled_pack/attempt live in lib.rs
+  mod tests). Neighbours verified still in head: data_dir,
+  create_local_profile, parse_goal_modality, split_item_id, derive_pairs,
+  band_sort_key, lesson_plan_at, practice_eligible, resume_profile_at,
+  pack_goal_files, ProfileInfo, PackUnit.
+glue: mod settings; + pub(crate) use settings::*; - glob, not an explicit
+  42-name list: 21 names are referenced only from cfg(test) code, so an
+  explicit list warned "unused" under plain cargo check; the glob keeps the
+  0-warning bar (rustfmt sorts the use block packdata < settings < util).
+
+=== byte-identity proof (verify_pure_move_b.py 208080b4) ===
+base sha: 208080b4
+lib.rs lines  base=25504  head=24834   settings.rs=718
+(script counting convention: wc -l + 1 trailing element; wc -l above)
+
+=== per-item byte identity (modulo pub(crate) prefix + 6 known signature re-wraps) ===
+item                                 base    mod      mode  exact
+microphone_enabled_at                  13     13 exact      True
+set_microphone_enabled_at              12     16 rewrap     True
+get_microphone_enabled                  4      4 exact      True
+set_microphone_enabled                  4      4 exact      True
+microphone_device_at                   14     17 rewrap     True
+set_microphone_device_at               19     19 exact      True
+get_microphone_device                   4      4 exact      True
+set_microphone_device                   7      7 exact      True
+playback_device_at                     15     15 exact      True
+set_playback_device_at                 18     18 exact      True
+get_playback_device                     4      4 exact      True
+set_playback_device                     7      7 exact      True
+romaji_mode_at                         15     15 exact      True
+set_romaji_mode_at                     12     16 rewrap     True
+get_romaji_mode                         4      4 exact      True
+set_romaji_mode                         4      4 exact      True
+kana_keyboard_at                       16     16 exact      True
+set_kana_keyboard_at                   12     16 rewrap     True
+get_kana_keyboard                       4      4 exact      True
+set_kana_keyboard                       4      4 exact      True
+profile_export_at                      34     34 exact      True
+profile_export                          4      4 exact      True
+ImportPreview                          20     20 exact      True
+parse_mode                              7      7 exact      True
+read_bundle                             6      6 exact      True
+preview_bundle                         45     45 exact      True
+resolve_bundle_path                    24     24 exact      True
+profile_import_preview_at               5      9 rewrap     True
+profile_import_preview                  4      4 exact      True
+ImportOutcome                          12     12 exact      True
+profile_import_at                      37     41 rewrap     True
+profile_import                          4      4 exact      True
+profile_delete_at                      10     10 exact      True
+profile_delete                          4      4 exact      True
+is_kana_script                         11     11 exact      True
+goal_derived_state                     27     27 exact      True
+prereq_satisfied                       24     24 exact      True
+goal_is_locked                         10     10 exact      True
+unit_goal_locked                       36     36 exact      True
+goal_locked_new_content                50     50 exact      True
+PACK_GOALS_CACHE                        7      7 exact      True
+pack_goals                             18     18 exact      True
+re-wrap set within known six: True (used: 6)
+  (the six: set_microphone_enabled_at, microphone_device_at,
+   set_romaji_mode_at, set_kana_keyboard_at, profile_import_preview_at,
+   profile_import_at - signatures exceeding rustfmt's 100-char max_width
+   after the pub(crate) prefix; re-wrapped by rustfmt, token streams
+   identical; the proof asserts the re-wrap set is exactly those six)
+
+moved test (doc+attr+fn) byte-for-byte: True  (30 lines)
+banner block (1312..1318) byte-identical in settings.rs: True
+
+lib.rs removal exactness (base - carved ranges + glue == head): True
+
+command-table span (macro..SERVE_COMMAND_NAMES): 169 lines, byte-identical=True
+desktop-only list (5 idents) equal=True
+shared list (111 idents) equal=True
+
+all 42 carved definitions gone from head lib.rs: True
+neighbour fn data_dir                 still defined in head? True (want True)
+neighbour fn create_local_profile     still defined in head? True (want True)
+neighbour fn parse_goal_modality      still defined in head? True (want True)
+neighbour fn split_item_id            still defined in head? True (want True)
+neighbour fn derive_pairs             still defined in head? True (want True)
+neighbour fn band_sort_key            still defined in head? True (want True)
+neighbour fn lesson_plan_at           still defined in head? True (want True)
+neighbour fn practice_eligible        still defined in head? True (want True)
+neighbour fn resume_profile_at        still defined in head? True (want True)
+neighbour fn pack_goal_files          still defined in head? True (want True)
+neighbour struct ProfileInfo              still defined in head? True (want True)
+neighbour struct PackUnit                 still defined in head? True (want True)
+stayed test settings_microphone_and_romaji_round_trip            present? True (want True)
+stayed test profile_export_writes_bundle_and_delete_is_one_shot  present? True (want True)
+stayed test a_supported_backup_restores_saved_words_and_history  present? True (want True)
+moved test still present in head lib.rs? False (want False)
+
+mod settings;              present=True (want True)
+settings glob re-export    present=True (want True)
+
+RESULT: PURE MOVE PROVEN
+proof exit=0 (run 666 first pass; re-run at close in run 667 - output above)
+
+=== cargo test summary ===
+gate 3 cargo test --workspace (detached systemd-run unit
+        lts-split-librs-001b-tests, serial - concurrent cargo test runs are
+        the forbidden pattern): exit 0 - 69 ok test binaries, 661 passed,
+        0 failed, 3 ignored (identical totals to the REFACTOR-RUST-INFRA-001
+        S1/S2 baseline; full log: test-workspace.log)
+gate 4 serve walk: serve::tests::every_serve_command_name_resolves_through_the_wiring
+        ... ok (1 passed; full log: test-serve-walk.log)
+
+=== command-table byte-identity (macro expanded name list) ===
+macro_rules! lts_command_table .. SERVE_COMMAND_NAMES span: 169 lines byte-identical base vs head
+desktop-only list (5 idents): identical
+shared list (111 idents): identical, order preserved
+total command names: 116 (5 desktop-only + 111 shared) - registration order preserved
+
+RESULT: PURE MOVE PROVEN
