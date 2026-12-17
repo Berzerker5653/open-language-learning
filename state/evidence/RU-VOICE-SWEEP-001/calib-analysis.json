@@ -1,0 +1,933 @@
+{
+ "metrics": {
+  "n_bad": 16,
+  "n_good": 21,
+  "n_phrasing_excluded": 2,
+  "HARD": {
+   "bad_recalled": 10,
+   "bad_recall": 0.625,
+   "good_flagged_FP": 0,
+   "good_FP_rate": 0.0,
+   "precision": 1.0
+  },
+  "HARD+BORDER": {
+   "bad_recalled": 12,
+   "bad_recall": 0.75,
+   "good_flagged_FP": 0,
+   "good_FP_rate": 0.0,
+   "precision": 1.0
+  },
+  "bad_missed_invisible": [
+   {
+    "key": "R1-old-voice::ru.lex.sup4.wb05.corn",
+    "minwr": 1.0,
+    "comment": "Первая гласная в этом слове произносится как 'а'"
+   },
+   {
+    "key": "R1-old-voice::ru.sent.sup4.wb05.06",
+    "minwr": 1.0,
+    "comment": "Пациент произнесено неправильно "
+   },
+   {
+    "key": "R1-old-voice::ru.lex.sup4.srv04.shipment",
+    "minwr": 1.0,
+    "comment": "Р произнесено неправильно. Голос картавит"
+   },
+   {
+    "key": "R2-dima::ru.sent.sup4.trv03.04",
+    "minwr": 1.0,
+    "comment": " Ударение в словах стул и сломан непраильное"
+   }
+  ],
+  "good_flagged": [],
+  "per_screen": {
+   "A-qwen3": {
+    "bad": 14,
+    "good": 1,
+    "bad_HARD": 10,
+    "bad_BORDER": 2,
+    "bad_CLEAN": 2,
+    "good_flagged": 0
+   },
+   "B-piper": {
+    "bad": 1,
+    "good": 4,
+    "bad_HARD": 0,
+    "bad_BORDER": 0,
+    "bad_CLEAN": 1,
+    "good_flagged": 0
+   },
+   "D-dima": {
+    "bad": 1,
+    "good": 16,
+    "bad_HARD": 0,
+    "bad_BORDER": 0,
+    "bad_CLEAN": 1,
+    "good_flagged": 0
+   }
+  },
+  "s2_flags": 0
+ },
+ "rows": [
+  {
+   "key": "R1-old-voice::ru.lex.sup4.wb05.corn",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.wb05.corn"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Первая гласная в этом слове произносится как 'а'",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Мозоль."
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.wb05.heat",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.wb05.heat"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Добавлена лишняя буква о после буквы и ",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.818,
+   "prod_ratio": 0.818,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "BORDER",
+   "s2": false,
+   "details": [],
+   "heard": "Потняется."
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.sp09.badminton",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.sp09.badminton"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Последние три буквы правильно произносятся 'тон'",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.818,
+   "prod_ratio": 0.818,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "BORDER",
+   "s2": false,
+   "details": [],
+   "heard": "Бадминтайон"
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.sp09.craft",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.sp09.craft"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Лишняя буква о в произношении ",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.933,
+   "prod_ratio": 0.933,
+   "strong_ins": 1,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "бисер",
+     "kind": "ins-strong",
+     "+": 1,
+     "r": 0.933
+    }
+   ],
+   "heard": "Биосер"
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.wb05.01",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.wb05.01"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Пластырь произнесено неправильно",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.588,
+   "prod_ratio": 0.881,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "пластырь",
+     "kind": "low-ratio",
+     "r": 0.588
+    }
+   ],
+   "heard": "На пальце был маленький плавусты"
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.wb05.06",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.wb05.06"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Пациент произнесено неправильно ",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Этот пациент чувствует себя хорошо."
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.instr9.05",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.instr9.05"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "В слове мода добавлен лишний звук й",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.6,
+   "prod_ratio": 0.943,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "сода",
+     "kind": "low-ratio",
+     "r": 0.6
+    }
+   ],
+   "heard": "Обычная соеда помогает убрать запах."
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.trv03.04",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.trv03.04"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Вообще всё неправильно ",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.737,
+   "prod_ratio": 0.836,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "спинка",
+     "kind": "low-ratio",
+     "r": 0.737
+    }
+   ],
+   "heard": "Спецнайдка тут и... Стула была сломана."
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.srv04.03",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.srv04.03"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "good",
+   "comment": "",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Завтра отправка товара."
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.ws09.02",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.ws09.02"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "В слове пересдача лишний звук й",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.0,
+   "prod_ratio": 0.816,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "в",
+     "kind": "low-ratio",
+     "r": 0.0
+    }
+   ],
+   "heard": "Среду было Пересдайча."
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.sp09.01",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.sp09.01"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "В слове удочка лишний звук ё",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.889,
+   "prod_ratio": 0.962,
+   "strong_ins": 1,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "удочка",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.889
+    }
+   ],
+   "heard": "У деда была старая уёдочка."
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.sp09.06",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.sp09.06"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Бисер произнесено неправильно ",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.875,
+   "prod_ratio": 0.958,
+   "strong_ins": 1,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "бисер",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.875
+    }
+   ],
+   "heard": "В коробке лежал бихосер."
+  },
+  {
+   "key": "R1-old-voice::ru.sent.sup4.ps09.05",
+   "keys": [
+    "R1-old-voice::ru.sent.sup4.ps09.05"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Спички произнесено неправильно ",
+   "voice": "ono_anna",
+   "era": "old",
+   "minwr": 0.909,
+   "prod_ratio": 0.963,
+   "strong_ins": 1,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "спички",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.909
+    }
+   ],
+   "heard": "На столе лежали спифочки."
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.sp09.campfire",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.sp09.campfire"
+   ],
+   "screen": "B-piper",
+   "audio_label": "good",
+   "comment": "",
+   "voice": "ru_RU-irina-medium",
+   "era": "old",
+   "minwr": 0.875,
+   "prod_ratio": 0.875,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "костер."
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.instr9.furniture",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.instr9.furniture"
+   ],
+   "screen": "B-piper",
+   "audio_label": "good",
+   "comment": "",
+   "voice": "ru_RU-ruslan-medium",
+   "era": "old",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Обивка."
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.ps09.signal",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.ps09.signal"
+   ],
+   "screen": "B-piper",
+   "audio_label": "good",
+   "comment": "",
+   "voice": "ru_RU-ruslan-medium",
+   "era": "old",
+   "minwr": 0.952,
+   "prod_ratio": 0.952,
+   "strong_ins": 0,
+   "weak_ins": 1,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [
+    {
+     "tok": "сигнальный",
+     "kind": "ins-weak",
+     "+": 1,
+     "r": 0.952
+    }
+   ],
+   "heard": "Сигнальные."
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.srv04.shipment",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.srv04.shipment"
+   ],
+   "screen": "B-piper",
+   "audio_label": "bad",
+   "comment": "Р произнесено неправильно. Голос картавит",
+   "voice": "ru_RU-ruslan-medium",
+   "era": "old",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Отгрузка."
+  },
+  {
+   "key": "R1-old-voice::ru.lex.sup4.ws09.graduate",
+   "keys": [
+    "R1-old-voice::ru.lex.sup4.ws09.graduate"
+   ],
+   "screen": "B-piper",
+   "audio_label": "good",
+   "comment": "",
+   "voice": "ru_RU-ruslan-medium",
+   "era": "old",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Аспирант."
+  },
+  {
+   "key": "canary-round3::p34-new",
+   "keys": [
+    "canary-round3::p34-new"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Само произношение слова хлеб в этом варианте не правильное. \n",
+   "voice": null,
+   "era": "canary-r3",
+   "minwr": 0.714,
+   "prod_ratio": 0.913,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "хлеба",
+     "kind": "low-ratio",
+     "r": 0.714
+    }
+   ],
+   "heard": "Сколько стоит булка Хлеюба?"
+  },
+  {
+   "key": "canary-round3::p36-new",
+   "keys": [
+    "canary-round3::p36-new"
+   ],
+   "screen": "A-qwen3",
+   "audio_label": "bad",
+   "comment": "Открытый и утром произнесены неправильно",
+   "voice": null,
+   "era": "canary-r3",
+   "minwr": 0.833,
+   "prod_ratio": 0.952,
+   "strong_ins": 2,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "HARD",
+   "s2": false,
+   "details": [
+    {
+     "tok": "открытый",
+     "kind": "ins-strong",
+     "+": 1,
+     "r": 0.941
+    },
+    {
+     "tok": "утром",
+     "kind": "ins-strong",
+     "+": 2,
+     "r": 0.833
+    }
+   ],
+   "heard": "Открыстый рынок открывается уютром."
+  },
+  {
+   "key": "R2-dima::ru.lex.sup4.wb05.corn",
+   "keys": [
+    "R2-dima::ru.lex.sup4.wb05.corn"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Мозоль."
+  },
+  {
+   "key": "R2-dima::ru.lex.sup4.wb05.corn.v2",
+   "keys": [
+    "R2-dima::ru.lex.sup4.wb05.corn.v2"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Мозоль."
+  },
+  {
+   "key": "R2-dima::ru.lex.sup4.wb05.heat",
+   "keys": [
+    "R2-dima::ru.lex.sup4.wb05.heat"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 0.9,
+   "prod_ratio": 0.9,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Потниться."
+  },
+  {
+   "key": "R2-dima::ru.lex.sup4.sp09.badminton",
+   "keys": [
+    "R2-dima::ru.lex.sup4.sp09.badminton"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Бадминтон."
+  },
+  {
+   "key": "R2-dima::ru.lex.sup4.sp09.craft",
+   "keys": [
+    "R2-dima::ru.lex.sup4.sp09.craft"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Бисер."
+  },
+  {
+   "key": "R2-dima::ru.lex.sup4.srv04.shipment",
+   "keys": [
+    "R2-dima::ru.lex.sup4.srv04.shipment"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Отгрузка."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.wb05.01",
+   "keys": [
+    "R2-dima::ru.sent.sup4.wb05.01"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "На пальце был маленький пластырь."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.wb05.06",
+   "keys": [
+    "R2-dima::ru.sent.sup4.wb05.06"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Этот пациент чувствует себя хорошо."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.instr9.05",
+   "keys": [
+    "R2-dima::ru.sent.sup4.instr9.05"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Обычная сода помогает убрать запах."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.trv03.04",
+   "keys": [
+    "R2-dima::ru.sent.sup4.trv03.04",
+    "stresspair::trv0304-R2-bad"
+   ],
+   "screen": "D-dima",
+   "audio_label": "bad",
+   "comment": " Ударение в словах стул и сломан непраильное",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Спинка стула была сломана."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.ws09.02",
+   "keys": [
+    "R2-dima::ru.sent.sup4.ws09.02"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "В среду была пересдача."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.sp09.01",
+   "keys": [
+    "R2-dima::ru.sent.sup4.sp09.01"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "У деда была старая удочка."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.sp09.06",
+   "keys": [
+    "R2-dima::ru.sent.sup4.sp09.06"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "В коробке лежал бисер."
+  },
+  {
+   "key": "R2-dima::ru.sent.sup4.ps09.05",
+   "keys": [
+    "R2-dima::ru.sent.sup4.ps09.05"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "На столе лежали спички."
+  },
+  {
+   "key": "canary-round4::p34A-r4",
+   "keys": [
+    "canary-round4::p34A-r4"
+   ],
+   "screen": "D-dima",
+   "audio_label": "phrasing-excluded",
+   "comment": "The sentence structure is correct but it's not how a native speaker would speak. They would just say сколько стоит хлеб. So we need to do some additional research on this to make sure that we are teaching the correct way. The last word they were saying correct in the audio clip but the description below it states that the the stress is on the second half but it's actually meant to be on the first half. So it's aid correct but not described correct. ",
+   "voice": null,
+   "era": "canary-r4",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Сколько стоит булька хлеба?"
+  },
+  {
+   "key": "canary-round4::p34G-r4",
+   "keys": [
+    "canary-round4::p34G-r4"
+   ],
+   "screen": "D-dima",
+   "audio_label": "phrasing-excluded",
+   "comment": " Убери слово булка. Просто скажи сколько стоит хлеб?",
+   "voice": null,
+   "era": "canary-r4",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Сколько стоит булька хлеба?"
+  },
+  {
+   "key": "canary-round4::p36-r4",
+   "keys": [
+    "canary-round4::p36-r4"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "canary-r4",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Открытый рынок открывается утром."
+  },
+  {
+   "key": "canary-r5::p34-r5",
+   "keys": [
+    "canary-r5::p34-r5"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "canary-r5",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Сколько стоит хлеб?"
+  },
+  {
+   "key": "trv0304-v2-rebake::ru.sent.sup4.trv03.04",
+   "keys": [
+    "trv0304-v2-rebake::ru.sent.sup4.trv03.04",
+    "stresspair::trv0304-v2-good"
+   ],
+   "screen": "D-dima",
+   "audio_label": "good",
+   "comment": "",
+   "voice": null,
+   "era": "dima-v2",
+   "minwr": 1.0,
+   "prod_ratio": 1.0,
+   "strong_ins": 0,
+   "weak_ins": 0,
+   "strong_del": 0,
+   "tier": "CLEAN",
+   "s2": false,
+   "details": [],
+   "heard": "Спинка стула была сломана."
+  }
+ ]
+}

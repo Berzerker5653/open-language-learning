@@ -1,0 +1,1372 @@
+{
+ "whitelist_size": 455,
+ "whitelist": {
+  "а": [
+   "monosyllable"
+  ],
+  "акт": [
+   "monosyllable"
+  ],
+  "балл": [
+   "monosyllable"
+  ],
+  "банк": [
+   "monosyllable"
+  ],
+  "без": [
+   "monosyllable"
+  ],
+  "бинт": [
+   "monosyllable"
+  ],
+  "бить": [
+   "monosyllable"
+  ],
+  "благодаря": [
+   "pos:PREP"
+  ],
+  "бланк": [
+   "monosyllable"
+  ],
+  "блеск": [
+   "monosyllable"
+  ],
+  "блик": [
+   "monosyllable"
+  ],
+  "блог": [
+   "monosyllable"
+  ],
+  "блок": [
+   "monosyllable"
+  ],
+  "боль": [
+   "monosyllable"
+  ],
+  "борщ": [
+   "monosyllable"
+  ],
+  "брак": [
+   "monosyllable"
+  ],
+  "брат": [
+   "monosyllable"
+  ],
+  "брать": [
+   "monosyllable"
+  ],
+  "бред": [
+   "monosyllable"
+  ],
+  "бренд": [
+   "monosyllable"
+  ],
+  "брешь": [
+   "monosyllable"
+  ],
+  "бронь": [
+   "monosyllable"
+  ],
+  "будто": [
+   "pos:CONJ"
+  ],
+  "бунт": [
+   "monosyllable"
+  ],
+  "бы": [
+   "monosyllable"
+  ],
+  "был": [
+   "monosyllable"
+  ],
+  "были": [
+   "curated"
+  ],
+  "было": [
+   "curated"
+  ],
+  "быль": [
+   "monosyllable"
+  ],
+  "быт": [
+   "monosyllable"
+  ],
+  "быть": [
+   "monosyllable"
+  ],
+  "в": [
+   "monosyllable"
+  ],
+  "вас": [
+   "monosyllable"
+  ],
+  "вброс": [
+   "monosyllable"
+  ],
+  "вдоль": [
+   "monosyllable"
+  ],
+  "вдруг": [
+   "monosyllable"
+  ],
+  "век": [
+   "monosyllable"
+  ],
+  "верно": [
+   "pos:CONJ"
+  ],
+  "вес": [
+   "monosyllable"
+  ],
+  "весь": [
+   "monosyllable"
+  ],
+  "вещь": [
+   "monosyllable"
+  ],
+  "взгляд": [
+   "monosyllable"
+  ],
+  "вздор": [
+   "monosyllable"
+  ],
+  "взлом": [
+   "monosyllable"
+  ],
+  "взнос": [
+   "monosyllable"
+  ],
+  "вид": [
+   "monosyllable"
+  ],
+  "видно": [
+   "pos:CONJ"
+  ],
+  "визг": [
+   "monosyllable"
+  ],
+  "винт": [
+   "monosyllable"
+  ],
+  "вклад": [
+   "monosyllable"
+  ],
+  "вкус": [
+   "monosyllable"
+  ],
+  "вместо": [
+   "pos:PREP"
+  ],
+  "внук": [
+   "monosyllable"
+  ],
+  "во": [
+   "monosyllable"
+  ],
+  "вокруг": [
+   "pos:PREP"
+  ],
+  "врач": [
+   "monosyllable"
+  ],
+  "вред": [
+   "monosyllable"
+  ],
+  "вряд": [
+   "monosyllable"
+  ],
+  "все": [
+   "monosyllable"
+  ],
+  "всего": [
+   "aprop"
+  ],
+  "всей": [
+   "monosyllable"
+  ],
+  "всем": [
+   "monosyllable"
+  ],
+  "всех": [
+   "monosyllable"
+  ],
+  "всю": [
+   "monosyllable"
+  ],
+  "всё": [
+   "monosyllable"
+  ],
+  "всём": [
+   "monosyllable"
+  ],
+  "вход": [
+   "monosyllable"
+  ],
+  "вы": [
+   "monosyllable"
+  ],
+  "вёл": [
+   "monosyllable"
+  ],
+  "газ": [
+   "monosyllable"
+  ],
+  "гвоздь": [
+   "monosyllable"
+  ],
+  "где": [
+   "monosyllable"
+  ],
+  "гид": [
+   "monosyllable"
+  ],
+  "глас": [
+   "monosyllable"
+  ],
+  "гнев": [
+   "monosyllable"
+  ],
+  "год": [
+   "monosyllable"
+  ],
+  "гость": [
+   "monosyllable"
+  ],
+  "грант": [
+   "monosyllable"
+  ],
+  "грань": [
+   "monosyllable"
+  ],
+  "граф": [
+   "monosyllable"
+  ],
+  "груз": [
+   "monosyllable"
+  ],
+  "грусть": [
+   "monosyllable"
+  ],
+  "да": [
+   "monosyllable"
+  ],
+  "дал": [
+   "monosyllable"
+  ],
+  "данные": [
+   "aprop"
+  ],
+  "даст": [
+   "monosyllable"
+  ],
+  "два": [
+   "monosyllable"
+  ],
+  "дверь": [
+   "monosyllable"
+  ],
+  "двор": [
+   "monosyllable"
+  ],
+  "двух": [
+   "monosyllable"
+  ],
+  "дед": [
+   "monosyllable"
+  ],
+  "день": [
+   "monosyllable"
+  ],
+  "для": [
+   "monosyllable"
+  ],
+  "днем": [
+   "monosyllable"
+  ],
+  "дня": [
+   "monosyllable"
+  ],
+  "днём": [
+   "monosyllable"
+  ],
+  "до": [
+   "monosyllable"
+  ],
+  "дождь": [
+   "monosyllable"
+  ],
+  "долг": [
+   "monosyllable"
+  ],
+  "дом": [
+   "monosyllable"
+  ],
+  "дочь": [
+   "monosyllable"
+  ],
+  "друг": [
+   "monosyllable"
+  ],
+  "другие": [
+   "aprop"
+  ],
+  "другой": [
+   "aprop"
+  ],
+  "другом": [
+   "aprop"
+  ],
+  "душ": [
+   "monosyllable"
+  ],
+  "его": [
+   "pos:NPRO"
+  ],
+  "ее": [
+   "pos:NPRO"
+  ],
+  "ему": [
+   "pos:NPRO"
+  ],
+  "если": [
+   "pos:CONJ"
+  ],
+  "есть": [
+   "monosyllable"
+  ],
+  "ещё": [
+   "curated"
+  ],
+  "её": [
+   "aprop"
+  ],
+  "жанр": [
+   "monosyllable"
+  ],
+  "ждал": [
+   "monosyllable"
+  ],
+  "ждать": [
+   "monosyllable"
+  ],
+  "ждёт": [
+   "monosyllable"
+  ],
+  "же": [
+   "monosyllable"
+  ],
+  "жезл": [
+   "monosyllable"
+  ],
+  "жест": [
+   "monosyllable"
+  ],
+  "жизнь": [
+   "monosyllable"
+  ],
+  "жить": [
+   "monosyllable"
+  ],
+  "за": [
+   "monosyllable"
+  ],
+  "зал": [
+   "monosyllable"
+  ],
+  "зато": [
+   "pos:CONJ"
+  ],
+  "звук": [
+   "monosyllable"
+  ],
+  "здесь": [
+   "monosyllable"
+  ],
+  "здравствуйте": [
+   "pos:INTJ"
+  ],
+  "знак": [
+   "monosyllable"
+  ],
+  "знал": [
+   "monosyllable"
+  ],
+  "знать": [
+   "monosyllable"
+  ],
+  "значит": [
+   "pos:CONJ"
+  ],
+  "зонт": [
+   "monosyllable"
+  ],
+  "зуб": [
+   "monosyllable"
+  ],
+  "и": [
+   "monosyllable"
+  ],
+  "из": [
+   "monosyllable"
+  ],
+  "иной": [
+   "aprop"
+  ],
+  "иск": [
+   "monosyllable"
+  ],
+  "итак": [
+   "pos:CONJ"
+  ],
+  "их": [
+   "monosyllable"
+  ],
+  "к": [
+   "monosyllable"
+  ],
+  "кадр": [
+   "monosyllable"
+  ],
+  "каждая": [
+   "aprop"
+  ],
+  "каждого": [
+   "aprop"
+  ],
+  "каждой": [
+   "aprop"
+  ],
+  "каждый": [
+   "aprop"
+  ],
+  "как": [
+   "monosyllable"
+  ],
+  "кейс": [
+   "monosyllable"
+  ],
+  "класс": [
+   "monosyllable"
+  ],
+  "клей": [
+   "monosyllable"
+  ],
+  "клик": [
+   "monosyllable"
+  ],
+  "ключ": [
+   "monosyllable"
+  ],
+  "когда": [
+   "pos:CONJ"
+  ],
+  "код": [
+   "monosyllable"
+  ],
+  "конечно": [
+   "pos:CONJ"
+  ],
+  "короче": [
+   "pos:CONJ"
+  ],
+  "кот": [
+   "monosyllable"
+  ],
+  "которая": [
+   "aprop"
+  ],
+  "которого": [
+   "aprop"
+  ],
+  "которую": [
+   "aprop"
+  ],
+  "который": [
+   "aprop"
+  ],
+  "край": [
+   "monosyllable"
+  ],
+  "кран": [
+   "monosyllable"
+  ],
+  "кроме": [
+   "pos:PREP"
+  ],
+  "кто": [
+   "monosyllable"
+  ],
+  "куб": [
+   "monosyllable"
+  ],
+  "куда": [
+   "pos:CONJ"
+  ],
+  "курс": [
+   "monosyllable"
+  ],
+  "куст": [
+   "monosyllable"
+  ],
+  "лад": [
+   "monosyllable"
+  ],
+  "лайк": [
+   "monosyllable"
+  ],
+  "лес": [
+   "monosyllable"
+  ],
+  "лесть": [
+   "monosyllable"
+  ],
+  "лет": [
+   "monosyllable"
+  ],
+  "лист": [
+   "monosyllable"
+  ],
+  "ложь": [
+   "monosyllable"
+  ],
+  "лот": [
+   "monosyllable"
+  ],
+  "лук": [
+   "monosyllable"
+  ],
+  "луч": [
+   "monosyllable"
+  ],
+  "льстец": [
+   "monosyllable"
+  ],
+  "люк": [
+   "monosyllable"
+  ],
+  "май": [
+   "monosyllable"
+  ],
+  "март": [
+   "monosyllable"
+  ],
+  "мать": [
+   "monosyllable"
+  ],
+  "мгла": [
+   "monosyllable"
+  ],
+  "мед": [
+   "monosyllable"
+  ],
+  "между": [
+   "pos:PREP"
+  ],
+  "меня": [
+   "pos:NPRO"
+  ],
+  "миг": [
+   "monosyllable"
+  ],
+  "минус": [
+   "pos:CONJ"
+  ],
+  "мир": [
+   "monosyllable"
+  ],
+  "миф": [
+   "monosyllable"
+  ],
+  "мне": [
+   "monosyllable"
+  ],
+  "мог": [
+   "monosyllable"
+  ],
+  "моей": [
+   "aprop"
+  ],
+  "моему": [
+   "aprop"
+  ],
+  "мой": [
+   "monosyllable"
+  ],
+  "мост": [
+   "monosyllable"
+  ],
+  "моя": [
+   "aprop"
+  ],
+  "моё": [
+   "aprop"
+  ],
+  "мрак": [
+   "monosyllable"
+  ],
+  "муж": [
+   "monosyllable"
+  ],
+  "мы": [
+   "monosyllable"
+  ],
+  "мысль": [
+   "monosyllable"
+  ],
+  "мыть": [
+   "monosyllable"
+  ],
+  "на": [
+   "monosyllable"
+  ],
+  "наверное": [
+   "pos:CONJ"
+  ],
+  "над": [
+   "monosyllable"
+  ],
+  "нам": [
+   "monosyllable"
+  ],
+  "например": [
+   "pos:CONJ"
+  ],
+  "нас": [
+   "monosyllable"
+  ],
+  "наш": [
+   "monosyllable"
+  ],
+  "наша": [
+   "aprop"
+  ],
+  "нашей": [
+   "aprop"
+  ],
+  "нашем": [
+   "aprop"
+  ],
+  "нашим": [
+   "aprop"
+  ],
+  "нашу": [
+   "aprop"
+  ],
+  "не": [
+   "monosyllable"
+  ],
+  "нет": [
+   "monosyllable"
+  ],
+  "ни": [
+   "monosyllable"
+  ],
+  "никто": [
+   "pos:NPRO"
+  ],
+  "нить": [
+   "monosyllable"
+  ],
+  "но": [
+   "monosyllable"
+  ],
+  "нож": [
+   "monosyllable"
+  ],
+  "ноль": [
+   "monosyllable"
+  ],
+  "ночь": [
+   "monosyllable"
+  ],
+  "нём": [
+   "monosyllable"
+  ],
+  "о": [
+   "monosyllable"
+  ],
+  "об": [
+   "monosyllable"
+  ],
+  "один": [
+   "aprop"
+  ],
+  "одна": [
+   "aprop"
+  ],
+  "однако": [
+   "pos:CONJ"
+  ],
+  "одни": [
+   "aprop"
+  ],
+  "одним": [
+   "aprop"
+  ],
+  "одного": [
+   "aprop"
+  ],
+  "одной": [
+   "aprop"
+  ],
+  "одну": [
+   "aprop"
+  ],
+  "около": [
+   "pos:PREP"
+  ],
+  "он": [
+   "monosyllable"
+  ],
+  "она": [
+   "pos:NPRO"
+  ],
+  "они": [
+   "pos:NPRO"
+  ],
+  "оно": [
+   "pos:NPRO"
+  ],
+  "ось": [
+   "monosyllable"
+  ],
+  "от": [
+   "monosyllable"
+  ],
+  "парк": [
+   "monosyllable"
+  ],
+  "перед": [
+   "pos:PREP"
+  ],
+  "петь": [
+   "monosyllable"
+  ],
+  "пик": [
+   "monosyllable"
+  ],
+  "пить": [
+   "monosyllable"
+  ],
+  "план": [
+   "monosyllable"
+  ],
+  "пласт": [
+   "monosyllable"
+  ],
+  "плюс": [
+   "monosyllable"
+  ],
+  "по": [
+   "monosyllable"
+  ],
+  "под": [
+   "monosyllable"
+  ],
+  "пожалуйста": [
+   "pos:PRCL"
+  ],
+  "пол": [
+   "monosyllable"
+  ],
+  "помнится": [
+   "pos:CONJ"
+  ],
+  "после": [
+   "pos:PREP"
+  ],
+  "пост": [
+   "monosyllable"
+  ],
+  "правда": [
+   "pos:PRCL"
+  ],
+  "прежде": [
+   "pos:PREP"
+  ],
+  "приз": [
+   "monosyllable"
+  ],
+  "принт": [
+   "monosyllable"
+  ],
+  "про": [
+   "monosyllable"
+  ],
+  "прок": [
+   "monosyllable"
+  ],
+  "просто": [
+   "pos:PRCL"
+  ],
+  "против": [
+   "pos:PREP"
+  ],
+  "пункт": [
+   "monosyllable"
+  ],
+  "пуск": [
+   "monosyllable"
+  ],
+  "путь": [
+   "monosyllable"
+  ],
+  "пыль": [
+   "monosyllable"
+  ],
+  "пьём": [
+   "monosyllable"
+  ],
+  "пять": [
+   "monosyllable"
+  ],
+  "равно": [
+   "pos:CONJ"
+  ],
+  "рад": [
+   "monosyllable"
+  ],
+  "ради": [
+   "pos:PREP"
+  ],
+  "раз": [
+   "monosyllable"
+  ],
+  "ранг": [
+   "monosyllable"
+  ],
+  "рейс": [
+   "monosyllable"
+  ],
+  "рельс": [
+   "monosyllable"
+  ],
+  "речь": [
+   "monosyllable"
+  ],
+  "риск": [
+   "monosyllable"
+  ],
+  "ритм": [
+   "monosyllable"
+  ],
+  "род": [
+   "monosyllable"
+  ],
+  "роль": [
+   "monosyllable"
+  ],
+  "рост": [
+   "monosyllable"
+  ],
+  "ряд": [
+   "monosyllable"
+  ],
+  "с": [
+   "monosyllable"
+  ],
+  "сад": [
+   "monosyllable"
+  ],
+  "сайт": [
+   "monosyllable"
+  ],
+  "сам": [
+   "monosyllable"
+  ],
+  "самый": [
+   "aprop"
+  ],
+  "сбор": [
+   "monosyllable"
+  ],
+  "сброс": [
+   "monosyllable"
+  ],
+  "свет": [
+   "monosyllable"
+  ],
+  "своей": [
+   "aprop"
+  ],
+  "своему": [
+   "aprop"
+  ],
+  "свои": [
+   "aprop"
+  ],
+  "свой": [
+   "monosyllable"
+  ],
+  "свою": [
+   "aprop"
+  ],
+  "свыше": [
+   "pos:PREP"
+  ],
+  "связь": [
+   "monosyllable"
+  ],
+  "семь": [
+   "monosyllable"
+  ],
+  "сеть": [
+   "monosyllable"
+  ],
+  "скан": [
+   "monosyllable"
+  ],
+  "сквер": [
+   "monosyllable"
+  ],
+  "скетч": [
+   "monosyllable"
+  ],
+  "склад": [
+   "monosyllable"
+  ],
+  "скотч": [
+   "monosyllable"
+  ],
+  "слайд": [
+   "monosyllable"
+  ],
+  "след": [
+   "monosyllable"
+  ],
+  "слой": [
+   "monosyllable"
+  ],
+  "слот": [
+   "monosyllable"
+  ],
+  "слух": [
+   "monosyllable"
+  ],
+  "смен": [
+   "monosyllable"
+  ],
+  "смесь": [
+   "monosyllable"
+  ],
+  "смех": [
+   "monosyllable"
+  ],
+  "смог": [
+   "monosyllable"
+  ],
+  "смс": [
+   "monosyllable"
+  ],
+  "смысл": [
+   "monosyllable"
+  ],
+  "снег": [
+   "monosyllable"
+  ],
+  "снять": [
+   "monosyllable"
+  ],
+  "собой": [
+   "pos:NPRO"
+  ],
+  "согласно": [
+   "pos:PREP"
+  ],
+  "сок": [
+   "monosyllable"
+  ],
+  "соль": [
+   "monosyllable"
+  ],
+  "сон": [
+   "monosyllable"
+  ],
+  "спад": [
+   "monosyllable"
+  ],
+  "спасибо": [
+   "pos:INTJ"
+  ],
+  "спать": [
+   "monosyllable"
+  ],
+  "спесь": [
+   "monosyllable"
+  ],
+  "спит": [
+   "monosyllable"
+  ],
+  "сплав": [
+   "monosyllable"
+  ],
+  "сплю": [
+   "monosyllable"
+  ],
+  "спор": [
+   "monosyllable"
+  ],
+  "спрос": [
+   "monosyllable"
+  ],
+  "срок": [
+   "monosyllable"
+  ],
+  "срыв": [
+   "monosyllable"
+  ],
+  "ста": [
+   "monosyllable"
+  ],
+  "стаж": [
+   "monosyllable"
+  ],
+  "стал": [
+   "monosyllable"
+  ],
+  "стиль": [
+   "monosyllable"
+  ],
+  "стол": [
+   "monosyllable"
+  ],
+  "страсть": [
+   "monosyllable"
+  ],
+  "страх": [
+   "monosyllable"
+  ],
+  "стресс": [
+   "monosyllable"
+  ],
+  "стрим": [
+   "monosyllable"
+  ],
+  "стук": [
+   "monosyllable"
+  ],
+  "стул": [
+   "monosyllable"
+  ],
+  "стыд": [
+   "monosyllable"
+  ],
+  "стык": [
+   "monosyllable"
+  ],
+  "суд": [
+   "monosyllable"
+  ],
+  "суп": [
+   "monosyllable"
+  ],
+  "суть": [
+   "monosyllable"
+  ],
+  "счет": [
+   "monosyllable"
+  ],
+  "счёт": [
+   "monosyllable"
+  ],
+  "съезд": [
+   "monosyllable"
+  ],
+  "сын": [
+   "monosyllable"
+  ],
+  "сыр": [
+   "monosyllable"
+  ],
+  "так": [
+   "monosyllable"
+  ],
+  "такие": [
+   "aprop"
+  ],
+  "такими": [
+   "aprop"
+  ],
+  "такого": [
+   "aprop"
+  ],
+  "такт": [
+   "monosyllable"
+  ],
+  "там": [
+   "monosyllable"
+  ],
+  "твои": [
+   "aprop"
+  ],
+  "твой": [
+   "monosyllable"
+  ],
+  "твоё": [
+   "aprop"
+  ],
+  "те": [
+   "monosyllable"
+  ],
+  "тебя": [
+   "pos:NPRO"
+  ],
+  "текст": [
+   "monosyllable"
+  ],
+  "тем": [
+   "monosyllable"
+  ],
+  "темп": [
+   "monosyllable"
+  ],
+  "тень": [
+   "monosyllable"
+  ],
+  "тест": [
+   "monosyllable"
+  ],
+  "течь": [
+   "monosyllable"
+  ],
+  "тип": [
+   "monosyllable"
+  ],
+  "ткань": [
+   "monosyllable"
+  ],
+  "то": [
+   "monosyllable"
+  ],
+  "того": [
+   "aprop"
+  ],
+  "той": [
+   "monosyllable"
+  ],
+  "том": [
+   "monosyllable"
+  ],
+  "тон": [
+   "monosyllable"
+  ],
+  "торт": [
+   "monosyllable"
+  ],
+  "тост": [
+   "monosyllable"
+  ],
+  "тот": [
+   "monosyllable"
+  ],
+  "трап": [
+   "monosyllable"
+  ],
+  "тренд": [
+   "monosyllable"
+  ],
+  "треть": [
+   "monosyllable"
+  ],
+  "три": [
+   "monosyllable"
+  ],
+  "труд": [
+   "monosyllable"
+  ],
+  "трюк": [
+   "monosyllable"
+  ],
+  "ту": [
+   "monosyllable"
+  ],
+  "ты": [
+   "monosyllable"
+  ],
+  "тыл": [
+   "monosyllable"
+  ],
+  "тьма": [
+   "monosyllable"
+  ],
+  "у": [
+   "monosyllable"
+  ],
+  "файл": [
+   "monosyllable"
+  ],
+  "факс": [
+   "monosyllable"
+  ],
+  "факт": [
+   "monosyllable"
+  ],
+  "фальшь": [
+   "monosyllable"
+  ],
+  "фейк": [
+   "monosyllable"
+  ],
+  "фен": [
+   "monosyllable"
+  ],
+  "фильм": [
+   "monosyllable"
+  ],
+  "фильтр": [
+   "monosyllable"
+  ],
+  "фонд": [
+   "monosyllable"
+  ],
+  "хлеб": [
+   "monosyllable"
+  ],
+  "ход": [
+   "monosyllable"
+  ],
+  "цвет": [
+   "monosyllable"
+  ],
+  "цель": [
+   "monosyllable"
+  ],
+  "цен": [
+   "monosyllable"
+  ],
+  "центр": [
+   "monosyllable"
+  ],
+  "цепь": [
+   "monosyllable"
+  ],
+  "цех": [
+   "monosyllable"
+  ],
+  "чай": [
+   "monosyllable"
+  ],
+  "час": [
+   "monosyllable"
+  ],
+  "часть": [
+   "monosyllable"
+  ],
+  "чего": [
+   "pos:NPRO"
+  ],
+  "чек": [
+   "monosyllable"
+  ],
+  "чем": [
+   "monosyllable"
+  ],
+  "через": [
+   "pos:PREP"
+  ],
+  "честь": [
+   "monosyllable"
+  ],
+  "что": [
+   "monosyllable"
+  ],
+  "чтобы": [
+   "pos:CONJ"
+  ],
+  "чуть": [
+   "monosyllable"
+  ],
+  "чушь": [
+   "monosyllable"
+  ],
+  "шаг": [
+   "monosyllable"
+  ],
+  "шанс": [
+   "monosyllable"
+  ],
+  "шар": [
+   "monosyllable"
+  ],
+  "шарф": [
+   "monosyllable"
+  ],
+  "шесть": [
+   "monosyllable"
+  ],
+  "шить": [
+   "monosyllable"
+  ],
+  "шифр": [
+   "monosyllable"
+  ],
+  "шкаф": [
+   "monosyllable"
+  ],
+  "шла": [
+   "monosyllable"
+  ],
+  "шланг": [
+   "monosyllable"
+  ],
+  "шлем": [
+   "monosyllable"
+  ],
+  "шнур": [
+   "monosyllable"
+  ],
+  "шов": [
+   "monosyllable"
+  ],
+  "шрифт": [
+   "monosyllable"
+  ],
+  "штамп": [
+   "monosyllable"
+  ],
+  "штат": [
+   "monosyllable"
+  ],
+  "штраф": [
+   "monosyllable"
+  ],
+  "штрих": [
+   "monosyllable"
+  ],
+  "шум": [
+   "monosyllable"
+  ],
+  "щель": [
+   "monosyllable"
+  ],
+  "эта": [
+   "aprop"
+  ],
+  "этими": [
+   "aprop"
+  ],
+  "это": [
+   "pos:PRCL"
+  ],
+  "этого": [
+   "pos:NPRO"
+  ],
+  "этой": [
+   "aprop"
+  ],
+  "этом": [
+   "pos:NPRO"
+  ],
+  "этот": [
+   "aprop"
+  ],
+  "эту": [
+   "aprop"
+  ],
+  "я": [
+   "monosyllable"
+  ]
+ },
+ "fragments": [],
+ "parse_fail": []
+}

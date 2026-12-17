@@ -1,0 +1,153 @@
+{
+ "old_voice_rows": 5897,
+ "row_tier_counts": {
+  "dict-known-risk": 3390,
+  "whitelisted-only": 220,
+  "mark-verified": 1493,
+  "citation-tier": 793,
+  "mark-table-mismatch": 1
+ },
+ "token_tier_counts": {
+  "dict-known": 5411,
+  "whitelisted": 804,
+  "mark-verified": 1835,
+  "citation-tier": 1370,
+  "mark-verified-trivial": 16,
+  "mark-table-mismatch": 1
+ },
+ "unique_miss_forms": 1083,
+ "total_miss_token_instances": 1370,
+ "citation_tier_rows": 793,
+ "mark_mismatch_instances": 1,
+ "mark_mismatch_rows": 1,
+ "whitelist_size": 455,
+ "fragment_forms": 0,
+ "fragment_top": [],
+ "dict_known_by_screen": {
+  "B-piper": 264,
+  "A-qwen3": 5144,
+  "C-silero": 3
+ },
+ "top_miss_forms": [
+  [
+   "сказал",
+   8
+  ],
+  [
+   "рассказал",
+   7
+  ],
+  [
+   "города",
+   7
+  ],
+  [
+   "часто",
+   6
+  ],
+  [
+   "входа",
+   6
+  ],
+  [
+   "смеялись",
+   6
+  ],
+  [
+   "столе",
+   5
+  ],
+  [
+   "работе",
+   5
+  ],
+  [
+   "письма",
+   5
+  ],
+  [
+   "нашёл",
+   5
+  ],
+  [
+   "пришли",
+   5
+  ],
+  [
+   "пришлось",
+   5
+  ],
+  [
+   "быстрее",
+   4
+  ],
+  [
+   "медленно",
+   4
+  ],
+  [
+   "полке",
+   4
+  ],
+  [
+   "доме",
+   4
+  ],
+  [
+   "предложил",
+   4
+  ],
+  [
+   "карте",
+   4
+  ],
+  [
+   "оказался",
+   4
+  ],
+  [
+   "минут",
+   4
+  ],
+  [
+   "пришло",
+   4
+  ],
+  [
+   "оказалась",
+   4
+  ],
+  [
+   "документы",
+   4
+  ],
+  [
+   "быстро",
+   3
+  ],
+  [
+   "длиннее",
+   3
+  ],
+  [
+   "дороже",
+   3
+  ],
+  [
+   "свидания",
+   3
+  ],
+  [
+   "получилось",
+   3
+  ],
+  [
+   "случилось",
+   3
+  ],
+  [
+   "рождения",
+   3
+  ]
+ ]
+}

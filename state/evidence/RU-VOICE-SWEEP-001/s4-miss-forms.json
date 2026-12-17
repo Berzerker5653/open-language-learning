@@ -1,0 +1,6790 @@
+{
+ "unique_miss_forms": 1083,
+ "forms": {
+  "сказал": {
+   "count": 8,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u004",
+    "ru.sent.b1.j2",
+    "ru.sent.b1.kluch-ot-dachi.u003",
+    "ru.sent.b1.kluch-ot-dachi.u004",
+    "ru.sent.b1.noch-v-poezde.u002",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u008",
+    "ru.sent.b2.spor-o-budushchem.u004",
+    "ru.sent.sup.travel.04"
+   ]
+  },
+  "рассказал": {
+   "count": 7,
+   "rows": [
+    "ru.lex.narration.rasskazal",
+    "ru.sent.b1.kluch-ot-dachi.u008",
+    "ru.sent.b1.noch-v-poezde.u003",
+    "ru.sent.b1.noch-v-poezde.u005",
+    "ru.sent.b1.u217",
+    "ru.sent.sup2.mem.05",
+    "ru.sent.sup3.sp06.05"
+   ]
+  },
+  "города": {
+   "count": 7,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u007",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001",
+    "ru.sent.b2.gorod-bez-karty.u003",
+    "ru.sent.b2.gorod-bez-karty.u007",
+    "ru.sent.sup.problems.07",
+    "ru.sent.sup3.travel6.02",
+    "ru.sent.sup3.travel6.07"
+   ]
+  },
+  "часто": {
+   "count": 6,
+   "rows": [
+    "ru.lex.pastevents.chasto",
+    "ru.lex.routines.chasto",
+    "ru.sent.b1.noch-v-poezde.u008",
+    "ru.sent.sup2.mem.01",
+    "ru.sent.sup2.mem.07",
+    "ru.sent.sup3.pevents.04"
+   ]
+  },
+  "входа": {
+   "count": 6,
+   "rows": [
+    "ru.sent.a1.shapka-v-parke.u004",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u002",
+    "ru.sent.sup.social.11",
+    "ru.sent.sup3.travel5.05",
+    "ru.sent.sup3.travel6.06",
+    "ru.sent.sup4.trv03.05"
+   ]
+  },
+  "смеялись": {
+   "count": 6,
+   "rows": [
+    "ru.sent.a2.rybalka-zimoy.u003",
+    "ru.sent.b1.internet-v-derevne.u002",
+    "ru.sent.b2.gorod-bez-karty.u002",
+    "ru.sent.b2.perevodchik-vse-pereputal.u003",
+    "ru.sent.b2.perevodchik-vse-pereputal.u006",
+    "ru.sent.b2.spor-o-budushchem.u008"
+   ]
+  },
+  "столе": {
+   "count": 5,
+   "rows": [
+    "ru.sent.a1.kot-doma.u003",
+    "ru.sent.a1.podarok-dlya-mamy.u004",
+    "ru.sent.sup.cook.11",
+    "ru.sent.sup3.jpast1.05",
+    "ru.sent.sup3.sp06.06"
+   ]
+  },
+  "работе": {
+   "count": 5,
+   "rows": [
+    "ru.sent.a2.j3",
+    "ru.sent.sup.health.05",
+    "ru.sent.sup.work.10",
+    "ru.sent.sup2.feelings1.05",
+    "ru.sent.sup3.sp06.01"
+   ]
+  },
+  "письма": {
+   "count": 5,
+   "rows": [
+    "ru.sent.a2.j3",
+    "ru.sent.a2.rybalka-zimoy.u005",
+    "ru.sent.b1.noch-v-poezde.u006",
+    "ru.sent.b1.pismo-ne-temu.u003",
+    "ru.sent.b2.j3"
+   ]
+  },
+  "нашёл": {
+   "count": 5,
+   "rows": [
+    "ru.sent.a2.telefon-v-taksi.u004",
+    "ru.sent.a2.telefon-v-taksi.u006",
+    "ru.sent.b1.kluch-ot-dachi.u001",
+    "ru.sent.b1.pismo-ne-temu.u006",
+    "ru.sent.sup2.mem.06"
+   ]
+  },
+  "пришли": {
+   "count": 5,
+   "rows": [
+    "ru.sent.a2.u115",
+    "ru.sent.b1.kluch-ot-dachi.u006",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u004",
+    "ru.sent.b2.perevodchik-vse-pereputal.u007",
+    "ru.sent.sup.work.06"
+   ]
+  },
+  "пришлось": {
+   "count": 5,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u006",
+    "ru.sent.sup.past.10",
+    "ru.sent.sup.services.02",
+    "ru.sent.sup.social.07",
+    "ru.sent.sup3.sp06.01"
+   ]
+  },
+  "быстрее": {
+   "count": 4,
+   "rows": [
+    "ru.lex.comparisons.bystree",
+    "ru.sent.a2.u172",
+    "ru.sent.b1.noch-v-poezde.u002",
+    "ru.sent.b2.spor-o-budushchem.u002"
+   ]
+  },
+  "медленно": {
+   "count": 4,
+   "rows": [
+    "ru.lex.comparisons.medlenno",
+    "ru.sent.sup.cook.02",
+    "ru.sent.sup.services.01",
+    "ru.sent.sup2.route.03"
+   ]
+  },
+  "полке": {
+   "count": 4,
+   "rows": [
+    "ru.sent.a1.kot-doma.u003",
+    "ru.sent.a1.podarok-dlya-mamy.u004",
+    "ru.sent.sup2.luggage.03",
+    "ru.sent.sup4.instr9.04"
+   ]
+  },
+  "доме": {
+   "count": 4,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u007",
+    "ru.sent.b1.kluch-ot-dachi.u002",
+    "ru.sent.b1.kluch-ot-dachi.u007",
+    "ru.sent.sup.problems.04"
+   ]
+  },
+  "предложил": {
+   "count": 4,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u005",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u005",
+    "ru.sent.b2.spor-o-budushchem.u007",
+    "ru.sent.sup2.plans.07"
+   ]
+  },
+  "карте": {
+   "count": 4,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u001",
+    "ru.sent.b2.gorod-bez-karty.u002",
+    "ru.sent.b2.gorod-bez-karty.u004",
+    "ru.sent.b2.gorod-bez-karty.u006"
+   ]
+  },
+  "оказался": {
+   "count": 4,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u006",
+    "ru.sent.sup.health.10",
+    "ru.sent.sup.travel.06",
+    "ru.sent.sup.work.11"
+   ]
+  },
+  "минут": {
+   "count": 4,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u008",
+    "ru.sent.sup.cook.08",
+    "ru.sent.sup.social.11",
+    "ru.sent.sup.travel.05"
+   ]
+  },
+  "пришло": {
+   "count": 4,
+   "rows": [
+    "ru.sent.sup.messages.01",
+    "ru.sent.sup.social.01",
+    "ru.sent.sup2.feelings1.03",
+    "ru.sent.sup2.feelings2.02"
+   ]
+  },
+  "оказалась": {
+   "count": 4,
+   "rows": [
+    "ru.sent.sup.services.05",
+    "ru.sent.sup.travel.03",
+    "ru.sent.sup3.travel5.01",
+    "ru.sent.sup3.travel5.03"
+   ]
+  },
+  "документы": {
+   "count": 4,
+   "rows": [
+    "ru.sent.sup.travel.08",
+    "ru.sent.sup2.docs.03",
+    "ru.sent.sup3.jpast2.08",
+    "ru.sent.sup4.ws09.06"
+   ]
+  },
+  "быстро": {
+   "count": 3,
+   "rows": [
+    "ru.lex.comparisons.bystro",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u004",
+    "ru.sent.sup.travel.09"
+   ]
+  },
+  "длиннее": {
+   "count": 3,
+   "rows": [
+    "ru.lex.comparisons.dlinnee",
+    "ru.sent.a2.u173",
+    "ru.sent.sup.travel.06"
+   ]
+  },
+  "дороже": {
+   "count": 3,
+   "rows": [
+    "ru.lex.comparisons.dorozhe",
+    "ru.sent.a2.u175",
+    "ru.sent.sup.problems.08"
+   ]
+  },
+  "свидания": {
+   "count": 3,
+   "rows": [
+    "ru.lex.greetings.do-svidaniya",
+    "ru.sent.b1.noch-v-poezde.u007",
+    "ru.sent.on-ramp.farewell"
+   ]
+  },
+  "получилось": {
+   "count": 3,
+   "rows": [
+    "ru.lex.narration.poluchilos",
+    "ru.sent.b1.u212",
+    "ru.sent.sup2.plans.05"
+   ]
+  },
+  "случилось": {
+   "count": 3,
+   "rows": [
+    "ru.lex.narration.sluchilos",
+    "ru.sent.b1.u210",
+    "ru.sent.b1.u211"
+   ]
+  },
+  "рождения": {
+   "count": 3,
+   "rows": [
+    "ru.lex.personal.data-rozhdeniya",
+    "ru.lex.timeplans.den-rozhdeniya",
+    "ru.sent.sup.social.02"
+   ]
+  },
+  "зовут": {
+   "count": 3,
+   "rows": [
+    "ru.lex.personal.kak-vas-zovut",
+    "ru.lex.personal.menya-zovut",
+    "ru.sent.cp.p02"
+   ]
+  },
+  "комнате": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a1.kot-doma.u002",
+    "ru.sent.cp.p14",
+    "ru.sent.sup2.jpast2.07"
+   ]
+  },
+  "пришёл": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.avtobus-ne-prishol.u002",
+    "ru.sent.a2.avtobus-ne-prishol.u007",
+    "ru.sent.sup.social.04"
+   ]
+  },
+  "театре": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.j1",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u001",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u002"
+   ]
+  },
+  "писала": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.j3",
+    "ru.sent.a2.u113",
+    "ru.sent.b1.noch-v-poezde.u006"
+   ]
+  },
+  "ехали": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.rybalka-zimoy.u001",
+    "ru.sent.b1.kluch-ot-dachi.u005",
+    "ru.sent.sup.travel.02"
+   ]
+  },
+  "соседа": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.sosed-s-gitarioy.u002",
+    "ru.sent.a2.sosed-s-gitarioy.u004",
+    "ru.sent.b1.noch-v-poezde.u001"
+   ]
+  },
+  "принёс": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.telefon-v-taksi.u005",
+    "ru.sent.sup.travel.04",
+    "ru.sent.sup4.ws09.06"
+   ]
+  },
+  "гуляли": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.u111",
+    "ru.sent.sup.past.03",
+    "ru.sent.sup2.jpast1.02"
+   ]
+  },
+  "приехал": {
+   "count": 3,
+   "rows": [
+    "ru.sent.a2.u114",
+    "ru.sent.b1.internet-v-derevne.u007",
+    "ru.sent.b1.pismo-ne-temu.u006"
+   ]
+  },
+  "антенну": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u003",
+    "ru.sent.b1.internet-v-derevne.u004",
+    "ru.sent.b1.internet-v-derevne.u005"
+   ]
+  },
+  "придёт": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u004",
+    "ru.sent.b1.j2",
+    "ru.sent.sup.problems.01"
+   ]
+  },
+  "знаю": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u007",
+    "ru.sent.b1.pismo-ne-temu.u007",
+    "ru.sent.sup.services.07"
+   ]
+  },
+  "пишу": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.j1",
+    "ru.sent.b1.pismo-ne-temu.u005",
+    "ru.sent.cp.p13"
+   ]
+  },
+  "работает": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.j1",
+    "ru.sent.b2.gorod-bez-karty.u003",
+    "ru.sent.sup.problems.12"
+   ]
+  },
+  "написал": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.j3",
+    "ru.sent.b1.pismo-ne-temu.u002",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u008"
+   ]
+  },
+  "купил": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u001",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u006",
+    "ru.sent.cp.p33"
+   ]
+  },
+  "историю": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u008",
+    "ru.sent.b1.noch-v-poezde.u002",
+    "ru.sent.sup3.sp06.05"
+   ]
+  },
+  "работу": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u003",
+    "ru.sent.sup2.jpast1.06",
+    "ru.sent.sup3.jpast2.06"
+   ]
+  },
+  "ошибку": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u004",
+    "ru.sent.b2.j1",
+    "ru.sent.b2.perevodchik-vse-pereputal.u003"
+   ]
+  },
+  "встретились": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u006",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u002",
+    "ru.sent.sup3.travel5.05"
+   ]
+  },
+  "плохая": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b1.u222",
+    "ru.sent.sup.past.12",
+    "ru.sent.sup2.feelings1.02"
+   ]
+  },
+  "картину": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u006",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u007"
+   ]
+  },
+  "начала": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u004",
+    "ru.sent.sup.cook.11",
+    "ru.sent.sup3.jpast1.07"
+   ]
+  },
+  "идёт": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u006",
+    "ru.sent.cp.p22",
+    "ru.sent.sup4.srv04.06"
+   ]
+  },
+  "начал": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u008",
+    "ru.sent.b2.perevodchik-vse-pereputal.u005",
+    "ru.sent.sup3.jpast2.03"
+   ]
+  },
+  "работал": {
+   "count": 3,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u007",
+    "ru.sent.sup.work.08",
+    "ru.sent.sup2.jpast1.04"
+   ]
+  },
+  "кухне": {
+   "count": 3,
+   "rows": [
+    "ru.sent.cp.p09",
+    "ru.sent.sup.health.10",
+    "ru.sent.sup3.jpast1.07"
+   ]
+  },
+  "стало": {
+   "count": 3,
+   "rows": [
+    "ru.sent.sup.health.03",
+    "ru.sent.sup.past.07",
+    "ru.sent.sup.social.09"
+   ]
+  },
+  "вокзала": {
+   "count": 3,
+   "rows": [
+    "ru.sent.sup.past.05",
+    "ru.sent.sup2.route.02",
+    "ru.sent.sup2.transport.07"
+   ]
+  },
+  "субботу": {
+   "count": 3,
+   "rows": [
+    "ru.sent.sup.problems.11",
+    "ru.sent.sup.social.07",
+    "ru.sent.sup4.sp09.02"
+   ]
+  },
+  "прошёл": {
+   "count": 3,
+   "rows": [
+    "ru.sent.sup.travel.09",
+    "ru.sent.sup2.feelings1.03",
+    "ru.sent.sup3.pevents.03"
+   ]
+  },
+  "новую": {
+   "count": 3,
+   "rows": [
+    "ru.sent.sup.work.06",
+    "ru.sent.sup3.jpast1.03",
+    "ru.sent.sup4.ps09.02"
+   ]
+  },
+  "решили": {
+   "count": 3,
+   "rows": [
+    "ru.sent.sup2.plans.05",
+    "ru.sent.sup3.sp06.02",
+    "ru.sent.sup3.sp06.07"
+   ]
+  },
+  "стоял": {
+   "count": 3,
+   "rows": [
+    "ru.sent.sup3.travel6.08",
+    "ru.sent.sup4.instr9.04",
+    "ru.sent.sup4.srv04.02"
+   ]
+  },
+  "учёт": {
+   "count": 2,
+   "rows": [
+    "ru.lex.argue2.uchyot",
+    "ru.sent.b2.u427"
+   ]
+  },
+  "вёрстка": {
+   "count": 2,
+   "rows": [
+    "ru.lex.argue3.vjorstka",
+    "ru.sent.b2.u435"
+   ]
+  },
+  "самолет": {
+   "count": 2,
+   "rows": [
+    "ru.lex.city.samol",
+    "ru.lex.travel.samolyot"
+   ]
+  },
+  "читайте": {
+   "count": 2,
+   "rows": [
+    "ru.lex.classroom.chitayte",
+    "ru.sent.on-ramp.read-please"
+   ]
+  },
+  "повторите": {
+   "count": 2,
+   "rows": [
+    "ru.lex.classroom.povtorite",
+    "ru.sent.on-ramp.repeat-please"
+   ]
+  },
+  "спокойнее": {
+   "count": 2,
+   "rows": [
+    "ru.lex.comparisons.spokoinee",
+    "ru.sent.a2.u177"
+   ]
+  },
+  "важнее": {
+   "count": 2,
+   "rows": [
+    "ru.lex.comparisons.vazhnee",
+    "ru.sent.sup.health.12"
+   ]
+  },
+  "лейтмотив": {
+   "count": 2,
+   "rows": [
+    "ru.lex.cult.leitmotiv",
+    "ru.sent.b2.u739"
+   ]
+  },
+  "потомки": {
+   "count": 2,
+   "rows": [
+    "ru.lex.cult.potomki",
+    "ru.sent.b2.u741"
+   ]
+  },
+  "нравится": {
+   "count": 2,
+   "rows": [
+    "ru.lex.family.nravitsya",
+    "ru.sent.sup.past.04"
+   ]
+  },
+  "похоже": {
+   "count": 2,
+   "rows": [
+    "ru.lex.feelings.pohozhe",
+    "ru.sent.sup.problems.06"
+   ]
+  },
+  "упрёк": {
+   "count": 2,
+   "rows": [
+    "ru.lex.feelings.uprek",
+    "ru.sent.b1.u304"
+   ]
+  },
+  "получится": {
+   "count": 2,
+   "rows": [
+    "ru.lex.future.poluchitsya",
+    "ru.sent.sup.cook.12"
+   ]
+  },
+  "доброе": {
+   "count": 2,
+   "rows": [
+    "ru.lex.greetings.dobroe-utro",
+    "ru.sent.a1.kot-doma.u006"
+   ]
+  },
+  "счётчик": {
+   "count": 2,
+   "rows": [
+    "ru.lex.housing.schetchik",
+    "ru.sent.sup.problems.06"
+   ]
+  },
+  "готово": {
+   "count": 2,
+   "rows": [
+    "ru.lex.instructions.gotovo",
+    "ru.sent.a2.u188"
+   ]
+  },
+  "аккаунт": {
+   "count": 2,
+   "rows": [
+    "ru.lex.media.akkaunt",
+    "ru.sent.b1.u320"
+   ]
+  },
+  "подкаст": {
+   "count": 2,
+   "rows": [
+    "ru.lex.media.podkast",
+    "ru.sent.b1.u328"
+   ]
+  },
+  "испугался": {
+   "count": 2,
+   "rows": [
+    "ru.lex.narration.ispugaltsya",
+    "ru.sent.b2.gorod-bez-karty.u006"
+   ]
+  },
+  "неожиданно": {
+   "count": 2,
+   "rows": [
+    "ru.lex.narration.neozhidanno",
+    "ru.sent.b1.u211"
+   ]
+  },
+  "обрадовался": {
+   "count": 2,
+   "rows": [
+    "ru.lex.narration.obradovalsya",
+    "ru.sent.b1.u216"
+   ]
+  },
+  "оказалось": {
+   "count": 2,
+   "rows": [
+    "ru.lex.narration.okazalos",
+    "ru.sent.b2.perevodchik-vse-pereputal.u008"
+   ]
+  },
+  "ответил": {
+   "count": 2,
+   "rows": [
+    "ru.lex.narration.otvetil",
+    "ru.sent.sup.messages.04"
+   ]
+  },
+  "показал": {
+   "count": 2,
+   "rows": [
+    "ru.lex.narration.pokazal",
+    "ru.sent.b2.gorod-bez-karty.u006"
+   ]
+  },
+  "взаимопонимание": {
+   "count": 2,
+   "rows": [
+    "ru.lex.neg.vzaimoponimanie",
+    "ru.sent.b2.u648"
+   ]
+  },
+  "выходные": {
+   "count": 2,
+   "rows": [
+    "ru.lex.pastevents.vyhodnye",
+    "ru.lex.routines.vykhodnye"
+   ]
+  },
+  "апостиль": {
+   "count": 2,
+   "rows": [
+    "ru.lex.prof.apostil",
+    "ru.sent.b2.u577"
+   ]
+  },
+  "фриланс": {
+   "count": 2,
+   "rows": [
+    "ru.lex.prof.frilans",
+    "ru.sent.b2.u605"
+   ]
+  },
+  "коворкинг": {
+   "count": 2,
+   "rows": [
+    "ru.lex.prof.kovorking",
+    "ru.sent.b2.u609"
+   ]
+  },
+  "рекрутинг": {
+   "count": 2,
+   "rows": [
+    "ru.lex.prof.rekruting",
+    "ru.sent.b2.u607"
+   ]
+  },
+  "маршрутизатор": {
+   "count": 2,
+   "rows": [
+    "ru.lex.sci.marshrutizator",
+    "ru.sent.b2.u705"
+   ]
+  },
+  "шифрование": {
+   "count": 2,
+   "rows": [
+    "ru.lex.sci.shifrovanie",
+    "ru.sent.b2.u706"
+   ]
+  },
+  "валидность": {
+   "count": 2,
+   "rows": [
+    "ru.lex.sci.validnost",
+    "ru.sent.b2.u691"
+   ]
+  },
+  "выбросы": {
+   "count": 2,
+   "rows": [
+    "ru.lex.sci.vybrosy",
+    "ru.sent.b2.u698"
+   ]
+  },
+  "децентрализация": {
+   "count": 2,
+   "rows": [
+    "ru.lex.soc.decentralizaciya",
+    "ru.sent.b2.u664"
+   ]
+  },
+  "фактология": {
+   "count": 2,
+   "rows": [
+    "ru.lex.soc.faktologiya",
+    "ru.sent.b2.u688"
+   ]
+  },
+  "госслужащий": {
+   "count": 2,
+   "rows": [
+    "ru.lex.soc.gossluzhashchiy",
+    "ru.sent.b2.u653"
+   ]
+  },
+  "госуслуга": {
+   "count": 2,
+   "rows": [
+    "ru.lex.soc.gosusluga",
+    "ru.sent.b2.u650"
+   ]
+  },
+  "оцифровка": {
+   "count": 2,
+   "rows": [
+    "ru.lex.soc.otsifrovka",
+    "ru.sent.b2.u658"
+   ]
+  },
+  "профицит": {
+   "count": 2,
+   "rows": [
+    "ru.lex.soc.profcit",
+    "ru.sent.b2.u666"
+   ]
+  },
+  "урезание": {
+   "count": 2,
+   "rows": [
+    "ru.lex.soc.urezanie",
+    "ru.sent.b2.u662"
+   ]
+  },
+  "давай": {
+   "count": 2,
+   "rows": [
+    "ru.lex.socialplans.davay",
+    "ru.sent.a2.sosed-s-gitarioy.u004"
+   ]
+  },
+  "давайте": {
+   "count": 2,
+   "rows": [
+    "ru.lex.socialplans.davay2",
+    "ru.sent.b1.noch-v-poezde.u002"
+   ]
+  },
+  "ярко": {
+   "count": 2,
+   "rows": [
+    "ru.lex.stories202611.yarko",
+    "ru.sent.cp.p21"
+   ]
+  },
+  "инфографика": {
+   "count": 2,
+   "rows": [
+    "ru.lex.study2.infografika",
+    "ru.sent.b2.u541"
+   ]
+  },
+  "объём": {
+   "count": 2,
+   "rows": [
+    "ru.lex.summary2.obem",
+    "ru.sent.b1.u362"
+   ]
+  },
+  "кровати": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a1.kot-doma.u002",
+    "ru.sent.a1.moy-den.u002"
+   ]
+  },
+  "ребёнок": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a1.shapka-v-parke.u002",
+    "ru.sent.a1.u032"
+   ]
+  },
+  "школы": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a1.u028",
+    "ru.sent.sup3.pevents.06"
+   ]
+  },
+  "читаю": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a1.u050",
+    "ru.sent.sup.work.04"
+   ]
+  },
+  "писал": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a2.avtobus-ne-prishol.u006",
+    "ru.sent.b1.pismo-ne-temu.u003"
+   ]
+  },
+  "прошлом": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a2.j2",
+    "ru.sent.sup3.travel6.03"
+   ]
+  },
+  "ждали": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a2.rybalka-zimoy.u002",
+    "ru.sent.b1.u220"
+   ]
+  },
+  "приём": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a2.u143",
+    "ru.sent.sup.health.11"
+   ]
+  },
+  "отдыхаю": {
+   "count": 2,
+   "rows": [
+    "ru.sent.a2.u178",
+    "ru.sent.sup2.jpast1.03"
+   ]
+  },
+  "деревне": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u002",
+    "ru.sent.sup.past.06"
+   ]
+  },
+  "увидел": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u003",
+    "ru.sent.sup.messages.10"
+   ]
+  },
+  "подумал": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u005",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u005"
+   ]
+  },
+  "улицу": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u005",
+    "ru.sent.sup2.transport.04"
+   ]
+  },
+  "живёт": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u007",
+    "ru.sent.b1.pismo-ne-temu.u002"
+   ]
+  },
+  "старую": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u001",
+    "ru.sent.sup2.mem.06"
+   ]
+  },
+  "куртку": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u001",
+    "ru.sent.b1.kluch-ot-dachi.u008"
+   ]
+  },
+  "кармане": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u001",
+    "ru.sent.sup4.ws09.01"
+   ]
+  },
+  "рекой": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u003",
+    "ru.sent.b1.kluch-ot-dachi.u004"
+   ]
+  },
+  "продавцу": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u004",
+    "ru.sent.b2.aukcion-odnoy-kartiny.u007"
+   ]
+  },
+  "купили": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u008",
+    "ru.sent.sup.social.02"
+   ]
+  },
+  "ехала": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u001",
+    "ru.sent.b1.noch-v-poezde.u008"
+   ]
+  },
+  "сказали": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u007",
+    "ru.sent.sup.problems.09"
+   ]
+  },
+  "друзьями": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u007",
+    "ru.sent.sup3.pevents.01"
+   ]
+  },
+  "спорили": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u002",
+    "ru.sent.b2.spor-o-budushchem.u001"
+   ]
+  },
+  "билета": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u001",
+    "ru.sent.sup.services.11"
+   ]
+  },
+  "оказались": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u001",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u008"
+   ]
+  },
+  "получила": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u004",
+    "ru.sent.sup2.mem.02"
+   ]
+  },
+  "месте": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u005",
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u005"
+   ]
+  },
+  "закрыл": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u008",
+    "ru.sent.sup.work.10"
+   ]
+  },
+  "приезжает": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u001",
+    "ru.sent.b2.gorod-bez-karty.u008"
+   ]
+  },
+  "неделю": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u001",
+    "ru.sent.sup4.wb05.03"
+   ]
+  },
+  "едет": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u008",
+    "ru.sent.sup2.route.03"
+   ]
+  },
+  "сверьте": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.j2",
+    "ru.sent.b2.j3"
+   ]
+  },
+  "ягоды": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u002",
+    "ru.sent.b2.perevodchik-vse-pereputal.u008"
+   ]
+  },
+  "концу": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u006",
+    "ru.sent.sup.past.07"
+   ]
+  },
+  "доклада": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u006",
+    "ru.sent.b2.perevodchik-vse-pereputal.u007"
+   ]
+  },
+  "громче": {
+   "count": 2,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u006",
+    "ru.sent.b2.spor-o-budushchem.u005"
+   ]
+  },
+  "интересную": {
+   "count": 2,
+   "rows": [
+    "ru.sent.cp.p15",
+    "ru.sent.sup3.sp06.05"
+   ]
+  },
+  "окном": {
+   "count": 2,
+   "rows": [
+    "ru.sent.cp.p23",
+    "ru.sent.sup.travel.03"
+   ]
+  },
+  "бывает": {
+   "count": 2,
+   "rows": [
+    "ru.sent.cp.p24",
+    "ru.sent.sup3.pevents.04"
+   ]
+  },
+  "тихо": {
+   "count": 2,
+   "rows": [
+    "ru.sent.cp.p26",
+    "ru.sent.sup.past.10"
+   ]
+  },
+  "пирогом": {
+   "count": 2,
+   "rows": [
+    "ru.sent.cp.p40",
+    "ru.sent.sup3.sp06.07"
+   ]
+  },
+  "гостей": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.compare.08",
+    "ru.sent.sup3.sp06.06"
+   ]
+  },
+  "действует": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.compare.09",
+    "ru.sent.sup.problems.10"
+   ]
+  },
+  "показывает": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.compare.12",
+    "ru.sent.sup.cook.08"
+   ]
+  },
+  "прошла": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.health.01",
+    "ru.sent.sup3.pevents.08"
+   ]
+  },
+  "началась": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.health.02",
+    "ru.sent.sup4.ps09.01"
+   ]
+  },
+  "пропал": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.health.08",
+    "ru.sent.sup4.ps09.04"
+   ]
+  },
+  "вечеру": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.health.08",
+    "ru.sent.sup.services.09"
+   ]
+  },
+  "сохрани": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.messages.03",
+    "ru.sent.sup.messages.09"
+   ]
+  },
+  "новые": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.messages.09",
+    "ru.sent.sup4.ps09.03"
+   ]
+  },
+  "бабушки": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.past.06",
+    "ru.sent.sup4.sp09.03"
+   ]
+  },
+  "встречу": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.past.12",
+    "ru.sent.sup2.feelings2.05"
+   ]
+  },
+  "инструменты": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.problems.05",
+    "ru.sent.sup3.jpast2.05"
+   ]
+  },
+  "заняла": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.problems.07",
+    "ru.sent.sup.travel.05"
+   ]
+  },
+  "вечеринку": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.social.01",
+    "ru.sent.sup.social.07"
+   ]
+  },
+  "целых": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.social.11",
+    "ru.sent.sup2.plans.04"
+   ]
+  },
+  "началось": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.social.12",
+    "ru.sent.sup2.route.04"
+   ]
+  },
+  "открылась": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup.travel.10",
+    "ru.sent.sup3.travel6.03"
+   ]
+  },
+  "дешёвый": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup2.luggage.05",
+    "ru.sent.sup2.luggage.07"
+   ]
+  },
+  "получил": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup2.plans.02",
+    "ru.sent.sup3.pevents.06"
+   ]
+  },
+  "неделе": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup3.pevents.02",
+    "ru.sent.sup4.srv04.01"
+   ]
+  },
+  "школе": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup3.pevents.03",
+    "ru.sent.sup4.ws09.05"
+   ]
+  },
+  "стояла": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup4.sp09.05",
+    "ru.sent.sup4.trv03.06"
+   ]
+  },
+  "большая": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup4.srv04.01",
+    "ru.sent.sup4.wb05.04"
+   ]
+  },
+  "товара": {
+   "count": 2,
+   "rows": [
+    "ru.sent.sup4.srv04.03",
+    "ru.sent.sup4.srv04.06"
+   ]
+  },
+  "контраргумент": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue.kontrargument"
+   ]
+  },
+  "надежность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue.nadezhnost"
+   ]
+  },
+  "отчётность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue2.otchetnost"
+   ]
+  },
+  "исчерпывающе": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue3.ischerpyayushche"
+   ]
+  },
+  "избыточно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue3.izbytochno"
+   ]
+  },
+  "умеренно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue3.umerenno"
+   ]
+  },
+  "аргументированный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue4.argumentirovannyy"
+   ]
+  },
+  "просчёт": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue4.proschyot"
+   ]
+  },
+  "взвешенный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.argue4.vveshennyy"
+   ]
+  },
+  "вперед": {
+   "count": 1,
+   "rows": [
+    "ru.lex.city.vperyod"
+   ]
+  },
+  "понимаю": {
+   "count": 1,
+   "rows": [
+    "ru.lex.classroom.ne-ponimayu"
+   ]
+  },
+  "объясните": {
+   "count": 1,
+   "rows": [
+    "ru.lex.classroom.obyasnite"
+   ]
+  },
+  "пишите": {
+   "count": 1,
+   "rows": [
+    "ru.lex.classroom.pishite"
+   ]
+  },
+  "помогите": {
+   "count": 1,
+   "rows": [
+    "ru.lex.classroom.pomogite"
+   ]
+  },
+  "выберите": {
+   "count": 1,
+   "rows": [
+    "ru.lex.classroom.vyberite"
+   ]
+  },
+  "грустнее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.grustnee"
+   ]
+  },
+  "интереснее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.interesnee"
+   ]
+  },
+  "медленнее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.medlennee"
+   ]
+  },
+  "мягче": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.myagche"
+   ]
+  },
+  "полезнее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.poleznee"
+   ]
+  },
+  "счастливее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.schastlivee"
+   ]
+  },
+  "сложнее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.slozhnee"
+   ]
+  },
+  "свежее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.svezhee"
+   ]
+  },
+  "тревожнее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.trevozhnee"
+   ]
+  },
+  "труднее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.trudnee"
+   ]
+  },
+  "тяжелее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.tyazhelee"
+   ]
+  },
+  "веселее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.veselee"
+   ]
+  },
+  "вкуснее": {
+   "count": 1,
+   "rows": [
+    "ru.lex.comparisons.vkusnee"
+   ]
+  },
+  "манёвр": {
+   "count": 1,
+   "rows": [
+    "ru.lex.critical2.manjovr"
+   ]
+  },
+  "нарратив": {
+   "count": 1,
+   "rows": [
+    "ru.lex.critical2.narrativ"
+   ]
+  },
+  "контент": {
+   "count": 1,
+   "rows": [
+    "ru.lex.critical3.kontent"
+   ]
+  },
+  "валидация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.critical3.validaciya"
+   ]
+  },
+  "вещдок": {
+   "count": 1,
+   "rows": [
+    "ru.lex.critical3.veshchdok"
+   ]
+  },
+  "контрдовод": {
+   "count": 1,
+   "rows": [
+    "ru.lex.critical4.kontrdovod"
+   ]
+  },
+  "неопределенность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.critical4.neopredelennost"
+   ]
+  },
+  "билингв": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.bilingv"
+   ]
+  },
+  "доспех": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.dospeh"
+   ]
+  },
+  "инкультурация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.inkulturaciya"
+   ]
+  },
+  "маргинал": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.marginal"
+   ]
+  },
+  "маргинализация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.marginalizaciya"
+   ]
+  },
+  "мировосприятие": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.mirosvospriyatie"
+   ]
+  },
+  "многоязычие": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.mnogoyazychie"
+   ]
+  },
+  "самоидентификация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.samoidentifikaciya"
+   ]
+  },
+  "вестернизация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.vesternizaciya"
+   ]
+  },
+  "вольности": {
+   "count": 1,
+   "rows": [
+    "ru.lex.cult.volnosti"
+   ]
+  },
+  "актёр": {
+   "count": 1,
+   "rows": [
+    "ru.lex.culture.aktyor"
+   ]
+  },
+  "декорации": {
+   "count": 1,
+   "rows": [
+    "ru.lex.culture.dekoracii"
+   ]
+  },
+  "дирижёр": {
+   "count": 1,
+   "rows": [
+    "ru.lex.culture.dirizhyor"
+   ]
+  },
+  "режиссёр": {
+   "count": 1,
+   "rows": [
+    "ru.lex.culture.rezhisyor"
+   ]
+  },
+  "запоминающийся": {
+   "count": 1,
+   "rows": [
+    "ru.lex.culture.zapominayushchijsya"
+   ]
+  },
+  "непривычно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.experiences.neprivychno"
+   ]
+  },
+  "привычно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.experiences.privychno"
+   ]
+  },
+  "успешно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.experiences.useshno"
+   ]
+  },
+  "друзья": {
+   "count": 1,
+   "rows": [
+    "ru.lex.family.druzya"
+   ]
+  },
+  "ребенок": {
+   "count": 1,
+   "rows": [
+    "ru.lex.family.rebenok"
+   ]
+  },
+  "изменится": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.izmenitsya"
+   ]
+  },
+  "немедленно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.nemedlenno"
+   ]
+  },
+  "помешает": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.pomeshaet"
+   ]
+  },
+  "поможет": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.pomozhet"
+   ]
+  },
+  "повлияет": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.povliyaet"
+   ]
+  },
+  "случится": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.sluchitsya"
+   ]
+  },
+  "собирается": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.sobiraetsya"
+   ]
+  },
+  "станет": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.stanet"
+   ]
+  },
+  "удастся": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.udastsya"
+   ]
+  },
+  "ухудшится": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.ukhudshitsya"
+   ]
+  },
+  "улучшится": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.uluchshitsya"
+   ]
+  },
+  "зависит": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future.zavisit"
+   ]
+  },
+  "представь": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future2.predstav"
+   ]
+  },
+  "следует": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future2.sleduet"
+   ]
+  },
+  "вообрази": {
+   "count": 1,
+   "rows": [
+    "ru.lex.future2.voobraz"
+   ]
+  },
+  "извините": {
+   "count": 1,
+   "rows": [
+    "ru.lex.greetings.izvinite"
+   ]
+  },
+  "ковер": {
+   "count": 1,
+   "rows": [
+    "ru.lex.home.kovyor"
+   ]
+  },
+  "занавески": {
+   "count": 1,
+   "rows": [
+    "ru.lex.home.zanaveski"
+   ]
+  },
+  "аккуратно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.instructions.akkuratno"
+   ]
+  },
+  "осторожно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.instructions.ostorozhno"
+   ]
+  },
+  "отвертка": {
+   "count": 1,
+   "rows": [
+    "ru.lex.instructions.otvyortka"
+   ]
+  },
+  "сломанный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.instructions.slomannyi"
+   ]
+  },
+  "внимательно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.instructions.vnimatelno"
+   ]
+  },
+  "баннер": {
+   "count": 1,
+   "rows": [
+    "ru.lex.media.banner"
+   ]
+  },
+  "блогер": {
+   "count": 1,
+   "rows": [
+    "ru.lex.media.bloger"
+   ]
+  },
+  "хештег": {
+   "count": 1,
+   "rows": [
+    "ru.lex.media.hashteg"
+   ]
+  },
+  "репортёр": {
+   "count": 1,
+   "rows": [
+    "ru.lex.media.reporter"
+   ]
+  },
+  "тизер": {
+   "count": 1,
+   "rows": [
+    "ru.lex.media.tizer"
+   ]
+  },
+  "согласен": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages.soglasen"
+   ]
+  },
+  "созвон": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages.sozvon"
+   ]
+  },
+  "свободен": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages.svoboden"
+   ]
+  },
+  "удачи": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages.udachi"
+   ]
+  },
+  "виноват": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages.vinovat"
+   ]
+  },
+  "занят": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages.zanyat"
+   ]
+  },
+  "моему": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages2.po-moemu"
+   ]
+  },
+  "вторых": {
+   "count": 1,
+   "rows": [
+    "ru.lex.messages2.vo-vtoryh"
+   ]
+  },
+  "помнится": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.pomnitsya"
+   ]
+  },
+  "объяснил": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.poyasnil"
+   ]
+  },
+  "произошло": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.proizoshlo"
+   ]
+  },
+  "рассердился": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.rasserdisya"
+   ]
+  },
+  "спросил": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.sprosil"
+   ]
+  },
+  "временем": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.tem-vremenem"
+   ]
+  },
+  "удалось": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.udalos"
+   ]
+  },
+  "удивился": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.udivilsya"
+   ]
+  },
+  "успокоился": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.uspokoilsya"
+   ]
+  },
+  "вспомнился": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.vspomnilsya"
+   ]
+  },
+  "вышло": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.vyshlo"
+   ]
+  },
+  "выяснилось": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration.vyyasnilos"
+   ]
+  },
+  "зрения": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration2.tochka-zreniya"
+   ]
+  },
+  "темный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.narration2.tyomnyi"
+   ]
+  },
+  "аппетиты": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.appetity"
+   ]
+  },
+  "аргументированно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.argumentirovanno"
+   ]
+  },
+  "категорически": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.kategoricheski"
+   ]
+  },
+  "напористо": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.naporisto"
+   ]
+  },
+  "настойчиво": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.nastoychivo"
+   ]
+  },
+  "нелояльный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.nelojalnyy"
+   ]
+  },
+  "необязывающий": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.neobyazyvayushchiy"
+   ]
+  },
+  "неприлично": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.neprilichno"
+   ]
+  },
+  "обобщающий": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.obobshchayushchiy"
+   ]
+  },
+  "обязывающий": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.obyazyvayushchiy"
+   ]
+  },
+  "очередность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.ocherednost"
+   ]
+  },
+  "отказной": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.otkaznoy"
+   ]
+  },
+  "перефраз": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.perefraze"
+   ]
+  },
+  "приоритизация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.prioritisaciya"
+   ]
+  },
+  "ранжирование": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.ranzhirovanie"
+   ]
+  },
+  "слоган": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.slogan"
+   ]
+  },
+  "убедительно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.ubeditelno"
+   ]
+  },
+  "уточняющий": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.utochnyayushchiy"
+   ]
+  },
+  "внеочередной": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.vneocherednoy"
+   ]
+  },
+  "взаимовыгодный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.neg.vzaimovygodnyy"
+   ]
+  },
+  "были": {
+   "count": 1,
+   "rows": [
+    "ru.lex.pastevents.byli"
+   ]
+  },
+  "было": {
+   "count": 1,
+   "rows": [
+    "ru.lex.pastevents.bylo"
+   ]
+  },
+  "делал": {
+   "count": 1,
+   "rows": [
+    "ru.lex.pastevents.delal"
+   ]
+  },
+  "электронная": {
+   "count": 1,
+   "rows": [
+    "ru.lex.personal.elektronnaya-pochta"
+   ]
+  },
+  "безопасно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.problems.bezopasno"
+   ]
+  },
+  "намек": {
+   "count": 1,
+   "rows": [
+    "ru.lex.problems.namyok"
+   ]
+  },
+  "расчет": {
+   "count": 1,
+   "rows": [
+    "ru.lex.problems.rashchyot"
+   ]
+  },
+  "официально": {
+   "count": 1,
+   "rows": [
+    "ru.lex.problems2.ofitsialno"
+   ]
+  },
+  "адаптивность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.adaptivnost"
+   ]
+  },
+  "аутсорсинг": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.autsorsing"
+   ]
+  },
+  "делопроизводство": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.deloproizvodstvo"
+   ]
+  },
+  "делопроводитель": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.deloprovoditel"
+   ]
+  },
+  "эскалировать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.eskalirovat"
+   ]
+  },
+  "факторинг": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.faktoring"
+   ]
+  },
+  "франшиза": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.franshiza"
+   ]
+  },
+  "фрилансер": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.frilanser"
+   ]
+  },
+  "функционал": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.funkcional"
+   ]
+  },
+  "хедхантер": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.hedhanter"
+   ]
+  },
+  "канцелярит": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.kanceljarit"
+   ]
+  },
+  "креативность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.kreativnost"
+   ]
+  },
+  "многозадачность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.mnogozashechnost"
+   ]
+  },
+  "накопления": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.nakopleniya"
+   ]
+  },
+  "подотчётность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.podotchetnost"
+   ]
+  },
+  "подотчётный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.podotchetnyy"
+   ]
+  },
+  "подписант": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.podpisant"
+   ]
+  },
+  "претензионный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.pretenzionnyy"
+   ]
+  },
+  "призван": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.prizvan"
+   ]
+  },
+  "протоколирование": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.protokolirovanie"
+   ]
+  },
+  "референс": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.referens"
+   ]
+  },
+  "рекрутер": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.rekruter"
+   ]
+  },
+  "самопрезентация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.samoprezentaciya"
+   ]
+  },
+  "служебная": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.sluzhebnaya"
+   ]
+  },
+  "служебное": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.sluzhebnoe"
+   ]
+  },
+  "стрессоустойчивость": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.stressoustoychivost"
+   ]
+  },
+  "учётный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.uchetnyy"
+   ]
+  },
+  "утверждённый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.utverzhdennyy"
+   ]
+  },
+  "ветировать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.vetirovat"
+   ]
+  },
+  "воркшоп": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.vorkshop"
+   ]
+  },
+  "затраты": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.zatraty"
+   ]
+  },
+  "заверенный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.prof.zaverennyy"
+   ]
+  },
+  "предки": {
+   "count": 1,
+   "rows": [
+    "ru.lex.rel.predki"
+   ]
+  },
+  "тётя": {
+   "count": 1,
+   "rows": [
+    "ru.lex.rel.tjota"
+   ]
+  },
+  "закрытость": {
+   "count": 1,
+   "rows": [
+    "ru.lex.respect.zakrytost"
+   ]
+  },
+  "адаптироваться": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.adaptirovatsya"
+   ]
+  },
+  "аутентификация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.autentifikaciya"
+   ]
+  },
+  "биоразнообразие": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.bioraznoobrazie"
+   ]
+  },
+  "детерминированный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.determinirovannyy"
+   ]
+  },
+  "гидроэнергетика": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.gidroenergetika"
+   ]
+  },
+  "глушение": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.glushenie"
+   ]
+  },
+  "инвазивный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.invazivnyy"
+   ]
+  },
+  "меры": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.mery"
+   ]
+  },
+  "микросхема": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.mikroschema"
+   ]
+  },
+  "невозобновляемый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.nevozobnovlyaemyy"
+   ]
+  },
+  "подтопление": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.podtoplenie"
+   ]
+  },
+  "потери": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.poteri"
+   ]
+  },
+  "сенсор": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.sensor"
+   ]
+  },
+  "шансы": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.shansy"
+   ]
+  },
+  "стохастический": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.stohasticheskiy"
+   ]
+  },
+  "телекоммуникации": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.telekommunikacii"
+   ]
+  },
+  "трансгенный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.transgennyy"
+   ]
+  },
+  "валидный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.validnyy"
+   ]
+  },
+  "верифицировать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.verifitsirovat"
+   ]
+  },
+  "ветроэнергетика": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.vetroenergetika"
+   ]
+  },
+  "возобновляемый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sci.vozobnovlyaemyy"
+   ]
+  },
+  "платеж": {
+   "count": 1,
+   "rows": [
+    "ru.lex.services.platezh"
+   ]
+  },
+  "приемная": {
+   "count": 1,
+   "rows": [
+    "ru.lex.services.priyomnaya"
+   ]
+  },
+  "черный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.shopping.chernyy"
+   ]
+  },
+  "дешевый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.shopping.deshevy"
+   ]
+  },
+  "зеленый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.shopping.zelenyy"
+   ]
+  },
+  "безбумажный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.bezbumazhnyy"
+   ]
+  },
+  "децентрализованный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.decentralizovannyy"
+   ]
+  },
+  "диверсифицировать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.diversificirovat"
+   ]
+  },
+  "дотирование": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.dotirovanie"
+   ]
+  },
+  "институциональный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.institutsionalnyy"
+   ]
+  },
+  "контраргументация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.kontrargumentaciya"
+   ]
+  },
+  "лимитирование": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.limitirovanie"
+   ]
+  },
+  "манипулятивный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.manipulyativnyy"
+   ]
+  },
+  "межведомственный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.mezhvedomstvennyy"
+   ]
+  },
+  "навязывание": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.navazyvanie"
+   ]
+  },
+  "неаргументированный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.neargumentirovannyy"
+   ]
+  },
+  "неэтичный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.neetichnyy"
+   ]
+  },
+  "непредвзятый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.nepredzyatyy"
+   ]
+  },
+  "опциональный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.optsionalnyy"
+   ]
+  },
+  "полутона": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.polutona"
+   ]
+  },
+  "примиримый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.primirimyy"
+   ]
+  },
+  "приоритетность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.prioritetnost"
+   ]
+  },
+  "разблокировка": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.razblokirovka"
+   ]
+  },
+  "реинвестировать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.reinvestirovat"
+   ]
+  },
+  "реструктурировать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.restrukturirovat"
+   ]
+  },
+  "реструктуризация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.restrukturizaciya"
+   ]
+  },
+  "самодостаточный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.samodostatochnyy"
+   ]
+  },
+  "секвестирование": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.sekvestirovanie"
+   ]
+  },
+  "субсидирование": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.subsidirovanie"
+   ]
+  },
+  "ценности": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.tsennosti"
+   ]
+  },
+  "цифровизация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.tsifrovizatsiya"
+   ]
+  },
+  "убытки": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.ubytki"
+   ]
+  },
+  "взвешенность": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.vzveshennost"
+   ]
+  },
+  "засекреченный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.soc.zasekrechennyy"
+   ]
+  },
+  "денотация": {
+   "count": 1,
+   "rows": [
+    "ru.lex.study.denotaciya"
+   ]
+  },
+  "подсчёт": {
+   "count": 1,
+   "rows": [
+    "ru.lex.study.podschjot"
+   ]
+  },
+  "местоположение": {
+   "count": 1,
+   "rows": [
+    "ru.lex.study2.mestopolozhenie"
+   ]
+  },
+  "составляющая": {
+   "count": 1,
+   "rows": [
+    "ru.lex.study2.sostavlyayushchaya"
+   ]
+  },
+  "чёткий": {
+   "count": 1,
+   "rows": [
+    "ru.lex.study3.chetkiy"
+   ]
+  },
+  "неочевидный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.study3.neochevidnyy"
+   ]
+  },
+  "черствость": {
+   "count": 1,
+   "rows": [
+    "ru.lex.style.cherstost"
+   ]
+  },
+  "черствый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.style.cherstvyj"
+   ]
+  },
+  "катафора": {
+   "count": 1,
+   "rows": [
+    "ru.lex.style.katafora"
+   ]
+  },
+  "нестыковка": {
+   "count": 1,
+   "rows": [
+    "ru.lex.style.nystykovka"
+   ]
+  },
+  "оттачивание": {
+   "count": 1,
+   "rows": [
+    "ru.lex.style.ottachivanie"
+   ]
+  },
+  "вычитчик": {
+   "count": 1,
+   "rows": [
+    "ru.lex.style.vychitchik"
+   ]
+  },
+  "частично": {
+   "count": 1,
+   "rows": [
+    "ru.lex.summary2.chastichno"
+   ]
+  },
+  "кратко": {
+   "count": 1,
+   "rows": [
+    "ru.lex.summary2.kratko"
+   ]
+  },
+  "переплёт": {
+   "count": 1,
+   "rows": [
+    "ru.lex.summary2.pereplet"
+   ]
+  },
+  "подробно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.summary2.podrobno"
+   ]
+  },
+  "сжато": {
+   "count": 1,
+   "rows": [
+    "ru.lex.summary2.szhato"
+   ]
+  },
+  "скулёж": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.feelings1.skulyozh"
+   ]
+  },
+  "тёплый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.feelings1.tyoplyy"
+   ]
+  },
+  "уныло": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.feelings2.unylo"
+   ]
+  },
+  "расстёгивать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.jpast1.rasstyogivat"
+   ]
+  },
+  "застёгивать": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.jpast1.zastyogivat"
+   ]
+  },
+  "делопроизводитель": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.jpast2.deloproizvoditel"
+   ]
+  },
+  "кошелёк": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.luggage.koshelyok"
+   ]
+  },
+  "обёртка": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.luggage.obyortka"
+   ]
+  },
+  "плёнка": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.luggage.plyonka"
+   ]
+  },
+  "перекрёсток": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.route.perekryostok"
+   ]
+  },
+  "радиальная": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.transport.radialya"
+   ]
+  },
+  "валидатор": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup2.transport.validator"
+   ]
+  },
+  "дословно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis.doslovno"
+   ]
+  },
+  "самоцензура": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis.samotsenzura"
+   ]
+  },
+  "свободно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis.svobodno"
+   ]
+  },
+  "цитатник": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis.tsitatnik"
+   ]
+  },
+  "чертёж": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis2.chertezh"
+   ]
+  },
+  "контролёр": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis3.kontroljor"
+   ]
+  },
+  "косвенно": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis3.kosvenno"
+   ]
+  },
+  "заём": {
+   "count": 1,
+   "rows": [
+    "ru.lex.synthesis4.zaem"
+   ]
+  },
+  "свечи": {
+   "count": 1,
+   "rows": [
+    "ru.lex.timeplans.svechi"
+   ]
+  },
+  "веселый": {
+   "count": 1,
+   "rows": [
+    "ru.lex.timeplans.veselyy"
+   ]
+  },
+  "путевка": {
+   "count": 1,
+   "rows": [
+    "ru.lex.travel.putevka"
+   ]
+  },
+  "понравилось": {
+   "count": 1,
+   "rows": [
+    "ru.lex.travel2.ponravilos"
+   ]
+  },
+  "впечатления": {
+   "count": 1,
+   "rows": [
+    "ru.lex.travel2.vpechatleniya"
+   ]
+  },
+  "забылось": {
+   "count": 1,
+   "rows": [
+    "ru.lex.travel2.zabylos"
+   ]
+  },
+  "прием": {
+   "count": 1,
+   "rows": [
+    "ru.lex.wellbeing.priyom"
+   ]
+  },
+  "таблетки": {
+   "count": 1,
+   "rows": [
+    "ru.lex.wellbeing.tabletki"
+   ]
+  },
+  "дедлайн": {
+   "count": 1,
+   "rows": [
+    "ru.lex.work.dedlayn"
+   ]
+  },
+  "обязанности": {
+   "count": 1,
+   "rows": [
+    "ru.lex.work.obyazannosti"
+   ]
+  },
+  "портфолио": {
+   "count": 1,
+   "rows": [
+    "ru.lex.work.portfolio"
+   ]
+  },
+  "сроки": {
+   "count": 1,
+   "rows": [
+    "ru.lex.work.sroki"
+   ]
+  },
+  "сырьё": {
+   "count": 1,
+   "rows": [
+    "ru.lex.work.syrjo"
+   ]
+  },
+  "отчет": {
+   "count": 1,
+   "rows": [
+    "ru.lex.workstudy.otchet"
+   ]
+  },
+  "подчиненный": {
+   "count": 1,
+   "rows": [
+    "ru.lex.workstudy.podchinenny"
+   ]
+  },
+  "окне": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.kot-doma.u001"
+   ]
+  },
+  "доске": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.moy-den.u004"
+   ]
+  },
+  "читает": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.podarok-dlya-mamy.u005"
+   ]
+  },
+  "шапке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.shapka-v-parke.u002"
+   ]
+  },
+  "скамейке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.shapka-v-parke.u003"
+   ]
+  },
+  "саду": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.shapka-v-parke.u004"
+   ]
+  },
+  "хорошая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.shapka-v-parke.u005"
+   ]
+  },
+  "италии": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.u026"
+   ]
+  },
+  "франции": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a1.u029"
+   ]
+  },
+  "фонари": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.avtobus-ne-prishol.u004"
+   ]
+  },
+  "смотрел": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.avtobus-ne-prishol.u005"
+   ]
+  },
+  "огни": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.avtobus-ne-prishol.u005"
+   ]
+  },
+  "маме": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.avtobus-ne-prishol.u006"
+   ]
+  },
+  "ужинали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.j1"
+   ]
+  },
+  "ездил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.j2"
+   ]
+  },
+  "москву": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.j2"
+   ]
+  },
+  "гулял": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.j2"
+   ]
+  },
+  "лунки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.rybalka-zimoy.u002"
+   ]
+  },
+  "говорили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.rybalka-zimoy.u003"
+   ]
+  },
+  "весёлая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.rybalka-zimoy.u004"
+   ]
+  },
+  "писали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.rybalka-zimoy.u005"
+   ]
+  },
+  "шума": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.sosed-s-gitarioy.u003"
+   ]
+  },
+  "попросила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.sosed-s-gitarioy.u004"
+   ]
+  },
+  "тише": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.sosed-s-gitarioy.u004"
+   ]
+  },
+  "гитарой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.sosed-s-gitarioy.u006"
+   ]
+  },
+  "оставил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.telefon-v-taksi.u001"
+   ]
+  },
+  "телефона": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.telefon-v-taksi.u002"
+   ]
+  },
+  "позвонил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.telefon-v-taksi.u004"
+   ]
+  },
+  "читал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.u110"
+   ]
+  },
+  "смотрели": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.u116"
+   ]
+  },
+  "работала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.u117"
+   ]
+  },
+  "болит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.u140"
+   ]
+  },
+  "устал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.u178"
+   ]
+  },
+  "учусь": {
+   "count": 1,
+   "rows": [
+    "ru.sent.a2.u179"
+   ]
+  },
+  "деревню": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u001"
+   ]
+  },
+  "интернета": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u001"
+   ]
+  },
+  "посмотрел": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u003"
+   ]
+  },
+  "высокую": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u003"
+   ]
+  },
+  "вышли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u005"
+   ]
+  },
+  "подняли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.internet-v-derevne.u005"
+   ]
+  },
+  "офисе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.j1"
+   ]
+  },
+  "посмотрит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.j2"
+   ]
+  },
+  "трубы": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.j2"
+   ]
+  },
+  "письме": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.j3"
+   ]
+  },
+  "заменит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.j3"
+   ]
+  },
+  "открывал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u002"
+   ]
+  },
+  "найдём": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u003"
+   ]
+  },
+  "принесли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u004"
+   ]
+  },
+  "спрашивали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u005"
+   ]
+  },
+  "открыла": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u006"
+   ]
+  },
+  "продавца": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.kluch-ot-dachi.u006"
+   ]
+  },
+  "поезде": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u001"
+   ]
+  },
+  "сидели": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u001"
+   ]
+  },
+  "расскажет": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u002"
+   ]
+  },
+  "уснём": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u002"
+   ]
+  },
+  "поймал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u003"
+   ]
+  },
+  "рассказывал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u004"
+   ]
+  },
+  "имена": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u004"
+   ]
+  },
+  "музыкантов": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u004"
+   ]
+  },
+  "девушке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u005"
+   ]
+  },
+  "четвёртой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u006"
+   ]
+  },
+  "рассказывала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u006"
+   ]
+  },
+  "улыбалась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u006"
+   ]
+  },
+  "тетради": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u006"
+   ]
+  },
+  "другу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u007"
+   ]
+  },
+  "старыми": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u007"
+   ]
+  },
+  "думаю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u008"
+   ]
+  },
+  "поезда": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.noch-v-poezde.u008"
+   ]
+  },
+  "написала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u001"
+   ]
+  },
+  "бабушке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u001"
+   ]
+  },
+  "ушло": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u002"
+   ]
+  },
+  "горах": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u002"
+   ]
+  },
+  "смешные": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u003"
+   ]
+  },
+  "добрые": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u003"
+   ]
+  },
+  "собаку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u003"
+   ]
+  },
+  "сделала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u004"
+   ]
+  },
+  "смеётся": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u005"
+   ]
+  },
+  "почтой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u006"
+   ]
+  },
+  "лучшее": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.pismo-ne-temu.u007"
+   ]
+  },
+  "любит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b1.u233"
+   ]
+  },
+  "аукционе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001"
+   ]
+  },
+  "маленького": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001"
+   ]
+  },
+  "продавали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001"
+   ]
+  },
+  "лесом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001"
+   ]
+  },
+  "написанную": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001"
+   ]
+  },
+  "местным": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001"
+   ]
+  },
+  "мастером": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u001"
+   ]
+  },
+  "коллекционера": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u002"
+   ]
+  },
+  "слушая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u002"
+   ]
+  },
+  "картине": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u003"
+   ]
+  },
+  "поднял": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u004"
+   ]
+  },
+  "ушёл": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u006"
+   ]
+  },
+  "вернули": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u007"
+   ]
+  },
+  "пахла": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u007"
+   ]
+  },
+  "вчерашним": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.aukcion-odnoy-kartiny.u007"
+   ]
+  },
+  "ошибке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u001"
+   ]
+  },
+  "продал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u001"
+   ]
+  },
+  "настоящими": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u001"
+   ]
+  },
+  "мечтал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u002"
+   ]
+  },
+  "спектакле": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u002"
+   ]
+  },
+  "получившая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u002"
+   ]
+  },
+  "конкурсе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u002"
+   ]
+  },
+  "корешка": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u003"
+   ]
+  },
+  "одинаковые": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u003"
+   ]
+  },
+  "антракте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u006"
+   ]
+  },
+  "гуляя": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u006"
+   ]
+  },
+  "узнали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u006"
+   ]
+  },
+  "сидела": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u007"
+   ]
+  },
+  "сцену": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u008"
+   ]
+  },
+  "молчал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.dva-bileta-v-odin-teatr.u008"
+   ]
+  },
+  "заблудившийся": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u003"
+   ]
+  },
+  "искал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u003"
+   ]
+  },
+  "ответила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u003"
+   ]
+  },
+  "обедал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u004"
+   ]
+  },
+  "прилавком": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u004"
+   ]
+  },
+  "городе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u004"
+   ]
+  },
+  "хозяйки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u005"
+   ]
+  },
+  "лавки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u005"
+   ]
+  },
+  "чеки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u005"
+   ]
+  },
+  "книге": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u005"
+   ]
+  },
+  "доказывал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u005"
+   ]
+  },
+  "электронной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u006"
+   ]
+  },
+  "выключился": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u006"
+   ]
+  },
+  "зиме": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u007"
+   ]
+  },
+  "лавке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u007"
+   ]
+  },
+  "чеку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u008"
+   ]
+  },
+  "адресу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.gorod-bez-karty.u008"
+   ]
+  },
+  "посмотрите": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j1"
+   ]
+  },
+  "исправьте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j1"
+   ]
+  },
+  "подпишите": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j2"
+   ]
+  },
+  "последнюю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j2"
+   ]
+  },
+  "страницу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j2"
+   ]
+  },
+  "надписи": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j2"
+   ]
+  },
+  "отправкой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j3"
+   ]
+  },
+  "цифры": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j3"
+   ]
+  },
+  "меняет": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j3"
+   ]
+  },
+  "уточните": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j4"
+   ]
+  },
+  "форму": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j4"
+   ]
+  },
+  "обращения": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.j4"
+   ]
+  },
+  "конференции": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u001"
+   ]
+  },
+  "волнуясь": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u001"
+   ]
+  },
+  "перевёл": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u001"
+   ]
+  },
+  "говорил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u002"
+   ]
+  },
+  "заморозке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u002"
+   ]
+  },
+  "думали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u002"
+   ]
+  },
+  "замороженные": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u002"
+   ]
+  },
+  "исправил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u003"
+   ]
+  },
+  "молчали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u004"
+   ]
+  },
+  "казалась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u004"
+   ]
+  },
+  "вкусной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u004"
+   ]
+  },
+  "интересной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u004"
+   ]
+  },
+  "найдя": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u005"
+   ]
+  },
+  "словаре": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u005"
+   ]
+  },
+  "нужного": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u005"
+   ]
+  },
+  "понимали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u006"
+   ]
+  },
+  "страны": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u007"
+   ]
+  },
+  "переводчику": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u007"
+   ]
+  },
+  "настоящим": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u007"
+   ]
+  },
+  "текстом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u007"
+   ]
+  },
+  "честно": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u008"
+   ]
+  },
+  "переводил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u008"
+   ]
+  },
+  "цены": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.perevodchik-vse-pereputal.u008"
+   ]
+  },
+  "будущем": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u001"
+   ]
+  },
+  "мешали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u001"
+   ]
+  },
+  "думающие": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u002"
+   ]
+  },
+  "заменят": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u002"
+   ]
+  },
+  "учителей": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u002"
+   ]
+  },
+  "утверждал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u002"
+   ]
+  },
+  "умели": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u003"
+   ]
+  },
+  "согласилась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u003"
+   ]
+  },
+  "возразила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u003"
+   ]
+  },
+  "молчавший": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u004"
+   ]
+  },
+  "столом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u004"
+   ]
+  },
+  "заметили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u004"
+   ]
+  },
+  "становился": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u005"
+   ]
+  },
+  "поставил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u005"
+   ]
+  },
+  "справедливости": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u006"
+   ]
+  },
+  "простое": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u007"
+   ]
+  },
+  "решит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u007"
+   ]
+  },
+  "формулы": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u007"
+   ]
+  },
+  "делили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u008"
+   ]
+  },
+  "будущего": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u008"
+   ]
+  },
+  "устояла": {
+   "count": 1,
+   "rows": [
+    "ru.sent.b2.spor-o-budushchem.u008"
+   ]
+  },
+  "учу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p01"
+   ]
+  },
+  "спокойной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p05"
+   ]
+  },
+  "встаю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p06"
+   ]
+  },
+  "чищу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p07"
+   ]
+  },
+  "принимает": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p08"
+   ]
+  },
+  "завтракаем": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p09"
+   ]
+  },
+  "одевается": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p10"
+   ]
+  },
+  "выходит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p10"
+   ]
+  },
+  "начинается": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p11"
+   ]
+  },
+  "открывает": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p12"
+   ]
+  },
+  "ручкой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p13"
+   ]
+  },
+  "бумаге": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p13"
+   ]
+  },
+  "классной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p14"
+   ]
+  },
+  "читаем": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p15"
+   ]
+  },
+  "люблю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p16"
+   ]
+  },
+  "ложкой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p18"
+   ]
+  },
+  "пахло": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p19"
+   ]
+  },
+  "мёдом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p19"
+   ]
+  },
+  "варит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p20"
+   ]
+  },
+  "кашу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p20"
+   ]
+  },
+  "светит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p21"
+   ]
+  },
+  "надену": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p25"
+   ]
+  },
+  "птицы": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p27"
+   ]
+  },
+  "поют": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p27"
+   ]
+  },
+  "заре": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p27"
+   ]
+  },
+  "широкая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p28"
+   ]
+  },
+  "глубокая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p28"
+   ]
+  },
+  "ветке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p29"
+   ]
+  },
+  "диване": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p30"
+   ]
+  },
+  "гуляет": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p31"
+   ]
+  },
+  "парке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p31"
+   ]
+  },
+  "нашей": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p32"
+   ]
+  },
+  "кошки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p32"
+   ]
+  },
+  "длинные": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p32"
+   ]
+  },
+  "плачу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p35"
+   ]
+  },
+  "карточкой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p35"
+   ]
+  },
+  "наливает": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p38"
+   ]
+  },
+  "накупим": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p39"
+   ]
+  },
+  "сыра": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p39"
+   ]
+  },
+  "масла": {
+   "count": 1,
+   "rows": [
+    "ru.sent.cp.p39"
+   ]
+  },
+  "поездами": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.01"
+   ]
+  },
+  "незаметна": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.01"
+   ]
+  },
+  "расписании": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.02"
+   ]
+  },
+  "цене": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.02"
+   ]
+  },
+  "пассажиров": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.03"
+   ]
+  },
+  "выбрали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.03"
+   ]
+  },
+  "верхнюю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.03"
+   ]
+  },
+  "сравнивай": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.04"
+   ]
+  },
+  "командировку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.04"
+   ]
+  },
+  "отпуском": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.04"
+   ]
+  },
+  "отличается": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.05"
+   ]
+  },
+  "маршрутки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.05"
+   ]
+  },
+  "скоростью": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.05"
+   ]
+  },
+  "преимущества": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.06"
+   ]
+  },
+  "недостатки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.06"
+   ]
+  },
+  "выросла": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.07"
+   ]
+  },
+  "влияет": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.08"
+   ]
+  },
+  "посуды": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.08"
+   ]
+  },
+  "конца": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.09"
+   ]
+  },
+  "месяца": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.09"
+   ]
+  },
+  "надёжность": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.10"
+   ]
+  },
+  "старой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.10"
+   ]
+  },
+  "техники": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.10"
+   ]
+  },
+  "новой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.10"
+   ]
+  },
+  "середине": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.11"
+   ]
+  },
+  "маршрута": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.11"
+   ]
+  },
+  "падает": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.11"
+   ]
+  },
+  "разницу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.12"
+   ]
+  },
+  "времени": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.compare.12"
+   ]
+  },
+  "картошку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.01"
+   ]
+  },
+  "смешивай": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.02"
+   ]
+  },
+  "муку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.02"
+   ]
+  },
+  "комков": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.02"
+   ]
+  },
+  "тёрке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.03"
+   ]
+  },
+  "кастрюлю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.03"
+   ]
+  },
+  "минуты": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.04"
+   ]
+  },
+  "крышкой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.05"
+   ]
+  },
+  "медленном": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.05"
+   ]
+  },
+  "огне": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.05"
+   ]
+  },
+  "подачей": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.06"
+   ]
+  },
+  "разогрей": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.06"
+   ]
+  },
+  "духовку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.06"
+   ]
+  },
+  "забывай": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.07"
+   ]
+  },
+  "плиту": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.07"
+   ]
+  },
+  "уходишь": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.07"
+   ]
+  },
+  "кухни": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.07"
+   ]
+  },
+  "микроволновке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.08"
+   ]
+  },
+  "проверь": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.09"
+   ]
+  },
+  "ножом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.09"
+   ]
+  },
+  "положи": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.10"
+   ]
+  },
+  "доской": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.10"
+   ]
+  },
+  "скользила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.10"
+   ]
+  },
+  "ингредиенты": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.11"
+   ]
+  },
+  "собери": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.11"
+   ]
+  },
+  "готовки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.11"
+   ]
+  },
+  "соблюдай": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.12"
+   ]
+  },
+  "рецепте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.12"
+   ]
+  },
+  "кислым": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.cook.12"
+   ]
+  },
+  "болело": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.01"
+   ]
+  },
+  "насморка": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.02"
+   ]
+  },
+  "лёгкого": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.02"
+   ]
+  },
+  "кашля": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.02"
+   ]
+  },
+  "зарядки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.03"
+   ]
+  },
+  "измеряют": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.04"
+   ]
+  },
+  "уходит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.04"
+   ]
+  },
+  "отдыха": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.04"
+   ]
+  },
+  "влиял": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.05"
+   ]
+  },
+  "худшая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.06"
+   ]
+  },
+  "сильнее": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.07"
+   ]
+  },
+  "прогулки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.07"
+   ]
+  },
+  "ухудшилось": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.08"
+   ]
+  },
+  "травме": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.09"
+   ]
+  },
+  "повязку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.09"
+   ]
+  },
+  "меняли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.09"
+   ]
+  },
+  "маленьким": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.10"
+   ]
+  },
+  "болезненным": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.10"
+   ]
+  },
+  "поликлинике": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.11"
+   ]
+  },
+  "записи": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.11"
+   ]
+  },
+  "одиннадцати": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.health.12"
+   ]
+  },
+  "открыл": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.01"
+   ]
+  },
+  "планом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.02"
+   ]
+  },
+  "вложении": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.02"
+   ]
+  },
+  "ссылку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.02"
+   ]
+  },
+  "убрали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.02"
+   ]
+  },
+  "переписку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.03"
+   ]
+  },
+  "понадобится": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.03"
+   ]
+  },
+  "договорённости": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.03"
+   ]
+  },
+  "прочитал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.04"
+   ]
+  },
+  "опечаток": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.04"
+   ]
+  },
+  "группе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.05"
+   ]
+  },
+  "чата": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.05"
+   ]
+  },
+  "сообщения": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.05"
+   ]
+  },
+  "пересылал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.06"
+   ]
+  },
+  "голосовые": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.06"
+   ]
+  },
+  "предпочёл": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.06"
+   ]
+  },
+  "открой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.07"
+   ]
+  },
+  "удали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.07"
+   ]
+  },
+  "старые": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.07"
+   ]
+  },
+  "перестала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.08"
+   ]
+  },
+  "обновления": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.08"
+   ]
+  },
+  "приложения": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.08"
+   ]
+  },
+  "смени": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.09"
+   ]
+  },
+  "настройки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.09"
+   ]
+  },
+  "устройствах": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.09"
+   ]
+  },
+  "отметь": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.10"
+   ]
+  },
+  "уточни": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.11"
+   ]
+  },
+  "дату": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.11"
+   ]
+  },
+  "сообщении": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.11"
+   ]
+  },
+  "разных": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.11"
+   ]
+  },
+  "числа": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.11"
+   ]
+  },
+  "общаемся": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.12"
+   ]
+  },
+  "аккаунте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.12"
+   ]
+  },
+  "чате": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.messages.12"
+   ]
+  },
+  "воспоминания": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.01"
+   ]
+  },
+  "поездке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.01"
+   ]
+  },
+  "смешат": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.01"
+   ]
+  },
+  "фотографировали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.03"
+   ]
+  },
+  "концерте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.04"
+   ]
+  },
+  "пела": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.04"
+   ]
+  },
+  "сестре": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.04"
+   ]
+  },
+  "начиналась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.05"
+   ]
+  },
+  "каникулах": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.06"
+   ]
+  },
+  "семестра": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.07"
+   ]
+  },
+  "плотным": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.07"
+   ]
+  },
+  "крепости": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.08"
+   ]
+  },
+  "запомнилась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.08"
+   ]
+  },
+  "поездки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.09"
+   ]
+  },
+  "привёз": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.09"
+   ]
+  },
+  "вспомнил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.11"
+   ]
+  },
+  "платформы": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.past.11"
+   ]
+  },
+  "произошла": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.01"
+   ]
+  },
+  "ремонтируют": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.02"
+   ]
+  },
+  "стене": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.03"
+   ]
+  },
+  "появилась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.03"
+   ]
+  },
+  "написали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.03"
+   ]
+  },
+  "жалобу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.03"
+   ]
+  },
+  "аварии": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.04"
+   ]
+  },
+  "электричества": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.04"
+   ]
+  },
+  "положил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.05"
+   ]
+  },
+  "сломан": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.06"
+   ]
+  },
+  "выезде": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.07"
+   ]
+  },
+  "срочной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.08"
+   ]
+  },
+  "замены": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.08"
+   ]
+  },
+  "займёт": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.09"
+   ]
+  },
+  "претензию": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.10"
+   ]
+  },
+  "перенесли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.11"
+   ]
+  },
+  "трубе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.12"
+   ]
+  },
+  "устранили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.problems.12"
+   ]
+  },
+  "регистратуру": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.01"
+   ]
+  },
+  "двигалась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.01"
+   ]
+  },
+  "напечатали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.02"
+   ]
+  },
+  "справки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.03"
+   ]
+  },
+  "документа": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.03"
+   ]
+  },
+  "паспорта": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.03"
+   ]
+  },
+  "поставьте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.04"
+   ]
+  },
+  "квитанцию": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.04"
+   ]
+  },
+  "сохраните": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.04"
+   ]
+  },
+  "высокой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.05"
+   ]
+  },
+  "посылку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.06"
+   ]
+  },
+  "привезли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.06"
+   ]
+  },
+  "курьером": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.06"
+   ]
+  },
+  "целая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.06"
+   ]
+  },
+  "знаете": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.07"
+   ]
+  },
+  "отделения": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.07"
+   ]
+  },
+  "чемодана": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.08"
+   ]
+  },
+  "превысил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.08"
+   ]
+  },
+  "норму": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.08"
+   ]
+  },
+  "килограмма": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.08"
+   ]
+  },
+  "готова": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.09"
+   ]
+  },
+  "идут": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.11"
+   ]
+  },
+  "кассу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.11"
+   ]
+  },
+  "процедуру": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.12"
+   ]
+  },
+  "открыта": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.12"
+   ]
+  },
+  "вперёд": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.services.12"
+   ]
+  },
+  "забронирован": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.03"
+   ]
+  },
+  "сюрпризом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.04"
+   ]
+  },
+  "хозяина": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.04"
+   ]
+  },
+  "отмечаем": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.05"
+   ]
+  },
+  "скромно": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.05"
+   ]
+  },
+  "компанией": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.05"
+   ]
+  },
+  "помешала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.06"
+   ]
+  },
+  "встречи": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.06"
+   ]
+  },
+  "расстроила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.06"
+   ]
+  },
+  "договорённость": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.08"
+   ]
+  },
+  "устная": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.08"
+   ]
+  },
+  "помнили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.08"
+   ]
+  },
+  "единственной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.09"
+   ]
+  },
+  "жалобой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.09"
+   ]
+  },
+  "соседним": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.10"
+   ]
+  },
+  "столиком": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.10"
+   ]
+  },
+  "громкая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.10"
+   ]
+  },
+  "толпе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.11"
+   ]
+  },
+  "искали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.11"
+   ]
+  },
+  "тоста": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.social.12"
+   ]
+  },
+  "дальнем": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.01"
+   ]
+  },
+  "перроне": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.01"
+   ]
+  },
+  "идите": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.01"
+   ]
+  },
+  "сломана": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.03"
+   ]
+  },
+  "пересадил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.03"
+   ]
+  },
+  "посадки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.04"
+   ]
+  },
+  "москве": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.05"
+   ]
+  },
+  "задержали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.06"
+   ]
+  },
+  "горело": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.07"
+   ]
+  },
+  "задержан": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.07"
+   ]
+  },
+  "визы": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.08"
+   ]
+  },
+  "комиссии": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.08"
+   ]
+  },
+  "таможне": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.09"
+   ]
+  },
+  "открыли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.09"
+   ]
+  },
+  "второго": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.10"
+   ]
+  },
+  "терминала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.10"
+   ]
+  },
+  "путёвка": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.11"
+   ]
+  },
+  "включала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.11"
+   ]
+  },
+  "процедуры": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.11"
+   ]
+  },
+  "громкой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.12"
+   ]
+  },
+  "стоил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.12"
+   ]
+  },
+  "недорого": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.travel.12"
+   ]
+  },
+  "перенёс": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.01"
+   ]
+  },
+  "пятницу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.01"
+   ]
+  },
+  "дедлайну": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.02"
+   ]
+  },
+  "успела": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.02"
+   ]
+  },
+  "осталась": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.02"
+   ]
+  },
+  "переработку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.02"
+   ]
+  },
+  "ночных": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.03"
+   ]
+  },
+  "рабочую": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.04"
+   ]
+  },
+  "отправили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.05"
+   ]
+  },
+  "провели": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.05"
+   ]
+  },
+  "телефону": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.05"
+   ]
+  },
+  "вакансию": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.06"
+   ]
+  },
+  "десятки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.06"
+   ]
+  },
+  "посчитали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.07"
+   ]
+  },
+  "правильно": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.07"
+   ]
+  },
+  "вахтой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.08"
+   ]
+  },
+  "повышения": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.08"
+   ]
+  },
+  "сессии": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.09"
+   ]
+  },
+  "устроился": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.09"
+   ]
+  },
+  "подработку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.09"
+   ]
+  },
+  "зачёт": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.10"
+   ]
+  },
+  "семинара": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.11"
+   ]
+  },
+  "столовой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup.work.12"
+   ]
+  },
+  "простая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.docs.01"
+   ]
+  },
+  "права": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.docs.02"
+   ]
+  },
+  "действительны": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.docs.02"
+   ]
+  },
+  "нужная": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.docs.04"
+   ]
+  },
+  "проверьте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.docs.05"
+   ]
+  },
+  "анкету": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.docs.05"
+   ]
+  },
+  "папке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.docs.07"
+   ]
+  },
+  "огромной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings1.01"
+   ]
+  },
+  "искренним": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings1.04"
+   ]
+  },
+  "говорит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings1.05"
+   ]
+  },
+  "гордостью": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings1.05"
+   ]
+  },
+  "гордимся": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings1.06"
+   ]
+  },
+  "боится": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings1.07"
+   ]
+  },
+  "темноты": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings1.07"
+   ]
+  },
+  "ровное": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.01"
+   ]
+  },
+  "прошло": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.02"
+   ]
+  },
+  "тяжёлое": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.03"
+   ]
+  },
+  "сильным": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.04"
+   ]
+  },
+  "отравила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.05"
+   ]
+  },
+  "испытывал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.06"
+   ]
+  },
+  "настоящую": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.06"
+   ]
+  },
+  "помог": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.feelings2.07"
+   ]
+  },
+  "завтракаю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast1.01"
+   ]
+  },
+  "ужинаю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast1.01"
+   ]
+  },
+  "отдыхал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast1.04"
+   ]
+  },
+  "отвечает": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast1.05"
+   ]
+  },
+  "закончили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast1.06"
+   ]
+  },
+  "сложная": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast2.03"
+   ]
+  },
+  "объясняет": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast2.04"
+   ]
+  },
+  "задачу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast2.04"
+   ]
+  },
+  "отчёт": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast2.05"
+   ]
+  },
+  "готов": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast2.05"
+   ]
+  },
+  "подписан": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.jpast2.05"
+   ]
+  },
+  "тяжёлый": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.luggage.01"
+   ]
+  },
+  "лёгкая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.luggage.01"
+   ]
+  },
+  "вещи": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.luggage.03"
+   ]
+  },
+  "сумке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.luggage.03"
+   ]
+  },
+  "пустая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.luggage.06"
+   ]
+  },
+  "вспоминаю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.mem.01"
+   ]
+  },
+  "истории": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.mem.03"
+   ]
+  },
+  "правду": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.mem.05"
+   ]
+  },
+  "фотографию": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.mem.06"
+   ]
+  },
+  "встречались": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.mem.07"
+   ]
+  },
+  "интересная": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.plans.01"
+   ]
+  },
+  "долгая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.plans.01"
+   ]
+  },
+  "обсуждали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.plans.04"
+   ]
+  },
+  "отвечаю": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.plans.06"
+   ]
+  },
+  "долгой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.route.01"
+   ]
+  },
+  "остановки": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.route.02"
+   ]
+  },
+  "короткая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.01"
+   ]
+  },
+  "платит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.03"
+   ]
+  },
+  "переходит": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.04"
+   ]
+  },
+  "светофоре": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.04"
+   ]
+  },
+  "станции": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.05"
+   ]
+  },
+  "спросите": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.06"
+   ]
+  },
+  "водителя": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.06"
+   ]
+  },
+  "едем": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.07"
+   ]
+  },
+  "троллейбусе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup2.transport.07"
+   ]
+  },
+  "верёвке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.01"
+   ]
+  },
+  "висела": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.01"
+   ]
+  },
+  "постелила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.02"
+   ]
+  },
+  "достала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.03"
+   ]
+  },
+  "серванта": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.03"
+   ]
+  },
+  "держал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.04"
+   ]
+  },
+  "разливал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.04"
+   ]
+  },
+  "тарелкам": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.04"
+   ]
+  },
+  "лежала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.05"
+   ]
+  },
+  "тестом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.05"
+   ]
+  },
+  "любила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.06"
+   ]
+  },
+  "воском": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.06"
+   ]
+  },
+  "бельё": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.07"
+   ]
+  },
+  "стиркой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.08"
+   ]
+  },
+  "рубашку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast1.08"
+   ]
+  },
+  "смену": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.01"
+   ]
+  },
+  "остался": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.02"
+   ]
+  },
+  "больнице": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.02"
+   ]
+  },
+  "маленьком": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.03"
+   ]
+  },
+  "новых": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.04"
+   ]
+  },
+  "сотрудников": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.04"
+   ]
+  },
+  "проверил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.06"
+   ]
+  },
+  "объекте": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.06"
+   ]
+  },
+  "заводе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.07"
+   ]
+  },
+  "царила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.07"
+   ]
+  },
+  "строгая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.07"
+   ]
+  },
+  "директора": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.08"
+   ]
+  },
+  "подписал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.jpast2.08"
+   ]
+  },
+  "вчерашние": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.01"
+   ]
+  },
+  "прошли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.01"
+   ]
+  },
+  "отметили": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.02"
+   ]
+  },
+  "семьёй": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.02"
+   ]
+  },
+  "прошлой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.02"
+   ]
+  },
+  "торжественно": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.03"
+   ]
+  },
+  "старым": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.04"
+   ]
+  },
+  "временам": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.04"
+   ]
+  },
+  "свадьбе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.05"
+   ]
+  },
+  "долгое": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.05"
+   ]
+  },
+  "весёлое": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.05"
+   ]
+  },
+  "пошёл": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.07"
+   ]
+  },
+  "школу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.07"
+   ]
+  },
+  "большим": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.07"
+   ]
+  },
+  "букетом": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.07"
+   ]
+  },
+  "свежем": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.08"
+   ]
+  },
+  "воздухе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.pevents.08"
+   ]
+  },
+  "позднего": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.01"
+   ]
+  },
+  "поездку": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.02"
+   ]
+  },
+  "погоды": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.02"
+   ]
+  },
+  "решил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.03"
+   ]
+  },
+  "минуту": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.03"
+   ]
+  },
+  "смогли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.04"
+   ]
+  },
+  "вкусное": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.06"
+   ]
+  },
+  "соседи": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.07"
+   ]
+  },
+  "домашним": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.07"
+   ]
+  },
+  "последние": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.08"
+   ]
+  },
+  "новости": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.08"
+   ]
+  },
+  "продолжали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.08"
+   ]
+  },
+  "страну": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.sp06.08"
+   ]
+  },
+  "рейсов": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.01"
+   ]
+  },
+  "короткой": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.01"
+   ]
+  },
+  "взяли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.02"
+   ]
+  },
+  "удобной": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.03"
+   ]
+  },
+  "стакане": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.04"
+   ]
+  },
+  "подстаканником": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.04"
+   ]
+  },
+  "находится": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.06"
+   ]
+  },
+  "конце": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.06"
+   ]
+  },
+  "состава": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.06"
+   ]
+  },
+  "проверяют": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.07"
+   ]
+  },
+  "выходе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.07"
+   ]
+  },
+  "сели": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.08"
+   ]
+  },
+  "уснули": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.08"
+   ]
+  },
+  "колёс": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel5.08"
+   ]
+  },
+  "свернули": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.01"
+   ]
+  },
+  "центру": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.02"
+   ]
+  },
+  "разгрузила": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.04"
+   ]
+  },
+  "перешёл": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.05"
+   ]
+  },
+  "зелёному": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.05"
+   ]
+  },
+  "сигналу": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.05"
+   ]
+  },
+  "светофора": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.05"
+   ]
+  },
+  "рабочие": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.06"
+   ]
+  },
+  "отремонтировали": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.06"
+   ]
+  },
+  "описывал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.07"
+   ]
+  },
+  "интересные": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.07"
+   ]
+  },
+  "моря": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup3.travel6.08"
+   ]
+  },
+  "костёр": {
+   "count": 1,
+   "rows": [
+    "ru.lex.sup4.sp09.campfire"
+   ]
+  },
+  "стояли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.instr9.01"
+   ]
+  },
+  "щётка": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.instr9.01"
+   ]
+  },
+  "коробке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.instr9.03"
+   ]
+  },
+  "дивана": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.instr9.06"
+   ]
+  },
+  "серая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.instr9.06"
+   ]
+  },
+  "каску": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.ps09.02"
+   ]
+  },
+  "лестнице": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.ps09.03"
+   ]
+  },
+  "обрыва": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.ps09.04"
+   ]
+  },
+  "рюкзаке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.ps09.06"
+   ]
+  },
+  "лежал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.ps09.06"
+   ]
+  },
+  "играли": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.sp09.02"
+   ]
+  },
+  "решал": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.sp09.04"
+   ]
+  },
+  "завтраком": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.sp09.04"
+   ]
+  },
+  "магазине": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.srv04.02"
+   ]
+  },
+  "сделано": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.srv04.05"
+   ]
+  },
+  "дерева": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.srv04.05"
+   ]
+  },
+  "складе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.srv04.06"
+   ]
+  },
+  "показала": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.trv03.02"
+   ]
+  },
+  "посадил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.trv03.03"
+   ]
+  },
+  "самолёт": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.trv03.03"
+   ]
+  },
+  "входе": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.trv03.06"
+   ]
+  },
+  "мягкая": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.wb05.02"
+   ]
+  },
+  "помогла": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.wb05.03"
+   ]
+  },
+  "ноге": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.wb05.05"
+   ]
+  },
+  "уроке": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.ws09.03"
+   ]
+  },
+  "приходил": {
+   "count": 1,
+   "rows": [
+    "ru.sent.sup4.ws09.04"
+   ]
+  }
+ }
+}

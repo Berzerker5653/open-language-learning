@@ -1,0 +1,108 @@
+{
+  "total_rows": 5912,
+  "by_runtime_voice": {
+    "kokoro/kokoro-ru-v2-dima": 15,
+    "piper/ru_RU-denis-medium": 6,
+    "piper/ru_RU-dmitri-medium": 5,
+    "piper/ru_RU-irina-medium": 265,
+    "piper/ru_RU-ruslan-medium": 1095,
+    "qwen3-tts/baya": 1,
+    "qwen3-tts/ono_anna": 4509,
+    "qwen3-tts/serena": 1,
+    "silero/baya": 1,
+    "silero-tts/baya": 12,
+    "silero-tts/xenia": 2
+  },
+  "old_voice_population": 5897,
+  "old_voice_by_screen": {
+    "B-piper": 1371,
+    "A-qwen3": 4511,
+    "C-silero": 15,
+    "kokoro-dima(excluded)": 15
+  },
+  "old_voice_marked": 1955,
+  "old_voice_unmarked": 3942,
+  "old_voice_wav_missing": 0,
+  "non_old_rows": 15,
+  "non_old_detail": [
+    {
+      "id": "ru.sent.cp.p34",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.cp.p36",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.lex.sup4.sp09.badminton",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.lex.sup4.sp09.craft",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.lex.sup4.srv04.shipment",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.lex.sup4.wb05.corn",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.lex.sup4.wb05.heat",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.instr9.05",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.ps09.05",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.sp09.01",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.sp09.06",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.trv03.04",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.wb05.01",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.wb05.06",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    },
+    {
+      "id": "ru.sent.sup4.ws09.02",
+      "runtime": "kokoro",
+      "voice": "kokoro-ru-v2-dima"
+    }
+  ],
+  "silero_voices_seen": [
+    "baya",
+    "xenia"
+  ]
+}
