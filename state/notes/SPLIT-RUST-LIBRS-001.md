@@ -201,29 +201,43 @@ structs with private fields; K-15/K-43: planner decision pending).
 **Moves** (byte-identical modulo the `pub(crate)` prefix + four rustfmt signature
 re-wraps, see proof):
 
-- `home.rs` (525 lines): the whole UX-002 banner range 826-1325 — 22 fns +
+- `home.rs` (525 lines): the whole UX-002 banner range 826-1325 — 18 fns +
   8 structs (7 already had `pub(crate)`, DisplaySettings gained it) + 2 consts
   + 1 static; banner block byte-identical; module header +
-  `use crate::{orth_confusable_pair, packcache, packrows, packs, data_dir,
-  parse_dimension};` + `use serde::Serialize;` +
+  `use crate::{data_dir, orth_confusable_pair, packcache, packrows, packs,
+  parse_dimension};` (file order — rustfmt-sorted) + `use serde::Serialize;` +
   `use std::path::{Path, PathBuf};`.
   Measurement: `orth_confusable_pair` (defined in PRACTICE-GATE section at
-  line 3413) gained `pub(crate)` so home.rs can import it; it stays in lib.rs
-  for PRACTICE-GATE's use.
+  line 3413 post-carve; line 3911 at the measurement base `08555a05` — the
+  −500+2 shift moves it to head L3413) gained `pub(crate)` so home.rs can
+  import it; it stays in lib.rs for PRACTICE-GATE's use.
 - No tests move with this section (measured: zero test functions in the range).
 - lib.rs keeps `mod home;` + `pub(crate) use home::*;` (glob: rustfmt sorts
   the mod/use blocks alphabetically; the glob keeps the 0-warning bar).
+
+Measurement correction (REVIEW-C DEF-1, 2026-12-17): this section first claimed
+"22 fns"; measurement at base `08555a05` (lane proof table + reviewer scanner,
+agreeing) gives 18 fns — 18+8+2+1 sums to the section's own 29-decl total (the
+old 22+8+2+1 = 33 did not). Per the measurement-wins protocol, 18 is recorded
+above. The same fix labeled the orth_confusable_pair line-number convention
+(post-carve L3413 vs base L3911) and re-quoted the use line in the file's
+rustfmt order.
 
 **Proof** (`verify_pure_move_c.py <base-sha>` → exit 0): per-item byte identity
 for all 29 decls (25 exact; the 4 signatures exceeding rustfmt's 100-char
 max_width after the prefix — POLICY_YAML, lexicon_texts, lexicon_entries,
 display_settings_at — re-wrapped by rustfmt; token streams identical, the
 proof asserts the re-wrap set is exactly those four); banner block
-byte-identical; lib.rs removal exactness (base − carved range + 2 glue lines ==
-head, every other byte pinned); command-table span 169 lines byte-identical;
+byte-identical; lib.rs removal exactness (head == base − carved range (500
+lines) + 2 glue lines (`mod home;` L12 / `pub(crate) use home::*;` L24) +
+1 prefix substitution (`orth_confusable_pair` gains `pub(crate)`, base L3911 →
+head L3413) — every other byte pinned; reviewer two-pointer walk, REVIEW-C);
+command-table span 169 lines byte-identical;
 desktop-only (5) + shared (111) ordered name lists equal; all 29 defs gone
 from head; neighbours stay (PRACTICE-GATE, orth_confusable_pair, lesson_plan_at,
-practice_eligible + PracticeQueueEntry/PlanItemView/PlanView).
+practice_eligible + PracticeQueueEntry/PlanItemView/PlanView). Independently
+re-proven by the reviewer with a different algorithm (review_verify_c.py, exit
+0, 3/3 negative controls detected — REVIEW-SPLIT-RUST-LIBRS-001-C).
 
 **Gates**: fmt --check clean; `cargo check` + `cargo check --features serve`
 0 errors 0 warnings; serve-walk test passed (1 passed); validate_handoff

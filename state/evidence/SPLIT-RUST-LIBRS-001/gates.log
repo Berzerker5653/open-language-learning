@@ -106,3 +106,49 @@ This addendum is append-only: every existing line of gates.log stays
 byte-identical. (gates.log had no trailing newline at this point; the
 addendum's leading newline terminates the prior last line - no existing
 content was removed or altered.)
+
+============================================================
+SPLIT-RUST-LIBRS-001 SLICE C - gate battery
+date: 2026-12-17 (MST)
+branch: main   base sha: 08555a05 (ledger-close; pre-carve lib.rs)
+code: aac34088 (carve)   evidence: c798b3c0   ledger close: dea505fe
+tree: shared /home/hunter/game-dev/LTS (lane edits isolated to lib.rs/home.rs + evidence)
+
+GATE 1  cargo fmt --all --check .................................... exit 0
+GATE 2a cargo check ................................................ exit 0  (0 errors, 0 warnings)
+GATE 2b cargo check --features serve -p lts-desktop ................ exit 0  (0 errors, 0 warnings)
+GATE 3  cargo test --workspace ..................................... PARTIAL AT CLOSE
+        committed log honestly partial (test-workspace-slice-c.log): 5 binary
+        summaries ok (25+5+5+5+5 passed), zero FAILED/panicked in the committed
+        portion; the suite was still running when the lane committed and closed
+        (REVIEW-C OBS-1). FIX-card check (2026-12-17 evening): no completed
+        slice-C-base run banked anywhere in committed evidence; confirm before
+        slice D (t_52b966ed) builds on this base.
+GATE 4  cargo test -p lts-desktop --features serve
+        serve::tests::every_serve_command_name_resolves_through_the_wiring
+        ............................................................ exit 0  (1 passed; log: test-serve-walk-slice-c.log)
+GATE 5  python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move_c.py 08555a05
+        ............................................................ exit 0  (PURE MOVE PROVEN; full output banked in
+        slice-c.log; independently re-proven by the reviewer with a different
+        algorithm - review_verify_c.py exit 0, 3/3 negative controls detected)
+GATE 6  python3 tools/validate_handoff.py --require-explicit-ledger-records
+        ............................................................ exit 0  (re-run at dea505fe in a scratch worktree -
+        HANDOFF VALIDATION PASSED, 7,735 data files; WARNs = pre-existing
+        optional-task set WEB-001/STORY-LISTEN-001)
+
+RESULT: slice C is a proven pure move - lib.rs 24,836 -> 24,338 lines (split
+convention; wc -l 24,835 -> 24,337); home.rs (525 lines, split convention) =
+the whole UX-002 banner range lib.rs 826-1325 (500 lines), 29 declarations
+(18 fns + 8 structs + 2 consts + 1 static) carved out behind `mod home;` +
+`pub(crate) use home::*;`; removal exactness head == base - carved range +
+2 glue lines + 1 prefix substitution (orth_confusable_pair gains pub(crate),
+base L3911 -> head L3413), every other byte pinned (reviewer two-pointer
+walk). Gate 3 completion open at FIX-card time: confirm before slice D.
+
+Addendum provenance: this slice-C section was appended by FIX-LEDGER-SPLIT-C-
+RECORD-001 (card t_6ee36624) per REVIEW-C OBS-2 (the missing slice-C addendum
+was recorded as an observation, not a defect; slice B banked one). Gate results
+are quoted from the lane's committed artifacts (notes Slice C section, commit
+messages of aac34088/c798b3c0/dea505fe, slice-c.log, test-serve-walk-slice-c.log)
+and the REVIEW-C verdicts (b1553ab9); nothing was re-run here. Append-only:
+every existing byte of gates.log stays a verbatim prefix (cmp-checked).
