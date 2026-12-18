@@ -9,9 +9,9 @@
 
 mod catalog;
 mod explain;
-use explain::{
-    explain_card, explain_pack_content, explain_settings, set_explain_consent, set_explain_settings,
-};
+mod explain_pack;
+use explain::{explain_card, explain_settings, set_explain_consent, set_explain_settings};
+use explain_pack::explain_pack_content;
 mod home;
 mod models;
 mod netfetch;
