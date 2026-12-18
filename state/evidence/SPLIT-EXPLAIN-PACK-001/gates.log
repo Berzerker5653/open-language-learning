@@ -1,0 +1,66 @@
+SPLIT-EXPLAIN-PACK-001 — gates log
+==================================
+Card: t_b54e6d12 (board lts), run 2. Run 1 crashed (model repetition-loop
+stream stop) leaving only the untracked carve script; run 2 adopted it after
+re-verifying every boundary assertion by hand against the live file (all 14
+matched; explain.rs byte-identical to 9f708995).
+
+Base: bcdb022e0d3b2237f75a3b5a024dc8dad63b72b4 (main, shared ledger tree).
+Only lib.rs had moved since 9f708995 (SPLIT-RUST-LIBRS-001 slice D). Sibling
+WIP in the tree (ux-live-walk.py, WORD-TIMING evidence, ADVERSARIAL-UX dirs,
+slice-C log) untouched and unstaged (planner note, 2026-12-17).
+
+Card-premise corrections (measured, not assumed):
+- The "(this file, 2026-12-17)" banner text the card describes does not
+  exist; the pack banner is the L255-262 block. Nothing to reword — the
+  banner moved byte-for-byte.
+- The `use crate::home::{...}` line the card says to check before removing
+  does not exist in explain.rs; every pack-section crate call is already
+  fully qualified.
+- explain.rs keeps the `seed` helper (7+ G4 call sites); explain_pack.rs gets
+  the card-specified inlined copy. Both intentional, recorded in the proof.
+
+[1] carve: carve.log — CARVE_OK, rc 0 (dead-run script, run 2 execution).
+    explain.rs 1173 -> 568 lines; explain_pack.rs 625 lines; moved-block
+    digests: prod L255-603 sha256:13118323ce146c27 (349 lines),
+    seed L713-716 sha256:01253ed6a26f8095 (4), tests L918-1172
+    sha256:ac106f93acb98a62 (255).
+[2] lib.rs wiring: `mod explain_pack;` + `use explain_pack::explain_pack_content;`;
+    the command-table entry keeps the same name; no other change. No TS
+    change — the command name is the wire contract (frontend untouched).
+[3] cargo fmt -p lts-desktop: one normalization — cargo fmt removed the
+    blank line at the explain.rs tail seam (the pre-pack file ended
+    `    }\n}\n` with no blank); recorded in the proof. Then
+    `cargo fmt --all --check` -> exit 0.
+[4] pure-move proof: verify_pure_move.py <base> -> VERIFY_OK, exit 0
+    (proof.log). explain_pack.rs byte-equal to the base-derived
+    reconstruction; explain.rs byte-equal modulo the one documented fmt seam
+    normalization; prod+tests byte-identical inside explain_pack.rs and
+    absent from explain.rs; seed present in both (card: inlined helper).
+[5] cargo clippy -p lts-desktop --all-targets -- -D warnings -> exit 0
+    (clippy.log).
+[6] cargo test -p lts-desktop -> 299 passed / 0 failed / 2 ignored
+    (432.32s), rc 0 (test.log) — exact parity with the EXPLAIN-PACK-001
+    baseline. The 13 pack pins report under explain_pack::tests:: and the
+    10 G4 pins under explain::tests:: — module path is the only change;
+    test bodies byte-identical. The 2 ignored are the pinned-catalog
+    download test and the controller probe (ignored by design at baseline
+    too). The serve command-table walk test is feature-gated
+    (#[cfg(feature = "serve")], WEB-SERVE-001 opt-in) and is NOT compiled
+    by the default -p lts-desktop gate — same as baseline; covered by the
+    targeted serve-feature run in [6b].
+[6b] cargo test -p lts-desktop --features serve --
+     every_serve_command_name_resolves_through_the_wiring -> rc 0,
+     1 passed (serve-walk.log). The walk test is the pin keeping the
+     desktop command list and the serve list from drifting; this run
+     compiles lib.rs WITH the serve feature so the moved
+     `use explain_pack::` import feeds the same table entry the walk
+     resolves.
+[7] acceptance line counts: explain.rs 567 (< 1k threshold); explain_pack.rs
+    625 (focused module).
+
+Ledger: this card is a board-only review follow-up (no ROADMAP/task-state
+entry — created from the EXPLAIN-PACK-001 review pass, t_b95453b5). Its
+record: this log + the lineage section appended to
+state/notes/EXPLAIN-PACK-001.md + the board completion. Planner
+reconciliation territory if a ROADMAP record is wanted.

@@ -1,0 +1,11 @@
+SPLIT-EXPLAIN-PACK-001 carve output (dead-run script, executed by run 2)
+Command: PYTHONUTF8=1 python3 state/evidence/SPLIT-EXPLAIN-PACK-001/carve_explain_pack.py bcdb022e0d3b2237f75a3b5a024dc8dad63b72b4 .
+
+base: bcdb022e0d3b2237f75a3b5a024dc8dad63b72b4
+explain.rs: 1173 -> 568 lines
+explain_pack.rs: 625 lines
+moved prod L255-603: 349 lines sha256:13118323ce146c27
+moved seed L713-716: 4 lines sha256:01253ed6a26f8095
+moved tests L918-1172: 255 lines sha256:ac106f93acb98a62
+CARVE_OK
+rc: 0

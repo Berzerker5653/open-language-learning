@@ -1,0 +1,7 @@
+explain_pack.rs: byte-equal to base-derived reconstruction (625 lines)
+explain.rs: byte-equal to base-derived reconstruction modulo the one documented fmt seam normalization (blank line before mod close removed) (567 lines)
+containment: prod+tests byte-identical in explain_pack.rs and absent from explain.rs; seed intentionally present in BOTH (card: inlined helper)
+  prod L255-603: 349 lines sha256:13118323ce146c27
+  seed L713-716: 4 lines sha256:01253ed6a26f8095
+  tests L918-1172: 255 lines sha256:ac106f93acb98a62
+VERIFY_OK
