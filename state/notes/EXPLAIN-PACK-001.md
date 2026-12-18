@@ -143,3 +143,24 @@ absent (`skip_serializing_if`).
   -D warnings`, learner-copy audit, `validate_handoff.py
   --require-explicit-ledger-records`; phone-width (390px) visual check of the
   explanation panel; `gates.log` under `state/evidence/EXPLAIN-PACK-001/`.
+
+## Split follow-up — SPLIT-EXPLAIN-PACK-001 (2026-12-17)
+
+The deslop+thermo review of this card's code (9f708995) flagged one finding:
+explain.rs crossed the 1k decomposition threshold (562 -> 1173 lines). Board
+card t_b54e6d12 split it as a proven pure move; the contract above is
+unaltered:
+
+- `explain_pack.rs` (new, 625 lines): the pack path — production section,
+  the 13 pack pins, and the inlined `seed` helper — under a `//!` header
+  naming the one contract both modules share (explain writes no state and
+  is never a grade).
+- `explain.rs`: 1173 -> 567 lines. G4 AI path + its 10 tests untouched;
+  the header bullet now points at the companion module.
+- `lib.rs`: `mod explain_pack;` + `use explain_pack::explain_pack_content;`;
+  the command-table entry keeps the same name — no frontend/serve change.
+
+Proof: `state/evidence/SPLIT-EXPLAIN-PACK-001/verify_pure_move.py <base-sha>`
+re-derives both files from base lines and diffs (exit 0 = proven); gates.log
+beside it. This card is a board-only review follow-up (no ROADMAP/task-state
+entry) — the lineage note + evidence dir + board completion are its record.
