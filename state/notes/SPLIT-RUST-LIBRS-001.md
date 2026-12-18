@@ -248,3 +248,117 @@ tests still in progress).
 on their stay-side wire-shape blockers. K-15/K-43/SPEAK-PRACTICE/CONTENT-CONFIRM
 are dropped until the planner resolves their blockers. UX-001 (723 lines, 0
 blockers) is a candidate if the planner wants another pure-move slice.
+## Slice D (closed 2026-12-17) — onboarding.rs + catalog.rs (UX-001 + catalog banner family)
+
+**Pick by measurement at base `dfe3897e`.** lib.rs measures 24,351 lines at
+this base (wc -l). Measurement correction (measurement-wins rule): the
+post-slice-C guidance's "UX-001 (723 lines)" is the range from the UX-001
+banner to the next ID-style banner — it INCLUDES the adjacent un-ID'd
+"Community language packs" catalog banner. Re-measured at this base: UX-001
+banner range L106-523 (418 lines: 3-line banner + 415 body, 18 decls),
+catalog banner range L524-829 (306 lines: 3-line banner + 303 body, 21
+decls), family L106-829 = 724 lines / 39 decls. Purity measured per the
+slice-B blocker definition (hard blocker = moved code literal-constructs or
+field-reads a stay-side struct whose fields are private): ZERO hard blockers
+in either direction. The stay-side surface is all function calls (resolve via
+the glob re-exports) + two moved structs whose fields the stay side touches:
+`PackCandidate` (stay-side literal construction in the
+install_bundled_pack_report fixture + test field reads) and `ProfileInfo`
+(stay-side test `.id`/`.display_name` reads) — both served by the field-level
+pub(crate) prefix (slice-A precedent: visibility is not a signature). Larger
+candidates re-checked: PRACTICE-GATE (~1,674 at head) and UX-003 (2,309 per
+inventory) exceed the ~1.5k cap; SPEECH-005/PERF-002 measured-blocked (slice
+C); SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 planner-guarded (dropped). The
+family is the largest still-clean pick at this base. The profile-lifecycle
+commands (create_profile, list_profiles, resume_profile, set_profile_hidden,
+finish_onboarding, complete_onboarding) live physically inside the catalog
+banner range — banner range = move unit, so they move with it.
+
+**Moves** (byte-identical modulo the pub(crate) prefix + two known rustfmt
+signature re-wraps; see proof):
+
+- `onboarding.rs` (438 lines, wc -l): the whole UX-001 banner range L106-523
+  — 18 decls (12 fn + 4 struct + 1 static + 1 const; 3 tauri commands:
+  privacy_notice, available_packs, install_pack): privacy notice,
+  bundled/dev pack-candidate resolution, the data-dir resolver, pack
+  warm-up, install_pack.
+- `catalog.rs` (322 lines, wc -l): the whole catalog banner range L524-829 —
+  21 decls (18 fn + 2 struct + 1 static; 12 tauri commands: catalog_packs,
+  cancel_pack_install, install_catalog_pack, import_pack, installed_packs,
+  active_pack, switch_pack, create_profile, set_profile_hidden,
+  list_profiles, resume_profile, complete_onboarding): catalog/install/
+  import + the profile lifecycle.
+- Module headers: banner block byte-identical + use lines. onboarding.rs:
+  `use crate::{claims_for, lexicon_index, media_ids, now_secs,
+  pack_assessments, pack_units, packcache, packs, progress, rfc3339_utc,
+  writing_tasks};` + serde::Serialize + std::path::{Path, PathBuf}.
+  catalog.rs: `use crate::{PackGoals, band_sort_key, data_dir, now_secs,
+  pack_goal_files, packs, progress, rfc3339_utc};` + serde::Serialize +
+  std::path::Path. Measurement note (slice-B precedent, same gap class): the
+  first import plan missed `data_dir` (provided by onboarding.rs —
+  cross-module); cargo check caught all 11 E0425s; fixed before commit.
+- lib.rs glue (4 lines): `mod catalog;` (before `mod explain;`),
+  `mod onboarding;` (after `mod netfetch;`), `pub(crate) use catalog::*;` +
+  `pub(crate) use onboarding::*;` (around `pub(crate) use home::*;`, at
+  rustfmt-sorted positions so cargo fmt is a no-op on the glue). lib.rs
+  24,351 -> 23,631 lines (wc -l; -724 family +4 glue).
+- No tests move with these sections (measured: zero test functions in either
+  range). The stay-side test surface (create_local_profile,
+  finish_onboarding, data_dir, resolve_data_dir, bundled_packs_at,
+  available_packs_at, install_bundled_pack_report + ProfileInfo/
+  PackCandidate field reads) resolves through the re-exports + field
+  prefixes. Command registration unchanged: the macro body is untouched;
+  all 15 moved commands resolve via the glob.
+
+**Proof** (verify_pure_move_d.py dfe3897e -> exit 0, output banked in
+slice-d.log): per-item byte identity for all 39 decls — 37 exact; the two
+signatures over rustfmt's 100-char max_width after the prefix
+(resolve_data_dir, install_pack) re-wrapped, token streams identical, and the
+proof asserts the re-wrap set is EXACTLY those two. Both banner blocks
+byte-identical. lib.rs removal exactness TRUE byte-pinned (head == base -
+family range + 4 glue lines; every other byte pinned — stronger than slice
+C's simplified check, which REVIEW-C's two-pointer walk had to compensate).
+Command-table span 170 lines byte-identical (grown from 169 since slice B —
+EXPLAIN-PACK/S4 era; base==head is the invariant). Desktop-only (5) + shared
+(112) ordered name lists equal (shared grown from 111 since slice B — same
+era). All 39 carved defs gone from head; neighbours stay (smoke_ack before
+the family; orth_confusable_pair/practice_eligible after; stay-side helpers
+pack_goal_files/band_sort_key/claims_for).
+
+**Gates**: fmt --check clean; cargo check + cargo check --features serve 0
+errors 0 warnings; workspace + serve-walk battery detached serial
+(run_tests_slice_d.sh, unit lts-split-librs-001d-tests, journal = log):
+cargo test --workspace 678 passed / 0 failed / 3 ignored across 70 binaries
+(slice-B baseline 661/0/3 across 69 — +17 tests/+1 binary from the
+EXPLAIN-PACK-001 + REFACTOR-RUST-INFRA-001 S4 era; exit 0); serve-walk
+serve::tests::every_serve_command_name_resolves_through_the_wiring 1 passed /
+0 failed / 318 filtered; validate_handoff --require-explicit-ledger-records
+exit 0 (WARNs = pre-existing optional task set). Run hygiene: the first carve
+pass had an off-by-one that dropped both banner closing separators (fixed;
+banner bytes verified by diff against base); the battery started before the
+final re-carve, but the final tree is byte-identical to the battery-start
+tree (diff-verified) and the workspace-phase desktop test binary
+(lts_desktop-15d75b339ce35b9d) linked before the re-carve window — the
+banked evidence corresponds to the committed bytes.
+
+**REVIEW-C OBS-1 resolution**: the slice-C workspace suite completion was
+never banked (the dirty working-copy append to test-workspace-slice-c.log
+shows suite continuation with zero FAILED lines but no WORKSPACE_EXIT
+terminator — the run was truncated; left untouched as sibling WIP). The
+slice-D battery is the authoritative workspace gate for the lineage: it
+tests the current tree (slice-C code + S4 + EXPLAIN-PACK + slice-D carve) —
+678/0/3 green.
+
+**Next-slice guidance**: remaining candidates need measurement at the next
+base (sizes drift as product code grows; slice-C-base inventory figures are
+indicative): PATH-VIEW-001 (~395), PATH-WHATSNEXT (~404), UNIT-CAPSTONE
+(~276), WRITE-001 (~230), K-01 (~207), K-46 (~160), PROGRESS-STATS (~142),
+GAME-001 (~138), SPEECH-003 (~61) are the mid-size ID'd banner candidates.
+PRACTICE-GATE (~1,674 at head) and UX-003 (~2,309 per inventory) exceed the
+~1.5k cap (UX-003's concept markers are doc-comment markers, not splittable
+banners) — planner decision needed (sub-banner split vs cap exception).
+SPEECH-005 (~1,455 per inventory) measured-blocked (stay-side literal
+construction — the same wire-shape class as the dropped sections).
+SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 remain dropped (planner guard).
+Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-D per the two-axis pattern
+(max one review card per pass).
