@@ -21,7 +21,7 @@ were never extracted. The slice ladder, in card order:
 | S2 | `read_jsonl<T: DeserializeOwned>` + typed entry structs; migrate the hand-written `serde_json::Value` extractors (orth_entries first); lenient-parse tests are the spec | closed 2026-12-17 (t_7bb492c0, runs 664-665) |
 | S3 | `cached<T>(cache, root, load)` generalizing `packcache.rs::entry()` (never-cache-failures invariant); migrate the duplicated cache statics; Arc-returning orth/kanji/contrast/story/grammar loaders | closed 2026-12-17 (t_f992f160, run 673) |
 | S4 | `read_setting_str`/`write_setting_str` (+bool/device variants) collapsing the `*_at` pairs and wrapper commands; error strings byte-identical (grep the TS side first) | closed 2026-12-17 (t_ae3e8cbb, run 685) |
-| S5 | `Ctx::open(data, profile_id)` collapsing the `Store::open` + `current_version` + `active_pack` preamble; both existing error strings kept as defined-once variants | remaining |
+| S5 | `Ctx::open(data, profile_id)` collapsing the `Store::open` + `current_version` + `active_pack` preamble; both existing error strings kept as defined-once variants | closed 2026-12-18 (t_c8227015) |
 
 Acceptance per slice: the review §2 duplication counts drop to zero for that
 slice (grep evidence in `state/evidence/REFACTOR-RUST-INFRA-001/gates.log`);
@@ -227,7 +227,45 @@ wins and the correction is recorded here):
    settings-slice.ts / settings-wiring.tsx / walkthrough.tsx / settings.tsx
    pin the command names + arg shapes, journeys/harness.tsx mirrors the
    kana error string). Evidence: gates.log S4 addendum + slice-s4.log.
-4. **S5** — `Ctx::open(data, profile_id) -> {store, pack_id, version,
+4. ~~**S5**~~ — `Ctx::open(data, profile_id) -> {store, pack_id, version,
    pack_root}` collapsing the `Store::open` + `current_version` +
    `active_pack` preamble; keep BOTH existing error strings ('pack not
    installed', 'no active language pack') as defined-once variants.
+   **DONE 2026-12-18 (t_c8227015; code 2a3c0b52).** Measurement
+   corrections (measurement wins, per the rule above): re-grepped at base
+   a48615e6 — the review-era 61x/51x/28x undercount the grown family; the
+   prod-code counts (21 .rs files, test modules excluded) are Store::open
+   68, current_version( 59, packs::active_pack( 26, 'pack not installed'
+   31, 'no active language pack' 17. Shipped: **ctx.rs** — `Ctx::open` runs
+   the preamble in the order every site has always run it (active_pack ->
+   first() -> current_version -> Store::open -> pack_root; `packs::active_pack`
+   opens the store itself, so the Ctx Store::open never creates a file the
+   first line did not already create) + the two consts `NO_ACTIVE_PACK` /
+   `PACK_NOT_INSTALLED` (the one definition of each string) + 3 tests.
+   **5** in-body-store preamble sites migrated (`practice_queue_at`,
+   `writing_submit`, `kanji_list_at`, `shadowing_items_at`,
+   `practice_submit_inner`); **12** skeleton sites kept and moved onto the
+   consts — 11 no-store sites + the `listening_audio_at` 2-line variant
+   (ruled out of Ctx::open by measurement: the card's Ctx carries a store
+   they never open — several are per-keystroke hot paths where a Ctx would
+   add an unused sqlite connection per call; migrating `listening_audio_at`
+   would ADD a 'pack not installed' path that never existed); **15**
+   standalone 'pack not installed' sites (12 lib.rs + packs.rs/catalog.rs/
+   scenarios.rs) onto `PACK_NOT_INSTALLED` — zero literals remain in prod
+   code. Excluded by measurement, recorded: `first_run_steps_at`
+   (lenient-by-design — empty pack is a real profile state, owner
+   2026-10-12) and `active_pack_id` (the LONG variant string 'no active
+   language pack — confirm content inside a pack you have installed',
+   TS-pinned journeys/harness.tsx:2009,2028 — a third string, not one of
+   the two the contract names; left byte-identical). After-state:
+   Store::open 68->66, current_version( 59->55, packs::active_pack( 26->22,
+   literals 31->1 / 17->1 (the ctx.rs definition each), skeleton first-line
+   sites 18->14. TS untouched (no TS file in the slice; the Rust-side pin
+   `content_confirmations_are_attributed_and_rendered_in_the_story_view`
+   green unedited). Gates: fmt --check / clippy -D warnings (0 warnings) /
+   ctx:: 3/3 / pin 1/1 / `cargo test --workspace` 681 passed / 0 failed /
+   3 ignored (unit lts-s5-workspace-test-c8227015, exit 0; +8 vs S4's 673
+   = 3 ctx tests + 5 from lanes merged after S4). Evidence: gates.log S5
+   addendum + slice-s5.log. **Ladder complete: S1-S5 closed; the review
+   §2 remainder is the ~195x mechanical map_err(|e| e.to_string()) item —
+   a separate future slice, not stocked.**

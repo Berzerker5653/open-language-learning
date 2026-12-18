@@ -1,0 +1,945 @@
+Dec 18 01:43:31.140206 GamingPC systemd[1048]: Started [systemd-run] /bin/bash -lc "cargo test --workspace".
+Dec 18 01:43:31.441302 GamingPC bash[184606]:    Compiling lts-langpack v0.1.0 (/home/hunter/game-dev/LTS/crates/langpack)
+Dec 18 01:43:31.445094 GamingPC bash[184606]:    Compiling lts-activity v0.1.0 (/home/hunter/game-dev/LTS/crates/activity)
+Dec 18 01:43:31.512250 GamingPC bash[184606]:    Compiling tauri-runtime v2.12.1
+Dec 18 01:43:31.512250 GamingPC bash[184606]:    Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+Dec 18 01:43:31.532761 GamingPC bash[184606]:    Compiling lts-langpack-cli v0.1.0 (/home/hunter/game-dev/LTS/crates/langpack-cli)
+Dec 18 01:43:32.648388 GamingPC bash[184606]:    Compiling tauri-runtime-wry v2.12.1
+Dec 18 01:43:35.455759 GamingPC bash[184606]:    Compiling tauri v2.12.1
+Dec 18 01:43:39.893334 GamingPC bash[184606]:    Compiling tauri-plugin-single-instance v2.5.2
+Dec 18 01:43:49.926173 GamingPC bash[184606]:     Finished `test` profile [unoptimized + debuginfo] target(s) in 18.73s
+Dec 18 01:43:49.954170 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_activity-89e34ab32ba4e3b7)
+Dec 18 01:43:49.955349 GamingPC bash[187963]: running 25 tests
+Dec 18 01:43:49.956102 GamingPC bash[187963]: test form_errors::tests::a_case_only_difference_never_claims_stress ... ok
+Dec 18 01:43:49.956128 GamingPC bash[187963]: test form_errors::tests::a_different_case_ending_is_classified_as_case ... ok
+Dec 18 01:43:49.956128 GamingPC bash[187963]: test form_errors::tests::a_different_known_lemma_is_a_wrong_word ... ok
+Dec 18 01:43:49.956128 GamingPC bash[187963]: test form_errors::tests::a_stress_only_difference_is_classified_as_stress ... ok
+Dec 18 01:43:49.956128 GamingPC bash[187963]: test form_errors::tests::a_perfective_substitution_is_classified_as_aspect ... ok
+Dec 18 01:43:49.956128 GamingPC bash[187963]: test form_errors::tests::a_number_or_gender_slip_is_classified_as_agreement ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test form_errors::tests::an_unknown_produced_form_is_a_wrong_word_not_a_guess ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test form_errors::tests::no_sidecar_row_for_the_expected_form_means_no_claim ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test form_errors::tests::same_lemma_same_slots_falls_back_to_other_not_a_named_class ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::a_declared_variant_without_payload_can_never_be_completed ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::a_node_is_satisfied_only_by_its_full_declared_action_set ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::a_pack_without_extra_intents_renders_no_invented_distractors ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::a_guided_click_through_never_stamps_independent_evidence ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::a_wrong_click_on_a_rendered_distractor_yields_recovery_that_renders ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::a_walk_payload_runs_with_full_set_semantics_and_earns_the_transfer ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::an_unknown_variant_and_an_empty_payload_open_nothing ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::chain_reached_but_transfer_unmet_is_not_complete ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::declared_support_above_the_floor_is_preserved ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::early_finish_is_partial_not_complete ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::full_set_completion_advances_and_terminal_completes ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::full_walk_with_transfer_requirement_is_complete ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::recall_practice_counts_only_the_accepted_answer ... ok
+Dec 18 01:43:49.956237 GamingPC bash[187963]: test scenario::tests::single_exchange_scenario_completes_exactly ... ok
+Dec 18 01:43:49.956473 GamingPC bash[187963]: test scenario::tests::the_rendered_set_is_a_strict_superset_of_the_answer_at_every_node ... ok
+Dec 18 01:43:49.956473 GamingPC bash[187963]: test scenario::tests::there_is_no_mark_done_channel_at_all ... ok
+Dec 18 01:43:49.956473 GamingPC bash[187963]: test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:43:49.956514 GamingPC bash[184606]:      Running tests/reading.rs (target/debug/deps/reading-1642fed9b272404b)
+Dec 18 01:43:49.957297 GamingPC bash[187989]: running 5 tests
+Dec 18 01:43:49.957490 GamingPC bash[187989]: test canonical_text_remains_japanese_script ... ok
+Dec 18 01:43:49.957510 GamingPC bash[187989]: test on_demand_reveal_is_always_available_and_counts_as_support ... ok
+Dec 18 01:43:49.957532 GamingPC bash[187989]: test visibility_responds_to_mastery ... ok
+Dec 18 01:43:49.957532 GamingPC bash[187989]: test visibility_responds_to_settings_and_kana_literacy ... ok
+Dec 18 01:43:49.960718 GamingPC bash[187989]: test reading_evidence_is_independent_from_listening_and_speaking ... ok
+Dec 18 01:43:49.960734 GamingPC bash[187989]: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:43:49.960823 GamingPC bash[184606]:      Running tests/runtime.rs (target/debug/deps/runtime-4f64bbc3b41f0fee)
+Dec 18 01:43:49.961669 GamingPC bash[187995]: running 5 tests
+Dec 18 01:43:49.961958 GamingPC bash[187995]: test modality_dimension_mapping_is_conservative ... ok
+Dec 18 01:43:49.961976 GamingPC bash[187995]: test unknown_activity_types_are_rejected ... ok
+Dec 18 01:43:49.963830 GamingPC bash[187995]: test hints_replays_translations_emit_support_evidence ... ok
+Dec 18 01:43:49.963845 GamingPC bash[187995]: test all_four_activity_kinds_render_from_pack_data ... ok
+Dec 18 01:43:49.964809 GamingPC bash[187995]: test correct_with_strong_help_is_not_independent_success ... ok
+Dec 18 01:43:49.964824 GamingPC bash[187995]: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:43:49.964913 GamingPC bash[184606]:      Running tests/scenario.rs (target/debug/deps/scenario-61854809e4bc3690)
+Dec 18 01:43:49.965812 GamingPC bash[188001]: running 5 tests
+Dec 18 01:43:49.967904 GamingPC bash[188001]: test evidence_events_record_support_per_node ... ok
+Dec 18 01:43:49.968030 GamingPC bash[188001]: test graph_supports_intents_ladder_recovery_and_transfers ... ok
+Dec 18 01:43:49.968180 GamingPC bash[188001]: test replaying_a_scenario_is_a_separate_sitting ... ok
+Dec 18 01:43:49.975157 GamingPC bash[188001]: test runtime_is_language_agnostic ... ok
+Dec 18 01:43:50.514241 GamingPC bash[188001]: test ja_seed_first_meeting_graph_runs_end_to_end ... ok
+Dec 18 01:43:50.514315 GamingPC bash[188001]: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+Dec 18 01:43:50.514652 GamingPC bash[184606]:      Running tests/writing.rs (target/debug/deps/writing-b02f2d16400142a0)
+Dec 18 01:43:50.515616 GamingPC bash[188009]: running 5 tests
+Dec 18 01:43:50.515893 GamingPC bash[188009]: test grading_accepts_canonical_and_declared_variants ... ok
+Dec 18 01:43:50.515911 GamingPC bash[188009]: test hints_are_support_not_answers ... ok
+Dec 18 01:43:50.515911 GamingPC bash[188009]: test a_miss_carries_the_form_the_task_asked_for ... ok
+Dec 18 01:43:50.515942 GamingPC bash[188009]: test keyboard_is_the_only_input_surface_no_handwriting_required ... ok
+Dec 18 01:43:50.519384 GamingPC bash[188009]: test writing_evidence_is_distinct_from_recognition ... ok
+Dec 18 01:43:50.519402 GamingPC bash[188009]: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:43:50.519577 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_audio-5a0b6a764650fa7f)
+Dec 18 01:43:50.520842 GamingPC bash[188015]: running 1 test
+Dec 18 01:43:50.521158 GamingPC bash[188015]: test tests::crate_identifies_itself ... ok
+Dec 18 01:43:50.521195 GamingPC bash[188015]: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:43:50.521327 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_desktop-15d75b339ce35b9d)
+Dec 18 01:43:50.523531 GamingPC bash[188017]: running 304 tests
+Dec 18 01:43:50.525597 GamingPC bash[188017]: test models::tests::a_placeholder_url_is_refused_whatever_the_marker_says ... ok
+Dec 18 01:43:50.525746 GamingPC bash[188017]: test models::tests::catalog_entries_are_pinned_and_licensed ... ok
+Dec 18 01:43:50.525787 GamingPC bash[188017]: test models::tests::fetch_failure_leaves_no_partial_install ... ok
+Dec 18 01:43:50.525981 GamingPC bash[188017]: test models::tests::remote_catalog_freshness_gate_tracks_cache_age ... ok
+Dec 18 01:43:50.526030 GamingPC bash[188017]: test models::tests::a_model_install_reports_received_bytes_and_nothing_invented ... ok
+Dec 18 01:43:50.526086 GamingPC bash[188017]: test models::tests::install_is_checksummed_atomic_and_removable ... ok
+Dec 18 01:43:50.526232 GamingPC bash[188017]: test models::tests::speech_pref_per_language_override_resolves ... ok
+Dec 18 01:43:50.526377 GamingPC bash[188017]: test models::tests::model_status_stops_rehashing_until_files_actually_change ... ok
+Dec 18 01:43:50.526540 GamingPC bash[188017]: test models::tests::speech_pref_defaults_off_and_validates_selection ... ok
+Dec 18 01:43:50.526590 GamingPC bash[188017]: test models::tests::speech_pref_v1_migrates_on_load ... ok
+Dec 18 01:43:50.526751 GamingPC bash[188017]: test models::tests::stream_download_refuses_an_off_allowlist_host_before_connecting ... ok
+Dec 18 01:43:50.526792 GamingPC bash[188017]: test models::tests::the_default_catalog_url_stays_on_its_pinned_hosts ... ok
+Dec 18 01:43:50.526840 GamingPC bash[188017]: test models::tests::unpublished_payloads_are_never_offered_or_fetched ... ok
+Dec 18 01:43:50.526879 GamingPC bash[188017]: test netfetch::tests::empty_allowlist_holds_every_url_to_https_only ... ok
+Dec 18 01:43:50.526975 GamingPC bash[188017]: test netfetch::tests::provider_cdn_subdomains_pass_and_lookalikes_do_not ... ok
+Dec 18 01:43:50.527031 GamingPC bash[188017]: test netfetch::tests::redirect_hops_stay_on_allowlisted_hosts_for_downloads ... ok
+Dec 18 01:43:50.527302 GamingPC bash[188017]: test netfetch::tests::scripted_redirect_chains_are_accepted_or_refused_hop_by_hop ... ok
+Dec 18 01:43:50.527414 GamingPC bash[188017]: test packcache::tests::cached_never_caches_a_failure_and_shares_hits ... ok
+Dec 18 01:43:50.527559 GamingPC bash[188017]: test models::tests::remote_catalog_validation_is_fail_closed ... ok
+Dec 18 01:43:50.528182 GamingPC bash[188017]: test packs::tests::a_cancelled_transfer_stops_at_the_next_byte_boundary ... ok
+Dec 18 01:43:50.528471 GamingPC bash[188017]: test netfetch::tests::read_capped_enforces_the_cap_and_the_cancel_flag ... ok
+Dec 18 01:43:50.534239 GamingPC bash[188017]: test packcache::tests::warming_a_pack_that_cannot_load_caches_nothing ... ok
+Dec 18 01:43:50.534387 GamingPC bash[188017]: test models::tests::remote_catalog_cache_wins_when_valid_and_falls_back_when_tampered ... ok
+Dec 18 01:43:50.534435 GamingPC bash[188017]: test packs::tests::a_full_disk_is_named_rather_than_reported_as_a_generic_failure ... ok
+Dec 18 01:43:50.535525 GamingPC bash[188017]: test models::tests::directory_entry_installs_verifies_and_rejects_unsafe_archives ... ok
+Dec 18 01:43:50.535577 GamingPC bash[188017]: test packs::tests::a_retry_asks_for_the_missing_bytes_and_only_trusts_a_partial_answer ... ok
+Dec 18 01:43:50.544919 GamingPC bash[188017]: test packcache::tests::a_new_version_is_never_served_from_the_old_versions_entry ... ok
+Dec 18 01:43:50.650808 GamingPC bash[188017]: test explain::tests::disabled_offers_no_network_and_is_honest ... ok
+Dec 18 01:43:50.652644 GamingPC bash[188017]: test ctx::tests::open_without_an_active_pack_names_the_cause ... ok
+Dec 18 01:43:50.653468 GamingPC bash[188017]: test packs::tests::an_unidentifiable_partial_is_refused_and_cleared ... ok
+Dec 18 01:43:50.653468 GamingPC bash[188017]: test packs::tests::both_pinned_catalog_entries_install_through_the_native_transport ... ignored, downloads both pinned reference packs (~634 MB)
+Dec 18 01:43:50.657372 GamingPC bash[188017]: test packs::tests::a_rejected_checksum_stops_after_the_stage_that_failed ... ok
+Dec 18 01:43:50.657961 GamingPC bash[188017]: test explain::tests::defaults_are_off_and_consentless ... ok
+Dec 18 01:43:50.669926 GamingPC bash[188017]: test explain::tests::empty_base_url_is_unavailable_without_network ... ok
+Dec 18 01:43:50.672414 GamingPC bash[188017]: test explain::tests::first_explain_requires_consent_and_sends_nothing ... ok
+Dec 18 01:43:50.672692 GamingPC bash[188017]: test packs::tests::entries_are_hardened ... ok
+Dec 18 01:43:50.672913 GamingPC bash[188017]: test explain::tests::consented_explain_round_trips_and_names_direction ... ok
+Dec 18 01:43:50.673297 GamingPC bash[188017]: test packs::tests::fetch_progress_counts_the_bytes_actually_read ... ok
+Dec 18 01:43:50.673393 GamingPC bash[188017]: test packs::tests::every_pinned_catalog_entry_passes_the_download_policy ... ok
+Dec 18 01:43:50.674366 GamingPC bash[188017]: test ctx::tests::open_with_an_uninstalled_active_pack_names_the_cause ... ok
+Dec 18 01:43:50.675362 GamingPC bash[188017]: test explain_pack::tests::pack_explain_without_an_active_pack_is_an_honest_error ... ok
+Dec 18 01:43:50.675362 GamingPC bash[188017]: test explain::tests::unreachable_endpoint_is_an_honest_failure ... ok
+Dec 18 01:43:50.675851 GamingPC bash[188017]: test packs::tests::ja_demo_fixture_declares_the_romanization_setting ... ok
+Dec 18 01:43:50.675960 GamingPC bash[188017]: test packs::tests::manifest_scripts_travel_with_the_installed_pack_view ... ok
+Dec 18 01:43:50.676832 GamingPC bash[188017]: test packs::tests::manifest_settings_capabilities_travel_to_the_renderer ... ok
+Dec 18 01:43:50.684882 GamingPC bash[188017]: test explain_pack::tests::pack_explain_authored_explanation_wins_verbatim ... ok
+Dec 18 01:43:50.684986 GamingPC bash[188017]: test packs::tests::the_published_catalog_is_the_default_and_explicit_config_overrides_it ... ok
+Dec 18 01:43:50.688975 GamingPC bash[188017]: test explain_pack::tests::pack_explain_unresolved_pick_is_null_not_guessed ... ok
+Dec 18 01:43:50.689255 GamingPC bash[188017]: test ctx::tests::open_resolves_the_store_pack_version_and_root ... ok
+Dec 18 01:43:50.689299 GamingPC bash[188017]: test progress::tests::a_stage_crosses_the_boundary_with_the_field_names_the_renderer_reads ... ok
+Dec 18 01:43:50.689419 GamingPC bash[188017]: test progress::tests::an_unknown_fraction_stays_absent_instead_of_becoming_zero ... ok
+Dec 18 01:43:50.689574 GamingPC bash[188017]: test scenarios::tests::a_content_gate_names_the_capability_and_where_it_is_practiced ... ok
+Dec 18 01:43:50.690789 GamingPC bash[188017]: test scenarios::tests::a_completed_transfer_survives_every_view_return ... ok
+Dec 18 01:43:50.690831 GamingPC bash[188017]: test explain_pack::tests::pack_explain_absent_explanation_falls_back_to_the_authored_surfaces ... ok
+Dec 18 01:43:50.690871 GamingPC bash[188017]: test explain_pack::tests::pack_explain_orthography_pick_matches_the_other_letters_sound ... ok
+Dec 18 01:43:50.690907 GamingPC bash[188017]: test explain_pack::tests::pack_explain_wrong_pick_resolves_against_a_sibling_gloss ... ok
+Dec 18 01:43:50.690935 GamingPC bash[188017]: test scenarios::tests::a_goal_gate_is_labelled_a_later_curriculum_stage_by_its_own_words ... ok
+Dec 18 01:43:50.691009 GamingPC bash[188017]: test scenarios::tests::a_mixed_gate_stays_the_actionable_one_and_lists_every_rung ... ok
+Dec 18 01:43:50.691054 GamingPC bash[188017]: test scenarios::tests::an_unnamed_prerequisite_falls_back_to_an_honest_phrase_not_the_id ... ok
+Dec 18 01:43:50.691106 GamingPC bash[188017]: test scenarios::tests::near_rows_sit_between_playable_and_later_rows ... ok
+Dec 18 01:43:50.691150 GamingPC bash[188017]: test scenarios::tests::nothing_is_recommended_while_every_scenario_is_locked ... ok
+Dec 18 01:43:50.691277 GamingPC bash[188017]: test scenarios::tests::readiness_and_lock_kinds_serialize_as_the_ts_union_strings ... ok
+Dec 18 01:43:50.691356 GamingPC bash[188017]: test scenarios::tests::readiness_is_later_for_an_untouched_later_stage_or_an_undefined_goal ... ok
+Dec 18 01:43:50.691395 GamingPC bash[188017]: test scenarios::tests::playable_rows_lead_later_stage_rows_in_either_input_order ... ok
+Dec 18 01:43:50.691439 GamingPC bash[188017]: test explain::tests::settings_roundtrip_stores_user_typed_values ... ok
+Dec 18 01:43:50.691463 GamingPC bash[188017]: test scenarios::tests::readiness_is_near_when_the_gate_is_part_open_or_the_same_stage ... ok
+Dec 18 01:43:50.691525 GamingPC bash[188017]: test scenarios::tests::readiness_is_playable_only_when_the_hard_gate_is_met ... ok
+Dec 18 01:43:50.691591 GamingPC bash[188017]: test scenarios::tests::scenario_views_serialize_snake_case_keys ... ok
+Dec 18 01:43:50.691621 GamingPC bash[188017]: test scenarios::tests::the_copy_scanner_finds_pack_ids_and_ignores_ordinary_copy ... ok
+Dec 18 01:43:50.691720 GamingPC bash[188017]: test scenarios::tests::the_recommendation_is_the_first_playable_row_and_there_is_one ... ok
+Dec 18 01:43:50.691748 GamingPC bash[188017]: test scenarios::tests::the_step_result_serde_tags_include_partial_accepted ... ok
+Dec 18 01:43:50.691832 GamingPC bash[188017]: test scenarios::tests::within_a_tier_the_band_ladder_then_the_smallest_gate_wins ... ok
+Dec 18 01:43:50.692018 GamingPC bash[188017]: test scenarios::tests::transfer_views_show_payload_availability_and_only_payloads_stamp_done ... ok
+Dec 18 01:43:50.692162 GamingPC bash[188017]: test settings::tests::profile_import_path_must_live_inside_the_data_dir ... ok
+Dec 18 01:43:50.692319 GamingPC bash[188017]: test scenarios::tests::renaming_pack_display_data_renames_the_lock_copy ... ok
+Dec 18 01:43:50.693462 GamingPC bash[188017]: test explain_pack::tests::pack_explain_unknown_item_is_known_false_not_an_error ... ok
+Dec 18 01:43:50.693462 GamingPC bash[188017]: test explain_pack::tests::pack_explain_wrong_pick_resolves_against_a_sibling_surface ... ok
+Dec 18 01:43:50.693462 GamingPC bash[188017]: test tests::a_disabled_speech_model_is_reported_as_opted_out ... ok
+Dec 18 01:43:50.693462 GamingPC bash[188017]: test explain_pack::tests::pack_explain_whitespace_explanation_counts_absent ... ok
+Dec 18 01:43:50.693462 GamingPC bash[188017]: test explain_pack::tests::pack_explain_sentence_family_maps_text_and_gloss ... ok
+Dec 18 01:43:50.693636 GamingPC bash[188017]: test explain::tests::server_error_is_an_honest_failure ... ok
+Dec 18 01:43:50.694056 GamingPC bash[188017]: test explain::tests::empty_explanation_content_is_a_failure_not_blank_ui ... ok
+Dec 18 01:43:50.694187 GamingPC bash[188017]: test tests::a_bundled_payload_whose_bytes_disagree_with_the_manifest_is_refused ... ok
+Dec 18 01:43:50.694481 GamingPC bash[188017]: test explain_pack::tests::pack_explain_kanji_pick_matches_another_characters_reading ... ok
+Dec 18 01:43:50.694847 GamingPC bash[188017]: test tests::a_pack_without_declared_sources_gets_an_empty_provenance_payload ... ok
+Dec 18 01:43:50.694947 GamingPC bash[188017]: test explain::tests::explain_path_performs_zero_store_writes ... ok
+Dec 18 01:43:50.695264 GamingPC bash[188017]: test tests::a_bundled_packs_sidecar_that_fails_closed_yields_no_candidates ... ok
+Dec 18 01:43:50.695827 GamingPC bash[188017]: test tests::a_payload_the_cpu_cannot_run_says_so_instead_of_claiming_absence ... ok
+Dec 18 01:43:50.697948 GamingPC bash[188017]: test tests::a_new_lexicon_version_is_never_answered_with_the_old_versions_rows ... ok
+Dec 18 01:43:50.699655 GamingPC bash[188017]: test explain_pack::tests::pack_explain_performs_zero_store_writes ... ok
+Dec 18 01:43:50.701468 GamingPC bash[188017]: test explain_pack::tests::pack_explain_contrast_pick_is_flagged_as_a_member ... ok
+Dec 18 01:43:50.701643 GamingPC bash[188017]: test tests::align_free_words_classifies_matched_fuzzy_and_missing ... ok
+Dec 18 01:43:50.701835 GamingPC bash[188017]: test tests::align_free_words_never_marks_a_word_matched_without_heard_support ... ok
+Dec 18 01:43:50.704851 GamingPC bash[188017]: test tests::a_unit_parse_is_shared_per_version_root_and_never_across_roots ... ok
+Dec 18 01:43:50.729146 GamingPC bash[188017]: test packs::tests::an_interrupted_download_resumes_from_the_bytes_on_disk ... ok
+Dec 18 01:43:50.730153 GamingPC bash[188017]: test tests::an_incomplete_payload_never_runs_and_does_not_shadow_the_dev_path ... ok
+Dec 18 01:43:50.735963 GamingPC bash[188017]: test packs::tests::catalog_cache_roundtrip_and_view ... ok
+Dec 18 01:43:50.739637 GamingPC bash[188017]: test packs::tests::import_rejects_garbage_honestly ... ok
+Dec 18 01:43:50.739811 GamingPC bash[188017]: test tests::band_sort_key_places_unknown_and_missing_bands_after_the_ladder ... ok
+Dec 18 01:43:50.747481 GamingPC bash[188017]: test packs::tests::catalog_status_is_honest_when_unset_offline_or_cached ... ok
+Dec 18 01:43:50.747584 GamingPC bash[188017]: test tests::build_identity_reports_a_version_and_a_quotable_commit ... ok
+Dec 18 01:43:50.760333 GamingPC bash[188017]: test tests::an_empty_submission_records_no_ledger_row_and_no_offer ... ok
+Dec 18 01:43:50.763689 GamingPC bash[188017]: test tests::a_profile_with_no_language_can_still_be_entered ... ok
+Dec 18 01:43:50.765563 GamingPC bash[188017]: test tests::a_speaking_attempt_is_refused_before_any_mastery_write ... ok
+Dec 18 01:43:50.765882 GamingPC bash[188017]: test tests::a_legacy_earned_review_survives_without_an_encounter_event ... ok
+Dec 18 01:43:50.769302 GamingPC bash[188017]: test tests::an_aged_independent_letter_leaves_the_weak_lane_but_keeps_its_due_review ... ok
+Dec 18 01:43:50.769581 GamingPC bash[188017]: test tests::capstone_pass_rule_holds_the_checkpoint_bar ... ok
+Dec 18 01:43:50.771220 GamingPC bash[188017]: test tests::a_letter_is_never_tested_before_its_encounter_completes ... ok
+Dec 18 01:43:50.774264 GamingPC bash[188017]: test packs::tests::cancelling_after_verify_leaves_no_pack_installed ... ok
+Dec 18 01:43:50.784037 GamingPC bash[188017]: test tests::a_declared_task_sequence_loads_and_names_a_runner_for_every_stage ... ok
+Dec 18 01:43:50.788629 GamingPC bash[188017]: test packs::tests::cancelling_during_unpacking_leaves_no_pack_installed ... ok
+Dec 18 01:43:50.815225 GamingPC bash[188017]: test packs::tests::tampered_archive_is_rejected ... ok
+Dec 18 01:43:50.822592 GamingPC bash[188017]: test tests::comprehension_listening_runs_over_a_russian_pack_sentence ... ok
+Dec 18 01:43:50.880474 GamingPC bash[188017]: test tests::an_installed_pack_that_is_not_bundled_appears_in_the_wizard_list ... ok
+Dec 18 01:43:50.901204 GamingPC bash[188017]: test tests::a_due_mined_word_reaches_todays_plan_without_touching_mastery ... ok
+Dec 18 01:43:50.929857 GamingPC bash[188017]: test tests::cloze_and_dictation_grade_typed_answers_on_correct_dimensions ... ok
+Dec 18 01:43:50.974998 GamingPC bash[188017]: test tests::content_confirmations_are_attributed_and_rendered_in_the_story_view ... ok
+Dec 18 01:43:50.975092 GamingPC bash[188017]: test tests::data_dir_linux_path_pinned_unchanged ... ok
+Dec 18 01:43:50.975169 GamingPC bash[188017]: test tests::data_dir_lts_override_wins_on_every_platform ... ok
+Dec 18 01:43:50.975242 GamingPC bash[188017]: test tests::data_dir_macos_uses_application_support ... ok
+Dec 18 01:43:50.975311 GamingPC bash[188017]: test tests::data_dir_windows_fallback_chain_localappdata_then_userprofile ... ok
+Dec 18 01:43:50.975384 GamingPC bash[188017]: test tests::data_dir_windows_resolves_mixed_case_env_spelling ... ok
+Dec 18 01:43:50.975451 GamingPC bash[188017]: test tests::data_dir_windows_uses_appdata_never_cwd ... ok
+Dec 18 01:43:51.382220 GamingPC bash[188017]: test packs::tests::an_import_reports_only_the_stages_it_can_perform ... ok
+Dec 18 01:43:51.382377 GamingPC bash[188017]: test tests::device_tier_detection_recommends_by_measured_capacity ... ok
+Dec 18 01:43:51.385621 GamingPC bash[188017]: test packs::tests::a_catalog_install_reports_each_stage_before_doing_it ... ok
+Dec 18 01:43:51.391893 GamingPC bash[188017]: test packs::tests::a_partial_on_disk_is_verified_before_anything_is_installed ... ok
+Dec 18 01:43:51.394607 GamingPC bash[188017]: test tests::dictation_abstains_rather_than_comparing_in_an_undeclared_language ... ok
+Dec 18 01:43:51.399119 GamingPC bash[188017]: test packs::tests::the_receipt_names_the_version_source_and_verified_sha ... ok
+Dec 18 01:43:51.399340 GamingPC bash[188017]: test packs::tests::import_validates_then_installs_as_community ... ok
+Dec 18 01:43:51.404060 GamingPC bash[188017]: test tests::a_pack_bundled_build_resolves_candidates_from_staged_resources ... ok
+Dec 18 01:43:51.410749 GamingPC bash[188017]: test tests::a_pack_without_environments_gives_an_empty_world ... ok
+Dec 18 01:43:51.416107 GamingPC bash[188017]: test tests::community_import_installs_and_switches_learning_language ... ok
+Dec 18 01:43:51.542577 GamingPC bash[188017]: test tests::dictation_check_abstains_when_model_off ... ok
+Dec 18 01:43:51.589240 GamingPC bash[188017]: test tests::discrimination_runner_records_phonological_dimension_evidence ... ok
+Dec 18 01:43:51.589408 GamingPC bash[188017]: test tests::error_recurrence_breaks_dimension_ties_capped ... ok
+Dec 18 01:43:51.598791 GamingPC bash[188017]: test tests::error_review_offer_accept_schedule_and_grade_round_trip ... ok
+Dec 18 01:43:51.607150 GamingPC bash[188017]: test tests::dictation_abstains_fault_honestly_when_the_recognizer_breaks ... ok
+Dec 18 01:43:51.612862 GamingPC bash[188017]: test tests::finishing_onboarding_rejects_a_pack_that_is_not_installed ... ok
+Dec 18 01:43:51.686931 GamingPC bash[188017]: test tests::duplicate_mine_returns_the_original_id_instead_of_an_error ... ok
+Dec 18 01:43:51.916486 GamingPC bash[188017]: test tests::every_planned_placement_question_survives_the_submit_task_builder ... ok
+Dec 18 01:43:51.917403 GamingPC bash[188017]: test tests::first_run_steps_make_no_script_claim_for_a_pack_without_the_declaration ... ok
+Dec 18 01:43:51.965332 GamingPC bash[188017]: test scenarios::tests::the_shipped_pack_leads_with_an_openable_scenario_for_a_fresh_profile ... ok
+Dec 18 01:43:52.037135 GamingPC bash[188017]: test tests::free_speaking_check_abstains_when_model_off ... ok
+Dec 18 01:43:52.053503 GamingPC bash[188017]: test scenarios::tests::every_shipped_scenario_offers_wrong_moves_and_records_honest_evidence ... ok
+Dec 18 01:43:52.053684 GamingPC bash[188017]: test tests::gate_progress_averages_concept_ladder_weights ... ok
+Dec 18 01:43:52.063242 GamingPC bash[188017]: test packs::tests::a_stuck_update_click_still_moves_the_learner ... ok
+Dec 18 01:43:52.073376 GamingPC bash[188017]: test packs::tests::a_catalogue_update_moves_every_profile_onto_the_new_version ... ok
+Dec 18 01:43:52.126101 GamingPC bash[188017]: test tests::dictation_target_uses_the_surface_when_a_pack_has_no_readings ... ok
+Dec 18 01:43:52.171278 GamingPC bash[188017]: test tests::fresh_user_onramp_flow_persists_and_resumes ... ok
+Dec 18 01:43:52.172123 GamingPC bash[188017]: test tests::goal_rank_map_follows_the_band_ladder_and_asks_nothing_of_locked_or_unrunnable_content ... ok
+Dec 18 01:43:52.186013 GamingPC bash[188017]: test tests::ime_candidates_aux_fallback_stays_labeled_and_secondary ... ok
+Dec 18 01:43:52.195569 GamingPC bash[188017]: test tests::ime_candidates_come_from_the_pack_lexicon_with_provenance ... ok
+Dec 18 01:43:52.197062 GamingPC bash[188017]: test packs::tests::installing_an_older_version_does_not_downgrade_the_current_pointer ... ok
+Dec 18 01:43:52.200204 GamingPC bash[188017]: test packs::tests::the_installed_fact_is_the_profile_selection_then_the_current_pointer ... ok
+Dec 18 01:43:52.332564 GamingPC bash[188017]: test tests::kanji_drill_uses_existing_dimensions_and_srs_gates_resurfacing ... ok
+Dec 18 01:43:52.332687 GamingPC bash[188017]: test tests::learned_kana_folding_folds_marks_and_size_but_not_the_moraic_nasal ... ok
+Dec 18 01:43:52.541322 GamingPC bash[188017]: test scenarios::tests::a_fresh_profiles_lock_copy_carries_no_raw_ids_in_either_shipped_pack ... ok
+Dec 18 01:44:50.692405 GamingPC bash[188017]: test tests::a_contrast_the_app_cannot_measure_stays_listening_practice has been running for over 60 seconds
+Dec 18 01:44:50.693400 GamingPC bash[188017]: test tests::a_fresh_ja_jp_plan_is_all_introductions_in_the_packs_goal_order has been running for over 60 seconds
+Dec 18 01:44:50.698011 GamingPC bash[188017]: test tests::a_supported_backup_restores_saved_words_and_history has been running for over 60 seconds
+Dec 18 01:44:50.730214 GamingPC bash[188017]: test tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once has been running for over 60 seconds
+Dec 18 01:44:50.739870 GamingPC bash[188017]: test tests::beginner_plan_never_serves_a_locked_units_content has been running for over 60 seconds
+Dec 18 01:44:50.747647 GamingPC bash[188017]: test tests::bundled_japanese_pack_installs_and_records has been running for over 60 seconds
+Dec 18 01:44:50.760396 GamingPC bash[188017]: test tests::bundled_pack_phrase_entries_carry_valid_slots has been running for over 60 seconds
+Dec 18 01:44:50.763718 GamingPC bash[188017]: test tests::calibration_record_qualified_for_installed_combination_flips_to_automatic has been running for over 60 seconds
+Dec 18 01:44:50.765553 GamingPC bash[188017]: test tests::calibration_record_with_model_version_drift_fails_closed_to_guided has been running for over 60 seconds
+Dec 18 01:44:50.765941 GamingPC bash[188017]: test tests::capstone_node_runs_the_full_ladder_on_the_reference_pack has been running for over 60 seconds
+Dec 18 01:44:50.769433 GamingPC bash[188017]: test tests::capstone_plan_is_deterministic_letters_first_and_capped has been running for over 60 seconds
+Dec 18 01:44:50.771282 GamingPC bash[188017]: test tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile has been running for over 60 seconds
+Dec 18 01:44:50.774331 GamingPC bash[188017]: test tests::claims_are_one_entry_per_pack_even_with_two_installed_versions has been running for over 60 seconds
+Dec 18 01:44:50.880534 GamingPC bash[188017]: test tests::current_offer_flips_to_review_first_when_a_review_is_due has been running for over 60 seconds
+Dec 18 01:44:50.901268 GamingPC bash[188017]: test tests::current_offer_rotates_daily_across_review_due_units has been running for over 60 seconds
+Dec 18 01:44:50.929917 GamingPC bash[188017]: test tests::current_offer_total_due_counts_shared_content_once_across_units has been running for over 60 seconds
+Dec 18 01:44:50.975539 GamingPC bash[188017]: test tests::day_one_never_seeds_katakana_or_words_with_unlearned_kana has been running for over 60 seconds
+Dec 18 01:44:51.391971 GamingPC bash[188017]: test tests::dictation_check_abstains_on_silence has been running for over 60 seconds
+Dec 18 01:44:51.399179 GamingPC bash[188017]: test tests::dictation_check_flags_clear_mismatch has been running for over 60 seconds
+Dec 18 01:44:51.399403 GamingPC bash[188017]: test tests::dictation_check_matches_spoken_target has been running for over 60 seconds
+Dec 18 01:44:51.404117 GamingPC bash[188017]: test tests::dictation_target_prefers_kana_only_and_rotates has been running for over 60 seconds
+Dec 18 01:44:51.612953 GamingPC bash[188017]: test tests::first_run_steps_lead_with_the_declared_script_in_its_teaching_order has been running for over 60 seconds
+Dec 18 01:44:51.917501 GamingPC bash[188017]: test tests::free_speaking_check_performs_zero_store_writes has been running for over 60 seconds
+Dec 18 01:44:51.965360 GamingPC bash[188017]: test tests::free_speaking_check_scores_a_real_recording has been running for over 60 seconds
+Dec 18 01:44:52.053743 GamingPC bash[188017]: test tests::gated_unit_content_never_enters_the_new_selection has been running for over 60 seconds
+Dec 18 01:44:52.063301 GamingPC bash[188017]: test tests::goal_map_ignores_activity_volume has been running for over 60 seconds
+Dec 18 01:44:52.073437 GamingPC bash[188017]: test tests::goal_map_orders_bands_by_ladder_not_ascii has been running for over 60 seconds
+Dec 18 01:44:52.126159 GamingPC bash[188017]: test tests::goal_map_surfaces_pack_goals_with_prereqs_and_mastery has been running for over 60 seconds
+Dec 18 01:44:52.195650 GamingPC bash[188017]: test tests::installing_a_pack_warms_its_content_for_the_first_visit has been running for over 60 seconds
+Dec 18 01:44:52.200267 GamingPC bash[188017]: test tests::katakana_and_kana_words_unlock_with_the_letters_they_need has been running for over 60 seconds
+Dec 18 01:44:52.332773 GamingPC bash[188017]: test tests::learning_facts_counts_days_and_units_and_never_the_capstone has been running for over 60 seconds
+Dec 18 01:44:52.541434 GamingPC bash[188017]: test tests::letter_drills_span_two_prompt_families_and_reach_independent has been running for over 60 seconds
+Dec 18 01:45:22.039570 GamingPC bash[188017]: test tests::a_contrast_the_app_cannot_measure_stays_listening_practice ... ok
+Dec 18 01:45:22.040203 GamingPC bash[188017]: test tests::letter_model_case_guard_and_stagger ... ok
+Dec 18 01:45:37.180748 GamingPC bash[188017]: test tests::an_installed_pack_that_is_also_bundled_is_listed_exactly_once ... ok
+Dec 18 01:45:37.730972 GamingPC bash[188017]: test tests::bundled_japanese_pack_installs_and_records ... ok
+Dec 18 01:45:38.899717 GamingPC bash[188017]: test tests::a_supported_backup_restores_saved_words_and_history ... ok
+Dec 18 01:45:38.908054 GamingPC bash[188017]: test tests::list_and_resume_profiles_round_trip ... ok
+Dec 18 01:45:38.914206 GamingPC bash[188017]: test tests::a_fresh_ja_jp_plan_is_all_introductions_in_the_packs_goal_order ... ok
+Dec 18 01:45:39.028265 GamingPC bash[188017]: test tests::media_provenance_comes_from_the_pack_manifest_not_file_presence ... ok
+Dec 18 01:45:39.148293 GamingPC bash[188017]: test tests::listening_runner_hides_transcript_and_schedules_listening_row ... ok
+Dec 18 01:45:39.158341 GamingPC bash[188017]: test tests::mine_list_renders_the_drill_context_for_lookup_mined_words ... ok
+Dec 18 01:45:39.282162 GamingPC bash[188017]: test tests::mined_words_schedule_without_touching_mastery_evidence ... ok
+Dec 18 01:45:39.296659 GamingPC bash[188017]: test tests::installing_a_pack_warms_its_content_for_the_first_visit ... ok
+Dec 18 01:45:39.555462 GamingPC bash[188017]: test tests::new_profile_gets_first_lessons_and_runner_records_evidence ... ok
+Dec 18 01:45:39.563725 GamingPC bash[188017]: test tests::off_pack_word_tap_also_logs_and_mines_the_token ... ok
+Dec 18 01:45:39.572862 GamingPC bash[188017]: test tests::onboarding_can_finish_with_no_pack_and_still_saves_the_mic_choice ... ok
+Dec 18 01:45:39.578357 GamingPC bash[188017]: test tests::one_sentence_with_two_mismatches_records_two_rows_and_two_offers ... ok
+Dec 18 01:45:39.578496 GamingPC bash[188017]: test tests::onramp_orthography_rows_age_out_of_the_weak_lane_at_independent ... ok
+Dec 18 01:45:39.710884 GamingPC bash[188017]: test tests::orth_recognition_runner_records_evidence_and_establishes_kana_literacy ... ok
+Dec 18 01:46:22.040294 GamingPC bash[188017]: test tests::letter_unit_goes_in_progress_then_done_as_its_refs_are_proven has been running for over 60 seconds
+Dec 18 01:46:37.180848 GamingPC bash[188017]: test tests::lexicon_entries_covers_all_pack_lexicon_files has been running for over 60 seconds
+Dec 18 01:46:37.731061 GamingPC bash[188017]: test tests::lexicon_words_outside_the_goal_ladder_are_not_seeded has been running for over 60 seconds
+Dec 18 01:46:39.028361 GamingPC bash[188017]: test tests::memory_stats_reports_only_this_profiles_local_data has been running for over 60 seconds
+Dec 18 01:46:39.282385 GamingPC bash[188017]: test tests::missing_letter_of_an_unlocked_unit_stays_new_eligible has been running for over 60 seconds
+Dec 18 01:46:39.710975 GamingPC bash[188017]: test tests::pack_claims_report_installed_pack_data_without_upgrading_trust has been running for over 60 seconds
+Dec 18 01:46:56.223091 GamingPC bash[188017]: test tests::bundled_pack_phrase_entries_carry_valid_slots ... ok
+Dec 18 01:46:56.223773 GamingPC bash[188017]: test tests::pack_sentence_text_resolves_lexicon_context_ids ... ok
+Dec 18 01:46:56.223864 GamingPC bash[188017]: test tests::perf_commands_refuse_without_harness_env ... ok
+Dec 18 01:46:56.224037 GamingPC bash[188017]: test tests::personalize_progression_favors_developing_dimensions ... ok
+Dec 18 01:46:58.188764 GamingPC bash[188017]: test tests::capstone_node_runs_the_full_ladder_on_the_reference_pack ... ok
+Dec 18 01:46:58.189225 GamingPC bash[188017]: test tests::pick_reading_ranks_by_structure_and_never_returns_a_transliteration ... ok
+Dec 18 01:46:58.434874 GamingPC bash[188017]: test tests::placement_coverage_names_why_a_rubric_has_no_question ... ok
+Dec 18 01:46:58.448848 GamingPC bash[188017]: test tests::placement_coverage_reports_a_modality_with_no_auto_runner ... ok
+Dec 18 01:46:58.738476 GamingPC bash[188017]: test tests::placement_never_substitutes_or_repeats_a_diagnostic_item ... ok
+Dec 18 01:46:59.284845 GamingPC bash[188017]: test tests::placement_records_diagnostic_evidence_within_one_prompt ... ok
+Dec 18 01:47:00.603674 GamingPC bash[188017]: test tests::goal_map_surfaces_pack_goals_with_prereqs_and_mastery ... ok
+Dec 18 01:47:00.768270 GamingPC bash[188017]: test tests::plan_uses_scheduler_values_under_budget ... ok
+Dec 18 01:47:00.962294 GamingPC bash[188017]: test tests::gated_unit_content_never_enters_the_new_selection ... ok
+Dec 18 01:47:00.978087 GamingPC bash[188017]: test tests::claimed_orphan_lexicon_words_seed_new_material_for_a_b1_band_profile ... ok
+Dec 18 01:47:00.978265 GamingPC bash[188017]: test tests::privacy_notice_names_concrete_things_not_ledger_terms ... ok
+Dec 18 01:47:00.978287 GamingPC bash[188017]: test tests::probe_real_store_word_attachment ... ignored, controller probe: set LTS_PROBE_DATA_DIR + LTS_PROBE_PROFILE_ID
+Dec 18 01:47:03.252827 GamingPC bash[188017]: test tests::current_offer_total_due_counts_shared_content_once_across_units ... ok
+Dec 18 01:47:03.383187 GamingPC bash[188017]: test tests::progress_shows_modality_differences ... ok
+Dec 18 01:47:03.991864 GamingPC bash[188017]: test tests::first_run_steps_lead_with_the_declared_script_in_its_teaching_order ... ok
+Dec 18 01:47:04.189287 GamingPC bash[188017]: test tests::pronunciation_check_abstains_when_speech_model_is_off ... ok
+Dec 18 01:47:04.626621 GamingPC bash[188017]: test tests::goal_map_ignores_activity_volume ... ok
+Dec 18 01:47:04.960989 GamingPC bash[188017]: test tests::pronunciation_check_abstains_on_weak_reference_and_mismatch ... ok
+Dec 18 01:47:05.088092 GamingPC bash[188017]: test tests::proposed_listening_items_point_at_audio_the_pack_declares ... ok
+Dec 18 01:47:05.739073 GamingPC bash[188017]: test tests::capstone_plan_is_deterministic_letters_first_and_capped ... ok
+Dec 18 01:47:05.878725 GamingPC bash[188017]: test tests::reader_fades_scaffolds_and_reveals_record_support ... ok
+Dec 18 01:47:06.086918 GamingPC bash[188017]: test tests::preview_journey_select_activity_restart_switch_retain ... ok
+Dec 18 01:47:06.628526 GamingPC bash[188017]: test tests::lexicon_words_outside_the_goal_ladder_are_not_seeded ... ok
+Dec 18 01:47:06.628793 GamingPC bash[188017]: test tests::reading_aware_span_lookup_prefers_closed_class_homophones ... ok
+Dec 18 01:47:07.036096 GamingPC bash[188017]: test tests::beginner_plan_never_serves_a_locked_units_content ... ok
+Dec 18 01:47:07.455238 GamingPC bash[188017]: test tests::recorded_attempts_keep_retry_practice_and_genuine_variation_apart ... ok
+Dec 18 01:47:07.597072 GamingPC bash[188017]: test tests::reference_audio_follows_the_manifest_and_refuses_traversal ... ok
+Dec 18 01:47:07.793435 GamingPC bash[188017]: test tests::claims_are_one_entry_per_pack_even_with_two_installed_versions ... ok
+Dec 18 01:47:07.793520 GamingPC bash[188017]: test tests::ru_orthography_mirrors_the_gate_and_other_rows_are_untouched ... ok
+Dec 18 01:47:08.061325 GamingPC bash[188017]: test tests::running_the_authored_stages_makes_independent_reachable ... ok
+Dec 18 01:47:08.324210 GamingPC bash[188017]: test tests::current_offer_flips_to_review_first_when_a_review_is_due ... ok
+Dec 18 01:47:09.050325 GamingPC bash[188017]: test tests::dictation_target_prefers_kana_only_and_rotates ... ok
+Dec 18 01:47:09.419429 GamingPC bash[188017]: test tests::current_offer_rotates_daily_across_review_due_units ... ok
+Dec 18 01:47:10.078202 GamingPC bash[188017]: test tests::missing_letter_of_an_unlocked_unit_stays_new_eligible ... ok
+Dec 18 01:47:10.319987 GamingPC bash[188017]: test tests::sentence_listening_practises_declared_audio_without_the_transcript ... ok
+Dec 18 01:47:10.377613 GamingPC bash[188017]: test tests::settings_microphone_and_romaji_round_trip ... ok
+Dec 18 01:47:10.564212 GamingPC bash[188017]: test tests::shadowing_items_attach_word_timings_only_when_the_sidecar_ships ... ok
+Dec 18 01:47:10.969563 GamingPC bash[188017]: test tests::shadowing_targets_come_from_pack_and_record_no_evidence ... ok
+Dec 18 01:47:11.576421 GamingPC bash[188017]: test tests::letter_unit_goes_in_progress_then_done_as_its_refs_are_proven ... ok
+Dec 18 01:47:11.584814 GamingPC bash[188017]: test tests::shipped_packs_carry_one_orthography_entity_per_letter ... ok
+Dec 18 01:47:11.642574 GamingPC bash[188017]: test tests::calibration_record_qualified_for_installed_combination_flips_to_automatic ... ok
+Dec 18 01:47:11.837247 GamingPC bash[188017]: test tests::learning_facts_counts_days_and_units_and_never_the_capstone ... ok
+Dec 18 01:47:12.564178 GamingPC bash[188017]: test tests::day_one_never_seeds_katakana_or_words_with_unlearned_kana ... ok
+Dec 18 01:47:12.566438 GamingPC bash[188017]: test tests::letter_drills_span_two_prompt_families_and_reach_independent ... ok
+Dec 18 01:47:12.769741 GamingPC bash[188017]: test tests::speech_audio_reports_an_honest_media_miss_when_the_pack_ships_no_recording ... ok
+Dec 18 01:47:12.773153 GamingPC bash[188017]: test tests::speech_audio_serves_pack_media_and_rejects_bad_ids ... ok
+Dec 18 01:47:12.773313 GamingPC bash[188017]: test tests::stagger_confusables_spaces_false_friends_but_never_splits_case_forms ... ok
+Dec 18 01:47:12.773450 GamingPC bash[188017]: test tests::story_lookup_returns_spans_not_substrings ... ok
+Dec 18 01:47:12.986935 GamingPC bash[188017]: test tests::srs_interval_preview_matches_the_grade_it_prices ... ok
+Dec 18 01:47:13.000150 GamingPC bash[188017]: test tests::story_reader_shows_scaffolds_and_lookup_without_evidence ... ok
+Dec 18 01:47:13.016981 GamingPC bash[188017]: test tests::goal_map_orders_bands_by_ladder_not_ascii ... ok
+Dec 18 01:47:13.025324 GamingPC bash[188017]: test tests::story_word_audio_slices_the_word_span_from_the_sentence_clip ... ok
+Dec 18 01:47:13.213445 GamingPC bash[188017]: test tests::story_view_carries_grammar_labels_only_when_the_sidecar_ships ... ok
+Dec 18 01:47:13.633931 GamingPC bash[188017]: test tests::lexicon_entries_covers_all_pack_lexicon_files ... ok
+Dec 18 01:47:13.767429 GamingPC bash[188017]: test tests::the_authored_order_changes_what_the_app_runs ... ok
+Dec 18 01:47:13.904150 GamingPC bash[188017]: test tests::the_authored_unit_journey_reaches_the_desktop ... ok
+Dec 18 01:47:13.904539 GamingPC bash[188017]: test tests::the_blank_window_workaround_forces_the_fallback_renderer_only_when_unset ... ok
+Dec 18 01:47:13.904987 GamingPC bash[188017]: test tests::the_bundled_sidecar_outranks_the_dev_vendor_tree ... ok
+Dec 18 01:47:15.552134 GamingPC bash[188017]: test tests::scenario_rungs_without_payloads_are_refused_without_voiding_the_node ... ok
+Dec 18 01:47:15.552618 GamingPC bash[188017]: test tests::the_dev_repo_tree_beats_staged_resources_when_both_exist ... ok
+Dec 18 01:47:15.574609 GamingPC bash[188017]: test tests::scenario_locks_until_prereqs_then_records_interaction_evidence ... ok
+Dec 18 01:47:15.643612 GamingPC bash[188017]: test tests::pack_claims_report_installed_pack_data_without_upgrading_trust ... ok
+Dec 18 01:47:15.678084 GamingPC bash[188017]: test tests::the_lesson_plan_names_the_runner_for_every_declared_stage ... ok
+Dec 18 01:47:15.857252 GamingPC bash[188017]: test tests::the_hub_gate_for_the_kanji_drill_comes_from_the_pack_not_from_the_card_list ... ok
+Dec 18 01:47:16.109186 GamingPC bash[188017]: test tests::the_practice_cursor_skips_stages_no_runner_can_answer ... ok
+Dec 18 01:47:16.120008 GamingPC bash[188017]: test tests::the_practice_cursor_walks_the_authored_stages_in_order ... ok
+Dec 18 01:47:16.120113 GamingPC bash[188017]: test tests::the_word_filter_checks_only_declared_kana_forms ... ok
+Dec 18 01:47:16.121868 GamingPC bash[188017]: test tests::the_speaking_pair_builds_a_guided_unscored_task ... ok
+Dec 18 01:47:16.130397 GamingPC bash[188017]: test tests::the_writing_pair_builds_a_typed_cloze_task ... ok
+Dec 18 01:47:16.130879 GamingPC bash[188017]: test tests::unit_kind_is_derived_from_pack_activity_data_only ... ok
+Dec 18 01:47:16.320353 GamingPC bash[188017]: test tests::memory_stats_reports_only_this_profiles_local_data ... ok
+Dec 18 01:47:17.656559 GamingPC bash[188017]: test tests::rtl_capability_reaches_the_renderer_through_pack_listing ... ok
+Dec 18 01:47:17.656559 GamingPC bash[188017]: test tests::unknown_model_id_is_rejected_before_any_download ... ok
+Dec 18 01:47:17.671374 GamingPC bash[188017]: test tests::word_card_aux_lookup_goes_through_the_lemma_and_degrades_without_a_slice ... ok
+Dec 18 01:47:17.684090 GamingPC bash[188017]: test tests::word_card_matches_the_lexicon_surface_directly_without_a_lemma_row ... ok
+Dec 18 01:47:17.696449 GamingPC bash[188017]: test tests::word_card_off_pack_token_gets_the_labeled_aux_card ... ok
+Dec 18 01:47:17.713770 GamingPC bash[188017]: test tests::word_card_parses_the_aux_slice_once_not_per_tap ... ok
+Dec 18 01:47:17.723906 GamingPC bash[188017]: test tests::word_card_refuses_a_malformed_story_id_before_logging ... ok
+Dec 18 01:47:17.738716 GamingPC bash[188017]: test tests::word_card_reports_off_pack_words_as_not_in_pack ... ok
+Dec 18 01:47:17.750310 GamingPC bash[188017]: test tests::word_card_resolves_an_inflected_ru_form_to_its_lemma ... ok
+Dec 18 01:47:18.133191 GamingPC bash[188017]: test tests::katakana_and_kana_words_unlock_with_the_letters_they_need ... ok
+Dec 18 01:47:18.148495 GamingPC bash[188017]: test tests::word_tap_auto_logs_the_lookup_and_enters_the_review_pipeline ... ok
+Dec 18 01:47:19.994971 GamingPC bash[188017]: test tests::the_russian_reference_packs_first_placement_question_builds ... ok
+Dec 18 01:47:21.151263 GamingPC bash[188017]: test tests::practice_queue_is_generated_from_encounter_state_never_a_pack_buffet ... ok
+Dec 18 01:47:22.900728 GamingPC bash[188017]: test tests::profile_export_writes_bundle_and_delete_is_one_shot ... ok
+Dec 18 01:47:23.969182 GamingPC bash[188017]: test tests::plan_generation_stays_fast_on_the_reference_pack ... ok
+Dec 18 01:47:26.780757 GamingPC bash[188017]: test tests::pronunciation_demo_comes_from_pack_contrasts ... ok
+Dec 18 01:47:26.870292 GamingPC bash[188017]: test tests::reading_aware_lookup_of_a_ni_particle_span_never_answers_two ... ok
+Dec 18 01:47:28.996549 GamingPC bash[188017]: test tests::reading_aware_lookup_of_the_self_intro_shows_the_topic_particle_not_the_tooth ... ok
+Dec 18 01:47:31.742544 GamingPC bash[188017]: test tests::reading_lookup_of_the_self_intro_sentence_names_the_word_not_its_interior ... ok
+Dec 18 01:47:31.743114 GamingPC bash[188017]: test util::tests::rfc3339_conversion_is_correct ... ok
+Dec 18 01:47:31.750369 GamingPC bash[188017]: test verify::tests::the_digests_match_the_nist_vectors_and_agree_across_surfaces ... ok
+Dec 18 01:47:31.750454 GamingPC bash[188017]: test verify::tests::the_hex_rule_is_lowercase_only_and_length_pinned ... ok
+Dec 18 01:47:35.330761 GamingPC bash[188017]: test tests::calibration_record_with_model_version_drift_fails_closed_to_guided ... ok
+Dec 18 01:47:35.441344 GamingPC bash[188017]: test tests::dictation_check_abstains_on_silence ... ok
+Dec 18 01:47:35.509432 GamingPC bash[188017]: test tests::shipped_story_function_word_lookup_report_is_empty ... ok
+Dec 18 01:47:36.496313 GamingPC bash[188017]: test tests::dictation_check_flags_clear_mismatch ... ok
+Dec 18 01:47:37.620403 GamingPC bash[188017]: test tests::dictation_check_matches_spoken_target ... ok
+Dec 18 01:47:38.263040 GamingPC bash[188017]: test tests::unit_path_done_never_reads_attendance_only ... ok
+Dec 18 01:47:38.778221 GamingPC bash[188017]: test tests::free_speaking_check_performs_zero_store_writes ... ok
+Dec 18 01:47:39.911462 GamingPC bash[188017]: test tests::free_speaking_check_scores_a_real_recording ... ok
+Dec 18 01:47:40.724710 GamingPC bash[188017]: test tests::situation_ids_resolve_to_human_labels ... ok
+Dec 18 01:47:40.933165 GamingPC bash[188017]: test tests::unit_path_names_each_node_kind_on_the_real_pack ... ok
+Dec 18 01:47:44.440728 GamingPC bash[188017]: test tests::the_claim_report_survives_a_trust_change_without_lying_about_it ... ok
+Dec 18 01:47:44.508336 GamingPC bash[188017]: test tests::switching_the_studied_pack_changes_what_the_plan_and_mastery_see ... ok
+Dec 18 01:47:45.111108 GamingPC bash[188017]: test tests::unclaimed_contrast_and_sentence_rows_are_not_seeded ... ok
+Dec 18 01:47:45.712952 GamingPC bash[188017]: test tests::writing_check_classifies_ru_tokens_by_script_and_dictionary ... ok
+Dec 18 01:47:45.922046 GamingPC bash[188017]: test tests::word_drills_span_two_prompt_families_and_reach_independent ... ok
+Dec 18 01:47:46.592531 GamingPC bash[188017]: test tests::writing_check_ja_flags_unknown_never_wrong_and_accepts_pack_variants ... ok
+Dec 18 01:47:47.319337 GamingPC bash[188017]: test tests::writing_check_performs_zero_mastery_or_scheduler_writes ... ok
+Dec 18 01:47:48.366097 GamingPC bash[188017]: test tests::world_unlocks_follow_pack_declared_capabilities ... ok
+Dec 18 01:47:48.417601 GamingPC bash[188017]: test tests::writing_check_ru_inflected_forms_light_usage_chips ... ok
+Dec 18 01:47:48.933384 GamingPC bash[188017]: test tests::writing_journal_replays_newest_first_and_dies_with_the_profile ... ok
+Dec 18 01:47:49.916339 GamingPC bash[188017]: test tests::writing_prompt_gives_targets_and_a_cue_and_rotates ... ok
+Dec 18 01:47:56.224143 GamingPC bash[188017]: test tests::phrase_entries_carry_slots_and_target_the_right_slot has been running for over 60 seconds
+Dec 18 01:47:57.501396 GamingPC bash[188017]: test tests::simulated_word_listening_practice_unlocks_the_hard_comprehension_rungs ... ok
+Dec 18 01:47:59.241349 GamingPC bash[188017]: test tests::pronunciation_check_uses_pack_declared_target_without_media ... ok
+Dec 18 01:48:05.088171 GamingPC bash[188017]: test tests::provenance_payload_covers_every_installed_pack_verbatim has been running for over 60 seconds
+Dec 18 01:48:08.061420 GamingPC bash[188017]: test tests::russian_contrast_arrives_as_the_packs_own_pair has been running for over 60 seconds
+Dec 18 01:48:08.324270 GamingPC bash[188017]: test tests::russian_cyrillic_practice_unlocks_the_greetings_gate has been running for over 60 seconds
+Dec 18 01:48:10.969652 GamingPC bash[188017]: test tests::sharded_pack_directories_reach_every_reader has been running for over 60 seconds
+Dec 18 01:48:13.017050 GamingPC bash[188017]: test tests::stress_display_settings_are_data_driven_and_persisted has been running for over 60 seconds
+Dec 18 01:48:13.213470 GamingPC bash[188017]: test tests::the_aligner_language_comes_from_the_pack_manifest has been running for over 60 seconds
+Dec 18 01:48:28.996571 GamingPC bash[188017]: test tests::writing_targets_are_parsed_once_per_version_root has been running for over 60 seconds
+Dec 18 01:48:51.147295 GamingPC bash[188017]: test tests::russian_contrast_arrives_as_the_packs_own_pair ... ok
+Dec 18 01:48:57.014492 GamingPC bash[188017]: test tests::russian_cyrillic_practice_unlocks_the_greetings_gate ... ok
+Dec 18 01:49:01.436074 GamingPC bash[188017]: test tests::phrase_entries_carry_slots_and_target_the_right_slot ... ok
+Dec 18 01:49:14.358623 GamingPC bash[188017]: test tests::sharded_pack_directories_reach_every_reader ... ok
+Dec 18 01:49:14.916235 GamingPC bash[188017]: test tests::stress_display_settings_are_data_driven_and_persisted ... ok
+Dec 18 01:49:16.573016 GamingPC bash[188017]: test tests::the_aligner_language_comes_from_the_pack_manifest ... ok
+Dec 18 01:49:23.396825 GamingPC bash[188017]: test tests::writing_targets_are_parsed_once_per_version_root ... ok
+Dec 18 01:50:31.653753 GamingPC bash[188017]: test tests::provenance_payload_covers_every_installed_pack_verbatim ... ok
+Dec 18 01:50:31.654145 GamingPC bash[188017]: test result: ok. 302 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 401.13s
+Dec 18 01:50:32.031729 GamingPC bash[184606]:      Running unittests src/main.rs (target/debug/deps/lts_desktop-4bd701f67a872722)
+Dec 18 01:50:32.033168 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_domain-9c59e64d3a99e7fa)
+Dec 18 01:50:32.034202 GamingPC bash[192973]: running 20 tests
+Dec 18 01:50:32.034963 GamingPC bash[192973]: test curriculum::tests::only_prerequisite_edges_are_hard_gates ... ok
+Dec 18 01:50:32.034963 GamingPC bash[192973]: test curriculum::tests::serde_kebab_case ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test curriculum::tests::prerequisite_record_is_scoped_by_dimension_and_state ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test evidence::tests::only_scored_outcomes_count ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test evidence::tests::serde_roundtrip ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test ids::tests::pack_ids ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test ids::tests::model_is_locale_independent ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test ids::tests::locale_tags ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test ids::tests::parses_documented_examples ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test ids::tests::rejects_malformed_ids ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test ids::tests::serde_roundtrip_kebab_string ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test mastery::tests::serde_kebab_case ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test mastery::tests::state_order_is_canonical ... ok
+Dec 18 01:50:32.035029 GamingPC bash[192973]: test mastery::tests::support_level_bounds ... ok
+Dec 18 01:50:32.035185 GamingPC bash[192973]: test pack::tests::trust_state_order_is_monotonic ... ok
+Dec 18 01:50:32.035185 GamingPC bash[192973]: test pack::tests::model_handles_any_locale_identically ... ok
+Dec 18 01:50:32.035185 GamingPC bash[192973]: test pack::tests::unresolved_license_is_explicit_not_implicit ... ok
+Dec 18 01:50:32.035185 GamingPC bash[192973]: test versioning::tests::accepts_prerelease_and_build_metadata ... ok
+Dec 18 01:50:32.035185 GamingPC bash[192973]: test versioning::tests::engine_range_semantics ... ok
+Dec 18 01:50:32.035185 GamingPC bash[192973]: test versioning::tests::prerelease_orders_before_release ... ok
+Dec 18 01:50:32.035185 GamingPC bash[192973]: test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:32.035304 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_langpack-21479e48e1b91051)
+Dec 18 01:50:32.036816 GamingPC bash[192994]: running 5 tests
+Dec 18 01:50:32.037150 GamingPC bash[192994]: test migrate::tests::bare_prerequisites_become_reviewable_records ... ok
+Dec 18 01:50:32.052378 GamingPC bash[192994]: test migrate::tests::bare_prerequisites_are_rejected_by_0_2_schema ... ok
+Dec 18 01:50:32.052622 GamingPC bash[192994]: test migrate::tests::migrated_goal_validates_against_0_2_schema ... ok
+Dec 18 01:50:32.061709 GamingPC bash[192994]: test migrate::tests::migrated_records_trigger_review_warning ... ok
+Dec 18 01:50:32.063595 GamingPC bash[192994]: test audit::audit_media::tests::lemmas_sidecar_needs_no_manifest_row ... ok
+Dec 18 01:50:32.063636 GamingPC bash[192994]: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+Dec 18 01:50:32.064795 GamingPC bash[184606]:      Running tests/archive.rs (target/debug/deps/archive-236e2ece636d2932)
+Dec 18 01:50:32.066364 GamingPC bash[193000]: running 17 tests
+Dec 18 01:50:32.067998 GamingPC bash[193000]: test install_rejects_path_traversal ... ok
+Dec 18 01:50:32.093573 GamingPC bash[193000]: test build_rejects_invalid_pack ... ok
+Dec 18 01:50:32.102049 GamingPC bash[193000]: test install_rejects_hash_mismatch ... ok
+Dec 18 01:50:32.105416 GamingPC bash[193000]: test install_rejects_unlisted_and_symlink_entries ... ok
+Dec 18 01:50:32.111689 GamingPC bash[193000]: test install_enforces_install_mode_gates ... ok
+Dec 18 01:50:32.114690 GamingPC bash[193000]: test a_cancelled_unpack_leaves_the_store_untouched ... ok
+Dec 18 01:50:32.116334 GamingPC bash[193000]: test build_is_deterministic ... ok
+Dec 18 01:50:32.121029 GamingPC bash[193000]: test undeclared_help_promise_installs_payload_less_scenario ... ok
+Dec 18 01:50:32.129728 GamingPC bash[193000]: test install_is_install_with_cancel_that_never_fires ... ok
+Dec 18 01:50:32.137139 GamingPC bash[193000]: test declared_help_promise_blocks_payload_less_scenario_at_build_and_install ... ok
+Dec 18 01:50:32.145174 GamingPC bash[193000]: test install_upgrade_rollback_cycle ... ok
+Dec 18 01:50:32.150992 GamingPC bash[193000]: test same_version_reinstall_swaps_without_ever_gapping_current ... ok
+Dec 18 01:50:32.161250 GamingPC bash[193000]: test failed_reinstall_restores_the_previous_version ... ok
+Dec 18 01:50:32.279058 GamingPC bash[193000]: test install_rejects_manifest_over_the_entry_cap ... ok
+Dec 18 01:50:32.386322 GamingPC bash[193000]: test install_rejects_decompression_bomb ... ok
+Dec 18 01:50:33.009936 GamingPC bash[193000]: test inspect_and_read_entry_reject_decompressed_bombs ... ok
+Dec 18 01:50:34.840284 GamingPC bash[193000]: test install_rejects_zip_with_more_entries_than_the_cap ... ok
+Dec 18 01:50:34.840608 GamingPC bash[193000]: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s
+Dec 18 01:50:34.844752 GamingPC bash[184606]:      Running tests/audit.rs (target/debug/deps/audit-8f7794edebfd2f4a)
+Dec 18 01:50:34.845746 GamingPC bash[193046]: running 9 tests
+Dec 18 01:50:34.846469 GamingPC bash[193046]: test reference_only_source_cannot_be_bundled ... ok
+Dec 18 01:50:34.846483 GamingPC bash[193046]: test attribution_requirement_without_entry_fails ... ok
+Dec 18 01:50:34.846483 GamingPC bash[193046]: test clean_chain_audits_and_reports_attribution ... ok
+Dec 18 01:50:34.846550 GamingPC bash[193046]: test unknown_license_blocks_reference_build ... ok
+Dec 18 01:50:34.846580 GamingPC bash[193046]: test by_over_a_by_sa_source_names_the_dropped_obligation ... ok
+Dec 18 01:50:34.846597 GamingPC bash[193046]: test matching_and_unjudgeable_licences_produce_no_finding ... ok
+Dec 18 01:50:34.846705 GamingPC bash[193046]: test source_provenance_flags_gaps_and_term_conflicts ... ok
+Dec 18 01:50:34.847806 GamingPC bash[193046]: test clean_source_chain_has_no_provenance_warnings ... ok
+Dec 18 01:50:35.369699 GamingPC bash[193046]: test seed_pack_licensed_and_reports_sources ... ok
+Dec 18 01:50:35.369699 GamingPC bash[193046]: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+Dec 18 01:50:35.370119 GamingPC bash[184606]:      Running tests/explanation.rs (target/debug/deps/explanation-c440c4640b721f8e)
+Dec 18 01:50:35.372009 GamingPC bash[193066]: running 3 tests
+Dec 18 01:50:35.372302 GamingPC bash[193066]: test valid_minimal_fixture_exercises_the_field ... ok
+Dec 18 01:50:35.398847 GamingPC bash[193066]: test explanation_validates_on_every_content_type_that_carries_it ... ok
+Dec 18 01:50:35.413480 GamingPC bash[193066]: test malformed_explanations_are_rejected ... ok
+Dec 18 01:50:35.413528 GamingPC bash[193066]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+Dec 18 01:50:35.414389 GamingPC bash[184606]:      Running tests/goal_ladder_gradeable.rs (target/debug/deps/goal_ladder_gradeable-826aa200e1ce501e)
+Dec 18 01:50:35.416021 GamingPC bash[193070]: running 2 tests
+Dec 18 01:50:35.436733 GamingPC bash[193070]: test ungradeable_ladder_edges_are_errors ... ok
+Dec 18 01:50:37.622893 GamingPC bash[193070]: test reference_packs_have_no_dead_ladder_edges ... ok
+Dec 18 01:50:37.622893 GamingPC bash[193070]: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s
+Dec 18 01:50:37.633096 GamingPC bash[184606]:      Running tests/grammar_labels.rs (target/debug/deps/grammar_labels-b810fa01d432c29b)
+Dec 18 01:50:37.634819 GamingPC bash[193109]: running 3 tests
+Dec 18 01:50:37.660021 GamingPC bash[193109]: test malformed_sidecar_line_surfaces_a_clear_error ... ok
+Dec 18 01:50:37.660150 GamingPC bash[193109]: test pack_without_the_sidecar_loads_unchanged ... ok
+Dec 18 01:50:37.660278 GamingPC bash[193109]: test sidecar_labels_are_exposed_keyed_by_sentence_id ... ok
+Dec 18 01:50:37.660294 GamingPC bash[193109]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+Dec 18 01:50:37.661312 GamingPC bash[184606]:      Running tests/input_methods.rs (target/debug/deps/input_methods-e81b9074effba8f7)
+Dec 18 01:50:37.663120 GamingPC bash[193113]: running 3 tests
+Dec 18 01:50:37.688694 GamingPC bash[193113]: test malformed_map_is_a_schema_error_and_the_reader_stays_bool_safe ... ok
+Dec 18 01:50:37.688789 GamingPC bash[193113]: test declared_map_is_exposed_id_to_bool_and_validates ... ok
+Dec 18 01:50:37.688917 GamingPC bash[193113]: test absent_input_methods_reads_none_and_changes_nothing ... ok
+Dec 18 01:50:37.688959 GamingPC bash[193113]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+Dec 18 01:50:37.689976 GamingPC bash[184606]:      Running tests/ja_contrasts.rs (target/debug/deps/ja_contrasts-b41c5fc2fe4c4951)
+Dec 18 01:50:37.691684 GamingPC bash[193117]: running 2 tests
+Dec 18 01:50:37.692020 GamingPC bash[193117]: test vowel_length_pairs_declare_mora_derived_targets ... ok
+Dec 18 01:50:37.707141 GamingPC bash[193117]: test contrasts_validate_against_v02_schema ... ok
+Dec 18 01:50:37.707169 GamingPC bash[193117]: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+Dec 18 01:50:37.707931 GamingPC bash[184606]:      Running tests/ja_dependency_map.rs (target/debug/deps/ja_dependency_map-854238ec01b58687)
+Dec 18 01:50:37.709390 GamingPC bash[193120]: running 3 tests
+Dec 18 01:50:37.715898 GamingPC bash[193120]: test concepts_cover_every_goal_required_concept ... ok
+Dec 18 01:50:37.716086 GamingPC bash[193120]: test politeness_is_contextual_not_binary ... ok
+Dec 18 01:50:37.745234 GamingPC bash[193120]: test validator_reports_no_cycles_or_missing_dependencies ... ok
+Dec 18 01:50:37.745267 GamingPC bash[193120]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+Dec 18 01:50:37.745988 GamingPC bash[184606]:      Running tests/ja_goal_graph.rs (target/debug/deps/ja_goal_graph-f4ed72064f55629e)
+Dec 18 01:50:37.747386 GamingPC bash[193124]: running 4 tests
+Dec 18 01:50:37.750179 GamingPC bash[193124]: test prerequisites_resolve_and_are_acyclic ... ok
+Dec 18 01:50:37.750234 GamingPC bash[193124]: test bands_cover_onramp_through_release_band ... ok
+Dec 18 01:50:37.750287 GamingPC bash[193124]: test goals_have_modalities_assessments_and_framework_refs ... ok
+Dec 18 01:50:37.764505 GamingPC bash[193124]: test every_goal_validates_against_v02_goal_schema ... ok
+Dec 18 01:50:37.764529 GamingPC bash[193124]: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+Dec 18 01:50:37.765103 GamingPC bash[184606]:      Running tests/ja_orthography.rs (target/debug/deps/ja_orthography-fb06aca90b82823c)
+Dec 18 01:50:37.766658 GamingPC bash[193129]: running 4 tests
+Dec 18 01:50:37.767480 GamingPC bash[193129]: test romaji_fade_is_specified_and_never_gates ... ok
+Dec 18 01:50:37.767499 GamingPC bash[193129]: test reading_and_writing_competencies_are_separate ... ok
+Dec 18 01:50:37.767519 GamingPC bash[193129]: test scaffold_policy_covers_all_five_scaffolds ... ok
+Dec 18 01:50:37.780944 GamingPC bash[193129]: test scripts_document_validates_against_v02_schema ... ok
+Dec 18 01:50:37.780978 GamingPC bash[193129]: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+Dec 18 01:50:37.781545 GamingPC bash[184606]:      Running tests/ja_phonology.rs (target/debug/deps/ja_phonology-1b0de882ae529d47)
+Dec 18 01:50:37.783198 GamingPC bash[193134]: running 3 tests
+Dec 18 01:50:37.784592 GamingPC bash[193134]: test no_automatic_scoring_without_calibration ... ok
+Dec 18 01:50:37.784631 GamingPC bash[193134]: test required_feature_areas_are_encoded ... ok
+Dec 18 01:50:37.799490 GamingPC bash[193134]: test inventory_validates_against_v02_phonology_schema ... ok
+Dec 18 01:50:37.799515 GamingPC bash[193134]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+Dec 18 01:50:37.800245 GamingPC bash[184606]:      Running tests/leximport.rs (target/debug/deps/leximport-e3bc2abee9b6c967)
+Dec 18 01:50:37.801856 GamingPC bash[193138]: running 6 tests
+Dec 18 01:50:37.808919 GamingPC bash[193138]: test deterministic_ids_and_collision_handling ... ok
+Dec 18 01:50:37.809217 GamingPC bash[193138]: test imported_data_never_becomes_teaching_order ... ok
+Dec 18 01:50:37.809541 GamingPC bash[193138]: test non_redistributable_source_is_rejected ... ok
+Dec 18 01:50:37.814607 GamingPC bash[193138]: test attribution_and_license_requirements_are_generated ... ok
+Dec 18 01:50:37.815349 GamingPC bash[193138]: test import_is_reproducible_and_separated_from_curriculum ... ok
+Dec 18 01:50:37.843684 GamingPC bash[193138]: test pack_still_validates_after_import ... ok
+Dec 18 01:50:37.843707 GamingPC bash[193138]: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+Dec 18 01:50:37.844505 GamingPC bash[184606]:      Running tests/media.rs (target/debug/deps/media-1a5b85cfe0739a95)
+Dec 18 01:50:37.846126 GamingPC bash[193148]: running 17 tests
+Dec 18 01:50:37.847511 GamingPC bash[193148]: test a_pack_with_audio_addressable_items_and_no_media_manifest_fails_install ... ok
+Dec 18 01:50:37.848169 GamingPC bash[193148]: test partially_built_media_is_refused_in_every_mode ... ok
+Dec 18 01:50:37.848184 GamingPC bash[193148]: test unbuilt_media_blocks_install_and_speaks_once_in_a_checkout ... ok
+Dec 18 01:50:37.848235 GamingPC bash[193148]: test undeclared_media_file_is_caught ... ok
+Dec 18 01:50:37.848326 GamingPC bash[193148]: test lexicon_audio_must_speak_a_scripted_reading_never_a_transliteration ... ok
+Dec 18 01:50:37.848372 GamingPC bash[193148]: test lexicon_row_fed_the_kanji_surface_fails_tie_and_names_the_reading ... ok
+Dec 18 01:50:37.848390 GamingPC bash[193148]: test contrast_item_audio_ties_to_the_item_reading_and_counts_reading_gaps ... ok
+Dec 18 01:50:37.848425 GamingPC bash[193148]: test a_built_manifest_that_misses_an_addressable_item_fails_the_install_gate ... ok
+Dec 18 01:50:37.848594 GamingPC bash[193148]: test narrator_sidecar_is_declared_data_not_an_unlisted_asset ... ok
+Dec 18 01:50:37.871935 GamingPC bash[193148]: test dot_segment_media_row_is_refused_before_any_read ... ok
+Dec 18 01:50:37.872362 GamingPC bash[193148]: test tampered_audio_fails_whatever_the_mode ... ok
+Dec 18 01:50:37.872434 GamingPC bash[193148]: test declared_asset_matching_its_bytes_is_clean ... ok
+Dec 18 01:50:37.872464 GamingPC bash[193148]: test an_unbuilt_pack_never_builds_since_nothing_falls_back_anymore ... ok
+Dec 18 01:50:37.872564 GamingPC bash[193148]: test drifting_media_is_refused_by_build ... ok
+Dec 18 01:50:37.872643 GamingPC bash[193148]: test a_partially_built_pack_never_builds ... ok
+Dec 18 01:50:37.875530 GamingPC bash[193148]: test non_synthesized_audio_is_never_judged_against_declared_readings ... ok
+Dec 18 01:50:37.898432 GamingPC bash[193148]: test synthesized_audio_must_record_the_declared_reading_not_the_surface_or_romaji ... ok
+Dec 18 01:50:37.898464 GamingPC bash[193148]: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+Dec 18 01:50:37.900029 GamingPC bash[184606]:      Running tests/media_upgrade.rs (target/debug/deps/media_upgrade-0e4dcc6fadc671d0)
+Dec 18 01:50:37.901825 GamingPC bash[193167]: running 3 tests
+Dec 18 01:50:37.971990 GamingPC bash[193167]: test a_tampered_installed_asset_fails_install_validation ... ok
+Dec 18 01:50:37.973483 GamingPC bash[193167]: test an_upgrade_swaps_the_media_in_force_and_keeps_the_old_bytes_for_rollback ... ok
+Dec 18 01:50:37.973866 GamingPC bash[193167]: test reinstalling_the_same_version_replaces_the_media_instead_of_merging_it ... ok
+Dec 18 01:50:37.973879 GamingPC bash[193167]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+Dec 18 01:50:37.974849 GamingPC bash[184606]:      Running tests/perf_install.rs (target/debug/deps/perf_install-c235f817b41dc256)
+Dec 18 01:50:37.976459 GamingPC bash[193171]: running 1 test
+Dec 18 01:50:37.976663 GamingPC bash[193171]: test pack_update_timing ... ignored, requires a ~318 MB network-fetched pack archive via LTS_PERF_PACK_ARCHIVE; measurement evidence, not a CI gate
+Dec 18 01:50:37.976663 GamingPC bash[193171]: test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:37.976719 GamingPC bash[184606]:      Running tests/source_matrix.rs (target/debug/deps/source_matrix-af4768d1e9cab202)
+Dec 18 01:50:37.977485 GamingPC bash[193172]: running 3 tests
+Dec 18 01:50:37.980464 GamingPC bash[193172]: test matrix_covers_required_categories ... ok
+Dec 18 01:50:37.980634 GamingPC bash[193172]: test every_entry_is_classified_with_registry_fields ... ok
+Dec 18 01:50:37.980683 GamingPC bash[193172]: test nonshippable_entries_have_alternative_or_blocker ... ok
+Dec 18 01:50:37.980710 GamingPC bash[193172]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:37.980874 GamingPC bash[184606]:      Running tests/transliteration.rs (target/debug/deps/transliteration-5a4ef5d4e6c1a378)
+Dec 18 01:50:37.982384 GamingPC bash[193176]: running 8 tests
+Dec 18 01:50:37.983630 GamingPC bash[193176]: test sentence_romaji_may_contain_digits ... ok
+Dec 18 01:50:37.983667 GamingPC bash[193176]: test script_label_disagreeing_with_its_own_text_is_flagged ... ok
+Dec 18 01:50:37.983680 GamingPC bash[193176]: test sentence_romaji_with_kana_is_flagged ... ok
+Dec 18 01:50:37.983692 GamingPC bash[193176]: test well_formed_transliteration_is_left_alone ... ok
+Dec 18 01:50:37.983692 GamingPC bash[193176]: test transliteration_reading_with_kana_or_digit_is_flagged_and_names_the_kana ... ok
+Dec 18 01:50:37.983692 GamingPC bash[193176]: test script_neutral_marks_keep_kana_labels_clean ... ok
+Dec 18 01:50:37.983732 GamingPC bash[193176]: test mixed_script_text_keeps_whichever_kana_label_it_carries ... ok
+Dec 18 01:50:38.006284 GamingPC bash[193176]: test the_validator_adopts_the_romaji_rules_and_nothing_else_from_the_audit ... ok
+Dec 18 01:50:38.006317 GamingPC bash[193176]: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+Dec 18 01:50:38.006476 GamingPC bash[184606]:      Running tests/unit_gates.rs (target/debug/deps/unit_gates-6073e495524b113b)
+Dec 18 01:50:38.007877 GamingPC bash[193185]: running 7 tests
+Dec 18 01:50:38.035527 GamingPC bash[193185]: test a_gate_target_that_is_not_a_unit_is_rejected ... ok
+Dec 18 01:50:38.035705 GamingPC bash[193185]: test a_unit_gated_on_itself_can_never_be_introduced ... ok
+Dec 18 01:50:38.035755 GamingPC bash[193185]: test a_gate_state_outside_the_mastery_vocabulary_fails_the_schema ... ok
+Dec 18 01:50:38.035851 GamingPC bash[193185]: test a_gate_cycle_locks_every_unit_on_it_and_is_rejected ... ok
+Dec 18 01:50:38.049870 GamingPC bash[193185]: test a_gate_on_an_undeclared_id_travels_the_unresolved_reference_path ... ok
+Dec 18 01:50:38.049940 GamingPC bash[193185]: test a_declared_gate_on_a_real_unit_validates_clean ... ok
+Dec 18 01:50:38.527884 GamingPC bash[193185]: test the_japanese_pack_gates_katakana_on_every_hiragana_chart_unit ... ok
+Dec 18 01:50:38.527979 GamingPC bash[193185]: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+Dec 18 01:50:38.529459 GamingPC bash[184606]:      Running tests/validate.rs (target/debug/deps/validate-c640ddbb018fb364)
+Dec 18 01:50:38.531279 GamingPC bash[193194]: running 52 tests
+Dec 18 01:50:38.534994 GamingPC bash[193194]: test lexicon_script_contamination_and_stress_defects_are_caught ... ok
+Dec 18 01:50:38.559626 GamingPC bash[193194]: test manifest_scripts_must_match_orthography_ids ... ok
+Dec 18 01:50:38.560108 GamingPC bash[193194]: test inverted_engine_range_fails ... ok
+Dec 18 01:50:38.560108 GamingPC bash[193194]: test bare_prerequisite_ids_fail_in_0_2 ... ok
+Dec 18 01:50:38.560198 GamingPC bash[193194]: test locale_mismatch_fails ... ok
+Dec 18 01:50:38.560362 GamingPC bash[193194]: test dependency_mirror_must_agree_with_content_prerequisites ... ok
+Dec 18 01:50:38.560899 GamingPC bash[193194]: test bad_id_grammar_fails ... ok
+Dec 18 01:50:38.562828 GamingPC bash[193194]: test cloze_target_not_in_text_fails ... ok
+Dec 18 01:50:38.562828 GamingPC bash[193194]: test diagnostics_carry_actionable_locations ... ok
+Dec 18 01:50:38.562969 GamingPC bash[193194]: test out_of_range_support_level_fails ... ok
+Dec 18 01:50:38.563816 GamingPC bash[193194]: test dead_goal_audit_reports_unreachable_goals ... ok
+Dec 18 01:50:38.564628 GamingPC bash[193194]: test duplicate_ids_fail ... ok
+Dec 18 01:50:38.565475 GamingPC bash[193194]: test draft_unresolved_reference_and_license_gates_block_install ... ok
+Dec 18 01:50:38.566350 GamingPC bash[193194]: test migrated_prerequisites_warn_for_human_review ... ok
+Dec 18 01:50:38.566775 GamingPC bash[193194]: test shipped_packs_keep_the_declared_help_promise ... ok
+Dec 18 01:50:38.570626 GamingPC bash[193194]: test generation_contract_envelopes_unit_content ... ok
+Dec 18 01:50:38.571170 GamingPC bash[193194]: test goals_sharding_accepted ... ok
+Dec 18 01:50:38.574657 GamingPC bash[193194]: test deferred_modality_prerequisites_are_representable ... ok
+Dec 18 01:50:38.574758 GamingPC bash[193194]: test manifest_rejects_non_boolean_scenario_help ... ok
+Dec 18 01:50:38.577152 GamingPC bash[193194]: test prerequisite_cycles_fail_with_cycle_path ... ok
+Dec 18 01:50:38.582013 GamingPC bash[193194]: test scaffold_draft_is_accepted_as_scaffold_only ... ok
+Dec 18 01:50:38.582764 GamingPC bash[193194]: test review_governance_paths_accepted ... ok
+Dec 18 01:50:38.590883 GamingPC bash[193194]: test scenario_choices_help_below_two_options_is_error ... ok
+Dec 18 01:50:38.591042 GamingPC bash[193194]: test stray_file_under_review_dir_flagged ... ok
+Dec 18 01:50:38.591695 GamingPC bash[193194]: test ai_only_approval_cannot_promote_to_verified ... ok
+Dec 18 01:50:38.592506 GamingPC bash[193194]: test matching_dependency_mirror_is_clean ... ok
+Dec 18 01:50:38.593317 GamingPC bash[193194]: test media_assets_load_as_binary_and_pack_stays_clean ... ok
+Dec 18 01:50:38.594277 GamingPC bash[193194]: test status_flip_with_review_record_is_clean ... ok
+Dec 18 01:50:38.594325 GamingPC bash[193194]: test capability_without_items_is_exactly_one_error ... ok
+Dec 18 01:50:38.597059 GamingPC bash[193194]: test capability_declaration_with_items_validates_clean ... ok
+Dec 18 01:50:38.597853 GamingPC bash[193194]: test deep_yaml_flow_nesting_is_a_diagnostic_not_a_stack_overflow ... ok
+Dec 18 01:50:38.598460 GamingPC bash[193194]: test a_removed_requirement_validates_clean ... ok
+Dec 18 01:50:38.599560 GamingPC bash[193194]: test pack_without_declared_help_promise_is_exempt_from_u07 ... ok
+Dec 18 01:50:38.599826 GamingPC bash[193194]: test undeclared_reference_warns_in_scaffold_and_errors_in_install ... ok
+Dec 18 01:50:38.600256 GamingPC bash[193194]: test a_partially_payloaded_requirement_is_still_a_gap ... ok
+Dec 18 01:50:38.601370 GamingPC bash[193194]: test payloads_behind_every_required_transfer_validate_clean ... ok
+Dec 18 01:50:38.603168 GamingPC bash[193194]: test unknown_capability_string_fails_validation ... ok
+Dec 18 01:50:38.604702 GamingPC bash[193194]: test a_transfer_requirement_without_payloads_is_rejected ... ok
+Dec 18 01:50:38.609715 GamingPC bash[193194]: test scenario_without_rungs_or_labels_stays_valid_as_before ... ok
+Dec 18 01:50:38.611414 GamingPC bash[193194]: test sentence_content_validates_in_0_2 ... ok
+Dec 18 01:50:38.612500 GamingPC bash[193194]: test scenario_intent_token_without_label_is_unlabelled_action ... ok
+Dec 18 01:50:38.615142 GamingPC bash[193194]: test scenario_with_labels_and_delivered_help_validates_clean ... ok
+Dec 18 01:50:38.615904 GamingPC bash[193194]: test scenario_rung_without_payload_is_undelivered_help ... ok
+Dec 18 01:50:38.618260 GamingPC bash[193194]: test valid_minimal_is_clean_in_both_modes ... ok
+Dec 18 01:50:38.618447 GamingPC bash[193194]: test unit_without_capabilities_key_validates_as_before ... ok
+Dec 18 01:50:38.618710 GamingPC bash[193194]: test engine_version_compatibility_is_checked ... ok
+Dec 18 01:50:38.635600 GamingPC bash[193194]: test per_case_orthography_entity_is_refused_at_bake ... ok
+Dec 18 01:50:38.644106 GamingPC bash[193194]: test valid_full_covers_every_content_type ... ok
+Dec 18 01:50:39.092497 GamingPC bash[193194]: test russian_declares_exactly_one_script_introduction_unit ... ok
+Dec 18 01:50:39.109222 GamingPC bash[193194]: test japanese_declares_exactly_one_script_introduction_unit ... ok
+Dec 18 01:50:39.782838 GamingPC bash[193194]: test japanese_seed_is_install_eligible ... ok
+Dec 18 01:50:39.783210 GamingPC bash[193194]: test japanese_draft_seed_validates_as_scaffold ... ok
+Dec 18 01:50:39.783210 GamingPC bash[193194]: test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s
+Dec 18 01:50:39.788755 GamingPC bash[184606]:      Running tests/word_timings.rs (target/debug/deps/word_timings-2c57dce48fa2ddf3)
+Dec 18 01:50:39.790742 GamingPC bash[193247]: running 3 tests
+Dec 18 01:50:39.816549 GamingPC bash[193247]: test sidecar_timings_are_exposed_keyed_by_clip_id ... ok
+Dec 18 01:50:39.816944 GamingPC bash[193247]: test malformed_sidecar_line_surfaces_a_clear_error ... ok
+Dec 18 01:50:39.817844 GamingPC bash[193247]: test pack_without_the_sidecar_loads_unchanged ... ok
+Dec 18 01:50:39.817858 GamingPC bash[193247]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+Dec 18 01:50:39.819022 GamingPC bash[184606]:      Running tests/world.rs (target/debug/deps/world-54a28dfe28cd2fe3)
+Dec 18 01:50:39.820531 GamingPC bash[193251]: running 8 tests
+Dec 18 01:50:39.846599 GamingPC bash[193251]: test declaring_a_collection_without_rows_is_a_pack_bug ... ok
+Dec 18 01:50:39.846660 GamingPC bash[193251]: test an_unlock_on_an_unrecordable_dimension_is_rejected ... ok
+Dec 18 01:50:39.846675 GamingPC bash[193251]: test a_pack_without_the_collection_stays_clean_and_yields_nothing ... ok
+Dec 18 01:50:39.847063 GamingPC bash[193251]: test a_row_is_rejected_when_it_names_a_state_the_engine_does_not_have ... ok
+Dec 18 01:50:39.847089 GamingPC bash[193251]: test declared_environments_validate_and_are_returned_typed ... ok
+Dec 18 01:50:39.850590 GamingPC bash[193251]: test environment_ids_are_pack_unique ... ok
+Dec 18 01:50:39.850611 GamingPC bash[193251]: test an_unlock_rule_must_point_at_content_the_pack_declares ... ok
+Dec 18 01:50:39.861488 GamingPC bash[193251]: test a_listening_unlock_needs_audio_the_pack_declares ... ok
+Dec 18 01:50:39.861507 GamingPC bash[193251]: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+Dec 18 01:50:39.863259 GamingPC bash[184606]:      Running unittests src/main.rs (target/debug/deps/langpack-8be6787f428c614d)
+Dec 18 01:50:39.863959 GamingPC bash[193260]: running 0 tests
+Dec 18 01:50:39.864153 GamingPC bash[193260]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:39.864170 GamingPC bash[184606]:      Running tests/cli.rs (target/debug/deps/cli-448e440da016b77f)
+Dec 18 01:50:39.864773 GamingPC bash[193261]: running 9 tests
+Dec 18 01:50:39.871333 GamingPC bash[193261]: test audit_curriculum_and_sources_commands ... ok
+Dec 18 01:50:39.888155 GamingPC bash[193261]: test goals_shards_dedupe_ids_across_files ... ok
+Dec 18 01:50:39.896149 GamingPC bash[193261]: test new_unit_and_lexicon_scaffold_validate_clean ... ok
+Dec 18 01:50:39.898432 GamingPC bash[193261]: test community_platform_reports_confirm_but_never_promote ... ok
+Dec 18 01:50:39.914243 GamingPC bash[193261]: test catalog_upsert_from_built_archive ... ok
+Dec 18 01:50:39.914288 GamingPC bash[193261]: test lint_fails_on_warnings ... ok
+Dec 18 01:50:39.924468 GamingPC bash[193261]: test worked_example_template_pack_stays_clean ... ok
+Dec 18 01:50:39.928712 GamingPC bash[193261]: test init_validate_build_inspect_round_trip ... ok
+Dec 18 01:50:41.128158 GamingPC bash[193261]: test test_gate_passes_licensed_seed_and_blocks_bad_packs ... ok
+Dec 18 01:50:41.128423 GamingPC bash[193261]: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+Dec 18 01:50:41.128518 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_learner_model-680d91b47849be35)
+Dec 18 01:50:41.138093 GamingPC bash[193317]: running 0 tests
+Dec 18 01:50:41.138310 GamingPC bash[193317]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.138331 GamingPC bash[184606]:      Running tests/derive.rs (target/debug/deps/derive-7696c1cb8d2b93a8)
+Dec 18 01:50:41.139745 GamingPC bash[193318]: running 4 tests
+Dec 18 01:50:41.141103 GamingPC bash[193318]: test regression_and_needs_refresh_are_possible ... ok
+Dec 18 01:50:41.141167 GamingPC bash[193318]: test reading_success_never_grants_speaking_mastery ... ok
+Dec 18 01:50:41.141258 GamingPC bash[193318]: test supported_success_is_weaker_evidence_than_independent ... ok
+Dec 18 01:50:41.145199 GamingPC bash[193318]: test snapshots_record_algorithm_and_policy_versions ... ok
+Dec 18 01:50:41.145219 GamingPC bash[193318]: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+Dec 18 01:50:41.145485 GamingPC bash[184606]:      Running tests/evidence.rs (target/debug/deps/evidence-cb90fcb64b921c50)
+Dec 18 01:50:41.146748 GamingPC bash[193323]: running 3 tests
+Dec 18 01:50:41.154966 GamingPC bash[193323]: test technical_speech_failure_is_distinct_from_learner_error ... ok
+Dec 18 01:50:41.155433 GamingPC bash[193323]: test typed_attempt_carries_support_confidence_and_versions ... ok
+Dec 18 01:50:41.156516 GamingPC bash[193323]: test events_remain_queryable_after_restart ... ok
+Dec 18 01:50:41.156545 GamingPC bash[193323]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+Dec 18 01:50:41.156809 GamingPC bash[184606]:      Running tests/orth_aging_measurement.rs (target/debug/deps/orth_aging_measurement-63dfd332eafa12de)
+Dec 18 01:50:41.157899 GamingPC bash[193327]: running 4 tests
+Dec 18 01:50:41.160205 GamingPC bash[193327]: test m2_passing_row_reenters_weak_lane_by_age_alone ... ok
+Dec 18 01:50:41.160224 GamingPC bash[193327]: test m4_weak_by_age_row_returns_with_fresh_success ... ok
+Dec 18 01:50:41.160260 GamingPC bash[193327]: test m3_single_family_rows_cap_at_supported_and_stay_weak ... ok
+Dec 18 01:50:41.161083 GamingPC bash[193327]: test m1_confidence_rises_with_correct_drill_answers ... ok
+Dec 18 01:50:41.161099 GamingPC bash[193327]: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.161322 GamingPC bash[184606]:      Running tests/policy.rs (target/debug/deps/policy-e17afb3c8534417a)
+Dec 18 01:50:41.162430 GamingPC bash[193332]: running 6 tests
+Dec 18 01:50:41.162732 GamingPC bash[193332]: test epoch_seconds_rejects_impossible_calendar_fields ... ok
+Dec 18 01:50:41.163781 GamingPC bash[193332]: test required_scenario_coverage ... ok
+Dec 18 01:50:41.163845 GamingPC bash[193332]: test policy_is_versioned_and_marks_thresholds_provisional ... ok
+Dec 18 01:50:41.164198 GamingPC bash[193332]: test single_success_never_reaches_independent_even_repeated_same_prompt ... ok
+Dec 18 01:50:41.165944 GamingPC bash[193332]: test every_declared_fixture_exists_and_derives_expected_states ... ok
+Dec 18 01:50:41.167354 GamingPC bash[193332]: test policy_validation_rejects_broken_artifacts ... ok
+Dec 18 01:50:41.167370 GamingPC bash[193332]: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.167533 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_scheduler-93af2c522d30601f)
+Dec 18 01:50:41.168616 GamingPC bash[193339]: running 0 tests
+Dec 18 01:50:41.168775 GamingPC bash[193339]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.168797 GamingPC bash[184606]:      Running tests/planner.rs (target/debug/deps/planner-911a2c2e0b5684a1)
+Dec 18 01:50:41.169905 GamingPC bash[193340]: running 9 tests
+Dec 18 01:50:41.170268 GamingPC bash[193340]: test every_planned_item_has_a_learning_reason_no_attendance_objective ... ok
+Dec 18 01:50:41.170281 GamingPC bash[193340]: test invalid_configs_are_rejected ... ok
+Dec 18 01:50:41.170281 GamingPC bash[193340]: test balances_due_review_weak_skills_and_progression ... ok
+Dec 18 01:50:41.170308 GamingPC bash[193340]: test fill_phase_terminates_when_nothing_fits_anymore ... ok
+Dec 18 01:50:41.170308 GamingPC bash[193340]: test learner_owned_reviews_plan_as_saved_reviews_not_pack_reviews ... ok
+Dec 18 01:50:41.170327 GamingPC bash[193340]: test plans_are_reproducible_with_fixed_input_and_seed ... ok
+Dec 18 01:50:41.170342 GamingPC bash[193340]: test modality_repetition_limit_is_enforced ... ok
+Dec 18 01:50:41.170358 GamingPC bash[193340]: test new_material_keeps_its_share_behind_a_weak_skill_backlog ... ok
+Dec 18 01:50:41.170427 GamingPC bash[193340]: test budget_presets_5_10_20_30_plus_all_fit_and_grow ... ok
+Dec 18 01:50:41.170438 GamingPC bash[193340]: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.170504 GamingPC bash[184606]:      Running tests/spike.rs (target/debug/deps/spike-6ad721a222652d28)
+Dec 18 01:50:41.171593 GamingPC bash[193350]: running 6 tests
+Dec 18 01:50:41.171871 GamingPC bash[193350]: test deterministic_under_test_clock ... ok
+Dec 18 01:50:41.171894 GamingPC bash[193350]: test degenerate_request_ret_still_yields_a_finite_due_date ... ok
+Dec 18 01:50:41.171894 GamingPC bash[193350]: test items_schedule_by_due_time_not_attendance ... ok
+Dec 18 01:50:41.171894 GamingPC bash[193350]: test stability_grows_on_success_and_falls_on_lapse ... ok
+Dec 18 01:50:41.171936 GamingPC bash[193350]: test unscored_attempts_are_never_reviews ... ok
+Dec 18 01:50:41.176210 GamingPC bash[193350]: test scheduler_state_persists_and_queries_due_items ... ok
+Dec 18 01:50:41.176244 GamingPC bash[193350]: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.176412 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_security-e3b99fe8ab2b625f)
+Dec 18 01:50:41.177465 GamingPC bash[193357]: running 6 tests
+Dec 18 01:50:41.177710 GamingPC bash[193357]: test digests::tests::known_answer_for_abc ... ok
+Dec 18 01:50:41.177728 GamingPC bash[193357]: test digests::tests::known_answer_for_empty_input ... ok
+Dec 18 01:50:41.177802 GamingPC bash[193357]: test paths::tests::safe_rel_accepts_plain_relative_paths ... ok
+Dec 18 01:50:41.177827 GamingPC bash[193357]: test paths::tests::safe_rel_refuses_every_escape_shape ... ok
+Dec 18 01:50:41.177827 GamingPC bash[193357]: test paths::tests::media_rel_requires_a_path_strictly_under_media ... ok
+Dec 18 01:50:41.177827 GamingPC bash[193357]: test tests::crate_identifies_itself ... ok
+Dec 18 01:50:41.177871 GamingPC bash[193357]: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.177917 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_speech_api-2f61856610c4215c)
+Dec 18 01:50:41.178903 GamingPC bash[193364]: running 9 tests
+Dec 18 01:50:41.179211 GamingPC bash[193364]: test calibration::tests::measured_limit_breaches_block ... ok
+Dec 18 01:50:41.179225 GamingPC bash[193364]: test calibration::tests::exact_match_inside_envelope_qualifies_automatic ... ok
+Dec 18 01:50:41.179225 GamingPC bash[193364]: test calibration::tests::missing_metrics_never_qualify ... ok
+Dec 18 01:50:41.179225 GamingPC bash[193364]: test calibration::tests::unfilled_thresholds_never_qualify ... ok
+Dec 18 01:50:41.179225 GamingPC bash[193364]: test calibration::tests::outside_envelope_stays_guided ... ok
+Dec 18 01:50:41.179272 GamingPC bash[193364]: test calibration::tests::version_or_hash_drift_invalidates ... ok
+Dec 18 01:50:41.179272 GamingPC bash[193364]: test tests::mismatch_is_the_only_non_usable_linguistic_signal ... ok
+Dec 18 01:50:41.179272 GamingPC bash[193364]: test tests::audio_duration_and_serde ... ok
+Dec 18 01:50:41.179272 GamingPC bash[193364]: test tests::providers_are_object_safe ... ok
+Dec 18 01:50:41.179272 GamingPC bash[193364]: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:41.179334 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_speech_runtime-6c80cc7fd270f122)
+Dec 18 01:50:41.180423 GamingPC bash[184606]:      Running tests/alignment.rs (target/debug/deps/alignment-ba7b68153bf2529c)
+Dec 18 01:50:41.181421 GamingPC bash[193375]: running 8 tests
+Dec 18 01:50:41.181700 GamingPC bash[193375]: test no_recognized_speech_abstains ... ok
+Dec 18 01:50:41.181719 GamingPC bash[193375]: test garbage_offsets_from_the_child_clamp_into_the_buffer ... ok
+Dec 18 01:50:41.181719 GamingPC bash[193375]: test matched_phrase_aligns_with_confidence ... ok
+Dec 18 01:50:41.181719 GamingPC bash[193375]: test multi_unit_phrase_maps_each_unit ... ok
+Dec 18 01:50:41.181719 GamingPC bash[193375]: test unreliable_unit_is_dropped_but_phrase_still_aligns ... ok
+Dec 18 01:50:41.181758 GamingPC bash[193375]: test wrong_expected_text_mismatches_never_partial_aligns ... ok
+Dec 18 01:50:41.483598 GamingPC bash[193375]: test wedged_sidecar_abstains_with_sidecar_timeout ... ok
+Dec 18 01:50:41.890281 GamingPC bash[193375]: test real_whisper_aligns_fixture_and_abstains_on_mismatch ... ok
+Dec 18 01:50:41.890281 GamingPC bash[193375]: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+Dec 18 01:50:41.890646 GamingPC bash[184606]:      Running tests/pronunciation.rs (target/debug/deps/pronunciation-2a3d06e888abdf3d)
+Dec 18 01:50:41.900631 GamingPC bash[193471]: running 6 tests
+Dec 18 01:50:41.900922 GamingPC bash[193471]: test asr_success_alone_is_not_a_pronunciation_score ... ok
+Dec 18 01:50:41.901090 GamingPC bash[193471]: test duration_features_measure_voiced_spans ... ok
+Dec 18 01:50:41.901352 GamingPC bash[193471]: test short_long_vowel_gets_actionable_feedback ... ok
+Dec 18 01:50:41.901365 GamingPC bash[193471]: test low_alignment_confidence_abstains_with_reason ... ok
+Dec 18 01:50:41.901949 GamingPC bash[193471]: test overlong_and_close_bands_are_distinct ... ok
+Dec 18 01:50:42.631039 GamingPC bash[193471]: test real_pipeline_verifies_then_interprets_reference_pair ... ok
+Dec 18 01:50:42.631039 GamingPC bash[193471]: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+Dec 18 01:50:42.631429 GamingPC bash[184606]:      Running tests/prosody.rs (target/debug/deps/prosody-e13f1858ed3c42c8)
+Dec 18 01:50:42.641339 GamingPC bash[193582]: running 4 tests
+Dec 18 01:50:42.642004 GamingPC bash[193582]: test silence_is_masked_not_low_pitch ... ok
+Dec 18 01:50:42.680744 GamingPC bash[193582]: test tracks_stable_pitch_with_reliability ... ok
+Dec 18 01:50:42.689238 GamingPC bash[193582]: test octave_jump_frames_are_masked ... ok
+Dec 18 01:50:42.737385 GamingPC bash[193582]: test normalized_contour_is_speaker_range_invariant ... ok
+Dec 18 01:50:42.737404 GamingPC bash[193582]: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+Dec 18 01:50:42.737609 GamingPC bash[184606]:      Running tests/sidecar.rs (target/debug/deps/sidecar-e5ef3d0a4ff61edc)
+Dec 18 01:50:42.738920 GamingPC bash[193587]: running 15 tests
+Dec 18 01:50:42.740127 GamingPC bash[193587]: test cpu_gate_tracks_detection_not_hardcoded_answers ... ok
+Dec 18 01:50:42.740179 GamingPC bash[193587]: test missing_manifest_is_reported_with_dir ... ok
+Dec 18 01:50:42.740179 GamingPC bash[193587]: test runtime_env_prepends_binary_dir_and_keeps_existing_entry ... ok
+Dec 18 01:50:42.740179 GamingPC bash[193587]: test future_schema_is_rejected ... ok
+Dec 18 01:50:42.740179 GamingPC bash[193587]: test staged_wavs_are_private_and_stale_ones_get_swept ... ok
+Dec 18 01:50:42.740240 GamingPC bash[193587]: test payload_for_other_platform_mismatches_with_both_values ... ok
+Dec 18 01:50:42.740240 GamingPC bash[193587]: test declared_file_one_byte_short_is_incomplete_naming_that_path ... ok
+Dec 18 01:50:42.740240 GamingPC bash[193587]: test a_tampered_payload_byte_fails_the_deep_check_and_names_the_file ... ok
+Dec 18 01:50:42.740809 GamingPC bash[193587]: test wrong_component_is_rejected ... ok
+Dec 18 01:50:42.740821 GamingPC bash[193587]: test symlinked_payload_entry_is_incomplete ... ok
+Dec 18 01:50:42.740869 GamingPC bash[193587]: test well_formed_payload_loads_with_usable_paths ... ok
+Dec 18 01:50:42.741680 GamingPC bash[193587]: test lowered_priority_children_run_at_nice_10 ... ok
+Dec 18 01:50:42.760038 GamingPC bash[193587]: test aligner_child_sees_payload_library_path_and_parses_its_json ... ok
+Dec 18 01:50:42.780625 GamingPC bash[193587]: test a_chatty_child_finishes_instead_of_being_misread_as_timed_out ... ok
+Dec 18 01:50:43.042045 GamingPC bash[193587]: test wedged_whisper_child_is_killed_at_the_deadline ... ok
+Dec 18 01:50:43.042045 GamingPC bash[193587]: test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+Dec 18 01:50:43.042429 GamingPC bash[184606]:      Running tests/speech_pipeline.rs (target/debug/deps/speech_pipeline-51e4da1faf5552b4)
+Dec 18 01:50:43.043949 GamingPC bash[193617]: running 4 tests
+Dec 18 01:50:43.045152 GamingPC bash[193617]: test pipeline_segments_speech_and_recognizes_locally ... ok
+Dec 18 01:50:43.045384 GamingPC bash[193617]: test quality_rejections_are_neutral_and_retryable ... ok
+Dec 18 01:50:43.346945 GamingPC bash[193617]: test wedged_sherpa_child_abstains_sidecar_timeout ... ok
+Dec 18 01:50:43.570181 GamingPC bash[193617]: test real_sherpa_recognizes_installed_model_offline ... ok
+Dec 18 01:50:43.570265 GamingPC bash[193617]: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+Dec 18 01:50:43.570611 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_storage-ebafad95fa4b2bbc)
+Dec 18 01:50:43.572103 GamingPC bash[193635]: running 11 tests
+Dec 18 01:50:43.572505 GamingPC bash[193635]: test journal::tests::week_window_is_7_days_back ... ok
+Dec 18 01:50:43.572522 GamingPC bash[193635]: test migrations::tests::migrations_are_sequential_and_complete_history ... ok
+Dec 18 01:50:43.596314 GamingPC bash[193635]: test journal::tests::journal_orders_newest_first_and_meters_accumulate ... ok
+Dec 18 01:50:43.596767 GamingPC bash[193635]: test tests::in_memory_store_migrates_to_head ... ok
+Dec 18 01:50:43.596780 GamingPC bash[193635]: test encounter::tests::encounter_recording_is_idempotent_and_never_becomes_evidence ... ok
+Dec 18 01:50:43.597536 GamingPC bash[193635]: test capstone::tests::attempts_round_trip_and_done_reads_passed_only ... ok
+Dec 18 01:50:43.597943 GamingPC bash[193635]: test journal::tests::journal_is_per_profile_and_deleted_with_the_profile ... ok
+Dec 18 01:50:43.603418 GamingPC bash[193635]: test migrations::tests::mined_scheduler_rows_are_partitioned_on_upgrade ... ok
+Dec 18 01:50:43.605309 GamingPC bash[193635]: test migrations::tests::failed_migration_rolls_back_both_ddl_and_version ... ok
+Dec 18 01:50:43.661639 GamingPC bash[193635]: test migrations::tests::concurrent_migrators_agree_on_one_file ... ok
+Dec 18 01:50:44.083240 GamingPC bash[193635]: test migrations::tests::migrate_retries_once_when_the_write_lock_is_held ... ok
+Dec 18 01:50:44.083325 GamingPC bash[193635]: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+Dec 18 01:50:44.083779 GamingPC bash[184606]:      Running tests/concurrency.rs (target/debug/deps/concurrency-4ebd3b9a25a9a497)
+Dec 18 01:50:44.085155 GamingPC bash[193663]: running 1 test
+Dec 18 01:50:44.427132 GamingPC bash[193663]: test two_stores_on_one_file_never_lose_a_write ... ok
+Dec 18 01:50:44.427132 GamingPC bash[193663]: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+Dec 18 01:50:44.427464 GamingPC bash[184606]:      Running tests/confirm.rs (target/debug/deps/confirm-c0aeed47b228bcb0)
+Dec 18 01:50:44.437222 GamingPC bash[193670]: running 6 tests
+Dec 18 01:50:44.455928 GamingPC bash[193670]: test migration_six_lands_the_confirmations_table ... ok
+Dec 18 01:50:44.456480 GamingPC bash[193670]: test confirm_is_idempotent_and_keeps_the_original_row ... ok
+Dec 18 01:50:44.456778 GamingPC bash[193670]: test confirmations_are_attributed_by_profile_display_name ... ok
+Dec 18 01:50:44.456831 GamingPC bash[193670]: test confirmations_cascade_with_the_profile_that_gave_them ... ok
+Dec 18 01:50:44.456913 GamingPC bash[193670]: test a_confirmation_never_touches_pack_posture ... ok
+Dec 18 01:50:44.456925 GamingPC bash[193670]: test unconfirm_only_removes_the_callers_own_mark ... ok
+Dec 18 01:50:44.456950 GamingPC bash[193670]: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+Dec 18 01:50:44.457123 GamingPC bash[184606]:      Running tests/error_ledger.rs (target/debug/deps/error_ledger-8a9b32075046eb88)
+Dec 18 01:50:44.458186 GamingPC bash[193677]: running 6 tests
+Dec 18 01:50:44.472048 GamingPC bash[193677]: test accept_is_idempotent_and_the_card_anchors_to_the_original ... ok
+Dec 18 01:50:44.472374 GamingPC bash[193677]: test ledger_appends_repeats_and_counts_recurrence_by_context ... ok
+Dec 18 01:50:44.472526 GamingPC bash[193677]: test ledger_and_cards_delete_with_the_person ... ok
+Dec 18 01:50:44.473287 GamingPC bash[193677]: test same_store_restore_reissues_ids_and_keeps_card_linkage ... ok
+Dec 18 01:50:44.477533 GamingPC bash[193677]: test a_pre_v4_bundle_still_imports_and_carries_no_error_rows ... ok
+Dec 18 01:50:44.477734 GamingPC bash[193677]: test export_v4_round_trips_the_ledger_and_cards ... ok
+Dec 18 01:50:44.477758 GamingPC bash[193677]: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+Dec 18 01:50:44.477854 GamingPC bash[184606]:      Running tests/export_import.rs (target/debug/deps/export_import-8cf462e4405b7a20)
+Dec 18 01:50:44.479088 GamingPC bash[193684]: running 12 tests
+Dec 18 01:50:44.515658 GamingPC bash[193684]: test restoring_into_the_same_store_keeps_every_observation ... ok
+Dec 18 01:50:44.521299 GamingPC bash[193684]: test a_failed_import_leaves_existing_data_exactly_as_it_was ... ok
+Dec 18 01:50:44.540298 GamingPC bash[193684]: test version_2_bundles_remain_importable_without_confirmations ... ok
+Dec 18 01:50:44.542503 GamingPC bash[193684]: test version_1_bundles_remain_importable_without_saved_words ... ok
+Dec 18 01:50:44.542813 GamingPC bash[193684]: test lookups_and_mined_context_travel_with_their_learner ... ok
+Dec 18 01:50:44.543091 GamingPC bash[193684]: test round_trip_preserves_evidence_mastery_inputs_and_settings ... ok
+Dec 18 01:50:44.543288 GamingPC bash[193684]: test unknown_bundle_versions_are_rejected ... ok
+Dec 18 01:50:44.543380 GamingPC bash[193684]: test recordings_are_opt_in_to_export ... ok
+Dec 18 01:50:44.544456 GamingPC bash[193684]: test failed_import_names_the_import_error ... ok
+Dec 18 01:50:44.544974 GamingPC bash[193684]: test version_4_bundles_remain_importable_without_lookups ... ok
+Dec 18 01:50:44.545845 GamingPC bash[193684]: test confirmations_travel_with_their_learner ... ok
+Dec 18 01:50:44.549268 GamingPC bash[193684]: test import_never_silently_overwrites_an_existing_profile ... ok
+Dec 18 01:50:44.549310 GamingPC bash[193684]: test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+Dec 18 01:50:44.549809 GamingPC bash[184606]:      Running tests/lookups.rs (target/debug/deps/lookups-4f8526eb79c34f94)
+Dec 18 01:50:44.551051 GamingPC bash[193697]: running 5 tests
+Dec 18 01:50:44.566669 GamingPC bash[193697]: test lookup_mine_after_manual_mine_folds_context_into_the_original_row ... ok
+Dec 18 01:50:44.566893 GamingPC bash[193697]: test migration_v8_adds_the_lookup_table_and_mined_context_column ... ok
+Dec 18 01:50:44.566991 GamingPC bash[193697]: test lemma_is_optional_and_stays_honest_without_sidecar_data ... ok
+Dec 18 01:50:44.567253 GamingPC bash[193697]: test lookup_log_appends_every_tap_oldest_first ... ok
+Dec 18 01:50:44.567346 GamingPC bash[193697]: test lookups_belong_to_the_person_and_cascade_on_profile_delete ... ok
+Dec 18 01:50:44.567382 GamingPC bash[193697]: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+Dec 18 01:50:44.567502 GamingPC bash[184606]:      Running tests/store.rs (target/debug/deps/store-abe5d58bb5a6836d)
+Dec 18 01:50:44.568632 GamingPC bash[193703]: running 11 tests
+Dec 18 01:50:44.593804 GamingPC bash[193703]: test set_active_pack_is_all_or_nothing ... ok
+Dec 18 01:50:44.593974 GamingPC bash[193703]: test mined_items_crud_and_cascade ... ok
+Dec 18 01:50:44.596942 GamingPC bash[193703]: test duplicate_mined_surface_keeps_the_original_row_and_srs_history ... ok
+Dec 18 01:50:44.597734 GamingPC bash[193703]: test delete_profile_removes_app_owned_learner_data ... ok
+Dec 18 01:50:44.597754 GamingPC bash[193703]: test remove_mined_rolls_back_when_the_srs_delete_fails ... ok
+Dec 18 01:50:44.598105 GamingPC bash[193703]: test scheduler_write_boundary_refuses_noncanonical_due_at ... ok
+Dec 18 01:50:44.598266 GamingPC bash[193703]: test profile_created_without_account_or_network ... ok
+Dec 18 01:50:44.598280 GamingPC bash[193703]: test no_audio_blobs_and_no_recordings_by_default ... ok
+Dec 18 01:50:44.598652 GamingPC bash[193703]: test settings_goals_and_pack_records_round_trip ... ok
+Dec 18 01:50:44.598666 GamingPC bash[193703]: test migrations_apply_forward_from_initial_schema ... ok
+Dec 18 01:50:44.598911 GamingPC bash[193703]: test evidence_survives_restart_and_rejects_duplicate_ids ... ok
+Dec 18 01:50:44.598939 GamingPC bash[193703]: test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+Dec 18 01:50:44.599330 GamingPC bash[184606]:      Running unittests src/lib.rs (target/debug/deps/lts_world-50f7df97af0a1e80)
+Dec 18 01:50:44.600529 GamingPC bash[184606]:      Running tests/world.rs (target/debug/deps/world-bc4df2e41f2ea3ae)
+Dec 18 01:50:44.601542 GamingPC bash[193716]: running 3 tests
+Dec 18 01:50:44.601799 GamingPC bash[193716]: test capabilities_unlock_not_anything_else ... ok
+Dec 18 01:50:44.601819 GamingPC bash[193716]: test evaluation_is_deterministic_in_capabilities_only ... ok
+Dec 18 01:50:44.601819 GamingPC bash[193716]: test state_order_is_monotonic ... ok
+Dec 18 01:50:44.601849 GamingPC bash[193716]: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:44.601960 GamingPC bash[184606]:    Doc-tests lts_activity
+Dec 18 01:50:44.707123 GamingPC bash[193720]: running 0 tests
+Dec 18 01:50:44.707457 GamingPC bash[193720]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:44.710039 GamingPC bash[184606]:    Doc-tests lts_audio
+Dec 18 01:50:44.726861 GamingPC bash[193725]: running 0 tests
+Dec 18 01:50:44.727137 GamingPC bash[193725]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:44.729214 GamingPC bash[184606]:    Doc-tests lts_desktop
+Dec 18 01:50:45.198051 GamingPC bash[193728]: running 0 tests
+Dec 18 01:50:45.198437 GamingPC bash[193728]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.202166 GamingPC bash[184606]:    Doc-tests lts_domain
+Dec 18 01:50:45.271697 GamingPC bash[193732]: running 0 tests
+Dec 18 01:50:45.272051 GamingPC bash[193732]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.274215 GamingPC bash[184606]:    Doc-tests lts_langpack
+Dec 18 01:50:45.343144 GamingPC bash[193735]: running 0 tests
+Dec 18 01:50:45.343464 GamingPC bash[193735]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.346304 GamingPC bash[184606]:    Doc-tests lts_learner_model
+Dec 18 01:50:45.395381 GamingPC bash[193738]: running 0 tests
+Dec 18 01:50:45.395627 GamingPC bash[193738]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.398047 GamingPC bash[184606]:    Doc-tests lts_scheduler
+Dec 18 01:50:45.436353 GamingPC bash[193741]: running 0 tests
+Dec 18 01:50:45.436603 GamingPC bash[193741]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.438723 GamingPC bash[184606]:    Doc-tests lts_security
+Dec 18 01:50:45.454919 GamingPC bash[193744]: running 0 tests
+Dec 18 01:50:45.455189 GamingPC bash[193744]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.457047 GamingPC bash[184606]:    Doc-tests lts_speech_api
+Dec 18 01:50:45.520684 GamingPC bash[193747]: running 0 tests
+Dec 18 01:50:45.521027 GamingPC bash[193747]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.523312 GamingPC bash[184606]:    Doc-tests lts_speech_runtime
+Dec 18 01:50:45.566050 GamingPC bash[193750]: running 0 tests
+Dec 18 01:50:45.566311 GamingPC bash[193750]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.568634 GamingPC bash[184606]:    Doc-tests lts_storage
+Dec 18 01:50:45.652146 GamingPC bash[193753]: running 0 tests
+Dec 18 01:50:45.652456 GamingPC bash[193753]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.655193 GamingPC bash[184606]:    Doc-tests lts_world
+Dec 18 01:50:45.675894 GamingPC bash[193756]: running 0 tests
+Dec 18 01:50:45.676171 GamingPC bash[193756]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Dec 18 01:50:45.689891 GamingPC systemd[1048]: lts-s5-workspace-test-c8227015.service: Consumed 51min 58.827s CPU time over 7min 14.549s wall clock time, 28.5G memory peak.

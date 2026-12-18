@@ -331,3 +331,115 @@ Gates:
 
 Result: slice S4 closed at code dafa6757. Ladder handoff: S5 Ctx::open
 per the resume recipe in the notes file.
+
+===========================================================================
+S5 ADDENDUM — REFACTOR-RUST-INFRA-001 slice S5: Ctx::open (board
+t_c8227015, 2026-12-18). Appended; earlier sections immutable.
+===========================================================================
+
+Scope (contract notes-file item 4): Ctx::open(data, profile_id) -> {store,
+pack_id, version, pack_root} collapsing the Store::open + current_version +
+active_pack preamble; BOTH existing error strings ('pack not installed',
+'no active language pack') kept as defined-once variants, byte-identical.
+
+Re-measurement at base a48615e6 (measurement wins, per the recipe rule):
+the review's 61x Store::open + 51x current_version + 28x active_pack are
+review-era figures; the prod-code counts at this base (21 .rs files under
+apps/desktop/src-tauri/src incl. the new ctx.rs, #[cfg(test)] mod-tests
+blocks excluded) are: Store::open 68, current_version( 59,
+packs::active_pack( 26, "pack not installed" literal 31, "no active
+language pack" literal 17. The family GREW past the review era (S1-S4 +
+sibling merges), so the review counts undercount; the slice targets the
+measured family.
+
+Design frozen before editing:
+- New module apps/desktop/src-tauri/src/ctx.rs: pub struct Ctx { store,
+  pack_id, version, pack_root } + Ctx::open(data, profile_id) running the
+  preamble in the order every site has always run it (active_pack ->
+  first() -> current_version -> Store::open -> pack_root).
+  packs::active_pack opens the store itself (packs.rs), so the Store::open
+  inside Ctx::open never creates a file the first line did not already
+  create; Store::open is idempotent (forward-only migrations, idempotent
+  pragmas). Error order preserved: active_pack was already the first
+  fallible op at every migrated site.
+- The two error strings defined once as consts: NO_ACTIVE_PACK = "no
+  active language pack", PACK_NOT_INSTALLED = "pack not installed".
+  Byte-identical pins: NO TS file touched by this slice (primitives.ts
+  PACK_ABSENCE_TOKENS, error-message.test.ts, App.test.tsx,
+  journeys/harness.tsx, ipc.test.ts, speech-readiness.test.tsx,
+  path-view.test.tsx unchanged); the Rust-side pin
+  content_confirmations_are_attributed_and_rendered_in_the_story_view
+  green unedited.
+- Migration set (5 sites — the full 3-step preamble WITH a store in-body):
+  practice_queue_at, writing_submit, kanji_list_at, shadowing_items_at,
+  practice_submit_inner — each becomes `let ctx = Ctx::open(...)?;` and its
+  body reads ctx.store / ctx.pack_id / ctx.version / ctx.pack_root.
+- Skeleton set (12 sites kept as skeletons, moved onto the consts): the 11
+  active_pack-first sites WITHOUT a store in-body (writing_tasks_for_profile,
+  practice_build, kanji_available_at, contrast_audio_at, dictation_audio_at,
+  story_list_at, story_view_at, word_card_at, ime_candidates_at,
+  story_word_audio_at, placement_scan_at) + listening_audio_at (2-line
+  variant: active_pack + first() only, NO version check — migrating it to
+  Ctx::open would ADD a 'pack not installed' error path that never existed,
+  a behavior change). Ruled out of Ctx::open by measurement: the card's Ctx
+  carries a store; these sites open none (several are per-keystroke hot
+  paths — ime_candidates_at, word_card_at — where a Ctx would add an unused
+  sqlite connection per call). Their error strings now trace to the one
+  definition.
+- Standalone 'pack not installed' sites (12 lib.rs + 3 sibling modules:
+  packs.rs switch_pack, catalog.rs, scenarios.rs) moved onto
+  PACK_NOT_INSTALLED — the string is defined once crate-wide; zero literals
+  remain in prod code.
+- Excluded by measurement, recorded: first_run_steps_at (lenient-by-design
+  — empty pack is a real profile state, owner 2026-10-12; erroring would
+  strand the resume screen) and active_pack_id (the LONG variant string
+  'no active language pack — confirm content inside a pack you have
+  installed', TS-pinned journeys/harness.tsx:2009,2028 — a third string,
+  not one of the two the contract names; left byte-identical).
+- 3 new ctx.rs tests: no-active-pack names the cause; uninstalled active
+  pack names the cause; happy path resolves store/pack/version/root.
+
+After-state (same methodology, prod code): Store::open 68 -> 66 (5 in-body
+preamble stores removed; ctx.rs adds 1 call + 2 doc mentions),
+current_version( 59 -> 55 (5 preamble version reads collapsed; ctx.rs adds
+1), packs::active_pack( 26 -> 22 (5 calls collapsed; ctx.rs adds 1),
+literals 31 -> 1 and 17 -> 1 (the single ctx.rs definition each; the lib.rs
+test pin is inside the excluded test module). Skeleton first-line sites
+18 -> 14 (5 migrated; the 14 = 11 skeletons + active_pack_id +
+first_run_steps_at + listening_audio_at); the writing_submit (&data,
+&profile_id) variant 1 -> 0. Ctx::open call sites: 5. Const uses:
+NO_ACTIVE_PACK 12 (lib.rs) + definition; PACK_NOT_INSTALLED 23 (lib.rs) +
+3 (sibling modules) + definition.
+
+Gates:
+1. cargo fmt --all: touched only the slice's files; cargo fmt --all
+   --check: PASS.
+2. cargo clippy -p lts-desktop --all-targets -- -D warnings: PASS (exit 0,
+   0 warnings; -D warnings after the -- separator). First run caught the
+   Ctx: Debug requirement of unwrap_err() in the new tests — the tests were
+   restructured to match; no derive added to another crate.
+3. cargo test -p lts-desktop --lib ctx:: : 3 passed (the new tests).
+4. cargo test -p lts-desktop --lib
+   content_confirmations_are_attributed: 1 passed (the TS-pinned 'no active
+   language pack' assertion, green unedited).
+5. cargo test --workspace: detached unit lts-s5-workspace-test-c8227015
+   .service (systemd-run --user; journal is the log; serial only — no other
+   cargo test running, verified via ps + systemctl before launch).
+   Result=success, ExecMainStatus=0; 681 passed / 0 failed / 3 ignored
+   across 67 binary result lines; zero FAILED lines, zero panics. Desktop
+   lib 302 passed / 2 ignored (S4 recorded 299/2; +3 = the new ctx tests;
+   verbatim: "test result: ok. 302 passed; 0 failed; 2 ignored; 0 measured;
+   0 filtered out; finished in 401.13s"). The +8 total delta vs S4's 673
+   = 3 ctx tests + 5 from lanes merged after S4 closed (SPLIT-RUST-LIBRS-
+   001-D, CONTENT-SUPPLY-EXPLANATIONS-001, SPLIT-EXPLAIN-PACK-001). Unit
+   01:43:31 -> 01:50:45 MST (invocation ID
+   a0f52a350bae4e26bb8b7e03b1fefc02). Full run record: slice-s5.log.
+6. python3 tools/validate_handoff.py --require-explicit-ledger-records:
+   PASS (exit 0) at the close tree.
+
+Result: slice S5 closed at code 2a3c0b52. The review §2 preamble family is
+collapsed: Ctx::open is the one home of the active-pack preamble; both
+error strings defined once (ctx.rs), byte-identical, TS pins untouched and
+green. Ladder: S1-S5 all closed; the review §2 remainder is the ~195x
+mechanical map_err(|e| e.to_string()) item (a separate future slice, not
+stocked).
