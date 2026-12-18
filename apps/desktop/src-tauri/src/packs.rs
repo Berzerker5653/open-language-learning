@@ -16,6 +16,7 @@
 //! - the last good catalog is cached, so browsing and reinstalling work
 //!   offline after any successful fetch.
 
+use crate::ctx::PACK_NOT_INSTALLED;
 use crate::netfetch::{CANCELLED, agent, fetch_capped, url_policy};
 use crate::verify::{hex_sha256, is_sha256_hex};
 use base64::Engine as _;
@@ -1224,7 +1225,7 @@ pub fn switch_pack(data: &Path, profile_id: &str, pack_id: &str) -> Result<(), S
         return Err("bad pack id".into());
     }
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or_else(|| "pack not installed".to_string())?;
+        .ok_or_else(|| PACK_NOT_INSTALLED.to_string())?;
     let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
     store
         .set_active_pack(profile_id, pack_id, &version)

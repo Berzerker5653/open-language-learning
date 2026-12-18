@@ -9,6 +9,7 @@
 //! learner actually used; the scheduler is untouched (scenario nodes
 //! are not discrete memory cards).
 
+use crate::ctx::PACK_NOT_INSTALLED;
 use crate::{PackGoals, derive_pairs, now_secs, parse_dimension, parse_state, rfc3339_utc};
 use lts_activity::scenario::{ScenarioOutcome, ScenarioSession};
 use lts_activity::spec::{ActivityRuntime, PackScenario};
@@ -1215,7 +1216,7 @@ pub fn finish_at(
     }
     let pack_id = pack_id.ok_or("scenario not found")?;
     let version = lts_langpack::archive::current_version(&pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let session = {
         let mut guard = sessions.lock().map_err(|_| "session store poisoned")?;
         guard.remove(&session_key(profile_id, scenario_id))

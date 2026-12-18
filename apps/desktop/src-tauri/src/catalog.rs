@@ -9,6 +9,7 @@
 //! pub(crate) re-export so every bare reference and the tests-mod
 //! `use super::*` resolve unchanged.
 
+use crate::ctx::PACK_NOT_INSTALLED;
 use crate::{
     PackGoals, band_sort_key, data_dir, now_secs, pack_goal_files, packs, progress, rfc3339_utc,
 };
@@ -298,7 +299,7 @@ pub(crate) fn finish_onboarding(
     let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
     if let Some(pack_id) = pack_id {
         let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-            .ok_or_else(|| "pack not installed".to_string())?;
+            .ok_or_else(|| PACK_NOT_INSTALLED.to_string())?;
         store
             .set_active_pack(profile_id, pack_id, &version)
             .map_err(|e| e.to_string())?;

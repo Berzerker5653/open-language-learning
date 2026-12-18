@@ -8,8 +8,10 @@
 //! supplies paths), and an honest privacy notice (docs/08).
 
 mod catalog;
+mod ctx;
 mod explain;
 mod explain_pack;
+use ctx::{Ctx, NO_ACTIVE_PACK, PACK_NOT_INSTALLED};
 use explain::{explain_card, explain_settings, set_explain_consent, set_explain_settings};
 use explain_pack::explain_pack_content;
 mod home;
@@ -177,7 +179,7 @@ fn practice_pools_at(
     String,
 > {
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
     let derived = derive_pairs(&store, profile_id, &rfc3339_utc(now_secs()))?;
     let root = data.join("packs").join(pack_id).join(&version);
@@ -247,23 +249,23 @@ fn practice_queue(profile_id: String) -> Result<Vec<PracticeQueueEntry>, String>
 }
 
 fn practice_queue_at(data: &Path, profile_id: &str) -> Result<Vec<PracticeQueueEntry>, String> {
-    let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
-    let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    let derived = derive_pairs(&store, profile_id, &rfc3339_utc(now_secs()))?;
-    let units = pack_units(&data.join("packs").join(pack_id).join(&version));
-    let goals = pack_goals(&data.join("packs").join(pack_id).join(&version));
+    let ctx = Ctx::open(data, profile_id)?;
+    let derived = derive_pairs(&ctx.store, profile_id, &rfc3339_utc(now_secs()))?;
+    let units = pack_units(&ctx.pack_root);
+    let goals = pack_goals(&ctx.pack_root);
     let met = practice_met_content(&units, &goals, &derived);
     let mut locked = locked_new_content(&units, &derived);
     locked.extend(goal_locked_new_content(&units, &goals, &derived));
-    let lex_entries = lexicon_entries(data, pack_id, &version)?;
+    let lex_entries = lexicon_entries(data, &ctx.pack_id, &ctx.version)?;
     // The K-70 learned-kana gate rides the lexicon streams exactly as it
     // rides the plan's NEW pool.
-    let learned_kana = learned_kana_set(&units, &orth_entries(data, pack_id, &version)?, &derived);
+    let learned_kana = learned_kana_set(
+        &units,
+        &orth_entries(data, &ctx.pack_id, &ctx.version)?,
+        &derived,
+    );
     let mut entries: Vec<PracticeQueueEntry> = Vec::new();
-    for e in sentence_entries(data, pack_id, &version)?
+    for e in sentence_entries(data, &ctx.pack_id, &ctx.version)?
         .iter()
         .filter(|e| practice_eligible(&e.id, &met, &locked))
     {
@@ -284,7 +286,7 @@ fn practice_queue_at(data: &Path, profile_id: &str) -> Result<Vec<PracticeQueueE
             kind: "lexicon",
         });
     }
-    for e in orth_entries(data, pack_id, &version)?
+    for e in orth_entries(data, &ctx.pack_id, &ctx.version)?
         .iter()
         .filter(|e| practice_eligible(&e.id, &met, &locked))
     {
@@ -2277,7 +2279,7 @@ fn capstone_plan_at(
     band: &str,
 ) -> Result<PlanView, String> {
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let root = data.join("packs").join(pack_id).join(&version);
     let units = pack_units(&root);
     let goals = pack_goals(&root);
@@ -4089,7 +4091,7 @@ fn pronunciation_demo_at(data: &Path, pack_id: &str) -> Result<PronunciationDemo
     }
     let packs_root = data.join("packs");
     let version =
-        lts_langpack::archive::current_version(pack_id, &packs_root).ok_or("pack not installed")?;
+        lts_langpack::archive::current_version(pack_id, &packs_root).ok_or(PACK_NOT_INSTALLED)?;
     let path = packs_root
         .join(pack_id)
         .join(&version)
@@ -4444,7 +4446,7 @@ fn pronunciation_check_at(
     };
     let packs_root = data.join("packs");
     let version = lts_langpack::archive::current_version(&attempt.pack_id, &packs_root)
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let pack_dir = packs_root.join(&attempt.pack_id).join(&version);
     // R10: dispatch on the declared feature, never the language. Resolve the
     // contrast record for the drilled pair once; instruction, ASR locale and
@@ -4767,8 +4769,8 @@ fn perf_asr_attempt() -> Result<PerfAsrAttempt, String> {
         return Err("pack not allowlisted".into());
     }
     let packs_root = data.join("packs");
-    let version = lts_langpack::archive::current_version(&pack_id, &packs_root)
-        .ok_or("pack not installed")?;
+    let version =
+        lts_langpack::archive::current_version(&pack_id, &packs_root).ok_or(PACK_NOT_INSTALLED)?;
     let pack_dir = packs_root.join(&pack_id).join(&version);
     let media = media_ids(&pack_dir);
     let text = std::fs::read_to_string(pack_dir.join("phonology").join("contrasts.jsonl"))
@@ -4852,7 +4854,7 @@ fn dictation_check_at(data: &Path, attempt: DictationAttempt) -> Result<Dictatio
     // abstains before the sidecar ever runs.
     let packs_root = data.join("packs");
     let version = lts_langpack::archive::current_version(&attempt.pack_id, &packs_root)
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let pack_dir = packs_root.join(&attempt.pack_id).join(&version);
     let asr_language = match pack_asr_language(&pack_dir) {
         Ok(lang) => lang,
@@ -4997,7 +4999,7 @@ fn dictation_target_at(
     }
     let packs_root = data.join("packs");
     let version =
-        lts_langpack::archive::current_version(pack_id, &packs_root).ok_or("pack not installed")?;
+        lts_langpack::archive::current_version(pack_id, &packs_root).ok_or(PACK_NOT_INSTALLED)?;
     let text = match jsonl_dir_texts(data, pack_id, &version, "sentences") {
         Ok(texts) => texts.join("\n"),
         Err(_) => return Err("pack declares no sentences".to_string()),
@@ -5151,7 +5153,7 @@ fn free_speaking_check_at(
     // hardcoded locale (RU-MODALITY-PRACTICE-001 / ADR-0017).
     let packs_root = data.join("packs");
     let version = lts_langpack::archive::current_version(&attempt.pack_id, &packs_root)
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let pack_dir = packs_root.join(&attempt.pack_id).join(&version);
     let asr_language = match pack_asr_language(&pack_dir) {
         Ok(lang) => lang,
@@ -5242,7 +5244,7 @@ fn reference_audio_at(data: &Path, pack_id: &str, unit_id: &str) -> Result<Strin
     }
     let unit = checked_unit(unit_id)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let path = media_file(&data.join("packs").join(pack_id).join(&version), &unit);
     // K-78: "reference not found" read like a broken app; name whose audio
     // is missing — the installed pack version's media. Synthesis is
@@ -5294,9 +5296,9 @@ fn writing_tasks_for_profile(
     profile_id: &str,
 ) -> Result<std::sync::Arc<Vec<lts_activity::writing::WritingTask>>, String> {
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     writing_tasks(data, pack_id, &version)
 }
 
@@ -5415,11 +5417,7 @@ fn writing_submit(
         .ok_or("unknown writing target")?
         .clone();
     let mut grade = lts_activity::writing::grade_writing(&answer, &task);
-    let active = packs::active_pack(&data, &profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
-    let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
+    let ctx = Ctx::open(&data, &profile_id)?;
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_err(|e| e.to_string())?;
@@ -5430,12 +5428,12 @@ fn writing_submit(
     // (never silent). A sidecar-less pack classifies nothing and offers
     // nothing — the verdict is unchanged.
     if !grade.correct {
-        let rows = lemma_rows(&data, pack_id, &version);
+        let rows = lemma_rows(&data, &ctx.pack_id, &ctx.version);
         let sink = ErrorSink {
             rows: &rows,
-            store: &store,
+            store: &ctx.store,
             profile_id: &profile_id,
-            pack_id,
+            pack_id: &ctx.pack_id,
             context_sentence_id: &item_id,
             now,
             seq: std::cell::Cell::new(0),
@@ -5460,8 +5458,8 @@ fn writing_submit(
         vec![lts_domain::ContentId::parse(&item_id).map_err(|_| "invalid item id")?],
         lts_domain::ActivityModality::ProductionWriting,
         lts_domain::ContentId::parse(&item_id).map_err(|_| "invalid activity id")?,
-        pack_id,
-        &version,
+        &ctx.pack_id,
+        &ctx.version,
     )
     // The prompt the learner answered IS this content record, so repeated
     // attempts at it are one prompt family, not several.
@@ -5484,7 +5482,9 @@ fn writing_submit(
             rfc3339_utc(now.as_secs()),
             lts_domain::ProfileId::new(&profile_id),
         );
-    store.append_evidence(&event).map_err(|e| e.to_string())?;
+    ctx.store
+        .append_evidence(&event)
+        .map_err(|e| e.to_string())?;
     Ok(grade)
 }
 
@@ -5665,9 +5665,9 @@ fn practice_build(
         return Err("This activity is not ready to practise yet".to_string());
     }
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     if speaking {
         return speaking_sentence_task_build(data, pack_id, &version, content_id);
     }
@@ -6201,13 +6201,10 @@ struct KanjiCard {
 }
 
 fn kanji_list_at(data: &Path, profile_id: &str) -> Result<Vec<KanjiCard>, String> {
-    let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
-    let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
-    let entries = kanji_entries(data, pack_id, &version)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    let rows = store
+    let ctx = Ctx::open(data, profile_id)?;
+    let entries = kanji_entries(data, &ctx.pack_id, &ctx.version)?;
+    let rows = ctx
+        .store
         .scheduler_state(profile_id)
         .map_err(|e| e.to_string())?;
     let due = |id: &str, dim: &str| {
@@ -6241,9 +6238,9 @@ fn kanji_list(profile_id: String) -> Result<Vec<KanjiCard>, String> {
 /// the drill unreachable.
 fn kanji_available_at(data: &Path, profile_id: &str) -> Result<bool, String> {
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     Ok(!kanji_entries(data, pack_id, &version)?.is_empty())
 }
 
@@ -6309,9 +6306,9 @@ fn contrast_audio_at(
 ) -> Result<SpeechAudio, String> {
     checked_unit(content_id)?;
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let entries = contrast_entries(data, pack_id, &version)?;
     let entry = entries
         .iter()
@@ -6350,19 +6347,14 @@ async fn shadowing_items(profile_id: String) -> Result<Vec<ShadowItem>, String> 
 }
 
 fn shadowing_items_at(data: &Path, profile_id: &str) -> Result<Vec<ShadowItem>, String> {
-    let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let ctx = Ctx::open(data, profile_id)?;
     // PRACTICE-GATE-001: shadow material is the learner's met vocabulary,
     // not the pack's whole lexicon. The K-70 learned-kana gate rides this
     // stream exactly as it rides the plan's NEW pool.
-    let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
-    let kana_units = pack_units(&data.join("packs").join(pack_id).join(&version));
-    let kana_goals = pack_goals(&data.join("packs").join(pack_id).join(&version));
+    let kana_units = pack_units(&ctx.pack_root);
+    let kana_goals = pack_goals(&ctx.pack_root);
     let kana_derived_rfc = rfc3339_utc(now_secs());
-    let kana_store =
-        lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    let kana_derived = derive_pairs(&kana_store, profile_id, &kana_derived_rfc)?;
+    let kana_derived = derive_pairs(&ctx.store, profile_id, &kana_derived_rfc)?;
     let met = practice_met_content(&kana_units, &kana_goals, &kana_derived);
     let mut locked = locked_new_content(&kana_units, &kana_derived);
     locked.extend(goal_locked_new_content(
@@ -6372,23 +6364,19 @@ fn shadowing_items_at(data: &Path, profile_id: &str) -> Result<Vec<ShadowItem>, 
     ));
     let learned_kana = learned_kana_set(
         &kana_units,
-        &orth_entries(data, pack_id, &version)?,
+        &orth_entries(data, &ctx.pack_id, &ctx.version)?,
         &kana_derived,
     );
     // WORD-TIMING-001: read the same langpack sidecar loader the validator
     // uses; an absent or corrupt overlay simply means "no timings", which is
     // the pre-feature render path (install-time validation already flagged
     // any corrupt file as a parse_error).
-    let sidecar = data
-        .join("packs")
-        .join(pack_id)
-        .join(&version)
-        .join("media/words.jsonl");
+    let sidecar = ctx.pack_root.join("media/words.jsonl");
     let timings = std::fs::read_to_string(sidecar)
         .ok()
         .and_then(|text| lts_langpack::parse_word_timings(&text).ok())
         .unwrap_or_default();
-    Ok(lexicon_entries(data, pack_id, &version)?
+    Ok(lexicon_entries(data, &ctx.pack_id, &ctx.version)?
         .into_iter()
         .filter(|e| {
             practice_eligible(&e.id, &met, &locked)
@@ -6517,9 +6505,9 @@ fn dictation_audio_at(
 ) -> Result<SpeechAudio, String> {
     checked_unit(content_id)?;
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     // The item must exist — an unknown id stays an honest "unknown", not a
     // guess; the audio itself comes from the single media resolver.
     if !sentence_entries(data, pack_id, &version)?
@@ -6600,9 +6588,9 @@ async fn story_list(profile_id: String) -> Result<Vec<StorySummary>, String> {
 
 fn story_list_at(data: &Path, profile_id: &str) -> Result<Vec<StorySummary>, String> {
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     Ok(story_entries(data, pack_id, &version)?
         .iter()
         .map(|s| StorySummary {
@@ -6869,9 +6857,9 @@ fn sentence_word_spans_with_reading<'a>(
 fn story_view_at(data: &Path, profile_id: &str, story_id: &str) -> Result<StoryView, String> {
     checked_unit(story_id)?;
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let story = story_entries(data, pack_id, &version)?
         .iter()
         .find(|s| s.id == story_id)
@@ -7401,9 +7389,9 @@ fn word_card_at(
         return Err("empty word query".into());
     }
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     // Sidecar rows are keyed by the norm-token itself (the build writes
     // normalized keys), so the lookup is exact.
     let lemma = lemma_rows(data, pack_id, &version)
@@ -7507,9 +7495,9 @@ fn ime_candidates_at(
         return Err("empty candidate query".into());
     }
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let mut out: Vec<ImeCandidateView> = Vec::new();
     for e in lexicon_entries(data, pack_id, &version)? {
         if out.len() >= IME_CANDIDATE_CAP {
@@ -7727,9 +7715,9 @@ fn story_word_audio_at(
 ) -> Result<SpeechAudio, String> {
     checked_unit(sentence_id)?;
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     // The sentence must exist in the pack — same honesty rule as
     // `dictation_audio_at`: an unknown id stays an unknown, never a
     // guessed file read.
@@ -8686,11 +8674,7 @@ fn practice_submit_inner(
             .ok_or("choice out of range")?;
         *chosen == correct_choice
     };
-    let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
-    let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
+    let ctx = Ctx::open(data, profile_id)?;
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_err(|e| e.to_string())?;
@@ -8714,7 +8698,7 @@ fn practice_submit_inner(
         && opts.stage.is_none()
         && dim == lts_domain::ActivityModality::OrthographyRecognition
     {
-        orth_entries(data, pack_id, &version)
+        orth_entries(data, &ctx.pack_id, &ctx.version)
             .unwrap_or_default()
             .iter()
             .any(|e| e.id == content_id)
@@ -8736,7 +8720,7 @@ fn practice_submit_inner(
         // comprehension-listening rung on vocabulary is earnable too.
         // Kanji ids never reach these runners (they have their own task
         // builders) and keep the item-as-prompt rule unchanged.
-        lexicon_entries(data, pack_id, &version)
+        lexicon_entries(data, &ctx.pack_id, &ctx.version)
             .unwrap_or_default()
             .iter()
             .any(|e| e.id == content_id)
@@ -8754,8 +8738,8 @@ fn practice_submit_inner(
         vec![lts_domain::ContentId::parse(content_id).map_err(|_| "invalid item id")?],
         dim,
         lts_domain::ContentId::parse(activity_id).map_err(|_| "invalid activity id")?,
-        pack_id,
-        &version,
+        &ctx.pack_id,
+        &ctx.version,
     )
     .assessment_kind(if opts.diagnostic.is_some() {
         lts_domain::AssessmentKind::Diagnostic
@@ -8797,13 +8781,23 @@ fn practice_submit_inner(
             rfc3339_utc(now.as_secs()),
             lts_domain::ProfileId::new(profile_id),
         );
-    store.append_evidence(&event).map_err(|e| e.to_string())?;
+    ctx.store
+        .append_evidence(&event)
+        .map_err(|e| e.to_string())?;
     if dim == lts_domain::ActivityModality::OrthographyRecognition {
-        establish_kana_literacy(data, &store, profile_id, pack_id, &version, now.as_secs())?;
+        establish_kana_literacy(
+            data,
+            &ctx.store,
+            profile_id,
+            &ctx.pack_id,
+            &ctx.version,
+            now.as_secs(),
+        )?;
     }
     if let Some(rating) = lts_scheduler::rating_from_evidence(&event) {
         let spike = lts_scheduler::FsrsSpike::default();
-        let prior = store
+        let prior = ctx
+            .store
             .scheduler_state(profile_id)
             .map_err(|e| e.to_string())?
             .into_iter()
@@ -8813,7 +8807,7 @@ fn practice_submit_inner(
             .map_err(|e| e.to_string())?;
         let decision =
             lts_scheduler::Scheduler::review(&spike, prior.as_ref(), rating, now.as_secs() as i64);
-        store
+        ctx.store
             .save_scheduler_state(
                 profile_id,
                 &lts_storage::SchedulerRecord {
@@ -9421,9 +9415,9 @@ fn placement_scan_at(
     profile_id: &str,
 ) -> Result<(Vec<PlacementItem>, Vec<PlacementCoverage>), String> {
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let root = data.join("packs").join(pack_id).join(&version);
     let assessments = pack_assessments(&root)?;
     let units = pack_units(&root);
@@ -9775,7 +9769,7 @@ fn speech_audio_at(data: &Path, pack_id: &str, unit_id: &str) -> Result<SpeechAu
     let unit = checked_unit(unit_id)?;
     let data_packs = data.join("packs");
     let version =
-        lts_langpack::archive::current_version(pack_id, &data_packs).ok_or("pack not installed")?;
+        lts_langpack::archive::current_version(pack_id, &data_packs).ok_or(PACK_NOT_INSTALLED)?;
     use base64::Engine;
     let media = data_packs
         .join(pack_id)
@@ -9807,7 +9801,7 @@ fn listening_audio_at(
 ) -> Result<SpeechAudio, String> {
     checked_unit(content_id)?;
     let active = packs::active_pack(data, profile_id)?;
-    let pack_id = active.first().ok_or("no active language pack")?;
+    let pack_id = active.first().ok_or(NO_ACTIVE_PACK)?;
     // Both words and sentences are listenable. Audio is the pack recording
     // addressed by content id (manifest + wav, ADR-0016); with no synthesis
     // fallback (ADR-0024) a missing recording is an honest miss.
@@ -10212,7 +10206,7 @@ fn writing_prompt_at(
         return Err("pack not allowlisted".into());
     }
     let version = lts_langpack::archive::current_version(pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     // The SAME encounter gate every practiced stream uses
     // (PRACTICE-GATE-001): the pack's whole lexicon is not a menu.
     let (met, locked) = practice_pools_at(data, pack_id, profile_id)?;
@@ -10278,7 +10272,7 @@ fn writing_check_at(
         return Err("attempt too large".into());
     }
     let version = lts_langpack::archive::current_version(&attempt.pack_id, &data.join("packs"))
-        .ok_or("pack not installed")?;
+        .ok_or(PACK_NOT_INSTALLED)?;
     let script = pack_target_locale(&data.join("packs").join(&attempt.pack_id).join(&version))
         .map_err(|_| "pack-locale-unknown".to_string())?;
     let script = writing_script_for_locale(&script).ok_or("pack-locale-unknown")?;
