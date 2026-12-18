@@ -24,18 +24,96 @@ use std::path::{Path, PathBuf};
 // against the store; paths never cross the IPC boundary (docs/07).
 // ---------------------------------------------------------------------------
 
+// REFACTOR-RUST-INFRA-001 S4 (review section 2): the five per-profile pairs
+// below differ only by key string - the same validate/open/read-or-write/
+// read-back skeleton five times, and the device Null-clearing rule twice.
+// The skeleton now lives once in the read_setting_*/write_setting_* helpers;
+// each pair keeps its own vocabulary (strict enum on write, filtered enum +
+// default on read) and its read-back, so every stored shape, default and
+// error message is byte-identical.
+
+/// The settings preamble (S4): validate the profile against the store,
+/// then open the store - the skeleton every pair used to carry itself.
+fn settings_store(data: &Path, profile_id: &str) -> Result<lts_storage::Store, String> {
+    resume_profile_at(data, profile_id)?;
+    lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())
+}
+
+/// Raw string read: `None` when the key is unset or holds a non-string -
+/// the honest absence, never a guess.
+fn read_setting_str(data: &Path, profile_id: &str, key: &str) -> Result<Option<String>, String> {
+    let store = settings_store(data, profile_id)?;
+    Ok(store
+        .get_setting(profile_id, key)
+        .ok()
+        .flatten()
+        .and_then(|v| v.as_str().map(String::from)))
+}
+
+/// Bool read: an unset or non-bool stored value reads as `default` - the
+/// fail-safe posture every bool setting takes (the opt-in microphone
+/// reads false).
+fn read_setting_bool(
+    data: &Path,
+    profile_id: &str,
+    key: &str,
+    default: bool,
+) -> Result<bool, String> {
+    let store = settings_store(data, profile_id)?;
+    Ok(store
+        .get_setting(profile_id, key)
+        .ok()
+        .flatten()
+        .and_then(|v| v.as_bool())
+        .unwrap_or(default))
+}
+
+/// Raw write: one home for the write and its error mapping.
+fn write_setting_value(
+    data: &Path,
+    profile_id: &str,
+    key: &str,
+    value: &serde_json::Value,
+) -> Result<(), String> {
+    let store = settings_store(data, profile_id)?;
+    store
+        .set_setting(profile_id, key, value)
+        .map_err(|e| e.to_string())
+}
+
+/// String write.
+fn write_setting_str(data: &Path, profile_id: &str, key: &str, value: &str) -> Result<(), String> {
+    write_setting_value(data, profile_id, key, &serde_json::json!(value))
+}
+
+/// Bool write.
+fn write_setting_bool(data: &Path, profile_id: &str, key: &str, value: bool) -> Result<(), String> {
+    write_setting_value(data, profile_id, key, &serde_json::json!(value))
+}
+
+/// Device write (the K-64/K-88 pair): trims the chosen id, and the
+/// Null-clearing rule lives here once - clearing stores an explicit null
+/// rather than deleting the row: "use the system default" is a decision
+/// the learner made, and it must survive a restart the same way choosing
+/// a device does.
+fn write_setting_device(
+    data: &Path,
+    profile_id: &str,
+    key: &str,
+    device_id: Option<String>,
+) -> Result<(), String> {
+    let value = match device_id {
+        Some(id) if !id.trim().is_empty() => serde_json::json!(id.trim()),
+        _ => serde_json::Value::Null,
+    };
+    write_setting_value(data, profile_id, key, &value)
+}
+
 /// The profile's microphone decision. Unset (profile created but
 /// onboarding not completed) reads as off: the microphone is opt-in and
 /// the UI must not request `getUserMedia` when this is false.
 pub(crate) fn microphone_enabled_at(data: &Path, profile_id: &str) -> Result<bool, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    Ok(store
-        .get_setting(profile_id, "microphone-enabled")
-        .ok()
-        .flatten()
-        .and_then(|v| v.as_bool())
-        .unwrap_or(false))
+    read_setting_bool(data, profile_id, "microphone-enabled", false)
 }
 
 pub(crate) fn set_microphone_enabled_at(
@@ -43,15 +121,7 @@ pub(crate) fn set_microphone_enabled_at(
     profile_id: &str,
     enabled: bool,
 ) -> Result<bool, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    store
-        .set_setting(
-            profile_id,
-            "microphone-enabled",
-            &serde_json::json!(enabled),
-        )
-        .map_err(|e| e.to_string())?;
+    write_setting_bool(data, profile_id, "microphone-enabled", enabled)?;
     microphone_enabled_at(data, profile_id)
 }
 
@@ -74,13 +144,7 @@ pub(crate) fn microphone_device_at(
     data: &Path,
     profile_id: &str,
 ) -> Result<Option<String>, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    Ok(store
-        .get_setting(profile_id, "microphone-device")
-        .ok()
-        .flatten()
-        .and_then(|v| v.as_str().map(String::from)))
+    read_setting_str(data, profile_id, "microphone-device")
 }
 
 pub(crate) fn set_microphone_device_at(
@@ -88,18 +152,7 @@ pub(crate) fn set_microphone_device_at(
     profile_id: &str,
     device_id: Option<String>,
 ) -> Result<Option<String>, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    // Clearing stores an explicit null rather than deleting the row: "use the
-    // system default" is a decision the learner made, and it must survive a
-    // restart the same way choosing a device does.
-    let value = match device_id {
-        Some(id) if !id.trim().is_empty() => serde_json::json!(id.trim()),
-        _ => serde_json::Value::Null,
-    };
-    store
-        .set_setting(profile_id, "microphone-device", &value)
-        .map_err(|e| e.to_string())?;
+    write_setting_device(data, profile_id, "microphone-device", device_id)?;
     microphone_device_at(data, profile_id)
 }
 
@@ -123,13 +176,7 @@ pub(crate) fn set_microphone_device(
 /// existing. Whether the device is still present is answered at playback
 /// time, in the learner's own language.
 pub(crate) fn playback_device_at(data: &Path, profile_id: &str) -> Result<Option<String>, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    Ok(store
-        .get_setting(profile_id, "playback-device")
-        .ok()
-        .flatten()
-        .and_then(|v| v.as_str().map(String::from)))
+    read_setting_str(data, profile_id, "playback-device")
 }
 
 pub(crate) fn set_playback_device_at(
@@ -137,17 +184,10 @@ pub(crate) fn set_playback_device_at(
     profile_id: &str,
     device_id: Option<String>,
 ) -> Result<Option<String>, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    // Same discipline as the microphone: clearing stores an explicit null,
-    // because "use the system default" is a decision, not an oversight.
-    let value = match device_id {
-        Some(id) if !id.trim().is_empty() => serde_json::json!(id.trim()),
-        _ => serde_json::Value::Null,
-    };
-    store
-        .set_setting(profile_id, "playback-device", &value)
-        .map_err(|e| e.to_string())?;
+    // Same discipline as the microphone: the Null-clearing rule lives once
+    // in write_setting_device, because "use the system default" is a
+    // decision, not an oversight.
+    write_setting_device(data, profile_id, "playback-device", device_id)?;
     playback_device_at(data, profile_id)
 }
 
@@ -169,13 +209,7 @@ pub(crate) fn set_playback_device(
 /// special-cased there and anything else falls back to auto — matching
 /// `user_modes: [auto, always, off]` in the JA orthography policy.
 pub(crate) fn romaji_mode_at(data: &Path, profile_id: &str) -> Result<String, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    Ok(store
-        .get_setting(profile_id, "romaji-mode")
-        .ok()
-        .flatten()
-        .and_then(|v| v.as_str().map(String::from))
+    Ok(read_setting_str(data, profile_id, "romaji-mode")?
         .filter(|s| s == "always" || s == "off")
         .unwrap_or_else(|| "auto".to_string()))
 }
@@ -189,11 +223,7 @@ pub(crate) fn set_romaji_mode_at(
         "auto" | "always" | "off" => mode,
         _ => return Err("romaji-mode must be auto, always, or off".to_string()),
     };
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    store
-        .set_setting(profile_id, "romaji-mode", &serde_json::json!(mode))
-        .map_err(|e| e.to_string())?;
+    write_setting_str(data, profile_id, "romaji-mode", mode)?;
     romaji_mode_at(data, profile_id)
 }
 
@@ -213,13 +243,7 @@ pub(crate) fn set_romaji_mode(profile_id: String, mode: String) -> Result<String
 /// "romaji-kana" activates the app's own converter on the learner's text
 /// fields so no system layout or IME change is required.
 pub(crate) fn kana_keyboard_at(data: &Path, profile_id: &str) -> Result<String, String> {
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    Ok(store
-        .get_setting(profile_id, "kana-keyboard")
-        .ok()
-        .flatten()
-        .and_then(|v| v.as_str().map(String::from))
+    Ok(read_setting_str(data, profile_id, "kana-keyboard")?
         .filter(|s| s == "romaji-kana")
         .unwrap_or_else(|| "off".to_string()))
 }
@@ -233,11 +257,7 @@ pub(crate) fn set_kana_keyboard_at(
         "off" | "romaji-kana" => mode,
         _ => return Err("kana-keyboard must be off or romaji-kana".to_string()),
     };
-    resume_profile_at(data, profile_id)?;
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    store
-        .set_setting(profile_id, "kana-keyboard", &serde_json::json!(mode))
-        .map_err(|e| e.to_string())?;
+    write_setting_str(data, profile_id, "kana-keyboard", mode)?;
     kana_keyboard_at(data, profile_id)
 }
 
