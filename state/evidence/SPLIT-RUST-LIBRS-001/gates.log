@@ -188,3 +188,14 @@ REVIEW-C OBS-1: slice-C suite completion never banked (dirty working-copy
   authoritative workspace gate for the lineage - green.
 Addendum provenance: appended by the slice-D lane (card t_52b966ed);
   append-only - every existing byte of gates.log stays a verbatim prefix.
+
+=== SPLIT-RUST-LIBRS-001 slice E (base ab44550b, code fd33a402, 2026-12-18) ===
+GATE 1  cargo fmt --all --check ........................ exit 0 (clean; glue at rustfmt-sorted positions)
+GATE 2a cargo check -p lts-desktop (default features) ... exit 0 (0 errors, 0 warnings)
+GATE 2b cargo check --features serve -p lts-desktop .... exit 0 (0 errors, 0 warnings)
+GATE 3  cargo test --workspace (detached systemd-run unit lts-split-librs-001e-tests)
+        681 passed, 0 failed; WORKSPACE_EXIT=0  (test-workspace-slice-e.log)
+GATE 4  cargo test -p lts-desktop --features serve serve::tests::every_serve_command_name_resolves_through_the_wiring
+        1 passed, 0 failed; SERVE_WALK_EXIT=0  (test-serve-walk-slice-e.log)
+GATE 5  verify_pure_move_e.py ab44550b .................. exit 0 (PROOF PASSED; slice-e.log)
+GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (HANDOFF VALIDATION PASSED)

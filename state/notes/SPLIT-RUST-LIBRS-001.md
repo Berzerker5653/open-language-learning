@@ -362,3 +362,57 @@ construction — the same wire-shape class as the dropped sections).
 SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 remain dropped (planner guard).
 Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-D per the two-axis pattern
 (max one review card per pass).
+
+## Slice E (closed 2026-12-18)
+
+**Board** t_7d94c34b (ladder child of parent t_7c204ea5). **Base** ab44550b.
+**Code** fd33a402. **Pick-by-measurement** at base ab44550b.
+
+PATH-WHATSNEXT-001 re-measured at 405 lines (the largest mid-size candidate)
+was REJECTED on cohesion: its banner range (lib.rs L2493-2897) is a 17-decl
+grab-bag - the what's-next offer (PATH-WHATSNEXT) plus K-66 first-run steps,
+LETTER-UNIT-MODEL-001 confusable-stagger helpers, and PROGRESS-STATS helpers
+(state_kebab / state_progress_weight / concepts_progress_pct /
+progress_summary / ProgressRow) - not one concept. PATH-VIEW-001 (384
+measured) is the largest still-clean COHESIVE candidate: its banner range
+(lib.rs L1786-2169) carries exactly 4 top-level decls (UnitPathNodeView,
+unit_kind, unit_path_at, unit_path) - one concept, the Today-tab unit path.
+
+**Move**: pathview.rs (399 lines wc -l) = the whole PATH-VIEW-001 banner range
+(384 lines: 11-line banner block + blank + 371 item lines + trailing blank)
+behind `mod pathview;` + `pub(crate) use pathview::*;`. lib.rs 23,625 ->
+23,243 (-384 section +2 glue). The banner block has NO closing separator (SEP +
+comment run only), so the carve locates it by scanning the comment run to the
+first non-comment line.
+
+**Purity**: ZERO hard blockers. The moved code's stay-side surface is
+crate-root private fns/types (band_key, build_plan_view, capstone_pool,
+derive_pairs, pack_units, unit_gate_holds, PackUnit) - reachable from a
+descendant module without any visibility change (rustc-verified: private
+crate-root items are visible to descendants) - plus already-pub(crate)
+re-exported module items (data_dir, now_secs, rfc3339_utc, split_item_id,
+pack_goals, unit_goal_locked, prereq_satisfied) and external-crate items
+(lts_storage::Store methods, lts_langpack, lts_domain, serde, tauri). The moved
+UnitPathNodeView's fields gain the field-level pub(crate) prefix because the
+stay side (current_offer) reads review_due/unit_id/title across the module
+boundary (crate root is an ANCESTOR of pathview, so private fields are not
+visible to it) - slice-A/D precedent: visibility is not a signature. No moved
+signature exceeds the 100-char max_width after the prefix, so the rustfmt
+re-wrap set is EMPTY.
+
+**Gates**: fmt clean; cargo check + cargo check --features serve 0 err/0 warn;
+cargo test --workspace 681 passed / 0 failed (detached unit
+lts-split-librs-001e-tests); serve-walk 1/0; verify_pure_move_e.py ab44550b
+exit 0 (4/4 decls byte-identical after prefix strip, lts_command_table! macro
+definition byte-identical 119 lines, unit_path still listed).
+
+**Next-slice guidance**: remaining mid-size candidates need measurement at the
+next base - UNIT-CAPSTONE-001 (~276), WRITE-001 (~230), K-01 (~207), K-46
+(~160), PROGRESS-STATS (~142), GAME-001 (~138), SPEECH-003 (~61). Note PATH-VIEW
+and UNIT-CAPSTONE are intertwined (unit_path_at calls band_key/capstone_pool/
+capstone_passed/capstone_attempted_unpassed from the UNIT-CAPSTONE range), so a
+future slice may want to move them as one family or carve UNIT-CAPSTONE first.
+PRACTICE-GATE / UX-003 exceed the ~1.5k cap (planner decision pending);
+SPEECH-005 measured-blocked; SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 dropped
+(planner guard). Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-E per the
+two-axis pattern (max one review card per pass).
