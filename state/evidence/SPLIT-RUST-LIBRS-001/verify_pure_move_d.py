@@ -376,7 +376,7 @@ def main():
     print("=== detected ranges (1-based inclusive) ===")
     print(f"  family  {fam_start+1}..{fam_end+1}  ({fam_end-fam_start+1} lines)")
     print(f"  UX-001  {fam_start+1}..{split_i}  ({split_i-fam_start} lines)")
-    print(f"  catalog {split_i+1}..{fam_end+1}  ({fam_end-split_i} lines)")
+    print(f"  catalog {split_i+1}..{fam_end+1}  ({fam_end-split_i+1} lines)")
     print("")
 
     # --- 1. per-item byte identity (modulo visibility prefix + known re-wraps) ---

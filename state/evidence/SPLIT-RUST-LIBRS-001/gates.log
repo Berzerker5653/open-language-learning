@@ -199,3 +199,41 @@ GATE 4  cargo test -p lts-desktop --features serve serve::tests::every_serve_com
         1 passed, 0 failed; SERVE_WALK_EXIT=0  (test-serve-walk-slice-e.log)
 GATE 5  verify_pure_move_e.py ab44550b .................. exit 0 (PROOF PASSED; slice-e.log)
 GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (HANDOFF VALIDATION PASSED)
+=== SPLIT-RUST-LIBRS-001 SLICE D - RANGELINE CORRECTION ADDENDUM (FIX-EVIDENCE-SPLIT-D-RANGELINE-001) ===
+date: 2026-12-18 (MST)
+card: t_14bdd553 (FIX-EVIDENCE-SPLIT-D-RANGELINE-001); review: REVIEW-SPLIT-RUST-LIBRS-001-D
+(board card t_cf0931be); verdicts: state/evidence/REVIEW-SPLIT-RUST-LIBRS-001-D/verdicts.md
+(DEF-1; verdict APPROVED - the slice-D pure move itself is independently re-proven,
+reviewer proof exit 0 / 64 checks / 3-3 negative controls; this defect is
+evidence-descriptive only).
+
+Defect: banked slice-d.log line 7 printed the catalog sub-range count as 305 -
+"  catalog 524..829  (305 lines)" - contradicting (a) its own inclusive endpoints
+(829 - 524 + 1 = 306), (b) the family line on log line 5 (418 + 306 = 724;
+418 + 305 = 723), and (c) state/notes/SPLIT-RUST-LIBRS-001.md L259 (catalog
+banner range L524-829 = 306 lines: 3-line banner + 303 body incl. the unmoved
+trailing separator blank).
+
+Root cause (identified by the reviewer): verify_pure_move_d.py L379 printed the
+count as fam_end-split_i (0-based exclusive-end arithmetic) while the family/UX
+lines use the +1 inclusive form.
+
+Fix: L379 count expression corrected to the inclusive form (fam_end-split_i+1),
+matching the UX/family lines. One line; no carve-logic change. slice-d.log is
+NOT rewritten - it stays the immutable banked record; this addendum is the
+correction.
+
+Re-run (scratch worktree, never the live tree): detached worktree at the slice-D
+ledger close 6b6f6da5, proof base dfe3897e (the reviewer's re-run point). The
+ledger close is the valid checkout for this proof: the byte-pinned removal check
+holds only against the post-slice-D apps/ tree, and lib.rs was re-cut by
+98170c7c / 2a3c0b52 / fd33a402 after the close. Command: python3
+verify_pure_move_d.py dfe3897e with the fixed script -> exit 0; RESULT: PURE MOVE
+PROVEN; the corrected line now prints "  catalog 524..829  (306 lines)"; diff of
+the re-run output vs the banked slice-d.log = exactly that one line (305 -> 306),
+every other line byte-identical. The re-run output was not re-banked (slice-d.log
+stays as banked; this addendum carries the correction).
+
+This addendum is append-only: every existing byte of gates.log stays a verbatim
+prefix (pre-append sha256 04eabb59a17a302da7083bc088d7169ef342fd6764e83067c9a67d17cbf3b0ec,
+13217 bytes / 201 lines; prefix re-checked after the append).
