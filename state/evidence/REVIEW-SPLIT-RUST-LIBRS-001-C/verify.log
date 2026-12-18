@@ -1,0 +1,352 @@
+REVIEW-SPLIT-RUST-LIBRS-001-C — reviewer verify log
+date: 2026-12-18 | reviewer: hermes-default (review card t_442b04f0)
+subject: aac34088 (slice C, UX-002 home carve) | base: 08555a05 | probes in scratch worktree at aac34088, never the live tree
+
+==============================================================================
+§1 REVIEWER PROOF (review_verify_c.py, committed beside this log)
+==============================================================================
+reviewer proof: worktree=/home/hunter/.hermes/cache/scratch/review-split-c-worktree base=08555a05
+lib=/home/hunter/.hermes/cache/scratch/review-split-c-worktree/apps/desktop/src-tauri/src/lib.rs home=/home/hunter/.hermes/cache/scratch/review-split-c-worktree/apps/desktop/src-tauri/src/home.rs negctl=0
+
+BLOCK 0 — line counts
+  base lib.rs: wc=24835 split=24836 | head lib.rs: wc=24337 split=24338 | home.rs: wc=524 split=525
+  claims in artifacts: base 24,836 / head 24,338 / home 525 (split convention; wc -l is one less per file)
+BLOCK 1 — section range discovery
+  range 0-based [825..1324] = 1-based [826..1325], 500 lines; banner block 1-based [826..828]
+BLOCK 2 — base-range declaration inventory (independent scanner)
+  decls=29 kinds={'const': 2, 'fn': 18, 'static': 1, 'struct': 8}
+  non-decl top-level items in range: none
+  measured 18 fn + 8 struct + 2 const + 1 static = 29 decls — the notes' '22 fns' (=33 total) does NOT match the measured inventory; the commit/proof '29 declarations' does
+BLOCK 3 — per-declaration identity (exact / prefix-only / token-stream rewrap)
+    rewrap pair POLICY_YAML (old-new quoted):
+      base | /// The versioned mastery policy is compiled in: the app behaves
+      base | /// identically offline and the policy version is pinned per release
+      base | /// (docs/03); persisted evidence re-derives deterministically.
+      base | const POLICY_YAML: &str = include_str!("../../../../docs/assessment/MASTERY_POLICY.yaml");
+      home | /// The versioned mastery policy is compiled in: the app behaves
+      home | /// identically offline and the policy version is pinned per release
+      home | /// (docs/03); persisted evidence re-derives deterministically.
+      home | pub(crate) const POLICY_YAML: &str =
+      home |     include_str!("../../../../docs/assessment/MASTERY_POLICY.yaml");
+  POLICY_YAML                           4->5    rewrap
+  WEAK_CONFIDENCE                       3->3    prefix-only
+  parse_goal_modality                  12->12   prefix-only
+  split_item_id                         5->5    prefix-only
+  LexEntry                             34->34   exact
+  PhraseSlot                           11->11   exact
+    rewrap pair lexicon_texts (old-new quoted):
+      base | /// Read every `lexicon/*.jsonl` of an installed pack, sorted for
+      base | /// determinism. The pack format allows multiple lexicon files
+      base | /// (`langpack` layout accepts any `lexicon/*.jsonl`); reading only
+      base | /// `entries.jsonl` would hide entries the scheduler still plans.
+      base | fn lexicon_texts(data: &Path, pack_id: &str, version: &str) -> Result<Vec<String>, String> {
+      base |     jsonl_dir_texts(data, pack_id, version, "lexicon")
+      base | }
+      home | /// Read every `lexicon/*.jsonl` of an installed pack, sorted for
+      home | /// determinism. The pack format allows multiple lexicon files
+      home | /// (`langpack` layout accepts any `lexicon/*.jsonl`); reading only
+      home | /// `entries.jsonl` would hide entries the scheduler still plans.
+      home | pub(crate) fn lexicon_texts(
+      home |     data: &Path,
+      home |     pack_id: &str,
+      home |     version: &str,
+      home | ) -> Result<Vec<String>, String> {
+      home |     jsonl_dir_texts(data, pack_id, version, "lexicon")
+      home | }
+  lexicon_texts                         7->11   rewrap
+  jsonl_dir_texts                      26->26   prefix-only
+  LEXICON_CACHE                         9->9    prefix-only
+    rewrap pair lexicon_entries (old-new quoted):
+      base | /// Parse an installed pack's lexicon into display/practice entries.
+      base | /// Malformed lines are skipped; ids are validated as content ids so
+      base | /// they can never become path components.
+      base | fn lexicon_entries(data: &Path, pack_id: &str, version: &str) -> Result<Vec<LexEntry>, String> {
+      base |     Ok(lexicon_index(data, pack_id, version)?.as_ref().clone())
+      base | }
+      home | /// Parse an installed pack's lexicon into display/practice entries.
+      home | /// Malformed lines are skipped; ids are validated as content ids so
+      home | /// they can never become path components.
+      home | pub(crate) fn lexicon_entries(
+      home |     data: &Path,
+      home |     pack_id: &str,
+      home |     version: &str,
+      home | ) -> Result<Vec<LexEntry>, String> {
+      home |     Ok(lexicon_index(data, pack_id, version)?.as_ref().clone())
+      home | }
+  lexicon_entries                       6->10   rewrap
+  lexicon_index                        17->17   prefix-only
+  parse_lexicon_entries                14->14   prefix-only
+  OrthEntry                            35->35   exact
+  orth_entries                         34->34   prefix-only
+  orth_script_case                     30->30   prefix-only
+  case_vocabulary_leak                 22->22   prefix-only
+  orth_confusable_stagger_violations   27->27   prefix-only
+  KanjiEntry                           13->13   exact
+  kanji_entries                        19->19   prefix-only
+  ContrastEntry                        19->19   exact
+  ContrastItem                          4->4    exact
+  ContrastProduction                    7->7    exact
+  contrast_entries                     19->19   prefix-only
+  pack_has_stress_marks                 8->8    prefix-only
+  DisplaySettings                      13->13   prefix-only
+  display_settings                      4->4    prefix-only
+    rewrap pair display_settings_at (old-new quoted):
+      base | fn display_settings_at(data: &Path, profile_id: &str) -> Result<DisplaySettings, String> {
+      base |     let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
+      base |     let stress_mode = store
+      base |         .get_setting(profile_id, "stress-mode")
+      base |         .ok()
+      base |         .flatten()
+      base |         .and_then(|v| v.as_str().map(String::from))
+      base |         .filter(|s| s == "on" || s == "off")
+      base |         .unwrap_or_else(|| "auto".to_string());
+      base |     let active = packs::active_pack(data, profile_id)?;
+      base |     let packs_root = data.join("packs");
+      base |     let pack_has_stress = active
+      base |         .first()
+      base |         .and_then(|p| lts_langpack::archive::current_version(p, &packs_root).map(|v| (p, v)))
+      base |         .map(|(p, v)| pack_has_stress_marks(data, p, &v))
+      base |         .unwrap_or(false);
+      base |     Ok(DisplaySettings {
+      base |         stress_mode,
+      base |         pack_has_stress,
+      base |         // GRAMMAR-LABELS-001: unset means ON — labels are shown by default
+      base |         // and the toggle hides them. A non-bool stored value falls back to
+      base |         // the default, same posture as an invalid stress-mode.
+      base |         grammar_labels: store
+      base |             .get_setting(profile_id, "grammar-labels")
+      base |             .ok()
+      base |             .flatten()
+      base |             .and_then(|v| v.as_bool())
+      base |             .unwrap_or(true),
+      base |     })
+      base | }
+      home | pub(crate) fn display_settings_at(
+      home |     data: &Path,
+      home |     profile_id: &str,
+      home | ) -> Result<DisplaySettings, String> {
+      home |     let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
+      home |     let stress_mode = store
+      home |         .get_setting(profile_id, "stress-mode")
+      home |         .ok()
+      home |         .flatten()
+      home |         .and_then(|v| v.as_str().map(String::from))
+      home |         .filter(|s| s == "on" || s == "off")
+      home |         .unwrap_or_else(|| "auto".to_string());
+      home |     let active = packs::active_pack(data, profile_id)?;
+      home |     let packs_root = data.join("packs");
+      home |     let pack_has_stress = active
+      home |         .first()
+      home |         .and_then(|p| lts_langpack::archive::current_version(p, &packs_root).map(|v| (p, v)))
+      home |         .map(|(p, v)| pack_has_stress_marks(data, p, &v))
+      home |         .unwrap_or(false);
+      home |     Ok(DisplaySettings {
+      home |         stress_mode,
+      home |         pack_has_stress,
+      home |         // GRAMMAR-LABELS-001: unset means ON — labels are shown by default
+      home |         // and the toggle hides them. A non-bool stored value falls back to
+      home |         // the default, same posture as an invalid stress-mode.
+      home |         grammar_labels: store
+      home |             .get_setting(profile_id, "grammar-labels")
+      home |             .ok()
+      home |             .flatten()
+      home |             .and_then(|v| v.as_bool())
+      home |             .unwrap_or(true),
+      home |     })
+      home | }
+  display_settings_at                  30->33   rewrap
+  set_display_settings                  8->8    prefix-only
+  set_display_settings_at              23->23   prefix-only
+  exact=7 prefix-only=18 rewrap=4
+  rewrap family (counted, old-new pairs quoted in verify.log):
+    POLICY_YAML: 4->5 lines; prefixed sig len=101; >100 justified=True
+    lexicon_texts: 7->11 lines; prefixed sig len=103; >100 justified=True
+    lexicon_entries: 6->10 lines; prefixed sig len=107; >100 justified=True
+    display_settings_at: 30->33 lines; prefixed sig len=101; >100 justified=True
+  declaration order preserved (base range == home.rs inventory)
+BLOCK 4 — lib.rs removal exactness (the check the lane runner stubs)
+  two-pointer walk: head == base - range[826..1325] + 2 glue lines + 1 prefix substitution;
+  every other byte pinned (walk consumed both files with zero unexplained lines)
+  SM delete-opcode boundary shifted across repeated lines (extra=[823, 824] missing=[1323, 1324, 3910]);
+    benign alignment artifact (REVIEW-B artifact class); walk authoritative: total deleted=500 == range 500 (orth via replace)
+  SM opcodes: deletes == range+orth exactly; inserts == 2 glue lines; 1 replace == orth prefix; zero residue opcodes
+BLOCK 5 — home.rs structure classification
+  banner block byte-identical (home 14..16 == base 826..828)
+  home.rs = banner(3) + 475 decl-extent lines + 33 blank + 14 glue/structural lines
+    glue L1: //! The UX-002 home surface carved out of lib.rs (SPLIT-RUST-LIBRS-001
+    glue L2: //! slice C): lexicon entry preparation, display settings, and the
+    glue L3: //! capability progress helpers that share the section's banner range.
+    glue L4: //! Pure move - only the 'pub(crate)' visibility the module boundary
+    glue L5: //! requires was added (structs already had it; functions and the
+    glue L6: //! DisplaySettings struct gained it). lib.rs keeps `mod home;` + a
+    glue L7: //! pub(crate) re-export so every bare reference and the tests-mod
+    glue L8: //! `use super::*` resolve unchanged.
+    glue L10: use crate::{data_dir, orth_confusable_pair, packcache, packrows, packs, parse_dimension};
+    glue L11: use serde::Serialize;
+    glue L12: use std::path::{Path, PathBuf};
+    glue L133: // Pack-declared readings are ranked by `packrows::pick_reading` (the one
+    glue L134: // home of that rule since REFACTOR-RUST-INFRA-001 S2); the lexicon,
+    glue L135: // writing-task, and dictation readers all call it there.
+  base-range accounting: every carved line is banner, decl extent, blank, or comment
+  inter-declaration content preserved in order: 33 lines (gap blanks + comment block); base trailing separator blank (1-based 1325) not moved — home section sits at EOF (benign)
+BLOCK 6 — command-table span + ordered name lists + attribute conservation
+  command-table span byte-identical: base 11726..11894 == head 11228..11396 (169 lines)
+  desktop-only ordered list equal (5 idents): smoke_ack, install_pack, install_model, install_catalog_pack, import_pack
+  shared ordered list equal (111 idents, first=app_mode last=error_review_grade)
+  #[tauri::command]: base=98 head=96 home=2 (in-range=2); conservation base==head+home: True
+BLOCK 7 — test census
+  test attrs: in-range=0 (notes: zero), inside carved decls=0, base total=197, head total=197
+BLOCK 8 — orth_confusable_pair (stay-side visibility edit)
+  base L3911: fn orth_confusable_pair(a: &OrthEntry, b: &OrthEntry) -> bool {
+  head L3413: pub(crate) fn orth_confusable_pair(a: &OrthEntry, b: &OrthEntry) -> bool {
+  references to orth_confusable_pair inside the carved range: 1
+BLOCK 9 — pub(crate) census
+  structs already pub(crate) in base: 7 ['ContrastEntry', 'ContrastItem', 'ContrastProduction', 'KanjiEntry', 'LexEntry', 'OrthEntry', 'PhraseSlot']
+  structs WITHOUT pub(crate) in base: 1 ['DisplaySettings'] (DisplaySettings expected)
+  fns already pub(crate) in base: 0 []
+  all 29 home decl sig lines carry pub(crate)
+BLOCK 10 — glue line anchors (quoted context)
+  'mod home;' at head L12; context:
+        L10: mod explain;
+        L11: use explain::{explain_card, explain_settings, set_explain_consent, set_explain_settings}
+     >> L12: mod home;
+        L13: mod models;
+        L14: mod netfetch;
+  'pub(crate) use home::*;' at head L24; context:
+        L22: mod util;
+        L23: mod verify;
+     >> L24: pub(crate) use home::*;
+        L25: pub(crate) use packdata::{PackGoal, PackGoals, PackPrereq, parse_dimension, parse_state}
+        L26: pub(crate) use settings::*;
+
+RESULT: PURE MOVE INDEPENDENTLY PROVEN (reviewer algorithm)
+
+==============================================================================
+§2 NEGATIVE CONTROLS (3/3 expected DETECTED — proof not vacuous)
+==============================================================================
+negctl 1 (string-literal corruption inside carved decl POLICY_YAML): rc=0 detected=True
+  !! BLOCK 3 FAIL: POLICY_YAML: TOKEN STREAMS DIFFER beyond visibility prefixes
+  !! BLOCK 3 FAIL: rewrap set ['display_settings_at', 'lexicon_entries', 'lexicon_texts'] != claimed ['POLICY_YAML', 'display_settings_at', 'lexicon_entries', 'lexicon_texts']
+NEGCTL 1: CORRUPTION DETECTED (failures: [3, 3]) — control PASSED
+negctl 2 (out-of-range lib.rs corruption, PRACTICE-GATE title char): rc=0 detected=True
+  !! BLOCK 4 FAIL: walk mismatch at base line 1327 / head line 829
+  !! BLOCK 4 FAIL: SM deleted-base set != range+orth (extra=[] missing=[825, 826, 827, 828, 829])
+  !! BLOCK 4 FAIL: SM replace opcodes beyond the orth substitution: [(826, 1327, 828, 829)]
+NEGCTL 2: CORRUPTION DETECTED (failures: [4, 4, 4]) — control PASSED
+negctl 3 (carved-decl field-line deletion, DisplaySettings.pack_has_stress): rc=0 detected=True
+  !! BLOCK 3 FAIL: DisplaySettings: TOKEN STREAMS DIFFER beyond visibility prefixes
+NEGCTL 3: CORRUPTION DETECTED (failures: [3]) — control PASSED
+==============================================================================
+§3 LANE PROOF RE-RUN AT CODE COMMIT (verify_pure_move_c.py @ aac34088 worktree, base 08555a05)
+==============================================================================
+base sha: 08555a05
+lib.rs lines  base=24836  head=24338   home.rs=525
+
+=== per-item byte identity (modulo pub(crate) prefix + rustfmt re-wraps) ===
+item                                 base    mod      mode  exact
+POLICY_YAML                             4      5 rewrap     True
+WEAK_CONFIDENCE                         3      3 exact      True
+parse_goal_modality                    12     12 exact      True
+split_item_id                           5      5 exact      True
+lexicon_texts                           7     11 rewrap     True
+jsonl_dir_texts                        26     26 exact      True
+LEXICON_CACHE                           9      9 exact      True
+lexicon_entries                         6     10 rewrap     True
+lexicon_index                          17     17 exact      True
+parse_lexicon_entries                  14     14 exact      True
+orth_entries                           34     34 exact      True
+orth_script_case                       30     30 exact      True
+case_vocabulary_leak                   22     22 exact      True
+orth_confusable_stagger_violations     27     27 exact      True
+kanji_entries                          19     19 exact      True
+contrast_entries                       19     19 exact      True
+pack_has_stress_marks                   8      8 exact      True
+DisplaySettings                        13     13 exact      True
+display_settings                        4      4 exact      True
+display_settings_at                    30     33 rewrap     True
+set_display_settings                    8      8 exact      True
+set_display_settings_at                23     23 exact      True
+LexEntry                               34     34 exact      True
+PhraseSlot                             11     11 exact      True
+OrthEntry                              35     35 exact      True
+KanjiEntry                             13     13 exact      True
+ContrastEntry                          19     19 exact      True
+ContrastItem                            4      4 exact      True
+ContrastProduction                      7      7 exact      True
+re-wrap set (4 items): ['POLICY_YAML', 'display_settings_at', 'lexicon_entries', 'lexicon_texts']
+
+banner block (826..828) byte-identical in home.rs: True
+
+lib.rs removal exactness (base - carved range): glue lines verified separately
+
+command-table span (macro..SERVE_COMMAND_NAMES): 169 lines, byte-identical=True
+desktop-only list (5 idents) equal=True
+shared list (111 idents) equal=True
+
+all 29 carved definitions gone from head lib.rs: True
+neighbour fn orth_confusable_pair     still defined in head? True (want True)
+neighbour fn lesson_plan_at           still defined in head? True (want True)
+neighbour fn practice_eligible        still defined in head? True (want True)
+neighbour struct PracticeQueueEntry       still defined in head? True (want True)
+neighbour struct PlanItemView             still defined in head? True (want True)
+neighbour struct PlanView                 still defined in head? True (want True)
+
+mod home;                  present=True (want True)
+home glob re-export        present=True (want True)
+
+RESULT: PURE MOVE PROVEN
+
+==============================================================================
+§4 validate_handoff --require-explicit-ledger-records AT dea505fe (ledger-close state)
+==============================================================================
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7735 data files checked)
+
+==============================================================================
+§5 CLAIM-VS-ARTIFACT CROSS-CHECK (committed evidence vs reviewer measurements)
+==============================================================================
+
+claim (source)                                   measured (reviewer)                          verdict
+---------------------------------------------------------------------------------------------
+range 826-1325, 500 lines (notes)                 BLOCK 1: 826..1325, 500 lines               CONFIRMED
+29 declarations (notes/commit/proof)              BLOCK 2: 29 = 18fn+8struct+2const+1static    CONFIRMED (total)
+"22 fns" (notes Slice C section)                  BLOCK 2: 18 fns; 22+8+2+1=33 != 29           DEF-1 (doc only)
+rewrap quartet POLICY_YAML/lexicon_texts/          BLOCK 3: same 4; prefixed sigs 101/103/      CONFIRMED
+  lexicon_entries/display_settings_at (notes)        107/101 chars, all >100 justified
+"25 exact; 4 re-wrapped" (commit/notes)           exact=7 + prefix-only=18 = 25; rewrap=4      CONFIRMED (OBS-3 terminology)
+lib.rs removal exactness formula (notes)          BLOCK 4 walk: base - range + 2 glue           DEF-1 item (d):
+  "+ 2 glue lines == head"                           + 1 prefix substitution == head            formula incomplete
+command-table span 169 lines byte-identical       BLOCK 6: base 11726..11894 == head           CONFIRMED
+  (notes)                                             11228..11396, 169 lines
+desktop-only 5 + shared 111 lists equal (notes)  BLOCK 6: 5 idents equal; 111 idents equal    CONFIRMED
+#[tauri::command] conservation                     BLOCK 6: 98 == 96 + 2                        CONFIRMED
+zero tests move with section (notes)              BLOCK 7: 0 in range/decls; 197 == 197        CONFIRMED
+orth_confusable_pair stays, gains pub(crate)      BLOCK 8: base L3911 -> head L3413 prefixed; CONFIRMED (line
+  (notes; "line 3413")                               1 in-range ref; not defined in home         convention = DEF-1 item (b))
+structs 7 already pub(crate), DisplaySettings    BLOCK 9: structs_with=7; 29/29 home sigs     CONFIRMED
+  8th gains it (notes)                               prefixed; fns_with=0
+glue: mod home; + pub(crate) use home::*;         BLOCK 10: head L12 / L24                      CONFIRMED
+  (notes)
+serve-walk test passed, 1 passed (ledger)         committed test-serve-walk-slice-c.log:      CONFIRMED
+                                                    every_serve_command_name_resolves... ok;
+                                                    test result: ok. 1 passed
+workspace suite (gate 3)                          committed log PARTIAL: 5 binary summaries   OBS-1 (honest
+                                                    ok (25+5+5+5+5), 0 FAILED/panicked,        disclosure; completion
+                                                    tail "running for over 60 seconds";         never banked)
+                                                    no later commit completes it
+validate_handoff passed (ledger)                  §4 re-run at dea505fe: exit 0,               CONFIRMED
+                                                    7,735 data files
+task-state close record (lane close instruction)  HEAD entry: slice-B-era narrative only;      DEF-2
+                                                    zero home.rs/aac34088 mentions; KANBAN     (dangling citation,
+                                                    row cites "task-state"                      planner-reconciled row)
+gates.log addendum for slice C                    gates.log untouched (last addendum =         OBS-2
+                                                    slice-A re-bank 1e464d37)
+lane proof exit 0 (commit message)                §3 re-run at code commit: exit 0,            CONFIRMED
+                                                    PURE MOVE PROVEN
+
