@@ -1,0 +1,74 @@
+base sha: dfe3897e
+lib.rs lines  base=24352  head=23632   onboarding.rs=439  catalog.rs=323
+
+=== detected ranges (1-based inclusive) ===
+  family  106..829  (724 lines)
+  UX-001  106..523  (418 lines)
+  catalog 524..829  (305 lines)
+
+=== per-item byte identity (modulo pub(crate) prefix + rustfmt re-wraps) ===
+item                                 base    mod      mode  exact
+PrivacyNotice                           5      5 exact      True
+privacy_notice                         27     27 exact      True
+PackCandidate                          10     10 exact      True
+manifest_display_name                  15     15 exact      True
+BUNDLED_PACKS                           5      5 exact      True
+manifest_rtl                           16     16 exact      True
+DEV_PACK_CANDIDATES                    27     27 exact      True
+BundledPacksSidecar                    10     10 exact      True
+BundledPackEntry                        6      6 exact      True
+bundled_packs_at                       80     80 exact      True
+available_packs_at                     34     34 exact      True
+available_packs                         5      5 exact      True
+resolve_data_dir                       53     56 rewrap     True
+data_dir                               10     10 exact      True
+install_bundled_pack_report            57     57 exact      True
+warm_pack                              16     16 exact      True
+warm_installed                         10     10 exact      True
+install_pack                           11     14 rewrap     True
+CatalogResponse                         5      5 exact      True
+catalog_packs                          15     15 exact      True
+INSTALL_CANCEL                          8      8 exact      True
+install_cancel_registry                 5      5 exact      True
+cancel_pack_install                    19     19 exact      True
+install_catalog_pack                   24     24 exact      True
+import_pack                            13     13 exact      True
+installed_packs                         4      4 exact      True
+active_pack                             4      4 exact      True
+switch_pack                             6      6 exact      True
+ProfileInfo                            15     15 exact      True
+create_local_profile                   16     16 exact      True
+create_profile                          4      4 exact      True
+list_profiles_at                       49     49 exact      True
+pack_entry_band                        23     23 exact      True
+set_profile_hidden                      8      8 exact      True
+resume_profile_at                      19     19 exact      True
+list_profiles                           4      4 exact      True
+resume_profile                          4      4 exact      True
+finish_onboarding                      29     29 exact      True
+complete_onboarding                     8      8 exact      True
+re-wrap set used (2 items): ['install_pack', 'resolve_data_dir']  == expected ['install_pack', 'resolve_data_dir']: True
+
+banner block (3 lines) byte-identical in onboarding.rs: True
+banner block (3 lines) byte-identical in catalog.rs: True
+
+lib.rs removal exactness (base - family range + 4 glue lines == head, byte-pinned): True
+
+command-table span (macro..SERVE_COMMAND_NAMES): 170 lines, byte-identical=True
+desktop-only list (5 idents) equal=True
+shared list (112 idents) equal=True
+
+all 39 carved definitions gone from head lib.rs: True
+neighbour fn smoke_ack                still defined in head? True (want True)
+neighbour fn orth_confusable_pair     still defined in head? True (want True)
+neighbour fn practice_eligible        still defined in head? True (want True)
+neighbour fn pack_goal_files          still defined in head? True (want True)
+neighbour fn band_sort_key            still defined in head? True (want True)
+neighbour fn claims_for               still defined in head? True (want True)
+
+mod catalog;               present=True (want True)
+mod onboarding;            present=True (want True)
+catalog glob re-export     present=True (want True)
+onboarding glob re-export  present=True (want True)
+
+RESULT: PURE MOVE PROVEN

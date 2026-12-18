@@ -152,3 +152,39 @@ are quoted from the lane's committed artifacts (notes Slice C section, commit
 messages of aac34088/c798b3c0/dea505fe, slice-c.log, test-serve-walk-slice-c.log)
 and the REVIEW-C verdicts (b1553ab9); nothing was re-run here. Append-only:
 every existing byte of gates.log stays a verbatim prefix (cmp-checked).
+
+=== SPLIT-RUST-LIBRS-001 slice D (closed 2026-12-17, board t_52b966ed) ===
+Base dfe3897e; code 4e51ee1a. Family L106-829 (724 lines, 39 decls) carved:
+onboarding.rs (438, wc -l) + catalog.rs (322); lib.rs 24,351 -> 23,631.
+Gate 1 cargo fmt --all --check: PASS (clean).
+Gate 2 cargo check: PASS 0 errors 0 warnings; cargo check --features serve:
+  PASS 0 errors 0 warnings.
+Gate 3 cargo test --workspace: detached serial unit lts-split-librs-001d-tests
+  (run_tests_slice_d.sh; journal = log; started 20:19:12): exit 0 -
+  678 passed / 0 failed / 3 ignored across 70 binaries (log
+  test-workspace-slice-d.log, 1199 lines; slice-B baseline 661/0/3-69 +
+  EXPLAIN-PACK/S4-era additions).
+Gate 4 serve-walk serve::tests::every_serve_command_name_resolves_through_the_wiring:
+  exit 0 - 1 passed / 0 failed / 318 filtered (test-serve-walk-slice-d.log).
+Gate 5 proof verify_pure_move_d.py dfe3897e: exit 0 PURE MOVE PROVEN (39/39
+  decls; 37 exact + 2 known rewraps resolve_data_dir/install_pack token-
+  identical, re-wrap set asserted == expected; both banners byte-identical;
+  removal exactness byte-pinned head == base - family + 4 glue; command-table
+  170-line span + 5 desktop-only / 112 shared lists equal; output banked
+  slice-d.log).
+Gate 6 validate_handoff --require-explicit-ledger-records: exit 0 (WARNs =
+  pre-existing optional task set).
+Run hygiene: first carve pass off-by-one dropped both banner closing
+  separators (fixed; banner bytes verified by diff vs base); first catalog
+  import plan missed data_dir (11 E0425s caught by cargo check, fixed before
+  commit - slice-B precedent gap class); battery started before the final
+  re-carve, resolved by byte-identity proof: final tree == battery-start tree
+  (diff-verified) and the workspace-phase desktop test binary
+  (lts_desktop-15d75b339ce35b9d) linked 20:19:58, before the re-carve window
+  (20:20:04-08) - banked evidence corresponds to the committed bytes.
+REVIEW-C OBS-1: slice-C suite completion never banked (dirty working-copy
+  append shows continuation, zero FAILED lines, no WORKSPACE_EXIT terminator -
+  truncated run; left untouched as sibling WIP). The slice-D battery is the
+  authoritative workspace gate for the lineage - green.
+Addendum provenance: appended by the slice-D lane (card t_52b966ed);
+  append-only - every existing byte of gates.log stays a verbatim prefix.
