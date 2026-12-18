@@ -6324,6 +6324,23 @@ tasks:
   - "tsc --noEmit + full vitest run (57 test files + 31 journeys) + prettier + eslint green at the slice commit (FE lane tier)"
   - "001-B (route view map, shared-block extraction by measurement first) and 001-C (slice-hook ladder) are later runs of the same ladder, not this commit"
   required_for_desktop_1_0: false
+- id: EXPLAIN-PACK-001
+  milestone: M8
+  priority: P2
+  title: Explain renders pack-authored explanations first (glosses + wrong-answer feedback), AI stays optional fallback
+  dependencies: []
+  read_first:
+  - state/notes/EXPLAIN-PACK-001.md
+  - state/notes/G4-EXPLAIN-001.md
+  - state/notes/PACK-SPEC-EXPLAIN-001.md
+  acceptance:
+  - "Explain on a staged multiple-choice card renders pack-authored text with AI disabled"
+  - "Wrong-answer path shows why the picked option is wrong (pack-authored)"
+  - "AI-configured behavior unchanged (G4 contract tests green)"
+  - "Unavailable state honest when neither source exists"
+  - "tsc + desktop vitest green with red-first pins; cargo fmt/clippy/test -p lts-desktop green; gates.log under state/evidence/EXPLAIN-PACK-001/"
+  - "Phone-width (390px) visual check of the explanation panel"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6665,4 +6682,5 @@ execution_scope:
   - FIX-RU-STRESS-SUP4-BRUISE-001
   - REVIEW-FIX-RU-LEX-FORMS-GAP-CLOSE-001
   - REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
+  - EXPLAIN-PACK-001
   public_publication_authorized: false

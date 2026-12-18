@@ -1,0 +1,129 @@
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+warning: field `explanation` is never read
+    --> apps/desktop/src-tauri/src/lib.rs:7141:16
+     |
+7131 | pub(crate) struct SentenceEntry {
+     |                   ------------- field in this struct
+...
+7141 |     pub(crate) explanation: Option<String>,
+     |                ^^^^^^^^^^^
+     |
+     = note: `SentenceEntry` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `explanation` is never read
+   --> apps/desktop/src-tauri/src/home.rs:232:16
+    |
+201 | pub(crate) struct OrthEntry {
+    |                   --------- field in this struct
+...
+232 |     pub(crate) explanation: Option<String>,
+    |                ^^^^^^^^^^^
+    |
+    = note: `OrthEntry` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: field `explanation` is never read
+   --> apps/desktop/src-tauri/src/home.rs:365:16
+    |
+356 | pub(crate) struct KanjiEntry {
+    |                   ---------- field in this struct
+...
+365 |     pub(crate) explanation: Option<String>,
+    |                ^^^^^^^^^^^
+
+warning: `lts-desktop` (lib test) generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.90s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-a2ace8cfb7a3895a)
+
+running 13 tests
+test explain::tests::pack_explain_without_an_active_pack_is_an_honest_error ... FAILED
+test explain::tests::pack_explain_sentence_family_maps_text_and_gloss ... FAILED
+test explain::tests::pack_explain_unresolved_pick_is_null_not_guessed ... ok
+test explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_gloss ... FAILED
+test explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_surface ... FAILED
+test explain::tests::pack_explain_authored_explanation_wins_verbatim ... FAILED
+test explain::tests::pack_explain_absent_explanation_falls_back_to_the_authored_surfaces ... FAILED
+test explain::tests::pack_explain_unknown_item_is_known_false_not_an_error ... ok
+test explain::tests::pack_explain_whitespace_explanation_counts_absent ... FAILED
+test explain::tests::pack_explain_kanji_pick_matches_another_characters_reading ... FAILED
+test explain::tests::pack_explain_orthography_pick_matches_the_other_letters_sound ... FAILED
+test explain::tests::pack_explain_contrast_pick_is_flagged_as_a_member ... FAILED
+test explain::tests::pack_explain_performs_zero_store_writes ... ok
+
+failures:
+
+---- explain::tests::pack_explain_without_an_active_pack_is_an_honest_error stdout ----
+
+thread 'explain::tests::pack_explain_without_an_active_pack_is_an_honest_error' (4040971) panicked at apps/desktop/src-tauri/src/explain.rs:870:84:
+called `Result::unwrap_err()` on an `Ok` value: PackExplainContent { known: false, kind: None, explanation: None, surface: None, gloss: None, mnemonic: None, sound: None, description: None, picked: None }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- explain::tests::pack_explain_sentence_family_maps_text_and_gloss stdout ----
+
+thread 'explain::tests::pack_explain_sentence_family_maps_text_and_gloss' (4040967) panicked at apps/desktop/src-tauri/src/explain.rs:821:9:
+assertion `left == right` failed
+  left: None
+ right: Some("sentence")
+
+---- explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_gloss stdout ----
+
+thread 'explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_gloss' (4040972) panicked at apps/desktop/src-tauri/src/explain.rs:755:31:
+the pick resolves against the pack
+
+---- explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_surface stdout ----
+
+thread 'explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_surface' (4040973) panicked at apps/desktop/src-tauri/src/explain.rs:771:31:
+the pick resolves against the pack
+
+---- explain::tests::pack_explain_authored_explanation_wins_verbatim stdout ----
+
+thread 'explain::tests::pack_explain_authored_explanation_wins_verbatim' (4040962) panicked at apps/desktop/src-tauri/src/explain.rs:712:9:
+assertion failed: out.known
+
+---- explain::tests::pack_explain_absent_explanation_falls_back_to_the_authored_surfaces stdout ----
+
+thread 'explain::tests::pack_explain_absent_explanation_falls_back_to_the_authored_surfaces' (4040961) panicked at apps/desktop/src-tauri/src/explain.rs:727:9:
+assertion failed: out.known
+
+---- explain::tests::pack_explain_whitespace_explanation_counts_absent stdout ----
+
+thread 'explain::tests::pack_explain_whitespace_explanation_counts_absent' (4040970) panicked at apps/desktop/src-tauri/src/explain.rs:741:9:
+assertion failed: out.known
+
+---- explain::tests::pack_explain_kanji_pick_matches_another_characters_reading stdout ----
+
+thread 'explain::tests::pack_explain_kanji_pick_matches_another_characters_reading' (4040964) panicked at apps/desktop/src-tauri/src/explain.rs:805:9:
+assertion `left == right` failed
+  left: None
+ right: Some("kanji")
+
+---- explain::tests::pack_explain_orthography_pick_matches_the_other_letters_sound stdout ----
+
+thread 'explain::tests::pack_explain_orthography_pick_matches_the_other_letters_sound' (4040965) panicked at apps/desktop/src-tauri/src/explain.rs:794:9:
+assertion `left == right` failed
+  left: None
+ right: Some("orthography")
+
+---- explain::tests::pack_explain_contrast_pick_is_flagged_as_a_member stdout ----
+
+thread 'explain::tests::pack_explain_contrast_pick_is_flagged_as_a_member' (4040963) panicked at apps/desktop/src-tauri/src/explain.rs:837:9:
+assertion `left == right` failed
+  left: None
+ right: Some("contrast")
+
+
+failures:
+    explain::tests::pack_explain_absent_explanation_falls_back_to_the_authored_surfaces
+    explain::tests::pack_explain_authored_explanation_wins_verbatim
+    explain::tests::pack_explain_contrast_pick_is_flagged_as_a_member
+    explain::tests::pack_explain_kanji_pick_matches_another_characters_reading
+    explain::tests::pack_explain_orthography_pick_matches_the_other_letters_sound
+    explain::tests::pack_explain_sentence_family_maps_text_and_gloss
+    explain::tests::pack_explain_whitespace_explanation_counts_absent
+    explain::tests::pack_explain_without_an_active_pack_is_an_honest_error
+    explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_gloss
+    explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_surface
+
+test result: FAILED. 3 passed; 10 failed; 0 ignored; 0 measured; 288 filtered out; finished in 0.33s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`

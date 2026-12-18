@@ -1,0 +1,44 @@
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.47s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-a2ace8cfb7a3895a)
+
+running 23 tests
+test explain::tests::pack_explain_without_an_active_pack_is_an_honest_error ... ok
+test explain::tests::disabled_offers_no_network_and_is_honest ... ok
+test explain::tests::defaults_are_off_and_consentless ... ok
+test explain::tests::pack_explain_authored_explanation_wins_verbatim ... ok
+test explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_surface ... ok
+test explain::tests::pack_explain_wrong_pick_resolves_against_a_sibling_gloss ... ok
+test explain::tests::pack_explain_sentence_family_maps_text_and_gloss ... ok
+test explain::tests::consented_explain_round_trips_and_names_direction ... ok
+test explain::tests::pack_explain_kanji_pick_matches_another_characters_reading ... ok
+test explain::tests::pack_explain_absent_explanation_falls_back_to_the_authored_surfaces ... ok
+test explain::tests::pack_explain_unresolved_pick_is_null_not_guessed ... ok
+test explain::tests::pack_explain_whitespace_explanation_counts_absent ... FAILED
+test explain::tests::pack_explain_orthography_pick_matches_the_other_letters_sound ... ok
+test explain::tests::pack_explain_unknown_item_is_known_false_not_an_error ... ok
+test explain::tests::pack_explain_contrast_pick_is_flagged_as_a_member ... ok
+test explain::tests::empty_base_url_is_unavailable_without_network ... ok
+test explain::tests::first_explain_requires_consent_and_sends_nothing ... ok
+test explain::tests::settings_roundtrip_stores_user_typed_values ... ok
+test explain::tests::unreachable_endpoint_is_an_honest_failure ... ok
+test explain::tests::empty_explanation_content_is_a_failure_not_blank_ui ... ok
+test explain::tests::server_error_is_an_honest_failure ... ok
+test explain::tests::pack_explain_performs_zero_store_writes ... ok
+test explain::tests::explain_path_performs_zero_store_writes ... ok
+
+failures:
+
+---- explain::tests::pack_explain_whitespace_explanation_counts_absent stdout ----
+
+thread 'explain::tests::pack_explain_whitespace_explanation_counts_absent' (4041756) panicked at apps/desktop/src-tauri/src/explain.rs:1026:9:
+whitespace-only is authored-absent, not copy
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    explain::tests::pack_explain_whitespace_explanation_counts_absent
+
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 278 filtered out; finished in 0.39s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`

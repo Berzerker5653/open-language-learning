@@ -1,0 +1,282 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/app/explain-wiring.test.ts
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ❯ |node| src/app/explain-wiring.test.ts (28 tests | 17 failed) 21ms
+   ❯ EXPLAIN-PACK-001 pack-authored explain path (8)
+     × a graded wrong answer renders pack content with AI off: one resolver call, zero AI calls 5ms
+     × an authored explanation renders verbatim and beats every composed line 0ms
+     × pack-authored wins when the AI provider is configured too (no provider call) 1ms
+     × an item the pack does not carry falls through to the unchanged G4 AI path 1ms
+     × a failing pack resolver falls through to the AI path, never to a dead panel 0ms
+     × a pack item with no authored content at all falls through to the AI path 0ms
+     × CONTRACT: the pack path stays inside the explain whitelist and touches no write command 1ms
+   ❯ EXPLAIN-PACK-001 pack composition (deterministic, pack content only) (10)
+     × wrong answer forward: names the answer, then what the wrong pick belongs to 0ms
+     × wrong answer reverse: the surface answer carries its gloss, the pick carries its meaning 0ms
+     × an unresolved wrong pick is honestly generic, never invented 0ms
+     × a typed wrong answer never echoes the draft back as a pick 0ms
+     × a hidden transcript (listening) never renders any target-side string 0ms
+     × an orthography sound pick is named as a sound, not a meaning 0ms
+     × a contrast wrong pick is a different option here, with no invented phonology 0ms
+     × a correct answer reinforces with the authored explanation or the meaning line 0ms
+     × a letter's mnemonic is the correct-answer reinforcement at letter stage 0ms
+     × ungraded and unknown items compose nothing (the caller falls through) 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack-authored explain path > a graded wrong answer renders pack content with AI off: one resolver call, zero AI calls
+AssertionError: expected 'unavailable' to be 'ready' // Object.is equality
+
+Expected: "ready"
+Received: "unavailable"
+
+ ❯ src/app/explain-wiring.test.ts:214:25
+    212|       deps(inv, { pack: packCtx({ picked: "milk", correctChoice: "brea…
+    213|     );
+    214|     expect(status.kind).toBe("ready");
+       |                         ^
+    215|     if (status.kind === "ready") {
+    216|       expect(status.source).toBe("pack");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack-authored explain path > an authored explanation renders verbatim and beats every composed line
+AssertionError: expected 'unavailable' to be 'ready' // Object.is equality
+
+Expected: "ready"
+Received: "unavailable"
+
+ ❯ src/app/explain-wiring.test.ts:248:25
+    246|       deps(inv, { pack: packCtx({ picked: "milk", correctChoice: "brea…
+    247|     );
+    248|     expect(status.kind).toBe("ready");
+       |                         ^
+    249|     if (status.kind === "ready") expect(status.text).toBe(authored);
+    250|     expect(calls.map((c) => c.cmd)).toEqual(["explain_pack_content"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack-authored explain path > pack-authored wins when the AI provider is configured too (no provider call)
+AssertionError: expected undefined to be 'pack' // Object.is equality
+
+- Expected:
+"pack"
+
++ Received:
+undefined
+
+ ❯ src/app/explain-wiring.test.ts:263:56
+    261|     );
+    262|     expect(status.kind).toBe("ready");
+    263|     if (status.kind === "ready") expect(status.source).toBe("pack");
+       |                                                        ^
+    264|     expect(calls.map((c) => c.cmd)).toEqual(["explain_pack_content"]);
+    265|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack-authored explain path > an item the pack does not carry falls through to the unchanged G4 AI path
+AssertionError: expected [ 'explain_settings', 'explain_card' ] to deeply equal [ 'explain_pack_content', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "explain_pack_content",
+    "explain_settings",
+    "explain_card",
+  ]
+
+ ❯ src/app/explain-wiring.test.ts:274:37
+    272|     expect(status.kind).toBe("ready");
+    273|     if (status.kind === "ready") expect(status.source).toBeUndefined();
+    274|     expect(calls.map((c) => c.cmd)).toEqual([
+       |                                     ^
+    275|       "explain_pack_content",
+    276|       "explain_settings",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack-authored explain path > a failing pack resolver falls through to the AI path, never to a dead panel
+AssertionError: expected [ 'explain_settings', 'explain_card' ] to deeply equal [ 'explain_pack_content', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "explain_pack_content",
+    "explain_settings",
+    "explain_card",
+  ]
+
+ ❯ src/app/explain-wiring.test.ts:287:37
+    285|     );
+    286|     expect(status.kind).toBe("ready");
+    287|     expect(calls.map((c) => c.cmd)).toEqual([
+       |                                     ^
+    288|       "explain_pack_content",
+    289|       "explain_settings",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack-authored explain path > a pack item with no authored content at all falls through to the AI path
+AssertionError: expected [ 'explain_settings' ] to deeply equal [ 'explain_pack_content', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "explain_pack_content",
+    "explain_settings",
+  ]
+
+ ❯ src/app/explain-wiring.test.ts:309:37
+    307|     );
+    308|     expect(status.kind).toBe("unavailable");
+    309|     expect(calls.map((c) => c.cmd)).toEqual(["explain_pack_content", "…
+       |                                     ^
+    310|   });
+    311|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack-authored explain path > CONTRACT: the pack path stays inside the explain whitelist and touches no write command
+AssertionError: expected [ 'explain_settings' ] to not include 'explain_settings'
+ ❯ src/app/explain-wiring.test.ts:332:43
+    330|       "explain_card",
+    331|     ]) {
+    332|       expect(calls.map((c) => c.cmd)).not.toContain(forbidden);
+       |                                           ^
+    333|     }
+    334|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > wrong answer forward: names the answer, then what the wrong pick belongs to
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:339:18
+    337| describe("EXPLAIN-PACK-001 pack composition (deterministic, pack conte…
+    338|   it("wrong answer forward: names the answer, then what the wrong pick…
+    339|     const text = composePackExplain(
+       |                  ^
+    340|       packContent({
+    341|         surface: "хлеб",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > wrong answer reverse: the surface answer carries its gloss, the pick carries its meaning
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:353:18
+    351|
+    352|   it("wrong answer reverse: the surface answer carries its gloss, the …
+    353|     const text = composePackExplain(
+       |                  ^
+    354|       packContent({
+    355|         surface: "хлеб",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > an unresolved wrong pick is honestly generic, never invented
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:367:18
+    365|
+    366|   it("an unresolved wrong pick is honestly generic, never invented", (…
+    367|     const text = composePackExplain(
+       |                  ^
+    368|       packContent({ surface: "хлеб", gloss: "bread" }),
+    369|       packCtx({ picked: "что-то", correctChoice: "bread" }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > a typed wrong answer never echoes the draft back as a pick
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:375:18
+    373|
+    374|   it("a typed wrong answer never echoes the draft back as a pick", () …
+    375|     const text = composePackExplain(
+       |                  ^
+    376|       packContent({ surface: "хлеб", gloss: "bread" }),
+    377|       packCtx({ picked: "хлéб", correctChoice: "хлеб", typed: true }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > a hidden transcript (listening) never renders any target-side string
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:385:18
+    383|
+    384|   it("a hidden transcript (listening) never renders any target-side st…
+    385|     const text = composePackExplain(
+       |                  ^
+    386|       packContent({
+    387|         kind: "sentence",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > an orthography sound pick is named as a sound, not a meaning
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:400:18
+    398|
+    399|   it("an orthography sound pick is named as a sound, not a meaning", (…
+    400|     const text = composePackExplain(
+       |                  ^
+    401|       packContent({
+    402|         kind: "orthography",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > a contrast wrong pick is a different option here, with no invented phonology
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:414:18
+    412|
+    413|   it("a contrast wrong pick is a different option here, with no invent…
+    414|     const text = composePackExplain(
+       |                  ^
+    415|       packContent({
+    416|         kind: "contrast",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > a correct answer reinforces with the authored explanation or the meaning line
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:428:7
+    426|   it("a correct answer reinforces with the authored explanation or the…
+    427|     expect(
+    428|       composePackExplain(
+       |       ^
+    429|         packContent({ surface: "хлеб", gloss: "bread", explanation: "Х…
+    430|         packCtx({ correct: true, correctChoice: "bread" }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > a letter's mnemonic is the correct-answer reinforcement at letter stage
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:442:18
+    440|
+    441|   it("a letter's mnemonic is the correct-answer reinforcement at lette…
+    442|     const text = composePackExplain(
+       |                  ^
+    443|       packContent({
+    444|         kind: "orthography",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  |node| src/app/explain-wiring.test.ts > EXPLAIN-PACK-001 pack composition (deterministic, pack content only) > ungraded and unknown items compose nothing (the caller falls through)
+TypeError: composePackExplain is not a function
+ ❯ src/app/explain-wiring.test.ts:455:12
+    453|
+    454|   it("ungraded and unknown items compose nothing (the caller falls thr…
+    455|     expect(composePackExplain(packContent({ gloss: "bread" }), packCtx…
+       |            ^
+    456|     expect(composePackExplain(packContent({ known: false }), packCtx()…
+    457|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 11 passed (28)
+   Start at  19:46:11
+   Duration  192ms (transform 53%, tests 28%, import 15%, worker 3%)
+

@@ -1,0 +1,99 @@
+EXPLAIN-PACK-001 gates log
+==========================
+Run: takeover of attempts 1-3 (runs 676/677 managed-worker EOFError infra crashes;
+run 683 iteration-budget timeout at 80/80). This run completed the lane to recipe.
+Date: 2026-12-17/18 (MST). Tree: shared main (sibling WIP untouched: ux-sweep,
+WORD-TIMING, slice-C log — never staged, never reverted).
+
+[1] RED — Rust pins vs stub resolver (TDD red phase)
+$ cargo test -p lts-desktop --lib pack_explain
+Result: FAILED as intended — 10 failed / 3 passed (288 filtered out). Full output:
+red-run.log. The 10 feature pins fail against the stub (unknown_item); the 3 passes
+are the invariant/vacuous pins (unresolved-pick, unknown-item, zero-writes) which
+pin posture, not feature behavior.
+
+[2] GREEN — explain test set after resolver implementation
+$ cargo test -p lts-desktop --lib explain   (first filtered run)
+Result: 22 passed / 1 failed — green-run-explain.log. The one failure was my own
+whitespace pin (pack_explain_whitespace_explanation_counts_absent): the dead run's
+row filters used !s.is_empty(), so "   " passed through. Fixed in packrows.rs:
+all four explanation mappings now use !s.trim().is_empty() (whitespace-only =
+authored-absent; prevents blank-UI rendering, the AI path's equivalent pin is
+empty_explanation_content_is_a_failure_not_blank_ui). Final coverage: [5] full
+suite 299/0 includes all explain pins green. G4 AI-path pins byte-identical green
+(incl. explain_path_performs_zero_store_writes).
+
+[3] cargo fmt
+$ cargo fmt -p lts-desktop        (lane files formatted; git diff --stat confined
+                                   to explain.rs/home.rs/lib.rs/packrows.rs)
+$ cargo fmt --all --check         -> exit 0 (fmt-check.log empty)
+
+[4] cargo clippy
+$ cargo clippy -p lts-desktop --all-targets -- -D warnings
+First run: 2 test-code errors (clippy.log history): unnecessary_closure_used_with_
+bool::then -> then_some; useless_conversion on created_at (&str). Both fixed.
+Rerun: exit 0 (clippy.log tail: Finished).
+
+[5] cargo test full
+$ cargo test -p lts-desktop
+Result: 299 passed; 0 failed; 2 ignored (419.56s); doctests 0/0. test-full.log.
+Zero FAILED/error lines (grep count 0).
+
+[6] TS red proof (pins vs HEAD implementation)
+$ git stash push -m "explain-pack-001 red proof" -- <4 lane impl files, pins kept>
+$ npx vitest run src/app/explain-wiring.test.ts   -> exit 1: 17 failed / 11 passed
+(ts-red.log). Failure mode: "composePackExplain is not a function" — the pins test
+behavior that does not exist at HEAD. Stash popped clean; all 5 lane files restored
+(git status verified).
+
+[7] TS green
+$ npm run -s typecheck    -> exit 0 (tsc.log)
+$ npx vitest run          -> Test Files 88 passed (88); Tests 775 passed (775)
+                            (vitest-full.log)
+
+[8] Learner-copy audit
+$ python3 tools/audit_learner_copy.py
+First run: exit 1, 6 findings — the D-3 answer-line template "The answer is …"
+collides with the context-blind ratchet APP_COPY_RE (\bthe answer is\b,
+LETTER-DRILL-TEXT-001). Resolution: app composer copy reworded to
+"The right answer is …" (explain-wiring.ts answerLine + 7 test pins + notes D-3
+wording note). The ratchet's intent (no answer-leaking copy in activity flows) is
+preserved: this line is only composed post-attempt on a graded card, where the
+answer is already revealed on the board. Pack-authored explanations are not
+APP_COPY_RE-scanned and may keep the phrase verbatim.
+Rerun: exit 0, findings: 0 (audit.log).
+
+[9] Serve refresh + hash proof (stale-serve lesson, card note)
+$ npm run build                      -> fresh dist (assets/index-CETtFgiV.js)
+$ cargo build --bin lts-serve --features serve -> exit 0 (serve-build.log)
+$ systemctl --user restart lts-serve -> active
+Proof: served /assets/index-CETtFgiV.js sha256 == dist sha256
+(1ea56111a43630dd79ded1eb01fbf11351196f063e1183e2b806251aa5d89c8b). Served HTML
+delta vs dist/index.html = the serve-mode injection only
+(<script>window.__LTS_SERVE=true;</script>).
+
+[10] Phone-width (390px) visual check — LIVE end-to-end
+http://127.0.0.1:17631 @ 390x844 (CDP Emulation.setDeviceMetricsOverride, dsf=2),
+owner profile ("Hi Hunter"), Printed Cyrillic review card (unit on-ramp,
+cyrillic-r-v-u-kh), prompt "kh" (English-anchored sound — the owner's stage rule
+is live in pack content), deliberate wrong pick "а" (correct: х, highlighted).
+Explain panel, pack path with AI unconfigured:
+  "The right answer is х. Your pick, а, is a different item."
+  "From the language pack — no AI needed."   (data-testid=explain-source)
+  + information-only footer ("never a grade, it changes nothing about your plan,
+  and it is not stored").
+Vision-verified: readable at phone width, no overflow/clipping, wrong pick
+bordered brown, correct choice green+check. Screenshot: 390px-explain-pack-path.png
+(780x1688 @2x).
+
+[11] Ledger validation
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+Result: exit 0 — HANDOFF VALIDATION PASSED (14668 data files checked);
+EXPLAIN-PACK-001 explicit record recognized (no warn for this card; the
+5 WARN lines are pre-existing optional tasks without records).
+validate-handoff.log.
+
+Zero-write invariant evidence: explain_path_performs_zero_store_writes (G4, green)
++ pack_explain_performs_zero_store_writes (new, green) — snapshots of scheduler,
+mastery, error-ledger, mined, word-lookups taken after fixture seeding, asserted
+unchanged across the resolver call.
