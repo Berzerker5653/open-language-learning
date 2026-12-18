@@ -1,0 +1,58 @@
+CONTENT-SUPPLY-EXPLANATIONS-001 — gates.log (2026-12-17, board t_e0a72ae8)
+Batch: 34 orthography rows (full Cyrillic set) + 50 lexicon rows (on-ramp units 000-009) = 84 rows.
+Base: HEAD 6b6f6da5 (branch main). Pack ru-RU 0.5.7, schema 0.2 — no version bump (additive field).
+
+== 1. langpack validate languages/ru-RU ==
+validate(scaffold): 0 error(s), 0 warning(s) — rc=0
+(pre-existing info only: media_item_without_reading x4026 assets, K-65 record)
+
+== 2. langpack lint languages/ru-RU ==
+lint: 0 error(s), 0 warning(s) — rc=0
+(pre-existing info only: unused_source ru-batch-70ec683-20f994d)
+
+== 3. langpack test languages/ru-RU ==
+test: 0 error(s), 0 warning(s) — rc=0
+
+== 4. cargo test -p lts-langpack ==
+rc=0 — passed=165 failed=0 (includes crates/langpack/tests/explanation.rs schema pins)
+
+== 5. cargo fmt --all --check ==
+rc=0
+
+== 6. cargo clippy --workspace --all-targets -- -D warnings ==
+rc=0
+
+== 7. qa_stories (venv python; system python lacks pymorphy3) ==
+.venv/bin/python tools/qa_stories.py — rc=0 — 20 stories, 0 FAIL: []
+(pre-existing WARN no_stress_marks: 33 content words — not from this batch)
+
+== 8. audit_learner_copy.py (advisory) ==
+LEARNER COPY AUDIT v1.7.0: 73 source files scanned, 91 test files skipped, 1869 pack files scanned
+findings: 0 (explanation copy adds no findings)
+
+== 9. Stage-rule audit ==
+python3 CONTENT-SUPPLY-EXPLANATIONS-001/audit_stage_rule.py — rc=0
+rows audited: 84, errors: 0 — verdict PASS (see stage-rule-audit.md for method + per-item tables)
+Checks: A Cyrillic containment (own surface/symbol + named distractor surfaces only);
+B distractor stage rule (first-teaching unit <= item unit, computed from curriculum/units/*.yaml);
+C length 1-3 sentences; D English sound anchors recorded per orthography item (manual review).
+
+== 10. Byte-integrity proof (touched rows == HEAD + exactly one explanation key) ==
+changed rows: 84 (expected 84), field-mutation errors: 0
+Placement: explanation inserted as sibling of mnemonic (orthography) / glosses (lexicon).
+Untouched rows: byte-identical (line-level passthrough in author-explanations.py).
+
+== 11. Media invariance (no rebake owed — explanation is a text field) ==
+git diff --stat -- languages/ru-RU/media/ : '(empty)'
+Media manifest byte-identical; no audio/media rows touched.
+
+== Commit hygiene ==
+Staged only this lane's paths: the 6 content shards (content commit) + evidence dir,
+state/notes/CONTENT-SUPPLY-EXPLANATIONS-001.md, tasks/ROADMAP.yaml, state/task-state.json,
+tasks/KANBAN.md (ledger commit). Never git add -A. Sibling WIP in the shared tree
+(scripts/ux-live-walk.py, state/evidence/SPLIT-RUST-LIBRS-001/, state/evidence/WORD-TIMING-001/,
+state/evidence/ADVERSARIAL-UX-2026-12-1[56]/) left untouched.
+
+== Posture ==
+No publish, no tag, no version bump (REL-001) — landing authored rows in the repo tree only;
+republish rides the owner-gated ru step (RU-REPUBLISH-057-001 lineage).

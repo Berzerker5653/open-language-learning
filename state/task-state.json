@@ -3,6 +3,17 @@
   "updated": "2026-12-17",
   "active_task": null,
   "tasks": {
+    "CONTENT-SUPPLY-EXPLANATIONS-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-17",
+      "evidence": [
+        "state/evidence/CONTENT-SUPPLY-EXPLANATIONS-001/gates.log",
+        "state/evidence/CONTENT-SUPPLY-EXPLANATIONS-001/stage-rule-audit.md",
+        "state/notes/CONTENT-SUPPLY-EXPLANATIONS-001.md"
+      ],
+      "notes": "CLOSED 2026-12-17 run 1 (board t_e0a72ae8). First pack-explanation batch: 84 rows carry an authored explanation - the full ru-RU Cyrillic orthography set (34) + the complete on-ramp lexicon window units 000-009 (50). Wrong-answer-first copy per docs/PACK_AUTHORING_CONTRACT.md; owner stage rule enforced (English-anchored sounds at alphabet stage, sibling letters by English shape description, distractor surfaces only from the item's own or earlier curriculum units - programmatic audit PASS 84/84, 0 errors). ASCII-only templates with every surface interpolated from pack rows (zero typed Cyrillic); touched rows differ from HEAD by exactly one explanation key (sibling of mnemonic/glosses), untouched rows byte-identical, media manifest untouched (no rebake owed). Gates: langpack validate/lint/test 0/0, cargo test -p lts-langpack 165/0, fmt+clippy rc=0, qa_stories 20/0 FAIL, learner-copy 0 findings. No publish/tag/version bump - rides the owner-gated ru republish. Authoring kit + audit runner committed under state/evidence/CONTENT-SUPPLY-EXPLANATIONS-001/ as the reusable pieces for later batches (remaining ~6K items)."
+    },
     "FIX-RU-STRESS-SUP4-BRUISE-001": {
       "status": "done",
       "attempts": 1,
