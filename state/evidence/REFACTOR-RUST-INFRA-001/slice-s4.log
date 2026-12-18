@@ -1,0 +1,82 @@
+REFACTOR-RUST-INFRA-001 slice S4 — run record (card t_ae3e8cbb, run 685)
+=========================================================================
+Date: 2026-12-17 (MST). Base: aa883e7f. Code: dafa6757 (settings.rs only).
+Tree: shared main; sibling ux-sweep WIP present at start (scripts/
+ux-live-walk.py, state/evidence/ADVERSARIAL-UX-*, WORD-TIMING-001,
+SPLIT-RUST-LIBRS-001/test-workspace-slice-c.log) — untouched, unstaged.
+SIM: pure product-code card (apps/ only) — no sim entry per the card rule.
+
+Change
+------
+settings.rs: read_setting_str/write_setting_str (+bool/device variants)
+collapse the 5 near-identical *_at pairs (microphone_enabled,
+microphone_device, playback_device, romaji_mode, kana_keyboard) onto the
+helpers; the device Null-clearing rule (written twice) now lives once in
+write_setting_device. Private helpers: settings_store (resume+open
+preamble), read_setting_str, read_setting_bool(default),
+write_setting_value (raw), write_setting_str, write_setting_bool.
+Pairs keep exact signatures (lib.rs round-trip test block pins them,
+unedited) + per-key semantics; both error strings byte-identical.
+
+Measurement at base (aa883e7f) — measurement wins over the recipe
+----------------------------------------------------------------------
+Recipe said "6 near-identical *_at pairs and 12 wrapper commands"
+(review-era figures). Re-grep found settings.rs carries 5 pairs + 10
+wrappers. The 6th/12th is the home.rs display-settings pair (composite:
+two keys stress-mode + grammar-labels + computed pack_has_stress, NO
+resume validation) — ruled out by measurement: routing it through the
+helpers would ADD profile validation the path never had (behavior
+change, forbidden by the hard rules). explain.rs settings likewise ruled
+out (composite 4-key struct, URL normalization, &Store signature).
+TS side grepped first (per the card): the 10 command names + arg shapes
+are pinned by apps/desktop/src/app/settings-slice.ts (saveSetting/inv),
+settings-wiring.tsx, walkthrough.tsx, settings.tsx; the journeys harness
+(journeys/harness.tsx:1905) mirrors the kana error string.
+
+Gates (LANE tier + workspace battery)
+-------------------------------------
+1. cargo fmt --all --check: PASS. Base was fmt-clean (verified before
+   editing); post-edit `cargo fmt --all` touched only settings.rs
+   (git status --short -- '*.rs' = M settings.rs), then check PASS.
+2. cargo clippy -p lts-desktop --all-targets -- -D warnings: PASS
+   (exit 0, 0 warnings; -D warnings after the -- separator).
+3. cargo test -p lts-desktop settings_microphone_and_romaji_round_trip:
+   1 passed (round-trips, enum rejections never clobber the stored
+   value, device persistence + clearing, unknown-profile refusals).
+4. cargo test -p lts-desktop --lib settings:: : 1 passed
+   (profile_import_path_must_live_inside_the_data_dir).
+5. cargo test --workspace: detached unit lts-s4-workspace-test-685
+   .service (systemd-run --user; journal is the log; serial only — no
+   other cargo test was running, verified via ps + systemctl before
+   launch). Final: Result=success, ExecMainStatus=0.
+   Tally (parsed from the journal, 67 binary result lines):
+   673 passed / 0 failed / 3 ignored; zero "... FAILED" lines; zero
+   panics. The count reflects cards merged after S3 (S3 recorded
+   662/0/3); the 3 ignores are the pre-existing set (desktop lib:
+   2 ignored, verbatim journal line:
+     "test result: ok. 299 passed; 0 failed; 2 ignored; 0 measured;
+      0 filtered out; finished in 419.27s").
+   Unit started 20:01:37 MST, finished 20:09:20 MST (invocation ID
+   3061b36293764e4bb1660080684baadb).
+6. python3 tools/validate_handoff.py --require-explicit-ledger-records:
+   see the gates.log S4 addendum (run at the close tree).
+
+Duplication tallies (settings.rs, base aa883e7f -> code dafa6757)
+-----------------------------------------------------------------
+- Store::open(data.join("profiles.db")) sites: 13 -> 4. Survivors:
+  settings_store (the one helper) + profile_export_at + profile_import_at
+  + profile_delete_at (not settings-key pairs; out of slice scope).
+- get_setting sites: 5 -> 2 (read_setting_str + read_setting_bool).
+- set_setting sites: 5 -> 1 (write_setting_value).
+- resume_profile_at(data, profile_id)? sites: 12 -> 3 (settings_store +
+  profile_export_at + profile_delete_at).
+- Device Null-clearing rule (Value::Null): 2 -> 1 (write_setting_device).
+- #[tauri::command] wrappers in settings.rs: 14 -> 14 (10 settings +
+  4 profile promises) — the IPC surface is TS-pinned and stays; the
+  dropped duplication is the 10 pair bodies' skeleton.
+- Error strings byte-identical: "romaji-mode must be auto, always, or
+  off" and "kana-keyboard must be off or romaji-kana" — grep -c = 1
+  each at code dafa6757.
+
+Result: slice S4 closed at code dafa6757. Ladder handoff: S5 Ctx::open
+per the resume recipe in state/notes/REFACTOR-RUST-INFRA-001.md.

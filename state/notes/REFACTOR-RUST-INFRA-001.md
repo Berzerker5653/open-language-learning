@@ -20,7 +20,7 @@ were never extracted. The slice ladder, in card order:
 | S1 | `netfetch.rs` + `verify.rs` — one capped-GET-with-redirect-policy helper + one sha256/hex/stream-verify helper (**SECURITY-HYGIENE**) | closed 2026-12-16 (t_3158fdc8) |
 | S2 | `read_jsonl<T: DeserializeOwned>` + typed entry structs; migrate the hand-written `serde_json::Value` extractors (orth_entries first); lenient-parse tests are the spec | closed 2026-12-17 (t_7bb492c0, runs 664-665) |
 | S3 | `cached<T>(cache, root, load)` generalizing `packcache.rs::entry()` (never-cache-failures invariant); migrate the duplicated cache statics; Arc-returning orth/kanji/contrast/story/grammar loaders | closed 2026-12-17 (t_f992f160, run 673) |
-| S4 | `read_setting_str`/`write_setting_str` (+bool/device variants) collapsing the `*_at` pairs and wrapper commands; error strings byte-identical (grep the TS side first) | remaining |
+| S4 | `read_setting_str`/`write_setting_str` (+bool/device variants) collapsing the `*_at` pairs and wrapper commands; error strings byte-identical (grep the TS side first) | closed 2026-12-17 (t_ae3e8cbb, run 685) |
 | S5 | `Ctx::open(data, profile_id)` collapsing the `Store::open` + `current_version` + `active_pack` preamble; both existing error strings kept as defined-once variants | remaining |
 
 Acceptance per slice: the review §2 duplication counts drop to zero for that
@@ -197,9 +197,36 @@ wins and the correction is recorded here):
    `#[derive(Clone)]` for the one consuming caller. Evidence:
    `state/evidence/REFACTOR-RUST-INFRA-001/gates.log` S3 addendum +
    `slice-s3.log`.
-3. **S4** — `read_setting_str`/`write_setting_str` (+bool/device variants)
-   collapsing the 6 near-identical `*_at` pairs and 12 wrapper commands; grep
-   the TS side first and keep error messages byte-identical.
+3. ~~**S4**~~ — `read_setting_str`/`write_setting_str` (+bool/device variants)
+   **DONE 2026-12-17 (t_ae3e8cbb, run 685; code dafa6757).** Measurement
+   corrections (measurement wins, per the rule above): re-grepped at base
+   aa883e7f — the recipe's "6 near-identical `*_at` pairs and 12 wrapper
+   commands" are review-era figures. The settings surface module
+   (settings.rs) carries **5** near-identical pairs (microphone_enabled,
+   microphone_device, playback_device, romaji_mode, kana_keyboard) + **10**
+   wrapper commands; every pair carried the identical skeleton
+   (resume_profile_at + Store::open + get/set_setting + read-back) and the
+   device Null-clearing rule was written twice. The review-era 6th/12th is
+   the home.rs display-settings pair — a composite (two keys + a computed
+   pack_has_stress field, NO resume validation), not "differing only by key
+   string"; ruled out by measurement (routing it through the helpers would
+   ADD profile validation the path never had — a behavior change).
+   explain.rs settings likewise ruled out (composite 4-key struct, URL
+   normalization, &Store signature). Shipped as private helpers in
+   settings.rs: `settings_store` (the preamble), `read_setting_str`,
+   `read_setting_bool(default)`, `write_setting_value` (raw),
+   `write_setting_str`, `write_setting_bool`, `write_setting_device` (trim
+   + the Null-clearing rule, now written once). The 5 pairs keep their
+   exact signatures (the lib.rs round-trip test block pins them, green
+   unedited) and per-key semantics (enum validated BEFORE the write,
+   filtered enum + default on read, read-back); both error strings
+   byte-identical. After-state (settings.rs): Store::open sites 13 -> 4
+   (helper + export/import/delete non-pairs), get_setting 5 -> 2,
+   set_setting 5 -> 1, resume sites 12 -> 3, Null rule 2 -> 1; the 10
+   tauri wrappers stay (TS-pinned IPC surface — TS grepped first:
+   settings-slice.ts / settings-wiring.tsx / walkthrough.tsx / settings.tsx
+   pin the command names + arg shapes, journeys/harness.tsx mirrors the
+   kana error string). Evidence: gates.log S4 addendum + slice-s4.log.
 4. **S5** — `Ctx::open(data, profile_id) -> {store, pack_id, version,
    pack_root}` collapsing the `Store::open` + `current_version` +
    `active_pack` preamble; keep BOTH existing error strings ('pack not
