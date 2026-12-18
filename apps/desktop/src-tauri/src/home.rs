@@ -77,6 +77,11 @@ pub(crate) struct LexEntry {
     /// candidate list is assembled from these, never from a baked-in
     /// word table in the engine.
     pub(crate) alt_forms: Vec<String>,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: the pack's authored
+    /// explanation for this entry, when it carries one. Additive and
+    /// optional — the serialized shape is unchanged when absent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) explanation: Option<String>,
 }
 
 /// K-44: one variable part of a phrase, as declared by the pack.
@@ -222,6 +227,9 @@ pub(crate) struct OrthEntry {
     /// symbol ("False friend: looks like your В…" / "Friendly letter:…").
     /// Text-only: shown in the lesson encounter panel, never audio-consumed.
     pub(crate) mnemonic: Option<String>,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: authored explanation,
+    /// sibling of `mnemonic` (empty counts as absent).
+    pub(crate) explanation: Option<String>,
 }
 
 /// Parse an installed pack's `orthography/*.jsonl` units. A pack
@@ -352,6 +360,9 @@ pub(crate) struct KanjiEntry {
     pub(crate) readings: Vec<String>,
     pub(crate) radicals: Vec<String>,
     pub(crate) mnemonic: Option<String>,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: authored explanation,
+    /// sibling of `mnemonic` (empty counts as absent).
+    pub(crate) explanation: Option<String>,
     pub(crate) status: String,
 }
 

@@ -8,7 +8,9 @@
 //! supplies paths), and an honest privacy notice (docs/08).
 
 mod explain;
-use explain::{explain_card, explain_settings, set_explain_consent, set_explain_settings};
+use explain::{
+    explain_card, explain_pack_content, explain_settings, set_explain_consent, set_explain_settings,
+};
 mod home;
 mod models;
 mod netfetch;
@@ -7134,9 +7136,12 @@ pub(crate) struct SentenceEntry {
     pub(crate) gloss: Option<String>,
     pub(crate) cloze_targets: Vec<String>,
     pub(crate) status: String,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: authored explanation for
+    /// the sentence (empty counts as absent).
+    pub(crate) explanation: Option<String>,
 }
 
-fn sentence_entries(
+pub(crate) fn sentence_entries(
     data: &Path,
     pack_id: &str,
     version: &str,
@@ -7626,6 +7631,9 @@ fn story_view_at(data: &Path, profile_id: &str, story_id: &str) -> Result<StoryV
             pos: None,
             readings: Vec::new(),
             alt_forms: Vec::new(),
+            // The proxy is a reading-display view of a sentence row; the
+            // EXPLAIN-PACK-001 resolver reads the sentence family directly.
+            explanation: None,
         };
         let display = reader_display(data, profile_id, &proxy, false);
         // Tap-to-lookup: one entry per covered token span, in sentence
@@ -11279,6 +11287,7 @@ macro_rules! lts_command_table {
             set_explain_settings,
             set_explain_consent,
             explain_card,
+            explain_pack_content,
             get_microphone_enabled,
             set_microphone_enabled,
             get_microphone_device,
@@ -20610,6 +20619,7 @@ transfer_variants:
                 pos: None,
                 readings: Vec::new(),
                 alt_forms: Vec::new(),
+                explanation: None,
             }
         }
         let lex = vec![
@@ -20675,6 +20685,7 @@ transfer_variants:
                 pos: pos.map(String::from),
                 readings: readings.iter().map(|s| s.to_string()).collect(),
                 alt_forms: Vec::new(),
+                explanation: None,
             }
         }
         let lex = vec![
@@ -21923,6 +21934,7 @@ transfer_variants:
             confusable_with: vec![conf.into()],
             forms: vec!["В".into(), "в".into()],
             mnemonic: None,
+            explanation: None,
         };
         let near = [
             mk("test.orth.cyr.n", 1, "H"),
@@ -21956,6 +21968,7 @@ transfer_variants:
             confusable_with: Vec::new(),
             forms: Vec::new(),
             mnemonic: None,
+            explanation: None,
         }];
         assert!(orth_confusable_stagger_violations(&bare.iter().collect::<Vec<_>>(), 4).is_empty());
         let _ = std::fs::remove_dir_all(&td);
@@ -21977,6 +21990,7 @@ transfer_variants:
             confusable_with: conf.into_iter().map(str::to_string).collect(),
             forms: Vec::new(),
             mnemonic: None,
+            explanation: None,
         };
         let entries = [
             mk("k", "К", None, 0),

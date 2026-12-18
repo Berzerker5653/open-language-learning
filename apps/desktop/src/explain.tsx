@@ -90,6 +90,13 @@ export function ExplainView(p: ExplainViewProps) {
       {p.status.kind === "ready" && (
         <div className="card" data-testid="explain-answer">
           <p>{p.status.text}</p>
+          {p.status.source === "pack" && (
+            <p>
+              <small data-testid="explain-source">
+                From the language pack — no AI needed.
+              </small>
+            </p>
+          )}
           <p>
             <small data-testid="explain-info-only">
               This is information only. It is never a grade, it changes nothing about your plan, and
@@ -104,7 +111,7 @@ export function ExplainView(p: ExplainViewProps) {
 
 export interface ExplainPanelProps extends Pick<
   ExplainDeps,
-  "profileId" | "cardText" | "l1" | "l2"
+  "profileId" | "cardText" | "l1" | "l2" | "pack"
 > {
   /** Null bridge (no engine) is honest: pressing Explain reports unavailable. */
   inv: ExplainDeps["inv"] | null;
@@ -123,6 +130,7 @@ export function ExplainPanel(p: ExplainPanelProps) {
     cardText: p.cardText,
     l1: p.l1,
     l2: p.l2,
+    pack: p.pack,
   };
   return (
     <ExplainView

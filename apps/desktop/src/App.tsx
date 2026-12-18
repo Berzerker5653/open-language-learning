@@ -384,6 +384,11 @@ export function App() {
   const [practiceGraded, setPracticeGraded] = useState(false);
   const [practiceCorrect, setPracticeCorrect] = useState(false);
   const [practiceCorrectChoice, setPracticeCorrectChoice] = useState("");
+  // EXPLAIN-PACK-001: the learner's wrong pick (the choice string tapped,
+  // or the typed draft), remembered for the explain panel's wrong-answer
+  // composition. Only ever read on a graded card — the pack path never
+  // runs pre-attempt — and overwritten by every new attempt.
+  const [practicePicked, setPracticePicked] = useState<string | null>(null);
   const [practiceError, setPracticeError] = useState<string | null>(null);
   // R11: the journey the pack authored the item with, and whether the
   // learner has moved past its encounter into the drill.
@@ -1380,12 +1385,18 @@ export function App() {
   }
 
   async function choosePractice(index: number) {
+    // EXPLAIN-PACK-001: remember the tapped choice for the explain panel's
+    // wrong-answer composition (graded cards only; never the answer key).
+    setPracticePicked(practiceTask ? (practiceTask.choices[index] ?? null) : null);
     return runChoosePractice(practiceWiringDeps, index);
   }
 
   // K-12: typed grading. The draft goes native; the expected string was
   // never sent to the UI, so cloze/dictation evidence stays honest.
   async function checkPractice() {
+    // EXPLAIN-PACK-001: the typed draft is the learner's "pick" for the
+    // explain composition (which renders it as an answer, never echoed).
+    setPracticePicked(practiceDraft.trim() === "" ? null : practiceDraft.trim());
     return runCheckPractice(practiceWiringDeps);
   }
 
@@ -2820,7 +2831,13 @@ export function App() {
                   // UI is English (that is what the learner reads), so L1 is
                   // a fact about this build's strings, and L2 is the active
                   // pack's own declared locale — never a guessed constant.
+                  // EXPLAIN-PACK-001: on a graded card the pack context lets
+                  // the panel render the pack's own authored content first
+                  // (offline, no config); ungraded, the G4 AI flow is
+                  // byte-identical. Keyed per card so one card's answer
+                  // never lingers on the next.
                   <ExplainPanel
+                    key={practiceTask.item_id}
                     inv={inv}
                     profileId={profileId}
                     cardText={
@@ -2833,6 +2850,21 @@ export function App() {
                     l2={
                       installed.find((ip) => ip.pack_id === activeIds[0])?.locale ??
                       "your learning language"
+                    }
+                    pack={
+                      practiceGraded
+                        ? {
+                            itemId: practiceTask.item_id,
+                            graded: true,
+                            correct: practiceCorrect,
+                            picked: practiceCorrect ? null : practicePicked,
+                            correctChoice: practiceCorrectChoice,
+                            // The runner's own listening/contrast condition:
+                            // a hidden target never contributes a string.
+                            surfaceHidden: practiceTask.surface == null,
+                            typed: practiceTask.typed === true,
+                          }
+                        : null
                     }
                   />
                 }

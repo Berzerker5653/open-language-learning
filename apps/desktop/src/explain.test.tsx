@@ -50,6 +50,19 @@ describe("G4-EXPLAIN-001 explain view", () => {
     expect(html).not.toContain("verdict");
   });
 
+  it("a pack-sourced answer names its source; an AI answer carries no source line", () => {
+    const pack = render({ status: { kind: "ready", text: "хлеб means bread.", source: "pack" } });
+    expect(pack).toContain("хлеб means bread.");
+    expect(pack).toContain("explain-source");
+    expect(pack).toContain("language pack");
+    // The information-only disclaimer still frames a pack answer identically.
+    expect(pack).toContain("never a grade");
+    // An AI answer renders exactly as before — no source line at all.
+    const ai = render({ status: { kind: "ready", text: "“привет” means hello." } });
+    expect(ai).not.toContain("explain-source");
+    expect(ai).not.toContain("language pack");
+  });
+
   it("unavailable is honest and says the card is unchanged", () => {
     const html = render({
       status: { kind: "unavailable", notice: "AI explanations are off" },

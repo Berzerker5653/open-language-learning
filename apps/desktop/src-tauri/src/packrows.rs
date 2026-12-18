@@ -103,6 +103,12 @@ pub(crate) struct LexRow {
     pub(crate) part_of_speech: Option<String>,
     #[serde(default)]
     pub(crate) status: Option<String>,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: the pack's authored
+    /// explanation for this entry, when it carries one. Absent or empty =
+    /// the pack carries none, and the explain path falls back to the item's
+    /// other authored surfaces (gloss, mnemonic) — it never invents content.
+    #[serde(default)]
+    pub(crate) explanation: Option<String>,
 }
 
 /// The first gloss the pack ships, for label building. The caller applies
@@ -151,6 +157,10 @@ pub(crate) struct OrthRow {
     pub(crate) forms: Vec<OrthFormRow>,
     #[serde(default)]
     pub(crate) mnemonic: Option<String>,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: authored explanation,
+    /// sibling of `mnemonic` (empty counts as absent).
+    #[serde(default)]
+    pub(crate) explanation: Option<String>,
 }
 
 // ---------------------------------------------------------------------------
@@ -174,6 +184,10 @@ pub(crate) struct KanjiRow {
     pub(crate) radicals: Vec<String>,
     #[serde(default)]
     pub(crate) mnemonic: Option<String>,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: authored explanation,
+    /// sibling of `mnemonic` (empty counts as absent).
+    #[serde(default)]
+    pub(crate) explanation: Option<String>,
     #[serde(default)]
     pub(crate) status: Option<String>,
 }
@@ -240,6 +254,10 @@ pub(crate) struct SentenceRow {
     pub(crate) cloze_targets: Vec<String>,
     #[serde(default)]
     pub(crate) status: Option<String>,
+    /// EXPLAIN-PACK-001 / PACK-SPEC-EXPLAIN-001: authored explanation for
+    /// the sentence (empty counts as absent).
+    #[serde(default)]
+    pub(crate) explanation: Option<String>,
 }
 
 /// One `stories/*.yaml` document as the pack declares it (K-13).
@@ -464,6 +482,10 @@ pub(crate) fn lex_entry(row: LexRow) -> Option<LexEntry> {
         pos: row.part_of_speech,
         readings,
         alt_forms,
+        // EXPLAIN-PACK-001: the pack's authored explanation when it carries
+        // one; empty or whitespace-only counts as absent, so the composer
+        // never renders a blank explanation.
+        explanation: row.explanation.filter(|s| !s.trim().is_empty()),
     })
 }
 
@@ -495,6 +517,8 @@ pub(crate) fn orth_entry(row: OrthRow) -> Option<OrthEntry> {
             .filter(|s| !s.is_empty())
             .collect(),
         mnemonic: row.mnemonic.filter(|s| !s.is_empty()),
+        // EXPLAIN-PACK-001: whitespace-only counts as absent.
+        explanation: row.explanation.filter(|s| !s.trim().is_empty()),
         symbol,
     })
 }
@@ -510,6 +534,7 @@ pub(crate) fn kanji_entry(row: KanjiRow) -> Option<KanjiEntry> {
         readings,
         radicals,
         mnemonic,
+        explanation,
         status,
     } = row;
     let id = id?;
@@ -531,6 +556,8 @@ pub(crate) fn kanji_entry(row: KanjiRow) -> Option<KanjiEntry> {
         readings,
         radicals,
         mnemonic: mnemonic.filter(|s| !s.is_empty()),
+        // EXPLAIN-PACK-001: empty or whitespace-only counts as absent.
+        explanation: explanation.filter(|s| !s.trim().is_empty()),
         status,
     })
 }
@@ -593,6 +620,8 @@ pub(crate) fn sentence_entry(row: SentenceRow) -> Option<SentenceEntry> {
         gloss: row.gloss,
         cloze_targets: row.cloze_targets,
         status: row.status.unwrap_or_else(|| "draft".to_string()),
+        // EXPLAIN-PACK-001: empty or whitespace-only counts as absent.
+        explanation: row.explanation.filter(|s| !s.trim().is_empty()),
     })
 }
 
