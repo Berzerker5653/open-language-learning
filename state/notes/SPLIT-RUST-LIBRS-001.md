@@ -416,3 +416,77 @@ PRACTICE-GATE / UX-003 exceed the ~1.5k cap (planner decision pending);
 SPEECH-005 measured-blocked; SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 dropped
 (planner guard). Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-E per the
 two-axis pattern (max one review card per pass).
+
+## Slice F (closed 2026-12-18)
+
+**Board** t_685c7503 (ladder child of parent t_7c204ea5). **Base** 553c0766.
+**Code** 98c35081. **Pick-by-measurement** at base 553c0766.
+
+Candidates re-measured at base 553c0766 (the slice-E-base figures held within
+drift): UNIT-CAPSTONE-001 277 lines / 11 decls (L1788-2064), WRITE-001 229/6,
+K-01 208/16, K-46 157/12, PROGRESS-STATS 143/5, GAME-001 139/6, SPEECH-003
+63/4. K-01 REJECTED on cohesion (16-decl grab-bag: scenario sessions +
+speech/listening audio + media provenance - the PATH-WHATSNEXT rejection
+class); K-46 mixed (device tier + speech-model config + dictation/free-speaking
+checks). UNIT-CAPSTONE-001 is the largest still-clean COHESIVE candidate: all
+11 decls are the section-capstone review concept (band_key's doc ties it to
+the capstone section-key contract; its only cross-section consumer is
+pathview.rs).
+
+INTERTWINEMENT measured, not assumed: the post-E note's claim that
+unit_path_at calls capstone_passed/capstone_attempted_unpassed "from the
+UNIT-CAPSTONE range" is stale - those two are lts_storage::Store methods
+(receiver calls in pathview.rs), NOT in the range. The real cross-boundary
+surface into the range is band_key (pathview L278/L334) + capstone_pool
+(pathview L342): both gain the pub(crate) prefix and resolve at the crate root
+through the `pub(crate) use capstone::*;` glob re-export (the slice-B/C/D
+mechanism: settings.rs pack_goals / home.rs lexicon_entries reach pathview.rs
+the same way). "Move as one family" is moot - PATH-VIEW already carved
+(slice E).
+
+**Move**: capstone.rs (293 lines wc -l) = the whole UNIT-CAPSTONE-001 banner
+range (278 lines: 12-line banner block WITH closing separator + blank + 264
+item lines + trailing blank) behind `mod capstone;` + `pub(crate) use
+capstone::*;`. lib.rs 23,243 -> 22,967 (-278 section +2 glue).
+
+**Purity**: ZERO hard blockers. Per-item prefix set (slice-F deviation from
+slice E's blanket transform): 8 of 11 decls gain the pub(crate) prefix -
+band_key + capstone_pool (pathview.rs sibling consumption), capstone_passes +
+capstone_plan_at + capstone_complete_at (lib.rs tests via use super::*),
+capstone_plan + capstone_complete (lts_command_table! resolves them through
+the glob re-export; slice-E unit_path precedent), CapstoneResultView + its 3
+field lines (tests read res.items/res.correct/res.passed; crate root is an
+ANCESTOR of capstone - slice-A/D/E precedent: visibility is not a signature).
+capstone_select + CAPSTONE_ITEM_CAP + CAPSTONE_ITEM_SECONDS are consumed ONLY
+inside the moved section: byte-identical, NO prefix. Everything else the moved
+code references: crate-root private items reachable from a descendant module
+(PlanView, PlanItemView, PackUnit, pack_units - pathview precedent),
+crate-root-re-exported pub(crate) items (data_dir, fnv1a, lexicon_entries,
+now_secs, orth_entries, pack_goals, rfc3339_utc), the ctx const
+(PACK_NOT_INSTALLED - catalog.rs precedent: `use crate::ctx::...`), external
+crates (lts_storage, lts_langpack, lts_domain, tauri, serde, std). No moved
+signature exceeds the 100-char max_width after the prefix: re-wrap set EMPTY.
+
+**Proof-runner fix over slice E**: verify_pure_move_e.py's carve_range counted
+braces from the decl line - that truncates multi-line signatures (four in this
+section). verify_pure_move_f.py locates the first '{' line and counts from
+there, handles brace-less single-line items (the consts), and ADDS a
+whole-section identity check (transform(base items) == module verbatim)
+stronger than E's per-item-only compare.
+
+**Gates**: fmt clean; cargo check + cargo check --features serve 0 err/0 warn;
+cargo test --workspace 681 passed / 0 failed / 3 ignored across 70 binaries
+(identical to the slice-E baseline; detached unit lts-split-librs-001f-tests);
+serve-walk 1/0 (321 filtered); verify_pure_move_f.py 553c0766 exit 0 (11/11
+decls: 8 prefix-strip + 3 no-prefix byte-identical; whole-section identity;
+lts_command_table! macro 119 lines byte-identical; capstone_plan/
+capstone_complete still listed).
+
+**Next-slice guidance**: remaining mid-size candidates need measurement at
+the next base - WRITE-001 (~229), K-01 (~208, grab-bag: needs decomposition
+or rejection), K-46 (~157, mixed), PROGRESS-STATS (~143), GAME-001 (~139),
+SPEECH-003 (~63). PRACTICE-GATE / UX-003 exceed the ~1.5k cap (cap HOLDS; the
+sub-banner-split question stays open for a future pass); SPEECH-005
+measured-blocked; SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 dropped (planner
+guard). Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-F per the two-axis
+pattern (max one review card per pass).

@@ -1,0 +1,21 @@
+[ok] banner block byte-identical (12 lines)
+[ok] whole-section identity: transform(base 264 item lines) == module verbatim
+[ok] CAPSTONE_ITEM_CAP: byte-identical, NO prefix (internal-only) (1 lines)
+[ok] CAPSTONE_ITEM_SECONDS: byte-identical, NO prefix (internal-only) (1 lines)
+[ok] band_key: byte-identical after prefix strip (6 lines)
+[ok] capstone_pool: byte-identical after prefix strip (24 lines)
+[ok] capstone_select: byte-identical, NO prefix (internal-only) (18 lines)
+[ok] capstone_passes: byte-identical after prefix strip (7 lines)
+[ok] capstone_plan_at: byte-identical after prefix strip (81 lines)
+[ok] capstone_plan: byte-identical after prefix strip (11 lines)
+[ok] CapstoneResultView: byte-identical after prefix strip (5 lines)
+[ok] capstone_complete_at: byte-identical after prefix strip (48 lines)
+[ok] capstone_complete: byte-identical after prefix strip (12 lines)
+[ok] re-wrap set matches expectation (empty)
+[ok] lib.rs removal exactness: head == base - 278-line carve + 2 glue lines
+[ok] lts_command_table! macro definition byte-identical (119 lines)
+[ok] carved command 'capstone_plan' still listed in lts_command_table!
+[ok] carved command 'capstone_complete' still listed in lts_command_table!
+[ok] sanity: carved defs gone, neighbors intact, glue present
+
+PROOF PASSED: slice-F carve is a pure move (base 553c0766).
