@@ -1,0 +1,174 @@
+REVIEW-SPLIT-RUST-LIBRS-001-E - verify.log
+Reviewer: hermes-default (board lts, card t_90170e08). Date: 2026-12-18.
+Subject: code fd33a402 (proof base ab44550b = fd33a402^, verified with git rev-parse),
+ledger close b4bfde40 (direct child of the code commit).
+Provenance: all probes in scratch worktree /home/hunter/.hermes/cache/scratch/wt-review-librs-e
+(git worktree add --detach at b4bfde40). apps/ tree proven identical between the code and
+ledger commits before probing: git diff --stat fd33a402 b4bfde40 -- apps/ -> empty.
+Live tree untouched by probes; sibling WIP untouched (committed versions read via git show only).
+Reviewer proof script: state/evidence/REVIEW-SPLIT-RUST-LIBRS-001-E/review_verify_e.py
+(different algorithm family from the lane runner and REVIEW-D - see verdicts.md §1).
+Re-run recipe: recreate the worktree (git worktree add --detach <path> b4bfde40), then
+python3 review_verify_e.py (exit 0 = REVIEWER PROOF PASSED).
+Re-runs at the ledger close: cargo fmt --all --check exit 0 (clean);
+python3 tools/validate_handoff.py --require-explicit-ledger-records exit 0
+(HANDOFF VALIDATION PASSED, 7737 data files; WARNs = pre-existing optional-task/scope class).
+
+== REVIEWER PROOF OUTPUT (review_verify_e.py, exit 0) ===== BLOCK 0: commit identity, scope, line arithmetic ===
+[PASS] code commit subject verified (git show)
+[PASS] proof base ab44550b == fd33a402^ (git rev-parse)
+[PASS] ledger close b4bfde40 is a direct child of code fd33a402
+[PASS] code commit touches exactly 2 files (lib.rs, pathview.rs) — no other product code
+[PASS] numstat: lib.rs +2/-384, pathview.rs +399/-0 (401 ins / 384 del)
+[PASS] apps/ tree identical between code and ledger commits (worktree == code bytes)
+[PASS] base lib.rs wc -l == 23,625 (measured 23625)
+[PASS] head lib.rs wc -l == 23,243 (measured 23243)
+[PASS] pathview.rs wc -l == 399 (measured 399)
+[PASS] arithmetic closes: 23,625 - 384 + 2 = 23,243
+
+=== BLOCK 1: banner-range discovery (base, title-based, no hardcoded lines) ===
+[PASS] PATH-VIEW-001 banner title found in base
+[PASS] banner opening separator at base L1786
+[PASS] blank line between banner and items (base L1797)
+[PASS] UNIT-CAPSTONE-001 banner separator adjacent after the range (base L2170)
+[PASS] trailing blank at base L2169 (range end)
+[PASS] carved range base L1786-L2169 = 384 lines (contract: L1786-2169 = 384)
+[PASS] range composition: banner 11 + blank 1 + items 371 + trailing blank 1 = 384
+
+=== BLOCK 2: lexer decl inventory (base range + module) ===
+[PASS] base range carries exactly 4 top-level decls: [('UnitPathNodeView', 'struct'), ('unit_kind', 'fn'), ('unit_path', 'fn'), ('unit_path_at', 'fn')]
+[PASS] no stray top-level items in the carved range (exactly the 4 decls)
+[PASS] every non-decl line in the range is blank/comment/attribute (doc + attrs ride with decls)
+[PASS] zero test functions in the carved range (no tests moved)
+[PASS] pathview.rs top level carries the same 4 decls: [('UnitPathNodeView', 'struct'), ('unit_kind', 'fn'), ('unit_path', 'fn'), ('unit_path_at', 'fn')]
+[PASS] pathview.rs header has exactly 3 use items (crate/serde/std), got 3
+
+=== BLOCK 3: per-decl + whole-block identity, prefix-pair enumeration ===
+[PASS] module: blank after banner block
+[PASS] module item region == 371 lines (measured 371)
+[PASS] banner block byte-identical base vs module (11 lines)
+[PASS] structural field detection: 15 field lines in UnitPathNodeView (measured 15)
+[PASS] structural sig detection: 4 signature lines (measured 4)
+[PASS] WHOLE-BLOCK: transform(base item region) == module item region, BYTE-IDENTICAL (371 lines)
+[PASS] every differing line is a sanctioned prefix pair (19 total: 4 sig + 15 field)
+[PASS] prefix pair counts: 4 signature + 15 field (measured 4+15)
+    --- quoted old->new pairs (sanctioned visibility changes; visibility is not a signature) ---
+    [sig] base L1799:
+      old: 'struct UnitPathNodeView {'
+      new: 'pub(crate) struct UnitPathNodeView {'
+    [field] base L1800:
+      old: '    pack_id: String,'
+      new: '    pub(crate) pack_id: String,'
+    [field] base L1801:
+      old: '    unit_id: String,'
+      new: '    pub(crate) unit_id: String,'
+    [field] base L1802:
+      old: '    title: String,'
+      new: '    pub(crate) title: String,'
+    [field] base L1803:
+      old: '    summary: String,'
+      new: '    pub(crate) summary: String,'
+    [field] base L1807:
+      old: '    band: Option<String>,'
+      new: '    pub(crate) band: Option<String>,'
+    [field] base L1812:
+      old: '    kind: String,'
+      new: '    pub(crate) kind: String,'
+    [field] base L1813:
+      old: '    locked: bool,'
+      new: '    pub(crate) locked: bool,'
+    [field] base L1814:
+      old: '    done: bool,'
+      new: '    pub(crate) done: bool,'
+    [field] base L1816:
+      old: '    current: bool,'
+      new: '    pub(crate) current: bool,'
+    [field] base L1821:
+      old: '    review_due: bool,'
+      new: '    pub(crate) review_due: bool,'
+    [field] base L1822:
+      old: '    due_count: usize,'
+      new: '    pub(crate) due_count: usize,'
+    [field] base L1831:
+      old: '    in_progress: bool,'
+      new: '    pub(crate) in_progress: bool,'
+    [field] base L1835:
+      old: '    refs_done: usize,'
+      new: '    pub(crate) refs_done: usize,'
+    [field] base L1836:
+      old: '    refs_total: usize,'
+      new: '    pub(crate) refs_total: usize,'
+    [field] base L1839:
+      old: '    unlock_hint: Option<String>,'
+      new: '    pub(crate) unlock_hint: Option<String>,'
+    [sig] base L1858:
+      old: "fn unit_kind(unit: &PackUnit) -> &'static str {"
+      new: "pub(crate) fn unit_kind(unit: &PackUnit) -> &'static str {"
+    [sig] base L1890:
+      old: 'fn unit_path_at(data: &Path, profile_id: &str) -> Result<Vec<UnitPathNodeView>, String> {'
+      new: 'pub(crate) fn unit_path_at(data: &Path, profile_id: &str) -> Result<Vec<UnitPathNodeView>, String> {'
+    [sig] base L2164:
+      old: 'async fn unit_path(profile_id: String) -> Result<Vec<UnitPathNodeView>, String> {'
+      new: 'pub(crate) async fn unit_path(profile_id: String) -> Result<Vec<UnitPathNodeView>, String> {'
+    [ok] UnitPathNodeView: transform-exact (base 42 lines / module 42 lines)
+    [ok] unit_kind: transform-exact (base 31 lines / module 31 lines)
+    [ok] unit_path: transform-exact (base 5 lines / module 5 lines)
+    [ok] unit_path_at: transform-exact (base 272 lines / module 272 lines)
+[PASS] per-decl: 0 raw-exact, 4 transform-exact, 0 rewraps (lane terminology: 4/4 'byte-identical after prefix strip'; re-wrap set EMPTY == claimed)
+[PASS] longest prefixed signature line == 100 chars (<= 100; rustfmt default max_width, no rustfmt.toml in repo)
+
+=== BLOCK 4: splice reconstruction + difflib opcode classification ===
+[PASS] SPLICE: head lib.rs == base - carved range + 2 glue lines, BYTE-IDENTICAL
+[PASS] mod glue at rustfmt-sorted position (packs < pathview < progress: L24/L25/L26)
+[PASS] use glue at rustfmt-sorted position (packdata < pathview < settings: L34/L35/L36)
+[PASS] difflib: deleted multiset == carved range content (384 lines measured)
+[PASS] difflib: inserted == exactly the 2 glue lines (['mod pathview;', 'pub(crate) use pathview::*;'])
+[PASS] difflib: zero replace opcodes — no residue (7 opcodes total)
+    opcode census: 7 opcodes = 4 equal + 1 delete + 2 insert + 0 replace
+
+=== BLOCK 5: module accounting + use-block wiring ===
+[PASS] module header == 16 lines: 7 doc + 3 use statements (5-line crate block + serde + std) + 2 blanks
+[PASS] module accounting closes: 16 header + 11 banner + 1 blank + 371 items = 399 (zero unexplained lines)
+[PASS] all 14 crate imports in the pathview use block resolve at the head crate root (literal decl/re-export, or pub(crate) module item via glob/named re-export)
+[PASS] external-crate items referenced by the moved code are present in the module (header + items)
+
+=== BLOCK 6: command table + registration wiring ===
+[PASS] lts_command_table! macro definition byte-identical base vs head (119 lines)
+[PASS] macro span line count == 119 (measured 119)
+[PASS] 'unit_path' listed in lts_command_table! base AND head (registration order preserved via untouched macro)
+[PASS] #[tauri::command] conservation: base 81 == head lib 80 + pathview 1
+[PASS] unit_path's #[tauri::command] attribute sits directly above the moved decl
+[PASS] glue present exactly once each: 'mod pathview;' + 'pub(crate) use pathview::*;'
+[PASS] lib.rs tests-mod 'use super::*' anchor present (module doc-header claim; moved names resolve via the crate-root glob)
+
+=== BLOCK 7: carved defs gone, neighbours intact, test census ===
+[PASS] carved top-level defs gone from head lib.rs (name scan of top-level items)
+[PASS] neighbour-before 'fn home_state' still declared in head lib.rs
+[PASS] neighbour-after UNIT-CAPSTONE-001 banner intact in head lib.rs
+[PASS] removal point joined cleanly: home_state '}' + blank + UNIT-CAPSTONE banner separator
+[PASS] test census: base 197 == head lib 197 + pathview 0 (zero tests moved)
+[PASS] census count matches the lineage figure 197 (measured 197)
+
+=== BLOCK 8: banked evidence reconciliation at the ledger close ===
+[PASS] lane proof re-run at ab44550b exit 0 (worktree renamed copy)
+[PASS] lane proof re-run output BYTE-IDENTICAL to banked slice-e.log
+[PASS] workspace battery: 681 passed / 0 failed / 3 ignored across 70 binaries (gates.log claim 681/0; KANBAN claim 681/0/3-ignored)
+[PASS] workspace log has WORKSPACE_EXIT=0 terminator
+[PASS] workspace log has no FAILED/panicked lines
+[PASS] serve-walk: every_serve_command_name_resolves_through_the_wiring ok + SERVE_WALK_EXIT=0
+[PASS] gates.log carries the slice-E addendum (six gates)
+[PASS] gates.log append-only at the ledger commit (0 deleted lines)
+[PASS] committed test-workspace-slice-c.log untouched by code+ledger commits (dirty sibling WIP left alone by this review)
+[PASS] task-state: 21 evidence paths, all exist at b4bfde40 (incl. the 6 slice-E paths)
+[PASS] task-state: updated=2026-12-18 + slice-E close record appended to notes
+[PASS] notes carry the 'Slice E (closed 2026-12-18)' contract section
+[PASS] KANBAN split-rust-librs row (committed) records the slice-E close + REVIEW-E stocked (planner-pass commit 968aef2a)
+
+=== BLOCK 9: negative controls (non-vacuity) ===
+[PASS] NC1 DETECTED: string-literal corruption inside a carved decl breaks token identity
+[PASS] NC2 DETECTED: out-of-range lib.rs corruption breaks splice reconstruction
+[PASS] NC3 DETECTED: carved-struct field-line deletion breaks block identity (content + line count)
+
+========================================================================
+RESULT: 72 PASS / 0 FAIL
+REVIEWER PROOF PASSED: slice-E carve independently re-derived (different algorithm; base ab44550b, worktree b4bfde40).
