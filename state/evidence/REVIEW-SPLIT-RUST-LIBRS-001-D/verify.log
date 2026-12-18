@@ -1,0 +1,237 @@
+REVIEW-SPLIT-RUST-LIBRS-001-D - verify.log
+Reviewer: hermes-default (board lts, card t_cf0931be). Date: 2026-12-18.
+Subject: code 4e51ee1a (proof base dfe3897e = 4e51ee1a^, verified with git rev-parse),
+evidence 658a6665, ledger close 6b6f6da5.
+Provenance: all probes in scratch worktree /home/hunter/.hermes/cache/scratch/review-split-d-worktree
+(git worktree add --detach at 6b6f6da5). apps/ tree proven identical between the code and
+ledger commits before probing: git diff --stat 4e51ee1a 6b6f6da5 -- apps/ -> empty.
+Live tree untouched by probes; sibling WIP untouched (committed versions read via git show only).
+
+== S1 LANE PROOF RE-RUN ==
+Command: python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move_d.py dfe3897e
+  (cwd: scratch worktree at 6b6f6da5)
+Exit: 0. Result line: RESULT: PURE MOVE PROVEN.
+Cross-check: diff of the re-run output vs the banked slice-d.log -> EMPTY (byte-identical).
+(The banked log is the immutable record; the re-run output was not re-banked.)
+
+== S2 REVIEWER PROOF FULL OUTPUT (review_verify_d.py, committed beside this record) ==
+Command: python3 review_verify_d.py --worktree <scratch worktree> --base dfe3897e \
+         --code 4e51ee1a --ledger 6b6f6da5 --negctl
+  [PASS] worktree HEAD == ledger commit 6b6f6da5
+  [PASS] apps/ tree at ledger == code commit (empty diff)
+==============================================================================
+BLOCK 0 - line counts (wc -l convention; split = wc + 1)
+==============================================================================
+  base lib.rs: wc=24351 split=24352
+  head lib.rs: wc=23631 split=23632
+  onboarding.rs: wc=438 split=439
+  catalog.rs: wc=322 split=323
+  [PASS] base lib.rs wc == 24,351 (contract)
+  [PASS] head lib.rs wc == 23,631 (contract)
+  [PASS] onboarding.rs wc == 438 (contract)
+  [PASS] catalog.rs wc == 322 (contract)
+==============================================================================
+BLOCK 1 - independent range discovery (banner titles, no hardcoded ranges)
+==============================================================================
+  [PASS] UX-001 banner title found in base
+  [PASS] catalog banner title found in base
+  [PASS] PRACTICE-GATE banner dash found in base
+  [PASS] UX-001 banner is a 3-line dash/title/dash block
+  [PASS] catalog banner is a 3-line dash/title/dash block
+  [PASS] PRACTICE-GATE banner starts with a dash line
+  family 1-based [106..829] = 724 lines
+  UX-001  1-based [106..523] = 418 lines
+  catalog  1-based [524..829] = 306 lines
+  [PASS] family == 724 lines (contract)
+  [PASS] UX-001 range == 418 lines (contract)
+  [PASS] catalog range == 306 lines (contract; slice-d.log prints 305 - display off-by-one, ranges consistent)
+  [PASS] family 0-based [105..829) == 1-based L106-829 (contract)
+==============================================================================
+BLOCK 2 - base-range declaration inventory (depth-based scanner)
+==============================================================================
+  decls=39 kinds={'struct': 6, 'fn': 30, 'static': 2, 'const': 1}
+  onboarding side: 18 decls {'struct': 4, 'fn': 12, 'static': 1, 'const': 1}
+  catalog side:    21 decls {'struct': 2, 'fn': 18, 'static': 1}
+  [PASS] 39 top-level decls in family range
+  [PASS] onboarding side: 18 decls, kinds == contract (12fn+4struct+1static+1const)
+  [PASS] catalog side: 21 decls, kinds == contract (18fn+2struct+1static)
+  [PASS] no non-decl, non-blank, non-comment top-level items in range
+  comment blocks in range: 23 (expect 2 banner blocks + doc-comments absorbed by scanner: see BLOCK 5)
+  [PASS] zero test functions in family range (contract)
+==============================================================================
+BLOCK 3 - per-declaration identity (raw -> transform -> token stream)
+==============================================================================
+  PrivacyNotice               onb    5 ->   5  prefix-transform-exact
+  privacy_notice              onb   25 ->  25  prefix-transform-exact
+  PackCandidate               onb   10 ->  10  prefix-transform-exact
+  manifest_display_name       onb   11 ->  11  prefix-transform-exact
+  BUNDLED_PACKS               onb    1 ->   1  prefix-transform-exact
+  manifest_rtl                onb   11 ->  11  prefix-transform-exact
+  DEV_PACK_CANDIDATES         onb   24 ->  24  prefix-transform-exact
+  BundledPacksSidecar         onb    5 ->   5  prefix-transform-exact
+  BundledPackEntry            onb    6 ->   6  prefix-transform-exact
+  bundled_packs_at            onb   80 ->  80  prefix-transform-exact
+  available_packs_at          onb   27 ->  27  prefix-transform-exact
+  available_packs             onb    5 ->   5  prefix-transform-exact
+  resolve_data_dir            onb   35 ->  38  rewrap-token-identical
+  data_dir                    onb   10 ->  10  prefix-transform-exact
+  install_bundled_pack_report onb   54 ->  54  prefix-transform-exact
+  warm_pack                   onb   10 ->  10  prefix-transform-exact
+  warm_installed              onb    5 ->   5  prefix-transform-exact
+  install_pack                onb   11 ->  14  rewrap-token-identical
+  CatalogResponse             cat    5 ->   5  prefix-transform-exact
+  catalog_packs               cat   13 ->  13  prefix-transform-exact
+  INSTALL_CANCEL              cat    5 ->   5  prefix-transform-exact
+  install_cancel_registry     cat    5 ->   5  prefix-transform-exact
+  cancel_pack_install         cat   14 ->  14  prefix-transform-exact
+  install_catalog_pack        cat   24 ->  24  prefix-transform-exact
+  import_pack                 cat   11 ->  11  prefix-transform-exact
+  installed_packs             cat    4 ->   4  prefix-transform-exact
+  active_pack                 cat    4 ->   4  prefix-transform-exact
+  switch_pack                 cat    4 ->   4  prefix-transform-exact
+  ProfileInfo                 cat   15 ->  15  prefix-transform-exact
+  create_local_profile        cat   15 ->  15  prefix-transform-exact
+  create_profile              cat    4 ->   4  prefix-transform-exact
+  list_profiles_at            cat   47 ->  47  prefix-transform-exact
+  pack_entry_band             cat   20 ->  20  prefix-transform-exact
+  set_profile_hidden          cat    8 ->   8  prefix-transform-exact
+  resume_profile_at           cat   18 ->  18  prefix-transform-exact
+  list_profiles               cat    4 ->   4  prefix-transform-exact
+  resume_profile              cat    4 ->   4  prefix-transform-exact
+  finish_onboarding           cat   22 ->  22  prefix-transform-exact
+  complete_onboarding         cat    8 ->   8  prefix-transform-exact
+  raw-exact=0 prefix-transform-exact=37 rewrap=2 mismatch=0
+  [PASS] no declaration mismatches: []
+  [PASS] rewrap set == claimed {resolve_data_dir, install_pack} exactly: ['install_pack', 'resolve_data_dir']
+  rewrap justification: install_pack prefixed signature = 107 chars (> 100 rustfmt max_width: True)
+  [PASS] rewrap install_pack prefixed sig > 100 chars (justification measured)
+  rewrap justification: resolve_data_dir prefixed signature = 103 chars (> 100 rustfmt max_width: True)
+  [PASS] rewrap resolve_data_dir prefixed sig > 100 chars (justification measured)
+  [PASS] 37 decls byte-ident modulo the pub(crate) transform
+  [PASS] onboarding decl order preserved
+  [PASS] catalog decl order preserved
+==============================================================================
+BLOCK 4 - lib.rs removal exactness (splice reconstruction + difflib)
+==============================================================================
+  [PASS] glue anchors found in base
+  [PASS] all glue anchors sit before the family range
+  [PASS] splice reconstruction (base - family + 4 glue) == head lib.rs byte-for-byte
+  [PASS] difflib total deleted == 724 (got 724)
+  [PASS] difflib total inserted == 4 glue lines (got 4)
+  [PASS] inserted lines == exactly the 4 glue lines
+  [PASS] deleted content multiset == family range content
+  opcodes: 11 total; deletes=724 inserts=4
+==============================================================================
+BLOCK 5 - banner identity + full module-file reconstruction
+==============================================================================
+  [PASS] UX-001 banner block byte-identical in onboarding.rs
+  [PASS] catalog banner block byte-identical in catalog.rs
+  onboarding.rs: header=15 banner=3 rest=420 base_body=414 transformed_body=414
+  onboarding.rs residue opcodes: rewrap_hunks=2 blank_hunks=0 bad=0
+  catalog.rs: header=17 banner=3 rest=302 base_body=302 transformed_body=302
+  catalog.rs residue: EXACT (byte-ident body)
+  [PASS] onboarding.rs fully accounted: header + banner + transformed base body
+  [PASS] catalog.rs fully accounted: header + banner + transformed base body
+  dropped separator lines (in carved range, in neither module nor head lib):
+    base L523 = ''
+    base L829 = ''
+  [PASS] both unaccounted carved lines are blank separators (formatting-only)
+  [PASS] onboarding.rs header use-set contains all expected imports
+  [PASS] onboarding.rs header carries the //! module-doc block (slice-C/home.rs convention)
+  [PASS] catalog.rs header use-set contains all expected imports
+  [PASS] catalog.rs header carries the //! module-doc block (slice-C/home.rs convention)
+==============================================================================
+BLOCK 6 - command table (brace-balance span + token-scanned lists)
+==============================================================================
+  [PASS] command-table span byte-identical base vs head
+  span length: base=170 head=170
+  [PASS] command-table span == 170 lines (contract)
+  [PASS] desktop-only ordered name list equal (n=5)
+  [PASS] desktop-only list == 5 idents
+  [PASS] shared ordered name list equal (n=112)
+  [PASS] shared list == 112 idents
+  [PASS] #[tauri::command] conservation: base 96 == head(lib+modules) 96
+  [PASS] all 15 moved commands carry #[tauri::command] in their module
+==============================================================================
+BLOCK 7 - carved defs gone / neighbours stay / glue anchors
+==============================================================================
+  [PASS] all 39 carved defs gone from head lib.rs
+  [PASS] neighbours stay in head lib.rs
+  [PASS] glue line present: mod catalog;
+  [PASS] glue line present: mod onboarding;
+  [PASS] glue line present: pub(crate) use catalog::*;
+  [PASS] glue line present: pub(crate) use onboarding::*;
+  [PASS] mod catalog; sits immediately before mod explain;
+  [PASS] mod onboarding; sits immediately after mod netfetch;
+  [PASS] glob re-exports in rustfmt-sorted run: catalog, home, onboarding
+==============================================================================
+BLOCK 8 - test census whole-file
+==============================================================================
+  [PASS] test-function census equal base vs head(lib+modules): 197 == 197 (no tests moved, none added)
+==============================================================================
+BLOCK 9 - negative controls (renamed corrupted copies, scratch)
+==============================================================================
+  [PASS] NC1: string corruption applied to privacy_notice
+  NC1 string corruption in carved decl: DETECTED
+  NC2 out-of-range lib corruption: DETECTED
+  NC3 carved-struct field deletion: DETECTED
+  [PASS] all 3 negative controls DETECTED (3/3)
+==============================================================================
+RESULT: REVIEWER PROOF PASSED - slice-D pure move independently proven
+
+== S3 NEGATIVE CONTROLS ==
+Included in the S2 output above: NC1 string-literal corruption inside a carved decl ->
+DETECTED (token-stream mismatch); NC2 out-of-range lib.rs corruption (PRACTICE-GATE banner
+title char) -> DETECTED (splice-reconstruction mismatch); NC3 carved-struct field-line
+deletion -> DETECTED (token-stream mismatch). 3/3 - the proof is not vacuous.
+
+== S4 GATE RE-RUNS AT THE LEDGER COMMIT (scratch worktree at 6b6f6da5) ==
+cargo fmt --all --check: exit 0, no output (clean).
+python3 tools/validate_handoff.py --require-explicit-ledger-records: exit 0. Output tail:
+  WARN task-state: optional task WEB-001 has no explicit ledger record
+  WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+  WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights,
+  calibration quality, build/install/runtime/UX/privacy/security remain unverified
+  HANDOFF VALIDATION PASSED (7737 data files checked)
+cargo check / cargo test NOT re-run by the reviewer (cold target dir; banked battery logs
+reconciled in S6; the byte-identity proof is the stronger guarantee for a pure move).
+
+== S5 GLUE / FMT ==
+Glue anchors verified in S2 BLOCK 7 (mod catalog; before mod explain; mod onboarding; both
+pub(crate) glob re-exports present). cargo fmt --all --check clean at 6b6f6da5 -> the 4 glue
+lines sit at rustfmt-sorted positions.
+
+== S6 BANKED BATTERY RECONCILIATION (committed versions at 6b6f6da5, read via git show) ==
+test-workspace-slice-d.log: 70 'test result: ok' lines; 678 passed / 0 failed / 3 ignored;
+terminator WORKSPACE_EXIT=0 (end 2026-12-17T20:27:11-07:00).
+test-serve-walk-slice-d.log: test serve::tests::every_serve_command_name_resolves_through_the_wiring
+... ok; SERVE_WALK_EXIT=0 (20:27:59).
+gates.log slice-D addendum (L156-174): six gates PASS (fmt; check 0 err/0 warn both feature
+sets; workspace 678/0/3 over 70 binaries via detached serial unit; serve-walk; proof exit 0;
+validate_handoff exit 0) + run hygiene (first carve pass banner-separator off-by-one found+fixed,
+banner bytes diff-verified vs base; catalog import plan missed data_dir -> 11 E0425s caught by
+cargo check, fixed before commit; battery-vs-re-carve timing resolved: lts_desktop-15d75b339ce35b9d
+linked 20:19:58, before the re-carve window 20:20:04-08; final tree == battery-start tree
+diff-verified) + REVIEW-C OBS-1 disposition.
+gates.log append-only check: git diff 658a6665^ 658a6665 -- gates.log -> 0 deleted lines.
+test-workspace-slice-c.log (committed version, REVIEW-C OBS-1 context): truncated run - ends
+mid-test ('running for over 60 seconds' lines, no WORKSPACE_EXIT terminator); left untouched
+as sibling WIP per the review card.
+
+== S7 LEDGER HYGIENE ==
+task-state.json at 6b6f6da5: SPLIT-RUST-LIBRS-001 status=done; evidence list 15 paths, all 15
+exist at the close commit (verified individually).
+tasks/KANBAN.md at 6b6f6da5: split-rust-librs row updated with the slice-D close +
+'Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-D'.
+state/notes/SPLIT-RUST-LIBRS-001.md: 'Slice D (closed 2026-12-17)' section present (updated in
+the ledger close commit 6b6f6da5, +116 lines).
+
+== S8 CLAIM-VS-ARTIFACT CROSS-CHECK ==
+Every quantitative claim in the lane card, commit messages, notes S-Slice D, gates.log
+addendum, and KANBAN row matched measurement: 724/418/306, 39/18/21 decls + kinds, 438/322
+module lines, 24,351->23,631, 37 transform-exact + 2 rewraps (set == claimed), 170-line
+command span, 5/112 name lists, 96 #[tauri::command], 197 tests, 678/0/3 over 70 binaries,
+serve-walk 1 passed. Single discrepancy: DEF-1 (slice-d.log line 7 catalog count 305 vs the
+correct inclusive 306; root cause verify_pure_move_d.py L379; FIX card t_14bdd553).
+
+== END ==
