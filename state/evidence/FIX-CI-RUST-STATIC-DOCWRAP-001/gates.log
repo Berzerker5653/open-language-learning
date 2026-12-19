@@ -1,0 +1,67 @@
+FIX-CI-RUST-STATIC-DOCWRAP-001 — gates log
+Board card t_3f399212 (board lts), worker run 1, 2026-12-19.
+Base f71b770c; code commit 95c18446 (fix, apps/desktop/src-tauri/src/writing.rs only).
+
+== 1. Base reproduction (premise verified at f71b770c) ==
+
+Command: cargo clippy -p lts-desktop --all-targets --no-default-features -- -D warnings
+Exit: 101 (log: scratch clippy-base-repro.log, excerpt below)
+4 errors, all 'doc list item without indentation', at the card-named locations:
+
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/writing.rs:6:5
+  |
+6 | //! (the writing_task signature is re-wrapped by rustfmt: the prefix pushes it
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/writing.rs:7:5
+  |
+7 | //! past the 100-char max_width). lib.rs keeps `mod writing;` + a pub(crate)
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/writing.rs:8:5
+  |
+8 | //! re-export so every bare reference and the tests-mod `use super::*` resolve
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/writing.rs:9:5
+  |
+9 | //! unchanged.
+
+error: could not compile `lts-desktop` (lib) due to 4 previous errors
+error: could not compile `lts-desktop` (lib test) due to 4 previous errors
+
+cargo fmt --all --check at base: FMT_EXIT=0 (matches CI: step 8 green, step 9 red).
+
+== 2. Fix ==
+
+Two-line re-wrap of the module-header doc comment (git show 95c18446):
+line 5 now ends '... Pure move -' and line 6 starts 'only the ...', so no
+doc-comment line starts with '- ' and rustdoc no longer parses a list item
+whose lazy continuations (old lines 6-9) trip doc_lazy_continuation.
+Zero content change; 2 insertions(+), 2 deletions(-); nothing outside
+writing.rs; no #[allow] added; lib.rs untouched.
+
+== 3. Post-fix gates (this tree, at 95c18446) ==
+
+- cargo fmt --all --check: FMT_EXIT=0
+- The exact failing CI step, cargo clippy --workspace --all-targets
+  --no-default-features -- -D warnings: CLIPPY_EXIT=0
+  (Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.26s; grep -cE '^(error|warning)' over the full log = 0)
+- LANE-tier scoped runtime, cargo test -p lts-desktop --lib writing:
+  test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 296 filtered out; finished in 183.69s
+
+== 4. Board-collision check (card-named) ==
+
+Board read before editing (kanban.db, read-only): slice-G card t_5f660326
+status done; no REVIEW-SPLIT-RUST-LIBRS-001-G card exists yet; no
+running/ready card touches writing.rs. No collision, no hotspot comment owed.
+
+== 5. validate_handoff ==
+
+python3 tools/validate_handoff.py --require-explicit-ledger-records
+at the ledger tree: VALIDATE_EXIT=0 - HANDOFF VALIDATION PASSED (14671 data
+files checked). WARN lines enumerate optional tasks unrelated to this card
+(PLAT-002, ADV-001, WEB-001, STORY-LISTEN-001 - this change adds/removes no
+records for them; exit 0 is the gate).
+
+== 6. Push + CI watch ==
+
+(PLACEHOLDER-CI)

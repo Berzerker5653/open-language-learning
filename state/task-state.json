@@ -5704,9 +5704,19 @@
         "state/evidence/FIX-CI-REDS-2026-12-19-001/gates.log",
         "state/notes/FIX-CI-REDS-2026-12-19-001.md"
       ]
+    },
+    "FIX-CI-RUST-STATIC-DOCWRAP-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-19",
+      "notes": "CLOSED 2026-12-19 (worker run 1, board t_3f399212). Repaired the rust-static clippy red on origin/main: the writing.rs module header (SPLIT-RUST-LIBRS-001 slice-G carve-out) had line 6 starting with '- ', which rustdoc parses as a Markdown list item, making lines 6-9 unindented lazy continuations - exactly 4 clippy::doc_lazy_continuation errors (writing.rs 6:5, 7:5, 8:5, 9:5; lib + lib test targets) under cargo clippy --workspace --all-targets --no-default-features -- -D warnings (CI run 50474454240 @ 1ba4be63, first run carrying slice-G b2fd4f7b). Premise verified at base f71b770c: scoped repro exit 101, same 4 locations; fmt green at base. Fix: moved the line break so 'Pure move -' ends line 5 and no doc-comment line starts with '- ' - two-line re-wrap, zero content change, no #[allow], gate untouched, nothing outside writing.rs (lib.rs untouched). Board collision check before editing: slice-G t_5f660326 done, no REVIEW-SPLIT-RUST-LIBRS-001-G card on the board, no collision. Gates: base repro 4 errors exit 101 + fmt exit 0 -> post-fix fmt exit 0, exact CI step exit 0 (0 errors/warnings, Finished 6.26s), cargo test -p lts-desktop --lib writing 8 passed 0 failed (296 filtered out, 183.69s). Commits: code 95c18446, ledger per git log. Push + CI watch addendum in gates.log after the watch.",
+      "evidence": [
+        "state/evidence/FIX-CI-RUST-STATIC-DOCWRAP-001/gates.log",
+        "state/notes/FIX-CI-RUST-STATIC-DOCWRAP-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-19T03:07:05-07:00"
+  "updated_at": "2026-12-19T03:30:44-07:00"
 }
