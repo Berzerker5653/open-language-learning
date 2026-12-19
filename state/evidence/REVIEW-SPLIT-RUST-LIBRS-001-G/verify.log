@@ -1,0 +1,183 @@
+REVIEW-SPLIT-RUST-LIBRS-001-G - verify.log
+Reviewer: hermes-default (board lts, review card t_25a0637d). Date: 2026-12-19.
+Subject: code b2fd4f7b "refactor(desktop): SPLIT-RUST-LIBRS-001 slice G - carve
+WRITE-001 production-writing section into writing.rs" (subject verified verbatim
+with git show; the commit uses the em-dash form, matching the ladder commit
+style). Proof base: ec86b15e (= b2fd4f7b^, verified with git rev-parse).
+Ledger close: 3a1180f4 (direct child of the code commit; apps/ diff code..ledger
+empty - verified).
+Provenance: all probes ran in scratch worktree
+/home/hunter/.hermes/cache/scratch/wt-review-librs-g (git worktree add --detach
+at 3a1180f4). The reviewer proof read git objects only; the lane proof was re-run
+from a RENAMED copy (sed REPO -> worktree); cargo fmt + validate_handoff ran in
+the worktree. The live tree was never modified by probes; sibling WIP untouched
+(tree clean at run start). The reviewer fixed NO code.
+
+================================================================================
+SECTION 1 - reviewer proof (review_verify_g.py, different algorithm family:
+  lexer-first decl discovery + depth-0 blank-line tiling + patch-derived
+  splice + sig-line-relative per-decl compare + derived rewrap arithmetic +
+  difflib opcode classification + string-aware macro balance + conservation)
+  command: python3 review_verify_g.py
+  exit 0 = proven; 77 PASS / 0 FAIL
+================================================================================
+== 1. graph facts ==
+[PASS] code parent == proof base
+[PASS] ledger close parent == code
+[PASS] apps/ identical code..close
+[PASS] lib.rs wc base == 22,967 — 22967
+[PASS] lib.rs wc head == 22,739 — 22739
+[PASS] writing.rs wc == 248 — 248
+[PASS] arithmetic 22,967 - 230 + 2 == 22,739
+== 2. section discovery ==
+[PASS] banner shape base (open sep + 2 title lines + close sep)
+[PASS] banner shape module
+[PASS] blank after banner close (base/module)
+[PASS] banner block byte-identical base vs module
+[PASS] next banner located in base — base L4833
+[PASS] base section len == 230 (contract) — measured 230
+[PASS] base trailing line blank (L4832 separates from next banner)
+[PASS] module last line is '}' (EOF, no trailing blank) — '}'
+[PASS] base composition 4+1+224+1 == 230 — items measured 224
+[PASS] module composition closes (4+1+items+0 == section; no EOF blank) — items 226
+[PASS] module section == base section + 2 rewrap - 1 EOF blank — 231 vs 231
+[PASS] module items == base items + 2 (rewrap expansion) — 226 vs 226
+[PASS] 6 blocks discovered base — ['WRITING_CACHE', 'writing_tasks', 'writing_tasks_for_profile', 'build_writing_tasks', 'writing_task', 'writing_submit']
+[PASS] 6 blocks discovered module — ['WRITING_CACHE', 'writing_tasks', 'writing_tasks_for_profile', 'build_writing_tasks', 'writing_task', 'writing_submit']
+[PASS] decl names == contract list (base order) — ['WRITING_CACHE', 'writing_tasks', 'writing_tasks_for_profile', 'build_writing_tasks', 'writing_task', 'writing_submit']
+[PASS] decl order equal base/module — ['WRITING_CACHE', 'writing_tasks', 'writing_tasks_for_profile', 'build_writing_tasks', 'writing_task', 'writing_submit'] vs ['WRITING_CACHE', 'writing_tasks', 'writing_tasks_for_profile', 'build_writing_tasks', 'writing_task', 'writing_submit']
+[PASS] no unnamed blocks
+[PASS] base item region tiled exactly — 219 content + 5 seps == 224
+[PASS] module item region tiled exactly — 221 content + 5 seps == 226
+[PASS] separator counts equal — 5 vs 5
+[PASS] first/last block pin region ends
+== 3. per-decl identity ==
+[PASS] decl WRITING_CACHE: no-prefix raw identity — raw byte-identical
+[PASS] decl writing_tasks: prefixed/rewrap identity — prefix insertion on sig line only
+[PASS] decl writing_tasks_for_profile: no-prefix raw identity — raw byte-identical
+[PASS] decl build_writing_tasks: no-prefix raw identity — raw byte-identical
+[PASS] decl writing_task: prefixed/rewrap identity — sig token-equal modulo rewrap; body byte-identical
+[PASS] decl writing_submit: prefixed/rewrap identity — prefix insertion on sig line only
+[PASS] 6/6 decls proven under the sanctioned transform
+[PASS] rewrap set derived == {writing_task} — {'writing_task'}
+  sanctioned prefix pairs (old -> new):
+    writing_tasks:
+      old: fn writing_tasks(
+      new: pub(crate) fn writing_tasks(
+    writing_task:
+      old: fn writing_task(profile_id: String) -> Result<Option<lts_activity::writing::WritingTask>, String> {
+      new: pub(crate) fn writing_task( / profile_id: String, / ) -> Result<Option<lts_activity::writing::WritingTask>, String> {
+    writing_submit:
+      old: fn writing_submit(
+      new: pub(crate) fn writing_submit(
+== 4. rewrap arithmetic ==
+[PASS] base writing_task sig == 99 chars — measured 99
+[PASS] prefixed sig == 110 chars > 100 max_width
+[PASS] writing_tasks prefixed first line 28 chars <= 100 (contract prose '27' is an off-by-one — OBS) — measured 28
+[PASS] writing_submit prefixed first line 29 chars <= 100 (matches contract prose) — measured 29
+[PASS] no prefixed first-sig line > 100 besides the rewrapped one — []
+== 5. removal arithmetic + splice ==
+[PASS] lib.rs hunks == 3 (2 glue + 1 removal) — 3
+[PASS] deleted lines contiguous in base — L4603..L4832
+[PASS] deleted count == 230 — 230
+[PASS] every deleted line equals base at its number
+[PASS] deleted range == discovered carved section — L4603..L4832 vs L4603..L4832
+[PASS] insertions == exactly the 2 glue lines — ['mod writing;', 'pub(crate) use writing::*;']
+[PASS] splice reconstruction byte-identical to head lib.rs
+[PASS] mod writing; rustfmt-sorted (after mod verify;) — ['mod util;', 'mod verify;', 'mod writing;']
+[PASS] glob re-export rustfmt-sorted (after util) — pub(crate) use util::{dimension_keba / pub(crate) use writing::*;
+[PASS] glue lines present exactly once each
+== 6. whole-section difflib ==
+[PASS] prefix-only replace ops == 2 (writing_tasks, writing_submit) — 2
+[PASS] rewrap ops == 1 (writing_task sig 1->3) — 1
+[PASS] EOF blank-line boundary op == 1 (sanctioned whitespace-only) — 1
+[PASS] RESIDUE EMPTY — 0 groups
+[PASS] line arithmetic: base 230 == 226 equal + 2 prefix + 1 sig + 1 EOF blank — equal 226
+[PASS] line arithmetic: module 231 == 226 equal + 2 prefix + 3 sig — module 231
+== 7. command table ==
+[PASS] macro span base == 119 lines — measured 119
+[PASS] macro span head == 119 lines — measured 119
+[PASS] macro byte-identical base vs head
+[PASS] macro shifted by exactly -228 (glue +2, carve -230) — base L9852 head L9624
+[PASS] macro name lists identical (order included) — 112 names each
+[PASS] writing_task + writing_submit still listed
+== 8. conservation + wiring ==
+[PASS] #[tauri::command] conservation — 78 == 78
+[PASS] test census conservation (0 tests moved) — 197 == 197
+[PASS] zero test attrs inside carved range
+[PASS] all 6 carved defs gone from head lib.rs
+[PASS] neighbor before: retained blank + } close of reference_audio_at
+[PASS] neighbor after: next banner opening separator lands at the splice point — // -----------------------------------------------
+[PASS] fn reference_audio_at still present in head lib
+[PASS] module header == 17 lines (9 doc + blank + 6 use + blank) — measured 17
+[PASS] module accounting closes: header + section == 248 — 17 + 231 = 248
+[PASS] module use-block parsed (crate items) — 16
+[PASS] use-block: every imported name resolves at code commit — []
+== 9. negative controls ==
+[PASS] NC1 string corruption inside prefixed decl DETECTED
+[PASS] NC2 base corruption at hunk context DETECTED
+[PASS] NC3 module section line deletion DETECTED
+
+TOTAL: 77 PASS / 0 FAIL
+
+================================================================================
+SECTION 2 - lane proof re-run (renamed copy lane_rerun_g.py, REPO repointed to
+  the worktree; base ec86b15e)
+  command: python3 lane_rerun_g.py ec86b15e
+  exit 0; runner output BYTE-IDENTICAL to banked slice-g.log (the banked
+  file's 7-line worker-written header excluded; diff clean)
+================================================================================
+[ok] banner block byte-identical (4 lines)
+[ok] whole-section identity: transform(base 224 item lines) == module verbatim (rewrap-aware alignment)
+[ok] WRITING_CACHE: byte-identical, NO prefix (internal-only) (5 lines)
+[ok] writing_tasks: byte-identical after prefix strip (12 lines)
+[ok] writing_tasks_for_profile: byte-identical, NO prefix (internal-only) (10 lines)
+[ok] build_writing_tasks: byte-identical, NO prefix (internal-only) (56 lines)
+[ok] writing_task: body byte-identical + signature modulo rustfmt re-wrap (18 lines; body opens at line 2 base / 4 module)
+[ok] writing_submit: byte-identical after prefix strip (98 lines)
+[ok] re-wrap set matches expectation (['writing_task'])
+[ok] lib.rs removal exactness: head == base - 230-line carve + 2 glue lines
+[ok] lts_command_table! macro definition byte-identical (119 lines)
+[ok] carved command 'writing_task' still listed in lts_command_table!
+[ok] carved command 'writing_submit' still listed in lts_command_table!
+[ok] sanity: carved defs gone, neighbors intact, glue present
+
+PROOF PASSED: slice-G carve is a pure move (base ec86b15e).
+
+================================================================================
+SECTION 3 - reviewer re-runs at ledger close 3a1180f4 (in the worktree)
+  cargo fmt --all --check: exit 0, zero output
+  tools/validate_handoff.py --require-explicit-ledger-records: exit 0
+================================================================================
+cargo fmt --all --check output: (empty; exit 0)
+
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7739 data files checked)
+
+
+================================================================================
+SECTION 4 - banked battery re-counts (from the committed log bytes)
+  test-workspace-slice-g.log: 681 passed / 0 failed / 3 ignored across 70
+  binaries (70 'test result: ok' lines; zero FAILED/panicked lines) +
+  WORKSPACE_EXIT=0
+  test-serve-walk-slice-g.log: every_serve_command_name_resolves_through_the_
+  wiring ... ok; 1 passed / 0 failed / 321 filtered + SERVE_WALK_EXIT=0
+================================================================================
+
+================================================================================
+SECTION 5 - ledger reconciliation at 3a1180f4
+  gates.log append-only proven BYTE-WISE: base/code-commit content (16,842
+  bytes) is a verbatim prefix of ledger-close content (18,275 bytes; 1,433
+  appended = the slice-G GATE 1-6 section)
+  task-state.json: status done; 33 evidence paths, ALL existing at that exact
+  commit (incl. the 6 slice-G paths); active_task null (correct - no active
+  card at close)
+  KANBAN.md: slice-G close row (slice-F row demoted to **Prior** per the ladder
+  convention); notes carry the '## Slice G (closed 2026-12-19)' section
+================================================================================
