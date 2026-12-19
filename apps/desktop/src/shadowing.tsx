@@ -15,6 +15,7 @@ import { LatinText, PackText, usePackTextAttrs } from "@openlang/ui";
 import { shadowTargetsState } from "./speech-readiness";
 import { activeTokenIndex, alignSurfaceTokens, type WordSpan } from "./word-timing";
 import { ErrorAlert } from "./feedback";
+import { AudioNotice } from "./app/route-chrome";
 
 export interface ShadowTarget {
   content_id: string;
@@ -73,11 +74,7 @@ export function ShadowingPanel(p: ShadowingPanelProps) {
         formative practice: nothing is scored or saved.
       </p>
       {p.error && <ErrorAlert message={p.error} />}
-      {p.audioMsg && (
-        <p role="status" className="notice">
-          {p.audioMsg}
-        </p>
-      )}
+      <AudioNotice message={p.audioMsg} />
       {!current ? (
         shadowTargetsState(p.items, p.error) === "error" ? (
           <div>

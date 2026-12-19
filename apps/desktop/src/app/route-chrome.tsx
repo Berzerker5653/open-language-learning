@@ -6,6 +6,11 @@
  * Practice nav tab (folded from the 11-term `route === …` chain). Rendered
  * output stays pinned by the a11y/session-chrome tests and the journeys —
  * nothing here changes what the learner sees.
+ *
+ * ARCH-HOTSPOT-2026-12-19: AudioNotice is now a named re-export of the shared
+ * feedback.tsx NoticeLine — the identical `<p role="status" className="notice">`
+ * expression has one implementation; the audio-semantics name stays stable for
+ * the capture-route call sites.
  */
 
 /** The routes the Practice nav tab lights for. Same membership as the
@@ -25,12 +30,7 @@ export const PRACTICE_MODE_ROUTES = new Set<string>([
 ]);
 
 /** The audio status paragraph the capture routes shared: role=status +
- *  className="notice" pinned; a falsy message renders nothing — the old
- *  `audioMsg &&` guard becomes this check, same output. */
-export function AudioNotice({ message }: { message: string | null }) {
-  return message ? (
-    <p role="status" className="notice">
-      {message}
-    </p>
-  ) : null;
-}
+ *  className="notice" pinned; a falsy message renders nothing — same output
+ *  as the old inline `audioMsg &&` guard. One implementation lives in
+ *  feedback.tsx (NoticeLine); this keeps the audio-semantics name. */
+export { NoticeLine as AudioNotice } from "../feedback";

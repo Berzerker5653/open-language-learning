@@ -18,7 +18,7 @@
  * claim).
  */
 import { PackText, usePackTextAttrs } from "@openlang/ui";
-import { ErrorAlert } from "./feedback";
+import { ErrorAlert, NoticeLine } from "./feedback";
 
 /** Wire mirror of `FormErrorClass` (crates/activity/src/form_errors.rs,
  * kebab-case serde). `other` is the engine's honest fallback and is
@@ -170,11 +170,7 @@ export function ErrorReviewPanel(p: ErrorReviewPanelProps) {
         they never count as mastery evidence.
       </p>
       {p.error && <ErrorAlert message={p.error} />}
-      {p.notice && (
-        <p role="status" className="notice">
-          {p.notice}
-        </p>
-      )}
+      <NoticeLine message={p.notice} />
       {p.review ? (
         <div className="field" data-testid="error-review-card">
           {preRevealContext ? (

@@ -14,7 +14,7 @@ import { EmptyState } from "./empty-state";
 import { useEffect, useRef, useState } from "react";
 import { useKanaIME } from "./kana-ime";
 import type { ImeCandidate } from "./ime-candidates";
-import { ErrorAlert } from "./feedback";
+import { ErrorAlert, NoticeLine } from "./feedback";
 
 /// FEEL-MYWORDS-001: how long the UNDO chip lives after a Remove, per the
 /// target mockup's motion legend ("the UNDO chip fades in after release and
@@ -207,11 +207,7 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
         device; they never count as mastery evidence.
       </p>
       {p.error && <ErrorAlert message={p.error} />}
-      {p.notice && (
-        <p role="status" className="notice">
-          {p.notice}
-        </p>
-      )}
+      <NoticeLine message={p.notice} />
       {p.review ? (
         // FEEL-MYWORDS-001: the review card enters with card-in and the
         // revealed answer rises with fade-up — both FEEL-GLOBAL keyframes.

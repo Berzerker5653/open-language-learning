@@ -21,3 +21,20 @@ export function ErrorAlert({
     </p>
   );
 }
+
+// ARCH-HOTSPOT-2026-12-19: the learner status/notice paragraph
+// (`<p role="status" className="notice">`) was hand-rolled at the remaining
+// inline sites after the 12-15 ErrorAlert pass; route-chrome.tsx's AudioNotice
+// already rendered the identical markup for the capture routes. NoticeLine is
+// the single generic expression of that block (re-exported as AudioNotice for
+// the audio-semantics call sites). Byte-identical rendered markup, falsy
+// message renders nothing — the `{msg && <p>…</p>}` guards it replaced behaved
+// the same for string | null | undefined.
+export function NoticeLine({ message }: { message: string | null | undefined }) {
+  if (!message) return null;
+  return (
+    <p role="status" className="notice">
+      {message}
+    </p>
+  );
+}
