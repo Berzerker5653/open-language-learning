@@ -1936,16 +1936,18 @@
       "title": "Release evidence is measured from the artifact",
       "activity": "idle",
       "summary": "The release-candidate evidence set: platform runtime reports, accessibility and security review, acceptance review, and the desktop gates re-run on a clean clone.",
-      "notes": "Owner decision outstanding; not self-certified by an agent (AGENTS: AI cannot clear a human gate). SEC-001, ACC-001, REVIEW-001 acceptance, ADR acceptance and the O-0x decisions are owner-owned; an agent records measurements and cannot clear them. The next RC re-run of the release gates is an owner-visible action. Update 2026-10-19: the scripted artifact pass (release build, finalized deb, scripted smoke) is recorded under state/evidence/RELEASE-EVIDENCE-001/; the owner's hands-on pass remains open and this task stays blocked on it. Language-pack human-review calls opened 2026-11-26: GitHub issues #3 (ja-JP) and #4 (ru-RU) — the validated/verified tier upgrade is community-sourced from there; it does not gate 1.0 but the release notes must state the tiers honestly.",
+      "notes": "Owner decision outstanding; not self-certified by an agent (AGENTS: AI cannot clear a human gate). SEC-001, ACC-001, REVIEW-001 acceptance, ADR acceptance and the O-0x decisions are owner-owned; an agent records measurements and cannot clear them. The next RC re-run of the release gates is an owner-visible action. Update 2026-10-19: the scripted artifact pass (release build, finalized deb, scripted smoke) is recorded under state/evidence/RELEASE-EVIDENCE-001/; the owner's hands-on pass remains open and this task stays blocked on it. Language-pack human-review calls opened 2026-11-26: GitHub issues #3 (ja-JP) and #4 (ru-RU) — the validated/verified tier upgrade is community-sourced from there; it does not gate 1.0 but the release notes must state the tiers honestly. Update 2026-12-19: owner authorized the thorough-agent-review + short-confirmation-pass split (PLAT-001 and SPECommit... decisions recorded on GitHub issues #5/#6; those cards archived). Machine legs complete at c3206fab: fresh 0.5.0-alpha.1 deb (post-finalize sha256 031df1c8d3ab2e452e2417f399793fb7c7133b154689992f4c72c40db6506fa4), deb-payload boot OK (~4 s), a11y AT-SPI drill PASS (6 views, 0 unnamed, via the designed resume gate), smoke CI-green on this commit (run 50526493374 desktop-smoke success); local fresh-profile smoke runs 2+3 deterministically stall at the scenario leg (run 1 was a preview-refresh-timer single-instance collision — operator error, timer restored) — NOTES card filed for the stall; the owner's real-profile sweep is the definitive scenario/shadowing check. Worksheet: state/evidence/RELEASE-EVIDENCE-001/OWNER-CONFIRMATION-PASS-2026-12-19.md. Awaiting the owner's hands-on verdict; the agent does not clear the gate.",
       "dependencies": [
         "ACC-001",
         "SEC-001"
       ],
       "evidence": [
-        "state/evidence/RELEASE-EVIDENCE-001/ARTIFACT-PASS-2026-10-19.md"
+        "state/evidence/RELEASE-EVIDENCE-001/ARTIFACT-PASS-2026-10-19.md",
+        "state/evidence/RELEASE-EVIDENCE-001/ARTIFACT-PASS-2026-12-19.md",
+        "state/evidence/RELEASE-EVIDENCE-001/OWNER-CONFIRMATION-PASS-2026-12-19.md"
       ],
-      "updated": "2026-10-19",
-      "blocker": "Owner decision outstanding; not self-certified by an agent (AGENTS: AI cannot clear a human gate)."
+      "updated": "2026-12-19",
+      "blocker": "Owner's hands-on confirmation pass outstanding (worksheet prepared 2026-12-19); machine legs complete — see ARTIFACT-PASS-2026-12-19.md. Not self-certified by an agent (AGENTS: AI cannot clear a human gate)."
     },
     "JA-A1-003": {
       "task_id": "JA-A1-003",
