@@ -1,0 +1,28 @@
+=== SPLIT-RUST-LIBRS-001 slice H evidence (proof + line counts + test summary) ===
+Base b7de0c42 (pre-carve). Code 135ca3b5. Pick-by-measurement at base: PROGRESS-STATS (largest still-clean cohesive candidate; K-01 209 grab-bag re-rejected F+G pattern, K-46 158 mixed, K-40 102 structurally split, GAME-001 140 = next candidate, SPEECH-003 64 / WARM-MOMENTS 45 too small).
+Line counts (wc -l): lib.rs 22,739 -> 22,597 (-142 = 144-line carve + 2 glue); stats.rs 158 (new).
+Cargo test --workspace: 681 passed / 0 failed / 3 ignored across 70 binaries (slice-F/G baseline identical; WORKSPACE_EXIT=0; test-workspace-slice-h.log; detached unit lts-split-librs-001h-tests, serial per the forbidden-pattern rule).
+serve-walk (every_serve_command_name_resolves_through_the_wiring): 1 passed / 0 failed / 321 filtered (SERVE_WALK_EXIT=0; test-serve-walk-slice-h.log).
+Re-wrap set EMPTY, measured: max sanctioned prefixed width 93 <= 100; cargo fmt --all produced a zero diff on both files.
+
+--- verify_pure_move_h.py b7de0c42 output ---
+[ok] banner block byte-identical (6 lines)
+[ok] whole-section identity: transform(base 136 item lines) == module verbatim EXACT (rewrap tolerance never exercised)
+[ok] BandRetention: byte-identical after sanctioned prefix strip (9 lines)
+[ok] ActivityDay: byte-identical after sanctioned prefix strip (5 lines)
+[ok] MemoryStats: byte-identical after sanctioned prefix strip (11 lines)
+[ok] memory_stats_at: byte-identical after sanctioned prefix strip (98 lines)
+[ok] memory_stats: byte-identical after sanctioned prefix strip (5 lines)
+[ok] re-wrap measurement: 12 sanctioned prefixed lines (5 decls + 7 fields); max width 93 <= 100; over-width: 0
+[ok] re-wrap set EMPTY as measured (slice-G tolerance machinery retained, never exercised)
+[ok] lib.rs removal exactness: head == base - 144-line carve + 2 glue lines
+[ok] lts_command_table! macro definition byte-identical (119 lines)
+[ok] carved command 'memory_stats' still listed in lts_command_table!
+[ok] sanity: carved defs gone, neighbors intact, glue present
+
+PROOF PASSED: slice-H carve is a pure move (base b7de0c42).
+
+--- negative controls (proof independence) ---
+1. over-prefixed private field (BandRetention.band given pub(crate)): PROOF FAILED, exit 1 (whole-section diff at tb line 4 - the struct-context-aware strip leaves the unsanctioned prefix in place).
+2. missing sanctioned prefix (memory_stats_at decl unprefixed): PROOF FAILED, exit 1 (positive prefix assertion).
+Tree restored byte-identical (diff clean); final proof re-run exit 0 (output banked above).

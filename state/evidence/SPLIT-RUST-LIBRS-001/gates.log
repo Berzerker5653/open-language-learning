@@ -269,3 +269,21 @@ GATE 5  verify_pure_move_g.py ec86b15e .................. exit 0 (PROOF PASSED; 
         re-wrap set in the lineage, forced by the pub(crate) prefix pushing the 99-char signature
         to 110 over the 100-char max_width)
 GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (after the ledger close)
+
+=== SPLIT-RUST-LIBRS-001 slice H (board t_5e926279, 2026-12-19; base b7de0c42, code 135ca3b5) ===
+GATE 1  cargo fmt --all --check ....................... PASS (zero rewrites; the carve output was rustfmt-clean as carved)
+GATE 2  cargo check (default) + cargo check --features serve  0 errors / 0 warnings
+GATE 3  cargo test --workspace (detached systemd-run unit lts-split-librs-001h-tests)
+        681 passed, 0 failed, 3 ignored across 70 binaries (identical to the slice-F/G
+        baseline); WORKSPACE_EXIT=0  (test-workspace-slice-h.log)
+GATE 4  cargo test -p lts-desktop --features serve serve::tests::every_serve_command_name_resolves_through_the_wiring
+        1 passed, 0 failed, 321 filtered; SERVE_WALK_EXIT=0  (test-serve-walk-slice-h.log)
+GATE 5  verify_pure_move_h.py b7de0c42 .................. exit 0 (PROOF PASSED; slice-h.log;
+        5/5 decls byte-identical after the sanctioned 12-line prefix strip (2 fn decls + 3
+        struct decls + 7 field lines); BandRetention.band/.scheduled_items byte-identical
+        NO prefix (built-in negative control); whole-section identity EXACT (136 item lines,
+        rewrap tolerance never exercised); re-wrap set EMPTY (max prefixed width 93 <= 100,
+        cargo fmt --all zero-diff); lib.rs removal exactness -144+2 byte-pinned; command-table
+        119 lines byte-identical; negative controls 2/2 detected (over-prefix + missing-prefix
+        each exit 1), tree restored identical, final proof re-run exit 0)
+GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (after the ledger close)

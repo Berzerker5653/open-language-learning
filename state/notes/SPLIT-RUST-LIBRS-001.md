@@ -574,3 +574,114 @@ sub-banner-split question stays open for a future pass); SPEECH-005 (~1,464)
 measured-blocked; SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 dropped (planner
 guard). Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-G per the two-axis pattern
 (max one review card per pass).
+
+## Slice H — PROGRESS-STATS memory stats strip (board t_5e926279, 2026-12-19)
+
+Base `b7de0c42` (slice-G close + the writing.rs docwrap CI fix + the planner
+morning pass). Code `135ca3b5`. lib.rs measured at 22,739.
+
+### Pick by measurement at this base (re-measured, not the stale ranking)
+
+- PRACTICE-GATE ~1,674 / UX-003 ~3,338: over the ~1.5k cap — cap HOLDS
+  (planner decision 2026-12-18; the sub-banner-split decision stays separate
+  and open). SPEECH-005 ~1,464: measured-blocked (unchanged). K-15 ~773 +
+  K-43: dropped (unchanged).
+- K-01 (209 lines, 15 decls, L8716-8924): REJECTED a third time — grab-bag
+  (scenario-session commands + speech/listening audio + media provenance),
+  rejected at slices F AND G on cohesion; no new structural evidence at this
+  base. K-46 (158 lines, 12 decls, L8989-9146, banner unterminated): REJECTED
+  — mixed concept (device-tier measurement + speech-model/pref config +
+  catalog refresh + dictation/free-speaking checks). K-40 (102 lines):
+  REJECTED — structurally split: its goal-map producers (band_sort_key
+  L2727, goal_map_at L2743, goal_map L2851) live at L2721-2856 AFTER the
+  dropped K-43 section; a contiguous carve would orphan GoalMapView from its
+  producers. SPEECH-003 (64 lines / 4 decls, speech-model family) and
+  WARM-MOMENTS (45 lines / 3 decls): cohesive but too small to matter this
+  slice.
+- **PROGRESS-STATS (144 lines / 5 decls, L2857-3000): PICKED** — the largest
+  still-clean cohesive candidate at this base. GAME-001 (140 lines / 6 decls,
+  L3001-3140): the next candidate (see Next-slice guidance — world_state_at
+  needs a re-wrap).
+
+### Cross-boundary surface (measured at base)
+
+- Tests (lib.rs, stay side) consume `memory_stats_at` directly (2 call sites)
+  and read 7 field lines: MemoryStats.due_today/.est_minutes/.band_retention/
+  .activity_days, BandRetention.retention_pct, ActivityDay.date/.events.
+- `memory_stats` is registered in lts_command_table! (L9671, byte-identical
+  119-line macro) — the #[tauri::command] attribute moves with the section;
+  the bare name resolves through the glob re-export (slice-C/D/F/G precedent).
+- BandRetention.band + BandRetention.scheduled_items are consumed ONLY inside
+  the moved section: byte-identical, NO prefix.
+- External deps of the moved code resolve from stats.rs with ZERO new plumbing:
+  pack_goal_files + band_sort_key (crate root, catalog.rs L14 precedent),
+  PackGoals (packdata.rs re-export), now_secs/rfc3339_utc (util.rs re-export),
+  data_dir (onboarding.rs pub(crate) via the root glob), external crates.
+- 0 hard blockers.
+
+### The move
+
+Entire banner range L2857-3000 (144 lines: 6-line banner WITH closing
+separator + blank + 136 item lines + trailing blank) carved verbatim into
+`stats.rs` (158 lines) behind `mod stats;` + `pub(crate) use stats::*;`.
+lib.rs 22,739 -> 22,597 (-144 +2).
+
+Per-item prefix policy (12 sanctioned prefixed lines; slice-F
+CapstoneResultView field-line precedent — crate root is an ANCESTOR,
+visibility is not a signature):
+- fn decls (2): memory_stats_at (tests), memory_stats (command table).
+- struct decls (3): BandRetention, ActivityDay, MemoryStats (element/return
+  types of the pub(crate) items — private_interfaces — plus their test-read
+  fields).
+- field lines (7): exactly the lines the stay-side tests read.
+- re-wrap set EMPTY, CONFIRMED BY MEASUREMENT: every prefixed line <= 93
+  chars (max_width 100), and `cargo fmt --all` produced a ZERO DIFF on both
+  files (the slice-E predicted-empty pattern; slice G's {writing_task} was
+  the only non-empty set in the lineage so far).
+
+Tests stay in lib.rs per slices F/G precedent (the subject test shares the
+install_reference_pack_with/copy_tree helpers; the moved items reach it via
+`use super::*` + the glob).
+
+### Proof runner
+
+`verify_pure_move_h.py <BASE_SHA>` — INDEPENDENT algorithm from the carve
+script (card requirement): reverse-direction prefix strip taken OFF the module
+lines (struct-context-aware), own banner re-derivation from the base tree,
+byte-pinned head-lib.rs reconstruction, and POSITIVE prefix assertions (a
+missing sanctioned prefix fails too) — the over-prefix direction is the
+built-in negative control (a prefix on BandRetention.band/.scheduled_items
+fails the byte compare). Whole-section compare is EXACT (rewrap set measured
+empty; the slice-G tolerance machinery is retained and asserts it was never
+exercised). Output banked beside the script (slice-h.log). Negative controls
+exercised: an over-prefixed private field (BandRetention.band) and a missing
+sanctioned prefix (memory_stats_at decl) were each detected (exit 1); tree
+restored byte-identical, final proof re-run exit 0.
+
+### Gates
+
+- cargo fmt --all --check: PASS (zero rewrites).
+- cargo check (default) + cargo check --features serve: 0 errors / 0 warnings.
+- cargo test --workspace (detached systemd-run unit lts-split-librs-001h-tests,
+  serial per the forbidden-pattern rule): 681 passed / 0 failed / 3 ignored across 70 binaries (slice-F/G baseline identical; WORKSPACE_EXIT=0).
+- serve-walk every_serve_command_name_resolves_through_the_wiring
+  (test-serve-walk-slice-h.log): 1 passed / 0 failed / 321 filtered (SERVE_WALK_EXIT=0).
+- verify_pure_move_h.py b7de0c42: exit 0 (output banked in slice-h.log).
+- python3 tools/validate_handoff.py --require-explicit-ledger-records: exit 0 (run after the ledger close, slices D-G pattern).
+
+### Next-slice guidance (measured at the slice-H close)
+
+- GAME-001 (140 lines / 6 decls: world_config_at, WorldMissing,
+  WorldEnvironment, world_state, pack_label_index, world_state_at) is the
+  next cohesive candidate. Measured deviation: world_state_at's signature
+  goes 91 -> 102 chars with the pub(crate) prefix — over the 100-char
+  max_width — so the rustfmt re-wrap set would be {world_state_at} (the
+  slice-G pattern: body byte-identical, signature modulo re-wrap; the proof
+  runner's tolerance machinery covers it).
+- SPEECH-003 (64/4) + WARM-MOMENTS (45/3) are cohesive but small: a
+  planner decision is needed on whether the ladder carves small sections or
+  declares mid-size exhaustion after GAME-001.
+- K-01 (209) / K-46 (158) stay rejected unless decomposed; K-40 (102) needs
+  the planner decision on the split concept (goal-map producers after the
+  dropped K-43 section). Cap-held sections unchanged.
+- Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-H per the two-axis pattern.
