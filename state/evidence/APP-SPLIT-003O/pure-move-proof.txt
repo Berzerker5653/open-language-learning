@@ -1,0 +1,22 @@
+base: d9b0292aaa8dc7d9b90b5180e6d5017e23b2458c
+App.tsx lines before (wc -l equivalent): 3097
+App.tsx lines now  (wc -l equivalent): 3071
+handler                 orig  new  exact_modulo_dedent+rewrites  ws_equal
+releaseShadowClip           3    3  True                              True
+openShadowing              11   11  True                              True
+shadowClipUrl              20   20  True                              True
+playShadowModel             9    9  True                              True
+playShadowWord              9    9  True                              True
+moved body lines (orig): 52
+intra-cluster rewrite lines (want 3): 3
+
+shadowClipUrl -> no wrapper (intra-cluster only); old decl gone from App.tsx
+wrapper releaseShadowClip -> runReleaseShadowClip(shadowingWiringDeps);
+wrapper openShadowing -> await runOpenShadowing(shadowingWiringDeps);
+wrapper playShadowModel -> await runPlayShadowModel(shadowingWiringDeps);
+wrapper playShadowWord -> await runPlayShadowWord(shadowingWiringDeps, span);
+engine cmd count accounting off: []
+kept state/helpers missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN
+exit: 0

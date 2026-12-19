@@ -1,0 +1,34 @@
+APP-SPLIT-003O gates log — fifteenth measured pure-move wiring slice of App.tsx
+Worker run on board t_dc6770ea, 2026-12-19. Base: d9b0292aaa8dc7d9b90b5180e6d5017e23b2458c (main, clean tree at start; App.tsx 3097 lines re-measured at the worker base).
+
+== Pick by measurement (mechanical function inventory at the worker base) ==
+Counting convention: non-blank non-comment body statement lines (the 003N convention).
+- shadowing family 49 across 5 decls (releaseShadowClip 3, openShadowing 11, shadowClipUrl 17, playShadowModel 9, playShadowWord 9) — largest still-pure-moveable COHESIVE family; picked.
+- switchLearning 88 — single-handler monolith, deferred by the 003N close ("cohesion must be re-decided"); resets ~40 setters across ten already-extracted families; not a handler family.
+- openMode 32 — single router switch.
+- session-bridge 24 (showSessionBridge 16 + cancelSessionBridge 6 + sessionBridgeLabel 2) — smaller AND already dep-wired into the home-wiring bundle.
+The 003N close's quoted ranking was re-measured, not trusted: at this base the order is identical (shadowing is the next cohesive family), with the settings-slice and ARCH-HOTSPOT lanes landed since 003N accounted for.
+
+== Byte-identity proof (contract artifact, reproducible) ==
+- state/evidence/APP-SPLIT-003O/verify_pure_move.py d9b0292a... -> exit 0, RESULT: PURE MOVE PROVEN.
+  5/5 handlers exact modulo dedent(2) + deps destructure + the three enumerated intra-cluster call rewrites (rewrite count asserted == 3); wrapper delegation exact for all four kept wrappers (openShadowing/playShadowModel/playShadowWord await-delegate; playShadowWord forwards span; releaseShadowClip keeps the arrow-const shape); shadowClipUrl asserted to have NO wrapper and its old decl gone from App.tsx; engine-command count accounting exact (shadowing_items, speech_audio each lived ONLY inside a moved body -> both count 0 in the new App.tsx); kept state/bundle/JSX STAYS all present (shadow state x5, the deps bundle, the route-leave effect, the six JSX call-site surfaces, openMode's call).
+  Output banked: state/evidence/APP-SPLIT-003O/pure-move-proof.txt.
+- Independent different-algorithm cross-check: state/evidence/APP-SPLIT-003O/independent_check.py -> exit 0, CROSS-CHECK: PASS. Per-line-strict dedent (exactly two leading spaces asserted, never min-common-collapse), the THREE rewrites enumerated as exact whole-line substitutions with per-handler counts asserted (open 1, model 1, word 1, clip 0, rel 0), dedented blob required as ONE contiguous verbatim substring in the module (count == 1 for all five), untouched old-shape body required absent from the new App.tsx (count == 0 for all five). No whitespace normalization anywhere. Output banked: independent-check.txt.
+- Tolerance set for this slice (documented in the runner docstring): dedent + destructure-drop + intra-cluster call rewrite (3 fixed lines). The 003J typeof trap does NOT fire (no `as typeof` casts in the base bytes of the five decls — verified); no in-block eslint-disable exists.
+
+== Lane-tier gates (all run at the worker tree after the carve) ==
+- npx tsc --noEmit (apps/desktop): exit 0.
+- npx eslint --max-warnings 0 apps/desktop/src/App.tsx apps/desktop/src/app/shadow-wiring.ts: exit 0. First pass caught exactly one error — the dead `audioFailureMessage` import in App.tsx (consumed ONLY by the moved bodies); removed as the mechanical consequence of the move (the module imports it directly). No eslint-disable directives anywhere this slice.
+- npx prettier --check on both touched files: clean ("All matched files use Prettier code style!"). The carve emitted prettier-conformant bytes on the first pass for App.tsx (unchanged by --write); the module was formatted once (--write) plus blank lines between run functions for sibling-module consistency.
+- npx vitest run (full desktop suite, ONE checkpoint): exit 0 — Test Files 88 passed (88), Tests 775 passed (775). The suite grew from the 003N-era 88 files / 756 tests via other lanes landed since; the file count is identical and there are zero failures. No test was added, deleted, or re-pinned by this card.
+
+== Test-tree sweep (deleted/replaced surface check) ==
+No rendered surface was deleted or replaced (pure move: every JSX call site hits a kept wrapper). Swept the whole test tree for source-text pins on the moved bodies: the feel/motion/audit tests that readFileSync App.tsx (motion-contract, onboard-feel, drill-hierarchy, mywords-feel, drill-feel, progress-feel, loading-feel) pin OTHER surfaces; word-timing.test.tsx and rtl-direction.test.tsx pin the ShadowingPanel component, not the App handlers; button-affordance.test.ts pins shadowing.tsx's className="btn" file list (untouched — the new module contains no className="btn"). Nothing to re-pin.
+
+== Journey coverage (honest statement) ==
+NO journey actually DRIVES the moved shadowing surface: no file in apps/desktop/src/journeys/ mentions shadowing (grep-verified). This is the anticipated case for slice families without journeys — coverage rests on the byte-identity proof (both algorithms) + tsc + the ShadowingPanel component tests (word-timing, rtl-direction).
+
+== Scope ==
+Touched only apps/desktop/src/App.tsx + the new apps/desktop/src/app/shadow-wiring.ts (frontend product code) and the ledger/evidence files for this card. No pack data, no Rust, no harness/config/skills/tooling changes -> no SIM entry per the sim-changelog rule (pure product-code card). No publish, no tag, no version bump.
+
+App.tsx: 3097 -> 3071 (-26). Module: 129 lines. Code commit recorded at close; ledger commit separate.

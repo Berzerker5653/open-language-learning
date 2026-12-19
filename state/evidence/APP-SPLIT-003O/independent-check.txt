@@ -1,0 +1,8 @@
+releaseShadowClip  rewrites=0 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+openShadowing      rewrites=1 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+shadowClipUrl      rewrites=0 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+playShadowModel    rewrites=1 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+playShadowWord     rewrites=1 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+
+CROSS-CHECK: PASS
+exit: 0
