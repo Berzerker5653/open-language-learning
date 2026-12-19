@@ -202,19 +202,14 @@ function packed(s: string | null | undefined): string | null {
  * resolved pack data; a missing half is never invented, and a hidden
  * transcript (listening/contrast) never contributes a target-side string.
  */
-export function composePackExplain(
-  c: PackExplainContent,
-  ctx: PackExplainContext,
-): string | null {
+export function composePackExplain(c: PackExplainContent, ctx: PackExplainContext): string | null {
   if (!ctx.graded || !c.known) return null;
   // An authored explanation is the pack's own teaching copy (contract §
   // Explanations: wrong-answer-first template, stage rule) — verbatim.
   const explanation = packed(c.explanation);
   if (explanation) return explanation;
   if (!ctx.correct) {
-    const lines = [answerLine(c, ctx), pickLine(c, ctx)].filter(
-      (l): l is string => l !== null,
-    );
+    const lines = [answerLine(c, ctx), pickLine(c, ctx)].filter((l): l is string => l !== null);
     return lines.length ? lines.join(" ") : null;
   }
   return itemLine(c, ctx);
@@ -285,7 +280,9 @@ function itemLine(c: PackExplainContent, ctx: PackExplainContext): string | null
   const sound = packed(c.sound);
   switch (c.kind) {
     case "orthography":
-      return mnemonic ?? (surface && sound ? `The letter ${surface} — the “${sound}” sound.` : null);
+      return (
+        mnemonic ?? (surface && sound ? `The letter ${surface} — the “${sound}” sound.` : null)
+      );
     case "kanji": {
       const base = surface && gloss ? `${surface} means ${gloss}.` : null;
       if (base && mnemonic) return `${base} ${mnemonic}`;

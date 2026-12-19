@@ -92,9 +92,7 @@ export function ExplainView(p: ExplainViewProps) {
           <p>{p.status.text}</p>
           {p.status.source === "pack" && (
             <p>
-              <small data-testid="explain-source">
-                From the language pack — no AI needed.
-              </small>
+              <small data-testid="explain-source">From the language pack — no AI needed.</small>
             </p>
           )}
           <p>

@@ -265,7 +265,11 @@ describe("EXPLAIN-PACK-001 pack-authored explain path", () => {
   });
 
   it("an item the pack does not carry falls through to the unchanged G4 AI path", async () => {
-    const { inv, calls } = fakeInv(undefined, { consent_granted: true }, { content: packContent({ known: false }) });
+    const { inv, calls } = fakeInv(
+      undefined,
+      { consent_granted: true },
+      { content: packContent({ known: false }) },
+    );
     const status = await runExplainPress(
       deps(inv, { pack: packCtx({ correct: true, correctChoice: "bread" }) }),
     );
@@ -301,7 +305,11 @@ describe("EXPLAIN-PACK-001 pack-authored explain path", () => {
   });
 
   it("a pack item with no authored content at all falls through to the AI path", async () => {
-    const { inv, calls } = fakeInv(undefined, { ai_enabled: false }, { content: packContent({ kind: "contrast" }) });
+    const { inv, calls } = fakeInv(
+      undefined,
+      { ai_enabled: false },
+      { content: packContent({ kind: "contrast" }) },
+    );
     const status = await runExplainPress(
       deps(inv, { pack: packCtx({ correct: true, correctChoice: "ж" }) }),
     );
@@ -368,7 +376,9 @@ describe("EXPLAIN-PACK-001 pack composition (deterministic, pack content only)",
       packContent({ surface: "хлеб", gloss: "bread" }),
       packCtx({ picked: "что-то", correctChoice: "bread" }),
     );
-    expect(text).toBe("The right answer is “bread” — the meaning of хлеб. Your pick does not match this card.");
+    expect(text).toBe(
+      "The right answer is “bread” — the meaning of хлеб. Your pick does not match this card.",
+    );
   });
 
   it("a typed wrong answer never echoes the draft back as a pick", () => {
@@ -376,9 +386,7 @@ describe("EXPLAIN-PACK-001 pack composition (deterministic, pack content only)",
       packContent({ surface: "хлеб", gloss: "bread" }),
       packCtx({ picked: "хлéб", correctChoice: "хлеб", typed: true }),
     );
-    expect(text).toBe(
-      "The right answer is хлеб — bread. Your answer does not match this card.",
-    );
+    expect(text).toBe("The right answer is хлеб — bread. Your answer does not match this card.");
   });
 
   it("a hidden transcript (listening) never renders any target-side string", () => {
@@ -391,7 +399,9 @@ describe("EXPLAIN-PACK-001 pack composition (deterministic, pack content only)",
       }),
       packCtx({ picked: "Bye!", correctChoice: "Welcome!", surfaceHidden: true }),
     );
-    expect(text).toBe("The right answer is “Welcome!”. Your pick, “Bye!”, is the meaning of a different item.");
+    expect(text).toBe(
+      "The right answer is “Welcome!”. Your pick, “Bye!”, is the meaning of a different item.",
+    );
     expect(text).not.toContain("Добро");
     expect(text).not.toContain("Пока");
   });
@@ -452,7 +462,9 @@ describe("EXPLAIN-PACK-001 pack composition (deterministic, pack content only)",
   });
 
   it("ungraded and unknown items compose nothing (the caller falls through)", () => {
-    expect(composePackExplain(packContent({ gloss: "bread" }), packCtx({ graded: false }))).toBeNull();
+    expect(
+      composePackExplain(packContent({ gloss: "bread" }), packCtx({ graded: false })),
+    ).toBeNull();
     expect(composePackExplain(packContent({ known: false }), packCtx())).toBeNull();
   });
 });
