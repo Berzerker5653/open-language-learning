@@ -1,0 +1,23 @@
+=== SPLIT-RUST-LIBRS-001 slice G evidence (proof + line counts + test summary) ===
+Base ec86b15e (pre-carve). Code b2fd4f7b. Pick-by-measurement at base: WRITE-001 (largest still-clean cohesive candidate).
+Line counts (wc -l): lib.rs 22,967 -> 22,739 (-228 = 230-line carve + 2 glue); writing.rs 248 (new).
+Cargo test --workspace: 681 passed / 0 failed / 3 ignored across 70 binaries (WORKSPACE_EXIT=0; test-workspace-slice-g.log).
+serve-walk (every_serve_command_name_resolves_through_the_wiring): 1 passed / 0 failed / 321 filtered (SERVE_WALK_EXIT=0; test-serve-walk-slice-g.log).
+
+--- verify_pure_move_g.py ec86b15e output ---
+[ok] banner block byte-identical (4 lines)
+[ok] whole-section identity: transform(base 224 item lines) == module verbatim (rewrap-aware alignment)
+[ok] WRITING_CACHE: byte-identical, NO prefix (internal-only) (5 lines)
+[ok] writing_tasks: byte-identical after prefix strip (12 lines)
+[ok] writing_tasks_for_profile: byte-identical, NO prefix (internal-only) (10 lines)
+[ok] build_writing_tasks: byte-identical, NO prefix (internal-only) (56 lines)
+[ok] writing_task: body byte-identical + signature modulo rustfmt re-wrap (18 lines; body opens at line 2 base / 4 module)
+[ok] writing_submit: byte-identical after prefix strip (98 lines)
+[ok] re-wrap set matches expectation (['writing_task'])
+[ok] lib.rs removal exactness: head == base - 230-line carve + 2 glue lines
+[ok] lts_command_table! macro definition byte-identical (119 lines)
+[ok] carved command 'writing_task' still listed in lts_command_table!
+[ok] carved command 'writing_submit' still listed in lts_command_table!
+[ok] sanity: carved defs gone, neighbors intact, glue present
+
+PROOF PASSED: slice-G carve is a pure move (base ec86b15e).

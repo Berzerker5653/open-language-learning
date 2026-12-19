@@ -252,3 +252,20 @@ GATE 5  verify_pure_move_f.py 553c0766 .................. exit 0 (PROOF PASSED; 
         transform(base items) == module verbatim; command-table 119 lines byte-identical;
         re-wrap set EMPTY; carve_range multi-line-signature fix over the slice-E runner)
 GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (after the ledger close)
+
+=== SPLIT-RUST-LIBRS-001 slice G (base ec86b15e, code b2fd4f7b, 2026-12-19) ===
+GATE 1  cargo fmt --all --check ........................ exit 0 (clean; glue at rustfmt-sorted positions)
+GATE 2a cargo check -p lts-desktop (default features) ... exit 0 (0 errors, 0 warnings)
+GATE 2b cargo check --features serve -p lts-desktop .... exit 0 (0 errors, 0 warnings)
+GATE 3  cargo test --workspace (detached systemd-run unit lts-split-librs-001g-tests)
+        681 passed, 0 failed, 3 ignored across 70 binaries (identical to the slice-F
+        baseline); WORKSPACE_EXIT=0  (test-workspace-slice-g.log)
+GATE 4  cargo test -p lts-desktop --features serve serve::tests::every_serve_command_name_resolves_through_the_wiring
+        1 passed, 0 failed, 321 filtered; SERVE_WALK_EXIT=0  (test-serve-walk-slice-g.log)
+GATE 5  verify_pure_move_g.py ec86b15e .................. exit 0 (PROOF PASSED; slice-g.log;
+        6/6 decls: 3 prefix-strip + 3 no-prefix byte-identical; writing_task body byte-identical
+        + signature modulo rustfmt re-wrap; whole-section identity via rewrap-aware alignment;
+        command-table 119 lines byte-identical; re-wrap set {writing_task} - the first non-empty
+        re-wrap set in the lineage, forced by the pub(crate) prefix pushing the 99-char signature
+        to 110 over the 100-char max_width)
+GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (after the ledger close)

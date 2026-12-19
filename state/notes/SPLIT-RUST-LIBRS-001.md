@@ -490,3 +490,87 @@ sub-banner-split question stays open for a future pass); SPEECH-005
 measured-blocked; SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 dropped (planner
 guard). Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-F per the two-axis
 pattern (max one review card per pass).
+
+## Slice G (closed 2026-12-19)
+
+**Board** t_5f660326 (ladder child of parent t_7c204ea5). **Base** ec86b15e.
+**Code** b2fd4f7b. **Pick-by-measurement** at base ec86b15e.
+
+Candidates re-measured at base ec86b15e (banner-section line counts; the
+slice-F-base figures held within drift): WRITE-001 230 lines / 6 decls
+(L4603-4832), K-01 209, K-46 158, PROGRESS-STATS 144, GAME-001 140, K-40 102,
+SPEECH-003 64, WARM-MOMENTS 45. K-01 REJECTED on cohesion (grab-bag: scenario
+sessions + speech/listening audio + media provenance - the slice-F rejection
+class; do not re-pick without new structural evidence). K-46 mixed (device tier
++ speech-model config + dictation/free-speaking checks). WRITE-001 is the
+largest still-clean COHESIVE candidate: all 6 decls are the production-writing
+concept (typed answers via the platform IME - the WRITING_CACHE static, the
+writing_tasks / writing_tasks_for_profile / build_writing_tasks parse+build
+family, and the writing_task / writing_submit Tauri commands).
+
+Cross-boundary surface measured, not assumed: writing_tasks is consumed by
+onboarding.rs (sibling boundary) + the lib.rs subject test via use super::*;
+writing_task / writing_submit are resolved by lts_command_table! through the
+glob re-export; WRITING_CACHE is comment-only-referenced elsewhere;
+build_writing_tasks / writing_tasks_for_profile are internal-only.
+
+**Move**: writing.rs (248 lines wc -l) = the whole WRITE-001 banner range
+(230 lines: 4-line banner block WITH closing separator + blank + 224 item lines
++ trailing blank) behind `mod writing;` + `pub(crate) use writing::*;`. lib.rs
+22,967 -> 22,739 (-230 section +2 glue).
+
+**Purity**: ZERO hard blockers. Per-item prefix set (slice-F per-item deviation
+retained): 3 of 6 decls gain the pub(crate) prefix - writing_tasks (onboarding.rs
+sibling consumption + lib.rs tests via use super::*), writing_task +
+writing_submit (lts_command_table! resolves them through the glob re-export;
+slice-E/F unit_path / capstone precedent). WRITING_CACHE +
+writing_tasks_for_profile + build_writing_tasks are consumed ONLY inside the
+moved section: byte-identical, NO prefix. Everything else the moved code
+references: crate-root private items reachable from a descendant module
+(practice_eligible, practice_pools_for_profile, lemma_rows, ErrorSink,
+record_form_error, is_mined_item, checked_unit - pathview precedent),
+crate-root-re-exported pub(crate) items (data_dir, rfc3339_utc), the ctx items
+(Ctx, NO_ACTIVE_PACK, PACK_NOT_INSTALLED), lexicon_texts (home.rs pub(crate)),
+and std.
+
+**Re-wrap set {writing_task}** - the FIRST non-empty re-wrap set in the lineage.
+writing_task's signature is 99 chars at base; the pub(crate) prefix pushes it to
+110 > the 100-char max_width (no rustfmt.toml -> default), so rustfmt re-wraps
+it to the 3-line form (break after `(`, trailing comma after the single param,
+close `) -> RET {`). writing_tasks (27) and writing_submit (29) stay under
+max_width. The re-wrap is pure formatting (whitespace + the trailing comma
+rustfmt adds when breaking params); the writing_task BODY is byte-identical -
+the proof verifies body-identical + signature-modulo-rewrap explicitly.
+
+**Tests stay in lib.rs per slice-F precedent**: the subject test
+writing_targets_are_parsed_once_per_version_root depends on the shared test
+helpers install_reference_pack_with / copy_tree inside the lib.rs tests module;
+moved items reach it via use super::* + the `pub(crate) use writing::*` glob.
+The hard rule "tests move WITH their section" is satisfied by the carve leaving
+the subject test in lib.rs and exposing the moved items pub(crate) (established
+practice across slices B-F; recorded here, not re-litigated).
+
+**Proof-runner addition over slice F**: verify_pure_move_g.py adds a rewrap-aware
+whole-section alignment (a 1-line signature in transform(base) can expand to k
+lines in the module) and a body-identical + signature-normalized per-item compare
+for re-wrap-set items (rewrap_normalize strips whitespace + the trailing comma
+rustfmt adds). Slice F's re-wrap set was EMPTY, so its whitespace-only token
+compare was never exercised; slice G exercises it and the naive compare failed
+(the `(` attachment + the trailing comma), fixed by the split.
+
+**Gates**: fmt clean; cargo check + cargo check --features serve 0 err/0 warn;
+cargo test --workspace 681 passed / 0 failed / 3 ignored across 70 binaries
+(identical to the slice-F baseline; detached unit lts-split-librs-001g-tests);
+serve-walk 1/0 (321 filtered); verify_pure_move_g.py ec86b15e exit 0 (6/6 decls:
+3 prefix-strip + 3 no-prefix byte-identical; writing_task body byte-identical +
+signature modulo re-wrap; lts_command_table! macro 119 lines byte-identical;
+writing_task / writing_submit still listed).
+
+**Next-slice guidance**: remaining mid-size candidates need measurement at the
+next base - K-01 (~209, grab-bag: needs decomposition or rejection), K-46 (~158,
+mixed), PROGRESS-STATS (~144), GAME-001 (~140), K-40 (~102), SPEECH-003 (~64).
+PRACTICE-GATE (~1,674) / UX-003 (~3,338) exceed the ~1.5k cap (cap HOLDS; the
+sub-banner-split question stays open for a future pass); SPEECH-005 (~1,464)
+measured-blocked; SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 dropped (planner
+guard). Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-G per the two-axis pattern
+(max one review card per pass).
