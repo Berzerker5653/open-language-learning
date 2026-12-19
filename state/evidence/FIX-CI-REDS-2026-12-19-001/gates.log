@@ -1,0 +1,84 @@
+FIX-CI-REDS-2026-12-19-001 — gates log (worker run 1, 2026-12-19)
+Base: 063c3028 (main). Every number below was grepped from the real log
+of the same session — none retyped from memory.
+
+== LEG 1 — schemas unittest (tools/test_validate_handoff.py) ==
+
+BEFORE (base reproduction, detached unit lts-fixci-base-suite-2, journal):
+  journal: "Dec 19 02:54:33 ... test_baseline_passes_with_explicit_scope_warnings (test_validate_handoff.HandoffMutationTests.test_baseline_passes_with_explicit_scope_warnings) ... FAIL"
+  journal: "Dec 19 02:58:37 ... test_valid_semver_combination_passes (test_validate_handoff.HandoffMutationTests.test_valid_semver_combination_passes) ... FAIL"
+  journal: "Dec 19 02:58:45 ... Ran 37 tests in 309.278s"
+  journal: "Dec 19 02:58:45 ... FAILED (failures=2)"
+  failure shape (both tests, extra element):
+    "FIX-RU-STRESS-STOIT-COST-002/evidence: missing/unsafe file 'state/evidence/FIX-RU-STRESS-STOIT-COST-002/ru.sent.cp.p34.v2final.wav'"
+  Matches CI run 50322237403 (schemas job step 6) failure shape.
+  Root cause measured at base: IGNORE blanket "*.wav" strips the 1,039
+  git-TRACKED wavs (29.6 MiB on disk, 0 missing) that ledger evidence
+  references point at; the baseline copy lacked the tracked evidence wav,
+  so validate_handoff correctly reported it missing INSIDE the copy.
+  Real tree validates green (see validate BEFORE below).
+
+FIX (commit 5736ac54, tools/test_validate_handoff.py only, +53 lines):
+  _restore_tracked_wavs() runs after the copytree, cross-checks
+  `git ls-files -z '*.wav'`, copies each tracked wav present in the
+  working tree into the baseline; tracked-but-absent stays absent.
+  Negative control added: test_deleted_tracked_evidence_file_fails
+  (deletes a ledger-referenced evidence file, preferring a tracked wav,
+  from the overlay; asserts the audit still FAILs).
+  No assertion weakened/deleted/skipped; tools/validate_handoff.py
+  untouched; the evidence wav stays tracked.
+
+Targeted verification (fix in tree, fresh baseline):
+  "Ran 4 tests in 74.931s" / "OK" — test_baseline_passes_with_explicit_scope_warnings ok,
+  test_deleted_tracked_evidence_file_fails ok, test_valid_semver_combination_passes ok,
+  test_invalid_semver_leading_zero_fails ok (matched by the -k filter).
+
+AFTER (full post-fix suite, detached unit lts-fixci-post-suite-1, journal):
+  "test_baseline_passes_with_explicit_scope_warnings (...) ... ok"
+  "test_deleted_tracked_evidence_file_fails (...) ... ok"
+  "test_valid_semver_combination_passes (...) ... ok"
+  "Ran 38 tests in 312.092s"
+  "OK"
+  grep counts over the unit journal: 38 "... ok" lines, 0 "... FAIL"/"... ERROR" lines.
+  (38 = the 37 base tests + the 1 new negative control; zero new failures.)
+
+== LEG 2 — web fmt (pnpm fmt:check, prettier 3.9.9) ==
+
+BEFORE (reproduced at base, log: scratch fixci-reds-fmtcheck-before.log):
+  exit=1
+  "[warn] apps/desktop/src/app/explain-wiring.test.ts"
+  "[warn] apps/desktop/src/app/explain-wiring.ts"
+  "[warn] apps/desktop/src/explain.tsx"
+  "[warn] Code style issues found in 3 files. Run Prettier with --write to fix."
+  All three are product code under apps/ (not .prettierignore-covered) —
+  code-style drift, not ignore drift.
+
+FIX (commit 4d931625): pnpm exec prettier --write on EXACTLY those 3 files.
+  git status after --write: only those 3 modified (verified). Zero behavior change.
+
+AFTER (log: scratch fixci-reds-fmtcheck-after.log):
+  exit=0
+  "Checking formatting..." / "All matched files use Prettier code style!"
+
+Lane-tier desktop checks (apps/desktop, after the fmt fix):
+  npx tsc --noEmit: exit=0, no diagnostics (0 content lines in the log).
+  npx vitest run src/app/explain-wiring.test.ts: exit=0 —
+    "Test Files  1 passed (1)" / "Tests  28 passed (28)" / "Duration  138ms".
+
+== validate_handoff ==
+
+BEFORE (at base 063c3028 + the leg-1 test edit, which the audit does not
+consume; log: scratch fixci-reds-validate-before.log):
+  exit=0 — "HANDOFF VALIDATION PASSED (14671 data files checked)" (7 WARN lines).
+
+AFTER (final ledger tree: ROADMAP entry + optional_tasks pairing, task-state
+done record, KANBAN row annotation, notes contract, this gates.log all in
+tree):
+  exit=0 — "HANDOFF VALIDATION PASSED (14671 data files checked)"
+  (log: scratch fixci-reds-validate-after.log; same 7 WARN lines as before).
+
+== CI watch (acceptance 7) ==
+
+Appended after the close-push run completes (addendum commit) — the
+watched run id + per-job conclusions are pasted from `gh` output, never
+recalled.

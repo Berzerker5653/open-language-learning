@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
@@ -5694,9 +5694,19 @@
       "evidence": [
         "state/evidence/EXPLAIN-PACK-001/gates.log"
       ]
+    },
+    "FIX-CI-REDS-2026-12-19-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-19",
+      "notes": "CLOSED 2026-12-19 (worker run 1, board t_581a1d73). Both persistent CI red legs repaired at base 063c3028. Leg 1 (schemas unittest): _baseline()'s blanket *.wav copytree ignore stripped the 1,039 git-TRACKED wavs (29.6 MiB) that ledger evidence references point at - the baseline copy lacked state/evidence/FIX-RU-STRESS-STOIT-COST-002/ru.sent.cp.p34.v2final.wav and validate_handoff correctly reported it missing INSIDE the copy (2 FAILs: test_baseline_passes_with_explicit_scope_warnings, test_valid_semver_combination_passes; the real tree validates green). Fix: _restore_tracked_wavs() cross-checks git ls-files '*.wav' and restores each tracked wav present; negative control test_deleted_tracked_evidence_file_fails added (corrupted copy still FAILs). No assertion weakened; tools/validate_handoff.py untouched; the evidence wav stays tracked. Gates: base repro 37 tests/309.278s/FAILED(failures=2) (unit lts-fixci-base-suite-2); post-fix 38 tests/312.092s/OK 0 FAIL 0 ERROR (unit lts-fixci-post-suite-1). Leg 2 (web fmt): prettier 3.9.9 flagged exactly 3 explain-family files at HEAD (reproduced, exit 1); prettier --write on exactly those 3 (zero behavior change); fmt:check exit 0; tsc --noEmit exit 0; scoped vitest 28/28. validate_handoff --require-explicit-ledger-records PASSED before (14671 files) and after. Commits: leg-1 fix 5736ac54, chore(fmt) 4d931625; ledger per git log. Acceptance 7 (watching the close-push CI run - schemas + web jobs green) is appended to gates.log after the watch (addendum commit).",
+      "evidence": [
+        "state/evidence/FIX-CI-REDS-2026-12-19-001/gates.log",
+        "state/notes/FIX-CI-REDS-2026-12-19-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-17T19:57:10-07:00"
+  "updated_at": "2026-12-19T03:07:05-07:00"
 }

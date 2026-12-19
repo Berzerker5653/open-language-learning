@@ -6370,6 +6370,20 @@ tasks:
   - "byte-integrity proof: touched rows differ from HEAD by exactly one explanation key (sibling of mnemonic/glosses), untouched rows byte-identical, media manifest untouched (no rebake owed)"
   - "gates.log under state/evidence/CONTENT-SUPPLY-EXPLANATIONS-001/ with the full battery (langpack validate/lint/test, cargo test -p lts-langpack, fmt, clippy, qa_stories, learner-copy audit); NO publish, NO tag, NO version bump"
   required_for_desktop_1_0: false
+- id: FIX-CI-REDS-2026-12-19-001
+  milestone: M12
+  priority: P1
+  title: "Repair the two persistent origin/main CI red legs - schemas unittest baseline strips git-tracked evidence wavs (copytree fidelity) and web prettier drift on 3 explain-family files"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-CI-REDS-2026-12-19-001.md
+  acceptance:
+  - "both legs reproduced at base before the fix: unittest 37 tests FAILED (failures=2) with the tracked-evidence-wav missing error, pnpm fmt:check exit 1 on exactly the 3 explain-family files"
+  - "full unittest suite green after the _baseline() fidelity fix (tracked wavs restored via a git ls-files cross-check), with a negative control proving a genuinely corrupted copy still FAILs; no assertion weakened, tools/validate_handoff.py untouched"
+  - "pnpm fmt:check exit 0 after prettier --write on exactly the 3 flagged files (zero behavior change; git status shows only those 3); lane-tier desktop checks green (tsc --noEmit + scoped vitest 28/28)"
+  - "validate_handoff --require-explicit-ledger-records PASSED after the changes; real before/after numbers in state/evidence/FIX-CI-REDS-2026-12-19-001/gates.log"
+  - "the close commit's own CI run watched: schemas + web jobs green (a green local gate alone does not close the card)"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6379,6 +6393,7 @@ execution_scope:
   - SPLIT-REACT-SURFACES-001
   - FIX-CI-JS-DEPENDENCY-AUDIT-001
   - FIX-CI-GITLEAKS-REGRESSION-001
+  - FIX-CI-REDS-2026-12-19-001
   - FIX-M1-CANARY-LEDGER-PREREQ-001
   - LEDGER-FIX-CANARY-DEP-EDGE-001
   - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
