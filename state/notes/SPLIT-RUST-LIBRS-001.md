@@ -685,3 +685,120 @@ restored byte-identical, final proof re-run exit 0.
   the planner decision on the split concept (goal-map producers after the
   dropped K-43 section). Cap-held sections unchanged.
 - Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-H per the two-axis pattern.
+## Slice I — GAME-001 capability-driven world layer (board t_8565dcef, 2026-12-19)
+
+Base `0a1ccaf3` (slice-H close + the REVIEW-G verdicts + the planner
+afternoon pass). Code `2805ba60`. lib.rs measured at 22,597.
+
+### Pick (named by the slice-H close guidance, re-measured at this base)
+
+- GAME-001 re-measured at base 0a1ccaf3: L2859-2998 (140 lines / 6 decls:
+  world_config_at, WorldMissing, WorldEnvironment, world_state,
+  pack_label_index, world_state_at). The -142 shift from slice H's 144-line
+  stats carve lands the range exactly where the Next-slice guidance
+  predicted (L3001-3140 at b7de0c42 -> L2859-2998 at 0a1ccaf3). No sibling
+  lane had carved it (section intact at HEAD; tree clean at base).
+- Cap-held sections unchanged (PRACTICE-GATE ~1,674 / UX-003 ~3,338 out -
+  the sub-banner-split decision stays separate and open); SPEECH-005
+  (~1,464, adjacent-below) stays measured-blocked and untouched; dropped
+  sections (SPEAK-PRACTICE, CONTENT-CONFIRM, K-15, K-43) remain dropped;
+  K-01 (209) / K-46 (158) stay rejected unless decomposed; K-40 (102) needs
+  the planner split-concept decision. PLANNER DECISION 2026-12-19: the
+  small-section-vs-exhaustion call (SPEECH-003 64/4, WARM-MOMENTS 45/3) is
+  deferred to the post-I pass - this slice scoped GAME-001 only.
+
+### Cross-boundary surface (measured at base)
+
+- Tests (lib.rs, stay side) consume `world_state_at` directly (6 call sites:
+  L14108/L14116/L14205/L14237/L14332/L14335) and read struct fields:
+  WorldEnvironment.id/.unlocked/.missing and WorldMissing.target/.modality/
+  .label. WorldEnvironment.display_name: measured 0 test reads.
+- `world_state` is registered in lts_command_table! (L9527, byte-identical
+  119-line macro) - the #[tauri::command] attribute moves with the section;
+  the bare name resolves through the glob re-export (slice-C/D/F/G/H
+  precedent).
+- `world_config_at` + `pack_label_index` are consumed ONLY inside the moved
+  section (each called once by world_state_at): byte-identical, NO prefix.
+- External deps of the moved code resolve with the home.rs L10 / stats.rs
+  L11 precedent set, ZERO new plumbing: data_dir (onboarding's pub(crate),
+  via the root glob), derive_pairs (crate-root PRIVATE fn L313, reachable
+  from a descendant module - the slice-H band_sort_key/pack_goal_files
+  precedent), lexicon_entries (home.rs pub(crate), via the root glob),
+  dimension_kebab + now_secs + rfc3339_utc (the util re-exports L42), packs
+  + packcache (crate-root modules via `use crate::{...}` - home.rs L10 the
+  exact precedent), external crates (lts_world, lts_langpack, lts_storage,
+  serde, tauri) via the extern prelude / fully-qualified paths.
+- 0 hard blockers.
+
+### The move
+
+Entire banner range L2859-2998 (140 lines: 6-line banner WITH closing
+separator + blank + 132 item lines + trailing blank) carved verbatim into
+`world.rs` (160 lines post-fmt) behind `mod world;` +
+`pub(crate) use world::*;`. lib.rs 22,597 -> 22,459 (-140 +2).
+
+Per-item prefix policy (10 sanctioned prefixed lines; slice-F/G/H per-item
+precedent - crate root is an ANCESTOR of world, visibility is not a
+signature):
+- fn decls (2): world_state (command table), world_state_at (tests).
+- struct decls (2): WorldMissing, WorldEnvironment (return/element types of
+  the pub(crate) items - private_interfaces - plus their test-read fields).
+- field lines (6): exactly the lines the stay-side tests read
+  (WorldMissing.target/.modality/.label + WorldEnvironment.id/.unlocked/
+  .missing).
+- re-wrap set {world_state_at} - MEASURED from the fmt diff (1 line -> 4
+  lines): the pub(crate) prefix pushes the 91-char signature to 102, over
+  the 100-char max_width (the slice-G {writing_task} pattern: body
+  byte-identical, signature modulo re-wrap). All 9 non-rewrap prefixed
+  lines <= 88 chars; `cargo fmt --all --check` zero-diff.
+
+Tests stay in lib.rs per slices F/G/H precedent (the subject test shares the
+install_reference_pack_with/copy_tree helpers; the moved items reach it via
+`use super::*` + the glob).
+
+### Proof runner
+
+`verify_pure_move_i.py <BASE_SHA>` - derived from verify_pure_move_h.py per
+the card, INDEPENDENT algorithm from the carve script: reverse-direction
+prefix strip taken OFF the module lines (struct-context-aware), own banner
+re-derivation from the base tree, byte-pinned head-lib.rs reconstruction,
+and POSITIVE prefix assertions (a missing sanctioned prefix fails too). The
+slice-H "tolerance never exercised" assertion is INVERTED: the rewrap
+tolerance must fire at EXACTLY the world_state_at signature line (the
+measured {world_state_at}) and nowhere else - firing anywhere else fails
+the proof. Output banked beside the script (slice-i.log). Negative controls
+exercised: an over-prefixed private field (WorldEnvironment.display_name)
+and a missing sanctioned prefix (world_state_at decl) were each detected
+(exit 1); tree restored byte-identical, final proof re-run exit 0.
+
+### Gates
+
+- cargo fmt --all --check: PASS (zero rewrites).
+- cargo check (default) + cargo check --features serve: 0 errors / 0
+  warnings (the serve leg fully recompiles lts-desktop - build-script
+  re-run; lts-desktop checked in both legs).
+- cargo test --workspace (detached systemd-run unit lts-split-librs-001i-tests,
+  serial per the forbidden-pattern rule): 681 passed / 0 failed / 3 ignored across 70 binaries (slice-F/G/H
+  baseline identical; WORKSPACE_EXIT=0).
+- serve-walk every_serve_command_name_resolves_through_the_wiring
+  (test-serve-walk-slice-i.log): 1 passed / 0 failed / 321 filtered (SERVE_WALK_EXIT=0).
+- verify_pure_move_i.py 0a1ccaf3: exit 0 (output banked in slice-i.log).
+- python3 tools/validate_handoff.py --require-explicit-ledger-records: exit 0
+  (run after the ledger close, slices D-G pattern).
+
+### Next-slice guidance (measured at the slice-I close)
+
+- The planner's small-section-vs-exhaustion call is NOW actionable (the
+  PLANNER DECISION deferred it to the post-I pass): SPEECH-003 (64/4,
+  speech-model family) + WARM-MOMENTS (45/3) are the only cohesive
+  sub-100-line candidates left; everything else is rejected/deferred/
+  cap-held (K-01 209 + K-46 158 rejected unless decomposed; K-40 102 needs
+  the split-concept decision - goal-map producers after the dropped K-43
+  section; PRACTICE-GATE/UX-003 cap-held pending the sub-banner decision;
+  SPEECH-005 measured-blocked). A ladder-status report is the valid outcome
+  if the planner keeps deferring.
+- lib.rs stands at 22,459 (wc -l) after nine budgeted slices (A-I), with
+  eleven module files carved (util, packdata, settings, home, onboarding,
+  catalog, pathview, capstone, writing, stats, world); the H -> I step
+  measured 22,597 -> 22,459.
+- Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-I per the two-axis pattern.

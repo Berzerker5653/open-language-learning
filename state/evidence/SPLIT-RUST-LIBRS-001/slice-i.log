@@ -1,0 +1,97 @@
+=== slice-I carve run (base 0a1ccaf3, 2026-12-19T15:12:14-07:00) ===
+CARVE_EXIT=1
+
+=== slice-I carve run (base 0a1ccaf3, 2026-12-19T15:12:20-07:00) ===
+=== detected ranges (1-based inclusive) ===
+  GAME-001     2859..2998  (140 lines)
+  banner     2859..2864  (6 lines)
+  items      2866..2997  (133 lines)
+CARVE_EXIT=1
+
+=== slice-I carve run (base 0a1ccaf3, 2026-12-19T15:12:27-07:00) ===
+=== detected ranges (1-based inclusive) ===
+  GAME-001     2859..2998  (140 lines)
+  banner     2859..2864  (6 lines)
+  items      2866..2997  (132 lines)
+  name set verified: 6 top-level decls
+
+=== sanctioned prefix pairs (old -> new) ===
+  struct WorldMissing {
+  -> pub(crate) struct WorldMissing {  (21 -> 32 chars)
+  struct WorldEnvironment {
+  -> pub(crate) struct WorldEnvironment {  (25 -> 36 chars)
+  fn world_state(profile_id: String) -> Result<Vec<WorldEnvironment>, String> {
+  -> pub(crate) fn world_state(profile_id: String) -> Result<Vec<WorldEnvironment>, String> {  (77 -> 88 chars)
+  fn world_state_at(data: &Path, profile_id: &str) -> Result<Vec<WorldEnvironment>, String> {
+  -> pub(crate) fn world_state_at(data: &Path, profile_id: &str) -> Result<Vec<WorldEnvironment>, String> {  (91 -> 102 chars, OVER max_width -> rustfmt re-wrap)
+  field lines: 6 sanctioned (WorldMissing.target/.modality/.label + WorldEnvironment.id/.unlocked/.missing); WorldEnvironment.display_name NO prefix
+
+carve written:
+  lib.rs    22598 -> 22460 lines
+  world.rs  158 lines
+
+predicted rustfmt re-wrap set: {world_state_at} (91 -> 102 chars > max_width 100)
+NEXT: cargo fmt --all (measure the re-wrap from the fmt diff), then
+  cargo fmt --all --check must be zero-diff.
+CARVE_EXIT=0
+
+=== cargo fmt --all + re-wrap measurement (2026-12-19T15:12:31-07:00) ===
+FMT_EXIT=0
+--- re-wrap diff (pre-fmt prefixes-only world.rs vs post-fmt):
+128c128,131
+< pub(crate) fn world_state_at(data: &Path, profile_id: &str) -> Result<Vec<WorldEnvironment>, String> {
+---
+> pub(crate) fn world_state_at(
+>     data: &Path,
+>     profile_id: &str,
+> ) -> Result<Vec<WorldEnvironment>, String> {
+DIFF_EXIT=1
+--- lib.rs fmt zero-diff check:
+ 1 file changed, 2 insertions(+), 140 deletions(-)
+
+=== gate 1: cargo fmt --all --check (2026-12-19T15:12:35-07:00) ===
+FMT_CHECK_EXIT=0
+
+=== gate 2a: cargo check default (2026-12-19T15:12:35-07:00) ===
+    Checking wry v0.57.0
+    Checking tauri-runtime-wry v2.12.1
+    Checking tauri v2.12.1
+    Checking tauri-plugin-single-instance v2.5.2
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.01s
+CHECK_EXIT=0
+
+=== gate 2a re-run: cargo check default (full log) (2026-12-19T15:12:58-07:00) ===
+CHECK_DEFAULT_EXIT=0
+0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+
+=== gate 2b: cargo check --features serve (full log) (2026-12-19T15:12:58-07:00) ===
+CHECK_SERVE_EXIT=0
+0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.31s
+
+=== gate 5: verify_pure_move_i.py 0a1ccaf3 (2026-12-19T15:13:45-07:00) ===
+[ok] banner block byte-identical (6 lines)
+[ok] whole-section identity: transform(base 132 item lines) == module modulo the sanctioned re-wrap at world_state_at (1 signature line -> 4 rustfmt lines; all other 131 lines EXACT)
+[ok] world_config_at: byte-identical after sanctioned prefix strip (41 lines)
+[ok] WorldMissing: byte-identical after sanctioned prefix strip (10 lines)
+[ok] WorldEnvironment: byte-identical after sanctioned prefix strip (6 lines)
+[ok] world_state: byte-identical after sanctioned prefix strip (3 lines)
+[ok] pack_label_index: byte-identical after sanctioned prefix strip (25 lines)
+[ok] world_state_at: body byte-identical (29 lines) + signature modulo rustfmt re-wrap (1 line -> 4 lines)
+[ok] re-wrap measurement: 9 non-rewrap sanctioned prefixed lines (3 decls + 6 fields); max width 88 <= 100; over-width: 0
+[ok] rewrap reason measured: world_state_at signature 91 + 'pub(crate)' = 102 chars > 100 max_width
+[ok] re-wrap set {world_state_at} as measured (fmt diff 1 line -> 4 lines)
+[ok] lib.rs removal exactness: head == base - 140-line carve + 2 glue lines
+[ok] lts_command_table! macro definition byte-identical (119 lines)
+[ok] carved command 'world_state' still listed in lts_command_table!
+[ok] sanity: carved defs gone, neighbors intact, glue present
+
+PROOF PASSED: slice-I carve is a pure move (base 0a1ccaf3).
+VERIFY_EXIT=0
+
+=== negative controls (slice-H practice) ===
+NC1 over-prefix private field WorldEnvironment.display_name: exit 1 (expect 1)
+NC2 missing sanctioned prefix world_state_at decl: exit 1 (expect 1)
+final proof re-run after restore: exit 0 (expect 0)
+tree restored byte-identical after controls; final proof re-run exit 0

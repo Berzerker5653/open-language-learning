@@ -1,0 +1,3 @@
+NC1 over-prefix private field WorldEnvironment.display_name: exit 1 (expect 1)
+NC2 missing sanctioned prefix world_state_at decl: exit 1 (expect 1)
+final proof re-run after restore: exit 0 (expect 0)
