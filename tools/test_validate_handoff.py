@@ -25,6 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # scripts/fetch-pack-audio.sh), the pack-audio work dir, build output and
 # .git. Re-copying ~1.5 GB per case turned this suite into a multi-minute
 # crawl; the baseline below is built ONCE per test run and overlaid per case.
+# The blanket *.wav ignore also drops git-TRACKED wavs (evidence takes, test
+# fixtures, example packs), which ledger evidence references point at; the
+# restore step below puts them back so the baseline is faithful to the tree.
 IGNORE = shutil.ignore_patterns(
     "__pycache__",
     ".venv",
@@ -36,6 +39,32 @@ IGNORE = shutil.ignore_patterns(
     "build",
     "*.wav",
 )
+
+
+def _restore_tracked_wavs(baseline):
+    """Re-copy git-tracked .wav files the blanket ignore dropped.
+
+    The *.wav pattern skips the generated pack media, but it also skips
+    tracked wavs the audit reads through ledger evidence references
+    (state/evidence/, tests/fixtures/, examples/). Cross-checking
+    `git ls-files '*.wav'` and copying each tracked wav that is present
+    keeps the baseline faithful without re-admitting the ignored bulk.
+    """
+    listing = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z", "*.wav"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    for rel in filter(None, listing.decode("utf-8").split("\0")):
+        src = ROOT / rel
+        if not src.is_file():
+            # Tracked but absent from the working tree: the audit must see
+            # it missing, exactly as in the real checkout.
+            continue
+        dst = baseline / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+
 
 _BASELINE_DIR = None
 _BASELINE_PATH = None
@@ -49,6 +78,7 @@ def _baseline():
     _BASELINE_DIR = Path(tempfile.mkdtemp(prefix="lts-mutation-baseline-"))
     baseline = _BASELINE_DIR / "handoff"
     shutil.copytree(ROOT, baseline, ignore=IGNORE)
+    _restore_tracked_wavs(baseline)
     _BASELINE_PATH = baseline
 
     def _cleanup():
@@ -101,6 +131,29 @@ class HandoffMutationTests(unittest.TestCase):
         audit = self.audit()
         self.assertEqual(audit.errors, [])
         self.assertTrue(any("remain unverified" in w for w in audit.warnings))
+
+    def test_deleted_tracked_evidence_file_fails(self):
+        # Negative control for the baseline-fidelity restore: the overlay
+        # must stay a faithful copy of the tracked tree, and deleting a
+        # ledger-referenced evidence file from the copy must still fail the
+        # audit - restoring tracked wavs must not weaken corruption
+        # detection.
+        state = json.loads((self.root / "state/task-state.json").read_text())
+        victims = []
+        for record in state["tasks"].values():
+            if record.get("status") != "done":
+                continue
+            for entry in record.get("evidence", []):
+                if not isinstance(entry, str):
+                    continue
+                candidate = self.root / entry
+                if candidate.is_file():
+                    victims.append((entry, candidate))
+        self.assertTrue(victims, "a done task must carry existing evidence files")
+        wavs = [victim for victim in victims if victim[0].endswith(".wav")]
+        entry, path = (wavs or victims)[0]
+        path.unlink()
+        self.fails_with(entry)
 
     def test_strict_data_preflight_blocks_experimental_seed(self):
         audit = self.audit(release=True)
