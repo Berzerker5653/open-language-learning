@@ -9,10 +9,15 @@ Improvements over v1 (which died mid-pass on stale frames):
   no-op probes (disabled-control pokes) are recorded, not retried;
 - same WebKitGTK discipline as v1: filtered env, fresh XDG_DATA_HOME per
   pass, windowfocus+XTEST keys, real mousedown/mouseup, lowest-XID pick.
+- v2.1 (2026-12-15 sweep): AT-SPI oracles. `atclick` resolves an accessible
+  NAME to its screen extents and clicks the real center with XTEST mouse (so
+  the click is still a real learner-grade click); `dump` appends every visible
+  actionable element (role, name, extents, states) to <prefix>-tree.txt so
+  copy + geometry are auditable evidence, not vision-model guesses.
 
 Steps file: JSON [{label, act, arg, retry}]; act in:
   sleep <sec> | key <keysym> | type <text> | click "x,y" | backspace <n> |
-  shot | focus | wheel <n>
+  shot | focus | wheel <n> | atclick "<accessible name substring>" | dump
 """
 import hashlib
 import json
@@ -25,7 +30,9 @@ DISPLAY = os.environ.get("ADV_DISPLAY", ":97")
 os.environ["DISPLAY"] = DISPLAY  # BEFORE any helper — xdotool/import inherit this
 
 REPO = "/home/hunter/game-dev/LTS"
-BIN = os.path.join(REPO, "target/release/lts-desktop")
+# ADV_BIN lets a pass walk the debug binary when the release build is stale
+# (same frontend bytes; release rebuild is not required for a UX pass).
+BIN = os.environ.get("ADV_BIN", os.path.join(REPO, "target/release/lts-desktop"))
 OUT = os.environ["ADV_OUT"]
 WINDOW_SIZE = os.environ.get("ADV_SIZE", "1920x1080")
 XDGO = os.environ["ADV_XDG"]  # fresh XDG_DATA_HOME per pass, required
@@ -36,7 +43,8 @@ steps = json.load(open(STEPS))
 
 
 def run(cmd, **kw):
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=60, **kw)
+    kw.setdefault("timeout", 60)
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
 def log(msg):
@@ -98,6 +106,50 @@ def do_act(act, arg):
             if grab() != base:
                 return True
         return False
+    elif act == "waitfor":
+        # poll the AT-SPI tree until SOME element's name/text contains the
+        # needle (arg = "seconds|needle"). The inverse of waitgone. Use this
+        # for a definitive completion oracle: e.g. waitfor "Installed: Russian"
+        # waits until the RU pack row's button aria-label flips to the
+        # installed form, which only happens once the ~1-min source build is
+        # done. Never trust an md5 frame-change while an indeterminate
+        # progress bar is animating — it returns on the first frame.
+        secs, _, needle = arg.partition("|")
+        deadline = time.time() + float(secs)
+        needle = needle.lower()
+        while time.time() < deadline:
+            app = atspi_app()
+            if app is not None:
+                for role, name, ext, st, acc in at_walk(app):
+                    if needle in (name or "").lower():
+                        return True
+            time.sleep(2)
+        log(f"waitfor TIMEOUT: {needle!r} never appeared within {secs}s")
+        return False
+    elif act == "waitgone":
+        # poll the AT-SPI tree until NO element's name/text contains the
+        # needle (arg = "seconds|needle"). Added 2026-12-17: an
+        # indeterminate progress bar animates every frame, so waitchange
+        # md5 polling returns on the FIRST animated frame — the RU pack
+        # build (~1 min) then still ran while the walk clicked ahead and
+        # a colliding "Skip for now" (packs step vs mic step) abandoned
+        # the install. Three nights of evidence recorded the mic step.
+        secs, _, needle = arg.partition("|")
+        deadline = time.time() + float(secs)
+        needle = needle.lower()
+        while time.time() < deadline:
+            app = atspi_app()
+            found = False
+            if app is not None:
+                for role, name, ext, st, acc in at_walk(app):
+                    if needle in (name or "").lower():
+                        found = True
+                        break
+            if not found:
+                return True
+            time.sleep(2)
+        log(f"waitgone TIMEOUT: {needle!r} still present after {secs}s")
+        return False
     elif act == "focus":
         focus(WID)
     elif act == "key":
@@ -121,6 +173,183 @@ def do_act(act, arg):
     elif act == "wheel":
         focus(WID)
         run(["xdotool", "click", "--repeat", str(int(arg)), "5"])
+    elif act == "atclick":
+        ctr = at_find(arg)
+        if ctr is None:
+            log(f"atclick MISS: no enabled actionable element matches {arg!r}")
+            return False
+        x, y = ctr
+        log(f"atclick {arg!r} -> ({x},{y})")
+        focus(WID)
+        run(["xdotool", "mousemove", str(x), str(y)])
+        time.sleep(0.3)
+        run(["xdotool", "mousedown", "1"])
+        time.sleep(0.12)
+        run(["xdotool", "mouseup", "1"])
+    elif act == "atdo":
+        acc = at_find_acc(arg)
+        if acc is None:
+            log(f"atdo MISS: no enabled actionable element matches {arg!r}")
+            return False
+        ok = at_activate(acc)
+        log(f"atdo {arg!r} -> {'OK' if ok else 'do_action FAILED'}")
+        return ok
+    elif act == "atfocus":
+        acc = at_find_acc(arg)
+        if acc is None:
+            log(f"atfocus MISS: no actionable element matches {arg!r}")
+            return False
+        try:
+            Atspi.Component.grab_focus(acc)
+            return True
+        except Exception as e:
+            log(f"atfocus grab_focus failed: {e}")
+            return False
+    elif act == "dump":
+        dump_tree(arg or "dump")
+    return True
+
+
+# ---------------------------------------------------------------- AT-SPI oracle
+AT_APP = None
+TREE_PATH = os.path.join(OUT, f"{PREFIX}-tree.txt")
+
+
+def atspi_app():
+    global AT_APP
+    if AT_APP is not None:
+        return AT_APP
+    import gi
+
+    gi.require_version("Atspi", "2.0")
+    from gi.repository import Atspi
+
+    globals()["Atspi"] = Atspi
+    Atspi.init()
+    for attempt in range(60):
+        desktop = Atspi.get_desktop(0)
+        for i in range(desktop.get_child_count()):
+            app = desktop.get_child_at_index(i)
+            try:
+                nm = (app.get_name() or "").lower() if app else ""
+            except Exception:
+                continue
+            if "lts-desktop" in nm or "openlang" in nm or "language" in nm:
+                AT_APP = app
+                return app
+        time.sleep(0.5)
+    names = [
+        (Atspi.get_desktop(0).get_child_at_index(i).get_name() or "?")
+        for i in range(Atspi.get_desktop(0).get_child_count())
+    ]
+    log(f"AT-SPI: no matching app on the bus; saw {names}")
+    return None
+
+
+ACTIONABLE = {
+    "button", "push button", "toggle button", "link", "entry", "combo box",
+    "check box", "radio button", "slider", "spin button", "tab", "menu item",
+}
+
+
+def at_walk(acc, depth=0, out=None):
+    if out is None:
+        out = []
+    if depth > 24 or len(out) > 800:
+        return out
+    try:
+        role = acc.get_role_name()
+        name = acc.get_name() or ""
+    except Exception:
+        return out
+    st = set()
+    try:
+        for s in acc.get_state_set().get_states():
+            st.add(str(getattr(s, "name", s)).replace("STATE_TYPE_", "").lower())
+    except Exception:
+        pass
+    if not {"hidden", "invisible"} & st:
+        text = ""
+        if not name and role not in ACTIONABLE:
+            try:
+                n = Atspi.Text.get_character_count(acc)
+                if 0 < n <= 400:
+                    text = Atspi.Text.get_text(acc, 0, n)
+            except Exception:
+                pass
+        ext = None
+        if role in ACTIONABLE or text:
+            try:
+                e = Atspi.Component.get_extents(acc, Atspi.CoordType.SCREEN)
+                ext = (e.x, e.y, e.width, e.height)
+            except Exception:
+                pass
+        out.append((role, name or text, ext, st, acc))
+    for i in range(min(acc.get_child_count(), 80)):
+        try:
+            child = acc.get_child_at_index(i)
+        except Exception:
+            continue
+        if child is not None:
+            at_walk(child, depth + 1, out)
+    return out
+
+
+def at_find_acc(needle):
+    """AT-SPI accessible of the first ENABLED actionable element whose name
+    contains needle. PITFALL (2026-12-15): screen-transition layout settling
+    makes extents lie (observed: button clicked 464px below its real spot);
+    do_action/grab_focus take no coordinates and are immune — prefer atdo."""
+    app = atspi_app()
+    if app is None:
+        return None
+    needle = needle.lower()
+    for _ in range(12):
+        for role, name, ext, st, acc in at_walk(app):
+            if role in ACTIONABLE and "disabled" not in st and needle in name.lower():
+                return acc
+        time.sleep(0.5)
+    return None
+
+
+def at_activate(acc):
+    try:
+        n = Atspi.Action.get_n_actions(acc)
+        if n and n > 0:
+            return Atspi.Action.do_action(acc, 0)
+    except Exception:
+        pass
+    return False
+
+
+def at_find(needle):
+    """Screen center of the first ENABLED actionable element whose accessible
+    name contains the needle (case-insensitive). Polls: tree can lag a render."""
+    app = atspi_app()
+    if app is None:
+        return None
+    needle = needle.lower()
+    for _ in range(12):
+        for role, name, ext, st, acc in at_walk(app):
+            if role in ACTIONABLE and ext and "disabled" not in st and needle in name.lower():
+                return ext[0] + ext[2] // 2, ext[1] + ext[3] // 2
+        time.sleep(0.5)
+    return None
+
+
+def dump_tree(label):
+    app = atspi_app()
+    with open(TREE_PATH, "a") as f:
+        f.write(f"\n===== {time.strftime('%H:%M:%S')} {label} =====\n")
+        if app is None:
+            f.write("AT-SPI unavailable\n")
+            return
+        for role, name, ext, st, acc in at_walk(app):
+            if not name and not ext:
+                continue
+            pos = f" @({ext[0]},{ext[1]} {ext[2]}x{ext[3]})" if ext else ""
+            fl = ",".join(sorted(st - {"visible", "showing", "enabled"})) or "-"
+            f.write(f"{role}\t{fl}{pos}\t{name[:160]}\n")
 
 
 WID = None
@@ -129,7 +358,7 @@ GAME = None
 try:
     os.makedirs(OUT, exist_ok=True)
     other = subprocess.run(["pgrep", "-a", "lts-desktop"], capture_output=True, text=True).stdout.strip()
-    running = [ln for ln in other.splitlines() if "target/release/lts-desktop" in ln]
+    running = [ln for ln in other.splitlines() if BIN in ln]
     if running:
         log(f"FATAL lts-desktop already running: {running}")
         sys.exit(3)
@@ -146,6 +375,14 @@ try:
     env["XDG_DATA_HOME"] = XDGO
     env["XDG_STATE_HOME"] = XDGO + "-state"
     env["XDG_CONFIG_HOME"] = XDGO + "-config"
+    # PITFALL (2026-12-15 sweep): the app's Linux data dir is $HOME/.local/share/openlang
+    # REGARDLESS of XDG_DATA_HOME (see resolve_data_dir in lib.rs) — XDG overrides alone
+    # point the walk at the OWNER'S REAL profiles.db. LTS_DATA_DIR is the app's isolation
+    # hook; it must be set or this driver refuses to run against live data.
+    if os.environ.get("ADV_ALLOW_REAL_DATA") != "1":
+        env["LTS_DATA_DIR"] = XDGO + "-appdata"
+    else:
+        log("WARN ADV_ALLOW_REAL_DATA=1 — walking the real user data dir (owner-approved use only)")
     os.makedirs(XDGO, exist_ok=True)
     game_log = open(os.path.join(OUT, f"{PREFIX}-game.log"), "wb")
     GAME = subprocess.Popen([BIN], env=env, stdout=game_log, stderr=subprocess.STDOUT)
@@ -175,10 +412,15 @@ try:
             log(f"STEP {i+1:02d} {label} waitchange -> {'changed' if ok else 'TIMEOUT'}")
             prev = grab()
             continue
-        do_act(act, arg)
+        # 2026-12-17: honor do_act's return value. Previously an atdo MISS /
+        # do_action FAILED was logged "[act] ok" whenever the frame changed —
+        # and an animating progress bar changes every frame — so the walk
+        # advanced on a false premise (this is how three nights of passes
+        # silently never left the mic step).
+        ok = do_act(act, arg)
         time.sleep(0.8)
         if not expect:
-            log(f"STEP {i+1:02d} {label} [{act}] (no-op probe)")
+            log(f"STEP {i+1:02d} {label} [{act}]" + ("" if ok else " ACTION-FAILED"))
             continue
         m = grab()
         if m == prev:
@@ -192,7 +434,7 @@ try:
             else:
                 prev = m
         else:
-            log(f"STEP {i+1:02d} {label} [{act}] ok")
+            log(f"STEP {i+1:02d} {label} [{act}]" + (" ok" if ok else " ok-but-action-reported-fail"))
             prev = m
     log(f"pass done (stuck steps: {stuck})")
 finally:
