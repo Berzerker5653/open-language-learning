@@ -1,0 +1,123 @@
+REVIEW-SPLIT-RUST-LIBRS-001-H - reviewer verify log
+date: 2026-12-19 | reviewer: hermes-default (AI-assisted) | review card: t_dc7737d5 | lane card: t_5e926279
+subject: 135ca3b5 (PROGRESS-STATS carve) | proof base: b7de0c42 | ledger close: d9b0292a
+reviewer proof: review_verify_h.py (committed beside this log) - DIFFERENT algorithm family per card mandate:
+  purpose-built Rust-subset lexer + whole-section token-stream equality (token-derived prefix classification)
+  + two-pointer walk base->head (pinned glue anchors + contiguous carve skip) + difflib opcode classification
+  + lexer-aware decl/macro spans + DERIVED rewrap arithmetic + conservation census.
+provenance: all probes ran in scratch worktree (git worktree add --detach at 135ca3b5); live tree untouched;
+  the reviewer fixed no code; NCs corrupted worktree copies, restored via git checkout + sha256 verification;
+  lane proof re-run from a renamed copy with REPO repointed at the worktree.
+
+==============================================================================
+SECTION 1 - reviewer proof, clean run (worktree @ 135ca3b5)
+==============================================================================
+$ python3 review_verify_h.py --repo <scratch-worktree> --base b7de0c42
+REVIEW-SPLIT-RUST-LIBRS-001-H reviewer proof
+  repo:  /home/hunter/.hermes/cache/scratch/wt-review-librs-h
+  base:  b7de0c42 (git objects)
+  head:  worktree files ((worktree head))
+
+[ok]   S1 wc base lib.rs == 22739  -- measured 22739
+[ok]   S1 wc head lib.rs == 22597  -- measured 22597
+[ok]   S1 wc stats.rs == 158  -- measured 158
+[ok]   S1 arithmetic 22739 - 144 + 2 == 22597
+[ok]   S2 carved range = 144 lines (6 banner + 1 blank + 136 items + 1 trailing blank)  -- measured removed=144 banner=6 items=136 (base L2857-L3000)
+[ok]   S2 banner title line is the PROGRESS-STATS title, 4-line comment run
+[ok]   S2 neighbors: blank before banner, GAME-001 separator after trailing blank
+[ok]   S2 module item region == 136 lines to EOF (no trailing blank at EOF)  -- measured 136
+[ok]   S12 banner block (6 lines) byte-identical base vs module
+[ok]   S3 two-pointer walk: head == base + 2 pinned glue insertions - 1 contiguous 144-line carve, nothing else  -- glue1=True glue2=True carve_skipped=True
+[ok]   S3 glue 'mod stats;' unique, between 'mod settings;' and 'mod util;' (rustfmt-sorted)
+[ok]   S3 glue 'pub(crate) use stats::*;' unique, after the settings re-export, before util (rustfmt-sorted)
+[ok]   S4 no string-continuation backslashes at EOL inside either item region
+[ok]   S4 base item region carries ZERO pub(crate) groups  -- measured 0
+[ok]   S4 module item region carries exactly 12 pub(crate) groups  -- measured 12
+[ok]   S4 the 12 prefix groups classify as 2 sanctioned fn decls + 3 sanctioned struct decls + 7 sanctioned field lines  -- fn=['memory_stats', 'memory_stats_at'] struct=['ActivityDay', 'BandRetention', 'MemoryStats'] fields=['activity_days', 'band_retention', 'date', 'due_today', 'est_minutes', 'events', 'retention_pct'] unclassified=[]
+[ok]   S4 BandRetention.band/.scheduled_items carry NO prefix (internal-only, byte-identical)  -- []
+[ok]   S4 whole-section token streams EXACTLY equal after stripping the 12 derived prefix groups
+[ok]   S4 comment stream (doc comments) byte-identical base vs module  -- 17 vs 17 comments
+[ok]   S5 all 5 decls: lexer-aware spans, token+comment streams equal after sanctioned strip
+[ok]   S5 decl span line counts match the banked slice-h.log (9/5/11/98/5, equal both sides)  -- {'BandRetention': (9, 9), 'ActivityDay': (5, 5), 'MemoryStats': (11, 11), 'memory_stats_at': (98, 98), 'memory_stats': (5, 5)}
+[ok]   S5 per-decl prefix-group counts: base 0 each; module 2/3/5/1/1 = 12 total  -- {'BandRetention': (0, 2), 'ActivityDay': (0, 3), 'MemoryStats': (0, 5), 'memory_stats_at': (0, 1), 'memory_stats': (0, 1)}
+[ok]   S6 attribute lines byte-identical and directly above each decl (3x derive + tauri::command moved with the section)
+[ok]   S7 difflib item compare: exactly 12 prefix-only replaces, zero inserts/deletes, ZERO residue  -- prefix_only=12 residue=[]
+[ok]   S7 whole-section difflib: 12 prefix-only replaces + exactly 1 sanctioned EOF trailing-blank delete, ZERO residue  -- eof_blank=1 residue=[]
+[ok]   S8 rewrap set DERIVED EMPTY: all 12 prefixed lines <= 100 chars, max == 93  -- prefixed=12 over=0 max=93
+[ok]   S8 base signature widths: memory_stats_at 82, memory_stats 74 (+11 prefix = 93/85 <= 100)  -- measured 82 / 74
+[ok]   S9 lts_command_table! macro span 119 lines base == head, byte-identical  -- base 119 lines L9624, head 119 lines L9482
+[ok]   S9 carved command 'memory_stats' still listed in the macro name list
+[ok]   S9 macro position shift == -142 (glue +2, carve -144)  -- base L9624 -> head L9482
+[ok]   S10 tauri::command census: head == base - 1 (memory_stats moved with the section), stats.rs carries exactly 1  -- base=76 head=75 stats.rs=1
+[ok]   S10 memory_stats_at stay-side consumption: exactly 2 call sites in head lib.rs (tests via use super::*)  -- ['let fresh = memory_stats_at(data, &p.id).unwrap();', 'let stats = memory_stats_at(data, &p.id).unwrap();']
+[ok]   S10 all 7 sanctioned field lines consumed by stay-side tests (field-read expressions present in head lib.rs)  -- missing: []
+[ok]   S10 all 5 carved defs gone from head lib.rs (no duplicate declarations)
+[ok]   S11 stats.rs accounting closes: 10 doc + 1 blank + 3 use + 1 blank + 6 banner + 1 blank + 136 items = 158, zero unexplained lines  -- doc=10 items=136
+[ok]   S11 crate-root import list parsed: 6 names  -- ['PackGoals', 'band_sort_key', 'data_dir', 'now_secs', 'pack_goal_files', 'rfc3339_utc']
+[ok]   S11 all 6 crate-root imports resolve at the code commit (definitions/re-exports located)  -- unresolved: []
+[ok]   S11 util re-export line names now_secs + rfc3339_utc explicitly
+
+REVIEW PROOF PASSED: 38 PASS / 0 FAIL
+exit: 0
+
+==============================================================================
+SECTION 2 - negative controls (proof independence); each corrupts a worktree copy
+==============================================================================
+NC1 over-prefix: BandRetention.band given pub(crate) -> exit 1, 6 failing checks
+    [FAIL] S4 module item region carries exactly 12 pub(crate) groups  -- measured 13
+    [FAIL] S4 the 12 prefix groups classify as 2 sanctioned fn decls + 3 sanctioned struct decls + 7 sanctioned field lines  -- fn=['memory_stats', 'memor
+    [FAIL] S4 BandRetention.band/.scheduled_items carry NO prefix (internal-only, byte-identical)  -- ['    pub(crate) band: String,']
+    [FAIL] S5 per-decl prefix-group counts: base 0 each; module 2/3/5/1/1 = 12 total  -- {'BandRetention': (0, 3), 'ActivityDay': (0, 3), 'MemoryStats': (
+    [FAIL] S7 difflib item compare: exactly 12 prefix-only replaces, zero inserts/deletes, ZERO residue  -- prefix_only=13 residue=[]
+    [FAIL] S8 rewrap set DERIVED EMPTY: all 12 prefixed lines <= 100 chars, max == 93  -- prefixed=13 over=0 max=93
+NC2 missing-prefix: memory_stats_at decl unprefixed -> exit 1, 5 failing checks
+    [FAIL] S4 module item region carries exactly 12 pub(crate) groups  -- measured 11
+    [FAIL] S4 the 12 prefix groups classify as 2 sanctioned fn decls + 3 sanctioned struct decls + 7 sanctioned field lines  -- fn=['memory_stats'] struct
+    [FAIL] S5 per-decl prefix-group counts: base 0 each; module 2/3/5/1/1 = 12 total  -- {'BandRetention': (0, 2), 'ActivityDay': (0, 3), 'MemoryStats': (
+    [FAIL] S7 difflib item compare: exactly 12 prefix-only replaces, zero inserts/deletes, ZERO residue  -- prefix_only=11 residue=[]
+    [FAIL] S8 rewrap set DERIVED EMPTY: all 12 prefixed lines <= 100 chars, max == 93  -- prefixed=11 over=0 max=85
+NC3 body-tamper: 83 -> 84 days constant -> exit 1, 4 failing checks
+    [FAIL] S4 whole-section token streams EXACTLY equal after stripping the 12 derived prefix groups  -- base 1021 tokens vs module 1021 tokens; first dif
+    [FAIL] S5 all 5 decls: lexer-aware spans, token+comment streams equal after sanctioned strip  -- memory_stats_at: token streams differ after prefix st
+    [FAIL] S7 difflib item compare: exactly 12 prefix-only replaces, zero inserts/deletes, ZERO residue  -- prefix_only=12 residue=[('replace', ['    let 
+    [FAIL] S7 whole-section difflib: 12 prefix-only replaces + exactly 1 sanctioned EOF trailing-blank delete, ZERO residue  -- eof_blank=1 residue=[('rep
+NC4 glue-misplacement: 'mod stats;' moved after 'mod util;' -> exit 1, 2 failing checks
+    [FAIL] S3 two-pointer walk: head == base + 2 pinned glue insertions - 1 contiguous 144-line carve, nothing else  -- base L31 != head L31: 'mod verify;
+    [FAIL] S3 glue 'mod stats;' unique, between 'mod settings;' and 'mod util;' (rustfmt-sorted)
+restore verification: sha256(lib.rs) True, sha256(stats.rs) True, worktree clean: True
+final clean re-run after restores: REVIEW PROOF PASSED: 38 PASS / 0 FAIL (exit 0)
+
+==============================================================================
+SECTION 3 - lane proof reproduction (verify_pure_move_h.py, renamed copy, REPO repointed)
+==============================================================================
+$ python3 review_lane_repro_h.py b7de0c42   (REPO repointed at the scratch worktree)
+[ok] banner block byte-identical (6 lines)
+[ok] whole-section identity: transform(base 136 item lines) == module verbatim EXACT (rewrap tolerance never exercised)
+[ok] BandRetention: byte-identical after sanctioned prefix strip (9 lines)
+[ok] ActivityDay: byte-identical after sanctioned prefix strip (5 lines)
+[ok] MemoryStats: byte-identical after sanctioned prefix strip (11 lines)
+[ok] memory_stats_at: byte-identical after sanctioned prefix strip (98 lines)
+[ok] memory_stats: byte-identical after sanctioned prefix strip (5 lines)
+[ok] re-wrap measurement: 12 sanctioned prefixed lines (5 decls + 7 fields); max width 93 <= 100; over-width: 0
+[ok] re-wrap set EMPTY as measured (slice-G tolerance machinery retained, never exercised)
+[ok] lib.rs removal exactness: head == base - 144-line carve + 2 glue lines
+[ok] lts_command_table! macro definition byte-identical (119 lines)
+[ok] carved command 'memory_stats' still listed in lts_command_table!
+[ok] sanity: carved defs gone, neighbors intact, glue present
+
+PROOF PASSED: slice-H carve is a pure move (base b7de0c42).
+exit: 0
+byte-identity vs banked slice-h.log runner section: IDENTICAL (15 lines both)
+
+==============================================================================
+SECTION 4 - cargo fmt --all --check (worktree @ 135ca3b5) - zero-diff claim re-run
+==============================================================================
+$ cargo fmt --all --check
+exit: 0 | stdout: (empty = zero diff)
+
+==============================================================================
+SECTION 5 - validate_handoff at main HEAD (pre-verdict-commit state 8362c8b0)
+==============================================================================
+$ python3 tools/validate_handoff.py   (main tree, HEAD 8362c8b0, clean)
+exit: 0 | HANDOFF VALIDATION PASSED (14672 data files checked)
+(2 pre-existing WARN lines unchanged from prior ladder runs: minimal-language-pack fixture; scope notice)
