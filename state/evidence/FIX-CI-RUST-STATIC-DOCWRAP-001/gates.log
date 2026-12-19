@@ -64,4 +64,18 @@ records for them; exit 0 is the gate).
 
 == 6. Push + CI watch ==
 
-(PLACEHOLDER-CI)
+Push: f71b770c..619cf985 main -> main (code 95c18446 + ledger 619cf985).
+CI run 50476743713 @ 619cf985939a26f4d5d25f0574fcedac4fa2c6ff (created
+2026-12-19T10:33:02Z), watched to the rust-static job:
+
+  rust-static job: completed/success. Step table (step-integrity audit):
+    step 8  success :: Run cargo fmt --all --check
+    step 9  success :: Run cargo clippy --workspace --all-targets
+                      --no-default-features -- -D warnings   <- the red leg
+    step 10 success :: Run cargo test --workspace --doc --no-default-features
+
+Before/after contrast: the card premise's run 50474454240 @ 1ba4be63 had
+rust-static step 9 FAILED with the 4 doc_lazy_continuation errors; this run
+at the fix head has step 9 success. The card's red leg is repaired on
+origin/main. (Other matrix jobs were still in_progress at addendum time -
+outside this card's scope; schemas+web were closed green by the sibling card.)
