@@ -5730,6 +5730,18 @@
         "state/notes/FIX-CI-RUST-STATIC-DOCWRAP-001.md"
       ]
     },
+    "APP-SPLIT-003P": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-19",
+      "notes": "DONE 2026-12-19 worker run (board t_c719966d). MEASURED EXHAUSTION - no slice carved; product code UNCHANGED. The card planner-decision clause (slice-H precedent) names this the valid outcome when re-measurement finds no other clean cohesive handler family. Base 9f026fbc: App.tsx re-measured 3071 (wc -l; identical to the 003O close - 6ed9deca was the last commit touching it, git-log verified). Mechanical function inventory re-run at the worker base with the 003O convention (committed script + banked output in state/evidence/APP-SPLIT-003P/) reproduces the 003O residual ranking exactly: switchLearning 88 (single-handler monolith - planner decision 2026-12-19: do NOT force), openMode 32 (single router switch), session-bridge 24 (already dep-wired into the home-wiring bundle). Every other non-wrapper residual classified and ruled out (notes contract state/notes/APP-SPLIT-003P.md): renderRoute 739 is the JSX route table (SPLIT-REACT-SURFACES domain, scope-widening forbidden); the IME/keyboard cluster is derived memos + effect-local keydown glue with zero inv-calling handlers; revealPracticeReading 13 is the largest SINGLE-declaration residual (not a family; below the smallest ruled-out survivor 24); the rest are single helpers, effect glue, derived values, and the module-owned wrappers/bundles of 003A-003O. No carve forced, no scope widened. Ladder status: 16 slice cards shipped (APP-SPLIT-002 + 003A..003O), App.tsx ~5300 -> 3071; the wiring ladder has no more families at this base; next action belongs to the planner (switchLearning decomposition decision or ladder-closure declaration). Gates: no product code changed, so the carve-branch lane gates (tsc/vitest/eslint/prettier) do not apply (contract: mandatory only if a slice is carved); validate_handoff --require-explicit-ledger-records green at the ledger commit. Journey-coverage question N/A (no surface moved). No SIM entry (no harness/config/tooling change). No publish, no tag, no version bump.",
+      "evidence": [
+        "state/notes/APP-SPLIT-003P.md",
+        "state/evidence/APP-SPLIT-003P/gates.log",
+        "state/evidence/APP-SPLIT-003P/inventory.py",
+        "state/evidence/APP-SPLIT-003P/inventory.txt"
+      ]
+    },
     "APP-SPLIT-003O": {
       "status": "done",
       "attempts": 1,
@@ -5744,5 +5756,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-19T03:30:44-07:00"
+  "updated_at": "2026-12-19T15:26:37-07:00"
 }

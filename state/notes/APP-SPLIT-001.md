@@ -79,17 +79,29 @@ Do NOT stack slices before a green checkpoint; keep App.tsx owning every hook.
 | placement wiring (APP-SPLIT-003M) | `app/placement-wiring.ts` | **3339** (3401 -> 3339; openPlacement/answerPlacement/nextPlacement moved; zero call-rewrite tolerance — no intra-cluster calls; the 003J typeof trap fired once and rode the in-block eslint-disable) | 329f1304 |
 | kanji wiring (APP-SPLIT-003N) | `app/kanji-wiring.ts` | **3297** (3339 -> 3297; openKanji/startKanji/chooseKanji/nextKanji moved; zero call-rewrite tolerance — no intra-cluster calls; the 003J typeof trap fired twice — kanjiCards type-only in both runOpenKanji and runNextKanji — and rode the in-block eslint-disable) | cfdd2125 |
 | shadowing wiring (APP-SPLIT-003O) | `app/shadow-wiring.ts` | **3071** (3097 -> 3071; the 3297 -> 3097 delta is SPLIT-REACT-SURFACES-001 001-C + ARCH-HOTSPOT-2026-12-19, never App.tsx slicing; releaseShadowClip/openShadowing/shadowClipUrl/playShadowModel/playShadowWord moved; THREE fixed intra-cluster call rewrites; the 003J typeof trap did NOT fire — verified no `as typeof` casts in the base bytes; shadowClipUrl keeps no wrapper — intra-cluster only) | 6ed9deca |
+| measured exhaustion (APP-SPLIT-003P) | — no carve — | **3071** (unchanged at base `9f026fbc`; family inventory re-run reproduces the 003O ranking exactly — switchLearning 88 monolith not forced per planner decision, openMode 32 single router switch, session-bridge 24 already dep-wired; no other cohesive handler family exists — full classification in `state/notes/APP-SPLIT-003P.md`) | — record-only card, no code commit — |
 
 Slices 003A through 003O are shipped (all recorded in the table above).
-Remaining residual (re-ranked at the 003O base d9b0292a, counting convention:
+APP-SPLIT-003P (the seventeenth card, 2026-12-19) shipped NO carve: it closed
+as the measured-exhaustion record — the family inventory re-run at its base
+9f026fbc (App.tsx 3071, unchanged since the 003O close) reproduces the 003O
+ranking exactly, every other non-wrapper residual was classified and ruled
+out, and the planner-decision clause names the exhaustion report the valid
+outcome (contract: state/notes/APP-SPLIT-003P.md).
+Remaining residual (re-ranked at the 003O base d9b0292a, RE-MEASURED at the
+003P base 9f026fbc — the ranking reproduces exactly; counting convention:
 non-blank non-comment body statement lines): switchLearning 88 is the largest
-single handler (a monolith, not a family — the 003N and 003O closes both
-deferred it pending a cohesion re-decision; it resets ~40 setters across ten
-already-extracted families), openMode 32 (single router switch),
-session-bridge 24 (already dep-wired into the home-wiring bundle); plus the
-navigate/history effect wiring and the remaining JSX surfaces. Shadowing
-(49 across 5 decls — the last cohesive family at the 003N base) shipped in
-APP-SPLIT-003O. Not in any current card's scope.
+single handler (a monolith, not a family — the 003N and 003O closes deferred
+it pending a cohesion re-decision; the 2026-12-19 planner decision resolved
+it: do NOT force it; it resets ~40 setters across ten already-extracted
+families), openMode 32 (single router switch), session-bridge 24 (already
+dep-wired into the home-wiring bundle); plus renderRoute (739 — the JSX route
+table, SPLIT-REACT-SURFACES domain), the navigate/history effect wiring and
+the remaining JSX surfaces. Shadowing (49 across 5 decls — the last cohesive
+family at the 003N base) shipped in APP-SPLIT-003O. The wiring ladder is
+measurably exhausted at 3071 lines: no clean cohesive handler family remains.
+Next action belongs to the planner: a switchLearning decomposition/decision
+card, or a ladder-closure declaration. Not in any current card's scope.
 
 ## CLOSED 2026-12-16 (administrative, orchestrator) — ladder complete
 - 15 slice cards shipped and done: APP-SPLIT-002 + 003A..003N (pure-move wiring extractions into apps/desktop/src/app/*.ts).

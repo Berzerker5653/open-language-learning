@@ -5902,6 +5902,22 @@ tasks:
   - "tsc clean and the full desktop vitest suite green as one checkpoint, with before and after App.tsx LOC recorded in state/evidence/APP-SPLIT-003L/gates.log"
   - "validate_handoff --require-explicit-ledger-records green and the ledger closed, no publish, no tag and no version bump"
   required_for_desktop_1_0: false
+- id: APP-SPLIT-003P
+  milestone: M11
+  priority: P2
+  title: Budgeted slice of APP-SPLIT-001 - carve the sixteenth measured pure-move wiring slice from App.tsx, zero behavior change, or record measured exhaustion
+  dependencies: []
+  read_first:
+  - state/notes/APP-SPLIT-001.md
+  - state/notes/APP-SPLIT-003O.md
+  - state/notes/APP-SPLIT-003P.md
+  - apps/desktop/src/App.tsx
+  acceptance:
+  - "one measured wiring cluster moves out of App.tsx into apps/desktop/src/app as a pure move with App.tsx keeping every hook and the moved bodies byte-identical modulo the deps plumbing and the intra-cluster call rewrite, proven by a committed proof runner taking the base sha"
+  - "the exhaustion branch, per the recorded planner decision 2026-12-19 (switchLearning 88 monolith not forced, openMode 32 single router switch, session-bridge 24 already dep-wired), if re-measurement at the worker base finds no other clean cohesive handler family the valid outcome is an honest measured exhaustion report - the family inventory plus why nothing qualifies committed in state/notes/APP-SPLIT-003P.md with the mechanical inventory script and banked output in state/evidence/APP-SPLIT-003P/"
+  - "tsc clean and the full desktop vitest suite green as one checkpoint, with before and after App.tsx LOC recorded in state/evidence/APP-SPLIT-003P/gates.log (carve branch only - the exhaustion branch changes no product code)"
+  - "validate_handoff --require-explicit-ledger-records green and the ledger closed, no publish, no tag and no version bump"
+  required_for_desktop_1_0: false
 - id: APP-SPLIT-003O
   milestone: M11
   priority: P2
@@ -6461,6 +6477,7 @@ execution_scope:
   - FIX-ERROR-TEXT-HOME-002
   - WIRE-ERROR-TEXT-GATE-CI-001
   - HARDEN-ERROR-TEXT-GATE-001
+  - APP-SPLIT-003P
   - APP-SPLIT-003O
   - APP-SPLIT-003N
   - APP-SPLIT-003M
