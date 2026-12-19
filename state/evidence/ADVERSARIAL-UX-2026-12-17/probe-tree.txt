@@ -1,0 +1,421 @@
+
+===== 22:48:54 welcome =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	active,sensitive	1 Welcome
+section	sensitive @(591,86 7x22)	1
+list item	sensitive	2 Language
+section	sensitive @(841,86 10x22)	2
+list item	sensitive	3 Microphone
+section	sensitive @(1099,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Your data stays on this device
+paragraph	sensitive @(493,224 700x27)	No account required. Everything stays on this device.
+list item	sensitive	No account, no sign-up, no network required. Profiles are local.
+text	sensitive @(515,268 7x21)	• 
+list item	sensitive	Your answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.
+text	sensitive @(515,294 7x21)	• 
+list item	sensitive	The microphone is optional. You can skip it now and enable it later; skipping never blocks progress.
+text	sensitive @(515,345 7x21)	• 
+list item	sensitive	With the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and s
+text	sensitive @(515,370 7x21)	• 
+list item	sensitive	You can export or delete your local profile data at any time.
+text	sensitive @(515,422 7x21)	• 
+label	sensitive @(493,460 384x25)	Your name (local only)
+section	sensitive @(493,488 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,488 384x45)	Your name (local only)
+section	sensitive @(493,548 934x45)	￼
+button	- @(493,548 182x45)	Create local profile
+status bar	sensitive @(493,604 934x53)	Type a name for the profile on this device, then Create unlocks it. The name stays on this machine.
+
+===== 22:49:00 packs =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	active,sensitive	2 Language
+section	sensitive @(839,86 10x22)	2
+list item	sensitive	3 Microphone
+section	sensitive @(1099,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Choose a language pack
+paragraph	sensitive @(493,224 630x68)	Content note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Setting
+panel	sensitive	Available packs
+label	sensitive @(510,303 123x23)	Available packs
+radio button	checkable,focusable,sensitive @(518,358 790x28)	Japanese Reference Pack
+button	focusable,sensitive @(1319,349 83x45)	Install Japanese Reference Pack (ja-JP)
+radio button	checkable,focusable,sensitive @(518,427 790x27)	Russian Reference Pack
+button	focusable,sensitive @(1319,418 83x45)	Install Russian Reference Pack (ru-RU)
+radio button	checkable,focusable,sensitive @(518,496 790x27)	Esperanto — original demo (unreviewed)
+button	focusable,sensitive @(1319,487 83x45)	Install Esperanto — original demo (unreviewed) (eo)
+unknown	focusable,sensitive	What the labels on the pack rows mean
+section	sensitive @(493,602 934x30)	￼
+button	focusable,sensitive @(493,602 340x30)	Locate a language pack file
+status bar	sensitive @(493,643 934x53)	Select an installed pack to continue, or skip this and choose the language later in Settings.
+section	sensitive @(493,710 934x45)	￼￼
+button	- @(493,710 105x45)	Continue
+button	focusable,sensitive @(598,710 132x45)	Skip for now
+
+===== 22:50:33 selected =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	active,sensitive	2 Language
+section	sensitive @(839,86 10x22)	2
+list item	sensitive	3 Microphone
+section	sensitive @(1099,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,sensitive	Choose a language pack
+paragraph	sensitive @(493,224 630x68)	Content note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Setting
+panel	sensitive	Available packs
+label	sensitive @(510,303 123x23)	Available packs
+radio button	checkable,focusable,sensitive @(518,358 790x28)	Japanese Reference Pack
+button	focusable,sensitive @(1319,349 83x45)	Install Japanese Reference Pack (ja-JP)
+radio button	checkable,checked,focusable,focused,sensitive @(518,418 261x78)	Russian Reference Pack
+button	- @(790,435 103x45)	Installed: Russian Reference Pack (ru-RU)
+paragraph	sensitive @(904,439 498x23)	Version 0.5.7 is on this device. That matches the version the catalogue lists.
+radio button	checkable,focusable,sensitive @(518,529 790x27)	Esperanto — original demo (unreviewed)
+button	focusable,sensitive @(1319,520 83x45)	Install Esperanto — original demo (unreviewed) (eo)
+unknown	focusable,sensitive	What the labels on the pack rows mean
+section	sensitive @(493,635 934x45)	￼￼￼
+button	focusable,sensitive @(493,642 340x30)	Locate a language pack file
+button	focusable,sensitive @(833,635 105x45)	Continue
+button	focusable,sensitive @(938,635 132x45)	Skip for now
+
+===== 22:50:36 mic =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:50:51 home =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(468,134 660x29)	What to practice now
+panel	sensitive	Today
+panel	sensitive	Time budget
+toggle button	focusable,pressed,sensitive @(469,175 73x45)	5 min
+toggle button	focusable,sensitive @(542,175 80x45)	10 min
+toggle button	focusable,sensitive @(622,175 83x45)	20 min
+toggle button	focusable,sensitive @(705,175 83x45)	30 min
+landmark	sensitive	Your path
+heading	sensitive	Your path
+paragraph	sensitive @(468,318 630x23)	What you have completed, where you are now, and where this leads.
+button	expandable,expanded,focusable,sensitive @(468,365 984x77)	Getting started Pre-A1
+list item	sensitive	Letters Printed Cyrillic: А а, О о, М м, Т т You are here
+section	sensitive @(594,448 847x22)	Printed Cyrillic: А а, О о, М м, Т т
+button	focusable,sensitive @(594,468 847x45)	Start · 5 activities · ~5 min
+list item	sensitive	Letters Printed Cyrillic: К к, Е е, Н н, С с
+list item	sensitive	Letters Printed Cyrillic: Р р, В в, У у, Х х
+list item	sensitive	Letters Printed Cyrillic: Б б, П п, Д д, Г г
+list item	sensitive	Letters Printed Cyrillic: Л л, З з, Ж ж, И и
+list item	sensitive	Letters Printed Cyrillic: Ы ы, Й й, Ё ё, Ю ю
+list item	sensitive	Letters Printed Cyrillic: Я я, Э э, Ф ф
+list item	sensitive	Letters Printed Cyrillic: Ц ц, Ч ч, Ш ш
+list item	sensitive	Letters Printed Cyrillic: Щ щ, Ь ь, Ъ ъ
+list item	sensitive	Letters Teaching stress mark and cumulative symbol review
+list item	sensitive	Words First polite greetings finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+section	sensitive @(594,1251 847x23)	finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+list item	sensitive	Words Farewells and polite responses
+button	expandable,focusable,sensitive @(484,1378 952x49)	+ 9 later units in Getting started
+button	expandable,focusable,sensitive @(468,1446 984x77)	Beginner A1
+button	expandable,focusable,sensitive @(484,1527 952x49)	+ 91 later units in Beginner
+button	expandable,focusable,sensitive @(468,1595 984x77)	Elementary A2
+button	expandable,focusable,sensitive @(484,1676 952x49)	+ 103 later units in Elementary
+button	expandable,focusable,sensitive @(468,1744 984x77)	Intermediate B1
+button	expandable,focusable,sensitive @(484,1825 952x49)	+ 204 later units in Intermediate
+button	expandable,focusable,sensitive @(468,1893 984x77)	Upper-intermediate B2
+button	expandable,focusable,sensitive @(484,1974 952x49)	+ 404 later units in Upper-intermediate
+paragraph	sensitive @(468,2030 630x46)	One activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.
+paragraph	sensitive @(468,2087 630x46)	Next up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support
+
+===== 22:51:24 session =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(468,134 660x29)	What to practice now
+panel	sensitive	Today
+panel	sensitive	Time budget
+toggle button	focusable,pressed,sensitive @(469,175 73x45)	5 min
+toggle button	focusable,sensitive @(542,175 80x45)	10 min
+toggle button	focusable,sensitive @(622,175 83x45)	20 min
+toggle button	focusable,sensitive @(705,175 83x45)	30 min
+landmark	sensitive	Your path
+heading	sensitive	Your path
+paragraph	sensitive @(468,318 630x23)	What you have completed, where you are now, and where this leads.
+button	expandable,expanded,focusable,sensitive @(468,365 984x77)	Getting started Pre-A1
+list item	sensitive	Letters Printed Cyrillic: А а, О о, М м, Т т You are here
+section	sensitive @(594,448 847x22)	Printed Cyrillic: А а, О о, М м, Т т
+button	focusable,sensitive @(594,468 847x45)	Start · 5 activities · ~5 min
+list item	sensitive	Letters Printed Cyrillic: К к, Е е, Н н, С с
+list item	sensitive	Letters Printed Cyrillic: Р р, В в, У у, Х х
+list item	sensitive	Letters Printed Cyrillic: Б б, П п, Д д, Г г
+list item	sensitive	Letters Printed Cyrillic: Л л, З з, Ж ж, И и
+list item	sensitive	Letters Printed Cyrillic: Ы ы, Й й, Ё ё, Ю ю
+list item	sensitive	Letters Printed Cyrillic: Я я, Э э, Ф ф
+list item	sensitive	Letters Printed Cyrillic: Ц ц, Ч ч, Ш ш
+list item	sensitive	Letters Printed Cyrillic: Щ щ, Ь ь, Ъ ъ
+list item	sensitive	Letters Teaching stress mark and cumulative symbol review
+list item	sensitive	Words First polite greetings finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+section	sensitive @(594,1251 847x23)	finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+list item	sensitive	Words Farewells and polite responses
+button	expandable,focusable,sensitive @(484,1378 952x49)	+ 9 later units in Getting started
+button	expandable,focusable,sensitive @(468,1446 984x77)	Beginner A1
+button	expandable,focusable,sensitive @(484,1527 952x49)	+ 91 later units in Beginner
+button	expandable,focusable,sensitive @(468,1595 984x77)	Elementary A2
+button	expandable,focusable,sensitive @(484,1676 952x49)	+ 103 later units in Elementary
+button	expandable,focusable,sensitive @(468,1744 984x77)	Intermediate B1
+button	expandable,focusable,sensitive @(484,1825 952x49)	+ 204 later units in Intermediate
+button	expandable,focusable,sensitive @(468,1893 984x77)	Upper-intermediate B2
+button	expandable,focusable,sensitive @(484,1974 952x49)	+ 404 later units in Upper-intermediate
+paragraph	sensitive @(468,2030 630x46)	One activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.
+paragraph	sensitive @(468,2087 630x46)	Next up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support
+
+===== 22:51:40 activity =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(468,134 660x29)	What to practice now
+panel	sensitive	Today
+panel	sensitive	Time budget
+toggle button	focusable,pressed,sensitive @(469,175 73x45)	5 min
+toggle button	focusable,sensitive @(542,175 80x45)	10 min
+toggle button	focusable,sensitive @(622,175 83x45)	20 min
+toggle button	focusable,sensitive @(705,175 83x45)	30 min
+landmark	sensitive	Your path
+heading	sensitive	Your path
+paragraph	sensitive @(468,318 630x23)	What you have completed, where you are now, and where this leads.
+button	expandable,expanded,focusable,sensitive @(468,365 984x77)	Getting started Pre-A1
+list item	sensitive	Letters Printed Cyrillic: А а, О о, М м, Т т You are here
+section	sensitive @(594,448 847x22)	Printed Cyrillic: А а, О о, М м, Т т
+button	focusable,sensitive @(594,468 847x45)	Start · 5 activities · ~5 min
+list item	sensitive	Letters Printed Cyrillic: К к, Е е, Н н, С с
+list item	sensitive	Letters Printed Cyrillic: Р р, В в, У у, Х х
+list item	sensitive	Letters Printed Cyrillic: Б б, П п, Д д, Г г
+list item	sensitive	Letters Printed Cyrillic: Л л, З з, Ж ж, И и
+list item	sensitive	Letters Printed Cyrillic: Ы ы, Й й, Ё ё, Ю ю
+list item	sensitive	Letters Printed Cyrillic: Я я, Э э, Ф ф
+list item	sensitive	Letters Printed Cyrillic: Ц ц, Ч ч, Ш ш
+list item	sensitive	Letters Printed Cyrillic: Щ щ, Ь ь, Ъ ъ
+list item	sensitive	Letters Teaching stress mark and cumulative symbol review
+list item	sensitive	Words First polite greetings finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+section	sensitive @(594,1251 847x23)	finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+list item	sensitive	Words Farewells and polite responses
+button	expandable,focusable,sensitive @(484,1378 952x49)	+ 9 later units in Getting started
+button	expandable,focusable,sensitive @(468,1446 984x77)	Beginner A1
+button	expandable,focusable,sensitive @(484,1527 952x49)	+ 91 later units in Beginner
+button	expandable,focusable,sensitive @(468,1595 984x77)	Elementary A2
+button	expandable,focusable,sensitive @(484,1676 952x49)	+ 103 later units in Elementary
+button	expandable,focusable,sensitive @(468,1744 984x77)	Intermediate B1
+button	expandable,focusable,sensitive @(484,1825 952x49)	+ 204 later units in Intermediate
+button	expandable,focusable,sensitive @(468,1893 984x77)	Upper-intermediate B2
+button	expandable,focusable,sensitive @(484,1974 952x49)	+ 404 later units in Upper-intermediate
+paragraph	sensitive @(468,2030 630x46)	One activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.
+paragraph	sensitive @(468,2087 630x46)	Next up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support
+
+===== 22:51:47 activity2 =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(468,134 660x29)	What to practice now
+panel	sensitive	Today
+panel	sensitive	Time budget
+toggle button	focusable,pressed,sensitive @(469,175 73x45)	5 min
+toggle button	focusable,sensitive @(542,175 80x45)	10 min
+toggle button	focusable,sensitive @(622,175 83x45)	20 min
+toggle button	focusable,sensitive @(705,175 83x45)	30 min
+landmark	sensitive	Your path
+heading	sensitive	Your path
+paragraph	sensitive @(468,318 630x23)	What you have completed, where you are now, and where this leads.
+button	expandable,expanded,focusable,sensitive @(468,365 984x77)	Getting started Pre-A1
+list item	sensitive	Letters Printed Cyrillic: А а, О о, М м, Т т You are here
+section	sensitive @(594,448 847x22)	Printed Cyrillic: А а, О о, М м, Т т
+button	focusable,sensitive @(594,468 847x45)	Start · 5 activities · ~5 min
+list item	sensitive	Letters Printed Cyrillic: К к, Е е, Н н, С с
+list item	sensitive	Letters Printed Cyrillic: Р р, В в, У у, Х х
+list item	sensitive	Letters Printed Cyrillic: Б б, П п, Д д, Г г
+list item	sensitive	Letters Printed Cyrillic: Л л, З з, Ж ж, И и
+list item	sensitive	Letters Printed Cyrillic: Ы ы, Й й, Ё ё, Ю ю
+list item	sensitive	Letters Printed Cyrillic: Я я, Э э, Ф ф
+list item	sensitive	Letters Printed Cyrillic: Ц ц, Ч ч, Ш ш
+list item	sensitive	Letters Printed Cyrillic: Щ щ, Ь ь, Ъ ъ
+list item	sensitive	Letters Teaching stress mark and cumulative symbol review
+list item	sensitive	Words First polite greetings finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+section	sensitive @(594,1251 847x23)	finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+list item	sensitive	Words Farewells and polite responses
+button	expandable,focusable,sensitive @(484,1378 952x49)	+ 9 later units in Getting started
+button	expandable,focusable,sensitive @(468,1446 984x77)	Beginner A1
+button	expandable,focusable,sensitive @(484,1527 952x49)	+ 91 later units in Beginner
+button	expandable,focusable,sensitive @(468,1595 984x77)	Elementary A2
+button	expandable,focusable,sensitive @(484,1676 952x49)	+ 103 later units in Elementary
+button	expandable,focusable,sensitive @(468,1744 984x77)	Intermediate B1
+button	expandable,focusable,sensitive @(484,1825 952x49)	+ 204 later units in Intermediate
+button	expandable,focusable,sensitive @(468,1893 984x77)	Upper-intermediate B2
+button	expandable,focusable,sensitive @(484,1974 952x49)	+ 404 later units in Upper-intermediate
+paragraph	sensitive @(468,2030 630x46)	One activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.
+paragraph	sensitive @(468,2087 630x46)	Next up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support
+
+===== 22:51:49 after-escape =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(468,134 660x29)	What to practice now
+panel	sensitive	Today
+panel	sensitive	Time budget
+toggle button	focusable,pressed,sensitive @(469,175 73x45)	5 min
+toggle button	focusable,sensitive @(542,175 80x45)	10 min
+toggle button	focusable,sensitive @(622,175 83x45)	20 min
+toggle button	focusable,sensitive @(705,175 83x45)	30 min
+landmark	sensitive	Your path
+heading	sensitive	Your path
+paragraph	sensitive @(468,318 630x23)	What you have completed, where you are now, and where this leads.
+button	expandable,expanded,focusable,sensitive @(468,365 984x77)	Getting started Pre-A1
+list item	sensitive	Letters Printed Cyrillic: А а, О о, М м, Т т You are here
+section	sensitive @(594,448 847x22)	Printed Cyrillic: А а, О о, М м, Т т
+button	focusable,sensitive @(594,468 847x45)	Start · 5 activities · ~5 min
+list item	sensitive	Letters Printed Cyrillic: К к, Е е, Н н, С с
+list item	sensitive	Letters Printed Cyrillic: Р р, В в, У у, Х х
+list item	sensitive	Letters Printed Cyrillic: Б б, П п, Д д, Г г
+list item	sensitive	Letters Printed Cyrillic: Л л, З з, Ж ж, И и
+list item	sensitive	Letters Printed Cyrillic: Ы ы, Й й, Ё ё, Ю ю
+list item	sensitive	Letters Printed Cyrillic: Я я, Э э, Ф ф
+list item	sensitive	Letters Printed Cyrillic: Ц ц, Ч ч, Ш ш
+list item	sensitive	Letters Printed Cyrillic: Щ щ, Ь ь, Ъ ъ
+list item	sensitive	Letters Teaching stress mark and cumulative symbol review
+list item	sensitive	Words First polite greetings finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+section	sensitive @(594,1251 847x23)	finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+list item	sensitive	Words Farewells and polite responses
+button	expandable,focusable,sensitive @(484,1378 952x49)	+ 9 later units in Getting started
+button	expandable,focusable,sensitive @(468,1446 984x77)	Beginner A1
+button	expandable,focusable,sensitive @(484,1527 952x49)	+ 91 later units in Beginner
+button	expandable,focusable,sensitive @(468,1595 984x77)	Elementary A2
+button	expandable,focusable,sensitive @(484,1676 952x49)	+ 103 later units in Elementary
+button	expandable,focusable,sensitive @(468,1744 984x77)	Intermediate B1
+button	expandable,focusable,sensitive @(484,1825 952x49)	+ 204 later units in Intermediate
+button	expandable,focusable,sensitive @(468,1893 984x77)	Upper-intermediate B2
+button	expandable,focusable,sensitive @(484,1974 952x49)	+ 404 later units in Upper-intermediate
+paragraph	sensitive @(468,2030 630x46)	One activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.
+paragraph	sensitive @(468,2087 630x46)	Next up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support
+
+===== 22:51:50 final =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(468,134 660x29)	What to practice now
+panel	sensitive	Today
+panel	sensitive	Time budget
+toggle button	focusable,pressed,sensitive @(469,175 73x45)	5 min
+toggle button	focusable,sensitive @(542,175 80x45)	10 min
+toggle button	focusable,sensitive @(622,175 83x45)	20 min
+toggle button	focusable,sensitive @(705,175 83x45)	30 min
+landmark	sensitive	Your path
+heading	sensitive	Your path
+paragraph	sensitive @(468,318 630x23)	What you have completed, where you are now, and where this leads.
+button	expandable,expanded,focusable,sensitive @(468,365 984x77)	Getting started Pre-A1
+list item	sensitive	Letters Printed Cyrillic: А а, О о, М м, Т т You are here
+section	sensitive @(594,448 847x22)	Printed Cyrillic: А а, О о, М м, Т т
+button	focusable,sensitive @(594,468 847x45)	Start · 5 activities · ~5 min
+list item	sensitive	Letters Printed Cyrillic: К к, Е е, Н н, С с
+list item	sensitive	Letters Printed Cyrillic: Р р, В в, У у, Х х
+list item	sensitive	Letters Printed Cyrillic: Б б, П п, Д д, Г г
+list item	sensitive	Letters Printed Cyrillic: Л л, З з, Ж ж, И и
+list item	sensitive	Letters Printed Cyrillic: Ы ы, Й й, Ё ё, Ю ю
+list item	sensitive	Letters Printed Cyrillic: Я я, Э э, Ф ф
+list item	sensitive	Letters Printed Cyrillic: Ц ц, Ч ч, Ш ш
+list item	sensitive	Letters Printed Cyrillic: Щ щ, Ь ь, Ъ ъ
+list item	sensitive	Letters Teaching stress mark and cumulative symbol review
+list item	sensitive	Words First polite greetings finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+section	sensitive @(594,1251 847x23)	finish "Recognize and copy every printed Cyrillic letter and read the stress mark."
+list item	sensitive	Words Farewells and polite responses
+button	expandable,focusable,sensitive @(484,1378 952x49)	+ 9 later units in Getting started
+button	expandable,focusable,sensitive @(468,1446 984x77)	Beginner A1
+button	expandable,focusable,sensitive @(484,1527 952x49)	+ 91 later units in Beginner
+button	expandable,focusable,sensitive @(468,1595 984x77)	Elementary A2
+button	expandable,focusable,sensitive @(484,1676 952x49)	+ 103 later units in Elementary
+button	expandable,focusable,sensitive @(468,1744 984x77)	Intermediate B1
+button	expandable,focusable,sensitive @(484,1825 952x49)	+ 204 later units in Intermediate
+button	expandable,focusable,sensitive @(468,1893 984x77)	Upper-intermediate B2
+button	expandable,focusable,sensitive @(484,1974 952x49)	+ 404 later units in Upper-intermediate
+paragraph	sensitive @(468,2030 630x46)	One activity at a time. You can stop at any point: what you finish is saved, and the rest stays on your plan.
+paragraph	sensitive @(468,2087 630x46)	Next up: Recognize and copy every printed Cyrillic letter and read the stress mark.Getting started — first words and routines, with support

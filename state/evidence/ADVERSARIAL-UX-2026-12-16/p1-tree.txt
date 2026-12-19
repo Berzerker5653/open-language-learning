@@ -1,0 +1,278 @@
+
+===== 22:35:55 welcome =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	active,sensitive	1 Welcome
+section	sensitive @(591,86 7x22)	1
+list item	sensitive	2 Language
+section	sensitive @(841,86 10x22)	2
+list item	sensitive	3 Microphone
+section	sensitive @(1099,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Your data stays on this device
+paragraph	sensitive @(493,224 700x27)	No account required. Everything stays on this device.
+list item	sensitive	No account, no sign-up, no network required. Profiles are local.
+text	sensitive @(515,268 7x21)	• 
+list item	sensitive	Your answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.
+text	sensitive @(515,294 7x21)	• 
+list item	sensitive	The microphone is optional. You can skip it now and enable it later; skipping never blocks progress.
+text	sensitive @(515,345 7x21)	• 
+list item	sensitive	With the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and s
+text	sensitive @(515,370 7x21)	• 
+list item	sensitive	You can export or delete your local profile data at any time.
+text	sensitive @(515,422 7x21)	• 
+label	sensitive @(493,460 384x25)	Your name (local only)
+section	sensitive @(493,488 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,488 384x45)	Your name (local only)
+section	sensitive @(493,548 934x45)	￼
+button	- @(493,548 182x45)	Create local profile
+status bar	sensitive @(493,604 934x53)	Type a name for the profile on this device, then Create unlocks it. The name stays on this machine.
+
+===== 22:38:00 packs =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	active,sensitive	2 Language
+section	sensitive @(839,86 10x22)	2
+list item	sensitive	3 Microphone
+section	sensitive @(1099,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Choose a language pack
+paragraph	sensitive @(493,224 630x68)	Content note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Setting
+panel	sensitive	Available packs
+label	sensitive @(510,303 123x23)	Available packs
+radio button	checkable,focusable,sensitive @(518,358 790x28)	Japanese Reference Pack
+button	focusable,sensitive @(1319,349 83x45)	Install Japanese Reference Pack (ja-JP)
+radio button	checkable,focusable,sensitive @(518,427 790x27)	Russian Reference Pack
+button	focusable,sensitive @(1319,418 83x45)	Install Russian Reference Pack (ru-RU)
+radio button	checkable,focusable,sensitive @(518,496 790x27)	Esperanto — original demo (unreviewed)
+button	focusable,sensitive @(1319,487 83x45)	Install Esperanto — original demo (unreviewed) (eo)
+unknown	focusable,sensitive	What the labels on the pack rows mean
+section	sensitive @(493,602 934x30)	￼
+button	focusable,sensitive @(493,602 340x30)	Locate a language pack file
+status bar	sensitive @(493,643 934x53)	Select an installed pack to continue, or skip this and choose the language later in Settings.
+section	sensitive @(493,710 934x45)	￼￼
+button	- @(493,710 105x45)	Continue
+button	focusable,sensitive @(598,710 132x45)	Skip for now
+
+===== 22:38:05 installed =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	active,sensitive	2 Language
+section	sensitive @(839,86 10x22)	2
+list item	sensitive	3 Microphone
+section	sensitive @(1099,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+status bar	sensitive @(468,156 984x53)	Building the language pack from its source files — this can take a minute
+progress bar	indeterminate,sensitive	Building the language pack from its source files — this can take a minute
+heading	focusable,sensitive	Choose a language pack
+paragraph	sensitive @(493,315 630x68)	Content note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Setting
+panel	sensitive	Available packs
+label	sensitive @(510,394 123x23)	Available packs
+radio button	checkable,focusable,sensitive @(518,449 790x28)	Japanese Reference Pack
+button	- @(1319,441 83x45)	Install Japanese Reference Pack (ja-JP)
+radio button	checkable,focusable,sensitive @(518,519 753x27)	Russian Reference Pack
+button	busy @(1282,510 120x45)	Installing Russian Reference Pack
+radio button	checkable,focusable,sensitive @(518,588 790x27)	Esperanto — original demo (unreviewed)
+button	- @(1319,579 83x45)	Install Esperanto — original demo (unreviewed) (eo)
+unknown	focusable,sensitive	What the labels on the pack rows mean
+section	sensitive @(493,693 934x30)	￼
+button	focusable,sensitive @(493,693 340x30)	Locate a language pack file
+status bar	sensitive @(493,734 934x53)	Select an installed pack to continue, or skip this and choose the language later in Settings.
+section	sensitive @(493,802 934x45)	￼￼
+button	- @(493,802 105x45)	Continue
+button	focusable,sensitive @(598,802 132x45)	Skip for now
+
+===== 22:38:09 mic =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	active,sensitive	2 Language
+section	sensitive @(839,86 10x22)	2
+list item	sensitive	3 Microphone
+section	sensitive @(1099,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+status bar	sensitive @(468,156 984x53)	Unpacking and checking the content — this can take a minute
+progress bar	indeterminate,sensitive	Unpacking and checking the content — this can take a minute
+heading	focusable,sensitive	Choose a language pack
+paragraph	sensitive @(493,315 630x68)	Content note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Setting
+panel	sensitive	Available packs
+label	sensitive @(510,394 123x23)	Available packs
+radio button	checkable,focusable,sensitive @(518,449 790x28)	Japanese Reference Pack
+button	- @(1319,441 83x45)	Install Japanese Reference Pack (ja-JP)
+radio button	checkable,focusable,sensitive @(518,519 753x27)	Russian Reference Pack
+button	busy @(1282,510 120x45)	Installing Russian Reference Pack
+radio button	checkable,focusable,sensitive @(518,588 790x27)	Esperanto — original demo (unreviewed)
+button	- @(1319,579 83x45)	Install Esperanto — original demo (unreviewed) (eo)
+unknown	focusable,sensitive	What the labels on the pack rows mean
+section	sensitive @(493,693 934x30)	￼
+button	focusable,sensitive @(493,693 340x30)	Locate a language pack file
+status bar	sensitive @(493,734 934x53)	Select an installed pack to continue, or skip this and choose the language later in Settings.
+section	sensitive @(493,802 934x45)	￼￼
+button	- @(493,802 105x45)	Continue
+button	focusable,sensitive @(598,802 132x45)	Skip for now
+
+===== 22:38:28 done =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:39:30 home =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:39:45 practice =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:40:00 mywords =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:40:15 progress =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:40:30 settings =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:40:35 settings-scrolled =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now
+
+===== 22:40:51 today2 =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+list	sensitive	Progress
+list item	sensitive	Welcome
+list item	sensitive	Language
+list item	active,sensitive	3 Microphone
+section	sensitive @(1097,86 10x22)	3
+list item	sensitive	4 Start
+section	sensitive @(1339,86 10x22)	4
+heading	focusable,focused,sensitive	Microphone (optional)
+paragraph	sensitive @(493,224 700x103)	Speaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and 
+button	focusable,sensitive @(493,338 183x45)	Enable microphone
+button	focusable,sensitive @(684,338 133x45)	Skip for now

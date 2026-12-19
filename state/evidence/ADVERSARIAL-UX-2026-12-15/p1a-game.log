@@ -1,0 +1,26 @@
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+** (lts-desktop:980677): CRITICAL **: 22:49:51.700: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:49:51.701: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:49:52.846: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:49:52.847: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:49:53.945: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:49:53.945: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:49:58.007: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:49:58.008: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:50:03.177: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:50:03.177: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:50:04.138: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:980677): CRITICAL **: 22:50:04.139: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed

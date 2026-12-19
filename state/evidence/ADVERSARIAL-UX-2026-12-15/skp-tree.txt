@@ -1,0 +1,60 @@
+
+===== 23:09:12 entry =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Onboarding
+heading	focusable,focused,sensitive	Welcome back
+paragraph	sensitive @(493,169 700x26)	These profiles live on this device. Pick one to continue.
+panel	sensitive	Profiles
+unknown	sensitive @(510,269 38x28)	Alex
+button	focusable,sensitive @(510,363 105x45)	Continue Alex
+button	focusable,sensitive @(623,363 73x45)	Hide
+button	focusable,sensitive @(493,456 191x45)	Create a new profile
+
+===== 23:09:18 after-continue =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(796,207 328x25)	No language is set for this profile yet.
+paragraph	sensitive @(704,239 512x43)	So there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.
+button	focusable,sensitive @(868,293 184x45)	Choose a language
+paragraph	sensitive @(488,391 700x52)	Russian Reference Pack version 0.5.7 is on this device. The pack catalogue lists version 0.5.6.
+section	sensitive @(488,455 947x44)	￼
+button	focusable,sensitive @(488,455 200x44)	Review pack updates
+paragraph	sensitive @(785,593 350x25)	This pack declares no learning path yet.
+paragraph	sensitive @(758,625 403x22)	Choose a language pack under Settings → Language packs.
+button	focusable,sensitive @(884,658 152x45)	Choose a pack
+
+===== 23:09:30 after-skip =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x44)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+landmark	sensitive	Practice
+heading	focusable,focused,sensitive	Hi Alex
+paragraph	sensitive @(796,207 328x25)	No language is set for this profile yet.
+paragraph	sensitive @(704,239 512x43)	So there is nothing to practice from — choose a language pack first, and the plan, goal and places below build from it.
+button	focusable,sensitive @(868,293 184x45)	Choose a language
+paragraph	sensitive @(488,391 700x52)	Russian Reference Pack version 0.5.7 is on this device. The pack catalogue lists version 0.5.6.
+section	sensitive @(488,455 947x44)	￼
+button	focusable,sensitive @(488,455 200x44)	Review pack updates
+paragraph	sensitive @(785,593 350x25)	This pack declares no learning path yet.
+paragraph	sensitive @(758,625 403x22)	Choose a language pack under Settings → Language packs.
+button	focusable,sensitive @(884,658 152x45)	Choose a pack

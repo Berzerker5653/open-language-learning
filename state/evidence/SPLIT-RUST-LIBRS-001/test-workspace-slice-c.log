@@ -460,3 +460,717 @@ test tests::sharded_pack_directories_reach_every_reader has been running for ove
 test tests::stress_display_settings_are_data_driven_and_persisted has been running for over 60 seconds
 test tests::the_aligner_language_comes_from_the_pack_manifest has been running for over 60 seconds
 test tests::writing_targets_are_parsed_once_per_version_root has been running for over 60 seconds
+test tests::russian_contrast_arrives_as_the_packs_own_pair ... ok
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate ... ok
+test tests::phrase_entries_carry_slots_and_target_the_right_slot ... ok
+test tests::sharded_pack_directories_reach_every_reader ... ok
+test tests::the_aligner_language_comes_from_the_pack_manifest ... ok
+test tests::stress_display_settings_are_data_driven_and_persisted ... ok
+test tests::writing_targets_are_parsed_once_per_version_root ... ok
+test tests::provenance_payload_covers_every_installed_pack_verbatim ... ok
+
+test result: ok. 286 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 408.33s
+
+     Running unittests src/main.rs (target/debug/deps/lts_desktop-4bd701f67a872722)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_domain-9c59e64d3a99e7fa)
+
+running 20 tests
+test curriculum::tests::only_prerequisite_edges_are_hard_gates ... ok
+test curriculum::tests::serde_kebab_case ... ok
+test curriculum::tests::prerequisite_record_is_scoped_by_dimension_and_state ... ok
+test ids::tests::locale_tags ... ok
+test ids::tests::model_is_locale_independent ... ok
+test ids::tests::pack_ids ... ok
+test evidence::tests::serde_roundtrip ... ok
+test ids::tests::rejects_malformed_ids ... ok
+test ids::tests::parses_documented_examples ... ok
+test evidence::tests::only_scored_outcomes_count ... ok
+test ids::tests::serde_roundtrip_kebab_string ... ok
+test mastery::tests::serde_kebab_case ... ok
+test mastery::tests::state_order_is_canonical ... ok
+test mastery::tests::support_level_bounds ... ok
+test pack::tests::trust_state_order_is_monotonic ... ok
+test pack::tests::model_handles_any_locale_identically ... ok
+test pack::tests::unresolved_license_is_explicit_not_implicit ... ok
+test versioning::tests::accepts_prerelease_and_build_metadata ... ok
+test versioning::tests::engine_range_semantics ... ok
+test versioning::tests::prerelease_orders_before_release ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_langpack-21479e48e1b91051)
+
+running 5 tests
+test migrate::tests::bare_prerequisites_become_reviewable_records ... ok
+test migrate::tests::bare_prerequisites_are_rejected_by_0_2_schema ... ok
+test migrate::tests::migrated_goal_validates_against_0_2_schema ... ok
+test migrate::tests::migrated_records_trigger_review_warning ... ok
+test audit::audit_media::tests::lemmas_sidecar_needs_no_manifest_row ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/archive.rs (target/debug/deps/archive-236e2ece636d2932)
+
+running 17 tests
+test install_rejects_path_traversal ... ok
+test build_rejects_invalid_pack ... ok
+test install_rejects_unlisted_and_symlink_entries ... ok
+test install_rejects_hash_mismatch ... ok
+test install_enforces_install_mode_gates ... ok
+test build_is_deterministic ... ok
+test undeclared_help_promise_installs_payload_less_scenario ... ok
+test a_cancelled_unpack_leaves_the_store_untouched ... ok
+test install_is_install_with_cancel_that_never_fires ... ok
+test declared_help_promise_blocks_payload_less_scenario_at_build_and_install ... ok
+test same_version_reinstall_swaps_without_ever_gapping_current ... ok
+test install_upgrade_rollback_cycle ... ok
+test failed_reinstall_restores_the_previous_version ... ok
+test install_rejects_manifest_over_the_entry_cap ... ok
+test install_rejects_decompression_bomb ... ok
+test inspect_and_read_entry_reject_decompressed_bombs ... ok
+test install_rejects_zip_with_more_entries_than_the_cap ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.84s
+
+     Running tests/audit.rs (target/debug/deps/audit-8f7794edebfd2f4a)
+
+running 9 tests
+test reference_only_source_cannot_be_bundled ... ok
+test attribution_requirement_without_entry_fails ... ok
+test by_over_a_by_sa_source_names_the_dropped_obligation ... ok
+test unknown_license_blocks_reference_build ... ok
+test source_provenance_flags_gaps_and_term_conflicts ... ok
+test clean_chain_audits_and_reports_attribution ... ok
+test matching_and_unjudgeable_licences_produce_no_finding ... ok
+test clean_source_chain_has_no_provenance_warnings ... ok
+test seed_pack_licensed_and_reports_sources ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running tests/goal_ladder_gradeable.rs (target/debug/deps/goal_ladder_gradeable-826aa200e1ce501e)
+
+running 2 tests
+test ungradeable_ladder_edges_are_errors ... ok
+test reference_packs_have_no_dead_ladder_edges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.35s
+
+     Running tests/grammar_labels.rs (target/debug/deps/grammar_labels-b810fa01d432c29b)
+
+running 3 tests
+test malformed_sidecar_line_surfaces_a_clear_error ... ok
+test sidecar_labels_are_exposed_keyed_by_sentence_id ... ok
+test pack_without_the_sidecar_loads_unchanged ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/input_methods.rs (target/debug/deps/input_methods-e81b9074effba8f7)
+
+running 3 tests
+test absent_input_methods_reads_none_and_changes_nothing ... ok
+test declared_map_is_exposed_id_to_bool_and_validates ... ok
+test malformed_map_is_a_schema_error_and_the_reader_stays_bool_safe ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/ja_contrasts.rs (target/debug/deps/ja_contrasts-b41c5fc2fe4c4951)
+
+running 2 tests
+test vowel_length_pairs_declare_mora_derived_targets ... ok
+test contrasts_validate_against_v02_schema ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/ja_dependency_map.rs (target/debug/deps/ja_dependency_map-854238ec01b58687)
+
+running 3 tests
+test politeness_is_contextual_not_binary ... ok
+test concepts_cover_every_goal_required_concept ... ok
+test validator_reports_no_cycles_or_missing_dependencies ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/ja_goal_graph.rs (target/debug/deps/ja_goal_graph-f4ed72064f55629e)
+
+running 4 tests
+test goals_have_modalities_assessments_and_framework_refs ... ok
+test bands_cover_onramp_through_release_band ... ok
+test prerequisites_resolve_and_are_acyclic ... ok
+test every_goal_validates_against_v02_goal_schema ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/ja_orthography.rs (target/debug/deps/ja_orthography-fb06aca90b82823c)
+
+running 4 tests
+test romaji_fade_is_specified_and_never_gates ... ok
+test reading_and_writing_competencies_are_separate ... ok
+test scaffold_policy_covers_all_five_scaffolds ... ok
+test scripts_document_validates_against_v02_schema ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/ja_phonology.rs (target/debug/deps/ja_phonology-1b0de882ae529d47)
+
+running 3 tests
+test no_automatic_scoring_without_calibration ... ok
+test required_feature_areas_are_encoded ... ok
+test inventory_validates_against_v02_phonology_schema ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/leximport.rs (target/debug/deps/leximport-e3bc2abee9b6c967)
+
+running 6 tests
+test non_redistributable_source_is_rejected ... ok
+test imported_data_never_becomes_teaching_order ... ok
+test deterministic_ids_and_collision_handling ... ok
+test attribution_and_license_requirements_are_generated ... ok
+test import_is_reproducible_and_separated_from_curriculum ... ok
+test pack_still_validates_after_import ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/media.rs (target/debug/deps/media-1a5b85cfe0739a95)
+
+running 17 tests
+test a_pack_with_audio_addressable_items_and_no_media_manifest_fails_install ... ok
+test unbuilt_media_blocks_install_and_speaks_once_in_a_checkout ... ok
+test partially_built_media_is_refused_in_every_mode ... ok
+test undeclared_media_file_is_caught ... ok
+test lexicon_audio_must_speak_a_scripted_reading_never_a_transliteration ... ok
+test contrast_item_audio_ties_to_the_item_reading_and_counts_reading_gaps ... ok
+test lexicon_row_fed_the_kanji_surface_fails_tie_and_names_the_reading ... ok
+test narrator_sidecar_is_declared_data_not_an_unlisted_asset ... ok
+test a_built_manifest_that_misses_an_addressable_item_fails_the_install_gate ... ok
+test dot_segment_media_row_is_refused_before_any_read ... ok
+test a_partially_built_pack_never_builds ... ok
+test tampered_audio_fails_whatever_the_mode ... ok
+test an_unbuilt_pack_never_builds_since_nothing_falls_back_anymore ... ok
+test drifting_media_is_refused_by_build ... ok
+test declared_asset_matching_its_bytes_is_clean ... ok
+test non_synthesized_audio_is_never_judged_against_declared_readings ... ok
+test synthesized_audio_must_record_the_declared_reading_not_the_surface_or_romaji ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/media_upgrade.rs (target/debug/deps/media_upgrade-0e4dcc6fadc671d0)
+
+running 3 tests
+test a_tampered_installed_asset_fails_install_validation ... ok
+test reinstalling_the_same_version_replaces_the_media_instead_of_merging_it ... ok
+test an_upgrade_swaps_the_media_in_force_and_keeps_the_old_bytes_for_rollback ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/perf_install.rs (target/debug/deps/perf_install-c235f817b41dc256)
+
+running 1 test
+test pack_update_timing ... ignored, requires a ~318 MB network-fetched pack archive via LTS_PERF_PACK_ARCHIVE; measurement evidence, not a CI gate
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/source_matrix.rs (target/debug/deps/source_matrix-af4768d1e9cab202)
+
+running 3 tests
+test matrix_covers_required_categories ... ok
+test nonshippable_entries_have_alternative_or_blocker ... ok
+test every_entry_is_classified_with_registry_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transliteration.rs (target/debug/deps/transliteration-5a4ef5d4e6c1a378)
+
+running 8 tests
+test sentence_romaji_may_contain_digits ... ok
+test transliteration_reading_with_kana_or_digit_is_flagged_and_names_the_kana ... ok
+test mixed_script_text_keeps_whichever_kana_label_it_carries ... ok
+test script_neutral_marks_keep_kana_labels_clean ... ok
+test well_formed_transliteration_is_left_alone ... ok
+test script_label_disagreeing_with_its_own_text_is_flagged ... ok
+test sentence_romaji_with_kana_is_flagged ... ok
+test the_validator_adopts_the_romaji_rules_and_nothing_else_from_the_audit ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/unit_gates.rs (target/debug/deps/unit_gates-6073e495524b113b)
+
+running 7 tests
+test a_gate_target_that_is_not_a_unit_is_rejected ... ok
+test a_gate_cycle_locks_every_unit_on_it_and_is_rejected ... ok
+test a_gate_state_outside_the_mastery_vocabulary_fails_the_schema ... ok
+test a_unit_gated_on_itself_can_never_be_introduced ... ok
+test a_gate_on_an_undeclared_id_travels_the_unresolved_reference_path ... ok
+test a_declared_gate_on_a_real_unit_validates_clean ... ok
+test the_japanese_pack_gates_katakana_on_every_hiragana_chart_unit ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+     Running tests/validate.rs (target/debug/deps/validate-c640ddbb018fb364)
+
+running 52 tests
+test lexicon_script_contamination_and_stress_defects_are_caught ... ok
+test manifest_scripts_must_match_orthography_ids ... ok
+test bare_prerequisite_ids_fail_in_0_2 ... ok
+test inverted_engine_range_fails ... ok
+test dependency_mirror_must_agree_with_content_prerequisites ... ok
+test dead_goal_audit_reports_unreachable_goals ... ok
+test cloze_target_not_in_text_fails ... ok
+test diagnostics_carry_actionable_locations ... ok
+test locale_mismatch_fails ... ok
+test duplicate_ids_fail ... ok
+test out_of_range_support_level_fails ... ok
+test bad_id_grammar_fails ... ok
+test draft_unresolved_reference_and_license_gates_block_install ... ok
+test migrated_prerequisites_warn_for_human_review ... ok
+test shipped_packs_keep_the_declared_help_promise ... ok
+test generation_contract_envelopes_unit_content ... ok
+test manifest_rejects_non_boolean_scenario_help ... ok
+test goals_sharding_accepted ... ok
+test deferred_modality_prerequisites_are_representable ... ok
+test prerequisite_cycles_fail_with_cycle_path ... ok
+test scaffold_draft_is_accepted_as_scaffold_only ... ok
+test review_governance_paths_accepted ... ok
+test stray_file_under_review_dir_flagged ... ok
+test ai_only_approval_cannot_promote_to_verified ... ok
+test scenario_choices_help_below_two_options_is_error ... ok
+test media_assets_load_as_binary_and_pack_stays_clean ... ok
+test matching_dependency_mirror_is_clean ... ok
+test capability_without_items_is_exactly_one_error ... ok
+test status_flip_with_review_record_is_clean ... ok
+test capability_declaration_with_items_validates_clean ... ok
+test pack_without_declared_help_promise_is_exempt_from_u07 ... ok
+test a_transfer_requirement_without_payloads_is_rejected ... ok
+test unknown_capability_string_fails_validation ... ok
+test deep_yaml_flow_nesting_is_a_diagnostic_not_a_stack_overflow ... ok
+test undeclared_reference_warns_in_scaffold_and_errors_in_install ... ok
+test a_removed_requirement_validates_clean ... ok
+test a_partially_payloaded_requirement_is_still_a_gap ... ok
+test sentence_content_validates_in_0_2 ... ok
+test payloads_behind_every_required_transfer_validate_clean ... ok
+test scenario_with_labels_and_delivered_help_validates_clean ... ok
+test scenario_intent_token_without_label_is_unlabelled_action ... ok
+test scenario_without_rungs_or_labels_stays_valid_as_before ... ok
+test scenario_rung_without_payload_is_undelivered_help ... ok
+test unit_without_capabilities_key_validates_as_before ... ok
+test valid_minimal_is_clean_in_both_modes ... ok
+test engine_version_compatibility_is_checked ... ok
+test per_case_orthography_entity_is_refused_at_bake ... ok
+test valid_full_covers_every_content_type ... ok
+test russian_declares_exactly_one_script_introduction_unit ... ok
+test japanese_declares_exactly_one_script_introduction_unit ... ok
+test japanese_seed_is_install_eligible ... ok
+test japanese_draft_seed_validates_as_scaffold ... ok
+
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s
+
+     Running tests/word_timings.rs (target/debug/deps/word_timings-2c57dce48fa2ddf3)
+
+running 3 tests
+test malformed_sidecar_line_surfaces_a_clear_error ... ok
+test pack_without_the_sidecar_loads_unchanged ... ok
+test sidecar_timings_are_exposed_keyed_by_clip_id ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/world.rs (target/debug/deps/world-54a28dfe28cd2fe3)
+
+running 8 tests
+test declaring_a_collection_without_rows_is_a_pack_bug ... ok
+test a_pack_without_the_collection_stays_clean_and_yields_nothing ... ok
+test a_row_is_rejected_when_it_names_a_state_the_engine_does_not_have ... ok
+test an_unlock_on_an_unrecordable_dimension_is_rejected ... ok
+test declared_environments_validate_and_are_returned_typed ... ok
+test an_unlock_rule_must_point_at_content_the_pack_declares ... ok
+test environment_ids_are_pack_unique ... ok
+test a_listening_unlock_needs_audio_the_pack_declares ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/main.rs (target/debug/deps/langpack-8be6787f428c614d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-448e440da016b77f)
+
+running 9 tests
+test audit_curriculum_and_sources_commands ... ok
+test goals_shards_dedupe_ids_across_files ... ok
+test new_unit_and_lexicon_scaffold_validate_clean ... ok
+test community_platform_reports_confirm_but_never_promote ... ok
+test lint_fails_on_warnings ... ok
+test catalog_upsert_from_built_archive ... ok
+test worked_example_template_pack_stays_clean ... ok
+test init_validate_build_inspect_round_trip ... ok
+test test_gate_passes_licensed_seed_and_blocks_bad_packs ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_learner_model-680d91b47849be35)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/derive.rs (target/debug/deps/derive-7696c1cb8d2b93a8)
+
+running 4 tests
+test reading_success_never_grants_speaking_mastery ... ok
+test supported_success_is_weaker_evidence_than_independent ... ok
+test regression_and_needs_refresh_are_possible ... ok
+test snapshots_record_algorithm_and_policy_versions ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/evidence.rs (target/debug/deps/evidence-cb90fcb64b921c50)
+
+running 3 tests
+test typed_attempt_carries_support_confidence_and_versions ... ok
+test technical_speech_failure_is_distinct_from_learner_error ... ok
+test events_remain_queryable_after_restart ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/orth_aging_measurement.rs (target/debug/deps/orth_aging_measurement-63dfd332eafa12de)
+
+running 4 tests
+test m2_passing_row_reenters_weak_lane_by_age_alone ... ok
+test m3_single_family_rows_cap_at_supported_and_stay_weak ... ok
+test m4_weak_by_age_row_returns_with_fresh_success ... ok
+test m1_confidence_rises_with_correct_drill_answers ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy.rs (target/debug/deps/policy-e17afb3c8534417a)
+
+running 6 tests
+test epoch_seconds_rejects_impossible_calendar_fields ... ok
+test policy_is_versioned_and_marks_thresholds_provisional ... ok
+test required_scenario_coverage ... ok
+test single_success_never_reaches_independent_even_repeated_same_prompt ... ok
+test every_declared_fixture_exists_and_derives_expected_states ... ok
+test policy_validation_rejects_broken_artifacts ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_scheduler-93af2c522d30601f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/planner.rs (target/debug/deps/planner-911a2c2e0b5684a1)
+
+running 9 tests
+test every_planned_item_has_a_learning_reason_no_attendance_objective ... ok
+test balances_due_review_weak_skills_and_progression ... ok
+test invalid_configs_are_rejected ... ok
+test fill_phase_terminates_when_nothing_fits_anymore ... ok
+test learner_owned_reviews_plan_as_saved_reviews_not_pack_reviews ... ok
+test plans_are_reproducible_with_fixed_input_and_seed ... ok
+test modality_repetition_limit_is_enforced ... ok
+test new_material_keeps_its_share_behind_a_weak_skill_backlog ... ok
+test budget_presets_5_10_20_30_plus_all_fit_and_grow ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/spike.rs (target/debug/deps/spike-6ad721a222652d28)
+
+running 6 tests
+test degenerate_request_ret_still_yields_a_finite_due_date ... ok
+test deterministic_under_test_clock ... ok
+test items_schedule_by_due_time_not_attendance ... ok
+test stability_grows_on_success_and_falls_on_lapse ... ok
+test unscored_attempts_are_never_reviews ... ok
+test scheduler_state_persists_and_queries_due_items ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_security-e3b99fe8ab2b625f)
+
+running 6 tests
+test digests::tests::known_answer_for_empty_input ... ok
+test digests::tests::known_answer_for_abc ... ok
+test paths::tests::safe_rel_refuses_every_escape_shape ... ok
+test paths::tests::media_rel_requires_a_path_strictly_under_media ... ok
+test paths::tests::safe_rel_accepts_plain_relative_paths ... ok
+test tests::crate_identifies_itself ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_speech_api-2f61856610c4215c)
+
+running 9 tests
+test calibration::tests::exact_match_inside_envelope_qualifies_automatic ... ok
+test calibration::tests::measured_limit_breaches_block ... ok
+test calibration::tests::outside_envelope_stays_guided ... ok
+test calibration::tests::missing_metrics_never_qualify ... ok
+test calibration::tests::unfilled_thresholds_never_qualify ... ok
+test calibration::tests::version_or_hash_drift_invalidates ... ok
+test tests::mismatch_is_the_only_non_usable_linguistic_signal ... ok
+test tests::audio_duration_and_serde ... ok
+test tests::providers_are_object_safe ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_speech_runtime-6c80cc7fd270f122)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/alignment.rs (target/debug/deps/alignment-ba7b68153bf2529c)
+
+running 8 tests
+test matched_phrase_aligns_with_confidence ... ok
+test garbage_offsets_from_the_child_clamp_into_the_buffer ... ok
+test no_recognized_speech_abstains ... ok
+test multi_unit_phrase_maps_each_unit ... ok
+test unreliable_unit_is_dropped_but_phrase_still_aligns ... ok
+test wrong_expected_text_mismatches_never_partial_aligns ... ok
+test wedged_sidecar_abstains_with_sidecar_timeout ... ok
+test real_whisper_aligns_fixture_and_abstains_on_mismatch ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running tests/pronunciation.rs (target/debug/deps/pronunciation-2a3d06e888abdf3d)
+
+running 6 tests
+test asr_success_alone_is_not_a_pronunciation_score ... ok
+test duration_features_measure_voiced_spans ... ok
+test short_long_vowel_gets_actionable_feedback ... ok
+test low_alignment_confidence_abstains_with_reason ... ok
+test overlong_and_close_bands_are_distinct ... ok
+test real_pipeline_verifies_then_interprets_reference_pair ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running tests/prosody.rs (target/debug/deps/prosody-e13f1858ed3c42c8)
+
+running 4 tests
+test silence_is_masked_not_low_pitch ... ok
+test tracks_stable_pitch_with_reliability ... ok
+test octave_jump_frames_are_masked ... ok
+test normalized_contour_is_speaker_range_invariant ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/sidecar.rs (target/debug/deps/sidecar-e5ef3d0a4ff61edc)
+
+running 15 tests
+test cpu_gate_tracks_detection_not_hardcoded_answers ... ok
+test missing_manifest_is_reported_with_dir ... ok
+test runtime_env_prepends_binary_dir_and_keeps_existing_entry ... ok
+test staged_wavs_are_private_and_stale_ones_get_swept ... ok
+test declared_file_one_byte_short_is_incomplete_naming_that_path ... ok
+test future_schema_is_rejected ... ok
+test payload_for_other_platform_mismatches_with_both_values ... ok
+test a_tampered_payload_byte_fails_the_deep_check_and_names_the_file ... ok
+test symlinked_payload_entry_is_incomplete ... ok
+test well_formed_payload_loads_with_usable_paths ... ok
+test wrong_component_is_rejected ... ok
+test lowered_priority_children_run_at_nice_10 ... ok
+test aligner_child_sees_payload_library_path_and_parses_its_json ... ok
+test a_chatty_child_finishes_instead_of_being_misread_as_timed_out ... ok
+test wedged_whisper_child_is_killed_at_the_deadline ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/speech_pipeline.rs (target/debug/deps/speech_pipeline-51e4da1faf5552b4)
+
+running 4 tests
+test pipeline_segments_speech_and_recognizes_locally ... ok
+test quality_rejections_are_neutral_and_retryable ... ok
+test wedged_sherpa_child_abstains_sidecar_timeout ... ok
+test real_sherpa_recognizes_installed_model_offline ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_storage-ebafad95fa4b2bbc)
+
+running 11 tests
+test journal::tests::week_window_is_7_days_back ... ok
+test migrations::tests::migrations_are_sequential_and_complete_history ... ok
+test encounter::tests::encounter_recording_is_idempotent_and_never_becomes_evidence ... ok
+test journal::tests::journal_orders_newest_first_and_meters_accumulate ... ok
+test tests::in_memory_store_migrates_to_head ... ok
+test capstone::tests::attempts_round_trip_and_done_reads_passed_only ... ok
+test journal::tests::journal_is_per_profile_and_deleted_with_the_profile ... ok
+test migrations::tests::mined_scheduler_rows_are_partitioned_on_upgrade ... ok
+test migrations::tests::failed_migration_rolls_back_both_ddl_and_version ... ok
+test migrations::tests::concurrent_migrators_agree_on_one_file ... ok
+test migrations::tests::migrate_retries_once_when_the_write_lock_is_held ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running tests/concurrency.rs (target/debug/deps/concurrency-4ebd3b9a25a9a497)
+
+running 1 test
+test two_stores_on_one_file_never_lose_a_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/confirm.rs (target/debug/deps/confirm-c0aeed47b228bcb0)
+
+running 6 tests
+test migration_six_lands_the_confirmations_table ... ok
+test unconfirm_only_removes_the_callers_own_mark ... ok
+test confirmations_are_attributed_by_profile_display_name ... ok
+test confirmations_cascade_with_the_profile_that_gave_them ... ok
+test confirm_is_idempotent_and_keeps_the_original_row ... ok
+test a_confirmation_never_touches_pack_posture ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/error_ledger.rs (target/debug/deps/error_ledger-8a9b32075046eb88)
+
+running 6 tests
+test same_store_restore_reissues_ids_and_keeps_card_linkage ... ok
+test ledger_and_cards_delete_with_the_person ... ok
+test accept_is_idempotent_and_the_card_anchors_to_the_original ... ok
+test ledger_appends_repeats_and_counts_recurrence_by_context ... ok
+test export_v4_round_trips_the_ledger_and_cards ... ok
+test a_pre_v4_bundle_still_imports_and_carries_no_error_rows ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/export_import.rs (target/debug/deps/export_import-8cf462e4405b7a20)
+
+running 12 tests
+test restoring_into_the_same_store_keeps_every_observation ... ok
+test a_failed_import_leaves_existing_data_exactly_as_it_was ... ok
+test version_1_bundles_remain_importable_without_saved_words ... ok
+test lookups_and_mined_context_travel_with_their_learner ... ok
+test failed_import_names_the_import_error ... ok
+test unknown_bundle_versions_are_rejected ... ok
+test version_2_bundles_remain_importable_without_confirmations ... ok
+test recordings_are_opt_in_to_export ... ok
+test round_trip_preserves_evidence_mastery_inputs_and_settings ... ok
+test version_4_bundles_remain_importable_without_lookups ... ok
+test confirmations_travel_with_their_learner ... ok
+test import_never_silently_overwrites_an_existing_profile ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/lookups.rs (target/debug/deps/lookups-4f8526eb79c34f94)
+
+running 5 tests
+test lemma_is_optional_and_stays_honest_without_sidecar_data ... ok
+test migration_v8_adds_the_lookup_table_and_mined_context_column ... ok
+test lookup_mine_after_manual_mine_folds_context_into_the_original_row ... ok
+test lookup_log_appends_every_tap_oldest_first ... ok
+test lookups_belong_to_the_person_and_cascade_on_profile_delete ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/store.rs (target/debug/deps/store-abe5d58bb5a6836d)
+
+running 11 tests
+test settings_goals_and_pack_records_round_trip ... ok
+test set_active_pack_is_all_or_nothing ... ok
+test remove_mined_rolls_back_when_the_srs_delete_fails ... ok
+test scheduler_write_boundary_refuses_noncanonical_due_at ... ok
+test profile_created_without_account_or_network ... ok
+test mined_items_crud_and_cascade ... ok
+test delete_profile_removes_app_owned_learner_data ... ok
+test duplicate_mined_surface_keeps_the_original_row_and_srs_history ... ok
+test no_audio_blobs_and_no_recordings_by_default ... ok
+test evidence_survives_restart_and_rejects_duplicate_ids ... ok
+test migrations_apply_forward_from_initial_schema ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/deps/lts_world-50f7df97af0a1e80)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/world.rs (target/debug/deps/world-bc4df2e41f2ea3ae)
+
+running 3 tests
+test capabilities_unlock_not_anything_else ... ok
+test evaluation_is_deterministic_in_capabilities_only ... ok
+test state_order_is_monotonic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_activity
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_audio
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_desktop
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_langpack
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_learner_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_scheduler
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_security
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_speech_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_speech_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lts_world
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

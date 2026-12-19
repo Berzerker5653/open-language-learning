@@ -1,0 +1,6 @@
+
+(lts-desktop:970778): atspi-WARNING **: 22:41:27.043: Couldn't connect to accessibility bus: Failed to connect to socket /run/user/1000/at-spi/bus_1: Connection refused
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+** (process:970799): WARNING **: 22:41:27.111: Can't connect to a11y bus: Could not connect: Connection refused
