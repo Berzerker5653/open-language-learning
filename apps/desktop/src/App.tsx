@@ -89,7 +89,6 @@ import {
 import type { ImeCandidate } from "./ime-candidates";
 import { LEXICON_CANDIDATES_METHOD_ID } from "./ime-candidates";
 import { InputModeBubble } from "./kana-ime";
-import { audioFailureMessage } from "./speech-readiness";
 
 // Per-surface extraction (APP-SPLIT-001): the pure helpers below live in
 // ./app/primitives (and ./app/placement-coverage for the placement note).
@@ -111,6 +110,13 @@ import {
   runStartKanji,
   type KanjiWiringDeps,
 } from "./app/kanji-wiring";
+import {
+  runOpenShadowing,
+  runPlayShadowModel,
+  runPlayShadowWord,
+  runReleaseShadowClip,
+  type ShadowWiringDeps,
+} from "./app/shadow-wiring";
 import {
   runAnswerPlacement,
   runNextPlacement,
@@ -817,9 +823,7 @@ export function App() {
   const [shadowTime, setShadowTime] = useState<number | null>(null);
   const shadowClipRef = useRef<{ contentId: string; url: string } | null>(null);
   const releaseShadowClip = () => {
-    if (shadowClipRef.current) URL.revokeObjectURL(shadowClipRef.current.url);
-    shadowClipRef.current = null;
-    setShadowTime(null);
+    runReleaseShadowClip(shadowingWiringDeps);
   };
   useEffect(() => {
     if (route !== "shadowing") releaseShadowClip();
@@ -1565,72 +1569,18 @@ export function App() {
   // K-11: shadowing is a formative speak-along loop — play the model,
   // speak, play your own recording back. No analysis, no evidence.
   async function openShadowing() {
-    setRoute("shadowing");
-    releaseShadowClip();
-    const inv = detectInvoke();
-    if (!inv || !profileId) return;
-    try {
-      setShadowItems((await inv("shadowing_items", { profileId })) as ShadowTarget[]);
-      setShadowIdx(0);
-      setShadowError(null);
-    } catch (e) {
-      setShadowError(errorMessage(e));
-    }
-  }
-
-  /// WORD-TIMING-001: the model clip as a retained object URL, cached per
-  /// shadowing item. The first fetch is the same `speech_audio` path as
-  /// before; click-to-hear-word then seeks this same clip instead of
-  /// refetching (R14 keeps ownership of the URL explicit: one retained clip
-  /// for the current screen, revoked on item/screen change).
-  async function shadowClipUrl(item: ShadowTarget): Promise<string> {
-    const cached = shadowClipRef.current;
-    if (cached && cached.contentId === item.content_id) return cached.url;
-    const inv = detectInvoke();
-    if (!inv) throw new Error(NO_ACTIVE_PACK);
-    const req = await packRequest<{ wav_b64: string; source: string }>(
-      inv,
-      selectedPack,
-      "speech_audio",
-      // K-65b: the native side resolves the speakable string from the pack
-      // record. Sending the written form here is what played noise for
-      // kanji-primary entries.
-      { contentId: item.content_id },
-    );
-    if (!req.ok) throw new Error(req.error);
-    const a = req.value;
-    const bytes = Uint8Array.from(atob(a.wav_b64), (c) => c.charCodeAt(0));
-    if (cached) URL.revokeObjectURL(cached.url);
-    const url = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
-    shadowClipRef.current = { contentId: item.content_id, url };
-    return url;
+    await runOpenShadowing(shadowingWiringDeps);
   }
 
   async function playShadowModel() {
-    const item = shadowItems?.[shadowIdx];
-    if (!item) return;
-    try {
-      const url = await shadowClipUrl(item);
-      setAudioMsg(null);
-      playBlobUrl(url, true, { onTime: setShadowTime });
-    } catch (e) {
-      setAudioMsg(audioFailureMessage(errorMessage(e)));
-    }
+    await runPlayShadowModel(shadowingWiringDeps);
   }
 
   /// WORD-TIMING-001: hear only this word — seek to the span start and pause
   /// at its end (the clip is a Blob-backed HTMLAudio, so `currentTime` is a
   /// plain seek; no clip re-request when the model clip is already loaded).
   async function playShadowWord(span: WordSpan) {
-    const item = shadowItems?.[shadowIdx];
-    if (!item) return;
-    try {
-      const url = await shadowClipUrl(item);
-      setAudioMsg(null);
-      playBlobUrl(url, true, { startAt: span.s, stopAt: span.e, onTime: setShadowTime });
-    } catch (e) {
-      setAudioMsg(audioFailureMessage(errorMessage(e)));
-    }
+    await runPlayShadowWord(shadowingWiringDeps, span);
   }
 
   async function openReading() {
@@ -1986,6 +1936,30 @@ export function App() {
     setStoryActive,
     setStoryWord,
     setStoryError,
+  };
+
+  // APP-SPLIT-003O: the shadowing wiring bodies moved to ./app/shadow-wiring
+  // (pure move, zero behavior change). App() keeps every hook and all
+  // shadowing state; `shadowingWiringDeps` carries exactly what the old
+  // inline closures captured. Built at the EARLIEST point where every
+  // referenced binding is in scope (the 003C TDZ rule): playBlobUrl only
+  // arrives from useCaptureWiring above and the shadow state sits above
+  // this line. The bundle is never read during render - the kept wrappers
+  // (openShadowing, playShadowModel, playShadowWord, releaseShadowClip)
+  // are called only from JSX event handlers, openMode and effects.
+  const shadowingWiringDeps: ShadowWiringDeps = {
+    playBlobUrl,
+    profileId,
+    selectedPack,
+    setAudioMsg,
+    setRoute,
+    setShadowError,
+    setShadowIdx,
+    setShadowItems,
+    setShadowTime,
+    shadowClipRef,
+    shadowIdx,
+    shadowItems,
   };
 
   // PACK-UPDATE-UX-001: `available_packs` answers a PackCandidate with no
