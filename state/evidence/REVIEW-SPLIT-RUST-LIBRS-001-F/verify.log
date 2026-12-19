@@ -1,0 +1,202 @@
+REVIEW-SPLIT-RUST-LIBRS-001-F - verify.log
+Reviewer: hermes-default (board lts, review card t_91b0c33b). Date: 2026-12-19.
+Subject: code 98c35081 "refactor(desktop): SPLIT-RUST-LIBRS-001 slice F -
+carve UNIT-CAPSTONE-001 section-capstone section into capstone.rs" (subject
+verified verbatim with git show; the commit uses the em-dash form, matching
+the ladder commit style; the card body's hyphen is a transcription artifact).
+Proof base: 553c0766 (= 98c35081^, verified with git rev-parse).
+Ledger close: e4d4c2e5 (direct child of the code commit; apps/ diff
+code..ledger empty - verified).
+Provenance: all probes ran in scratch worktree
+/home/hunter/.hermes/cache/scratch/wt-review-librs-f (git worktree add
+--detach at e4d4c2e5). The reviewer proof read git objects only (--repo
+pointed at the worktree); the lane proof was re-run from a RENAMED copy
+(sed REPO -> worktree); cargo fmt + validate_handoff ran in the worktree.
+The live tree was never modified by probes; sibling WIP untouched.
+The reviewer fixed NO code.
+
+================================================================================
+SECTION 1 - reviewer proof (review_verify_f.py, different algorithm family)
+  command: python3 review_verify_f.py 553c0766 98c35081 --repo <worktree>
+  exit 0 = proven; 81 PASS / 0 FAIL
+================================================================================
+[ok] ancestry: 98c35081^ == base 553c0766 (553c0766)
+=== 1. patch-derived splice ===
+[ok] lib.rs patch has 3 hunks
+[ok] patch-derived splice: reconstructed head lib.rs == committed head lib.rs, BYTE-IDENTICAL
+=== 2. removal-range arithmetic ===
+[ok] removal arithmetic: exactly 278 deleted lib.rs lines
+[ok] removal range is contiguous base L1788-L2065 (278 lines)
+[ok] every deleted line == base line at that number (patch is faithful)
+[ok] removed-range composition: 12-line banner (closing separator) + blank + 264 item lines + trailing blank = 278
+[ok] base line before the carve (L1787) is the separating blank
+[ok] base lines after the carve (L2066-2067): WARM-MOMENTS-001 separator + banner title
+[ok] insertions == exactly ['mod capstone;', 'pub(crate) use capstone::*;'] (nothing else added)
+=== 3. module structure + accounting ===
+[ok] capstone.rs wc -l == 293 (contract figure)
+[ok] module header: 7 '//!' doc lines + blank (pathview.rs precedent shape)
+[ok] use block: 7 lines (ctx import + crate-root block + serde + std::path) + blank
+[ok] banner block (12 lines incl. closing separator) byte-identical base vs module
+[ok] blank line after the module banner
+[ok] module item region == 264 lines (base item count)
+[ok] module line accounting closes: 16 header + 12 banner + 1 blank + 264 items = 293
+=== 4. item-region tiling ===
+[ok] item-region tiling: 11 decl ranges tile base+module item regions with blank separators only (base covered=255 gaps=9 span_to=263; module covered=255 gaps=9 span_to=263)
+[ok] tiling composition: 255 content lines + 9 blank separators = 264
+=== 5. per-decl token streams + prefix pairs ===
+[ok] CAPSTONE_ITEM_CAP: raw byte-identical, NO prefix (internal-only) (4 lines)
+[ok] CAPSTONE_ITEM_CAP: no pub(crate) anywhere in its module range
+[ok] CAPSTONE_ITEM_SECONDS: raw byte-identical, NO prefix (internal-only) (1 lines)
+[ok] CAPSTONE_ITEM_SECONDS: no pub(crate) anywhere in its module range
+[ok] CapstoneResultView: token stream identical after sanctioned prefix strip (26 tokens; 4 prefix line(s))
+[ok] band_key: token stream identical after sanctioned prefix strip (66 tokens; 1 prefix line(s))
+[ok] capstone_complete: token stream identical after sanctioned prefix strip (86 tokens; 1 prefix line(s))
+[ok] capstone_complete_at: token stream identical after sanctioned prefix strip (315 tokens; 1 prefix line(s))
+[ok] capstone_passes: token stream identical after sanctioned prefix strip (42 tokens; 1 prefix line(s))
+[ok] capstone_plan: token stream identical after sanctioned prefix strip (79 tokens; 1 prefix line(s))
+[ok] capstone_plan_at: token stream identical after sanctioned prefix strip (592 tokens; 1 prefix line(s))
+[ok] capstone_pool: token stream identical after sanctioned prefix strip (231 tokens; 1 prefix line(s))
+[ok] capstone_select: raw byte-identical, NO prefix (internal-only) (25 lines)
+[ok] capstone_select: no pub(crate) anywhere in its module range
+[ok] sanctioned prefix line count == 11 (7 fn sigs + 1 struct sig + 3 struct fields)
+[ok] prefix pairs split: 8 signature lines (7 fn + 1 struct) + 3 field lines
+    sanctioned prefix pairs (old -> new), all 11:
+      CapstoneResultView: 'struct CapstoneResultView {'
+          -> 'pub(crate) struct CapstoneResultView {'
+      CapstoneResultView: '    passed: bool,'
+          -> '    pub(crate) passed: bool,'
+      CapstoneResultView: '    items: usize,'
+          -> '    pub(crate) items: usize,'
+      CapstoneResultView: '    correct: usize,'
+          -> '    pub(crate) correct: usize,'
+      band_key: 'fn band_key(band: Option<&str>) -> String {'
+          -> 'pub(crate) fn band_key(band: Option<&str>) -> String {'
+      capstone_complete: 'async fn capstone_complete('
+          -> 'pub(crate) async fn capstone_complete('
+      capstone_complete_at: 'fn capstone_complete_at('
+          -> 'pub(crate) fn capstone_complete_at('
+      capstone_passes: 'fn capstone_passes(items: usize, correct: usize) -> bool {'
+          -> 'pub(crate) fn capstone_passes(items: usize, correct: usize) -> bool {'
+      capstone_plan: 'async fn capstone_plan('
+          -> 'pub(crate) async fn capstone_plan('
+      capstone_plan_at: 'fn capstone_plan_at('
+          -> 'pub(crate) fn capstone_plan_at('
+      capstone_pool: 'fn capstone_pool(section_units: &[&PackUnit]) -> (Vec<String>, Vec<String>) {'
+          -> 'pub(crate) fn capstone_pool(section_units: &[&PackUnit]) -> (Vec<String>, Vec<String>) {'
+[ok] zero whitespace-only raw differences inside decls => re-wrap set EMPTY (derived: every raw diff line was a sanctioned prefix pair)
+=== 6. whole-section difflib + residue ===
+[ok] whole-section difflib: 253 equal lines of 264 (253 expected)
+[ok] whole-section difflib: 11 prefix-only differing lines, ZERO residue
+=== 7. wiring + conservation ===
+[ok] lts_command_table! macro definition byte-identical base vs head (119 lines == 119)
+[ok] macro span is quote-free: naive brace count == string-aware count (span sound)
+[ok] macro identifier sequence (registration order) base == head
+[ok] carved command 'capstone_plan' still listed in lts_command_table!
+[ok] carved command 'capstone_complete' still listed in lts_command_table!
+[ok] #[tauri::command] conservation: base 80 == head lib 78 + capstone.rs 2
+[ok] '#[tauri::command]' sits directly above moved 'capstone_plan'
+[ok] '#[tauri::command]' sits directly above moved 'capstone_complete'
+[ok] test census: base 197 == head lib 197 + capstone.rs 0 (no tests moved, none lost)
+[ok] zero test attributes inside the carved range
+[ok] glue lines present exactly once each
+[ok] mod list alphabetically sorted incl. glue (capstone < catalog < ctx ...): ['capstone', 'catalog', 'ctx', 'explain', 'explain_pack', 'home']
+[ok] glob re-export list sorted incl. glue: ['capstone', 'catalog', 'home', 'onboarding', 'pathview', 'settings']
+[ok] all 11 carved defs gone from head lib.rs (column-0 decl scan)
+[ok] neighbor pin: fn home_state intact in head lib.rs
+[ok] neighbor pin: WARM-MOMENTS-001 banner intact in head lib.rs
+[ok] splice join clean: head L1787 '}' (home_state close) + L1788 retained blank + L1789 WARM separator + L1790 WARM title
+=== 8. use-block resolution ===
+[ok] use-block import 'PackUnit' resolves: root decl
+[ok] use-block import 'PlanItemView' resolves: root decl
+[ok] use-block import 'PlanView' resolves: root decl
+[ok] use-block import 'data_dir' resolves: glob re-export <- onboarding::*
+[ok] use-block import 'fnv1a' resolves: named re-export <- util::
+[ok] use-block import 'lexicon_entries' resolves: glob re-export <- home::*
+[ok] use-block import 'now_secs' resolves: named re-export <- util::
+[ok] use-block import 'orth_entries' resolves: glob re-export <- home::*
+[ok] use-block import 'pack_goals' resolves: glob re-export <- settings::*
+[ok] use-block import 'pack_units' resolves: root decl
+[ok] use-block import 'rfc3339_utc' resolves: named re-export <- util::
+[ok] crate::ctx::PACK_NOT_INSTALLED exists in ctx.rs
+[ok] external crate refs present in module: ['lts_domain', 'lts_langpack', 'lts_storage', 'serde', 'std', 'tauri']
+=== 9. internal-only + consumer justification ===
+[ok] 'capstone_select' (no-prefix) consumed ONLY inside capstone.rs
+[ok] 'CAPSTONE_ITEM_CAP' (no-prefix) consumed ONLY inside capstone.rs
+[ok] 'CAPSTONE_ITEM_SECONDS' (no-prefix) consumed ONLY inside capstone.rs
+[ok] band_key/capstone_pool consumed by pathview.rs (prefix justification)
+[ok] capstone_plan_at/capstone_complete_at/capstone_passes consumed in head lib.rs (tests, prefix justification)
+=== 10. line arithmetic ===
+[ok] base lib.rs wc -l == 23,243 (contract figure)
+[ok] head lib.rs wc -l == 22,967 (contract figure)
+[ok] arithmetic closes: 23,243 - 278 + 2 = 22967
+[ok] capstone.rs == 16 header + 277 moved lines (banner+blank+items; trailing blank dropped)
+=== 11. negative controls ===
+--- negative controls (in-memory corruption must FAIL) ---
+[ok] NC1 DETECTED: string-literal corruption inside capstone_pool breaks token identity (prefix-stripped)
+[ok] NC2 DETECTED: corrupted lib.rs line outside the carve breaks splice reconstruction
+[ok] NC3 setup: field line removed
+[ok] NC3 DETECTED: deleted field line breaks whole-section identity via residue classifier (7 residue entries, 7 prefix pairs != 11)
+
+RESULT: 81 PASS / 0 FAIL
+PROOF PASSED: slice-F carve independently re-derived (base 553c0766, code 98c35081).
+
+================================================================================
+SECTION 2 - lane-proof reconciliation (banked evidence re-verified)
+  2a. Lane proof re-run: verify_pure_move_f.py copied to a renamed scratch
+      copy with REPO repointed at the worktree; run at base 553c0766.
+      Exit 0; output diffed against committed slice-f.log:
+      BYTE-IDENTICAL (diff empty).
+  Lane-proof output:
+  | [ok] banner block byte-identical (12 lines)
+  | [ok] whole-section identity: transform(base 264 item lines) == module verbatim
+  | [ok] CAPSTONE_ITEM_CAP: byte-identical, NO prefix (internal-only) (1 lines)
+  | [ok] CAPSTONE_ITEM_SECONDS: byte-identical, NO prefix (internal-only) (1 lines)
+  | [ok] band_key: byte-identical after prefix strip (6 lines)
+  | [ok] capstone_pool: byte-identical after prefix strip (24 lines)
+  | [ok] capstone_select: byte-identical, NO prefix (internal-only) (18 lines)
+  | [ok] capstone_passes: byte-identical after prefix strip (7 lines)
+  | [ok] capstone_plan_at: byte-identical after prefix strip (81 lines)
+  | [ok] capstone_plan: byte-identical after prefix strip (11 lines)
+  | [ok] CapstoneResultView: byte-identical after prefix strip (5 lines)
+  | [ok] capstone_complete_at: byte-identical after prefix strip (48 lines)
+  | [ok] capstone_complete: byte-identical after prefix strip (12 lines)
+  | [ok] re-wrap set matches expectation (empty)
+  | [ok] lib.rs removal exactness: head == base - 278-line carve + 2 glue lines
+  | [ok] lts_command_table! macro definition byte-identical (119 lines)
+  | [ok] carved command 'capstone_plan' still listed in lts_command_table!
+  | [ok] carved command 'capstone_complete' still listed in lts_command_table!
+  | [ok] sanity: carved defs gone, neighbors intact, glue present
+  | 
+  | PROOF PASSED: slice-F carve is a pure move (base 553c0766).
+
+  2b. Workspace battery re-count from committed test-workspace-slice-f.log:
+      681 passed / 0 failed / 3 ignored across 70 binary summaries;
+      WORKSPACE_EXIT=0 (end 2026-12-18T08:16:37-07:00); zero FAILED/panicked
+      lines. Reconciles gates.log GATE 3 + notes + KANBAN simultaneously.
+  2c. Serve-walk from committed test-serve-walk-slice-f.log:
+      'test serve::tests::every_serve_command_name_resolves_through_the_wiring
+      ... ok'; 1 passed / 0 failed / 321 filtered; SERVE_WALK_EXIT=0
+      (end 2026-12-18T08:17:22-07:00).
+  2d. Reviewer re-runs at e4d4c2e5 (worktree):
+      cargo fmt --all --check ................................. exit 0 (clean)
+      tools/validate_handoff.py --require-explicit-ledger-records
+        exit 0 (HANDOFF VALIDATION PASSED, 7739 data files; WARNs =
+        pre-existing optional-task/scope class, same as the lane's gate 6).
+  2e. Ledger integrity:
+      - gates.log append-only PROVEN byte-wise: the 98c35081 content (+ the
+        trailing newline the append added) is a verbatim prefix of the
+        e4d4c2e5 content (15571+1 -> 16842 bytes; 1270 appended bytes; the
+        single '-' line in the ledger diff is the '\ No newline at end of
+        file' marker re-emitted, not a content deletion).
+      - task-state as of e4d4c2e5: 27 evidence paths, ALL existing at that
+        commit (5 slice-F paths included). The current file's 6 slice-G
+        paths belong to the later slice-G close, not to this review.
+      - notes: '## Slice F (closed 2026-12-18)' section present at e4d4c2e5.
+      - KANBAN: slice-F close row present at e4d4c2e5; the REVIEW-F stocking
+        wording landed in the later 2026-12-19 planner pass (current row).
+      - task-state 'summary' field frozen at the slice-D text since the
+        slice-D close (slice E and F closes appended to 'notes' only) -
+        pre-existing ladder convention, unchanged by this lane (see OBS-2).
+
+RESULT: reviewer proof 81 PASS / 0 FAIL; lane proof byte-identical re-run;
+battery + serve-walk + fmt + validate + ledger checks all reconcile.
