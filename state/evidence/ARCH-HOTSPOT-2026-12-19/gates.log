@@ -1,0 +1,60 @@
+ARCH-HOTSPOT-2026-12-19 gates.log — planner 4c hygiene pass (board t_c063127a)
+
+== 1. Scan ranking (14-day churn, product code only) ==
+Command: git log --name-only --since='14 days' --pretty=format: -- apps/ packages/ data-server/ | sort | uniq -c | sort -rn
+Top product files (touches):
+  15 apps/desktop/src/App.tsx                (APP-SPLIT-003 lane ownership — skipped)
+  13 apps/desktop/src-tauri/src/lib.rs       (SPLIT-RUST-LIBRS-001 ladder — slices D/E/F shipped 12-18; skipped)
+   4 apps/desktop/src/loading-feel.test.tsx  (test churn)
+   4 apps/desktop/src/app/capture-wiring.ts
+   3 apps/desktop/src-tauri/src/settings.rs
+   3 apps/desktop/src-tauri/src/scenarios.rs
+   3 apps/desktop/src-tauri/src/explain.rs
+   3 apps/desktop/src/app/settings-audio-wiring.ts
+Excluded churn per card body: state/, docs/, tasks/, languages/.
+Coordination note honored: explain family (explain.tsx + explain-wiring.ts/.test.ts)
+skipped; measured clean at HEAD anyway (git status clean; no commit touching it
+within 1 day: `git log --since='1 day' -- <family>` empty).
+
+== 2. Residual #4 re-measurement (12-15 notice block) ==
+12-15 filed `{notice && <p role="status" className="notice">}` at 4 files
+(App, error-review, shadowing, words). Re-measured 2026-12-19:
+- App.tsx: sites already folded into route-chrome.tsx AudioNotice by
+  SPLIT-REACT-SURFACES-001-B (App.tsx:2230/2256/2274 consume <AudioNotice>).
+- Hand-rolled sites remaining: shadowing.tsx:76-80 (p.audioMsg),
+  error-review.tsx:173-177 (p.notice), words.tsx:210-214 (p.notice). 3 sites.
+- Wiring values behind error-review/words notice: generic learner status
+  messages (mine-wiring.ts:145/183/324/346, practice-wiring.ts:79 —
+  "Nothing is due for review right now.", etc.), NOT audio-specific.
+-> Fix shape: generic NoticeLine in feedback.tsx + AudioNotice kept as a
+   named re-export alias (App.tsx untouched); shadowing folds into
+   AudioNotice (audio semantics), error-review/words into NoticeLine.
+
+== 3. Change under test ==
+Code commit 2903a505 "refactor(desktop): one NoticeLine home for the learner
+status paragraph (ARCH-HOTSPOT-2026-12-19)" — 5 files, +32/-26:
+  apps/desktop/src/feedback.tsx        (+NoticeLine beside ErrorAlert)
+  apps/desktop/src/app/route-chrome.tsx (AudioNotice -> re-export alias)
+  apps/desktop/src/shadowing.tsx       (fold audioMsg site)
+  apps/desktop/src/error-review.tsx    (fold notice site)
+  apps/desktop/src/words.tsx           (fold notice site)
+Rendered markup identical; falsy message renders nothing (same observable
+output as the replaced {msg && ...} guards for string | null | undefined);
+zero test files edited; no public API renamed.
+
+== 4. Lane-tier gates (FE tier, run at the code tree) ==
+- npx tsc --noEmit (apps/desktop): exit 0 (verified without pipe masking).
+- npx prettier --check <5 touched files>: "All matched files use Prettier
+  code style!" (exit 0).
+- npx vitest run (apps/desktop): Test Files 88 passed (88); Tests 775 passed
+  (775); duration 9.65s; exit 0. (12-15 baseline was 754 — suite grew since.)
+- npx vitest run (packages/ui): 2 files / 10 tests passed.
+- npx vitest run (packages/shared): 1 file / 2 tests passed.
+No Rust, no harness, no config touched -> cargo/prettier-repo-wide/CI sweeps
+out of scope per the lane-tier rule (touched-package scope only).
+
+== 5. Residuals carried (re-confirmed present 2026-12-19) ==
+- dictation.tsx <-> pronunciation.tsx recording button-row (12-15 #5).
+- journeys continueSession / abstention-assertion duplication (12-15 #3).
+- App.tsx entanglement (12-15 #1) — APP-SPLIT-003 lane, not hygiene-card work.
+Detail in state/notes/ARCH-HOTSPOT-2026-12-19.md.

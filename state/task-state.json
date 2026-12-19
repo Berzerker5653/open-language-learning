@@ -5271,6 +5271,16 @@
         "state/notes/ARCH-HOTSPOT-2026-12-15.md"
       ]
     },
+    "ARCH-HOTSPOT-2026-12-19": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-19",
+      "notes": "Hygiene pass: 14-day hot-file duplication scan. Top churn App.tsx (15) + lib.rs (13) skipped per lane ownership (APP-SPLIT-003 / SPLIT-RUST-LIBRS-001 ladders); explain family skipped per card coordination note (measured clean at HEAD anyway). Re-measured 12-15 residual #4 (notice block): App.tsx sites already folded into route-chrome AudioNotice by SPLIT-REACT-SURFACES-001-B; 3 hand-rolled sites remained (shadowing audioMsg, error-review notice, words notice — the latter two generic per mine-wiring/practice-wiring values). Fixed: feedback.tsx NoticeLine beside ErrorAlert (12-15 precedent) as the single generic <p role=status className=notice> expression; AudioNotice kept as a named re-export alias so App.tsx is untouched; all 3 sites folded (shadowing -> AudioNotice, error-review/words -> NoticeLine). Rendered markup unchanged, falsy message renders nothing, zero test files edited, no public API renamed. tsc exit 0; prettier clean on 5 touched files; vitest desktop 88 files/775 tests, ui 10/10, shared 2/2. Residuals re-confirmed and noted (dictation/pronunciation button row, journeys continueSession hoist, App.tsx entanglement). Code 2903a505.",
+      "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-19/gates.log",
+        "state/notes/ARCH-HOTSPOT-2026-12-19.md"
+      ]
+    },
     "FIX-PATH-MOTION-HEALTH-PROXY-001": {
       "status": "done",
       "attempts": 1,
