@@ -1,8 +1,8 @@
 //! The WRITE-001 production-writing practice surface carved out of lib.rs
 //! (SPLIT-RUST-LIBRS-001 slice G): typed-answer writing tasks derived from
 //! the active pack's lexicon, the per-version-root parse cache, the
-//! next-target command, and the grade + evidence-submit command. Pure move
-//! - only the 'pub(crate)' visibility the module boundary requires was added
+//! next-target command, and the grade + evidence-submit command. Pure move -
+//! only the 'pub(crate)' visibility the module boundary requires was added
 //! (the writing_task signature is re-wrapped by rustfmt: the prefix pushes it
 //! past the 100-char max_width). lib.rs keeps `mod writing;` + a pub(crate)
 //! re-export so every bare reference and the tests-mod `use super::*` resolve
