@@ -78,14 +78,18 @@ Do NOT stack slices before a green checkpoint; keep App.tsx owning every hook.
 | progress+writing wiring (APP-SPLIT-003L) | `app/progress-writing-wiring.ts` | **3401** (3461 -> 3401; openProgress/openWriting/showWritingHint/submitWriting moved; zero call-rewrite tolerance — no intra-cluster calls) | 1aa8113d |
 | placement wiring (APP-SPLIT-003M) | `app/placement-wiring.ts` | **3339** (3401 -> 3339; openPlacement/answerPlacement/nextPlacement moved; zero call-rewrite tolerance — no intra-cluster calls; the 003J typeof trap fired once and rode the in-block eslint-disable) | 329f1304 |
 | kanji wiring (APP-SPLIT-003N) | `app/kanji-wiring.ts` | **3297** (3339 -> 3297; openKanji/startKanji/chooseKanji/nextKanji moved; zero call-rewrite tolerance — no intra-cluster calls; the 003J typeof trap fired twice — kanjiCards type-only in both runOpenKanji and runNextKanji — and rode the in-block eslint-disable) | cfdd2125 |
+| shadowing wiring (APP-SPLIT-003O) | `app/shadow-wiring.ts` | **3071** (3097 -> 3071; the 3297 -> 3097 delta is SPLIT-REACT-SURFACES-001 001-C + ARCH-HOTSPOT-2026-12-19, never App.tsx slicing; releaseShadowClip/openShadowing/shadowClipUrl/playShadowModel/playShadowWord moved; THREE fixed intra-cluster call rewrites; the 003J typeof trap did NOT fire — verified no `as typeof` casts in the base bytes; shadowClipUrl keeps no wrapper — intra-cluster only) | 6ed9deca |
 
-Slices 003A through 003N are shipped (all recorded in the table above).
-Remaining residual (re-ranked at the 003N base 312b1356, counting convention:
-non-blank non-comment body statement lines): shadowing 46 is the largest
-residual cohesive pure-move cluster; switchLearning 88 is a single
-monolith (carveable, cohesion call at the next base), openMode
-32 (single), session-bridge 25; plus the navigate/history effect wiring and
-the remaining JSX surfaces. Not in any current card's scope.
+Slices 003A through 003O are shipped (all recorded in the table above).
+Remaining residual (re-ranked at the 003O base d9b0292a, counting convention:
+non-blank non-comment body statement lines): switchLearning 88 is the largest
+single handler (a monolith, not a family — the 003N and 003O closes both
+deferred it pending a cohesion re-decision; it resets ~40 setters across ten
+already-extracted families), openMode 32 (single router switch),
+session-bridge 24 (already dep-wired into the home-wiring bundle); plus the
+navigate/history effect wiring and the remaining JSX surfaces. Shadowing
+(49 across 5 decls — the last cohesive family at the 003N base) shipped in
+APP-SPLIT-003O. Not in any current card's scope.
 
 ## CLOSED 2026-12-16 (administrative, orchestrator) — ladder complete
 - 15 slice cards shipped and done: APP-SPLIT-002 + 003A..003N (pure-move wiring extractions into apps/desktop/src/app/*.ts).
