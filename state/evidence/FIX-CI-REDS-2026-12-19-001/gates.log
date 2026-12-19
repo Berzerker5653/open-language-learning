@@ -79,6 +79,43 @@ tree):
 
 == CI watch (acceptance 7) ==
 
-Appended after the close-push run completes (addendum commit) — the
-watched run id + per-job conclusions are pasted from `gh` output, never
-recalled.
+Close push: ec86b15e..1ba4be63 (carries 5736ac54 + 4d931625 + 1ba4be63
+plus the 3 pre-existing sibling commits 063c3028/3a1180f4/b2fd4f7b that
+were already on local main). Watched run (newest, resolved after the
+push; cancel-in-progress supersedes older ids): 50474454240 @ 1ba4be63
+(created 2026-12-19T10:08:13Z).
+
+BEFORE contrast (run 50471009688 @ ec86b15e, the commit before the close
+push): schemas: failure, web: failure.
+
+AFTER (run 50474454240 - jobs API conclusions + per-job raw logs):
+  schemas: completed success
+    CI log: "HANDOFF VALIDATION PASSED (7740 data files checked)"
+    CI log: "Ran 38 tests in 683.306s" / "OK"  <- leg-1 suite green on CI
+  web: completed success
+    CI log: step "pnpm fmt:check" -> "All matched files use Prettier code style!"
+  (The CI file count 7740 differs from the local 14671 - the validator's
+  counter is environment-sensitive per the lane-commits skill; exit code
+  + the PASSED line are the audited facts.)
+
+WHOLE-RUN JOB TABLE (read before citing green, per the skill lesson):
+  web success, schemas success, desktop-smoke success, rust-conformance
+  success, security success, rust-test (3) success, platform-compile
+  windows/macos success, platform-bundles skipped; rust-test (1)/(2)/(4)
+  still in_progress at addendum time (not acceptance targets of this
+  card); rust-static FAILURE - see below.
+
+rust-static FAILURE in this run: NEW red, outside this card's scope, and
+NOT caused by this card's diff (python test infra + TS prettier
+formatting cannot affect cargo clippy). Measured: step 9 `cargo clippy
+--workspace --all-targets --no-default-features -- -D warnings` fails
+with exactly 4 clippy::doc_lazy_continuation errors ("doc list item
+without indentation") at apps/desktop/src-tauri/src/writing.rs
+6:5/7:5/8:5/9:5 - the carved module-header doc comment from sibling
+slice-G commit b2fd4f7b (first CI run carrying it; prior run 50471009688
+@ ec86b15e had rust-static green). Follow-up card created:
+FIX-CI-RUST-STATIC-DOCWRAP-001 (board lts, t_3f399212, priority 0).
+
+This evidence-only addendum pushes after the watched close run; its own
+CI run is not a watch target (acceptance 7 names the close commit's run,
+50474454240, above).
