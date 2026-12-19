@@ -82,6 +82,13 @@ profile, Xvfb):
   from the October pack era. Tracking card filed (NOTES); the owner's
   real-profile sweep is the definitive scenario/shadowing check. Logs:
   `~/.hermes/cache/scratch/smoke-2026-12-19{,-run2,-run3}.log`.
+- **Follow-up diagnosis (2026-12-19, board `t_0bde30f9`):** the stall
+  was diagnosed as rAF starvation under WM-less Xvfb on the local machine
+  stack (NOT scenario content, NOT the WebKit library version — A/B red on
+  both local builds; CI runs the same 2.52.6 noble build on noble's frozen
+  stack). Owner confirmation items 3–4 remain the definitive check. See
+  `state/evidence/SMOKE-XVFB-RAF-STALL-2026-12-19/FINDINGS.md`.
+
 
 ## Accessibility AT-SPI drill (release binary, owner session, real store)
 

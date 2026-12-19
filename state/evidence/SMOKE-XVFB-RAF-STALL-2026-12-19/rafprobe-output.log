@@ -1,0 +1,21 @@
+# rafprobe output, 2026-12-19 ~13:02 MST, GamingPC
+# build: gcc -Wall rafprobe.c $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.1) -o rafprobe
+# runtime libs: system webkit2gtk-4.1 2.54.4 (/usr/lib), system gtk3 3.24.52, xorg-server-xvfb 21.1.25-2, no window manager (xvfb-run default)
+
+=== MODE 1: plain Xvfb ===
+t+1s raf=0 (+0/s) timers=11 (+11/s) {"raf":0,"timers":11,"vis":"hidden","w":800,"h":600,"focus":true}
+t+2s raf=0 (+0/s) timers=12 (+1/s) {"raf":0,"timers":12,"vis":"hidden","w":800,"h":600,"focus":true}
+t+3s raf=0 (+0/s) timers=13 (+1/s) {"raf":0,"timers":13,"vis":"hidden","w":800,"h":600,"focus":true}
+t+4s raf=0 (+0/s) timers=14 (+1/s) {"raf":0,"timers":14,"vis":"hidden","w":800,"h":600,"focus":true}
+t+5s raf=0 (+0/s) timers=15 (+1/s) {"raf":0,"timers":15,"vis":"hidden","w":800,"h":600,"focus":true}
+t+6s raf=0 (+0/s) timers=16 (+1/s) {"raf":0,"timers":16,"vis":"hidden","w":800,"h":600,"focus":true}
+t+7s raf=0 (+0/s) timers=17 (+1/s) {"raf":0,"timers":17,"vis":"hidden","w":800,"h":600,"focus":true}
+
+=== MODE 2: WEBKIT_DISABLE_DMABUF_RENDERER=1 (the value the LTS app forces) ===
+t+1s raf=0 (+0/s) timers=10 (+10/s) {"raf":0,"timers":10,"vis":"hidden","w":800,"h":600,"focus":true}
+t+2s raf=0 (+0/s) timers=11 (+1/s) {"raf":0,"timers":11,"vis":"hidden","w":800,"h":600,"focus":true}
+t+3s raf=0 (+0/s) timers=12 (+1/s) {"raf":0,"timers":12,"vis":"hidden","w":800,"h":600,"focus":true}
+t+4s raf=0 (+0/s) timers=13 (+1/s) {"raf":0,"timers":13,"vis":"hidden","w":800,"h":600,"focus":true}
+t+5s raf=0 (+0/s) timers=14 (+1/s) {"raf":0,"timers":14,"vis":"hidden","w":800,"h":600,"focus":true}
+t+6s raf=0 (+0/s) timers=15 (+1/s) {"raf":0,"timers":15,"vis":"hidden","w":800,"h":600,"focus":true}
+t+7s raf=0 (+0/s) timers=16 (+1/s) {"raf":0,"timers":16,"vis":"hidden","w":800,"h":600,"focus":true}
