@@ -1459,7 +1459,8 @@
         "benchmarks/speech/results/20261008T030000Z/summary.json"
       ],
       "blocker": "Blocked by the owner's permanent posture (ADR-0040, 2026-10-20): the project seeks no external qualified review. This card stays blocked as the honest record that expert review has not happened and will not; content is AI-authored with machine gates, and only in-app attributed community confirmation (CONTENT-CONFIRM-001) can ever mark content confirmed.",
-      "updated": "2026-10-20"
+      "updated": "2026-12-19",
+      "notes": "Owner decision 2026-12-19: no funding for calibration data or human labelers (AI-only posture, ADR-0017); board card archived; decision recorded on GitHub issue #6; resume path preserved in benchmarks/speech/datasets/SOURCING.md."
     },
     "K-40": {
       "status": "done",
