@@ -1,0 +1,21 @@
+APP-SPLIT-003P gates log — sixteenth measured pure-move wiring slice card of App.tsx: MEASURED EXHAUSTION
+Worker run on board t_c719966d, 2026-12-19. Base: 9f026fbcf3140080922025126e043f3e09a8a8f4 (main, clean tree at start; NO_GAMING flag check passed). App.tsx 3071 lines re-measured at the worker base (wc -l — identical to the 003O close figure; git log verified 6ed9deca (003O) as the last commit touching App.tsx, so no lane landed on it since).
+
+== Measurement (the card's deliverable on the exhaustion branch) ==
+- Mechanical function inventory re-run at the worker base with the 003O counting convention (non-blank non-comment body statement lines; brace-strict body spans). Committed: state/evidence/APP-SPLIT-003P/inventory.py (script: block / object-callback / computed kinds) + inventory.txt (banked output).
+- Known-family check reproduces the 003O residual ranking EXACTLY: switchLearning 88 (L1128-1219), openMode 32 (L1534-1567), session-bridge 24 = showSessionBridge 16 (L476-493) + cancelSessionBridge 6 (L452-459) + sessionBridgeLabel 2 (L461-464).
+- Planner decisions (card body, 2026-12-19) rule out all three survivors: switchLearning = monolith not to force (K-01 rejection precedent); openMode = single router switch over HubMode, every case delegating to a kept wrapper; session-bridge = already dep-wired (sessionWiringDeps: HomeWiringDeps passes showSessionBridge/cancelSessionBridge through — verified at L1433-1451) and smaller.
+- Every other non-wrapper residual classified and ruled out (full prose: state/notes/APP-SPLIT-003P.md): renderRoute 739 (L2189-2961) = the JSX route table (rendering surface, SPLIT-REACT-SURFACES domain, scope-widening forbidden); IME/keyboard cluster (activeKeyboard 6 + imeCandidates 12 + inAppInputOn 4 + activeKeyboardRef + effect-local onKey 11) = derived memos + keydown glue, ZERO inv-calling handlers; revealPracticeReading 13 (L1750-1764) = the largest SINGLE-declaration residual (READ-001; not a family; below the smallest ruled-out survivor 24); single helpers (applyPlan 5, prefersReducedMotion 5, markSettingsSaved 3, playPracticeAudio 3, refreshAligner 2); effect glue (boot smoke-handshake L833ff, pron-demo L1838ff, history-nav, route-glide measure 9); derived values (packUpdates 9-line join, wizardPacks, kanjiDecomposition, activeClaims/activeRecord, packDeclares*, micDetectUnavailableReason); module-owned state that must NOT be re-carved (~58 one-to-two-line delegating wrappers of 003A-003O + eleven *WiringDeps bundles + the settings-slice/free-writing-slice destructures).
+- Verdict: NO other clean cohesive handler family exists at this base -> measured exhaustion is the valid outcome (slice-H precedent, per the card's planner-decision clause). No carve forced; no scope widened into the monolith.
+
+== Lane-tier gates ==
+- Carve-branch gates (tsc / vitest / eslint / prettier) NOT RUN: the contract makes them mandatory "only if you carve a slice". This card changed NO product code (git status at close: ledger/evidence files only), so there is nothing to type-check, test, lint, or format.
+- python3 tools/validate_handoff.py --require-explicit-ledger-records: PASS — exit 0, "HANDOFF VALIDATION PASSED (14672 data files checked)". WARNs are pre-existing only (legacy optional tasks AI-001/PLAT-002/ADV-001/WEB-001/STORY-LISTEN-001 without explicit ledger records + the minimal-pack fixture note); none introduced by this card. Byte-level check alongside the run: the ledger diff's deleted lines are exactly this card's own edits (8 residual-paragraph lines in APP-SPLIT-001.md, the stocked 003P KANBAN row, task-state updated_at) — no sibling card line touched.
+
+== Journey coverage (contract item 5) ==
+- N/A: no surface moved, so no journey drives a moved surface. The measurement record IS the deliverable.
+
+== Scope ==
+- Touched: state/notes/APP-SPLIT-003P.md (new), state/evidence/APP-SPLIT-003P/ (new: inventory.py, inventory.txt, gates.log), tasks/ROADMAP.yaml, state/task-state.json, tasks/KANBAN.md, state/notes/APP-SPLIT-001.md (ledger). No product code, no pack data, no Rust, no harness/config/skills/tooling -> no SIM entry per the sim-changelog rule. No publish, no tag, no version bump.
+
+App.tsx: 3071 -> 3071 (unchanged; exhaustion record). Record-only card: no code commit; evidence + ledger commits at close.
