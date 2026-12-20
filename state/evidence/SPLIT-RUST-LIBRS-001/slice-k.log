@@ -1,0 +1,14 @@
+# SPLIT-RUST-LIBRS-001 slice K proof runner banked output
+# verify_pure_move_k.py ee56ba16 (base = the worker base; lib.rs unchanged since the slice-J close f22796ba)
+# run 1: at the working tree after the carve (pre-code-commit)
+# run 2: at the code commit 0798d8ed in a detached scratch worktree (the negative-control baseline) - see slice-k-negative-controls.txt
+# run 3 (this output): final tree at card close
+[1] walker-located section: base L1798-1842 (45 lines), items L1810-1841 (32 lines)
+[2] stay-side CONSTRUCTIVE equality: rebuilt lib.rs == current, byte-exact (22354 lines; base 22397 - 45 + 2 glue)
+[3] module item region 32 base lines -> 35 lines: all exact except 4 sanctioned prefixes ['field days_active', 'field units_done', 'learning_facts', 'struct LearningFactsView'] and the measured re-wrap cluster ['learning_facts_at']
+[4] positivity: item region prefixed lines = 5 (no stray prefix)
+[5] coupling PROVEN: pathview.rs byte-identical base->current, unit_path_at pub(crate) at base, glob re-export live, call site unchanged
+[6] lts_command_table!: 118 lines byte-identical base->current, learning_facts registered once (1)
+
+PURE MOVE PROVEN at base ee56ba16: span 45 lines, 5 prefixed lines, re-wrap ['learning_facts_at'], stay-side byte-identical by construction.
+PROOF_EXIT=0

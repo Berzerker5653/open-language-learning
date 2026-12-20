@@ -1,0 +1,53 @@
+SPLIT-RUST-LIBRS-001 slice K negative controls for verify_pure_move_k.py.
+Run in a DETACHED SCRATCH WORKTREE at the code commit (0798d8ed) so the live
+tree and the concurrent gate battery were never touched; the runner was called
+with the WORKTREE paths and base ee56ba16 (proving the proof is commit-anchored,
+not tree-anchored). Script: ~/.hermes/cache/scratch/splitk-nc.sh.
+
+EXPECTED vs MEASURED:
+  baseline (pristine worktree)                -> exit 0  (observed 0)
+  NC1 over-prefix (double pub(crate) on the learning_facts decl)
+                                              -> exit 1 DETECTED (observed 1;
+     the double-prefixed line stops being a decl the walker can start an item
+     on, so the failure surfaces at check [1] item-count)
+  NC2 missing sanctioned prefix (struct decl loses pub(crate))
+                                              -> exit 1 DETECTED (observed 1;
+     surfaces at the [3] prefix-set equality)
+  NC3 stay-side change (one added comment line inside pathview.rs, the module
+     the carve calls into)                     -> exit 1 DETECTED (observed 1;
+     surfaces at the [5] zero-stay-side-change proof)
+  restore re-run                              -> exit 0  (observed 0), worktree
+                                                  clean afterwards
+
+3/3 controls detected (the card asked for 2/2; the stay-side control is the
+extra one that proves the coupling leg bites, not just the prefix leg).
+
+--- raw run ---
+### baseline (pristine worktree at the code commit)
+BASELINE_EXIT=0
+
+PURE MOVE PROVEN at base ee56ba16: span 45 lines, 5 prefixed lines, re-wrap ['learning_facts_at'], stay-side byte-identical by construction.
+
+### NC1 over-prefix: double pub(crate) on the learning_facts command decl
+NC1_EXIT=1
+[1] walker-located section: base L1798-1842 (45 lines), items L1810-1841 (32 lines)
+[2] stay-side CONSTRUCTIVE equality: rebuilt lib.rs == current, byte-exact (22354 lines; base 22397 - 45 + 2 glue)
+PROOF FAILED: expected 3 top-level items, walker found 2: [(31, 34), (36, 57)]
+
+### NC2 missing sanctioned prefix: pub(crate) removed from the struct decl
+NC2_EXIT=1
+[1] walker-located section: base L1798-1842 (45 lines), items L1810-1841 (32 lines)
+[2] stay-side CONSTRUCTIVE equality: rebuilt lib.rs == current, byte-exact (22354 lines; base 22397 - 45 + 2 glue)
+PROOF FAILED: prefix set mismatch: ['field days_active', 'field units_done', 'learning_facts', 'learning_facts_at'] != ['field days_active', 'field units_done', 'learning_facts', 'learning_facts_at', 'struct LearningFactsView']
+
+### NC3 stay-side change: one added line inside pathview.rs (the coupled module)
+NC3_EXIT=1
+[3] module item region 32 base lines -> 35 lines: all exact except 4 sanctioned prefixes ['field days_active', 'field units_done', 'learning_facts', 'struct LearningFactsView'] and the measured re-wrap cluster ['learning_facts_at']
+[4] positivity: item region prefixed lines = 5 (no stray prefix)
+PROOF FAILED: pathview.rs changed between base and current - NOT zero stay-side change
+
+### restore re-run (must be exit 0 again)
+RESTORE_EXIT=0
+
+PURE MOVE PROVEN at base ee56ba16: span 45 lines, 5 prefixed lines, re-wrap ['learning_facts_at'], stay-side byte-identical by construction.
+NEG_CONTROLS_DONE

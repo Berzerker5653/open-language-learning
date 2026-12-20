@@ -1,0 +1,40 @@
+lib.rs inventory (file: apps/desktop/src-tauri/src/lib.rs, 22397 physical lines)
+convention: span = banner-open .. before next banner-open (or cfg(test) cut); decls = indent-0 decl lines
+head region: L1-123 (module decls + use block)
+tests region: L9534-22397 (12864 lines, stays in lib.rs per slices F-I)
+
+L   124-  1797   1674 lines   34 top-level decls  | PRACTICE-GATE-001: the practice queue is GENERATED from encounter state.
+L  1798-  1842     45 lines    3 top-level decls  | WARM-MOMENTS-001 (ADR-0002 amendment, calm-but-warm): the gentle-facts
+L  1843-  2247    405 lines   17 top-level decls  | PATH-WHATSNEXT-001 (PROGRESS-PATH-DESIGN-001 phase 2, the Codemm rule):
+L  2248-  2349    102 lines    5 top-level decls  | K-40: goal-level progress map. The view is built entirely from
+L  2350-  2862    513 lines   16 top-level decls  | K-43: per-pack content claims. Everything here is a CLAIM read from the
+L  2863-  4326   1464 lines   49 top-level decls  | SPEECH-005: guided pronunciation practice (vowel-length contrast).
+L  4327-  7664   3338 lines  123 top-level decls  | UX-003: first lessons — the runnable multiple-choice recall-meaning
+L  7665-  8437    773 lines   28 top-level decls  | K-15: placement / diagnostic assessment (docs/03 §10). Packs declare
+L  8438-  8646    209 lines   16 top-level decls  | K-01: scenario sessions (SCENARIO-001 runtime → UI). Unlock follows the
+L  8647-  8804    158 lines   12 top-level decls  | K-46: runtime device-tier detection. The recommended speech model is
+L  8805-  9533    729 lines   31 top-level decls  | WRITE-PRACTICE-001: free writing with mechanical, offline feedback.
+
+=== ADJUDICATION LABELS (contract knowledge) ===
+     45 ln    3 decls  WARM-MOMENTS-001 (ADR-0002 amendment, calm-but-warm) candidate (45/3 at the slice-J base) - THIS CARVE
+    102 ln    5 decls  K-40                                                 already adjudicated: structurally split (planner split-concept decision)
+    158 ln   12 decls  K-46                                                 already adjudicated: mixed
+    209 ln   16 decls  K-01                                                 already adjudicated: rejected 3x on cohesion (grab-bag)
+    405 ln   17 decls  PATH-WHATSNEXT-001 (PROGRESS-PATH-DESIGN-001 phase 2 not a slice-K candidate (>100; not re-adjudicated)
+    513 ln   16 decls  K-43                                                 dropped (wire-shape decision)
+    729 ln   31 decls  WRITE-PRACTICE-001                                   not a slice-K candidate (>100; not re-adjudicated)
+    773 ln   28 decls  K-15                                                 dropped (wire-shape decision)
+   1464 ln   49 decls  SPEECH-005                                           measured-blocked (unchanged)
+   1674 ln   34 decls  PRACTICE-GATE-001                                    cap-held (~1.5k cap HOLDS; out of scope)
+   3338 ln  123 decls  UX-003                                               cap-held (~1.5k cap HOLDS; out of scope)
+
+=== SLICE-K DECISION INPUT (sub-100 cohesive candidates, re-measured) ===
+    45 ln / 3 decls  WARM-MOMENTS-001 (ADR-0002 amendment, calm-but-warm)
+
+verdict (slice K): WARM-MOMENTS is the last cohesive sub-100 section;
+  SPEECH-003 was carved at slice J, so the sub-100 tier holds exactly it.
+  Coupling adjudication (measured, not assumed):
+  learning_facts_at calls unit_path_at, which is pub(crate) in pathview.rs
+  (L121) and reaches the crate root through `pub(crate) use pathview::*;`
+  (lib.rs L41) - a carved module can `use crate::unit_path_at` with ZERO
+  changes to the stay-side, so the recorded coupling is NOT a blocker.
