@@ -1,0 +1,105 @@
+REVIEW-APP-SPLIT-003O reviewer verification log - 2026-12-20 (board t_f0280743)
+All checks executed against a DETACHED scratch worktree pinned at a789a39c
+(== code 6ed9deca bytes: git diff 6ed9deca..HEAD empty on both touched files;
+proof base d9b0292a == 6ed9deca^ EXACTLY). Live tree never mutated.
+
+== REVIEWER PROOF review_verify_003o.py d9b0292a . ==
+PASS  App.tsx base = 3097 lines
+PASS  App.tsx head = 3071 lines (-26)
+PASS  shadow-wiring.ts = 129 lines
+PASS  003J typeof trap: zero 'as typeof' in base App.tsx bytes
+PASS  zero eslint-disable in head App.tsx + module
+PASS  per-line exact-indent + token-stream: releaseShadowClip
+PASS  per-line exact-indent + token-stream: openShadowing
+PASS  per-line exact-indent + token-stream: shadowClipUrl
+PASS  per-line exact-indent + token-stream: playShadowModel
+PASS  per-line exact-indent + token-stream: playShadowWord
+PASS  exactly THREE intra-cluster rewrites in base bodies (quote-table in verdicts)
+PASS  4 kept wrappers = exact base signatures + ONE-line exact delegation
+PASS  shadowClipUrl: old decl gone AND no wrapper (runShadowClipUrl absent from App.tsx)
+PASS  token call-site delta releaseShadowClip: base 4 -> head 3 (want -1)
+PASS  token call-site delta openShadowing: base 3 -> head 3 (want +0)
+PASS  token call-site delta playShadowModel: base 2 -> head 2 (want +0)
+PASS  token call-site delta playShadowWord: base 2 -> head 2 (want +0)
+PASS  token call-site delta shadowClipUrl: base 3 -> head 0 (want -3)
+PASS  module token count runReleaseShadowClip == 2 (decl + calls)
+PASS  module token count runShadowClipUrl == 3 (decl + calls)
+PASS  module token count runOpenShadowing == 1 (decl + calls)
+PASS  module token count runPlayShadowModel == 1 (decl + calls)
+PASS  module token count runPlayShadowWord == 1 (decl + calls)
+PASS  shadowClipUrl doc comment: 5 lines adjacent above decl in base
+PASS  shadowClipUrl doc comment: dedented(2) verbatim directly above runShadowClipUrl in module
+PASS  shadowClipUrl doc comment gone from head App.tsx
+PASS  openShadowing K-11 comment + playShadowWord doc comment STAY in App.tsx
+PASS  POSITIONAL: every deleted App.tsx base line sits in a documented moved region (import + releaseShadowClip body + openShadowing..blank-before-playShadowWord-run + playShadowWord body) - nothing more deleted
+PASS  CONTENT MULTISET: deleted App.tsx NON-BLANK lines == documented moved multiset exactly
+PASS  NON-BLANK COUNT: deleted non-blank lines == documented 60 (import 1 + rel 3 + open 11 + shadowClipUrl 27 + model 9 + word 9)
+PASS  file arithmetic: 3097 - 61 deleted + 35 added == 3071 (diff stat)
+PASS  CONTENT MULTISET: added App.tsx lines == import block + 4 wrapper lines + bundle block exactly
+PASS  ShadowWiringDeps interface == 12 documented fields
+PASS  bundle literal keys == interface fields (12)
+PASS  per-handler destructure == exactly the deps each body reads (12 union)
+PASS  003C TDZ: shadowingWiringDeps built DIRECTLY after storyWiringDeps (only blank/comment between)
+PASS  TDZ: all 12 deps lexically declared before the bundle line
+PASS  bundle read sites in App.tsx == 4 wrapper bodies only
+PASS  audioFailureMessage: base App.tsx has import + exactly 2 use sites (3 lines)
+PASS  audioFailureMessage: zero in head App.tsx; module imports + uses 2x (+1 docblock mention)
+PASS  both base uses of audioFailureMessage live inside moved bodies (import+2 == everything)
+PASS  engine cmd "shadowing_items": base App 1, inside moved bodies 1, head App 0, module 1
+PASS  engine cmd "speech_audio": base App 1, inside moved bodies 1, head App 0, module 1
+PASS  kept state / route-leave effect / JSX surfaces all present in head App.tsx
+PASS  no test file mentions the five handler names or the run* names
+PASS  App.tsx source-pin tests exist but none names the shadowing family
+PASS  journeys sweep: zero files mention shadowing
+PASS  NC1 body-tamper string flip rejected
+PASS  NC2 drop-region extra statement rejected
+PASS  NC3 wrong indent rejected
+PASS  NC4 out-of-table identifier rename rejected
+PASS  NC5 moved doc-comment damage rejected
+PASS  moved doc-comment structural scan PASSES on unmutated module (NC baseline)
+PASS  NC6 fat wrapper (extra statement) rejected
+
+REVIEWER PROOF: 54 PASS / 0 FAIL
+[exit 0]
+
+== LANE PROOF RE-RUN verify_pure_move.py d9b0292a... ==
+base: d9b0292aaa8dc7d9b90b5180e6d5017e23b2458c
+App.tsx lines before (wc -l equivalent): 3097
+App.tsx lines now  (wc -l equivalent): 3071
+handler                 orig  new  exact_modulo_dedent+rewrites  ws_equal
+releaseShadowClip           3    3  True                              True
+openShadowing              11   11  True                              True
+shadowClipUrl              20   20  True                              True
+playShadowModel             9    9  True                              True
+playShadowWord              9    9  True                              True
+moved body lines (orig): 52
+intra-cluster rewrite lines (want 3): 3
+
+shadowClipUrl -> no wrapper (intra-cluster only); old decl gone from App.tsx
+wrapper releaseShadowClip -> runReleaseShadowClip(shadowingWiringDeps);
+wrapper openShadowing -> await runOpenShadowing(shadowingWiringDeps);
+wrapper playShadowModel -> await runPlayShadowModel(shadowingWiringDeps);
+wrapper playShadowWord -> await runPlayShadowWord(shadowingWiringDeps, span);
+engine cmd count accounting off: []
+kept state/helpers missing from App.tsx: []
+
+RESULT: PURE MOVE PROVEN
+[exit 0; output BYTE-IDENTICAL to banked pure-move-proof.txt after exit-line normalization: diff empty]
+
+== LANE CROSS-CHECK RE-RUN independent_check.py d9b0292a... ==
+releaseShadowClip  rewrites=0 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+openShadowing      rewrites=1 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+shadowClipUrl      rewrites=0 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+playShadowModel    rewrites=1 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+playShadowWord     rewrites=1 dedented body contiguous-substring count in module: 1 (want 1); old-shape body count in new App.tsx: 0 (want 0) -> PASS
+
+CROSS-CHECK: PASS
+[exit 0; output BYTE-IDENTICAL to banked independent-check.txt after exit-line normalization: diff empty]
+
+== GATES RE-RUN AT PINNED TREE (worktree, node_modules symlinked read-only) ==
+$ npx tsc --noEmit                       -> exit 0
+$ npx eslint --max-warnings 0 src/App.tsx src/app/shadow-wiring.ts   -> exit 0
+$ npx prettier --check src/App.tsx src/app/shadow-wiring.ts          -> exit 0 ("All matched files use Prettier code style!")
+$ npx vitest run (full desktop suite, one checkpoint)
+  Test Files  88 passed (88)
+       Tests  775 passed (775)   [exit 0] - identical to banked gates.log claim (88/775, zero failures)
