@@ -1,0 +1,54 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/ru-modality.journey.tsx src/journeys/upperband-sequence.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-probe-t1519/apps/desktop
+
+ ❯ |dom| src/journeys/ru-modality.journey.tsx (1 test | 1 failed) 131ms
+   ❯ RU modalities are served by their named runners (RU-MODALITY-PRACTICE-001) (1)
+     × runs encounter, listening, writing, and guided-speaking honestly 130ms
+ ❯ |dom| src/journeys/upperband-sequence.journey.tsx (2 tests | 1 failed) 171ms
+   ❯ one RU upper-band task_sequence runs end to end (UPPERBAND-TASK-JOURNEYS-001) (2)
+     × walks unit 810's writing, listening and speaking stages through one session 131ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/ru-modality.journey.tsx > RU modalities are served by their named runners (RU-MODALITY-PRACTICE-001) > runs encounter, listening, writing, and guided-speaking honestly
+AssertionError: expected 'Next: Write itPause session' to contain 'Next: MUTANT-NOPE'
+
+Expected: "Next: MUTANT-NOPE"
+Received: "Next: Write itPause session"
+
+ ❯ continueSession src/journeys/harness.tsx:2996:30
+    2994|   const bridge = document.querySelector('[data-testid="session-bridge"…
+    2995|   if (!bridge) throw new Error("the session advanced without showing a…
+    2996|   expect(bridge.textContent).toContain(`Next: MUTANT-NOPE`);
+       |                              ^
+    2997|   // The bridge is a transition, not a gate: the runner opens on its o…
+    2998|   await new Promise((r) => setTimeout(r, 1500));
+ ❯ src/journeys/ru-modality.journey.tsx:120:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/journeys/upperband-sequence.journey.tsx > one RU upper-band task_sequence runs end to end (UPPERBAND-TASK-JOURNEYS-001) > walks unit 810's writing, listening and speaking stages through one session
+AssertionError: expected 'Next: ListenPause session' to contain 'Next: MUTANT-NOPE'
+
+Expected: "Next: MUTANT-NOPE"
+Received: "Next: ListenPause session"
+
+ ❯ continueSession src/journeys/harness.tsx:2996:30
+    2994|   const bridge = document.querySelector('[data-testid="session-bridge"…
+    2995|   if (!bridge) throw new Error("the session advanced without showing a…
+    2996|   expect(bridge.textContent).toContain(`Next: MUTANT-NOPE`);
+       |                              ^
+    2997|   // The bridge is a transition, not a gate: the runner opens on its o…
+    2998|   await new Promise((r) => setTimeout(r, 1500));
+ ❯ src/journeys/upperband-sequence.journey.tsx:198:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 1 passed (3)
+   Start at  03:32:13
+   Duration  817ms (transform 46%, environment 22%, tests 21%, import 11%)
+

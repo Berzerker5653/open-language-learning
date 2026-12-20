@@ -1,0 +1,11 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/ru-modality.journey.tsx src/journeys/upperband-sequence.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-probe-t1519/apps/desktop
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  03:32:18
+   Duration  3.89s (tests 85%, transform 9%, environment 4%, import 2%)
+

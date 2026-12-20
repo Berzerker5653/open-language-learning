@@ -116,3 +116,27 @@ The two hoisted blocks carry 8 `expect(` calls plus two `throw new Error`
 guards, once (not per call site), so the after-state must show: each journey
 down by the 3+5 it no longer inlines, harness up by 8, tree total unchanged
 (the hoisted block runs once and both journeys call it).
+
+---
+
+## CORRECTION (2026-12-20, same card, written at close — the paragraph above is
+## kept verbatim as the record of what was asserted before measurement)
+
+"tree total unchanged" is wrong, and the wrongness is the point of the card: a
+dedupe that preserved the source occurrence total would have preserved the
+duplication. Measured at the code tree (commit b5d8b660):
+
+    ru-modality.journey.tsx      43 -> 35
+    upperband-sequence.journey.tsx 50 -> 42
+    harness.tsx                  0  -> 8
+    journeys tree total          93 -> 85
+
+The 8-line drop IS the removed second copy. The invariant that actually holds
+is about EXECUTION, not source text: each journey still runs the same 8
+assertions (3 continueSession + 5 abstention) at the same call sites with the
+same expected values. That is proven directly in gates.log by two mutation
+probes run in a scratch worktree (flip the shared `aligner-unavailable` pin,
+flip the shared bridge-verb pin) — each mutant reddens BOTH journeys, and the
+bridge-verb failures name each journey's own verb ("Next: Write it" vs
+"Next: Listen"), so the shared helper pins per-journey values, not one
+loosened string.

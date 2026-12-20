@@ -64,9 +64,9 @@ Measured verdicts:
   so the "test-only dependency in a shared module" risk is measured rather than
   assumed.
 - **Journey-side edits are consumption-only**: delete the local copies, add the
-  two imports, replace the inline block with one call. `ru-modality` also drops
-  its now-unused `type Mounted` import (the helper signature was its only use);
-  `upperband-sequence` keeps it (`let app: Mounted`).
+  two imports, replace the inline block with one call. Both journeys KEEP the
+  `type Mounted` import — each still declares `let app: Mounted` for the
+  describe-scoped handle; only the hoisted helper's signature needed it too.
 
 ## Third-site scan (card step 3) — measured, one third site, NOT folded
 
@@ -102,11 +102,17 @@ this one. Next ARCH-HOTSPOT pass can stock it.
   scripts, zero Rust.
 - Assertions: this card moves assertions, it does not reduce them. The two
   hoisted blocks carry 8 `expect(` calls + 2 `throw new Error` guards, written
-  once instead of twice. Census (see `measurement.md` §4): the journeys tree
-  keeps the same total `expect(` count after the hoist, with the two journeys
-  each down 8 and `harness.tsx` up 8. The per-journey journey-level assertion
-  list (what the learner-visible behavior is pinned to) is unchanged: same
-  selectors, same expected strings, same failure shapes.
+  once instead of twice. Source census (`expect(` occurrences at code tree
+  `b5d8b660`): ru-modality 43 -> 35, upperband-sequence 50 -> 42, harness
+  0 -> 8, journeys tree 93 -> 85 — the 8-line drop IS the duplicated copy being
+  removed, so what must not change is the EXECUTED per-journey assertion list,
+  and the mutation probes in `gates.log` prove exactly that: flipping either
+  shared pin reddens BOTH journeys, and the bridge-verb mutants fail on each
+  journey's own verb ("Next: Write it" vs "Next: Listen"), i.e. the shared
+  helper pins per-journey values instead of one loosened string. Same selectors,
+  same expected strings, same failure shapes. (The card's first wording of this
+  invariant — "tree total unchanged" — was wrong; corrected in the
+  `measurement.md` CORRECTION block, original paragraph left visible.)
 - Never `git add -A`: the shared tree carried a sibling's untracked
   `state/evidence/ADVERSARIAL-UX-2026-12-19/` dir for the whole run; only this
   card's explicit paths were staged.

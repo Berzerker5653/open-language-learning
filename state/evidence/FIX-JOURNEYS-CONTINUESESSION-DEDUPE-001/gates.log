@@ -1,0 +1,159 @@
+FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 - FE lane-tier gate battery
+
+Card: board t_1519ebdd, lane lts, worker profile default.
+Worker base: 460398fd (the 2026-12-20 planner pass commit). Baseline
+battery source state: 82753609 - `git show --stat 460398fd` proves that
+commit touched ONLY tasks/KANBAN.md, so the two trees are source-identical
+for every gate below.
+Card-first artifacts commit: cc3be63e (no code).
+Code commit: b5d8b660 (apps/desktop/src/journeys/ only, 3 files).
+
+Gate set (card's FE lane tier, run at the code tree):
+  npx vitest run                     (apps/desktop, full suite)
+  npx tsc --noEmit                   (apps/desktop)
+  npx eslint --max-warnings 0        (the 3 touched files)
+  npx prettier --check               (the 3 touched files)
+  npx vite build -c vite.mobile-harness.config.ts   (non-vitest consumer
+  npx vite build -c vite.history-harness.config.ts   of harness.tsx: the
+    capture entries src/mobile-screens.tsx / src/history-screens.tsx)
+No Rust, no harness config, no pack data touched -> the cargo/CI sweeps
+stay out of scope per the lane-tier rule.
+
+== BEFORE (base tree, gates.sh before) ==
+  == [before] vitest run (apps/desktop) ==
+  VITEST_EXIT[before]: 0
+   Test Files  88 passed (88)
+        Tests  775 passed (775)
+  == [before] tsc --noEmit (apps/desktop) ==
+  TSC_EXIT[before]: 0
+  == [before] eslint --max-warnings 0 (touched files) ==
+  ESLINT_EXIT[before]: 0
+  == [before] prettier --check (touched files) ==
+  PRETTIER_EXIT[before]: 0
+  == [before] capture-harness builds (harness.tsx non-vitest consumers) ==
+  BUILD_MOBILE_EXIT[before]: 0
+  BUILD_HISTORY_EXIT[before]: 0
+  BATTERY_COMPLETE[before]
+
+== AFTER (code tree b5d8b660, gates.sh after2; an earlier `after` run of the same battery on the same tree returned the identical exit set) ==
+  == [after2] vitest run (apps/desktop) ==
+  VITEST_EXIT[after2]: 0
+   Test Files  88 passed (88)
+        Tests  775 passed (775)
+  == [after2] tsc --noEmit (apps/desktop) ==
+  TSC_EXIT[after2]: 0
+  == [after2] eslint --max-warnings 0 (touched files) ==
+  ESLINT_EXIT[after2]: 0
+  == [after2] prettier --check (touched files) ==
+  PRETTIER_EXIT[after2]: 0
+  == [after2] capture-harness builds (harness.tsx non-vitest consumers) ==
+  BUILD_MOBILE_EXIT[after2]: 0
+  BUILD_HISTORY_EXIT[after2]: 0
+  BATTERY_COMPLETE[after2]
+== vitest before/after (lines copied from before-vitest.log / after2-vitest.log) ==
+BEFORE:
+   Test Files  88 passed (88)
+        Tests  775 passed (775)
+     Duration  11.69s (transform 40%, tests 32%, environment 14%, import 13%, worker 1%)
+AFTER: 
+   Test Files  88 passed (88)
+        Tests  775 passed (775)
+     Duration  10.74s (tests 45%, transform 33%, environment 12%, import 10%, worker 1%)
+
+Test Files 88 -> 88, Tests 775 -> 775: no test file or test case
+disappeared, no suite went red, and the desktop suite carries the journeys.
+
+== eslint actually lints the touched files (not an ignored path) ==
+  npx eslint --format json src/journeys/harness.tsx
+  -> linted files: [('harness.tsx', 0 errors, 0 warnings, 0 messages)]
+(a file the config ignored would not appear in the JSON report at all)
+
+== assertion census (expect() occurrences, from the hoist script) ==
+  before: ru-modality 43, upperband-sequence 50, harness 0   (tree 93)
+  after:  ru-modality 35, upperband-sequence 42, harness 8   (tree 85)
+CORRECTED READING of the card's own acceptance bullet (see the CORRECTION
+block appended to measurement.md): the SOURCE occurrence total drops by 8
+by design - that IS the dedupe (two inline copies become one shared copy).
+What is invariant is the executed per-journey assertion list: each journey
+still runs the same 8 assertions (3 continueSession + 5 abstention) at the
+same call sites, which the mutation probes below prove directly.
+
+== negative control: the hoisted assertions are load-bearing for BOTH journeys ==
+Run in a detached scratch worktree at b5d8b660 (`git worktree add --detach`,
+node_modules symlinked in) so the live tree and the sibling lane never saw a
+mutated file. Lines below are copied from probeClean.log / probeA.log /
+probeB.log. The worktree was removed after the probes.
+
+  clean control run (unmutated harness.tsx):
+     Test Files  2 passed (2)
+          Tests  3 passed (3)
+
+  probe A - hoisted abstention assertion flipped to a string that can never
+  appear (`toContain("aligner-unavailable")` ->
+  `toContain("MUTANT-aligner-never-appears")`):
+    AssertionError: expected 'The spoken check abstained (aligner-u…' to contain 'MUTANT-aligner-never-appears'
+    AssertionError: expected 'The spoken check abstained (aligner-u…' to contain 'MUTANT-aligner-never-appears'
+     Test Files  2 failed (2)
+          Tests  2 failed | 1 passed (3)
+  => BOTH journeys execute the shared abstention assertions.
+
+  probe B - hoisted bridge-verb pin flipped (`Next: ${nextVerb}` ->
+  `Next: MUTANT-NOPE`):
+    AssertionError: expected 'Next: Write itPause session' to contain 'Next: MUTANT-NOPE'
+    AssertionError: expected 'Next: ListenPause session' to contain 'Next: MUTANT-NOPE'
+     Test Files  2 failed (2)
+          Tests  2 failed | 1 passed (3)
+  => both journeys also run through the shared continueSession, and each
+  still pins its OWN next-activity verb ("Next: Write it" from ru-modality,
+  "Next: Listen" from upperband) - the param is honest, not a loosened
+  shared string. The 1 passing test in each probe is upperband's
+  changed-context case, which never advances a session.
+
+== scope audit ==
+  git show --name-only b5d8b660 -> exactly:
+    apps/desktop/src/journeys/harness.tsx
+    apps/desktop/src/journeys/ru-modality.journey.tsx
+    apps/desktop/src/journeys/upperband-sequence.journey.tsx
+  git show --name-only cc3be63e -> tasks/ROADMAP.yaml, state/task-state.json,
+    state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md, and this evidence
+    dir (measurement.md + measure_dedupe.py). Code and ledger are separate
+    commits; the close record is the third.
+  Never git add -A: the sibling lane's untracked
+    state/evidence/ADVERSARIAL-UX-2026-12-19/ sat in the tree the whole run
+    and was staged/committed by nobody here (verified by the two --name-only
+    lists above).
+  tasks/KANBAN.md: the 2026-12-20 planner row for this card was uncommitted
+    planner WIP when this run opened; the planner committed it as 460398fd
+    mid-run, so the row is flipped in the ledger commit rather than being
+    re-authored or skipped.
+  Ledger hygiene: `git diff tasks/ROADMAP.yaml state/task-state.json |
+    grep -c '^-[^-]'` printed 0 (ROADMAP) and 1 (task-state: only the
+    file-level `updated` date) at the card commit - no foreign line touched.
+
+== validate_handoff ==
+  card commit tree:  python3 tools/validate_handoff.py
+    --require-explicit-ledger-records -> HANDOFF VALIDATION PASSED, exit 0
+    (log: validate-cardcommit.log kept in the scratch dir; the WARN list
+    named 5 other optional tasks with no ledger record - pre-existing, not
+    this card's).
+  close commit tree: see the end of this file (appended at ledger time).
+
+
+== validate_handoff at the close tree (lines copied from validate-close.log) ==
+  $ python3 tools/validate_handoff.py --require-explicit-ledger-records
+  exit 0
+  WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+  WARN task-state: optional task AI-001 has no explicit ledger record
+  WARN task-state: optional task PLAT-002 has no explicit ledger record
+  WARN task-state: optional task ADV-001 has no explicit ledger record
+  WARN task-state: optional task WEB-001 has no explicit ledger record
+  WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+  WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+  HANDOFF VALIDATION PASSED (14675 data files checked)
+
+  The 5 remaining 'optional task has no explicit ledger record' WARNs are
+  pre-existing (AI-001, PLAT-002, ADV-001, WEB-001, STORY-LISTEN-001); this
+  card's own WARN disappeared once its record existed. The card's
+  required_for_desktop_1_0: false pairing is in execution_scope.optional_tasks.
+  Nothing in the ledger changed after this run - the only later edit is this
+  appended excerpt.
