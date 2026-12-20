@@ -6444,6 +6444,25 @@ tasks:
   - "lane-tier FE gates green - tsc --noEmit, eslint --max-warnings 0 on touched files, prettier --check on touched files, vitest in apps/desktop AND packages/ui AND packages/shared, validate_handoff --require-explicit-ledger-records - all exits and counts logged to state/evidence/FIX-DICT-PRON-BTNROW-DEDUPE-001/gates.log"
   - "the ledger closes - task-state done entry naming the evidence dir, KANBAN row closed, ledger and code as separate commits"
   required_for_desktop_1_0: false
+- id: FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
+  milestone: M11
+  priority: P3
+  title: "hoist the duplicated journeys continueSession helper and the speak-formative abstention block into journeys/harness.tsx (ARCH-HOTSPOT-2026-12-19 residual 2, 12-15 residual 3)"
+  dependencies:
+  - ARCH-HOTSPOT-2026-12-19
+  read_first:
+  - state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md
+  - state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md
+  - state/notes/ARCH-HOTSPOT-2026-12-19.md
+  acceptance:
+  - "the near-verbatim premise is re-measured at the worker base and the raw diffs are banked in state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md, with any semantic divergence between the two sites recorded rather than papered over"
+  - "journeys/harness.tsx owns ONE continueSession helper and ONE speak-formative abstention assertion helper, and both ru-modality.journey.tsx and upperband-sequence.journey.tsx consume them with no local copy left behind"
+  - "assertions stay behavior-equivalent - same selectors, same expected values, same error messages and same failure shapes at every call site, and the journeys-tree expect-count census moves nothing out of the tree (the helper's gain equals the two journeys' combined loss)"
+  - "the journeys tree is scanned for a third copy of either block and the scan is recorded, with any third site folded in the same commit or adjudicated-out with its measurement"
+  - "zero product code and zero files outside apps/desktop/src/journeys/ touched; no assertion, pin or gate script deleted or loosened"
+  - "lane-tier FE gates green at the code tree - tsc --noEmit, eslint --max-warnings 0 on the touched files, prettier --check on the touched files, full vitest in apps/desktop with before/after Test Files and Tests counts, and the two vite capture-harness builds that also import journeys/harness.tsx - all exits and counts logged to state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/gates.log"
+  - "the ledger closes - task-state done entry naming the evidence dir, KANBAN row closed, ledger and code as separate commits"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6793,4 +6812,5 @@ execution_scope:
   - EXPLAIN-PACK-001
   - CONTENT-SUPPLY-EXPLANATIONS-001
   - FIX-DICT-PRON-BTNROW-DEDUPE-001
+  - FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   public_publication_authorized: false

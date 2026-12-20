@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
@@ -5770,6 +5770,16 @@
       "evidence": [
         "state/evidence/FIX-DICT-PRON-BTNROW-DEDUPE-001/gates.log",
         "state/notes/FIX-DICT-PRON-BTNROW-DEDUPE-001.md"
+      ]
+    },
+    "FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-20",
+      "notes": "READY 2026-12-20 - card-first artifacts by the worker run (board t_1519ebdd). Premise re-measured at base 460398fd: the continueSession bodies are byte-identical (only a prose comment line differs) and the speak-formative abstention block is byte-identical including comments, so both hoist into journeys/harness.tsx verbatim with no parametrization; raw diffs + third-site scan + expect census banked in state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md. Third site measured: session.journey.tsx walks the same bridge inline but pins only an unpinned 'Next:' verb and ends on a truthiness check - folding it would tighten what that journey measures, so it is adjudicated out with its measurement. Two further near-verbatim neighbors (guided-speaking card-shape block, record+dictation_check block) differ only by each journey's sentence constant and are recorded as planner material, NOT folded (outside the card's named scope). Baseline FE lane gates at source-identical commit 82753609 (delta to 460398fd is tasks/KANBAN.md only): vitest apps/desktop 88 files / 775 tests passed, tsc 0, eslint --max-warnings 0 0, prettier clean, mobile+history capture-harness vite builds 0.",
+      "evidence": [
+        "state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md",
+        "state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md"
       ]
     }
   },
