@@ -18,6 +18,7 @@
  */
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { expect } from "vitest";
 import { App } from "../App";
 import type { PackCandidate, ProfileSummary } from "../onboarding";
 import type {
@@ -2974,4 +2975,52 @@ export function wavFacts(wavB64: unknown): { sampleRate: number; frames: number 
     throw new Error(`the WAV holds ${bytes} bytes — not whole 4096-sample frames`);
   }
   return { sampleRate, frames: bytes / (4096 * 2) };
+}
+
+/**
+ * TODAY-SLIM-001 retired the per-activity plan rows: the frontier pill is the
+ * one start affordance and the session carries the learner through the plan in
+ * order, so the journeys walk the session's own legs. This is one leg: click the
+ * session's continue control, read the bridge that names the next runner verb,
+ * wait the transition out, and hand back the runner section the bridge opened.
+ * The bridge assertions are the contract — a session that advances silently,
+ * re-renders the lesson card, or bridges to a verb the runner never declared
+ * fails here instead of on the next click. (FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001:
+ * this helper sat byte-identically in two RU journeys.)
+ */
+export async function continueSession(app: Mounted, nextVerb: string): Promise<HTMLElement> {
+  await app.click(app.button(app.section("Practice"), "Continue to next activity"));
+  await app.settle();
+  const bridge = document.querySelector('[data-testid="session-bridge"]');
+  if (!bridge) throw new Error("the session advanced without showing a bridge");
+  expect(bridge.textContent).toContain(`Next: ${nextVerb}`);
+  // The bridge is a transition, not a gate: the runner opens on its own.
+  await new Promise((r) => setTimeout(r, 1500));
+  await app.settle();
+  expect(document.querySelector('[data-testid="session-bridge"]')).toBeNull();
+  expect(document.querySelector('[aria-label="Lesson"]')).toBeNull();
+  return app.section("Practice");
+}
+
+/**
+ * The guided-speaking card's own proof that speaking stays formative (ADR-0017):
+ * the spoken check answers with the engine's abstention and names the missing
+ * capability — this machine has no speech aligner — while the card shows no
+ * match verdict and no score, and still says out loud that the practice is not
+ * graded. A card that graded the take trips the notice text, the absent
+ * `.verdict`, or the formative footnote. (FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001:
+ * hoisted from the two RU journeys that carried this block byte-identically.)
+ */
+export function expectSpeakingAbstention(speaking: HTMLElement): void {
+  // The card answers with the abstention, naming the missing capability —
+  // this machine has no speech aligner — and never a match verdict.
+  const notice = speaking.querySelector('[data-testid="speak-check"]');
+  if (!notice) throw new Error("the guided card rendered no spoken-check notice");
+  expect(notice.textContent).toContain("abstained");
+  expect(notice.textContent).toContain("aligner-unavailable");
+  expect(notice.textContent).not.toMatch(/matched|not quite|correct|wrong/i);
+  expect(speaking.querySelector(".verdict")).toBeNull();
+  expect(speaking.textContent).toContain(
+    "Speaking practice is formative: it is not scored, and it never counts toward mastery.",
+  );
 }

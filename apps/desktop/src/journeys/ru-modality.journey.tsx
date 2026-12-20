@@ -25,6 +25,8 @@ import { RUNNER_LABEL } from "../lesson";
 import {
   RU,
   LearnerEngine,
+  continueSession,
+  expectSpeakingAbstention,
   grantMicrophone,
   mountApp,
   trackAudioPlayback,
@@ -34,23 +36,6 @@ import {
 
 /** The sentence the speaking stage shows (ru.sent.b2.j3, unit 818). */
 const RU_SENTENCE = "Перед отправкой письма сверьте цифры: опечатка меняет смысл.";
-
-/** TODAY-SLIM-001: the per-activity plan rows are retired — the frontier
- * pill is the one start affordance, and the session carries the learner
- * through the plan in order. These are the session's own legs. */
-async function continueSession(app: Mounted, nextVerb: string): Promise<HTMLElement> {
-  await app.click(app.button(app.section("Practice"), "Continue to next activity"));
-  await app.settle();
-  const bridge = document.querySelector('[data-testid="session-bridge"]');
-  if (!bridge) throw new Error("the session advanced without showing a bridge");
-  expect(bridge.textContent).toContain(`Next: ${nextVerb}`);
-  // The bridge is a transition, not a gate: the runner opens on its own.
-  await new Promise((r) => setTimeout(r, 1500));
-  await app.settle();
-  expect(document.querySelector('[data-testid="session-bridge"]')).toBeNull();
-  expect(document.querySelector('[aria-label="Lesson"]')).toBeNull();
-  return app.section("Practice");
-}
 
 describe("RU modalities are served by their named runners (RU-MODALITY-PRACTICE-001)", () => {
   let app: Mounted;
@@ -180,17 +165,8 @@ describe("RU modalities are served by their named runners (RU-MODALITY-PRACTICE-
     // just a non-empty string.
     expect(wavFacts(attempt.wav_b64)).toEqual({ sampleRate: 48000, frames: 1 });
 
-    // The card answers with the abstention, naming the missing capability —
-    // this machine has no speech aligner — and never a match verdict.
-    const notice = speaking.querySelector('[data-testid="speak-check"]');
-    if (!notice) throw new Error("the guided card rendered no spoken-check notice");
-    expect(notice.textContent).toContain("abstained");
-    expect(notice.textContent).toContain("aligner-unavailable");
-    expect(notice.textContent).not.toMatch(/matched|not quite|correct|wrong/i);
-    expect(speaking.querySelector(".verdict")).toBeNull();
-    expect(speaking.textContent).toContain(
-      "Speaking practice is formative: it is not scored, and it never counts toward mastery.",
-    );
+    // The card answers with the abstention, never a match verdict.
+    expectSpeakingAbstention(speaking);
 
     // Across the whole speaking stage the app never sent a practice_submit
     // for it. TODAY-SLIM-001: the guided card is formative and owns no
