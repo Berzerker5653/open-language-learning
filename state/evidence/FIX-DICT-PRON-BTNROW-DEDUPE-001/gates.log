@@ -1,0 +1,94 @@
+FIX-DICT-PRON-BTNROW-DEDUPE-001 lane gate battery
+run at: 2026-12-19T21:20:09-07:00  head: 466dfac9 docs(ledger): FIX-DICT-PRON-BTNROW-DEDUPE-001 card-first ceremony (ROADMAP card + optional pairing + task-state ready + KANBAN row + notes contract with the props audit)
+touched files: apps/desktop/src/feedback.tsx dictation.tsx pronunciation.tsx free-speaking.tsx
+
+== npx tsc --noEmit (apps/desktop) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+EXIT: 0
+
+== npx eslint <4 touched files> --max-warnings 0 (repo config) ==
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' apps/desktop/src/feedback.tsx apps/desktop/src/dictation.tsx apps/desktop/src/pronunciation.tsx apps/desktop/src/free-speaking.tsx --max-warnings 0
+EXIT: 0
+
+== npx prettier --check <4 touched files> ==
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/feedback.tsx apps/desktop/src/dictation.tsx apps/desktop/src/pronunciation.tsx apps/desktop/src/free-speaking.tsx
+Checking formatting...
+All matched files use Prettier code style!
+EXIT: 0
+
+== npx vitest run (apps/desktop) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  88 passed (88)
+      Tests  775 passed (775)
+   Start at  21:20:12
+   Duration  10.99s (transform 50%, tests 28%, environment 12%, import 9%)
+
+  Transform  |node| transforming modules took 10.13s · 61% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+EXIT: 0
+
+== npx vitest run (packages/ui) ==
+npm notice run @openlang/ui@0.1.0 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/packages/ui
+
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  21:20:23
+   Duration  156ms (transform 53%, import 33%, tests 10%, worker 3%)
+
+EXIT: 0
+
+== npx vitest run (packages/shared) ==
+npm notice run @openlang/shared@0.1.0 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/packages/shared
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  21:20:24
+   Duration  99ms (transform 56%, import 25%, worker 10%, tests 9%)
+
+EXIT: 0
+
+== python3 tools/validate_handoff.py --require-explicit-ledger-records ==
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14673 data files checked)
+EXIT: 0
+
+== SUMMARY (measured from the battery log above) ==
+tsc (apps/desktop) exit 0
+eslint --max-warnings 0 on 4 touched files exit 0
+prettier --check on 4 touched files exit 0
+vitest: Test Files  88 passed (88)
+vitest: Tests  775 passed (775)
+vitest: Test Files  2 passed (2)
+vitest: Tests  10 passed (10)
+vitest: Test Files  1 passed (1)
+vitest: Tests  2 passed (2)
+validate_handoff --require-explicit-ledger-records exit 0
+
+test-tree integrity: zero test files edited (git show --name-only of the code commit lists only the 4 product files); pins at dictation.test.tsx:116-117 and pronunciation.test.tsx:28,155-156 pass unedited; journeys free-speaking.journey.tsx + no-speech-model.journey.tsx drive the live row by accessible name unchanged
+markup identity: rendered DOM unchanged per screen - same group wrapper (role/aria-label/class), same conditional primary button with same trimmed label text, same optional quiet play button with same disabled value (component boundaries only; see state/notes/FIX-DICT-PRON-BTNROW-DEDUPE-001.md for the per-axis audit)
+
+code sha: bc9eae8f
