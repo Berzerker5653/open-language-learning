@@ -1,0 +1,25 @@
+=== slice-J carve (applied as f22796ba from base 7e422449, 2026-12-19T21:30:13-07:00) ===
+(carve applied before the code commit; output reconstructed below - guard message shows the applied tree)
+=== slice-J carve run (base 7e422449, 2026-12-19T21:30:13-07:00) ===
+carve already applied (glue present) - refusing to run twice
+CARVE_EXIT=1 (idempotency guard: refusing to run twice on the applied tree)
+
+=== verify_pure_move_j.py 7e422449 (live tree == code commit f22796ba) ===
+[ok] patch oracle: single contiguous 64-line removal (base L8645-L8708)
+[ok] patch oracle: exactly the two glue insertion lines
+[ok] lib.rs removal exactness: head == base - carve + glue, byte-exact
+[ok] banner block byte-identical (3 lines)
+[ok] whole-section identity (reverse strip): module 59 item lines == base 59 item lines byte-exact; re-wrap tolerance NEVER fired
+[ok] per-decl available_models: anchor+walk-back range byte-identical after strip (12 lines)
+[ok] per-decl install_model_at: anchor+walk-back range byte-identical after strip (20 lines)
+[ok] per-decl install_model: anchor+walk-back range byte-identical after strip (11 lines)
+[ok] per-decl delete_model: anchor+walk-back range byte-identical after strip (13 lines)
+[ok] re-wrap measurement: 4 prefixed lines, max width 74 <= 100; over-width: 0 (rewrap set EMPTY, slice E/H pattern)
+[ok] lts_command_table! macro definition byte-identical (119 lines, string/comment-aware span)
+[ok] all 3 lts_command_table! invocation spans byte-identical (registration order pinned)
+[ok] carved command 'available_models' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'install_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'delete_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] sanity: carved defs gone, K-01/K-46 neighbors intact, glue present
+
+PROOF PASSED: slice-J carve is a pure move (base 7e422449).

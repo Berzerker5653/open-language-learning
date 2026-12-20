@@ -1,0 +1,39 @@
+lib.rs inventory (file: /home/hunter/.hermes/cache/scratch/lib-base-j.rs, 22459 physical lines)
+convention: span = banner-open .. before next banner-open (or cfg(test) cut); decls = indent-0 decl lines
+head region: L1-121 (module decls + use block)
+tests region: L9596-22459 (12864 lines, stays in lib.rs per slices F-I)
+
+L   122-  1795   1674 lines   34 top-level decls  | PRACTICE-GATE-001: the practice queue is GENERATED from encounter state.
+L  1796-  1840     45 lines    3 top-level decls  | WARM-MOMENTS-001 (ADR-0002 amendment, calm-but-warm): the gentle-facts
+L  1841-  2245    405 lines   17 top-level decls  | PATH-WHATSNEXT-001 (PROGRESS-PATH-DESIGN-001 phase 2, the Codemm rule):
+L  2246-  2347    102 lines    5 top-level decls  | K-40: goal-level progress map. The view is built entirely from
+L  2348-  2860    513 lines   16 top-level decls  | K-43: per-pack content claims. Everything here is a CLAIM read from the
+L  2861-  4324   1464 lines   49 top-level decls  | SPEECH-005: guided pronunciation practice (vowel-length contrast).
+L  4325-  7662   3338 lines  123 top-level decls  | UX-003: first lessons — the runnable multiple-choice recall-meaning
+L  7663-  8435    773 lines   28 top-level decls  | K-15: placement / diagnostic assessment (docs/03 §10). Packs declare
+L  8436-  8644    209 lines   16 top-level decls  | K-01: scenario sessions (SCENARIO-001 runtime → UI). Unlock follows the
+L  8645-  8708     64 lines    4 top-level decls  | SPEECH-003: model manager (versioned, checksummed, licensed, removable)
+L  8709-  8866    158 lines   12 top-level decls  | K-46: runtime device-tier detection. The recommended speech model is
+L  8867-  9595    729 lines   31 top-level decls  | WRITE-PRACTICE-001: free writing with mechanical, offline feedback.
+
+=== ADJUDICATION LABELS (contract knowledge) ===
+     45 ln    3 decls  WARM-MOMENTS-001 (ADR-0002 amendment, calm-but-warm) candidate (measured 45/3 at base)
+     64 ln    4 decls  SPEECH-003                                           candidate (measured 64/4 at base) - THIS CARVE
+    102 ln    5 decls  K-40                                                 already adjudicated: structurally split (planner split-concept decision)
+    158 ln   12 decls  K-46                                                 already adjudicated: mixed
+    209 ln   16 decls  K-01                                                 already adjudicated: rejected 3x on cohesion (grab-bag)
+    405 ln   17 decls  PATH-WHATSNEXT-001 (PROGRESS-PATH-DESIGN-001 phase 2 not a slice-J candidate (>100; not re-adjudicated)
+    513 ln   16 decls  K-43                                                 dropped (wire-shape decision)
+    729 ln   31 decls  WRITE-PRACTICE-001                                   not a slice-J candidate (>100; not re-adjudicated)
+    773 ln   28 decls  K-15                                                 dropped (wire-shape decision)
+   1464 ln   49 decls  SPEECH-005                                           measured-blocked (unchanged)
+   1674 ln   34 decls  PRACTICE-GATE-001                                    cap-held (~1.5k cap HOLDS; out of scope)
+   3338 ln  123 decls  UX-003                                               cap-held (~1.5k cap HOLDS; out of scope)
+
+=== SLICE-J DECISION INPUT (sub-100 cohesive candidates, re-measured) ===
+    45 ln / 3 decls  WARM-MOMENTS-001 (ADR-0002 amendment, calm-but-warm)
+    64 ln / 4 decls  SPEECH-003
+
+verdict: SPEECH-003 (64/4) is the more cohesive + larger carve:
+  zero stay-side CALL coupling (deps are crate-root modules only);
+  WARM-MOMENTS (45/3) calls unit_path_at (stay-side PATH-WHATSNEXT fn).

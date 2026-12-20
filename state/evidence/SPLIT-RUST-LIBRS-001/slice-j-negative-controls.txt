@@ -1,0 +1,68 @@
+=== slice-J negative controls (run in a detached scratch worktree at f22796ba; live tree never touched - a concurrent test battery owned it) ===
+
+--- control A: over-prefix (extra pub(crate) on already-prefixed available_models decl) ---
+CTRL_A_EXIT=1 (DETECTED)
+[ok] patch oracle: single contiguous 64-line removal (base L8645-L8708)
+[ok] patch oracle: exactly the two glue insertion lines
+[ok] lib.rs removal exactness: head == base - carve + glue, byte-exact
+[ok] banner block byte-identical (3 lines)
+[ok] per-decl install_model_at: anchor+walk-back range byte-identical after strip (20 lines)
+[ok] per-decl install_model: anchor+walk-back range byte-identical after strip (11 lines)
+[ok] per-decl delete_model: anchor+walk-back range byte-identical after strip (13 lines)
+[ok] re-wrap measurement: 4 prefixed lines, max width 79 <= 100; over-width: 0 (rewrap set EMPTY, slice E/H pattern)
+[ok] lts_command_table! macro definition byte-identical (119 lines, string/comment-aware span)
+[ok] all 3 lts_command_table! invocation spans byte-identical (registration order pinned)
+[ok] carved command 'available_models' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'install_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'delete_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+
+PROOF FAILED:
+  - module vs base differs at item line 4:
+  base: 'async fn available_models() -> Vec<models::ModelStatus> {'
+  mod:  'pub(crate) pub(crate) async fn available_models() -> Vec<models::ModelStatus> {'
+  - prefix count anomaly: stripped 3 decl prefixes, 4 prefixed lines total (expected 4/4)
+  - POSITIVE: sanctioned prefix missing on 'available_models' decl line
+  - per-decl available_models: anchor not found
+
+--- control B: missing-prefix (pub(crate) removed from delete_model decl) ---
+CTRL_B_EXIT=1 (DETECTED)
+[ok] patch oracle: single contiguous 64-line removal (base L8645-L8708)
+[ok] patch oracle: exactly the two glue insertion lines
+[ok] lib.rs removal exactness: head == base - carve + glue, byte-exact
+[ok] banner block byte-identical (3 lines)
+[ok] whole-section identity (reverse strip): module 59 item lines == base 59 item lines byte-exact; re-wrap tolerance NEVER fired
+[ok] per-decl available_models: anchor+walk-back range byte-identical after strip (12 lines)
+[ok] per-decl install_model_at: anchor+walk-back range byte-identical after strip (20 lines)
+[ok] per-decl install_model: anchor+walk-back range byte-identical after strip (11 lines)
+[ok] re-wrap measurement: 3 prefixed lines, max width 68 <= 100; over-width: 0 (rewrap set EMPTY, slice E/H pattern)
+[ok] lts_command_table! macro definition byte-identical (119 lines, string/comment-aware span)
+[ok] all 3 lts_command_table! invocation spans byte-identical (registration order pinned)
+[ok] carved command 'available_models' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'install_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'delete_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+
+PROOF FAILED:
+  - prefix count anomaly: stripped 3 decl prefixes, 3 prefixed lines total (expected 4/4)
+  - POSITIVE: sanctioned prefix missing on 'delete_model' decl line
+  - per-decl delete_model: anchor not found
+
+--- restore + re-run ---
+RESTORE_EXIT=0
+[ok] patch oracle: single contiguous 64-line removal (base L8645-L8708)
+[ok] patch oracle: exactly the two glue insertion lines
+[ok] lib.rs removal exactness: head == base - carve + glue, byte-exact
+[ok] banner block byte-identical (3 lines)
+[ok] whole-section identity (reverse strip): module 59 item lines == base 59 item lines byte-exact; re-wrap tolerance NEVER fired
+[ok] per-decl available_models: anchor+walk-back range byte-identical after strip (12 lines)
+[ok] per-decl install_model_at: anchor+walk-back range byte-identical after strip (20 lines)
+[ok] per-decl install_model: anchor+walk-back range byte-identical after strip (11 lines)
+[ok] per-decl delete_model: anchor+walk-back range byte-identical after strip (13 lines)
+[ok] re-wrap measurement: 4 prefixed lines, max width 74 <= 100; over-width: 0 (rewrap set EMPTY, slice E/H pattern)
+[ok] lts_command_table! macro definition byte-identical (119 lines, string/comment-aware span)
+[ok] all 3 lts_command_table! invocation spans byte-identical (registration order pinned)
+[ok] carved command 'available_models' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'install_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] carved command 'delete_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+[ok] sanity: carved defs gone, K-01/K-46 neighbors intact, glue present
+
+PROOF PASSED: slice-J carve is a pure move (base 7e422449).
