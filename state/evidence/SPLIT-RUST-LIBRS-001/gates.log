@@ -308,3 +308,29 @@ GATE 5  verify_pure_move_i.py 0a1ccaf3 .................. exit 0 (PROOF PASSED; 
         display_name + missing world_state_at prefix, each exit 1), tree restored identical,
         final proof re-run exit 0)
 GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (after the ledger close)
+
+=== SPLIT-RUST-LIBRS-001 slice J (board t_041c6a05, 2026-12-19; base 7e422449, code f22796ba) ===
+GATE 1  cargo fmt --all --check ....................... PASS (zero rewrites; re-wrap set EMPTY - the four prefixed lines measure 68/31/34/74 chars, both files zero-diff)
+GATE 2  cargo check (default) + cargo check --features serve  0 errors / 0 warnings
+GATE 3  cargo test --workspace (detached serial tracked process; systemd-run unavailable this
+        session - both transient-unit creations died on dbus "Connection timed out" BEFORE the
+        unit existed, journalctl proves no unit ran; single process held the target-dir lock)
+        681 passed / 0 failed / 3 ignored across 70 binaries; WORKSPACE_EXIT=0; failure SETS
+        identical to the slice-I baseline (empty)  (test-workspace-slice-j.log)
+GATE 4  cargo test -p lts-desktop --features serve serve::tests::every_serve_command_name_resolves_through_the_wiring
+        1 passed / 0 failed / 321 filtered; SERVE_WALK_EXIT=0  (test-serve-walk-slice-j.log)
+GATE 5  verify_pure_move_j.py 7e422449 .................. exit 0 (PROOF PASSED; slice-j.log;
+        git-patch removal oracle (single contiguous 64-line removal L8645-L8708 + exactly the
+        two glue insertions); lib.rs reconstruction byte-exact; whole-section identity via
+        REVERSE prefix strip - 59/59 item lines byte-exact, rewrap tolerance never fired
+        (empty set, slice E/H predicted-empty pattern); per-decl anchor+walk-back identity
+        4/4 (available_models 12, install_model_at 20, install_model 11, delete_model 13
+        lines); POSITIVE prefix assertions 4/4 + exact prefixed-line count 4/4; lts_command_table!
+        119-line definition AND all 3 invocation spans byte-identical (string/comment-aware;
+        install_model registers through an INVOCATION - the slice-I definition-only runner
+        shape would have missed it, first-run caught and fixed); negative controls 2/2 detected
+        in a DETACHED SCRATCH WORKTREE at f22796ba (over-prefix available_models +
+        missing-prefix delete_model, each exit 1; restore re-run exit 0; live tree never
+        touched while the battery owned it - slice-j-negative-controls.txt); close-time re-run
+        on the final tree exit 0)
+GATE 6  tools/validate_handoff.py --require-explicit-ledger-records  exit 0 (14,673 data files; run before the ledger close and re-run after, both exit 0)

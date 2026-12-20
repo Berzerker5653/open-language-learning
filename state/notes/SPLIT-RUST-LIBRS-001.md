@@ -802,3 +802,127 @@ and a missing sanctioned prefix (world_state_at decl) were each detected
   catalog, pathview, capstone, writing, stats, world); the H -> I step
   measured 22,597 -> 22,459.
 - Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-I per the two-axis pattern.
+## Slice J — SPEECH-003 model-manager section (board t_041c6a05, 2026-12-19)
+
+Base `7e422449` (slice-H/I closes + the evening planner passes + the
+btnrow-dedupe lane - lib.rs verifiably unchanged since the slice-I close:
+`git diff 9f026fbc..7e422449 -- apps/desktop/src-tauri/src/` is empty;
+wc -l 22,459). Code `f22796ba`. Proof base `7e422449`.
+
+### Pick (the small-section-vs-exhaustion call, both candidates re-measured at this base)
+
+- This card EXECUTES the PLANNER DECISION the slice-I close deferred.
+  Mechanical per-section inventory (inventory_j.py, the 003P convention -
+  script + banked output inventory-j.txt, exit 0 always): every banner
+  section re-measured at the worker base. The named candidates reproduce:
+  SPEECH-003 L8645-8708 = 64 lines / 4 decls; WARM-MOMENTS L1796-1840 =
+  45 lines / 3 decls. The adjudicated-out residuals also reproduce their
+  contract sizes (K-01 209, K-46 158, K-40 102, SPEECH-005 1,464,
+  PRACTICE-GATE 1,674, UX-003 3,338, K-15 773, K-43 513) - no drift,
+  nothing re-litigated.
+- Picked SPEECH-003 (cohesion + size): the model-manager family (catalog
+  listing + staged install + delete) over the `models` machinery - one
+  boundary, uniform coupling (all four decls are consumed across it), zero
+  stay-side CALL coupling (external deps are crate-root modules + util
+  re-exports only). WARM-MOMENTS (45/3) stays the valid next small
+  candidate but measures worse: `learning_facts_at` calls `unit_path_at`
+  (stay-side PATH-WHATSNEXT-001 fn) - real stay-side call coupling.
+- Cap-held sections unchanged (PRACTICE-GATE 1,674 / UX-003 3,338 - the
+  ~1.5k cap HOLDS, sub-banner decision still open); SPEECH-005 (1,464)
+  stays measured-blocked; K-01 / K-46 / K-40 and the dropped big sections
+  (SPEAK-PRACTICE / CONTENT-CONFIRM / K-15 / K-43) unchanged.
+
+### Cross-boundary surface (measured at base)
+
+- lts_command_table! resolves the bare names `available_models` +
+  `delete_model` (macro-definition list) and `install_model` (a
+  wire_commands INVOCATION, lib.rs L9491) through the glob re-export; the
+  three #[tauri::command] attributes move with the section (slice-C/D/F/G/
+  H/I precedent).
+- `install_model_at` is consumed by serve.rs (`crate::install_model_at`
+  route, serve.rs L350) and by the stay-side lib.rs test (L10927,
+  use super::*).
+- Prefix set = ALL FOUR fn decls (the uniform case - no internal-only
+  items in the section); zero structs, zero field lines.
+- External deps resolve with the established precedent set, ZERO new
+  plumbing: data_dir (onboarding's pub(crate), via the root glob),
+  now_secs + rfc3339_utc (util re-exports), models + progress (crate-root
+  modules via `use crate::{...}` - home.rs L10 precedent), tauri via
+  extern prelude. 0 hard blockers.
+
+### The move
+
+Entire banner range L8645-8708 (64 lines: 3-line banner WITH closing
+separator + blank + 59 item lines + trailing blank) carved verbatim into
+`speech_models.rs` (77 lines post-fmt) behind `mod speech_models;` +
+`pub(crate) use speech_models::*;` (rustfmt-sorted: after `mod settings;`
+/ `pub(crate) use settings::*;`). lib.rs 22,459 -> 22,397 (-64 +2).
+
+Re-wrap set EMPTY, CONFIRMED (slice E/H predicted-empty pattern): the four
+prefixed signature lines measure 68 / 31 / 34 / 74 chars, all <= the
+100-char max_width; `cargo fmt --all --check` zero-diff on both files.
+Tests stay in lib.rs per slices F-I precedent (the install_model_at test
+shares stay-side helpers; the moved items reach it via `use super::*` +
+the glob). lts_command_table! definition AND all three invocations
+byte-identical.
+
+### Proof runner
+
+`verify_pure_move_j.py <BASE_SHA>` - independent algorithm family from
+carve_slice_j.py: the removal range comes from the committed GIT PATCH
+(never the carve's banner anchor scan), the module items are prefix-
+STRIPPED back onto the patch-derived base lines (whole-section byte-exact,
+re-wrap tolerance must never fire), per-decl identity uses an anchor-and-
+walk-back range mechanism, and the macro spans are string/comment-aware
+(the REVIEW-G machinery; the runner also pins ALL lts_command_table!
+invocation spans - the slice-I runner only spanned the definition, and
+`install_model` is registered through an invocation). POSITIVE prefix
+assertions: the four decl lines must carry the prefix and the item region
+must carry exactly 4 prefixed lines. Output banked beside the script
+(slice-j.log). Negative controls exercised in a DETACHED SCRATCH WORKTREE
+at the code commit (the live tree was owned by the concurrent battery):
+an over-prefixed decl line (double prefix on available_models) and a
+missing sanctioned prefix (delete_model) were each detected (exit 1);
+tree restored, re-run exit 0 (slice-j-negative-controls.txt).
+
+### Gates
+
+- cargo fmt --all --check: PASS (zero rewrites; re-wrap set EMPTY confirmed
+  from the fmt diff - both files zero-diff).
+- cargo check (default) + cargo check --features serve: 0 errors / 0
+  warnings.
+- cargo test --workspace (detached serial tracked process - systemd-run
+  fell back this session: both transient-unit creation attempts died on a
+  dbus "Connection timed out" before the unit existed, journalctl proves
+  no unit ever ran; the single battery process held the target-dir lock):
+  681 passed / 0 failed / 3 ignored across 70 binaries (slice-I baseline
+  identical, failure SETS identical = empty; WORKSPACE_EXIT=0;
+  test-workspace-slice-j.log).
+- serve-walk every_serve_command_name_resolves_through_the_wiring
+  (test-serve-walk-slice-j.log): 1 passed / 0 failed / 321 filtered
+  (SERVE_WALK_EXIT=0).
+- verify_pure_move_j.py 7e422449: exit 0 (slice-j.log; re-run at close
+  exit 0 on the final tree).
+- python3 tools/validate_handoff.py --require-explicit-ledger-records:
+  exit 0 (14,673 data files; run before the ledger close and re-run after,
+  both exit 0).
+
+### Next-slice guidance (measured at the slice-J close)
+
+- Post-J residuals (inventory-j.txt measured at base; SPEECH-003 -64 now
+  carved): WARM-MOMENTS 45/3 is the ONLY remaining sub-100 cohesive
+  candidate, and it carries one stay-side call (`unit_path_at`,
+  PATH-WHATSNEXT-001). Everything else is adjudicated-out (K-01 209 / K-46
+  158 / K-40 102), dropped (SPEAK-PRACTICE / CONTENT-CONFIRM / K-15 773 /
+  K-43 513), cap-held (PRACTICE-GATE 1,674 / UX-003 3,338, ~1.5k cap HOLDS),
+  or measured-blocked (SPEECH-005 1,464).
+- Ladder status: ten budgeted slices (A-J), twelve module files (util,
+  packdata, settings, home, onboarding, catalog, pathview, capstone,
+  writing, stats, world, speech_models); lib.rs 26,152 -> 22,397 across
+  the ladder (H->I 22,597->22,459, I->J 22,459->22,397). The next planner
+  pass faces the ladder-closure question directly: the best remaining
+  movable section measures 45 lines - below the size every slice B-I judged
+  worth a card. Either WARM-MOMENTS-as-tidy-slice or ladder closure;
+  measured exhaustion of the cohesive-sub-100 tier is now BANKED, not
+  assumed.
+- Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-J per the two-axis pattern.
