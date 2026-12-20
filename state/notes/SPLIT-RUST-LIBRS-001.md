@@ -985,21 +985,94 @@ apps/desktop/src-tauri/src/lib.rs` is empty; wc -l 22,397).
   `Serialize` (serde, the stats.rs L12 pattern), `lts_storage` + `tauri`
   (extern prelude). 0 hard blockers.
 
-### The move (planned; the proof runner is the verdict)
+### The move (executed; the proof runner is the verdict)
 
 Entire banner range L1798-1842 (45 lines: 3-line banner WITH closing
 separator + blank + 32 item lines + trailing blank) carved verbatim into
-`warm_moments.rs` (module named for the WARM-MOMENTS-001 banner, the
-speech_models.rs naming shape) behind `mod warm_moments;` +
+`warm_moments.rs` (65 lines post-fmt; module named for the WARM-MOMENTS-001
+banner, the speech_models.rs naming shape) behind `mod warm_moments;` +
 `pub(crate) use warm_moments::*;` at rustfmt-sorted positions (verify <
-warm_moments < world).
+warm_moments < world). lib.rs 22,397 -> 22,354 (-45 +2). Code `0798d8ed`.
 
 Per-item prefix set = 5 lines, the uniform case again (no internal-only
 item): 2 fn decls (`learning_facts_at`, `learning_facts`), 1 struct decl
 (`LearningFactsView`), 2 field lines (`days_active`, `units_done`).
-Re-wrap set PREDICTED `{learning_facts_at}`: base signature 90 chars, the
+Re-wrap set MEASURED `{learning_facts_at}`: base signature 90 chars, the
 prefixed line 101 > the 100-char max_width (the slice-G/I pattern - body
-byte-identical, 1 line -> 4 lines). `cargo fmt --all --check` measures the
-actual set at close, never the prediction. Tests stay in lib.rs per slices
-F-J precedent (the learning_facts test shares stay-side helpers; the moved
-items reach it through `use super::*` + the glob).
+byte-identical, 1 line -> 4 lines) - the prediction from the plan above is
+CONFIRMED by the fmt diff and by the proof runner's own measurement. Tests
+stay in lib.rs per slices F-J precedent (the learning_facts test shares
+stay-side helpers; the moved items reach it through `use super::*` + the glob).
+
+### Proof runner
+
+`verify_pure_move_k.py <BASE_SHA>` (banked output `slice-k.log`, exit 0 at
+close on the final tree) - a DIFFERENT algorithm family from carve_slice_k.py
+and from verify_pure_move_j.py: the section is located by a top-level ITEM
+WALKER (brace-depth item spans, opening-brace-may-lag-the-signature rule)
+rather than banner-anchor arithmetic; the stay-side is proven by CONSTRUCTION
+(the runner rebuilds the whole expected lib.rs - walker span removed, glue
+inserted at positions computed by bisect over the file's own sorted mod/use
+lists - and demands byte-equality with the current file, so the
+lts_command_table! region, the tests mod and every other stay-side line are
+covered by one byte-exact assertion instead of span sampling); the module items
+are matched by a STRICT PER-LINE SHAPE CLASSIFIER with an explicit re-wrap
+cluster grammar (exact per-line indent asserted, never a min-common-dedent or a
+fuzzy join); and the coupling is proven STRUCTURALLY (pathview.rs byte-identical
+base->current + `pub(crate) fn unit_path_at` still declared + the crate-root
+glob live + the call site unchanged). Positivity pins: exactly 5 prefixed lines
+in the item region; the command table's name list byte-identical with
+`learning_facts` registered once.
+
+NEGATIVE CONTROLS 3/3 DETECTED (card asked 2/2), run in a DETACHED SCRATCH
+WORKTREE at the code commit `0798d8ed` so the live tree and the concurrent
+battery were never touched (`slice-k-negative-controls.txt`): NC1 double
+`pub(crate)` on the command decl -> exit 1; NC2 sanctioned prefix removed from
+the struct decl -> exit 1; NC3 one added line inside pathview.rs (the coupled
+stay-side module) -> exit 1 - the extra leg proves the coupling assertion
+bites, not just the prefix leg. Baseline and restore re-runs exit 0; the
+worktree came back clean and was pruned.
+
+### Gates (lane tier; full numbers in gates-slice-k.log)
+
+- inventory_k.py: exit 0 (measurement tool - inventory-k.txt banked).
+- cargo fmt --all --check: exit 0, zero rewrites; re-wrap set measured
+  {learning_facts_at} (1 line -> 4, body byte-identical).
+- cargo check (default) + cargo check --features serve: both exit 0, 0
+  warning/error lines.
+- cargo test --workspace (detached tracked serial process, target-dir lock held
+  by the one battery process): 681 passed / 0 failed / 3 ignored across 70
+  test-result binaries - identical to the slice-F/G/H/I/J baseline; failure SETS
+  equal (zero FAILED markers in test-workspace-slice-k.log; WORKSPACE_EXIT=0).
+- serve-walk every_serve_command_name_resolves_through_the_wiring
+  (test-serve-walk-slice-k.log): 1 passed / 0 failed / 321 filtered, exit 0.
+- verify_pure_move_k.py ee56ba16: exit 0 (slice-k.log), negative controls 3/3.
+- python3 tools/validate_handoff.py --require-explicit-ledger-records: exit 0
+  (14,675 data files; run before the ledger close and re-run after - see the
+  appended section of gates-slice-k.log).
+
+### Ladder status (measured at the slice-K close)
+
+- Post-K the mechanical per-section inventory has NOTHING left to carve: the
+  cohesive-sub-100 tier is EMPTY (WARM-MOMENTS 45/3 was its last member), the
+  mid-size sections were adjudicated out on cohesion (K-01 209 grab-bag
+  rejected 3x, K-46 158 mixed) or need a split-concept decision (K-40 102),
+  the big sections were dropped on the wire-shape coupling (SPEAK-PRACTICE,
+  CONTENT-CONFIRM, K-15 773, K-43 513), SPEECH-005 (1,464) stays
+  measured-blocked, and PRACTICE-GATE 1,674 / UX-003 3,338 stay behind the
+  ~1.5k cap pending the sub-banner decision. PATH-WHATSNEXT (405, 17 decls)
+  and WRITE-PRACTICE (729, 31 decls) have never been adjudicated as cohesive.
+- So the MECHANICAL CARVE LADDER IS CLOSED at slice K: eleven budgeted slices
+  (A-K), thirteen module files (util, packdata, settings, home, onboarding,
+  catalog, pathview, capstone, writing, stats, world, speech_models,
+  warm_moments), lib.rs 26,152 -> 22,354 across the ladder (J->K 22,459 ->
+  22,397 -> 22,354). This is the ladder's own terminal condition, not a
+  forced carve: every remaining section needs a DECISION, not a script.
+- Left OPEN as planner/decision items (NOT silently started here): (a) the
+  wire-shape decision for the dropped big sections (move the adjacent wire
+  shapes together vs field-visibility changes); (b) the ~1.5k sub-banner
+  decision for PRACTICE-GATE-001 / UX-003; (c) the K-40 split-concept
+  decision; (d) a cohesion adjudication for PATH-WHATSNEXT (405/17) and
+  WRITE-PRACTICE (729/31) if the planner wants the ladder re-opened on
+  mid-size rather than mechanical grounds.
+- Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-K per the two-axis pattern.

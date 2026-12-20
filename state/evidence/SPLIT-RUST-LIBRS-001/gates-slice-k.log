@@ -1,0 +1,111 @@
+# SPLIT-RUST-LIBRS-001 slice K — lane gate battery (board t_b9d274ab)
+
+Base `ee56ba16`; code commit `0798d8ed`; card-first ledger `22ae8115`.
+lib.rs verifiably unchanged since the slice-J close (`git log f22796ba..HEAD --
+apps/desktop/src-tauri/src/lib.rs` empty; base 22,397 lines). Lane tier only
+(the packages touched: apps/desktop/src-tauri). All numbers below were read
+from the banked logs/outputs in this directory in this session, never recalled.
+
+== gate 0: measurement (contract input, not a pass/fail gate) ==
+python3 state/evidence/SPLIT-RUST-LIBRS-001/inventory_k.py apps/desktop/src-tauri/src/lib.rs
+  exit 0 -> state/evidence/SPLIT-RUST-LIBRS-001/inventory-k.txt
+  WARM-MOMENTS-001 L1798-1842 = 45 lines / 3 top-level decls, the ONLY section
+  < 100 lines. Adjudicated residuals reproduce their contract sizes exactly:
+  K-40 102 / K-46 158 / K-01 209 / PATH-WHATSNEXT 405 / K-43 513 /
+  WRITE-PRACTICE 729 / K-15 773 / SPEECH-005 1,464 / PRACTICE-GATE 1,674 /
+  UX-003 3,338. Zero drift, so nothing was re-litigated and no exhaustion
+  closure was needed: the last named mechanical candidate carved.
+
+== gate 1: cargo fmt --all --check ==
+exit 0 (zero rewrites). The measured re-wrap set is exactly {learning_facts_at}
+(prefixed signature 101 chars > max_width 100; rustfmt splits the signature
+1 line -> 4 lines, body byte-identical) — the slice G/I pattern. Both touched
+files zero-diff.
+
+== gate 2: cargo check (default) + cargo check --features serve ==
+cargo check                    exit 0, 0 warning/error lines
+cargo check --features serve   exit 0, 0 warning/error lines
+(logged to scratch during the run; counts re-measured at close after the suite
+freed the target-dir lock)
+
+== gate 3: cargo test --workspace (detached tracked serial process) ==
+state/evidence/SPLIT-RUST-LIBRS-001/run_tests_slice_k.sh under a tracked
+background process (session proc_5315276ae23b; the single battery process held
+the target-dir lock for the whole run; systemd-run not attempted this slice).
+banked: test-workspace-slice-k.log
+  WORKSPACE_EXIT=0
+  70 test-result lines (70 binaries, the lineage convention),
+  681 passed; 0 failed; 3 ignored
+  FAILED markers in the log: 0   -> failure SETS equal to the slice-J baseline
+  (681/0/3 across 70 binaries: identical to the slice-F/G/H/I/J baseline)
+
+== gate 4: serve command-table walk test (filtered) ==
+cargo test -p lts-desktop --features serve serve::tests::every_serve_command_name_resolves_through_the_wiring
+banked: test-serve-walk-slice-k.log
+  SERVE_WALK_EXIT=0
+  test result: ok. 1 passed; 0 failed; 0 ignored; 321 filtered out (0.82s)
+  -> learning_facts resolves through the glob re-export in both feature sets.
+
+== gate 5: verify_pure_move_k.py (pure-move proof) ==
+python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move_k.py ee56ba16
+  exit 0 -> slice-k.log (banked header names the three runs: the working tree
+  after the carve, the negative-control baseline at the code commit, and this
+  close run on the final tree)
+  [1] walker-located section base L1798-1842 (45 lines), items 32 lines
+  [2] stay-side CONSTRUCTIVE byte-exact equality: rebuilt lib.rs == current
+      (22,354 lines = 22,397 - 45 + 2 glue) — covers the whole lts_command_table!
+      region, the tests mod and every other stay-side line by construction
+  [3] module item region 32 base lines -> 35 lines: all exact except the
+      4 single-line sanctioned prefixes [field days_active, field units_done,
+      learning_facts, struct LearningFactsView] + the MEASURED re-wrap cluster
+      [learning_facts_at] = the 5-line sanctioned prefix set
+  [4] positivity: item region carries exactly 5 prefixed lines (no stray)
+  [5] coupling PROVEN: pathview.rs byte-identical base->current, unit_path_at
+      pub(crate) at base, the crate-root glob live, the call site unchanged
+  [6] lts_command_table!: 118 lines byte-identical base->current, learning_facts
+      registered exactly once
+  Algorithm family DIFFERENT from carve_slice_k.py: item-walker localization
+  (not banner-anchor + next-banner arithmetic), constructive whole-file
+  stay-side rebuild-and-compare (not a git-patch oracle), strict per-line
+  shape classifier with an explicit re-wrap cluster grammar (not a reverse
+  prefix strip), structural coupling proof.
+  NEGATIVE CONTROLS (slice-k-negative-controls.txt, run in a DETACHED SCRATCH
+  WORKTREE at the code commit so the live tree and the running battery were
+  never touched): baseline exit 0; NC1 over-prefix exit 1 DETECTED; NC2 missing
+  sanctioned prefix exit 1 DETECTED; NC3 stay-side line added inside pathview.rs
+  exit 1 DETECTED (the card asked 2/2; the stay-side control is the extra leg
+  proving the coupling proof bites); restore re-run exit 0, worktree clean.
+
+== gate 6: python3 tools/validate_handoff.py --require-explicit-ledger-records ==
+pre-ledger run: exit 0 — "HANDOFF VALIDATION PASSED (14675 data files checked)"
+post-ledger run: see the appended section below.
+
+== journey/test coverage note (honest) ==
+No journey test drives the learning_facts wire; the stay-side coverage is the
+lib.rs unit test `learning_facts_counts_days_and_units_and_never_the_capstone`
+(which stays in lib.rs per the slices F-J precedent and calls the moved
+learning_facts_at through `use super::*` + the glob), plus the serve-walk
+registration gate and the byte-identity proof.
+
+== post-ledger validate_handoff ==
+python3 tools/validate_handoff.py --require-explicit-ledger-records
+  exit 0 -> "HANDOFF VALIDATION PASSED (14675 data files checked)"
+  (WARN lines pre-existing lineage: optional STORY-LISTEN-001 no explicit ledger
+  record; scope-structure note. Run with the FINAL close records on disk:
+  notes slice-K close block + task-state done + rewritten KANBAN row.)
+
+== close-session re-verification (second worker session, t_b9d274ab attempt 2;
+the first attempt hit the iteration budget after the battery, before the
+ledger close) ==
+- tree re-checked unchanged: lib.rs 22,354 wc -l; warm_moments.rs 65; mod L34
+  + glob L47 present.
+- cargo fmt --all --check: exit 0 (zero rewrites).
+- cargo check + cargo check --features serve: both Finished exit 0, no
+  warning/error lines.
+- python3 state/evidence/SPLIT-RUST-LIBRS-001/verify_pure_move_k.py ee56ba16
+  re-run on the final tree: exit 0 - "PURE MOVE PROVEN at base ee56ba16: span
+  45 lines, 5 prefixed lines, re-wrap [learning_facts_at], stay-side
+  byte-identical by construction."
+- battery logs re-read from this directory: WORKSPACE_EXIT=0 (681/0/3 across 70
+  test-result lines), SERVE_WALK_EXIT=0 (1 passed / 321 filtered).
+- validate_handoff post-ledger: exit 0 (section above).
