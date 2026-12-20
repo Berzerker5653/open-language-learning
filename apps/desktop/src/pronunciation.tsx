@@ -7,6 +7,7 @@
  */
 
 import { PackText, usePackTextAttrs } from "@openlang/ui";
+import { RecordButtonRow } from "./feedback";
 export interface PronunciationCorrection {
   feature_id: string;
   band: string;
@@ -161,17 +162,13 @@ export function PronunciationPractice(props: PronunciationProps) {
           Hear your attempt
         </button>
       </div>
-      <div role="group" aria-label="Recording" className="btn-row">
-        {recording ? (
-          <button type="button" className="btn btn--primary" onClick={() => props.onStop()}>
-            Stop and check
-          </button>
-        ) : (
-          <button type="button" className="btn btn--primary" onClick={() => props.onRecord()}>
-            Record attempt
-          </button>
-        )}
-      </div>
+      <RecordButtonRow
+        recording={recording}
+        recordLabel="Record attempt"
+        stopLabel="Stop and check"
+        onRecord={() => props.onRecord()}
+        onStop={() => props.onStop()}
+      />
       {/* WCAG 4.1.3: the polite wrapper pre-exists the result card (PS-03). */}
       <div aria-live="polite">
         {result && (

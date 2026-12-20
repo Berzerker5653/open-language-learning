@@ -14,7 +14,7 @@
  */
 import { LatinText, PackText, usePackTextAttrs } from "@openlang/ui";
 import type { DictationSentence } from "./dictation";
-import { ErrorAlert } from "./feedback";
+import { ErrorAlert, RecordButtonRow } from "./feedback";
 
 export interface FreeSpeakingWord {
   surface: string;
@@ -110,25 +110,18 @@ export function FreeSpeakingPanel(p: FreeSpeakingPanelProps) {
         </div>
       )}
       {p.promptError && <ErrorAlert message={p.promptError} />}
-      <div role="group" aria-label="Recording" className="btn-row">
-        {p.recording ? (
-          <button type="button" className="btn btn--primary" onClick={p.onStop}>
-            Stop and check
-          </button>
-        ) : (
-          <button type="button" className="btn btn--primary" onClick={p.onRecord}>
-            Record attempt
-          </button>
-        )}
-        <button
-          type="button"
-          className="btn btn--quiet"
-          onClick={p.onPlayAttempt}
-          disabled={!p.hasAttempt}
-        >
-          Hear your attempt
-        </button>
-      </div>
+      <RecordButtonRow
+        recording={p.recording}
+        recordLabel="Record attempt"
+        stopLabel="Stop and check"
+        onRecord={() => p.onRecord()}
+        onStop={() => p.onStop()}
+        playAttempt={{
+          label: "Hear your attempt",
+          onPlay: () => p.onPlayAttempt(),
+          disabled: !p.hasAttempt,
+        }}
+      />
       {p.result && (
         <div aria-live="polite" className="card">
           {scored ? (

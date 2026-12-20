@@ -38,3 +38,64 @@ export function NoticeLine({ message }: { message: string | null | undefined }) 
     </p>
   );
 }
+
+// FIX-DICT-PRON-BTNROW-DEDUPE-001: the recording button-row was hand-rolled
+// near-identically in dictation.tsx (184-202), pronunciation.tsx (164-174) and
+// free-speaking.tsx (113-130) at the base (the measured third site). The
+// per-site audit lives in state/notes/FIX-DICT-PRON-BTNROW-DEDUPE-001.md:
+// every per-site fact — the stop/record label copy and the optional extra
+// quiet play-attempt button with its disabled condition — is an explicit prop;
+// the component contains exactly two conditionals, the recording-state branch
+// (identical at every call site) and the render-if-present optional play
+// button. practice.tsx renders the same group shape but differs on every
+// label axis (measured: Stop / Record yourself / Hear your recording) and
+// deliberately does not consume this. Rendered markup is identical to the
+// inline rows it replaced (same wrapper, same buttons, same attributes, same
+// order, same trimmed text), so the tests pinning the row text pass unedited.
+export interface RecordButtonRowProps {
+  recording: boolean;
+  /** Label of the primary button while idle. */
+  recordLabel: string;
+  /** Label of the primary button while recording. */
+  stopLabel: string;
+  onRecord: () => void;
+  onStop: () => void;
+  /** When present, the quiet play-attempt button renders after the primary
+   *  button; `disabled` is passed through exactly as the call site computes
+   *  it (the screens' `!hasAttempt` rule is call-site state, not component
+   *  behavior). */
+  playAttempt?: { label: string; onPlay: () => void; disabled: boolean };
+}
+
+export function RecordButtonRow({
+  recording,
+  recordLabel,
+  stopLabel,
+  onRecord,
+  onStop,
+  playAttempt,
+}: RecordButtonRowProps) {
+  return (
+    <div role="group" aria-label="Recording" className="btn-row">
+      {recording ? (
+        <button type="button" className="btn btn--primary" onClick={() => onStop()}>
+          {stopLabel}
+        </button>
+      ) : (
+        <button type="button" className="btn btn--primary" onClick={() => onRecord()}>
+          {recordLabel}
+        </button>
+      )}
+      {playAttempt && (
+        <button
+          type="button"
+          className="btn btn--quiet"
+          onClick={() => playAttempt.onPlay()}
+          disabled={playAttempt.disabled}
+        >
+          {playAttempt.label}
+        </button>
+      )}
+    </div>
+  );
+}

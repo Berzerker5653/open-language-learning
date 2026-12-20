@@ -12,6 +12,7 @@ import { useKanaIME } from "./kana-ime";
 import type { ImeCandidate } from "./ime-candidates";
 import type { FormErrorOfferView } from "./error-review";
 import { ErrorOfferList } from "./error-review";
+import { RecordButtonRow } from "./feedback";
 export interface DictationResult {
   matched: boolean | null;
   heard: string;
@@ -181,25 +182,18 @@ export function DictationPractice(props: DictationProps) {
           disabled={recording}
         />
       </label>
-      <div role="group" aria-label="Recording" className="btn-row">
-        {recording ? (
-          <button type="button" className="btn btn--primary" onClick={() => props.onStop()}>
-            Stop and check
-          </button>
-        ) : (
-          <button type="button" className="btn btn--primary" onClick={() => props.onRecord()}>
-            Record attempt
-          </button>
-        )}
-        <button
-          type="button"
-          className="btn btn--quiet"
-          onClick={() => props.onPlayAttempt()}
-          disabled={!hasAttempt}
-        >
-          Hear your attempt
-        </button>
-      </div>
+      <RecordButtonRow
+        recording={recording}
+        recordLabel="Record attempt"
+        stopLabel="Stop and check"
+        onRecord={() => props.onRecord()}
+        onStop={() => props.onStop()}
+        playAttempt={{
+          label: "Hear your attempt",
+          onPlay: () => props.onPlayAttempt(),
+          disabled: !hasAttempt,
+        }}
+      />
       {result && (
         <div aria-live="polite" className="card">
           {result.matched === true ? (
