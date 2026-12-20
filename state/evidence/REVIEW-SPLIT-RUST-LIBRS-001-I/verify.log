@@ -1,0 +1,208 @@
+REVIEW-SPLIT-RUST-LIBRS-001-I - reviewer verify log
+date: 2026-12-19 | reviewer: hermes-default (AI-assisted) | review card: t_145a52ac | lane card: t_8565dcef | ladder parent: t_7c204ea5
+subject: 2805ba60 (GAME-001 capability-driven world layer carve) | proof base: 0a1ccaf3 (= 2805ba60^ verified) | ledger close: 9f026fbc | apps/ code..ledger diff: EMPTY (verified)
+reviewer proof: review_verify_i.py (committed beside this log) - DIFFERENT algorithm family per card mandate:
+  per-declaration token-stream comparison via a purpose-built Rust-subset lexer (nested block comments,
+  raw strings, string-continuation line counting, lifetime/char-literal disambiguation) + INDEPENDENT
+  range arithmetic with a PINNED two-pointer walk base->head + difflib opcode classification with residue
+  dump + rewrap set DERIVED from the token-derived prefix census by char arithmetic + conservation census.
+provenance: all probes ran in scratch worktree (git worktree add --detach at 2805ba60, sha256 baseline
+  recorded for lib.rs c91b7d73.. and world.rs 142cc97e..); live tree untouched by probes; the reviewer
+  fixed NO code; NCs corrupted worktree copies, restored via git checkout + sha256 verification
+  (RESTORED-OK x6); lane proof re-run from a renamed copy with REPO repointed at the worktree.
+
+==============================================================================
+SECTION 0 - reviewer-probe honesty record (lane claims all reproduced; these were REVIEWER bugs, fixed before any verdict)
+==============================================================================
+BUG-1: a greedy two-pointer walk can shift the contiguous deletion by ONE line because the GAME-001 and
+  SPEECH-005 banners share the identical separator string; fixed by pinning the derived carve range.
+BUG-2: field-line prefixes insert AFTER the 4-space indent (not at column 0); line alignment made indent-aware.
+BUG-3: rustfmt verticalises the rewrapped signature and ADDS a trailing comma after profile_id: &str, so the
+  per-decl token equality and rewrap identity must tolerate exactly that comma (located + counted, not ignored).
+
+==============================================================================
+SECTION 1 - reviewer proof, clean run (worktree @ 2805ba60)
+==============================================================================
+$ python3 review_verify_i.py --repo <scratch-worktree> --base 0a1ccaf3
+REVIEW-SPLIT-RUST-LIBRS-001-I reviewer proof (independent algorithm)
+  repo:  /home/hunter/.hermes/cache/scratch/wt-review-librs-i
+  base:  0a1ccaf3 (git objects)
+  head:  working files in --repo
+
+[ok]   S1 base lib.rs ends with newline (wc == splitlines)
+[ok]   S1 wc base lib.rs == 22597  -- measured 22597
+[ok]   S1 wc head lib.rs == 22459  -- measured 22459
+[ok]   S1 wc world.rs == 160  -- measured 160
+[ok]   S1 arithmetic 22597 - 140 + 2 == 22459
+[ok]   S2 unique GAME-001 banner title in base lib.rs  -- hits 1
+[ok]   S2 next banner SPEECH-005 found after GAME-001
+[ok]   S2 banner = separator + 4-line comment run + closing separator
+[ok]   S2 carved range ends on the trailing blank line
+[ok]   S2 carved range = 140 lines  -- base L2859-L2998
+[ok]   S2 layout 6 banner + 1 blank + 132 items + 1 trailing blank
+[ok]   S2 blank line after banner
+[ok]   S2 world.rs carries the same banner block  -- hits 1
+[ok]   S2 module banner separators
+[ok]   S2 module banner preceded by blank (header above)
+[ok]   S2 module items end on a closing brace (no EOF trailing blank)
+[ok]   S2 module item region = base items + 3 rewrap lines  -- 135 vs 132
+[ok]   S2 banner block byte-identical base vs module
+[ok]   S3 two-pointer walk terminates cleanly  -- i=22597/22597 j=22459/22459
+[ok]   S3 exactly 2 single-line insertions == the two glue lines  -- ['mod world;', 'pub(crate) use world::*;']
+[ok]   S3 exactly 1 contiguous deletion == derived carve range  -- [(2859, 2998)]
+[ok]   S3 both insertions single-line
+[ok]   S3 glue1 'mod world;' pinned rustfmt-sorted (verify < world < writing)  -- head L33
+[ok]   S3 glue2 'pub(crate) use world::*;' pinned rustfmt-sorted (util < world < writing)  -- head L44
+[ok]   S3 glue lines unique in head lib.rs
+[ok]   S4 base region tiles to exactly the 6 contract decls  -- ['fn world_config_at', 'struct WorldMissing', 'struct WorldEnvironment', 'fn world_state', 'fn pack_label_index', 'fn world_state_at']
+[ok]   S4 module region tiles to the same 6 decls in the same order
+[ok]   S5 base section has ZERO 'pub' tokens (all private at base)  -- measured 0
+[ok]   S5 module has exactly 10 'pub(crate)' token groups  -- measured 10
+[ok]   S5 every pub(crate) group classified (no out-of-struct prefixes)  -- []
+[ok]   S5 fn-prefix set == sanctioned {world_state, world_state_at}  -- ['world_state', 'world_state_at']
+[ok]   S5 struct-prefix set == sanctioned {WorldMissing, WorldEnvironment}  -- ['WorldEnvironment', 'WorldMissing']
+[ok]   S5 field-prefix set == sanctioned 6 lines (WorldMissing.target/.modality/.label + WorldEnvironment.id/.unlocked/.missing)  -- [('WorldEnvironment', 'id'), ('WorldEnvironment', 'missing'), ('WorldEnvironment', 'unlocked'), ('WorldMissing', 'label'), ('WorldMissing', 'modality'), ('WorldMissing', 'target')]
+[ok]   S5 rewrap set DERIVED (prefixed fns, width > max_width) == {world_state_at}  -- ['world_state_at']
+[ok]   S5 world_state_at: exactly one rustfmt vertical-list trailing comma located in module sig
+[ok]   S5 all 6 per-decl token streams EXACTLY equal after prefix strip (per-decl algorithm)
+[ok]   S5 per-decl doc/comment byte streams equal (attrs + doc comments moved verbatim)
+[ok]   S6 line alignment: every line byte-equal / prefix-only / sanctioned rewrap  -- []
+[ok]   S6 exactly 9 single-line prefixed pairs aligned 1:1  -- measured 9
+[ok]   S6 rewrap fired at EXACTLY world_state_at  -- ['world_state_at']
+[ok]   S6 base world_state_at signature line located
+[ok]   S6 base signature width == 91 chars  -- measured 91
+[ok]   S6 prefixed signature 91 + 11 = 102 > max_width 100 -> rewrap REQUIRED (derived)
+[ok]   S6 all 9 single-line prefixed lines <= 100 chars when prefixed  -- max 88
+[ok]   S6 world.rs line-width invariant: max line 97 <= 100  -- max at L102
+[ok]   S7 difflib item compare: only prefix-only replaces + the 1->4 rewrap, ZERO residue  -- []
+[ok]   S7 difflib rewrap block count == 1  -- measured 1
+[ok]   S7 difflib prefix-replace count == 9  -- measured 9
+[ok]   S8 macro_rules! lts_command_table definition found both sides  -- base L9482 head L9344
+[ok]   S8 lts_command_table! span byte-identical base vs head (registration order unchanged)
+[ok]   S8 macro span == 119 lines both sides  -- base 119 head 119
+[ok]   S8 'world_state' still listed in the macro name list
+[ok]   S8 macro position shift == -138 (+2 glue - 140 carve)  -- base L9482 -> head L9344
+[ok]   S9 tauri::command census: lib.rs -1, world.rs carries exactly the moved 1  -- 75 -> 74 ; world.rs 1
+[ok]   S9 all 6 carved definitions gone from head lib.rs
+[ok]   S9 world.rs contains no test attributes (tests stayed in lib.rs)
+[ok]   S9 import resolves: crate::data_dir (defined onboarding.rs)  -- L329: pub(crate) fn data_dir() -> PathBuf {
+[ok]   S9 import resolves: crate::lexicon_entries (defined home.rs)  -- L155: pub(crate) fn lexicon_entries(
+[ok]   S9 import resolves: crate::derive_pairs (defined lib.rs)  -- L315: fn derive_pairs(
+[ok]   S9 import resolves: crate::packs (defined lib.rs)  -- L25: mod packs;
+[ok]   S9 import resolves: crate::packcache (defined lib.rs)  -- L22: mod packcache;
+[ok]   S9 import resolves: crate::dimension_kebab (defined util.rs)  -- L6: pub(crate) fn dimension_kebab(d: lts_domain::ActivityModality) -> &'st
+[ok]   S9 import resolves: crate::now_secs (defined util.rs)  -- L37: pub(crate) fn now_secs() -> u64 {
+[ok]   S9 import resolves: crate::rfc3339_utc (defined util.rs)  -- L46: pub(crate) fn rfc3339_utc(secs: u64) -> String {
+[ok]   S9 util re-export at root lists the 3 time/kebab helpers  -- pub(crate) use util::{dimension_kebab, fnv1a, now_secs, rfc3339_utc};
+[ok]   S9 data_dir pub(crate) (reachable via crate:: path)  -- pub(crate) fn data_dir() -> PathBuf {
+[ok]   S9 derive_pairs stays PRIVATE at root (descendant access; visibility UNCHANGED)  -- fn derive_pairs(
+[ok]   S10 world_state_at: exactly 6 stay-side call sites in head lib.rs  -- measured 6: [13970, 13978, 14067, 14099, 14194, 14197]
+[ok]   S10 stay-side read .target (WorldMissing) cited by enclosing world tests  -- hits 3 in spans [(13940, 14100), (14182, 14198)]
+[ok]   S10 stay-side read .modality (WorldMissing) cited by enclosing world tests  -- hits 1 in spans [(13940, 14100), (14182, 14198)]
+[ok]   S10 stay-side read .label (WorldMissing) cited by enclosing world tests  -- hits 2 in spans [(13940, 14100), (14182, 14198)]
+[ok]   S10 stay-side read .id (WorldEnvironment) cited by enclosing world tests  -- hits 17 in spans [(13940, 14100), (14182, 14198)]
+[ok]   S10 stay-side read .unlocked (WorldEnvironment) cited by enclosing world tests  -- hits 4 in spans [(13940, 14100), (14182, 14198)]
+[ok]   S10 stay-side read .missing (WorldEnvironment) cited by enclosing world tests  -- hits 9 in spans [(13940, 14100), (14182, 14198)]
+[ok]   S10 WorldEnvironment.display_name: zero reads in the stay-side world test spans (unprefixed justified)  -- hits 0
+[ok]   S10 display_name consumed inside world.rs (struct field + construction)  -- hits 6
+
+RESULT: 76 PASS / 0 FAIL
+exit: 0
+==============================================================================
+SECTION 2 - reviewer negative controls (worktree copies; each detected for the RIGHT reason)
+==============================================================================
+=== NC1 over-prefix (WorldEnvironment.display_name given pub(crate)) -> classification + census must reject ===
+NC1: exit=1 (expect 1)
+    [FAIL] S5 module has exactly 10 'pub(crate)' token groups  -- measured 11
+    [FAIL] S5 field-prefix set == sanctioned 6 lines (WorldMissing.target/.modality/.label + WorldEnvironment.id/.unlocked/.missing)  -- [('WorldEnvironment', 'display_name'), ('WorldEnvironment', 'id'), ('WorldEnvironment', 'missing'), ('WorldEnvironment', 'unlocked'), ('WorldMissing', 'label'), ('WorldMissing', 'modality'), ('WorldMissing', 'target')]
+    [FAIL] S6 exactly 9 single-line prefixed pairs aligned 1:1  -- measured 10
+    [FAIL] S7 difflib prefix-replace count == 9  -- measured 10
+    failing checks: 4
+restore: sha256 VERIFIED byte-identical
+=== NC2 missing sanctioned prefix (world_state_at decl unprefixed) -> positive assertion must fire ===
+NC2: exit=1 (expect 1)
+    [FAIL] S5 module has exactly 10 'pub(crate)' token groups  -- measured 9
+    [FAIL] S5 fn-prefix set == sanctioned {world_state, world_state_at}  -- ['world_state']
+    [FAIL] S5 rewrap set DERIVED (prefixed fns, width > max_width) == {world_state_at}  -- []
+    [FAIL] S5 per-decl token stream equal: world_state_at  -- ["+ ('punct', ',')"]
+    [FAIL] S5 all 6 per-decl token streams EXACTLY equal after prefix strip (per-decl algorithm)
+    [FAIL] S6 line alignment: every line byte-equal / prefix-only / sanctioned rewrap  -- [('world_state_at', 103, 'fn world_state_at(data: &Path, profile_id: &str) -> Result<V', 'fn world_state_at('), ('world_state_at', 'runoff', 'p=0/30 q=0/33', '')]
+    [FAIL] S6 rewrap fired at EXACTLY world_state_at  -- []
+    [FAIL] S7 difflib item compare: only prefix-only replaces + the 1->4 rewrap, ZERO residue  -- [('replace', 103, 103, 103, 106, 'fn world_state_at(data: &Path, profile_id: &str) -', 'fn world_state_at(')]
+    [FAIL] S7 difflib rewrap block count == 1  -- measured 0
+    failing checks: 9
+restore: sha256 VERIFIED byte-identical
+=== NC3 body tamper ('profiles.db' -> 'profiles-dbx' in world.rs) -> token streams must reject ===
+NC3: exit=1 (expect 1)
+    [FAIL] S5 per-decl token stream equal: pack_label_index  -- ['- (\'string\', \'"profiles.db"\')', '+ (\'string\', \'"profiles-dbx"\')']
+    [FAIL] S5 per-decl token stream equal: world_state_at  -- ['- (\'string\', \'"profiles.db"\')', '+ (\'string\', \'"profiles-dbx"\')']
+    [FAIL] S5 all 6 per-decl token streams EXACTLY equal after prefix strip (per-decl algorithm)
+    [FAIL] S6 line alignment: every line byte-equal / prefix-only / sanctioned rewrap  -- [('pack_label_index', 78, '    let store = match lts_storage::Store::open(data.join("pr', '    let store = match lts_storage::Store::open(data.join("pr'), ('pack_label_index', 'runoff', 'p=6/30 q=6/30', ''), ('world_state_at', 104, '    let store = lts_storage::Store::open(data.join("profiles', '    let store = lts_storage::Store::open(data.join("profiles')]
+    [FAIL] S7 difflib item compare: only prefix-only replaces + the 1->4 rewrap, ZERO residue  -- [('replace', 78, 78, 78, 78, '    let store = match lts_storage::Store::open(dat', '    let store = match lts_storage::Store::open(dat'), ('replace', 103, 104, 103, 107, '    let store = lts_storage::Store::open(data.join', '    let store = lts_storage::Store::open(data.join')]
+    failing checks: 5
+restore: sha256 VERIFIED byte-identical
+=== NC4 rewrap collapse (4 wrapped sig lines -> 1 over-width prefixed line) -> width invariant + rewrap identity must reject ===
+NC4: exit=1 (expect 1)
+    [FAIL] S1 wc world.rs == 160  -- measured 157
+    [FAIL] S2 module item region = base items + 3 rewrap lines  -- 132 vs 132
+    [FAIL] S5 world_state_at: exactly one rustfmt vertical-list trailing comma located in module sig
+    [FAIL] S6 exactly 9 single-line prefixed pairs aligned 1:1  -- measured 10
+    [FAIL] S6 rewrap fired at EXACTLY world_state_at  -- []
+    [FAIL] S6 all 9 single-line prefixed lines <= 100 chars when prefixed  -- max 102
+    [FAIL] S6 world.rs line-width invariant: max line 102 <= 100  -- max at L128
+    [FAIL] S7 difflib rewrap block count == 1  -- measured 0
+    [FAIL] S7 difflib prefix-replace count == 9  -- measured 10
+    failing checks: 9
+restore: sha256 VERIFIED byte-identical
+=== NC5 stray extra line in lib.rs (out-of-scope addition) -> pinned walk must reject ===
+NC5: exit=1 (expect 1)
+    [FAIL] S1 wc head lib.rs == 22459  -- measured 22460
+    [FAIL] S1 arithmetic 22597 - 140 + 2 == 22459
+    [FAIL] S3 two-pointer walk terminates cleanly  -- i=22597/22597 j=99/22460
+    [FAIL] S3 exactly 1 contiguous deletion == derived carve range  -- [(98, 22597)]
+    [FAIL] S8 macro position shift == -138 (+2 glue - 140 carve)  -- base L9482 -> head L9345
+    failing checks: 5
+restore: sha256 VERIFIED byte-identical
+=== NC6 glue misplacement (mod world; moved after mod writing;) -> sorted-position pin must reject ===
+NC6: exit=1 (expect 1)
+    [FAIL] S3 glue1 'mod world;' pinned rustfmt-sorted (verify < world < writing)  -- head L34
+    failing checks: 1
+restore: sha256 VERIFIED byte-identical
+=== final clean re-run after restores ===
+exit=0 (expect 0)
+RESULT: 76 PASS / 0 FAIL
+
+==============================================================================
+SECTION 3 - lane proof re-run (renamed copy verify_pure_move_i.py -> lane_repro_i.py, REPO repointed)
+==============================================================================
+$ python3 lane_repro_i.py 0a1ccaf3   (scratch copy, base from git objects)
+exit: 0 (LANE_EXIT=0, PROOF PASSED emitted)
+byte-identity vs banked slice-i.log runner section: IDENTICAL ([ok]..PROOF PASSED block, 17 lines both,
+  diff empty -- reproduced on the same worktree the reviewer proof used)
+lane negative controls 2/2 (over-prefix + missing-prefix, each exit 1; tree restored byte-identical) are
+  banked in slice-i.log + slice-i-negative-controls.txt and were independently re-exercised in SECTION 2.
+
+==============================================================================
+SECTION 4 - cargo fmt --all --check (worktree @ 2805ba60) - zero-diff claim re-run
+==============================================================================
+$ cargo fmt --all --check
+exit: 0 | stdout: empty (zero diff on the whole workspace)
+
+==============================================================================
+SECTION 5 - validate_handoff at main HEAD 21fea6d6 (clean tree, pre-verdict-commit)
+==============================================================================
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+exit: 0 | HANDOFF VALIDATION PASSED (14673 data files checked)
+(WARN lines: optional-task ledger advisories ADV-001 / WEB-001 / STORY-LISTEN-001 + the standing scope
+ notice; advisories only, same class as prior ladder runs -- tree clean, no new defects signalled)
+
+==============================================================================
+SECTION 6 - banked gate re-aggregation (logs verified at ledger close 9f026fbc; not re-run by the reviewer)
+==============================================================================
+test-workspace-slice-i.log: re-aggregated programmatically -- 70 test-result lines (58 unittests + doc-tests,
+  == the 70-binaries claim), 681 passed / 0 failed / 3 ignored, zero FAILED lines, terminator WORKSPACE_EXIT=0.
+test-serve-walk-slice-i.log: every_serve_command_name_resolves_through_the_wiring ... ok; 1 passed / 0 failed
+  / 321 filtered out (world_state resolves through the lts_command_table! wiring).
+==============================================================================
+ALL SECTIONS: reviewer proof 76 PASS / 0 FAIL; NC 6/6 DETECTED; lane repro exit 0 byte-identical;
+fmt zero-diff; validate_handoff PASSED; banked logs re-aggregated to the claimed numbers.
