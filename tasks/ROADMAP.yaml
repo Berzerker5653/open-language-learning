@@ -6463,6 +6463,27 @@ tasks:
   - "lane-tier FE gates green at the code tree - tsc --noEmit, eslint --max-warnings 0 on the touched files, prettier --check on the touched files, full vitest in apps/desktop with before/after Test Files and Tests counts, and the two vite capture-harness builds that also import journeys/harness.tsx - all exits and counts logged to state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/gates.log"
   - "the ledger closes - task-state done entry naming the evidence dir, KANBAN row closed, ledger and code as separate commits"
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-12-20
+  milestone: M11
+  priority: P3
+  title: "architecture hygiene scan of 14-day hot files; fold the banked near-verbatim journeys blocks or file the measurement (planner step 4c)"
+  dependencies:
+  - ARCH-HOTSPOT-2026-12-19
+  - FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
+  read_first:
+  - state/notes/ARCH-HOTSPOT-2026-12-20.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-20/measurement.md
+  - state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md
+  acceptance:
+  - "the 14-day churn ranking is recorded and the closed-ladder hot files (lib.rs, App.tsx) are skipped by lane ownership, not re-litigated"
+  - "the two banked journeys blocks are re-measured at the worker base and the raw diffs are banked in state/evidence/ARCH-HOTSPOT-2026-12-20/measurement.md, with any divergence recorded rather than papered over"
+  - "the guided-speaking card-shape block and the record-then-dictation_check block become ONE shared helper each in journeys/harness.tsx, moved VERBATIM and parametrized only on the journey's own sentence constant; both journeys consume them with no local copy left behind"
+  - "assertions stay behavior-equivalent - same selectors, expected values, error messages and failure shapes; the expect-count census drops by exactly the duplicated occurrences and mutation probes in a detached worktree prove each journey still executes the shared assertions against its OWN sentence"
+  - "a third-site census over apps/desktop/src is recorded, with any related-but-different site adjudicated out with its measurement"
+  - "zero product code and zero files outside apps/desktop/src/journeys/ touched; no assertion, pin or gate script deleted or loosened"
+  - "lane-tier FE gates green at the code tree - full vitest with before/after Test Files and Tests counts, tsc --noEmit, eslint --max-warnings 0 and prettier --check on the touched files, and the two vite capture-harness builds - logged to state/evidence/ARCH-HOTSPOT-2026-12-20/gates.log"
+  - "the ledger closes - task-state done entry naming the evidence dir, KANBAN row closed, ledger and code as separate commits"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6813,4 +6834,5 @@ execution_scope:
   - CONTENT-SUPPLY-EXPLANATIONS-001
   - FIX-DICT-PRON-BTNROW-DEDUPE-001
   - FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
+  - ARCH-HOTSPOT-2026-12-20
   public_publication_authorized: false
