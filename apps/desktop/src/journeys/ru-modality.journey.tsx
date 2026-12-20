@@ -26,11 +26,12 @@ import {
   RU,
   LearnerEngine,
   continueSession,
+  expectGuidedSpeakingCard,
+  expectRecordedDictationCheck,
   expectSpeakingAbstention,
   grantMicrophone,
   mountApp,
   trackAudioPlayback,
-  wavFacts,
   type Mounted,
 } from "./harness";
 
@@ -134,36 +135,11 @@ describe("RU modalities are served by their named runners (RU-MODALITY-PRACTICE-
     // The speaking stage: the guided-speaking card, reached the same way.
     const speaking = await continueSession(app, "Say it aloud");
 
-    // The declared sentence, with the pack's own reference audio offered —
-    // and no submit, no verdict, no score.
-    expect(speaking.querySelector("h2")?.textContent).toBe("Say the sentence aloud");
-    expect(speaking.textContent).toContain(RU_SENTENCE);
-    expect(app.button(speaking, "Play the sentence")).toBeTruthy();
-    expect(speaking.querySelector('[aria-label="Choices"]')).toBeNull();
-    const labels = [...speaking.querySelectorAll("button")].map((b) =>
-      (b.textContent ?? "").trim(),
-    );
-    expect(labels).not.toContain("Check");
-    expect(speaking.querySelector(".verdict")).toBeNull();
-    expect((speaking.querySelector('[aria-live="polite"]')?.textContent ?? "").trim()).toBe("");
-    expect(speaking.textContent).not.toContain("Correct");
-    expect(speaking.textContent).not.toMatch(/\d+\s*\/\s*\d+|\d+\s*%/);
-
-    // Speak along for real: the shipped capture path records, and the clip
-    // goes to dictation_check with the card's own surface as the target.
-    await app.click(app.button(speaking, "Record yourself"));
-    await app.settle();
-    await app.click(app.button(speaking, "Stop"));
-
-    const check = engine.lastArgsFor("dictation_check");
-    const attempt = (check?.attempt ?? {}) as Record<string, unknown>;
-    expect(attempt.pack_id).toBe(RU);
-    expect(attempt.target_text).toBe(RU_SENTENCE);
-    // Sweep finding 23 (2026-10-26): this header claims the shipped
-    // capture path recorded, so the payload must decode as that
-    // recording — a real 48 kHz mono WAV of whole capture frames, not
-    // just a non-empty string.
-    expect(wavFacts(attempt.wav_b64)).toEqual({ sampleRate: 48000, frames: 1 });
+    // The card shows the declared sentence with the pack's own audio and is
+    // ungradeable; speaking into it records for real and lands in
+    // dictation_check — but stays formative (both helpers: journeys/harness).
+    expectGuidedSpeakingCard(app, speaking, RU_SENTENCE);
+    await expectRecordedDictationCheck(app, engine, speaking, RU_SENTENCE);
 
     // The card answers with the abstention, never a match verdict.
     expectSpeakingAbstention(speaking);

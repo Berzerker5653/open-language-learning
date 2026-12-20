@@ -3024,3 +3024,66 @@ export function expectSpeakingAbstention(speaking: HTMLElement): void {
     "Speaking practice is formative: it is not scored, and it never counts toward mastery.",
   );
 }
+
+/**
+ * The guided-speaking card the session opens for a speak row (ADR-0017): it
+ * shows the plan's declared sentence with the pack's own reference audio and
+ * is deliberately ungradeable — no choices, no `Check` control, no verdict,
+ * no live status, and no score pattern anywhere on the card. The sentence is
+ * the only value this card pins that is journey-specific, so it arrives from
+ * the call site and nothing else is parametrized. (ARCH-HOTSPOT-2026-12-20:
+ * hoisted verbatim from the two RU journeys that carried this block
+ * byte-identically, sentence identifier aside.)
+ */
+export function expectGuidedSpeakingCard(
+  app: Mounted,
+  speaking: HTMLElement,
+  sentence: string,
+): void {
+  // The declared sentence, with the pack's own reference audio offered —
+  // and no submit, no verdict, no score.
+  expect(speaking.querySelector("h2")?.textContent).toBe("Say the sentence aloud");
+  expect(speaking.textContent).toContain(sentence);
+  expect(app.button(speaking, "Play the sentence")).toBeTruthy();
+  expect(speaking.querySelector('[aria-label="Choices"]')).toBeNull();
+  const labels = [...speaking.querySelectorAll("button")].map((b) => (b.textContent ?? "").trim());
+  expect(labels).not.toContain("Check");
+  expect(speaking.querySelector(".verdict")).toBeNull();
+  expect((speaking.querySelector('[aria-live="polite"]')?.textContent ?? "").trim()).toBe("");
+  expect(speaking.textContent).not.toContain("Correct");
+  expect(speaking.textContent).not.toMatch(/\d+\s*\/\s*\d+|\d+\s*%/);
+}
+
+/**
+ * The speaking stage's recording proof: the learner speaks for real, and the
+ * shipped capture path sends the clip to `dictation_check` with the card's own
+ * surface as the target and the installed pack as its pack; sweep finding 23
+ * (2026-10-26) demands the payload decode as that recording — a real 48 kHz
+ * mono WAV of whole capture frames, not just a non-empty string. The target
+ * sentence arrives from the call site; the pack pin (RU) is shared by both
+ * journeys as measured. (ARCH-HOTSPOT-2026-12-20: hoisted verbatim from the
+ * two RU journeys that carried this block identically apart from one prose
+ * comment, which keeps ru-modality's fuller wording.)
+ */
+export async function expectRecordedDictationCheck(
+  app: Mounted,
+  engine: LearnerEngine,
+  speaking: HTMLElement,
+  sentence: string,
+): Promise<void> {
+  // Speak along for real: the shipped capture path records, and the clip
+  // goes to dictation_check with the card's own surface as the target.
+  await app.click(app.button(speaking, "Record yourself"));
+  await app.settle();
+  await app.click(app.button(speaking, "Stop"));
+
+  const check = engine.lastArgsFor("dictation_check");
+  const attempt = (check?.attempt ?? {}) as Record<string, unknown>;
+  expect(attempt.pack_id).toBe(RU);
+  expect(attempt.target_text).toBe(sentence);
+  // Sweep finding 23 (2026-10-26): this header claims the shipped
+  // capture path recorded, so the payload must decode as that
+  // recording — a real 48 kHz mono WAV of whole capture frames, not
+  // just a non-empty string.
+  expect(wavFacts(attempt.wav_b64)).toEqual({ sampleRate: 48000, frames: 1 });
+}
