@@ -5752,6 +5752,12 @@
         "state/evidence/APP-SPLIT-003O/pure-move-proof.txt",
         "state/evidence/APP-SPLIT-003O/verify_pure_move.py"
       ]
+    },
+    "FIX-DICT-PRON-BTNROW-DEDUPE-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-19",
+      "notes": "READY 2026-12-19 opened by the worker run on board t_f7ba0d4d (base 37fbaf4e). ARCH-HOTSPOT-2026-12-19 residual 1 (12-15 residual 5): dictation.tsx and pronunciation.tsx hand-roll near-identical recording button-rows. Props audit executed at this base and recorded in state/notes/FIX-DICT-PRON-BTNROW-DEDUPE-001.md: stop/record labels identical at both named screens (the flagged stop-label variant measures present only at practice.tsx, which is NOT identical on any label axis and is not folded); the one structural row difference is dictation's extra quiet play-attempt button, made an optional prop. The scan measured a byte-identical third site: free-speaking.tsx 113-130 - folded per the card's third-site clause. Shared RecordButtonRow lands in feedback.tsx beside ErrorAlert/NoticeLine (2903a505 precedent). Zero test pins need re-pinning (pins are over row text, which stays byte-identical)."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

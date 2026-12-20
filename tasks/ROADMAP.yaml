@@ -6427,6 +6427,23 @@ tasks:
   - "gates green after the fix - cargo fmt --all --check exit 0, the exact failing CI step exit 0 with 0 errors/warnings, scoped writing tests 8/8 passed"
   - "validate_handoff --require-explicit-ledger-records PASSED after the changes; real before/after numbers in state/evidence/FIX-CI-RUST-STATIC-DOCWRAP-001/gates.log"
   required_for_desktop_1_0: false
+- id: FIX-DICT-PRON-BTNROW-DEDUPE-001
+  milestone: M11
+  priority: P3
+  title: "fold the duplicated recording button-row in dictation and pronunciation into one shared component (ARCH-HOTSPOT-2026-12-19 residual 1, 12-15 residual 5)"
+  dependencies:
+  - ARCH-HOTSPOT-2026-12-19
+  read_first:
+  - state/notes/FIX-DICT-PRON-BTNROW-DEDUPE-001.md
+  - state/notes/ARCH-HOTSPOT-2026-12-19.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-19/gates.log
+  acceptance:
+  - "the props audit in state/notes/FIX-DICT-PRON-BTNROW-DEDUPE-001.md names every variant axis between the two recording rows (stop/record label strings, disabled conditions, aria semantics) and each becomes an explicit prop of the shared component, never a fork inside it"
+  - "ONE shared recording-button-row component exists in the feedback.tsx shared home (NoticeLine 2903a505 precedent); dictation.tsx and pronunciation.tsx consume it, plus free-speaking.tsx only if measured a byte-identical third site (measured YES at base 37fbaf4e); practice.tsx measured non-identical on every label axis and is NOT folded"
+  - "rendered markup and observable behavior stay identical per screen (empty markup diff modulo component boundaries); zero test assertions weakened and zero pins deleted"
+  - "lane-tier FE gates green - tsc --noEmit, eslint --max-warnings 0 on touched files, prettier --check on touched files, vitest in apps/desktop AND packages/ui AND packages/shared, validate_handoff --require-explicit-ledger-records - all exits and counts logged to state/evidence/FIX-DICT-PRON-BTNROW-DEDUPE-001/gates.log"
+  - "the ledger closes - task-state done entry naming the evidence dir, KANBAN row closed, ledger and code as separate commits"
+  required_for_desktop_1_0: false
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6775,4 +6792,5 @@ execution_scope:
   - REVIEW-FIX-RU-LEX-GENERATOR-LEXEME-WALK-001
   - EXPLAIN-PACK-001
   - CONTENT-SUPPLY-EXPLANATIONS-001
+  - FIX-DICT-PRON-BTNROW-DEDUPE-001
   public_publication_authorized: false
