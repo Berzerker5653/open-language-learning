@@ -1,0 +1,102 @@
+=== REVIEW-SPLIT-RUST-LIBRS-001-J verify log (2026-12-20, reviewer: hermes-default) ===
+--- inputs (pure-file extracts): base lib.rs 7e422449, head lib.rs + speech_models.rs + serve.rs at 21fea6d6 (tree == f22796ba under apps/)
+--- git facts: code^ = 7e422449; subject verified; files changed: M lib.rs, A speech_models.rs (79+/64-); wc 22459 -> 22397; module 77
+
+########## reviewer proof: review_verify_j.py (clean tree) ##########
+[ok] opcode walk: zero replace blocks (got 0)
+[ok] exactly ONE 64-line delete block: [(8643, 8706)]
+[ok] exactly TWO 1-line insert blocks: [(30, 30), (43, 43)]
+[ok] wc arithmetic: head 22397 == base 22459 - 64 + 2
+[ok] block pinned to banner at base L8645; difflib window L8643 is the SAME 64-line deletion shifted only across the duplicated edge lines ['}', ''] (shift-safe: those equal the block's tail lines)
+[ok] head == base - 64-line section + 2 glue lines (full-list reconstruction, byte-exact)
+[ok] deleted range starts with the SPEECH-003 banner block (base L8645-8708)
+[ok] deleted range contains ZERO test attributes (tests stay in lib.rs)
+[ok] adjacent sections K-01 (before, banner within 500 lines up) / K-46 (after) intact
+[ok] inserted lines are exactly the two glue lines: ['mod speech_models;', 'pub(crate) use speech_models::*;']
+[ok] glue sorted position at head L30 (between settings and stats)
+[ok] glue sorted position at head L43 (between settings and stats)
+[ok] all non-deleted base lines equal (covered 22395 of 22395)
+[ok] available_models: doc/attribute run byte-identical (3 lines)
+[ok] available_models: old->new pair "async fn available_models() -> Vec<models::ModelStatus> {" -> "pub(crate) async fn available_models() -> Vec<models::ModelStatus> {" (visibility only)
+[ok] available_models: exactly one 'pub ( crate )' group immediately before fn/async (occ=1)
+[ok] available_models: token streams EXACTLY equal after prefix-group removal (67 tokens)
+[ok] install_model_at: doc/attribute run byte-identical (2 lines)
+[ok] install_model_at: old->new pair "fn install_model_at(" -> "pub(crate) fn install_model_at(" (visibility only)
+[ok] install_model_at: exactly one 'pub ( crate )' group immediately before fn/async (occ=1)
+[ok] install_model_at: token streams EXACTLY equal after prefix-group removal (94 tokens)
+[ok] install_model: doc/attribute run byte-identical (1 lines)
+[ok] install_model: old->new pair "async fn install_model(" -> "pub(crate) async fn install_model(" (visibility only)
+[ok] install_model: exactly one 'pub ( crate )' group immediately before fn/async (occ=1)
+[ok] install_model: token streams EXACTLY equal after prefix-group removal (76 tokens)
+[ok] delete_model: doc/attribute run byte-identical (1 lines)
+[ok] delete_model: old->new pair "async fn delete_model(model_id: String) -> Result<(), String> {" -> "pub(crate) async fn delete_model(model_id: String) -> Result<(), String> {" (visibility only)
+[ok] delete_model: exactly one 'pub ( crate )' group immediately before fn/async (occ=1)
+[ok] delete_model: token streams EXACTLY equal after prefix-group removal (99 tokens)
+[ok] module carries exactly 4 pub(crate) token groups (one per decl): 4
+[ok] exactly 4 code lines start 'pub(crate) ', all fn decls (4)
+[ok] module pre-banner block is doc-header + use lines only (14 lines)
+[ok] section zip: 4 diff pairs, 4 classified PREFIX insertions, 0 residues
+[ok] module lacks only the removed section's trailing blank (base rem=[''])
+[ok] macro census: def 1/1, invocations 3/3 (expect 1/1 and 3/3)
+[ok] lts_command_table! DEFINITION span byte-identical (119 lines)
+[ok] all 3 lts_command_table! invocation spans byte-identical
+[ok] 'available_models' registered in the macro DEFINITION list (base L9344 span)
+[ok] 'delete_model' registered in the macro DEFINITION list (base L9344 span)
+[ok] 'install_model' registered via a wire_commands INVOCATION (head L9425 span)
+[ok] 'available_models' no longer declared in head lib.rs
+[ok] 'install_model_at' no longer declared in head lib.rs
+[ok] 'install_model' no longer declared in head lib.rs
+[ok] 'delete_model' no longer declared in head lib.rs
+[ok] prefixed decl line widths [68, 31, 34, 74] all <= 100 -> re-wrap set EMPTY
+[ok] module max line width 92 <= 100 (fmt zero-diff corroborated externally)
+[ok] head lib.rs keeps a tests module at L9535
+[ok] tests module pulls the carve via 'use super::*;' at L9536
+[ok] install_model_at consumed stay-side in lib.rs at L[10865]
+[ok] serve.rs route crate::install_model_at at L[350]
+[ok] install_model_at directly CALIED stay-side at L[10865]
+
+REVIEW-J PROOF: PASS=51 FAIL=0
+PROOF PASSED: slice-J carve is a pure move (independent reviewer proof).
+
+########## negative controls on reviewer runner (tampered copies, scratch only; live tree + real extracts untouched) ##########
+(per-control detail captured in scratch nc1..nc6.out during the run)
+NC1 over-prefix double pub(crate) available_models: exit 1 DETECTED (7 FAIL lines)
+NC2 missing-prefix pub(crate) removed from delete_model: exit 1 DETECTED (7)
+NC3 body-tamper string literal 'unknown model id'->'unknown model' both sites: exit 1 DETECTED (5)
+NC4 out-of-scope head edit mod util;->mod utilx;: exit 1 DETECTED (5, opcode walk + reconstruction)
+NC5 rewrap-collapse install_model_at sig onto one >100 line (tokens survive; zip residue + width): exit 1 DETECTED (6)
+NC6 glue-misplacement mod speech_models; moved after mod util;: exit 1 DETECTED (3, rustfmt-sorted-position assert)
+clean re-run after all controls: exit 0, 51/0 (see above)
+
+########## lane proof re-run ##########
+recipe: copy verify_pure_move_j.py -> new name; sed REPO -> detached worktree git worktree add --detach revj-wt 21fea6d6; run base 7e422449 there
+LANE_RERUN_EXIT=0; [ok] block byte-identical to banked state/evidence/SPLIT-RUST-LIBRS-001/slice-j.log (diff empty: LANE_RERUN_BYTE_IDENTICAL_TO_BANKED)
+  [ok] patch oracle: single contiguous 64-line removal (base L8645-L8708)
+  [ok] patch oracle: exactly the two glue insertion lines
+  [ok] lib.rs removal exactness: head == base - carve + glue, byte-exact
+  [ok] banner block byte-identical (3 lines)
+  [ok] whole-section identity (reverse strip): module 59 item lines == base 59 item lines byte-exact; re-wrap tolerance NEVER fired
+  [ok] per-decl available_models: anchor+walk-back range byte-identical after strip (12 lines)
+  [ok] per-decl install_model_at: anchor+walk-back range byte-identical after strip (20 lines)
+  [ok] per-decl install_model: anchor+walk-back range byte-identical after strip (11 lines)
+  [ok] per-decl delete_model: anchor+walk-back range byte-identical after strip (13 lines)
+  [ok] re-wrap measurement: 4 prefixed lines, max width 74 <= 100; over-width: 0 (rewrap set EMPTY, slice E/H pattern)
+  [ok] lts_command_table! macro definition byte-identical (119 lines, string/comment-aware span)
+  [ok] all 3 lts_command_table! invocation spans byte-identical (registration order pinned)
+  [ok] carved command 'available_models' still registered in lts_command_table! (definition or invocation, byte-identical)
+  [ok] carved command 'install_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+  [ok] carved command 'delete_model' still registered in lts_command_table! (definition or invocation, byte-identical)
+  [ok] sanity: carved defs gone, K-01/K-46 neighbors intact, glue present
+  PROOF PASSED: slice-J carve is a pure move (base 7e422449).
+
+########## independent gate legs ##########
+cargo fmt --all --check @ revj-wt (tree 21fea6d6): FMT_EXIT=0 (zero diff; EMPTY re-wrap confirmed externally)
+validate_handoff.py --require-explicit-ledger-records @ revj-wt: exit 0
+  (count note: clean worktree reports 7742 data files vs live-tree lane log 14673 - validator rglobs gitignored disk files; PASS verdict identical)
+
+########## banked-log re-aggregation ##########
+workspace: passed=681 failed=0 ignored=3 result_lines=70 FAILED_lines=0 WORKSPACE_EXIT=0 (matches slice-I baseline)
+serve-walk: 1 passed/0 failed/321 filtered; SERVE_WALK_EXIT=0
+
+########## consumption + contract citations ##########
+K-01 banner base L8437 / K-46 banner base L8710 intact; macro def base L9344 -> head L9282 (119 lines byte-identical); invocations base 9487/9503/9513 -> head 9425/9441/9451 byte-identical; contract L9491 = install_model, name line inside the L9487 invocation; serve.rs unchanged base->close, route L350; tests-mod head L9535 use super::* L9536; install_model_at test call head L10865 (base L10927, -62 = -64 + 2 upstream glue)
