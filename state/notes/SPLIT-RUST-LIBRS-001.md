@@ -926,3 +926,80 @@ tree restored, re-run exit 0 (slice-j-negative-controls.txt).
   measured exhaustion of the cohesive-sub-100 tier is now BANKED, not
   assumed.
 - Planner to stock REVIEW-SPLIT-RUST-LIBRS-001-J per the two-axis pattern.
+
+## Slice K — WARM-MOMENTS-001 gentle-facts wire (board t_b9d274ab, 2026-12-20)
+
+Base `ee56ba16` (slice-J close `f22796ba`/`6cca7c93`/`21fea6d6`, the REVIEW-I
+close `82753609`, the 2026-12-20 planner pass `460398fd` and the
+journeys-dedupe lane `b5d8b660`/`cc3be63e`/`ee56ba16` - lib.rs verifiably
+UNCHANGED since the slice-J close: `git log f22796ba..HEAD --
+apps/desktop/src-tauri/src/lib.rs` is empty; wc -l 22,397).
+
+### Pick (the pick-by-measurement + measured-exhaustion clause, re-measured at this base)
+
+- This card EXECUTES the PLANNER DECISION the slice-J close left: the last
+  named mechanical candidate (WARM-MOMENTS) runs, with measured exhaustion a
+  valid outcome instead of forcing a carve. Mechanical per-section inventory
+  (inventory_k.py, the 003P convention - script + banked output
+  inventory-k.txt, exit 0 always): every banner section re-measured at the
+  worker base.
+- WARM-MOMENTS-001 L1798-1842 = **45 lines / 3 top-level decls** and is the
+  ONLY section under 100 lines - the cohesive-sub-100 tier holds exactly it
+  (SPEECH-003 was carved at slice J). Every adjudicated-out residual
+  reproduces its contract size with ZERO drift: K-40 102, K-46 158, K-01 209,
+  PATH-WHATSNEXT 405, K-43 513, SPEECH-005 1,464 (measured-blocked), UX-003
+  3,338 + PRACTICE-GATE 1,674 (the ~1.5k cap HOLDS), K-15 773, WRITE-PRACTICE
+  729. Nothing re-litigated; no new candidate appeared.
+
+### Coupling adjudication (the reason slice J passed this section over)
+
+- Recorded coupling: `learning_facts_at` (in-section) calls `unit_path_at`
+  (stay-side PATH-WHATSNEXT-001 fn). MEASURED at base: `unit_path_at` has
+  been `pub(crate)` since slice E - pathview.rs L121 - and reaches the crate
+  root through `pub(crate) use pathview::*;` (lib.rs L41). The carved module
+  therefore writes `use crate::unit_path_at;` and calls it unchanged: a legal
+  cross-module call with **ZERO changes to the stay-side** (pathview.rs is
+  untouched; the PATH-WHATSNEXT section is untouched). The recorded coupling
+  is a visibility question that slice E already settled, not a structural
+  entanglement - the carve is provable. Verdict: CARVE (do not force it; the
+  proof runner below is the check).
+
+### Cross-boundary surface (measured at base)
+
+- lts_command_table! registers the bare name `learning_facts` in its
+  definition list (lib.rs L9300) - resolved through the glob re-export; the
+  `#[tauri::command]` attribute moves with the section (slice-C/D/F/G/H/I/J
+  precedent).
+- `learning_facts_at` is called by the stay-side lib.rs tests through
+  `use super::*` (L14806, L14870, L14903, L14928). No serve.rs route (unlike
+  slice J's install_model_at).
+- `LearningFactsView` is the return type of both prefixed fns
+  (private_interfaces) and its value is READ stay-side: `.days_active`
+  (L14808, L14871, L14905, L14930) and `.units_done` (L14809, L14904,
+  L14931) - so the struct decl AND both field lines are consumed across the
+  boundary (slice-F/H/I precedent: element type + exactly the test-read
+  fields get the prefix; here the section has no unread field).
+- External deps resolve with the established precedent set, ZERO new
+  plumbing: `data_dir` (onboarding's pub(crate), via the root glob),
+  `unit_path_at` (pathview's, via the root glob), `Path` (std),
+  `Serialize` (serde, the stats.rs L12 pattern), `lts_storage` + `tauri`
+  (extern prelude). 0 hard blockers.
+
+### The move (planned; the proof runner is the verdict)
+
+Entire banner range L1798-1842 (45 lines: 3-line banner WITH closing
+separator + blank + 32 item lines + trailing blank) carved verbatim into
+`warm_moments.rs` (module named for the WARM-MOMENTS-001 banner, the
+speech_models.rs naming shape) behind `mod warm_moments;` +
+`pub(crate) use warm_moments::*;` at rustfmt-sorted positions (verify <
+warm_moments < world).
+
+Per-item prefix set = 5 lines, the uniform case again (no internal-only
+item): 2 fn decls (`learning_facts_at`, `learning_facts`), 1 struct decl
+(`LearningFactsView`), 2 field lines (`days_active`, `units_done`).
+Re-wrap set PREDICTED `{learning_facts_at}`: base signature 90 chars, the
+prefixed line 101 > the 100-char max_width (the slice-G/I pattern - body
+byte-identical, 1 line -> 4 lines). `cargo fmt --all --check` measures the
+actual set at close, never the prediction. Tests stay in lib.rs per slices
+F-J precedent (the learning_facts test shares stay-side helpers; the moved
+items reach it through `use super::*` + the glob).
