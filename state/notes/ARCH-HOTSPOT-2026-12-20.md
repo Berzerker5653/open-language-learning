@@ -89,7 +89,15 @@ file.
 
 ## Close
 
-Code commit + gate/probe evidence + task-state done entry: see `gates.log`
-and the KANBAN row. No FIX card was needed (the fold IS the win); the fresh
-residuals this scan found (if any) are listed in gates.log for the next
-planner pass.
+Card-first artifacts commit `222ad83a` (no code; ROADMAP entry + this
+contract + measurement probe); code commit `7fdfac10` (the 3 journeys
+files); close record third. Gates battery green at the code tree
+(`gates.sh` before/after2, `gates.log`): vitest 88 files / 775 tests
+identical before AND after, tsc/eslint/prettier/both capture-harness
+builds exit 0, validate_handoff PASSED. Negative controls 3/3 in a
+detached scratch worktree: card-shape h2 pin, dictation target pin, and
+no-Check absence pin each redden BOTH journeys, and the target-pin probe
+fails on each journey's OWN sentence (ru.sent.b2.j3 vs ru.sent.a2.j1) —
+the parameter is honest, not a loosened shared string. No FIX card was
+needed (the fold IS the win). No new actionable residual this pass; see
+the residuals section of `gates.log`.

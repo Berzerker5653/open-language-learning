@@ -1,0 +1,141 @@
+ARCH-HOTSPOT-2026-12-20 — FE lane-tier gate battery
+
+Card: board t_a9a517eb, lane lts, worker profile default.
+Worker base: 7a197fcb (the 2026-12-20 planner ledger commit). The journeys
+tree is byte-unchanged between the banked candidate code b5d8b660 and the
+base (git log b5d8b660..7a197fcb -- apps/desktop/src/journeys/ is empty).
+Card-first artifacts commit: 222ad83a (no code). Code commit: 7fdfac10
+(apps/desktop/src/journeys/ only, 3 files).
+
+Gate set (card's FE lane tier, run by the committed battery gates.sh):
+  npx vitest run                     (apps/desktop, full suite)
+  npx tsc --noEmit                   (apps/desktop)
+  npx eslint --max-warnings 0        (the 3 touched files)
+  npx prettier --check               (the 3 touched files)
+  npx vite build -c vite.mobile-harness.config.ts   (non-vitest consumer
+  npx vite build -c vite.history-harness.config.ts   of harness.tsx)
+No Rust, no harness config, no pack data touched -> the cargo/CI sweeps
+stay out of scope per the lane-tier rule.
+
+== BEFORE (base tree 7a197fcb, gates.sh before) ==
+  == [before] vitest run (apps/desktop) ==
+  VITEST_EXIT[before]: 0
+   Test Files  88 passed (88)
+        Tests  775 passed (775)
+  == [before] tsc --noEmit (apps/desktop) ==
+  TSC_EXIT[before]: 0
+  == [before] eslint --max-warnings 0 (touched files) ==
+  ESLINT_EXIT[before]: 0
+  == [before] prettier --check (touched files) ==
+  PRETTIER_EXIT[before]: 0
+  == [before] capture-harness builds (harness.tsx non-vitest consumers) ==
+  BUILD_MOBILE_EXIT[before]: 0
+  BUILD_HISTORY_EXIT[before]: 0
+  BATTERY_COMPLETE[before]
+
+== AFTER (first run on the edited tree; gates.sh after) ==
+  VITEST_EXIT[after]: 0        (88 files / 775 tests)
+  TSC_EXIT[after]: 0
+  ESLINT_EXIT[after]: 0
+  PRETTIER_EXIT[after]: 1      <- harness.tsx only: the hoisted `labels`
+        map reflows from 3 lines to 1 at the helper's shallower indent
+        (token-identical; prettier --write applied, zero assertion change)
+  BUILD_MOBILE_EXIT[after]: 0
+  BUILD_HISTORY_EXIT[after]: 0
+
+== AFTER2 (final code tree = commit 7fdfac10, gates.sh after2) ==
+  VITEST_EXIT[after2]: 0
+   Test Files  88 passed (88)
+        Tests  775 passed (775)
+  TSC_EXIT[after2]: 0
+  ESLINT_EXIT[after2]: 0
+  PRETTIER_EXIT[after2]: 0
+  BUILD_MOBILE_EXIT[after2]: 0
+  BUILD_HISTORY_EXIT[after2]: 0
+  BATTERY_COMPLETE[after2]
+
+Test Files 88 -> 88, Tests 775 -> 775: no test file or test case
+disappeared, no suite went red, and the desktop suite carries the journeys.
+
+== eslint actually lints the touched files (not an ignored path) ==
+  npx eslint --format json on the 3 touched files at the code tree
+  -> linted files: [('harness.tsx', 0 errors, 0 warnings, 0 messages),
+     ('ru-modality.journey.tsx', 0, 0, 0),
+     ('upperband-sequence.journey.tsx', 0, 0, 0)]
+(a file the config ignored would not appear in the JSON report at all)
+
+== assertion census (expect( occurrences) ==
+  before: ru-modality 35, upperband-sequence 42, harness 8  (journeys tree 549)
+  after:  ru-modality 23, upperband-sequence 30, harness 20 (journeys tree 537)
+The SOURCE occurrence total drops by 12 by design — that IS the dedupe (two
+inline 12-occurrence copies become one shared copy). What is invariant is
+the EXECUTED per-journey assertion list: each journey still runs the same
+12 assertions (9 card-shape + 3 dictation) at the same call sites, which the
+mutation probes below prove directly.
+
+== verbatim-move proof ==
+  measure + helper-body extraction (run pre-commit): each hoisted helper
+  body is line-for-line identical to its ru-modality base block after
+  de-indentation, with exactly ONE allowed delta — the sentence identifier
+  (RU_SENTENCE -> the `sentence` parameter). The dictation helper keeps
+  ru-modality's fuller sweep-finding-23 comment wording (the only prose
+  delta between the two originals; behavior-neutral, continueSession
+  precedent). Nothing else was parametrized; the pack pin stays `RU`
+  because both journeys pin RU as measured.
+
+== negative controls: the hoisted assertions are load-bearing for BOTH journeys ==
+Run in a detached scratch worktree at 7fdfac10 (`git worktree add --detach`,
+node_modules symlinked in) so the live tree and the sibling lane never saw a
+mutated file. The worktree was removed after the probes.
+
+  clean control run (unmutated tree):
+     Test Files  2 passed (2)
+          Tests  3 passed (3)
+
+  probe A - hoisted card-shape h2 pin flipped
+  (`toBe("Say the sentence aloud")` -> `toBe("MUTANT-NEVER")`):
+    AssertionError: expected 'Say the sentence aloud' to be 'MUTANT-NEVER'
+    AssertionError: expected 'Say the sentence aloud' to be 'MUTANT-NEVER'
+     Test Files  2 failed (2)  |  Tests  2 failed | 1 passed (3)
+  => BOTH journeys execute the shared card-shape assertions.
+
+  probe B - hoisted dictation target pin broken
+  (`expect(attempt.target_text).toBe(sentence)` -> `...toBe("MUTANT-NEVER")`):
+    AssertionError: expected 'Перед отправкой письма сверьте цифры:…' to be 'MUTANT-NEVER'
+    AssertionError: expected 'Вчера вечером мы были в театре, а пот…' to be 'MUTANT-NEVER'
+     Test Files  2 failed (2)  |  Tests  2 failed | 1 passed (3)
+  => each failure carries that journey's OWN sentence (ru.sent.b2.j3 from
+  ru-modality, ru.sent.a2.j1 from upperband-sequence): the `sentence`
+  parameter is honest, not a loosened shared string.
+
+  probe C - hoisted card-shape no-Check pin flipped
+  (`expect(labels).not.toContain("Check")` -> `expect(labels).toContain("MUTANT-NOPE")`):
+    AssertionError: expected [ '▶ Play the sentence', …(2) ] to include 'MUTANT-NOPE'
+    AssertionError: expected [ '▶ Play the sentence', …(2) ] to include 'MUTANT-NOPE'
+     Test Files  2 failed (2)  |  Tests  2 failed | 1 passed (3)
+  => the absence pins bite in both journeys. The 1 passing test in every
+  probe is upperband's changed-context case, which never opens a guided
+  card.
+
+== scope audit ==
+  git show --name-only 7fdfac10 -> exactly:
+    apps/desktop/src/journeys/harness.tsx
+    apps/desktop/src/journeys/ru-modality.journey.tsx
+    apps/desktop/src/journeys/upperband-sequence.journey.tsx
+  git show --name-only 222ad83a -> tasks/ROADMAP.yaml,
+    state/notes/ARCH-HOTSPOT-2026-12-20.md, and this evidence dir
+    (measurement.md + measure_dedupe.py + gates.sh). Code and ledger are
+    separate commits; the close record is the third.
+  The shared tree carried a sibling's untracked
+  state/evidence/ADVERSARIAL-UX-2026-12-19/ dir for the whole run; only
+  this card's explicit paths were staged (never git add -A).
+  validate_handoff.py --require-explicit-ledger-records: PASSED before the
+  ledger commits.
+
+== residuals for the planner ==
+  No new actionable hotspot this pass. The 14-day churn ranking's remaining
+  top files (lib.rs 18, App.tsx 16) belong to the CLOSED ladders
+  (SPLIT-RUST-LIBRS-001 slice K; APP-SPLIT-003 003P + switchLearning
+  do-NOT-force). session.journey.tsx's inline session-bridge walk stays
+  adjudicated-out (FIX-JOURNEYS contract's measurement). The journeys tree
+  now carries no measured near-verbatim duplication.

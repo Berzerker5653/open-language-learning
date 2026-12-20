@@ -5791,9 +5791,20 @@
         "state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md",
         "state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md"
       ]
+    },
+    "ARCH-HOTSPOT-2026-12-20": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-20",
+      "notes": "DONE 2026-12-20 worker run (board t_a9a517eb; card commit 222ad83a, code commit 7fdfac10, base 7a197fcb). Fresh 14-day churn scan: top hot files lib.rs (18) + App.tsx (16) skipped per CLOSED ladders (SPLIT-RUST-LIBRS-001 slice K; APP-SPLIT-003 003P + switchLearning do-NOT-force), not re-litigated. Actionable hotspot = the two blocks banked by FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001; re-measured at base with a committed probe: guided-speaking card-shape block byte-identical INCLUDING comments (delta = the sentence identifier alone), record-then-dictation_check block code-byte-identical (one prose comment-wording delta; shared copy keeps ru-modality's fuller wording per precedent). Third-site census over apps/desktop/src clean - no-speech-model.journey.tsx is the JA dictation-panel flow (single Stop-and-check click, pack JA, own inline WAV decode: adjudicated out), App.test.tsx a request-builder unit test, product components only render the labels. FOLD: harness.tsx gains expectGuidedSpeakingCard(app, speaking, sentence) + expectRecordedDictationCheck(app, engine, speaking, sentence), bodies moved VERBATIM parametrized ONLY on the journey's own sentence constant (pack pin stays RU as measured); both journeys consume with no local copies (wavFacts import dropped). expect( census: ru 35->23, upper 42->30, harness 8->20, journeys tree 549->537 (-12 = the duplicated copy written once). Gates (FE lane, gates.sh before/after2 at code tree): vitest 88 files/775 tests identical before AND after, tsc 0, eslint 0 (3 files JSON-lint-proof), prettier 0 (one token-identical reflow of the hoisted labels map at shallower indent), both capture-harness builds 0; validate_handoff PASSED. Negative controls in a detached scratch worktree 3/3 (clean + probe A card-shape h2 pin + probe B dictation target pin + probe C no-Check absence pin): every shared pin reddens BOTH journeys and probe B fails on each journey's OWN sentence (ru.sent.b2.j3 vs ru.sent.a2.j1) - the parameter is honest, not a loosened shared string. No new actionable residual.",
+      "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-20/gates.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-20/measurement.md",
+        "state/notes/ARCH-HOTSPOT-2026-12-20.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-20T03:34:24-07:00"
+  "updated_at": "2026-12-20T16:38:56-07:00"
 }
