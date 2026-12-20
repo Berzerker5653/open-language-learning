@@ -1,0 +1,69 @@
+REVIEW-SPLIT-RUST-LIBRS-001-K verification log 2026-12-20T09:45:03-07:00 MST
+inputs extracted by: git show ee56ba16:<lib,pathview> + git show 43682d6b:<lib,warm_moments,pathview> (ledger-close tree == code tree under apps/)
+
+=== 1) reviewer proof clean run: review_verify_k.py (lexer/token-stream + difflib opcode/pinned-window/residue family) ===
+[ok] wc -l: lib 22397 -> 22354, module 65
+[ok] range arithmetic: 22397 - 45 + 2 = 22354
+[ok] difflib deletion is ONE contiguous 45-line block at base L1796-1840
+[ok] glue insertion head L34: 'mod warm_moments;'
+[ok] glue insertion head L47: 'pub(crate) use warm_moments::*;'
+[ok] opcode coverage: 22352 equal lines = base 22397 - 45 (full coverage)
+[ok] window pinned to banner: difflib L1796-1840 vs banner-pinned L1798-1842 (slid 2 lines, slid-off chunks byte-identical ['}', ''] == ['}', '']; reconstruction below uses the PINNED window)
+[ok] reconstruction: head - 2 glue == base - window, byte-exact (22352 lines)
+[ok] glue sorted in head: mod ...verify < warm_moments < world...
+[ok] neighbors intact: blank above window; next banner names PATH-WHATSNEXT-001
+[ok] module banner block byte-identical to base banner block (11 lines)
+[ok] module preamble: exactly 13-line doc + the 3 sanctioned imports, nothing else
+[ok] ^(?:pub\(crate\) )?fn learning_facts_at\(: token streams EQUAL modulo exactly 1 pub(crate) group(s) (134->stripped 129 == base 129), +1 rustfmt vertical-list trailing comma(s) normalized
+[ok] ^(?:pub\(crate\) )?async fn learning_facts\(: token streams EQUAL modulo exactly 1 pub(crate) group(s) (61->stripped 57 == base 57)
+[ok] ^(?:pub\(crate\) )?struct LearningFactsView \{: token streams EQUAL modulo exactly 3 pub(crate) group(s) (35->stripped 23 == base 23)
+[ok] pair (visibility, slice-A/D precedent): 'struct LearningFactsView {' -> 'pub(crate) struct LearningFactsView {'
+[ok] pair (visibility, slice-A/D precedent): 'days_active: u32,' -> 'pub(crate) days_active: u32,'
+[ok] pair (visibility, slice-A/D precedent): 'units_done: u32,' -> 'pub(crate) units_done: u32,'
+[ok] learning_facts block 1:1 line-for-line (6 lines); single prefixed line: 'pub(crate) async fn learning_facts(profile_id: String) -> Result<LearningFactsView, String> {'
+[ok] re-wrap cluster: 1 base signature line -> 4 module lines (shape: head, 2 params, tail)
+[ok] measured widths: base sig 90 <= 100, prefixed 101 > 100 -> rustfmt split
+[ok] UNWRAP: prefix-stripped 4-line cluster rejoins to PREFIX + base signature byte-exactly
+[ok] learning_facts_at body byte-identical (18 lines)
+[ok] prefixed module line L32: 'pub(crate) struct LearningFactsView {'
+[ok] prefixed module line L33: 'pub(crate) days_active: u32,'
+[ok] prefixed module line L34: 'pub(crate) units_done: u32,'
+[ok] prefixed module line L37: 'pub(crate) fn learning_facts_at('
+[ok] prefixed module line L61: 'pub(crate) async fn learning_facts(profile_id: String) -> Result<Learn'
+[ok] lts_command_table! region byte-identical (base L9282-9398 -> head L9239-9355)
+[ok] learning_facts registered ONCE in the definition list at head L9257 (base L9300)
+[ok] zero declarations of learning_facts* remain in head lib.rs
+[ok] zero declarations of LearningFactsView remain in head lib.rs
+[ok] deleted range carries ZERO #[test]/cfg(test) lines (no tests moved)
+[ok] #[test] count invariant base->head: 197
+[ok] tests mod intact at head L9492 with use super::* at L9493
+[ok] consumption: learning_facts_at call stay-side at head [14763, 14827, 14860, 14885] (measured base [14806, 14870, 14903, 14928] shifted -43; contract-cited EXACT)
+[ok] consumption: days_active field read stay-side at head [14764, 14828, 14862, 14895] (measured base [14807, 14871, 14905, 14938] shifted -43; contract cites [14808, 14871, 14905, 14930] - MEASURED base is [14807, 14871, 14905, 14938] (citation imprecision, see OBS-1))
+[ok] consumption: units_done field read stay-side at head [14765, 14861, 14891] (measured base [14808, 14904, 14934] shifted -43; contract cites [14809, 14904, 14931] - MEASURED base is [14808, 14904, 14934] (citation imprecision, see OBS-1))
+[ok] pathview.rs byte-identical base->head (399 lines) - ZERO stay-side change
+[ok] pathview L121: pub(crate) fn unit_path_at declared (settled since slice E)
+[ok] crate-root glob live at head lib.rs L42 (base L41)
+[ok] call site unchanged base section -> module
+
+RESULT: PASS=42 FAIL=0 - PURE MOVE PROVEN (reviewer proof)
+EXIT=0
+
+=== 2) negative controls on the reviewer runner (tampered copies in scratch only) ===
+NC1 over-prefix (double pub(crate) on learning_facts decl):            exit=1 (want 1)
+NC2 missing sanctioned prefix (struct decl loses pub(crate)):          exit=1 (want 1)
+NC3 stay-side line added inside pathview.rs:                            exit=1 (want 1)
+NC4 body-tamper string literal (capstone->capstons):                   exit=1 (want 1)
+NC5 re-wrap collapse (4-line signature joined >100 chars):             exit=1 (want 1)
+NC6 out-of-scope head edit (mod util; -> mod utilx;):                  exit=1 (want 1)
+
+=== 3) lane proof re-run: verify_pure_move_k.py copied as verify_lane_k_repro.py, REPO repointed to DETACHED worktree at 43682d6b, run ee56ba16 ===
+EXIT=0 (0 == pure move proven)
+[ok] block BYTE-IDENTICAL to banked slice-k.log
+
+=== 4) independent cargo fmt --all --check at pinned worktree 43682d6b ===
+EXIT=0 (zero diff)
+
+=== 5) banked-log re-aggregation (reviewer-side counts) ===
+test-workspace-slice-k.log: 70 result lines; 681 passed / 0 failed / 3 ignored; FAILED markers: 0; WORKSPACE_EXIT=0 present: 1
+test-serve-walk-slice-k.log: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 321 filtered out; finished in 0.82s; SERVE_WALK_EXIT=0 present: 1
+slice-k-negative-controls.txt: NC detections 3/3; BASELINE_EXIT=0 x1; RESTORE_EXIT=0 x1
