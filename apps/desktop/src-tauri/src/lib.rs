@@ -31,6 +31,7 @@ mod speech_models;
 mod stats;
 mod util;
 mod verify;
+mod warm_moments;
 mod world;
 mod writing;
 pub(crate) use capstone::*;
@@ -43,6 +44,7 @@ pub(crate) use settings::*;
 pub(crate) use speech_models::*;
 pub(crate) use stats::*;
 pub(crate) use util::{dimension_kebab, fnv1a, now_secs, rfc3339_utc};
+pub(crate) use warm_moments::*;
 pub(crate) use world::*;
 pub(crate) use writing::*;
 
@@ -1793,51 +1795,6 @@ fn home_state(profile_id: String) -> Result<HomeState, String> {
         plan,
         next_goal,
     })
-}
-
-// ---------------------------------------------------------------------------
-// WARM-MOMENTS-001 (ADR-0002 amendment, calm-but-warm): the gentle-facts
-// wire. Two durable counts, engine-owned like every other number the UI
-// renders: `days_active` is DISTINCT calendar dates holding graded evidence
-// (arithmetic over recorded history — no adjacency, no reset, so it is a
-// memory, not a streak), and `units_done` counts done path nodes that are
-// NOT capstone checkpoints (a checkpoint is a checkpoint, never a unit —
-// the section counter's honesty rule). `time learned` is deliberately NOT
-// wired: per-session wall time is never persisted, and an estimate would
-// invent a number the engine cannot support.
-// ---------------------------------------------------------------------------
-
-#[derive(Serialize, PartialEq, Debug)]
-struct LearningFactsView {
-    days_active: u32,
-    units_done: u32,
-}
-
-fn learning_facts_at(data: &Path, profile_id: &str) -> Result<LearningFactsView, String> {
-    let store = lts_storage::Store::open(data.join("profiles.db")).map_err(|e| e.to_string())?;
-    // The canonical RFC 3339 UTC shape the storage write boundary enforces
-    // makes the leading YYYY-MM-DD the honest day key (same key the
-    // activity calendar already groups on). A very old `since` = "all
-    // history"; these counts never look forward or reset.
-    let days_active = store
-        .evidence_event_days(profile_id, "0000-01-01T00:00:00Z")
-        .map_err(|e| e.to_string())?
-        .len() as u32;
-    let units_done = unit_path_at(data, profile_id)?
-        .iter()
-        .filter(|n| n.done && n.kind != "capstone")
-        .count() as u32;
-    Ok(LearningFactsView {
-        days_active,
-        units_done,
-    })
-}
-
-#[tauri::command]
-async fn learning_facts(profile_id: String) -> Result<LearningFactsView, String> {
-    tauri::async_runtime::spawn_blocking(move || learning_facts_at(&data_dir(), &profile_id))
-        .await
-        .map_err(|e| format!("learning-facts failed: {e}"))?
 }
 
 // ---------------------------------------------------------------------------
