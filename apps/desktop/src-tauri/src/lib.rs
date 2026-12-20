@@ -27,6 +27,7 @@ mod pathview;
 mod progress;
 mod scenarios;
 mod settings;
+mod speech_models;
 mod stats;
 mod util;
 mod verify;
@@ -39,6 +40,7 @@ pub(crate) use onboarding::*;
 pub(crate) use packdata::{PackGoal, PackGoals, PackPrereq, parse_dimension, parse_state};
 pub(crate) use pathview::*;
 pub(crate) use settings::*;
+pub(crate) use speech_models::*;
 pub(crate) use stats::*;
 pub(crate) use util::{dimension_kebab, fnv1a, now_secs, rfc3339_utc};
 pub(crate) use world::*;
@@ -8640,70 +8642,6 @@ fn listening_audio_at(
     // addressed by content id (manifest + wav, ADR-0016); with no synthesis
     // fallback (ADR-0024) a missing recording is an honest miss.
     speech_audio_at(data, pack_id, content_id)
-}
-
-// ---------------------------------------------------------------------------
-// SPEECH-003: model manager (versioned, checksummed, licensed, removable)
-// ---------------------------------------------------------------------------
-
-/// Catalog + install status. The base app ships zero models; speech
-/// features report `missing` and stay recoverable (docs/05).
-#[tauri::command]
-async fn available_models() -> Vec<models::ModelStatus> {
-    match tauri::async_runtime::spawn_blocking(|| models::model_status(&data_dir())).await {
-        Ok(v) => v,
-        Err(e) => {
-            eprintln!("available_models failed: {e}");
-            Vec::new()
-        }
-    }
-}
-
-/// Resolve a catalog id and install it, reporting each stage. Split from the
-/// command so the rejection path is testable without a webview.
-fn install_model_at(
-    data: &Path,
-    model_id: &str,
-    report: impl FnMut(&progress::Progress),
-) -> Result<models::InstalledRecord, String> {
-    let entry = models::load_catalog_at(data)
-        .models
-        .into_iter()
-        .find(|m| m.id == model_id)
-        .ok_or("unknown model id")?;
-    models::install_model_files_report(
-        data,
-        &entry,
-        &rfc3339_utc(now_secs()),
-        models::stream_download,
-        report,
-    )
-}
-
-#[tauri::command]
-async fn install_model(
-    model_id: String,
-    app: tauri::AppHandle,
-) -> Result<models::InstalledRecord, String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        install_model_at(&data_dir(), &model_id, progress::reporter(&app))
-    })
-    .await
-    .map_err(|e| format!("install-model failed: {e}"))?
-}
-
-#[tauri::command]
-async fn delete_model(model_id: String) -> Result<(), String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        let entry = models::load_catalog_at(&data_dir())
-            .models
-            .into_iter()
-            .find(|m| m.id == model_id)
-            .ok_or("unknown model id")?;
-        models::delete_model(&data_dir(), &entry)
-    })
-    .await
-    .map_err(|e| format!("delete-model failed: {e}"))?
 }
 
 // ---------------------------------------------------------------------------
