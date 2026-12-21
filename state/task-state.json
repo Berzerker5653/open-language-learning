@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-20",
-  "active_task": null,
+  "active_task": "UX-MYWORDS-METER-DAY0-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5834,10 +5834,10 @@
       ]
     },
     "UX-MYWORDS-METER-DAY0-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "in_progress",
+      "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "READY 2026-12-21 (board t_2a3d7a65). Adversarial UX sweep 2026-12-21 defect (finding #3): the Today status-line My Words meter announces '0 forms confirmed' on day one (zero is pure noise to a brand-new profile) and '1 forms confirmed' at one (wrong plural). Fix per the established pattern, not an invented one: abstain the whole meter span at zero (WARM-MOMENTS-001 zero-days clause on the same line + this meter's own abstain-on-pending rule + the TODAY-SLIM-001 'zero signal' Worlds posture), grammatical noun agreement at one, and the ACCUMULATION-METERS-001 plural vocabulary phrase 'forms confirmed' untouched. Parent UX-RUNON-NEXTGOAL-001 (closed) serialized home.tsx+home.test.tsx ownership to this card - its {\" \"} at the next-goal paragraph is load-bearing and out of this card's touch."
+      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_2a3d7a65, base fb4effcd, card-first 793ff6d5). Adversarial UX sweep 2026-12-21 defect (finding #3): the Today status-line My Words meter announces '0 forms confirmed' on day one (zero is pure noise to a brand-new profile) and '1 forms confirmed' at one (wrong plural). Fix per the established pattern, not an invented one: abstain the whole meter span at zero (WARM-MOMENTS-001 zero-days clause on the same line + this meter's own abstain-on-pending rule + the TODAY-SLIM-001 'zero signal' Worlds posture), grammatical noun agreement at one, and the ACCUMULATION-METERS-001 plural vocabulary phrase 'forms confirmed' untouched. Parent UX-RUNON-NEXTGOAL-001 (closed) serialized home.tsx+home.test.tsx ownership to this card - its {\" \"} at the next-goal paragraph is load-bearing and out of this card's touch."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
