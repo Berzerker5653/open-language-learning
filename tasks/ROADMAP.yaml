@@ -6484,6 +6484,21 @@ tasks:
   - "lane-tier FE gates green at the code tree - full vitest with before/after Test Files and Tests counts, tsc --noEmit, eslint --max-warnings 0 and prettier --check on the touched files, and the two vite capture-harness builds - logged to state/evidence/ARCH-HOTSPOT-2026-12-20/gates.log"
   - "the ledger closes - task-state done entry naming the evidence dir, KANBAN row closed, ledger and code as separate commits"
   required_for_desktop_1_0: false
+- id: UX-MYWORDS-ENTER-SUBMIT-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "My Words add form: Enter in the required field with a valid non-blank word is a dead key - nothing saves and nothing reacts (the button works and the blank press hints, so the valid press reads as a broken app)"
+  dependencies: []
+  read_first:
+  - state/notes/UX-MYWORDS-ENTER-SUBMIT-001.md
+  - state/notes/UX-ADDFORM-FEEDBACK-001.md
+  acceptance:
+  - "Enter in an add-form field with a non-blank required value runs the same save path as the Add to my words button, pinned by a words test asserting the save ran exactly once"
+  - "an Enter that only confirms an OS-IME composition (isComposing) and an Enter the in-app kana layer already consumed to commit a pending syllable (preventDefault) never submit - half-typed words stay in the field and journeys/kana-kbd stays green"
+  - "Enter with a blank required value keeps the existing inline missing-field hint behavior unchanged (the UX-ADDFORM-FEEDBACK-001 pins stay green)"
+  - "lane-tier FE gates green at the code tree - tsc --noEmit, full vitest, eslint --max-warnings 0 and prettier --check on the touched files - logged to state/evidence/UX-MYWORDS-ENTER-SUBMIT-001/gates.log"
+  - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -6835,4 +6850,5 @@ execution_scope:
   - FIX-DICT-PRON-BTNROW-DEDUPE-001
   - FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   - ARCH-HOTSPOT-2026-12-20
+  - UX-MYWORDS-ENTER-SUBMIT-001
   public_publication_authorized: false

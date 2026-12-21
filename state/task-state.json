@@ -5802,6 +5802,15 @@
         "state/evidence/ARCH-HOTSPOT-2026-12-20/measurement.md",
         "state/notes/ARCH-HOTSPOT-2026-12-20.md"
       ]
+    },
+    "UX-MYWORDS-ENTER-SUBMIT-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-21",
+      "notes": "Opened 2026-12-21 from the adversarial UX sweep (board t_1989bab8). Enter in the My Words required field with a valid non-blank word is a dead key (words.tsx form onKeyDown has only the blank-field hint branch, no submit). Fix shape + IME/composition/kana-layer guard contract in state/notes/UX-MYWORDS-ENTER-SUBMIT-001.md.",
+      "evidence": [
+        "state/notes/UX-MYWORDS-ENTER-SUBMIT-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
