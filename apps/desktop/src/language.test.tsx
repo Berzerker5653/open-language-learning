@@ -401,7 +401,10 @@ describe("language panel", () => {
         message: "install cancelled",
       },
     });
-    expect(html).toContain("Install of community.example.esperanto was cancelled.");
+    expect(html).toContain("Install of Esperanto Community Pack was cancelled.");
+    // UX-WIREID-PACK-BANNERS-001: the banner names the pack by its human
+    // display name; the raw wire id never reaches the learner surface.
+    expect(html).not.toContain("community.example.esperanto");
     expect(html).toContain("Nothing was installed");
     // The engine keeps the bytes it already downloaded, so the copy says the
     // retry continues — and no longer claims a resume that did not exist.
@@ -421,8 +424,88 @@ describe("language panel", () => {
       },
     });
     expect(html).toContain('role="alert"');
+    // UX-WIREID-PACK-BANNERS-001: human display name, never the raw wire id.
+    expect(html).toContain(
+      "Installing Esperanto Community Pack failed: archive checksum does not match catalog entry",
+    );
+    expect(html).not.toContain("community.example.esperanto");
     expect(html).toContain("archive checksum does not match catalog entry");
     expect(html).toContain("Try again");
+  });
+
+  it("names both install banners by the human pack name, never the raw wire id (UX-WIREID-PACK-BANNERS-001)", () => {
+    // The sweep walked the RU pack: the id is machine plumbing and a learner
+    // reads an inverted-domain string as an error. A cancelled install
+    // resolves the name from the INSTALLED entry...
+    const cancelled = render({
+      outcome: {
+        kind: "cancelled",
+        pack_id: "org.openlanguage.ja-demo",
+        message: "install cancelled",
+      },
+    });
+    expect(cancelled).toContain("Install of Japanese (demo lexicon) was cancelled.");
+    expect(cancelled).not.toMatch(/org\.openlanguage\./);
+    // ...and a failed download that never reached the store resolves from the
+    // catalog alone, with nothing installed.
+    const failed = render({
+      installed: [],
+      activeIds: [],
+      outcome: {
+        kind: "failed",
+        pack_id: "community.example.esperanto",
+        message: "archive checksum does not match catalog entry",
+      },
+    });
+    expect(failed).toContain(
+      "Installing Esperanto Community Pack failed: archive checksum does not match catalog entry",
+    );
+    expect(failed).not.toContain("community.example.esperanto");
+  });
+
+  it("falls back to plain copy when no list knows the pack id (UX-WIREID-PACK-BANNERS-001)", () => {
+    const unknown = "org.openlanguage.ru-ru.reference";
+    const cancelled = render({
+      outcome: { kind: "cancelled", pack_id: unknown, message: "install cancelled" },
+    });
+    expect(cancelled).toContain("The install was cancelled.");
+    expect(cancelled).toContain("Nothing was installed");
+    expect(cancelled).not.toContain(unknown);
+    const failed = render({
+      outcome: { kind: "failed", pack_id: unknown, message: "checksum mismatch" },
+    });
+    expect(failed).toContain("Installing the pack failed: checksum mismatch");
+    expect(failed).not.toContain(unknown);
+    // A receipt for an id neither list knows names no pack at all — still
+    // never the raw id.
+    const receipt = render({
+      receipt: {
+        pack_id: unknown,
+        version: "0.5.7",
+        source_url: "https://example.invalid/pack.lpk",
+        source_host: "example.invalid",
+        sha256: "b".repeat(64),
+        size_bytes: 1_000_000,
+        capabilities: [],
+      },
+    });
+    expect(receipt).toContain("Installed v0.5.7 — this is what was verified.");
+    expect(receipt).not.toContain(unknown);
+  });
+
+  it("names the claims landmark by the human pack name, never the wire id (UX-WIREID-PACK-BANNERS-001)", () => {
+    const html = render({ claims: allUnreviewedClaims });
+    expect(html).toContain('aria-label="Content claims for Japanese (demo lexicon)"');
+    // The whole rendered surface carries no wire id anywhere, prose or a11y.
+    expect(html).not.toMatch(/org\.openlanguage\./);
+    // A claims pack no list knows gets a name-free landmark, still no id.
+    const orphan = allUnreviewedClaims.map((c) => ({
+      ...c,
+      pack_id: "org.openlanguage.ru-ru.reference",
+    }));
+    const orphanHtml = render({ claims: orphan });
+    expect(orphanHtml).toContain('aria-label="Content claims for this pack"');
+    expect(orphanHtml).not.toMatch(/org\.openlanguage\./);
   });
 
   it("ends a successful install with a receipt naming version, source, sha and declared capabilities", () => {
@@ -437,7 +520,11 @@ describe("language panel", () => {
         capabilities: ["reading", "writing"],
       },
     });
-    expect(html).toContain("community.example.esperanto");
+    // UX-WIREID-PACK-BANNERS-001: the receipt names the pack by its human
+    // display name (a measured same-kind sibling of the banner leaks - the
+    // raw wire id used as the pack's name, folded by the card's same-kind rule).
+    expect(html).toContain("Installed <strong>Esperanto Community Pack</strong> v2.2.0");
+    expect(html).not.toContain("community.example.esperanto");
     expect(html).toContain("v2.2.0");
     expect(html).toContain("github.com");
     expect(html).toContain("https://github.com/example/eo/releases/download/v2.2.0/eo.lpk");

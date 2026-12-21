@@ -176,6 +176,25 @@ export interface LanguagePanelProps {
 
 const CANCELLABLE_STAGES = ["fetch", "verify", "install"];
 
+/// UX-WIREID-PACK-BANNERS-001: a pack's human display name, resolved from the
+/// installed packs first and the catalog second; null when neither list knows
+/// the id. The raw wire id (an inverted-domain string like
+/// `org.openlanguage.ru-ru.reference`) is a machine identifier — it must never
+/// stand in for the pack's name in learner-facing prose or the a11y tree,
+/// because a learner has no idea what it means. Callers fall back to plain
+/// copy on null.
+export function packDisplayName(
+  packId: string,
+  installed: { pack_id: string; display_name: string }[],
+  catalog: { pack_id: string; display_name: string }[],
+): string | null {
+  return (
+    installed.find((i) => i.pack_id === packId)?.display_name ??
+    catalog.find((c) => c.pack_id === packId)?.display_name ??
+    null
+  );
+}
+
 /// Plain-language names for the manifest `capabilities` keys
 /// (`schemas/language-pack-manifest.schema.json`). An unknown key still
 /// renders verbatim — the receipt must not silently drop what a pack declares.
@@ -272,6 +291,11 @@ export async function readFileB64(file: File): Promise<string> {
 export function LanguagePanel(p: LanguagePanelProps) {
   const outcome = p.outcome ?? null;
   const receipt = p.receipt ?? null;
+  // UX-WIREID-PACK-BANNERS-001: name these one-shot surfaces by the pack's
+  // human display name; null (unknown id) falls back to plain copy, never
+  // the raw wire id.
+  const outcomeName = outcome ? packDisplayName(outcome.pack_id, p.installed, p.catalog) : null;
+  const receiptName = receipt ? packDisplayName(receipt.pack_id, p.installed, p.catalog) : null;
   return (
     <section aria-label="Language packs">
       <h1>Language packs</h1>
@@ -310,9 +334,15 @@ export function LanguagePanel(p: LanguagePanelProps) {
             {outcome.kind === "cancelled"
               ? // Honest about what a retry costs: the bytes already
                 // downloaded stay on disk, so installing again continues the
-                // transfer instead of starting it over.
-                `Install of ${outcome.pack_id} was cancelled. Nothing was installed, and installing again continues the download where it stopped.`
-              : `Installing ${outcome.pack_id} failed: ${outcome.message}`}
+                // transfer instead of starting it over. The pack is named by
+                // its human display name (UX-WIREID-PACK-BANNERS-001); an id
+                // neither list knows gets plain copy.
+                outcomeName
+                ? `Install of ${outcomeName} was cancelled. Nothing was installed, and installing again continues the download where it stopped.`
+                : "The install was cancelled. Nothing was installed, and installing again continues the download where it stopped."
+              : outcomeName
+                ? `Installing ${outcomeName} failed: ${outcome.message}`
+                : `Installing the pack failed: ${outcome.message}`}
           </p>
           <button
             type="button"
@@ -329,8 +359,15 @@ export function LanguagePanel(p: LanguagePanelProps) {
         // the pack's own manifest says it covers.
         <section aria-label="Install receipt" className="receipt">
           <p role="status">
-            Installed <strong>{receipt.pack_id}</strong> v{receipt.version} — this is what was
-            verified.
+            {receiptName ? (
+              <>
+                Installed <strong>{receiptName}</strong> v{receipt.version} — this is what was
+                verified.
+              </>
+            ) : (
+              // An id neither list knows gets plain copy (UX-WIREID-PACK-BANNERS-001).
+              <>Installed v{receipt.version} — this is what was verified.</>
+            )}
           </p>
           <ul className="meta-list">
             <li>downloaded from: {receipt.source_host}</li>
@@ -380,102 +417,113 @@ export function LanguagePanel(p: LanguagePanelProps) {
         </ul>
       )}
 
-      {p.claims?.map((c) => (
-        <div key={c.pack_id} className="claims" aria-label={`Content claims for ${c.pack_id}`}>
-          <h3>What this pack claims ({c.version})</h3>
-          {/* SETTINGS-COLLAPSE-001: the counts are this block's scannable
+      {p.claims?.map((c) => {
+        // UX-WIREID-PACK-BANNERS-001: the landmark's a11y name is the human
+        // display name; the raw wire id never enters the accessibility tree.
+        const claimsName = packDisplayName(c.pack_id, p.installed, p.catalog);
+        return (
+          <div
+            key={c.pack_id}
+            className="claims"
+            aria-label={
+              claimsName ? `Content claims for ${claimsName}` : "Content claims for this pack"
+            }
+          >
+            <h3>What this pack claims ({c.version})</h3>
+            {/* SETTINGS-COLLAPSE-001: the counts are this block's scannable
               payload, so they stay on the surface; the posture caveat, the
               review tally, and the sources/licenses prose fold behind the
               Settings page's existing native <details class="prose-note">
               disclosures, default-closed. Folding hides length, never
               information: each block's full prose stays verbatim in the DOM
               inside its expander (docs/18 mirror unaffected). */}
-          <ul className="meta-list">
-            <li>{c.counts.units} curriculum units</li>
-            <li>{c.counts.goals} communicative goals</li>
-            <li>{c.counts.assessments} assessment definitions</li>
-            <li>{c.counts.lexicon} lexicon entries</li>
-            <li>{c.counts.sentences} example sentences</li>
-            <li>{c.counts.grammar} grammar concepts</li>
-            <li>{c.counts.orthography} writing-system symbols</li>
-            {/* COPY-POLISH-001: a known-zero kanji count is noise on packs
+            <ul className="meta-list">
+              <li>{c.counts.units} curriculum units</li>
+              <li>{c.counts.goals} communicative goals</li>
+              <li>{c.counts.assessments} assessment definitions</li>
+              <li>{c.counts.lexicon} lexicon entries</li>
+              <li>{c.counts.sentences} example sentences</li>
+              <li>{c.counts.grammar} grammar concepts</li>
+              <li>{c.counts.orthography} writing-system symbols</li>
+              {/* COPY-POLISH-001: a known-zero kanji count is noise on packs
                 that have no writing system of that kind (RU shows "0 kanji
                 entries"). Only a KNOWN zero hides the row — an unknown
                 count (null/undefined) still renders, so a failed probe can
                 never silently delete a stat. */}
-            {c.counts.kanji !== 0 && <li>{c.counts.kanji} kanji entries</li>}
-            <li>{c.counts.phonological_contrasts} sound contrasts</li>
-            <li>{c.counts.stories} reading stories</li>
-          </ul>
-          <details className="prose-note">
-            <summary>
-              The pack states these counts itself — they never change what the app does with the
-              pack.
-            </summary>
-            <p>
-              <small>
-                These numbers are read from the pack&apos;s own files — they are the pack&apos;s
-                claims, not our verification.{" "}
-                {`What the app does with the pack stays “${c.trust_state}” regardless of these counts.`}
-              </small>
-            </p>
-          </details>
-          {c.postures.length > 0 && (
+              {c.counts.kanji !== 0 && <li>{c.counts.kanji} kanji entries</li>}
+              <li>{c.counts.phonological_contrasts} sound contrasts</li>
+              <li>{c.counts.stories} reading stories</li>
+            </ul>
             <details className="prose-note">
-              <summary>How reviewed the pack says its own content is.</summary>
-              <ul className="meta-list">
-                {c.postures.map((r) => (
-                  <li key={`${r.kind}:${r.posture}`} className="posture-row">
-                    {/* COPY-POLISH-001: label + value layout, never run-on
-                        "kind: count" prose. */}
-                    <span className="posture-label">{r.kind}</span>
-                    <span className="posture-value">
-                      {`${r.count} ${POSTURE_LABELS[r.posture] ?? r.posture}`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-          <details className="prose-note">
-            <summary>Stated sources and licenses, as the pack reports them.</summary>
-            {c.provenance.length === 0 ? (
-              <p className="empty">
-                This pack declares no sources — its shipped content carries no attribution.
+              <summary>
+                The pack states these counts itself — they never change what the app does with the
+                pack.
+              </summary>
+              <p>
+                <small>
+                  These numbers are read from the pack&apos;s own files — they are the pack&apos;s
+                  claims, not our verification.{" "}
+                  {`What the app does with the pack stays “${c.trust_state}” regardless of these counts.`}
+                </small>
               </p>
-            ) : (
-              <ul className="meta-list">
-                {c.provenance.map((s) => (
-                  <li key={s.id} data-content-hash={s.content_hash || undefined}>
-                    {s.attribution_text || s.title}
-                    {s.license && !s.license_text_url ? ` — ${s.license}` : ""}
-                    {s.license_text_url ? (
-                      <>
-                        {" — "}
-                        <a href={s.license_text_url}>
-                          {s.license ? `${s.license} license text` : "license text"}
-                        </a>
-                      </>
-                    ) : s.url ? (
-                      <>
-                        {" — "}
-                        <a href={s.url}>source</a>
-                      </>
-                    ) : null}
-                    {s.access ? ` (${s.access})` : ""}
-                    {s.access_notes ? <span className="meta"> · {s.access_notes}</span> : null}
-                    {s.retrieved ? <span className="meta"> retrieved {s.retrieved}</span> : null}
-                  </li>
-                ))}
-              </ul>
+            </details>
+            {c.postures.length > 0 && (
+              <details className="prose-note">
+                <summary>How reviewed the pack says its own content is.</summary>
+                <ul className="meta-list">
+                  {c.postures.map((r) => (
+                    <li key={`${r.kind}:${r.posture}`} className="posture-row">
+                      {/* COPY-POLISH-001: label + value layout, never run-on
+                        "kind: count" prose. */}
+                      <span className="posture-label">{r.kind}</span>
+                      <span className="posture-value">
+                        {`${r.count} ${POSTURE_LABELS[r.posture] ?? r.posture}`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             )}
-            <p className="meta">
-              The complete pack-level notice list ships in{" "}
-              <code>third-party/notices/NOTICE.md</code>.
-            </p>
-          </details>
-        </div>
-      ))}
+            <details className="prose-note">
+              <summary>Stated sources and licenses, as the pack reports them.</summary>
+              {c.provenance.length === 0 ? (
+                <p className="empty">
+                  This pack declares no sources — its shipped content carries no attribution.
+                </p>
+              ) : (
+                <ul className="meta-list">
+                  {c.provenance.map((s) => (
+                    <li key={s.id} data-content-hash={s.content_hash || undefined}>
+                      {s.attribution_text || s.title}
+                      {s.license && !s.license_text_url ? ` — ${s.license}` : ""}
+                      {s.license_text_url ? (
+                        <>
+                          {" — "}
+                          <a href={s.license_text_url}>
+                            {s.license ? `${s.license} license text` : "license text"}
+                          </a>
+                        </>
+                      ) : s.url ? (
+                        <>
+                          {" — "}
+                          <a href={s.url}>source</a>
+                        </>
+                      ) : null}
+                      {s.access ? ` (${s.access})` : ""}
+                      {s.access_notes ? <span className="meta"> · {s.access_notes}</span> : null}
+                      {s.retrieved ? <span className="meta"> retrieved {s.retrieved}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="meta">
+                The complete pack-level notice list ships in{" "}
+                <code>third-party/notices/NOTICE.md</code>.
+              </p>
+            </details>
+          </div>
+        );
+      })}
 
       <h2>Display settings</h2>
       <div role="group" aria-label="Stress-mark visibility">
