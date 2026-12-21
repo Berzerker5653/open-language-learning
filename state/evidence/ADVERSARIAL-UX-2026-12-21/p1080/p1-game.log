@@ -1,0 +1,170 @@
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+** (lts-desktop:458948): CRITICAL **: 01:53:59.332: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:53:59.333: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:00.480: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:00.481: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:01.560: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:01.560: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:04.676: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:04.678: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:05.761: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:05.761: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:06.690: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:06.690: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:07.826: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:07.827: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:08.755: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:08.756: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:09.784: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:09.785: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:10.718: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:10.719: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:12.747: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:12.747: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:14.773: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:14.774: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:16.799: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:16.799: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:18.824: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:18.824: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:20.850: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:20.851: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:21.884: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:21.884: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:22.711: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:22.711: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:23.640: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:23.641: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:24.567: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:24.567: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:25.482: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:25.483: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:26.600: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:26.600: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:27.513: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:27.514: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:28.526: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:28.527: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:29.448: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:29.448: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:30.492: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:30.493: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:31.432: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:31.434: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:35.419: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:35.420: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:36.353: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:36.353: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:37.383: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:37.383: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:44.329: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:44.329: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:45.247: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:45.248: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:46.265: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:46.265: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:50.219: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:50.220: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:51.162: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:51.162: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:58.188: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:58.189: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:59.213: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:54:59.213: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:02.647: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:02.648: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:06.688: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:06.690: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:07.633: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:07.634: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:12.581: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:12.582: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:26.695: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:26.695: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:27.621: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (lts-desktop:458948): CRITICAL **: 01:55:27.621: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed

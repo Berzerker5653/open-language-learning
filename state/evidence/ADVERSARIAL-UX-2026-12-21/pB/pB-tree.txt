@@ -1,0 +1,745 @@
+
+===== 02:01:58 welcomeback =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Onboarding
+heading	focusable,focused,sensitive	Welcome back
+paragraph	sensitive @(493,169 700x25)	These profiles live on this device. Pick one to continue.
+panel	sensitive	Profiles
+unknown	sensitive @(510,268 38x27)	Alex
+button	focusable,sensitive @(510,410 105x45)	Continue Alex
+button	focusable,sensitive @(623,410 73x45)	Hide
+button	focusable,sensitive @(493,503 191x45)	Create a new profile
+
+===== 02:01:59 welcomeback =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Onboarding
+heading	focusable,focused,sensitive	Welcome back
+paragraph	sensitive @(493,169 700x25)	These profiles live on this device. Pick one to continue.
+panel	sensitive	Profiles
+unknown	sensitive @(510,268 38x27)	Alex
+button	focusable,sensitive @(510,410 105x45)	Continue Alex
+button	focusable,sensitive @(623,410 73x45)	Hide
+button	focusable,sensitive @(493,503 191x45)	Create a new profile
+
+===== 02:02:19 session =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	Lesson
+heading	focusable,focused,sensitive	Printed Cyrillic: А а, О о, М м, Т т
+paragraph	sensitive @(468,172 700x25)	Your first four printed letters: learn name and sound, recognize and write.
+paragraph	sensitive @(468,209 630x22)	Stage 2 of 3
+heading	sensitive	Meet something new
+paragraph	sensitive @(468,296 630x22)	You meet these first.
+list item	sensitive	А аsound a — name а Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+text	sensitive @(490,336 7x20)	• 
+paragraph	sensitive @(508,359 700x50)	Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+list item	sensitive	О оsound o — name о Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+text	sensitive @(490,423 7x20)	• 
+paragraph	sensitive @(508,446 700x50)	Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+list item	sensitive	М мsound m — name эм Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+text	sensitive @(490,510 7x20)	• 
+paragraph	sensitive @(508,533 700x50)	Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+list item	sensitive	Т тsound t — name тэ Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+text	sensitive @(490,597 7x20)	• 
+paragraph	sensitive @(508,620 700x50)	Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+heading	sensitive	On your own
+paragraph	sensitive @(468,735 630x22)	You recall these from memory.
+list item	sensitive	А а Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+text	sensitive @(490,775 7x20)	• 
+paragraph	sensitive @(508,798 700x50)	Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+list item	sensitive	О о Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+text	sensitive @(490,862 7x20)	• 
+paragraph	sensitive @(508,885 700x50)	Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+list item	sensitive	М м Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+text	sensitive @(490,949 7x20)	• 
+paragraph	sensitive @(508,972 700x50)	Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+list item	sensitive	Т т Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+text	sensitive @(490,1036 7x20)	• 
+paragraph	sensitive @(508,1059 700x50)	Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+heading	sensitive	With support
+paragraph	sensitive @(468,1174 630x22)	You write these yourself.
+list item	sensitive	sound a — name а Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+text	sensitive @(490,1214 7x20)	• 
+paragraph	sensitive @(508,1237 700x50)	Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+list item	sensitive	sound o — name о Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+text	sensitive @(490,1301 7x20)	• 
+paragraph	sensitive @(508,1324 700x50)	Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+list item	sensitive	sound m — name эм Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+text	sensitive @(490,1388 7x20)	• 
+paragraph	sensitive @(508,1411 700x50)	Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+list item	sensitive	sound t — name тэ Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+text	sensitive @(490,1475 7x20)	• 
+paragraph	sensitive @(508,1498 700x50)	Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+button	focusable,sensitive @(468,1564 152x44)	Start practicing
+button	focusable,sensitive @(1202,1642 128x45)	Pause session
+button	focusable,sensitive @(1337,1642 116x45)	Stop session
+
+===== 02:02:20 session =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	Lesson
+heading	focusable,focused,sensitive	Printed Cyrillic: А а, О о, М м, Т т
+paragraph	sensitive @(468,172 700x25)	Your first four printed letters: learn name and sound, recognize and write.
+paragraph	sensitive @(468,209 630x22)	Stage 2 of 3
+heading	sensitive	Meet something new
+paragraph	sensitive @(468,296 630x22)	You meet these first.
+list item	sensitive	А аsound a — name а Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+text	sensitive @(490,336 7x20)	• 
+paragraph	sensitive @(508,359 700x50)	Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+list item	sensitive	О оsound o — name о Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+text	sensitive @(490,423 7x20)	• 
+paragraph	sensitive @(508,446 700x50)	Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+list item	sensitive	М мsound m — name эм Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+text	sensitive @(490,510 7x20)	• 
+paragraph	sensitive @(508,533 700x50)	Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+list item	sensitive	Т тsound t — name тэ Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+text	sensitive @(490,597 7x20)	• 
+paragraph	sensitive @(508,620 700x50)	Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+heading	sensitive	On your own
+paragraph	sensitive @(468,735 630x22)	You recall these from memory.
+list item	sensitive	А а Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+text	sensitive @(490,775 7x20)	• 
+paragraph	sensitive @(508,798 700x50)	Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+list item	sensitive	О о Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+text	sensitive @(490,862 7x20)	• 
+paragraph	sensitive @(508,885 700x50)	Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+list item	sensitive	М м Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+text	sensitive @(490,949 7x20)	• 
+paragraph	sensitive @(508,972 700x50)	Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+list item	sensitive	Т т Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+text	sensitive @(490,1036 7x20)	• 
+paragraph	sensitive @(508,1059 700x50)	Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+heading	sensitive	With support
+paragraph	sensitive @(468,1174 630x22)	You write these yourself.
+list item	sensitive	sound a — name а Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+text	sensitive @(490,1214 7x20)	• 
+paragraph	sensitive @(508,1237 700x50)	Friendly letter: А looks like your A and sounds like the a in father. Recognize the rounded bowl and right stem.
+list item	sensitive	sound o — name о Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+text	sensitive @(490,1301 7x20)	• 
+paragraph	sensitive @(508,1324 700x50)	Friendly letter: О looks like your O and sounds like the o in more. A small closed oval, not a zero digit.
+list item	sensitive	sound m — name эм Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+text	sensitive @(490,1388 7x20)	• 
+paragraph	sensitive @(508,1411 700x50)	Friendly letter: М looks like your M and sounds like the m in man. A small upright М-shaped form.
+list item	sensitive	sound t — name тэ Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+text	sensitive @(490,1475 7x20)	• 
+paragraph	sensitive @(508,1498 700x50)	Friendly letter: Т looks like your T and sounds like the t in top. An upright printed Т-shaped form.
+button	focusable,sensitive @(468,1564 152x44)	Start practicing
+button	focusable,sensitive @(1202,1642 128x45)	Pause session
+button	focusable,sensitive @(1337,1642 116x45)	Stop session
+
+===== 02:02:36 afterescape =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+paragraph	sensitive @(468,129 630x22)	Stage 2 of 3
+button	focusable,sensitive @(468,163 208x44)	Show the lesson again
+landmark	sensitive	Practice
+heading	sensitive	Practice
+heading	focusable,focused,sensitive	Which one matches?
+paragraph	sensitive @(468,323 660x28)	а
+panel	sensitive	Choices
+button	focusable,sensitive @(468,367 984x56)	o
+button	focusable,sensitive @(468,432 984x57)	m
+button	focusable,sensitive @(468,498 984x57)	t
+button	focusable,sensitive @(468,563 984x57)	a
+section	sensitive @(468,635 984x45)	￼
+button	focusable,sensitive @(468,635 92x45)	Explain
+button	focusable,sensitive @(1202,714 128x45)	Pause session
+button	focusable,sensitive @(1337,714 116x45)	Stop session
+
+===== 02:02:37 afterescape =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	active,focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+paragraph	sensitive @(468,129 630x22)	Stage 2 of 3
+button	focusable,sensitive @(468,163 208x44)	Show the lesson again
+landmark	sensitive	Practice
+heading	sensitive	Practice
+heading	focusable,focused,sensitive	Which one matches?
+paragraph	sensitive @(468,323 660x28)	а
+panel	sensitive	Choices
+button	focusable,sensitive @(468,367 984x56)	o
+button	focusable,sensitive @(468,432 984x57)	m
+button	focusable,sensitive @(468,498 984x57)	t
+button	focusable,sensitive @(468,563 984x57)	a
+section	sensitive @(468,635 984x45)	￼
+button	focusable,sensitive @(468,635 92x45)	Explain
+button	focusable,sensitive @(1202,714 128x45)	Pause session
+button	focusable,sensitive @(1337,714 116x45)	Stop session
+
+===== 02:02:58 mywords =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	active,focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	My words
+heading	focusable,focused,sensitive	My words
+paragraph	sensitive @(468,180 700x84)	Words you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,280 178x44)	Review due words
+paragraph	sensitive @(883,404 154x25)	Nothing here yet.
+paragraph	sensitive @(797,437 326x21)	Add a word here, or keep one you met in a story.
+button	focusable,sensitive @(897,470 126x44)	Add a word
+landmark	sensitive	Form reviews
+heading	sensitive	Form reviews
+paragraph	sensitive @(468,606 700x84)	Forms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,706 175x44)	Review due forms
+
+===== 02:02:59 mywords =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	active,focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	My words
+heading	focusable,focused,sensitive	My words
+paragraph	sensitive @(468,180 700x84)	Words you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,280 178x44)	Review due words
+paragraph	sensitive @(883,404 154x25)	Nothing here yet.
+paragraph	sensitive @(797,437 326x21)	Add a word here, or keep one you met in a story.
+button	focusable,sensitive @(897,470 126x44)	Add a word
+landmark	sensitive	Form reviews
+heading	sensitive	Form reviews
+paragraph	sensitive @(468,606 700x84)	Forms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,706 175x44)	Review due forms
+
+===== 02:03:03 addform =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	active,focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	My words
+heading	focusable,sensitive	My words
+paragraph	sensitive @(468,180 700x84)	Words you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,280 178x44)	Review due words
+section	sensitive @(468,368 384x44)	￼
+entry	editable,focusable,focused,selectable_text,sensitive,single_line @(468,368 384x44)	Word or phrase
+section	sensitive @(468,453 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,453 384x45)	Reading (optional)
+section	sensitive @(468,539 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,539 384x45)	Meaning (optional)
+section	sensitive @(468,624 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,624 384x45)	Where did you meet it? (citation)
+button	- @(468,680 167x45)	Add to my words
+paragraph	sensitive @(883,804 154x26)	Nothing here yet.
+paragraph	sensitive @(797,837 326x22)	Add a word here, or keep one you met in a story.
+button	focusable,sensitive @(897,870 126x45)	Add a word
+landmark	sensitive	Form reviews
+heading	sensitive	Form reviews
+paragraph	sensitive @(468,1006 700x85)	Forms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,1106 175x45)	Review due forms
+
+===== 02:03:18 hugeadded =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	active,focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	My words
+heading	focusable,sensitive	My words
+paragraph	sensitive @(468,180 700x84)	Words you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,280 178x44)	Review due words
+section	sensitive @(468,368 384x44)	￼
+entry	editable,focusable,focused,selectable_text,sensitive,single_line @(468,368 384x44)	Word or phrase
+section	sensitive @(468,453 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,453 384x45)	Reading (optional)
+section	sensitive @(468,539 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,539 384x45)	Meaning (optional)
+section	sensitive @(468,624 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,624 384x45)	Where did you meet it? (citation)
+button	focusable,sensitive @(468,680 167x45)	Add to my words
+paragraph	sensitive @(883,804 154x26)	Nothing here yet.
+paragraph	sensitive @(797,837 326x22)	Add a word here, or keep one you met in a story.
+button	focusable,sensitive @(897,870 126x45)	Add a word
+landmark	sensitive	Form reviews
+heading	sensitive	Form reviews
+paragraph	sensitive @(468,1006 700x85)	Forms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,1106 175x45)	Review due forms
+
+===== 02:03:19 hugeadded =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	active,focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	My words
+heading	focusable,sensitive	My words
+paragraph	sensitive @(468,180 700x84)	Words you chose to keep, with where you met them. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,280 178x44)	Review due words
+section	sensitive @(468,368 384x44)	￼
+entry	editable,focusable,focused,selectable_text,sensitive,single_line @(468,368 384x44)	Word or phrase
+section	sensitive @(468,453 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,453 384x45)	Reading (optional)
+section	sensitive @(468,539 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,539 384x45)	Meaning (optional)
+section	sensitive @(468,624 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(468,624 384x45)	Where did you meet it? (citation)
+button	focusable,sensitive @(468,680 167x45)	Add to my words
+paragraph	sensitive @(883,804 154x26)	Nothing here yet.
+paragraph	sensitive @(797,837 326x22)	Add a word here, or keep one you met in a story.
+button	focusable,sensitive @(897,870 126x45)	Add a word
+landmark	sensitive	Form reviews
+heading	sensitive	Form reviews
+paragraph	sensitive @(468,1006 700x85)	Forms you asked to work on after a mistake. Reviews are self-graded and stay on this device; they never count as mastery evidence.
+button	focusable,sensitive @(468,1106 175x45)	Review due forms
+
+===== 02:03:34 practice =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	active,focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	Practice modes
+heading	focusable,focused,sensitive	Practice
+paragraph	sensitive @(468,180 700x84)	The guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.
+list item	sensitive	Formative — Hear the difference between similar words; guided feedback on your attempts.
+button	focusable,sensitive @(485,295 141x44)	Pronunciation
+list item	sensitive	Formative — Read a sentence aloud and see what the local model heard. Guided: nothing is graded.
+button	focusable,sensitive @(485,377 109x44)	Speaking
+list item	sensitive	Formative — Say the sentence aloud and see which words came through, word by word. Guided: nothing is graded.
+button	focusable,sensitive @(485,459 146x44)	Free speaking
+list item	sensitive	Graded — Write the answer the pack asks for; a miss shows the form it expected.
+button	focusable,sensitive @(485,541 91x44)	Writing
+list item	sensitive	Formative — Use today's words in your own sentences; a dictionary check shows coverage. Guided: nothing is graded.
+button	focusable,sensitive @(485,623 127x44)	Free writing
+list item	sensitive	Graded — Guided conversations with support and recovery moves.
+button	focusable,sensitive @(485,705 114x44)	Scenarios
+list item	sensitive	Formative — Speak along with model audio. Formative: nothing is scored or saved.
+button	focusable,sensitive @(485,787 122x44)	Shadowing
+list item	sensitive	Formative — Stories matched to your level, with tap-to-look-up words. Formative.
+button	focusable,sensitive @(485,869 100x44)	Reading
+list item	sensitive	Graded — Optional low-stakes check of what you already know.
+button	focusable,sensitive @(485,951 118x44)	Placement
+
+===== 02:03:35 practice =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,0 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	active,focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,91 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	Practice modes
+heading	focusable,focused,sensitive	Practice
+paragraph	sensitive @(468,180 700x84)	The guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.
+list item	sensitive	Formative — Hear the difference between similar words; guided feedback on your attempts.
+button	focusable,sensitive @(485,295 141x44)	Pronunciation
+list item	sensitive	Formative — Read a sentence aloud and see what the local model heard. Guided: nothing is graded.
+button	focusable,sensitive @(485,377 109x44)	Speaking
+list item	sensitive	Formative — Say the sentence aloud and see which words came through, word by word. Guided: nothing is graded.
+button	focusable,sensitive @(485,459 146x44)	Free speaking
+list item	sensitive	Graded — Write the answer the pack asks for; a miss shows the form it expected.
+button	focusable,sensitive @(485,541 91x44)	Writing
+list item	sensitive	Formative — Use today's words in your own sentences; a dictionary check shows coverage. Guided: nothing is graded.
+button	focusable,sensitive @(485,623 127x44)	Free writing
+list item	sensitive	Graded — Guided conversations with support and recovery moves.
+button	focusable,sensitive @(485,705 114x44)	Scenarios
+list item	sensitive	Formative — Speak along with model audio. Formative: nothing is scored or saved.
+button	focusable,sensitive @(485,787 122x44)	Shadowing
+list item	sensitive	Formative — Stories matched to your level, with tap-to-look-up words. Formative.
+button	focusable,sensitive @(485,869 100x44)	Reading
+list item	sensitive	Graded — Optional low-stakes check of what you already know.
+button	focusable,sensitive @(485,951 118x44)	Placement
+
+===== 02:03:46 settings2 =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,-1050 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	active,focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,-959 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	Language packs
+heading	focusable,focused,sensitive	Language packs
+paragraph	sensitive @(468,-878 700x50)	This page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.
+heading	sensitive	Installed packs
+list item	sensitive	Russian Reference Pack (ru-RU) — v0.5.7, community Learning this language AI-generated content · not human-reviewed
+paragraph	sensitive @(1099,-744 290x22)	AI-generated content · not human-reviewed
+section	sensitive	Content claims for org.openlanguage.ru-ru.reference
+heading	sensitive	What this pack claims (0.5.7)
+list item	sensitive	818 curriculum units
+list item	sensitive	60 communicative goals
+list item	sensitive	240 assessment definitions
+list item	sensitive	4671 lexicon entries
+list item	sensitive	1225 example sentences
+list item	sensitive	169 grammar concepts
+list item	sensitive	34 writing-system symbols
+list item	sensitive	8 sound contrasts
+list item	sensitive	20 reading stories
+unknown	focusable,sensitive	The pack states these counts itself — they never change what the app does with the pack.
+unknown	focusable,sensitive	How reviewed the pack says its own content is.
+unknown	focusable,sensitive	Stated sources and licenses, as the pack reports them.
+heading	sensitive	Display settings
+panel	sensitive	Stress-mark visibility
+paragraph	sensitive @(468,-454 700x25)	Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.
+section	sensitive @(468,-417 984x44)	￼￼￼
+toggle button	focusable,pressed,sensitive @(468,-417 115x44)	Automatic
+toggle button	focusable,sensitive @(582,-417 162x44)	Always highlight
+toggle button	focusable,sensitive @(744,-417 62x44)	Off
+panel	sensitive	Grammar labels
+paragraph	sensitive @(468,-373 700x50)	Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them
+section	sensitive @(468,-311 984x44)	￼
+toggle button	focusable,pressed,sensitive @(468,-311 89x44)	Shown
+heading	sensitive	Community catalog
+paragraph	sensitive @(468,-202 700x25)	Community catalog is live.
+paragraph	sensitive @(468,-165 700x50)	Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and v
+list item	sensitive	Japanese Reference Pack (ja-JP) — community content by Open Language Learning Platform contributors
+unknown	sensitive @(485,-88 209x25)	Japanese Reference Pack
+list item	sensitive	version 0.4.18
+list item	sensitive	license: CC-BY-SA-4.0
+list item	sensitive	size: 362.0 MB
+list item	sensitive	needs app SDK 0.1.0
+list item	sensitive	review status (author's claim): unreviewed
+button	focusable,sensitive @(485,-27 137x44)	Install v0.4.18
+list item	sensitive	Russian Reference Pack (ru-RU) — community content by Open Language Learning Platform contributors installed (v0.5.7)
+unknown	sensitive @(485,55 192x25)	Russian Reference Pack
+list item	sensitive	version 0.5.7
+list item	sensitive	license: CC0-1.0
+list item	sensitive	size: 322.8 MB
+list item	sensitive	needs app SDK 0.1.0
+list item	sensitive	review status (author's claim): unreviewed
+heading	sensitive	Import a pack file
+paragraph	sensitive @(468,220 700x26)	Choose a .lpk pack archive from this device. It goes through the same validation as catalog installs.
+section	sensitive @(536,224 36x19)	.lpk
+section	sensitive @(468,257 984x30)	￼
+button	focusable,sensitive @(468,257 340x30)	Import pack file
+landmark	sensitive	Settings
+heading	sensitive	Settings
+landmark	sensitive	Settings sections
+button	focusable,sensitive @(468,359 120x45)	Microphone
+button	focusable,sensitive @(595,359 144x45)	AI explanations
+button	focusable,sensitive @(746,359 118x45)	Profile data
+button	focusable,sensitive @(871,359 90x45)	Speech
+button	focusable,sensitive @(968,359 156x45)	Speech runtimes
+button	focusable,sensitive @(1131,359 145x45)	About this build
+heading	sensitive	Microphone
+check box	checkable,focusable,sensitive @(493,480 934x51)	Allow microphone access for speaking activities
+section	sensitive @(529,492 366x26)	Allow microphone access for speaking activities
+unknown	focusable,sensitive	The setting is enforced: while it is off, the app never asks the system for microphone access.
+section	sensitive @(493,564 934x45)	Microphone to record from￼
+label	sensitive @(493,564 374x44)	Microphone to record from￼
+combo box	focusable,sensitive @(702,564 165x45)	Microphone to record from System default
+menu item	selectable,selected,sensitive @(702,564 165x45)	System default
+unknown	focusable,sensitive	Microphone names appear once you allow access; recording from the system default works until then.
+paragraph	sensitive @(493,641 700x27)	￼
+button	focusable,sensitive @(493,641 150x27)	Detect microphones
+heading	sensitive	AI explanations
+check box	checkable,focusable,sensitive @(493,769 934x50)	Instant explanations on exercise cards
+section	sensitive @(529,781 293x26)	Instant explanations on exercise cards
+section	sensitive @(493,818 934x139)	Explanation model base URL￼Model name￼
+label	sensitive @(493,820 934x67)	Explanation model base URL￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,843 934x45)	Explanation model base URL The OpenAI-compatible URL of a model server you run or choose
+label	sensitive @(493,889 934x67)	Model name￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,912 934x45)	Model name The model name that endpoint accepts
+button	focusable,sensitive @(493,968 146x45)	Save endpoint
+paragraph	sensitive @(493,1028 700x26)	The app will ask before sending anything the first time you press Explain.
+unknown	focusable,sensitive	Explanations are information only — never a grade — and sending only ever goes to the endpoint you typed.
+heading	sensitive	Profile data
+unknown	focusable,sensitive	Export, restore, and switching all live here; an export is a readable JSON file, and no audio is ever part of one.
+button	focusable,sensitive @(493,1267 178x45)	Export profile data
+label	sensitive @(493,1327 384x25)	Restore from a backup file
+section	sensitive @(493,1355 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,1355 384x45)	Restore from a backup file
+button	- @(493,1415 173x45)	Check a backup…
+button	focusable,sensitive @(493,1475 155x45)	Switch profile…
+unknown	focusable,sensitive	Switching deletes nothing: each profile keeps its own data and waits for you in the picker.
+button	focusable,sensitive @(493,1569 192x45)	Delete profile data…
+unknown	focusable,sensitive	Deleting is final: one explicit confirmation, then all of the profile's local data on this device is gone.
+heading	sensitive	Speech
+paragraph	sensitive @(493,1753 630x67)	Microphone: off — speaking activities abstain and nothing is recorded. Speech model: off — speaking checks say so instead of guessing. Speech runtime: available
+section	sensitive @(493,1831 934x45)	Active speech model￼
+label	sensitive @(493,1830 811x45)	Active speech model￼
+combo box	focusable,sensitive @(651,1831 653x45)	Active speech model Off — speaking activities abstain
+menu item	selectable,selected,sensitive @(651,1831 653x45)	Off — speaking activities abstain
+menu item	selectable,sensitive @(651,1831 653x45)	org.openlanguage.speech.whisper-ggml-tiny — v1.0.0, MIT (not downloaded)
+menu item	selectable,sensitive @(651,1831 653x45)	org.openlanguage.speech.whisper-ggml-base — v1.0.0, MIT (not downloaded)
+menu item	selectable,sensitive @(651,1831 653x45)	org.openlanguage.speech.whisper-ggml-small — v1.0.0, MIT (not downloaded)
+unknown	focusable,sensitive	This is the app's one speech-model preference; the models themselves are listed below with sizes, licenses, and downloads.
+paragraph	sensitive @(493,1931 630x89)	￼ New speech models arrive from the model list on the internet — the app checks when it starts, if it hasn't checked in a week, and this button checks right now
+button	focusable,sensitive @(493,1931 224x45)	Check for newer models
+heading	sensitive	Per-language speech models
+unknown	focusable,sensitive	Optional per-language overrides of the active speech model, keyed by what an installed pack teaches — never by the app's interface language.
+unknown	focusable,sensitive	Being straight about what these choices do today: the app's built-in listening check always uses the small speech model that ships with the app, per-language pi
+section	sensitive @(493,2220 934x45)	ru-RU￼
+
+label	sensitive @(493,2219 608x45)	ru-RU￼
+combo box	focusable,sensitive @(540,2220 562x45)	ru-RU Follow the active speech model
+menu item	selectable,selected,sensitive @(540,2220 562x45)	Follow the active speech model
+menu item	selectable,sensitive @(540,2220 562x45)	Off — speaking activities abstain
+menu item	selectable,sensitive @(540,2220 562x45)	Whisper Tiny — smallest, lightest (not downloaded)
+menu item	selectable,sensitive @(540,2220 562x45)	Whisper Base — larger download and memory (not downloaded)
+menu item	selectable,sensitive @(540,2220 562x45)	Whisper Small — largest download and memory (not downloaded)
+heading	sensitive	Speech recognition & pronunciation
+unknown	focusable,sensitive	Optional, fully on-device models: nothing is uploaded, feedback is guided only, and model size never changes pronunciation accuracy.
+list item	sensitive	Whisper Tiny — smallest, lightest — 74.1 MB, MIT
+button	focusable,sensitive @(902,2403 183x45)	Download Whisper Tiny — smallest, lightest, about 74.1 megabytes
+list item	sensitive	Whisper Base — larger download and memory — 141.1 MB, MIT
+button	focusable,sensitive @(1011,2485 187x45)	Download Whisper Base — larger download and memory, about 141.1 megabytes
+list item	sensitive	Whisper Small — largest download and memory — 465.0 MB, MIT recommended for this device
+button	focusable,sensitive @(510,2598 198x45)	Download Whisper Small — largest download and memory, about 465.0 megabytes
+heading	sensitive	Playback output
+unknown	focusable,sensitive	This runtime follows the system sound settings for playback.
+heading	sensitive	Speech runtimes
+unknown	focusable,sensitive	The engines this build ships and can load — honest status, not a choice.
+heading	sensitive	About this build
+paragraph	sensitive @(493,2972 630x23)	Version 0.4.3-alpha.1, commit e578a08d (built from a modified working tree).
+unknown	focusable,sensitive	When you report a platform problem, quote both lines above.
+
+===== 02:03:48 settings2 =====
+application	-	lts-desktop
+frame	active,resizable,sensitive	Open Language Learning Platform
+document web	focusable,focused,sensitive	Open Language Learning Platform
+link	focusable,sensitive @(-1920,-1050 191x43)	Skip to main content
+landmark	sensitive	Routes
+button	focusable,sensitive @(999,8 73x46)	Today
+button	focusable,sensitive @(1074,8 87x46)	Practice
+button	focusable,sensitive @(1164,8 101x46)	My Words
+button	focusable,sensitive @(1268,8 94x46)	Progress
+button	active,focusable,sensitive @(1366,8 87x46)	Settings
+section	sensitive	Session progress
+progress bar	sensitive	0 of 5 activities done
+paragraph	sensitive @(1337,-959 115x22)	1 of 5 · ~5 min left
+landmark	sensitive	Language packs
+heading	focusable,focused,sensitive	Language packs
+paragraph	sensitive @(468,-878 700x50)	This page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.
+heading	sensitive	Installed packs
+list item	sensitive	Russian Reference Pack (ru-RU) — v0.5.7, community Learning this language AI-generated content · not human-reviewed
+paragraph	sensitive @(1099,-744 290x22)	AI-generated content · not human-reviewed
+section	sensitive	Content claims for org.openlanguage.ru-ru.reference
+heading	sensitive	What this pack claims (0.5.7)
+list item	sensitive	818 curriculum units
+list item	sensitive	60 communicative goals
+list item	sensitive	240 assessment definitions
+list item	sensitive	4671 lexicon entries
+list item	sensitive	1225 example sentences
+list item	sensitive	169 grammar concepts
+list item	sensitive	34 writing-system symbols
+list item	sensitive	8 sound contrasts
+list item	sensitive	20 reading stories
+unknown	focusable,sensitive	The pack states these counts itself — they never change what the app does with the pack.
+unknown	focusable,sensitive	How reviewed the pack says its own content is.
+unknown	focusable,sensitive	Stated sources and licenses, as the pack reports them.
+heading	sensitive	Display settings
+panel	sensitive	Stress-mark visibility
+paragraph	sensitive @(468,-454 700x25)	Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.
+section	sensitive @(468,-417 984x44)	￼￼￼
+toggle button	focusable,pressed,sensitive @(468,-417 115x44)	Automatic
+toggle button	focusable,sensitive @(582,-417 162x44)	Always highlight
+toggle button	focusable,sensitive @(744,-417 62x44)	Off
+panel	sensitive	Grammar labels
+paragraph	sensitive @(468,-373 700x50)	Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them
+section	sensitive @(468,-311 984x44)	￼
+toggle button	focusable,pressed,sensitive @(468,-311 89x44)	Shown
+heading	sensitive	Community catalog
+paragraph	sensitive @(468,-202 700x25)	Community catalog is live.
+paragraph	sensitive @(468,-165 700x50)	Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and v
+list item	sensitive	Japanese Reference Pack (ja-JP) — community content by Open Language Learning Platform contributors
+unknown	sensitive @(485,-88 209x25)	Japanese Reference Pack
+list item	sensitive	version 0.4.18
+list item	sensitive	license: CC-BY-SA-4.0
+list item	sensitive	size: 362.0 MB
+list item	sensitive	needs app SDK 0.1.0
+list item	sensitive	review status (author's claim): unreviewed
+button	focusable,sensitive @(485,-27 137x44)	Install v0.4.18
+list item	sensitive	Russian Reference Pack (ru-RU) — community content by Open Language Learning Platform contributors installed (v0.5.7)
+unknown	sensitive @(485,55 192x25)	Russian Reference Pack
+list item	sensitive	version 0.5.7
+list item	sensitive	license: CC0-1.0
+list item	sensitive	size: 322.8 MB
+list item	sensitive	needs app SDK 0.1.0
+list item	sensitive	review status (author's claim): unreviewed
+heading	sensitive	Import a pack file
+paragraph	sensitive @(468,220 700x26)	Choose a .lpk pack archive from this device. It goes through the same validation as catalog installs.
+section	sensitive @(536,224 36x19)	.lpk
+section	sensitive @(468,257 984x30)	￼
+button	focusable,sensitive @(468,257 340x30)	Import pack file
+landmark	sensitive	Settings
+heading	sensitive	Settings
+landmark	sensitive	Settings sections
+button	focusable,sensitive @(468,359 120x45)	Microphone
+button	focusable,sensitive @(595,359 144x45)	AI explanations
+button	focusable,sensitive @(746,359 118x45)	Profile data
+button	focusable,sensitive @(871,359 90x45)	Speech
+button	focusable,sensitive @(968,359 156x45)	Speech runtimes
+button	focusable,sensitive @(1131,359 145x45)	About this build
+heading	sensitive	Microphone
+check box	checkable,focusable,sensitive @(493,480 934x51)	Allow microphone access for speaking activities
+section	sensitive @(529,492 366x26)	Allow microphone access for speaking activities
+unknown	focusable,sensitive	The setting is enforced: while it is off, the app never asks the system for microphone access.
+section	sensitive @(493,564 934x45)	Microphone to record from￼
+label	sensitive @(493,564 374x44)	Microphone to record from￼
+combo box	focusable,sensitive @(702,564 165x45)	Microphone to record from System default
+menu item	selectable,selected,sensitive @(702,564 165x45)	System default
+unknown	focusable,sensitive	Microphone names appear once you allow access; recording from the system default works until then.
+paragraph	sensitive @(493,641 700x27)	￼
+button	focusable,sensitive @(493,641 150x27)	Detect microphones
+heading	sensitive	AI explanations
+check box	checkable,focusable,sensitive @(493,769 934x50)	Instant explanations on exercise cards
+section	sensitive @(529,781 293x26)	Instant explanations on exercise cards
+section	sensitive @(493,818 934x139)	Explanation model base URL￼Model name￼
+label	sensitive @(493,820 934x67)	Explanation model base URL￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,843 934x45)	Explanation model base URL The OpenAI-compatible URL of a model server you run or choose
+label	sensitive @(493,889 934x67)	Model name￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,912 934x45)	Model name The model name that endpoint accepts
+button	focusable,sensitive @(493,968 146x45)	Save endpoint
+paragraph	sensitive @(493,1028 700x26)	The app will ask before sending anything the first time you press Explain.
+unknown	focusable,sensitive	Explanations are information only — never a grade — and sending only ever goes to the endpoint you typed.
+heading	sensitive	Profile data
+unknown	focusable,sensitive	Export, restore, and switching all live here; an export is a readable JSON file, and no audio is ever part of one.
+button	focusable,sensitive @(493,1267 178x45)	Export profile data
+label	sensitive @(493,1327 384x25)	Restore from a backup file
+section	sensitive @(493,1355 384x45)	￼
+entry	editable,focusable,selectable_text,sensitive,single_line @(493,1355 384x45)	Restore from a backup file
+button	- @(493,1415 173x45)	Check a backup…
+button	focusable,sensitive @(493,1475 155x45)	Switch profile…
+unknown	focusable,sensitive	Switching deletes nothing: each profile keeps its own data and waits for you in the picker.
+button	focusable,sensitive @(493,1569 192x45)	Delete profile data…
+unknown	focusable,sensitive	Deleting is final: one explicit confirmation, then all of the profile's local data on this device is gone.
+heading	sensitive	Speech
+paragraph	sensitive @(493,1753 630x67)	Microphone: off — speaking activities abstain and nothing is recorded. Speech model: off — speaking checks say so instead of guessing. Speech runtime: available
+section	sensitive @(493,1831 934x45)	Active speech model￼
+label	sensitive @(493,1830 811x45)	Active speech model￼
+combo box	focusable,sensitive @(651,1831 653x45)	Active speech model Off — speaking activities abstain
+menu item	selectable,selected,sensitive @(651,1831 653x45)	Off — speaking activities abstain
+menu item	selectable,sensitive @(651,1831 653x45)	org.openlanguage.speech.whisper-ggml-tiny — v1.0.0, MIT (not downloaded)
+menu item	selectable,sensitive @(651,1831 653x45)	org.openlanguage.speech.whisper-ggml-base — v1.0.0, MIT (not downloaded)
+menu item	selectable,sensitive @(651,1831 653x45)	org.openlanguage.speech.whisper-ggml-small — v1.0.0, MIT (not downloaded)
+unknown	focusable,sensitive	This is the app's one speech-model preference; the models themselves are listed below with sizes, licenses, and downloads.
+paragraph	sensitive @(493,1931 630x89)	￼ New speech models arrive from the model list on the internet — the app checks when it starts, if it hasn't checked in a week, and this button checks right now
+button	focusable,sensitive @(493,1931 224x45)	Check for newer models
+heading	sensitive	Per-language speech models
+unknown	focusable,sensitive	Optional per-language overrides of the active speech model, keyed by what an installed pack teaches — never by the app's interface language.
+unknown	focusable,sensitive	Being straight about what these choices do today: the app's built-in listening check always uses the small speech model that ships with the app, per-language pi
+section	sensitive @(493,2220 934x45)	ru-RU￼
+
+label	sensitive @(493,2219 608x45)	ru-RU￼
+combo box	focusable,sensitive @(540,2220 562x45)	ru-RU Follow the active speech model
+menu item	selectable,selected,sensitive @(540,2220 562x45)	Follow the active speech model
+menu item	selectable,sensitive @(540,2220 562x45)	Off — speaking activities abstain
+menu item	selectable,sensitive @(540,2220 562x45)	Whisper Tiny — smallest, lightest (not downloaded)
+menu item	selectable,sensitive @(540,2220 562x45)	Whisper Base — larger download and memory (not downloaded)
+menu item	selectable,sensitive @(540,2220 562x45)	Whisper Small — largest download and memory (not downloaded)
+heading	sensitive	Speech recognition & pronunciation
+unknown	focusable,sensitive	Optional, fully on-device models: nothing is uploaded, feedback is guided only, and model size never changes pronunciation accuracy.
+list item	sensitive	Whisper Tiny — smallest, lightest — 74.1 MB, MIT
+button	focusable,sensitive @(902,2403 183x45)	Download Whisper Tiny — smallest, lightest, about 74.1 megabytes
+list item	sensitive	Whisper Base — larger download and memory — 141.1 MB, MIT
+button	focusable,sensitive @(1011,2485 187x45)	Download Whisper Base — larger download and memory, about 141.1 megabytes
+list item	sensitive	Whisper Small — largest download and memory — 465.0 MB, MIT recommended for this device
+button	focusable,sensitive @(510,2598 198x45)	Download Whisper Small — largest download and memory, about 465.0 megabytes
+heading	sensitive	Playback output
+unknown	focusable,sensitive	This runtime follows the system sound settings for playback.
+heading	sensitive	Speech runtimes
+unknown	focusable,sensitive	The engines this build ships and can load — honest status, not a choice.
+heading	sensitive	About this build
+paragraph	sensitive @(493,2972 630x23)	Version 0.4.3-alpha.1, commit e578a08d (built from a modified working tree).
+unknown	focusable,sensitive	When you report a platform problem, quote both lines above.
