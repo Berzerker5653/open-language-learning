@@ -1,0 +1,95 @@
+UX-MYWORDS-METER-DAY0-001 — lane gates + red proof + measurement-first evidence
+Worker run 2026-12-21 (board t_2a3d7a65). Base fb4effcd.
+Card-first 793ff6d5, ledger flip c00725a9, code 696229e4.
+
+== MEASUREMENT FIRST (card premise re-verified at base before the fix) ==
+
+Premise under test: the day-one meter renders "0 forms confirmed" and
+"1 forms confirmed" in the CURRENT build (the card warned a sibling code path
+might already abstain). It does not. Probe: a temporary vitest file rendering
+`Home` with `activePack` set and `myWordsCount` 0/1/2 (deleted after the run;
+not part of any commit). BEFORE-STRINGS, verbatim probe output at base
+fb4effcd (apps/desktop):
+
+    PROBE COUNT=0 METER=<span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 0 forms confirmed</span>
+    PROBE COUNT=1 METER=<span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 1 forms confirmed</span>
+    PROBE COUNT=2 METER=<span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 2 forms confirmed</span>
+
+Premise CONFIRMED: zero renders, singular is wrong. The derivation
+`metersVisible && p.myWordsCount != null ? p.myWordsCount : null` admits 0
+(loose `!= null`), and the JSX hardcodes the plural noun. A pre-existing
+home.test.tsx pin asserted the defective singular — re-pinned in the code
+commit (superseded assertion; re-pin is required, not a weakening).
+
+== RED PROOF (the 3 re-pinned/new pins vs the UNFIXED home.tsx, 2026-12-21) ==
+
+Full-file run vs pre-fix home.tsx:
+
+    npx vitest run src/home.test.tsx  (apps/desktop)
+    ❯ |node| src/home.test.tsx (43 tests | 3 failed)
+    × uses the honest count label, not an inflated one
+    × abstains at a zero count — day one never announces an empty thing
+    × agrees with its noun: singular at one, the plural phrase above it
+    Tests  3 failed | 40 passed (43)
+
+Exactly the touched pins redden; the other 40 in the file (including the
+count-7 vocabulary pin and the pending-abstention pin) stay green.
+Detail capture (same tree, name-filtered) banked the defect rendered verbatim
+by React — the zero-count assertion:
+
+    AssertionError: expected '<section aria-label="Practice"><h1>Hi…' not to
+    contain 'data-testid="meter-my-words"'
+    Received: "...<span class=\"accumulation-meter\" data-testid=\"meter-my-words\">
+      <small>My Words</small> 0 forms confirmed</span>..."
+
+and the singular assertion:
+
+    AssertionError: expected '…' to contain '1 form confirmed'
+    Received: "...<small>My Words</small> 1 forms confirmed</span>..."
+
+Those two Received fragments ARE the shipped defect, machine-rendered.
+
+== FIX ==
+
+home.tsx:
+- derivation gains `p.myWordsCount > 0`, so zero maps to the SAME null as the
+  pending/unsettled read — the whole meter span hides, per clause, exactly
+  like pending does (the established pattern: WARM-MOMENTS-001 silent
+  zero-days clause on the same status line; TODAY-SLIM-001 "0 of 7 unlocked"
+  zero-signal Worlds posture; this meter's own abstain-on-pending rule in
+  state/notes/ACCUMULATION-METERS-001.md).
+- the learner-visible text is one computed JS string (streakClause style),
+  deliberately not an inline JSX ternary (JSX text whitespace on this file is
+  formatter-reflow-fragile — UX-RUNON-NEXTGOAL-001 close note), with the noun
+  agreeing: `1 form confirmed`, `2 forms confirmed`. The ACCUMULATION-METERS-
+  001 plural phrase "forms confirmed" stays verbatim above one — vocabulary
+  untouched (grammar + abstention fix, not a rename).
+- the `myWordsCount` prop doc gains the zero-abstention sentence.
+
+home.test.tsx:
+- re-pin: "uses the honest count label" — `1 forms confirmed` → `1 form
+  confirmed` (superseded assertion re-pinned; intent unchanged);
+- new pin: zero abstains — no `meter-my-words`, no "forms confirmed", while
+  `today-status` still renders (abstention is per clause, not per block);
+- new pin: noun boundary — at 1 "1 form confirmed" present and
+  "1 forms confirmed" absent; at 2 "2 forms confirmed" present.
+
+== AFTER-STRINGS (same probe, fixed tree) ==
+
+    PROBE COUNT=0 METER=<ABSENT>
+    PROBE COUNT=1 METER=<span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 1 form confirmed</span>
+    PROBE COUNT=2 METER=<span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 2 forms confirmed</span>
+
+== GATE BATTERY (lane tier, at the code tree, apps/desktop) ==
+
+- npx vitest run (full desktop):                88 files / 785 tests passed
+  (HEAD 783 + the 2 new pins; the re-pin rides inside an existing test)
+- npx tsc --noEmit (apps/desktop):              exit 0
+- npx eslint --max-warnings 0 src/home.tsx src/home.test.tsx: exit 0
+- npx prettier --check src/home.tsx src/home.test.tsx: clean
+- python3 tools/audit_learner_copy.py (repo):   0 findings (74 source files scanned)
+
+No test, pin, or gate was weakened, skipped, or deleted. The parent card's
+load-bearing `{" "}` at the next-goal paragraph and every sibling site were
+not touched by this diff (home.tsx hunks: prop doc, meter derivation + text,
+meter render site — only).

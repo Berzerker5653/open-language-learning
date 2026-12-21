@@ -112,3 +112,22 @@ parent UX-RUNON-NEXTGOAL-001 (closed). Its CLOSE note carries a warning for
 this hand: the `{" "}` JSX whitespace expression (and its load-bearing
 comment) at the next-goal paragraph must survive — this card does not touch
 that paragraph or any sibling site.
+
+## CLOSE (2026-12-21 worker run)
+
+Shipped: card-first `793ff6d5`, ledger flip `c00725a9`, code `696229e4`
+(base `fb4effcd`). MEASUREMENT-FIRST probe banked the before-strings
+(zero DID render; no sibling path already abstained) and the after-strings
+(zero ABSENT, "1 form confirmed", "2 forms confirmed") — the loose `!= null`
+admitted 0 and the JSX hardcoded the plural. Fix matches the established
+pattern: zero maps to the same null as the pending read (whole span hides,
+per clause), the text is one computed JS string with noun agreement, the
+plural "forms confirmed" vocabulary stays verbatim. Red proof: exactly the
+3 touched pins redden against pre-fix `home.tsx` (3 failed / 40 passed
+in-file), defect strings banked verbatim. Gates at the code tree: tsc 0,
+vitest 88 files / 785 tests (HEAD 783 + the 2 new pins), eslint
+--max-warnings 0 + prettier --check clean on both touched files,
+audit_learner_copy 0 findings. No test/pin/gate weakened. The parent's
+`{" "}` at the next-goal paragraph is untouched (diff hunks are prop doc,
+meter derivation + text, meter render site — only). Evidence:
+`state/evidence/UX-MYWORDS-METER-DAY0-001/gates.log`.

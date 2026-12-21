@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-20",
-  "active_task": "UX-MYWORDS-METER-DAY0-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5834,10 +5834,14 @@
       ]
     },
     "UX-MYWORDS-METER-DAY0-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_2a3d7a65, base fb4effcd, card-first 793ff6d5). Adversarial UX sweep 2026-12-21 defect (finding #3): the Today status-line My Words meter announces '0 forms confirmed' on day one (zero is pure noise to a brand-new profile) and '1 forms confirmed' at one (wrong plural). Fix per the established pattern, not an invented one: abstain the whole meter span at zero (WARM-MOMENTS-001 zero-days clause on the same line + this meter's own abstain-on-pending rule + the TODAY-SLIM-001 'zero signal' Worlds posture), grammatical noun agreement at one, and the ACCUMULATION-METERS-001 plural vocabulary phrase 'forms confirmed' untouched. Parent UX-RUNON-NEXTGOAL-001 (closed) serialized home.tsx+home.test.tsx ownership to this card - its {\" \"} at the next-goal paragraph is load-bearing and out of this card's touch."
+      "notes": "DONE 2026-12-21 worker run (board t_2a3d7a65; card-first 793ff6d5, ledger flip c00725a9, code commit 696229e4, base fb4effcd). Defect (adversarial UX sweep 2026-12-21, finding #3): the Today status-line My Words meter announced '0 forms confirmed' on day one (pure noise to a brand-new profile) and '1 forms confirmed' at one (wrong plural). MEASUREMENT-FIRST: probe at base banked the before-strings - zero DOES render (the loose != null admits 0; no sibling path already abstained) and the plural is hardcoded; a pre-existing pin asserted the defective singular (superseded, re-pinned). Fix matches the established pattern: zero maps to the same null as the pending read (whole meter span hides, per clause - WARM-MOMENTS-001 zero-days precedent, TODAY-SLIM-001 zero-signal Worlds posture, the meter's own abstain-on-pending rule); the learner text is one computed JS string (streakClause style, not an inline JSX ternary - JSX text whitespace on this file is reflow-fragile per the parent card) with noun agreement '1 form confirmed'/'2 forms confirmed'; the ACCUMULATION-METERS-001 plural phrase 'forms confirmed' stays verbatim (grammar+abstention fix, no rename). Pins: honest-label pin re-pinned from '1 forms confirmed' to the grammatical label; NEW zero-abstention pin (meter absent, status line still renders) and NEW singular/plural boundary pin; RED PROOF - exactly the 3 touched pins redden against pre-fix home.tsx (3 failed / 40 passed in-file), defect strings banked verbatim. Gates at the code tree: tsc exit 0; vitest 88 files/785 tests (HEAD 783 + the 2 new pins); eslint --max-warnings 0 and prettier --check clean on both touched files; audit_learner_copy 0 findings. No test/pin/gate weakened; the parent's load-bearing {\\\" \\\"} at the next-goal paragraph untouched (3 diff hunks only: prop doc, meter derivation+text, render site).",
+      "evidence": [
+        "state/evidence/UX-MYWORDS-METER-DAY0-001/gates.log",
+        "state/notes/UX-MYWORDS-METER-DAY0-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
