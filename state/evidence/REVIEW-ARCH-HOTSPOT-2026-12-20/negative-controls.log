@@ -1,0 +1,45 @@
+# REVIEW-ARCH-HOTSPOT-2026-12-20 reviewer negative-control battery
+worktree: 7fdfac10cf639de1db0517888de66c3f85bd9156
+===== clean-control =====
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+VITEST_RC[clean-control]: 0
+===== NC1-card-shape-play-label-pin-flipped =====
+     × runs encounter, listening, writing, and guided-speaking honestly 3177ms
+     × walks unit 810's writing, listening and speaking stages through one session 3173ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  2 failed | 1 passed (3)
+VITEST_RC[NC1-card-shape-play-label-pin-flipped]: 1
+===== NC2-dictation-pack-pin-flipped =====
+     × runs encounter, listening, writing, and guided-speaking honestly 3197ms
+     × walks unit 810's writing, listening and speaking stages through one session 3191ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'org.openlanguage.ru-ru.reference' to be 'org.openlanguage.ru-ru.reference-MUTA…' // Object.is equality
+AssertionError: expected 'org.openlanguage.ru-ru.reference' to be 'org.openlanguage.ru-ru.reference-MUTA…' // Object.is equality
+ Test Files  2 failed (2)
+      Tests  2 failed | 1 passed (3)
+VITEST_RC[NC2-dictation-pack-pin-flipped]: 1
+===== NC3-ru-callsite-sentence-perturbed =====
+     × runs encounter, listening, writing, and guided-speaking honestly 3178ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'PracticeSay the sentence aloudПеред о…' to contain 'Перед отправкой письма сверьте цифры:…'
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 2 passed (3)
+VITEST_RC[NC3-ru-callsite-sentence-perturbed]: 1
+===== NC4-upper-callsite-dictation-sentence-perturbed =====
+     × walks unit 810's writing, listening and speaking stages through one session 3195ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'Вчера вечером мы были в театре, а пот…' to be 'Вчера вечером мы были в театре, а пот…' // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 2 passed (3)
+VITEST_RC[NC4-upper-callsite-dictation-sentence-perturbed]: 1
+===== NC5-ru-callsite-dictation-sentence-perturbed =====
+     × runs encounter, listening, writing, and guided-speaking honestly 3200ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'Перед отправкой письма сверьте цифры:…' to be 'Перед отправкой письма сверьте цифры:…' // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 2 passed (3)
+VITEST_RC[NC5-ru-callsite-dictation-sentence-perturbed]: 1
+worktree-after-restore: 1 dirty files
+BATTERY_COMPLETE

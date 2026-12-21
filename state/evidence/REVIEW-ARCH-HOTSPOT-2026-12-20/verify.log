@@ -1,0 +1,19 @@
+PASS block1 code token streams identical between journeys at base :: 170 tokens
+PASS block1 comments identical between journeys at base :: 2 comment tokens
+PASS block2 comment delta is the ONE recorded prose delta (not identical) :: ru 6 vs up 4 comment tokens
+PASS expectGuidedSpeakingCard body == ru block1 (token-identity, N1+N2) :: 170 vs 170 tokens
+PASS expectGuidedSpeakingCard body == upper block1 (token-identity, N1+N2)
+PASS expectRecordedDictationCheck body == ru block2 (token-identity, N1+N2) :: 113 tokens
+PASS expectRecordedDictationCheck body == upper block2 (token-identity, N1+N2)
+PASS card-shape helper carries exactly 9 expect tokens :: 9
+PASS dictation helper carries exactly 3 expect tokens :: 3
+PASS raw identifier deltas limited to the recorded sentence->param mapping (block1) :: ru:[('RU_SENTENCE', 'sentence')] up:[('J1', 'sentence')]
+PASS raw identifier deltas limited to the recorded sentence->param mapping (block2) :: ru:[('RU_SENTENCE', 'sentence')] up:[('J1', 'sentence')]
+PASS helper pins pack_id to RU identifier
+PASS dictation helper keeps ru's sweep-finding-23 comment set :: 6 comment tokens
+PASS no card-shape local copy left in ru-modality at CODE
+PASS no card-shape local copy left in upperband at CODE
+PASS no local wavFacts pin left in ru-modality at CODE
+PASS no local wavFacts pin left in upperband at CODE
+
+RESULT: ALL CLAIMS PROVEN (0 FAIL)
