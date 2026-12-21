@@ -17,6 +17,9 @@
  * 5. An Enter that only confirms an IME composition (isComposing) is not a
  *    submit attempt and never shows the hint (S-D1 pin from
  *    REVIEW-UX-ADDFORM-FEEDBACK-001).
+ *
+ * The second describe block extends the Enter contract (UX-MYWORDS-ENTER-SUBMIT-001):
+ * with a valid word, Enter runs the same save path as the button — exactly once.
  */
 import { afterEach, describe, expect, it } from "vitest";
 import { act } from "react";
@@ -32,9 +35,10 @@ const emptyDraft = emptyMineDraft;
 
 // The shape App wires: the draft is the panel's prop, so typing must round
 // through a stateful host for the submit to enable — the same dance the real
-// app performs.
+// app performs. `kana` opts the host into the in-app keyboard (App passes the
+// resolved pack-capability flag as kanaInput).
 let addCalls = 0;
-function Host({ initial }: { initial: MineDraft }) {
+function Host({ initial, kana }: { initial: MineDraft; kana?: boolean }) {
   const [draft, setDraft] = useState(initial);
   return (
     <MyWordsPanel
@@ -44,6 +48,7 @@ function Host({ initial }: { initial: MineDraft }) {
         error: null,
         notice: null,
         draft,
+        kanaInput: kana === true,
         onDraftChange: (field: keyof MineDraft, value: string) =>
           setDraft((d) => ({ ...d, [field]: value })),
         onAdd: () => {
@@ -175,5 +180,109 @@ describe("add form: disabled submit is explained, never silent", () => {
     expect(btn.disabled).toBe(false);
     act(() => btn.click());
     expect(addCalls).toBe(1);
+  });
+});
+
+/**
+ * UX-MYWORDS-ENTER-SUBMIT-001 — with a valid word, Enter IS the keyboard
+ * twin of the "Add to my words" button (adversarial-UX 2026-12-21: the valid
+ * press was a dead key — nothing saved and nothing reacted).
+ *
+ * The contract this pins:
+ * 1. Enter in the required field with a non-blank value runs p.onAdd — the
+ *    same path the button calls — exactly once.
+ * 2. Enter from a sibling field does the same (the position the blank-field
+ *    hint already answers from).
+ * 3. An Enter that only confirms an OS-IME composition (isComposing) never
+ *    saves (the hard constraint: IME-TOGGLE-UX-001 / FIX-UX-ADDFORM-IMEPIN-001
+ *    — half-typed words stay in the field).
+ * 4. An Enter the in-app kana layer consumed to commit a pending syllable
+ *    (preventDefault) never saves; the buffer-empty Enter after it does
+ *    (journeys/kana-kbd is the live-app twin of this pin).
+ * 5. A held Enter (e.repeat) is one save and no complaint — the auto-repeats
+ *    after a save must not flash the blank-field hint under the fresh word.
+ */
+describe("add form: Enter with a valid word saves like the button", () => {
+  let root: Root | null = null;
+  let host: HTMLElement | null = null;
+
+  const mountForm = (initial: MineDraft, kana?: boolean) => {
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    act(() => {
+      root!.render(<Host initial={initial} kana={kana} />);
+    });
+    act(() => {
+      host!.querySelector<HTMLButtonElement>(".add-word-toggle")!.click();
+    });
+    return host;
+  };
+  afterEach(() => {
+    act(() => root?.unmount());
+    root = null;
+    host?.remove();
+    host = null;
+    addCalls = 0;
+  });
+
+  const press = (el: HTMLElement, init: KeyboardEventInit) => {
+    act(() => {
+      el.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init }));
+    });
+  };
+  const surfaceOf = (h: HTMLElement) => h.querySelector<HTMLInputElement>("#mine-surface")!;
+  const hintShown = (h: HTMLElement) =>
+    [...h.querySelectorAll('[role="status"]')]
+      .map((el) => (el.textContent ?? "").trim())
+      .filter((t) => /enter a word/i.test(t));
+
+  it("saves exactly once when Enter lands in the required field with a word", () => {
+    const h = mountForm({ ...emptyDraft, surface: "kafe" });
+    press(surfaceOf(h), { key: "Enter" });
+    expect(addCalls, "the save path the button runs").toBe(1);
+    expect(hintShown(h), "a valid press never complains").toHaveLength(0);
+  });
+
+  it("saves from a sibling field too, and exactly once", () => {
+    // Enter anywhere in the form is the button's twin — the same position the
+    // blank-field hint already answers from. Exactly once: no second save
+    // rides along with the now-enabled button.
+    const h = mountForm({ ...emptyDraft, surface: "kafe" });
+    press(h.querySelector<HTMLInputElement>("#mine-source")!, { key: "Enter" });
+    expect(addCalls).toBe(1);
+  });
+
+  it("does not save on an Enter that only confirms an OS-IME composition", () => {
+    // The hard constraint, other side of the S-D1 pin: an Enter that commits
+    // a system composition must never be read as a submit attempt.
+    const h = mountForm({ ...emptyDraft, surface: "kafe" });
+    press(surfaceOf(h), { key: "Enter", isComposing: true });
+    expect(addCalls, "a composition-commit Enter is not a submit attempt").toBe(0);
+  });
+
+  it("keeps an in-app kana commit inside the field; the next Enter saves", () => {
+    // useKanaIME consumes Enter to commit the pending syllable (preventDefault)
+    // — that Enter never submits; the buffer-empty Enter that follows does.
+    const h = mountForm(emptyDraft, true);
+    const el = surfaceOf(h);
+    for (const ch of "ki") press(el, { key: ch });
+    press(el, { key: "Enter" });
+    expect(addCalls, "the kana-commit Enter stays inside the field").toBe(0);
+    expect(el.value, "the syllable landed in the field, not in the engine").not.toBe("ki");
+    press(el, { key: "Enter" });
+    expect(addCalls, "the Enter after the committed word saves once").toBe(1);
+  });
+
+  it("submits once under a held Enter and never insults the fresh word", () => {
+    // The wiring clears the draft after a save (mine-wiring runAddMine), so a
+    // held Enter's auto-repeats would otherwise land on the blank branch and
+    // flash "Enter a word or phrase first" under the word that just arrived.
+    // The repeat guard makes a held Enter exactly one save and no complaint.
+    const h = mountForm({ ...emptyDraft, surface: "kafe" });
+    press(surfaceOf(h), { key: "Enter" });
+    press(surfaceOf(h), { key: "Enter", repeat: true });
+    expect(addCalls, "a held Enter is one save, not a stream of them").toBe(1);
+    expect(hintShown(h), "the fresh word never gets the missing-field hint").toHaveLength(0);
   });
 });

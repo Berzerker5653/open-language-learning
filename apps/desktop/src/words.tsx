@@ -305,8 +305,19 @@ export function MyWordsPanel(p: MyWordsPanelProps) {
           // UX-ADDFORM-FEEDBACK-001: Enter in any field of a form whose submit
           // is disabled is the keypress twin of the silent press. IME-confirm
           // Enters (isComposing) are not submit attempts.
-          if (e.key === "Enter" && !e.nativeEvent.isComposing && p.draft.surface.trim() === "") {
+          // UX-MYWORDS-ENTER-SUBMIT-001: with a valid word, Enter IS the
+          // submit — the same p.onAdd the button calls. Two Enters are not:
+          // one that only confirms an OS-IME composition (isComposing, the
+          // S-D1 pin), and one the in-app kana layer already consumed to
+          // commit a pending syllable into the field (it preventDefaults —
+          // journeys/kana-kbd pins that Enter inside the field). e.repeat: a
+          // held Enter submits once; after the add the wiring clears the
+          // draft, and repeats would only flash the hint under a fresh word.
+          if (e.key !== "Enter" || e.repeat || e.nativeEvent.isComposing) return;
+          if (p.draft.surface.trim() === "") {
             setMissingSurface(true);
+          } else if (!e.defaultPrevented) {
+            p.onAdd();
           }
         }}
       >
