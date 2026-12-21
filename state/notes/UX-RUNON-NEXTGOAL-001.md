@@ -95,3 +95,19 @@ pre-fix paragraph, logged in `state/evidence/UX-RUNON-NEXTGOAL-001/gates.log`.
 surface of UX-MYWORDS-METER-DAY0-001 (board t_2a3d7a65), linked as this
 card's CHILD. The child waits on this card precisely so the two never touch
 the same files at once. Do not parallelize them by hand.
+
+## CLOSE (2026-12-21 worker run)
+
+Shipped: card-first `8adb70b1`, ledger flip `232f3c85`, code `69b0f01c`
+(base `5cad7c0c`). The fix is the `{" "}` JSX whitespace expression after
+the strong plus the load-bearing comment; the three pins live in the existing
+next-goal test in `home.test.tsx`. Red proof (the glued DOM rendered
+verbatim, exactly 1/41 in-file fails pre-fix) and the per-pin load-bearing
+probe (`[false,false,false]` → `[true,true,true]`) plus the full lane battery
+(vitest 88 files / 783 tests, tsc 0, eslint 0, prettier clean,
+audit_learner_copy 0) are banked in
+`state/evidence/UX-RUNON-NEXTGOAL-001/gates.log`.
+For the next hand on these files (child UX-MYWORDS-METER-DAY0-001): the
+`{" "}` and its comment at the next-goal paragraph are load-bearing —
+a future edit that reformats the paragraph must keep the space as a JSX
+expression, not JSX text.

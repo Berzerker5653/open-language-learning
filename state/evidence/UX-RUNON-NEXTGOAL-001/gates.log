@@ -1,0 +1,87 @@
+UX-RUNON-NEXTGOAL-001 — lane gates + red proof + measurement-first evidence
+Worker run 2026-12-21 (board t_7c2ccd7f). Base 5cad7c0c.
+Card-first 8adb70b1, ledger flip 232f3c85, code 69b0f01c.
+
+== MEASUREMENT FIRST (card premise re-verified before the fix) ==
+
+Premise under test: "the glue is in the markup/JSX, not a CSS whitespace
+collapse". Verdict: CONFIRMED markup, CSS excluded.
+
+BEFORE-MARKUP EXCERPT (apps/desktop/src/home.tsx, Today next-goal paragraph,
+at base 5cad7c0c, verbatim):
+
+    ) : (
+      <p className="meta next-goal" data-goal={p.nextGoal.goal_id}>
+        Next up: <PackText tag="strong">{p.nextGoal.description}</PackText>
+        {goalBand ? (
+          <span className="meta band-gloss">
+            {goalBand.label} — {goalBand.gloss}
+          </span>
+        ) : null}
+      </p>
+    )}
+
+Between `</PackText>` and the `{goalBand ? ...}` expression sits only a
+newline + indentation: a whitespace-only JSX child containing a newline,
+which the JSX whitespace rules DELETE ENTIRELY (not collapse). No CSS can
+add the missing text node.
+
+CSS exclusion: `grep -rn 'band-gloss' --include='*.css' --exclude-dir=node_modules ...`
+→ one repo hit, `packages/ui/src/styles.css:2827` =
+`details.goal-band--collapsed > .band-gloss` (a margin on the goal-map
+disclosure, a different surface). `.meta` (styles.css:1235) sets only
+color + font-size. No margin/padding/gap/whitespace anywhere near this pair.
+
+Sibling "Next up" census (same class, all measured, all left alone):
+- home.tsx ProgressView diary paragraph: `</PackText> — the plan names the`
+  (separator is literal text on a content line — JSX keeps it). OK.
+- path-view.tsx L588: `Next up: {nextOffer.title} · ~{minutes} min`. OK.
+- goal-map.tsx L191/L205: standalone `<p className="meta band-gloss">`. OK.
+Single glued site in the app.
+
+== RED PROOF (new pins vs the UNFIXED home.tsx, 2026-12-21 10:17:59) ==
+
+    npx vitest run src/home.test.tsx  (apps/desktop)
+    ❯ |node| src/home.test.tsx (41 tests | 1 failed)
+    FAIL home > shows the pack's next declared goal, and abstains honestly without one
+    AssertionError: expected '<section aria-label="Practice"><h1>Hi…' to contain
+      '</strong> <span class="meta band-glos…'
+    Expected: "</strong> <span class=\"meta band-gloss\">"
+    Received: "...<p class=\"meta next-goal\" data-goal=\"ja.goal.onramp.kana-hiragana\">Next up:
+      <strong>Recognize hiragana chart symbols on sight.</strong><span class=\"meta band-gloss\">
+      Getting started — first words and routines, with support</span></p>..."
+    Tests  1 failed | 40 passed (41)
+
+The Received line is the defect itself, rendered verbatim by React:
+`...</strong><span class="meta band-gloss">Getting started...` — zero
+whitespace between the runs. The other 40 tests in the file stayed green.
+
+== PER-PIN LOAD-BEARING PROBE (node, over the exact banked before/after HTML) ==
+
+    PRE-FIX  markup pins pass?: [false,false,false]
+    POST-FIX markup pins pass?: [true,true,true]
+
+All three pins (space present / glued form absent / tag-stripped text
+"on sight. Getting started") redden individually against the pre-fix markup.
+
+== FIX ==
+
+home.tsx: `{" "}` after `</PackText>` (a literal JSX text space at that
+position would be stripped by the same rule that caused the defect), plus a
+load-bearing comment at the paragraph. home.test.tsx: the three pins inside
+the existing next-goal test.
+
+== GATE BATTERY (lane tier, at the code tree, apps/desktop) ==
+
+- npx vitest run src/home.test.tsx (post-fix):  41 passed (41)
+- npx vitest run (full desktop):                88 files / 783 tests passed
+  (count unchanged from HEAD 783 — the pins ride inside an existing test)
+- npx tsc --noEmit (apps/desktop):              exit 0
+- npx eslint --max-warnings 0 src/home.tsx src/home.test.tsx: exit 0
+- npx prettier --check src/home.tsx src/home.test.tsx: clean
+- python3 tools/audit_learner_copy.py (repo):   0 findings (free insurance)
+
+NOTE: one intermediate full-suite pass briefly showed the text-level pin
+failing on RAW HTML (tags sit between the words); the pin was fixed to strip
+tags before the text assertion, and the re-run battery above is the tree
+that shipped.

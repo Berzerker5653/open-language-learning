@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-20",
-  "active_task": "UX-RUNON-NEXTGOAL-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5824,11 +5824,14 @@
       ]
     },
     "UX-RUNON-NEXTGOAL-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_7c2ccd7f, base 8adb70b1). Adversarial UX sweep 2026-12-21 defect: the Today next-goal paragraph in apps/desktop/src/home.tsx renders the strong goal description adjacent to the band-gloss span with only a newline between them - JSX strips whitespace-only children containing a newline, so the two runs glue into a run-on sentence ('...stress mark.Getting started...'). MEASUREMENT-FIRST re-verification (markup CONFIRMED, CSS excluded - .band-gloss has no layout rules on this surface; census of the sibling Next up lines shows they already separate) banked in state/notes/UX-RUNON-NEXTGOAL-001.md. File-set serialization: home.tsx + home.test.tsx are shared with child card UX-MYWORDS-METER-DAY0-001 (board t_2a3d7a65) - never live in the tree at once.",
-      "evidence": []
+      "notes": "DONE 2026-12-21 worker run (board t_7c2ccd7f; card-first 8adb70b1, ledger flip 232f3c85, code commit 69b0f01c, base 5cad7c0c). Defect (adversarial UX sweep 2026-12-21): the Today next-goal paragraph in apps/desktop/src/home.tsx rendered the strong goal description adjacent to the band-gloss span with only a newline between them - JSX deletes whitespace-only children containing a newline, so the learner read a run-on sentence ('...stress mark.Getting started...'). MEASUREMENT-FIRST: premise CONFIRMED in markup (before-excerpt banked), CSS EXCLUDED (.band-gloss has zero layout rules on this surface; .meta is color/size only); sibling Next up census (ProgressView diary paragraph, path-view line, goal-map gloss rows) all already separate - single glued site. Fix: the {\" \"} JSX whitespace expression after the strong (a literal JSX text space would die by the same stripping rule) plus a load-bearing comment. Pins: 3 assertions inside the existing next-goal test (static markup space present, glued form absent, tag-stripped text 'on sight. Getting started'); RED PROOF - the in-file test fails against pre-fix home.tsx showing the glued DOM verbatim, the other 40 in-file tests green; per-pin probe [false,false,false] pre-fix -> [true,true,true] post-fix. Gates at the code tree: tsc exit 0; vitest 88 files/783 tests (count unchanged - pins ride inside an existing test); eslint --max-warnings 0 and prettier --check clean on both touched files; audit_learner_copy 0 findings. No test/pin/gate weakened; home.tsx+home.test.tsx handed clean to child UX-MYWORDS-METER-DAY0-001 (board t_2a3d7a65).",
+      "evidence": [
+        "state/evidence/UX-RUNON-NEXTGOAL-001/gates.log",
+        "state/notes/UX-RUNON-NEXTGOAL-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
