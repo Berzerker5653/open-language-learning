@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-20",
-  "active_task": "UX-WIREID-PACK-BANNERS-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5814,11 +5814,14 @@
       ]
     },
     "UX-WIREID-PACK-BANNERS-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_b189b9ee, base 30ad8d93). Adversarial UX sweep 2026-12-21 defect: the install CANCELLED/FAILED banners and the claims-block aria-label in apps/desktop/src/language.tsx print the raw wire pack id where the human pack name is already on screen. Static census found one more same-kind site (the install receipt) - folded. Contract + full census: state/notes/UX-WIREID-PACK-BANNERS-001.md. Scope guard: the claims heading version text is an owner taste decision, untouched.",
-      "evidence": []
+      "notes": "DONE 2026-12-21 worker run (board t_b189b9ee; card-first 30ad8d93, ledger flip b494f48d, code commit 0fe382a5, base b494f48d). Defect (adversarial UX sweep 2026-12-21): the install CANCELLED/FAILED banners and the claims-block aria-label in apps/desktop/src/language.tsx printed the raw wire pack id (org.openlanguage.ru-ru.reference) where the human pack name is already on screen. Fix: new packDisplayName(packId, installed, catalog) resolves the human display name (installed first, catalog second); the banners, the claims aria-label and - folded as a measured same-kind sibling the walk never reached - the install receipt use the name or plain copy when the id is unknown; the raw id stays only in plumbing (keys, onInstallCatalog payload). The claims heading version text untouched (owner taste, card guard). MEASUREMENT-FIRST census banked in the notes (4 leak sites; non-sites listed with reasons: speech-model aria-labels are a different label-mapped identifier, progressLine never renders subject, keys/payloads are plumbing, home.tsx already uses display_name). Tests: 3 superseded raw-id pins re-pinned in the code commit + 3 new pins (installed-only, catalog-only, unknown-id fallback, claims landmark); RED PROOF - exactly the 6 touched pins redden against pre-fix language.tsx (6 failed / 16 passed in the file), the other 16 stay green. Gates: tsc 0, vitest 88 files / 783 tests (HEAD 780 + the 3 new), eslint --max-warnings 0, prettier --check, audit_learner_copy 0 findings.",
+      "evidence": [
+        "state/evidence/UX-WIREID-PACK-BANNERS-001/gates.log",
+        "state/notes/UX-WIREID-PACK-BANNERS-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

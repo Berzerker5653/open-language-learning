@@ -1,0 +1,41 @@
+# UX-WIREID-PACK-BANNERS-001 - lane-tier FE gate log
+run: 2026-12-21 worker (board t_b189b9ee) at 2026-12-21 10:11:55 MST
+base: b494f48d (ledger flip); card-first 30ad8d93; code commit 0fe382a5
+touched files: apps/desktop/src/language.tsx, apps/desktop/src/language.test.tsx (file-ownership honored)
+
+## npx tsc --noEmit  (apps/desktop)
+tsc exit: 0
+
+## npx prettier --check src/language.tsx src/language.test.tsx
+All matched files use Prettier code style! / prettier exit: 0
+
+## npx eslint --max-warnings 0 src/language.tsx src/language.test.tsx
+eslint exit: 0
+
+## npx vitest run  (full apps/desktop suite)
+Test Files  88 passed (88) | Tests  783 passed (783)
+baseline at HEAD before this lane: 88 files / 780 tests (UX-MYWORDS-ENTER-SUBMIT-001 close record) -> 783 = +3 new pins, zero tests removed or weakened
+
+## python3 tools/audit_learner_copy.py  (repo root)
+findings: 0 (74 source files scanned)
+
+## RED PROOF (pin non-vacuity) - pre-fix language.tsx under the new tests
+method: scratch worktree at the code commit 0fe382a5 with apps/desktop/src/language.tsx
+replaced by its pre-fix version (git show b494f48d:apps/desktop/src/language.tsx), node_modules
+symlinked from the main tree, npx vitest run src/language.test.tsx (live tree untouched).
+Tests  6 failed | 16 passed (22)
+failing set (exactly the touched pins; the other 16 tests in the file stay green):
+× renders the cancelled state honestly: nothing installed, retry continues the download 6ms
+× renders a failed install with the engine's reason and a retry affordance 4ms
+× names both install banners by the human pack name, never the raw wire id (UX-WIREID-PACK-BANNERS-001) 1ms
+× falls back to plain copy when no list knows the pack id (UX-WIREID-PACK-BANNERS-001) 1ms
+× names the claims landmark by the human pack name, never the wire id (UX-WIREID-PACK-BANNERS-001) 2ms
+× ends a successful install with a receipt naming version, source, sha and declared capabilities 2ms
+verdict: every new and re-pinned assertion fails against the defective code and passes against the fix.
+
+## census (measured, full list in state/notes/UX-WIREID-PACK-BANNERS-001.md)
+leak sites fixed 4: language.tsx cancelled banner, failed banner, claims aria-label (all sweep-named)
++ install receipt (static-sweep finding, same kind, folded). Non-sites checked and left with reasons:
+speech-model aria-labels (different identifier, label-mapped), progressLine (never renders subject),
+React keys / invoke payloads / onClick (plumbing), home.tsx update notice (already display_name),
+journeys harness + mobile-screens throws (harness-only), claims heading version (owner taste, guarded out).

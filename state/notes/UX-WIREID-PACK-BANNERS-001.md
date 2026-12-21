@@ -101,3 +101,13 @@ ROADMAP card (required_for_desktop_1_0: false, paired into
 (ready → in_progress → done with evidence paths), this notes contract, the
 KANBAN.md `ux-wireid-pack-banners` row closed, code and ledger as separate
 commits. No sim entry: pure product code under `apps/`.
+
+## SHIPPED 2026-12-21
+
+Commits: card-first `30ad8d93`, ledger flip `b494f48d`, code `0fe382a5` (language.tsx + language.test.tsx only).
+Gates at the code tree (full battery in `state/evidence/UX-WIREID-PACK-BANNERS-001/gates.log`):
+tsc 0; vitest 88 files / 783 tests (HEAD 780 + exactly the 3 new pins); eslint --max-warnings 0 and
+prettier --check on both files; `tools/audit_learner_copy.py` 0 findings.
+Red proof: scratch worktree at `0fe382a5` with `language.tsx` reverted to its pre-fix bytes ->
+6 failed / 16 passed in `language.test.tsx`; the failing set is exactly the 3 re-pinned + 3 new
+assertions. Board t_b189b9ee closed with these shas.
