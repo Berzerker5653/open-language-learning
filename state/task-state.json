@@ -5822,6 +5822,13 @@
         "state/evidence/UX-WIREID-PACK-BANNERS-001/gates.log",
         "state/notes/UX-WIREID-PACK-BANNERS-001.md"
       ]
+    },
+    "UX-RUNON-NEXTGOAL-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-21",
+      "notes": "READY 2026-12-21 (board t_7c2ccd7f). Adversarial UX sweep 2026-12-21 defect: the Today next-goal paragraph in apps/desktop/src/home.tsx renders the strong goal description adjacent to the band-gloss span with only a newline between them - JSX strips whitespace-only children containing a newline, so the two runs glue into a run-on sentence ('...stress mark.Getting started...'). MEASUREMENT-FIRST re-verification (markup CONFIRMED, CSS excluded - .band-gloss has no layout rules on this surface; census of the sibling Next up lines shows they already separate) banked in state/notes/UX-RUNON-NEXTGOAL-001.md. File-set serialization: home.tsx + home.test.tsx are shared with child card UX-MYWORDS-METER-DAY0-001 (board t_2a3d7a65) - never live in the tree at once.",
+      "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

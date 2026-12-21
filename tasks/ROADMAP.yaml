@@ -6516,6 +6516,21 @@ tasks:
   - "lane-tier FE gates green at the code tree - tsc --noEmit, full vitest, eslint --max-warnings 0 and prettier --check on the touched files - logged to state/evidence/UX-WIREID-PACK-BANNERS-001/gates.log"
   - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
+- id: UX-RUNON-NEXTGOAL-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Today's Next up line renders the goal description glued straight onto the band gloss with no separator - a beginner reads a run-on sentence (\"...stress mark.Getting started...\")"
+  dependencies: []
+  read_first:
+  - state/notes/UX-RUNON-NEXTGOAL-001.md
+  acceptance:
+  - "the Today next-goal paragraph separates the strong goal description from the band gloss with a real rendered space, visible in the static markup between the closing strong tag and the gloss span"
+  - "a home.test.tsx pin asserts the separator at the static-markup and rendered-text levels, so a future edit cannot re-glue the two nodes - red proof against the pre-fix paragraph logged"
+  - "the sibling Next up surfaces are left unchanged - the ProgressView diary paragraph, the path-view line and the goal-map gloss rows already separate (measured census in the notes contract)"
+  - "lane-tier FE gates green at the code tree - tsc --noEmit, full vitest, eslint --max-warnings 0 and prettier --check on the touched files - logged to state/evidence/UX-RUNON-NEXTGOAL-001/gates.log"
+  - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -6868,4 +6883,5 @@ execution_scope:
   - ARCH-HOTSPOT-2026-12-20
   - UX-MYWORDS-ENTER-SUBMIT-001
   - UX-WIREID-PACK-BANNERS-001
+  - UX-RUNON-NEXTGOAL-001
   public_publication_authorized: false
