@@ -6500,6 +6500,22 @@ tasks:
   - "lane-tier FE gates green at the code tree - tsc --noEmit, full vitest, eslint --max-warnings 0 and prettier --check on the touched files - logged to state/evidence/UX-MYWORDS-ENTER-SUBMIT-001/gates.log"
   - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
+- id: UX-WIREID-PACK-BANNERS-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Install cancelled/failed banners and the claims-block aria-label print the raw wire pack id (org.openlanguage.ru-ru.reference) where the pack's human name is already visible - a learner reads an inverted-domain string as an error"
+  dependencies: []
+  read_first:
+  - state/notes/UX-WIREID-PACK-BANNERS-001.md
+  acceptance:
+  - "the cancelled and failed install banners name the pack by its human display name, resolved from installed entries first and catalog entries second, falling back to plain copy when the id is unknown - never the raw wire id"
+  - "the claims block aria-label no longer interpolates the raw pack id - human name when resolvable, plain copy when not; the install receipt names the pack the same way (measured same-kind sibling leak, folded with the census in the notes)"
+  - "language.test.tsx pins prove both banners carry the human name and never the raw id, covering installed-only, catalog-only and unknown-id resolution; the superseded raw-id pins are re-pinned in the same commit"
+  - "the claims heading and its pack version text are untouched - an owner taste decision, out of scope by card guard"
+  - "lane-tier FE gates green at the code tree - tsc --noEmit, full vitest, eslint --max-warnings 0 and prettier --check on the touched files - logged to state/evidence/UX-WIREID-PACK-BANNERS-001/gates.log"
+  - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -6851,4 +6867,5 @@ execution_scope:
   - FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   - ARCH-HOTSPOT-2026-12-20
   - UX-MYWORDS-ENTER-SUBMIT-001
+  - UX-WIREID-PACK-BANNERS-001
   public_publication_authorized: false
