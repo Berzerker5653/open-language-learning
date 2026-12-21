@@ -304,6 +304,10 @@ export interface HomeProps {
   /// surface shows; never a superset. Null while that read is pending or the
   /// list is unavailable: the meter abstains, it never shows a stale count.
   /// TODAY-SLIM-001: it now rides inside the single Today status line.
+  /// UX-MYWORDS-METER-DAY0-001: a zero count also abstains — "0 forms
+  /// confirmed" on day one announces an empty thing (the same zero-is-noise
+  /// posture as the silent zero-days clause below and the retired Worlds
+  /// meter, TODAY-SLIM-001).
   myWordsCount?: number | null;
   /// TODAY-SLIM-001: the Worlds meter is gone from Today ("0 of 7 unlocked"
   /// on day 1 is zero signal — the bands ARE the progression meter).
@@ -364,7 +368,24 @@ export function Home(p: HomeProps) {
   // a pending counter never renders from stale pre-settle state
   // (the HOME-FLASH-001 / FIX-HOME-POSTURE-PENDING-001 pattern).
   const metersVisible = Boolean(p.activePack) && !p.packsPending && !p.noPack && !p.packsUnknown;
-  const meterMyWords = metersVisible && p.myWordsCount != null ? p.myWordsCount : null;
+  // UX-MYWORDS-METER-DAY0-001: zero abstains too. "0 forms confirmed" on a
+  // brand-new profile announces an empty thing — the same zero-is-noise
+  // posture that retired the Worlds meter ("0 of 7 unlocked" on day 1,
+  // TODAY-SLIM-001) and keeps the day-count clause silent at zero days
+  // (WARM-MOMENTS-001). Zero maps to the same null as the unsettled read:
+  // the whole meter span hides, per clause, exactly like pending does.
+  const meterMyWords =
+    metersVisible && p.myWordsCount != null && p.myWordsCount > 0 ? p.myWordsCount : null;
+  // The learner-visible text is computed as one JS string (the streakClause
+  // style), not an inline JSX ternary: JSX text whitespace on this file is
+  // formatter-reflow-fragile (UX-RUNON-NEXTGOAL-001) and a glued "1forms"
+  // class of defect must not be reintroducible. Noun agrees with count —
+  // "1 form confirmed"; the ACCUMULATION-METERS-001 plural phrase "forms
+  // confirmed" stays verbatim above one.
+  const meterMyWordsText =
+    meterMyWords === null
+      ? null
+      : `${meterMyWords} ${meterMyWords === 1 ? "form" : "forms"} confirmed`;
   // TODAY-SLIM-001: TODAY is the path. Above the path there is at most one
   // compact status line: the daily goal (the budget the plan is priced at,
   // with its own preset buttons riding the line) and the gentle day-count
@@ -444,9 +465,9 @@ export function Home(p: HomeProps) {
               </button>
             ))}
           </div>
-          {meterMyWords !== null ? (
+          {meterMyWordsText !== null ? (
             <span className="accumulation-meter" data-testid="meter-my-words">
-              <small>My Words</small> {meterMyWords} forms confirmed
+              <small>My Words</small> {meterMyWordsText}
             </span>
           ) : null}
           {streakClause ? (

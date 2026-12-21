@@ -1106,7 +1106,33 @@ describe("the single Today status line carries the My Words meter (ACCUMULATION-
   });
 
   it("uses the honest count label, not an inflated one", () => {
+    // UX-MYWORDS-METER-DAY0-001 re-pin: this pin used to assert the defect's
+    // own ungrammatical string ("1 forms confirmed"). The honest-label intent
+    // is unchanged — at one the meter must read "1 form confirmed".
     const html = renderToStaticMarkup(<Home {...base} myWordsCount={1} />);
-    expect(html).toContain("1 forms confirmed");
+    expect(html).toContain("1 form confirmed");
+  });
+
+  it("abstains at a zero count — day one never announces an empty thing", () => {
+    // UX-MYWORDS-METER-DAY0-001: zero is pure noise to a brand-new profile —
+    // the same posture as the silent zero-days clause (WARM-MOMENTS-001) and
+    // the retired zero-signal Worlds meter (TODAY-SLIM-001).
+    const html = renderToStaticMarkup(<Home {...base} myWordsCount={0} />);
+    expect(html).not.toContain('data-testid="meter-my-words"');
+    expect(html).not.toContain("forms confirmed");
+    // abstention is per clause, not per block: the status line still renders.
+    expect(html).toContain('data-testid="today-status"');
+  });
+
+  it("agrees with its noun: singular at one, the plural phrase above it", () => {
+    // UX-MYWORDS-METER-DAY0-001 guards both sides of the one/two boundary;
+    // the ACCUMULATION-METERS-001 "forms confirmed" vocabulary phrase stays
+    // verbatim for every count above one.
+    const one = renderToStaticMarkup(<Home {...base} myWordsCount={1} />);
+    expect(one).toContain("1 form confirmed");
+    expect(one).not.toContain("1 forms confirmed");
+    expect(renderToStaticMarkup(<Home {...base} myWordsCount={2} />)).toContain(
+      "2 forms confirmed",
+    );
   });
 });
