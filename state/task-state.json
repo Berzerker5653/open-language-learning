@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-20",
-  "active_task": null,
+  "active_task": "UX-WIREID-PACK-BANNERS-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5814,10 +5814,10 @@
       ]
     },
     "UX-WIREID-PACK-BANNERS-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "in_progress",
+      "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "READY 2026-12-21 (board t_b189b9ee). Adversarial UX sweep 2026-12-21 defect: the install CANCELLED/FAILED banners and the claims-block aria-label in apps/desktop/src/language.tsx print the raw wire pack id where the human pack name is already on screen. Static census found one more same-kind site (the install receipt) - folded. Contract + full census: state/notes/UX-WIREID-PACK-BANNERS-001.md. Scope guard: the claims heading version text is an owner taste decision, untouched.",
+      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_b189b9ee, base 30ad8d93). Adversarial UX sweep 2026-12-21 defect: the install CANCELLED/FAILED banners and the claims-block aria-label in apps/desktop/src/language.tsx print the raw wire pack id where the human pack name is already on screen. Static census found one more same-kind site (the install receipt) - folded. Contract + full census: state/notes/UX-WIREID-PACK-BANNERS-001.md. Scope guard: the claims heading version text is an owner taste decision, untouched.",
       "evidence": []
     }
   },
