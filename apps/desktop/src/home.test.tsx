@@ -311,6 +311,17 @@ describe("home", () => {
     expect(withGoal).toContain('data-goal="ja.goal.onramp.kana-hiragana"');
     // K-47 band gloss reused: the pack's token stays behind human copy.
     expect(withGoal).toContain("Getting started");
+    // UX-RUNON-NEXTGOAL-001: the band gloss must not glue onto the goal
+    // description. A plain newline between the closing strong and the gloss
+    // expression is a whitespace-only JSX child and gets stripped entirely -
+    // that shipped "...on sight.Getting started..." as a run-on sentence.
+    // The separator is a real space in the static markup AND in the text a
+    // learner (or screen reader) hears; both levels pinned so a future edit
+    // cannot re-glue the two nodes. (Text level: strip the tags so the
+    // assertion reads what the learner hears, tags aside.)
+    expect(withGoal).toContain('</strong> <span class="meta band-gloss">');
+    expect(withGoal).not.toContain('</strong><span class="meta band-gloss">');
+    expect(withGoal.replace(/<[^>]*>/g, "")).toContain("on sight. Getting started");
     // null is the engine saying "this pack declares no goal map".
     const noGoal = renderToStaticMarkup(
       <Home

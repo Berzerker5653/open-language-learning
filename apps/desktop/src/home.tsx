@@ -610,7 +610,11 @@ export function Home(p: HomeProps) {
         />
       ) : (
         <p className="meta next-goal" data-goal={p.nextGoal.goal_id}>
-          Next up: <PackText tag="strong">{p.nextGoal.description}</PackText>
+          {/* UX-RUNON-NEXTGOAL-001: the {" "} after the strong is load-bearing.
+              A plain newline there is a whitespace-only JSX child and is
+              stripped entirely, gluing the gloss onto the description as a
+              run-on sentence ("...stress mark.Getting started..."). */}
+          Next up: <PackText tag="strong">{p.nextGoal.description}</PackText>{" "}
           {goalBand ? (
             <span className="meta band-gloss">
               {goalBand.label} — {goalBand.gloss}
