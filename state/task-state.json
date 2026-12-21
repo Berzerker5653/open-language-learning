@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-20",
-  "active_task": null,
+  "active_task": "UX-RUNON-NEXTGOAL-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5824,10 +5824,10 @@
       ]
     },
     "UX-RUNON-NEXTGOAL-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "in_progress",
+      "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "READY 2026-12-21 (board t_7c2ccd7f). Adversarial UX sweep 2026-12-21 defect: the Today next-goal paragraph in apps/desktop/src/home.tsx renders the strong goal description adjacent to the band-gloss span with only a newline between them - JSX strips whitespace-only children containing a newline, so the two runs glue into a run-on sentence ('...stress mark.Getting started...'). MEASUREMENT-FIRST re-verification (markup CONFIRMED, CSS excluded - .band-gloss has no layout rules on this surface; census of the sibling Next up lines shows they already separate) banked in state/notes/UX-RUNON-NEXTGOAL-001.md. File-set serialization: home.tsx + home.test.tsx are shared with child card UX-MYWORDS-METER-DAY0-001 (board t_2a3d7a65) - never live in the tree at once.",
+      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_7c2ccd7f, base 8adb70b1). Adversarial UX sweep 2026-12-21 defect: the Today next-goal paragraph in apps/desktop/src/home.tsx renders the strong goal description adjacent to the band-gloss span with only a newline between them - JSX strips whitespace-only children containing a newline, so the two runs glue into a run-on sentence ('...stress mark.Getting started...'). MEASUREMENT-FIRST re-verification (markup CONFIRMED, CSS excluded - .band-gloss has no layout rules on this surface; census of the sibling Next up lines shows they already separate) banked in state/notes/UX-RUNON-NEXTGOAL-001.md. File-set serialization: home.tsx + home.test.tsx are shared with child card UX-MYWORDS-METER-DAY0-001 (board t_2a3d7a65) - never live in the tree at once.",
       "evidence": []
     }
   },
