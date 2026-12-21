@@ -5804,11 +5804,12 @@
       ]
     },
     "UX-MYWORDS-ENTER-SUBMIT-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "Opened 2026-12-21 from the adversarial UX sweep (board t_1989bab8). Enter in the My Words required field with a valid non-blank word is a dead key (words.tsx form onKeyDown has only the blank-field hint branch, no submit). Fix shape + IME/composition/kana-layer guard contract in state/notes/UX-MYWORDS-ENTER-SUBMIT-001.md.",
+      "notes": "DONE 2026-12-21 worker run (board t_1989bab8; card commit 5e4b9afa, code commit 94779b1a, base 5f6eb92a). Defect (adversarial UX sweep 2026-12-21): Enter in the My Words required field with a valid non-blank word was a dead key - the #mine-add-form onKeyDown in words.tsx had only the blank-field hint branch, no submit. Fix: same handler gains the submit branch calling the identical p.onAdd the button calls, guarded by isComposing (OS-IME composition-commit never submits - S-D1 precedent), !defaultPrevented (the in-app kana layer's commit Enter stays inside the field; journeys/kana-kbd stays green) and !e.repeat (a held Enter is one save; repeats would flash the hint under the fresh word). Blank-value Enter behavior unchanged. mywords-add-hint.test.tsx gains 5 pins (exactly-once from required + sibling field, composition guard, kana guard, held-Enter guard); all guards proven load-bearing by mutation probes reddening exactly their own pin (first probe iteration exposed a vacuous repeat pin - strengthened and re-probed). Gates at the code tree: tsc exit 0; vitest 88 files/780 tests (HEAD 775 + the 5 new pins); eslint --max-warnings 0 and prettier --check clean on both touched files; probes restored byte-identical. Card scope: words.tsx + its hint test only; no test/pin/gate weakened.",
       "evidence": [
+        "state/evidence/UX-MYWORDS-ENTER-SUBMIT-001/gates.log",
         "state/notes/UX-MYWORDS-ENTER-SUBMIT-001.md"
       ]
     }

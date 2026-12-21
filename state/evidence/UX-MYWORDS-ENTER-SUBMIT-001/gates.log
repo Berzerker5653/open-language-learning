@@ -1,0 +1,74 @@
+UX-MYWORDS-ENTER-SUBMIT-001 — lane-tier gate log + non-vacuity probes
+=====================================================================
+
+Base: 5f6eb92a (clean tree; card-first commit 5e4b9afa precedes the code).
+Defect: the #mine-add-form container onKeyDown in apps/desktop/src/words.tsx
+had ONLY the blank-required-field hint branch (UX-ADDFORM-FEEDBACK-001). No
+submit branch existed anywhere (the form is a div, so no native implicit
+submit either) — Enter with a valid word was a dead key.
+
+== 1. Change under test (code commit, 2 files) ==
+
+apps/desktop/src/words.tsx — form onKeyDown extended with the submit branch:
+  if (e.key !== "Enter" || e.repeat || e.nativeEvent.isComposing) return;
+  if (p.draft.surface.trim() === "") { setMissingSurface(true); }
+  else if (!e.defaultPrevented) { p.onAdd(); }
+p.onAdd is the identical prop the "Add to my words" button's onClick calls,
+so the save paths are the same function by construction. Guards:
+  - isComposing: OS-IME composition-commit Enters are never submit attempts
+    (S-D1 precedent, FIX-UX-ADDFORM-IMEPIN-001 — half-typed words stay put);
+  - defaultPrevented: an Enter useKanaIME already consumed to commit a pending
+    romaji syllable (kana-ime.tsx preventDefaults) never submits
+    (journeys/kana-kbd.journey.tsx is the live-app twin of this pin);
+  - e.repeat: a held Enter is one save; the wiring clears the draft after the
+    add (mine-wiring runAddMine), so unguarded repeats would land on the blank
+    branch and flash the missing-field hint under the fresh word.
+The blank-required-field hint branch itself is unchanged in behavior.
+
+apps/desktop/src/mywords-add-hint.test.tsx — new describe block, 5 tests:
+  saves exactly once from the required field; saves exactly once from a
+  sibling field (same position the hint answers from); isComposing Enter does
+  not save; kana-commit Enter stays in the field and the following Enter saves
+  once; held Enter = one save and no hint. Host gains an optional `kana` prop
+  (kanaInput passthrough); all 5 pre-existing tests untouched (the IME pin
+  tests are kept per the card's hard constraint).
+
+== 2. Mutation non-vacuity probes (words.tsx mutated in place, then restored;
+   restored file sha256-verified byte-identical to the committed content) ==
+
+Probe A drop `e.repeat` guard  -> RED 1/10: exactly "submits once under a
+  held Enter and never insults the fresh word". (First probe iteration exposed
+  the original repeat pin as vacuous — the clearing host already guaranteed
+  the save count — so the pin was strengthened to assert the hint the unguar-
+  ded repeats actually produce. Re-probed: load-bearing.)
+Probe B drop `isComposing`     -> RED 2/10: exactly the two composition pins
+  ("does not save on an Enter that only confirms an OS-IME composition" and
+  the pre-existing "treats an IME-confirm Enter as not a submit attempt").
+Probe C drop `defaultPrevented` -> RED 1/10: exactly "keeps an in-app kana
+  commit inside the field; the next Enter saves".
+Clean control on the committed tree: 10/10 passed.
+Raw logs: probe2-clean.log, probe2-A.log / probe-B.log / probe-C.log kept in
+the worker scratch; the RED/PASS sets above were captured from vitest --no-color
+output in-session (fail-name lists, not counts alone).
+
+== 3. Lane-tier FE gates (run at the code tree) ==
+
+- npx tsc --noEmit (apps/desktop): exit 0.
+- npx vitest run (apps/desktop, full): Test Files 88 passed (88); Tests 780
+  passed (780); exit 0. Baseline at pure HEAD was 88 files / 775 tests
+  (ARCH-HOTSPOT-2026-12-20 close) — delta +5 = exactly the new pins, zero
+  files/tests lost. journeys/kana-kbd.journey.tsx included and green
+  (targeted re-run before the battery: 2 files / 13 tests green).
+- npx eslint --max-warnings 0 apps/desktop/src/words.tsx
+  apps/desktop/src/mywords-add-hint.test.tsx: exit 0, zero output.
+- npx prettier --check <same 2 files>: "All matched files use Prettier code
+  style!" (exit 0).
+
+No Rust, no harness, no config, no other package touched -> cargo/workspace/CI
+sweeps out of scope per the lane-tier rule (touched-package scope only).
+
+== 4. Ledger ==
+
+ROADMAP entry + execution_scope.optional_tasks pairing + task-state entry +
+notes contract: card-first commit 5e4b9afa (validate_handoff
+--require-explicit-ledger-records exit 0 at that state; re-run at close).
