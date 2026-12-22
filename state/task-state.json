@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "REFACTOR-VALIDATE-TESTS-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5908,6 +5908,12 @@
         "state/evidence/CONTENT-SUPPLY-RU-005/kokoro_ipa.jsonl",
         "state/notes/CONTENT-SUPPLY-RU-005.md"
       ]
+    },
+    "REFACTOR-VALIDATE-TESTS-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "OPEN 2026-12-22 (board t_7b79f7e0). Pure test-tree move: split crates/langpack/tests/validate.rs (1163 lines, 52 tests) per check family mirroring the shipped src split; shared builders -> tests/common/mod.rs; family map banked BEFORE the move in state/evidence/REFACTOR-VALIDATE-TESTS-001/family-map.txt (schema 14 / ids 23 / gates 4 / graph 4 / media 1 / audit_lexicon 1 / shipped_packs 5). Contract: state/notes/REFACTOR-VALIDATE-TESTS-001.md."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
