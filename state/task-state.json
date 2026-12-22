@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "CONTENT-SUPPLY-RU-005",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5892,6 +5892,12 @@
         "state/evidence/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/review-record.jsonl",
         "state/notes/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md"
       ]
+    },
+    "CONTENT-SUPPLY-RU-005": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "RUN 1 2026-12-22 (board t_a7fb123a): card-first ceremony + content authored. Baseline census frontier 810 (census-base.json, chain lts-m11, profile prof-1a922f83); 112 lex + 48 sent sup6 rows authored (namespace sup6 per FIX-RU-CORE-LEXEME-SUPPLY-001 sup5-taken note), 8 unlocked A2 units wired bidirectionally; every reading table-stressed single-placement, zero pack-lemma collisions, paradigms via derive-ru-forms.py --write. Pre-flight green: qa_stories 20/0, validate_handoff 0 FAIL, lint 1 expected batched media_asset_missing 0 warnings. Remaining: BOSGAME bake chain (48 sent + 112 lex drill), ASR gate, manifest rows sha-verified, full gate battery, census post >=900, ledger close. No publish, no tag, no version bump; JA untouched."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

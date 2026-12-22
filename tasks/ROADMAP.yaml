@@ -5830,6 +5830,22 @@ tasks:
   - "every new row's sources[] entries are source-registry ids defined in languages/ru-RU/sources.jsonl, gates.log under state/evidence/CONTENT-SUPPLY-RU-004/, and no publish or tag"
   required_for_desktop_1_0: false
 
+- id: CONTENT-SUPPLY-RU-005
+  milestone: M12
+  priority: P2
+  title: "RU rolling supply batch 5 - frontier 811 toward the 900 target, 40+ sentence floor (standing cadence after CONTENT-SUPPLY-RU-004 closed at frontier 811)"
+  dependencies: []
+  read_first:
+  - state/notes/CONTENT-SUPPLY-RU-005.md
+  - state/notes/CONTENT-SUPPLY-RU-004.md
+  - docs/design/SUPPLY-CADENCE-2026-11.md
+  acceptance:
+  - "at least 100 new ru.lex rows plus at least 40 new ru.sent rows with dictionary-cited stress, claimed across at least 6 distinct unlocked A2/B1 frontier units, audio baked and ASR-gated on BOSGAME"
+  - "pack qa gates green with qa_stories, langpack test, the full langpack build and a desktop test that installs the russian dev pack, and lint languages/ru-RU reporting 0 errors and 0 warnings"
+  - "frontier census re-run in state/evidence/CONTENT-SUPPLY-RU-005/census-post.json with frontier A1+A2 at or above 900 and the A2 sentence pool recorded"
+  - "every new row's sources[] entries are source-registry ids defined in languages/ru-RU/sources.jsonl, every unit content_ref mirrored into its generation_contract.allowed_vocab, gates.log under state/evidence/CONTENT-SUPPLY-RU-005/, media manifest rows sha-verified before the content commit, and no publish or tag or version bump"
+  required_for_desktop_1_0: false
+
 - id: FIX-CI-DRIFT-GUARD-001
   milestone: M12
   priority: P1
@@ -6966,4 +6982,5 @@ execution_scope:
   - SPLIT-REACT-SURFACES-001-D
   - ARCH-HOTSPOT-2026-12-21
   - REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
+  - CONTENT-SUPPLY-RU-005
   public_publication_authorized: false
