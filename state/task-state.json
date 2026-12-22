@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "CONTENT-SUPPLY-RU-005",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5894,10 +5894,20 @@
       ]
     },
     "CONTENT-SUPPLY-RU-005": {
-      "status": "in_progress",
-      "attempts": 1,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-12-22",
-      "notes": "RUN 1 2026-12-22 (board t_a7fb123a): card-first ceremony + content authored. Baseline census frontier 810 (census-base.json, chain lts-m11, profile prof-1a922f83); 112 lex + 48 sent sup6 rows authored (namespace sup6 per FIX-RU-CORE-LEXEME-SUPPLY-001 sup5-taken note), 8 unlocked A2 units wired bidirectionally; every reading table-stressed single-placement, zero pack-lemma collisions, paradigms via derive-ru-forms.py --write. Pre-flight green: qa_stories 20/0, validate_handoff 0 FAIL, lint 1 expected batched media_asset_missing 0 warnings. Remaining: BOSGAME bake chain (48 sent + 112 lex drill), ASR gate, manifest rows sha-verified, full gate battery, census post >=900, ledger close. No publish, no tag, no version bump; JA untouched."
+      "notes": "CLOSED 2026-12-22 run 2 (board t_a7fb123a; run 1 died at the 80/80 cap with content committed c5326486+768a2a68, run 2 closed audio+ledger per committed resume recipe). Baseline census 810 (census-base.json, chain lts-m11) -> frontier_A1_A2 970 >= 900 STANDING-CADENCE TARGET REACHED (A2 lex pool 635->747, A2 sent pool 149->197; +160 == shipped rows exactly). 112 lex + 48 sent sup6 rows across 8 unlocked A2 units (bidirectional claims re-verified, 0 orphans; Zalizniak single-placement stress, derive-ru-forms paradigms, sources[] registry-ids). Audio BOSGAME: 48/48 sentences kokoro-ru-v2 dima (owner standing voice directive 2026-12-15) + 111/112 lex piper fast-lane first-pass; ASR production gate 159/160 ok + 1 adjudicated (ru.lex.sup6.wb01.lomota espeak reduced-o class, shipped kokoro take stress-correct by construction, native ear round = child card t_b4b98b03). Gate battery 16/16 steps exit 0 incl. lint 0/0, both packs validate, full langpack suite, desktop dev-pack install 6/6, pack build 347238665 bytes sha 9083f2d189591b53, qa_stories 20/0, stress gate 0 new violations, media drift census 6072 rows 0 drift/0 missing/0 orphans. Audio commit 23020cef. No publish/tag/version bump — bytes ride owner-gated republish; JA untouched. Standing cadence rule satisfied (970 >= 900): future RU supply needs a new planner target before stocking RU-006.",
+      "evidence": [
+        "state/evidence/CONTENT-SUPPLY-RU-005/gates.log",
+        "state/evidence/CONTENT-SUPPLY-RU-005/census-base.json",
+        "state/evidence/CONTENT-SUPPLY-RU-005/census-post.json",
+        "state/evidence/CONTENT-SUPPLY-RU-005/census-post.log",
+        "state/evidence/CONTENT-SUPPLY-RU-005/asr-ru5.jsonl",
+        "state/evidence/CONTENT-SUPPLY-RU-005/lex-report.jsonl",
+        "state/evidence/CONTENT-SUPPLY-RU-005/kokoro_ipa.jsonl",
+        "state/notes/CONTENT-SUPPLY-RU-005.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

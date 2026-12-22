@@ -1,0 +1,941 @@
+== STEP: validate_handoff :: .venv-py312/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14691 data files checked)
+-- exit 0: validate_handoff
+== STEP: ru_stress_gate :: .venv-py312/bin/python scripts/check-ru-stress-paradigm.py --check
+tokens checked: 6522  {'SUPPORTED': 5811, 'UNVERIFIED': 622, 'SUSPECT': 48, 'VERIFIED': 41}
+gate OK: 0 new violations (0 allowlisted)
+-- exit 0: ru_stress_gate
+== STEP: ru_stress_tests :: .venv-py312/bin/python scripts/test_check_ru_stress_paradigm.py
+tokens checked: 6522  {'SUPPORTED': 5811, 'UNVERIFIED': 622, 'SUSPECT': 48, 'VERIFIED': 41}
+gate OK: 0 new violations (0 allowlisted)
+wrote /tmp/tmp_wmf5rib/table.json.gz: 6 surfaces, 4 heads, 4 dict lines
+unit tests OK
+table invariant OK (104239 surfaces, scheme-valid; 11 hand-checked ground-truth rows exact)
+audit units OK (6 audited bases, sources recorded, no print serves as a stand-alone dictionary verdict)
+PASS: ru stress-vs-paradigm gate
+-- exit 0: ru_stress_tests
+== STEP: derive_forms_check :: .venv-py312/bin/python scripts/derive-ru-forms.py --check
+{
+  "entries": 4783,
+  "touched": 0,
+  "added_forms": 0,
+  "skipped": {
+    "no-new-forms": 4740,
+    "predictive-only": 10,
+    "phrase-or-unparsed": 24,
+    "pos-mismatch:GRND": 3,
+    "pos-mismatch:PRCL": 1,
+    "pos-mismatch:CONJ": 1,
+    "pos-mismatch:NOUN": 2,
+    "pos-mismatch:VERB": 2
+  },
+  "multi_before": 4535,
+  "multi_after": 4535
+}
+-- exit 0: derive_forms_check
+== STEP: langpack_lint :: cargo run -q -p lts-langpack-cli -- lint languages/ru-RU
+info[media_item_without_reading] media/manifest.jsonl: 4074 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+lint: 0 error(s), 0 warning(s)
+-- exit 0: langpack_lint
+== STEP: langpack_validate_ru :: cargo run -q -p lts-langpack-cli -- validate languages/ru-RU
+info[media_item_without_reading] media/manifest.jsonl: 4074 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+validate(scaffold): 0 error(s), 0 warning(s)
+-- exit 0: langpack_validate_ru
+== STEP: langpack_validate_ja :: cargo run -q -p lts-langpack-cli -- validate languages/ja-JP
+info[media_item_without_reading] media/manifest.jsonl: 8 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ja.contrast.gemination.kite-0, ja.contrast.gemination.kite-1, ja.contrast.gemination.matta-0, ja.contrast.gemination.matta-1, ja.contrast.vowel-length.obasan-0, ja.contrast.vowel-length.obasan-1, ja.contrast.vowel-length.tooi-0, ja.contrast.vowel-length.tooi-1; authoring readings is human linguistic work and stays a review-pending record (K-65)
+validate(scaffold): 0 error(s), 0 warning(s)
+-- exit 0: langpack_validate_ja
+== STEP: qa_stories :: .venv-py312/bin/python tools/qa_stories.py --pack languages/ru-RU
+PASS at-the-market (cp)
+PASS aukcion-odnoy-kartiny (b2)
+       WARN  no_stress_marks: 50 multi-syllable content words carry no stress mark
+PASS avtobus-ne-prishol (a2)
+       WARN  no_stress_marks: 34 multi-syllable content words carry no stress mark
+PASS dva-bileta-v-odin-teatr (b2)
+       WARN  no_stress_marks: 77 multi-syllable content words carry no stress mark
+PASS gorod-bez-karty (b2)
+       WARN  no_stress_marks: 71 multi-syllable content words carry no stress mark
+PASS internet-v-derevne (b1)
+       WARN  no_stress_marks: 45 multi-syllable content words carry no stress mark
+PASS kluch-ot-dachi (b1)
+       WARN  no_stress_marks: 49 multi-syllable content words carry no stress mark
+PASS kot-doma (a1)
+       WARN  no_stress_marks: 16 multi-syllable content words carry no stress mark
+PASS morning-of-anna (cp)
+PASS moy-den (a1)
+       WARN  no_stress_marks: 15 multi-syllable content words carry no stress mark
+PASS noch-v-poezde (b1)
+       WARN  no_stress_marks: 65 multi-syllable content words carry no stress mark
+PASS perevodchik-vse-pereputal (b2)
+       WARN  no_stress_marks: 57 multi-syllable content words carry no stress mark
+PASS pismo-ne-temu (b1)
+       WARN  no_stress_marks: 55 multi-syllable content words carry no stress mark
+PASS podarok-dlya-mamy (a1)
+       WARN  no_stress_marks: 14 multi-syllable content words carry no stress mark
+PASS rybalka-zimoy (a2)
+       WARN  no_stress_marks: 30 multi-syllable content words carry no stress mark
+PASS shapka-v-parke (a1)
+       WARN  low_mark_ratio: 1/13 markable tokens accented
+PASS sosed-s-gitarioy (a2)
+       WARN  no_stress_marks: 29 multi-syllable content words carry no stress mark
+PASS spor-o-budushchem (b2)
+       WARN  no_stress_marks: 58 multi-syllable content words carry no stress mark
+PASS telefon-v-taksi (a2)
+       WARN  no_stress_marks: 33 multi-syllable content words carry no stress mark
+PASS walk-in-the-forest (cp)
+
+20 stories, 0 FAIL: []
+-- exit 0: qa_stories
+== STEP: media_drift_census :: .venv-py312/bin/python -
+rows=6072 sup6_rows=160 sup6_wavs=160 drift=0 missing=0 orphan_wavs=0
+-- exit 0: media_drift_census
+== STEP: langpack_test :: cargo test -p lts-langpack
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (target/debug/deps/lts_langpack-d1f7997159f1ea32)
+
+running 5 tests
+test migrate::tests::bare_prerequisites_become_reviewable_records ... ok
+test migrate::tests::bare_prerequisites_are_rejected_by_0_2_schema ... ok
+test migrate::tests::migrated_goal_validates_against_0_2_schema ... ok
+test migrate::tests::migrated_records_trigger_review_warning ... ok
+test audit::audit_media::tests::lemmas_sidecar_needs_no_manifest_row ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/archive.rs (target/debug/deps/archive-a891beda5b7d0088)
+
+running 17 tests
+test install_rejects_path_traversal ... ok
+test build_rejects_invalid_pack ... ok
+test install_rejects_unlisted_and_symlink_entries ... ok
+test install_rejects_hash_mismatch ... ok
+test install_enforces_install_mode_gates ... ok
+test a_cancelled_unpack_leaves_the_store_untouched ... ok
+test build_is_deterministic ... ok
+test undeclared_help_promise_installs_payload_less_scenario ... ok
+test install_is_install_with_cancel_that_never_fires ... ok
+test declared_help_promise_blocks_payload_less_scenario_at_build_and_install ... ok
+test same_version_reinstall_swaps_without_ever_gapping_current ... ok
+test install_upgrade_rollback_cycle ... ok
+test failed_reinstall_restores_the_previous_version ... ok
+test install_rejects_manifest_over_the_entry_cap ... ok
+test install_rejects_decompression_bomb ... ok
+test inspect_and_read_entry_reject_decompressed_bombs ... ok
+test install_rejects_zip_with_more_entries_than_the_cap ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.87s
+
+     Running tests/audit.rs (target/debug/deps/audit-0fcc97a6b892be4d)
+
+running 9 tests
+test clean_chain_audits_and_reports_attribution ... ok
+test by_over_a_by_sa_source_names_the_dropped_obligation ... ok
+test attribution_requirement_without_entry_fails ... ok
+test unknown_license_blocks_reference_build ... ok
+test matching_and_unjudgeable_licences_produce_no_finding ... ok
+test reference_only_source_cannot_be_bundled ... ok
+test source_provenance_flags_gaps_and_term_conflicts ... ok
+test clean_source_chain_has_no_provenance_warnings ... ok
+test seed_pack_licensed_and_reports_sources ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/explanation.rs (target/debug/deps/explanation-bf131e85f66458a4)
+
+running 3 tests
+test valid_minimal_fixture_exercises_the_field ... ok
+test explanation_validates_on_every_content_type_that_carries_it ... ok
+test malformed_explanations_are_rejected ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/goal_ladder_gradeable.rs (target/debug/deps/goal_ladder_gradeable-d865f51ef12b35f2)
+
+running 2 tests
+test ungradeable_ladder_edges_are_errors ... ok
+test reference_packs_have_no_dead_ladder_edges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
+
+     Running tests/grammar_labels.rs (target/debug/deps/grammar_labels-a08cc8cfd6646a3d)
+
+running 3 tests
+test sidecar_labels_are_exposed_keyed_by_sentence_id ... ok
+test malformed_sidecar_line_surfaces_a_clear_error ... ok
+test pack_without_the_sidecar_loads_unchanged ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/input_methods.rs (target/debug/deps/input_methods-9207d6e2647b15e2)
+
+running 3 tests
+test malformed_map_is_a_schema_error_and_the_reader_stays_bool_safe ... ok
+test declared_map_is_exposed_id_to_bool_and_validates ... ok
+test absent_input_methods_reads_none_and_changes_nothing ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/ja_contrasts.rs (target/debug/deps/ja_contrasts-84dddb31445d4088)
+
+running 2 tests
+test vowel_length_pairs_declare_mora_derived_targets ... ok
+test contrasts_validate_against_v02_schema ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/ja_dependency_map.rs (target/debug/deps/ja_dependency_map-d8eb540f88d615fe)
+
+running 3 tests
+test politeness_is_contextual_not_binary ... ok
+test concepts_cover_every_goal_required_concept ... ok
+test validator_reports_no_cycles_or_missing_dependencies ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/ja_goal_graph.rs (target/debug/deps/ja_goal_graph-d237bf1287da0d20)
+
+running 4 tests
+test goals_have_modalities_assessments_and_framework_refs ... ok
+test bands_cover_onramp_through_release_band ... ok
+test prerequisites_resolve_and_are_acyclic ... ok
+test every_goal_validates_against_v02_goal_schema ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/ja_orthography.rs (target/debug/deps/ja_orthography-ed6576835adb3776)
+
+running 4 tests
+test reading_and_writing_competencies_are_separate ... ok
+test romaji_fade_is_specified_and_never_gates ... ok
+test scaffold_policy_covers_all_five_scaffolds ... ok
+test scripts_document_validates_against_v02_schema ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/ja_phonology.rs (target/debug/deps/ja_phonology-eead1cfddc6cc1a1)
+
+running 3 tests
+test required_feature_areas_are_encoded ... ok
+test no_automatic_scoring_without_calibration ... ok
+test inventory_validates_against_v02_phonology_schema ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/leximport.rs (target/debug/deps/leximport-cbea6cb9917bd2a2)
+
+running 6 tests
+test non_redistributable_source_is_rejected ... ok
+test imported_data_never_becomes_teaching_order ... ok
+test deterministic_ids_and_collision_handling ... ok
+test attribution_and_license_requirements_are_generated ... ok
+test import_is_reproducible_and_separated_from_curriculum ... ok
+test pack_still_validates_after_import ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/media.rs (target/debug/deps/media-efc9b4e4fd0b165b)
+
+running 17 tests
+test undeclared_media_file_is_caught ... ok
+test a_pack_with_audio_addressable_items_and_no_media_manifest_fails_install ... ok
+test unbuilt_media_blocks_install_and_speaks_once_in_a_checkout ... ok
+test partially_built_media_is_refused_in_every_mode ... ok
+test lexicon_row_fed_the_kanji_surface_fails_tie_and_names_the_reading ... ok
+test lexicon_audio_must_speak_a_scripted_reading_never_a_transliteration ... ok
+test contrast_item_audio_ties_to_the_item_reading_and_counts_reading_gaps ... ok
+test narrator_sidecar_is_declared_data_not_an_unlisted_asset ... ok
+test a_built_manifest_that_misses_an_addressable_item_fails_the_install_gate ... ok
+test drifting_media_is_refused_by_build ... ok
+test a_partially_built_pack_never_builds ... ok
+test declared_asset_matching_its_bytes_is_clean ... ok
+test tampered_audio_fails_whatever_the_mode ... ok
+test an_unbuilt_pack_never_builds_since_nothing_falls_back_anymore ... ok
+test dot_segment_media_row_is_refused_before_any_read ... ok
+test non_synthesized_audio_is_never_judged_against_declared_readings ... ok
+test synthesized_audio_must_record_the_declared_reading_not_the_surface_or_romaji ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/media_upgrade.rs (target/debug/deps/media_upgrade-7cb709f73d5d2e8c)
+
+running 3 tests
+test a_tampered_installed_asset_fails_install_validation ... ok
+test an_upgrade_swaps_the_media_in_force_and_keeps_the_old_bytes_for_rollback ... ok
+test reinstalling_the_same_version_replaces_the_media_instead_of_merging_it ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/perf_install.rs (target/debug/deps/perf_install-3ed7b320785168bc)
+
+running 1 test
+test pack_update_timing ... ignored, requires a ~318 MB network-fetched pack archive via LTS_PERF_PACK_ARCHIVE; measurement evidence, not a CI gate
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/source_matrix.rs (target/debug/deps/source_matrix-473231cac1bd9242)
+
+running 3 tests
+test matrix_covers_required_categories ... ok
+test nonshippable_entries_have_alternative_or_blocker ... ok
+test every_entry_is_classified_with_registry_fields ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transliteration.rs (target/debug/deps/transliteration-bcb8052c1a6017c2)
+
+running 8 tests
+test sentence_romaji_may_contain_digits ... ok
+test sentence_romaji_with_kana_is_flagged ... ok
+test script_label_disagreeing_with_its_own_text_is_flagged ... ok
+test mixed_script_text_keeps_whichever_kana_label_it_carries ... ok
+test script_neutral_marks_keep_kana_labels_clean ... ok
+test well_formed_transliteration_is_left_alone ... ok
+test transliteration_reading_with_kana_or_digit_is_flagged_and_names_the_kana ... ok
+test the_validator_adopts_the_romaji_rules_and_nothing_else_from_the_audit ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/unit_gates.rs (target/debug/deps/unit_gates-21354e6d14ec9604)
+
+running 7 tests
+test a_gate_state_outside_the_mastery_vocabulary_fails_the_schema ... ok
+test a_gate_cycle_locks_every_unit_on_it_and_is_rejected ... ok
+test a_unit_gated_on_itself_can_never_be_introduced ... ok
+test a_gate_target_that_is_not_a_unit_is_rejected ... ok
+test a_gate_on_an_undeclared_id_travels_the_unresolved_reference_path ... ok
+test a_declared_gate_on_a_real_unit_validates_clean ... ok
+test the_japanese_pack_gates_katakana_on_every_hiragana_chart_unit ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/validate.rs (target/debug/deps/validate-30d179926c344456)
+
+running 52 tests
+test lexicon_script_contamination_and_stress_defects_are_caught ... ok
+test inverted_engine_range_fails ... ok
+test manifest_scripts_must_match_orthography_ids ... ok
+test bare_prerequisite_ids_fail_in_0_2 ... ok
+test dependency_mirror_must_agree_with_content_prerequisites ... ok
+test locale_mismatch_fails ... ok
+test bad_id_grammar_fails ... ok
+test cloze_target_not_in_text_fails ... ok
+test diagnostics_carry_actionable_locations ... ok
+test dead_goal_audit_reports_unreachable_goals ... ok
+test duplicate_ids_fail ... ok
+test out_of_range_support_level_fails ... ok
+test draft_unresolved_reference_and_license_gates_block_install ... ok
+test shipped_packs_keep_the_declared_help_promise ... ok
+test migrated_prerequisites_warn_for_human_review ... ok
+test deferred_modality_prerequisites_are_representable ... ok
+test goals_sharding_accepted ... ok
+test manifest_rejects_non_boolean_scenario_help ... ok
+test generation_contract_envelopes_unit_content ... ok
+test prerequisite_cycles_fail_with_cycle_path ... ok
+test scaffold_draft_is_accepted_as_scaffold_only ... ok
+test review_governance_paths_accepted ... ok
+test scenario_choices_help_below_two_options_is_error ... ok
+test stray_file_under_review_dir_flagged ... ok
+test matching_dependency_mirror_is_clean ... ok
+test ai_only_approval_cannot_promote_to_verified ... ok
+test media_assets_load_as_binary_and_pack_stays_clean ... ok
+test status_flip_with_review_record_is_clean ... ok
+test pack_without_declared_help_promise_is_exempt_from_u07 ... ok
+test capability_declaration_with_items_validates_clean ... ok
+test deep_yaml_flow_nesting_is_a_diagnostic_not_a_stack_overflow ... ok
+test undeclared_reference_warns_in_scaffold_and_errors_in_install ... ok
+test capability_without_items_is_exactly_one_error ... ok
+test unknown_capability_string_fails_validation ... ok
+test a_transfer_requirement_without_payloads_is_rejected ... ok
+test a_partially_payloaded_requirement_is_still_a_gap ... ok
+test a_removed_requirement_validates_clean ... ok
+test payloads_behind_every_required_transfer_validate_clean ... ok
+test sentence_content_validates_in_0_2 ... ok
+test scenario_intent_token_without_label_is_unlabelled_action ... ok
+test scenario_with_labels_and_delivered_help_validates_clean ... ok
+test unit_without_capabilities_key_validates_as_before ... ok
+test scenario_rung_without_payload_is_undelivered_help ... ok
+test scenario_without_rungs_or_labels_stays_valid_as_before ... ok
+test valid_minimal_is_clean_in_both_modes ... ok
+test engine_version_compatibility_is_checked ... ok
+test per_case_orthography_entity_is_refused_at_bake ... ok
+test valid_full_covers_every_content_type ... ok
+test japanese_declares_exactly_one_script_introduction_unit ... ok
+test russian_declares_exactly_one_script_introduction_unit ... ok
+test japanese_draft_seed_validates_as_scaffold ... ok
+test japanese_seed_is_install_eligible ... ok
+
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+
+     Running tests/word_timings.rs (target/debug/deps/word_timings-1fbb1dc7e9c7a75d)
+
+running 3 tests
+test malformed_sidecar_line_surfaces_a_clear_error ... ok
+test sidecar_timings_are_exposed_keyed_by_clip_id ... ok
+test pack_without_the_sidecar_loads_unchanged ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/world.rs (target/debug/deps/world-299ff015ed6d036a)
+
+running 8 tests
+test declaring_a_collection_without_rows_is_a_pack_bug ... ok
+test an_unlock_on_an_unrecordable_dimension_is_rejected ... ok
+test a_row_is_rejected_when_it_names_a_state_the_engine_does_not_have ... ok
+test environment_ids_are_pack_unique ... ok
+test a_pack_without_the_collection_stays_clean_and_yields_nothing ... ok
+test an_unlock_rule_must_point_at_content_the_pack_declares ... ok
+test declared_environments_validate_and_are_returned_typed ... ok
+test a_listening_unlock_needs_audio_the_pack_declares ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests lts_langpack
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+-- exit 0: langpack_test
+== STEP: cargo_fmt :: cargo fmt --all --check
+-- exit 0: cargo_fmt
+== STEP: cargo_clippy :: cargo clippy -p lts-langpack --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+-- exit 0: cargo_clippy
+== STEP: desktop_install :: cargo test -p lts-desktop --lib -- installing_a_pack_warms bundled_japanese_pack_installs_and_records russian
+   Compiling aws-lc-sys v0.45.0
+   Compiling x11-dl v2.21.0
+   Compiling libdbus-sys v0.2.7
+   Compiling glib-sys v0.18.1
+   Compiling gobject-sys v0.18.0
+   Compiling gio-sys v0.18.1
+   Compiling gdk-sys v0.18.2
+   Compiling pango-sys v0.18.0
+   Compiling cairo-sys-rs v0.18.2
+   Compiling gdk-pixbuf-sys v0.18.0
+   Compiling atk-sys v0.18.2
+   Compiling soup3-sys v0.5.0
+   Compiling javascriptcore-rs-sys v1.1.1
+   Compiling gdkx11-sys v0.18.2
+   Compiling gtk-sys v0.18.2
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+   Compiling gtk v0.18.2
+   Compiling webkit2gtk-sys v2.0.2
+   Compiling wry v0.57.0
+   Compiling dbus v0.9.12
+   Compiling glib v0.18.5
+   Compiling gdkwayland-sys v0.18.2
+   Compiling aws-lc-rs v1.18.1
+   Compiling rustls v0.23.46
+   Compiling gio v0.18.4
+   Compiling cairo-rs v0.18.5
+   Compiling atk v0.18.2
+   Compiling javascriptcore-rs v1.1.2
+   Compiling rustls-webpki v0.103.16
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling ureq v2.12.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling jsonschema v0.58.5
+   Compiling gdk-pixbuf v0.18.5
+   Compiling pango v0.18.3
+   Compiling soup3 v0.5.0
+   Compiling gdk v0.18.2
+   Compiling lts-langpack v0.1.0 (/home/hunter/game-dev/LTS/crates/langpack)
+   Compiling lts-activity v0.1.0 (/home/hunter/game-dev/LTS/crates/activity)
+   Compiling gdkx11 v0.18.2
+   Compiling webkit2gtk v2.0.2
+   Compiling tao v0.37.1
+   Compiling muda v0.20.0
+   Compiling tauri-runtime v2.12.1
+   Compiling tauri-runtime-wry v2.12.1
+   Compiling tauri v2.12.1
+   Compiling tauri-plugin-single-instance v2.5.2
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 33.18s
+     Running unittests src/lib.rs (target/debug/deps/lts_desktop-a2ace8cfb7a3895a)
+
+running 6 tests
+test tests::comprehension_listening_runs_over_a_russian_pack_sentence ... ok
+test tests::the_russian_reference_packs_first_placement_question_builds ... ok
+test tests::bundled_japanese_pack_installs_and_records has been running for over 60 seconds
+test tests::installing_a_pack_warms_its_content_for_the_first_visit has been running for over 60 seconds
+test tests::russian_contrast_arrives_as_the_packs_own_pair has been running for over 60 seconds
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate has been running for over 60 seconds
+test tests::russian_contrast_arrives_as_the_packs_own_pair ... ok
+test tests::russian_cyrillic_practice_unlocks_the_greetings_gate ... ok
+test tests::installing_a_pack_warms_its_content_for_the_first_visit ... ok
+test tests::bundled_japanese_pack_installs_and_records ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 298 filtered out; finished in 105.88s
+
+-- exit 0: desktop_install
+== STEP: langpack_build :: cargo run -q -p lts-langpack-cli -- build languages/ru-RU --out target/langpack-ru5
+built target/langpack-ru5 (347238665 bytes)
+sha256 9083f2d189591b532bf0d18c37eb18fac2d3f3f87960ef6aa818a5d9156ab217
+-- exit 0: langpack_build
+== STEP: audit_content_tpl :: .venv-py312/bin/python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+content-template repetition audit
+========================================
+Structural repetition signals measured from pack files only. These counts queue qualified human review; they make NO claim about CEFR level correctness, linguistic quality, or pedagogical validity, and reference resolution / identical counts do not certify instructional depth.
+
+pack languages/ja-JP: 1186 sentences in 10 file(s), 814 units; 125 finding(s)
+  [leading-token] sentences/journeys-2026-10-14.jsonl: prefix 'ともたち' in 2/8 sentences (share 25.00%)
+  [skeleton] band a1: skeleton '_ _' repeated 52x
+  [skeleton] band a1: skeleton '_ _ _' repeated 26x
+  [skeleton] band a1: skeleton '_ _ _ _' repeated 7x
+  [skeleton] band a1: skeleton '_' repeated 2x
+  [skeleton] band a1: skeleton '_ _ desu' repeated 2x
+  [skeleton] band a1: skeleton '_ desu' repeated 2x
+  [skeleton] band a2: skeleton '_' repeated 334x
+  [skeleton] band a2: skeleton '_ _ _' repeated 47x
+  [skeleton] band a2: skeleton '_ _' repeated 36x
+  [skeleton] band a2: skeleton '_ _ _ _' repeated 9x
+  [skeleton] band a2: skeleton '_ o _ _' repeated 6x
+  [skeleton] band a2: skeleton '_ wa _ desu ka' repeated 4x
+  [skeleton] band a2: skeleton '_ wa _ ka' repeated 4x
+  [skeleton] band a2: skeleton '_ _ _ yo' repeated 3x
+  [skeleton] band a2: skeleton '_ _ ni _' repeated 3x
+  [skeleton] band a2: skeleton '_ desu' repeated 3x
+  [skeleton] band a2: skeleton '_ kara _ ga _' repeated 3x
+  [skeleton] band a2: skeleton '_ ni _ _ _' repeated 3x
+  [skeleton] band a2: skeleton '_ ni _ ka' repeated 3x
+  [skeleton] band a2: skeleton '_ no _ desu' repeated 3x
+  [skeleton] band a2: skeleton '_ _ _ desu' repeated 2x
+  [skeleton] band a2: skeleton '_ _ _ desu ka' repeated 2x
+  [skeleton] band a2: skeleton '_ _ desu' repeated 2x
+  [skeleton] band a2: skeleton '_ _ ni _ o _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ yo' repeated 2x
+  [skeleton] band a2: skeleton '_ de _' repeated 2x
+  [skeleton] band a2: skeleton '_ de _ _ no desu ga' repeated 2x
+  [skeleton] band a2: skeleton '_ desu ka' repeated 2x
+  [skeleton] band a2: skeleton '_ desu ka _ desu ka' repeated 2x
+  [skeleton] band a2: skeleton '_ mo _ ka' repeated 2x
+  [skeleton] band a2: skeleton '_ ni _' repeated 2x
+  [skeleton] band a2: skeleton '_ ni _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ o _' repeated 2x
+  [skeleton] band a2: skeleton '_ o _ _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ o _ ka' repeated 2x
+  [skeleton] band a2: skeleton '_ wa _ _ ni _' repeated 2x
+  [skeleton] band b1: skeleton '_ _ _ _ _' repeated 50x
+  [skeleton] band b1: skeleton '_ _ _ _ _ _ _' repeated 45x
+  [skeleton] band b1: skeleton '_ _ _ _ _ _' repeated 30x
+  [skeleton] band b1: skeleton '_ _ _ _' repeated 15x
+  [skeleton] band b1: skeleton '_ _ _ _ _ _ _ _' repeated 13x
+  [skeleton] band b1: skeleton '_ _ _' repeated 10x
+  [skeleton] band b1: skeleton '_ _ _ _ _ _ _ _ _' repeated 4x
+  [skeleton] band b2: skeleton '_ _ _ _ _' repeated 134x
+  [skeleton] band b2: skeleton '_ _ _ _ _ _' repeated 111x
+  [skeleton] band b2: skeleton '_ _ _ _ _ _ _' repeated 24x
+  [skeleton] band b2: skeleton '_ _ _' repeated 21x
+  [skeleton] band b2: skeleton '_ _ _ _' repeated 18x
+  [skeleton] band b2: skeleton '_ _ _ _ _ _ _ _' repeated 14x
+  [skeleton] band b2: skeleton '_ _ _ _ _ _ _ _ _ _ _' repeated 3x
+  [skeleton] band b2: skeleton '_ _ _ _ _ _ _ _ _' repeated 2x
+  [skeleton] band on-ramp: skeleton '_' repeated 3x
+  [skeleton] band on-ramp: skeleton '_ _' repeated 3x
+  [skeleton] band on-ramp: skeleton '_ _ _' repeated 2x
+  [skeleton] band unbanded: skeleton '_ _' repeated 6x
+  [skeleton] band unbanded: skeleton '_ _ _ _ _' repeated 5x
+  [skeleton] band unbanded: skeleton '_ _ _' repeated 3x
+  [skeleton] band unbanded: skeleton '_ _ _ _' repeated 2x
+  [identical-grammar-sets] band a1: 7 units share the same 2-element grammar-concept set: ja.unit.describe-things, ja.unit.health-body-head, ja.unit.narrative-once-upon, ja.unit.narrative-story-feelings, ja.unit.transport-directions, ja.unit.transport-near-far, ja.unit.transport-timetable-speed
+  [identical-grammar-sets] band a1: 2 units share the same 1-element grammar-concept set: ja.unit.numbers-counters, ja.unit.shopping-prices
+  [identical-grammar-sets] band a1: 2 units share the same 1-element grammar-concept set: ja.unit.classroom-phrases, ja.unit.keeping-talk-going
+  [identical-grammar-sets] band a1: 3 units share the same 1-element grammar-concept set: ja.unit.health-habits, ja.unit.weather-talk, ja.unit.work-school-people
+  [identical-grammar-sets] band a1: 3 units share the same 2-element grammar-concept set: ja.unit.home-adverbs-home, ja.unit.home-rooms, ja.unit.transport-travel-airport
+  [identical-grammar-sets] band a1: 7 units share the same 1-element grammar-concept set: ja.unit.health-body-limbs, ja.unit.home-chores, ja.unit.leisure-ball-sports, ja.unit.leisure-media-basics, ja.unit.leisure-reading-media, ja.unit.work-adverbs-degree, ja.unit.work-study
+  [identical-grammar-sets] band a1: 2 units share the same 2-element grammar-concept set: ja.unit.health-sick-ok, ja.unit.home-house-adjectives
+  [identical-grammar-sets] band a1: 4 units share the same 2-element grammar-concept set: ja.unit.health-medicine, ja.unit.home-furniture, ja.unit.home-in-out-verbs, ja.unit.narrative-people-voice
+  [identical-grammar-sets] band a1: 2 units share the same 1-element grammar-concept set: ja.unit.health-clinic-visit, ja.unit.narrative-land-sea
+  [identical-grammar-sets] band a1: 2 units share the same 2-element grammar-concept set: ja.unit.home-home-appliances, ja.unit.leisure-like-dislike
+  [identical-grammar-sets] band a1: 2 units share the same 2-element grammar-concept set: ja.unit.leisure-play-listen, ja.unit.work-job-hunt
+  [identical-grammar-sets] band a1: 2 units share the same 2-element grammar-concept set: ja.unit.home-chore-verbs, ja.unit.narrative-lose-find
+  [identical-grammar-sets] band a1: 2 units share the same 2-element grammar-concept set: ja.unit.narrative-think-remember, ja.unit.work-classroom
+  [identical-grammar-sets] band a2: 9 units share the same 1-element grammar-concept set: ja.unit.admin-holidays, ja.unit.admin-household, ja.unit.body-hospital, ja.unit.city-police-fire, ja.unit.comm-contact, ja.unit.comm-questions, ja.unit.rel-grandparents, ja.unit.weather-seasons, ja.unit.weather-summer-things
+  [identical-grammar-sets] band a2: 18 units share the same 1-element grammar-concept set: ja.unit.admin-banking, ja.unit.body-clinic-visit2, ja.unit.body-prevention, ja.unit.city-city-hall, ja.unit.comm-social, ja.unit.comm-translation, ja.unit.comm-writing, ja.unit.ent-music, ja.unit.ent-venues, ja.unit.shopping-paying, ja.unit.sports-combat, ja.unit.sports-gym, … (+6 more, see --json)
+  [identical-grammar-sets] band a2: 21 units share the same 1-element grammar-concept set: ja.unit.admin-applications, ja.unit.admin-appointments, ja.unit.admin-documents, ja.unit.admin-insurance, ja.unit.admin-money-out, ja.unit.body-symptoms, ja.unit.city-shops, ja.unit.comm-sounds, ja.unit.ent-games, ja.unit.ent-tv, ja.unit.food-dairy-sweets, ja.unit.food-dishes, … (+9 more, see --json)
+  [identical-grammar-sets] band a2: 2 units share the same 2-element grammar-concept set: ja.unit.city-time-every, ja.unit.city-time-this
+  [identical-grammar-sets] band a2: 11 units share the same 1-element grammar-concept set: ja.unit.body-body-parts2, ja.unit.comm-greetings2, ja.unit.ent-people, ja.unit.ent-sports, ja.unit.food-meals, ja.unit.food-tastes, ja.unit.food-treats, ja.unit.rel-bonds, ja.unit.rel-family, ja.unit.rel-family-members, ja.unit.weather-cold-warm
+  [identical-grammar-sets] band a2: 4 units share the same 1-element grammar-concept set: ja.unit.admin-confirm, ja.unit.admin-money-in, ja.unit.food-cooking-verbs, ja.unit.shopping-fitting
+  [identical-grammar-sets] band a2: 4 units share the same 1-element grammar-concept set: ja.unit.ent-results, ja.unit.shopping-money, ja.unit.shopping-numbers-shop, ja.unit.weather-temperature
+  [identical-grammar-sets] band a2: 2 units share the same 1-element grammar-concept set: ja.unit.shopping-counters1, ja.unit.shopping-counters2
+  [identical-grammar-sets] band a2: 3 units share the same 1-element grammar-concept set: ja.unit.body-minor-ailments, ja.unit.rel-feelings, ja.unit.weather-small-big
+  [identical-grammar-sets] band a2: 2 units share the same 1-element grammar-concept set: ja.unit.body-habits, ja.unit.comm-how-to
+  [identical-grammar-sets] band a2: 2 units share the same 1-element grammar-concept set: ja.unit.body-checkup, ja.unit.rel-life-events
+  [identical-grammar-sets] band a2: 2 units share the same 1-element grammar-concept set: ja.unit.weather-storms, ja.unit.weather-weather-talk
+  [identical-grammar-sets] band a2: 2 units share the same 1-element grammar-concept set: ja.unit.ent-parties, ja.unit.sports-fitness
+  [identical-grammar-sets] band a2: 3 units share the same 1-element grammar-concept set: ja.unit.rel-memories, ja.unit.sports-competition, ja.unit.sports-recovery
+  [identical-grammar-sets] band b1: 2 units share the same 5-element grammar-concept set: ja.unit.gentle-persuasion, ja.unit.workplace-comm
+  [identical-grammar-sets] band b1: 93 units share the same 4-element grammar-concept set: ja.unit.academic-email, ja.unit.academic-presentation, ja.unit.advice-opinion-revision, ja.unit.anecdote-telling, ja.unit.border-documentation, ja.unit.broadcast-style, ja.unit.budget-comparison, ja.unit.care-and-aging, ja.unit.career-change-plans, ja.unit.citation-basics, ja.unit.coding-basics, ja.unit.comparing-gadgets, … (+81 more, see --json)
+  [identical-grammar-sets] band b1: 10 units share the same 5-element grammar-concept set: ja.unit.accepting-feedback, ja.unit.background-setting, ja.unit.balanced-nutrition, ja.unit.character-description, ja.unit.deepened-gratitude, ja.unit.discussing-news, ja.unit.inequality-discussion, ja.unit.recycling-systems, ja.unit.setting-description, ja.unit.urban-rural
+  [identical-grammar-sets] band b1: 15 units share the same 5-element grammar-concept set: ja.unit.application-essay, ja.unit.coping-habits, ja.unit.cultural-pride, ja.unit.essay-structure, ja.unit.explaining-choices, ja.unit.fitness-club-life, ja.unit.food-waste, ja.unit.giving-advice, ja.unit.homestay-letters, ja.unit.host-and-guest, ja.unit.nature-protection, ja.unit.neighborhood-rules, … (+3 more, see --json)
+  [identical-grammar-sets] band b1: 4 units share the same 6-element grammar-concept set: ja.unit.choosing-topic, ja.unit.internet-safety, ja.unit.tech-problems, ja.unit.writing-petitions
+  [identical-grammar-sets] band b1: 3 units share the same 5-element grammar-concept set: ja.unit.argument-paragraphs, ja.unit.museum-exhibits, ja.unit.pollution-problems
+  [identical-grammar-sets] band b1: 22 units share the same 5-element grammar-concept set: ja.unit.booking-problems, ja.unit.check-misinfo, ja.unit.digital-detox, ja.unit.disaster-preparation, ja.unit.emotion-vocabulary, ja.unit.emotional-story, ja.unit.encouragement-words, ja.unit.energy-choices, ja.unit.festival-details, ja.unit.guided-tours, ja.unit.local-government, ja.unit.mental-health-talk, … (+10 more, see --json)
+  [identical-grammar-sets] band b1: 8 units share the same 5-element grammar-concept set: ja.unit.exam-strategy, ja.unit.expressing-empathy, ja.unit.itinerary-planning, ja.unit.online-services, ja.unit.reconciliation, ja.unit.reducing-waste, ja.unit.software-help, ja.unit.voting-information
+  [identical-grammar-sets] band b1: 3 units share the same 6-element grammar-concept set: ja.unit.ai-tool-talk, ja.unit.degree-conversations, ja.unit.postcard-writing
+  [identical-grammar-sets] band b1: 2 units share the same 6-element grammar-concept set: ja.unit.sleep-habits, ja.unit.traditional-crafts
+  [identical-grammar-sets] band b1: 3 units share the same 6-element grammar-concept set: ja.unit.culture-essay, ja.unit.everyday-laws, ja.unit.gift-customs
+  [identical-grammar-sets] band b1: 2 units share the same 5-element grammar-concept set: ja.unit.community-problems, ja.unit.wildlife-discussion
+  [identical-grammar-sets] band b1: 2 units share the same 6-element grammar-concept set: ja.unit.civic-participation, ja.unit.temperament-comparison
+  [identical-grammar-sets] band b1: 2 units share the same 3-element grammar-concept set: ja.unit.b1-repair-workplace, ja.unit.b1-work-notice
+  [identical-grammar-sets] band b1: 2 units share the same 2-element grammar-concept set: ja.unit.b1-work-notice-call, ja.unit.b1-work-notice-revision
+  [identical-grammar-sets] band b2: 313 units share the same 1-element grammar-concept set: ja.unit.660-motivation-theory, ja.unit.661-personality-psychology, ja.unit.662-development-stages, ja.unit.663-social-psychology, ja.unit.664-emotion-theory, ja.unit.666-wellbeing-research, ja.unit.667-behavior-change, ja.unit.669-language-and-mind, ja.unit.670-decision-science, ja.unit.671-mental-health-policy, ja.unit.673-public-health, ja.unit.674-epidemiology-basics, … (+301 more, see --json)
+  [identical-grammar-sets] band b2: 2 units share the same 2-element grammar-concept set: ja.unit.b2-film-revision, ja.unit.b2-film-with-friends
+  [identical-grammar-sets] band b2: 2 units share the same 2-element grammar-concept set: ja.unit.b2-register-honorific-office, ja.unit.b2-register-polite-phone
+  [identical-grammar-sets] band on-ramp: 3 units share the same 1-element grammar-concept set: ja.unit.greetings-times, ja.unit.partings, ja.unit.politeness-basics
+  [no-stage-progression] unit ja.unit.sound-contrasts (band a1): activity types ['hvpt'] = stage kinds ['scaffolded']; no scaffolded->independent->changed-context progression detected
+Task sequences: declared 206, complete 198
+  band a2: 1 complete
+  band b1: 196 complete
+  band b2: 1 complete
+  band a2: unit ja.unit.admin-bill-payment (goal ja.goal.a2.daily-admin): input=ja.activity.admin-bill-payment-enc scaffolded=ja.activity.admin-bill-payment-cloze0 independent=ja.activity.admin-bill-payment-write transfer=ja.activity.admin-bill-payment-scenario reuse=ja.activity.admin-bill-payment-rev-write
+  band b1: unit ja.unit.academic-email (goal ja.goal.b1.education-academic): input=ja.activity.academic-email-enc scaffolded=ja.activity.academic-email-cloze0 independent=ja.activity.academic-email-enc-write transfer=ja.activity.exam-strategy-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.academic-presentation (goal ja.goal.b1.education-academic): input=ja.activity.academic-presentation-enc scaffolded=ja.activity.academic-presentation-cloze0 independent=ja.activity.academic-presentation-enc-write transfer=ja.activity.degree-conversations-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.accepting-feedback (goal ja.goal.b1.work-professional): input=ja.activity.accepting-feedback-enc scaffolded=ja.activity.accepting-feedback-cloze0 independent=ja.activity.accepting-feedback-enc-write transfer=ja.activity.career-change-plans-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.ai-tool-talk (goal ja.goal.b1.technology): input=ja.activity.ai-tool-talk-enc scaffolded=ja.activity.ai-tool-talk-cloze0 independent=ja.activity.ai-tool-talk-enc-write transfer=ja.activity.digital-habits-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.anecdote-telling (goal ja.goal.b1.storytelling): input=ja.activity.anecdote-telling-enc scaffolded=ja.activity.anecdote-telling-cloze0 independent=ja.activity.anecdote-telling-enc-write transfer=ja.activity.polite-humor-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.application-essay (goal ja.goal.b1.education-academic): input=ja.activity.application-essay-enc scaffolded=ja.activity.application-essay-cloze0 independent=ja.activity.application-essay-enc-write transfer=ja.activity.lecture-notes-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.argument-paragraphs (goal ja.goal.b1.education-academic): input=ja.activity.argument-paragraphs-enc scaffolded=ja.activity.argument-paragraphs-cloze0 independent=ja.activity.argument-paragraphs-enc-write transfer=ja.activity.study-abroad-plans-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.article-summary (goal ja.goal.b1.media-news): input=ja.activity.article-summary-enc scaffolded=ja.activity.article-summary-cloze0 independent=ja.activity.article-summary-enc-write transfer=ja.activity.discussing-news-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.attending-ceremonies (goal ja.goal.b1.culture-tradition): input=ja.activity.attending-ceremonies-enc scaffolded=ja.activity.attending-ceremonies-cloze0 independent=ja.activity.attending-ceremonies-enc-write transfer=ja.activity.culture-essay-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.b1-work-notice (goal ja.goal.b1.work-professional): input=ja.activity.b1-work-notice-enc scaffolded=ja.activity.b1-work-notice-cloze independent=ja.activity.b1-work-notice-write transfer=ja.activity.b1-work-notice-call-scenario reuse=ja.activity.b1-work-notice-rev-write
+  band b1: unit ja.unit.background-setting (goal ja.goal.b1.storytelling): input=ja.activity.background-setting-enc scaffolded=ja.activity.background-setting-cloze0 independent=ja.activity.background-setting-enc-write transfer=ja.activity.plot-sequencing-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.balanced-nutrition (goal ja.goal.b1.health-wellness): input=ja.activity.balanced-nutrition-enc scaffolded=ja.activity.balanced-nutrition-cloze0 independent=ja.activity.balanced-nutrition-enc-write transfer=ja.activity.exercise-planning-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.booking-problems (goal ja.goal.b1.travel-extended): input=ja.activity.booking-problems-enc scaffolded=ja.activity.booking-problems-cloze0 independent=ja.activity.booking-problems-enc-write transfer=ja.activity.travel-essay-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.border-documentation (goal ja.goal.b1.travel-extended): input=ja.activity.border-documentation-enc scaffolded=ja.activity.border-documentation-cloze0 independent=ja.activity.border-documentation-enc-write transfer=ja.activity.homestay-letters-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.broadcast-style (goal ja.goal.b1.media-news): input=ja.activity.broadcast-style-enc scaffolded=ja.activity.broadcast-style-cloze0 independent=ja.activity.broadcast-style-enc-write transfer=ja.activity.reading-editorials-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.budget-comparison (goal ja.goal.b1.comparison-debate): input=ja.activity.budget-comparison-enc scaffolded=ja.activity.budget-comparison-cloze0 independent=ja.activity.budget-comparison-enc-write transfer=ja.activity.travel-comparison-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.building-suspense (goal ja.goal.b1.storytelling): input=ja.activity.building-suspense-enc scaffolded=ja.activity.building-suspense-cloze0 independent=ja.activity.building-suspense-enc-write transfer=ja.activity.writing-dialogue-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.care-and-aging (goal ja.goal.b1.health-wellness): input=ja.activity.care-and-aging-enc scaffolded=ja.activity.care-and-aging-cloze0 independent=ja.activity.care-and-aging-enc-write transfer=ja.activity.fitness-club-life-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.career-change-plans (goal ja.goal.b1.work-professional): input=ja.activity.career-change-plans-enc scaffolded=ja.activity.career-change-plans-cloze0 independent=ja.activity.career-change-plans-enc-write transfer=ja.activity.professional-email-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.character-description (goal ja.goal.b1.storytelling): input=ja.activity.character-description-enc scaffolded=ja.activity.character-description-cloze0 independent=ja.activity.character-description-enc-write transfer=ja.activity.setting-description-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.check-misinfo (goal ja.goal.b1.media-news): input=ja.activity.check-misinfo-enc scaffolded=ja.activity.check-misinfo-cloze0 independent=ja.activity.check-misinfo-enc-write transfer=ja.activity.media-habits-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.choosing-topic (goal ja.goal.b1.education-academic): input=ja.activity.choosing-topic-enc scaffolded=ja.activity.choosing-topic-cloze0 independent=ja.activity.choosing-topic-enc-write transfer=ja.activity.essay-structure-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.citation-basics (goal ja.goal.b1.education-academic): input=ja.activity.citation-basics-enc scaffolded=ja.activity.citation-basics-cloze0 independent=ja.activity.citation-basics-enc-write transfer=ja.activity.choosing-topic-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.civic-participation (goal ja.goal.b1.society-rules): input=ja.activity.civic-participation-enc scaffolded=ja.activity.civic-participation-cloze0 independent=ja.activity.civic-participation-enc-write transfer=ja.activity.rules-rev-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.class-debate (goal ja.goal.b1.media-news): input=ja.activity.class-debate-enc scaffolded=ja.activity.class-debate-cloze0 independent=ja.activity.class-debate-enc-write transfer=ja.activity.media-ethics-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.coding-basics (goal ja.goal.b1.technology): input=ja.activity.coding-basics-enc scaffolded=ja.activity.coding-basics-cloze0 independent=ja.activity.coding-basics-enc-write transfer=ja.activity.smart-home-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.community-problems (goal ja.goal.b1.society-rules): input=ja.activity.community-problems-enc scaffolded=ja.activity.community-problems-cloze0 independent=ja.activity.community-problems-enc-write transfer=ja.activity.writing-petitions-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.comparing-gadgets (goal ja.goal.b1.technology): input=ja.activity.comparing-gadgets-enc scaffolded=ja.activity.comparing-gadgets-cloze0 independent=ja.activity.comparing-gadgets-enc-write transfer=ja.activity.tech-support-visit-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.compromise-writing (goal ja.goal.b1.advice-opinion): input=ja.activity.compromise-writing-enc scaffolded=ja.activity.compromise-writing-cloze0 independent=ja.activity.compromise-writing-enc-write transfer=ja.activity.decision-talk-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.conceding-points (goal ja.goal.b1.comparison-debate): input=ja.activity.conceding-points-enc scaffolded=ja.activity.conceding-points-cloze0 independent=ja.activity.conceding-points-enc-write transfer=ja.activity.writing-conclusions-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.conflict-feelings (goal ja.goal.b1.emotions-personality): input=ja.activity.conflict-feelings-enc scaffolded=ja.activity.conflict-feelings-cloze0 independent=ja.activity.conflict-feelings-enc-write transfer=ja.activity.sincere-apology-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.coping-habits (goal ja.goal.b1.emotions-personality): input=ja.activity.coping-habits-enc scaffolded=ja.activity.coping-habits-cloze0 independent=ja.activity.coping-habits-enc-write transfer=ja.activity.temperament-comparison-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.counter-arguments (goal ja.goal.b1.comparison-debate): input=ja.activity.counter-arguments-enc scaffolded=ja.activity.counter-arguments-cloze0 independent=ja.activity.counter-arguments-enc-write transfer=ja.activity.conceding-points-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.cultural-pride (goal ja.goal.b1.culture-tradition): input=ja.activity.cultural-pride-enc scaffolded=ja.activity.cultural-pride-cloze0 independent=ja.activity.cultural-pride-enc-write transfer=ja.activity.host-and-guest-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.culture-comparison (goal ja.goal.b1.culture-tradition): input=ja.activity.culture-comparison-enc scaffolded=ja.activity.culture-comparison-cloze0 independent=ja.activity.culture-comparison-enc-write transfer=ja.activity.museum-exhibits-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.culture-essay (goal ja.goal.b1.culture-tradition): input=ja.activity.culture-essay-enc scaffolded=ja.activity.culture-essay-cloze0 independent=ja.activity.culture-essay-enc-write transfer=ja.activity.tradition-rev-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.culture-shock (goal ja.goal.b1.travel-extended): input=ja.activity.culture-shock-enc scaffolded=ja.activity.culture-shock-cloze0 independent=ja.activity.culture-shock-enc-write transfer=ja.activity.travel-safety-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.current-events (goal ja.goal.b1.media-news): input=ja.activity.current-events-enc scaffolded=ja.activity.current-events-cloze0 independent=ja.activity.current-events-enc-write transfer=ja.activity.class-debate-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.customer-escalation (goal ja.goal.b1.work-professional): input=ja.activity.customer-escalation-enc scaffolded=ja.activity.customer-escalation-cloze0 independent=ja.activity.customer-escalation-enc-write transfer=ja.activity.presentation-structure-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.daily-devices (goal ja.goal.b1.technology): input=ja.activity.daily-devices-enc scaffolded=ja.activity.daily-devices-cloze0 independent=ja.activity.daily-devices-enc-write transfer=ja.activity.internet-safety-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.deadline-negotiation (goal ja.goal.b1.work-professional): input=ja.activity.deadline-negotiation-enc scaffolded=ja.activity.deadline-negotiation-cloze0 independent=ja.activity.deadline-negotiation-enc-write transfer=ja.activity.giving-feedback-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.debate-basics (goal ja.goal.b1.comparison-debate): input=ja.activity.debate-basics-enc scaffolded=ja.activity.debate-basics-cloze0 independent=ja.activity.debate-basics-enc-write transfer=ja.activity.using-evidence-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.decision-essay (goal ja.goal.b1.comparison-debate): input=ja.activity.decision-essay-enc scaffolded=ja.activity.decision-essay-cloze0 independent=ja.activity.decision-essay-enc-write transfer=ja.activity.debate-rev-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.decision-talk (goal ja.goal.b1.advice-opinion): input=ja.activity.decision-talk-enc scaffolded=ja.activity.decision-talk-cloze0 independent=ja.activity.decision-talk-enc-write transfer=ja.activity.reflection-essay-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.deepened-gratitude (goal ja.goal.b1.emotions-personality): input=ja.activity.deepened-gratitude-enc scaffolded=ja.activity.deepened-gratitude-cloze0 independent=ja.activity.deepened-gratitude-enc-write transfer=ja.activity.encouragement-words-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.degree-conversations (goal ja.goal.b1.education-academic): input=ja.activity.degree-conversations-enc scaffolded=ja.activity.degree-conversations-cloze0 independent=ja.activity.degree-conversations-enc-write transfer=ja.activity.academic-rev-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.diet-culture (goal ja.goal.b1.health-wellness): input=ja.activity.diet-culture-enc scaffolded=ja.activity.diet-culture-cloze0 independent=ja.activity.diet-culture-enc-write transfer=ja.activity.wellbeing-apps-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.digital-detox (goal ja.goal.b1.technology): input=ja.activity.digital-detox-enc scaffolded=ja.activity.digital-detox-cloze0 independent=ja.activity.digital-detox-enc-write transfer=ja.activity.technology-rev-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.digital-habits (goal ja.goal.b1.technology): input=ja.activity.digital-habits-enc scaffolded=ja.activity.digital-habits-cloze0 independent=ja.activity.digital-habits-enc-write transfer=ja.activity.comparing-gadgets-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.disaster-preparation (goal ja.goal.b1.environment): input=ja.activity.disaster-preparation-enc scaffolded=ja.activity.disaster-preparation-cloze0 independent=ja.activity.disaster-preparation-enc-write transfer=ja.activity.water-issues-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.discussing-news (goal ja.goal.b1.media-news): input=ja.activity.discussing-news-enc scaffolded=ja.activity.discussing-news-cloze0 independent=ja.activity.discussing-news-enc-write transfer=ja.activity.social-media-use-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.eco-transport (goal ja.goal.b1.environment): input=ja.activity.eco-transport-enc scaffolded=ja.activity.eco-transport-cloze0 independent=ja.activity.eco-transport-enc-write transfer=ja.activity.nature-protection-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.emotion-vocabulary (goal ja.goal.b1.emotions-personality): input=ja.activity.emotion-vocabulary-enc scaffolded=ja.activity.emotion-vocabulary-cloze0 independent=ja.activity.emotion-vocabulary-enc-write transfer=ja.activity.mood-conversation-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.emotional-advice (goal ja.goal.b1.emotions-personality): input=ja.activity.emotional-advice-enc scaffolded=ja.activity.emotional-advice-cloze0 independent=ja.activity.emotional-advice-enc-write transfer=ja.activity.reconciliation-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.emotional-story (goal ja.goal.b1.emotions-personality): input=ja.activity.emotional-story-enc scaffolded=ja.activity.emotional-story-cloze0 independent=ja.activity.emotional-story-enc-write transfer=ja.activity.emotional-advice-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.encouragement-words (goal ja.goal.b1.emotions-personality): input=ja.activity.encouragement-words-enc scaffolded=ja.activity.encouragement-words-cloze0 independent=ja.activity.encouragement-words-enc-write transfer=ja.activity.stress-discussion-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.energy-choices (goal ja.goal.b1.environment): input=ja.activity.energy-choices-enc scaffolded=ja.activity.energy-choices-cloze0 independent=ja.activity.energy-choices-enc-write transfer=ja.activity.reducing-waste-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.environmental-policy (goal ja.goal.b1.environment): input=ja.activity.environmental-policy-enc scaffolded=ja.activity.environmental-policy-cloze0 independent=ja.activity.environmental-policy-enc-write transfer=ja.activity.disaster-preparation-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.essay-structure (goal ja.goal.b1.education-academic): input=ja.activity.essay-structure-enc scaffolded=ja.activity.essay-structure-cloze0 independent=ja.activity.essay-structure-enc-write transfer=ja.activity.argument-paragraphs-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.etiquette-rules (goal ja.goal.b1.culture-tradition): input=ja.activity.etiquette-rules-enc scaffolded=ja.activity.etiquette-rules-cloze0 independent=ja.activity.etiquette-rules-enc-write transfer=ja.activity.regional-cultures-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.everyday-laws (goal ja.goal.b1.society-rules): input=ja.activity.everyday-laws-enc scaffolded=ja.activity.everyday-laws-cloze0 independent=ja.activity.everyday-laws-enc-write transfer=ja.activity.rights-duties-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.exam-strategy (goal ja.goal.b1.education-academic): input=ja.activity.exam-strategy-enc scaffolded=ja.activity.exam-strategy-cloze0 independent=ja.activity.exam-strategy-enc-write transfer=ja.activity.library-research-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.exercise-planning (goal ja.goal.b1.health-wellness): input=ja.activity.exercise-planning-enc scaffolded=ja.activity.exercise-planning-cloze0 independent=ja.activity.exercise-planning-enc-write transfer=ja.activity.stress-management-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.explaining-choices (goal ja.goal.b1.comparison-debate): input=ja.activity.explaining-choices-enc scaffolded=ja.activity.explaining-choices-cloze0 independent=ja.activity.explaining-choices-enc-write transfer=ja.activity.ranking-with-reasons-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.explaining-customs (goal ja.goal.b1.culture-tradition): input=ja.activity.explaining-customs-enc scaffolded=ja.activity.explaining-customs-cloze0 independent=ja.activity.explaining-customs-enc-write transfer=ja.activity.festival-details-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.explaining-preference (goal ja.goal.b1.advice-opinion): input=ja.activity.explaining-preference-enc scaffolded=ja.activity.explaining-preference-cloze0 independent=ja.activity.explaining-preference-enc-write transfer=ja.activity.stating-priorities-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.expressing-empathy (goal ja.goal.b1.emotions-personality): input=ja.activity.expressing-empathy-enc scaffolded=ja.activity.expressing-empathy-cloze0 independent=ja.activity.expressing-empathy-enc-write transfer=ja.activity.conflict-feelings-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.expressing-hope (goal ja.goal.b1.advice-opinion): input=ja.activity.expressing-hope-enc scaffolded=ja.activity.expressing-hope-cloze0 independent=ja.activity.expressing-hope-enc-write transfer=ja.activity.explaining-preference-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.expressing-regret (goal ja.goal.b1.advice-opinion): input=ja.activity.expressing-regret-enc scaffolded=ja.activity.expressing-regret-cloze0 independent=ja.activity.expressing-regret-enc-write transfer=ja.activity.expressing-hope-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.festival-details (goal ja.goal.b1.culture-tradition): input=ja.activity.festival-details-enc scaffolded=ja.activity.festival-details-cloze0 independent=ja.activity.festival-details-enc-write transfer=ja.activity.traditional-crafts-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.fitness-club-life (goal ja.goal.b1.health-wellness): input=ja.activity.fitness-club-life-enc scaffolded=ja.activity.fitness-club-life-cloze0 independent=ja.activity.fitness-club-life-enc-write transfer=ja.activity.diet-culture-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.folktale-reading (goal ja.goal.b1.storytelling): input=ja.activity.folktale-reading-enc scaffolded=ja.activity.folktale-reading-cloze0 independent=ja.activity.folktale-reading-enc-write transfer=ja.activity.story-retelling-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.food-waste (goal ja.goal.b1.environment): input=ja.activity.food-waste-enc scaffolded=ja.activity.food-waste-cloze0 independent=ja.activity.food-waste-enc-write transfer=ja.activity.green-cities-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.generational-difference (goal ja.goal.b1.society-rules): input=ja.activity.generational-difference-enc scaffolded=ja.activity.generational-difference-cloze0 independent=ja.activity.generational-difference-enc-write transfer=ja.activity.polite-protest-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.gentle-persuasion (goal ja.goal.b1.advice-opinion): input=ja.activity.gentle-persuasion-enc scaffolded=ja.activity.gentle-persuasion-cloze0 independent=ja.activity.gentle-persuasion-enc-write transfer=ja.activity.suggestion-forms-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.gift-customs (goal ja.goal.b1.culture-tradition): input=ja.activity.gift-customs-enc scaffolded=ja.activity.gift-customs-cloze0 independent=ja.activity.gift-customs-enc-write transfer=ja.activity.polite-taboos-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.giving-advice (goal ja.goal.b1.advice-opinion): input=ja.activity.giving-advice-enc scaffolded=ja.activity.giving-advice-cloze0 independent=ja.activity.giving-advice-enc-write transfer=ja.activity.soft-advice-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.giving-feedback (goal ja.goal.b1.work-professional): input=ja.activity.giving-feedback-enc scaffolded=ja.activity.giving-feedback-cloze0 independent=ja.activity.giving-feedback-enc-write transfer=ja.activity.accepting-feedback-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.green-cities (goal ja.goal.b1.environment): input=ja.activity.green-cities-enc scaffolded=ja.activity.green-cities-cloze0 independent=ja.activity.green-cities-enc-write transfer=ja.activity.personal-footprint-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.guided-tours (goal ja.goal.b1.travel-extended): input=ja.activity.guided-tours-enc scaffolded=ja.activity.guided-tours-cloze0 independent=ja.activity.guided-tours-enc-write transfer=ja.activity.travel-companions-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.habit-change (goal ja.goal.b1.health-wellness): input=ja.activity.habit-change-enc scaffolded=ja.activity.habit-change-cloze0 independent=ja.activity.habit-change-enc-write transfer=ja.activity.quitting-habits-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.headline-style (goal ja.goal.b1.media-news): input=ja.activity.headline-style-enc scaffolded=ja.activity.headline-style-cloze0 independent=ja.activity.headline-style-enc-write transfer=ja.activity.opinion-vs-fact-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.health-debate (goal ja.goal.b1.health-wellness): input=ja.activity.health-debate-enc scaffolded=ja.activity.health-debate-cloze0 independent=ja.activity.health-debate-enc-write transfer=ja.activity.wellness-rev-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.historical-sites (goal ja.goal.b1.culture-tradition): input=ja.activity.historical-sites-enc scaffolded=ja.activity.historical-sites-cloze0 independent=ja.activity.historical-sites-enc-write transfer=ja.activity.tradition-change-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.homestay-letters (goal ja.goal.b1.travel-extended): input=ja.activity.homestay-letters-enc scaffolded=ja.activity.homestay-letters-cloze0 independent=ja.activity.homestay-letters-enc-write transfer=ja.activity.guided-tours-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.host-and-guest (goal ja.goal.b1.culture-tradition): input=ja.activity.host-and-guest-enc scaffolded=ja.activity.host-and-guest-cloze0 independent=ja.activity.host-and-guest-enc-write transfer=ja.activity.gift-customs-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.hosting-interaction (goal ja.goal.b1.travel-extended): input=ja.activity.hosting-interaction-enc scaffolded=ja.activity.hosting-interaction-cloze0 independent=ja.activity.hosting-interaction-enc-write transfer=ja.activity.culture-shock-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.inequality-discussion (goal ja.goal.b1.society-rules): input=ja.activity.inequality-discussion-enc scaffolded=ja.activity.inequality-discussion-cloze0 independent=ja.activity.inequality-discussion-enc-write transfer=ja.activity.urban-rural-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.internet-safety (goal ja.goal.b1.technology): input=ja.activity.internet-safety-enc scaffolded=ja.activity.internet-safety-cloze0 independent=ja.activity.internet-safety-enc-write transfer=ja.activity.privacy-settings-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.interview-prep (goal ja.goal.b1.work-professional): input=ja.activity.interview-prep-enc scaffolded=ja.activity.interview-prep-cloze0 independent=ja.activity.interview-prep-enc-write transfer=ja.activity.writing-resume-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.itinerary-planning (goal ja.goal.b1.travel-extended): input=ja.activity.itinerary-planning-enc scaffolded=ja.activity.itinerary-planning-cloze0 independent=ja.activity.itinerary-planning-enc-write transfer=ja.activity.booking-problems-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.lecture-notes (goal ja.goal.b1.education-academic): input=ja.activity.lecture-notes-enc scaffolded=ja.activity.lecture-notes-cloze0 independent=ja.activity.lecture-notes-enc-write transfer=ja.activity.seminar-discussion-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.library-research (goal ja.goal.b1.education-academic): input=ja.activity.library-research-enc scaffolded=ja.activity.library-research-cloze0 independent=ja.activity.library-research-enc-write transfer=ja.activity.academic-presentation-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.local-government (goal ja.goal.b1.society-rules): input=ja.activity.local-government-enc scaffolded=ja.activity.local-government-cloze0 independent=ja.activity.local-government-enc-write transfer=ja.activity.voting-information-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.lost-belongings (goal ja.goal.b1.travel-extended): input=ja.activity.lost-belongings-enc scaffolded=ja.activity.lost-belongings-cloze0 independent=ja.activity.lost-belongings-enc-write transfer=ja.activity.travel-budgeting-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.media-ethics (goal ja.goal.b1.media-news): input=ja.activity.media-ethics-enc scaffolded=ja.activity.media-ethics-cloze0 independent=ja.activity.media-ethics-enc-write transfer=ja.activity.media-rev-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.media-habits (goal ja.goal.b1.media-news): input=ja.activity.media-habits-enc scaffolded=ja.activity.media-habits-cloze0 independent=ja.activity.media-habits-enc-write transfer=ja.activity.photo-captions-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.medical-information (goal ja.goal.b1.health-wellness): input=ja.activity.medical-information-enc scaffolded=ja.activity.medical-information-cloze0 independent=ja.activity.medical-information-enc-write transfer=ja.activity.vaccination-discussion-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.meeting-opinions (goal ja.goal.b1.work-professional): input=ja.activity.meeting-opinions-enc scaffolded=ja.activity.meeting-opinions-cloze0 independent=ja.activity.meeting-opinions-enc-write transfer=ja.activity.project-reports-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.mental-health-talk (goal ja.goal.b1.health-wellness): input=ja.activity.mental-health-talk-enc scaffolded=ja.activity.mental-health-talk-cloze0 independent=ja.activity.mental-health-talk-enc-write transfer=ja.activity.habit-change-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.mood-conversation (goal ja.goal.b1.emotions-personality): input=ja.activity.mood-conversation-enc scaffolded=ja.activity.mood-conversation-cloze0 independent=ja.activity.mood-conversation-enc-write transfer=ja.activity.expressing-empathy-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.museum-exhibits (goal ja.goal.b1.culture-tradition): input=ja.activity.museum-exhibits-enc scaffolded=ja.activity.museum-exhibits-cloze0 independent=ja.activity.museum-exhibits-enc-write transfer=ja.activity.historical-sites-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.narrative-structure (goal ja.goal.b1.storytelling): input=ja.activity.narrative-structure-enc scaffolded=ja.activity.narrative-structure-cloze0 independent=ja.activity.narrative-structure-enc-write transfer=ja.activity.background-setting-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.nature-protection (goal ja.goal.b1.environment): input=ja.activity.nature-protection-enc scaffolded=ja.activity.nature-protection-cloze0 independent=ja.activity.nature-protection-enc-write transfer=ja.activity.wildlife-discussion-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.neighborhood-rules (goal ja.goal.b1.society-rules): input=ja.activity.neighborhood-rules-enc scaffolded=ja.activity.neighborhood-rules-cloze0 independent=ja.activity.neighborhood-rules-enc-write transfer=ja.activity.public-ethics-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.networking-messages (goal ja.goal.b1.work-professional): input=ja.activity.networking-messages-enc scaffolded=ja.activity.networking-messages-cloze0 independent=ja.activity.networking-messages-enc-write transfer=ja.activity.promotion-conversations-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.online-communities (goal ja.goal.b1.technology): input=ja.activity.online-communities-enc scaffolded=ja.activity.online-communities-cloze0 independent=ja.activity.online-communities-enc-write transfer=ja.activity.technology-change-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.online-services (goal ja.goal.b1.technology): input=ja.activity.online-services-enc scaffolded=ja.activity.online-services-cloze0 independent=ja.activity.online-services-enc-write transfer=ja.activity.tech-problems-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.opinion-structure (goal ja.goal.b1.advice-opinion): input=ja.activity.opinion-structure-enc scaffolded=ja.activity.opinion-structure-cloze0 independent=ja.activity.opinion-structure-enc-write transfer=ja.activity.partial-agreement-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.opinion-vs-fact (goal ja.goal.b1.media-news): input=ja.activity.opinion-vs-fact-enc scaffolded=ja.activity.opinion-vs-fact-cloze0 independent=ja.activity.opinion-vs-fact-enc-write transfer=ja.activity.article-summary-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.partial-agreement (goal ja.goal.b1.advice-opinion): input=ja.activity.partial-agreement-enc scaffolded=ja.activity.partial-agreement-cloze0 independent=ja.activity.partial-agreement-enc-write transfer=ja.activity.polite-disagreement-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.personal-essay (goal ja.goal.b1.storytelling): input=ja.activity.personal-essay-enc scaffolded=ja.activity.personal-essay-cloze0 independent=ja.activity.personal-essay-enc-write transfer=ja.activity.story-rev-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.personal-footprint (goal ja.goal.b1.environment): input=ja.activity.personal-footprint-enc scaffolded=ja.activity.personal-footprint-cloze0 independent=ja.activity.personal-footprint-enc-write transfer=ja.activity.environment-rev-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.personality-description (goal ja.goal.b1.emotions-personality): input=ja.activity.personality-description-enc scaffolded=ja.activity.personality-description-cloze0 independent=ja.activity.personality-description-enc-write transfer=ja.activity.emotion-vocabulary-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.perspective-shifts (goal ja.goal.b1.storytelling): input=ja.activity.perspective-shifts-enc scaffolded=ja.activity.perspective-shifts-cloze0 independent=ja.activity.perspective-shifts-enc-write transfer=ja.activity.writing-endings-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.photo-captions (goal ja.goal.b1.media-news): input=ja.activity.photo-captions-enc scaffolded=ja.activity.photo-captions-cloze0 independent=ja.activity.photo-captions-enc-write transfer=ja.activity.broadcast-style-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.plot-sequencing (goal ja.goal.b1.storytelling): input=ja.activity.plot-sequencing-enc scaffolded=ja.activity.plot-sequencing-cloze0 independent=ja.activity.plot-sequencing-enc-write transfer=ja.activity.character-description-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.polite-disagreement (goal ja.goal.b1.advice-opinion): input=ja.activity.polite-disagreement-enc scaffolded=ja.activity.polite-disagreement-cloze0 independent=ja.activity.polite-disagreement-enc-write transfer=ja.activity.gentle-persuasion-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.polite-humor (goal ja.goal.b1.storytelling): input=ja.activity.polite-humor-enc scaffolded=ja.activity.polite-humor-cloze0 independent=ja.activity.polite-humor-enc-write transfer=ja.activity.folktale-reading-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.polite-protest (goal ja.goal.b1.society-rules): input=ja.activity.polite-protest-enc scaffolded=ja.activity.polite-protest-cloze0 independent=ja.activity.polite-protest-enc-write transfer=ja.activity.civic-participation-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.polite-taboos (goal ja.goal.b1.culture-tradition): input=ja.activity.polite-taboos-enc scaffolded=ja.activity.polite-taboos-cloze0 independent=ja.activity.polite-taboos-enc-write transfer=ja.activity.attending-ceremonies-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.polite-warnings (goal ja.goal.b1.advice-opinion): input=ja.activity.polite-warnings-enc scaffolded=ja.activity.polite-warnings-cloze0 independent=ja.activity.polite-warnings-enc-write transfer=ja.activity.expressing-regret-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.pollution-problems (goal ja.goal.b1.environment): input=ja.activity.pollution-problems-enc scaffolded=ja.activity.pollution-problems-cloze0 independent=ja.activity.pollution-problems-enc-write transfer=ja.activity.sustainable-shopping-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.postcard-writing (goal ja.goal.b1.travel-extended): input=ja.activity.postcard-writing-enc scaffolded=ja.activity.postcard-writing-cloze0 independent=ja.activity.postcard-writing-enc-write transfer=ja.activity.extended-rev-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.presentation-structure (goal ja.goal.b1.work-professional): input=ja.activity.presentation-structure-enc scaffolded=ja.activity.presentation-structure-cloze0 independent=ja.activity.presentation-structure-enc-write transfer=ja.activity.networking-messages-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.privacy-settings (goal ja.goal.b1.technology): input=ja.activity.privacy-settings-enc scaffolded=ja.activity.privacy-settings-cloze0 independent=ja.activity.privacy-settings-enc-write transfer=ja.activity.software-help-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.product-reviews (goal ja.goal.b1.comparison-debate): input=ja.activity.product-reviews-enc scaffolded=ja.activity.product-reviews-cloze0 independent=ja.activity.product-reviews-enc-write transfer=ja.activity.service-comparison-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.professional-email (goal ja.goal.b1.work-professional): input=ja.activity.professional-email-enc scaffolded=ja.activity.professional-email-cloze0 independent=ja.activity.professional-email-enc-write transfer=ja.activity.team-conflict-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.project-reports (goal ja.goal.b1.work-professional): input=ja.activity.project-reports-enc scaffolded=ja.activity.project-reports-cloze0 independent=ja.activity.project-reports-enc-write transfer=ja.activity.deadline-negotiation-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.promotion-conversations (goal ja.goal.b1.work-professional): input=ja.activity.promotion-conversations-enc scaffolded=ja.activity.promotion-conversations-cloze0 independent=ja.activity.promotion-conversations-enc-write transfer=ja.activity.work-rev-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.pros-and-cons (goal ja.goal.b1.comparison-debate): input=ja.activity.pros-and-cons-enc scaffolded=ja.activity.pros-and-cons-cloze0 independent=ja.activity.pros-and-cons-enc-write transfer=ja.activity.explaining-choices-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.public-ethics (goal ja.goal.b1.society-rules): input=ja.activity.public-ethics-enc scaffolded=ja.activity.public-ethics-cloze0 independent=ja.activity.public-ethics-enc-write transfer=ja.activity.volunteering-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.quitting-habits (goal ja.goal.b1.health-wellness): input=ja.activity.quitting-habits-enc scaffolded=ja.activity.quitting-habits-cloze0 independent=ja.activity.quitting-habits-enc-write transfer=ja.activity.medical-information-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.ranking-with-reasons (goal ja.goal.b1.comparison-debate): input=ja.activity.ranking-with-reasons-enc scaffolded=ja.activity.ranking-with-reasons-cloze0 independent=ja.activity.ranking-with-reasons-enc-write transfer=ja.activity.debate-basics-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.rating-systems (goal ja.goal.b1.comparison-debate): input=ja.activity.rating-systems-enc scaffolded=ja.activity.rating-systems-cloze0 independent=ja.activity.rating-systems-enc-write transfer=ja.activity.budget-comparison-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.reading-editorials (goal ja.goal.b1.media-news): input=ja.activity.reading-editorials-enc scaffolded=ja.activity.reading-editorials-cloze0 independent=ja.activity.reading-editorials-enc-write transfer=ja.activity.responding-news-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.reading-news (goal ja.goal.b1.media-news): input=ja.activity.reading-news-enc scaffolded=ja.activity.reading-news-cloze0 independent=ja.activity.reading-news-enc-write transfer=ja.activity.headline-style-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.reconciliation (goal ja.goal.b1.emotions-personality): input=ja.activity.reconciliation-enc scaffolded=ja.activity.reconciliation-cloze0 independent=ja.activity.reconciliation-enc-write transfer=ja.activity.self-reflection-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.recycling-systems (goal ja.goal.b1.environment): input=ja.activity.recycling-systems-enc scaffolded=ja.activity.recycling-systems-cloze0 independent=ja.activity.recycling-systems-enc-write transfer=ja.activity.energy-choices-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.reducing-waste (goal ja.goal.b1.environment): input=ja.activity.reducing-waste-enc scaffolded=ja.activity.reducing-waste-cloze0 independent=ja.activity.reducing-waste-enc-write transfer=ja.activity.eco-transport-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.reflection-essay (goal ja.goal.b1.advice-opinion): input=ja.activity.reflection-essay-enc scaffolded=ja.activity.reflection-essay-cloze0 independent=ja.activity.reflection-essay-enc-write transfer=ja.activity.opinion-rev-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.regional-cultures (goal ja.goal.b1.culture-tradition): input=ja.activity.regional-cultures-enc scaffolded=ja.activity.regional-cultures-cloze0 independent=ja.activity.regional-cultures-enc-write transfer=ja.activity.culture-comparison-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.responding-news (goal ja.goal.b1.media-news): input=ja.activity.responding-news-enc scaffolded=ja.activity.responding-news-cloze0 independent=ja.activity.responding-news-enc-write transfer=ja.activity.current-events-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.review-posts (goal ja.goal.b1.comparison-debate): input=ja.activity.review-posts-enc scaffolded=ja.activity.review-posts-cloze0 independent=ja.activity.review-posts-enc-write transfer=ja.activity.rating-systems-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.rights-duties (goal ja.goal.b1.society-rules): input=ja.activity.rights-duties-enc scaffolded=ja.activity.rights-duties-cloze0 independent=ja.activity.rights-duties-enc-write transfer=ja.activity.neighborhood-rules-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.route-changes (goal ja.goal.b1.travel-extended): input=ja.activity.route-changes-enc scaffolded=ja.activity.route-changes-cloze0 independent=ja.activity.route-changes-enc-write transfer=ja.activity.travel-reflection-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.scholarship-writing (goal ja.goal.b1.education-academic): input=ja.activity.scholarship-writing-enc scaffolded=ja.activity.scholarship-writing-cloze0 independent=ja.activity.scholarship-writing-enc-write transfer=ja.activity.academic-email-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.self-reflection (goal ja.goal.b1.emotions-personality): input=ja.activity.self-reflection-enc scaffolded=ja.activity.self-reflection-cloze0 independent=ja.activity.self-reflection-enc-write transfer=ja.activity.personality-rev-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.seminar-discussion (goal ja.goal.b1.education-academic): input=ja.activity.seminar-discussion-enc scaffolded=ja.activity.seminar-discussion-cloze0 independent=ja.activity.seminar-discussion-enc-write transfer=ja.activity.citation-basics-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.service-comparison (goal ja.goal.b1.comparison-debate): input=ja.activity.service-comparison-enc scaffolded=ja.activity.service-comparison-cloze0 independent=ja.activity.service-comparison-enc-write transfer=ja.activity.pros-and-cons-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.setting-description (goal ja.goal.b1.storytelling): input=ja.activity.setting-description-enc scaffolded=ja.activity.setting-description-cloze0 independent=ja.activity.setting-description-enc-write transfer=ja.activity.building-suspense-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.sincere-apology (goal ja.goal.b1.emotions-personality): input=ja.activity.sincere-apology-enc scaffolded=ja.activity.sincere-apology-cloze0 independent=ja.activity.sincere-apology-enc-write transfer=ja.activity.deepened-gratitude-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.sleep-habits (goal ja.goal.b1.health-wellness): input=ja.activity.sleep-habits-enc scaffolded=ja.activity.sleep-habits-cloze0 independent=ja.activity.sleep-habits-enc-write transfer=ja.activity.balanced-nutrition-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.smart-home (goal ja.goal.b1.technology): input=ja.activity.smart-home-enc scaffolded=ja.activity.smart-home-cloze0 independent=ja.activity.smart-home-enc-write transfer=ja.activity.online-communities-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.social-issues (goal ja.goal.b1.society-rules): input=ja.activity.social-issues-enc scaffolded=ja.activity.social-issues-cloze0 independent=ja.activity.social-issues-enc-write transfer=ja.activity.inequality-discussion-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.social-media-use (goal ja.goal.b1.media-news): input=ja.activity.social-media-use-enc scaffolded=ja.activity.social-media-use-cloze0 independent=ja.activity.social-media-use-enc-write transfer=ja.activity.check-misinfo-listen reuse=ja.activity.media-rev-write
+  band b1: unit ja.unit.soft-advice (goal ja.goal.b1.advice-opinion): input=ja.activity.soft-advice-enc scaffolded=ja.activity.soft-advice-cloze0 independent=ja.activity.soft-advice-enc-write transfer=ja.activity.opinion-structure-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.software-help (goal ja.goal.b1.technology): input=ja.activity.software-help-enc scaffolded=ja.activity.software-help-cloze0 independent=ja.activity.software-help-enc-write transfer=ja.activity.online-services-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.stating-priorities (goal ja.goal.b1.advice-opinion): input=ja.activity.stating-priorities-enc scaffolded=ja.activity.stating-priorities-cloze0 independent=ja.activity.stating-priorities-enc-write transfer=ja.activity.compromise-writing-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.story-retelling (goal ja.goal.b1.storytelling): input=ja.activity.story-retelling-enc scaffolded=ja.activity.story-retelling-cloze0 independent=ja.activity.story-retelling-enc-write transfer=ja.activity.personal-essay-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.story-revision (goal ja.goal.b1.storytelling): input=ja.activity.story-revision-enc scaffolded=ja.activity.story-revision-cloze0 independent=ja.activity.story-revision-enc-write transfer=ja.activity.anecdote-telling-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.stress-discussion (goal ja.goal.b1.emotions-personality): input=ja.activity.stress-discussion-enc scaffolded=ja.activity.stress-discussion-cloze0 independent=ja.activity.stress-discussion-enc-write transfer=ja.activity.coping-habits-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.stress-management (goal ja.goal.b1.health-wellness): input=ja.activity.stress-management-enc scaffolded=ja.activity.stress-management-cloze0 independent=ja.activity.stress-management-enc-write transfer=ja.activity.mental-health-talk-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.study-abroad-plans (goal ja.goal.b1.education-academic): input=ja.activity.study-abroad-plans-enc scaffolded=ja.activity.study-abroad-plans-cloze0 independent=ja.activity.study-abroad-plans-enc-write transfer=ja.activity.scholarship-writing-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.suggestion-forms (goal ja.goal.b1.advice-opinion): input=ja.activity.suggestion-forms-enc scaffolded=ja.activity.suggestion-forms-cloze0 independent=ja.activity.suggestion-forms-enc-write transfer=ja.activity.polite-warnings-listen reuse=ja.activity.opinion-rev-write
+  band b1: unit ja.unit.sustainable-shopping (goal ja.goal.b1.environment): input=ja.activity.sustainable-shopping-enc scaffolded=ja.activity.sustainable-shopping-cloze0 independent=ja.activity.sustainable-shopping-enc-write transfer=ja.activity.environmental-policy-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.team-conflict (goal ja.goal.b1.work-professional): input=ja.activity.team-conflict-enc scaffolded=ja.activity.team-conflict-cloze0 independent=ja.activity.team-conflict-enc-write transfer=ja.activity.customer-escalation-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.tech-problems (goal ja.goal.b1.technology): input=ja.activity.tech-problems-enc scaffolded=ja.activity.tech-problems-cloze0 independent=ja.activity.tech-problems-enc-write transfer=ja.activity.ai-tool-talk-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.tech-support-visit (goal ja.goal.b1.technology): input=ja.activity.tech-support-visit-enc scaffolded=ja.activity.tech-support-visit-cloze0 independent=ja.activity.tech-support-visit-enc-write transfer=ja.activity.coding-basics-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.technology-change (goal ja.goal.b1.technology): input=ja.activity.technology-change-enc scaffolded=ja.activity.technology-change-cloze0 independent=ja.activity.technology-change-enc-write transfer=ja.activity.digital-detox-listen reuse=ja.activity.technology-rev-write
+  band b1: unit ja.unit.temperament-comparison (goal ja.goal.b1.emotions-personality): input=ja.activity.temperament-comparison-enc scaffolded=ja.activity.temperament-comparison-cloze0 independent=ja.activity.temperament-comparison-enc-write transfer=ja.activity.emotional-story-listen reuse=ja.activity.personality-rev-write
+  band b1: unit ja.unit.tradition-change (goal ja.goal.b1.culture-tradition): input=ja.activity.tradition-change-enc scaffolded=ja.activity.tradition-change-cloze0 independent=ja.activity.tradition-change-enc-write transfer=ja.activity.cultural-pride-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.traditional-crafts (goal ja.goal.b1.culture-tradition): input=ja.activity.traditional-crafts-enc scaffolded=ja.activity.traditional-crafts-cloze0 independent=ja.activity.traditional-crafts-enc-write transfer=ja.activity.etiquette-rules-listen reuse=ja.activity.tradition-rev-write
+  band b1: unit ja.unit.travel-budgeting (goal ja.goal.b1.travel-extended): input=ja.activity.travel-budgeting-enc scaffolded=ja.activity.travel-budgeting-cloze0 independent=ja.activity.travel-budgeting-enc-write transfer=ja.activity.route-changes-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.travel-companions (goal ja.goal.b1.travel-extended): input=ja.activity.travel-companions-enc scaffolded=ja.activity.travel-companions-cloze0 independent=ja.activity.travel-companions-enc-write transfer=ja.activity.lost-belongings-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.travel-comparison (goal ja.goal.b1.comparison-debate): input=ja.activity.travel-comparison-enc scaffolded=ja.activity.travel-comparison-cloze0 independent=ja.activity.travel-comparison-enc-write transfer=ja.activity.decision-essay-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.travel-essay (goal ja.goal.b1.travel-extended): input=ja.activity.travel-essay-enc scaffolded=ja.activity.travel-essay-cloze0 independent=ja.activity.travel-essay-enc-write transfer=ja.activity.hosting-interaction-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.travel-reflection (goal ja.goal.b1.travel-extended): input=ja.activity.travel-reflection-enc scaffolded=ja.activity.travel-reflection-cloze0 independent=ja.activity.travel-reflection-enc-write transfer=ja.activity.postcard-writing-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.travel-safety (goal ja.goal.b1.travel-extended): input=ja.activity.travel-safety-enc scaffolded=ja.activity.travel-safety-cloze0 independent=ja.activity.travel-safety-enc-write transfer=ja.activity.border-documentation-listen reuse=ja.activity.extended-rev-write
+  band b1: unit ja.unit.university-system (goal ja.goal.b1.education-academic): input=ja.activity.university-system-enc scaffolded=ja.activity.university-system-cloze0 independent=ja.activity.university-system-enc-write transfer=ja.activity.application-essay-listen reuse=ja.activity.academic-rev-write
+  band b1: unit ja.unit.urban-rural (goal ja.goal.b1.society-rules): input=ja.activity.urban-rural-enc scaffolded=ja.activity.urban-rural-cloze0 independent=ja.activity.urban-rural-enc-write transfer=ja.activity.generational-difference-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.using-evidence (goal ja.goal.b1.comparison-debate): input=ja.activity.using-evidence-enc scaffolded=ja.activity.using-evidence-cloze0 independent=ja.activity.using-evidence-enc-write transfer=ja.activity.counter-arguments-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.vaccination-discussion (goal ja.goal.b1.health-wellness): input=ja.activity.vaccination-discussion-enc scaffolded=ja.activity.vaccination-discussion-cloze0 independent=ja.activity.vaccination-discussion-enc-write transfer=ja.activity.care-and-aging-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.volunteering (goal ja.goal.b1.society-rules): input=ja.activity.volunteering-enc scaffolded=ja.activity.volunteering-cloze0 independent=ja.activity.volunteering-enc-write transfer=ja.activity.community-problems-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.voting-information (goal ja.goal.b1.society-rules): input=ja.activity.voting-information-enc scaffolded=ja.activity.voting-information-cloze0 independent=ja.activity.voting-information-enc-write transfer=ja.activity.social-issues-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.water-issues (goal ja.goal.b1.environment): input=ja.activity.water-issues-enc scaffolded=ja.activity.water-issues-cloze0 independent=ja.activity.water-issues-enc-write transfer=ja.activity.food-waste-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.weather-climate (goal ja.goal.b1.environment): input=ja.activity.weather-climate-enc scaffolded=ja.activity.weather-climate-cloze0 independent=ja.activity.weather-climate-enc-write transfer=ja.activity.recycling-systems-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.wellbeing-apps (goal ja.goal.b1.health-wellness): input=ja.activity.wellbeing-apps-enc scaffolded=ja.activity.wellbeing-apps-cloze0 independent=ja.activity.wellbeing-apps-enc-write transfer=ja.activity.health-debate-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.wellness-routines (goal ja.goal.b1.health-wellness): input=ja.activity.wellness-routines-enc scaffolded=ja.activity.wellness-routines-cloze0 independent=ja.activity.wellness-routines-enc-write transfer=ja.activity.sleep-habits-listen reuse=ja.activity.wellness-rev-write
+  band b1: unit ja.unit.wildlife-discussion (goal ja.goal.b1.environment): input=ja.activity.wildlife-discussion-enc scaffolded=ja.activity.wildlife-discussion-cloze0 independent=ja.activity.wildlife-discussion-enc-write transfer=ja.activity.pollution-problems-listen reuse=ja.activity.environment-rev-write
+  band b1: unit ja.unit.workplace-comm (goal ja.goal.b1.work-professional): input=ja.activity.workplace-comm-enc scaffolded=ja.activity.workplace-comm-cloze0 independent=ja.activity.workplace-comm-enc-write transfer=ja.activity.meeting-opinions-listen reuse=ja.activity.work-rev-write
+  band b1: unit ja.unit.writing-conclusions (goal ja.goal.b1.comparison-debate): input=ja.activity.writing-conclusions-enc scaffolded=ja.activity.writing-conclusions-cloze0 independent=ja.activity.writing-conclusions-enc-write transfer=ja.activity.review-posts-listen reuse=ja.activity.debate-rev-write
+  band b1: unit ja.unit.writing-dialogue (goal ja.goal.b1.storytelling): input=ja.activity.writing-dialogue-enc scaffolded=ja.activity.writing-dialogue-cloze0 independent=ja.activity.writing-dialogue-enc-write transfer=ja.activity.perspective-shifts-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.writing-endings (goal ja.goal.b1.storytelling): input=ja.activity.writing-endings-enc scaffolded=ja.activity.writing-endings-cloze0 independent=ja.activity.writing-endings-enc-write transfer=ja.activity.story-revision-listen reuse=ja.activity.story-rev-write
+  band b1: unit ja.unit.writing-petitions (goal ja.goal.b1.society-rules): input=ja.activity.writing-petitions-enc scaffolded=ja.activity.writing-petitions-cloze0 independent=ja.activity.writing-petitions-enc-write transfer=ja.activity.local-government-listen reuse=ja.activity.rules-rev-write
+  band b1: unit ja.unit.writing-resume (goal ja.goal.b1.work-professional): input=ja.activity.writing-resume-enc scaffolded=ja.activity.writing-resume-cloze0 independent=ja.activity.writing-resume-enc-write transfer=ja.activity.workplace-comm-listen reuse=ja.activity.work-rev-write
+  band b2: unit ja.unit.b2-film-opinion (goal ja.goal.b2.film-analysis): input=ja.activity.b2-film-opinion-enc scaffolded=ja.activity.b2-film-opinion-cloze independent=ja.activity.b2-film-opinion-write transfer=ja.activity.b2-film-friends-scenario reuse=ja.activity.b2-film-rev-write
+  [task-sequence-unrunnable] unit ja.unit.b1-repair-clarify (band b1): role transfer activity ja.activity.b1-repair-paraphrase-check (recall-choice/reading) has no engine runner in activity_runner
+  [task-sequence-no-context-change] unit ja.unit.b1-repair-clarify (band b1): transfer activity ja.activity.b1-repair-paraphrase-check names no scenario_id and lives in this unit
+  [task-sequence-no-reuse] unit ja.unit.b1-repair-clarify (band b1): delayed reuse unproven: reuse activity ja.activity.b1-repair-recall-later names an activity of this unit
+  [task-sequence-no-context-change] unit ja.unit.b1-repair-workplace (band b1): transfer activity ja.activity.b1-repair-work-confirm names no scenario_id and lives in this unit
+  [task-sequence-no-reuse] unit ja.unit.b1-repair-workplace (band b1): delayed reuse unproven: reuse activity ja.activity.b1-repair-work-recall-later names an activity of this unit
+  [task-sequence-unrunnable] unit ja.unit.b1-discourse-connect (band b1): role transfer activity ja.activity.b1-disc-choice (recall-choice/reading) has no engine runner in activity_runner
+  [task-sequence-no-context-change] unit ja.unit.b1-discourse-connect (band b1): transfer activity ja.activity.b1-disc-choice names no scenario_id and lives in this unit
+  [task-sequence-no-reuse] unit ja.unit.b1-discourse-connect (band b1): delayed reuse unproven: reuse activity ja.activity.b1-disc-recall-later names an activity of this unit
+  [task-sequence-unrunnable] unit ja.unit.b1-news-reading (band b1): role transfer activity ja.activity.b1-news-choice (recall-choice/reading) has no engine runner in activity_runner
+  [task-sequence-no-context-change] unit ja.unit.b1-news-reading (band b1): transfer activity ja.activity.b1-news-choice names no scenario_id and lives in this unit
+  [task-sequence-no-reuse] unit ja.unit.b1-news-reading (band b1): delayed reuse unproven: reuse activity ja.activity.b1-news-recall-later names an activity of this unit
+  [task-sequence-no-reuse] unit ja.unit.b2-register-polite-phone (band b2): delayed reuse unproven: reuse activity ja.activity.b2reg-phone-recall-later names an activity of this unit
+  [task-sequence-unrunnable] unit ja.unit.b2-register-formal-writing (band b2): role transfer activity ja.activity.b2reg-formal-choice (recall-choice/reading) has no engine runner in activity_runner
+  [task-sequence-no-context-change] unit ja.unit.b2-register-formal-writing (band b2): transfer activity ja.activity.b2reg-formal-choice names no scenario_id and lives in this unit
+  [task-sequence-no-reuse] unit ja.unit.b2-register-formal-writing (band b2): delayed reuse unproven: reuse activity ja.activity.b2reg-formal-recall-later names an activity of this unit
+  [task-sequence-unrunnable] unit ja.unit.b2-register-casual-opinions (band b2): role transfer activity ja.activity.b2reg-casual-choice (recall-choice/reading) has no engine runner in activity_runner
+  [task-sequence-no-context-change] unit ja.unit.b2-register-casual-opinions (band b2): transfer activity ja.activity.b2reg-casual-choice names no scenario_id and lives in this unit
+  [task-sequence-no-reuse] unit ja.unit.b2-register-casual-opinions (band b2): delayed reuse unproven: reuse activity ja.activity.b2reg-casual-recall-later names an activity of this unit
+  [task-sequence-no-reuse] unit ja.unit.b2-register-honorific-office (band b2): delayed reuse unproven: reuse activity ja.activity.b2reg-hon-recall-later names an activity of this unit
+
+pack languages/ru-RU: 1273 sentences in 8 file(s), 818 units; 72 finding(s)
+  [leading-token] sentences/content-parity-2026-10-12.jsonl: prefix 'я' in 6/40 sentences (share 15.00%)
+  [leading-token] sentences/entries.jsonl: prefix 'это' in 746/895 sentences (share 83.35%)
+  [leading-token] sentences/journeys-2026-10-14.jsonl: prefix 'в' in 2/10 sentences (share 20.00%)
+  [leading-token] sentences/supply-2026-12-15-ru4.jsonl: prefix 'на' in 9/42 sentences (share 21.43%)
+  [leading-token] sentences/supply-2026-12-15-ru4.jsonl: prefix 'в' in 8/42 sentences (share 19.05%)
+  [skeleton] band a1: skeleton 'это _' repeated 61x
+  [skeleton] band a1: skeleton '_ _ _' repeated 9x
+  [skeleton] band a1: skeleton '_ _ _ _' repeated 6x
+  [skeleton] band a1: skeleton '_ _' repeated 4x
+  [skeleton] band a1: skeleton '_ _ на _' repeated 4x
+  [skeleton] band a1: skeleton 'я _ _' repeated 3x
+  [skeleton] band a1: skeleton '_ _ _ и _' repeated 2x
+  [skeleton] band a1: skeleton '_ _ в _ _' repeated 2x
+  [skeleton] band a1: skeleton '_ _ и _' repeated 2x
+  [skeleton] band a1: skeleton '_ на _' repeated 2x
+  [skeleton] band a1: skeleton '_ на _ _ на _' repeated 2x
+  [skeleton] band a1: skeleton '_ наш _' repeated 2x
+  [skeleton] band a1: skeleton 'мы _ _ _' repeated 2x
+  [skeleton] band a1: skeleton 'это наш _' repeated 2x
+  [skeleton] band a2: skeleton 'это _' repeated 78x
+  [skeleton] band a2: skeleton '_ _ _ _' repeated 29x
+  [skeleton] band a2: skeleton '_ _ _ _ _' repeated 21x
+  [skeleton] band a2: skeleton '_ _ _ _ _ _' repeated 19x
+  [skeleton] band a2: skeleton '_ _ _ _ _ _ _' repeated 9x
+  [skeleton] band a2: skeleton 'в _ _ _' repeated 6x
+  [skeleton] band a2: skeleton '_ _ _' repeated 5x
+  [skeleton] band a2: skeleton 'на _ _ _ _' repeated 5x
+  [skeleton] band a2: skeleton '_ _ _ на _' repeated 4x
+  [skeleton] band a2: skeleton 'на _ _ _' repeated 4x
+  [skeleton] band a2: skeleton 'на _ _ _ _ _' repeated 4x
+  [skeleton] band a2: skeleton '_ _ _ в _ _' repeated 3x
+  [skeleton] band a2: skeleton '_ на _ _ _ _' repeated 3x
+  [skeleton] band a2: skeleton '_ я _ _ _' repeated 3x
+  [skeleton] band a2: skeleton 'у _ _ _ _' repeated 3x
+  [skeleton] band a2: skeleton 'это _ _ _' repeated 3x
+  [skeleton] band a2: skeleton '_ _ _ _ и _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ _ а _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ _ за _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ _ и _ _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ _ на _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ в _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ в _ _ _ _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ и _ _ _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ _ у _' repeated 2x
+  [skeleton] band a2: skeleton '_ в _ _ _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ в _ _ _ _ _' repeated 2x
+  [skeleton] band a2: skeleton '_ в _ _ _ и _' repeated 2x
+  [skeleton] band a2: skeleton '_ я _ _ _ _' repeated 2x
+  [skeleton] band a2: skeleton 'мы _ _ _' repeated 2x
+  [skeleton] band a2: skeleton 'она _ _' repeated 2x
+  [skeleton] band a2: skeleton 'у _ _ _' repeated 2x
+  [skeleton] band a2: skeleton 'у _ _ _ и _' repeated 2x
+  [skeleton] band b1: skeleton 'это _' repeated 188x
+  [skeleton] band b1: skeleton '_ _ _' repeated 8x
+  [skeleton] band b1: skeleton '_ _ _ _' repeated 4x
+  [skeleton] band b1: skeleton 'он _' repeated 3x
+  [skeleton] band b1: skeleton 'это _ _' repeated 3x
+  [skeleton] band b1: skeleton '_ _' repeated 2x
+  [skeleton] band b1: skeleton 'мы _ _ _' repeated 2x
+  [skeleton] band b2: skeleton 'это _' repeated 400x
+  [skeleton] band b2: skeleton '_ _ _ _ и _ _' repeated 2x
+  [skeleton] band on-ramp: skeleton 'это _' repeated 3x
+  [skeleton] band on-ramp: skeleton '_ _' repeated 2x
+  [identical-grammar-sets] band a1: 64 units share the same 2-element grammar-concept set: ru.unit.a1.basic-messages-01, ru.unit.a1.basic-messages-02, ru.unit.a1.basic-messages-03, ru.unit.a1.basic-messages-04, ru.unit.a1.basic-messages-05, ru.unit.a1.basic-messages-06, ru.unit.a1.basic-messages-07, ru.unit.a1.basic-messages-09, ru.unit.a1.city-01, ru.unit.a1.city-02, ru.unit.a1.city-03, ru.unit.a1.city-04, … (+52 more, see --json)
+  [identical-grammar-sets] band a2: 99 units share the same 2-element grammar-concept set: ru.unit.a2.comparisons-01, ru.unit.a2.comparisons-02, ru.unit.a2.comparisons-03, ru.unit.a2.comparisons-04, ru.unit.a2.comparisons-05, ru.unit.a2.comparisons-06, ru.unit.a2.comparisons-07, ru.unit.a2.comparisons-08, ru.unit.a2.comparisons-09, ru.unit.a2.comparisons-10, ru.unit.a2.connected-messages-01, ru.unit.a2.connected-messages-02, … (+87 more, see --json)
+  [identical-grammar-sets] band a2: 2 units share the same 3-element grammar-concept set: ru.unit.a2.jpast-01, ru.unit.a2.jpast-03
+  [identical-grammar-sets] band b1: 200 units share the same 2-element grammar-concept set: ru.unit.b1.culture-media-01, ru.unit.b1.culture-media-02, ru.unit.b1.culture-media-03, ru.unit.b1.culture-media-04, ru.unit.b1.culture-media-05, ru.unit.b1.culture-media-06, ru.unit.b1.culture-media-07, ru.unit.b1.culture-media-08, ru.unit.b1.culture-media-09, ru.unit.b1.culture-media-10, ru.unit.b1.feelings-01, ru.unit.b1.feelings-02, … (+188 more, see --json)
+  [identical-grammar-sets] band b1: 2 units share the same 2-element grammar-concept set: ru.unit.b1.jprob-02, ru.unit.b1.jprob-03
+  [identical-grammar-sets] band b2: 400 units share the same 2-element grammar-concept set: ru.unit.b2.app-01, ru.unit.b2.app-02, ru.unit.b2.app-03, ru.unit.b2.app-04, ru.unit.b2.app-05, ru.unit.b2.app-06, ru.unit.b2.app-07, ru.unit.b2.app-08, ru.unit.b2.app-09, ru.unit.b2.app-10, ru.unit.b2.argue-01, ru.unit.b2.argue-02, … (+388 more, see --json)
+  [identical-grammar-sets] band b2: 2 units share the same 2-element grammar-concept set: ru.unit.b2.jstyle-01, ru.unit.b2.jstyle-03
+  [identical-grammar-sets] band on-ramp: 4 units share the same 1-element grammar-concept set: ru.unit.on-ramp.classroom-01, ru.unit.on-ramp.classroom-02, ru.unit.on-ramp.greetings-01, ru.unit.on-ramp.greetings-02
+  [identical-grammar-sets] band on-ramp: 2 units share the same 1-element grammar-concept set: ru.unit.on-ramp.numbers-01, ru.unit.on-ramp.numbers-02
+Task sequences: declared 3, complete 3
+  band a2: 1 complete
+  band b1: 1 complete
+  band b2: 1 complete
+  band a2: unit ru.unit.a2.jpast-01 (goal ru.goal.a2.past-events): input=ru.activity.a2.u810-read scaffolded=ru.activity.a2.u810-cloze independent=ru.activity.a2.u810-write transfer=ru.activity.a2.u811-speak reuse=ru.activity.a2.u812-write
+  band b1: unit ru.unit.b1.jprob-01 (goal ru.goal.b1.practical-problems): input=ru.activity.b1.u813-read scaffolded=ru.activity.b1.u813-cloze independent=ru.activity.b1.u813-write transfer=ru.activity.b1.u814-speak reuse=ru.activity.b1.u815-write
+  band b2: unit ru.unit.b2.jstyle-01 (goal ru.goal.b2.style-register): input=ru.activity.b2.u816-read scaffolded=ru.activity.b2.u816-cloze independent=ru.activity.b2.u816-write transfer=ru.activity.b2.u817-speak reuse=ru.activity.b2.u818-write
+-- exit 0: audit_content_tpl
+== STEP: audit_learner_copy :: .venv-py312/bin/python tools/audit_learner_copy.py
+LEARNER COPY AUDIT v1.7.0: 75 source files scanned, 91 test files skipped, 1871 pack files scanned
+findings: 0
+-- exit 0: audit_learner_copy
+== summary (exit<TAB>step) ==
+0	validate_handoff
+0	ru_stress_gate
+0	ru_stress_tests
+0	derive_forms_check
+0	langpack_lint
+0	langpack_validate_ru
+0	langpack_validate_ja
+0	qa_stories
+0	media_drift_census
+0	langpack_test
+0	cargo_fmt
+0	cargo_clippy
+0	desktop_install
+0	langpack_build
+0	audit_content_tpl
+0	audit_learner_copy
+nonzero steps: 0
+RU5-GATES-DONE
+
+# ===== RU-005 LANE CLOSE ADDENDUM (run 2, 2026-12-22 02:35 MST, board t_a7fb123a) =====
+# Battery above: 16/16 steps exit 0 (lts-ru5-gates unit, final tree). qa_stories = 20 PASS / 0 FAIL.
+# Lint 0 errors 0 warnings; validate ru+ja 0/0; desktop dev-pack install family 6/6; langpack
+# build 347,238,665 bytes sha256 9083f2d189591b53...; media drift census rows=6072 sup6_rows=160
+# sup6_wavs=160 drift=0 missing=0 orphan_wavs=0.
+# Census (lts-ru5-census, CENSUS_RC=0): frontier_A1_A2 810 (census-base.json) -> 970 >= 900
+# TARGET REACHED; A2 lex pool 635->747, A2 sent pool 149->197; delta == shipped 160 rows.
+# ASR (asr-ru5.jsonl): 160 ids {ok:159, MISMATCH:1} — the MISMATCH is ru.lex.sup6.wb01.lomota,
+# ADJUDICATED SHIP (piper ladder + piper-bestof all voices exhausted = espeak reduced-initial-о
+# class; kokoro-dima take stress-correct by construction, fed IPA lɐmˈotə = Zalizniak ломота́;
+# turbo + reference large-v3 both transcribe the phonetically correct reduction 'Ламота.';
+# verdict=1.0 on dictionary spelling, rescue-pass unmarked — documented marked-text fold
+# false-fail class; ladder STOPPED per doctrine, full chain in lex-report/lo-bestof + row notes).
+# Native ear round = board child t_b4b98b03 (EAR-ROUND-RU-LOMOTA-001; BAD => drop-everywhere recipe).
+# Voice composition (owner standing directive 2026-12-15): 49 sentence clips kokoro-ru-v2 dima
+# (sent 48 + lomota word), 111 lex drill clips piper ladder (ruslan/irina).
+# Commits: ceremony c5326486, content 768a2a68, audio+evidence 23020cef, ledger this commit.
+# JA bytes untouched; no publish/tag/version bump (rides owner-gated republish / REL-001).
+# Pure product-content lane: NO sim/lts.md entry.
