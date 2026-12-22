@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "REFACTOR-VALIDATE-TESTS-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5910,10 +5910,10 @@
       ]
     },
     "REFACTOR-VALIDATE-TESTS-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-22",
-      "notes": "OPEN 2026-12-22 (board t_7b79f7e0). Pure test-tree move: split crates/langpack/tests/validate.rs (1163 lines, 52 tests) per check family mirroring the shipped src split; shared builders -> tests/common/mod.rs; family map banked BEFORE the move in state/evidence/REFACTOR-VALIDATE-TESTS-001/family-map.txt (schema 14 / ids 23 / gates 4 / graph 4 / media 1 / audit_lexicon 1 / shipped_packs 5). Contract: state/notes/REFACTOR-VALIDATE-TESTS-001.md."
+      "notes": "CLOSED 2026-12-22 (board t_7b79f7e0): ledger-open b52c09d2, code 3020523c, base dede8884. tests/validate.rs (1163 lines, 52 tests) split per check family mirroring the shipped src split: validate_schema(14)/validate_ids(23)/validate_gates(4)/validate_graph(4)/validate_media(1)/validate_audit_lexicon(1)/validate_shipped_packs(5); shared builders moved once to tests/common/mod.rs (pub+allow(dead_code) for test-binary glob re-export; bodies verbatim; copy_dir/copy_tree pre-existing near-dup kept verbatim both). Identity proof: 52-name before==after empty set-diff + committed verify_split.py (74/74 segment multisets byte-identical vs the base blob). Gates: fmt --all --check / clippy -p lts-langpack --all-targets -D warnings / test -p lts-langpack 165-0-1 identical to before-run at base in detached worktree, failure sets empty both. git show --name-status = only crates/langpack/tests/. Evidence: state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log + family-map.txt + verify_split.py."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

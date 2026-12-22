@@ -56,3 +56,7 @@ test-name set identity (before/after lists + empty set-diff banked in gates.log)
 3. `cargo clippy -p lts-langpack --all-targets -- -D warnings`,
 4. after-run `cargo test -p lts-langpack` — same test binary count and pass/fail SET as before,
 5. `git show --name-status` of the code commit = only `crates/langpack/tests/`.
+
+## Result (2026-12-22)
+
+CLOSED as shipped (not partial/exhaustion): all 7 families split, 52/52 tests moved verbatim. Family-private helpers: pack_with_unit+CAP_* and transfer_scenario+TR_* + copy_tree in validate_ids.rs. Deviation from contract, benign: common helpers needed `pub` (integration-test binaries need pub in the private module for the `use common::*;` glob) — documented in common/mod.rs header and gates.log note 8. Ledger close commits after code 3020523c.
