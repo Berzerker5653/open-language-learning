@@ -6592,6 +6592,22 @@ tasks:
   - "no test, pin or gate script edited, deleted, weakened or skipped; lane-tier FE gates logged (vacuous-green acceptable when zero code changed)"
   - "the ledger closes - task-state done entry naming the evidence dir, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed; with no code the evidence + ledger commit is the whole delivery"
   required_for_desktop_1_0: false
+- id: REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
+  milestone: M11
+  priority: P3
+  title: "Two-axis review (Pocock) of the FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 journeys continueSession + speak-formative abstention hoist (code b5d8b660, base 460398fd)"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md
+  - state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/gates.log
+  - state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md
+  acceptance:
+  - "axis A (SPEC) verdict re-derived, not trusted: the hoist proven by git-blob anchor + brace-depth block extraction with EXACT list equality of the shared helper against each pre-hoist copy under a transform set declared up front (export prefix, doc comments, the one ru in-body comment at its asserted index, exact 2-space per-line dedent), so the lane comment-only difference is accounted line-by-line"
+  - "the third-site (session.journey.tsx) and neighbour exclusions, the expect census (43->35 / 50->42 / 0->8) and the line counts (215->191 / 344->322 / 2977->3026) all reproduce from the code at 460398fd and b5d8b660"
+  - "the negative control re-run INDEPENDENTLY in a scratch worktree at b5d8b660 (live tree never mutated) with different pins than the lane flipped: flipping two other shared pins reddens BOTH journeys, and each journey own call-site verb mutation reddens ONLY that journey"
+  - "axis B (STANDARDS): the FE battery (tsc --noEmit, full vitest in apps/desktop, eslint --max-warnings 0 and prettier --check on the touched files, the two capture-harness vite builds) re-run personally at the reviewed tip in a scratch worktree with full output banked; card-first ordering and code/ledger separation measured from git; no foreign ledger line swallowed and no test deleted or re-pinned downward"
+  - "verdicts land in state/evidence/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/ as verdicts.md + verify.log + review-record.jsonl; the reviewer proof is a DIFFERENT algorithm family than the lane verification artifacts; found defects get precise file/line/failing-claim documentation and spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -6949,4 +6965,5 @@ execution_scope:
   - UX-MYWORDS-METER-DAY0-001
   - SPLIT-REACT-SURFACES-001-D
   - ARCH-HOTSPOT-2026-12-21
+  - REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   public_publication_authorized: false
