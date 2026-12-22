@@ -6019,9 +6019,18 @@
         "state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/validate-handoff-final-venvpy.log",
         "state/notes/FIX-REFACTOR-VALIDATE-EVIDENCE-001.md"
       ]
+    },
+    "REVIEW-UX-MYWORDS-ENTER-SUBMIT-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "READY 2026-12-22 - review pairing for UX-MYWORDS-ENTER-SUBMIT-001 (board t_1989bab8; card-first 5e4b9afa, code 94779b1a, base 5f6eb92a, close be4a304f), discharging the oldest recorded review-debt item. Board t_53850f14. Reviewer fixes nothing; verdicts + independent probes + full reviewer gate logs to state/evidence/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001/. Method contract in state/notes/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001.md.",
+      "evidence": [
+        "state/notes/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-22T01:31:35-07:00"
+  "updated_at": "2026-12-22T13:50:48-07:00"
 }

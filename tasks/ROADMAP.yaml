@@ -6749,6 +6749,25 @@ tasks:
   - "verdicts land in state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
   required_for_desktop_1_0: false
 
+- id: REVIEW-UX-MYWORDS-ENTER-SUBMIT-001
+  milestone: M8
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Two-axis review (Pocock) of the UX-MYWORDS-ENTER-SUBMIT-001 Enter-submit fix (code 94779b1a, base 5f6eb92a) - discharges the oldest review-debt item"
+  dependencies: []
+  read_first:
+  - state/notes/UX-MYWORDS-ENTER-SUBMIT-001.md
+  - state/evidence/UX-MYWORDS-ENTER-SUBMIT-001/gates.log
+  - state/notes/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001.md
+  acceptance:
+  - "axis A (SPEC): the diff adjudicated EXACTLY against the card - the three guards (isComposing, defaultPrevented, e.repeat) checked against the notes contract line by line, the save-path-identity / blank-guard / duplicate-handling / form-reset semantics derived from current tip source (touched files proven unchanged since the code commit), out-of-scope additions and omissions flagged"
+  - "the drive question answered from the test tree: a component test dispatching real Enter keydowns on the add-form fields, plus whether any journey drives the Enter-submit path - recorded either way"
+  - "guard load-bearing re-proven independently in a detached worktree (live tree never mutated): dropping each guard reddens exactly its own pins, a lane-unrun probe reddens the pre-existing hint pins, clean control green, restored files sha256-verified byte-identical"
+  - "the whole test tree (journeys included) swept for superseded Enter/hint/mine-add pins and the sweep recorded in the verdict"
+  - "axis B (STANDARDS): CODING_STANDARDS.md section-B checklist walked; card-first ordering and code/ledger separation measured from git; task-state done record, ROADMAP optional_tasks pairing and KANBAN row verified; validate_handoff exit measured with the FAIL set against base"
+  - "lane gates re-run AT THE TIP by the reviewer with full un-piped logs banked - tsc --noEmit, full vitest in apps/desktop, eslint --max-warnings 0 and prettier --check on the two touched files"
+  - "verdicts land in state/evidence/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001/ as verdicts.md + review-record.jsonl + logs; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -7115,4 +7134,5 @@ execution_scope:
   - ARCH-HOTSPOT-2026-12-21
   - REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   - CONTENT-SUPPLY-RU-005
+  - REVIEW-UX-MYWORDS-ENTER-SUBMIT-001
   public_publication_authorized: false
