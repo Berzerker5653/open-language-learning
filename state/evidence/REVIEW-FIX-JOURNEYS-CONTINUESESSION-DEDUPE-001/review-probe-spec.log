@@ -1,0 +1,26 @@
+[PASS] C1a continueSession signature identical modulo T1 - export async function continueSession(app: Mounted, nextVerb: string): Promise<HTMLElement> {
+[PASS] C1b old copies differ by EXACTLY the one in-body comment line (idx 5) - ru 11 body lines vs up 10
+[PASS] C1c shared body == ru old body, exact list equality
+[PASS] C1d shared body == upperband old body with only T3 comment inserted at its index
+[PASS] C2a pre-hoist abstention blocks byte-identical across the two journeys - 11 lines
+[PASS] C2b old block == new function body with per-line exact 2-space dedent (T4) - 11 old vs 11 new body lines
+[PASS] C3 ru-modality: zero local defs, import present, abstention call x1, continueSession calls 2->2 unchanged - defs=0 cs=2->2 ab=1
+[PASS] C3 upperband: zero local defs, import present, abstention call x1, continueSession calls 2->2 unchanged - defs=0 cs=2->2 ab=1
+[PASS] C4 ru-modality: expect( 43->35 and lines 215->191 - measured 43->35, 215->191
+[PASS] C4 upperband: expect( 50->42 and lines 344->322 - measured 50->42, 344->322
+[PASS] C4 harness: expect( 0->8 and lines 2977->3026 - measured 0->8, 2977->3026
+[PASS] C4 three-file (2 journeys + harness) expect( total 93->85 - measured 93->85
+[PASS] C5 session.journey.tsx stays third-site-out (unpinned Next:, truthiness end, no shared import)
+[PASS] C6 neighbour still inline both journeys: guided-speaking card-shape block - ru=1 up=1
+[PASS] C6 neighbour still inline both journeys: record + dictation_check block - ru=1 up=1
+[PASS] C6b guided-speaking card-shape block near-verbatim: assertion lines differ only by sentence-constant token
+[PASS] C6b record+dictation_check block near-verbatim: assertion lines differ only by sentence-constant token
+[PASS] C7 harness exports added: exactly the two named helpers - export async function continueSession(app: Mounted, nextVerb: string): | export function expectSpeakingAbstention(speaking: HTMLElement): void 
+[PASS] C7b vitest import is the only import-level addition
+[PASS] C8 no test deleted: it( count base==tip - 3 vs 3
+[PASS] C9 pin copied out of journeys and into helper exactly once: aligner-unavailable - journeys 2->0, harness 2->3
+[PASS] C9 pin copied out of journeys and into helper exactly once: the session advanced without showing a b - journeys 2->0, harness 0->1
+[PASS] C9 pin copied out of journeys and into helper exactly once: the guided card rendered no spoken-check - journeys 2->0, harness 0->1
+[PASS] C9 pin copied out of journeys and into helper exactly once: Speaking practice is formative - journeys 2->0, harness 0->1
+
+RESULT: ALL CHECKS PASS

@@ -1,0 +1,287 @@
+REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 - reviewer verify.log
+reviewer: hermes-default (kanban worker t_36f74a3b)  date: 2026-12-22 MST
+reviewed: FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001  base 460398fd  code b5d8b660  card cc3be63e  close ee56ba16
+scratch worktree: git worktree add --detach ~/.hermes/cache/scratch/lts-review-t36f74a3b/wt-tip b5d8b660
+node_modules symlinked from the live tree AFTER measuring the dependency surface (packages/, pnpm-lock.yaml,
+package.json, apps/desktop/package.json, tsconfig, vite/vitest/eslint configs) EMPTY over b5d8b660..HEAD;
+the live tree was never mutated (git status of the worktree src tree after restore: clean).
+
+== SECTION A: STANDARDS gate battery (re-run personally at b5d8b660; full logs banked) ==
+== tsc --noEmit ==
+TSC_EXIT: 0
+== vitest run (full, apps/desktop) ==
+VITEST_EXIT: 0
+ Test Files  88 passed (88)
+      Tests  775 passed (775)
+== eslint --max-warnings 0 (touched files) ==
+ESLINT_EXIT: 0
+== prettier --check (touched files) ==
+PRETTIER_EXIT: 0
+== vite build history-harness ==
+BUILD_HISTORY_EXIT: 0
+== vite build mobile-harness ==
+BUILD_MOBILE_EXIT: 0
+BATTERY_COMPLETE
+---- tsc.log (full) ----
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+---- eslint.log (full) ----
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/journeys/harness.tsx src/journeys/ru-modality.journey.tsx src/journeys/upperband-sequence.journey.tsx
+---- prettier.log (full) ----
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/journeys/harness.tsx src/journeys/ru-modality.journey.tsx src/journeys/upperband-sequence.journey.tsx
+Checking formatting...
+All matched files use Prettier code style!
+---- vitest-full.log (full) ----
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-review-t36f74a3b/wt-tip/apps/desktop
+
+
+ Test Files  88 passed (88)
+      Tests  775 passed (775)
+   Start at  01:23:20
+   Duration  11.24s (transform 41%, tests 34%, import 14%, environment 10%, worker 1%)
+
+  Transform  |node| transforming modules took 18.87s · 60% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+---- build-history.log (full) ----
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vite' build -c vite.history-harness.config.ts
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 110 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-history/history-harness.html                   0.60 kB │ gzip:   0.40 kB
+dist-history/assets/history-harness-Co_ChhKG.css   42.01 kB │ gzip:   8.90 kB
+dist-history/assets/event-BIrdHsf3.js               1.04 kB │ gzip:   0.55 kB
+dist-history/assets/history-harness-B7JjpQr5.js   531.81 kB │ gzip: 156.27 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 213ms
+---- build-mobile.log (full) ----
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vite' build -c vite.mobile-harness.config.ts
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 110 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-mobile/mobile-harness.html                   0.59 kB │ gzip:   0.39 kB
+dist-mobile/assets/mobile-harness-Co_ChhKG.css   42.01 kB │ gzip:   8.90 kB
+dist-mobile/assets/event-DgRYLzKP.js              1.04 kB │ gzip:   0.54 kB
+dist-mobile/assets/mobile-harness-Br_uQoZw.js   534.24 kB │ gzip: 157.09 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 564ms
+
+== SECTION B: SPEC proof runner (verify_review.py - different algorithm family: git-blob anchor + brace-depth extraction, exact list equality, transform set T1-T5 declared in its header) ==
+[PASS] C1a continueSession signature identical modulo T1 - export async function continueSession(app: Mounted, nextVerb: string): Promise<HTMLElement> {
+[PASS] C1b old copies differ by EXACTLY the one in-body comment line (idx 5) - ru 11 body lines vs up 10
+[PASS] C1c shared body == ru old body, exact list equality
+[PASS] C1d shared body == upperband old body with only T3 comment inserted at its index
+[PASS] C2a pre-hoist abstention blocks byte-identical across the two journeys - 11 lines
+[PASS] C2b old block == new function body with per-line exact 2-space dedent (T4) - 11 old vs 11 new body lines
+[PASS] C3 ru-modality: zero local defs, import present, abstention call x1, continueSession calls 2->2 unchanged - defs=0 cs=2->2 ab=1
+[PASS] C3 upperband: zero local defs, import present, abstention call x1, continueSession calls 2->2 unchanged - defs=0 cs=2->2 ab=1
+[PASS] C4 ru-modality: expect( 43->35 and lines 215->191 - measured 43->35, 215->191
+[PASS] C4 upperband: expect( 50->42 and lines 344->322 - measured 50->42, 344->322
+[PASS] C4 harness: expect( 0->8 and lines 2977->3026 - measured 0->8, 2977->3026
+[PASS] C4 three-file (2 journeys + harness) expect( total 93->85 - measured 93->85
+[PASS] C5 session.journey.tsx stays third-site-out (unpinned Next:, truthiness end, no shared import)
+[PASS] C6 neighbour still inline both journeys: guided-speaking card-shape block - ru=1 up=1
+[PASS] C6 neighbour still inline both journeys: record + dictation_check block - ru=1 up=1
+[PASS] C6b guided-speaking card-shape block near-verbatim: assertion lines differ only by sentence-constant token
+[PASS] C6b record+dictation_check block near-verbatim: assertion lines differ only by sentence-constant token
+[PASS] C7 harness exports added: exactly the two named helpers - export async function continueSession(app: Mounted, nextVerb: string): | export function expectSpeakingAbstention(speaking: HTMLElement): void 
+[PASS] C7b vitest import is the only import-level addition
+[PASS] C8 no test deleted: it( count base==tip - 3 vs 3
+[PASS] C9 pin copied out of journeys and into helper exactly once: aligner-unavailable - journeys 2->0, harness 2->3
+[PASS] C9 pin copied out of journeys and into helper exactly once: the session advanced without showing a b - journeys 2->0, harness 0->1
+[PASS] C9 pin copied out of journeys and into helper exactly once: the guided card rendered no spoken-check - journeys 2->0, harness 0->1
+[PASS] C9 pin copied out of journeys and into helper exactly once: Speaking practice is formative - journeys 2->0, harness 0->1
+
+RESULT: ALL CHECKS PASS
+
+== SECTION C: independent negative-control mutation probes (different pins than the lane's probes) ==
+[PASS] M1-footnote-pin-flip: rc=1 ru=failed up=failed | both journeys execute the shared footnote pin
+     Test Files  2 failed (2) / Tests  2 failed | 1 passed (3)
+     AssertionError: Assertion
+[PASS] M2-lesson-absence-pin-flip: rc=1 ru=failed up=failed | both journeys execute the shared post-bridge Lesson absence pin
+     Test Files  2 failed (2) / Tests  2 failed | 1 passed (3)
+     AssertionError: Assertion
+[FAIL] M3-ru-call-site-verb: rc=1 ru=failed up=unknown | the helper pins the per-journey verb handed in by the call site (ru side)
+     Test Files  1 failed | 1 passed (2) / Tests  1 failed | 2 passed (3)
+     AssertionError: Assertion
+[FAIL] M4-upperband-call-site-verb: rc=1 ru=unknown up=failed | the helper pins the per-journey verb handed in by the call site (upperband side)
+     Test Files  1 failed | 1 passed (2) / Tests  1 failed | 2 passed (3)
+     AssertionError: Assertion
+MUTATION RESULT: 2 PROBLEM(S)
+(the two parser-side 'unknown' states in M3/M4 are the runner's summary-line parser missing the one passed
+ file's line when only one file fails; the banked raw logs M3/M4 resolve them: Test Files 1 failed | 1
+ passed (2) with the FAIL line naming exactly the mutated journey - i.e. the intended single red.)
+---- M1 raw: AssertionError lines ----
+ FAIL  |dom| src/journeys/ru-modality.journey.tsx > RU modalities are served by their named runners (RU-MODALITY-PRACTICE-001) > runs encounter, listening, writing, and guided-speaking honestly
+AssertionError: expected 'PracticeSay the sentence aloudПеред о…' to contain 'MUTANT-FOOTNOTE-NEVER-APPEARS'
+ FAIL  |dom| src/journeys/upperband-sequence.journey.tsx > one RU upper-band task_sequence runs end to end (UPPERBAND-TASK-JOURNEYS-001) > walks unit 810's writing, listening and speaking stages through one session
+AssertionError: expected 'PracticeSay the sentence aloudВчера в…' to contain 'MUTANT-FOOTNOTE-NEVER-APPEARS'
+---- M2 raw ----
+ FAIL  |dom| src/journeys/ru-modality.journey.tsx > RU modalities are served by their named runners (RU-MODALITY-PRACTICE-001) > runs encounter, listening, writing, and guided-speaking honestly
+AssertionError: expected null not to be null
+ FAIL  |dom| src/journeys/upperband-sequence.journey.tsx > one RU upper-band task_sequence runs end to end (UPPERBAND-TASK-JOURNEYS-001) > walks unit 810's writing, listening and speaking stages through one session
+AssertionError: expected null not to be null
+---- M3 raw ----
+ FAIL  |dom| src/journeys/ru-modality.journey.tsx > RU modalities are served by their named runners (RU-MODALITY-PRACTICE-001) > runs encounter, listening, writing, and guided-speaking honestly
+AssertionError: expected 'Next: Write itPause session' to contain 'Next: MUTANT-VERB'
+---- M4 raw ----
+ FAIL  |dom| src/journeys/upperband-sequence.journey.tsx > one RU upper-band task_sequence runs end to end (UPPERBAND-TASK-JOURNEYS-001) > walks unit 810's writing, listening and speaking stages through one session
+AssertionError: expected 'Next: ListenPause session' to contain 'Next: MUTANT-VERB'
+---- OBS-2 datum: dictation-check neighbour, side-by-side divergent comment lines (ru vs upperband) ----
+5: RU='    expect(attempt.target_text).toBe(RU_SENTENCE);'  UP='    expect(attempt.target_text).toBe(J1);'
+6: RU='    // Sweep finding 23 (2026-10-26): this header claims the shipped'  UP='    // Sweep finding 23 (2026-10-26): the header claims the shipped'
+7: RU='    // capture path recorded, so the payload must decode as that'  UP='    // capture path recorded - the payload decodes as that recording.'
+8: RU='    // recording - a real 48 kHz mono WAV of whole capture frames, not'  UP='    expect(wavFacts(attempt.wav_b64)).toEqual({ sampleRate: 48000, frames: 1 });'
+9: RU='    // just a non-empty string.'  UP=''
+
+== SECTION D: ledger hygiene audit ==
+LEDGER HYGIENE AUDIT (reviewer re-run; '-' line counts per ledger file at the reviewed lane commits)
+commit cc3be63ecc8d4b3262a073c61fbdb0a3e2428b8d
+Author: Berzerker5653 <12285165+Berzerker5653@users.noreply.github.com>
+Date:   Sun Dec 20 03:28:32 2026 -0700
+
+    docs(ledger): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 card-first artifacts (ROADMAP + task-state + notes contract + base measurement)
+    
+    Test-code hygiene lane opened from ARCH-HOTSPOT-2026-12-19 residual #2 (board
+    t_1519ebdd). No code changes in this commit.
+    
+    Premise re-measured at base 460398fd before any edit, with the probe committed
+    so the claim stays checkable:
+    - continueSession in ru-modality.journey.tsx vs upperband-sequence.journey.tsx:
+      bodies byte-identical (only one prose comment line differs) - hoists verbatim,
+      no parametrization needed or invented.
+    - the speak-formative abstention assertion block: byte-identical, comments
+      included - hoists verbatim.
+    - third-site scan: session.journey.tsx walks the same session bridge inline but
+      deliberately pins only an unpinned "Next:" verb and ends on a truthiness
+      check; folding it into the shared helper would tighten what that journey
+      measures, so it is adjudicated out with its measurement banked.
+    - two further near-verbatim neighbors (guided-speaking card-shape block,
+      record + dictation_check block) differ only by each journey's sentence
+      constant; recorded as planner material and NOT folded (outside this card's
+      named scope).
+    
+    Artifacts: tasks/ROADMAP.yaml card + optional_tasks pairing,
+    state/task-state.json record (ready; active_task stays null, no in_progress),
+    state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md contract (frozen design
+    decisions for the worker), state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/
+    measurement.md + measure_dedupe.py (base-time raw diffs, third-site scan,
+    expect() census).
+    
+    Baseline FE lane gates at the source-identical commit 82753609 (delta to base
+    460398fd is tasks/KANBAN.md only): vitest apps/desktop 88 files / 775 tests
+    passed, tsc exit 0, eslint --max-warnings 0 exit 0, prettier clean, mobile +
+    history capture-harness vite builds exit 0.
+    validate_handoff --require-explicit-ledger-records exit 0 at this tree.
+
+ .../measure_dedupe.py                              | 183 +++++++++++++++++++++
+ .../measurement.md                                 | 118 +++++++++++++
+ .../FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md     | 122 ++++++++++++++
+ state/task-state.json                              |  12 +-
+ tasks/ROADMAP.yaml                                 |  20 +++
+ 5 files changed, 454 insertions(+), 1 deletion(-)
+[exit 0]
+cc3be63e tasks/ROADMAP.yaml: removed_lines=0
+cc3be63e state/task-state.json: removed_lines=1
+cc3be63e state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md: removed_lines=0
+commit ee56ba168488b2f58bbfae6edb9a0fc0cf8b2f43
+Author: Berzerker5653 <12285165+Berzerker5653@users.noreply.github.com>
+Date:   Sun Dec 20 03:36:31 2026 -0700
+
+    docs(ledger): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 close record (task-state done + KANBAN row + gates.log + corrected acceptance wording)
+    
+    Close record for the journeys helper dedupe (board t_1519ebdd). Code is b5d8b660;
+    card-first artifacts were cc3be63e. No code in this commit.
+    
+    - state/task-state.json: FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 ready -> done,
+      evidence pointing at gates.log / measurement.md / the notes contract.
+    - tasks/KANBAN.md: the planner's 2026-12-20 "stocked ready" row flipped to the
+      CLOSED record with the measurement verdicts and gate counts.
+    - state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/gates.log: the FE
+      lane-tier battery (before + two identical after runs), the eslint-actually-lints
+      check, the expect() census, the two negative-control mutation probes, the scope
+      audit and the validate_handoff excerpt - every count copied out of the captured
+      logs, nothing retyped. Raw probe logs banked beside it.
+    - CORRECTION (own card, same run): the card's first wording of the invariance
+      claim was wrong ("the journeys tree keeps the same total expect( count" /
+      "the helper's gain equals the two journeys' combined loss"). A dedupe must drop
+      the source occurrence total by exactly the duplicated copy: measured
+      ru 43->35, upperband 50->42, harness 0->8, tree 93->85. What stays invariant is
+      the EXECUTED per-journey assertion list, and gates.log proves it directly by
+      mutation (flip a shared pin -> both journeys redden; the bridge-verb mutants
+      fail on each journey's own verb). measurement.md keeps the wrong paragraph
+      visible above the CORRECTION block; the ROADMAP acceptance bullet is rewritten
+      here so no future reader inherits the bad invariant.
+    
+    Gates at the code tree: vitest apps/desktop 88 files / 775 tests passed (identical
+    to the base-time baseline), tsc exit 0, eslint --max-warnings 0 exit 0, prettier
+    --check clean, mobile + history capture-harness vite builds exit 0,
+    validate_handoff --require-explicit-ledger-records exit 0 (re-run green after the
+    gates.log append). Zero product code; the sibling lane's untracked
+    state/evidence/ADVERSARIAL-UX-2026-12-19/ was never staged.
+
+ .../gates.log                                      | 159 +++++
+ .../measurement.md                                 |  24 +
+ .../probe0-clean-control.log                       |  11 +
+ .../probeA-mutant-abstention-pin.log               | 690 +++++++++++++++++++++
+ .../probeB-mutant-bridge-verb-pin.log              |  54 ++
+ .../FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md     |  22 +-
+ state/task-state.json                              |  11 +-
+ tasks/KANBAN.md                                    |   2 +-
+ tasks/ROADMAP.yaml                                 |   2 +-
+ 9 files changed, 960 insertions(+), 15 deletions(-)
+[exit 0]
+ee56ba16 tasks/ROADMAP.yaml: removed_lines=1
+ee56ba16 state/task-state.json: removed_lines=5
+ee56ba16 tasks/KANBAN.md: removed_lines=1
+(ee56ba16 removals are all the lane's own record: 1 ROADMAP acceptance-bullet CORRECTION rewrite, 1 KANBAN own-row flip, 5 task-state own ready->done field lines; see commit message's explicit CORRECTION section)
+task-state evidence paths existence:
+  EXISTS  state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/gates.log
+  EXISTS  state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md
+  EXISTS  state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md
+b5d8b660 2026-12-20 03:31:02 -0700 test(desktop): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 - hoist the journeys continueSession helper and the speak-formative abstention block into harness.tsx
+
+apps/desktop/src/journeys/harness.tsx
+apps/desktop/src/journeys/ru-modality.journey.tsx
+apps/desktop/src/journeys/upperband-sequence.journey.tsx
+[exit 0]
+cc3be63e 2026-12-20 03:28:32 -0700 docs(ledger): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 card-first artifacts (ROADMAP + task-state + notes contract + base measurement)
+
+state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measure_dedupe.py
+state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md
+state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md
+state/task-state.json
+tasks/ROADMAP.yaml
+[exit 0]
+
+== SECTION E: validate_handoff at this review's ledger-open commit tree ==
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14680 data files checked)
+[exit 0]

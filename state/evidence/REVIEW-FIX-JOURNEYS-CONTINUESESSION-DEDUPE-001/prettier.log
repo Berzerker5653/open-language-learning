@@ -1,0 +1,4 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/journeys/harness.tsx src/journeys/ru-modality.journey.tsx src/journeys/upperband-sequence.journey.tsx
+Checking formatting...
+All matched files use Prettier code style!

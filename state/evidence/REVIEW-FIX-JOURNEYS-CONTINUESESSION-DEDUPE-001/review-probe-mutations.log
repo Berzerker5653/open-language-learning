@@ -1,0 +1,13 @@
+[PASS] M1-footnote-pin-flip: rc=1 ru=failed up=failed | both journeys execute the shared footnote pin
+     Test Files  2 failed (2) / Tests  2 failed | 1 passed (3)
+     AssertionError: Assertion
+[PASS] M2-lesson-absence-pin-flip: rc=1 ru=failed up=failed | both journeys execute the shared post-bridge Lesson absence pin
+     Test Files  2 failed (2) / Tests  2 failed | 1 passed (3)
+     AssertionError: Assertion
+[FAIL] M3-ru-call-site-verb: rc=1 ru=failed up=unknown | the helper pins the per-journey verb handed in by the call site (ru side)
+     Test Files  1 failed | 1 passed (2) / Tests  1 failed | 2 passed (3)
+     AssertionError: Assertion
+[FAIL] M4-upperband-call-site-verb: rc=1 ru=unknown up=failed | the helper pins the per-journey verb handed in by the call site (upperband side)
+     Test Files  1 failed | 1 passed (2) / Tests  1 failed | 2 passed (3)
+     AssertionError: Assertion
+MUTATION RESULT: 2 PROBLEM(S)

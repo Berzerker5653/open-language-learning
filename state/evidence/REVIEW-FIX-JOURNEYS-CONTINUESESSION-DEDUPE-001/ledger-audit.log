@@ -1,0 +1,118 @@
+LEDGER HYGIENE AUDIT (reviewer re-run; '-' line counts per ledger file at the reviewed lane commits)
+commit cc3be63ecc8d4b3262a073c61fbdb0a3e2428b8d
+Author: Berzerker5653 <12285165+Berzerker5653@users.noreply.github.com>
+Date:   Sun Dec 20 03:28:32 2026 -0700
+
+    docs(ledger): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 card-first artifacts (ROADMAP + task-state + notes contract + base measurement)
+    
+    Test-code hygiene lane opened from ARCH-HOTSPOT-2026-12-19 residual #2 (board
+    t_1519ebdd). No code changes in this commit.
+    
+    Premise re-measured at base 460398fd before any edit, with the probe committed
+    so the claim stays checkable:
+    - continueSession in ru-modality.journey.tsx vs upperband-sequence.journey.tsx:
+      bodies byte-identical (only one prose comment line differs) - hoists verbatim,
+      no parametrization needed or invented.
+    - the speak-formative abstention assertion block: byte-identical, comments
+      included - hoists verbatim.
+    - third-site scan: session.journey.tsx walks the same session bridge inline but
+      deliberately pins only an unpinned "Next:" verb and ends on a truthiness
+      check; folding it into the shared helper would tighten what that journey
+      measures, so it is adjudicated out with its measurement banked.
+    - two further near-verbatim neighbors (guided-speaking card-shape block,
+      record + dictation_check block) differ only by each journey's sentence
+      constant; recorded as planner material and NOT folded (outside this card's
+      named scope).
+    
+    Artifacts: tasks/ROADMAP.yaml card + optional_tasks pairing,
+    state/task-state.json record (ready; active_task stays null, no in_progress),
+    state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md contract (frozen design
+    decisions for the worker), state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/
+    measurement.md + measure_dedupe.py (base-time raw diffs, third-site scan,
+    expect() census).
+    
+    Baseline FE lane gates at the source-identical commit 82753609 (delta to base
+    460398fd is tasks/KANBAN.md only): vitest apps/desktop 88 files / 775 tests
+    passed, tsc exit 0, eslint --max-warnings 0 exit 0, prettier clean, mobile +
+    history capture-harness vite builds exit 0.
+    validate_handoff --require-explicit-ledger-records exit 0 at this tree.
+
+ .../measure_dedupe.py                              | 183 +++++++++++++++++++++
+ .../measurement.md                                 | 118 +++++++++++++
+ .../FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md     | 122 ++++++++++++++
+ state/task-state.json                              |  12 +-
+ tasks/ROADMAP.yaml                                 |  20 +++
+ 5 files changed, 454 insertions(+), 1 deletion(-)
+[exit 0]
+cc3be63e tasks/ROADMAP.yaml: removed_lines=0
+cc3be63e state/task-state.json: removed_lines=1
+cc3be63e state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md: removed_lines=0
+commit ee56ba168488b2f58bbfae6edb9a0fc0cf8b2f43
+Author: Berzerker5653 <12285165+Berzerker5653@users.noreply.github.com>
+Date:   Sun Dec 20 03:36:31 2026 -0700
+
+    docs(ledger): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 close record (task-state done + KANBAN row + gates.log + corrected acceptance wording)
+    
+    Close record for the journeys helper dedupe (board t_1519ebdd). Code is b5d8b660;
+    card-first artifacts were cc3be63e. No code in this commit.
+    
+    - state/task-state.json: FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 ready -> done,
+      evidence pointing at gates.log / measurement.md / the notes contract.
+    - tasks/KANBAN.md: the planner's 2026-12-20 "stocked ready" row flipped to the
+      CLOSED record with the measurement verdicts and gate counts.
+    - state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/gates.log: the FE
+      lane-tier battery (before + two identical after runs), the eslint-actually-lints
+      check, the expect() census, the two negative-control mutation probes, the scope
+      audit and the validate_handoff excerpt - every count copied out of the captured
+      logs, nothing retyped. Raw probe logs banked beside it.
+    - CORRECTION (own card, same run): the card's first wording of the invariance
+      claim was wrong ("the journeys tree keeps the same total expect( count" /
+      "the helper's gain equals the two journeys' combined loss"). A dedupe must drop
+      the source occurrence total by exactly the duplicated copy: measured
+      ru 43->35, upperband 50->42, harness 0->8, tree 93->85. What stays invariant is
+      the EXECUTED per-journey assertion list, and gates.log proves it directly by
+      mutation (flip a shared pin -> both journeys redden; the bridge-verb mutants
+      fail on each journey's own verb). measurement.md keeps the wrong paragraph
+      visible above the CORRECTION block; the ROADMAP acceptance bullet is rewritten
+      here so no future reader inherits the bad invariant.
+    
+    Gates at the code tree: vitest apps/desktop 88 files / 775 tests passed (identical
+    to the base-time baseline), tsc exit 0, eslint --max-warnings 0 exit 0, prettier
+    --check clean, mobile + history capture-harness vite builds exit 0,
+    validate_handoff --require-explicit-ledger-records exit 0 (re-run green after the
+    gates.log append). Zero product code; the sibling lane's untracked
+    state/evidence/ADVERSARIAL-UX-2026-12-19/ was never staged.
+
+ .../gates.log                                      | 159 +++++
+ .../measurement.md                                 |  24 +
+ .../probe0-clean-control.log                       |  11 +
+ .../probeA-mutant-abstention-pin.log               | 690 +++++++++++++++++++++
+ .../probeB-mutant-bridge-verb-pin.log              |  54 ++
+ .../FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md     |  22 +-
+ state/task-state.json                              |  11 +-
+ tasks/KANBAN.md                                    |   2 +-
+ tasks/ROADMAP.yaml                                 |   2 +-
+ 9 files changed, 960 insertions(+), 15 deletions(-)
+[exit 0]
+ee56ba16 tasks/ROADMAP.yaml: removed_lines=1
+ee56ba16 state/task-state.json: removed_lines=5
+ee56ba16 tasks/KANBAN.md: removed_lines=1
+(ee56ba16 removals are all the lane's own record: 1 ROADMAP acceptance-bullet CORRECTION rewrite, 1 KANBAN own-row flip, 5 task-state own ready->done field lines; see commit message's explicit CORRECTION section)
+task-state evidence paths existence:
+  EXISTS  state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/gates.log
+  EXISTS  state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md
+  EXISTS  state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md
+b5d8b660 2026-12-20 03:31:02 -0700 test(desktop): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 - hoist the journeys continueSession helper and the speak-formative abstention block into harness.tsx
+
+apps/desktop/src/journeys/harness.tsx
+apps/desktop/src/journeys/ru-modality.journey.tsx
+apps/desktop/src/journeys/upperband-sequence.journey.tsx
+[exit 0]
+cc3be63e 2026-12-20 03:28:32 -0700 docs(ledger): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 card-first artifacts (ROADMAP + task-state + notes contract + base measurement)
+
+state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measure_dedupe.py
+state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md
+state/notes/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md
+state/task-state.json
+tasks/ROADMAP.yaml
+[exit 0]

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-review-t36f74a3b/wt-tip/apps/desktop
+
+ ❯ |dom| src/journeys/upperband-sequence.journey.tsx (2 tests | 1 failed) 163ms
+   ❯ one RU upper-band task_sequence runs end to end (UPPERBAND-TASK-JOURNEYS-001) (2)
+     × walks unit 810's writing, listening and speaking stages through one session 124ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 2 passed (3)
+   Start at  01:26:23
+   Duration  3.84s (tests 75%, transform 15%, environment 7%, import 3%)
+
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/ru-modality.journey.tsx src/journeys/upperband-sequence.journey.tsx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/upperband-sequence.journey.tsx > one RU upper-band task_sequence runs end to end (UPPERBAND-TASK-JOURNEYS-001) > walks unit 810's writing, listening and speaking stages through one session
+AssertionError: expected 'Next: ListenPause session' to contain 'Next: MUTANT-VERB'
+
+Expected: "Next: MUTANT-VERB"
+Received: "Next: ListenPause session"
+
+ ❯ continueSession src/journeys/harness.tsx:2996:30
+    2994|   const bridge = document.querySelector('[data-testid="session-bridge"…
+    2995|   if (!bridge) throw new Error("the session advanced without showing a…
+    2996|   expect(bridge.textContent).toContain(`Next: ${nextVerb}`);
+       |                              ^
+    2997|   // The bridge is a transition, not a gate: the runner opens on its o…
+    2998|   await new Promise((r) => setTimeout(r, 1500));
+ ❯ src/journeys/upperband-sequence.journey.tsx:198:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

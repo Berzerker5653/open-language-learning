@@ -1,0 +1,15 @@
+== tsc --noEmit ==
+TSC_EXIT: 0
+== vitest run (full, apps/desktop) ==
+VITEST_EXIT: 0
+ Test Files  88 passed (88)
+      Tests  775 passed (775)
+== eslint --max-warnings 0 (touched files) ==
+ESLINT_EXIT: 0
+== prettier --check (touched files) ==
+PRETTIER_EXIT: 0
+== vite build history-harness ==
+BUILD_HISTORY_EXIT: 0
+== vite build mobile-harness ==
+BUILD_MOBILE_EXIT: 0
+BATTERY_COMPLETE
