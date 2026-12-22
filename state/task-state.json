@@ -5882,16 +5882,19 @@
       ]
     },
     "REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001": {
-      "status": "ready",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-22",
-      "notes": "READY 2026-12-22 - review pairing for FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 (board t_1519ebdd; card cc3be63e, code b5d8b660, close ee56ba16, base 460398fd). Board t_36f74a3b. Reviewer fixes nothing; verdicts + proofs to state/evidence/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/. Method contract + declared transform set + different-algorithm-family statement in state/notes/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md.",
+      "notes": "DONE 2026-12-22 reviewer run (board t_36f74a3b; ledger-open d8cd14d4, evidence bba83926). Two-axis Pocock review of FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 (card cc3be63e, code b5d8b660, close ee56ba16, base 460398fd): APPROVED both axes - 0 defects, 0 FIX cards, 3 documentation-level OBS. SPEC re-derived with a different algorithm family than the lane (git-blob anchor + brace-depth extraction, EXACT list equality under transform set T1-T5 declared up front): the hoist is verbatim (shared continueSession body == ru old body exact; == upperband old body with only the one ru in-body comment at asserted index 5; abstention block == helper body with per-line exact 2-space dedent); third-site (session.journey.tsx unpinned Next:/toBeTruthy/no helper refs) and neighbour exclusions reproduce from the code; census reproduces (ru 43->35, upperband 50->42, harness 0->8; lines 215->191 / 344->322 / 2977->3026; three-file 93->85); out-of-scope sweep clean (exactly two new exports, no behavior param, only new import the vitest expect, no test deleted, pins moved 2->1 copies exactly). Negative control re-run INDEPENDENTLY in a --detach worktree at b5d8b660 (live tree never mutated) with different pins than the lane: shared footnote-string flip redden BOTH journeys, shared Lesson-absence toBeNull flip redden BOTH, ru call-site verb mutation reddens ONLY ru, upperband verb mutation reddens ONLY upperband - per-journey pinning proven, shared assertions load-bearing in both journeys. STANDARDS: card-first ordering measured (cc3be63e 03:28:32 < b5d8b660 03:31:02, separate commits, code touches only the 3 journeys files); gates re-run personally at the tip in a scratch worktree (node_modules symlinked after dependency-surface drift measured EMPTY over b5d8b660..HEAD): tsc exit 0, full vitest 88 files / 775 tests exit 0 (identical to the lane's counts), eslint --max-warnings 0 exit 0, prettier --check exit 0, vite history+mobile capture builds exit 0; ledger diffs of the lane's commits remove only its own lines; no test deleted or re-pinned downward. OBS-1 lane prose 'one call each' precise only for expectSpeakingAbstention (2 continueSession call sites per journey at base AND tip, call sites unchanged); OBS-2 dictation-neighbour claim holds for assertion lines, surrounding comments diverge; OBS-3 planner's uncommitted KANBAN block at run start was committed by the planner mid-run (6fb37e8a) and never touched. No product code, no reviewed-lane ledger lines touched by this reviewer lane.",
       "evidence": [
+        "state/evidence/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/verify.log",
+        "state/evidence/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/review-record.jsonl",
         "state/notes/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001.md"
       ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-22T01:27:43-07:00"
+  "updated_at": "2026-12-22T01:31:35-07:00"
 }
