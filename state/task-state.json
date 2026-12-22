@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "FIX-RU-LEX-EST-SPLIT-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5959,6 +5959,18 @@
         "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/exits.tsv",
         "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/vh-base-b18eba68.log",
         "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/vh-tip.log"
+      ]
+    },
+    "FIX-RU-LEX-EST-SPLIT-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "running 2026-12-22 (board t_24739c80, parent t_33eb4bcb, base 80b617dd): executing the measured ru.lex.family.est SPLIT - new row ru.lex.food.est + its piper BOSGAME-lane clip landing first, the existential shrink + derive holdout next",
+      "evidence": [
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/split-plan.json",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/lane-ladder-report.jsonl",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/vh-base-80b617dd.log",
+        "state/notes/FIX-RU-LEX-EST-SPLIT-001.md"
       ]
     }
   },

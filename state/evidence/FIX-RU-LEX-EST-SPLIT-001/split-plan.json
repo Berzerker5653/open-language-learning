@@ -1,0 +1,38 @@
+{
+  "card": "FIX-RU-LEX-EST-SPLIT-001",
+  "board": "t_24739c80",
+  "parent": "t_33eb4bcb (ADJUDIC-LEXEME-SIBLINGS-24-001, content ee748e05)",
+  "base": "80b617dd",
+  "purpose": "pre-flight measurements that pin the execution contract before any byte of pack content moved (the verdict itself is banked by the parent in state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/verdicts.jsonl)",
+  "measurements": {
+    "pymorphy_parse_of_primary": {
+      "surface": "U+0435 U+0441 U+0442 U+044C (est')",
+      "engine": "pymorphy3 2.0.6 + pymorphy3-dicts-ru 2.4.417150.4580142 (repo .venv)",
+      "top_parse": "INFN,impf,tran normal_form=есть methods=DictionaryAnalyzer score=0.8929",
+      "next_parses": "INTJ score=0.0357; VERB(быть) sing,3per,pres,indc score=0.0357; VERB(быть) plur,3per,pres,indc score=0.0357",
+      "top_lexeme_member_entries": 101,
+      "top_lexeme_unique_surfaces": 58,
+      "unique_surfaces_eq_primary_plus_verdict_57": true,
+      "lexeme_extra_surfaces_outside_the_verdict_list": 0,
+      "verdict_surfaces_absent_from_lexeme": 0
+    },
+    "derive_probe_per_row": {
+      "committed_family_est": {"forms": 58, "derive_added": 0, "skipped_reason": ""},
+      "shrunk_to_primary_only": {"forms": 1, "derive_added": 57, "skipped_reason": ""},
+      "new_eat_row_primary_plus_57": {"forms": 58, "derive_added": 0, "skipped_reason": ""},
+      "consequence": "an unmodified derive() re-imports the 57 surfaces onto the shrunk existential row, so derive --check would be permanently red on family.jsonl; no POS/scope/register/cohesion rule prevents it (dictionary tops-parses the homograph as the eat INFN) -> see decision D3 in state/notes/FIX-RU-LEX-EST-SPLIT-001.md"
+    },
+    "id_collision_check": {"ru.lex.food.est_in_all_lexicon_shards": false, "pre_existing_duplicate_ids": 0},
+    "sources_registry_ids_exist": ["ru-original", "zalizniak-2010"],
+    "validate_handoff_base": {"commit": "80b617dd", "exit": 1, "fail_lines": 2, "fail_set": ["REFACTOR-VALIDATE-TESTS-001/read_first: missing/unsafe file 'crates/langpack/tests/validate.rs'", "task-state: done task REFACTOR-VALIDATE-TESTS-001 needs recorded evidence paths"], "attribution": "REFACTOR-VALIDATE-TESTS-001 lane (reviewed defect 3, FIX card owed to that lane); this card must add zero FAIL lines", "log": "vh-base-80b617dd.log"},
+    "asr_lane": {"runbook": "scripts/provision-asr-lane-bosgame.sh --check", "checks_pass": 10, "mc_gate": "~/mc-occupied absent AND zero live minecraft processes (mc-guard.timer still inactive post-Arch - process check is the live gate, WARN as shipped by REPROV-BOSGAME-ASR-LANE-001)", "lane_gate_md5": "97effccf0dce9a80902c0b11549dffe9 == repo HEAD scripts/qa-asr.py md5"},
+    "piper_lex_ladder": {"runner": "lane scratch script (baked into the close record; the RU-005 lex-lane shape)", "voices_order": ["ru_RU-ruslan-medium", "ru_RU-irina-medium", "ru_RU-dmitri-medium", "ru_RU-ruslan-medium", "ru_RU-irina-medium"], "winner": "take 1 ru_RU-ruslan-medium", "seconds": 0.522, "duration_cap": 1.0, "heard": "Есть!", "ratio": 1.0, "reasons": [], "rescued": false, "report": "lane-ladder-report.jsonl"}
+  },
+  "ship_order": [
+    "commit 1 chore(ledger): card-first ceremony (ROADMAP card + optional_tasks pairing + task-state + this notes contract)",
+    "commit 2 feat(ru-lex): ru.lex.food.est row + its clip row (media +1 manifest line, words.jsonl untouched)",
+    "commit 3 fix(ru-lex): family.est forms shrink + derive holdout data file + enforcement, ledger close"
+  ],
+  "gates": "the 16-step RU-005 ru lane battery at commits 2 and 3; derive --check before/after the generator change proves non-holdout rows unaffected; validate_handoff FAIL set == base",
+  "not_touched": ["media/words.jsonl", "unit 036 and every curriculum claim", "pack version", "publish/catalog", "ja-JP bytes"]
+}

@@ -6693,11 +6693,31 @@ tasks:
   - "ru.lex.family.est ships a measured verdict (keep / re-gloss / split) with the full decision and recipe in the evidence dir; any fix needing a new row plus clips is left to a follow-up FIX card"
   - "lane battery green at the tip: validate and lint languages/ru-RU at 0/0, derive-ru-forms.py --check green, cargo test -p lts-langpack, qa_stories, and validate_handoff carrying no FAIL line attributable to this card"
 
+- id: FIX-RU-LEX-EST-SPLIT-001
+  milestone: M12
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Execute the measured ru.lex.family.est split - new EAT row ru.lex.food.est with its clip, existential row shrunk to the possession pattern"
+  dependencies:
+  - ADJUDIC-LEXEME-SIBLINGS-24-001
+  read_first:
+  - state/notes/ADJUDIC-LEXEME-SIBLINGS-24-001.md
+  - state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/verdicts.jsonl
+  - state/notes/FIX-RU-LEX-EST-SPLIT-001.md
+  - scripts/derive-ru-forms.py
+  acceptance:
+  - "a new lexicon row ru.lex.food.est lands in languages/ru-RU/lexicon/food.jsonl carrying gloss to eat, POS verb, primary есть and the 57 eat-paradigm surfaces exactly as listed in the shipped verdict, with dated provenance in its generation and notes fields"
+  - "ru.lex.family.est keeps its id, units, readings, primary and possession-pattern content while forms[] shrinks to the primary entry and its notes records the split with a pointer to the new row"
+  - "the new row has exactly one clip, baked by the piper lex ladder on the BOSGAME ASR lane and gated by the production qa-asr verdict plus the duration cap; media/manifest.jsonl grows by exactly one line and media/words.jsonl is untouched; the removal touches no media line"
+  - "derive-ru-forms stays green after the removal with the adjudication doctrine encoded as a data-driven per-row holdout, so the generator cannot re-import the withheld surfaces and --check reddens if a held surface returns to the row"
+  - "the ru lane battery is green at both content commits and validate_handoff carries no FAIL line attributable to this card; no pack version bump and no publish"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-LEX-EST-SPLIT-001
   - ADJUDIC-LEXEME-SIBLINGS-24-001
   - REPROV-BOSGAME-ASR-LANE-001
   - REVIEW-REFACTOR-VALIDATE-TESTS-001
