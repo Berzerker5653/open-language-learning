@@ -1,0 +1,125 @@
+ARCH-HOTSPOT-2026-12-21 gates.log — planner 4c hygiene pass (board t_b0dc2da2)
+
+BASE: fcd670a7 (SPLIT-REACT-SURFACES-001-D ledger close). Tree clean except an
+untracked .codegraph/ that is not this card's (never staged).
+VERDICT: (b) FILED NOTE — measured LEAVE-IT. No code change; the evidence +
+ledger commit is the whole delivery.
+
+== 1. 14-day churn ranking (re-run myself, per card step 1) ==
+
+All-files view:
+  Command: git log --name-only --since='14 days' --format='' | grep -v '^$'
+           | grep -v '^docs/' | grep -v '^state/' | sort | uniq -c | sort -rn
+  Ledger noise first: tasks/KANBAN.md 137, tasks/ROADMAP.yaml 74 (ledger churn,
+  not code). Pack data next: ru-RU/ja-JP media + lexicon *.jsonl (not code).
+  Then code: lib.rs 18, App.tsx 17, scripts/ci.sh 4, loading-feel.test.tsx 4,
+  capture-wiring.ts 4, .github/workflows/ci.yml 3, words.tsx 3, settings.rs 3,
+  scenarios.rs 3, explain.rs 3, home.tsx 3, feedback.tsx 3.
+
+Product-code-only view (the 12-19 precedent command, scope apps/ packages/
+data-server/):
+  lib.rs 18 | App.tsx 17 | loading-feel.test.tsx 4 | capture-wiring.ts 4 |
+  words.tsx 3 | settings.rs 3 | scenarios.rs 3 | explain.rs 3 | home.tsx 3 |
+  feedback.tsx 3 | settings-audio-wiring.ts 3 | explain-wiring.ts 3
+Skipped per CLOSED ladder ownership (not re-litigated, per card body):
+  lib.rs 18 -> SPLIT-RUST-LIBRS-001; App.tsx -> APP-SPLIT-003.
+Divergence vs planner numbers (mine win at this base): App.tsx 17, not 16 —
+churn advanced through SPLIT-REACT-SURFACES-001-D since planner base a1d7a762.
+Nothing else materially moves; capture-wiring.ts 4 matches.
+
+== 2. Guard census (exact `if (!inv)`, apps/desktop/src) ==
+
+Total 29 — matches the planner's total, but the per-file split MOVED:
+  10 app/onboarding-slice.ts
+   6 app/pack-wiring.ts
+   5 app/capture-wiring.ts
+   4 App.tsx
+   1 app/shadow-wiring.ts, 1 app/settings-slice.ts, 1 app/serve-probe.ts,
+   1 app/profile-restore-slice.ts
+Divergence vs planner: settings-wiring.tsx has 0 exact-guard sites (planner
+counted 1 at a1d7a762). SPLIT-REACT-SURFACES-001-D (code c22487a2) moved the
+profile-restore flow out of settings-wiring.tsx into the new
+app/profile-restore-slice.ts — the guard moved with it. Consequence: card
+exclusion #3 (settings-wiring.tsx owned by t_43be8b79) is MOOT for this card —
+the decision touches no file that card owns; honored anyway.
+
+Widened census (variants the exact grep misses — same optional-engine concept):
+  2 positive-form guards: if (inv) { ... }      (onboarding-slice.ts:223, :247)
+  2 fused guards: if (!deps.inv || !deps.profileId) return;
+                  if (!c || !deps.inv || !deps.profileId) return;  (home-wiring.ts:217, :276)
+Full concept census = 29 + 4 = 33 occurrences, and the deps-interface shape
+`inv: Invoke | null` is DECLARED in exactly 8 interfaces (serve-probe,
+pack-wiring, home-wiring, practice-wiring, capture-wiring, scenario-wiring,
+progress-writing-wiring, settings-wiring) — matches the planner's 8.
+
+== 3. Guard-shape census (classify_guard_shapes.py, re-runnable) ==
+Exact output banked in guard-shapes.txt; per-site file:line list there too.
+  24  bare `if (!inv) return;`
+   3  `if (!inv) { setXxxResult({...}); return; }`  (capture-wiring 268/308/425
+      — the dictation / practice-speak / free-speak result state, each a
+      DIFFERENT payload shape)
+   1  `if (!inv) return null;`  (pack-wiring:88 — runRefreshInstalled's
+      InstalledPack[] | null contract)
+   1  `if (!inv) throw new Error(NO_ACTIVE_PACK)`  (shadow-wiring:86)
+
+== 4. Adjudication — LEAVE IT, measured ==
+
+The banked candidate was "fold the nullable-invoke guard into a shared helper
+in app/primitives.ts". Every helper shape that could absorb the guard fails
+the card's own "simplifies rather than shuffles" bar:
+
+(a) `requireInvoke(): Invoke` (throw on null) — OBSERVABLE BEHAVIOR CHANGE at
+    28 of the 33 sites. The null is not an error: detectInvoke()'s own doc
+    (primitives.ts:20-23) states null is the "plain browser/vitest runs, where
+    the flow stays purely local" mode, and WEB-SERVE-001 serves from the same
+    tree. Today an engine-dependent action in that mode is a silent local
+    no-op (the 24 bare returns, the null result, the honest result-state
+    payload). A throwing helper turns every such action into a rejection —
+    e.g. serve-unpaired pages would surface errors instead of abstaining.
+    Measured: the suite cannot even witness this change (0 test files pass
+    inv:null; App.test.tsx stubs window.__TAURI_INTERNALS__ so its guards run
+    non-null) — an unverifiable behavior change is an automatic reject under
+    the verification contract.
+(b) callback wrapper `withInvoke(fn)` — would rewrite ~24 call-site bodies
+    into closures, still needs per-site return-shape handling (the null-result
+    site needs value threading; the throw site can't use it; capture-wiring's
+    3 set-state sites differ only in payload), and onboarding-slice:283/:474
+    deliberately run setOnboardError(null) BETWEEN detectInvoke() and the
+    guard — a wrapper either reorders that or forces it outside. Adds a
+    layer, removes no concept. This is the definition of shuffling.
+(c) type-predicate wrapper `hasInvoke(inv): inv is Invoke` — `if
+    (!hasInvoke(inv)) return;` is strictly longer than `if (!inv) return;`
+    and TS already narrows on the inline check. Saves zero lines; adds an
+    import to 8 files.
+(d) sharing the 8 `inv: Invoke | null` interface declarations — these are
+    per-module deps CONTRACTS (each differs in its sibling fields), not
+    duplicated behavior. Unifying them couples independently-evolving
+    contracts and edits the deps interfaces themselves, which this card's
+    step 2 names as scope creep. Explicitly out of scope.
+
+The structural fact: `Invoke | null` is a union type and TypeScript NARROWS
+per use — the guard clause IS the idiom the type system asks for. The two
+most-cited files (onboarding-slice 10, pack-wiring 6) are one function per
+engine call, which is the shape the SPLIT-REACT-SURFACES ladder just
+deliberately built. Folding the guard would fight the architecture, not
+tidy it. The measured-leave precedent holds (12-19 closed two residuals this
+way); unlike 12-20's journeys fold (byte-identical blocks), ZERO of these 33
+sites are interchangeable — their shapes are the point.
+
+RESIDUALS for the next pass (filed, not acted):
+  - onboarding-slice.ts:223/:247 positive-form `if (inv) { ... }` is a fifth
+    shape of the same concept; if a future refactor gives those handlers
+    non-null inv by construction (deps-injection at the App boundary), the
+    guards vanish with them. That is the SPLIT ladder's job, not a helper's.
+  - if a future card ever moves to deps-injected non-null `inv` everywhere,
+    re-run classify_guard_shapes.py: the count reaching 0 is the real fix.
+
+== 5. Lane-tier gates (base record — zero code changed, so vacuous by
+==   construction; banked anyway to prove the base is green and nothing in
+==   this delivery's scope can regress) ==
+- npx tsc --noEmit (apps/desktop): exit 0.
+- npx vitest run (apps/desktop): Test Files 88 passed (88); Tests 785 passed
+  (785); duration 9.49s. No test file edited, created, skipped or weakened
+  (zero source files edited at all).
+- eslint / prettier: vacuous — this delivery touches no .ts/.tsx file.
+- No cargo (FE lane tier, per card).

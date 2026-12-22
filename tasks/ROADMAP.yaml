@@ -6577,6 +6577,21 @@ tasks:
   - "No learner-visible behavior change; no test weakened; FE lane tier green at the code commit (tsc --noEmit, full vitest, eslint --max-warnings 0, prettier on touched files)"
   - "Coverage honesty: what journey/test drives the moved (or declined) surface is stated in gates.log"
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-12-21
+  milestone: M11
+  priority: P3
+  title: "architecture hygiene scan of the 14-day hot files - the repeated nullable-invoke guard is the banked candidate (planner step 4c)"
+  dependencies: []
+  read_first:
+  - state/notes/ARCH-HOTSPOT-2026-12-21.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-21/gates.log
+  acceptance:
+  - "the 14-day churn ranking and the exact `if (!inv)` guard census are re-run at the worker base and banked in state/evidence/ARCH-HOTSPOT-2026-12-21/gates.log BEFORE the decision, with any divergence from the planner numbers recorded rather than papered over"
+  - "either a small fix - one shared helper in app/primitives.ts folding a bounded set of guard sites with the full desktop vitest suite green and zero test edits - or a measured LEAVE-IT adjudication: each candidate helper shape (throw-helper, callback wrapper, type-predicate wrapper, shared deps interface) rejected with its measured reason"
+  - "apps/desktop/src/app/settings-wiring.tsx (owned by SPLIT-REACT-SURFACES-001-D, board t_43be8b79) excluded from any fold; the exclusion is recorded moot or honored"
+  - "no test, pin or gate script edited, deleted, weakened or skipped; lane-tier FE gates logged (vacuous-green acceptable when zero code changed)"
+  - "the ledger closes - task-state done entry naming the evidence dir, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed; with no code the evidence + ledger commit is the whole delivery"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -6933,4 +6948,5 @@ execution_scope:
   - UX-RUNON-NEXTGOAL-001
   - UX-MYWORDS-METER-DAY0-001
   - SPLIT-REACT-SURFACES-001-D
+  - ARCH-HOTSPOT-2026-12-21
   public_publication_authorized: false

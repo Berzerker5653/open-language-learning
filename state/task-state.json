@@ -5868,6 +5868,18 @@
         "state/evidence/SPLIT-REACT-SURFACES-001-D/measure-d.txt",
         "state/notes/SPLIT-REACT-SURFACES-001-D.md"
       ]
+    },
+    "ARCH-HOTSPOT-2026-12-21": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-21",
+      "notes": "DONE 2026-12-21 worker run (board t_b0dc2da2; base fcd670a7). Option (b) measured LEAVE-IT, zero code. Re-scan at base: churn top lib.rs 18 + App.tsx 17 skipped per closed ladders (not re-litigated); exact `if (!inv)` census 29 (planner total confirmed; split shifted - settings-wiring.tsx now 0 guards, its guard moved to profile-restore-slice.ts with the restore flow at c22487a2, so the t_43be8b79 exclusion is recorded moot); widened concept census 33 incl. positive-form (onboarding-slice:223/247) + fused (home-wiring:217/276) variants; shape census 24 bare return / 3 set-state-then-return / 1 return null / 1 throw (re-runnable classify_guard_shapes.py). Adjudication: every helper shape fails - throw-helper changes abstention semantics at 28/33 sites (null-inv is the designed local/serve-unpaired mode per detectInvoke contract) and the suite cannot witness the change; callback wrapper = closure churn + reorders setOnboardError-before-guard at onboarding-slice:283/474; type-predicate wrapper saves zero lines; the 8 `inv: Invoke | null` declarations are per-module deps contracts (unifying = the card's named scope-creep). `Invoke | null` narrowing IS the idiom; guard shapes are the behavior. 12-19 measured-leave precedent. Evidence: state/evidence/ARCH-HOTSPOT-2026-12-21/gates.log + guard-shapes.txt + classify_guard_shapes.py. Base-tier gates (vacuous-green, zero code): tsc exit 0, vitest desktop 88 files / 785 tests, no test touched. Residuals carried: positive-form guards await deps-injected non-null inv (SPLIT ladder); next pass re-runs the classifier - 0 is the real fix.",
+      "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-21/gates.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-21/guard-shapes.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-21/classify_guard_shapes.py",
+        "state/notes/ARCH-HOTSPOT-2026-12-21.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
