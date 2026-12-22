@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "FIX-REFACTOR-VALIDATE-EVIDENCE-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5913,7 +5913,15 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-22",
-      "notes": "CLOSED 2026-12-22 (board t_7b79f7e0): ledger-open b52c09d2, code 3020523c, base dede8884. tests/validate.rs (1163 lines, 52 tests) split per check family mirroring the shipped src split: validate_schema(14)/validate_ids(23)/validate_gates(4)/validate_graph(4)/validate_media(1)/validate_audit_lexicon(1)/validate_shipped_packs(5); shared builders moved once to tests/common/mod.rs (pub+allow(dead_code) for test-binary glob re-export; bodies verbatim; copy_dir/copy_tree pre-existing near-dup kept verbatim both). Identity proof: 52-name before==after empty set-diff + committed verify_split.py (74/74 segment multisets byte-identical vs the base blob). Gates: fmt --all --check / clippy -p lts-langpack --all-targets -D warnings / test -p lts-langpack 165-0-1 identical to before-run at base in detached worktree, failure sets empty both. git show --name-status = only crates/langpack/tests/. Evidence: state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log + family-map.txt + verify_split.py."
+      "notes": "CLOSED 2026-12-22 (board t_7b79f7e0): ledger-open b52c09d2, code 3020523c, base dede8884. tests/validate.rs (1163 lines, 52 tests) split per check family mirroring the shipped src split: validate_schema(14)/validate_ids(23)/validate_gates(4)/validate_graph(4)/validate_media(1)/validate_audit_lexicon(1)/validate_shipped_packs(5); shared builders moved once to tests/common/mod.rs (pub+allow(dead_code) for test-binary glob re-export; bodies verbatim; copy_dir/copy_tree pre-existing near-dup kept verbatim both). Identity proof: 52-name before==after empty set-diff + committed verify_split.py, pub-aware since FIX-REFACTOR-VALIDATE-EVIDENCE-001 and re-run green at 3020523c: 61 byte-exact + 13 modulo the documented pub visibility keyword, 52/52 name-set identity (CORRECTION block in the lane gates.log). Gates: fmt --all --check / clippy -p lts-langpack --all-targets -D warnings / test -p lts-langpack 165-0-1 identical to before-run at base in detached worktree, failure sets empty both. git show --name-status = only crates/langpack/tests/. Evidence: state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log + family-map.txt + verify_split.py.",
+      "evidence": [
+        "state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log",
+        "state/evidence/REFACTOR-VALIDATE-TESTS-001/verify_split.py",
+        "state/evidence/REFACTOR-VALIDATE-TESTS-001/after-tests.txt",
+        "state/evidence/REFACTOR-VALIDATE-TESTS-001/before-tests.txt",
+        "state/evidence/REFACTOR-VALIDATE-TESTS-001/family-map.txt",
+        "state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/verify-split-pubaware-rerun-at-3020523c.log"
+      ]
     },
     "REVIEW-REFACTOR-VALIDATE-TESTS-001": {
       "status": "done",
@@ -6000,10 +6008,17 @@
       ]
     },
     "FIX-REFACTOR-VALIDATE-EVIDENCE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-22",
-      "notes": "OPENED 2026-12-22 (board t_73b36783): docs/proof/ledger-only FIX card discharging the 3 defects from REVIEW-REFACTOR-VALIDATE-TESTS-001 (board t_d643d04f, CHANGES-REQUESTED): (1) make the lane's committed verify_split.py pub-aware and re-run it green at the shipped tree 3020523c, append a dated CORRECTION block to the immutable lane gates.log and patch the live prose to 61 byte-exact + 13 modulo the documented pub visibility keyword; (2) regenerate after-tests.txt to bank exactly the 52 #[test] names; (3) clear both validate_handoff FAILs owned by the REFACTOR lane - ROADMAP read_first repoint to validate_schema.rs + structured evidence array on the done entry. Contract: state/notes/FIX-REFACTOR-VALIDATE-EVIDENCE-001.md."
+      "notes": "CLOSED 2026-12-22 (board t_73b36783): ceremony 1b505ef0, proof 6f9e9f2a, ledger this commit. All 3 defects from REVIEW-REFACTOR-VALIDATE-TESTS-001 (board t_d643d04f) closed, zero product code, zero pack data. (1) lane proof runner verify_split.py made pub-aware (matcher starts pub fn / pub const; reconciliation tolerates exactly ONE documented leading pub keyword on the item-declaration line, plus a pub-items-before==0 base guard); re-run GREEN at shipped 3020523c in a detached worktree: 74/74 segments reconcile (61 byte-exact + 13 modulo the pub keyword), 52==52 test names, exit 0, log banked; dated CORRECTION section 9 appended to the immutable lane gates.log (byte-prefix-preserved 9160->11276; the original 74/61 FAIL record stays visible above it) and live prose (this REFACTOR lane's task-state notes + KANBAN close row) patched to 61 byte-exact + 13 modulo the documented pub visibility keyword. (2) after-tests.txt regenerated from the 3020523c tree by #[test]-to-fn-name extraction: exactly the 52 test names (fixture builders copy_tree/pack_with_unit/transfer_scenario excluded), diff vs before-tests.txt now empty. (3) validate_handoff --require-explicit-ledger-records exit 0 at the final tree under system python3 AND repo .venv (both logs banked): ROADMAP read_first repointed validate.rs -> validate_schema.rs + structured evidence array added to the REFACTOR done entry; the standing 2-REFACTOR-lane-records FAIL set retires from later lanes' gate logs. Ledger hygiene: tasks/KANBAN.md carried foreign uncommitted WIP at lane open (three rows stale-reverted, board-flagged); never committed - KANBAN edits staged via worktree-at-HEAD + git update-index and mirrored onto the dirty copy. No gate weakened (validator/tests untouched; the proof runner got stricter reporting), no evidence log rewritten, no assertion moved. SIM entry landed per card body.",
+      "evidence": [
+        "state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/gates.log",
+        "state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/verify-split-pubaware-rerun-at-3020523c.log",
+        "state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/validate-handoff-final-systempy.log",
+        "state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/validate-handoff-final-venvpy.log",
+        "state/notes/FIX-REFACTOR-VALIDATE-EVIDENCE-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

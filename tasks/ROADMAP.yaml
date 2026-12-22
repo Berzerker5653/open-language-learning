@@ -6651,7 +6651,7 @@ tasks:
   read_first:
   - state/notes/REFACTOR-PACK-VALIDATE-001.md
   - state/notes/REFACTOR-VALIDATE-TESTS-001.md
-  - crates/langpack/tests/validate.rs
+  - crates/langpack/tests/validate_schema.rs
   - crates/langpack/src/validate_schema.rs
   acceptance:
   - "test-name set identity: the 52 #[test] names before the split equal the union of names in the new tests files after, with both lists and an empty set-diff banked in state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log"
