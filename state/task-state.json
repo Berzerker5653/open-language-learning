@@ -5980,6 +5980,24 @@
         "state/evidence/FIX-RU-LEX-EST-SPLIT-001/derive-pin-proof.log",
         "state/evidence/FIX-RU-LEX-EST-SPLIT-001/verify_holdout_enforcement.py"
       ]
+    },
+    "REVIEW-FIX-RU-LEX-EST-SPLIT-001": {
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "DONE 2026-12-22 reviewer run (board t_33ee6ebd, parent t_24739c80). Two-axis Pocock review of FIX-RU-LEX-EST-SPLIT-001 (ceremony 253179ff, content1 f53a0903, close 634cad75, base 80b617dd): APPROVED both axes - 0 blocking defects, 0 FIX cards, 5 OBS. SPEC: 58-surface set equality both directions (verdict 57 + primary == food.est forms == base family.est set; held[] == verdict 57), existential row forms/notes-only diff (id/units/readings/glosses/sources/generation/pos byte-identical), media exactly +1 manifest row with wav sha/bytes re-hashed (words.jsonl blob untouched all range; manifest+words blobs identical across f53a0903..634cad75), ship order per D5, D6 honored (no version file touched, zero new tags). STANDARDS: ceremony-first ordering, structured task-state evidence array, ROADMAP read_first paths all exist, generator +70 enforcement lines in-convention (single call site for the process() 3-tuple; vocab_coverage_census imports only untouched symbols). Substance re-proved under a DIFFERENT algorithm family (rev-prove-holdout.py: old-vs-new full-lexicon --write with per-shard line-multiset audit - 90/91 shards byte-stable, delta == exactly the 57 held surfaces; red-run --check 57 violations == held set both directions; red --write rewrites nothing; report mode ungated on a red tree) and by re-running the lane's committed proof runner at the shipped tip with HEAD->80b617dd re-pinning ([A]-[F] ALL PASS, every value byte-identical to the banked log). Battery re-run at the tip: 15/16 exit 0, sole nonzero validate_handoff with FAIL set byte-identical to base (2 REFACTOR-lane records); two first-run reds proven reviewer-harness gaps (missing gitignored apps/desktop/dist; missing target/ parent for --out) and flipped green in the same tree. OBS: committed proof runner pins git-show HEAD (non-idempotent at tip); gates-commit3.log names the unit that failed spawn (gates4; journal shows gates5 completed); derive-ru-forms still has no sibling unit test; process() double-lookup nit; standing KANBAN WIP/fetch-pack-audio context.",
+      "evidence": [
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/verdict.md",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/rev-prove-holdout.py",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/rev-prove-holdout.log",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/rev-runner-rerun-adapted.py",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/rev-runner-rerun.log",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/battery-tip.sh",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/battery-tip.log",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/exits-battery-tip.tsv",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/battery-tip-rerun.log",
+        "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/exits-battery-tip-rerun.tsv"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
