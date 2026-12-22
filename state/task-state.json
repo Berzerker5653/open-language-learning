@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "ADJUDIC-LEXEME-SIBLINGS-24-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5947,12 +5947,18 @@
       ]
     },
     "ADJUDIC-LEXEME-SIBLINGS-24-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-22",
-      "notes": "running 2026-12-22 (board t_33eb4bcb): 24-row batch frozen at HEAD (delta: none), per-row verdicts + forms landing in progress",
+      "notes": "DONE 2026-12-22 (board t_33eb4bcb; ceremony b23d6201, content ee748e05). Batch re-derived at b18eba68, delta none (24 rows/423 surfaces frozen in batch-frozen.json). Verdicts: 15 rows ACCEPT +249 forms surfaces (own-verb passive/active participle series, plural ё-variant, aspect partners); 9 rows REJECT +174 (pisat2 urinate homograph x2, pochita read-homograph, vyhodit care-homograph, 5 blob standing-decision 94). ru.lex.family.est SPLIT verdict + follow-up recipe (new row + clip). Gates green; media invariant; vh FAIL set unchanged from base.",
       "evidence": [
-        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/batch-frozen.json"
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/batch-frozen.json",
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/verdicts.jsonl",
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/group-evidence.json",
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/gates.log",
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/exits.tsv",
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/vh-base-b18eba68.log",
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/vh-tip.log"
       ]
     }
   },
