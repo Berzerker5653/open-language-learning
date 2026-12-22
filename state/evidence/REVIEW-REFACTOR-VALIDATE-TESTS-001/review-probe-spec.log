@@ -1,0 +1,114 @@
+== P1 line-multiset audit ==
+base lines 1164  after lines 1243
+unmatched base lines 14  unmatched after lines 93
+removed-line classes: {'preamble use/comment (per-file subsets)': 1, 'ITEM-DECL-LINE (expect only the 13 unprefixed shared-helper lines)': 13}
+added-line classes: {'declared scaffolding': 52, 'blank (file-boundary padding)': 28, 'pub-prefixed item decl': 13}
+-- UNMATCHED BASE LINES (all) --
+  -|//! Conformance fixtures for the 0.2 pack validator (PACK-001/002).
+  -|const U07_HELP_DELIVERED: &str = "  support:\n    - level: 2\n      kind: gloss\n      text: Say the words that ask for the time.\n";
+  -|const U07_INDEPENDENT_LADDER: &str = "\
+  -|const U07_LABELLED: &str = "  action_labels:\n    ask-time: Ask what time it is\n";
+  -|const U07_RUNGED_LADDER: &str = "\
+  -|fn add_scenario(dir: &std::path::Path, scenario_yaml: &str) {
+  -|fn codes(diags: &[lts_langpack::Diagnostic]) -> Vec<&str> {
+  -|fn copy_dir(from: &std::path::Path, to: &std::path::Path) {
+  -|fn error_count(diags: &[lts_langpack::Diagnostic]) -> usize {
+  -|fn fixture(name: &str) -> PathBuf {
+  -|fn fixture_copy() -> tempfile::TempDir {
+  -|fn pack_with_scenario(scenario_yaml: &str, help_declared: bool) -> (tempfile::TempDir, Pack) {
+  -|fn u07_scenario(node_extra: &str, ladder: &str) -> String {
+  -|fn validate(name: &str, mode: Mode) -> Vec<lts_langpack::Diagnostic> {
+-- UNMATCHED AFTER LINES, UNDECLARED only --
+undeclared added lines: 0
+P1 PASS (13 unmatched base lines = the unprefixed shared-helper decls + the dropped base module-doc line, 93 unmatched after lines = 13 pub decls + 52 declared scaffolding + 28 blank padding)
+
+== P2 brace-depth items ==
+items base 74  after 74
+normalization applied: leading/trailing blank lines stripped from each item (file-boundary padding, never content); byte-exact otherwise
+exact-multiset matched 61 of 74
+matched modulo pub-prefix 13  -> items ['U07_HELP_DELIVERED', 'U07_INDEPENDENT_LADDER', 'U07_LABELLED', 'U07_RUNGED_LADDER', 'add_scenario', 'codes', 'copy_dir', 'error_count', 'fixture', 'fixture_copy', 'pack_with_scenario', 'u07_scenario', 'validate']
+residual unmatched base items 0  residual unmatched after items 0
+
+== P3 test-name census ==
+tests base 52  after 52  set-diff EMPTY
+  common/mod.rs: 0
+  validate_schema.rs: 14
+  validate_ids.rs: 23
+  validate_gates.rs: 4
+  validate_graph.rs: 4
+  validate_media.rs: 1
+  validate_audit_lexicon.rs: 1
+  validate_shipped_packs.rs: 5
+
+== P4 family-map cross-check ==
+family-map rows 52  placement mismatches 0 []
+tests present in tree but absent from family-map: NONE
+  validate_schema.rs: 14 tests with codes; top emitter tuples []
+  validate_ids.rs: 23 tests with codes; top emitter tuples [((), 2)]
+  validate_gates.rs: 4 tests with codes; top emitter tuples []
+  validate_graph.rs: 4 tests with codes; top emitter tuples []
+  validate_media.rs: 1 tests with codes; top emitter tuples []
+  validate_audit_lexicon.rs: 1 tests with codes; top emitter tuples []
+  validate_shipped_packs.rs: 5 tests with codes; top emitter tuples [((), 2)]
+
+== P5 copy_dir / copy_tree identity vs base ==
+  copy_dir: base present True; after copies 1 in ['common/mod.rs']; byte-identical-to-base 0; pub-variant 0
+  copy_tree: base present True; after copies 1 in ['validate_ids.rs']; byte-identical-to-base 1; pub-variant 0
+== P1 line-multiset audit ==
+base lines 1164  after lines 1243
+unmatched base lines 14  unmatched after lines 93
+removed-line classes: {'preamble use/comment (per-file subsets)': 1, 'ITEM-DECL-LINE (expect only the 13 unprefixed shared-helper lines)': 13}
+added-line classes: {'declared scaffolding': 52, 'blank (file-boundary padding)': 28, 'pub-prefixed item decl': 13}
+-- UNMATCHED BASE LINES (all) --
+  -|//! Conformance fixtures for the 0.2 pack validator (PACK-001/002).
+  -|const U07_HELP_DELIVERED: &str = "  support:\n    - level: 2\n      kind: gloss\n      text: Say the words that ask for the time.\n";
+  -|const U07_INDEPENDENT_LADDER: &str = "\
+  -|const U07_LABELLED: &str = "  action_labels:\n    ask-time: Ask what time it is\n";
+  -|const U07_RUNGED_LADDER: &str = "\
+  -|fn add_scenario(dir: &std::path::Path, scenario_yaml: &str) {
+  -|fn codes(diags: &[lts_langpack::Diagnostic]) -> Vec<&str> {
+  -|fn copy_dir(from: &std::path::Path, to: &std::path::Path) {
+  -|fn error_count(diags: &[lts_langpack::Diagnostic]) -> usize {
+  -|fn fixture(name: &str) -> PathBuf {
+  -|fn fixture_copy() -> tempfile::TempDir {
+  -|fn pack_with_scenario(scenario_yaml: &str, help_declared: bool) -> (tempfile::TempDir, Pack) {
+  -|fn u07_scenario(node_extra: &str, ladder: &str) -> String {
+  -|fn validate(name: &str, mode: Mode) -> Vec<lts_langpack::Diagnostic> {
+-- UNMATCHED AFTER LINES, UNDECLARED only --
+undeclared added lines: 0
+P1 PASS (13 unmatched base lines = the unprefixed shared-helper decls + the dropped base module-doc line, 93 unmatched after lines = 13 pub decls + 52 declared scaffolding + 28 blank padding)
+
+== P2 brace-depth items ==
+items base 74  after 74
+normalization applied: leading/trailing blank lines stripped from each item (file-boundary padding, never content); byte-exact otherwise
+exact-multiset matched 61 of 74
+matched modulo pub-prefix 13  -> items ['U07_HELP_DELIVERED', 'U07_INDEPENDENT_LADDER', 'U07_LABELLED', 'U07_RUNGED_LADDER', 'add_scenario', 'codes', 'copy_dir', 'error_count', 'fixture', 'fixture_copy', 'pack_with_scenario', 'u07_scenario', 'validate']
+residual unmatched base items 0  residual unmatched after items 0
+
+== P3 test-name census ==
+tests base 52  after 52  set-diff EMPTY
+  common/mod.rs: 0
+  validate_schema.rs: 14
+  validate_ids.rs: 23
+  validate_gates.rs: 4
+  validate_graph.rs: 4
+  validate_media.rs: 1
+  validate_audit_lexicon.rs: 1
+  validate_shipped_packs.rs: 5
+
+== P4 family-map cross-check ==
+family-map rows 52  placement mismatches 0 []
+tests present in tree but absent from family-map: NONE
+  validate_schema.rs: 14 tests with codes; top emitter tuples []
+  validate_ids.rs: 23 tests with codes; top emitter tuples [((), 2)]
+  validate_gates.rs: 4 tests with codes; top emitter tuples []
+  validate_graph.rs: 4 tests with codes; top emitter tuples []
+  validate_media.rs: 1 tests with codes; top emitter tuples []
+  validate_audit_lexicon.rs: 1 tests with codes; top emitter tuples []
+  validate_shipped_packs.rs: 5 tests with codes; top emitter tuples [((), 2)]
+
+== P5 copy_dir / copy_tree identity vs base ==
+  copy_dir: base present True; after copies 1 in ['common/mod.rs']; byte-identical-to-base 0; pub-variant-of-base 1
+  copy_tree: base present True; after copies 1 in ['validate_ids.rs']; byte-identical-to-base 1; pub-variant-of-base 0
+
+REVIEWER PROOF VERDICT: PASS - 74/74 items reconcile (61 byte-exact + 13 modulo the declared pub-prefix transform), zero content residue

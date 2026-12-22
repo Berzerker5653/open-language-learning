@@ -1,0 +1,79 @@
+segments before: 74  after: 61
+tests before:    52  after: 52
+SEGMENT DIFF (before-only):
+---
+fn fixture(name: &str) -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/fixtures/packs")
+        .join(name)
+}
+---
+fn validate(name: &str, mode: Mode) -> Vec<lts_langpack::Diagnostic> {
+    let pack = Pack::load_dir(&fixture(name)).unwrap_or_else(|e| panic!("cannot load {name}: {e}"));
+    pack.validate(mode, None
+---
+fn codes(diags: &[lts_langpack::Diagnostic]) -> Vec<&str> {
+    diags.iter().map(|d| d.code.as_str()).collect()
+}
+---
+fn error_count(diags: &[lts_langpack::Diagnostic]) -> usize {
+    diags
+        .iter()
+        .filter(|d| d.severity == Severity::Error)
+        .count()
+}
+---
+// --- K-67/ADR-0021: unit capability declarations ---
+// A unit may declare `capabilities` (currently only `script-introduction`).
+// A claim needs content; an unknown name must fail loudly; the abse
+---
+// --- U07 (review finding): scenario help must be delivered, tokens
+// must never be learner-facing labels ---
+// A ladder rung the learner can press is a promise: every rung > 0 in
+// a 0.2 scenario
+---
+fn add_scenario(dir: &std::path::Path, scenario_yaml: &str) {
+    let dir = dir.join("activities/scenarios");
+    std::fs::create_dir_all(&dir).expect("scenarios dir");
+    std::fs::write(dir.join("00
+---
+fn pack_with_scenario(scenario_yaml: &str, help_declared: bool) -> (tempfile::TempDir, Pack) {
+    let tmp = fixture_copy();
+    if help_declared {
+        // ADR-0038: the U07 codes only fire for pac
+---
+const U07_RUNGED_LADDER: &str = "\
+support_ladder:
+- support_level: 0
+  description: No supports
+- support_level: 2
+  description: Key phrase card
+transfer_variants_required: 0
+";
+---
+const U07_INDEPENDENT_LADDER: &str = "\
+support_ladder:
+- support_level: 0
+  description: No supports
+transfer_variants_required: 0
+";
+---
+fn u07_scenario(node_extra: &str, ladder: &str) -> String {
+    format!(
+        "\
+id: es.scenario.u07.help
+goal_id: es.goal.intro.greet
+title: Ask the time
+nodes:
+- id: es.scenario.u07.help.open
+  p
+---
+// (Explicit \n escapes: a `"\`-continuation would strip the first
+// line's two-space node indent, producing invalid YAML.)
+const U07_HELP_DELIVERED: &str = "  support:\n    - level: 2\n      kind: g
+---
+const U07_LABELLED: &str = "  action_labels:\n    ask-time: Ask what time it is\n";
+SEGMENT DIFF (after-only):
+test-name set diff: EMPTY
+VERDICT: FAIL
+rerun exit=1

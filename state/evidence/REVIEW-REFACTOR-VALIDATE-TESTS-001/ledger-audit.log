@@ -1,0 +1,34 @@
+== ledger audit for REFACTOR-VALIDATE-TESTS-001 (reviewer run) ==
+-- card-first ordering --
+b52c09d2 2026-12-22 02:26:43 -0700 chore(ledger): card-first ceremony for REFACTOR-VALIDATE-TESTS-00
+3020523c 2026-12-22 02:30:35 -0700 test(langpack): split tests/validate.rs (1163 lines, 52 tests) in
+f0514430 2026-12-22 02:31:08 -0700 chore(ledger): REFACTOR-VALIDATE-TESTS-001 close — 52/52 test ide
+
+-- shared-ledger deletions per lane commit (foreign-line swallow check) --
+[b52c09d2] -  "active_task": null,
+
+[f0514430] -  "active_task": "REFACTOR-VALIDATE-TESTS-001",
+-      "status": "in_progress",
+-      "notes": "OPEN 2026-12-22 (board t_7b79f7e0). Pure test-tree move: split crates/langpack/tests/validate.rs (1163 
+-| refactor-validate-tests-001 | code quality | **REFACTOR-VALIDATE-TESTS-001 stocked ready 2026-12-22 planner pass** (b
+
+-- ROADMAP card of the lane present + paired in optional_tasks --
+6646:- id: REFACTOR-VALIDATE-TESTS-001
+1
+
+-- lane task-state entry shape --
+keys=['status', 'attempts', 'updated', 'notes'] status=done attempts=1 evidence_field=None
+-- evidence files referenced by the lane's prose, existence --
+True state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log
+True state/evidence/REFACTOR-VALIDATE-TESTS-001/family-map.txt
+True state/evidence/REFACTOR-VALIDATE-TESTS-001/verify_split.py
+True state/evidence/REFACTOR-VALIDATE-TESTS-001/before-tests.txt
+True state/evidence/REFACTOR-VALIDATE-TESTS-001/after-tests.txt
+-- lane proof runner blind spot (the line that hides the pub items) --
+19:    starts = [i for i,l in enumerate(lines) if l.startswith(("#[test]", "fn ", "const "))]
+
+-- after-tests.txt contamination (DEFECT-2) --
+after-tests.txt 55 names; extra vs base 52: ['copy_tree', 'pack_with_unit', 'transfer_scenario']
+-- src -> tests import check (visibility axis) --
+rc=1
+
