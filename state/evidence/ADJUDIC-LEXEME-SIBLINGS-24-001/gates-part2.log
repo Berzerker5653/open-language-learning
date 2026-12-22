@@ -1,0 +1,6 @@
+== qa_stories (.venv, tools/qa_stories.py) ==
+       WARN  no_stress_marks: 33 multi-syllable content words carry no stress mark
+PASS walk-in-the-forest (cp)
+
+20 stories, 0 FAIL: []
+EXIT:0

@@ -1,0 +1,33 @@
+card ADJUDIC-LEXEME-SIBLINGS-24-001 gates at tip (working tree incl. accepted forms), HEAD base b18eba68
+
+== validate ==
+info[media_item_without_reading] media/manifest.jsonl: 4074 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+validate(scaffold): 0 error(s), 0 warning(s)
+EXIT:0
+== lint ==
+info[media_item_without_reading] media/manifest.jsonl: 4074 model-output asset(s) belong to items that declare no reading, so their audio can only be the written form and cannot be checked against a declared reading: ru.contrast.palatalization.brat-0, ru.contrast.palatalization.brat-1, ru.contrast.palatalization.luk-0, ru.contrast.palatalization.luk-1, ru.contrast.voicing.bp-0, ru.contrast.voicing.bp-1, ru.contrast.voicing.dt-0, ru.contrast.voicing.dt-1 (first 8 shown); authoring readings is human linguistic work and stays a review-pending record (K-65)
+info[unused_source] sources.jsonl/2: source "ru-batch-70ec683-20f994d" is not referenced by any content record
+lint: 0 error(s), 0 warning(s)
+EXIT:0
+== derive --check ==
+  "multi_before": 4535,
+  "multi_after": 4535
+}
+EXIT:0
+
+== cargo test -p lts-langpack ==
+exit 0 (all suites ok; final suite lines: 3 passed / 8 passed / 0 failed x2)
+
+== qa_stories (.venv, tools/qa_stories.py) ==
+       WARN  no_stress_marks: 33 multi-syllable content words carry no stress mark
+PASS walk-in-the-forest (cp)
+
+20 stories, 0 FAIL: []
+EXIT:0
+
+== media invariance ==
+git diff -- languages/ru-RU/media/ | wc -l -> 0
+
+== validate_handoff ==
+tip FAIL set == base FAIL set == 2 REFACTOR-VALIDATE-TESTS-001 lane records (reviewed defect 3; FIX card owed to that lane). Base log: vh-base-b18eba68.log; tip log: vh-tip.log. This card adds zero FAIL lines.
+NOTE card body names tools/derive-ru-forms.py and tools/qa_stories.py; live paths are scripts/derive-ru-forms.py and tools/qa_stories.py (venv python required: tools/vocab-budget-check.py imports pymorphy3).

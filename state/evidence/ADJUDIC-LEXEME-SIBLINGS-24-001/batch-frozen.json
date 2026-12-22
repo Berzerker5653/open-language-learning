@@ -1,0 +1,257 @@
+{
+ "card": "ADJUDIC-LEXEME-SIBLINGS-24-001",
+ "frozen_at_head": "b18eba683417a0322943cd3f9ad8c2156134c2ae",
+ "method": "re-ran committed reporting mode (scripts/derive-ru-forms.py --report-lexeme-siblings) at current HEAD; compared to banked report state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/report-lexeme-siblings.json",
+ "delta": "none - identical 24 rows / 423 v2_adds surfaces (rows_total 4671->4783 from RU-005 supply rows; no v2_adds list changed)",
+ "rows": [
+  {
+   "id": "ru.lex.everyday.stul",
+   "pos": "noun",
+   "gloss": [
+    "chair"
+   ],
+   "primary": "стул",
+   "v2_surfaces": 5,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.feelings.vyglyadet",
+   "pos": "verb",
+   "gloss": [
+    "to look"
+   ],
+   "primary": "выглядеть",
+   "v2_surfaces": 14,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.future.pomeshaet",
+   "pos": "verb",
+   "gloss": [
+    "will hinder"
+   ],
+   "primary": "помешает",
+   "v2_surfaces": 17,
+   "blob_row": true
+  },
+  {
+   "id": "ru.lex.housing.stul",
+   "pos": "noun",
+   "gloss": [
+    "chair"
+   ],
+   "primary": "стул",
+   "v2_surfaces": 5,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.instructions.narezat",
+   "pos": "verb",
+   "gloss": [
+    "to cut up"
+   ],
+   "primary": "нарезать",
+   "v2_surfaces": 26,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.neg.nastavat",
+   "pos": "verb",
+   "gloss": [
+    "to insist"
+   ],
+   "primary": "настаивать",
+   "v2_surfaces": 16,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.neg.otkazyvat",
+   "pos": "verb",
+   "gloss": [
+    "to refuse (impf.)"
+   ],
+   "primary": "отказывать",
+   "v2_surfaces": 16,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.neg.otstoyat",
+   "pos": "verb",
+   "gloss": [
+    "to firmly defend"
+   ],
+   "primary": "отстоять",
+   "v2_surfaces": 14,
+   "blob_row": true
+  },
+  {
+   "id": "ru.lex.pastevents.pisat",
+   "pos": "verb",
+   "gloss": [
+    "to write"
+   ],
+   "primary": "писать",
+   "v2_surfaces": 22,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.rel.pochita",
+   "pos": "verb",
+   "gloss": [
+    "to respect"
+   ],
+   "primary": "почитать",
+   "v2_surfaces": 18,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.routines.pisat",
+   "pos": "verb",
+   "gloss": [
+    "to write"
+   ],
+   "primary": "писать",
+   "v2_surfaces": 22,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.routines.prosypatsya",
+   "pos": "verb",
+   "gloss": [
+    "to wake up"
+   ],
+   "primary": "просыпаться",
+   "v2_surfaces": 9,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.routines.uzhinat",
+   "pos": "verb",
+   "gloss": [
+    "to have dinner"
+   ],
+   "primary": "ужинать",
+   "v2_surfaces": 16,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.shopping.pokupat",
+   "pos": "verb",
+   "gloss": [
+    "to buy"
+   ],
+   "primary": "покупать",
+   "v2_surfaces": 18,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.shopping.stoit",
+   "pos": "verb",
+   "gloss": [
+    "costs, is worth"
+   ],
+   "primary": "стоит",
+   "v2_surfaces": 21,
+   "blob_row": true
+  },
+  {
+   "id": "ru.lex.soc.urezat",
+   "pos": "verb",
+   "gloss": [
+    "to cut, curtail"
+   ],
+   "primary": "урезать",
+   "v2_surfaces": 26,
+   "blob_row": true
+  },
+  {
+   "id": "ru.lex.socialplans.izmenit",
+   "pos": "verb",
+   "gloss": [
+    "to change"
+   ],
+   "primary": "изменять",
+   "v2_surfaces": 16,
+   "blob_row": true
+  },
+  {
+   "id": "ru.lex.socialplans.perenesti",
+   "pos": "verb",
+   "gloss": [
+    "to postpone, move"
+   ],
+   "primary": "переносить",
+   "v2_surfaces": 30,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.socialplans.podtverdit",
+   "pos": "verb",
+   "gloss": [
+    "to confirm"
+   ],
+   "primary": "подтверждать",
+   "v2_surfaces": 16,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.stories202611.utverzhdat",
+   "pos": "verb",
+   "gloss": [
+    "to assert, maintain"
+   ],
+   "primary": "утверждать",
+   "v2_surfaces": 16,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.stories202611.vyhodit",
+   "pos": "verb",
+   "gloss": [
+    "to leave, go out"
+   ],
+   "primary": "выходить",
+   "v2_surfaces": 18,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.sup3.jpast1.brush",
+   "pos": "verb",
+   "gloss": [
+    "to sweep"
+   ],
+   "primary": "подметать",
+   "v2_surfaces": 30,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.sup3.jpast2.instruct",
+   "pos": "verb",
+   "gloss": [
+    "to brief"
+   ],
+   "primary": "инструктировать",
+   "v2_surfaces": 2,
+   "blob_row": false
+  },
+  {
+   "id": "ru.lex.timeplans.perenesti",
+   "pos": "verb",
+   "gloss": [
+    "to postpone"
+   ],
+   "primary": "переносить",
+   "v2_surfaces": 30,
+   "blob_row": false
+  }
+ ],
+ "total_surfaces": 423,
+ "blob_rows": [
+  "ru.lex.future.pomeshaet",
+  "ru.lex.neg.otstoyat",
+  "ru.lex.shopping.stoit",
+  "ru.lex.soc.urezat",
+  "ru.lex.socialplans.izmenit"
+ ],
+ "blob_surfaces": 94
+}

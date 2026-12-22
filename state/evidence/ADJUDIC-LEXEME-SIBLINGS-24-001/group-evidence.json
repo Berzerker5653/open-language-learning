@@ -1,0 +1,8506 @@
+[
+ {
+  "id": "ru.lex.everyday.stul",
+  "primary": "стул",
+  "pos": "noun",
+  "gloss": [
+   "chair"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "стул",
+   "стула",
+   "стулам",
+   "стулами",
+   "стулах",
+   "стуле",
+   "стулов",
+   "стулом",
+   "стулу",
+   "стулы"
+  ],
+  "groups": [
+   {
+    "size": 10,
+    "is_top": false,
+    "members": [
+     "стул",
+     "стула",
+     "стуле",
+     "стулом",
+     "стулу",
+     "стульев",
+     "стулья",
+     "стульям",
+     "стульями",
+     "стульях"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "стульев": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,gent",
+       "lex": "SIB"
+      }
+     ],
+     "стулья": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "стульям": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "стульями": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "стульях": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.feelings.vyglyadet",
+  "primary": "выглядеть",
+  "pos": "verb",
+  "gloss": [
+   "to look"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "выглядев",
+   "выглядевшая",
+   "выглядевшего",
+   "выглядевшее",
+   "выглядевшей",
+   "выглядевшем",
+   "выглядевшему",
+   "выглядевшею",
+   "выглядевши",
+   "выглядевшие",
+   "выглядевший",
+   "выглядевшим",
+   "выглядевшими",
+   "выглядевших",
+   "выглядевшую",
+   "выглядел",
+   "выглядела",
+   "выглядели",
+   "выглядело",
+   "выглядеть",
+   "выгляди",
+   "выглядим",
+   "выглядимте",
+   "выглядит",
+   "выглядите",
+   "выглядишь",
+   "выглядят",
+   "выгляжу"
+  ],
+  "groups": [
+   {
+    "size": 41,
+    "is_top": false,
+    "members": [
+     "выглядев",
+     "выглядевшая",
+     "выглядевшего",
+     "выглядевшее",
+     "выглядевшей",
+     "выглядевшем",
+     "выглядевшему",
+     "выглядевшею",
+     "выглядевши",
+     "выглядевшие",
+     "выглядевший",
+     "выглядевшим",
+     "выглядевшими",
+     "выглядевших",
+     "выглядевшую",
+     "выглядел",
+     "выглядела",
+     "выглядели",
+     "выглядело",
+     "выглядеть",
+     "выгляди",
+     "выглядим",
+     "выглядит",
+     "выглядите",
+     "выглядишь",
+     "выглядя",
+     "выглядят",
+     "выглядящая",
+     "выглядящего",
+     "выглядящее",
+     "выглядящей",
+     "выглядящем",
+     "выглядящему",
+     "выглядящею",
+     "выглядящие",
+     "выглядящий",
+     "выглядящим",
+     "выглядящими",
+     "выглядящих",
+     "выглядящую",
+     "выгляжу"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "выглядя": [
+      {
+       "nf": "выглядеть",
+       "tag": "GRND,impf,intr pres",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящая": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящего": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящее": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящей": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящем": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящему": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящею": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящие": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящий": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящим": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящими": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящих": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "выглядящую": [
+      {
+       "nf": "выглядеть",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.future.pomeshaet",
+  "primary": "помешает",
+  "pos": "verb",
+  "gloss": [
+   "will hinder"
+  ],
+  "blob": true,
+  "top_surfaces": [
+   "помешав",
+   "помешавшая",
+   "помешавшего",
+   "помешавшее",
+   "помешавшей",
+   "помешавшем",
+   "помешавшему",
+   "помешавшею",
+   "помешавши",
+   "помешавшие",
+   "помешавший",
+   "помешавшим",
+   "помешавшими",
+   "помешавших",
+   "помешавшую",
+   "помешаем",
+   "помешаемте",
+   "помешает",
+   "помешаете",
+   "помешаешь",
+   "помешай",
+   "помешайте",
+   "помешал",
+   "помешала",
+   "помешали",
+   "помешало",
+   "помешать",
+   "помешаю",
+   "помешают"
+  ],
+  "groups": [
+   {
+    "size": 46,
+    "is_top": false,
+    "members": [
+     "помешав",
+     "помешавшая",
+     "помешавшего",
+     "помешавшее",
+     "помешавшей",
+     "помешавшем",
+     "помешавшему",
+     "помешавшею",
+     "помешавши",
+     "помешавшие",
+     "помешавший",
+     "помешавшим",
+     "помешавшими",
+     "помешавших",
+     "помешавшую",
+     "помешаем",
+     "помешаемте",
+     "помешает",
+     "помешаете",
+     "помешаешь",
+     "помешай",
+     "помешайте",
+     "помешал",
+     "помешала",
+     "помешали",
+     "помешало",
+     "помешан",
+     "помешана",
+     "помешанная",
+     "помешанного",
+     "помешанное",
+     "помешанной",
+     "помешанном",
+     "помешанному",
+     "помешанною",
+     "помешанную",
+     "помешанные",
+     "помешанный",
+     "помешанным",
+     "помешанными",
+     "помешанных",
+     "помешано",
+     "помешаны",
+     "помешать",
+     "помешаю",
+     "помешают"
+    ],
+    "foreign_members": [
+     {
+      "surface": "помешанный",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанного",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанному",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанного",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанный",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанным",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанном",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанная",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанной",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанной",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанную",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанной",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанною",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанной",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанное",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанного",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанному",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанное",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанным",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанном",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанные",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанных",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанным",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанных",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанные",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанными",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешанных",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешан",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешана",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешано",
+      "normal_form": "помешанный"
+     },
+     {
+      "surface": "помешаны",
+      "normal_form": "помешанный"
+     }
+    ],
+    "surface_parses": {
+     "помешан": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJS,Qual masc,sing",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTS,perf,past,pssv masc,sing",
+       "lex": "SIB"
+      }
+     ],
+     "помешана": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJS,Qual femn,sing",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTS,perf,past,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "помешанная": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual femn,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "помешанного": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual masc,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual anim,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual neut,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "помешанное": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual neut,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual neut,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "помешанной": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual femn,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual femn,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual femn,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual femn,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "помешанном": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual masc,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual neut,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "помешанному": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual masc,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual neut,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "помешанною": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual femn,sing,ablt,V-oy",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "помешанную": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual femn,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "помешанные": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual plur,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual inan,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "помешанный": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual masc,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual inan,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "помешанным": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual masc,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual neut,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual plur,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "помешанными": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual plur,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "помешанных": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual plur,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual anim,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешанный",
+       "tag": "ADJF,Subx,Qual plur,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTF,Subx,perf,tran,past,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "помешано": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJS,Qual neut,sing",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTS,perf,past,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "помешаны": [
+      {
+       "nf": "помешанный",
+       "tag": "ADJS,Qual plur",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "помешать",
+       "tag": "PRTS,perf,past,pssv plur",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.housing.stul",
+  "primary": "стул",
+  "pos": "noun",
+  "gloss": [
+   "chair"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "стул",
+   "стула",
+   "стулам",
+   "стулами",
+   "стулах",
+   "стуле",
+   "стулов",
+   "стулом",
+   "стулу",
+   "стулы"
+  ],
+  "groups": [
+   {
+    "size": 10,
+    "is_top": false,
+    "members": [
+     "стул",
+     "стула",
+     "стуле",
+     "стулом",
+     "стулу",
+     "стульев",
+     "стулья",
+     "стульям",
+     "стульями",
+     "стульях"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "стульев": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,gent",
+       "lex": "SIB"
+      }
+     ],
+     "стулья": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "стульям": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "стульями": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "стульях": [
+      {
+       "nf": "стул",
+       "tag": "NOUN,inan,masc plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.instructions.narezat",
+  "primary": "нарезать",
+  "pos": "verb",
+  "gloss": [
+   "to cut up"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "нарезав",
+   "нарезавшая",
+   "нарезавшего",
+   "нарезавшее",
+   "нарезавшей",
+   "нарезавшем",
+   "нарезавшему",
+   "нарезавшею",
+   "нарезавши",
+   "нарезавшие",
+   "нарезавший",
+   "нарезавшим",
+   "нарезавшими",
+   "нарезавших",
+   "нарезавшую",
+   "нарезаем",
+   "нарезаема",
+   "нарезаемая",
+   "нарезаемо",
+   "нарезаемого",
+   "нарезаемое",
+   "нарезаемой",
+   "нарезаемом",
+   "нарезаемому",
+   "нарезаемою",
+   "нарезаемую",
+   "нарезаемы",
+   "нарезаемые",
+   "нарезаемый",
+   "нарезаемым",
+   "нарезаемыми",
+   "нарезаемых",
+   "нарезает",
+   "нарезаете",
+   "нарезаешь",
+   "нарезай",
+   "нарезайте",
+   "нарезал",
+   "нарезала",
+   "нарезали",
+   "нарезало",
+   "нарезать",
+   "нарезаю",
+   "нарезают",
+   "нарезающая",
+   "нарезающего",
+   "нарезающее",
+   "нарезающей",
+   "нарезающем",
+   "нарезающему",
+   "нарезающею",
+   "нарезающие",
+   "нарезающий",
+   "нарезающим",
+   "нарезающими",
+   "нарезающих",
+   "нарезающую",
+   "нарезая"
+  ],
+  "groups": [
+   {
+    "size": 46,
+    "is_top": false,
+    "members": [
+     "нарежем",
+     "нарежемте",
+     "нарежет",
+     "нарежете",
+     "нарежешь",
+     "нарежу",
+     "нарежут",
+     "нарежь",
+     "нарежьте",
+     "нарезав",
+     "нарезавшая",
+     "нарезавшего",
+     "нарезавшее",
+     "нарезавшей",
+     "нарезавшем",
+     "нарезавшему",
+     "нарезавшею",
+     "нарезавши",
+     "нарезавшие",
+     "нарезавший",
+     "нарезавшим",
+     "нарезавшими",
+     "нарезавших",
+     "нарезавшую",
+     "нарезал",
+     "нарезала",
+     "нарезали",
+     "нарезало",
+     "нарезан",
+     "нарезана",
+     "нарезанная",
+     "нарезанного",
+     "нарезанное",
+     "нарезанной",
+     "нарезанном",
+     "нарезанному",
+     "нарезанною",
+     "нарезанную",
+     "нарезанные",
+     "нарезанный",
+     "нарезанным",
+     "нарезанными",
+     "нарезанных",
+     "нарезано",
+     "нарезаны",
+     "нарезать"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "нарежем": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran plur,1per,futr,indc",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran sing,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "нарежемте": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran plur,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "нарежет": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran sing,3per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "нарежете": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran plur,2per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "нарежешь": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran sing,2per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "нарежу": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran sing,1per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "нарежут": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran plur,3per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "нарежь": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran sing,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "нарежьте": [
+      {
+       "nf": "нарезать",
+       "tag": "VERB,perf,tran plur,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "нарезан": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTS,perf,past,pssv masc,sing",
+       "lex": "SIB"
+      }
+     ],
+     "нарезана": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTS,perf,past,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанная": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанного": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанное": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанной": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанном": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанному": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанною": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанную": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанные": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанный": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанным": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанными": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "нарезанных": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "нарезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "нарезано": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTS,perf,past,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "нарезаны": [
+      {
+       "nf": "нарезать",
+       "tag": "PRTS,perf,past,pssv plur",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.neg.nastavat",
+  "primary": "настаивать",
+  "pos": "verb",
+  "gloss": [
+   "to insist"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "настаивав",
+   "настаивавшая",
+   "настаивавшего",
+   "настаивавшее",
+   "настаивавшей",
+   "настаивавшем",
+   "настаивавшему",
+   "настаивавшею",
+   "настаивавши",
+   "настаивавшие",
+   "настаивавший",
+   "настаивавшим",
+   "настаивавшими",
+   "настаивавших",
+   "настаивавшую",
+   "настаиваем",
+   "настаивает",
+   "настаиваете",
+   "настаиваешь",
+   "настаивай",
+   "настаивайте",
+   "настаивал",
+   "настаивала",
+   "настаивали",
+   "настаивало",
+   "настаивать",
+   "настаиваю",
+   "настаивают",
+   "настаивающая",
+   "настаивающего",
+   "настаивающее",
+   "настаивающей",
+   "настаивающем",
+   "настаивающему",
+   "настаивающею",
+   "настаивающие",
+   "настаивающий",
+   "настаивающим",
+   "настаивающими",
+   "настаивающих",
+   "настаивающую",
+   "настаивая"
+  ],
+  "groups": [
+   {
+    "size": 58,
+    "is_top": false,
+    "members": [
+     "настаивав",
+     "настаивавшая",
+     "настаивавшего",
+     "настаивавшее",
+     "настаивавшей",
+     "настаивавшем",
+     "настаивавшему",
+     "настаивавшею",
+     "настаивавши",
+     "настаивавшие",
+     "настаивавший",
+     "настаивавшим",
+     "настаивавшими",
+     "настаивавших",
+     "настаивавшую",
+     "настаиваем",
+     "настаиваема",
+     "настаиваемая",
+     "настаиваемо",
+     "настаиваемого",
+     "настаиваемое",
+     "настаиваемой",
+     "настаиваемом",
+     "настаиваемому",
+     "настаиваемою",
+     "настаиваемую",
+     "настаиваемы",
+     "настаиваемые",
+     "настаиваемый",
+     "настаиваемым",
+     "настаиваемыми",
+     "настаиваемых",
+     "настаивает",
+     "настаиваете",
+     "настаиваешь",
+     "настаивай",
+     "настаивайте",
+     "настаивал",
+     "настаивала",
+     "настаивали",
+     "настаивало",
+     "настаивать",
+     "настаиваю",
+     "настаивают",
+     "настаивающая",
+     "настаивающего",
+     "настаивающее",
+     "настаивающей",
+     "настаивающем",
+     "настаивающему",
+     "настаивающею",
+     "настаивающие",
+     "настаивающий",
+     "настаивающим",
+     "настаивающими",
+     "настаивающих",
+     "настаивающую",
+     "настаивая"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "настаиваема": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемая": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемо": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемого": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемое": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемой": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемом": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемому": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемою": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемую": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемы": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемые": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемый": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемым": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемыми": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "настаиваемых": [
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "настаивать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.neg.otkazyvat",
+  "primary": "отказывать",
+  "pos": "verb",
+  "gloss": [
+   "to refuse (impf.)"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "отказывав",
+   "отказывавшая",
+   "отказывавшего",
+   "отказывавшее",
+   "отказывавшей",
+   "отказывавшем",
+   "отказывавшему",
+   "отказывавшею",
+   "отказывавши",
+   "отказывавшие",
+   "отказывавший",
+   "отказывавшим",
+   "отказывавшими",
+   "отказывавших",
+   "отказывавшую",
+   "отказываем",
+   "отказывает",
+   "отказываете",
+   "отказываешь",
+   "отказывай",
+   "отказывайте",
+   "отказывал",
+   "отказывала",
+   "отказывали",
+   "отказывало",
+   "отказывать",
+   "отказываю",
+   "отказывают",
+   "отказывающая",
+   "отказывающего",
+   "отказывающее",
+   "отказывающей",
+   "отказывающем",
+   "отказывающему",
+   "отказывающею",
+   "отказывающие",
+   "отказывающий",
+   "отказывающим",
+   "отказывающими",
+   "отказывающих",
+   "отказывающую",
+   "отказывая"
+  ],
+  "groups": [
+   {
+    "size": 58,
+    "is_top": false,
+    "members": [
+     "отказывав",
+     "отказывавшая",
+     "отказывавшего",
+     "отказывавшее",
+     "отказывавшей",
+     "отказывавшем",
+     "отказывавшему",
+     "отказывавшею",
+     "отказывавши",
+     "отказывавшие",
+     "отказывавший",
+     "отказывавшим",
+     "отказывавшими",
+     "отказывавших",
+     "отказывавшую",
+     "отказываем",
+     "отказываема",
+     "отказываемая",
+     "отказываемо",
+     "отказываемого",
+     "отказываемое",
+     "отказываемой",
+     "отказываемом",
+     "отказываемому",
+     "отказываемою",
+     "отказываемую",
+     "отказываемы",
+     "отказываемые",
+     "отказываемый",
+     "отказываемым",
+     "отказываемыми",
+     "отказываемых",
+     "отказывает",
+     "отказываете",
+     "отказываешь",
+     "отказывай",
+     "отказывайте",
+     "отказывал",
+     "отказывала",
+     "отказывали",
+     "отказывало",
+     "отказывать",
+     "отказываю",
+     "отказывают",
+     "отказывающая",
+     "отказывающего",
+     "отказывающее",
+     "отказывающей",
+     "отказывающем",
+     "отказывающему",
+     "отказывающею",
+     "отказывающие",
+     "отказывающий",
+     "отказывающим",
+     "отказывающими",
+     "отказывающих",
+     "отказывающую",
+     "отказывая"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "отказываема": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемая": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемо": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемого": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемое": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемой": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемом": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемому": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемою": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемую": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемы": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемые": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемый": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемым": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемыми": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "отказываемых": [
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отказывать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.neg.otstoyat",
+  "primary": "отстоять",
+  "pos": "verb",
+  "gloss": [
+   "to firmly defend"
+  ],
+  "blob": true,
+  "top_surfaces": [
+   "отстоим",
+   "отстоимте",
+   "отстоит",
+   "отстоите",
+   "отстоишь",
+   "отстой",
+   "отстойте",
+   "отстою",
+   "отстояв",
+   "отстоявшая",
+   "отстоявшего",
+   "отстоявшее",
+   "отстоявшей",
+   "отстоявшем",
+   "отстоявшему",
+   "отстоявшею",
+   "отстоявши",
+   "отстоявшие",
+   "отстоявший",
+   "отстоявшим",
+   "отстоявшими",
+   "отстоявших",
+   "отстоявшую",
+   "отстоял",
+   "отстояла",
+   "отстояли",
+   "отстояло",
+   "отстоян",
+   "отстояна",
+   "отстоянная",
+   "отстоянного",
+   "отстоянное",
+   "отстоянной",
+   "отстоянном",
+   "отстоянному",
+   "отстоянною",
+   "отстоянную",
+   "отстоянные",
+   "отстоянный",
+   "отстоянным",
+   "отстоянными",
+   "отстоянных",
+   "отстояно",
+   "отстояны",
+   "отстоят",
+   "отстоять"
+  ],
+  "groups": [
+   {
+    "size": 42,
+    "is_top": false,
+    "members": [
+     "отстоим",
+     "отстоит",
+     "отстоите",
+     "отстоишь",
+     "отстой",
+     "отстойте",
+     "отстою",
+     "отстоя",
+     "отстояв",
+     "отстоявшая",
+     "отстоявшего",
+     "отстоявшее",
+     "отстоявшей",
+     "отстоявшем",
+     "отстоявшему",
+     "отстоявшею",
+     "отстоявши",
+     "отстоявшие",
+     "отстоявший",
+     "отстоявшим",
+     "отстоявшими",
+     "отстоявших",
+     "отстоявшую",
+     "отстоял",
+     "отстояла",
+     "отстояли",
+     "отстояло",
+     "отстоят",
+     "отстоять",
+     "отстоящая",
+     "отстоящего",
+     "отстоящее",
+     "отстоящей",
+     "отстоящем",
+     "отстоящему",
+     "отстоящею",
+     "отстоящие",
+     "отстоящий",
+     "отстоящим",
+     "отстоящими",
+     "отстоящих",
+     "отстоящую"
+    ],
+    "foreign_members": [
+     {
+      "surface": "отстоя",
+      "normal_form": "отстой"
+     }
+    ],
+    "surface_parses": {
+     "отстоя": [
+      {
+       "nf": "отстой",
+       "tag": "NOUN,inan,masc sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "GRND,impf,intr pres",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящая": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящего": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящее": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящей": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящем": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящему": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящею": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящие": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящий": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящим": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящими": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящих": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "отстоящую": [
+      {
+       "nf": "отстоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.pastevents.pisat",
+  "primary": "писать",
+  "pos": "verb",
+  "gloss": [
+   "to write"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "писав",
+   "писавшая",
+   "писавшего",
+   "писавшее",
+   "писавшей",
+   "писавшем",
+   "писавшему",
+   "писавшею",
+   "писавши",
+   "писавшие",
+   "писавший",
+   "писавшим",
+   "писавшими",
+   "писавших",
+   "писавшую",
+   "писал",
+   "писала",
+   "писали",
+   "писало",
+   "писан",
+   "писана",
+   "писанная",
+   "писанного",
+   "писанное",
+   "писанной",
+   "писанном",
+   "писанному",
+   "писанною",
+   "писанную",
+   "писанные",
+   "писанный",
+   "писанным",
+   "писанными",
+   "писанных",
+   "писано",
+   "писаны",
+   "писать",
+   "пиша",
+   "пишем",
+   "пишет",
+   "пишете",
+   "пишешь",
+   "пиши",
+   "пишите",
+   "пишу",
+   "пишут",
+   "пишущая",
+   "пишущего",
+   "пишущее",
+   "пишущей",
+   "пишущем",
+   "пишущему",
+   "пишущею",
+   "пишущие",
+   "пишущий",
+   "пишущим",
+   "пишущими",
+   "пишущих",
+   "пишущую"
+  ],
+  "groups": [
+   {
+    "size": 42,
+    "is_top": false,
+    "members": [
+     "писав",
+     "писавшая",
+     "писавшего",
+     "писавшее",
+     "писавшей",
+     "писавшем",
+     "писавшему",
+     "писавшею",
+     "писавши",
+     "писавшие",
+     "писавший",
+     "писавшим",
+     "писавшими",
+     "писавших",
+     "писавшую",
+     "писаем",
+     "писает",
+     "писаете",
+     "писаешь",
+     "писай",
+     "писайте",
+     "писал",
+     "писала",
+     "писали",
+     "писало",
+     "писать",
+     "писаю",
+     "писают",
+     "писающая",
+     "писающего",
+     "писающее",
+     "писающей",
+     "писающем",
+     "писающему",
+     "писающею",
+     "писающие",
+     "писающий",
+     "писающим",
+     "писающими",
+     "писающих",
+     "писающую",
+     "писая"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "писаем": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,1per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писает": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,3per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писаете": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,2per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писаешь": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,2per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писай": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "писайте": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "писаю": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,1per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писают": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,3per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писающая": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "писающего": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "писающее": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писающей": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "писающем": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "писающему": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "писающею": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      }
+     ],
+     "писающие": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писающий": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писающим": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "писающими": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "писающих": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "писающую": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писая": [
+      {
+       "nf": "писать",
+       "tag": "GRND,impf,intr pres",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.rel.pochita",
+  "primary": "почитать",
+  "pos": "verb",
+  "gloss": [
+   "to respect"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "почитав",
+   "почитавшая",
+   "почитавшего",
+   "почитавшее",
+   "почитавшей",
+   "почитавшем",
+   "почитавшему",
+   "почитавшею",
+   "почитавши",
+   "почитавшие",
+   "почитавший",
+   "почитавшим",
+   "почитавшими",
+   "почитавших",
+   "почитавшую",
+   "почитаем",
+   "почитаема",
+   "почитаемая",
+   "почитаемо",
+   "почитаемого",
+   "почитаемое",
+   "почитаемой",
+   "почитаемом",
+   "почитаемому",
+   "почитаемою",
+   "почитаемую",
+   "почитаемы",
+   "почитаемые",
+   "почитаемый",
+   "почитаемым",
+   "почитаемыми",
+   "почитаемых",
+   "почитает",
+   "почитаете",
+   "почитаешь",
+   "почитай",
+   "почитайте",
+   "почитал",
+   "почитала",
+   "почитали",
+   "почитало",
+   "почитать",
+   "почитаю",
+   "почитают",
+   "почитающая",
+   "почитающего",
+   "почитающее",
+   "почитающей",
+   "почитающем",
+   "почитающему",
+   "почитающею",
+   "почитающие",
+   "почитающий",
+   "почитающим",
+   "почитающими",
+   "почитающих",
+   "почитающую",
+   "почитая"
+  ],
+  "groups": [
+   {
+    "size": 46,
+    "is_top": false,
+    "members": [
+     "почитав",
+     "почитавшая",
+     "почитавшего",
+     "почитавшее",
+     "почитавшей",
+     "почитавшем",
+     "почитавшему",
+     "почитавшею",
+     "почитавши",
+     "почитавшие",
+     "почитавший",
+     "почитавшим",
+     "почитавшими",
+     "почитавших",
+     "почитавшую",
+     "почитаем",
+     "почитаемте",
+     "почитает",
+     "почитаете",
+     "почитаешь",
+     "почитай",
+     "почитайте",
+     "почитал",
+     "почитала",
+     "почитали",
+     "почитало",
+     "почитан",
+     "почитана",
+     "почитанная",
+     "почитанного",
+     "почитанное",
+     "почитанной",
+     "почитанном",
+     "почитанному",
+     "почитанною",
+     "почитанную",
+     "почитанные",
+     "почитанный",
+     "почитанным",
+     "почитанными",
+     "почитанных",
+     "почитано",
+     "почитаны",
+     "почитать",
+     "почитаю",
+     "почитают"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "почитаемте": [
+      {
+       "nf": "почитать",
+       "tag": "VERB,perf,tran plur,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "почитан": [
+      {
+       "nf": "почитать",
+       "tag": "PRTS,perf,past,pssv masc,sing",
+       "lex": "SIB"
+      }
+     ],
+     "почитана": [
+      {
+       "nf": "почитать",
+       "tag": "PRTS,perf,past,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "почитанная": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "почитанного": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "почитанное": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "почитанной": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "почитанном": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "почитанному": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "почитанною": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "почитанную": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "почитанные": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "почитанный": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "почитанным": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "почитанными": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "почитанных": [
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "почитать",
+       "tag": "PRTF,perf,tran,past,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "почитано": [
+      {
+       "nf": "почитать",
+       "tag": "PRTS,perf,past,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "почитаны": [
+      {
+       "nf": "почитать",
+       "tag": "PRTS,perf,past,pssv plur",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.routines.pisat",
+  "primary": "писать",
+  "pos": "verb",
+  "gloss": [
+   "to write"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "писав",
+   "писавшая",
+   "писавшего",
+   "писавшее",
+   "писавшей",
+   "писавшем",
+   "писавшему",
+   "писавшею",
+   "писавши",
+   "писавшие",
+   "писавший",
+   "писавшим",
+   "писавшими",
+   "писавших",
+   "писавшую",
+   "писал",
+   "писала",
+   "писали",
+   "писало",
+   "писан",
+   "писана",
+   "писанная",
+   "писанного",
+   "писанное",
+   "писанной",
+   "писанном",
+   "писанному",
+   "писанною",
+   "писанную",
+   "писанные",
+   "писанный",
+   "писанным",
+   "писанными",
+   "писанных",
+   "писано",
+   "писаны",
+   "писать",
+   "пиша",
+   "пишем",
+   "пишет",
+   "пишете",
+   "пишешь",
+   "пиши",
+   "пишите",
+   "пишу",
+   "пишут",
+   "пишущая",
+   "пишущего",
+   "пишущее",
+   "пишущей",
+   "пишущем",
+   "пишущему",
+   "пишущею",
+   "пишущие",
+   "пишущий",
+   "пишущим",
+   "пишущими",
+   "пишущих",
+   "пишущую"
+  ],
+  "groups": [
+   {
+    "size": 42,
+    "is_top": false,
+    "members": [
+     "писав",
+     "писавшая",
+     "писавшего",
+     "писавшее",
+     "писавшей",
+     "писавшем",
+     "писавшему",
+     "писавшею",
+     "писавши",
+     "писавшие",
+     "писавший",
+     "писавшим",
+     "писавшими",
+     "писавших",
+     "писавшую",
+     "писаем",
+     "писает",
+     "писаете",
+     "писаешь",
+     "писай",
+     "писайте",
+     "писал",
+     "писала",
+     "писали",
+     "писало",
+     "писать",
+     "писаю",
+     "писают",
+     "писающая",
+     "писающего",
+     "писающее",
+     "писающей",
+     "писающем",
+     "писающему",
+     "писающею",
+     "писающие",
+     "писающий",
+     "писающим",
+     "писающими",
+     "писающих",
+     "писающую",
+     "писая"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "писаем": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,1per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писает": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,3per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писаете": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,2per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писаешь": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,2per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писай": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "писайте": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "писаю": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr sing,1per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писают": [
+      {
+       "nf": "писать",
+       "tag": "VERB,impf,intr plur,3per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "писающая": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "писающего": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "писающее": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писающей": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "писающем": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "писающему": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "писающею": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      }
+     ],
+     "писающие": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писающий": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писающим": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "писающими": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "писающих": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "писающую": [
+      {
+       "nf": "писать",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "писая": [
+      {
+       "nf": "писать",
+       "tag": "GRND,impf,intr pres",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.routines.prosypatsya",
+  "primary": "просыпаться",
+  "pos": "verb",
+  "gloss": [
+   "to wake up"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "просыпавшаяся",
+   "просыпавшегося",
+   "просыпавшееся",
+   "просыпавшейся",
+   "просыпавшемся",
+   "просыпавшемуся",
+   "просыпавшеюся",
+   "просыпавшиеся",
+   "просыпавшийся",
+   "просыпавшимися",
+   "просыпавшимся",
+   "просыпавшись",
+   "просыпавшихся",
+   "просыпавшуюся",
+   "просыпаемся",
+   "просыпаетесь",
+   "просыпается",
+   "просыпаешься",
+   "просыпайся",
+   "просыпайтесь",
+   "просыпалась",
+   "просыпались",
+   "просыпалось",
+   "просыпался",
+   "просыпаться",
+   "просыпаюсь",
+   "просыпаются",
+   "просыпающаяся",
+   "просыпающегося",
+   "просыпающееся",
+   "просыпающейся",
+   "просыпающемся",
+   "просыпающемуся",
+   "просыпающеюся",
+   "просыпающиеся",
+   "просыпающийся",
+   "просыпающимися",
+   "просыпающимся",
+   "просыпающихся",
+   "просыпающуюся",
+   "просыпаясь"
+  ],
+  "groups": [
+   {
+    "size": 34,
+    "is_top": false,
+    "members": [
+     "просыпавшаяся",
+     "просыпавшегося",
+     "просыпавшееся",
+     "просыпавшейся",
+     "просыпавшемся",
+     "просыпавшемуся",
+     "просыпавшеюся",
+     "просыпавшиеся",
+     "просыпавшийся",
+     "просыпавшимися",
+     "просыпавшимся",
+     "просыпавшись",
+     "просыпавшихся",
+     "просыпавшуюся",
+     "просыпалась",
+     "просыпались",
+     "просыпалось",
+     "просыпался",
+     "просыпаться",
+     "просыпемся",
+     "просыпемтесь",
+     "просыпетесь",
+     "просыпется",
+     "просыпешься",
+     "просыплемся",
+     "просыплемтесь",
+     "просыплетесь",
+     "просыплется",
+     "просыплешься",
+     "просыплюсь",
+     "просыплются",
+     "просыпься",
+     "просыпьтесь",
+     "просыпятся"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "просыпемся": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr plur,1per,futr,indc",
+       "lex": "SIB"
+      },
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr sing,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "просыпемтесь": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr plur,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "просыпетесь": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr plur,2per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "просыпется": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr sing,3per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "просыпешься": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr sing,2per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "просыплюсь": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr sing,1per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "просыпься": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr sing,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "просыпьтесь": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr plur,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "просыпятся": [
+      {
+       "nf": "просыпаться",
+       "tag": "VERB,perf,intr plur,3per,futr,indc",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.routines.uzhinat",
+  "primary": "ужинать",
+  "pos": "verb",
+  "gloss": [
+   "to have dinner"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "ужинав",
+   "ужинавшая",
+   "ужинавшего",
+   "ужинавшее",
+   "ужинавшей",
+   "ужинавшем",
+   "ужинавшему",
+   "ужинавшею",
+   "ужинавши",
+   "ужинавшие",
+   "ужинавший",
+   "ужинавшим",
+   "ужинавшими",
+   "ужинавших",
+   "ужинавшую",
+   "ужинаем",
+   "ужинает",
+   "ужинаете",
+   "ужинаешь",
+   "ужинай",
+   "ужинайте",
+   "ужинал",
+   "ужинала",
+   "ужинали",
+   "ужинало",
+   "ужинать",
+   "ужинаю",
+   "ужинают",
+   "ужинающая",
+   "ужинающего",
+   "ужинающее",
+   "ужинающей",
+   "ужинающем",
+   "ужинающему",
+   "ужинающею",
+   "ужинающие",
+   "ужинающий",
+   "ужинающим",
+   "ужинающими",
+   "ужинающих",
+   "ужинающую",
+   "ужиная"
+  ],
+  "groups": [
+   {
+    "size": 58,
+    "is_top": false,
+    "members": [
+     "ужинав",
+     "ужинавшая",
+     "ужинавшего",
+     "ужинавшее",
+     "ужинавшей",
+     "ужинавшем",
+     "ужинавшему",
+     "ужинавшею",
+     "ужинавши",
+     "ужинавшие",
+     "ужинавший",
+     "ужинавшим",
+     "ужинавшими",
+     "ужинавших",
+     "ужинавшую",
+     "ужинаем",
+     "ужинаема",
+     "ужинаемая",
+     "ужинаемо",
+     "ужинаемого",
+     "ужинаемое",
+     "ужинаемой",
+     "ужинаемом",
+     "ужинаемому",
+     "ужинаемою",
+     "ужинаемую",
+     "ужинаемы",
+     "ужинаемые",
+     "ужинаемый",
+     "ужинаемым",
+     "ужинаемыми",
+     "ужинаемых",
+     "ужинает",
+     "ужинаете",
+     "ужинаешь",
+     "ужинай",
+     "ужинайте",
+     "ужинал",
+     "ужинала",
+     "ужинали",
+     "ужинало",
+     "ужинать",
+     "ужинаю",
+     "ужинают",
+     "ужинающая",
+     "ужинающего",
+     "ужинающее",
+     "ужинающей",
+     "ужинающем",
+     "ужинающему",
+     "ужинающею",
+     "ужинающие",
+     "ужинающий",
+     "ужинающим",
+     "ужинающими",
+     "ужинающих",
+     "ужинающую",
+     "ужиная"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "ужинаема": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемая": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемо": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемого": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемое": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемой": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемом": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемому": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемою": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемую": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемы": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемые": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемый": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемым": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемыми": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "ужинаемых": [
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "ужинать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.shopping.pokupat",
+  "primary": "покупать",
+  "pos": "verb",
+  "gloss": [
+   "to buy"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "покупав",
+   "покупавшая",
+   "покупавшего",
+   "покупавшее",
+   "покупавшей",
+   "покупавшем",
+   "покупавшему",
+   "покупавшею",
+   "покупавши",
+   "покупавшие",
+   "покупавший",
+   "покупавшим",
+   "покупавшими",
+   "покупавших",
+   "покупавшую",
+   "покупаем",
+   "покупаема",
+   "покупаемая",
+   "покупаемо",
+   "покупаемого",
+   "покупаемое",
+   "покупаемой",
+   "покупаемом",
+   "покупаемому",
+   "покупаемою",
+   "покупаемую",
+   "покупаемы",
+   "покупаемые",
+   "покупаемый",
+   "покупаемым",
+   "покупаемыми",
+   "покупаемых",
+   "покупает",
+   "покупаете",
+   "покупаешь",
+   "покупай",
+   "покупайте",
+   "покупал",
+   "покупала",
+   "покупали",
+   "покупало",
+   "покупать",
+   "покупаю",
+   "покупают",
+   "покупающая",
+   "покупающего",
+   "покупающее",
+   "покупающей",
+   "покупающем",
+   "покупающему",
+   "покупающею",
+   "покупающие",
+   "покупающий",
+   "покупающим",
+   "покупающими",
+   "покупающих",
+   "покупающую",
+   "покупая"
+  ],
+  "groups": [
+   {
+    "size": 46,
+    "is_top": false,
+    "members": [
+     "покупав",
+     "покупавшая",
+     "покупавшего",
+     "покупавшее",
+     "покупавшей",
+     "покупавшем",
+     "покупавшему",
+     "покупавшею",
+     "покупавши",
+     "покупавшие",
+     "покупавший",
+     "покупавшим",
+     "покупавшими",
+     "покупавших",
+     "покупавшую",
+     "покупаем",
+     "покупаемте",
+     "покупает",
+     "покупаете",
+     "покупаешь",
+     "покупай",
+     "покупайте",
+     "покупал",
+     "покупала",
+     "покупали",
+     "покупало",
+     "покупан",
+     "покупана",
+     "покупанная",
+     "покупанного",
+     "покупанное",
+     "покупанной",
+     "покупанном",
+     "покупанному",
+     "покупанною",
+     "покупанную",
+     "покупанные",
+     "покупанный",
+     "покупанным",
+     "покупанными",
+     "покупанных",
+     "покупано",
+     "покупаны",
+     "покупать",
+     "покупаю",
+     "покупают"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "покупаемте": [
+      {
+       "nf": "покупать",
+       "tag": "VERB,perf,tran plur,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "покупан": [
+      {
+       "nf": "покупать",
+       "tag": "PRTS,perf,past,pssv masc,sing",
+       "lex": "SIB"
+      }
+     ],
+     "покупана": [
+      {
+       "nf": "покупать",
+       "tag": "PRTS,perf,past,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "покупанная": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "покупанного": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "покупанное": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "покупанной": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "покупанном": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "покупанному": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "покупанною": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "покупанную": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "покупанные": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "покупанный": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "покупанным": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "покупанными": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "покупанных": [
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "покупать",
+       "tag": "PRTF,perf,tran,past,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "покупано": [
+      {
+       "nf": "покупать",
+       "tag": "PRTS,perf,past,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "покупаны": [
+      {
+       "nf": "покупать",
+       "tag": "PRTS,perf,past,pssv plur",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.shopping.stoit",
+  "primary": "стоит",
+  "pos": "verb",
+  "gloss": [
+   "costs, is worth"
+  ],
+  "blob": true,
+  "top_surfaces": [
+   "стоило",
+   "стоит",
+   "стоить"
+  ],
+  "groups": [
+   {
+    "size": 42,
+    "is_top": false,
+    "members": [
+     "стоив",
+     "стоившая",
+     "стоившего",
+     "стоившее",
+     "стоившей",
+     "стоившем",
+     "стоившему",
+     "стоившею",
+     "стоивши",
+     "стоившие",
+     "стоивший",
+     "стоившим",
+     "стоившими",
+     "стоивших",
+     "стоившую",
+     "стоил",
+     "стоила",
+     "стоили",
+     "стоило",
+     "стоим",
+     "стоит",
+     "стоите",
+     "стоить",
+     "стоишь",
+     "стой",
+     "стойте",
+     "стою",
+     "стоя",
+     "стоят",
+     "стоящая",
+     "стоящего",
+     "стоящее",
+     "стоящей",
+     "стоящем",
+     "стоящему",
+     "стоящею",
+     "стоящие",
+     "стоящий",
+     "стоящим",
+     "стоящими",
+     "стоящих",
+     "стоящую"
+    ],
+    "foreign_members": [
+     {
+      "surface": "стоят",
+      "normal_form": "стоять"
+     },
+     {
+      "surface": "стоящий",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящего",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящему",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящего",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящий",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящим",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящем",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящая",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящей",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящей",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящую",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящей",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящею",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящей",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящее",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящего",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящему",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящее",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящим",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящем",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящие",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящих",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящим",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящих",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящие",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящими",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоящих",
+      "normal_form": "стоящий"
+     },
+     {
+      "surface": "стоя",
+      "normal_form": "стоя"
+     }
+    ],
+    "surface_parses": {
+     "стоим": [
+      {
+       "nf": "стоить",
+       "tag": "VERB,impf,tran plur,1per,pres,indc",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "VERB,impf,intr plur,1per,pres,indc",
+       "lex": "OTHER"
+      }
+     ],
+     "стоите": [
+      {
+       "nf": "стоить",
+       "tag": "VERB,impf,tran plur,2per,pres,indc",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "VERB,impf,intr plur,2per,pres,indc",
+       "lex": "OTHER"
+      }
+     ],
+     "стоишь": [
+      {
+       "nf": "стоить",
+       "tag": "VERB,impf,tran sing,2per,pres,indc",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "VERB,impf,intr sing,2per,pres,indc",
+       "lex": "OTHER"
+      }
+     ],
+     "стой": [
+      {
+       "nf": "стоить",
+       "tag": "VERB,impf,tran sing,impr,excl",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "VERB,impf,intr sing,impr,excl",
+       "lex": "OTHER"
+      }
+     ],
+     "стойте": [
+      {
+       "nf": "стоить",
+       "tag": "VERB,impf,tran plur,impr,excl",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "VERB,impf,intr plur,impr,excl",
+       "lex": "OTHER"
+      }
+     ],
+     "стою": [
+      {
+       "nf": "стоить",
+       "tag": "VERB,impf,tran sing,1per,pres,indc",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "VERB,impf,intr sing,1per,pres,indc",
+       "lex": "OTHER"
+      }
+     ],
+     "стоя": [
+      {
+       "nf": "стоя",
+       "tag": "ADVB",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "GRND,impf,tran pres",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "GRND,impf,intr pres",
+       "lex": "OTHER"
+      }
+     ],
+     "стоят": [
+      {
+       "nf": "стоять",
+       "tag": "VERB,impf,intr plur,3per,pres,indc",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "VERB,impf,tran plur,3per,pres,indc",
+       "lex": "SIB"
+      }
+     ],
+     "стоящая": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF femn,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,nomn",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящего": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF masc,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF anim,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF neut,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv anim,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,gent",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящее": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF neut,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF neut,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "COMP",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,accs",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящей": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF femn,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF femn,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF femn,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF femn,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "COMP V-ej",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,loct",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящем": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF masc,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF neut,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,loct",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящему": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF masc,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF neut,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,datv",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящею": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF femn,sing,ablt,V-ey",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,ablt,V-ey",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящие": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF plur,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF inan,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv inan,plur,accs",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящий": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF masc,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF inan,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv inan,masc,sing,accs",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящим": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF masc,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF neut,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF plur,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv plur,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv masc,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv neut,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,datv",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящими": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF plur,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv plur,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,ablt",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящих": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF plur,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF anim,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоящий",
+       "tag": "ADJF plur,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv plur,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv anim,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv plur,loct",
+       "lex": "OTHER"
+      }
+     ],
+     "стоящую": [
+      {
+       "nf": "стоящий",
+       "tag": "ADJF femn,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "стоить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "стоять",
+       "tag": "PRTF,impf,intr,pres,actv femn,sing,accs",
+       "lex": "OTHER"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.soc.urezat",
+  "primary": "урезать",
+  "pos": "verb",
+  "gloss": [
+   "to cut, curtail"
+  ],
+  "blob": true,
+  "top_surfaces": [
+   "урезав",
+   "урезавшая",
+   "урезавшего",
+   "урезавшее",
+   "урезавшей",
+   "урезавшем",
+   "урезавшему",
+   "урезавшею",
+   "урезавши",
+   "урезавшие",
+   "урезавший",
+   "урезавшим",
+   "урезавшими",
+   "урезавших",
+   "урезавшую",
+   "урезаем",
+   "урезаема",
+   "урезаемая",
+   "урезаемо",
+   "урезаемого",
+   "урезаемое",
+   "урезаемой",
+   "урезаемом",
+   "урезаемому",
+   "урезаемою",
+   "урезаемую",
+   "урезаемы",
+   "урезаемые",
+   "урезаемый",
+   "урезаемым",
+   "урезаемыми",
+   "урезаемых",
+   "урезает",
+   "урезаете",
+   "урезаешь",
+   "урезай",
+   "урезайте",
+   "урезал",
+   "урезала",
+   "урезали",
+   "урезало",
+   "урезать",
+   "урезаю",
+   "урезают",
+   "урезающая",
+   "урезающего",
+   "урезающее",
+   "урезающей",
+   "урезающем",
+   "урезающему",
+   "урезающею",
+   "урезающие",
+   "урезающий",
+   "урезающим",
+   "урезающими",
+   "урезающих",
+   "урезающую",
+   "урезая"
+  ],
+  "groups": [
+   {
+    "size": 46,
+    "is_top": false,
+    "members": [
+     "урежем",
+     "урежемте",
+     "урежет",
+     "урежете",
+     "урежешь",
+     "урежу",
+     "урежут",
+     "урежь",
+     "урежьте",
+     "урезав",
+     "урезавшая",
+     "урезавшего",
+     "урезавшее",
+     "урезавшей",
+     "урезавшем",
+     "урезавшему",
+     "урезавшею",
+     "урезавши",
+     "урезавшие",
+     "урезавший",
+     "урезавшим",
+     "урезавшими",
+     "урезавших",
+     "урезавшую",
+     "урезал",
+     "урезала",
+     "урезали",
+     "урезало",
+     "урезан",
+     "урезана",
+     "урезанная",
+     "урезанного",
+     "урезанное",
+     "урезанной",
+     "урезанном",
+     "урезанному",
+     "урезанною",
+     "урезанную",
+     "урезанные",
+     "урезанный",
+     "урезанным",
+     "урезанными",
+     "урезанных",
+     "урезано",
+     "урезаны",
+     "урезать"
+    ],
+    "foreign_members": [
+     {
+      "surface": "урезанный",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанного",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанному",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанного",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанный",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанным",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанном",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанная",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанной",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанной",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанную",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанной",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанною",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанной",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанное",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанного",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанному",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанное",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанным",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанном",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанные",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанных",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанным",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанных",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанные",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанными",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезанных",
+      "normal_form": "урезанный"
+     },
+     {
+      "surface": "урезан",
+      "normal_form": "урезанный"
+     }
+    ],
+    "surface_parses": {
+     "урежем": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran plur,1per,futr,indc",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran sing,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "урежемте": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran plur,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "урежет": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran sing,3per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "урежете": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran plur,2per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "урежешь": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran sing,2per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "урежу": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran sing,1per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "урежут": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran plur,3per,futr,indc",
+       "lex": "SIB"
+      }
+     ],
+     "урежь": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran sing,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "урежьте": [
+      {
+       "nf": "урезать",
+       "tag": "VERB,perf,tran plur,impr,excl",
+       "lex": "SIB"
+      }
+     ],
+     "урезан": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJS,Qual masc,sing",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTS,perf,past,pssv masc,sing",
+       "lex": "SIB"
+      }
+     ],
+     "урезана": [
+      {
+       "nf": "урезать",
+       "tag": "PRTS,perf,past,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "урезанная": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual femn,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "урезанного": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual masc,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual anim,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual neut,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "урезанное": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual neut,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual neut,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "урезанной": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual femn,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual femn,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual femn,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual femn,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "урезанном": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual masc,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual neut,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "урезанному": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual masc,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual neut,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "урезанною": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual femn,sing,ablt,V-oy",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "урезанную": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual femn,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "урезанные": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual plur,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual inan,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "урезанный": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual masc,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual inan,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "урезанным": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual masc,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual neut,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual plur,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "урезанными": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual plur,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "урезанных": [
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual plur,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual anim,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезанный",
+       "tag": "ADJF,Qual plur,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "урезать",
+       "tag": "PRTF,perf,tran,past,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "урезано": [
+      {
+       "nf": "урезать",
+       "tag": "PRTS,perf,past,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "урезаны": [
+      {
+       "nf": "урезать",
+       "tag": "PRTS,perf,past,pssv plur",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.socialplans.izmenit",
+  "primary": "изменять",
+  "pos": "verb",
+  "gloss": [
+   "to change"
+  ],
+  "blob": true,
+  "top_surfaces": [
+   "изменяв",
+   "изменявшая",
+   "изменявшего",
+   "изменявшее",
+   "изменявшей",
+   "изменявшем",
+   "изменявшему",
+   "изменявшею",
+   "изменявши",
+   "изменявшие",
+   "изменявший",
+   "изменявшим",
+   "изменявшими",
+   "изменявших",
+   "изменявшую",
+   "изменяем",
+   "изменяет",
+   "изменяете",
+   "изменяешь",
+   "изменяй",
+   "изменяйте",
+   "изменял",
+   "изменяла",
+   "изменяли",
+   "изменяло",
+   "изменять",
+   "изменяю",
+   "изменяют",
+   "изменяющая",
+   "изменяющего",
+   "изменяющее",
+   "изменяющей",
+   "изменяющем",
+   "изменяющему",
+   "изменяющею",
+   "изменяющие",
+   "изменяющий",
+   "изменяющим",
+   "изменяющими",
+   "изменяющих",
+   "изменяющую",
+   "изменяя"
+  ],
+  "groups": [
+   {
+    "size": 58,
+    "is_top": false,
+    "members": [
+     "изменяв",
+     "изменявшая",
+     "изменявшего",
+     "изменявшее",
+     "изменявшей",
+     "изменявшем",
+     "изменявшему",
+     "изменявшею",
+     "изменявши",
+     "изменявшие",
+     "изменявший",
+     "изменявшим",
+     "изменявшими",
+     "изменявших",
+     "изменявшую",
+     "изменяем",
+     "изменяема",
+     "изменяемая",
+     "изменяемо",
+     "изменяемого",
+     "изменяемое",
+     "изменяемой",
+     "изменяемом",
+     "изменяемому",
+     "изменяемою",
+     "изменяемую",
+     "изменяемы",
+     "изменяемые",
+     "изменяемый",
+     "изменяемым",
+     "изменяемыми",
+     "изменяемых",
+     "изменяет",
+     "изменяете",
+     "изменяешь",
+     "изменяй",
+     "изменяйте",
+     "изменял",
+     "изменяла",
+     "изменяли",
+     "изменяло",
+     "изменять",
+     "изменяю",
+     "изменяют",
+     "изменяющая",
+     "изменяющего",
+     "изменяющее",
+     "изменяющей",
+     "изменяющем",
+     "изменяющему",
+     "изменяющею",
+     "изменяющие",
+     "изменяющий",
+     "изменяющим",
+     "изменяющими",
+     "изменяющих",
+     "изменяющую",
+     "изменяя"
+    ],
+    "foreign_members": [
+     {
+      "surface": "изменяемый",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемого",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемому",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемого",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемый",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемым",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемом",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемая",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемой",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемой",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемую",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемой",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемою",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемой",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемое",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемого",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемому",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемое",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемым",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемом",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемые",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемых",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемым",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемых",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемые",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемыми",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемых",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяема",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемо",
+      "normal_form": "изменяемый"
+     },
+     {
+      "surface": "изменяемы",
+      "normal_form": "изменяемый"
+     }
+    ],
+    "surface_parses": {
+     "изменяема": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJS,Qual femn,sing",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемая": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual femn,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемо": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJS,Qual neut,sing",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемого": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual masc,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual anim,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual neut,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемое": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual neut,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual neut,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемой": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual femn,sing,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual femn,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual femn,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual femn,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемом": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual masc,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual neut,sing,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемому": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual masc,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual neut,sing,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемою": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual femn,sing,ablt,V-oy",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемую": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual femn,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемы": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJS,Qual plur",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемые": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual plur,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual inan,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемый": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual masc,sing,nomn",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual inan,masc,sing,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемым": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual masc,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual neut,sing,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual plur,datv",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемыми": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual plur,ablt",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "изменяемых": [
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual plur,gent",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual anim,plur,accs",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменяемый",
+       "tag": "ADJF,Qual plur,loct",
+       "lex": "OTHER"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "изменять",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.socialplans.perenesti",
+  "primary": "переносить",
+  "pos": "verb",
+  "gloss": [
+   "to postpone, move"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "переноси",
+   "переносив",
+   "переносившая",
+   "переносившего",
+   "переносившее",
+   "переносившей",
+   "переносившем",
+   "переносившему",
+   "переносившею",
+   "переносивши",
+   "переносившие",
+   "переносивший",
+   "переносившим",
+   "переносившими",
+   "переносивших",
+   "переносившую",
+   "переносил",
+   "переносила",
+   "переносили",
+   "переносило",
+   "переносим",
+   "переносимте",
+   "переносит",
+   "переносите",
+   "переносить",
+   "переносишь",
+   "переносят",
+   "переношен",
+   "переношена",
+   "переношенная",
+   "переношенного",
+   "переношенное",
+   "переношенной",
+   "переношенном",
+   "переношенному",
+   "переношенною",
+   "переношенную",
+   "переношенные",
+   "переношенный",
+   "переношенным",
+   "переношенными",
+   "переношенных",
+   "переношено",
+   "переношены",
+   "переношу"
+  ],
+  "groups": [
+   {
+    "size": 57,
+    "is_top": false,
+    "members": [
+     "переноси",
+     "переносив",
+     "переносившая",
+     "переносившего",
+     "переносившее",
+     "переносившей",
+     "переносившем",
+     "переносившему",
+     "переносившею",
+     "переносивши",
+     "переносившие",
+     "переносивший",
+     "переносившим",
+     "переносившими",
+     "переносивших",
+     "переносившую",
+     "переносил",
+     "переносила",
+     "переносили",
+     "переносило",
+     "переносим",
+     "переносима",
+     "переносимая",
+     "переносимо",
+     "переносимого",
+     "переносимое",
+     "переносимой",
+     "переносимом",
+     "переносимому",
+     "переносимою",
+     "переносимую",
+     "переносимы",
+     "переносимые",
+     "переносимый",
+     "переносимым",
+     "переносимыми",
+     "переносимых",
+     "переносит",
+     "переносите",
+     "переносить",
+     "переносишь",
+     "перенося",
+     "переносят",
+     "переносящая",
+     "переносящего",
+     "переносящее",
+     "переносящей",
+     "переносящем",
+     "переносящему",
+     "переносящею",
+     "переносящие",
+     "переносящий",
+     "переносящим",
+     "переносящими",
+     "переносящих",
+     "переносящую",
+     "переношу"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "переносима": [
+      {
+       "nf": "переносить",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "переносимая": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "переносимо": [
+      {
+       "nf": "переносить",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "переносимого": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "переносимое": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимой": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносимом": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносимому": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносимою": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "переносимую": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимы": [
+      {
+       "nf": "переносить",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "переносимые": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимый": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимым": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносимыми": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "переносимых": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "перенося": [
+      {
+       "nf": "переносить",
+       "tag": "GRND,impf,tran pres",
+       "lex": "SIB"
+      }
+     ],
+     "переносящая": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "переносящего": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "переносящее": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносящей": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносящем": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносящему": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносящею": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      }
+     ],
+     "переносящие": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносящий": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносящим": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносящими": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "переносящих": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносящую": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.socialplans.podtverdit",
+  "primary": "подтверждать",
+  "pos": "verb",
+  "gloss": [
+   "to confirm"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "подтверждав",
+   "подтверждавшая",
+   "подтверждавшего",
+   "подтверждавшее",
+   "подтверждавшей",
+   "подтверждавшем",
+   "подтверждавшему",
+   "подтверждавшею",
+   "подтверждавши",
+   "подтверждавшие",
+   "подтверждавший",
+   "подтверждавшим",
+   "подтверждавшими",
+   "подтверждавших",
+   "подтверждавшую",
+   "подтверждаем",
+   "подтверждает",
+   "подтверждаете",
+   "подтверждаешь",
+   "подтверждай",
+   "подтверждайте",
+   "подтверждал",
+   "подтверждала",
+   "подтверждали",
+   "подтверждало",
+   "подтверждать",
+   "подтверждаю",
+   "подтверждают",
+   "подтверждающая",
+   "подтверждающего",
+   "подтверждающее",
+   "подтверждающей",
+   "подтверждающем",
+   "подтверждающему",
+   "подтверждающею",
+   "подтверждающие",
+   "подтверждающий",
+   "подтверждающим",
+   "подтверждающими",
+   "подтверждающих",
+   "подтверждающую",
+   "подтверждая"
+  ],
+  "groups": [
+   {
+    "size": 58,
+    "is_top": false,
+    "members": [
+     "подтверждав",
+     "подтверждавшая",
+     "подтверждавшего",
+     "подтверждавшее",
+     "подтверждавшей",
+     "подтверждавшем",
+     "подтверждавшему",
+     "подтверждавшею",
+     "подтверждавши",
+     "подтверждавшие",
+     "подтверждавший",
+     "подтверждавшим",
+     "подтверждавшими",
+     "подтверждавших",
+     "подтверждавшую",
+     "подтверждаем",
+     "подтверждаема",
+     "подтверждаемая",
+     "подтверждаемо",
+     "подтверждаемого",
+     "подтверждаемое",
+     "подтверждаемой",
+     "подтверждаемом",
+     "подтверждаемому",
+     "подтверждаемою",
+     "подтверждаемую",
+     "подтверждаемы",
+     "подтверждаемые",
+     "подтверждаемый",
+     "подтверждаемым",
+     "подтверждаемыми",
+     "подтверждаемых",
+     "подтверждает",
+     "подтверждаете",
+     "подтверждаешь",
+     "подтверждай",
+     "подтверждайте",
+     "подтверждал",
+     "подтверждала",
+     "подтверждали",
+     "подтверждало",
+     "подтверждать",
+     "подтверждаю",
+     "подтверждают",
+     "подтверждающая",
+     "подтверждающего",
+     "подтверждающее",
+     "подтверждающей",
+     "подтверждающем",
+     "подтверждающему",
+     "подтверждающею",
+     "подтверждающие",
+     "подтверждающий",
+     "подтверждающим",
+     "подтверждающими",
+     "подтверждающих",
+     "подтверждающую",
+     "подтверждая"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "подтверждаема": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемая": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемо": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемого": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемое": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемой": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемом": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемому": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемою": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемую": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемы": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемые": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемый": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемым": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемыми": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "подтверждаемых": [
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подтверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.stories202611.utverzhdat",
+  "primary": "утверждать",
+  "pos": "verb",
+  "gloss": [
+   "to assert, maintain"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "утверждав",
+   "утверждавшая",
+   "утверждавшего",
+   "утверждавшее",
+   "утверждавшей",
+   "утверждавшем",
+   "утверждавшему",
+   "утверждавшею",
+   "утверждавши",
+   "утверждавшие",
+   "утверждавший",
+   "утверждавшим",
+   "утверждавшими",
+   "утверждавших",
+   "утверждавшую",
+   "утверждаем",
+   "утверждает",
+   "утверждаете",
+   "утверждаешь",
+   "утверждай",
+   "утверждайте",
+   "утверждал",
+   "утверждала",
+   "утверждали",
+   "утверждало",
+   "утверждать",
+   "утверждаю",
+   "утверждают",
+   "утверждающая",
+   "утверждающего",
+   "утверждающее",
+   "утверждающей",
+   "утверждающем",
+   "утверждающему",
+   "утверждающею",
+   "утверждающие",
+   "утверждающий",
+   "утверждающим",
+   "утверждающими",
+   "утверждающих",
+   "утверждающую",
+   "утверждая"
+  ],
+  "groups": [
+   {
+    "size": 58,
+    "is_top": false,
+    "members": [
+     "утверждав",
+     "утверждавшая",
+     "утверждавшего",
+     "утверждавшее",
+     "утверждавшей",
+     "утверждавшем",
+     "утверждавшему",
+     "утверждавшею",
+     "утверждавши",
+     "утверждавшие",
+     "утверждавший",
+     "утверждавшим",
+     "утверждавшими",
+     "утверждавших",
+     "утверждавшую",
+     "утверждаем",
+     "утверждаема",
+     "утверждаемая",
+     "утверждаемо",
+     "утверждаемого",
+     "утверждаемое",
+     "утверждаемой",
+     "утверждаемом",
+     "утверждаемому",
+     "утверждаемою",
+     "утверждаемую",
+     "утверждаемы",
+     "утверждаемые",
+     "утверждаемый",
+     "утверждаемым",
+     "утверждаемыми",
+     "утверждаемых",
+     "утверждает",
+     "утверждаете",
+     "утверждаешь",
+     "утверждай",
+     "утверждайте",
+     "утверждал",
+     "утверждала",
+     "утверждали",
+     "утверждало",
+     "утверждать",
+     "утверждаю",
+     "утверждают",
+     "утверждающая",
+     "утверждающего",
+     "утверждающее",
+     "утверждающей",
+     "утверждающем",
+     "утверждающему",
+     "утверждающею",
+     "утверждающие",
+     "утверждающий",
+     "утверждающим",
+     "утверждающими",
+     "утверждающих",
+     "утверждающую",
+     "утверждая"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "утверждаема": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемая": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемо": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемого": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемое": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемой": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемом": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемому": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемою": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемую": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемы": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемые": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемый": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемым": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемыми": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "утверждаемых": [
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "утверждать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.stories202611.vyhodit",
+  "primary": "выходить",
+  "pos": "verb",
+  "gloss": [
+   "to leave, go out"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "выходи",
+   "выходив",
+   "выходившая",
+   "выходившего",
+   "выходившее",
+   "выходившей",
+   "выходившем",
+   "выходившему",
+   "выходившею",
+   "выходивши",
+   "выходившие",
+   "выходивший",
+   "выходившим",
+   "выходившими",
+   "выходивших",
+   "выходившую",
+   "выходил",
+   "выходила",
+   "выходили",
+   "выходило",
+   "выходим",
+   "выходит",
+   "выходите",
+   "выходить",
+   "выходишь",
+   "выходя",
+   "выходят",
+   "выходящая",
+   "выходящего",
+   "выходящее",
+   "выходящей",
+   "выходящем",
+   "выходящему",
+   "выходящею",
+   "выходящие",
+   "выходящий",
+   "выходящим",
+   "выходящими",
+   "выходящих",
+   "выходящую",
+   "выхожу"
+  ],
+  "groups": [
+   {
+    "size": 45,
+    "is_top": false,
+    "members": [
+     "выходи",
+     "выходив",
+     "выходившая",
+     "выходившего",
+     "выходившее",
+     "выходившей",
+     "выходившем",
+     "выходившему",
+     "выходившею",
+     "выходивши",
+     "выходившие",
+     "выходивший",
+     "выходившим",
+     "выходившими",
+     "выходивших",
+     "выходившую",
+     "выходил",
+     "выходила",
+     "выходили",
+     "выходило",
+     "выходим",
+     "выходимте",
+     "выходит",
+     "выходите",
+     "выходить",
+     "выходишь",
+     "выходят",
+     "выхожен",
+     "выхожена",
+     "выхоженная",
+     "выхоженного",
+     "выхоженное",
+     "выхоженной",
+     "выхоженном",
+     "выхоженному",
+     "выхоженною",
+     "выхоженную",
+     "выхоженные",
+     "выхоженный",
+     "выхоженным",
+     "выхоженными",
+     "выхоженных",
+     "выхожено",
+     "выхожены",
+     "выхожу"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "выходимте": [
+      {
+       "nf": "выходить",
+       "tag": "VERB,perf,tran plur,impr,incl",
+       "lex": "SIB"
+      }
+     ],
+     "выхожен": [
+      {
+       "nf": "выходить",
+       "tag": "PRTS,perf,past,pssv masc,sing",
+       "lex": "SIB"
+      }
+     ],
+     "выхожена": [
+      {
+       "nf": "выходить",
+       "tag": "PRTS,perf,past,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженная": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженного": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженное": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженной": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженном": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженному": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженною": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженную": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженные": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженный": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженным": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженными": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "выхоженных": [
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "выходить",
+       "tag": "PRTF,perf,tran,past,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "выхожено": [
+      {
+       "nf": "выходить",
+       "tag": "PRTS,perf,past,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "выхожены": [
+      {
+       "nf": "выходить",
+       "tag": "PRTS,perf,past,pssv plur",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.sup3.jpast1.brush",
+  "primary": "подметать",
+  "pos": "verb",
+  "gloss": [
+   "to sweep"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "подметав",
+   "подметавшая",
+   "подметавшего",
+   "подметавшее",
+   "подметавшей",
+   "подметавшем",
+   "подметавшему",
+   "подметавшею",
+   "подметавши",
+   "подметавшие",
+   "подметавший",
+   "подметавшим",
+   "подметавшими",
+   "подметавших",
+   "подметавшую",
+   "подметаем",
+   "подметаемте",
+   "подметает",
+   "подметаете",
+   "подметаешь",
+   "подметай",
+   "подметайте",
+   "подметал",
+   "подметала",
+   "подметали",
+   "подметало",
+   "подметать",
+   "подметаю",
+   "подметают",
+   "подмётан",
+   "подмётана",
+   "подмётанная",
+   "подмётанного",
+   "подмётанное",
+   "подмётанной",
+   "подмётанном",
+   "подмётанному",
+   "подмётанною",
+   "подмётанную",
+   "подмётанные",
+   "подмётанный",
+   "подмётанным",
+   "подмётанными",
+   "подмётанных",
+   "подмётано",
+   "подмётаны"
+  ],
+  "groups": [
+   {
+    "size": 58,
+    "is_top": false,
+    "members": [
+     "подметав",
+     "подметавшая",
+     "подметавшего",
+     "подметавшее",
+     "подметавшей",
+     "подметавшем",
+     "подметавшему",
+     "подметавшею",
+     "подметавши",
+     "подметавшие",
+     "подметавший",
+     "подметавшим",
+     "подметавшими",
+     "подметавших",
+     "подметавшую",
+     "подметаем",
+     "подметаема",
+     "подметаемая",
+     "подметаемо",
+     "подметаемого",
+     "подметаемое",
+     "подметаемой",
+     "подметаемом",
+     "подметаемому",
+     "подметаемою",
+     "подметаемую",
+     "подметаемы",
+     "подметаемые",
+     "подметаемый",
+     "подметаемым",
+     "подметаемыми",
+     "подметаемых",
+     "подметает",
+     "подметаете",
+     "подметаешь",
+     "подметай",
+     "подметайте",
+     "подметал",
+     "подметала",
+     "подметали",
+     "подметало",
+     "подметать",
+     "подметаю",
+     "подметают",
+     "подметающая",
+     "подметающего",
+     "подметающее",
+     "подметающей",
+     "подметающем",
+     "подметающему",
+     "подметающею",
+     "подметающие",
+     "подметающий",
+     "подметающим",
+     "подметающими",
+     "подметающих",
+     "подметающую",
+     "подметая"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "подметаема": [
+      {
+       "nf": "подметать",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемая": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемо": [
+      {
+       "nf": "подметать",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемого": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемое": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемой": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемом": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемому": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемою": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемую": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемы": [
+      {
+       "nf": "подметать",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемые": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемый": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемым": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемыми": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "подметаемых": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подметающая": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "подметающего": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "подметающее": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметающей": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подметающем": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подметающему": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "подметающею": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      }
+     ],
+     "подметающие": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметающий": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметающим": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "подметающими": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "подметающих": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "подметающую": [
+      {
+       "nf": "подметать",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "подметая": [
+      {
+       "nf": "подметать",
+       "tag": "GRND,impf,tran pres",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.sup3.jpast2.instruct",
+  "primary": "инструктировать",
+  "pos": "verb",
+  "gloss": [
+   "to brief"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "инструктировавшая",
+   "инструктировавшего",
+   "инструктировавшее",
+   "инструктировавшей",
+   "инструктировавшем",
+   "инструктировавшему",
+   "инструктировавшею",
+   "инструктировавши",
+   "инструктировавшие",
+   "инструктировавший",
+   "инструктировавшим",
+   "инструктировавшими",
+   "инструктировавших",
+   "инструктировавшую",
+   "инструктировал",
+   "инструктировала",
+   "инструктировали",
+   "инструктировало",
+   "инструктирован",
+   "инструктирована",
+   "инструктированная",
+   "инструктированного",
+   "инструктированное",
+   "инструктированной",
+   "инструктированном",
+   "инструктированному",
+   "инструктированною",
+   "инструктированную",
+   "инструктированные",
+   "инструктированный",
+   "инструктированным",
+   "инструктированными",
+   "инструктированных",
+   "инструктировано",
+   "инструктированы",
+   "инструктировать",
+   "инструктируем",
+   "инструктируема",
+   "инструктируемая",
+   "инструктируемо",
+   "инструктируемого",
+   "инструктируемое",
+   "инструктируемой",
+   "инструктируемом",
+   "инструктируемому",
+   "инструктируемою",
+   "инструктируемую",
+   "инструктируемы",
+   "инструктируемые",
+   "инструктируемый",
+   "инструктируемым",
+   "инструктируемыми",
+   "инструктируемых",
+   "инструктирует",
+   "инструктируете",
+   "инструктируешь",
+   "инструктируй",
+   "инструктируйте",
+   "инструктирую",
+   "инструктируют",
+   "инструктирующая",
+   "инструктирующего",
+   "инструктирующее",
+   "инструктирующей",
+   "инструктирующем",
+   "инструктирующему",
+   "инструктирующею",
+   "инструктирующие",
+   "инструктирующий",
+   "инструктирующим",
+   "инструктирующими",
+   "инструктирующих",
+   "инструктирующую",
+   "инструктируя"
+  ],
+  "groups": [
+   {
+    "size": 46,
+    "is_top": false,
+    "members": [
+     "инструктировав",
+     "инструктировавшая",
+     "инструктировавшего",
+     "инструктировавшее",
+     "инструктировавшей",
+     "инструктировавшем",
+     "инструктировавшему",
+     "инструктировавшею",
+     "инструктировавши",
+     "инструктировавшие",
+     "инструктировавший",
+     "инструктировавшим",
+     "инструктировавшими",
+     "инструктировавших",
+     "инструктировавшую",
+     "инструктировал",
+     "инструктировала",
+     "инструктировали",
+     "инструктировало",
+     "инструктирован",
+     "инструктирована",
+     "инструктированная",
+     "инструктированного",
+     "инструктированное",
+     "инструктированной",
+     "инструктированном",
+     "инструктированному",
+     "инструктированною",
+     "инструктированную",
+     "инструктированные",
+     "инструктированный",
+     "инструктированным",
+     "инструктированными",
+     "инструктированных",
+     "инструктировано",
+     "инструктированы",
+     "инструктировать",
+     "инструктируем",
+     "инструктируемте",
+     "инструктирует",
+     "инструктируете",
+     "инструктируешь",
+     "инструктируй",
+     "инструктируйте",
+     "инструктирую",
+     "инструктируют"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "инструктировав": [
+      {
+       "nf": "инструктировать",
+       "tag": "GRND,perf,tran past",
+       "lex": "SIB"
+      }
+     ],
+     "инструктируемте": [
+      {
+       "nf": "инструктировать",
+       "tag": "VERB,perf,tran plur,impr,incl",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "ru.lex.timeplans.perenesti",
+  "primary": "переносить",
+  "pos": "verb",
+  "gloss": [
+   "to postpone"
+  ],
+  "blob": false,
+  "top_surfaces": [
+   "переноси",
+   "переносив",
+   "переносившая",
+   "переносившего",
+   "переносившее",
+   "переносившей",
+   "переносившем",
+   "переносившему",
+   "переносившею",
+   "переносивши",
+   "переносившие",
+   "переносивший",
+   "переносившим",
+   "переносившими",
+   "переносивших",
+   "переносившую",
+   "переносил",
+   "переносила",
+   "переносили",
+   "переносило",
+   "переносим",
+   "переносимте",
+   "переносит",
+   "переносите",
+   "переносить",
+   "переносишь",
+   "переносят",
+   "переношен",
+   "переношена",
+   "переношенная",
+   "переношенного",
+   "переношенное",
+   "переношенной",
+   "переношенном",
+   "переношенному",
+   "переношенною",
+   "переношенную",
+   "переношенные",
+   "переношенный",
+   "переношенным",
+   "переношенными",
+   "переношенных",
+   "переношено",
+   "переношены",
+   "переношу"
+  ],
+  "groups": [
+   {
+    "size": 57,
+    "is_top": false,
+    "members": [
+     "переноси",
+     "переносив",
+     "переносившая",
+     "переносившего",
+     "переносившее",
+     "переносившей",
+     "переносившем",
+     "переносившему",
+     "переносившею",
+     "переносивши",
+     "переносившие",
+     "переносивший",
+     "переносившим",
+     "переносившими",
+     "переносивших",
+     "переносившую",
+     "переносил",
+     "переносила",
+     "переносили",
+     "переносило",
+     "переносим",
+     "переносима",
+     "переносимая",
+     "переносимо",
+     "переносимого",
+     "переносимое",
+     "переносимой",
+     "переносимом",
+     "переносимому",
+     "переносимою",
+     "переносимую",
+     "переносимы",
+     "переносимые",
+     "переносимый",
+     "переносимым",
+     "переносимыми",
+     "переносимых",
+     "переносит",
+     "переносите",
+     "переносить",
+     "переносишь",
+     "перенося",
+     "переносят",
+     "переносящая",
+     "переносящего",
+     "переносящее",
+     "переносящей",
+     "переносящем",
+     "переносящему",
+     "переносящею",
+     "переносящие",
+     "переносящий",
+     "переносящим",
+     "переносящими",
+     "переносящих",
+     "переносящую",
+     "переношу"
+    ],
+    "foreign_members": [],
+    "surface_parses": {
+     "переносима": [
+      {
+       "nf": "переносить",
+       "tag": "PRTS,impf,pres,pssv femn,sing",
+       "lex": "SIB"
+      }
+     ],
+     "переносимая": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "переносимо": [
+      {
+       "nf": "переносить",
+       "tag": "PRTS,impf,pres,pssv neut,sing",
+       "lex": "SIB"
+      }
+     ],
+     "переносимого": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "переносимое": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимой": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносимом": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносимому": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносимою": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,ablt,V-oy",
+       "lex": "SIB"
+      }
+     ],
+     "переносимую": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимы": [
+      {
+       "nf": "переносить",
+       "tag": "PRTS,impf,pres,pssv plur",
+       "lex": "SIB"
+      }
+     ],
+     "переносимые": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимый": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносимым": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносимыми": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "переносимых": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,pssv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "перенося": [
+      {
+       "nf": "переносить",
+       "tag": "GRND,impf,tran pres",
+       "lex": "SIB"
+      }
+     ],
+     "переносящая": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,nomn",
+       "lex": "SIB"
+      }
+     ],
+     "переносящего": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv anim,masc,sing,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,gent",
+       "lex": "SIB"
+      }
+     ],
+     "переносящее": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносящей": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносящем": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,loct",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносящему": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,datv",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносящею": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,ablt,V-ey",
+       "lex": "SIB"
+      }
+     ],
+     "переносящие": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv inan,plur,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносящий": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,nomn",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv inan,masc,sing,accs",
+       "lex": "SIB"
+      }
+     ],
+     "переносящим": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv masc,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv neut,sing,ablt",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,datv",
+       "lex": "SIB"
+      }
+     ],
+     "переносящими": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,ablt",
+       "lex": "SIB"
+      }
+     ],
+     "переносящих": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,gent",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv anim,plur,accs",
+       "lex": "SIB"
+      },
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv plur,loct",
+       "lex": "SIB"
+      }
+     ],
+     "переносящую": [
+      {
+       "nf": "переносить",
+       "tag": "PRTF,impf,tran,pres,actv femn,sing,accs",
+       "lex": "SIB"
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
