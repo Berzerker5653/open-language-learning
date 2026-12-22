@@ -1,0 +1,43 @@
+Static sweep for the doc_lazy_continuation class (acceptance 3)
+===============================================================
+
+Scanner: sweep-doc-bullets.py (committed beside this file; run it as
+  python3 state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-doc-bullets.py worktree
+  python3 state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-doc-bullets.py ref <sha>
+from the repo root; it walks every TRACKED .rs file via git ls-files, so it covers the
+whole workspace, not only the carved module headers.
+
+What it looks for (the exact lint shape): a doc line whose body is a Markdown bullet
+(`- ...`) followed by a doc line that continues the same paragraph without the >=2-space
+indent rustdoc requires for a list-item continuation.
+
+CORRECTION (same run, before any commit): the first draft of the scanner stripped the
+`//!` prefix and then required the remainder to start with `- `, missing the single space
+after the marker, so it reported 0 instances on BOTH trees - a vacuous result, and its
+"negative control" line was therefore false. The scanner was fixed (bullet test applied
+after stripping leading spaces; continuation indent measured) and both modes re-measured.
+The numbers below are the fixed scanner's, from the same session.
+
+Results measured 2026-12-21 (147 tracked .rs files scanned in both modes):
+
+  NEGATIVE CONTROL - pre-fix tree (card commit 9bc40d0d, i.e. the slice-J shape):
+    instances: 1
+      apps/desktop/src-tauri/src/speech_models.rs:7
+        //! - the slice E/H predicted-empty pattern). lib.rs keeps
+        continued unindented by
+        //! `mod speech_models;` + a pub(crate) re-export so the thr...
+    -> the scanner is NOT vacuous: it independently finds the very line clippy flagged.
+
+  POST-FIX tree (this card's code commit):
+    instances: 0
+
+The other dash-led doc lines in the carved module headers are genuine bullet lists whose
+continuations are indented (3 spaces), which is the lint-correct shape, and they are not
+reported:
+  apps/desktop/src-tauri/src/models.rs:5,7,10      (3 bullets, indented continuations)
+  apps/desktop/src-tauri/src/packs.rs:5,8,11,13,16 (5 bullets, indented continuations)
+  apps/desktop/src-tauri/src/packrows.rs:9,14,17   (3 bullets, indented continuations)
+
+This static sweep complements the compiler sweeps banked in gates.log: the per-package
+clippy run over the other 12 workspace members at base (sweep-base.log, 12/12 exit 0) and
+the exact CI leg workspace-wide green after the fix (0 error/warning lines).

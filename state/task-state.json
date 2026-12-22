@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-21",
-  "active_task": "FIX-CI-RUST-STATIC-SPEECH-MODELS-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5844,18 +5844,20 @@
       ]
     },
     "FIX-CI-RUST-STATIC-SPEECH-MODELS-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "OPENED 2026-12-21 worker run 1 (board t_7367df53, priority 10). Public CI rust-static leg red on main since the SPLIT-RUST-LIBRS-001 slice J carve: base repro BEFORE any edit at 5ca2b511 - cargo clippy -p lts-desktop --all-targets -- -D warnings exits 101 with exactly 3 clippy::doc_lazy_continuation errors at apps/desktop/src-tauri/src/speech_models.rs 8:5, 9:5, 10:5 (lib + lib test targets), and the exact CI leg cargo clippy --workspace --all-targets --no-default-features -- -D warnings exits 101 with the same 3. Mechanism: rustfmt's wrap of inline prose put a leading '- ' on doc line 7, so rustdoc parses a bullet and lines 8-10 are unindented lazy continuations. Fix shape = FIX-CI-RUST-STATIC-DOCWRAP-001 (writing.rs, 95c18446): move the line break so the dash ends the previous line; zero content change, no #[allow], nothing outside speech_models.rs. Base sweep of the remaining 12 workspace packages banked in state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-base.log.",
+      "notes": "CLOSED 2026-12-21 worker run 1 (board t_7367df53; card-first 9bc40d0d, code 7b8842f5, base 5ca2b511). Repaired the public-CI rust-static clippy red that has ridden main since the SPLIT-RUST-LIBRS-001 slice J carve (f22796ba): speech_models.rs doc line 7 began with a leading '- ' (rustfmt wrap of inline prose), rustdoc parsed a Markdown list item and lines 8-10 became unindented lazy continuations = exactly 3 clippy::doc_lazy_continuation errors at 8:5, 9:5, 10:5 (lib + lib test targets) under cargo clippy --workspace --all-targets --no-default-features -- -D warnings. Premise re-measured at base 5ca2b511 before editing: scoped cargo clippy -p lts-desktop --all-targets -- -D warnings exit 101 and the exact CI step exit 101, same 3 locations. Fix = the FIX-CI-RUST-STATIC-DOCWRAP-001 shape: move the line break so 'max_width -' ends line 6; two lines changed, zero content change (doc token sequence 85 -> 85 identical, whitespace-normalised prose identical, dash-led doc lines 1 -> 0, longest doc line 75 chars < 100 max_width), no #[allow], no gate change, nothing outside speech_models.rs. Sweep (acceptance 3) three ways: base per-package clippy over the other 12 workspace members 12/12 exit 0; post-fix exact CI leg workspace-wide exit 0 with 0 error/warning lines; static scan of all 147 tracked .rs files reports 1 instance at the pre-fix tree (negative control, speech_models.rs:7) and 0 after the fix - the other dash-led doc lines in models.rs/packs.rs/packrows.rs are real bullets with indented (3-space) continuations. Gates at the code tree: fmt exit 0, scoped clippy exit 0, workspace clippy exit 0, cargo test -p lts-desktop --lib 302 passed / 0 failed / 2 ignored in 426.93s exit 0, validate_handoff --require-explicit-ledger-records exit 0. CI proof of the close commit's own run appended to gates.log after the watch. Note for the next worker: the first draft of the static scanner was vacuous (prefix-strip bug reported 0 instances on both trees); it was fixed and re-measured in-session and the correction is written into sweep-doc-bullets.txt.",
       "evidence": [
         "state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/gates.log",
         "state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-base.log",
+        "state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-doc-bullets.txt",
+        "state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-doc-bullets.py",
         "state/notes/FIX-CI-RUST-STATIC-SPEECH-MODELS-001.md"
       ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-21T19:34:01-07:00"
+  "updated_at": "2026-12-21T19:45:16-07:00"
 }

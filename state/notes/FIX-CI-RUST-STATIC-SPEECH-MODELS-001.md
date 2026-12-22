@@ -53,13 +53,27 @@ base `5ca2b511` (local main, one commit ahead of `origin/main` `5cad7c0c`).
 
 ## Verification (real numbers in `state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/gates.log`)
 
-- Base: scoped clippy exit 101 (3 errors); workspace-wide exact CI command exit
-  non-zero (same 3 errors, no other instance).
-- Post-fix: `cargo fmt --all --check` exit 0; scoped clippy exit 0; the exact CI step
-  workspace-wide exit 0; `cargo test -p lts-desktop --lib` result banked.
-- `python3 tools/validate_handoff.py --require-explicit-ledger-records` exit 0.
-- CI proof: the close commit's own run's `rust-static` conclusion banked after the push
-  (superseded runs are cancelled by CI, so the run id is re-resolved at close).
+- Base (GATE 1/2): scoped `cargo clippy -p lts-desktop --all-targets -- -D warnings`
+  exit **101** (3 errors) and the exact CI command workspace-wide exit **101** (same 3).
+- Base sweep (GATE 3, `sweep-base.log`): clippy run per-package over the other 12
+  workspace members — **12/12 exit 0** (needed because the exact leg fail-fasts on
+  lts-desktop and cannot otherwise prove the absence of a second instance).
+- Static sweep (GATE 7, `sweep-doc-bullets.py` + `sweep-doc-bullets.txt`): all 147 tracked
+  `.rs` files scanned — **1 instance at the pre-fix tree** (negative control: exactly
+  `speech_models.rs:7 -> line 8`) and **0 after the fix**. The first scanner draft was
+  vacuous (prefix-strip bug, reported 0 on both trees), was corrected in-session, and the
+  correction is recorded in the evidence file.
+- Post-fix (GATE 4-6): `cargo fmt --all --check` exit **0**; scoped clippy exit **0**;
+  the exact CI step workspace-wide exit **0** with **0** error/warning lines.
+- Zero-content-change proof (python over `git show HEAD:…` vs the fixed file): doc
+  **token sequence identical (85 tokens)**, whitespace-normalised prose identical, exactly
+  **2** lines differ, dash-led doc lines **1 -> 0**, longest doc line **75** chars.
+- `cargo test -p lts-desktop --lib` (GATE 8): **302 passed; 0 failed; 2 ignored** in
+  **426.93s**, exit **0**.
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records` exit **0**.
+- CI proof: the close commit's own run's `rust-static` conclusion banked at the end of
+  `gates.log` after the watch (superseded runs are cancelled by CI, so the run id is
+  re-resolved at close).
 
 ## Close
 
