@@ -6675,11 +6675,30 @@ tasks:
   - "two end-to-end smoke runs through the live gate show ok-ratio rows with CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0"
   - "scripts/provision-asr-lane-bosgame.sh committed as the mechanical --check/--provision/--smoke runbook and self-verified green against the live lane"
 
+- id: ADJUDIC-LEXEME-SIBLINGS-24-001
+  milestone: M12
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Per-row dictionary-attested adjudication of the 24-row lexeme-sibling batch (+423 surfaces) banked by FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 when it rejected generator widening"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001.md
+  - state/evidence/FIX-RU-LEX-GENERATOR-LEXEME-WALK-001/report-lexeme-siblings.json
+  - state/notes/FIX-RU-LEX-FORMS-GAP-CLOSE-001.md
+  - scripts/derive-ru-forms.py
+  acceptance:
+  - "the 24-row batch re-derived at current HEAD via the committed read-only reporting mode and frozen in state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/batch-frozen.json with the delta vs the banked report recorded"
+  - "every row/group carries an ACCEPT or REJECT verdict with a one-line reason in state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/verdicts.jsonl; the register-filter, adjectival-class-lexeme-scope and 5-blob-row standing decisions are applied as given, not re-litigated"
+  - "accepted surfaces land as text-only forms[] additions with a dated provenance note on EXISTING rows only - no new lexicon rows or ids, no text change to existing entries, zero generator edits, zero media touches (git diff proves languages/ru-RU/media/manifest.jsonl untouched)"
+  - "ru.lex.family.est ships a measured verdict (keep / re-gloss / split) with the full decision and recipe in the evidence dir; any fix needing a new row plus clips is left to a follow-up FIX card"
+  - "lane battery green at the tip: validate and lint languages/ru-RU at 0/0, derive-ru-forms.py --check green, cargo test -p lts-langpack, qa_stories, and validate_handoff carrying no FAIL line attributable to this card"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - ADJUDIC-LEXEME-SIBLINGS-24-001
   - REPROV-BOSGAME-ASR-LANE-001
   - REVIEW-REFACTOR-VALIDATE-TESTS-001
   - REFACTOR-VALIDATE-TESTS-001

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "ADJUDIC-LEXEME-SIBLINGS-24-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5944,6 +5944,15 @@
         "state/evidence/REPROV-BOSGAME-ASR-LANE-001/smoke-curated-sup6.jsonl",
         "state/evidence/REPROV-BOSGAME-ASR-LANE-001/smoke-via-runbook.log",
         "state/notes/REPROV-BOSGAME-ASR-LANE-001.md"
+      ]
+    },
+    "ADJUDIC-LEXEME-SIBLINGS-24-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "running 2026-12-22 (board t_33eb4bcb): 24-row batch frozen at HEAD (delta: none), per-row verdicts + forms landing in progress",
+      "evidence": [
+        "state/evidence/ADJUDIC-LEXEME-SIBLINGS-24-001/batch-frozen.json"
       ]
     }
   },
