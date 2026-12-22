@@ -73,3 +73,28 @@ for the session-reset/switchLearning monolith class or a ladder-closed record.
    list (T2 destructure prologue, T3 detectInvoke local) is in the proof runner.
 4. Gates per above; then ledger close (task-state done + notes close record +
    append gates.log) and kanban complete naming the shas.
+
+## Close record (2026-12-21, board t_43be8b79)
+
+SHIPPED as a proven move. Ledger open 1a2f6c03, code c22487a2, base 36b1cabe.
+
+- `apps/desktop/src/app/profile-restore-slice.ts` (86 lines):
+  useProfileRestoreSlice — deps exactly {setSettingsError, setProfiles}; owns
+  the restorePath/restoreChecked/restoreOutcome trio + the two runner bodies
+  (profileRestorePreview/profileRestoreConfirm).
+- App.tsx: -3 useStates (138→135), settingsWiringDeps 36→32 entries, JSX
+  rewired to the slice; settings-wiring.tsx 239→199 (keeps prime/export/
+  delete/switch; SettingsWiringDeps 22 own→18 own).
+- Proof: verify_pure_move_d.py 1a2f6c03 → 22/22 exit 0 at the tree and at the
+  commit; negative controls ×2 (moved-body mutation, owned-state mutation)
+  both exit 1 on the right check. Full gates green at the committed tree
+  (tsc 0; vitest 88/785 — base totals measured identical in a detached
+  worktree; eslint --max-warnings 0; prettier). Zero test files touched; the
+  export-restore journey drives both moved runners live. Full record:
+  state/evidence/SPLIT-REACT-SURFACES-001-D/gates.log Sections 3-6.
+- The rest of the banked residual (export/delete/switch + settingsSwitchArmed)
+  closed as measured exhaustion per the card's honest-close clause — census +
+  per-family rulings in gates.log Section 2. NEXT ACTION IS THE PLANNER'S, not
+  a worker promise: a decomposition card for the session-reset/switchLearning
+  monolith class, or a ladder-closed record for the settings-wiring surface.
+

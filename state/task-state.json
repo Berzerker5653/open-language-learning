@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-21",
-  "active_task": "SPLIT-REACT-SURFACES-001-D",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5857,10 +5857,17 @@
       ]
     },
     "SPLIT-REACT-SURFACES-001-D": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-21",
-      "notes": "OPEN 2026-12-21 (board t_43be8b79). Decision-then-execute card on the 001-C banked settings-wiring residual. Measurement banked at base 36b1cabe BEFORE the decision (state/evidence/SPLIT-REACT-SURFACES-001-D/gates.log + measure_surface_d.py + measure-d.txt): 36 bundle fields zero-dead, restore-flow reads exactly {restorePath, restoreChecked, setRestoreChecked, setRestoreOutcome} + setSettingsError + setProfiles + inv. DECISION: clean move = useProfileRestoreSlice (app/profile-restore-slice.ts, deps 2, owns the 3 restore useStates + the two restore runner bodies); export/delete/switch + settingsSwitchArmed classified measured-exhaustion for this card (full census in gates.log Section 2; next action = planner decision). Contract: state/notes/SPLIT-REACT-SURFACES-001-D.md."
+      "notes": "OPEN 2026-12-21 (board t_43be8b79). Decision-then-execute card on the 001-C banked settings-wiring residual. Measurement banked at base 36b1cabe BEFORE the decision (state/evidence/SPLIT-REACT-SURFACES-001-D/gates.log + measure_surface_d.py + measure-d.txt): 36 bundle fields zero-dead, restore-flow reads exactly {restorePath, restoreChecked, setRestoreChecked, setRestoreOutcome} + setSettingsError + setProfiles + inv. DECISION: clean move = useProfileRestoreSlice (app/profile-restore-slice.ts, deps 2, owns the 3 restore useStates + the two restore runner bodies); export/delete/switch + settingsSwitchArmed classified measured-exhaustion for this card (full census in gates.log Section 2; next action = planner decision). Contract: state/notes/SPLIT-REACT-SURFACES-001-D.md. | CLOSED 2026-12-21 (board t_43be8b79): shipped as a PROVEN MOVE. Ledger open 1a2f6c03, code c22487a2, base 36b1cabe. New app/profile-restore-slice.ts: useProfileRestoreSlice (deps exactly 2 = setSettingsError+setProfiles, detectInvoke local) OWNS the restorePath/restoreChecked/restoreOutcome trio (3 useStates moved verbatim with the R06 comments) + profileRestorePreview/profileRestoreConfirm bodies (verbatim under T-H/T-1/T-2/T-I). App.tsx useState 138->135, settingsWiringDeps 36->32 (zero-dead measured), settings-wiring.tsx 239->200 (keeps prime/export/delete/switch). Proof verify_pure_move_d.py 22/22 exit 0 at tree AND commit; NEGATIVE CONTROLS x2 exit 1 (body mutation -> B fail; useState mutation -> A2 fail). Gates at committed tree: tsc 0, vitest 88 files/785 tests (= measured base totals in a detached worktree, zero regressions), eslint --max-warnings 0, prettier clean. Zero test/journey/fixture files touched; journeys/export-restore.journey.tsx drives both moved runners live. export/delete/switch + settingsSwitchArmed closed as MEASURED EXHAUSTION (ownership census gates.log Section 2) - next action = planner decision (decomposition card or ladder-closed record), not a worker promise.",
+      "evidence": [
+        "state/evidence/SPLIT-REACT-SURFACES-001-D/gates.log",
+        "state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py",
+        "state/evidence/SPLIT-REACT-SURFACES-001-D/measure_surface_d.py",
+        "state/evidence/SPLIT-REACT-SURFACES-001-D/measure-d.txt",
+        "state/notes/SPLIT-REACT-SURFACES-001-D.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

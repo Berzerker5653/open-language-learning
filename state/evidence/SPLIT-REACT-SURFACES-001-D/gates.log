@@ -116,3 +116,74 @@ card if the planner elects to re-open that boundary), settingsSwitchArmed
 (state + 3 JSX writers, its only runner is the session-reset-dominated
 switch — no cohesive family leaves). The next action for those is a PLANNER
 decision (ladder-closed or decomposition card), not a worker promise.
+
+## Section 3 — GATES at the code commit c22487a2 (tree state, no pipes on exit codes)
+
+- `npx tsc --noEmit` (apps/desktop) → exit 0.
+- `npx vitest run` (apps/desktop, full) → 88 files / 785 tests passed.
+  BASE TOTALS MEASURED (not inferred): the same battery in a detached scratch
+  worktree at base 1a2f6c03 also reports 88/785 — zero regressions, identical
+  totals.
+- `npx eslint --max-warnings 0` on src/App.tsx, src/app/settings-wiring.tsx,
+  src/app/profile-restore-slice.ts → exit 0.
+- `npx prettier --check` on the same three → "All matched files use Prettier
+  code style!" (one in-run deviation: removing the 2 dead type imports left a
+  3-member multi-line import; prettier demanded the one-line form, applied —
+  formatting-only, zero semantic effect).
+
+## Section 4 — PROOF + NEGATIVE CONTROLS
+
+Proof runner: state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py
+<base>; 22 checks (declared transforms T-H header rewrite, T-1 detectInvoke
+prologue, T-2 deps.-prefix strip, T-I indent+2). Run at base 1a2f6c03 against
+the working tree: ALL CHECKS PASS, exit 0. Re-run after committing the code
+(same base): ALL CHECKS PASS, exit 0.
+
+NEGATIVE CONTROLS (scratch worktree .wa-d-neg at HEAD, LTS_PROOF_ROOT override;
+worktree removed after):
+1. Behavior-changing mutation of ONE moved line in profileRestorePreview
+   (profile_import_preview mode "new" -> "copy") → FAIL
+   "B profileRestorePreview: body byte-identical under T-H/T-1/T-2/T-I",
+   1 FAILED / 22, exit 1.
+2. Mutation of one OWNED-STATE line (restorePath useState("") -> useState(" "))
+   → FAIL "A2 block is byte-identical inside the slice", exit 1.
+The proof can fail; it fails on exactly the mutated class.
+
+## Section 5 — TEST-TREE SWEEP + COVERAGE HONESTY
+
+- Sweep: `git diff --name-only 1a2f6c03..HEAD` contains ZERO test/journey/
+  fixture files — no test weakened, none needed re-pinning (the Settings
+  component's props are unchanged; settings.test.tsx passes them directly).
+  grep for the removed export names (runRestorePreview/runRestoreConfirm):
+  zero hits tree-wide including tools/. .journeys/ per the card body does not
+  exist in this repo; the journey tree is src/journeys/ — swept.
+- Coverage: journeys/export-restore.journey.tsx drives the moved surface LIVE
+  (mountApp real App + fake engine: Export profile data -> settings-restore-
+  path type -> settings-restore-check -> preview counts -> settings-restore-
+  confirm with exact invoke-args assertions {path, mode:"new"} + a
+  never-non-"new" filter -> switch profile -> resume -> plan-statement text
+  equality -> lesson entry). BOTH moved runners are journey-covered; the
+  journey passed at the moved tree with zero edits.
+- profile_delete (NOT moved by this card): no journey drives it (the harness
+  has no profile_delete case; settings.test.tsx pins the deleteArmed component
+  props only). Recorded per the 003O/003P precedent: nothing newly uncovered
+  ships — the delete body moved zero lines.
+- The proof + tsc rest on: byte-identity (A/B/C/D/E/F), the untouched oracle
+  set (G), tsc for the interface/bundle type graph, the journey for the moved
+  behavior, and the full-suite base-total equality for everything else.
+
+## Section 6 — LADDER RESULT + CLOSE
+
+- Shipped: code c22487a2 (ledger open 1a2f6c03; base 36b1cabe).
+- Trajectory: App.tsx 3,071 lines -> 3,071 (net: -3 useStates, -11 App lines,
+  +19 documented slice site); App useState declarations 138 -> 135;
+  SettingsWiringDeps 22 own / 36 total -> 18 own / 32 total;
+  settings-wiring.tsx 239 -> 199 lines; new profile-restore-slice.ts 86 lines
+  (deps 2 — the narrowest slice on the ladder, measured).
+- Remaining residual (planner decision, 003P next-action clause, unchanged
+  from Section 2): export/delete/switch runners + settingsSwitchArmed — the
+  session-reset family is App-core state; next step is a decomposition card
+  or a ladder-closed record, NOT a worker move.
+- No SIM entry: pure product code under apps/ (no harness/config/skills edit).
+- validate_handoff --require-explicit-ledger-records at the ledger close
+  commit: see ledger commit message for the recorded exit.
