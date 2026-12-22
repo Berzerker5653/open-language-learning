@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# REPROV-BOSGAME-ASR-LANE-001 (2026-12-22) — mechanical runbook for the
+# BOSGAME ~/lts-qa CPU ASR lane (the runner for the repo gate scripts/qa-asr.py).
+#
+# WHAT THE LANE IS: the BOSGAME box (ssh alias `bosgame`, user aih, Arch) is a
+# quiet 32-thread CPU machine that runs whisper.cpp over pack clips so the
+# qa-asr audio gate can certify pack audio without competing with the GamingPC
+# engine. The lane died once (Arch reinstall ~2026-12-07) and was rebuilt
+# 2026-12-14 (state/notes/ASR-LANE-REPROVISION-BOSGAME-001.md). This script
+# re-derives + verifies that rebuild mechanically, so the next wipe costs one
+# run of this file instead of one investigation card.
+#
+# DERIVED REQUIREMENTS (measured 2026-12-22 against the LIVE scripts/qa-asr.py,
+# not memory — re-measure if the gate script grows imports/binaries):
+#   1. Box safety   production Minecraft shares this box (owner rule). HARD GATE
+#                   before ANY compute: ~/mc-occupied absent or 0. PITFALL found
+#                   2026-12-22: post-Arch-reinstall mc-guard.timer is INACTIVE
+#                   and the flag file is never written, so the script ALSO
+#                   requires zero live java/minecraft processes.
+#   2. Python       system python3 (3.14) + venv ~/lts-qa/.venv. The only
+#                   non-stdlib import is pykakasi (ja kana fold + homograph
+#                   rescue; ru-only runs tolerate its absence). PINNED freeze:
+#                   pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2
+#   3. espeak-ng    binary on PATH (ru_phon IPA fold): Arch package espeak-ng
+#                   (measured 1.52.0-1). Needs sudo -> the script reports it,
+#                   the owner installs: `sudo pacman -S --noconfirm espeak-ng`
+#   4. whisper.cpp  ~/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli.
+#                   Shipped as an rsync of the GamingPC build; its RPATH points
+#                   at /home/hunter/... so callers MUST go through the gate
+#                   wrapper (next line) — bare whisper-cli fails with
+#                   "libwhisper.so.1 => not found".
+#   5. gate wrapper ~/lts-qa/whisper-gate.sh exports LD_LIBRARY_PATH to the
+#                   local build dir and forces CPU with -ng. --provision
+#                   regenerates it byte-exact (never hand-edit).
+#   6. models       ~/.cache/lts-bench/ggml-large-v3-turbo.bin (THE gate model;
+#                   sha256 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69)
+#                   optional reference model ggml-large-v3.bin
+#                   (sha256 64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2).
+#                   Sources live at the same paths on GamingPC — rsync beats HF.
+#   7. gate script  ~/lts-qa/scripts/qa-asr.py md5-IDENTICAL to repo HEAD
+#                   (md5 gate fails closed: a stale campaign copy silently
+#                   re-fails good audio — see lts-pack-audio-qa lessons).
+#   8. jmdict       qa-asr.py resolves tmp/jmdict/jmdict-eng-3.6.2.json
+#                   RELATIVE TO ITSELF (__file__/../..), so for the lane copy it
+#                   must sit at ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json
+#                   (md5 a1a8261c29517738d39d71bdf9012d38; jmdict-simplified
+#                   3.6.2 jmdict-eng; same file also kept at <clone>/tmp/jmdict/).
+#   9. staging      per-lane dir ~/lts-qa/lts-<lane>/ holding ids.txt + out
+#                   .jsonl + a mini-pack languages/<pack>/{media/manifest.jsonl,
+#                   media/*.wav}; rsync pack sources with EXPLICIT per-source
+#                   destinations (a multi-source rsync into one dir flattens).
+#
+# USAGE (run from the repo root on GamingPC):
+#   scripts/provision-asr-lane-bosgame.sh              # --check: PASS/FAIL per requirement
+#   scripts/provision-asr-lane-bosgame.sh --provision  # regenerate/install what --check misses
+#   scripts/provision-asr-lane-bosgame.sh --smoke      # 4-clip end-to-end gate run (prints checked=/ratios)
+set -uo pipefail
+
+BOX=${ASR_LANE_BOX:-bosgame}
+TURBO_SHA=1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
+JMDICT_MD5=a1a8261c29517738d39d71bdf9012d38
+MODE=${1:---check}
+
+remote_check() {
+ssh "$BOX" bash -s <<'REMOTE_EOF'
+S=0
+f(){ echo "FAIL: $1"; S=1; }
+p(){ echo "PASS: $1"; }
+occ=$(cat "$HOME/mc-occupied" 2>/dev/null || true)
+if [ -n "$occ" ] && [ "$occ" != 0 ]; then f "MC busy: mc-occupied=$occ - NO compute allowed"; else p "mc-occupied free (empty/0)"; fi
+if systemctl --user is-active --quiet mc-guard.timer 2>/dev/null; then p "mc-guard.timer active"; else echo "WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate"; fi
+if pgrep -f 'minecraft' >/dev/null 2>&1; then f "live minecraft process - NO compute allowed"; else p "no minecraft process"; fi
+[ -x "$HOME/lts-qa/.venv/bin/python" ] && p "venv ~/lts-qa/.venv exists" || f "venv ~/lts-qa/.venv missing"
+"$HOME/lts-qa/.venv/bin/python" -c 'import pykakasi' 2>/dev/null && p "venv imports pykakasi" || f "venv cannot import pykakasi"
+command -v espeak-ng >/dev/null && p "espeak-ng on PATH" || f "espeak-ng missing (sudo pacman -S espeak-ng)"
+WB="$HOME/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli"
+[ -x "$WB" ] && p "whisper-cli build present" || f "whisper-cli build missing at $WB"
+[ -x "$HOME/lts-qa/whisper-gate.sh" ] && p "whisper-gate.sh present" || f "whisper-gate.sh missing"
+if [ -x "$WB" ]; then LD_LIBRARY_PATH="$HOME/.cache/lts-bench/whisper.cpp/build/bin" ldd "$WB" 2>/dev/null | grep -q 'not found' && f "whisper-cli has missing libs even with LD_LIBRARY_PATH" || p "whisper-cli resolves libs via wrapper LD_LIBRARY_PATH"; fi
+[ -f "$HOME/.cache/lts-bench/ggml-large-v3-turbo.bin" ] && p "model ggml-large-v3-turbo.bin present" || f "model ggml-large-v3-turbo.bin missing"
+[ -f "$HOME/lts-qa/scripts/qa-asr.py" ] && p "lane gate script present" || f "lane gate script missing"
+[ -f "$HOME/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json" ] && p "jmdict at lane tmp (qa-asr.py __file__-relative)" || f "jmdict missing at ~/lts-qa/tmp/jmdict/ (ja runs CHECK-ERROR)"
+exit $S
+REMOTE_EOF
+}
+
+provision() {
+  echo "== provisioning lane on $BOX (idempotent) =="
+  # 3. espeak-ng: report-only (sudo is owner domain)
+  ssh "$BOX" 'command -v espeak-ng >/dev/null || echo "OWNER ACTION: sudo pacman -S --noconfirm espeak-ng"'
+  # 4. whisper.cpp build (rsync from this machine — RPATH requires the wrapper anyway)
+  if ! ssh "$BOX" 'test -x ~/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli'; then
+    echo "-- rsyncing whisper.cpp build"
+    rsync -a ~/.cache/lts-bench/whisper.cpp/build "$BOX:.cache/lts-bench/whisper.cpp/"
+  fi
+  # 5. gate wrapper, byte-exact (measured on the working lane 2026-12-22)
+  ssh "$BOX" bash -s <<'WEOF'
+mkdir -p ~/lts-qa/scripts ~/lts-qa/tmp/jmdict
+cat > ~/lts-qa/whisper-gate.sh <<'GEOF'
+#!/bin/bash
+# CPU-pinned whisper-cli for the LTS ASR lane (BOSGAME, rebuilt 2026-12-14).
+# The build was rsynced from GamingPC; its RPATH points at /home/hunter/...,
+# so LD_LIBRARY_PATH must name the local build dir. -ng forces CPU.
+export LD_LIBRARY_PATH="/home/aih/.cache/lts-bench/whisper.cpp/build/bin:"
+exec "/home/aih/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli" -ng "$@"
+GEOF
+chmod +x ~/lts-qa/whisper-gate.sh
+WEOF
+  # 6. models (source: this machine's cache at the same path)
+  for m in ggml-large-v3-turbo.bin; do
+    ssh "$BOX" "test -f ~/.cache/lts-bench/$m" || { echo "-- rsyncing $m (~1.6 GB)"; rsync -a --info=progress2 ~/.cache/lts-bench/$m "$BOX:.cache/lts-bench/"; }
+  done
+  # 7. lane gate script from THIS repo checkout
+  echo "-- syncing repo scripts/qa-asr.py -> lane (md5 gate)"
+  rsync -a scripts/qa-asr.py "$BOX:lts-qa/scripts/"
+  # 8. jmdict: prefer local repo copy, else jmdict-simplified 3.6.2 release zip
+  if ! ssh "$BOX" "test -f ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json"; then
+    if [ -f tmp/jmdict/jmdict-eng-3.6.2.json ]; then
+      echo "-- rsyncing local jmdict"; rsync -a tmp/jmdict/jmdict-eng-3.6.2.json "$BOX:lts-qa/tmp/jmdict/"
+    else
+      echo "-- downloading jmdict 3.6.2 jmdict-eng"
+      ssh "$BOX" bash -s <<'JEOF'
+cd /tmp && curl -sLO https://github.com/scriptin/jmdict-simplified/releases/download/jmdict/3.6.2/jmdict-eng-3.6.2.json.zip \
+  && unzip -o jmdict-eng-3.6.2.json.zip -d ~/lts-qa/tmp/jmdict/ && rm jmdict-eng-3.6.2.json.zip
+JEOF
+    fi
+  fi
+  md5=$(ssh "$BOX" 'md5sum ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json 2>/dev/null | cut -d" " -f1')
+  [ "$md5" = "$JMDICT_MD5" ] && echo "PASS: jmdict md5" || echo "FAIL: jmdict md5 ($md5 != $JMDICT_MD5)"
+  sha=$(ssh "$BOX" 'sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin 2>/dev/null | cut -d" " -f1')
+  [ "$sha" = "$TURBO_SHA" ] && echo "PASS: turbo model sha256" || echo "FAIL: turbo model sha256 ($sha != $TURBO_SHA)"
+  qmd5_local=$(md5sum scripts/qa-asr.py | cut -d" " -f1)
+  qmd5_box=$(ssh "$BOX" 'md5sum ~/lts-qa/scripts/qa-asr.py | cut -d" " -f1')
+  [ "$qmd5_local" = "$qmd5_box" ] && echo "PASS: qa-asr.py md5 gate ($qmd5_local)" || { echo "FAIL: qa-asr.py md5 gate local=$qmd5_local box=$qmd5_box"; exit 1; }
+}
+
+smoke() {
+  echo "== 4-clip end-to-end smoke against the live gate =="
+  STAGE=$(mktemp -d "${TMPDIR:-/tmp}/asr-smoke-XXXXXX")
+  python3 - "$STAGE" <<'PEOF'
+import json, shutil, sys
+from pathlib import Path
+stage = Path(sys.argv[1]); (stage / "media").mkdir()
+rows = [json.loads(l) for l in open("languages/ru-RU/media/manifest.jsonl", encoding="utf-8") if l.strip()]
+live = lambda r: Path("languages/ru-RU") / r["file"]
+lex = sorted((r for r in rows if r["id"].startswith("ru.lex.") and r["seconds"] <= 0.9 and live(r).exists()), key=lambda r: (r["seconds"], r["id"]))[:3]
+sent = sorted((r for r in rows if r["id"].startswith("ru.sent.") and 2.0 <= r["seconds"] <= 6.0 and live(r).exists()), key=lambda r: r["id"])[:1]
+picked = lex + sent
+assert len(picked) == 4, f"expected 4 clips, got {len(picked)} - media dir too sparse?"
+with (stage / "media" / "manifest.jsonl").open("w", encoding="utf-8") as mf:
+    for r in picked:
+        shutil.copy2(live(r), stage / "media" / Path(r["file"]).name)
+        mf.write(json.dumps(r, ensure_ascii=False) + "\n")
+(stage / "ids.txt").write_text("".join(r["id"] + "\n" for r in picked), encoding="utf-8")
+print("staged:", *[r["id"] for r in picked], sep="\n  ")
+PEOF
+  [ $? -eq 0 ] || { echo "FAIL: staging"; exit 1; }
+  LANE=lane-smoke-$(date +%Y%m%d-%H%M%S)
+  rsync -a "$STAGE/" "$BOX:lts-qa/$LANE/"
+  ssh "$BOX" "cd ~/lts-qa && .venv/bin/python scripts/qa-asr.py --pack ~/lts-qa/$LANE --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper ~/lts-qa/whisper-gate.sh --lang ru --workers 4 --ids ~/lts-qa/$LANE/ids.txt --out ~/lts-qa/$LANE/smoke.jsonl; rc=\$?; echo SMOKE_RC=\$rc; cat ~/lts-qa/$LANE/smoke.jsonl; exit \$rc"
+  rc=$?
+  rm -rf "$STAGE"
+  return $rc
+}
+
+case "$MODE" in
+  --check)     remote_check ;;
+  --provision) provision && remote_check ;;
+  --smoke)     smoke ;;
+  *) echo "usage: $0 [--check|--provision|--smoke]"; exit 2 ;;
+esac
