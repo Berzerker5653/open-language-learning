@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u150
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru6-ws01-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup6.ws01.grafik
+  - ru.lex.sup6.ws01.smena
+  - ru.lex.sup6.ws01.stazhirovka
+  - ru.lex.sup6.ws01.pererabotka
+  - ru.lex.sup6.ws01.poruchenie
+  - ru.lex.sup6.ws01.oklad
+  - ru.lex.sup6.ws01.premiya
+  - ru.lex.sup6.ws01.rabotnik
+  - ru.lex.sup6.ws01.pereryv
+  - ru.lex.sup6.ws01.nastavnik
+  - ru.lex.sup6.ws01.uvolnenie
+  - ru.lex.sup6.ws01.vakansiya
+  - ru.lex.sup6.ws01.trudoustroystvo
+  - ru.lex.sup6.ws01.sobesedovanie
+  - ru.sent.sup6.ws01.01
+  - ru.sent.sup6.ws01.02
+  - ru.sent.sup6.ws01.03
+  - ru.sent.sup6.ws01.04
+  - ru.sent.sup6.ws01.05
+  - ru.sent.sup6.ws01.06
 generation_contract:
   allowed_vocab:
   - ru.lex.workstudy.obyazannost
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u150
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup6.ws01.grafik
+  - ru.lex.sup6.ws01.smena
+  - ru.lex.sup6.ws01.stazhirovka
+  - ru.lex.sup6.ws01.pererabotka
+  - ru.lex.sup6.ws01.poruchenie
+  - ru.lex.sup6.ws01.oklad
+  - ru.lex.sup6.ws01.premiya
+  - ru.lex.sup6.ws01.rabotnik
+  - ru.lex.sup6.ws01.pereryv
+  - ru.lex.sup6.ws01.nastavnik
+  - ru.lex.sup6.ws01.uvolnenie
+  - ru.lex.sup6.ws01.vakansiya
+  - ru.lex.sup6.ws01.trudoustroystvo
+  - ru.lex.sup6.ws01.sobesedovanie
+  - ru.sent.sup6.ws01.01
+  - ru.sent.sup6.ws01.02
+  - ru.sent.sup6.ws01.03
+  - ru.sent.sup6.ws01.04
+  - ru.sent.sup6.ws01.05
+  - ru.sent.sup6.ws01.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

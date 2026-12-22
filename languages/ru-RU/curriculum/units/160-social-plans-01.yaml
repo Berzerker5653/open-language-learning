@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u160
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru6-sp01-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup6.sp01.otkrytka
+  - ru.lex.sup6.sp01.naryad
+  - ru.lex.sup6.sp01.imeninnik
+  - ru.lex.sup6.sp01.khozyain
+  - ru.lex.sup6.sp01.gostinets
+  - ru.lex.sup6.sp01.servirovka
+  - ru.lex.sup6.sp01.vezhlivost
+  - ru.lex.sup6.sp01.torzhestvo
+  - ru.lex.sup6.sp01.tanets
+  - ru.lex.sup6.sp01.vesele
+  - ru.lex.sup6.sp01.vaza
+  - ru.lex.sup6.sp01.svecha
+  - ru.lex.sup6.sp01.pribor
+  - ru.lex.sup6.sp01.dobavka
+  - ru.sent.sup6.sp01.01
+  - ru.sent.sup6.sp01.02
+  - ru.sent.sup6.sp01.03
+  - ru.sent.sup6.sp01.04
+  - ru.sent.sup6.sp01.05
+  - ru.sent.sup6.sp01.06
 generation_contract:
   allowed_vocab:
   - ru.lex.socialplans.priglashenie
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u160
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup6.sp01.otkrytka
+  - ru.lex.sup6.sp01.naryad
+  - ru.lex.sup6.sp01.imeninnik
+  - ru.lex.sup6.sp01.khozyain
+  - ru.lex.sup6.sp01.gostinets
+  - ru.lex.sup6.sp01.servirovka
+  - ru.lex.sup6.sp01.vezhlivost
+  - ru.lex.sup6.sp01.torzhestvo
+  - ru.lex.sup6.sp01.tanets
+  - ru.lex.sup6.sp01.vesele
+  - ru.lex.sup6.sp01.vaza
+  - ru.lex.sup6.sp01.svecha
+  - ru.lex.sup6.sp01.pribor
+  - ru.lex.sup6.sp01.dobavka
+  - ru.sent.sup6.sp01.01
+  - ru.sent.sup6.sp01.02
+  - ru.sent.sup6.sp01.03
+  - ru.sent.sup6.sp01.04
+  - ru.sent.sup6.sp01.05
+  - ru.sent.sup6.sp01.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

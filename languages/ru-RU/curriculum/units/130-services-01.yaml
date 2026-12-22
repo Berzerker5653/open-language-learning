@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u130
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru6-sv01-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup6.sv01.oplata
+  - ru.lex.sup6.sv01.lotok
+  - ru.lex.sup6.sv01.korobka
+  - ru.lex.sup6.sv01.udostoverenie
+  - ru.lex.sup6.sv01.tarif
+  - ru.lex.sup6.sv01.vitrina
+  - ru.lex.sup6.sv01.obsluzhivanie
+  - ru.lex.sup6.sv01.nalog
+  - ru.lex.sup6.sv01.primerka
+  - ru.lex.sup6.sv01.oformlenie
+  - ru.lex.sup6.sv01.zapolnenie
+  - ru.lex.sup6.sv01.prinyatie
+  - ru.lex.sup6.sv01.inventar
+  - ru.lex.sup6.sv01.tovarnyy
+  - ru.sent.sup6.sv01.01
+  - ru.sent.sup6.sv01.02
+  - ru.sent.sup6.sv01.03
+  - ru.sent.sup6.sv01.04
+  - ru.sent.sup6.sv01.05
+  - ru.sent.sup6.sv01.06
 generation_contract:
   allowed_vocab:
   - ru.lex.services.usluga
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u130
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup6.sv01.oplata
+  - ru.lex.sup6.sv01.lotok
+  - ru.lex.sup6.sv01.korobka
+  - ru.lex.sup6.sv01.udostoverenie
+  - ru.lex.sup6.sv01.tarif
+  - ru.lex.sup6.sv01.vitrina
+  - ru.lex.sup6.sv01.obsluzhivanie
+  - ru.lex.sup6.sv01.nalog
+  - ru.lex.sup6.sv01.primerka
+  - ru.lex.sup6.sv01.oformlenie
+  - ru.lex.sup6.sv01.zapolnenie
+  - ru.lex.sup6.sv01.prinyatie
+  - ru.lex.sup6.sv01.inventar
+  - ru.lex.sup6.sv01.tovarnyy
+  - ru.sent.sup6.sv01.01
+  - ru.sent.sup6.sv01.02
+  - ru.sent.sup6.sv01.03
+  - ru.sent.sup6.sv01.04
+  - ru.sent.sup6.sv01.05
+  - ru.sent.sup6.sv01.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

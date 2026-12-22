@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u190
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru6-ps01-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup6.ps01.treshchina
+  - ru.lex.sup6.ps01.zamena
+  - ru.lex.sup6.ps01.neudobstvo
+  - ru.lex.sup6.ps01.defekt
+  - ru.lex.sup6.ps01.zatrudnenie
+  - ru.lex.sup6.ps01.promedlenie
+  - ru.lex.sup6.ps01.protechka
+  - ru.lex.sup6.ps01.zasor
+  - ru.lex.sup6.ps01.ustranenie
+  - ru.lex.sup6.ps01.rzhavchina
+  - ru.lex.sup6.ps01.korroziya
+  - ru.lex.sup6.ps01.iznos
+  - ru.lex.sup6.ps01.povrezhdenie
+  - ru.lex.sup6.ps01.nebrezhnost
+  - ru.sent.sup6.ps01.01
+  - ru.sent.sup6.ps01.02
+  - ru.sent.sup6.ps01.03
+  - ru.sent.sup6.ps01.04
+  - ru.sent.sup6.ps01.05
+  - ru.sent.sup6.ps01.06
 generation_contract:
   allowed_vocab:
   - ru.lex.problems.problema
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u190
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup6.ps01.treshchina
+  - ru.lex.sup6.ps01.zamena
+  - ru.lex.sup6.ps01.neudobstvo
+  - ru.lex.sup6.ps01.defekt
+  - ru.lex.sup6.ps01.zatrudnenie
+  - ru.lex.sup6.ps01.promedlenie
+  - ru.lex.sup6.ps01.protechka
+  - ru.lex.sup6.ps01.zasor
+  - ru.lex.sup6.ps01.ustranenie
+  - ru.lex.sup6.ps01.rzhavchina
+  - ru.lex.sup6.ps01.korroziya
+  - ru.lex.sup6.ps01.iznos
+  - ru.lex.sup6.ps01.povrezhdenie
+  - ru.lex.sup6.ps01.nebrezhnost
+  - ru.sent.sup6.ps01.01
+  - ru.sent.sup6.ps01.02
+  - ru.sent.sup6.ps01.03
+  - ru.sent.sup6.ps01.04
+  - ru.sent.sup6.ps01.05
+  - ru.sent.sup6.ps01.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

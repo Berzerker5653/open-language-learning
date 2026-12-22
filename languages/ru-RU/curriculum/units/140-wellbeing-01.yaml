@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u140
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru6-wb01-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup6.wb01.oznob
+  - ru.lex.sup6.wb01.slabost
+  - ru.lex.sup6.wb01.toshnota
+  - ru.lex.sup6.wb01.golovokruzhenie
+  - ru.lex.sup6.wb01.potlivost
+  - ru.lex.sup6.wb01.davlenie
+  - ru.lex.sup6.wb01.privkus
+  - ru.lex.sup6.wb01.lomota
+  - ru.lex.sup6.wb01.osiplost
+  - ru.lex.sup6.wb01.vospalenie
+  - ru.lex.sup6.wb01.vyalost
+  - ru.lex.sup6.wb01.razbitost
+  - ru.lex.sup6.wb01.pokrasnenie
+  - ru.lex.sup6.wb01.zhzhenie
+  - ru.sent.sup6.wb01.01
+  - ru.sent.sup6.wb01.02
+  - ru.sent.sup6.wb01.03
+  - ru.sent.sup6.wb01.04
+  - ru.sent.sup6.wb01.05
+  - ru.sent.sup6.wb01.06
 generation_contract:
   allowed_vocab:
   - ru.lex.wellbeing.bol
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u140
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup6.wb01.oznob
+  - ru.lex.sup6.wb01.slabost
+  - ru.lex.sup6.wb01.toshnota
+  - ru.lex.sup6.wb01.golovokruzhenie
+  - ru.lex.sup6.wb01.potlivost
+  - ru.lex.sup6.wb01.davlenie
+  - ru.lex.sup6.wb01.privkus
+  - ru.lex.sup6.wb01.lomota
+  - ru.lex.sup6.wb01.osiplost
+  - ru.lex.sup6.wb01.vospalenie
+  - ru.lex.sup6.wb01.vyalost
+  - ru.lex.sup6.wb01.razbitost
+  - ru.lex.sup6.wb01.pokrasnenie
+  - ru.lex.sup6.wb01.zhzhenie
+  - ru.sent.sup6.wb01.01
+  - ru.sent.sup6.wb01.02
+  - ru.sent.sup6.wb01.03
+  - ru.sent.sup6.wb01.04
+  - ru.sent.sup6.wb01.05
+  - ru.sent.sup6.wb01.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

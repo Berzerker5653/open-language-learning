@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u120
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru6-tr01-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup6.tr01.zaderzhka
+  - ru.lex.sup6.tr01.otmena
+  - ru.lex.sup6.tr01.raspechatka
+  - ru.lex.sup6.tr01.elektronnyy
+  - ru.lex.sup6.tr01.predoplata
+  - ru.lex.sup6.tr01.proezd
+  - ru.lex.sup6.tr01.perevozchik
+  - ru.lex.sup6.tr01.spalnyy
+  - ru.lex.sup6.tr01.kassovyy
+  - ru.lex.sup6.tr01.biletnyy
+  - ru.lex.sup6.tr01.firmennyy
+  - ru.lex.sup6.tr01.obshchiy
+  - ru.lex.sup6.tr01.verkhniy
+  - ru.lex.sup6.tr01.dvukhetazhnyy
+  - ru.sent.sup6.tr01.01
+  - ru.sent.sup6.tr01.02
+  - ru.sent.sup6.tr01.03
+  - ru.sent.sup6.tr01.04
+  - ru.sent.sup6.tr01.05
+  - ru.sent.sup6.tr01.06
 generation_contract:
   allowed_vocab:
   - ru.lex.travel.bilety
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u120
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup6.tr01.zaderzhka
+  - ru.lex.sup6.tr01.otmena
+  - ru.lex.sup6.tr01.raspechatka
+  - ru.lex.sup6.tr01.elektronnyy
+  - ru.lex.sup6.tr01.predoplata
+  - ru.lex.sup6.tr01.proezd
+  - ru.lex.sup6.tr01.perevozchik
+  - ru.lex.sup6.tr01.spalnyy
+  - ru.lex.sup6.tr01.kassovyy
+  - ru.lex.sup6.tr01.biletnyy
+  - ru.lex.sup6.tr01.firmennyy
+  - ru.lex.sup6.tr01.obshchiy
+  - ru.lex.sup6.tr01.verkhniy
+  - ru.lex.sup6.tr01.dvukhetazhnyy
+  - ru.sent.sup6.tr01.01
+  - ru.sent.sup6.tr01.02
+  - ru.sent.sup6.tr01.03
+  - ru.sent.sup6.tr01.04
+  - ru.sent.sup6.tr01.05
+  - ru.sent.sup6.tr01.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula

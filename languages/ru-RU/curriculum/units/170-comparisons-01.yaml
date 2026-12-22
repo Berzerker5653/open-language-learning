@@ -43,6 +43,31 @@ activities:
   - ru.sent.a2.u170
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+- id: ru.activity.a2.lexclaim-ru6-cp01-01
+  type: encounter-read
+  modality: reading
+  support_level: 1
+  content_refs:
+  - ru.lex.sup6.cp01.preimushchestvo
+  - ru.lex.sup6.cp01.nedostatok
+  - ru.lex.sup6.cp01.razlichie
+  - ru.lex.sup6.cp01.otlichie
+  - ru.lex.sup6.cp01.skhodstvo
+  - ru.lex.sup6.cp01.glubina
+  - ru.lex.sup6.cp01.shirina
+  - ru.lex.sup6.cp01.dlina
+  - ru.lex.sup6.cp01.tolshchina
+  - ru.lex.sup6.cp01.vysota
+  - ru.lex.sup6.cp01.massa
+  - ru.lex.sup6.cp01.glubokiy
+  - ru.lex.sup6.cp01.blizkiy
+  - ru.lex.sup6.cp01.shirokiy
+  - ru.sent.sup6.cp01.01
+  - ru.sent.sup6.cp01.02
+  - ru.sent.sup6.cp01.03
+  - ru.sent.sup6.cp01.04
+  - ru.sent.sup6.cp01.05
+  - ru.sent.sup6.cp01.06
 generation_contract:
   allowed_vocab:
   - ru.lex.comparisons.bolshe
@@ -53,6 +78,26 @@ generation_contract:
   - ru.sent.a2.u170
   - ru.lex.everyday.eto
   - ru.lex.everyday.dom
+  - ru.lex.sup6.cp01.preimushchestvo
+  - ru.lex.sup6.cp01.nedostatok
+  - ru.lex.sup6.cp01.razlichie
+  - ru.lex.sup6.cp01.otlichie
+  - ru.lex.sup6.cp01.skhodstvo
+  - ru.lex.sup6.cp01.glubina
+  - ru.lex.sup6.cp01.shirina
+  - ru.lex.sup6.cp01.dlina
+  - ru.lex.sup6.cp01.tolshchina
+  - ru.lex.sup6.cp01.vysota
+  - ru.lex.sup6.cp01.massa
+  - ru.lex.sup6.cp01.glubokiy
+  - ru.lex.sup6.cp01.blizkiy
+  - ru.lex.sup6.cp01.shirokiy
+  - ru.sent.sup6.cp01.01
+  - ru.sent.sup6.cp01.02
+  - ru.sent.sup6.cp01.03
+  - ru.sent.sup6.cp01.04
+  - ru.sent.sup6.cp01.05
+  - ru.sent.sup6.cp01.06
   allowed_grammar:
   - ru.grammar.on-ramp.eto-identification
   - ru.grammar.on-ramp.zero-present-copula
