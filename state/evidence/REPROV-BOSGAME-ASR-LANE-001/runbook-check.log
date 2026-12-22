@@ -1,0 +1,12 @@
+PASS: mc-occupied free (empty/0)
+WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+PASS: no minecraft process
+PASS: venv ~/lts-qa/.venv exists
+PASS: venv imports pykakasi
+PASS: espeak-ng on PATH
+PASS: whisper-cli build present
+PASS: whisper-gate.sh present
+PASS: whisper-cli resolves libs via wrapper LD_LIBRARY_PATH
+PASS: model ggml-large-v3-turbo.bin present
+PASS: lane gate script present
+PASS: jmdict at lane tmp (qa-asr.py __file__-relative)

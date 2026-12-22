@@ -1,0 +1,108 @@
+===GATE===
+#!/bin/bash
+# CPU-pinned whisper-cli for the LTS ASR lane (BOSGAME, rebuilt 2026-12-14).
+# The build was rsynced from GamingPC; its RPATH points at /home/hunter/...,
+# so LD_LIBRARY_PATH must name the local build dir. -ng forces CPU.
+export LD_LIBRARY_PATH="/home/aih/.cache/lts-bench/whisper.cpp/build/bin:"
+exec "/home/aih/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli" -ng "$@"
+===WBIN===
+bench
+libggml-base.so
+libggml-base.so.0
+libggml-base.so.0.25.1
+libggml-cpu.so
+libggml-cpu.so.0
+libggml-cpu.so.0.25.1
+libggml.so
+libggml.so.0
+libggml.so.0.25.1
+libparakeet.so
+libparakeet.so.1
+libparakeet.so.1.9.4
+libwhisper.so
+libwhisper.so.1
+libwhisper.so.1.9.4
+main
+parakeet-cli
+parakeet-quantize
+test-common-utf8
+test-parakeet
+test-parakeet-full-diffusion
+test-parakeet-full-gb1
+test-parakeet-full-jfk
+test-vad
+test-vad-full
+test-whisper-buffer-loader
+test-whisper-lang-detect-abort
+test-whisper-zero-samples
+whisper-bench
+whisper-cli
+whisper-quantize
+whisper-server
+whisper-vad-speech-segments
+===LDD===
+	libwhisper.so.1 => not found
+	libggml.so.0 => not found
+	libggml-cpu.so.0 => not found
+	libggml-base.so.0 => not found
+===VENV_CFG===
+home = /usr/bin
+include-system-site-packages = false
+version = 3.14.10
+executable = /usr/bin/python3.14
+command = /usr/bin/python3 -m venv /home/aih/lts-qa/.venv
+Python 3.14.10
+===PYKAKASI===
+pykakasi OK ? /home/aih/lts-qa/.venv/bin/python
+===PIP_FREEZE===
+Deprecated==3.0.1
+jaconv==0.5.0
+pykakasi==2.3.0
+wrapt==2.5.2
+===LTSQA_SCRIPTS===
+total 20
+drwxr-xr-x 1 aih aih    40 Dec 16 19:06 .
+drwxr-xr-x 1 aih aih   162 Dec 16 21:54 ..
+drwxr-xr-x 1 aih aih    44 Dec 16 19:06 __pycache__
+-rwxr-xr-x 1 aih aih 18333 Dec 14 00:55 qa-asr.py
+===QA_ASR_MD5_ON_BOX===
+97effccf0dce9a80902c0b11549dffe9  /home/aih/lts-qa/scripts/qa-asr.py
+97effccf0dce9a80902c0b11549dffe9  /home/aih/LTS/scripts/qa-asr.py
+===JMDICT===
+total 115320
+drwxr-xr-x 1 aih aih        42 Dec 14 19:38 .
+drwxr-xr-x 1 aih aih        12 Dec 14 19:38 ..
+-rw-r--r-- 1 aih aih 118085560 Dec 14 19:38 jmdict-eng-3.6.2.json
+total 0
+drwxr-xr-x 1 aih aih  12 Dec 14 00:55 .
+drwxr-xr-x 1 aih aih 162 Dec 16 21:54 ..
+drwxr-xr-x 1 aih aih  42 Dec 14 00:58 jmdict
+===LTS_CLONE_GIT===
+git-end
+===PACK_MEDIA===
+538
+5953
+   6052 /home/aih/LTS/languages/ru-RU/media/manifest.jsonl
+   5947 /home/aih/LTS/languages/ja-JP/media/manifest.jsonl
+  11999 total
+===M12_LANE===
+asr-ids-ja.smoke.txt
+asr-ids-ja.txt
+asr-ids-ru.pilot.txt
+asr-ids-ru.txt
+asr-ja-full.log
+asr-ja-smoke.jsonl
+asr-ja-smoke.log
+asr-ja.jsonl
+asr-ru-full.log
+asr-ru-pilot.jsonl
+asr-ru-pilot.log
+asr-ru.jsonl
+===MODELS_SHA===
+-rw-r--r-- 1 aih aih 1624555275 Oct 11 15:44 /home/aih/.cache/lts-bench/ggml-large-v3-turbo.bin
+-rw-r--r-- 1 aih aih 3095033483 Dec 16 21:52 /home/aih/.cache/lts-bench/ggml-large-v3.bin
+===DISK===
+/dev/mapper/root  1.9T  462G  1.4T  25% /home
+===MC===
+no_mc_occupied_file
+inactive

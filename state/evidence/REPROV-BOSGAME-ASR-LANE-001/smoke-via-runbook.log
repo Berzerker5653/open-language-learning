@@ -1,0 +1,13 @@
+== 4-clip end-to-end smoke against the live gate ==
+staged:
+  ru.lex.numbers-time.tri
+  ru.lex.pastevents.byl
+  ru.lex.home.more
+  ru.sent.a1.kot-doma.u002
+audit start: 4 rows x 4 workers -> /home/aih/lts-qa/lane-smoke-20261222-074132/smoke.jsonl
+checked=4 passed=4 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+SMOKE_RC=0
+{"id": "ru.lex.pastevents.byl", "status": "ok", "ratio": 1.0, "text": "был", "heard": "Был."}
+{"id": "ru.lex.numbers-time.tri", "status": "ok", "ratio": 0.75, "text": "три", "heard": "3."}
+{"id": "ru.lex.home.more", "status": "ok", "ratio": 1.0, "text": "мо́ре", "heard": "Море."}
+{"id": "ru.sent.a1.kot-doma.u002", "status": "ok", "ratio": 1.0, "text": "Кошка в комнате, на кровати.", "heard": "Кошка в комнате, на кровати."}

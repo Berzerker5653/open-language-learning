@@ -1,0 +1,45 @@
+REPROV-BOSGAME-ASR-LANE-001 gates.log — 2026-12-22 (all commands run on GamingPC from repo root)
+
+[1] LANE-tier gate: bash -n scripts/provision-asr-lane-bosgame.sh
+    -> OK (BASH_N_OK), script chmod +x, committed at scripts/provision-asr-lane-bosgame.sh
+    exit=0
+
+[2] Baseline unittest of the untouched gate test suite (repo venv):
+    .venv/bin/python -m unittest scripts.test_qa_asr -v
+    -> Ran 11 tests in 5.075s / OK
+    exit=0
+
+[3] Runbook self-verification against the LIVE lane:
+    bash scripts/provision-asr-lane-bosgame.sh --check
+    -> 12 PASS + 1 WARN (mc-guard.timer inactive post-Arch; process check is the live gate)
+    exit=0  (see runbook-check.log)
+
+[4] Smoke 1 (curated sup6 batch clips, manual lane invocation):
+    ssh bosgame: ~/lts-qa/.venv/bin/python ~/lts-qa/scripts/qa-asr.py \
+      --pack ~/lts-qa/lane-smoke-20261222 --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin \
+      --whisper ~/lts-qa/whisper-gate.sh --lang ru --workers 4 --ids .../ids.txt --out .../smoke.jsonl
+    -> audit start: 4 rows x 4 workers
+       checked=4 passed=4 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+       SMOKE_RC=0; ratios 1.0 x4 (rows in smoke-curated-sup6.jsonl)
+    exit=0
+
+[5] Smoke 2 (via the runbook --smoke, generalized selection):
+    bash scripts/provision-asr-lane-bosgame.sh --smoke
+    -> checked=4 passed=4 MISMATCH=0 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0 SMOKE_RC=0
+       ratios: был 1.0 / мо́ре 1.0 / sentence 1.0 / три 0.75 (heard "3." digit transcription,
+       legal band >=0.75, not an audio defect)
+       full log: smoke-via-runbook.log
+    exit=0 (PIPE_RC=0)
+
+[6] md5 gates (launch-gate identity):
+    repo HEAD scripts/qa-asr.py         97effccf0dce9a80902c0b11549dffe9
+    bosgame ~/lts-qa/scripts/qa-asr.py  97effccf0dce9a80902c0b11549dffe9  (MATCH)
+    bosgame ~/LTS/scripts/qa-asr.py     97effccf0dce9a80902c0b11549dffe9  (MATCH)
+    jmdict (both lane + clone copies)   a1a8261c29517738d39d71bdf9012d38  (MATCH)
+    ggml-large-v3-turbo.bin sha256      1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69 (GamingPC == bosgame, MATCH)
+    ggml-large-v3.bin sha256            64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2 (bosgame)
+
+[7] Worker-host safety (pre-compute, owner rule):
+    ~/mc-occupied on bosgame: absent; mc-guard.timer: inactive (FINDING - flag file dead
+    post-reinstall, surfaced to owner in the notes); pgrep minecraft/java: no live server.
+    Verdict: box free, compute permitted.
