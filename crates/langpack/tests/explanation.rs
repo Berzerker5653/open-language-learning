@@ -3,7 +3,7 @@
 //! Pins the schema side of docs/PACK_AUTHORING_CONTRACT.md §Explanations:
 //! the field validates in shape on every content type that carries it,
 //! malformed shapes are rejected, and the valid-minimal fixture exercises
-//! it through full-pack validation (see `validate.rs::valid_minimal_is_clean`,
+//! it through full-pack validation (see `validate_schema.rs::valid_minimal_is_clean`,
 //! which runs the fixture in both modes after this card added the field).
 
 use lts_langpack::schema::SchemaSet;
@@ -112,7 +112,7 @@ fn malformed_explanations_are_rejected() {
 #[test]
 fn valid_minimal_fixture_exercises_the_field() {
     // PACK-SPEC-EXPLAIN-001 acceptance: "a minimal fixture pack exercising
-    // explanation fields passes langpack validation". `validate.rs` runs this
+    // explanation fields passes langpack validation". `validate_schema.rs` runs this
     // fixture through full validation in both modes; this pin keeps the
     // fixture from silently losing the field.
     let path = concat!(
