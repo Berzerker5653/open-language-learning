@@ -3,8 +3,8 @@
 //! delete of versioned, checksummed, licensed speech models over the
 //! `models` machinery. Pure move - only the 'pub(crate)' visibility the
 //! module boundary requires was added (4 fn signatures; zero structs,
-//! zero re-wraps: every prefixed line stays under the 100-char max_width
-//! - the slice E/H predicted-empty pattern). lib.rs keeps
+//! zero re-wraps: every prefixed line stays under the 100-char max_width -
+//! the slice E/H predicted-empty pattern). lib.rs keeps
 //! `mod speech_models;` + a pub(crate) re-export so the three
 //! lts_command_table! entries, the serve.rs `crate::install_model_at`
 //! route, and the tests-mod `use super::*` resolve unchanged.
