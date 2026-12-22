@@ -1,0 +1,160 @@
+{"id": "ru.lex.sup6.tr01.proezd", "status": "ok", "ratio": 1.0, "text": "прое́зд", "heard": "проезд."}
+{"id": "ru.lex.sup6.tr01.spalnyy", "status": "ok", "ratio": 1.0, "text": "спа́льный", "heard": "Спальный."}
+{"id": "ru.lex.sup6.tr01.otmena", "status": "ok", "ratio": 1.0, "text": "отме́на", "heard": "Отмена."}
+{"id": "ru.lex.sup6.tr01.zaderzhka", "status": "ok", "ratio": 1.0, "text": "заде́ржка", "heard": "Задержка."}
+{"id": "ru.lex.sup6.tr01.elektronnyy", "status": "ok", "ratio": 1.0, "text": "электро́нный", "heard": "электронный"}
+{"id": "ru.lex.sup6.tr01.predoplata", "status": "ok", "ratio": 1.0, "text": "предопла́та", "heard": "предоплата."}
+{"id": "ru.lex.sup6.tr01.perevozchik", "status": "ok", "ratio": 1.0, "text": "перево́зчик", "heard": "Перевозчик."}
+{"id": "ru.lex.sup6.tr01.raspechatka", "status": "ok", "ratio": 1.0, "text": "распеча́тка", "heard": "распечатка."}
+{"id": "ru.lex.sup6.tr01.kassovyy", "status": "ok", "ratio": 1.0, "text": "ка́ссовый", "heard": "Кассовый."}
+{"id": "ru.lex.sup6.tr01.obshchiy", "status": "ok", "ratio": 1.0, "text": "о́бщий", "heard": "общей."}
+{"id": "ru.lex.sup6.tr01.verkhniy", "status": "ok", "ratio": 1.0, "text": "ве́рхний", "heard": "верхний."}
+{"id": "ru.lex.sup6.tr01.firmennyy", "status": "ok", "ratio": 0.82, "text": "фи́рменный", "heard": "Пирменный."}
+{"id": "ru.lex.sup6.tr01.biletnyy", "status": "ok", "ratio": 1.0, "text": "биле́тный", "heard": "Билетный."}
+{"id": "ru.lex.sup6.tr01.dvukhetazhnyy", "status": "ok", "ratio": 0.95, "text": "двухэта́жный", "heard": "двуэтажный."}
+{"id": "ru.lex.sup6.sv01.lotok", "status": "ok", "ratio": 1.0, "text": "лото́к", "heard": "Лоток."}
+{"id": "ru.lex.sup6.sv01.oplata", "status": "ok", "ratio": 0.83, "text": "опла́та", "heard": "А плата."}
+{"id": "ru.lex.sup6.sv01.korobka", "status": "ok", "ratio": 0.77, "text": "коро́бка", "heard": "Кровка."}
+{"id": "ru.lex.sup6.sv01.udostoverenie", "status": "ok", "ratio": 1.0, "text": "удостовере́ние", "heard": "Удостоверение."}
+{"id": "ru.lex.sup6.sv01.tarif", "status": "ok", "ratio": 1.0, "text": "тари́ф", "heard": "тариф."}
+{"id": "ru.lex.sup6.sv01.vitrina", "status": "ok", "ratio": 1.0, "text": "витри́на", "heard": "Витрина."}
+{"id": "ru.lex.sup6.sv01.obsluzhivanie", "status": "ok", "ratio": 1.0, "text": "обслу́живание", "heard": "Обслуживание."}
+{"id": "ru.lex.sup6.sv01.nalog", "status": "ok", "ratio": 1.0, "text": "нало́г", "heard": "Налог."}
+{"id": "ru.lex.sup6.sv01.primerka", "status": "ok", "ratio": 1.0, "text": "приме́рка", "heard": "Примерка."}
+{"id": "ru.lex.sup6.sv01.oformlenie", "status": "ok", "ratio": 1.0, "text": "оформле́ние", "heard": "оформление."}
+{"id": "ru.lex.sup6.sv01.zapolnenie", "status": "ok", "ratio": 1.0, "text": "заполне́ние", "heard": "заполнение."}
+{"id": "ru.lex.sup6.sv01.prinyatie", "status": "ok", "ratio": 0.92, "text": "приня́тие", "heard": "принятия."}
+{"id": "ru.lex.sup6.sv01.inventar", "status": "ok", "ratio": 1.0, "text": "инвента́рь", "heard": "Инвентарь."}
+{"id": "ru.lex.sup6.wb01.slabost", "status": "ok", "ratio": 1.0, "text": "сла́бость", "heard": "Слабость."}
+{"id": "ru.lex.sup6.sv01.tovarnyy", "status": "ok", "ratio": 1.0, "text": "това́рный", "heard": "товарный."}
+{"id": "ru.lex.sup6.wb01.oznob", "status": "ok", "ratio": 0.8, "text": "озно́б", "heard": "Ознок."}
+{"id": "ru.lex.sup6.wb01.toshnota", "status": "ok", "ratio": 1.0, "text": "тошнота́", "heard": "Тошнота."}
+{"id": "ru.lex.sup6.wb01.golovokruzhenie", "status": "ok", "ratio": 1.0, "text": "головокруже́ние", "heard": "Головокружение."}
+{"id": "ru.lex.sup6.wb01.potlivost", "status": "ok", "ratio": 0.82, "text": "потли́вость", "heard": "Подливость."}
+{"id": "ru.lex.sup6.wb01.privkus", "status": "ok", "ratio": 0.8, "text": "при́вкус", "heard": "Припус."}
+{"id": "ru.lex.sup6.wb01.davlenie", "status": "ok", "ratio": 0.87, "text": "давле́ние", "heard": "давлением."}
+{"id": "ru.lex.sup6.wb01.osiplost", "status": "ok", "ratio": 0.8, "text": "оси́плость", "heard": "оситлость."}
+{"id": "ru.lex.sup6.wb01.vospalenie", "status": "ok", "ratio": 1.0, "text": "воспале́ние", "heard": "воспаление."}
+{"id": "ru.lex.sup6.wb01.vyalost", "status": "ok", "ratio": 1.0, "text": "вя́лость", "heard": "вялость."}
+{"id": "ru.lex.sup6.wb01.razbitost", "status": "ok", "ratio": 1.0, "text": "разби́тость", "heard": "Разбитость."}
+{"id": "ru.lex.sup6.wb01.pokrasnenie", "status": "ok", "ratio": 1.0, "text": "покрасне́ние", "heard": "покраснение."}
+{"id": "ru.lex.sup6.wb01.zhzhenie", "status": "ok", "ratio": 0.77, "text": "жже́ние", "heard": "Жене."}
+{"id": "ru.lex.sup6.ws01.grafik", "status": "ok", "ratio": 1.0, "text": "гра́фик", "heard": "график"}
+{"id": "ru.lex.sup6.ws01.smena", "status": "ok", "ratio": 1.0, "text": "сме́на", "heard": "смена."}
+{"id": "ru.lex.sup6.ws01.stazhirovka", "status": "ok", "ratio": 1.0, "text": "стажиро́вка", "heard": "Стажировка."}
+{"id": "ru.lex.sup6.ws01.poruchenie", "status": "ok", "ratio": 1.0, "text": "поруче́ние", "heard": "поручение."}
+{"id": "ru.lex.sup6.ws01.pererabotka", "status": "ok", "ratio": 1.0, "text": "перерабо́тка", "heard": "Переработка."}
+{"id": "ru.lex.sup6.ws01.oklad", "status": "ok", "ratio": 0.8, "text": "окла́д", "heard": "Аклат."}
+{"id": "ru.lex.sup6.ws01.premiya", "status": "ok", "ratio": 1.0, "text": "пре́мия", "heard": "Премия."}
+{"id": "ru.lex.sup6.ws01.rabotnik", "status": "ok", "ratio": 1.0, "text": "рабо́тник", "heard": "Работник."}
+{"id": "ru.lex.sup6.ws01.pereryv", "status": "ok", "ratio": 1.0, "text": "переры́в", "heard": "Перерыв."}
+{"id": "ru.lex.sup6.ws01.nastavnik", "status": "ok", "ratio": 1.0, "text": "наста́вник", "heard": "Наставник."}
+{"id": "ru.lex.sup6.ws01.trudoustroystvo", "status": "ok", "ratio": 1.0, "text": "трудоустро́йство", "heard": "трудоустройство."}
+{"id": "ru.lex.sup6.ws01.uvolnenie", "status": "ok", "ratio": 0.83, "text": "увольне́ние", "heard": "волнением."}
+{"id": "ru.lex.sup6.ws01.sobesedovanie", "status": "ok", "ratio": 1.0, "text": "собесе́дование", "heard": "Собеседование."}
+{"id": "ru.lex.sup6.ws01.vakansiya", "status": "ok", "ratio": 1.0, "text": "вака́нсия", "heard": "вакансия."}
+{"id": "ru.lex.sup6.sp01.otkrytka", "status": "ok", "ratio": 1.0, "text": "откры́тка", "heard": "Открытка."}
+{"id": "ru.lex.sup6.sp01.naryad", "status": "ok", "ratio": 1.0, "text": "наря́д", "heard": "Наряд."}
+{"id": "ru.lex.sup6.sp01.imeninnik", "status": "ok", "ratio": 1.0, "text": "имени́нник", "heard": "Именинник."}
+{"id": "ru.lex.sup6.sp01.gostinets", "status": "ok", "ratio": 1.0, "text": "гости́нец", "heard": "гостиниц."}
+{"id": "ru.lex.sup6.sp01.khozyain", "status": "ok", "ratio": 1.0, "text": "хозя́ин", "heard": "Хозяин."}
+{"id": "ru.lex.sup6.sp01.servirovka", "status": "ok", "ratio": 1.0, "text": "сервиро́вка", "heard": "Сервировка."}
+{"id": "ru.lex.sup6.sp01.vezhlivost", "status": "ok", "ratio": 1.0, "text": "ве́жливость", "heard": "Вежливость."}
+{"id": "ru.lex.sup6.sp01.torzhestvo", "status": "ok", "ratio": 1.0, "text": "торжество́", "heard": "торжество."}
+{"id": "ru.lex.sup6.sp01.tanets", "status": "ok", "ratio": 1.0, "text": "та́нец", "heard": "Танец."}
+{"id": "ru.lex.sup6.sp01.vesele", "status": "ok", "ratio": 1.0, "text": "весе́лье", "heard": "веселье."}
+{"id": "ru.lex.sup6.sp01.vaza", "status": "ok", "ratio": 1.0, "text": "ва́за", "heard": "Ваза."}
+{"id": "ru.lex.sup6.sp01.svecha", "status": "ok", "ratio": 1.0, "text": "свеча́", "heard": "Свеча."}
+{"id": "ru.lex.sup6.sp01.dobavka", "status": "ok", "ratio": 1.0, "text": "доба́вка", "heard": "Добавка."}
+{"id": "ru.lex.sup6.in01.sborka", "status": "ok", "ratio": 1.0, "text": "сбо́рка", "heard": "Сборка."}
+{"id": "ru.lex.sup6.sp01.pribor", "status": "ok", "ratio": 1.0, "text": "прибо́р", "heard": "Прибор."}
+{"id": "ru.lex.sup6.in01.izmerenie", "status": "ok", "ratio": 0.92, "text": "измере́ние", "heard": "измерения."}
+{"id": "ru.lex.sup6.in01.kreplenie", "status": "ok", "ratio": 0.92, "text": "крепле́ние", "heard": "крепления."}
+{"id": "ru.lex.sup6.in01.razmetka", "status": "ok", "ratio": 1.0, "text": "разме́тка", "heard": "Разметка."}
+{"id": "ru.lex.sup6.in01.derzhatel", "status": "ok", "ratio": 1.0, "text": "держа́тель", "heard": "Держатель."}
+{"id": "ru.lex.sup6.in01.sverlo", "status": "ok", "ratio": 0.78, "text": "сверло́", "heard": "С верлолом."}
+{"id": "ru.lex.sup6.in01.zazhim", "status": "ok", "ratio": 1.0, "text": "зажи́м", "heard": "Зажим."}
+{"id": "ru.lex.sup6.in01.napilnik", "status": "ok", "ratio": 1.0, "text": "напи́льник", "heard": "напильник."}
+{"id": "ru.lex.sup6.in01.stanok", "status": "ok", "ratio": 1.0, "text": "стано́к", "heard": "станок"}
+{"id": "ru.lex.sup6.in01.gayka", "status": "ok", "ratio": 0.8, "text": "га́йка", "heard": "Кайка."}
+{"id": "ru.lex.sup6.in01.stameska", "status": "ok", "ratio": 0.84, "text": "стаме́ска", "heard": "Стаймеско."}
+{"id": "ru.lex.sup6.in01.ruletka", "status": "ok", "ratio": 1.0, "text": "руле́тка", "heard": "Рулетка."}
+{"id": "ru.lex.sup6.in01.tiski", "status": "ok", "ratio": 0.86, "text": "тиски́", "heard": "Сиски."}
+{"id": "ru.lex.sup6.in01.uroven", "status": "ok", "ratio": 1.0, "text": "у́ровень", "heard": "Уровень."}
+{"id": "ru.lex.sup6.ps01.treshchina", "status": "ok", "ratio": 1.0, "text": "тре́щина", "heard": "трещина."}
+{"id": "ru.lex.sup6.ps01.zamena", "status": "ok", "ratio": 1.0, "text": "заме́на", "heard": "Замена."}
+{"id": "ru.lex.sup6.ps01.neudobstvo", "status": "ok", "ratio": 0.91, "text": "неудо́бство", "heard": "Неудобства."}
+{"id": "ru.lex.sup6.ps01.defekt", "status": "ok", "ratio": 1.0, "text": "дефе́кт", "heard": "Дефект."}
+{"id": "ru.lex.sup6.ps01.zatrudnenie", "status": "ok", "ratio": 1.0, "text": "затрудне́ние", "heard": "Затруднение."}
+{"id": "ru.lex.sup6.ps01.promedlenie", "status": "ok", "ratio": 1.0, "text": "промедле́ние", "heard": "Промедление."}
+{"id": "ru.lex.sup6.ps01.protechka", "status": "ok", "ratio": 0.95, "text": "проте́чка", "heard": "Ротечка."}
+{"id": "ru.lex.sup6.ps01.ustranenie", "status": "ok", "ratio": 1.0, "text": "устране́ние", "heard": "Устранение."}
+{"id": "ru.lex.sup6.ps01.zasor", "status": "ok", "ratio": 0.91, "text": "засо́р", "heard": "Засвор."}
+{"id": "ru.lex.sup6.ps01.rzhavchina", "status": "ok", "ratio": 1.0, "text": "ржа́вчина", "heard": "Ржавчина."}
+{"id": "ru.lex.sup6.ps01.iznos", "status": "ok", "ratio": 1.0, "text": "изно́с", "heard": "Износ."}
+{"id": "ru.lex.sup6.ps01.povrezhdenie", "status": "ok", "ratio": 0.93, "text": "поврежде́ние", "heard": "повреждения."}
+{"id": "ru.lex.sup6.ps01.korroziya", "status": "ok", "ratio": 1.0, "text": "корро́зия", "heard": "Коррозия."}
+{"id": "ru.lex.sup6.cp01.preimushchestvo", "status": "ok", "ratio": 0.92, "text": "преиму́щество", "heard": "Преимущества."}
+{"id": "ru.lex.sup6.ps01.nebrezhnost", "status": "ok", "ratio": 0.93, "text": "небре́жность", "heard": "Небрежности."}
+{"id": "ru.lex.sup6.cp01.nedostatok", "status": "ok", "ratio": 1.0, "text": "недоста́ток", "heard": "Недостаток."}
+{"id": "ru.lex.sup6.cp01.razlichie", "status": "ok", "ratio": 0.92, "text": "разли́чие", "heard": "Различия."}
+{"id": "ru.lex.sup6.cp01.otlichie", "status": "ok", "ratio": 0.91, "text": "отли́чие", "heard": "Отличия."}
+{"id": "ru.lex.sup6.cp01.glubina", "status": "ok", "ratio": 1.0, "text": "глубина́", "heard": "глубина."}
+{"id": "ru.lex.sup6.cp01.skhodstvo", "status": "ok", "ratio": 1.0, "text": "схо́дство", "heard": "Сходство."}
+{"id": "ru.lex.sup6.cp01.shirina", "status": "ok", "ratio": 1.0, "text": "ширина́", "heard": "Ширина."}
+{"id": "ru.lex.sup6.cp01.dlina", "status": "ok", "ratio": 1.0, "text": "длина́", "heard": "длина."}
+{"id": "ru.lex.sup6.cp01.tolshchina", "status": "ok", "ratio": 0.86, "text": "толщина́", "heard": "Тольщина."}
+{"id": "ru.lex.sup6.cp01.vysota", "status": "ok", "ratio": 1.0, "text": "высота́", "heard": "Высота."}
+{"id": "ru.lex.sup6.cp01.massa", "status": "ok", "ratio": 1.0, "text": "ма́сса", "heard": "Масса."}
+{"id": "ru.lex.sup6.cp01.glubokiy", "status": "ok", "ratio": 1.0, "text": "глубо́кий", "heard": "Глубокий."}
+{"id": "ru.lex.sup6.cp01.shirokiy", "status": "ok", "ratio": 1.0, "text": "широ́кий", "heard": "Широкий."}
+{"id": "ru.lex.sup6.cp01.blizkiy", "status": "ok", "ratio": 1.0, "text": "бли́зкий", "heard": "близкий."}
+{"id": "ru.sent.sup6.sv01.02", "status": "ok", "ratio": 1.0, "text": "Приме́рка костюма была очень долгой.", "heard": "Примерка костюма была очень долгой."}
+{"id": "ru.sent.sup6.tr01.05", "status": "ok", "ratio": 1.0, "text": "Этот перево́зчик возит пассажиров уже двадцать лет.", "heard": "Этот перевозчик возит пассажиров уже 20 лет."}
+{"id": "ru.sent.sup6.tr01.02", "status": "ok", "ratio": 1.0, "text": "К сожалению, отме́на рейса случилась дважды за неделю.", "heard": "К сожалению, отмена рейса случилась дважды за неделю."}
+{"id": "ru.sent.sup6.tr01.01", "status": "ok", "ratio": 0.99, "text": "Заде́ржка началаась ночью, а поезд стоял на маленьком вокзале.", "heard": "Задержка началась ночью, а поезд стоял на маленьком вокзале."}
+{"id": "ru.sent.sup6.sv01.01", "status": "ok", "ratio": 0.96, "text": "Опла́та картой занимает всего минуту.", "heard": "Оплата карты занимает всего минуту."}
+{"id": "ru.sent.sup6.tr01.04", "status": "ok", "ratio": 1.0, "text": "Прое́зд до города был недорогим и быстрым.", "heard": "Проезд до города был недорогим и быстрым."}
+{"id": "ru.sent.sup6.tr01.06", "status": "ok", "ratio": 0.98, "text": "Двухэта́жный поезд пришёл на нашу станцию поздно вечером.", "heard": "Двухэтажный поезд пришел на нашу станцию поздно вечером."}
+{"id": "ru.sent.sup6.tr01.03", "status": "ok", "ratio": 1.0, "text": "Распеча́тка билета лежит на столе рядом с паспортом.", "heard": "Распечатка билета лежит на столе рядом с паспортом."}
+{"id": "ru.sent.sup6.sv01.03", "status": "ok", "ratio": 1.0, "text": "Красивая витри́на магазина привлекает покупателей.", "heard": "Красивая витрина магазина привлекает покупателей."}
+{"id": "ru.sent.sup6.sv01.04", "status": "ok", "ratio": 1.0, "text": "Новый тари́ф оказался удобнее, чем старый.", "heard": "Новый тариф оказался удобнее, чем старый."}
+{"id": "ru.sent.sup6.wb01.03", "status": "ok", "ratio": 1.0, "text": "Тошнота́ появилась сразу после обеда.", "heard": "Тошнота появилась сразу после обеда."}
+{"id": "ru.sent.sup6.wb01.02", "status": "ok", "ratio": 1.0, "text": "Сла́бость прошла после долгого отдыха.", "heard": "Слабость прошла после долгого отдыха."}
+{"id": "ru.sent.sup6.sv01.05", "status": "ok", "ratio": 1.0, "text": "Инвента́рь магазина пересчитывают каждый месяц.", "heard": "Инвентарь магазина пересчитывают каждый месяц."}
+{"id": "ru.sent.sup6.sv01.06", "status": "ok", "ratio": 1.0, "text": "Обслу́живание в этом кафе хорошее и недорогое.", "heard": "Обслуживание в этом кафе хорошее и недорогое."}
+{"id": "ru.sent.sup6.wb01.01", "status": "ok", "ratio": 1.0, "text": "У пациента сильный озно́б и температура.", "heard": "У пациента сильный озноб и температура."}
+{"id": "ru.sent.sup6.wb01.04", "status": "ok", "ratio": 1.0, "text": "Мне нужно мерить давле́ние каждое утро.", "heard": "Мне нужно мерить давление каждое утро."}
+{"id": "ru.sent.sup6.wb01.05", "status": "ok", "ratio": 1.0, "text": "Воспале́ние горла лечится просто и быстро.", "heard": "Воспаление горла лечится просто и быстро."}
+{"id": "ru.sent.sup6.ws01.01", "status": "ok", "ratio": 1.0, "text": "Гра́фик работы в отделе меняется каждый месяц.", "heard": "График работы в отделе меняется каждый месяц."}
+{"id": "ru.sent.sup6.wb01.06", "status": "ok", "ratio": 1.0, "text": "Головокруже́ние прошло к вечеру после лекарства.", "heard": "Головокружение прошло к вечеру после лекарства."}
+{"id": "ru.sent.sup6.ws01.06", "status": "ok", "ratio": 1.0, "text": "Интересная вака́нсия появилась в нашем отделе сегодня.", "heard": "Интересная вакансия появилась в нашем отделе сегодня."}
+{"id": "ru.sent.sup6.ws01.02", "status": "ok", "ratio": 0.98, "text": "Ночная сме́на начинается ровно в десять часов.", "heard": "Ночная смена начинается ровно в 10 часов."}
+{"id": "ru.sent.sup6.ws01.03", "status": "ok", "ratio": 1.0, "text": "Стажиро́вка в новой компании длится три месяца.", "heard": "Стажировка в новой компании длится три месяца."}
+{"id": "ru.sent.sup6.ws01.04", "status": "ok", "ratio": 1.0, "text": "Окла́д сотрудника увеличился с начала июня.", "heard": "Оклад сотрудника увеличился с начала июня."}
+{"id": "ru.sent.sup6.ws01.05", "status": "ok", "ratio": 1.0, "text": "Мой наста́вник работает в этом отделе двадцать лет.", "heard": "Мой наставник работает в этом отделе 20 лет."}
+{"id": "ru.sent.sup6.sp01.01", "status": "ok", "ratio": 0.96, "text": "Красивая откры́тка с цветами стоит на моём столе.", "heard": "Красивая открытка с цветами стоит на моем столе."}
+{"id": "ru.sent.sup6.in01.01", "status": "ok", "ratio": 1.0, "text": "Новая сбо́рка стола занимает всего два часа.", "heard": "Новая сборка стола занимает всего 2 часа."}
+{"id": "ru.sent.sup6.sp01.04", "status": "ok", "ratio": 1.0, "text": "Гости́нец для детей был очень сладким и вкусным.", "heard": "Гостиниц для детей был очень сладким и вкусным."}
+{"id": "ru.sent.sup6.sp01.02", "status": "ok", "ratio": 0.97, "text": "Новый наря́д очень идёт молодой хозяйке.", "heard": "Новый наряд очень идет молодой хозяйке."}
+{"id": "ru.sent.sup6.sp01.03", "status": "ok", "ratio": 1.0, "text": "Имени́нник улыбается и принимает подарки от гостей.", "heard": "Именинник улыбается и принимает подарки от гостей."}
+{"id": "ru.sent.sup6.sp01.05", "status": "ok", "ratio": 1.0, "text": "Ве́жливость помогает в самых трудных ситуациях.", "heard": "Вежливость помогает в самых трудных ситуациях."}
+{"id": "ru.sent.sup6.in01.02", "status": "ok", "ratio": 0.98, "text": "Крепле́ние детали получилось очень надёжным.", "heard": "Крепление детали получилось очень надежным."}
+{"id": "ru.sent.sup6.sp01.06", "status": "ok", "ratio": 1.0, "text": "Большое торжество́ состоится в субботу вечером.", "heard": "Большое торжество состоится в субботу вечером."}
+{"id": "ru.sent.sup6.in01.03", "status": "ok", "ratio": 1.0, "text": "Точное измере́ние важно для всей работы.", "heard": "Точное измерение важно для всей работы."}
+{"id": "ru.sent.sup6.in01.04", "status": "ok", "ratio": 1.0, "text": "Разме́тка стены сделана простым карандашом.", "heard": "Разметка стены сделана простым карандашом."}
+{"id": "ru.sent.sup6.in01.05", "status": "ok", "ratio": 1.0, "text": "Маленькая га́йка упала на пол под станком.", "heard": "Маленькая гайка упала на пол под станком."}
+{"id": "ru.sent.sup6.in01.06", "status": "ok", "ratio": 1.0, "text": "Новая руле́тка нужна для очень точной работы.", "heard": "Новая рулетка нужна для очень точной работы."}
+{"id": "ru.sent.sup6.ps01.04", "status": "ok", "ratio": 1.0, "text": "Проте́чка под раковиной опасна для соседей снизу.", "heard": "Протечка под раковиной опасна для соседей снизу."}
+{"id": "ru.sent.sup6.ps01.01", "status": "ok", "ratio": 1.0, "text": "Старая тре́щина на стене стала заметно больше.", "heard": "Старая трещина на стене стала заметно больше."}
+{"id": "ru.sent.sup6.ps01.03", "status": "ok", "ratio": 1.0, "text": "Этот дефе́кт заметен сразу, без лупы.", "heard": "Этот дефект заметен сразу, без лупы."}
+{"id": "ru.sent.sup6.ps01.02", "status": "ok", "ratio": 1.0, "text": "Заме́на старой детали стоила совсем недорого.", "heard": "Замена старой детали стоила совсем недорого."}
+{"id": "ru.sent.sup6.ps01.05", "status": "ok", "ratio": 1.0, "text": "Сильный изно́с деталей заметен сразу.", "heard": "Сильный износ деталей заметен сразу."}
+{"id": "ru.sent.sup6.ps01.06", "status": "ok", "ratio": 1.0, "text": "Бурая ржа́вчина покрыла всю старую трубу.", "heard": "Бурая ржавчина покрыла всю старую трубу."}
+{"id": "ru.sent.sup6.cp01.01", "status": "ok", "ratio": 1.0, "text": "Это преиму́щество видно сразу, без объяснений.", "heard": "Это преимущество видно сразу, без объяснений."}
+{"id": "ru.sent.sup6.cp01.05", "status": "ok", "ratio": 0.98, "text": "Новая ширина́ дороги недостаточна для двух полос.", "heard": "Новая ширина дороги недостаточно для двух полос."}
+{"id": "ru.sent.sup6.cp01.02", "status": "ok", "ratio": 1.0, "text": "Главный недоста́ток метода понятен всем студентам.", "heard": "Главный недостаток метода понятен всем студентам."}
+{"id": "ru.sent.sup6.cp01.06", "status": "ok", "ratio": 0.95, "text": "Ско́рость ветра достигала двадцати метров в секунду.", "heard": "Скорость ветра достигала 20 метров в секунду."}
+{"id": "ru.sent.sup6.cp01.04", "status": "ok", "ratio": 0.78, "text": "Глубина́ озера достигает пятидесяти метров.", "heard": "Глубина озера достигает 50 метров."}
+{"id": "ru.sent.sup6.cp01.03", "status": "ok", "ratio": 1.0, "text": "Большое разли́чие двух стилей заметно в каждой детали.", "heard": "Большое различие двух стилей заметно в каждой детали."}
+{"id": "ru.lex.sup6.wb01.lomota", "status": "MISMATCH", "ratio": 0.5, "text": "ломо́та", "heard": "Ламота."}

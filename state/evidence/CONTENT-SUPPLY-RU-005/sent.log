@@ -1,0 +1,55 @@
+Fetching 30 files:   0%|          | 0/30 [00:00<?, ?it/s]Fetching 30 files: 100%|██████████| 30/30 [00:00<00:00, 2952.35it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/aih/.venvs/kokoro-ru/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/home/aih/.venvs/kokoro-ru/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+OK ru.sent.sup6.tr01.01
+OK ru.sent.sup6.tr01.02
+OK ru.sent.sup6.tr01.03
+OK ru.sent.sup6.tr01.04
+OK ru.sent.sup6.tr01.05
+OK ru.sent.sup6.tr01.06
+OK ru.sent.sup6.sv01.01
+OK ru.sent.sup6.sv01.02
+OK ru.sent.sup6.sv01.03
+OK ru.sent.sup6.sv01.04
+OK ru.sent.sup6.sv01.05
+OK ru.sent.sup6.sv01.06
+OK ru.sent.sup6.wb01.01
+OK ru.sent.sup6.wb01.02
+OK ru.sent.sup6.wb01.03
+OK ru.sent.sup6.wb01.04
+OK ru.sent.sup6.wb01.05
+OK ru.sent.sup6.wb01.06
+OK ru.sent.sup6.ws01.01
+OK ru.sent.sup6.ws01.02
+OK ru.sent.sup6.ws01.03
+OK ru.sent.sup6.ws01.04
+OK ru.sent.sup6.ws01.05
+OK ru.sent.sup6.ws01.06
+OK ru.sent.sup6.sp01.01
+OK ru.sent.sup6.sp01.02
+OK ru.sent.sup6.sp01.03
+OK ru.sent.sup6.sp01.04
+OK ru.sent.sup6.sp01.05
+OK ru.sent.sup6.sp01.06
+OK ru.sent.sup6.in01.01
+OK ru.sent.sup6.in01.02
+OK ru.sent.sup6.in01.03
+OK ru.sent.sup6.in01.04
+OK ru.sent.sup6.in01.05
+OK ru.sent.sup6.in01.06
+OK ru.sent.sup6.ps01.01
+OK ru.sent.sup6.ps01.02
+OK ru.sent.sup6.ps01.03
+OK ru.sent.sup6.ps01.04
+OK ru.sent.sup6.ps01.05
+OK ru.sent.sup6.ps01.06
+OK ru.sent.sup6.cp01.01
+OK ru.sent.sup6.cp01.02
+OK ru.sent.sup6.cp01.03
+OK ru.sent.sup6.cp01.04
+OK ru.sent.sup6.cp01.05
+OK ru.sent.sup6.cp01.06
+SENT-LANE-DONE ok=48 skip=0 failed=0

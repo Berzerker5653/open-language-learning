@@ -1,0 +1,4 @@
+carrying 111 settled rows from /home/aih/ru5-out/asr-ru5.jsonl; 49 left to check
+audit start: 49 rows x 8 workers -> /home/aih/ru5-out/asr-ru5.jsonl
+checked=160 passed=159 MISMATCH=1 TIMEOUT=0 WAV-MISSING=0 CHECK-ERROR=0
+FAIL ru.lex.sup6.wb01.lomota ratio=0.5 said='ломо́та' heard='Ламота.'
