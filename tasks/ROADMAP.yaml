@@ -6624,6 +6624,25 @@ tasks:
   - "axis B (STANDARDS): the FE battery (tsc --noEmit, full vitest in apps/desktop, eslint --max-warnings 0 and prettier --check on the touched files, the two capture-harness vite builds) re-run personally at the reviewed tip in a scratch worktree with full output banked; card-first ordering and code/ledger separation measured from git; no foreign ledger line swallowed and no test deleted or re-pinned downward"
   - "verdicts land in state/evidence/REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/ as verdicts.md + verify.log + review-record.jsonl; the reviewer proof is a DIFFERENT algorithm family than the lane verification artifacts; found defects get precise file/line/failing-claim documentation and spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
   required_for_desktop_1_0: false
+- id: REVIEW-REFACTOR-VALIDATE-TESTS-001
+  milestone: M11
+  priority: P3
+  title: "Two-axis review (Pocock) of the REFACTOR-VALIDATE-TESTS-001 langpack validate-suite family split (code 3020523c, base dede8884)"
+  dependencies: []
+  read_first:
+  - state/notes/REFACTOR-VALIDATE-TESTS-001.md
+  - state/evidence/REFACTOR-VALIDATE-TESTS-001/family-map.txt
+  - state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log
+  - state/evidence/REFACTOR-VALIDATE-TESTS-001/verify_split.py
+  acceptance:
+  - "axis A (SPEC) re-derived, not trusted: the base blob and the after tree independently re-segmented with a DIFFERENT algorithm family than verify_split.py (brace-depth top-level item extraction plus byte-exact multiset comparison), the pure-move claim reproduced, and any partitioning difference reconciled by content rather than by file boundaries"
+  - "the family assignment spot-checked for every family against the src check module that emits each asserted diagnostic, against the pre-move banked family-map"
+  - "the shared fixture builders proven moved exactly once into tests/common/mod.rs, with the pre-existing copy_dir/copy_tree pair byte-identical to BOTH base copies"
+  - "the 52-name census and the 165/0/1 totals reproduce from a reviewer-run suite at the reviewed tip (not from lane prose); the name-status set at the code commit contains nothing outside crates/langpack/tests/ other than the two named explanation.rs prose pointers"
+  - "no weakened assertion: any moved segment that changed a threshold, expected count or assertion is flagged as a defect (not a pure move)"
+  - "axis B (STANDARDS): cargo fmt --all --check, cargo clippy -p lts-langpack --all-targets -- -D warnings and cargo test -p lts-langpack re-run personally at the reviewed tip with full outputs banked (never piped through tail or head); the pub + allow(dead_code) helpers proven test-scoped (no src file imports from tests/, zero production visibility change); card-first ordering and separate code/ledger commits measured; no foreign card line swallowed in the shared ledger files; no test deleted or re-pinned downward without documented supersession"
+  - "verdicts land in state/evidence/REVIEW-REFACTOR-VALIDATE-TESTS-001/ as verdicts.md + verify.log + review-record.jsonl; found defects get precise file/line/failing-claim documentation and spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
+  required_for_desktop_1_0: false
 - id: REFACTOR-VALIDATE-TESTS-001
   milestone: M11
   priority: P2
@@ -6644,6 +6663,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-REFACTOR-VALIDATE-TESTS-001
   - REFACTOR-VALIDATE-TESTS-001
   - SPLIT-REACT-SURFACES-001
   - FIX-CI-JS-DEPENDENCY-AUDIT-001
