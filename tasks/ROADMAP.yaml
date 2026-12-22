@@ -6658,6 +6658,25 @@ tasks:
   - "shared fixture builders live in one tests/common/mod.rs (or per-family-private where used by a single family); no helper builder duplicated; no production file in the code commit (git show --name-status shows only crates/langpack/tests/)"
   - "lane gates green at the code commit: cargo fmt --all --check; cargo clippy -p lts-langpack --all-targets -- -D warnings; cargo test -p lts-langpack pass/fail SET identical to the before-run at the base sha in a detached worktree"
   required_for_desktop_1_0: false
+- id: FIX-REFACTOR-VALIDATE-EVIDENCE-001
+  milestone: M11
+  priority: P2
+  title: "close the 3 evidence/ledger defects from REVIEW-REFACTOR-VALIDATE-TESTS-001 - pub-aware verify_split.py re-run green, after-tests.txt re-banked to 52 names, validate_handoff back to exit 0 (docs/proof/ledger only)"
+  dependencies:
+  - REFACTOR-VALIDATE-TESTS-001
+  read_first:
+  - state/notes/FIX-REFACTOR-VALIDATE-EVIDENCE-001.md
+  - state/evidence/REVIEW-REFACTOR-VALIDATE-TESTS-001/verdicts.md
+  - state/evidence/REFACTOR-VALIDATE-TESTS-001/verify_split.py
+  - state/evidence/REFACTOR-VALIDATE-TESTS-001/gates.log
+  - tools/validate_handoff.py
+  acceptance:
+  - "the committed verify_split.py matcher is pub-aware and re-run at the shipped tree 3020523c exits 0 reporting the honest split 61 byte-exact + 13 modulo the single added pub keyword; the green run log is banked in state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/"
+  - "a dated CORRECTION block is appended to the immutable lane gates.log (earlier sections untouched) recording the runner fix, the green re-run and the after-tests.txt regeneration"
+  - "after-tests.txt banks exactly the 52 #[test] names with an empty diff against before-tests.txt"
+  - "the live prose in state/task-state.json notes and the tasks/KANBAN.md close row states 61 byte-exact + 13 modulo the documented pub visibility keyword"
+  - "python3 tools/validate_handoff.py --require-explicit-ledger-records exits 0 at the final tree under both system python3 and the repo .venv, and the git diff over the three ledger files shows no foreign hunk"
+  required_for_desktop_1_0: false
 - id: REPROV-BOSGAME-ASR-LANE-001
   milestone: M12
   priority: P3
@@ -6735,6 +6754,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-REFACTOR-VALIDATE-EVIDENCE-001
   - REVIEW-FIX-RU-LEX-EST-SPLIT-001
   - FIX-RU-LEX-EST-SPLIT-001
   - ADJUDIC-LEXEME-SIBLINGS-24-001

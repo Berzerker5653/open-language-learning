@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "FIX-REFACTOR-VALIDATE-EVIDENCE-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5998,6 +5998,12 @@
         "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/battery-tip-rerun.log",
         "state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/exits-battery-tip-rerun.tsv"
       ]
+    },
+    "FIX-REFACTOR-VALIDATE-EVIDENCE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "OPENED 2026-12-22 (board t_73b36783): docs/proof/ledger-only FIX card discharging the 3 defects from REVIEW-REFACTOR-VALIDATE-TESTS-001 (board t_d643d04f, CHANGES-REQUESTED): (1) make the lane's committed verify_split.py pub-aware and re-run it green at the shipped tree 3020523c, append a dated CORRECTION block to the immutable lane gates.log and patch the live prose to 61 byte-exact + 13 modulo the documented pub visibility keyword; (2) regenerate after-tests.txt to bank exactly the 52 #[test] names; (3) clear both validate_handoff FAILs owned by the REFACTOR lane - ROADMAP read_first repoint to validate_schema.rs + structured evidence array on the done entry. Contract: state/notes/FIX-REFACTOR-VALIDATE-EVIDENCE-001.md."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
