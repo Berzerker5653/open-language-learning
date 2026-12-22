@@ -1,0 +1,23 @@
+REVIEWER TEST-TREE SWEEP — superseded pins over the Enter/hint/mine-add surface (whole test tree, journeys included)
+date: 2026-12-22T13:52:35-07:00; HEAD: edc9922b20e945ff38fb0e009c02c57588b7e66b
+
+== files referencing the add-form surface selectors ==
+apps/desktop/src/journeys/kana-kbd.journey.tsx
+apps/desktop/src/journeys/new-word-review.journey.tsx
+apps/desktop/src/journeys/idle-stability.journey.tsx
+apps/desktop/src/journeys/ime-mode-bubble.journey.tsx
+apps/desktop/src/rtl-direction.test.tsx
+apps/desktop/src/empty-states.test.tsx
+apps/desktop/src/mywords-add-compact.test.tsx
+apps/desktop/src/mywords-add-hint.test.tsx
+
+== every Enter/keydown driver on that surface ==
+20
+(full per-file listing below)
+NO Enter-semantic pins outside mywords-add-hint.test.tsx + journeys/kana-kbd
+
+== hint-text consumers ==
+apps/desktop/src/words.tsx:341:            Enter a word or phrase first.
+apps/desktop/src/mywords-add-hint.test.tsx:121:    expect(hint(h), "the press names what is missing").toEqual(["Enter a word or phrase first."]);
+apps/desktop/src/mywords-add-hint.test.tsx:141:      "Enter a word or phrase first.",
+apps/desktop/src/mywords-add-hint.test.tsx:280:    // flash "Enter a word or phrase first" under the word that just arrived.

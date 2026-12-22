@@ -1,0 +1,300 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/mywords-add-hint.test.tsx src/journeys/kana-kbd.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > explains itself when poked with the required field empty 25ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > explains itself on an Enter keypress with the required field empty 5ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > stays quiet when the required field already has text 4ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > treats an IME-confirm Enter as not a submit attempt 4ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > clears once a word is typed and the enabled submit adds 7ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > saves exactly once when Enter lands in the required field with a word 4ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > saves from a sibling field too, and exactly once 3ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > does not save on an Enter that only confirms an OS-IME composition 3ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > keeps an in-app kana commit inside the field; the next Enter saves 6ms
+ ✓ |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > submits once under a held Enter and never insults the fresh word 4ms
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ |dom| src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > romaji typed on the surface field lands as kana 137ms
+ ✓ |dom| src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > Escape cancels the half-typed syllable; Enter completes the word, grading untouched 66ms
+ ✓ |dom| src/journeys/kana-kbd.journey.tsx > in-app kana keyboard on the My Words form > with the setting off the app intercepts nothing 61ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  13:53:01
+   Duration  897ms (transform 36%, tests 28%, environment 25%, import 10%)
+

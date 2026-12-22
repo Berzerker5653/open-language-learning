@@ -1,0 +1,23 @@
+REVIEW-UX-MYWORDS-ENTER-SUBMIT-001 — summary
+=============================================
+VERDICT: APPROVED both axes (SPEC + STANDARDS). 0 blocking defects, 0 FIX
+cards, 2 OBS. Oldest review-debt item discharged.
+
+Reviewed lane: UX-MYWORDS-ENTER-SUBMIT-001 (board t_1989bab8) - card-first
+5e4b9afa, code 94779b1a, close be4a304f, base 5f6eb92a.
+
+Reviewer evidence (all raw logs un-piped):
+- battery-meta.log      tree 5781d268 (product tip; reviewed files unchanged 94779b1a->tip)
+- tsc.log               exit 0
+- vitest-full.log       88 files / 785 tests, exit 0
+- eslint.log            exit 0 (--max-warnings 0, 2 touched files)
+- prettier.log          exit 0
+- targeted-pins-verbose.log  the lane's 5 pins + 5 pre-existing + kana-kbd journey green at tip BY NAME
+- probe-A/B/C-vitest.log  independent guard mutations, pin-for-pin exact red sets (match lane claims)
+- probe-D-vitest.log    lane-UNRUN blank-branch probe -> exactly the pre-existing hint pin red
+- probe-clean-control-vitest.log  10/10 green; restored files sha256-verified (probes ran in a --detach worktree, live tree never mutated)
+- test-tree-sweep.log   whole-tree superseded-pin sweep: clean
+- validate-ledger-open.log / validate-tip.log  validate_handoff exit 0, zero-FAIL base
+
+OBS-1: no journey drives Enter-submit (component test does - meets the bar).
+OBS-2: hint branch defaultPrevented posture - pre-existing, out of scope.

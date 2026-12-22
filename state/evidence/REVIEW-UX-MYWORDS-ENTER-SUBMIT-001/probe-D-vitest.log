@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-53850f14-wt/apps/desktop
+
+ ❯ |node| src/mywords-add-hint.test.tsx (10 tests | 1 failed) 62ms
+   ❯ add form: disabled submit is explained, never silent (5)
+     × explains itself on an Enter keypress with the required field empty 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  13:52:18
+   Duration  399ms (environment 49%, transform 21%, tests 20%, import 10%, worker 1%)
+
+
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/mywords-add-hint.test.tsx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > explains itself on an Enter keypress with the required field empty
+AssertionError: Enter from a sibling field names the missing field: expected [] to deeply equal [ 'Enter a word or phrase first.' ]
+
+- Expected
++ Received
+
+- [
+-   "Enter a word or phrase first.",
+- ]
++ []
+
+ ❯ src/mywords-add-hint.test.tsx:140:75
+    138|       );
+    139|     });
+    140|     expect(hint(h), "Enter from a sibling field names the missing fiel…
+       |                                                                           ^
+    141|       "Enter a word or phrase first.",
+    142|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

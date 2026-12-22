@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-53850f14-wt/apps/desktop
+
+ ❯ |node| src/mywords-add-hint.test.tsx (10 tests | 1 failed) 66ms
+   ❯ add form: Enter with a valid word saves like the button (5)
+     × keeps an in-app kana commit inside the field; the next Enter saves 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  13:52:17
+   Duration  393ms (environment 48%, tests 21%, transform 19%, import 11%, worker 1%)
+
+
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/mywords-add-hint.test.tsx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > keeps an in-app kana commit inside the field; the next Enter saves
+AssertionError: the kana-commit Enter stays inside the field: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/mywords-add-hint.test.tsx:271:70
+    269|     for (const ch of "ki") press(el, { key: ch });
+    270|     press(el, { key: "Enter" });
+    271|     expect(addCalls, "the kana-commit Enter stays inside the field").t…
+       |                                                                      ^
+    272|     expect(el.value, "the syllable landed in the field, not in the eng…
+    273|     press(el, { key: "Enter" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

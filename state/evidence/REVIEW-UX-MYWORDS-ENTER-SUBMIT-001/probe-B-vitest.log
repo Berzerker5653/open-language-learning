@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-53850f14-wt/apps/desktop
+
+ ❯ |node| src/mywords-add-hint.test.tsx (10 tests | 2 failed) 66ms
+   ❯ add form: disabled submit is explained, never silent (5)
+     × treats an IME-confirm Enter as not a submit attempt 9ms
+   ❯ add form: Enter with a valid word saves like the button (5)
+     × does not save on an Enter that only confirms an OS-IME composition 3ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  13:52:16
+   Duration  381ms (environment 46%, tests 22%, transform 20%, import 10%, worker 1%)
+
+
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/mywords-add-hint.test.tsx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: disabled submit is explained, never silent > treats an IME-confirm Enter as not a submit attempt
+AssertionError: an IME-confirm Enter is not a submit attempt: expected [ 'Enter a word or phrase first.' ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/mywords-add-hint.test.tsx:168:69
+    166|       );
+    167|     });
+    168|     expect(hint(h), "an IME-confirm Enter is not a submit attempt").to…
+       |                                                                     ^
+    169|   });
+    170|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > does not save on an Enter that only confirms an OS-IME composition
+AssertionError: a composition-commit Enter is not a submit attempt: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/mywords-add-hint.test.tsx:261:76
+    259|     const h = mountForm({ ...emptyDraft, surface: "kafe" });
+    260|     press(surfaceOf(h), { key: "Enter", isComposing: true });
+    261|     expect(addCalls, "a composition-commit Enter is not a submit attem…
+       |                                                                            ^
+    262|   });
+    263|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

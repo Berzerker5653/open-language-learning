@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-53850f14-wt/apps/desktop
+
+ ❯ |node| src/mywords-add-hint.test.tsx (10 tests | 1 failed) 66ms
+   ❯ add form: Enter with a valid word saves like the button (5)
+     × submits once under a held Enter and never insults the fresh word 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  13:52:15
+   Duration  384ms (environment 46%, tests 22%, transform 20%, import 12%, worker 1%)
+
+
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/mywords-add-hint.test.tsx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/mywords-add-hint.test.tsx > add form: Enter with a valid word saves like the button > submits once under a held Enter and never insults the fresh word
+AssertionError: the fresh word never gets the missing-field hint: expected [ 'Enter a word or phrase first.' ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/mywords-add-hint.test.tsx:286:78
+    284|     press(surfaceOf(h), { key: "Enter", repeat: true });
+    285|     expect(addCalls, "a held Enter is one save, not a stream of them")…
+    286|     expect(hintShown(h), "the fresh word never gets the missing-field …
+       |                                                                              ^
+    287|   });
+    288| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

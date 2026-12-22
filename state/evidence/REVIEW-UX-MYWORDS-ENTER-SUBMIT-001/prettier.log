@@ -1,0 +1,5 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/words.tsx src/mywords-add-hint.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+prettier exit: 0
