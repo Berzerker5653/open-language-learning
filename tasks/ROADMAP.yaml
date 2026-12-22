@@ -6561,6 +6561,22 @@ tasks:
   - "lane-tier FE gates green at the code tree - tsc --noEmit, full vitest, eslint --max-warnings 0 and prettier --check on the touched files - logged to state/evidence/UX-MYWORDS-METER-DAY0-001/gates.log"
   - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
+- id: SPLIT-REACT-SURFACES-001-D
+  milestone: M11
+  priority: P2
+  title: settings-wiring profile-lifecycle residual (001-C banked) - measure, then execute a proven move or close as measured exhaustion
+  dependencies: []
+  read_first:
+  - state/notes/SPLIT-REACT-SURFACES-001.md
+  - state/notes/APP-SPLIT-003P.md
+  - apps/desktop/src/app/settings-wiring.tsx
+  - apps/desktop/src/app/settings-slice.ts
+  acceptance:
+  - "Measurement banked at the worker's base BEFORE the decision in state/evidence/SPLIT-REACT-SURFACES-001-D/gates.log (interface field counts, bundle literal, per-runner read-sets, field-by-field ownership census, test/journey pin sweep)"
+  - "Either a clean move proven by a committed proof runner (verify_pure_move_d.py <base> exit 0 + negative control exit 1) or a measured-exhaustion close classifying every SettingsWiringDeps field by owner with the next action as a planner decision"
+  - "No learner-visible behavior change; no test weakened; FE lane tier green at the code commit (tsc --noEmit, full vitest, eslint --max-warnings 0, prettier on touched files)"
+  - "Coverage honesty: what journey/test drives the moved (or declined) surface is stated in gates.log"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -6916,4 +6932,5 @@ execution_scope:
   - UX-WIREID-PACK-BANNERS-001
   - UX-RUNON-NEXTGOAL-001
   - UX-MYWORDS-METER-DAY0-001
+  - SPLIT-REACT-SURFACES-001-D
   public_publication_authorized: false

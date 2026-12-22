@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-21",
-  "active_task": null,
+  "active_task": "SPLIT-REACT-SURFACES-001-D",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5855,6 +5855,12 @@
         "state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-doc-bullets.py",
         "state/notes/FIX-CI-RUST-STATIC-SPEECH-MODELS-001.md"
       ]
+    },
+    "SPLIT-REACT-SURFACES-001-D": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-21",
+      "notes": "OPEN 2026-12-21 (board t_43be8b79). Decision-then-execute card on the 001-C banked settings-wiring residual. Measurement banked at base 36b1cabe BEFORE the decision (state/evidence/SPLIT-REACT-SURFACES-001-D/gates.log + measure_surface_d.py + measure-d.txt): 36 bundle fields zero-dead, restore-flow reads exactly {restorePath, restoreChecked, setRestoreChecked, setRestoreOutcome} + setSettingsError + setProfiles + inv. DECISION: clean move = useProfileRestoreSlice (app/profile-restore-slice.ts, deps 2, owns the 3 restore useStates + the two restore runner bodies); export/delete/switch + settingsSwitchArmed classified measured-exhaustion for this card (full census in gates.log Section 2; next action = planner decision). Contract: state/notes/SPLIT-REACT-SURFACES-001-D.md."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

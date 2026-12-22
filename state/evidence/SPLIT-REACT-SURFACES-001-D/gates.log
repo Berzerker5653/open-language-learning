@@ -1,0 +1,118 @@
+# SPLIT-REACT-SURFACES-001-D — gates.log (append-only)
+
+## Section 1 — MEASUREMENT (banked BEFORE the decision), base 36b1cabe (main, clean)
+
+Reproducible: `python3 state/evidence/SPLIT-REACT-SURFACES-001-D/measure_surface_d.py`
+(banked output: `measure-d.txt` next to it). All figures re-measured at this
+base; the card's planner-pass figures verified EXACT except where noted:
+
+- apps/desktop/src/app/settings-wiring.tsx = 239 lines, 6 exported async
+  runners. Card premise confirmed.
+- Interface fields (001-C counting convention — top-level fields only):
+  SettingsPrimeDeps 14, SettingsWiringDeps 22 own / 36 total. Card premise
+  confirmed (the first parse pass dropped the last field of each interface —
+  parser bug, fixed; the corrected parse reproduces 14/22).
+- App.tsx: 3,071 lines (up from 3,065 at d00f3967 — later UX cards; the ladder
+  trajectory note 3296→3065 still stands for the ladder's own commits),
+  138 useState declarations, 16 useRef. One bundle literal `settingsWiringDeps`
+  (line 2144) with exactly 36 entries = the 36 interface fields (set-equality
+  asserted in the script). One import block (lines 134-143). No separate
+  settingsPrimeDeps literal — the prime call passes the wider bundle.
+- Cross-family call-site census (grep, whole src/): exactly 6 call sites, ALL
+  in App.tsx — runSettingsPrimes L1283 (primeSettingsReads), runProfileExport
+  L2682, runRestorePreview L2694, runRestoreConfirm L2695, runProfileDelete
+  L2703, runProfileSwitch L2707 (Settings JSX props). Zero other importers
+  tree-wide (settings-wiring.tsx + App.tsx only).
+- Per-runner read-sets (mechanical deps.X + destructure parse):
+  runSettingsPrimes 14 (= SettingsPrimeDeps exactly),
+  runProfileExport 4 {inv, profileId, setSettingsError, setSettingsExportPath},
+  runRestorePreview 5 {inv, restorePath, setRestoreChecked, setRestoreOutcome, setSettingsError},
+  runRestoreConfirm 5 {inv, restoreChecked, setProfiles, setRestoreOutcome, setSettingsError},
+  runProfileDelete 20 (session-reset family),
+  runProfileSwitch 23 (session-reset family + setRoute/setProfiles/setSettingsSwitchArmed).
+  Lifecycle-five union = 27 fields. DEAD bundle fields: ZERO — every field of
+  the 36 is read by at least one runner (the interface cannot shrink without
+  moving a runner).
+
+### Field-by-field ownership census (36 = 9+1+3+4+4+10+4+1)
+
+- useSettingsSlice return (9): setMicDevice, setPlaybackDevice, setRomajiMode,
+  setKanaKeyboard, setExplainSettings, setSettingsError, setSettingsExportPath,
+  refreshMicrophones, refreshOutputs — ALREADY slice-owned (App.tsx destructure
+  ~L635-667).
+- useOnboardingSlice return (1): refreshSpeech (onboarding-slice.ts L532 —
+  corrected vs the card's "five refreshers stay App-owned hooks": refreshSpeech
+  is the onboarding slice's; refreshLanguages L1096 + refreshAligner L1240 are
+  App fns).
+- App engine/const (3): inv (useMemo), refreshLanguages, refreshAligner.
+- Restore-flow App state (4): restorePath (useState L611), restoreChecked
+  (useState L612), setRestoreChecked, setRestoreOutcome (L616) — plus
+  setRestorePath (JSX onChange only, NOT in the bundle).
+- App-owned shared (4): profileId (L286) + setProfileId, setMicEnabled (state
+  micEnabled L607 — shared: walkthrough/boot + settings-slice borrow it;
+  001-C measured), setSettingsDeleteArmed (state settingsDeleteArmed L617 —
+  shared: Settings-slice openSettings writes it via deps; 001-C measured).
+- Session/plan/home/pack App state (10): applyPlan (App fn), setEnvironments
+  (L343), setMineCount (L345), setGoals (L349), setProgress (L322),
+  sessionQueueRef (useRef L411), setSession (L409), setSessionOutcome (L410),
+  setSelectedPack (L273), setActiveIds (L356).
+- Profile-picker/onboarding/router App state (4): setProfiles (L282), setStep
+  (L243), setRoute (L244), setDisplayName (L287).
+- Switch-armed App state (1): setSettingsSwitchArmed (L618).
+
+### Restore-trio closure proof (measure-d.txt last section)
+
+grep whole src/ for each restore-owned name EXCLUDING App.tsx: the only
+non-App consumer is settings-wiring.tsx (the two restore runners). The
+settings.tsx / settings.test.tsx / settings-test-fixture.ts hits are the
+Settings component's own PROP names (restorePath/restoreOutcome props), not
+the App state — the component surface does not move. setRestorePath has
+ZERO external hits (App JSX only). The trio (restorePath/restoreChecked/
+restoreOutcome + their setters) is closed over {App JSX, settings-wiring
+restore runners}.
+
+## Section 2 — DECISION (after measurement): EXECUTE a clean move
+
+Candidate from the card, adjudicated by the census above:
+
+1. useProfileLifecycleSlice owning the armed+outcome state of
+   export/restore/delete/switch + all five runner bodies — REJECTED. The
+   slice would own only restore trio + settingsSwitchArmed (exportPath is
+   settings-slice-owned; settingsDeleteArmed is 001-C-measured shared) and
+   borrow 21+ setters (runProfileDelete reads 20, runProfileSwitch 23, of
+   which 10 session-reset + 4 picker/router are App-core). That is a
+   pass-through module wearing useState — the review-§5 antipattern, and it
+   would make three fields (setSettingsError, setSettingsExportPath,
+   setRomajiMode) slice-return deps of a new slice, re-opening the
+   settings-slice boundary the 001-C two-axis review blessed an hour ago
+   (5c3d28ef).
+2. Shrink SettingsWiringDeps to the runners' read-set — IMPOSSIBLE by
+   measurement: DEAD fields = zero; every field is already in the read-set.
+3. RESTORE-FAMILY SLICE — ACCEPTED as the clean move. Measurement:
+   the two restore runners read {restorePath, restoreChecked,
+   setRestoreChecked, setRestoreOutcome} (become slice-OWNED) + exactly TWO
+   cross-boundary fields: setSettingsError (useSettingsSlice return) and
+   setProfiles (App state) — inv via local detectInvoke() per the T3
+   precedent (free-writing + settings slices). The trio is closed (Section 1).
+   settings.test.tsx (component props) + journeys/export-restore.journey.tsx
+   (live harness: export → check → confirm → switch with exact invoke-args
+   assertions) drive the surface. This is the 001-C slice-1/2 shape
+   (slice 2 owned exactly 3 useStates + handlers).
+
+SHIPPED MOVE: new apps/desktop/src/app/profile-restore-slice.ts
+(useProfileRestoreSlice, deps = 2 fields; owns the 3 restore useStates moved
+verbatim with the R06 comments; hosts profileRestorePreview +
+profileRestoreConfirm bodies moved verbatim under declared transforms T2/T3).
+SettingsWiringDeps 22 own → 18 own (36 → 32); App.tsx -3 useStates -4 bundle
+entries; settings-wiring.tsx drops the two restore runners (keeps prime /
+export / delete / switch — their families are ruled out above).
+
+Measured-exhaustion record for the REST of the residual (this card's full
+scope): delete/switch (16 session-reset + picker writes — App-core state no
+slice can own; belongs to a switchLearning-style DECOMPOSITION decision,
+003P next-action clause), export (4 reads, all already slice/App-owned —
+no state to move; a candidate to absorb into useSettingsSlice in a FUTURE
+card if the planner elects to re-open that boundary), settingsSwitchArmed
+(state + 3 JSX writers, its only runner is the session-reset-dominated
+switch — no cohesive family leaves). The next action for those is a PLANNER
+decision (ladder-closed or decomposition card), not a worker promise.

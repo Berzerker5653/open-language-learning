@@ -1,0 +1,30 @@
+== line counts ==
+app/settings-wiring.tsx 239
+App.tsx 3071
+app/settings-slice.ts 324
+App useState declarations: 138
+App useRef declarations: 16
+
+== interface field counts (001-C convention) ==
+SettingsPrimeDeps: 14
+SettingsWiringDeps own: 22 (total incl inherited: 36 )
+settingsWiringDeps literal entries: 36
+
+== per-runner read-sets (deps.X + destructure) ==
+runSettingsPrimes: 14 fields -> ['inv', 'profileId', 'refreshAligner', 'refreshLanguages', 'refreshMicrophones', 'refreshOutputs', 'refreshSpeech', 'setExplainSettings', 'setKanaKeyboard', 'setMicDevice', 'setMicEnabled', 'setPlaybackDevice', 'setRomajiMode', 'setSettingsError']
+runProfileExport: 4 fields -> ['inv', 'profileId', 'setSettingsError', 'setSettingsExportPath']
+runRestorePreview: 5 fields -> ['inv', 'restorePath', 'setRestoreChecked', 'setRestoreOutcome', 'setSettingsError']
+runRestoreConfirm: 5 fields -> ['inv', 'restoreChecked', 'setProfiles', 'setRestoreOutcome', 'setSettingsError']
+runProfileDelete: 20 fields -> ['applyPlan', 'inv', 'profileId', 'sessionQueueRef', 'setActiveIds', 'setDisplayName', 'setEnvironments', 'setGoals', 'setMicEnabled', 'setMineCount', 'setProfileId', 'setProgress', 'setRomajiMode', 'setSelectedPack', 'setSession', 'setSessionOutcome', 'setSettingsDeleteArmed', 'setSettingsError', 'setSettingsExportPath', 'setStep']
+runProfileSwitch: 23 fields -> ['applyPlan', 'inv', 'profileId', 'sessionQueueRef', 'setActiveIds', 'setDisplayName', 'setEnvironments', 'setGoals', 'setMicEnabled', 'setMineCount', 'setProfileId', 'setProfiles', 'setProgress', 'setRomajiMode', 'setRoute', 'setSelectedPack', 'setSession', 'setSessionOutcome', 'setSettingsDeleteArmed', 'setSettingsError', 'setSettingsExportPath', 'setSettingsSwitchArmed', 'setStep']
+
+lifecycle-five union: 27
+bundle entries read by NO runner (dead): none
+
+== restore-trio closure (who touches each restore-owned name, whole tree) ==
+restorePath: external files: ['app/settings-wiring.tsx', 'settings-test-fixture.ts', 'settings.test.tsx', 'settings.tsx']
+setRestorePath: external files: none
+restoreChecked: external files: ['app/settings-wiring.tsx']
+setRestoreChecked: external files: ['app/settings-wiring.tsx']
+restoreOutcome: external files: ['settings-test-fixture.ts', 'settings.test.tsx', 'settings.tsx']
+setRestoreOutcome: external files: ['app/settings-wiring.tsx']
