@@ -1,0 +1,92 @@
+# BASE workspace sweep (acceptance 3): clippy every workspace package except lts-desktop
+# (the exact CI leg fails fast on lts-desktop, so a single run cannot prove the absence of
+#  a second instance; per-package runs lint all 12 remaining members at base 5ca2b511)
+# date: 2026-12-21T19:33:25-07:00
+
+===== cargo clippy -p lts-activity --all-targets -- -D warnings =====
+    Checking lts-learner-model v0.1.0 (/home/hunter/game-dev/LTS/crates/learner-model)
+    Checking lts-langpack v0.1.0 (/home/hunter/game-dev/LTS/crates/langpack)
+    Checking lts-activity v0.1.0 (/home/hunter/game-dev/LTS/crates/activity)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.18s
+----- exit_code=0 for lts-activity
+
+===== cargo clippy -p lts-domain --all-targets -- -D warnings =====
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling syn v3.0.6
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+    Checking semver v1.0.28
+    Checking thiserror v2.0.21
+    Checking lts-domain v0.1.0 (/home/hunter/game-dev/LTS/crates/domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.90s
+----- exit_code=0 for lts-domain
+
+===== cargo clippy -p lts-langpack --all-targets -- -D warnings =====
+    Checking lts-langpack v0.1.0 (/home/hunter/game-dev/LTS/crates/langpack)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.44s
+----- exit_code=0 for lts-langpack
+
+===== cargo clippy -p lts-security --all-targets -- -D warnings =====
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+----- exit_code=0 for lts-security
+
+===== cargo clippy -p lts-learner-model --all-targets -- -D warnings =====
+   Compiling cc v1.6.0
+    Checking getrandom v0.4.3
+    Checking serde_yaml v0.9.34+deprecated
+    Checking uuid v1.27.0
+    Checking tempfile v3.27.0
+   Compiling libsqlite3-sys v0.39.1
+    Checking lts-learner-model v0.1.0 (/home/hunter/game-dev/LTS/crates/learner-model)
+    Checking rusqlite v0.41.1
+    Checking lts-storage v0.1.0 (/home/hunter/game-dev/LTS/crates/storage)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.00s
+----- exit_code=0 for lts-learner-model
+
+===== cargo clippy -p lts-storage --all-targets -- -D warnings =====
+    Checking lts-storage v0.1.0 (/home/hunter/game-dev/LTS/crates/storage)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.82s
+----- exit_code=0 for lts-storage
+
+===== cargo clippy -p lts-audio --all-targets -- -D warnings =====
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+----- exit_code=0 for lts-audio
+
+===== cargo clippy -p lts-langpack-cli --all-targets -- -D warnings =====
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+----- exit_code=0 for lts-langpack-cli
+
+===== cargo clippy -p lts-scheduler --all-targets -- -D warnings =====
+    Checking rusqlite v0.41.1
+    Checking lts-scheduler v0.1.0 (/home/hunter/game-dev/LTS/crates/scheduler)
+    Checking lts-storage v0.1.0 (/home/hunter/game-dev/LTS/crates/storage)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.05s
+----- exit_code=0 for lts-scheduler
+
+===== cargo clippy -p lts-speech-api --all-targets -- -D warnings =====
+   Compiling proc-macro2 v1.0.107
+    Checking hashbrown v0.17.1
+   Compiling quote v1.0.47
+    Checking indexmap v2.14.2
+   Compiling syn v3.0.6
+   Compiling serde_derive v1.0.230
+    Checking serde v1.0.230
+    Checking serde_yaml v0.9.34+deprecated
+    Checking lts-speech-api v0.1.0 (/home/hunter/game-dev/LTS/crates/speech-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.51s
+----- exit_code=0 for lts-speech-api
+
+===== cargo clippy -p lts-speech-runtime --all-targets -- -D warnings =====
+    Checking tempfile v3.27.0
+    Checking lts-speech-runtime v0.1.0 (/home/hunter/game-dev/LTS/crates/speech-runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.08s
+----- exit_code=0 for lts-speech-runtime
+
+===== cargo clippy -p lts-world --all-targets -- -D warnings =====
+    Checking lts-world v0.1.0 (/home/hunter/game-dev/LTS/crates/world)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.69s
+----- exit_code=0 for lts-world
+
+===== SWEEP SUMMARY: 0 of 12 packages red at base (lts-desktop excluded: known-red, 3 doc_lazy_continuation) =====

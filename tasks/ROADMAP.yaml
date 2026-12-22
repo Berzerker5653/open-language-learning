@@ -6427,6 +6427,20 @@ tasks:
   - "gates green after the fix - cargo fmt --all --check exit 0, the exact failing CI step exit 0 with 0 errors/warnings, scoped writing tests 8/8 passed"
   - "validate_handoff --require-explicit-ledger-records PASSED after the changes; real before/after numbers in state/evidence/FIX-CI-RUST-STATIC-DOCWRAP-001/gates.log"
   required_for_desktop_1_0: false
+- id: FIX-CI-RUST-STATIC-SPEECH-MODELS-001
+  milestone: M12
+  priority: P1
+  title: "Re-wrap the speech_models.rs module-header doc comment so no doc line starts with a dash bullet - repairs the rust-static clippy doc_lazy_continuation red on origin/main (slice J carve-out wrap artifact)"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-CI-RUST-STATIC-SPEECH-MODELS-001.md
+  acceptance:
+  - "reproduced at base 5ca2b511 before the fix - cargo clippy -p lts-desktop --all-targets -- -D warnings exits 101 with exactly 3 doc_lazy_continuation errors at speech_models.rs 8:5, 9:5, 10:5 (lib and lib test targets), and the exact CI leg cargo clippy --workspace --all-targets --no-default-features -- -D warnings exits 101 with the same 3"
+  - "the module doc comment re-wrapped with zero content change - the line break moved so 'max_width -' ends a line and no doc-comment line starts with a dash; no #[allow] added, no gate change, nothing outside speech_models.rs touched"
+  - "the class swept across the other carved module headers - clippy over the remaining 12 workspace packages at base reports no second instance (the dash-led doc lines in models.rs, packs.rs and packrows.rs are real bullets with indented continuations), and the full CI leg is green after the fix"
+  - "lane-tier gates green after the fix - cargo fmt --all --check exit 0, cargo clippy -p lts-desktop --all-targets -- -D warnings exit 0, cargo test -p lts-desktop --lib green, validate_handoff --require-explicit-ledger-records exit 0, with full unfiltered outputs and the close commit's CI rust-static conclusion banked in state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/gates.log"
+  - "the ledger closes - task-state done entry naming the evidence paths, KANBAN row closed, ledger and code as separate commits"
+  required_for_desktop_1_0: false
 - id: FIX-DICT-PRON-BTNROW-DEDUPE-001
   milestone: M11
   priority: P3
@@ -6557,6 +6571,7 @@ execution_scope:
   - FIX-CI-GITLEAKS-REGRESSION-001
   - FIX-CI-REDS-2026-12-19-001
   - FIX-CI-RUST-STATIC-DOCWRAP-001
+  - FIX-CI-RUST-STATIC-SPEECH-MODELS-001
   - FIX-M1-CANARY-LEDGER-PREREQ-001
   - LEDGER-FIX-CANARY-DEP-EDGE-001
   - FIX-RU-LEX-GENERATOR-LEXEME-WALK-001

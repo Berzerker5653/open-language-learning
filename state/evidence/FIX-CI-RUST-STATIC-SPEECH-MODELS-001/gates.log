@@ -1,0 +1,112 @@
+# FIX-CI-RUST-STATIC-SPEECH-MODELS-001 gate battery
+# base: 5ca2b511d82116757ca26e94f9c3709191b8cdd5 (docs(review,SPLIT-REACT-SURFACES-001-C): two-axis review ver)
+# date: 2026-12-21T19:31:53-07:00
+# clippy: clippy 0.1.97 (8bab26f4f6 2026-07-14) / rust-toolchain.toml channel 1.97.1
+
+## GATE 1 (acceptance 1): BASE scoped repro - cargo clippy -p lts-desktop --all-targets -- -D warnings
+## run at base 5ca2b511, BEFORE any edit; full unfiltered output follows
+   Compiling libdbus-sys v0.2.7
+   Compiling x11-dl v2.21.0
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Checking dbus v0.9.12
+    Checking tao v0.37.1
+    Checking wry v0.57.0
+    Checking tauri-runtime-wry v2.12.1
+    Checking tauri v2.12.1
+    Checking tauri-plugin-single-instance v2.5.2
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/speech_models.rs:8:5
+  |
+8 | //! `mod speech_models;` + a pub(crate) re-export so the three
+  |     ^
+  |
+  = help: if this is supposed to be its own paragraph, add a blank line
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#doc_lazy_continuation
+  = note: `-D clippy::doc-lazy-continuation` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(clippy::doc_lazy_continuation)]`
+help: indent this line
+  |
+8 | //!   `mod speech_models;` + a pub(crate) re-export so the three
+  |     ++
+
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/speech_models.rs:9:5
+  |
+9 | //! lts_command_table! entries, the serve.rs `crate::install_model_at`
+  |     ^
+  |
+  = help: if this is supposed to be its own paragraph, add a blank line
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#doc_lazy_continuation
+help: indent this line
+  |
+9 | //!   lts_command_table! entries, the serve.rs `crate::install_model_at`
+  |     ++
+
+error: doc list item without indentation
+  --> apps/desktop/src-tauri/src/speech_models.rs:10:5
+   |
+10 | //! route, and the tests-mod `use super::*` resolve unchanged.
+   |     ^
+   |
+   = help: if this is supposed to be its own paragraph, add a blank line
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#doc_lazy_continuation
+help: indent this line
+   |
+10 | //!   route, and the tests-mod `use super::*` resolve unchanged.
+   |     ++
+
+error: could not compile `lts-desktop` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `lts-desktop` (lib test) due to 3 previous errors
+exit_code=101
+
+## GATE 2 (acceptance 3, base): the EXACT CI step command, workspace-wide, run at base 5ca2b511 before any edit
+## command: cargo clippy --workspace --all-targets --no-default-features -- -D warnings
+## cargo fail-fasts on lts-desktop, so the per-package base sweep (GATE 3) covers the other 12 members
+## exit_code=101  (measured directly, no pipe)
+
+    Checking lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/speech_models.rs:8:5
+  |
+8 | //! `mod speech_models;` + a pub(crate) re-export so the three
+  |     ^
+  |
+  = help: if this is supposed to be its own paragraph, add a blank line
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#doc_lazy_continuation
+  = note: `-D clippy::doc-lazy-continuation` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(clippy::doc_lazy_continuation)]`
+help: indent this line
+  |
+8 | //!   `mod speech_models;` + a pub(crate) re-export so the three
+  |     ++
+
+error: doc list item without indentation
+ --> apps/desktop/src-tauri/src/speech_models.rs:9:5
+  |
+9 | //! lts_command_table! entries, the serve.rs `crate::install_model_at`
+  |     ^
+  |
+  = help: if this is supposed to be its own paragraph, add a blank line
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#doc_lazy_continuation
+help: indent this line
+  |
+9 | //!   lts_command_table! entries, the serve.rs `crate::install_model_at`
+  |     ++
+
+error: doc list item without indentation
+  --> apps/desktop/src-tauri/src/speech_models.rs:10:5
+   |
+10 | //! route, and the tests-mod `use super::*` resolve unchanged.
+   |     ^
+   |
+   = help: if this is supposed to be its own paragraph, add a blank line
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#doc_lazy_continuation
+help: indent this line
+   |
+10 | //!   route, and the tests-mod `use super::*` resolve unchanged.
+   |     ++
+
+error: could not compile `lts-desktop` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `lts-desktop` (lib test) due to 3 previous errors
