@@ -1,0 +1,17 @@
+REVIEW FIX-RU-LEX-EST-SPLIT-001: independent holdout re-proof
+run: 2026-12-22 08:56:01 MST
+old-gen sha256[:16]=bafd0c140cd1e13f  new-gen sha256[:16]=a3396e2ee5f4f403
+[R0] new derive --check at tip worktree: exit=0 (expect 0)
+[R1a] old-gen --write exit=0 (expect 0) | new-gen --write exit=0 (expect 0)
+[R1b] shards whose full LINE MULTISET differs old-vs-new: ['family.jsonl'] (expect ['family.jsonl'] only)
+[R1c] byte-stable shards old-vs-new: 90/91
+[R1d] est-row surface sets: old=58 new=1 tip=1
+[R1e] old-gen adds exactly the 57 held surfaces: PASS (delta==held set both directions)
+[R1f] new-gen --write vs committed final tree: changed shards [] (expect []) -- reviewer [E]
+[R1g] old-gen --write vs committed final tree: changed shards ['family.jsonl'] (expect ['family.jsonl'] only)
+[R2a] red --check exit=1 (expect 1); violation lines=57 (expect 57)
+[R2b] violation surface set == held set == verdict 57 (both directions); all on ru.lex.family.est: PASS
+[R3] red --write exit=1 (expect 1), violations=57 (expect 57), shards rewritten=[] (expect [])
+[R4] --report-lexeme-siblings on RED tree: exit=0 (expect 0, read-only mode never gated)
+
+REVIEW-PROVE VERDICT: ALL INDEPENDENT HOLDOUT PROOFS PASS
