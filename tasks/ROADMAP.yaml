@@ -6658,11 +6658,29 @@ tasks:
   - "shared fixture builders live in one tests/common/mod.rs (or per-family-private where used by a single family); no helper builder duplicated; no production file in the code commit (git show --name-status shows only crates/langpack/tests/)"
   - "lane gates green at the code commit: cargo fmt --all --check; cargo clippy -p lts-langpack --all-targets -- -D warnings; cargo test -p lts-langpack pass/fail SET identical to the before-run at the base sha in a detached worktree"
   required_for_desktop_1_0: false
+- id: REPROV-BOSGAME-ASR-LANE-001
+  milestone: M12
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "The LEARNER-REVIEW-M12-001 deferral claims the BOSGAME ~/lts-qa ASR lane died in the Arch reinstall - measure the lane against the live gate, re-provision only what is actually missing, and commit a mechanical runbook so the next provisioning question costs one script run"
+  dependencies: []
+  read_first:
+  - state/notes/ASR-LANE-REPROVISION-BOSGAME-001.md
+  - state/notes/LEARNER-REVIEW-M12-001.md
+  - scripts/qa-asr.py
+  acceptance:
+  - "lane requirements derived from the live scripts/qa-asr.py plus the bake-lane notes, and the full measured bosgame state banked in state/evidence/REPROV-BOSGAME-ASR-LANE-001/"
+  - "worker-host safety proven before any compute: mc-occupied free AND zero live minecraft processes, with the dead post-reinstall mc-guard.timer flag file surfaced to the owner"
+  - "re-provisioning limited to what measurement found missing, with every pin recorded (venv freeze, model sha256, jmdict md5, gate-script md5)"
+  - "two end-to-end smoke runs through the live gate show ok-ratio rows with CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0"
+  - "scripts/provision-asr-lane-bosgame.sh committed as the mechanical --check/--provision/--smoke runbook and self-verified green against the live lane"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REPROV-BOSGAME-ASR-LANE-001
   - REVIEW-REFACTOR-VALIDATE-TESTS-001
   - REFACTOR-VALIDATE-TESTS-001
   - SPLIT-REACT-SURFACES-001
