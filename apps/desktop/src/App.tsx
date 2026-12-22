@@ -73,13 +73,7 @@ import {
   type ScenarioSummaryView,
   type ScenarioView,
 } from "./scenario";
-import {
-  Settings,
-  type BuildIdentity,
-  type ImportOutcome,
-  type ImportPreview,
-  type KanaKeyboardMode,
-} from "./settings";
+import { Settings, type BuildIdentity, type KanaKeyboardMode } from "./settings";
 import {
   inAppKeyboardForScripts,
   inputMethodAllowed,
@@ -136,12 +130,11 @@ import { handleHistoryPop, confirmHistoryExit, HistoryExitAsk } from "./app/hist
 import {
   runSettingsPrimes,
   runProfileExport,
-  runRestorePreview,
-  runRestoreConfirm,
   runProfileDelete,
   runProfileSwitch,
   type SettingsWiringDeps,
 } from "./app/settings-wiring";
+import { useProfileRestoreSlice } from "./app/profile-restore-slice";
 import {
   runCloseSession,
   runPauseSession,
@@ -605,15 +598,6 @@ export function App() {
   // stored `microphone-enabled`; it gates getUserMedia at the capture
   // site, so a wrong value here is a privacy bug, not a cosmetic one.
   const [micEnabled, setMicEnabled] = useState(false);
-  // R06: restoring is preview-first. `restoreChecked` remembers exactly which
-  // path was checked, so editing the field drops a stale preview instead of
-  // letting a confirm write a file the learner never saw.
-  const [restorePath, setRestorePath] = useState("");
-  const [restoreChecked, setRestoreChecked] = useState<{
-    path: string;
-    preview: ImportPreview;
-  } | null>(null);
-  const [restoreOutcome, setRestoreOutcome] = useState<ImportOutcome | null>(null);
   const [settingsDeleteArmed, setSettingsDeleteArmed] = useState(false);
   const [settingsSwitchArmed, setSettingsSwitchArmed] = useState(false);
   const [settingsSaveNotice, setSettingsSaveNotice] = useState<string | null>(null);
@@ -679,6 +663,23 @@ export function App() {
     setSettingsDeleteArmed,
     markSettingsSaved,
   });
+
+  // SPLIT-REACT-SURFACES-001-D: the profile-restore slice OWNS the restore
+  // trio — the 3 restorePath/restoreChecked/restoreOutcome useStates moved
+  // here from App's declarations and the 2 restore runner bodies moved here
+  // from ./settings-wiring (which keeps prime/export/delete/switch — the
+  // remaining runners' fields belong to other owners, D-card census). Deps
+  // are the two genuine cross-slice inputs. Built after the settings slice
+  // (setSettingsError is its return) and before every read (003C TDZ rule).
+  const {
+    restorePath,
+    restoreChecked,
+    restoreOutcome,
+    setRestorePath,
+    setRestoreOutcome,
+    profileRestorePreview,
+    profileRestoreConfirm,
+  } = useProfileRestoreSlice({ setSettingsError, setProfiles });
 
   const [practiceDraft, setPracticeDraft] = useState("");
   // A route change, a wizard step change, a lesson page and an activity-card
@@ -2144,11 +2145,7 @@ export function App() {
   const settingsWiringDeps: SettingsWiringDeps = {
     inv,
     profileId,
-    restorePath,
-    restoreChecked,
     setSettingsError,
-    setRestoreOutcome,
-    setRestoreChecked,
     setSettingsExportPath,
     setSettingsDeleteArmed,
     setSettingsSwitchArmed,
@@ -2691,8 +2688,8 @@ export function App() {
                 setRestorePath(path);
                 setRestoreOutcome(null);
               }}
-              onPreviewRestore={() => void runRestorePreview(settingsWiringDeps)}
-              onConfirmRestore={() => void runRestoreConfirm(settingsWiringDeps)}
+              onPreviewRestore={() => void profileRestorePreview()}
+              onConfirmRestore={() => void profileRestoreConfirm()}
               deleteArmed={settingsDeleteArmed}
               onArmDelete={() => setSettingsDeleteArmed(true)}
               onCancelDelete={() => setSettingsDeleteArmed(false)}

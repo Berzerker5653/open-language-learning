@@ -2,7 +2,8 @@
  * APP-SPLIT-003B: the settings/import wiring slice, moved out of App()
  * without behavior change. App.tsx still owns every hook and the whole
  * Settings-route JSX; this module owns the bodies of the prime reads and
- * the export/restore/delete/switch handler family. The deps objects are
+ * the export/delete/switch handler family (the profile-restore flow moved to
+ * ./profile-restore-slice, SPLIT-REACT-SURFACES-001-D). The deps objects are
  * built once per render in App() (after every referenced binding is in
  * scope) and passed at each call site, so reads keep the exact old timing.
  */
@@ -15,7 +16,7 @@ import type {
   SessionView,
   WorldEnvironment,
 } from "../home";
-import type { ImportOutcome, ImportPreview, KanaKeyboardMode, RomajiMode } from "../settings";
+import type { KanaKeyboardMode, RomajiMode } from "../settings";
 import type { ProfileSummary } from "../onboarding";
 import type { Invoke } from "./primitives";
 import type { ExplainSettingsView } from "./explain-wiring";
@@ -51,15 +52,11 @@ export interface SettingsPrimeDeps {
   setSettingsError: (v: string | null) => void;
 }
 
-/** The full deps of the export/restore/delete/switch family: state +
+/** The full deps of the export/delete/switch family: state +
  *  setters, no hooks. Built once per render in App() as
  *  `settingsWiringDeps` (it extends SettingsPrimeDeps, so it doubles as
  *  the prime deps for openSettings/primeSettingsReads). */
 export interface SettingsWiringDeps extends SettingsPrimeDeps {
-  restorePath: string;
-  restoreChecked: { path: string; preview: ImportPreview } | null;
-  setRestoreOutcome: (v: ImportOutcome | null) => void;
-  setRestoreChecked: (v: { path: string; preview: ImportPreview } | null) => void;
   setSettingsExportPath: (v: string | null) => void;
   setSettingsDeleteArmed: (v: boolean) => void;
   setSettingsSwitchArmed: (v: boolean) => void;
@@ -119,43 +116,6 @@ export async function runProfileExport(deps: SettingsWiringDeps): Promise<void> 
   deps.setSettingsError(null);
   try {
     deps.setSettingsExportPath((await inv("profile_export", { profileId })) as string);
-  } catch (e) {
-    deps.setSettingsError(errorMessage(e));
-  }
-}
-
-// R06: the check is read-only; the write only happens on the labelled
-// confirm control, always as a new profile, never over the profile in use.
-export async function runRestorePreview(deps: SettingsWiringDeps): Promise<void> {
-  const { inv } = deps;
-  if (!inv) return;
-  deps.setSettingsError(null);
-  deps.setRestoreOutcome(null);
-  const path = deps.restorePath.trim();
-  try {
-    const preview = (await inv("profile_import_preview", {
-      path,
-      mode: "new",
-    })) as ImportPreview;
-    deps.setRestoreChecked({ path, preview });
-  } catch (e) {
-    deps.setRestoreChecked(null);
-    deps.setSettingsError(errorMessage(e));
-  }
-}
-
-export async function runRestoreConfirm(deps: SettingsWiringDeps): Promise<void> {
-  const { inv, restoreChecked } = deps;
-  if (!inv || !restoreChecked || !restoreChecked.preview.supported) return;
-  deps.setSettingsError(null);
-  try {
-    const outcome = (await inv("profile_import", {
-      path: restoreChecked.path,
-      mode: "new",
-    })) as ImportOutcome;
-    deps.setRestoreOutcome(outcome);
-    // The restored profile is in the picker without a restart.
-    deps.setProfiles((await inv("list_profiles")) as ProfileSummary[]);
   } catch (e) {
     deps.setSettingsError(errorMessage(e));
   }
