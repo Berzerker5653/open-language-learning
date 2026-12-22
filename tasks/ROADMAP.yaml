@@ -6712,11 +6712,30 @@ tasks:
   - "derive-ru-forms stays green after the removal with the adjudication doctrine encoded as a data-driven per-row holdout, so the generator cannot re-import the withheld surfaces and --check reddens if a held surface returns to the row"
   - "the ru lane battery is green at both content commits and validate_handoff carries no FAIL line attributable to this card; no pack version bump and no publish"
 
+- id: REVIEW-FIX-RU-LEX-EST-SPLIT-001
+  milestone: M12
+  priority: P3
+  title: "Two-axis review (Pocock) of FIX-RU-LEX-EST-SPLIT-001: est split + data-driven derive-holdout gate (close 634cad75, base 80b617dd)"
+  dependencies: []
+  read_first:
+  - state/evidence/FIX-RU-LEX-EST-SPLIT-001/derive-pin-proof.log
+  - state/evidence/FIX-RU-LEX-EST-SPLIT-001/verify_holdout_enforcement.py
+  - state/evidence/FIX-RU-LEX-EST-SPLIT-001/battery-commit3.sh
+  - state/notes/FIX-RU-LEX-EST-SPLIT-001.md
+  acceptance:
+  - "the 58-surface set on ru.lex.food.est is re-derived independently as the parent verdict's primary + the 57-surface list, set equality both directions; the holdout held[] equals the verdict 57"
+  - "media re-hashed from disk (wav sha/bytes vs the new manifest row) and zero other manifest/words lines changed at f53a0903..634cad75; no version bump and no new tags (D6)"
+  - "the non-holdout bit-identity claim is re-proved with a DIFFERENT algorithm family than the lane's committed proofs [A]-[F] (independent old-vs-new generator runs over full-lexicon copies with a per-shard line-multiset audit), and the red-run HOLDOUT VIOLATION set is confirmed to be exactly the held surfaces"
+  - "the 16-step ru lane battery is re-run by the reviewer at the tip (expected posture 15/16 exit 0, validate_handoff exit 1 with the base 2-REFACTOR-line FAIL set); the derive --write non-resurrection claim is re-checked under a fresh scratch copy"
+  - "verdicts land in state/evidence/REVIEW-FIX-RU-LEX-EST-SPLIT-001/; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
+  required_for_desktop_1_0: false
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-RU-LEX-EST-SPLIT-001
   - FIX-RU-LEX-EST-SPLIT-001
   - ADJUDIC-LEXEME-SIBLINGS-24-001
   - REPROV-BOSGAME-ASR-LANE-001

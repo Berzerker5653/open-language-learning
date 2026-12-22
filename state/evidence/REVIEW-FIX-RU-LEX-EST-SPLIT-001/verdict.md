@@ -161,3 +161,16 @@ in the reviewer's own harness and are documented above with their fixes.
 If a future change removes the holdout data file or the enforcement block,
 `derive --check` reddens with the row-lists-held-surface violation — the
 split is pinned in both directions.
+
+## CORRECTION 2026-12-22 (reviewer self-report, same day)
+
+My own close commit `2ece2942` added **one new validate_handoff FAIL**
+(`task-state: unknown task REVIEW-FIX-RU-LEX-EST-SPLIT-001`): I wrote the
+task-state record without the ROADMAP entry + optional_tasks pairing the
+validator requires for task-state keys — the same ledger-hygiene class this
+review found zero defects in on the reviewed lane. Fixed in the follow-up
+commit (review-card ROADMAP entry mirroring REVIEW-REFACTOR-VALIDATE-TESTS-001);
+`vh-at-ledger-tip.log` in this dir documents the 3-FAIL state of my close
+commit and this correction's re-run shows FAIL set back to the base 2
+(REFACTOR-VALIDATE-TESTS-001 lane records only). Zero product bytes involved;
+the review verdict above is unaffected.
