@@ -128,11 +128,36 @@ the standing input for the next adjudication batch: per-row gloss, sibling
 lexemes with surfaces, guarded-walk projections, register-withheld and
 blob/foreign-member flags. --write and --check behavior is byte-identical.
 
+Adjudication holdouts — per-row exclusions as DATA (FIX-RU-LEX-EST-SPLIT-001,
+board t_24739c80)
+--------------------------------------------------------------------------------
+A meaning-level homograph is invisible to every morphological rule this generator
+has. `ru.lex.family.est` (gloss "there is; have"; unit 036 teaches the possession
+pattern) carries a primary surface the dictionary tops-parses as the EAT-verb
+INFN (score 0.8929, DictionaryAnalyzer), so `derive()` re-derives the whole eat
+paradigm onto it whatever POS_CLASS_COMPAT / LEXEME_SCOPE / cohesion says — the
+exact class FIX-RU-LEX-GENERATOR-LEXEME-WALK-001 proved no automatic rule can
+bound. Per-row adjudication moved those surfaces to `ru.lex.food.est` (gloss
+"to eat"); an unmodified generator would undo that split on the next `--write`
+and leave `--check` permanently red (measured: the shrunk row re-derives +57).
+Because "an automatic walk must not be able to re-import surfaces adjudication
+deliberately withheld" is the standing doctrine, the exclusion is recorded as
+data in `scripts/data/derive-ru-forms-holdouts.jsonl`, one record per adjudicated
+row: `{"id", "card", "verdict", "reason", "held": [surface, ...]}`.
+  - `derive()` never proposes a held surface, so `--write` cannot resurrect it;
+  - `--check` AND `--write` FAIL when a row lists one of its own held surfaces
+    (a split that got undone), which makes the gate STRICTER than before: the
+    record now pins the split;
+  - rows with no holdout record are untouched — `--write`/`--check`/reporting
+    behaviour is byte-identical for every other row.
+
 Usage:
     .venv/bin/python scripts/derive-ru-forms.py --write   # regenerate forms[]
     .venv/bin/python scripts/derive-ru-forms.py --check   # exit 1 on drift
     .venv/bin/python scripts/derive-ru-forms.py --report-lexeme-siblings
         # read-only JSON report for the adjudication batch; never writes
+        # (never gated on holdout violations either: an adjudication batch must
+        #  be able to read the report while a split is mid-flight)
 """
 
 from __future__ import annotations
@@ -230,6 +255,47 @@ def is_single_cyrillic_token(text: str) -> bool:
     return True
 
 
+# FIX-RU-LEX-EST-SPLIT-001 (board t_24739c80): adjudication holdouts as DATA.
+# One record per adjudicated row in scripts/data/derive-ru-forms-holdouts.jsonl:
+# {"id", "card", "verdict", "reason", "held": [surface, ...]}. See the module
+# docstring for why no morphological rule can bound the ru.lex.family.est
+# homograph class and why the record makes the gate STRICTER: derive() never
+# proposes a held surface (so --write cannot resurrect adjudicated-away
+# content), and --check/--write FAIL when a row lists one of its own held
+# surfaces (a split that got undone). Rows without a record are untouched.
+HOLDOUTS_PATH = os.path.join(ROOT, "scripts", "data",
+                             "derive-ru-forms-holdouts.jsonl")
+
+_holdouts_cache: dict[str, dict] | None = None
+
+
+def holdouts() -> dict[str, dict]:
+    """row id -> holdout record; a missing file simply means no holdouts."""
+    global _holdouts_cache
+    if _holdouts_cache is None:
+        records: dict[str, dict] = {}
+        try:
+            with open(HOLDOUTS_PATH, encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    rec = json.loads(line)
+                    records[rec["id"]] = rec
+        except FileNotFoundError:
+            pass
+        _holdouts_cache = records
+    return _holdouts_cache
+
+
+def held_surfaces(row_id: str) -> set[str] | None:
+    """Normalized held surfaces for one row, or None if the row has no
+    holdout record (byte-identical behaviour for every such row)."""
+    rec = holdouts().get(row_id or "")
+    if rec is None:
+        return None
+    return {norm(s) for s in rec.get("held", [])}
+
+
 def primary_text(entry: dict) -> str | None:
     forms = entry.get("forms") or []
     for f in forms:
@@ -263,6 +329,10 @@ def derive(morph, entry: dict) -> tuple[list[dict], str]:
     # lexeme, a member is credited only if its own parse sits in the declared
     # POS's surface scope. Unscoped POS keeps whole-lexeme behavior.
     scope = LEXEME_SCOPE.get(entry.get("part_of_speech") or "")
+    # Adjudication holdout (FIX-RU-LEX-EST-SPLIT-001): surfaces that per-row
+    # adjudication deliberately withheld are never re-proposed — an automatic
+    # walk must not be able to re-import them. See HOLDOUTS_PATH.
+    held = held_surfaces(entry.get("id") or "")
     seen = {norm(f.get("text", "")) for f in entry.get("forms", [])}
     added: list[dict] = []
     for p in top.lexeme:
@@ -275,6 +345,8 @@ def derive(morph, entry: dict) -> tuple[list[dict], str]:
                 continue
         n = norm(text)
         if not n or n in seen:
+            continue
+        if held is not None and n in held:
             continue
         seen.add(n)
         added.append({"text": text})
@@ -290,7 +362,7 @@ def rewrite(entry: dict, added: list[dict]) -> dict:
     return entry
 
 
-def process(write: bool) -> tuple[dict, list[str]]:
+def process(write: bool) -> tuple[dict, list[str], list[str]]:
     from pymorphy3 import MorphAnalyzer
 
     morph = MorphAnalyzer()
@@ -303,6 +375,7 @@ def process(write: bool) -> tuple[dict, list[str]]:
         "multi_after": 0,
     }
     drift_files: list[str] = []
+    violations: list[str] = []
     for path in sorted(glob.glob(LEXICON_GLOB)):
         out_lines = []
         file_changed = False
@@ -313,6 +386,21 @@ def process(write: bool) -> tuple[dict, list[str]]:
                     continue
                 entry = json.loads(line)
                 stats["entries"] += 1
+                # A row that lists one of its OWN holdout surfaces is an
+                # undone split (FIX-RU-LEX-EST-SPLIT-001): gate it red in
+                # --check AND --write, whatever else the row derives.
+                held = held_surfaces(entry.get("id") or "")
+                if held is not None:
+                    rec = holdouts()[entry.get("id") or ""]
+                    for f in entry.get("forms", []):
+                        n = norm(f.get("text", ""))
+                        if n and n in held:
+                            violations.append(
+                                f"{entry.get('id')}: lists holdout surface "
+                                f"{f.get('text')!r} withheld by "
+                                f"{rec.get('card', '?')} - an adjudicated "
+                                "split was undone"
+                            )
                 was_multi = len(entry.get("forms", [])) > 1
                 if was_multi:
                     stats["multi_before"] += 1
@@ -342,7 +430,7 @@ def process(write: bool) -> tuple[dict, list[str]]:
             with open(path, encoding="utf-8") as fh:
                 if fh.read() != "".join(out_lines):
                     drift_files.append(path)
-    return stats, drift_files
+    return stats, drift_files, violations
 
 
 def _dict_attested(parses) -> list:
@@ -614,8 +702,12 @@ def main() -> int:
         print(json.dumps(report_lexeme_siblings(), ensure_ascii=False, indent=1))
         return 0
 
-    stats, drift_files = process(write=args.write)
+    stats, drift_files, violations = process(write=args.write)
     print(json.dumps(stats, ensure_ascii=False, indent=2))
+    if violations:
+        for v in violations:
+            print("HOLDOUT VIOLATION: " + v, file=sys.stderr)
+        return 1
     if args.check and drift_files:
         print("DRIFT in: " + ", ".join(os.path.relpath(p, ROOT) for p in drift_files), file=sys.stderr)
         return 1

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "FIX-RU-LEX-EST-SPLIT-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -5962,15 +5962,23 @@
       ]
     },
     "FIX-RU-LEX-EST-SPLIT-001": {
-      "status": "in_progress",
-      "attempts": 1,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-12-22",
-      "notes": "running 2026-12-22 (board t_24739c80, parent t_33eb4bcb, base 80b617dd): executing the measured ru.lex.family.est SPLIT - new row ru.lex.food.est + its piper BOSGAME-lane clip landing first, the existential shrink + derive holdout next",
+      "notes": "closed 2026-12-22 (board t_24739c80, parent t_33eb4bcb, base 80b617dd): the measured ru.lex.family.est split shipped. New EAT row ru.lex.food.est (food.jsonl, gloss 'to eat', verb, primary est' + the verdict's 57 surfaces) with ONE piper-ladder clip baked+gated on the BOSGAME ASR lane (run 1, commits 253179ff + f53a0903). Run 2: existential row shrunk to the primary entry, derive doctrine encoded as data (derive-ru-forms-holdouts.jsonl + enforcement in derive-ru-forms.py; proofs [A]-[F] in derive-pin-proof.log), 16-step ru lane battery green at the final tree, validate_handoff FAIL set == base (2 REFACTOR-lane records). No version bump, no publish.",
       "evidence": [
         "state/evidence/FIX-RU-LEX-EST-SPLIT-001/split-plan.json",
         "state/evidence/FIX-RU-LEX-EST-SPLIT-001/lane-ladder-report.jsonl",
         "state/evidence/FIX-RU-LEX-EST-SPLIT-001/vh-base-80b617dd.log",
-        "state/notes/FIX-RU-LEX-EST-SPLIT-001.md"
+        "state/notes/FIX-RU-LEX-EST-SPLIT-001.md",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/asr-regate-lane.jsonl",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/gates-commit2.log",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/exits-commit2.tsv",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/battery-commit3.sh",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/gates-commit3.log",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/exits-commit3.tsv",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/derive-pin-proof.log",
+        "state/evidence/FIX-RU-LEX-EST-SPLIT-001/verify_holdout_enforcement.py"
       ]
     }
   },

@@ -1,0 +1,17 @@
+FIX-RU-LEX-EST-SPLIT-001 derive-holdout enforcement proofs
+date: 2026-12-22 08:35:03 MST
+new derive sha256: a3396e2ee5f4f403
+holdouts sha256: 21b61b3bd31d0042
+
+[A] new derive --check on final shrunk tree: exit=0 (expect 0)
+    stats: 4741 no-new-forms rows; drift set empty
+[B] split UNDONE (HEAD's 58-form row restored) --check: exit=1 (expect 1), HOLDOUT VIOLATION lines=57
+    HOLDOUT VIOLATION: ru.lex.family.est: lists holdout surface 'ев' withheld by FIX-RU-LEX-EST-SPLIT-001 - an adjudicated split was undone
+    HOLDOUT VIOLATION: ru.lex.family.est: lists holdout surface 'евшая' withheld by FIX-RU-LEX-EST-SPLIT-001 - an adjudicated split was undone
+[C] restoration byte-exact (sha 906dfcbd3697826a) and --check green again: exit=0
+[D] OLD generator --write on final tree copy: shards changed = ['family.jsonl'] (expect ['family.jsonl'] only)
+    old-gen adds 57 surfaces on family.est; delta == held set: True (held∩old = 57)
+    (i.e. the ONLY thing the unenforced generator re-imports is exactly the holdout's 57 surfaces)
+[E] NEW generator --write on final tree copy: shards changed = [] (expect [])
+    stats touched=0 added_forms=0 (expect 0/0)
+[F] --report-lexeme-siblings on final tree: exit=0 (expect 0, read-only mode never gated on holdouts)
