@@ -1,0 +1,332 @@
+REVIEW-SPLIT-REACT-SURFACES-001-C — reviewer verification log
+Reviewer: hermes-default (ai-assisted). Date: 2026-12-21. Board card t_e1ed5434 (lane card t_c32d4ce1).
+Reviewed tip: d00f3967. Lane: open 76ac175d; code e30882ef, 61398a2d, 663105db, d00f3967; close 5c3d28ef; base b7b177a4.
+Everything below ran in a DETACHED scratch worktree (git worktree add --detach
+~/.hermes/cache/scratch/review-split-react-c/wt d00f3967) — never the live tree.
+node_modules symlinked from the live tree; dependency drift measured ZERO:
+git diff d00f3967..HEAD over apps/desktop/package.json + root package.json -> empty (the repo
+tracks no package-lock.json; the manifests are byte-identical across the reviewed range).
+
+== 1. GATE RE-RUN at d00f3967 (reviewer-run; the lane's own gate table is not evidence) ==
+=== GATE RE-RUN at d00f3967 (worktree /home/hunter/.hermes/cache/scratch/review-split-react-c/wt, HEAD d00f3967) 2026-12-21T18:46:39-07:00 ===
+--- rev-parse HEAD ---
+d00f39678dc00938e299b0eadc21130f45bf639a
+--- 1. npx tsc --noEmit ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+TSC_EXIT=0
+--- 2. npx vitest run (full) ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-split-react-c/wt/apps/desktop
+
+
+ Test Files  88 passed (88)
+      Tests  756 passed (756)
+   Start at  18:46:40
+   Duration  10.12s (tests 38%, transform 32%, environment 18%, import 12%, worker 1%)
+
+  Transform  |node| transforming modules took 9.49s · 57% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+VITEST_EXIT=0
+--- 3. npx eslint --max-warnings 0 (touched files) ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/App.tsx src/app/capture-wiring.ts src/app/free-writing-slice.ts src/app/onboarding-slice.ts src/app/settings-slice.ts src/loading-feel.test.tsx
+ESLINT_EXIT=0
+--- 4. npx prettier --check (touched files) ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/App.tsx src/app/capture-wiring.ts src/app/free-writing-slice.ts src/app/onboarding-slice.ts src/app/settings-slice.ts src/loading-feel.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+PRETTIER_EXIT=0
+=== ALL_DONE ===
+
+== 2. AXIS A — useState-ownership + Deps-shrink census (TypeScript compiler API — a different
+algorithm family from the lane's mechanical line-carve scripts + boundary asserts) ==
+[PASS] fwPrompt: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwPromptError: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwOffset: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwText: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwResult: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwSubmitting: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwJournal: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwCheckError: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwJournalError: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] fwMeters: useState OUT of App.tsx and IN useFreeWritingSlice  app=False owner=True
+[PASS] recording: useState OUT of App.tsx and IN capture-wiring  app=False owner=True
+[PASS] attemptUrl: useState OUT of App.tsx and IN capture-wiring  app=False owner=True
+[PASS] clipPlaying: useState OUT of App.tsx and IN capture-wiring  app=False owner=True
+[PASS] budget: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] micDevice: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] micDevices: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] playbackDevice: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] playbackOutputs: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] canRouteOutput: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] romajiMode: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] kanaKeyboard: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] explainSettings: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] settingsExportPath: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] settingsError: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] settingsLoading: useState OUT of App.tsx and IN useSettingsSlice  app=False owner=True
+[PASS] onboarding-slice.ts exists and owns >=10 useStates  count=10 names=['profileName', 'speechModels', 'installingSpeechModel', 'speechModel', 'speechPref', 'catalogBusy', 'deviceTier', 'micChosen', 'speechComponents', 'speechInstalling']
+[FAIL] App.tsx useState count == 137 (record claims exactly 137)  measured=135
+[PASS] free-writing-slice owns exactly the 10 fw states  ['fwPrompt', 'fwPromptError', 'fwOffset', 'fwText', 'fwResult', 'fwSubmitting', 'fwJournal', 'fwCheckError', 'fwJournalError', 'fwMeters']
+[PASS] capture-wiring owns exactly the 3 capture states  ['recording', 'attemptUrl', 'clipPlaying']
+[PASS] settings-slice owns exactly the 12 settings states  ['budget', 'micDevice', 'micDevices', 'playbackDevice', 'playbackOutputs', 'canRouteOutput', 'romajiMode', 'kanaKeyboard', 'explainSettings', 'settingsExportPath', 'settingsError', 'settingsLoading']
+[PASS] CaptureWiringDeps == 29 top-level fields  {'file': 'app/capture-wiring.ts', 'fields': 29, 'heritage': []}
+[PASS] OnboardingSliceDeps == 26 top-level fields  {'file': 'app/onboarding-slice.ts', 'fields': 26, 'heritage': []}
+[PASS] SettingsSliceDeps == 10 top-level fields  {'file': 'app/settings-slice.ts', 'fields': 10, 'heritage': []}
+[PASS] OnboardingWiringDeps absent (module deleted)  None
+[PASS] SettingsAudioWiringDeps absent (module deleted)  None
+[PASS] zero importers of ./onboarding-wiring  []
+[PASS] zero importers of ./settings-audio-wiring  []
+[FAIL] zero textual mentions of 'onboarding-wiring' anywhere under src  [['App.tsx', 2], ['app/onboarding-slice.ts', 1], ['loading-feel.test.tsx', 1]]
+[FAIL] zero textual mentions of 'settings-audio-wiring' anywhere under src  [['App.tsx', 2], ['app/settings-slice.ts', 1], ['loading-feel.test.tsx', 2]]
+{
+ "app_state_count": 135,
+ "counts": {
+  "app": 135,
+  "freeWriting": 10,
+  "capture": 3,
+  "onboarding": 10,
+  "settings": 12
+ },
+ "interfaces": {
+  "CaptureWiringDeps": {
+   "file": "app/capture-wiring.ts",
+   "fields": 29,
+   "heritage": []
+  },
+  "FreeWritingSliceDeps": {
+   "file": "app/free-writing-slice.ts",
+   "fields": 3,
+   "heritage": []
+  },
+  "OnboardingSliceDeps": {
+   "file": "app/onboarding-slice.ts",
+   "fields": 26,
+   "heritage": []
+  },
+  "SettingsSliceDeps": {
+   "file": "app/settings-slice.ts",
+   "fields": 10,
+   "heritage": []
+  },
+  "SettingsWiringDeps": {
+   "file": "app/settings-wiring.tsx",
+   "fields": 22,
+   "heritage": [
+    "SettingsPrimeDeps"
+   ]
+  },
+  "SettingsPrimeDeps": {
+   "file": "app/settings-wiring.tsx",
+   "fields": 14,
+   "heritage": []
+  }
+ }
+}
+PROBE_RESULT: FAIL (3 fails)
+
+== 3. NEGATIVE CONTROL — the census probe re-pointed at the BASE tree (b7b177a4): every moved
+name FAILS exactly as it must (states still declared in App.tsx). The probe can fail. ==
+[FAIL] fwPrompt: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwPromptError: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwOffset: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwText: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwResult: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwSubmitting: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwJournal: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwCheckError: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwJournalError: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] fwMeters: useState OUT of App.tsx and IN useFreeWritingSlice  app=True owner=False
+[FAIL] recording: useState OUT of App.tsx and IN capture-wiring  app=True owner=False
+[FAIL] attemptUrl: useState OUT of App.tsx and IN capture-wiring  app=True owner=False
+[FAIL] clipPlaying: useState OUT of App.tsx and IN capture-wiring  app=True owner=False
+[FAIL] budget: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] micDevice: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] micDevices: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] playbackDevice: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] playbackOutputs: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] canRouteOutput: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] romajiMode: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] kanaKeyboard: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] explainSettings: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] settingsExportPath: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] settingsError: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] settingsLoading: useState OUT of App.tsx and IN useSettingsSlice  app=True owner=False
+[FAIL] onboarding-slice.ts exists and owns >=10 useStates  count=0 names=[]
+[FAIL] App.tsx useState count == 137 (record claims exactly 137)  measured=170
+[FAIL] free-writing-slice owns exactly the 10 fw states  []
+[FAIL] 
+... (same shape for the remaining names; exit code 1)
+
+== 4. AXIS A — handler-body drift adjudication (comment-strip + multi-line-signature fold +
+plumbing canonicalization + SequenceMatcher — different family again from the lane's runners) ==
+Transforms declared from the lane contract BEFORE running:
+  T1 drop 'export ' + the (deps: XDeps, ...) parameter (the module now closes over its own state);
+  T2 drop the 'const {...} = deps;' prologue;
+  T3 inv arrives via 'const inv = detectInvoke();' (the free-writing precedent);
+  T4 intra-module calls runX(deps, ...) -> X(...).
+Name mapping: base bodies were named run<Name> in the wiring modules; App held only the
+delegating pass-through wrappers, which the card's end-state deletes.
+
+### app/onboarding-slice.ts :: install  (base App.tsx:install) len 3->18
+  BASE- await runInstallOnboardingPack(onboardingWiringDeps, id);
+  HEAD+ setOnboardError(null);
+  HEAD+ if (inv) {
+  HEAD+ const fresh = await refreshInstalled();
+  HEAD+ if (fresh?.some((i) => i.pack_id === id)) return;
+  HEAD+ setInstallingPack(id);
+  ---
+  HEAD+ await refreshInstalled();
+  HEAD+ }
+  HEAD+ }
+  ---
+
+### app/settings-slice.ts :: loadProfilePrefs  (base app/settings-audio-wiring.ts:runLoadProfilePrefs) len 13->11
+  BASE- const { inv, setKanaKeyboard, setMicDevice, setMicEnabled, setPlaybackDevice, setRomajiMode } =
+  BASE- deps;
+  ---
+
+FLAGGED after fold+plumbing canonicalization: 2 of 56 compared
+
+The 2 residual flags, adjudicated manually:
+  install — the matcher paired the slice body against App.tsx's 3-line WRAPPER (the real base body
+    is runInstallOnboardingPack in onboarding-wiring.ts; side-by-side under 4a: identical modulo T1-T4).
+  loadProfilePrefs — the only BASE-only lines are the multi-line destructure 'const {...} =' /
+    'deps;' which the collapser could not pair (a probe cosmetic); zero content difference.
+=> 54/56 proven equal under the declared transforms; the 2 residuals inspected line-by-line.
+
+== 4a. manual body pair: runInstallOnboardingPack (base) vs install (head) ==
+BASE:
+export async function runInstallOnboardingPack(
+  deps: OnboardingWiringDeps,
+  id: string,
+): Promise<void> {
+  const { inv, setOnboardError, refreshInstalled, setInstallingPack, setEngineProgress } = deps;
+
+  setOnboardError(null);
+  if (inv) {
+    // sweep-ts-dup-install: the disabled-state may be stale if the launch
+    // read failed; a fresh check keeps the label honest and skips a
+    // pointless call (the engine no-ops an already-current install).
+    const fresh = await refreshInstalled();
+    if (fresh?.some((i) => i.pack_id === id)) return;
+    setInstallingPack(id);
+    try {
+      // K-73 made this command async, so `engine-progress` events now
+      // actually reach the webview while it runs; the stage line above
+      // the pack list is what makes the minute-long wait visible (K-69).
+      await inv("install_pack", { packId: id });
+    } catch (e) {
+      setOnboardError(errorMessage(e, "Could not install that pack"));
+      return;
+    } finally {
+      setInstallingPack(null);
+      setEngineProgress(null);
+    }
+    // PACK-UPDATE-UX-001: take the record from the same authoritative
+    // read every other surface uses. `install_pack` answers a
+    // PackCandidate with no version (lib.rs:422-432), so nothing here
+    // invents one; a failed re-read leaves the step saying its state is
+    // unknown, where retry, another pack, the file input and "Skip for
+    // now" all stay available.
+    await refreshInstalled();
+  }
+}
+HEAD:
+  async function install(id: string) {
+    const inv = detectInvoke();
+    setOnboardError(null);
+    if (inv) {
+      // sweep-ts-dup-install: the disabled-state may be stale if the launch
+      // read failed; a fresh check keeps the label honest and skips a
+      // pointless call (the engine no-ops an already-current install).
+      const fresh = await refreshInstalled();
+      if (fresh?.some((i) => i.pack_id === id)) return;
+      setInstallingPack(id);
+      try {
+        // K-73 made this command async, so `engine-progress` events now
+        // actually reach the webview while it runs; the stage line above
+        // the pack list is what makes the minute-long wait visible (K-69).
+        await inv("install_pack", { packId: id });
+      } catch (e) {
+        setOnboardError(errorMessage(e, "Could not install that pack"));
+        return;
+      } finally {
+        setInstallingPack(null);
+        setEngineProgress(null);
+      }
+      // PACK-UPDATE-UX-001: take the record from the same authoritative
+      // read every other surface uses. `install_pack` answers a
+      // PackCandidate with no version (lib.rs:422-432), so nothing here
+      // invents one; a failed re-read leaves the step saying its state is
+      // unknown, where retry, another pack, the file input and "Skip for
+      // now" all stay available.
+      await refreshInstalled();
+    }
+  }
+
+== 5. App.tsx measurements (claimed vs measured) ==
+b7b177a4: lines=3296  useState-decls('= useState')=172  useState-tokens=173
+e30882ef: lines=3280  useState-decls('= useState')=162  useState-tokens=164
+61398a2d: lines=3269  useState-decls('= useState')=159  useState-tokens=161
+663105db: lines=3177  useState-decls('= useState')=149  useState-tokens=152
+d00f3967: lines=3065  useState-decls('= useState')=137  useState-tokens=141
+Reconciliation: the record's base figure '173 useState' counts the react IMPORT token as well
+(172 declarations + the import at b7b177a4); the d00f3967 figure '137' is the declaration count.
+Declaration trajectory 172 - 10 - 3 - 10 - 12 = 137 EXACTLY equals the four moved sets; the
+line-count trajectory 3,296 -> 3,065 reproduces exactly.
+Reviewer-probe artifact (documented so the log is not misread): two declarations with an elided
+first element ('const [, setX] = useState...') pass the record's grep form but were missed by the
+AST NAME census at first — neither is in any claimed moved set; no ownership conclusion changes.
+
+== 6. Ledger hygiene (AXIS B) ==
+Commit separation (name-only per commit): code commits e30882ef/61398a2d/663105db/d00f3967 touch
+ONLY apps/desktop/src/**; ledger commits 76ac175d (notes+KANBAN), f9dc0a68 (evidence+notes+KANBAN),
+5c3d28ef (evidence+notes+task-state+KANBAN) touch ONLY state/** + tasks/KANBAN.md.
+Foreign-line audit: every '-' line in the lane's tasks/KANBAN.md diffs belongs to the lane's own
+react-surfaces now-row (each commit rewrites its own row). The task-state diff at 5c3d28ef removes
+only SPLIT-REACT-SURFACES-001's own notes/summary/evidence lines. No other card's line is touched
+by any lane commit (measured per-commit, full diffs).
+
+validate_handoff --require-explicit-ledger-records RE-RUN by the reviewer at d00f3967 (worktree):
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7726 data files checked)
+
+exit=0
+(the 3 WARNs — ADV-001, WEB-001, STORY-LISTEN-001 optional tasks lacking explicit ledger records —
+are pre-existing in the tree, none introduced by this lane; STORY-LISTEN-001 is already flagged
+pre-existing in the lane's own 001-B gates.log)
+task-state evidence entries for SPLIT-REACT-SURFACES-001 (notes, slice-a/b/c.log, gates.log,
+verify_pure_move.py, carve_slice_a.py): every path measured to EXIST in the tree at review time.
+ROADMAP read_first for the entry (tasks/ROADMAP.yaml:6354): notes/SPLIT-REACT-SURFACES-001.md,
+notes/PROGRAM-REVIEW-2026-12-15.md, apps/desktop/src/home.tsx, apps/desktop/src/App.tsx — all EXIST.
+required/optional pairing: the entry carries required_for_desktop_1_0: false and appears exactly
+once in execution_scope.optional_tasks; intersection(required, optional) empty; dup scan clean.
+
+== 7. Deleted-module + test-tree integrity ==
+git log --diff-filter=D --name-only since the lane opened: app/onboarding-wiring.ts deleted at
+663105db; app/settings-audio-wiring.ts deleted at d00f3967 — both claimed deletions REAL.
+Reviewer AST import-graph scan at d00f3967: zero importers of either module anywhere under src.
+Whole-test-tree scan (incl. journeys/): useOnboardingWiring|runOnboardingWiring|
+useSettingsAudioWiring|runSettingsAudioWiring -> ZERO hits; 'onboarding-wiring|settings-audio-wiring'
+in journeys/ -> ZERO hits. The only remaining mentions under src are honest '(... deleted)'
+provenance comments in App.tsx, the two slice doc headers, and loading-feel.test.tsx.
+loading-feel.test.tsx (the only test touched, slices 3+4): every superseded App-wrapper pin was
+re-pinned IN THE SAME COMMIT onto the slice hook with the supersession documented in the test
+comment; no test block deleted; the shared readFileSync consts moved with their pins. Same-strength
+spot audit of the six-setter pin: BASE pair-checked (App wrapper delegates to runX + runX body
+routes through saveSetting); HEAD pair-checks (App constructs useSettingsSlice + saveSetting
+exists and confirms the save + each of the five setters routes through saveSetting). No test file
+under journeys/ changed in any lane commit.

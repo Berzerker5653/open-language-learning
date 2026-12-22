@@ -1,0 +1,20 @@
+
+### app/onboarding-slice.ts :: install  (base App.tsx:install) len 3->18
+  BASE- await runInstallOnboardingPack(onboardingWiringDeps, id);
+  HEAD+ setOnboardError(null);
+  HEAD+ if (inv) {
+  HEAD+ const fresh = await refreshInstalled();
+  HEAD+ if (fresh?.some((i) => i.pack_id === id)) return;
+  HEAD+ setInstallingPack(id);
+  ---
+  HEAD+ await refreshInstalled();
+  HEAD+ }
+  HEAD+ }
+  ---
+
+### app/settings-slice.ts :: loadProfilePrefs  (base app/settings-audio-wiring.ts:runLoadProfilePrefs) len 13->11
+  BASE- const { inv, setKanaKeyboard, setMicDevice, setMicEnabled, setPlaybackDevice, setRomajiMode } =
+  BASE- deps;
+  ---
+
+FLAGGED after fold+plumbing canonicalization: 2 of 56 compared
