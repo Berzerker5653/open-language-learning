@@ -6768,11 +6768,28 @@ tasks:
   - "lane gates re-run AT THE TIP by the reviewer with full un-piped logs banked - tsc --noEmit, full vitest in apps/desktop, eslint --max-warnings 0 and prettier --check on the two touched files"
   - "verdicts land in state/evidence/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001/ as verdicts.md + review-record.jsonl + logs; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
 
+- id: FIX-RU-LEX-MOCH-001
+  milestone: M12
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Adjudicate the мочь verb/noun homograph deferral banked by FIX-RU-CORE-LEXEME-SUPPLY-001 - study the ru.lex.sci.smog precedent first, then land the verb row via the chosen doctrine"
+  dependencies:
+  - FIX-RU-CORE-LEXEME-SUPPLY-001
+  read_first:
+  - state/notes/FIX-RU-LEX-MOCH-001.md
+  - scripts/derive-ru-forms.py
+  - state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-001/zalizniak-lines-candidates.json
+  acceptance:
+  - "the pymorphy parse of мочь is re-measured at the current tree and the ru.lex.sci.smog precedent is studied and either followed or explicitly distinguished in the decision record"
+  - "the doctrine between verb-keyed derivation and surface-keyed adjudicated row content is decided and recorded, the lexeme-walk ban stays respected, derive --check stays green and the holdout machinery is untouched"
+  - "one мочь verb row ru.lex.sup5.moch lands in the batch-1 shard with the Zalizniak verb line cited by number from the pinned c39322c table, paradigms through the chosen path, zero surface overlap with ru.lex.sci.smog"
+  - "one piper drill clip baked and ASR-gated on the BOSGAME lane, media manifest exactly +1 line, census delta attributed to the мочь family exactly, the ru lane battery green with full un-piped logs, no version bump and no publish"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-LEX-MOCH-001
   - FIX-REFACTOR-VALIDATE-EVIDENCE-001
   - REVIEW-FIX-RU-LEX-EST-SPLIT-001
   - FIX-RU-LEX-EST-SPLIT-001

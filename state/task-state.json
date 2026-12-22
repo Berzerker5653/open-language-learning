@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "FIX-RU-LEX-MOCH-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6030,6 +6030,15 @@
         "state/evidence/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001/review-record.jsonl",
         "state/evidence/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001/summary.txt",
         "state/notes/REVIEW-UX-MYWORDS-ENTER-SUBMIT-001.md"
+      ]
+    },
+    "FIX-RU-LEX-MOCH-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-22",
+      "notes": "started 2026-12-22 (board t_f0bb070e): adjudicating the мочь verb/noun homograph deferral from FIX-RU-CORE-LEXEME-SUPPLY-001. Doctrine (b) surface-keyed per the ru.lex.sci.smog precedent (row keyed by мог, single 1.0 VERB-impf parse; generator + holdouts untouched). Row + clip landing in the batch-1 shard with BOSGAME-lane gated piper clip (irina 1.00).",
+      "evidence": [
+        "state/notes/FIX-RU-LEX-MOCH-001.md"
       ]
     }
   },
