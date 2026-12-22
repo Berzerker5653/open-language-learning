@@ -1,0 +1,2 @@
+{"id": "ru.lex.sup5.moch", "voice": "ru_RU-ruslan-medium", "status": "fail", "ratio": 0.73, "heard": "Очень.", "seconds": 0.313}
+{"id": "ru.lex.sup5.moch.irina", "voice": "ru_RU-irina-medium", "status": "pass", "ratio": 1.0, "heard": "Мочь.", "selected": true, "wav_sha256": "3c127ad43e9371eba0905289512595567f5357aef348be8a998fb0e73c9b442d"}

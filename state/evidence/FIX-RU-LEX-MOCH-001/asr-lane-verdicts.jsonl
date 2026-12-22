@@ -1,0 +1,4 @@
+{"id": "ru.lex.sup5.moch.irina", "status": "ok", "ratio": 1.0, "text": "мо́чь", "heard": "Мочь."}
+{"id": "ru.lex.sup5.moch", "status": "MISMATCH", "ratio": 0.73, "text": "мо́чь", "heard": "Очень."}
+{"id": "ru.lex.sup5.moch.dmitri", "status": "MISMATCH", "ratio": 0.73, "text": "мо́чь", "heard": "ночи."}
+{"id": "ru.lex.sup5.moch.denis", "status": "ok", "ratio": 0.83, "text": "мо́чь", "heard": "Мойчи!"}

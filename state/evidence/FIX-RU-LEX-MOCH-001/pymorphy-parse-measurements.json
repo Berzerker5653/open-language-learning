@@ -1,0 +1,79 @@
+{
+ "moch_inf": [
+  {
+   "normal_form": "мочь",
+   "tag": "NOUN,inan,femn sing,nomn",
+   "pos": "NOUN",
+   "score": 0.333333,
+   "dict_attested": true
+  },
+  {
+   "normal_form": "мочь",
+   "tag": "NOUN,inan,femn sing,accs",
+   "pos": "NOUN",
+   "score": 0.333333,
+   "dict_attested": true
+  },
+  {
+   "normal_form": "мочь",
+   "tag": "INFN,impf,intr",
+   "pos": "INFN",
+   "score": 0.333333,
+   "dict_attested": true
+  }
+ ],
+ "smoch_inf": [
+  {
+   "normal_form": "смочь",
+   "tag": "INFN,perf,intr",
+   "pos": "INFN",
+   "score": 1.0,
+   "dict_attested": true
+  }
+ ],
+ "mog_pret": [
+  {
+   "normal_form": "мочь",
+   "tag": "VERB,impf,intr masc,sing,past,indc",
+   "pos": "VERB",
+   "score": 1.0,
+   "dict_attested": true
+  }
+ ],
+ "smog_pret": [
+  {
+   "normal_form": "смочь",
+   "tag": "VERB,perf,intr masc,sing,past,indc",
+   "pos": "VERB",
+   "score": 0.975308,
+   "dict_attested": true
+  },
+  {
+   "normal_form": "смог",
+   "tag": "NOUN,inan,masc,Sgtm sing,nomn",
+   "pos": "NOUN",
+   "score": 0.012345,
+   "dict_attested": true
+  },
+  {
+   "normal_form": "смог",
+   "tag": "NOUN,inan,masc,Sgtm sing,accs",
+   "pos": "NOUN",
+   "score": 0.012345,
+   "dict_attested": true
+  }
+ ],
+ "mog_lexeme": {
+  "n_unique_surfaces": 40,
+  "member_pos_histogram": {
+   "INFN": 1,
+   "VERB": 12,
+   "PRTF": 54,
+   "GRND": 1
+  },
+  "contains_inf_moch": true,
+  "contains_perf_smoch": false
+ },
+ "overlap_with_sci_smog": [],
+ "moch_row_forms_n": 40
+}

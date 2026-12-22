@@ -1,0 +1,32 @@
+{
+ "tool": "tools/vocab_coverage_census.py",
+ "pack": "languages/ru-RU",
+ "before": {
+  "open_class_types": 295,
+  "open_class_tokens": 348
+ },
+ "after": {
+  "open_class_types": 293,
+  "open_class_tokens": 344
+ },
+ "removed_entries": [
+  {
+   "surface": "мог",
+   "tokens": 3,
+   "lemma": "мочь",
+   "pos": "VERB"
+  },
+  {
+   "surface": "может",
+   "tokens": 1,
+   "lemma": "мочь",
+   "pos": "VERB"
+  }
+ ],
+ "added_entries": [],
+ "attribution": "removed == exactly the imperfective moch family entries (lemma=moch pos=VERB); added == none; every other open-class entry byte-identical",
+ "delta": {
+  "types": -2,
+  "tokens": -4
+ }
+}

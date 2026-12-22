@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "FIX-RU-LEX-MOCH-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6033,12 +6033,21 @@
       ]
     },
     "FIX-RU-LEX-MOCH-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-22",
-      "notes": "started 2026-12-22 (board t_f0bb070e): adjudicating the мочь verb/noun homograph deferral from FIX-RU-CORE-LEXEME-SUPPLY-001. Doctrine (b) surface-keyed per the ru.lex.sci.smog precedent (row keyed by мог, single 1.0 VERB-impf parse; generator + holdouts untouched). Row + clip landing in the batch-1 shard with BOSGAME-lane gated piper clip (irina 1.00).",
+      "notes": "closed 2026-12-22 (board t_f0bb070e, parent FIX-RU-CORE-LEXEME-SUPPLY-001 t_60469cdb): the мочь verb/noun homograph deferral adjudicated. Measurement confirmed the parent premise (pymorphy3 3-way dictionary tie 0.333333 NOUN/NOUN/INFN, NOUN wins the tie-break -> POS guard refuses a headword-keyed verb row, by design); the ru.lex.sci.smog precedent was studied FIRST (verb row keyed by the preterit surface since 2026-11-28) and FOLLOWED: doctrine (b) surface-keyed, verb-keyed POS pin REJECTED (generator docstring declines it; a pin re-opens the rejected automatic-rule class). Shipped ru.lex.sup5.moch (ceremony 120cc338, content 75c77c5c): verb, gloss 'to be able, can', primary мог (single 1.0 VERB,impf parse), Zalizniak verb line cited by number (Глаголы/Ь.txt:19586), 40 generator-derived impf surfaces incl. the infinitive, measured 0 overlap with ru.lex.sci.smog. ONE piper clip: ruslan MISMATCH -> irina PASS 1.00 on the BOSGAME lane; media exactly +1 row, words.jsonl untouched; census 295/348 -> 293/344 == exactly the мочь-family entries mog x3 + mozhet x1; 16/16 battery exit 0 incl. validate_handoff exit 0; generator + holdouts untouched. No version bump, no publish - rows ride the standing owner-gated republish.",
       "evidence": [
-        "state/notes/FIX-RU-LEX-MOCH-001.md"
+        "state/notes/FIX-RU-LEX-MOCH-001.md",
+        "state/evidence/FIX-RU-LEX-MOCH-001/gates.log",
+        "state/evidence/FIX-RU-LEX-MOCH-001/exits.tsv",
+        "state/evidence/FIX-RU-LEX-MOCH-001/battery.sh",
+        "state/evidence/FIX-RU-LEX-MOCH-001/pymorphy-parse-measurements.json",
+        "state/evidence/FIX-RU-LEX-MOCH-001/census-before.json",
+        "state/evidence/FIX-RU-LEX-MOCH-001/census-after.json",
+        "state/evidence/FIX-RU-LEX-MOCH-001/census-attribution.json",
+        "state/evidence/FIX-RU-LEX-MOCH-001/lane-ladder-report.jsonl",
+        "state/evidence/FIX-RU-LEX-MOCH-001/asr-lane-verdicts.jsonl"
       ]
     }
   },
