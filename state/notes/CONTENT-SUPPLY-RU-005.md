@@ -123,3 +123,43 @@ Remaining (run 2+):
    counts + evidence paths.
 
 Heartbeats: kanban_comment ~10 min with census numbers + rows authored.
+
+## RESUME/STATE (run 2, 2026-12-22 ~03:20 MST) — audio CLOSED, gates running
+Audio (BOSGAME units ru5-chain / ru5-repair, never rerun blindly):
+- 48/48 sentences kokoro-ru-v2 dima speed 1.0 (owner standing voice directive 2026-12-15;
+  render recipe = R2-decision.md 'Reproduce exactly' + pack[0] shipped-sentence precedent;
+  fed-IPA audit state/evidence/CONTENT-SUPPLY-RU-005/kokoro_ipa.jsonl — OOV 0).
+- 111/112 lex first-pass piper ladder (ru5_lexlane = ru4_lexlane port).
+- 1 residual ru.lex.sup6.wb01.lomota: piper fast-lane 3 takes + piper-bestof all 4 voices
+  all FAILED (espeak reduced-initial-о class, heard 'Ла Мота'/'Умата'/'Ваше модель').
+  Shipped take = kokoro-dima speed 1.25, fed marked reading verbatim, RuG2P render IPA
+  lɐmˈotə = dictionary stress ломота́ (Zalizniak-2010) => stress-correct BY CONSTRUCTION.
+  Production turbo gate + reference large-v3 both transcribe the phonetically correct
+  reduction as 'Ламота.' (fold ratio 0.5 — documented reduction false-fail class);
+  verdict('ломо́та','Ломота.')=1.0 and unmarked path passes via ru_reduce_rescue.
+  Kokoro speed ladder 1.25/1.0/0.9 re-gated, all 'Ламота.' => machine verdict class is
+  no-signal (lts-pack-audio-qa doctrine): engine ladder STOPPED, no infinite rounds.
+  Adjudication written into the manifest row notes; NATIVE EAR ROUND follow-up card
+  created (acceptance: GOOD ships, BAD = drop row everywhere: shard row + unit
+  content_refs/allowed_vocab + manifest + wav, per 'ASR-exhausted lexicon rows leave the pack').
+Copy-back + merge (main repo disk truth):
+- 160 wavs into languages/ru-RU/media/ (gitignored), 160 manifest rows appended
+  (49 kokoro {runtime kokoro, model kokoro-ru-v2, model_sha256 658ae47e...db2b24,
+  voice kokoro-ru-v2-dima} + 111 piper {runtime,model,voice}); drift census
+  6072 rows: 0 drift / 0 missing / 0 orphan wavs; sup6 rows==wavs==160.
+- Commit 23020cef (manifest + bake evidence) atop content 768a2a68 (ceremony c5326486).
+ASR production gate: 160 ids — {ok: 159, MISMATCH: 1 lomota-adjudicated}
+  (state/evidence/CONTENT-SUPPLY-RU-005/asr-ru5.jsonl).
+Census POST (unit lts-ru5-census, CENSUS_RC=0, chain lts-m11):
+  frontier_A1_A2 = 970 (base 810, target >=900 MET; +160 == shipped rows, reconciles);
+  A2 lex pool 635 -> 747, A2 sent pool 149 -> 197; census-post.json/.log banked.
+GATE BATTERY: unit lts-ru5-gates running this run; log state/evidence/CONTENT-SUPPLY-RU-005/
+  gates.log + exits.tsv; battery committed as gate-battery.sh. Expected non-blocking
+  reds to attribute: audit_learner_copy (pre-existing JA bytes, t_bebf3160, JA parked).
+Remaining steps (run 3 if capped): (1) read gates.log, attribute nonzero steps honestly;
+(2) ledger close: task-state -> done (evidence paths incl. census-post.json + gates.log +
+commit shas), ROADMAP status done, KANBAN standing row flip: 'RU-005 closed 2026-12-22
+... frontier 810 -> 970 ... Next card CONTENT-SUPPLY-RU-006'; commit ledger;
+(3) kanban_complete t_a7fb123a: commits c5326486/768a2a68/23020cef/+ledger, frontier
+810->970, 112 lex + 48 sent rows, ASR 159/160 ok + 1 adjudicated (ear follow-up card),
+evidence = state/evidence/CONTENT-SUPPLY-RU-005/. Pure product-content lane: NO sim entry.
