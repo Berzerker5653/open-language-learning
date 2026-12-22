@@ -546,3 +546,25 @@ test result: ok. 302 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; fi
 
 exit_code=0
 ## finished 2026-12-21T19:45:01-07:00
+
+## GATE 9 (acceptance 6): CI proof on the CLOSE commit's own run
+## pushed 7b8842f5 (code) then bbce0c41 (ledger close); CI cancelled the superseded
+## run 50955651092 @ 7b8842f5 (status completed / conclusion cancelled - the documented
+## cancel-in-progress behaviour, never a green), so the run was re-resolved:
+##   gh run list --workflow=ci.yml --limit 3 --json databaseId,headSha,status,conclusion
+##   -> databaseId 50957072130, headSha bbce0c419d19f2b6d8b5b728a0b804a3cdccc043  <-- close sha
+## job table for 50957072130 (gh api .../actions/runs/50957072130/jobs):
+##   completed success :: rust-static          <-- the leg this card repairs
+##   completed success :: web, platform-compile (macos-latest), platform-compile (windows-latest), rust-conformance
+##   in_progress       :: rust-test (1-4), desktop-smoke, security, schemas   (still running when banked)
+##   completed skipped :: platform-bundles
+## STEP table of the rust-static job (auditing steps, not the job conclusion):
+##   8  completed success :: Run cargo fmt --all --check
+##   9  completed success :: Run cargo clippy --workspace --all-targets --no-default-features -- -D warnings
+##   10 completed success :: Run cargo test --workspace --doc --no-default-features
+##   19-21 completed success (cache/checkout posts, Complete job)  -> job 1-9 green, none skipped
+## VERDICT: rust-static GREEN at the close commit bbce0c41. The leg that had been red on
+## every completed main run since the slice J merge (last red datum: run 50950705224 @
+## 47d8a9bf, conclusion failure) is green on this card's own commit.
+## Re-check command for the rest of the matrix:
+##   gh api repos/Berzerker5653/open-language-learning/actions/runs/50957072130/jobs --jq '.jobs[]|"\(.status) \(.conclusion // "-") :: \(.name)"'
