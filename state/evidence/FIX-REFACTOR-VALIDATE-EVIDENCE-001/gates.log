@@ -1,0 +1,57 @@
+FIX-REFACTOR-VALIDATE-EVIDENCE-001 gate battery — 2026-12-22 — lane base 3e2e5e87 (ceremony 1b505ef0)
+Docs/proof/ledger-only lane. Reviewer card t_d643d04f; reviewed lane code 3020523c.
+
+=== 0. BASELINE AT LANE OPEN (before any repair) ===
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records            -> exit 1
+$ .venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records   -> exit 1
+FAIL REFACTOR-VALIDATE-TESTS-001/read_first: missing/unsafe file 'crates/langpack/tests/validate.rs'
+FAIL task-state: done task REFACTOR-VALIDATE-TESTS-001 needs recorded evidence paths
+(both FAIL lines belong to the REFACTOR lane; WARN set unchanged; reproduces the
+reviewer's and every later lane's "FAIL set == base, the 2 REFACTOR-lane records" note)
+
+=== 1. DEFECT-1: pub-aware verify_split.py, re-run at the shipped tree ===
+Worktree: git worktree add scratch/lts-fixrevid-3020523c --detach 3020523c
+(crates/langpack/tests/ has 0 commits between 3020523c and HEAD -> shipped tree)
+$ python3 state/evidence/REFACTOR-VALIDATE-TESTS-001/verify_split.py dede8884   (cwd = that worktree)
+-> exit 0, VERDICT PASS. Banked verbatim: verify-split-pubaware-rerun-at-3020523c.log
+   segments before: 74  after: 74 (after byte-exact vs base: 61, after modulo a
+   single added pub keyword: 13); pub items before: 0; tests before 52 after 52;
+   test-name set diff EMPTY.
+The runner change is card-mandated (reviewer DEFECT-1): matcher also starts on
+"pub fn "/"pub const "; reconciliation normalizes exactly ONE leading "pub " on the
+item-declaration line. Nothing else is tolerated; every other byte stays under the
+byte-exact multiset rule. The validator itself (tools/validate_handoff.py) untouched.
+
+=== 2. DEFECT-2: after-tests.txt re-banked to exactly 52 names ===
+$ #[test]->fn-name extraction over crates/langpack/tests/validate_*.rs + common/mod.rs
+  at the 3020523c worktree: 52 names, 52 unique (fixture builders copy_tree,
+  pack_with_unit, transfer_scenario correctly excluded — they are not #[test] fns)
+$ LC_ALL=C sort -> state/evidence/REFACTOR-VALIDATE-TESTS-001/after-tests.txt
+$ diff before-tests.txt after-tests.txt  -> exit 0 (lists byte-identical)
+(ASCII collation matches the original banked before-tests.txt; the 55-name artifact
+content stays banked visibly in the lane gates.log section 1, above the CORRECTION
+block — the immutable log was append-only verified byte-prefix-preserved:
+9160 -> 11276 bytes, original prefix intact.)
+
+=== 3. DEFECT-3: validate_handoff back to green ===
+(a) ROADMAP read_first: crates/langpack/tests/validate.rs -> crates/langpack/tests/validate_schema.rs
+(b) task-state REFACTOR-VALIDATE-TESTS-001: structured evidence array added (6 existing
+    file paths, all asserted isfile at edit time) + notes wording patched.
+Final tree (both interpreters): validate-handoff-final-systempy.log /
+validate-handoff-final-venvpy.log — HANDOFF VALIDATION PASSED, EXIT=0, zero FAIL lines.
+
+=== 4. LEDGER HYGIENE ===
+tasks/KANBAN.md carried FOREIGN uncommitted WIP at lane open (three rows reverted to
+older planner-pass wording by an unknown lane — flagged on the board). Never committed,
+never reverted: my KANBAN edits went through a worktree-at-HEAD + git update-index
+--cacheinfo; the same hunks were also mirrored onto the dirty working copy so the WIP
+owner's later commit keeps them. git show of both lane commits: every -line belongs to
+this card or the REFACTOR lane's records named by the card.
+
+=== 5. GATE INTEGRITY ===
+No test, gate script, workflow or lint rule edited, weakened, reordered or skipped.
+No assertion moved. The only gate-adjacent file changed is the lane's own proof runner,
+explicitly named by the card/reviewer, made STRICTER in reporting (b_pub==0 guard +
+per-class counts) while gaining the pub-aware segmentation it was missing. No evidence
+log rewritten: lane gates.log append-only (prefix byte-preserved), historical wrong
+wording stays visible above the CORRECTION block.

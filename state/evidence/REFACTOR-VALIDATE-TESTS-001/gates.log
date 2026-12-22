@@ -180,3 +180,32 @@ common/mod.rs helpers carry `pub` (test-only private module; required for the
 use common::* glob across integration-test binaries) and #![allow(dead_code)]
 (each family binary links the whole shared module). Bodies verbatim; zero
 production-code visibility changes.
+
+=== 9. CORRECTION 2026-12-22 (FIX-REFACTOR-VALIDATE-EVIDENCE-001, board t_73b36783; reviewer card t_d643d04f DEFECT-1 + DEFECT-2) ===
+Earlier sections above are the immutable original record and are NOT rewritten:
+section 1 banks a 55-name after list with a 4-line diff, section 2 banks
+"segments before: 74  after: 61 / VERDICT: FAIL / exit 1". The close prose's
+"74/74 byte-identical segment multisets" claim was FALSE as stated.
+
+DEFECT-1 (proof runner + claim): verify_split.py's segment matcher started only on
+"#[test]" / "fn " / "const " and never segmented the pub fn / pub const re-exported
+items, so the after tree counted 61/74 and the committed runner could not prove the
+shared-helper half of the move. RUNNER FIXED pub-aware (matches "pub fn "/"pub const ",
+and ONE documented normalization: strip a single leading "pub " keyword from the
+item-declaration line before multiset reconciliation; every other byte stays under the
+byte-exact rule). GREEN RE-RUN at the shipped tree 3020523c (detached worktree;
+crates/langpack/tests/ byte-identical to HEAD, 0 touching commits):
+  segments before: 74  after: 74 (after byte-exact vs base: 61, after modulo a
+  single added pub keyword: 13); pub items before: 0; tests 52 == 52; test-name
+  set diff EMPTY; VERDICT PASS; exit 0.
+  Full log: state/evidence/FIX-REFACTOR-VALIDATE-EVIDENCE-001/verify-split-pubaware-rerun-at-3020523c.log
+The honest claim, now patched into the live ledger (task-state notes + KANBAN row):
+"61 byte-exact + 13 modulo the documented pub visibility keyword". The reviewer's
+independent different-algorithm proof (state/evidence/REVIEW-REFACTOR-VALIDATE-TESTS-001/)
+had already established exactly this split, so no test assertion, threshold or
+expected count moved anywhere in the lane.
+
+DEFECT-2 (banked artifact): after-tests.txt held 55 names - the 52 #[test] fns plus
+the shared fixture builders copy_tree, pack_with_unit, transfer_scenario (not tests).
+REGENERATED from the shipped tree at 3020523c by #[test]->fn-name extraction: exactly
+the 52 test names; diff against before-tests.txt is now EMPTY (byte-identical lists).

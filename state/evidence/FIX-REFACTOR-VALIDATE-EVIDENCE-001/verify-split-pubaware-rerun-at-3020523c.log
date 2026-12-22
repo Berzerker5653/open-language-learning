@@ -1,0 +1,9 @@
+$ date: 2026-12-22T13:39:20-07:00
+$ cwd: /home/hunter/.hermes/cache/scratch/lts-fixrevid-3020523c  (detached worktree at 3020523c = shipped tree; crates/langpack/tests/ byte-identical to HEAD, 0 touching commits)
+$ python3 /home/hunter/game-dev/LTS/state/evidence/REFACTOR-VALIDATE-TESTS-001/verify_split.py dede8884
+segments before: 74  after: 74 (after byte-exact vs base: 61, after modulo a single added pub keyword: 13)
+pub items before: 0 (expected 0 - the base blob predates the test-module visibility change)
+tests before:    52  after: 52
+test-name set diff: EMPTY
+VERDICT: PASS — segment multiset reconciles: 61 byte-exact + 13 modulo the single added pub visibility keyword (documented) + test-name set identity
+EXIT=0
