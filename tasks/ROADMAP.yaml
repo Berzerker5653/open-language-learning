@@ -6855,6 +6855,24 @@ tasks:
   - "axis B (STANDARDS): repo conventions and the CODING_STANDARDS judgement list walked, ledger hygiene verified (exactly-one in_progress equals active_task at both ends of the lane, task-state evidence paths exist, ROADMAP optional_tasks pairing, KANBAN row), every completed-tense commit claim mapped to a banked gates.log or exits.tsv line, evidence immutability checked from the commit history of the lane evidence dir"
   - "the non-ASCII trap byte-verified at codepoint level - lexicon reading stress mark against the vendored table position, and the key Cyrillic tokens in the ledger prose against on-disk bytes, never against the rendered view"
   - "lane gates re-run AT THE TIP by the reviewer with full un-piped logs banked (the lane battery re-run byte-identical in its step commands), verdicts landed as verdicts.md plus review-record.jsonl, and found defects proposed as FIX cards - this review fixes zero product code and zero reviewed-lane ledger lines"
+- id: FIX-WIREID-ENGINE-ERROR-PROSE-001
+  milestone: M8
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Engine messages that embed the raw pack id reach learner failure copy verbatim - banked OBS-3 from the APPROVED review REVIEW-UX-WIREID-PACK-BANNERS-001, measure the census then land one coherent strategy"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-WIREID-ENGINE-ERROR-PROSE-001.md
+  - state/notes/REVIEW-UX-WIREID-PACK-BANNERS-001.md
+  - apps/desktop/src/app/primitives.ts
+  - apps/desktop/src-tauri/src/ctx.rs
+  acceptance:
+  - "the card premise re-measured at the working base - the census of engine messages embedding the raw pack id is independently re-derived (the reviewer's banked line numbers are a hypothesis, drift allowed) and the chosen strategy is stated in the notes contract BEFORE the first code commit"
+  - "every census site classified - learner-facing (fixed per the chosen strategy) or developer-only (banked with a one-line reason in gates.log)"
+  - "the fix lands per the chosen strategy with tests at the level the fix lives - Rust tests for engine-message changes carrying both the exact canonical message and the pack-id absence - and the whole-test-tree sweep for pins asserting the OLD id-bearing strings shows zero superseded pins left (re-pin in the same commit if any existed, never delete coverage)"
+  - "the frontend exact-token mapper and the FIX-ERROR-TEXT-HOME-002 F-1 strip order are untouched - this card does not weaken the pinned invariants, and if the mapper behavior changes at all it lands with vitest pins"
+  - "the lane gates run with full un-piped logs banked into the evidence gates.log - cargo fmt --all --check, cargo test -p lts-desktop scoped to the new tests by name filter with the run names verified to include them, cargo clippy -p lts-desktop --all-targets -- -D warnings, npx tsc --noEmit, npx vitest run in apps/desktop, python3 tools/audit_learner_copy.py, python3 tools/validate_handoff.py --require-explicit-ledger-records"
+  - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -7228,4 +7246,5 @@ execution_scope:
   - CONTENT-SUPPLY-RU-005
   - REVIEW-UX-MYWORDS-ENTER-SUBMIT-001
   - ARCH-HOTSPOT-2026-12-23
+  - FIX-WIREID-ENGINE-ERROR-PROSE-001
   public_publication_authorized: false

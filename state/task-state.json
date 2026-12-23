@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-22",
-  "active_task": null,
+  "updated": "2026-12-23",
+  "active_task": "FIX-WIREID-ENGINE-ERROR-PROSE-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6113,6 +6113,15 @@
         "state/evidence/ARCH-HOTSPOT-2026-12-23/verify_fixture_parity.py",
         "state/evidence/ARCH-HOTSPOT-2026-12-23/parity-proof.txt",
         "state/notes/ARCH-HOTSPOT-2026-12-23.md"
+      ]
+    },
+    "FIX-WIREID-ENGINE-ERROR-PROSE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-23",
+      "notes": "opened 2026-12-23 (board t_ed201403). Premise measured at base b4eda18d: the reviewer's 6-site census re-derived exactly (lib.rs 486/908/1681, explain_pack.rs 81, scenarios.rs 224/774), repo-wide grep found no 7th site. Classification: 4 sites learner-facing via the plan/scenario command paths (1/2/5/6); lib.rs 1681 is dead copy (Result consumed by a let-else continue, never surfaces); explain_pack.rs 81 is swallowed by explain-wiring.ts runPackExplain (AI fallthrough) - both developer-only, converted anyway per the notes contract. Strategy (a) decided and banked BEFORE code: converge all 6 format! sites onto the existing canonical ctx::PACK_NOT_INSTALLED token (ctx.rs REFACTOR-RUST-INFRA-001 S5 doctrine, already used at 40+ sites incl. scenarios.rs 1219); frontend primitives.ts mapper and the F-1 strip order untouched (pinned invariant, no mapper behavior change, whole-test-tree sweep found ZERO pins on the old id-bearing strings). New Rust pins in all three files assert the canonical token AND pack-id absence.",
+      "evidence": [
+        "state/notes/FIX-WIREID-ENGINE-ERROR-PROSE-001.md"
       ]
     }
   },
