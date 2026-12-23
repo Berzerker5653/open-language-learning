@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "FIX-UX-INSTALL-SELECT-DEADEND-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6169,17 +6169,27 @@
       ]
     },
     "FIX-UX-INSTALL-SELECT-DEADEND-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "opened 2026-12-23 (board t_56e883f1) from the 2026-12-22 lts-ux-sweep install/Continue dead end. Premise re-measured at base 39d64595: onboarding.tsx canContinue :227-228 requires selectedPack in installed; picker Install onClick :552 never selects; onboarding-slice install() refreshes installed without selecting; locatePackOnboarding :282-293 IS the repo's own rule (import marks Installed AND selects). Decision (a) select-on-confirmed-install (both fresh-success and dup-install already-on-device branches) banked in state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md before coding; option (b) rejected - second Continue meaning + ambiguous pack with multiple installs + state/surface disagreement. Sweep archive evidence commit 39d64595 landed before any code per step 0. Environment incident disclosed in notes: this run's first ~1.5h executed against a phantom repo view (origin Grimmerium/openlanguage-trainer); nothing from it landed in the real repo - all work redone cleanly at 39d64595.",
+      "notes": "opened 2026-12-23 (board t_56e883f1) from the 2026-12-22 lts-ux-sweep install/Continue dead end. Premise re-measured at base 39d64595: onboarding.tsx canContinue :227-228 requires selectedPack in installed; picker Install onClick :552 never selects; onboarding-slice install() refreshes installed without selecting; locatePackOnboarding :282-293 IS the repo's own rule (import marks Installed AND selects). Decision (a) select-on-confirmed-install (both fresh-success and dup-install already-on-device branches) banked in state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md before coding; option (b) rejected - second Continue meaning + ambiguous pack with multiple installs + state/surface disagreement. Sweep archive evidence commit 39d64595 landed before any code per step 0. Environment incident disclosed in notes: this run's first ~1.5h executed against a phantom repo view (origin Grimmerium/openlanguage-trainer); nothing from it landed in the real repo - all work redone cleanly at 39d64595. CLOSED 2026-12-23 (board t_56e883f1). Trail: sweep-archive 39d64595 (step 0, before any code), ceremony 43b909b6, code+test c7387f18, evidence 2be5ce56. Decision (a) shipped: install() calls setSelectedPack(id) after refreshInstalled() confirms the pack, in both the fresh-success and dup-install already-on-device branches; onboarding.tsx untouched. RED 2/2 at base on the element assertions (checked=false/Continue disabled after the row reads Installed), GREEN 4 files/30 tests with dup-install+first-run+onboarding.test unchanged; full vitest base 88f/785t -> 89f/787t exit 0; tsc/eslint --max-warnings 0/prettier/audit_learner_copy all exit 0; validate PASS at ceremony and at close. Zero assertions weakened; owner-gated wording/truncation asks untouched. Pure product code - no SIM entry.",
       "evidence": [
         "state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md",
-        "state/evidence/UX-ADVERSARIAL-2026-12-22/FINDINGS.md"
+        "state/evidence/UX-ADVERSARIAL-2026-12-22/FINDINGS.md",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/gates.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/red-proof.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/green-journey.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/vitest-full.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/vitest-base.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/tsc.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/eslint.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/prettier.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/audit-learner-copy.log",
+        "state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/validate-ledger-close.log"
       ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-23T15:42:45-07:00"
+  "updated_at": "2026-12-23T15:45:35-07:00"
 }

@@ -107,3 +107,14 @@ no new concept, no duplicated rule.
   picker-install shape and the only pre-existing drivers
   (`first-run.journey.tsx`, `dup-install.journey.tsx`, `onboarding.test.tsx`)
   stay green unchanged.
+
+
+## Delivered (2026-12-23)
+
+Trail: sweep-archive `39d64595` -> ceremony `43b909b6` -> code `c7387f18` ->
+evidence `2be5ce56`. Both `install(id)` branches call `setSelectedPack(id)`
+after `refreshInstalled()` confirms the pack; `onboarding.tsx` untouched.
+Acceptance harness: `apps/desktop/src/journeys/install-select.journey.tsx`
+(RED 2/2 at base -> GREEN), full battery in `gates.log`. The CDP-capture
+side-plan was dropped for budget; the journey proof carries acceptance. SIM:
+none (pure product code).
