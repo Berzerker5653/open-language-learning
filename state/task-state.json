@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "REVIEW-UX-WIREID-PACK-BANNERS-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6064,11 +6064,14 @@
       ]
     },
     "REVIEW-UX-WIREID-PACK-BANNERS-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "OPEN 2026-12-23 reviewer run (board t_707173ed). Two-axis Pocock review pairing of UX-WIREID-PACK-BANNERS-001 (lane board t_b189b9ee; card-first 30ad8d93, ledger flip b494f48d, code 0fe382a5) - the oldest item of the recorded review debt. Method contract state/notes/REVIEW-UX-WIREID-PACK-BANNERS-001.md. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "DONE 2026-12-23 reviewer run (board t_707173ed; ledger-open 9926d13a, evidence 3873646f). Two-axis Pocock review of UX-WIREID-PACK-BANNERS-001 (lane board t_b189b9ee; card-first 30ad8d93, ledger flip b494f48d, code 0fe382a5, close 5cad7c0c): APPROVED both axes - 0 blocking defects, 0 FIX cards from this card's scope, 3 OBS. SPEC: the 4-site leak census re-derived with the reviewer's own scanner (111 prod files under apps/+packages/, 44 pack-id interpolation lines, TSX-rendered subset exactly 2 React keys rendering u.display_name in home.tsx/hub.tsx) so zero rendered-text raw-pack-id-as-name sites remain at tip - no missed same-kind site, no out-of-scope addition; claims heading + version text proven untouched under git diff -w --ignore-blank-lines; RE-PINS PROVEN from the code commit's deleted-assertion set (exactly 2 lines, same commit, zero it() blocks removed, 780->783 = exactly the 3 new pins); installed-first resolution proven unambiguously (org.openlanguage.ja-demo is absent from the catalog fixture), catalog-second, unknown-id fallback on cancelled/failed/receipt and the claims landmark (named + unknown) all pinned with whole-document id-absence; RED PROOF RE-RUN BY THE REVIEWER in a --detach worktree at tip 2b458648 with pre-fix language.tsx: 6 failed / 16 passed (22), failing set name-for-name identical to the lane's banked set. STANDARDS: card-first 10:08:42 < code 10:11:29, code commit = exactly the two owned files, ledger separate; optional_tasks pairing verified by yaml.safe_load; KANBAN row present; whole-test-tree sweep (91 test/journey/spec files, journeys included) shows no leftover raw-id pin; reviewer machine pass at tip with full un-piped logs - tsc 0, vitest 88 files/785 tests 0, eslint --max-warnings 0 0, prettier --check 0, validate_handoff exit 0; reviewed files sha256 byte-identical 0fe382a5->tip (git log 0fe382a5..HEAD -- both files empty). OBS-1 ledger prose says three re-pinned raw-id pins where base carried exactly two (the failed-banner test was extended, not re-pinned; its own gates.log is honest) - live-ledger wording fix only, no history rewrite. OBS-2 settings.tsx:263 renders an un-mapped speech-model id in learner prose pinned by settings.test.tsx:316 -> candidate UX-WIREID-SPEECH-MODEL-PROSE-001. OBS-3 engine strings embed the pack id (src-tauri lib.rs:486/908/1681, explain_pack.rs:81, scenarios.rs:224/774) past the exact-token copy map in app/primitives.ts -> candidate FIX-WIREID-ENGINE-ERROR-PROSE-001. Oldest recorded review-debt item discharged. Reviewer fixed nothing.",
       "evidence": [
+        "state/evidence/REVIEW-UX-WIREID-PACK-BANNERS-001/verdicts.md",
+        "state/evidence/REVIEW-UX-WIREID-PACK-BANNERS-001/review-record.jsonl",
+        "state/evidence/REVIEW-UX-WIREID-PACK-BANNERS-001/summary.txt",
         "state/notes/REVIEW-UX-WIREID-PACK-BANNERS-001.md"
       ]
     }
