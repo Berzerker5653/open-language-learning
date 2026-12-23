@@ -68,4 +68,26 @@ Precedent: mine-fixture / path-node-fixture folds (same repo family).
 
 ## Close record
 
-(filled at close)
+SHIPPED option (a), one PR-sized fold. Card-first ceremony f7006978 (before
+any code); code 41fe1970 (4 files: new apps/desktop/src/onboarding-fixture.ts
++ the 3 consumer tests, +57/-66, zero assertion edits).
+
+- Guard census DRIFT CHECK: TOTAL 29, sha256-identical to the 2026-12-21
+  banked output — zero drift; LEAVE-IT reaffirmed untouched, not re-opened.
+- Fold: 20-key shared no-op core in one factory; each test passes only its
+  genuinely-differing fields (notice/packs, + speechComponents for a11y);
+  notice+packs typed as REQUIRED override keys (the fields that differ have
+  no default to inherit by accident — found via tsc, fixed pre-commit).
+- Proof: committed verify_fixture_parity.py proves old literal == defaults +
+  overrides key-by-key for all 3 files (22 keys = 20+2 / 20+2 / 20+3,
+  whitespace-normalized equal); negative control reddens all 3 on a one-
+  default mutation. parity-proof.txt banked.
+- Gates LANE tier FE: base-tree gates green before edit (tsc 0, vitest 785
+  tests); post-fix tsc 0, vitest 88 files / 785 tests (identical to base),
+  eslint --max-warnings 0 0, prettier clean. gates.log §4-§6.
+- Banked for the next planner pass (gates.log §3): (2) byte-exact
+  WRITE_COMMANDS journeys pair fold, (3) indentation-identical
+  childNodes/collectButtons test-utils move, (4) goal-map↔home↔path-view
+  import cycle + the modalityLabel-move disentangle recipe (only SCC in the
+  whole FE graph; one reverse edge; collapses to a DAG).
+- Pure test-code lane: zero product behavior, no sim entry.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "ARCH-HOTSPOT-2026-12-23",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6100,11 +6100,18 @@
       ]
     },
     "ARCH-HOTSPOT-2026-12-23": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "IN PROGRESS 2026-12-23 worker run (board t_56668e02; base b27bb579). Standing 4c hygiene scan. Drift re-measure: guard census 29, byte-identical to the 2026-12-21 banked output (zero drift; LEAVE-IT not re-opened). Churn re-scan: lib.rs 18 + App.tsx 17 skipped per closed ladders. Top NEW hotspot: OnboardingProps base-fixture family (onboarding.test.tsx / onboard-feel.test.tsx / a11y.test.tsx, ~21-line shared core x3, OnboardingProps schema growth = 3-file churn multiplier). Option (a) small fix: extract apps/desktop/src/onboarding-fixture.ts (onboardingPropsFixture), defaults = shared core verbatim, per-test notice/packs/speechComponents stay call-site overrides, proof script banked. Banked residuals with measurements: byte-exact WRITE_COMMANDS journey pair (2 files, 320 chars), indentation-identical childNodes/collectButtons helper pair (659 chars), goal-map<->home<->path-view import cycle (SCC=1) with the modalityLabel-move disentangle recipe.",
+      "notes": "DONE 2026-12-23 worker run (board t_56668e02; card-first f7006978, code 41fe1970, base b27bb579). Option (a) small fix shipped: the 3x-duplicated OnboardingProps base fixture (onboarding.test.tsx / onboard-feel.test.tsx / a11y.test.tsx, 30/32/49-line literals, ~22-line shared no-op core, on a growing interface) folded into apps/desktop/src/onboarding-fixture.ts - 20-key defaults verbatim + required notice/packs override keys (tsc found the Partial widening, fixed pre-commit), zero assertion edits. Proof: committed verify_fixture_parity.py (22 old keys == 20 defaults + 2/2/3 overrides, whitespace-normalized byte-equal; negative control: one-default mutation reddens all 3). Drift-only guard census re-measure: TOTAL 29, sha256-identical to the 2026-12-21 banked guard-shapes.txt - ZERO drift, LEAVE-IT not re-opened. Gates: base-green before edit (tsc 0, vitest 785); post-fix tsc 0, vitest 88 files/785 tests identical, eslint 0, prettier clean (gates.log SS4-SS6). Banked for next pass (gates.log SS3): byte-exact WRITE_COMMANDS journeys pair (2 files), indentation-identical childNodes/collectButtons helper pair (659 chars), and the ONLY entanglement finding - goal-map<->home<->path-view import cycle (only SCC; sole reverse edge modalityLabel; measured move-into-goal-map recipe collapses it to a DAG).",
       "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-23/gates.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-23/guard-shapes.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-23/dup_probe.py",
+        "state/evidence/ARCH-HOTSPOT-2026-12-23/deep_measure.py",
+        "state/evidence/ARCH-HOTSPOT-2026-12-23/deep-measure.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-23/verify_fixture_parity.py",
+        "state/evidence/ARCH-HOTSPOT-2026-12-23/parity-proof.txt",
         "state/notes/ARCH-HOTSPOT-2026-12-23.md"
       ]
     }

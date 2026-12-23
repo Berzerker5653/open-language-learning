@@ -105,4 +105,59 @@ banked with the measurements above so each can stock a measured FIX card.
 
 ## §4 Base gates (measured on the UNTOUCHED tree at b27bb579, before any edit)
 
-(see below — appended by the run)
+    npx tsc --noEmit                                  exit 0
+    npx vitest run (apps/desktop)                     exit 0 — "Tests  785 passed (785)"
+                                                        (the run was captured through
+                                                        `tail -8`, so the Test-Files line
+                                                        is outside the logged window; the
+                                                        post-fix run below reproduces
+                                                        files=88 and the same 785)
+
+Both launched BEFORE any source edit (the tree was only the open-ceremony
+ledger + evidence dirs at that point).
+
+## §5 Post-fix lane gates (code commit 41fe1970, four files: new
+## apps/desktop/src/onboarding-fixture.ts + 3 test files; zero assertion edits)
+
+    npx tsc --noEmit                                  exit 0
+    npx vitest run (apps/desktop)                     Test Files  88 passed (88)
+                                                      Tests  785 passed (785)  — IDENTICAL
+                                                        to the base baseline (785)
+    npx eslint --max-warnings 0 <4 touched files>     exit 0
+    npx prettier --check <4 touched files>            All matched files use Prettier code style!
+
+Diff shape: 3 test files +10/-66 lines (fixture literals -> factory calls),
+new module +47 lines. No product module, no test deleted, no pin touched, no
+gate script touched.
+
+Committed proof (verify_fixture_parity.py b27bb579, output banked in
+parity-proof.txt, exit 0):
+
+    factory defaults: 20 keys
+    PASS onboarding.test.tsx     22 old keys == 20 defaults + 2 overrides
+    PASS onboard-feel.test.tsx   22 old keys == 20 defaults + 2 overrides
+    PASS a11y.test.tsx           22 old keys == 20 defaults + 3 overrides
+    (all values whitespace-normalized byte-equal, key by key)
+
+Negative control (mutation probe): one factory default value perturbed
+(profileName "" -> "X") -> proof FAILS all three files with the exact diff
+(old: "" new: "X"); file restored (sha256 re-check) and proof PASSES again,
+exit 0. The proof is load-bearing, not vacuous.
+
+Type-shape note: `Partial<OnboardingProps>` as the override type failed tsc
+(required `notice`/`packs` would widen to undefined); the shipped signature
+makes `notice` and `packs` REQUIRED override keys — the honest statement of
+the fold (the factory carries no default for the fields that differ per
+test). This was found by the gate, fixed before commit, and the gate battery
+above is post-fix.
+
+## §6 Card-first ordering + lane hygiene
+
+    chore(ledger) open ceremony   f7006978 (before any code)
+    refactor code commit          41fe1970 (code only, 4 files)
+    evidence + ledger close       this commit
+    No git add -A; no other card's WIP touched (the pre-existing untracked
+    dirs .codegraph/, CONTENT-SUPPLY-RU-005/ear-lomota logs,
+    UX-ADVERSARIAL-2026-12-21/ belong to other lanes and were left as found).
+    Pure test-code lane -> no sim entry.
+

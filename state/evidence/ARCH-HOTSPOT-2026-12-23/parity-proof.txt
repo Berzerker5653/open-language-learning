@@ -1,0 +1,4 @@
+factory defaults: 20 keys (from apps/desktop/src/onboarding-fixture.ts)
+PASS apps/desktop/src/onboarding.test.tsx  22 old keys == 20 defaults + 2 overrides, values byte-equal after whitespace normalization
+PASS apps/desktop/src/onboard-feel.test.tsx  22 old keys == 20 defaults + 2 overrides, values byte-equal after whitespace normalization
+PASS apps/desktop/src/a11y.test.tsx  22 old keys == 20 defaults + 3 overrides, values byte-equal after whitespace normalization
