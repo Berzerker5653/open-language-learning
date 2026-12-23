@@ -1,0 +1,43 @@
+REVIEW-UX-RUNON-NEXTGOAL-001 — summary
+=============================================
+VERDICT: APPROVED both axes (SPEC + STANDARDS). 0 blocking defects, 0 FIX
+cards, 2 OBS. Oldest recorded review-debt item DISCHARGED.
+
+Reviewed lane: UX-RUNON-NEXTGOAL-001 (board t_7c2ccd7f) - card-first 8adb70b1,
+ledger flip 232f3c85, code 69b0f01c, close fb4effcd, base 5cad7c0c. The Today
+"Next up:" line glued the goal description onto the band gloss; fix = the {" "}
+JSX whitespace expression + load-bearing comment + 3 pins in the existing
+next-goal test.
+
+Reviewer evidence (all raw logs un-piped):
+- battery-meta.log        tree 7308af65 (product tip; product code unchanged to HEAD)
+- tsc.log                 exit 0
+- vitest-full.log         88 files / 785 tests, exit 0
+- eslint.log              exit 0 (--max-warnings 0, 2 touched files)
+- prettier.log            exit 0
+- validate-tip.log / validate-open.log / validate-close.log  validate_handoff exit 0, zero FAIL
+- audit-learner-copy.log  exit 0, findings 0
+- spec-sweeps.log         premise from base bytes; CSS exclusion re-derived; census re-derived
+- same-mechanism-scan.log / sibling-census-css.log  whole-app gluing scan: 21 base / 20 tip sites, every sibling read, zero missed same-kind defects
+- red-proof-reviewer.log  --detach worktree at 69b0f01c + base home.tsx: 1 failed | 40 passed, failing set identical to lane's, glued DOM in the reviewer's own output
+- base-glued-markup.log   the defect DOM banked from the reviewer's run
+- clean-control-vitest.log  41/41 on the lane tree
+- controller-close-reverify.log  run 2 at HEAD 4a00fedd: home.test.tsx 43/43, validate_handoff exit 0
+- probe-literal-space / probe-inline-space / probe-comment-removed .log + probe-inline-space-prettier.log  separator-minimality matrix: shipped form is the formatter-stable minimum
+- glued-form-pin-sweep.log  no tree pin asserts the glued form (only the new pin's provenance comment)
+- ledger-hygiene.log      commit/ledger separation, foreign-line check (zero foreign lines), optional_tasks pairing, evidence-path existence, test/journey tree sweep
+- suite-count-reconciliation.log  783 at lane tree -> 785 at tip, delta fully attributed
+
+RUNNER-OWN ERROR CORRECTED AT CLOSE (honesty, self-reported): first-draft
+byte-identity claim (blobs c6634845/77715e03 equal 69b0f01c->tip) was FALSE —
+child lane 696229e4 rides on both reviewed files 7 min after the lane's code
+(real blobs afa2b807/460bf24e -> 6511bca0/4886f6de) and the quoted prefixes
+match no tree. Corrected in verdicts.md before commit; no verdict element
+depends on it (lane scope proven from its own commit; fix survival green at
+tip 785/785 and HEAD 43/43).
+
+OBS-1: no journey pins the separator (component test pins markup + learner
+text — meets the bar; journey seat recorded open).
+OBS-2: goal-map.tsx:223 chip-abutment is the same JSX mechanism but cosmetic —
+one-line polish candidate, no FIX card.
+Reviewer fixed nothing.

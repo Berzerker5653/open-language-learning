@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/wt-review-runon-955d7400/apps/desktop
+
+ ❯ |node| src/home.test.tsx (41 tests | 1 failed) 32ms
+   ❯ home (9)
+     × shows the pack's next declared goal, and abstains honestly without one 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 40 passed (41)
+   Start at  08:41:55
+   Duration  242ms (transform 55%, import 24%, tests 20%, worker 1%)
+
+
+--- stderr ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/home.test.tsx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/home.test.tsx > home > shows the pack's next declared goal, and abstains honestly without one
+AssertionError: expected '<section aria-label="Practice"><h1>Hi…' to contain '</strong> <span class="meta band-glos…'
+
+Expected: "</strong> <span class="meta band-gloss">"
+Received: "<section aria-label="Practice"><h1>Hi Hunter</h1><p class="prompt">What to practice now</p><div class="today-status" role="group" aria-label="Today" data-testid="today-status"><div role="group" aria-label="Time budget" class="seg"><button type="button" class="seg-btn" aria-pressed="true">5 min</button><button type="button" class="seg-btn" aria-pressed="false">10 min</button><button type="button" class="seg-btn" aria-pressed="false">20 min</button><button type="button" class="seg-btn" aria-pressed="false">30 min</button></div></div><p class="meta next-goal" data-goal="ja.goal.onramp.kana-hiragana">Next up: <strong>Recognize hiragana chart symbols on sight.</strong><span class="meta band-gloss">Getting started — first words and routines, with support</span></p></section>"
+
+ ❯ src/home.test.tsx:322:22
+    320|     // cannot re-glue the two nodes. (Text level: strip the tags so the
+    321|     // assertion reads what the learner hears, tags aside.)
+    322|     expect(withGoal).toContain('</strong> <span class="meta band-gloss…
+       |                      ^
+    323|     expect(withGoal).not.toContain('</strong><span class="meta band-gl…
+    324|     expect(withGoal.replace(/<[^>]*>/g, "")).toContain("on sight. Gett…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,14 @@
+lane measured 88 files / 783 tests at 69b0f01c; reviewer full run at tip measured 785.
+attribution of the +2 (new it()/test() blocks per later commit touching apps/desktop/src):
+
+== E. suite-count reconciliation 783 (lane tree) -> 785 (tip) ==
+b66ccac6 fix(settings): speech-model readiness line names the model by its mapped label, not the raw wire id (UX-WIREID-SPEECH-MODEL-PROSE-001)
+41fe1970 refactor(desktop-tests): fold the 3x-duplicated OnboardingProps base fixture into one onboarding-fixture.ts (ARCH-HOTSPOT-2026-12-23)
+c22487a2 refactor(desktop): move the profile-restore flow into useProfileRestoreSlice (SPLIT-REACT-SURFACES-001-D)
+696229e4 fix(desktop): My Words meter abstains at zero and says '1 form confirmed' (UX-MYWORDS-METER-DAY0-001)
+
+  b66ccac6 +it:0 -it:0  fix(settings): speech-model readiness line names the model by its mapp
+  41fe1970 +it:0 -it:0  refactor(desktop-tests): fold the 3x-duplicated OnboardingProps base f
+  c22487a2 +it:0 -it:0  refactor(desktop): move the profile-restore flow into useProfileRestor
+  696229e4 +it:2 -it:0  fix(desktop): My Words meter abstains at zero and says '1 form confirm
+

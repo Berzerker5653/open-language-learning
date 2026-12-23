@@ -1,0 +1,14 @@
+validate_handoff --require-explicit-ledger-records with this card's close flip present in the
+working tree (task-state done + active_task null); the ledger commit follows the evidence commit.
+exit: 1
+
+FAIL REVIEW-UX-RUNON-NEXTGOAL-001/evidence: missing/unsafe file 'state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/review-record.jsonl'
+FAIL REVIEW-UX-RUNON-NEXTGOAL-001/evidence: missing/unsafe file 'state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/gates-summary.txt'
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION FAILED (14725 data files checked)

@@ -1,0 +1,138 @@
+== CSS \.fw-target-gloss ==
+   (no top-level rule)
+== CSS \.g\b ==
+   (no top-level rule)
+== CSS \.profile-name ==
+   .profile-name { font-size: 1.05rem; }
+== CSS \.due\b ==
+   .due { margin-left: auto; flex: none; font-size: 0.8125rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; display
+   .due::before { content: "\25F7"; /* ◷ clock: meaning never rides color alone */ font-size: 0.875rem; }
+   .due--new { color: var(--ink-faint); background: var(--surface-sunk); }
+== CSS \.badge ==
+   .badge { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.1rem 0.5rem; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--ink-soft); background: var(--su
+   .badge--open { color: var(--ok-ink); border-color: var(--ok); background: var(--ok-soft); }
+   .badge--active { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+== CSS \.path-node-title ==
+   .path-node-title { font-size: 1rem; line-height: 1.3; }
+== apps/desktop/src/words.tsx:212-236 ==
+        // FEEL-MYWORDS-001: the review card enters with card-in and the
+        // revealed answer rises with fade-up — both FEEL-GLOBAL keyframes.
+        <div className="field review-card">
+          <PackText tag="p" className="prompt">
+            {p.review.item.surface}
+          </PackText>
+          {p.review.revealed ? (
+            <div className="review-reveal">
+              {p.review.item.gloss ? (
+                <p>{p.review.item.gloss}</p>
+              ) : p.review.item.reading ? (
+                <p {...packAttrs}>{p.review.item.reading}</p>
+              ) : (
+                <p>(no gloss)</p>
+              )}
+              <p className="notice">Met in: {p.review.item.source_citation}</p>
+              {p.review.item.context_sentence && (
+                <p className="notice">
+                  In this sentence: <PackText tag="span">{p.review.item.context_sentence}</PackText>
+                  {p.onPlayContext && p.review.item.context_sentence_id && (
+                    <button
+                      type="button"
+                      className="btn btn--quiet"
+                      onClick={() => {
+                        const sid = p.review?.item.context_sentence_id;
+
+== apps/desktop/src/onboarding.tsx:345-362 ==
+              <>
+                <div role="group" aria-label="Profiles" className="profile-grid">
+                  {deduped.map((profile) => (
+                    <div key={profile.id} className="profile-card">
+                      <span
+                        className={`profile-avatar profile-avatar--v${avatarVariant(profile.id)}`}
+                        aria-hidden="true"
+                      >
+                        {profileInitials(profile.display_name)}
+                      </span>
+                      <strong className="profile-name">{profile.display_name}</strong>
+                      {profile.pack ? (
+                        <span className="meta">
+                          <PackText tag="span">{profile.pack}</PackText>
+                          {profile.band ? ` · ${bandShort(profile.band)}` : ""}
+                        </span>
+                      ) : null}
+                      <span className="meta">{lastStudiedLine(profile.last_studied)}</span>
+
+== onboarding profile card context ==
+351-                        aria-hidden="true"
+352-                      >
+353-                        {profileInitials(profile.display_name)}
+354-                      </span>
+355:                      <strong className="profile-name">{profile.display_name}</strong>
+356-                      {profile.pack ? (
+357-                        <span className="meta">
+358-                          <PackText tag="span">{profile.pack}</PackText>
+359-                          {profile.band ? ` · ${bandShort(profile.band)}` : ""}
+360-                        </span>
+361-                      ) : null}
+362-                      <span className="meta">{lastStudiedLine(profile.last_studied)}</span>
+363-                      <span className="meta">
+364-                        {typeof profile.due_count === "number"
+365-                          ? `${profile.due_count} ${profile.due_count === 1 ? "item" : "items"} due`
+--
+466-              <li key={point}>{point}</li>
+467-            ))}
+468-          </ul>
+469-          <div className="field">
+470:            <label htmlFor="profile-name">Your name (local only)</label>
+471-            <input
+472:              id="profile-name"
+473-              type="text"
+474-              placeholder="e.g. Alex"
+475-              value={p.profileName}
+476-              onChange={(e) => p.onProfileName(e.target.value)}
+477-            />
+478-          </div>
+479-          <button
+
+== profile card CSS box ==
+933:.profile-card {
+934-  display: flex;
+935-  flex-direction: column;
+936-  align-items: flex-start;
+937-  gap: 0.35rem;
+938-  background: var(--surface);
+939-  border: 1px solid var(--line);
+940-  border-bottom: 1px solid var(--line-strong);
+941-  border-radius: var(--radius);
+942-  box-shadow: var(--shadow);
+943-  padding: 1rem;
+944-  transition:
+945-    transform var(--dur-fast) var(--ease-out),
+--
+953:.profile-card:active {
+954-  transform: translateY(1px);
+955-  border-color: var(--line-strong);
+956-}
+957-
+958-.profile-avatar {
+959-  display: inline-flex;
+960-  align-items: center;
+961-  justify-content: center;
+962-  width: 2.5rem;
+963-  height: 2.5rem;
+964-  border-radius: 50%;
+965-  background: var(--accent-soft);
+--
+995:.profile-card .btn-row {
+996-  margin-top: 0.35rem;
+997-}
+998-
+999-/* K-41: stressed-vowel highlight (data-driven; color supplementary,
+1000-   the combining mark itself stays visible) */
+1001-.stress {
+1002-  color: var(--accent-ink);
+1003-  font-weight: 700;
+1004-  text-decoration: underline;
+1005-  text-decoration-thickness: 2px;
+1006-  text-underline-offset: 3px;
+1007-}
+

@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/wt-review-runon-955d7400/apps/desktop
+
+
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  08:41:56
+   Duration  224ms (transform 58%, import 25%, tests 15%, worker 2%)
+
+
+--- stderr ---
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/home.test.tsx

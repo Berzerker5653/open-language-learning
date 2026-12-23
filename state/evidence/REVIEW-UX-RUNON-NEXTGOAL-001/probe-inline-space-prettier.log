@@ -1,0 +1,5 @@
+prettier --check on the inline-space variant: exit 1 (would reformat). prettier's own output at that spot:
+Next up: <PackText tag="strong">{p.nextGoal.description}</PackText>{" "}
+          {goalBand ? (
+            <span className="meta band-gloss">
+

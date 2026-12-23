@@ -1,0 +1,2 @@
+grep of the whole test/journey tree for the glued defect string:
+apps/desktop/src/home.test.tsx:317:    // that shipped "...on sight.Getting started..." as a run-on sentence.

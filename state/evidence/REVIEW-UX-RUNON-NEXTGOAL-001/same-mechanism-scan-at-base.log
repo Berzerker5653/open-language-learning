@@ -1,0 +1,27 @@
+whole-app scan: a closing inline element at end of line immediately followed by a line starting an
+expression child (the JSX whitespace-stripping mechanism) over every .tsx/.jsx at base 5cad7c0c
+(node_modules/.git/target/dist/venvs excluded). Hits at base:
+('apps/desktop/src/App.tsx', 2451, '<span>{kanjiDecomposition?.label}</span>', '{kanjiDecomposition?.showParts ? (')
+('apps/desktop/src/error-review.tsx', 188, 'The form to own: <strong {...packAttrs}>{p.review.card.surface}</strong>', '{p.review.card.context_text ? (')
+('apps/desktop/src/free-speaking.tsx', 99, '</PackText>', '{p.prompt.gloss && (')
+('apps/desktop/src/free-writing.tsx', 117, '</PackText>', '{t.gloss && (')
+('apps/desktop/src/free-writing.tsx', 260, '</span>', '{meters.unique_dictionary_words} unique dictionary words')
+('apps/desktop/src/goal-map.tsx', 223, '<strong>{g.description}</strong>', '{g.locked ? (')
+('apps/desktop/src/home.tsx', 613, 'Next up: <PackText tag="strong">{p.nextGoal.description}</PackText>', '{goalBand ? (')
+('apps/desktop/src/home.tsx', 692, '<span className="know-band-eyebrow">what you know</span>', '{hits > 0 ? (')
+('apps/desktop/src/onboarding.tsx', 355, '<strong className="profile-name">{profile.display_name}</strong>', '{profile.pack ? (')
+('apps/desktop/src/onboarding.tsx', 358, '<PackText tag="span">{profile.pack}</PackText>', '{profile.band ? ` · ${bandShort(profile.band)}` : ""}')
+('apps/desktop/src/path-view.tsx', 819, '<span className="sr-only">{PATH_KIND_NAMES[n.kind] ?? n.kind}</span>', '{state === "done" || state === "review-due" ? (')
+('apps/desktop/src/path-view.tsx', 823, '<span className="path-node-title">{n.title}</span>', '{n.unit_id === pinTarget ? (')
+('apps/desktop/src/practice.tsx', 221, '</PackText>', '{slot.target ? " — the part to change" : ""}')
+('apps/desktop/src/reading.tsx', 428, '</strong>', '{card?.reading && card.reading !== card.surface && (')
+('apps/desktop/src/scenario.tsx', 433, '<PackText>{s.title}</PackText>', '{s.recommended ? <span className="badge badge--active">recommended next</span> :')
+('apps/desktop/src/settings.tsx', 359, '<span aria-hidden="true">✓ </span>', '{p.saveNotice}')
+('apps/desktop/src/settings.tsx', 935, '<strong>{p.buildIdentity.commit}</strong>', '{p.buildIdentity.dirty ? " (built from a modified working tree)" : ""}.')
+('apps/desktop/src/words.tsx', 217, '</PackText>', '{p.review.revealed ? (')
+('apps/desktop/src/words.tsx', 230, 'In this sentence: <PackText tag="span">{p.review.item.context_sentence}</PackTex', '{p.onPlayContext && p.review.item.context_sentence_id && (')
+('apps/desktop/src/words.tsx', 426, '</span>', '{m.reading ? (')
+('packages/ui/src/AppShell.tsx', 50, '<span className="brand">{productName}</span>', '{nav.length > 0 && (')
+
+total hits at base: 21
+same scan at the reviewed tree (69b0f01c) and at tip: 0 hits (banked in spec-sweeps.log).

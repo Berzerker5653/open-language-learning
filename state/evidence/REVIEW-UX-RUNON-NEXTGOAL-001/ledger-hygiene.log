@@ -1,0 +1,100 @@
+== A. ledger hygiene of the reviewed lane (deleted lines must belong to this card) ==
+-- 8adb70b1 (card-first ceremony) --
+files: state/notes/UX-RUNON-NEXTGOAL-001.md, state/task-state.json, tasks/ROADMAP.yaml
+-- 232f3c85 (in_progress flip) --
+files: state/task-state.json
+   DELETED lines in state/task-state.json:
+     -  "active_task": null,
+     -      "status": "ready",
+     -      "attempts": 0,
+     -      "notes": "READY 2026-12-21 (board t_7c2ccd7f). Adversarial UX sweep 2026-12-21 defect: the Today next-goal paragraph in apps/desktop/src/home.t
+-- fb4effcd (close record) --
+files: state/evidence/UX-RUNON-NEXTGOAL-001/gates.log, state/notes/UX-RUNON-NEXTGOAL-001.md, state/task-state.json, tasks/KANBAN.md
+   DELETED lines in state/task-state.json:
+     -  "active_task": "UX-RUNON-NEXTGOAL-001",
+     -      "status": "in_progress",
+     -      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_7c2ccd7f, base 8adb70b1). Adversarial UX sweep 2026-12-21 defect: the Today next-goal para
+     -      "evidence": []
+   DELETED lines in tasks/KANBAN.md:
+     -| ux-runon-nextgoal | learner UX | **UX-RUNON-NEXTGOAL-001 stocked ready 2026-12-21 planner pass** (board `t_7c2ccd7f`, priority 0): the 2026-12-21 a
+
+== B. code commit: zero deleted assertions, no new it()/test() block ==
+deleted assertion lines in home.test.tsx: 0
+added it()/test() blocks: 0
+files touched by code commit: apps/desktop/src/home.test.tsx, apps/desktop/src/home.tsx
+timeline: 8adb70b1 2026-12-21 10:17:31 -0700 docs(UX-RUNON-NEXTGOAL-001): card-first contract - the Today next-goal paragraph in home.tsx renders the strong goal description adjacent to the band-gloss span with
+
+== C. optional_tasks pairing + evidence paths + KANBAN row (yaml.safe_load, not prose) ==
+required_for_desktop_1_0: False | in optional_tasks: True
+unpaired required_for_desktop_1_0:false cards (must not include this card): []
+task-state status: done | updated: 2026-12-21 | attempts: 1
+   evidence exists: state/evidence/UX-RUNON-NEXTGOAL-001/gates.log True
+   evidence exists: state/notes/UX-RUNON-NEXTGOAL-001.md True
+active_task: REVIEW-UX-RUNON-NEXTGOAL-001 | in_progress tasks: ['REVIEW-UX-RUNON-NEXTGOAL-001']
+KANBAN row:
+17:| review-wireid-banners | review | **REVIEW-UX-WIREID-PACK-BANNERS-001 CLOSED 2026-12-23 - APPROVED both axes** (board `t_707173ed`; ledg
+20:| review-mywords-enter | review | **REVIEW-UX-MYWORDS-ENTER-SUBMIT-001 CLOSED 2026-12-22 - APPROVED both axes** (board `t_53850f14`; ledg
+27:| review-journeys-dedupe | review | **REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 CLOSED 2026-12-22 - APPROVED both axes** (board `t_3
+32:| review-split-react-001c | review | **REVIEW-SPLIT-REACT-SURFACES-001-C stocked ready 2026-12-21 planner pass** (board `t_e1ed5434`, pri
+35:| ux-runon-nextgoal | learner UX | **UX-RUNON-NEXTGOAL-001 CLOSED 2026-12-21** (board `t_7c2ccd7f`; card-first `8adb70b1`, ledger flip `2
+
+
+== D. evidence immutability of the reviewed lane ==
+fb4effcd docs(ledger): UX-RUNON-NEXTGOAL-001 close record - task-state done entry naming the evidence (card-first 8adb70b1, ledger flip 232f3c85, code 69b0f01c, base 5cad7c0c), KANBAN row closed, gates.log with the MEASUREMENT-FIRST before-markup excerpt + CSS exclusion, the FE lane battery (tsc 0, vitest 88 files/783 tests = HEAD count, pins ride inside an existing test, eslint/prettier clean on the 2 touched files, audit_learner_copy 0) and the red proof (in-file test fails vs pre-fix home.tsx showing the glued DOM verbatim, other 40 green) plus the per-pin load-bearing probe [false,false,false]->[true,true,true]; validate_handoff --require-explicit-ledger-records exit 0
+
+== E. suite-count reconciliation 783 (lane tree) -> 785 (tip) ==
+b66ccac6 fix(settings): speech-model readiness line names the model by its mapped label, not the raw wire id (UX-WIREID-SPEECH-MODEL-PROSE-001)
+41fe1970 refactor(desktop-tests): fold the 3x-duplicated OnboardingProps base fixture into one onboarding-fixture.ts (ARCH-HOTSPOT-2026-12-23)
+c22487a2 refactor(desktop): move the profile-restore flow into useProfileRestoreSlice (SPLIT-REACT-SURFACES-001-D)
+696229e4 fix(desktop): My Words meter abstains at zero and says '1 form confirmed' (UX-MYWORDS-METER-DAY0-001)
+
+  b66ccac6 +it:0 -it:0  fix(settings): speech-model readiness line names the model by its mapp
+  41fe1970 +it:0 -it:0  refactor(desktop-tests): fold the 3x-duplicated OnboardingProps base f
+  c22487a2 +it:0 -it:0  refactor(desktop): move the profile-restore flow into useProfileRestor
+  696229e4 +it:2 -it:0  fix(desktop): My Words meter abstains at zero and says '1 form confirm
+
+== F. whole test tree: every pin touching the next-goal / band-gloss / Next-up surface ==
+apps/desktop/src/journeys/progress.journey.tsx:41:    expect(answers.textContent).toContain("Next up: Greet someone and say who you are");
+apps/desktop/src/journeys/export-restore.journey.tsx:17: * plan" is the start pill's scope, the path, and the next-goal sentence. */
+apps/desktop/src/journeys/export-restore.journey.tsx:25:    document.querySelector(".next-goal")?.textContent ?? "(no next goal)",
+apps/desktop/src/journeys/export-restore.journey.tsx:58:    // scope, and the path nodes plus the next-goal sentence carry the words.
+apps/desktop/src/journeys/export-restore.journey.tsx:61:    expect(before.join("\n")).toContain("Next up: Greet someone and say who you are");
+apps/desktop/src/rtl-direction.test.tsx:88:    // TODAY-SLIM-001 retired the plan rows; the next-goal sentence is now
+apps/desktop/src/rtl-direction.test.tsx:125:    // TODAY-SLIM-001 retired the plan rows; the next-goal sentence proves
+apps/desktop/src/path-view.test.tsx:279:    expect(html).toContain("Next up: В в");
+apps/desktop/src/home.test.tsx:309:    expect(withGoal).toContain("Next up:");
+apps/desktop/src/home.test.tsx:322:    expect(withGoal).toContain('</strong> <span class="meta band-gloss">');
+apps/desktop/src/home.test.tsx:323:    expect(withGoal).not.toContain('</strong><span class="meta band-gloss">');
+apps/desktop/src/home.test.tsx:340:    expect(unknown).not.toContain("Next up:");
+apps/desktop/src/home.test.tsx:862:    expect(html).toContain("Next up: ");
+
+journey files in tree: 31
+
+== G. sibling Next up renderers read verbatim (census re-derivation) ==
+-- apps/desktop/src/home.tsx (the plan names the) --
+806-      ) : (
+807-        <p className="meta next-goal" data-goal={p.nextGoal.goal_id}>
+808:          Next up: <PackText tag="strong">{p.nextGoal.description}</PackText> — the plan names the
+809-          activities that lead there.
+810-        </p>
+
+-- apps/desktop/src/path-view.tsx (Next up:) --
+586-          onClick={() => setFocusUnit(nextOffer.unit_id)}
+587-        >
+588:          Next up: {nextOffer.title} · ~{nextOffer.minutes} min
+589-        </button>
+590-      ) : null}
+
+-- apps/desktop/src/goal-map.tsx (band-gloss) --
+189-                  </span>
+190-                </summary>
+191:                <p className="meta band-gloss">{header.gloss}</p>
+192-                <GoalBandList goals={bandGoals} allGoals={goals} />
+193-              </details>
+--
+203-            >
+204-              <h2>{header.label}</h2>
+205:              <p className="meta band-gloss">{header.gloss}</p>
+206-              <GoalBandList goals={bandGoals} allGoals={goals} />
+207-            </section>
+

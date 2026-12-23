@@ -1,0 +1,132 @@
+# same-mechanism scan: closing inline element at EOL + expression child on the next line
+# (the JSX whitespace-only-child-stripping mechanism), every .tsx/.jsx under the repo,
+# node_modules/.git/target/dist/venvs excluded. Kind = what the following expression renders.
+
+## AT BASE 5cad7c0c: 21 hits
+
+INLINE/TEXT  apps/desktop/src/App.tsx:2451
+    <span>{kanjiDecomposition?.label}</span>
+    {kanjiDecomposition?.showParts ? (
+INLINE/TEXT  apps/desktop/src/error-review.tsx:188
+    The form to own: <strong {...packAttrs}>{p.review.card.surface}</stron
+    {p.review.card.context_text ? (
+BLOCK        apps/desktop/src/free-speaking.tsx:99
+    </PackText>
+    {p.prompt.gloss && (
+INLINE/TEXT  apps/desktop/src/free-writing.tsx:117
+    </PackText>
+    {t.gloss && (
+INLINE/TEXT  apps/desktop/src/free-writing.tsx:260
+    </span>
+    {meters.unique_dictionary_words} unique dictionary words
+INLINE/TEXT  apps/desktop/src/goal-map.tsx:223
+    <strong>{g.description}</strong>
+    {g.locked ? (
+INLINE/TEXT  apps/desktop/src/home.tsx:613
+    Next up: <PackText tag="strong">{p.nextGoal.description}</PackText>
+    {goalBand ? (
+BLOCK        apps/desktop/src/home.tsx:692
+    <span className="know-band-eyebrow">what you know</span>
+    {hits > 0 ? (
+INLINE/TEXT  apps/desktop/src/onboarding.tsx:355
+    <strong className="profile-name">{profile.display_name}</strong>
+    {profile.pack ? (
+INLINE/TEXT  apps/desktop/src/onboarding.tsx:358
+    <PackText tag="span">{profile.pack}</PackText>
+    {profile.band ? ` · ${bandShort(profile.band)}` : ""}
+INLINE/TEXT  apps/desktop/src/path-view.tsx:819
+    <span className="sr-only">{PATH_KIND_NAMES[n.kind] ?? n.kind}</span>
+    {state === "done" || state === "review-due" ? (
+INLINE/TEXT  apps/desktop/src/path-view.tsx:823
+    <span className="path-node-title">{n.title}</span>
+    {n.unit_id === pinTarget ? (
+INLINE/TEXT  apps/desktop/src/practice.tsx:221
+    </PackText>
+    {slot.target ? " — the part to change" : ""}
+INLINE/TEXT  apps/desktop/src/reading.tsx:428
+    </strong>
+    {card?.reading && card.reading !== card.surface && (
+BLOCK        apps/desktop/src/scenario.tsx:433
+    <PackText>{s.title}</PackText>
+    {s.recommended ? <span className="badge badge--active">recommended nex
+INLINE/TEXT  apps/desktop/src/settings.tsx:359
+    <span aria-hidden="true">✓ </span>
+    {p.saveNotice}
+INLINE/TEXT  apps/desktop/src/settings.tsx:935
+    <strong>{p.buildIdentity.commit}</strong>
+    {p.buildIdentity.dirty ? " (built from a modified working tree)" : ""}
+BLOCK        apps/desktop/src/words.tsx:217
+    </PackText>
+    {p.review.revealed ? (
+BLOCK        apps/desktop/src/words.tsx:230
+    In this sentence: <PackText tag="span">{p.review.item.context_sentence
+    {p.onPlayContext && p.review.item.context_sentence_id && (
+INLINE/TEXT  apps/desktop/src/words.tsx:426
+    </span>
+    {m.reading ? (
+BLOCK        packages/ui/src/AppShell.tsx:50
+    <span className="brand">{productName}</span>
+    {nav.length > 0 && (
+
+## AT TIP 4a00fedd: 20 hits
+
+BLOCK        apps/desktop/src/scenario.tsx:433
+    <PackText>{s.title}</PackText>
+    {s.recommended ? <span className="badge badge--active">recommended nex
+INLINE/TEXT  apps/desktop/src/reading.tsx:428
+    </strong>
+    {card?.reading && card.reading !== card.surface && (
+INLINE/TEXT  apps/desktop/src/practice.tsx:221
+    </PackText>
+    {slot.target ? " — the part to change" : ""}
+INLINE/TEXT  apps/desktop/src/free-writing.tsx:117
+    </PackText>
+    {t.gloss && (
+INLINE/TEXT  apps/desktop/src/free-writing.tsx:260
+    </span>
+    {meters.unique_dictionary_words} unique dictionary words
+INLINE/TEXT  apps/desktop/src/onboarding.tsx:355
+    <strong className="profile-name">{profile.display_name}</strong>
+    {profile.pack ? (
+INLINE/TEXT  apps/desktop/src/onboarding.tsx:358
+    <PackText tag="span">{profile.pack}</PackText>
+    {profile.band ? ` · ${bandShort(profile.band)}` : ""}
+INLINE/TEXT  apps/desktop/src/goal-map.tsx:223
+    <strong>{g.description}</strong>
+    {g.locked ? (
+INLINE/TEXT  apps/desktop/src/path-view.tsx:819
+    <span className="sr-only">{PATH_KIND_NAMES[n.kind] ?? n.kind}</span>
+    {state === "done" || state === "review-due" ? (
+INLINE/TEXT  apps/desktop/src/path-view.tsx:823
+    <span className="path-node-title">{n.title}</span>
+    {n.unit_id === pinTarget ? (
+INLINE/TEXT  apps/desktop/src/error-review.tsx:188
+    The form to own: <strong {...packAttrs}>{p.review.card.surface}</stron
+    {p.review.card.context_text ? (
+BLOCK        apps/desktop/src/free-speaking.tsx:99
+    </PackText>
+    {p.prompt.gloss && (
+BLOCK        apps/desktop/src/words.tsx:217
+    </PackText>
+    {p.review.revealed ? (
+BLOCK        apps/desktop/src/words.tsx:230
+    In this sentence: <PackText tag="span">{p.review.item.context_sentence
+    {p.onPlayContext && p.review.item.context_sentence_id && (
+INLINE/TEXT  apps/desktop/src/words.tsx:426
+    </span>
+    {m.reading ? (
+BLOCK        apps/desktop/src/home.tsx:717
+    <span className="know-band-eyebrow">what you know</span>
+    {hits > 0 ? (
+INLINE/TEXT  apps/desktop/src/App.tsx:2448
+    <span>{kanjiDecomposition?.label}</span>
+    {kanjiDecomposition?.showParts ? (
+INLINE/TEXT  apps/desktop/src/settings.tsx:360
+    <span aria-hidden="true">✓ </span>
+    {p.saveNotice}
+INLINE/TEXT  apps/desktop/src/settings.tsx:936
+    <strong>{p.buildIdentity.commit}</strong>
+    {p.buildIdentity.dirty ? " (built from a modified working tree)" : ""}
+BLOCK        packages/ui/src/AppShell.tsx:50
+    <span className="brand">{productName}</span>
+    {nav.length > 0 && (

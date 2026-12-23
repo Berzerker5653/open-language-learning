@@ -1,0 +1,26 @@
+# REVIEW-UX-RUNON-NEXTGOAL-001 controller close re-verify (run 2, at HEAD 4a00fedd)
+# product code unchanged 7308af65..HEAD (git log 7308af65..HEAD -- apps/ packages/ data-server/ is empty), so the run-1 tip battery logs apply verbatim to this tree;
+# this pass re-measures the two things the close touches.
+
+$ npx vitest run src/home.test.tsx  (apps/desktop, HEAD 4a00fedd)
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  1 passed (1)
+      Tests  43 passed (43)
+   Start at  09:00:08
+   Duration  237ms (transform 57%, import 27%, tests 15%, worker 2%)
+
+vitest-exit=0
+
+$ python3 tools/validate_handoff.py --require-explicit-ledger-records
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14725 data files checked)
+validate-exit=0
