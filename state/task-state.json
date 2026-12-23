@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "FIX-RU-CORE-LEXEME-SUPPLY-002",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6073,6 +6073,16 @@
         "state/evidence/REVIEW-UX-WIREID-PACK-BANNERS-001/review-record.jsonl",
         "state/evidence/REVIEW-UX-WIREID-PACK-BANNERS-001/summary.txt",
         "state/notes/REVIEW-UX-WIREID-PACK-BANNERS-001.md"
+      ]
+    },
+    "FIX-RU-CORE-LEXEME-SUPPLY-002": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-23",
+      "notes": "opened 2026-12-23 (board t_5ca1a564): batch 2 of the frequency-ranked open-class core-lexeme supply against the standing census target. Base re-measured with tools/vocab_coverage_census.py: open_class 293 types / 344 tokens == the FIX-RU-LEX-MOCH-001 close record (census-before.json banked). Doctrine (moch/est surface-key) studied before picking; 14-row batch planned in state/notes/FIX-RU-CORE-LEXEME-SUPPLY-002.md with per-row Zalizniak lines from the re-cloned pinned c39322c (banked zal-lines-ru7.json), blocked list re-confirmed тот/жизнь/рейс + new метр/недорого (no table placement) + прийтись deferral + показывать foreign-head-family skip.",
+      "evidence": [
+        "state/notes/FIX-RU-CORE-LEXEME-SUPPLY-002.md",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/census-before.json"
       ]
     }
   },

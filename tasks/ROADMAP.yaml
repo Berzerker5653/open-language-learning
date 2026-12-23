@@ -6803,6 +6803,23 @@ tasks:
   - "the doctrine between verb-keyed derivation and surface-keyed adjudicated row content is decided and recorded, the lexeme-walk ban stays respected, derive --check stays green and the holdout machinery is untouched"
   - "one мочь verb row ru.lex.sup5.moch lands in the batch-1 shard with the Zalizniak verb line cited by number from the pinned c39322c table, paradigms through the chosen path, zero surface overlap with ru.lex.sci.smog"
   - "one piper drill clip baked and ASR-gated on the BOSGAME lane, media manifest exactly +1 line, census delta attributed to the мочь family exactly, the ru lane battery green with full un-piped logs, no version bump and no publish"
+- id: FIX-RU-CORE-LEXEME-SUPPLY-002
+  milestone: M12
+  priority: P2
+  required_for_desktop_1_0: false
+  title: "Supply batch 2 of the frequency-ranked open-class core-lexeme list against the standing census target (293 untaught types at base) - dictionary-cited rows, table-stressed readings, BOSGAME-ASR-gated drill clips, measured attributed census drop"
+  dependencies:
+  - FIX-RU-CORE-LEXEME-SUPPLY-001
+  read_first:
+  - state/notes/FIX-RU-CORE-LEXEME-SUPPLY-002.md
+  - state/notes/FIX-RU-LEX-MOCH-001.md
+  - scripts/derive-ru-forms.py
+  acceptance:
+  - "the two-lane census is re-measured at the lane base and banked (expected open_class 293 types / 344 tokens), and the after-run delta is EXACTLY the shipped rows' surfaces (attribution proof banked)"
+  - "a bounded frequency-ranked batch (10-20 rows) lands in languages/ru-RU/lexicon/supply-2026-12-23-ru7.jsonl as ru.lex.sup7.* draft rows, each dictionary-cited by Zalizniak line number from pinned c39322c, stress from the vendored table, forms ONLY via derive-ru-forms.py --write"
+  - "homograph and aspect-pair traps are adjudicated BEFORE picking per the мочь/est doctrine (surface-key or skip with dated note); blocked candidates (тот, жизнь, рейс, метр, недорого) and deferrals (прийтись, показывать head-family) are re-recorded with reasons"
+  - "every shipped row carries one piper bestof drill clip ASR-gated on the provisioned BOSGAME lane with disk sha == manifest sha, media/manifest.jsonl gains exactly the batch rows, words.jsonl untouched"
+  - "the ru lane battery (MOCH 16-step RU-005 shape) exits 0 with full un-piped logs including validate_handoff, no publish, no tag, no version bump"
 - id: REVIEW-FIX-RU-LEX-MOCH-001
   milestone: M12
   priority: P3
@@ -6828,6 +6845,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-RU-CORE-LEXEME-SUPPLY-002
   - REVIEW-UX-WIREID-PACK-BANNERS-001
   - REVIEW-FIX-RU-LEX-MOCH-001
   - FIX-RU-LEX-MOCH-001
