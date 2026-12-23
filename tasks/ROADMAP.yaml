@@ -6968,11 +6968,33 @@ tasks:
   - "out of scope - learner-copy wording (pack versus language/course, profile-name policy, the phonology empty state's attribution for a pack that is not on the device) stays an owner or later decision and this card authors no new copy"
   - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
+- id: DIAG-UX-MIC-SKIP-STALL-001
+  milestone: M8
+  priority: P2
+  required_for_desktop_1_0: false
+  title: "the onboarding mic step's Skip for now was reported as doing nothing once - repro-or-close with evidence, isolated data dir mandatory"
+  dependencies: []
+  read_first:
+  - state/notes/DIAG-UX-MIC-SKIP-STALL-001.md
+  - state/evidence/UX-ADVERSARIAL-2026-12-22/FINDINGS.md
+  - apps/desktop/src/onboarding.tsx
+  - apps/desktop/src/app/onboarding-slice.ts
+  acceptance:
+  - "the sweep's own committed artifacts are re-read before any new run and the recorded claim is checked against them - the per-step heading and per-click results in sweep/c1920-steps.json, sweep/c1366-steps.json and sweep/chrome1920-steps.json against the two mic-skip-attempts.json files, so a stall claim is separated from a probe that failed to notice the advance"
+  - "a repro is only a repro when the checking probe cannot miss the outcome - any heading-change probe plus the button's own presence, never a fixed expected-title list, and every attempt recorded with the heading before and after the actuation"
+  - "the Skip handler's own arms are enumerated with file and line evidence - what the rejection arm shows the learner, what a failed fill-in read does to the step, what a missing invoke or profile does, and which single arm is left that could hold the learner on the mic step with no message"
+  - "a regression journey lands on the fake engine driving real buttons - a junk-named profile reaching the mic step and leaving it on one Skip click, in both the pack-selected shape and the packs-step-Skipped shape the stranded sweep pass was actually in"
+  - "no fix is invented for an unwitnessed defect and no vacuous test is added to look productive - if it does not reproduce, the attempt matrix, the ruled-out list and the exact next input that would reproduce it are banked and the card closes as not-reproducible-with-evidence"
+  - "any live app run points its data dir at a throwaway scratch directory - the app pins $HOME/.local/share/openlang and ignores XDG_DATA_HOME, so a naive launch reads and can write the owner's real profile store; LTS_DATA_DIR wins everywhere per the DATA-DIR-WIN-001 resolver, and the resolved profiles.db path is asserted before any click"
+  - "lane-tier FE gates green with full un-piped logs banked in the evidence gates.log - npx tsc --noEmit, npx vitest run reported against base totals measured before editing, eslint --max-warnings 0, prettier --check on the touched files, python3 tools/audit_learner_copy.py"
+  - "the ledger closes - task-state entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, and a board comment naming the exact next input that would make it reproducible"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - DIAG-UX-MIC-SKIP-STALL-001
   - FIX-UX-KANJI-PHANTOM-READY-001
   - FIX-RU-CORE-LEXEME-SUPPLY-002
   - REVIEW-UX-WIREID-PACK-BANNERS-001

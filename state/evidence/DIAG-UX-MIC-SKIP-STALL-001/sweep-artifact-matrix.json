@@ -1,0 +1,369 @@
+{
+ "card": "DIAG-UX-MIC-SKIP-STALL-001",
+ "purpose": "Attempt matrix re-read from the 2026-12-22 lts-ux-sweep committed artifacts BEFORE any new run, per the card acceptance bullet. Read-only over committed files; nothing here was typed by hand - every value is copied from the named source file.",
+ "counting_convention": "One entry per sweep pass. headings recorded from each step record's hasH1 array (joined with \" | \"); clicks from each step record's actions array. The chrome1920 driver recorded no actions at all (actions:null on every step), which is itself the datum that no per-click evidence exists for that pass.",
+ "generated_by": "controller python over the committed JSON artifacts",
+ "passes": [
+  {
+   "pass": "c1920",
+   "steps_file": "state/evidence/UX-ADVERSARIAL-2026-12-22/sweep/c1920/c1920-steps.json",
+   "profile_name_note": "first Home heading observed: [\"Hi Alex\"]",
+   "heading_sequence_at_wizard": [
+    {
+     "step": "04-after-create",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "05-packs-untouched",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "06-pack-row-clicked",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "07-install-ru",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "08-installed-continue-state",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "09-checkbox-clicked",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "10-continue",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "11-mic-step",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "12-mic-skip",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "13-after-mic-skip",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "14-home",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "20-back-home",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "21-start-session",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "22-activity-open",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "24-after-answers",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "25-escape-mid-session",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "26-after-escape",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "27-dead-hash",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "28-after-dead-hash",
+     "h1": "Hi Alex"
+    }
+   ],
+   "mic_step_clicks": [
+    {
+     "step": "12-mic-skip",
+     "h1_at_capture": "Hi Alex",
+     "action": {
+      "kind": "click",
+      "sel": "button",
+      "txt": "Skip for now",
+      "ok": true,
+      "at": [
+       748,
+       361
+      ],
+      "hit": "Skip for now",
+      "disabled": false
+     }
+    },
+    {
+     "step": "12-mic-skip",
+     "h1_at_capture": "Hi Alex",
+     "action": {
+      "kind": "click",
+      "sel": "button",
+      "txt": "Skip for now",
+      "ok": false,
+      "why": "no visible match"
+     }
+    },
+    {
+     "step": "12-mic-skip",
+     "h1_at_capture": "Hi Alex",
+     "action": {
+      "kind": "click",
+      "sel": "button",
+      "txt": "Skip for now",
+      "ok": false,
+      "why": "no visible match"
+     }
+    }
+   ],
+   "attempts_file": "state/evidence/UX-ADVERSARIAL-2026-12-22/sweep/c1920/mic-skip-attempts.json",
+   "attempts_raw": [
+    {
+     "attempt": 1,
+     "advanced": null
+    },
+    {
+     "attempt": 1,
+     "viaEnter": null
+    },
+    {
+     "attempt": 2,
+     "advanced": null
+    },
+    {
+     "attempt": 2,
+     "viaEnter": null
+    },
+    {
+     "attempt": 3,
+     "advanced": null
+    },
+    {
+     "attempt": 3,
+     "viaEnter": null
+    }
+   ]
+  },
+  {
+   "pass": "c1366",
+   "steps_file": "state/evidence/UX-ADVERSARIAL-2026-12-22/sweep/c1366/c1366-steps.json",
+   "profile_name_note": "first Home heading observed: [\"Hi Alex\"]",
+   "heading_sequence_at_wizard": [
+    {
+     "step": "04-after-create",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "05-packs-untouched",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "06-pack-row-clicked",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "07-install-ru",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "08-installed-continue-state",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "09-checkbox-clicked",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "10-continue",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "11-mic-step",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "12-mic-skip",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "13-after-mic-skip",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "14-home",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "20-back-home",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "21-start-session",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "22-activity-open",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "24-after-answers",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "25-escape-mid-session",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "26-after-escape",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "27-dead-hash",
+     "h1": "Hi Alex"
+    },
+    {
+     "step": "28-after-dead-hash",
+     "h1": "Hi Alex"
+    }
+   ],
+   "mic_step_clicks": [
+    {
+     "step": "10-continue",
+     "h1_at_capture": "Microphone (optional)",
+     "action": {
+      "kind": "click",
+      "sel": "button",
+      "txt": "Skip for now",
+      "ok": true,
+      "at": [
+       836,
+       691
+      ],
+      "hit": "Skip for now",
+      "disabled": false
+     }
+    },
+    {
+     "step": "12-mic-skip",
+     "h1_at_capture": "Hi Alex",
+     "action": {
+      "kind": "click",
+      "sel": "button",
+      "txt": "Skip for now",
+      "ok": true,
+      "at": [
+       615,
+       361
+      ],
+      "hit": "Skip for now",
+      "disabled": false
+     }
+    }
+   ],
+   "attempts_file": "state/evidence/UX-ADVERSARIAL-2026-12-22/sweep/c1366/mic-skip-attempts.json",
+   "attempts_raw": [
+    {
+     "attempt": 1,
+     "h0": "Microphone (optional)",
+     "h1": "Hi Alex",
+     "changed": true
+    }
+   ]
+  },
+  {
+   "pass": "chrome1920",
+   "steps_file": "state/evidence/UX-ADVERSARIAL-2026-12-22/sweep/chrome1920/chrome1920-steps.json",
+   "profile_name_note": "no \"Hi <name>\" Home heading ever observed in this pass",
+   "heading_sequence_at_wizard": [
+    {
+     "step": "04-after-create-junk",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "05-packs-step",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "06-install-clicked",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "07-install-progress",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "08-install-settled",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "09-continue",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "10-mic-step",
+     "h1": "Choose a language pack"
+    },
+    {
+     "step": "11-mic-skip",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "12-home",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "13-tab-practice",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "14-tab-mywords",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "15-tab-progress",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "16-tab-settings",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "17-back-home",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "18-start-session",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "19-activity-open",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "23-after-answers",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "24-escape-mid-session",
+     "h1": "Microphone (optional)"
+    },
+    {
+     "step": "25-after-escape",
+     "h1": "Microphone (optional)"
+    }
+   ],
+   "mic_step_clicks": [],
+   "attempts_file": null
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": null,
+  "active_task": "DIAG-UX-MIC-SKIP-STALL-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6201,9 +6201,19 @@
         "state/evidence/FIX-UX-KANJI-PHANTOM-READY-001/vitest-base.log",
         "state/evidence/FIX-UX-KANJI-PHANTOM-READY-001/before-census.log"
       ]
+    },
+    "DIAG-UX-MIC-SKIP-STALL-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-23",
+      "notes": "opened 2026-12-23 (board t_4cf91425) from the 2026-12-22 lts-ux-sweep claim that the mic step's Skip for now did nothing once (3 clicks + 2 Enters, no error) on a junk-named profile. Sweep artifacts re-read before any new run and the claim does not survive them - measured in state/notes/DIAG-UX-MIC-SKIP-STALL-001.md. c1920-steps.json step 12-mic-skip records click 1 ok:true hit:\"Skip for now\", clicks 2 and 3 ok:false why:\"no visible match\" (the button is gone) with hasH1 [\"Hi Alex\"] and Home's text at scrollHeight 2209, so click 1 advanced it; the c1920 mic-skip-attempts.json advanced:null x3 / viaEnter:null x3 came from an earlier driver revision that decided the outcome with waitH1(expectedNames) (ux_walk.mjs:284 returns null on timeout) and the committed driver's own step comment now says \"any h1 change\". That pass's profile name was Alex, not a junk name. c1366's attempts file records attempt 1 h0 \"Microphone (optional)\" -> h1 \"Hi Alex\" changed:true. The only junk-name pass (chrome1920) never reached a mic-step Skip - its headings sit on Choose a language pack at steps 04-10 because its Continue was dead (the pack-picker dead end already shipped by FIX-UX-INSTALL-SELECT-DEADEND-001), its one Skip for now click was consumed by the packs step, and Microphone (optional) is still the heading from 11-mic-skip through 25-after-escape, so nothing there witnessed a failing mic Skip. Handler arms enumerated - complete_onboarding rejects shows the banner (rendered above the step switch at onboarding.tsx:276, so visible on the mic step), a fill-in read rejection is swallowed and setStep(done) still runs, a missing invoke or profile skips the block and setStep(done) still runs; the single remaining arm that holds the learner on the mic step with no message is a call in the chain that never settles, and every call there is a local store read or write (catalog.rs:293 finish_onboarding - Store::open plus set_active_pack/set_setting on profiles.db, PACK_NOT_INSTALLED its only error arm), no network, no permission prompt, no timer. Safety: no live app run against the real store - the app pins $HOME/.local/share/openlang and ignores XDG_DATA_HOME (pinned by data_dir_linux_path_pinned_unchanged), so any launch goes through LTS_DATA_DIR into a scratch dir with the resolved profiles.db path asserted before any click.",
+      "evidence": [
+        "state/notes/DIAG-UX-MIC-SKIP-STALL-001.md",
+        "state/evidence/UX-ADVERSARIAL-2026-12-22/FINDINGS.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-23T15:53:39-07:00"
+  "updated_at": "2026-12-23T16:45:00-07:00"
 }
