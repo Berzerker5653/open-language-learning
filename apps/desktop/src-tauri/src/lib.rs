@@ -483,7 +483,7 @@ fn progression_items(
     {
         let packs_root = data.join("packs");
         let version = lts_langpack::archive::current_version(&pack_id, &packs_root)
-            .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+            .ok_or(PACK_NOT_INSTALLED)?;
         let root = packs_root.join(&pack_id).join(&version);
         let units = pack_units(&root);
         let goals = pack_goals(&root);
@@ -905,7 +905,7 @@ fn add_new_item_candidates(
             .map_err(|e| e.to_string())?
         {
             let version = lts_langpack::archive::current_version(&pack_id, &data.join("packs"))
-                .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+                .ok_or(PACK_NOT_INSTALLED)?;
             // K-70 (ADR-0022): this pack's phase gate and learned-kana set,
             // evaluated once per pack (`pack_units`/`lexicon_entries` are
             // cached per immutable version root).
@@ -1678,7 +1678,7 @@ fn build_plan_view(
         .map_err(|e| e.to_string())?
     {
         let Ok(version) = lts_langpack::archive::current_version(&pack_id, &data.join("packs"))
-            .ok_or_else(|| format!("pack {pack_id} not installed"))
+            .ok_or(PACK_NOT_INSTALLED)
         else {
             continue;
         };
@@ -22350,5 +22350,34 @@ activities:
         assert_eq!(res.matched, None, "no verdict about the learner at all");
         assert!(res.heard.is_empty(), "nothing was recognized");
         assert_eq!(res.mode, "guided");
+    }
+
+    /// FIX-WIREID-ENGINE-ERROR-PROSE-001: banked OBS-3 from the APPROVED
+    /// review REVIEW-UX-WIREID-PACK-BANNERS-001. The plan surface refuses a
+    /// profile whose selected pack has no installed version with the
+    /// canonical token — and NEVER with the raw wire id embedded. The id is
+    /// opaque reverse-DNS copy the frontend mapper (`app/primitives.ts`)
+    /// translates only on an exact token match, so an id-bearing message
+    /// rides through `errorMessage` verbatim into learner failure copy.
+    #[test]
+    fn plan_surface_reports_pack_not_installed_without_the_pack_id() {
+        let tmp = tempfile::tempdir().unwrap();
+        let data = tmp.path();
+        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+        let p = create_local_profile(data, "WireidProbe").unwrap();
+        // A selection with no version directory under `packs/`: every plan
+        // build path refuses at the `current_version` lookup.
+        store
+            .set_active_pack(&p.id, "org.openlanguage.wireid-probe", "1.0.0")
+            .unwrap();
+        let err = build_plan(data, &p.id, 5, 1_762_128_000).unwrap_err();
+        assert_eq!(
+            err, PACK_NOT_INSTALLED,
+            "the engine speaks the ctx preamble token, got: {err}"
+        );
+        assert!(
+            !err.contains("wireid-probe"),
+            "the raw pack id never rides a learner-facing message: {err}"
+        );
     }
 }

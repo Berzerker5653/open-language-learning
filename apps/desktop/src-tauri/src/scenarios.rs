@@ -220,8 +220,8 @@ fn runtime_for(
     pack_id: &str,
 ) -> Result<(std::sync::Arc<ActivityRuntime>, String), String> {
     let packs_root = data.join("packs");
-    let version = lts_langpack::archive::current_version(pack_id, &packs_root)
-        .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+    let version =
+        lts_langpack::archive::current_version(pack_id, &packs_root).ok_or(PACK_NOT_INSTALLED)?;
     let root = packs_root.join(pack_id).join(&version);
     Ok((crate::packcache::runtime(&root)?, version))
 }
@@ -771,7 +771,7 @@ pub fn list_at(data: &Path, profile_id: &str) -> Result<Vec<ScenarioSummary>, St
         let (runtime, _version) = runtime_for(data, &pack_id)?;
         let packs_root = data.join("packs");
         let version = lts_langpack::archive::current_version(&pack_id, &packs_root)
-            .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+            .ok_or(PACK_NOT_INSTALLED)?;
         let root = packs_root.join(&pack_id).join(&version);
         let goals_path = root.join("curriculum/goals.yaml");
         let goals: HashMap<String, crate::PackGoal> = std::fs::read_to_string(&goals_path)
@@ -2667,5 +2667,46 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// FIX-WIREID-ENGINE-ERROR-PROSE-001: banked OBS-3 from the APPROVED
+    /// review REVIEW-UX-WIREID-PACK-BANNERS-001. The scenario surfaces
+    /// (`scenario_list` via `list_at`, and the `runtime_for` preamble shared
+    /// by start/attempt) refuse a selected-but-not-installed pack with the
+    /// canonical `ctx` token and never with the raw wire id embedded — the
+    /// id-bearing form reached learner failure copy verbatim through the
+    /// exact-token mapper in `app/primitives.ts`.
+    #[test]
+    fn scenario_surfaces_report_pack_not_installed_without_the_pack_id() {
+        let tmp = tempfile::tempdir().unwrap();
+        let data = tmp.path();
+        let p = crate::create_local_profile(data, "WireidProbe").unwrap();
+        let store = lts_storage::Store::open(data.join("profiles.db")).unwrap();
+        store
+            .set_active_pack(&p.id, "org.openlanguage.wireid-probe", "1.0.0")
+            .unwrap();
+        // `.map(|_| ())`: unwrap_err needs Debug on the Ok side, and the
+        // wire view types deliberately don't carry one.
+        let err = list_at(data, &p.id).map(|_| ()).unwrap_err();
+        assert_eq!(
+            err, PACK_NOT_INSTALLED,
+            "the scenario list speaks the ctx preamble token, got: {err}"
+        );
+        assert!(
+            !err.contains("wireid-probe"),
+            "the raw pack id never rides a learner-facing message: {err}"
+        );
+        // The shared preamble behind scenario_start/scenario_attempt.
+        let err = runtime_for(data, "org.openlanguage.wireid-probe")
+            .map(|_| ())
+            .unwrap_err();
+        assert_eq!(
+            err, PACK_NOT_INSTALLED,
+            "runtime_for shares the canonical refusal, got: {err}"
+        );
+        assert!(
+            !err.contains("wireid-probe"),
+            "the raw pack id never rides this message either: {err}"
+        );
     }
 }

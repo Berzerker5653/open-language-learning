@@ -4,6 +4,7 @@
 //! content and the profile's pack selection, and writes nothing either
 //! (pinned by `pack_explain_performs_zero_store_writes` below).
 
+use crate::ctx::PACK_NOT_INSTALLED;
 use serde::Serialize;
 use std::path::Path;
 
@@ -78,7 +79,7 @@ fn explain_pack_content_at(
         return Err("no language is set for this profile".to_string());
     };
     let Some(version) = lts_langpack::archive::current_version(pack_id, &data.join("packs")) else {
-        return Err(format!("pack {pack_id} is not installed"));
+        return Err(PACK_NOT_INSTALLED.to_string());
     };
     // Runner item ids are "<content-id>#<dimension>"; content ids are
     // validated to never contain '#', so the content id is the prefix. A
@@ -621,5 +622,34 @@ mod tests {
             assert_eq!(store.mined_items(&id).unwrap(), before_mined);
             assert_eq!(store.word_lookups(&id).unwrap(), before_lookups);
         }
+    }
+
+    /// FIX-WIREID-ENGINE-ERROR-PROSE-001: banked OBS-3 from the APPROVED
+    /// review REVIEW-UX-WIREID-PACK-BANNERS-001. The pack resolver's
+    /// not-installed refusal is the canonical `ctx` token with no raw pack
+    /// id embedded — today the ONLY frontend caller swallows every rejection
+    /// into the AI-path fallthrough (`runPackExplain`), so this string is a
+    /// developer surface, not learner copy; it still must not carry the wire
+    /// id, because the invariant "no `not installed` engine message embeds
+    /// an id" is what keeps the whole class scannable by one grep.
+    #[test]
+    fn pack_explain_reports_pack_not_installed_without_the_pack_id() {
+        let tmp = tempfile::tempdir().unwrap();
+        let data = tmp.path();
+        let id = seed(data);
+        let store = Store::open(data.join("profiles.db")).unwrap();
+        // Selected pack with no version directory under `packs/`.
+        store
+            .set_active_pack(&id, "org.openlanguage.wireid-probe", "9.9.9")
+            .unwrap();
+        let err = explain_pack_content_at(data, &id, "fx.lex.bread#meaning", None).unwrap_err();
+        assert_eq!(
+            err, PACK_NOT_INSTALLED,
+            "the resolver speaks the ctx preamble token, got: {err}"
+        );
+        assert!(
+            !err.contains("wireid-probe"),
+            "the raw pack id never rides this message: {err}"
+        );
     }
 }
