@@ -1,0 +1,61 @@
+   Compiling lts-domain v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/domain)
+   Compiling lts-security v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/security)
+   Compiling lts-speech-api v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/speech-api)
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/apps/desktop/src-tauri)
+   Compiling lts-speech-runtime v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/speech-runtime)
+   Compiling lts-langpack v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/langpack)
+   Compiling lts-learner-model v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/learner-model)
+   Compiling lts-world v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/world)
+   Compiling lts-scheduler v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/scheduler)
+   Compiling lts-storage v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/storage)
+   Compiling lts-activity v0.1.0 (/home/hunter/.hermes/cache/scratch/lts-wireid-red/crates/activity)
+warning: unused import: `crate::ctx::PACK_NOT_INSTALLED`
+ --> apps/desktop/src-tauri/src/explain_pack.rs:7:5
+  |
+7 | use crate::ctx::PACK_NOT_INSTALLED;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lts-desktop` (lib) generated 1 warning (run `cargo fix --lib -p lts-desktop` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.36s
+     Running unittests src/lib.rs (/home/hunter/game-dev/LTS/target/debug/deps/lts_desktop-a2ace8cfb7a3895a)
+
+running 3 tests
+test tests::plan_surface_reports_pack_not_installed_without_the_pack_id ... FAILED
+test scenarios::tests::scenario_surfaces_report_pack_not_installed_without_the_pack_id ... FAILED
+test explain_pack::tests::pack_explain_reports_pack_not_installed_without_the_pack_id ... FAILED
+
+failures:
+
+---- tests::plan_surface_reports_pack_not_installed_without_the_pack_id stdout ----
+
+thread 'tests::plan_surface_reports_pack_not_installed_without_the_pack_id' (1187260) panicked at apps/desktop/src-tauri/src/lib.rs:22374:9:
+assertion `left == right` failed: the engine speaks the ctx preamble token, got: pack org.openlanguage.wireid-probe not installed
+  left: "pack org.openlanguage.wireid-probe not installed"
+ right: "pack not installed"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- scenarios::tests::scenario_surfaces_report_pack_not_installed_without_the_pack_id stdout ----
+
+thread 'scenarios::tests::scenario_surfaces_report_pack_not_installed_without_the_pack_id' (1187259) panicked at apps/desktop/src-tauri/src/scenarios.rs:2691:9:
+assertion `left == right` failed: the scenario list speaks the ctx preamble token, got: pack org.openlanguage.wireid-probe not installed
+  left: "pack org.openlanguage.wireid-probe not installed"
+ right: "pack not installed"
+
+---- explain_pack::tests::pack_explain_reports_pack_not_installed_without_the_pack_id stdout ----
+
+thread 'explain_pack::tests::pack_explain_reports_pack_not_installed_without_the_pack_id' (1187258) panicked at apps/desktop/src-tauri/src/explain_pack.rs:646:9:
+assertion `left == right` failed: the resolver speaks the ctx preamble token, got: pack org.openlanguage.wireid-probe is not installed
+  left: "pack org.openlanguage.wireid-probe is not installed"
+ right: "pack not installed"
+
+
+failures:
+    explain_pack::tests::pack_explain_reports_pack_not_installed_without_the_pack_id
+    scenarios::tests::scenario_surfaces_report_pack_not_installed_without_the_pack_id
+    tests::plan_surface_reports_pack_not_installed_without_the_pack_id
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 304 filtered out; finished in 0.27s
+
+error: test failed, to rerun pass `-p lts-desktop --lib`

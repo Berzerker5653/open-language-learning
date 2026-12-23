@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "FIX-WIREID-ENGINE-ERROR-PROSE-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6116,12 +6116,16 @@
       ]
     },
     "FIX-WIREID-ENGINE-ERROR-PROSE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "opened 2026-12-23 (board t_ed201403). Premise measured at base b4eda18d: the reviewer's 6-site census re-derived exactly (lib.rs 486/908/1681, explain_pack.rs 81, scenarios.rs 224/774), repo-wide grep found no 7th site. Classification: 4 sites learner-facing via the plan/scenario command paths (1/2/5/6); lib.rs 1681 is dead copy (Result consumed by a let-else continue, never surfaces); explain_pack.rs 81 is swallowed by explain-wiring.ts runPackExplain (AI fallthrough) - both developer-only, converted anyway per the notes contract. Strategy (a) decided and banked BEFORE code: converge all 6 format! sites onto the existing canonical ctx::PACK_NOT_INSTALLED token (ctx.rs REFACTOR-RUST-INFRA-001 S5 doctrine, already used at 40+ sites incl. scenarios.rs 1219); frontend primitives.ts mapper and the F-1 strip order untouched (pinned invariant, no mapper behavior change, whole-test-tree sweep found ZERO pins on the old id-bearing strings). New Rust pins in all three files assert the canonical token AND pack-id absence.",
+      "notes": "closed 2026-12-23 (board t_ed201403, parent review REVIEW-UX-WIREID-PACK-BANNERS-001 t_707173ed). Strategy (a) as banked in the ceremony: converged all 6 census sites (lib.rs 486/908/1681, explain_pack.rs 81, scenarios.rs 224/774) onto the canonical id-free token ctx::PACK_NOT_INSTALLED; ceremony 713b1c28, code 6f546de6. Red-proof at the ceremony tree (revert-only worktree): all 3 new pins FAIL with left 'pack org.openlanguage.wireid-probe not installed' vs right 'pack not installed' — non-vacuous. Battery green at the code tree: fmt exit 0; scoped test 3 passed/304 filtered with all three names verified; clippy --all-targets -D warnings exit 0; tsc exit 0; vitest 88 files/785 tests exit 0; audit_learner_copy findings 0; validate_handoff exit 0. Classification banked in gates.log: 4 sites learner-facing via the plan/scenario commands; lib.rs 1681 dead copy (let-else continue) and explain_pack 81 swallowed by runPackExplain - converted anyway for the class invariant. Frontend primitives.ts untouched (mapper + F-1 strip order invariants); whole-test-tree sweep found zero pins on the id-bearing forms, zero coverage deleted. Honest battery note: first test/clippy execution went red on an unwrap_err Debug requirement (fixed in-tree), the re-run's full logs are banked and the helper-script exit-recording bug is disclosed in gates.log.",
       "evidence": [
-        "state/notes/FIX-WIREID-ENGINE-ERROR-PROSE-001.md"
+        "state/notes/FIX-WIREID-ENGINE-ERROR-PROSE-001.md",
+        "state/evidence/FIX-WIREID-ENGINE-ERROR-PROSE-001/gates.log",
+        "state/evidence/FIX-WIREID-ENGINE-ERROR-PROSE-001/red-proof.log",
+        "state/evidence/FIX-WIREID-ENGINE-ERROR-PROSE-001/battery-rust.sh",
+        "state/evidence/FIX-WIREID-ENGINE-ERROR-PROSE-001/battery-ts.sh"
       ]
     }
   },

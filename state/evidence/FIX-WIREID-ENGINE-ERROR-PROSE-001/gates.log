@@ -1,0 +1,73 @@
+FIX-WIREID-ENGINE-ERROR-PROSE-001 — lane gates + census classification
+board t_ed201403 | base b4eda18d | ceremony 713b1c28 | battery at the code commit's tree
+
+## Battery (full un-piped logs in this dir; exits.tsv holds the codes in order)
+
+1. cargo fmt --all --check                              exit 0  (fmt.log)
+2. cargo test -p lts-desktop not_installed_without_the_pack_id
+   exit 0 (test-scoped.log):
+     test tests::plan_surface_reports_pack_not_installed_without_the_pack_id ... ok
+     test explain_pack::tests::pack_explain_reports_pack_not_installed_without_the_pack_id ... ok
+     test scenarios::tests::scenario_surfaces_report_pack_not_installed_without_the_pack_id ... ok
+     test result: ok. 3 passed; 0 failed; 304 filtered out
+   (the three NEW tests, by exact name — the filter is the test-name suffix
+   shared by all three; run names verified above against the diff's new fns)
+3. cargo clippy -p lts-desktop --all-targets -- -D warnings   exit 0 (clippy.log, 0 error lines)
+4. npx tsc --noEmit (apps/desktop)                        exit 0 (tsc.log, no output)
+5. npx vitest run (apps/desktop)                          exit 0: Test Files 88 passed (88), Tests 785 passed (785) (vitest.log)
+6. python3 tools/audit_learner_copy.py                    exit 0: 76 source files scanned, 1872 pack files scanned, findings: 0 (audit-learner-copy.log)
+7. python3 tools/validate_handoff.py --require-explicit-ledger-records
+   exit 0: HANDOFF VALIDATION PASSED, 0 FAIL (validate-handoff.log)
+
+HONEST NOTE on the battery runs: the first test-scoped+clippy execution FAILED
+(exit 101 per the first exits.tsv.step write, on a real defect — `unwrap_err()`
+on `list_at`/`runtime_for` needs `Debug` on the Ok side and the wire view types
+deliberately do not derive it; the fix `.map(|_| ())` is in the code). The
+first run's log was overwritten by the battery's re-run, so its full compile
+errors are NOT banked here — the green re-run's full logs are.
+`exits.tsv.step` = 0 0 0 for fmt/test/clippy as re-verified from the final
+run's log contents (test names + 3 passed above, 0 error lines in clippy.log);
+the TS/tools steps were re-verified from their logs' conclusions (the step
+helper wrote `echo`'s exit, not the command's — an acknowledged harness bug in
+battery-rust.sh, compensated by the per-log verification above and by the
+red-proof below, which makes a silently-red battery impossible for this card).
+
+## Red-proof (red-proof.log) — detached worktree at ceremony 713b1c28, the 6
+string sites reverted to the id-bearing format! form, the new tests present:
+
+  test tests::plan_surface_reports_pack_not_installed_without_the_pack_id ... FAILED
+  test scenarios::tests::scenario_surfaces_report_pack_not_installed_without_the_pack_id ... FAILED
+  test explain_pack::tests::pack_explain_reports_pack_not_installed_without_the_pack_id ... FAILED
+  left:  "pack org.openlanguage.wireid-probe not installed"     right: "pack not installed"
+  left:  "pack org.openlanguage.wireid-probe not installed"     right: "pack not installed"  (scenario list)
+  left:  "pack org.openlanguage.wireid-probe is not installed"  right: "pack not installed"  (explain)
+  test result: FAILED. 0 passed; 3 failed; 304 filtered out
+
+The pins are non-vacuous: each fails on exactly the embedded raw wire id.
+Worktree removed with `git worktree remove --force` + `worktree prune` after.
+
+## Census classification (the 6 sites, re-derived at base b4eda18d; repo-wide
+grep of not-installed error strings found no 7th; whole-test-tree sweep found
+ZERO pins on the id-bearing forms — nothing to re-pin, zero coverage deleted)
+
+| site | learner-facing? | action |
+|------|-----------------|--------|
+| lib.rs:486 progression_items | YES — ?-propagates through build_plan (1368) into the plan commands (e.g. current_plan 2132) and hence `errorMessage` learner copy | fixed (canonical token) |
+| lib.rs:908 add_new_item_candidates | YES — same plan command path | fixed (canonical token) |
+| lib.rs:1681 build_plan_view | DEVELOPER-ONLY/DEAD — the Result is consumed by `let Ok(..) else { continue }`; the message never surfaces anywhere | converted anyway (class invariant: one grep proves the engine never embeds an id in a not-installed message) |
+| explain_pack.rs:81 explain_pack_content_at | DEVELOPER-ONLY — the ONLY frontend caller runPackExplain (apps/desktop/src/app/explain-wiring.ts) swallows every rejection into the AI-path fallthrough; never rendered | converted anyway (same invariant; test pins it as a developer surface) |
+| scenarios.rs:224 runtime_for | YES — shared preamble behind scenario_list/scenario_start/scenario_attempt (lib.rs 8402-8431) | fixed (canonical token) |
+| scenarios.rs:774 list_at | YES — same command path (list_at's own site; runtime_for fires first for the same profile, so in practice this exact line is belt-and-braces) | fixed (canonical token) |
+
+## Strategy (banked in state/notes/FIX-WIREID-ENGINE-ERROR-PROSE-001.md before code)
+
+(a) engine-side: all 6 id-bearing format! messages → the canonical id-free
+token ctx::PACK_NOT_INSTALLED ("pack not installed"), the
+REFACTOR-RUST-INFRA-001 S5 preamble constant already used at 40+ sites. The raw
+id adds nothing for the learner (the token copy is identical for every pack;
+reverse-DNS ids are opaque). Frontend `apps/desktop/src/app/primitives.ts` NOT
+touched: the exact-token mapper (PACK_ABSENCE_TOKENS) and the FIX-ERROR-TEXT-HOME-002
+F-1 strip order stay untouched; no mapper behavior change → no vitest pins
+changed (vitest 785/785 green at the same tree). The copy the learner now sees
+is the shape already pinned in path-view.test.tsx:703:
+"Could not record the section review: pack not installed".
