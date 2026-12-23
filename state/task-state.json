@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": null,
+  "active_task": "REVIEW-UX-WIREID-PACK-BANNERS-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6061,6 +6061,15 @@
         "state/evidence/REVIEW-FIX-RU-LEX-MOCH-001/review-record.jsonl",
         "state/evidence/REVIEW-FIX-RU-LEX-MOCH-001/gates.log",
         "state/evidence/REVIEW-FIX-RU-LEX-MOCH-001/exits.tsv"
+      ]
+    },
+    "REVIEW-UX-WIREID-PACK-BANNERS-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-23",
+      "notes": "OPEN 2026-12-23 reviewer run (board t_707173ed). Two-axis Pocock review pairing of UX-WIREID-PACK-BANNERS-001 (lane board t_b189b9ee; card-first 30ad8d93, ledger flip b494f48d, code 0fe382a5) - the oldest item of the recorded review debt. Method contract state/notes/REVIEW-UX-WIREID-PACK-BANNERS-001.md. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-UX-WIREID-PACK-BANNERS-001.md"
       ]
     }
   },
