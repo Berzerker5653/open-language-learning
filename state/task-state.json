@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": null,
+  "active_task": "REVIEW-UX-MYWORDS-METER-DAY0-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6155,6 +6155,16 @@
         "state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/review-record.jsonl",
         "state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/summary.txt",
         "state/notes/REVIEW-UX-RUNON-NEXTGOAL-001.md"
+      ]
+    },
+    "REVIEW-UX-MYWORDS-METER-DAY0-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-23",
+      "notes": "IN_PROGRESS 2026-12-23 reviewer run (board t_377a8655). Two-axis Pocock review pairing of UX-MYWORDS-METER-DAY0-001 (lane board t_2a3d7a65; card-first 793ff6d5, ledger flip c00725a9, code 696229e4, close a1d7a762, base fb4effcd) - discharges the oldest carried review-debt item. Reviewer method differs from the lane's markup prints: symbolic evaluation of the meter derivation extracted from home.tsx source over the count domain, tag-stripped learner-visible text asserted by exact equality, full-document byte equality of render(0) vs render(null) for the same-abstain-path claim, per-clause probe at zero with facts; red proof re-run in a --detach worktree. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/evidence/REVIEW-UX-MYWORDS-METER-DAY0-001/verdicts.md",
+        "state/evidence/REVIEW-UX-MYWORDS-METER-DAY0-001/review-record.jsonl"
       ]
     }
   },

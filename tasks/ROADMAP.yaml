@@ -6822,6 +6822,23 @@ tasks:
   - "test-tree hygiene: the whole test tree (journeys included) swept for superseded or duplicating pins on the next-goal and band-gloss surface, sweep recorded"
   - "verdicts land in state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/ as verdicts.md + review-record.jsonl + logs; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
 
+- id: REVIEW-UX-MYWORDS-METER-DAY0-001
+  milestone: M8
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Two-axis review (Pocock) of the UX-MYWORDS-METER-DAY0-001 My Words meter day-zero fix (code 696229e4, base fb4effcd) - discharges the oldest review-debt item"
+  read_first:
+  - state/notes/UX-MYWORDS-METER-DAY0-001.md
+  - state/evidence/UX-MYWORDS-METER-DAY0-001/gates.log
+  - state/notes/REVIEW-UX-MYWORDS-METER-DAY0-001.md
+  dependencies: []
+  acceptance:
+  - "axis A (SPEC): the premise re-derived from the base bytes by methods different from the lane's - the meter derivation expression extracted from home.tsx source and evaluated over the count domain symbolically, plus tag-stripped learner-visible text asserted by exact equality; the exclusion claims re-proven (zero maps to the byte-identical abstain path the pending read already returns, whole span hides per clause, and the cited WARM-MOMENTS-001 zero-days and TODAY-SLIM-001 zero-signal precedents actually say what the lane claims); the re-pin proven from the code commit's deleted-assertion set; the lane's red proof reproduced name-for-name in a detached worktree; any out-of-scope addition is a finding"
+  - "axis B (STANDARDS): card-first ordering and code/ledger separation measured from git; ROADMAP optional_tasks pairing, task-state evidence paths and KANBAN row verified; the lane's ledger diffs adjudicated line by line so no foreign card line was swallowed"
+  - "FE battery re-run by the reviewer AT THE REVIEWED TIP with full un-piped logs banked - tsc --noEmit, full vitest in apps/desktop, eslint --max-warnings 0 and prettier --check on the touched files, audit_learner_copy - plus validate_handoff --require-explicit-ledger-records at the lane's close commit and at HEAD"
+  - "test-tree hygiene: the whole test and journey tree swept for superseded pins on the meter surface, sweep recorded"
+  - "verdicts land in state/evidence/REVIEW-UX-MYWORDS-METER-DAY0-001/ as verdicts.md + review-record.jsonl + raw logs; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
+
 - id: FIX-RU-LEX-MOCH-001
   milestone: M12
   priority: P3
@@ -7284,4 +7301,5 @@ execution_scope:
   - FIX-WIREID-ENGINE-ERROR-PROSE-001
   - UX-WIREID-SPEECH-MODEL-PROSE-001
   - REVIEW-UX-RUNON-NEXTGOAL-001
+  - REVIEW-UX-MYWORDS-METER-DAY0-001
   public_publication_authorized: false
