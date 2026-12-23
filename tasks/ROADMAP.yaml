@@ -6803,6 +6803,25 @@ tasks:
   - "lane gates re-run AT THE TIP by the reviewer with full un-piped logs banked - tsc --noEmit, full vitest in apps/desktop, eslint --max-warnings 0 and prettier --check on the two touched files"
   - "verdicts land in state/evidence/REVIEW-UX-WIREID-PACK-BANNERS-001/ as verdicts.md + review-record.jsonl + logs; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
 
+- id: REVIEW-UX-RUNON-NEXTGOAL-001
+  milestone: M8
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Two-axis review (Pocock) of the UX-RUNON-NEXTGOAL-001 next-up separator fix (code 69b0f01c, base 5cad7c0c) - discharges the oldest review-debt item"
+  dependencies: []
+  read_first:
+  - state/notes/UX-RUNON-NEXTGOAL-001.md
+  - state/evidence/UX-RUNON-NEXTGOAL-001/gates.log
+  - state/notes/REVIEW-UX-RUNON-NEXTGOAL-001.md
+  acceptance:
+  - "axis A (SPEC): the glued-form premise re-derived from the base bytes (a whitespace-only JSX child containing a newline between the strong and the gloss), the CSS exclusion re-derived from the stylesheet tree independently, and the sibling Next up census re-derived beyond the lane's list - every band-gloss and Next up renderer read plus a whole-app mechanical scan for the same gluing mechanism; a missed same-kind site or an out-of-scope addition is a finding"
+  - "pin non-vacuity re-run by the reviewer in a detached worktree (live tree never mutated): base home.tsx under the tip tests reddens exactly the lane's banked failing set, with the clean control green at the reviewed tree"
+  - "the minimality claim about the shipped separator probe-tested as a variant matrix - a literal JSX text space at end of line versus the JSX whitespace-expression form versus an inline space - so the fix is adjudicated as the minimal stable form rather than accepted from prose"
+  - "axis B (STANDARDS): AGENTS.md and CODING_STANDARDS.md judgement list walked; card-first ordering and code/ledger separation measured from git; ROADMAP optional_tasks pairing, task-state evidence paths and KANBAN row verified; the lane's ledger diffs adjudicated line by line so no foreign card line was swallowed"
+  - "lane gates re-run AT THE TIP by the reviewer with full un-piped logs banked - tsc --noEmit, full vitest in apps/desktop, eslint --max-warnings 0 and prettier --check on the two touched files, validate_handoff --require-explicit-ledger-records"
+  - "test-tree hygiene: the whole test tree (journeys included) swept for superseded or duplicating pins on the next-goal and band-gloss surface, sweep recorded"
+  - "verdicts land in state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/ as verdicts.md + review-record.jsonl + logs; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
+
 - id: FIX-RU-LEX-MOCH-001
   milestone: M12
   priority: P3
@@ -7264,4 +7283,5 @@ execution_scope:
   - ARCH-HOTSPOT-2026-12-23
   - FIX-WIREID-ENGINE-ERROR-PROSE-001
   - UX-WIREID-SPEECH-MODEL-PROSE-001
+  - REVIEW-UX-RUNON-NEXTGOAL-001
   public_publication_authorized: false
