@@ -1,0 +1,13 @@
+parent_tokenization types 2592 untaught_types 797 untaught_tokens 1744
+corrected_tokenization types 2345 untaught_types 328 untaught_tokens 931
+lane closed_class (out of coverage scope): 33 types / 583 tokens ['function-word']
+lane open_class   (coverage scope): 295 types / 348 tokens ['artifact', 'form-of-taught-lemma', 'untaught-lexeme']
+classes: {"artifact": {"types": 1, "tokens": 1}, "form-of-taught-lemma": {"types": 0, "tokens": 0}, "function-word": {"types": 33, "tokens": 583}, "untaught-lexeme": {"types": 294, "tokens": 347}}
+before exit 0
+parent_tokenization types 2592 untaught_types 795 untaught_tokens 1740
+corrected_tokenization types 2345 untaught_types 326 untaught_tokens 927
+lane closed_class (out of coverage scope): 33 types / 583 tokens ['function-word']
+lane open_class   (coverage scope): 293 types / 344 tokens ['artifact', 'form-of-taught-lemma', 'untaught-lexeme']
+classes: {"artifact": {"types": 1, "tokens": 1}, "form-of-taught-lemma": {"types": 0, "tokens": 0}, "function-word": {"types": 33, "tokens": 583}, "untaught-lexeme": {"types": 292, "tokens": 343}}
+after exit 0
+CENSUS-RECOMPUTE-DONE
