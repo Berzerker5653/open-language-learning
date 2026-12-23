@@ -6944,12 +6944,36 @@ tasks:
   - "lane-tier FE gates green at the code tree with full un-piped logs banked into the evidence gates.log - npx tsc --noEmit, full npx vitest run in apps/desktop reported against base totals measured before editing, eslint --max-warnings 0 and prettier --check on the touched files, python3 tools/audit_learner_copy.py"
   - "out of scope - the learner-copy pack versus language/course wording and any profile-name input cap or truncation policy are owner decisions the sweep asked and the owner has not answered; this card touches no copy"
   - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
+- id: FIX-UX-KANJI-PHANTOM-READY-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Kanji mode is advertised before availability resolves and a raw 422 rides into the audio notice - abstain-first capability rendering plus no doomed pack probe"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-UX-KANJI-PHANTOM-READY-001.md
+  - state/evidence/UX-ADVERSARIAL-2026-12-22/FINDINGS.md
+  - apps/desktop/src/App.tsx
+  - apps/desktop/src/hub.tsx
+  acceptance:
+  - "both sweep premises re-measured at the working base and the numbers banked before coding - the optimistic kanjiAvailable sites independently re-derived (App.tsx state, the probe effect and its failure arm, the hub default plus filter), and the raw-422-into-the-notice claim checked against RENDERED text rather than curl, so a falsified premise is recorded as a finding instead of implemented"
+  - "a before/after census of every site that reads an availability flag before it resolves is banked in the notes contract, each site either fixed or excluded by measurement with the reason"
+  - "the availability answer becomes abstain-first - unknown renders as not-offered and a failed probe is not a yes, matching the repo's existing abstain posture (the My Words meter abstains on null, WARM-MOMENTS-001 zero-days, TODAY-SLIM-001 zero-signal)"
+  - "the probe CALL contract is untouched - still exactly one kanji_available per profile/pack change, so the idle-stability pin (1 after boot, 1 after idle and typing) and the language-switch pins (counts 2 and 3 with per-profile args) keep measuring the same thing"
+  - "no pack-scoped probe fires for a pack the device does not have - the phonology contrast read waits for the selected pack to appear in the engine's installed records and abstains while that read is unknown"
+  - "a red proof lands against pre-fix code and goes green after - the hub offers no Kanji card while the capability answer is in flight, offers it after a yes-answer, and a failed probe offers nothing and shows no raw engine token; assertions ride on rendered interactive elements and the notice or empty-state element, never document.body.innerText"
+  - "zero weakened assertions - the whole test tree including journeys is swept for kanji_available, pronunciation_demo and hub-mode shapes and anything this change supersedes is re-pinned in the same commit with the superseded contract named in a comment"
+  - "the engine-copy invariants hold - apps/desktop/src/app/primitives.ts exact-token mapper and the FIX-ERROR-TEXT-HOME-002 F-1 strip order are untouched, and FIX-WIREID-ENGINE-ERROR-PROSE-001 work is neither redone nor moved"
+  - "lane-tier FE gates green with full un-piped logs banked into the evidence gates.log - npx tsc --noEmit, full npx vitest run in apps/desktop reported against base totals measured before editing, eslint --max-warnings 0, prettier --check on the touched files, python3 tools/audit_learner_copy.py"
+  - "out of scope - learner-copy wording (pack versus language/course, profile-name policy, the phonology empty state's attribution for a pack that is not on the device) stays an owner or later decision and this card authors no new copy"
+  - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-UX-KANJI-PHANTOM-READY-001
   - FIX-RU-CORE-LEXEME-SUPPLY-002
   - REVIEW-UX-WIREID-PACK-BANNERS-001
   - REVIEW-FIX-RU-LEX-MOCH-001

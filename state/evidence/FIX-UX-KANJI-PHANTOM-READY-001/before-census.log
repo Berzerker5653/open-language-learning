@@ -1,0 +1,20 @@
+FIX-UX-KANJI-PHANTOM-READY-001 - BEFORE census, measured at base d95c618f (pre-fix tree).
+Method: an in-tree transient happy-dom journey probe (src/journeys/__probe-kanji-before.journey.tsx,
+NOT COMMITTED - the harness is a scratch artifact, this log is the record) against the repo's own
+fake engine src/journeys/harness.tsx. delayOnce:["kanji_available"] opens the in-flight window;
+the failure arm injects Promise.reject for kanji_available / pronunciation_demo with the engine
+token (the shape apps/desktop/src/ipc.ts httpInvoke produces for the sweep's curl-observed 422).
+Run: PROBE_LOG=<this file> npx vitest run --project dom src/journeys/__probe-kanji-before.journey.tsx
+Test file 1 passed (1); tests 4 passed (4) - the probe only prints, every claim is read from its output.
+Lines prefixed M1/M3/M4/M5/M7/M8 correspond to the numbered measurements in state/notes/FIX-UX-KANJI-PHANTOM-READY-001.md.
+--- raw probe output follows, verbatim ---
+M1 org.openlanguage.ja-jp.reference probe-in-flight: ["Pronunciation","Speaking","Free speaking","Writing","Free writing","Scenarios","Shadowing","Reading","Kanji","Placement"]
+M3 org.openlanguage.ja-jp.reference probe-answered:  ["Pronunciation","Speaking","Free speaking","Writing","Free writing","Scenarios","Shadowing","Reading","Kanji","Placement"]
+M1 org.openlanguage.ru-ru.reference probe-in-flight: ["Pronunciation","Speaking","Free speaking","Writing","Free writing","Scenarios","Shadowing","Reading","Kanji","Placement"]
+M3 org.openlanguage.ru-ru.reference probe-answered:  ["Pronunciation","Speaking","Free speaking","Writing","Free writing","Scenarios","Shadowing","Reading","Placement"]
+M4 failed-probe (RU, probe rejects): ["Pronunciation","Speaking","Free speaking","Writing","Free writing","Scenarios","Shadowing","Reading","Kanji","Placement"]
+M7 boot call counts: kanji_available=1 pronunciation_demo=0
+M5 notices: []
+M5 Pronunciation section: PronunciationThe selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.
+M5 raw token in rendered text: pack-not-installed=false no-active-language-pack=false
+M8 notices on a healthy pack: []
