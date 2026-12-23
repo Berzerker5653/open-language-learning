@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { avatarVariant, Onboarding, type OnboardingProps } from "./onboarding";
+import { onboardingPropsFixture } from "./onboarding-fixture";
 import { AppShell } from "@openlang/ui";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
@@ -36,8 +37,7 @@ function keyframes(name: string): string {
   return (m![1] ?? "").replace(/\s+/g, " ").trim();
 }
 
-const base: OnboardingProps = {
-  step: "welcome",
+const base = onboardingPropsFixture({
   notice: { title: "How this app handles your data", points: ["Everything runs on this device."] },
   packs: [
     {
@@ -48,26 +48,7 @@ const base: OnboardingProps = {
       rtl: false,
     },
   ],
-  selectedPack: null,
-  installed: [],
-  profileName: "",
-  onProfileName: () => {},
-  onCreateProfile: () => {},
-  onSelectPack: () => {},
-  onInstall: () => {},
-  onUpdatePack: () => {},
-  onLocatePack: () => {},
-  onSkipPack: () => {},
-  onEnableMic: () => {},
-  onSkipMic: () => {},
-  onInstallSpeech: () => {},
-  onSkipSpeech: () => {},
-  onStartSpeech: () => {},
-  speechComponents: [],
-  onContinue: () => {},
-  onResume: () => {},
-  onCreateNew: () => {},
-};
+});
 
 function render(overrides: Partial<OnboardingProps>) {
   return renderToStaticMarkup(<Onboarding {...base} {...overrides} />);

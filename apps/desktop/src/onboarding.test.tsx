@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { isValidElement as isElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Onboarding, type OnboardingProps, type PackCandidate } from "./onboarding";
+import { onboardingPropsFixture } from "./onboarding-fixture";
 import type { InstalledPack } from "./language";
 
 // A pack already on this device, in the shape `installed_packs` reports. The
@@ -31,8 +32,7 @@ const jaCandidate: PackCandidate = {
   rtl: false,
 };
 
-const base: OnboardingProps = {
-  step: "welcome",
+const base = onboardingPropsFixture({
   notice: {
     title: "How this app handles your data",
     points: [
@@ -41,26 +41,7 @@ const base: OnboardingProps = {
     ],
   },
   packs: [jaCandidate],
-  selectedPack: null,
-  installed: [],
-  profileName: "",
-  onProfileName: () => {},
-  onCreateProfile: () => {},
-  onSelectPack: () => {},
-  onInstall: () => {},
-  onUpdatePack: () => {},
-  onLocatePack: () => {},
-  onSkipPack: () => {},
-  onEnableMic: () => {},
-  onSkipMic: () => {},
-  onInstallSpeech: () => {},
-  onSkipSpeech: () => {},
-  onStartSpeech: () => {},
-  speechComponents: [],
-  onContinue: () => {},
-  onResume: () => {},
-  onCreateNew: () => {},
-};
+});
 
 function render(overrides: Partial<OnboardingProps>) {
   return renderToStaticMarkup(<Onboarding {...base} {...overrides} />);

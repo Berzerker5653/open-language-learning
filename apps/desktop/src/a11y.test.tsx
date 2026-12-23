@@ -11,7 +11,8 @@ import { PracticeRunner, type PracticeRunnerProps } from "./practice";
 import { ScenarioPanel, type ScenarioPanelProps, type ScenarioView } from "./scenario";
 import { PronunciationPractice, EMPTY_PITCH } from "./pronunciation";
 import { WritingPractice } from "./writing";
-import { Onboarding, type OnboardingProps } from "./onboarding";
+import { Onboarding } from "./onboarding";
+import { onboardingPropsFixture } from "./onboarding-fixture";
 import { PracticeHub } from "./hub";
 
 import CSS from "../../../packages/ui/src/styles.css?raw";
@@ -91,8 +92,7 @@ const scenario: ScenarioPanelProps = {
   onBack: () => {},
 };
 
-const onboarding: OnboardingProps = {
-  step: "welcome",
+const onboarding = onboardingPropsFixture({
   notice: { title: "Data notice", points: ["Local by default."] },
   packs: [
     {
@@ -103,21 +103,6 @@ const onboarding: OnboardingProps = {
       rtl: false,
     },
   ],
-  selectedPack: null,
-  installed: [],
-  profileName: "",
-  onProfileName: () => {},
-  onCreateProfile: () => {},
-  onSelectPack: () => {},
-  onInstall: () => {},
-  onUpdatePack: () => {},
-  onLocatePack: () => {},
-  onSkipPack: () => {},
-  onEnableMic: () => {},
-  onSkipMic: () => {},
-  onInstallSpeech: () => {},
-  onSkipSpeech: () => {},
-  onStartSpeech: () => {},
   speechComponents: [
     {
       id: "tiny",
@@ -136,10 +121,7 @@ const onboarding: OnboardingProps = {
       role: "recognition",
     },
   ],
-  onContinue: () => {},
-  onResume: () => {},
-  onCreateNew: () => {},
-};
+});
 
 /** Every rendered route surface, in one place for the semantic sweep. */
 const surfaces: Record<string, string> = {
