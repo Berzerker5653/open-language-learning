@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "REVIEW-UX-RUNON-NEXTGOAL-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6146,11 +6146,14 @@
       ]
     },
     "REVIEW-UX-RUNON-NEXTGOAL-001": {
-      "status": "in_progress",
-      "attempts": 1,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-12-23",
-      "notes": "OPEN 2026-12-23 reviewer run (board t_955d7400). Two-axis Pocock review pairing of UX-RUNON-NEXTGOAL-001 (lane board t_7c2ccd7f; card-first 8adb70b1, ledger flip 232f3c85, code 69b0f01c, base 5cad7c0c, close fb4effcd) - the OLDEST item of the recorded review debt. Method contract state/notes/REVIEW-UX-RUNON-NEXTGOAL-001.md: premise re-derived from the base bytes, CSS exclusion re-derived, census re-derived beyond the lane's list with a whole-app same-mechanism scan, red proof re-run in a detached worktree, separator minimality probe-matrixed, lane battery re-run at the tip with full un-piped logs. Reviewer fixes NOTHING; defects spawn FIX cards.",
+      "notes": "DONE 2026-12-23 reviewer runs 1+2 (board t_955d7400; ledger-open 4a00fedd, evidence 58ee6845). Two-axis Pocock review of UX-RUNON-NEXTGOAL-001 (lane t_7c2ccd7f; card-first 8adb70b1, ledger flip 232f3c85, code 69b0f01c, close fb4effcd, base 5cad7c0c): APPROVED both axes - 0 blocking defects, 0 FIX cards, 2 OBS (no journey pins the separator - component test pins markup + learner text, seat recorded open; goal-map.tsx:223 chip-abutment same JSX mechanism but cosmetic - polish candidate, no FIX card). SPEC: premise re-derived from base bytes (JSX deletes the newline-bearing whitespace child), CSS exclusion independently re-derived, whole-app same-mechanism census 21 base / 20 tip sites with every sibling read - zero missed same-kind defects; red proof re-run in a --detach worktree at 69b0f01c (1 failed | 40 passed, failing set identical to the lane's); separator minimality probe-matrixed - shipped {\" \"} is the formatter-stable minimum. STANDARDS: code/ledger separation, zero foreign ledger lines, optional_tasks pairing; reviewer battery at tip 7308af65 all exit 0 (tsc, vitest 88 files/785 tests, eslint --max-warnings 0, prettier, validate_handoff, audit_learner_copy 0 findings). RUNNER-OWN ERROR CORRECTED AT CLOSE: first-draft byte-identity claim (blobs c6634845/77715e03, 69b0f01c->tip) was FALSE - child lane 696229e4 rides both reviewed files (real blobs afa2b807/460bf24e -> 6511bca0/4886f6de) and the quoted prefixes matched no tree; corrected in verdicts.md before the evidence commit, self-reported in the harness note; no verdict element depended on it (fix survival proven by 785/785 tip battery + 43/43 close re-verify at HEAD). Oldest recorded review-debt item discharged. Reviewer fixed nothing.",
       "evidence": [
+        "state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/verdicts.md",
+        "state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/review-record.jsonl",
+        "state/evidence/REVIEW-UX-RUNON-NEXTGOAL-001/summary.txt",
         "state/notes/REVIEW-UX-RUNON-NEXTGOAL-001.md"
       ]
     }
