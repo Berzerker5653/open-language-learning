@@ -1,0 +1,46 @@
+REVIEW-UX-MYWORDS-METER-DAY0-001 - reviewer method, environment, and run honesty
+Reviewer run 2026-12-23 (board t_377a8655). Reviewed tip 696229e4, base fb4effcd.
+
+== METHOD (different family from the lane's markup prints) ==
+P1 SYMBOLIC - the meterMyWords derivation is regex-extracted from home.tsx source
+     bytes and evaluated over {0,1,2,null,undefined} via new Function with
+     metersVisible=true. No rendering: the 'loose != null admits 0' claim is
+     adjudicated against the shipped expression itself.
+P2 SOURCE TEXT - at base: no computed-text binding exists and the JSX block holds
+     the literal plural (assert: block contains 'forms confirmed', no '"form"',
+     no '=== 1'). At tip: the meterMyWordsText expression is extracted and
+     evaluated for 0/1/2/7.
+P3 LEARNER-VISIBLE TEXT - rendered meter span tag-stripped and asserted by EXACT
+     equality (a whitespace glue defect fails here, where toContain on markup passes).
+P4 SAME-PATH EQUIVALENCE - render(0) vs render(null) compared with toBe over the
+     WHOLE document bytes (stronger than a span check): proves zero takes the
+     pending read's exact abstain path.
+P5 PER-CLAUSE - at zero with facts set: day clause renders, today-status renders,
+     meter span null, learner text has no 'forms confirmed'.
+Modes via REV_EXPECT=base|tip; the same probe file hard-asserts both directions.
+Red proof kept the seat's standard method: detached worktree at the tip with
+home.tsx reverted to base bytes, in-file vitest, failing set name-for-name.
+
+== ENVIRONMENT (scratch worktrees; live tree never mutated) ==
+worktree: git worktree add --detach <scratch>/mwtip 696229e4
+node_modules: symlink farm (repo-root + apps/desktop) into the worktree
+drift proof packages/+pnpm-lock.yaml+manifests 696229e4..HEAD (EMPTY = resolution byte-equivalent):
+(empty output -> NO DRIFT)
+python legs run with the repo venv interpreter /home/hunter/game-dev/LTS/.venv/bin/python
+worktree home.tsx restored after the base-bytes legs: cmp -s clean (byte-identical to main tree)
+probe harness lived only in the scratch worktree and was deleted before the full battery
+
+== RUN HONESTY (self-reported) ==
+1. First probe revision used 'const meterMyWords = ' (equals+space); the tip source
+   wraps after the '=', so P1/P2 extraction returned null -> 2 FALSE-RED probe tests
+   at tip mode. Reviewer-harness bug; pattern widened to '=([^]*?);', both modes re-run
+   green. The banked probe logs are the valid post-fix runs.
+2. One intermediate invocation ran REV_EXPECT=base against TIP bytes -> all 5 base
+   assertions reddened (not banked as a proof; recorded here as an accidental but
+   valid negative control: the probes are non-vacuous in both directions).
+3. vitest in this repo suppresses console output of PASSING tests, so the probe
+   banks its measurement lines to probe-P-lines-<mode>.log via fs.appendFileSync.
+
+== REVIEWED FILES: tip -> HEAD ==
+git log 696229e4..HEAD -- home.tsx home.test.tsx  -> (empty -> both files unchanged to HEAD)
+blobs 696229e4: 6511bca01c3a7080c5e1dc725ad2745c16a4fde8 4886f6dec2b8e8c5779dc62ca7b418aeeb06c914   HEAD: 6511bca01c3a7080c5e1dc725ad2745c16a4fde8 4886f6dec2b8e8c5779dc62ca7b418aeeb06c914

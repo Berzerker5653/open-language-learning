@@ -1,0 +1,32 @@
+== whole test/journey tree sweep: the defective string + the surface ==
+-- files under apps/desktop (tests+journeys) containing 'forms confirmed':
+apps/desktop/src/home.test.tsx
+apps/desktop/src/home.tsx
+-- any assertion of the defective '1 forms confirmed' or '0 forms confirmed' left at HEAD:
+apps/desktop/src/session-chrome.test.tsx:97:      <SessionChrome done={0} total={2} remainingSeconds={null} status="running" />,
+apps/desktop/src/session-chrome.test.tsx:109:      <SessionChrome done={2} total={2} remainingSeconds={0} status="running" />,
+apps/desktop/src/progress-feel.test.tsx:209:    const html = renderToStaticMarkup(<PlacementResultBand hits={0} total={8} />);
+apps/desktop/src/home.tsx:371:  // UX-MYWORDS-METER-DAY0-001: zero abstains too. "0 forms confirmed" on a
+apps/desktop/src/home.test.tsx:1110:    // own ungrammatical string ("1 forms confirmed"). The honest-label intent
+apps/desktop/src/home.test.tsx:1120:    const html = renderToStaticMarkup(<Home {...base} myWordsCount={0} />);
+apps/desktop/src/home.test.tsx:1133:    expect(one).not.toContain("1 forms confirmed");
+-- deleted-assertion set of the code commit (home.test.tsx):
+-    expect(html).toContain("1 forms confirmed");
+-- it() blocks removed in the code commit:
+0
+-- files touched by code commit:
+apps/desktop/src/home.test.tsx
+apps/desktop/src/home.tsx
+-- foreign '-' lines in close commit a1d7a762 (task-state + KANBAN):
+-  "active_task": "UX-MYWORDS-METER-DAY0-001",
+-      "status": "in_progress",
+-      "notes": "IN_PROGRESS 2026-12-21 worker run (board t_2a3d7a65, base fb4effcd, card-first 793ff6d5). Adversarial UX sweep 2026-12-21 defect (finding #3): the Today status-line My Words meter announces '0 forms confirmed' on day one (zero is pure noise to a brand-new profile) and '1 forms confirmed' at one (wrong plural). Fix per the established pattern, not an invented one: abstain the whole meter span at zero (WARM-MOMENTS-001 zero-days clause on the same line + this meter's own abstain-on-pending rule + the TODAY-SLIM-001 'zero signal' Worlds posture), grammatical noun agreement at one, and the ACCUMULATION-METERS-001 plural vocabulary phrase 'forms confirmed' untouched. Parent UX-RUNON-NEXTGOAL-001 (closed) serialized home.tsx+home.test.tsx ownership to this card - its {\" \"} at the next-goal paragraph is load-bearing and out of this card's touch."
+-| ux-mywords-meter-day0 | learner UX | **UX-MYWORDS-METER-DAY0-001 stocked TODO (parent-gated) 2026-12-21 planner pass** (board `t_2a3d7a65`, priority 4, parent `t_7c2ccd7f`): day-one My Words meter announces "0 forms confirmed" (zero is pure noise to a new profile) and "1 forms confirmed" (grammar). Abstain at zero per the existing abstain-on-pending rule in `state/notes/ACCUMULATION-METERS-001.md`, fix the singular, leave the "forms confirmed" vocabulary phrase untouched, re-pin `home.test.tsx`. The parent edge is DELIBERATE FILE-SET SERIALIZATION — both cards own `home.tsx` + `home.test.tsx` and must never be live in the tree at once; it auto-resumes when the parent completes. | `UX-MYWORDS-METER-DAY0-001` (new) |
+-- close commit stat:
+a1d7a762 2026-12-21 10:30:20 -0700
+
+ state/evidence/UX-MYWORDS-METER-DAY0-001/gates.log | 95 ++++++++++++++++++++++
+ state/notes/UX-MYWORDS-METER-DAY0-001.md           | 19 +++++
+ state/task-state.json                              | 10 ++-
+ tasks/KANBAN.md                                    |  2 +-
+ 4 files changed, 122 insertions(+), 4 deletions(-)

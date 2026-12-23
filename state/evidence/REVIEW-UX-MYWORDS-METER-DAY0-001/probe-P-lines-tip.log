@@ -1,0 +1,19 @@
+P1 MODE=tip
+P1 DERIVATION-EXPR="metersVisible && p.myWordsCount != null && p.myWordsCount > 0 ? p.myWordsCount : null"
+P1 COUNT=0 METER-VALUE=null
+P1 COUNT=1 METER-VALUE=1
+P1 COUNT=2 METER-VALUE=2
+P1 COUNT=null METER-VALUE=null
+P1 COUNT=undefined METER-VALUE=null
+P2 TIP-TEXT-EXPR="meterMyWords === null\n      ? null\n      : `${meterMyWords} ${meterMyWords === 1 ? \"form\" : \"forms\"} confirmed`"
+P2 COUNT=0 LEARNER-TEXT="0 forms confirmed"
+P2 COUNT=1 LEARNER-TEXT="1 form confirmed"
+P2 COUNT=2 LEARNER-TEXT="2 forms confirmed"
+P2 COUNT=7 LEARNER-TEXT="7 forms confirmed"
+P3 COUNT=0 METER-LEARNER-TEXT="<ABSENT>"
+P3 COUNT=1 METER-LEARNER-TEXT="My Words 1 form confirmed"
+P3 COUNT=2 METER-LEARNER-TEXT="My Words 2 forms confirmed"
+P4 LEN-0=547 LEN-NULL=547
+P5 AT-ZERO STATUS-LINE-VISIBLE-TEXT-CONTAINS-DAY-CLAUSE=true
+P5 AT-ZERO TODAY-STATUS-PRESENT=true
+P5 AT-ZERO METER-SPAN=null

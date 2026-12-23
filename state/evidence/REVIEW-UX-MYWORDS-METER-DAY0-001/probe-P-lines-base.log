@@ -1,0 +1,15 @@
+P1 MODE=base
+P1 DERIVATION-EXPR="metersVisible && p.myWordsCount != null ? p.myWordsCount : null"
+P1 COUNT=0 METER-VALUE=0
+P1 COUNT=1 METER-VALUE=1
+P1 COUNT=2 METER-VALUE=2
+P1 COUNT=null METER-VALUE=null
+P1 COUNT=undefined METER-VALUE=null
+P2 BASE-JSX-BLOCK="<span className=\"accumulation-meter\" data-testid=\"meter-my-words\">\n              <small>My Words</small> {meterMyWords} forms confirmed\n            </span>"
+P3 COUNT=0 METER-LEARNER-TEXT="My Words 0 forms confirmed"
+P3 COUNT=1 METER-LEARNER-TEXT="My Words 1 forms confirmed"
+P3 COUNT=2 METER-LEARNER-TEXT="My Words 2 forms confirmed"
+P4 LEN-0=657 LEN-NULL=547
+P5 AT-ZERO STATUS-LINE-VISIBLE-TEXT-CONTAINS-DAY-CLAUSE=true
+P5 AT-ZERO TODAY-STATUS-PRESENT=true
+P5 AT-ZERO METER-SPAN="<span class=\"accumulation-meter\" data-testid=\"meter-my-words\"><small>My Words</small> 0 forms confirmed</span>"

@@ -1,0 +1,37 @@
+REVIEW-UX-MYWORDS-METER-DAY0-001 — OUTCOME: APPROVED (SPEC PASS + STANDARDS PASS)
+
+Reviewed lane: UX-MYWORDS-METER-DAY0-001 (board t_2a3d7a65) — My Words meter
+abstains at zero, says "1 form confirmed" (code 696229e4, base fb4effcd,
+card-first 793ff6d5, flip c00725a9, close a1d7a762).
+Oldest carried review-debt item — DISCHARGED 2026-12-23.
+
+0 blocking defects · 0 FIX cards · 3 OBS (redundant != null conjunct; text
+expression not itself zero-guarded (unreachable, defense-in-depth); no journey
+drives the meter). Reviewer fixed nothing.
+
+Reviewer proofs (different method family from the lane's markup prints):
+- symbolic evaluation of the derivation extracted from home.tsx source over the
+  count domain — base 0->0 (loose != null admits zero), tip 0->null
+- base JSX block verbatim: hardcoded plural, no "form" token, no "=== 1"
+- tag-stripped learner-visible text, exact equality:
+  base "My Words 0 forms confirmed"/"1 forms confirmed"/"2 forms confirmed"
+  tip <ABSENT>/"My Words 1 form confirmed"/"My Words 2 forms confirmed"
+- same-abstain-path: whole-document byte equality render(0) === render(null) at
+  the tip (547 = 547); base differs (657 vs 547)
+- per-clause: at zero the day clause + today-status render while the span is null
+- re-pin proven from the code commit's deleted-assertion set (exactly 1 line, the
+  defect's own string; 0 it() blocks removed; base had no zero coverage at all)
+- red proof re-run in a --detach worktree: 3 failed | 40 passed (43), failing set
+  name-for-name identical to the lane's banked set
+
+Standards battery re-run by the reviewer AT the reviewed tip (full un-piped logs
+in this dir): tsc 0 · vitest 88 files/785 tests 0 (exact match to the lane) ·
+eslint --max-warnings 0 0 · prettier 0 · audit_learner_copy 0 findings ·
+validate_handoff 0 at the close commit a1d7a762 and at HEAD.
+Whole test/journey tree swept: no live pin asserts the defective strings.
+Reviewed files byte-identical 696229e4 -> HEAD (blobs 6511bca0 / 4886f6de).
+
+Review debt still owed (one per planner pass): SPLIT-REACT-SURFACES-001-D
+(c22487a2), REPROV-BOSGAME-ASR-LANE-001 (tooling, e55b92ab),
+ARCH-HOTSPOT-2026-12-23 (test code 41fe1970), FIX-WIREID-ENGINE-ERROR-PROSE-001
+(code 6f546de6), UX-WIREID-SPEECH-MODEL-PROSE-001 (code b66ccac6).

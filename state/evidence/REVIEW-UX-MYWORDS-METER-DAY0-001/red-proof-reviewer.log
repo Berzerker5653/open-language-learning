@@ -1,0 +1,67 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/home.test.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-mywords-1798061989/mwtip/apps/desktop
+
+ ❯ |node| src/home.test.tsx (43 tests | 3 failed) 32ms
+   ❯ the single Today status line carries the My Words meter (ACCUMULATION-METERS-001 x TODAY-SLIM-001) (5)
+     × uses the honest count label, not an inflated one 5ms
+     × abstains at a zero count — day one never announces an empty thing 1ms
+     × agrees with its noun: singular at one, the plural phrase above it 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/home.test.tsx > the single Today status line carries the My Words meter (ACCUMULATION-METERS-001 x TODAY-SLIM-001) > uses the honest count label, not an inflated one
+AssertionError: expected '<section aria-label="Practice"><h1>Hi…' to contain '1 form confirmed'
+
+Expected: "1 form confirmed"
+Received: "<section aria-label="Practice"><h1>Hi Hunter</h1><p class="prompt">What to practice now</p><div class="today-status" role="group" aria-label="Today" data-testid="today-status"><div role="group" aria-label="Time budget" class="seg"><button type="button" class="seg-btn" aria-pressed="true">5 min</button><button type="button" class="seg-btn" aria-pressed="false">10 min</button><button type="button" class="seg-btn" aria-pressed="false">20 min</button><button type="button" class="seg-btn" aria-pressed="false">30 min</button></div><span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 1 forms confirmed</span></div></section>"
+
+ ❯ src/home.test.tsx:1113:18
+    1111|     // is unchanged — at one the meter must read "1 form confirmed".
+    1112|     const html = renderToStaticMarkup(<Home {...base} myWordsCount={1}…
+    1113|     expect(html).toContain("1 form confirmed");
+       |                  ^
+    1114|   });
+    1115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/home.test.tsx > the single Today status line carries the My Words meter (ACCUMULATION-METERS-001 x TODAY-SLIM-001) > abstains at a zero count — day one never announces an empty thing
+AssertionError: expected '<section aria-label="Practice"><h1>Hi…' not to contain 'data-testid="meter-my-words"'
+
+Expected: "data-testid="meter-my-words""
+Received: "<section aria-label="Practice"><h1>Hi Hunter</h1><p class="prompt">What to practice now</p><div class="today-status" role="group" aria-label="Today" data-testid="today-status"><div role="group" aria-label="Time budget" class="seg"><button type="button" class="seg-btn" aria-pressed="true">5 min</button><button type="button" class="seg-btn" aria-pressed="false">10 min</button><button type="button" class="seg-btn" aria-pressed="false">20 min</button><button type="button" class="seg-btn" aria-pressed="false">30 min</button></div><span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 0 forms confirmed</span></div></section>"
+
+ ❯ src/home.test.tsx:1121:22
+    1119|     // the retired zero-signal Worlds meter (TODAY-SLIM-001).
+    1120|     const html = renderToStaticMarkup(<Home {...base} myWordsCount={0}…
+    1121|     expect(html).not.toContain('data-testid="meter-my-words"');
+       |                      ^
+    1122|     expect(html).not.toContain("forms confirmed");
+    1123|     // abstention is per clause, not per block: the status line still …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/home.test.tsx > the single Today status line carries the My Words meter (ACCUMULATION-METERS-001 x TODAY-SLIM-001) > agrees with its noun: singular at one, the plural phrase above it
+AssertionError: expected '<section aria-label="Practice"><h1>Hi…' to contain '1 form confirmed'
+
+Expected: "1 form confirmed"
+Received: "<section aria-label="Practice"><h1>Hi Hunter</h1><p class="prompt">What to practice now</p><div class="today-status" role="group" aria-label="Today" data-testid="today-status"><div role="group" aria-label="Time budget" class="seg"><button type="button" class="seg-btn" aria-pressed="true">5 min</button><button type="button" class="seg-btn" aria-pressed="false">10 min</button><button type="button" class="seg-btn" aria-pressed="false">20 min</button><button type="button" class="seg-btn" aria-pressed="false">30 min</button></div><span class="accumulation-meter" data-testid="meter-my-words"><small>My Words</small> 1 forms confirmed</span></div></section>"
+
+ ❯ src/home.test.tsx:1132:17
+    1130|     // verbatim for every count above one.
+    1131|     const one = renderToStaticMarkup(<Home {...base} myWordsCount={1} …
+    1132|     expect(one).toContain("1 form confirmed");
+       |                 ^
+    1133|     expect(one).not.toContain("1 forms confirmed");
+    1134|     expect(renderToStaticMarkup(<Home {...base} myWordsCount={2} />)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 40 passed (43)
+   Start at  14:41:41
+   Duration  314ms (transform 58%, import 23%, tests 16%, worker 2%)
+
