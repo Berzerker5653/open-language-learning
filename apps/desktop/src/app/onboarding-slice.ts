@@ -249,7 +249,14 @@ export function useOnboardingSlice(deps: OnboardingSliceDeps) {
       // read failed; a fresh check keeps the label honest and skips a
       // pointless call (the engine no-ops an already-current install).
       const fresh = await refreshInstalled();
-      if (fresh?.some((i) => i.pack_id === id)) return;
+      if (fresh?.some((i) => i.pack_id === id)) {
+        // FIX-UX-INSTALL-SELECT-DEADEND-001: an Install click that re-checks
+        // and CONFIRMS the pack on the device ends on the same surface as a
+        // fresh install — so it gets the same rule: mark Installed AND select,
+        // never leave the learner behind a disabled Continue.
+        setSelectedPack(id);
+        return;
+      }
       setInstallingPack(id);
       try {
         // K-73 made this command async, so `engine-progress` events now
@@ -270,6 +277,12 @@ export function useOnboardingSlice(deps: OnboardingSliceDeps) {
       // unknown, where retry, another pack, the file input and "Skip for
       // now" all stay available.
       await refreshInstalled();
+      // FIX-UX-INSTALL-SELECT-DEADEND-001: one rule, reused from the import
+      // path (locatePackOnboarding below): a successful install marks the row
+      // Installed AND selects it, so the learner is never stranded with
+      // Continue disabled until they separately discover the radio
+      // (2026-12-22 adversarial UX sweep, install/Continue dead end).
+      setSelectedPack(id);
     }
   }
 
