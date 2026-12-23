@@ -1,0 +1,4 @@
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/language.tsx apps/desktop/src/language.test.tsx
+Checking formatting...
+All matched files use Prettier code style!

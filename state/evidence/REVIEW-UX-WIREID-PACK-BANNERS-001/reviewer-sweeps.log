@@ -1,0 +1,101 @@
+== test-tree files scanned: 91
+== prod files scanned: 111
+
+== SWEEP 1: prod interpolations of a pack identifier (census re-derivation) ==
+apps/desktop/src-tauri/src/capstone.rs:199: seed: fnv1a(&format!("capstone:{pack_id}:{key}")),
+apps/desktop/src-tauri/src/explain_pack.rs:81: return Err(format!("pack {pack_id} is not installed"));
+apps/desktop/src-tauri/src/lib.rs:486: .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+apps/desktop/src-tauri/src/lib.rs:908: .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+apps/desktop/src-tauri/src/lib.rs:1681: .ok_or_else(|| format!("pack {pack_id} not installed"))
+apps/desktop/src-tauri/src/lib.rs:9647: .unwrap_or_else(|| panic!("{content_id} is in the {pack_id} lexicon"))
+apps/desktop/src-tauri/src/lib.rs:12696: pack:\n  id: {pack_id}\n  version: \"{version}\"\n\
+apps/desktop/src-tauri/src/pathview.rs:370: unit_id: format!("capstone.{pack_id}.{key}"),
+apps/desktop/src-tauri/src/scenarios.rs:224: .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+apps/desktop/src-tauri/src/scenarios.rs:774: .ok_or_else(|| format!("pack {pack_id} not installed"))?;
+apps/desktop/src/App.tsx:415: const capstoneSessionRef = useRef<{ packId: string; band: string; id: string } | null>(null);
+apps/desktop/src/App.tsx:1132: await inv("switch_pack", { profileId, packId });
+apps/desktop/src/app/home-wiring.ts:45: capstoneSessionRef: RefObject<{ packId: string; band: string; id: string } | null>;
+apps/desktop/src/app/home-wiring.ts:244: deps.capstoneSessionRef.current = { packId: node.pack_id, band: node.band ?? "other", id: sid };
+apps/desktop/src/app/onboarding-slice.ts:258: await inv("install_pack", { packId: id });
+apps/desktop/src/app/onboarding-slice.ts:420: await inv("complete_onboarding", { profileId, packId: selectedPack ?? null, micEnabled });
+apps/desktop/src/app/pack-wiring.ts:107: await inv("install_catalog_pack", { packId: id });
+apps/desktop/src/app/pack-wiring.ts:136: const res = (await inv("install_catalog_pack", { packId })) as {
+apps/desktop/src/app/pack-wiring.ts:144: ? { kind: "cancelled", pack_id: packId, message: reason }
+apps/desktop/src/app/pack-wiring.ts:145: : { kind: "failed", pack_id: packId, message: reason },
+apps/desktop/src/app/pack-wiring.ts:165: await inv("cancel_pack_install", { packId: subject }).catch(() => undefined);
+apps/desktop/src/app/primitives.ts:109: return { packId: ids[0] ?? null, ids, note: activePackNote(ids) };
+apps/desktop/src/app/primitives.ts:146: export type PackRequest<T> = { ok: true; packId: string; value: T } | { ok: false; error: string };
+apps/desktop/src/app/primitives.ts:157: return { ok: true, packId, value: (await inv(cmd, { packId, ...args })) as T };
+apps/desktop/src/app/primitives.ts:169: const payload = { attempt: { pack_id: packId, ...attempt } };
+apps/desktop/src/app/primitives.ts:170: return { ok: true, packId, value: (await inv(cmd, payload)) as T };
+apps/desktop/src/app/walkthrough.tsx:125: await inv("install_pack", { packId });
+apps/desktop/src/home.tsx:438: <p key={u.pack_id} className="pack-version">
+apps/desktop/src/hub.tsx:170: <p key={u.pack_id} className="pack-version">
+apps/desktop/src/language.tsx:188: installed: { pack_id: string; display_name: string }[],
+apps/desktop/src/language.tsx:189: catalog: { pack_id: string; display_name: string }[],
+apps/desktop/src/language.tsx:350: onClick={() => outcome && p.onInstallCatalog(outcome.pack_id)}
+apps/desktop/src/language.tsx:395: <li key={i.pack_id} data-active={p.activeIds.includes(i.pack_id) ? "yes" : "no"}>
+apps/desktop/src/language.tsx:406: onClick={() => p.onSwitch(i.pack_id)}
+apps/desktop/src/language.tsx:426: key={c.pack_id}
+apps/desktop/src/language.tsx:583: <li key={c.pack_id}>
+apps/desktop/src/language.tsx:601: onClick={() => p.onInstallCatalog(c.pack_id)}
+apps/desktop/src/onboarding.tsx:531: <div key={pack.pack_id} className="radio-row">
+apps/desktop/src/onboarding.tsx:536: checked={p.selectedPack === pack.pack_id}
+apps/desktop/src/onboarding.tsx:537: onChange={() => p.onSelectPack(pack.pack_id)}
+apps/desktop/src/onboarding.tsx:552: onClick={() => p.onInstall(pack.pack_id)}
+apps/desktop/src/onboarding.tsx:557: aria-busy={p.installing === pack.pack_id}
+apps/desktop/src/onboarding.tsx:576: onClick={() => p.onUpdatePack(pack.pack_id)}
+apps/desktop/src/onboarding.tsx:578: aria-busy={p.installing === pack.pack_id}
+-- count: 44
+
+== SWEEP 1b: TSX-rendered (JSX text / aria-label / title) subset only ==
+apps/desktop/src/home.tsx:438: <p key={u.pack_id} className="pack-version">
+apps/desktop/src/hub.tsx:170: <p key={u.pack_id} className="pack-version">
+-- count: 2
+
+== SWEEP 2: assertion lines in the WHOLE test tree mentioning a raw wire id ==
+apps/desktop/src/language.test.tsx:407: [NEGATIVE (id-absent pin)] expect(html).not.toContain("community.example.esperanto");
+apps/desktop/src/language.test.tsx:431: [NEGATIVE (id-absent pin)] expect(html).not.toContain("community.example.esperanto");
+apps/desktop/src/language.test.tsx:463: [NEGATIVE (id-absent pin)] expect(failed).not.toContain("community.example.esperanto");
+apps/desktop/src/language.test.tsx:527: [NEGATIVE (id-absent pin)] expect(html).not.toContain("community.example.esperanto");
+apps/desktop/src/settings.test.tsx:316: [POSITIVE] expect(html).toContain("org.openlanguage.speech.whisper-ggml-tiny is already on this device.");
+-- count: 5
+
+== SWEEP 3: removed assertion lines in the code commit (what was really superseded) ==
+-    expect(html).toContain("Install of community.example.esperanto was cancelled.");
+-    expect(html).toContain("community.example.esperanto");
+
+
+== SWEEP 4: census non-site attribution ==
+-- home.tsx / hub.tsx pack-update notice render:
+apps/desktop/src/home.tsx:438:            <p key={u.pack_id} className="pack-version">
+apps/desktop/src/home.tsx-439-              <PackText tag="strong">{u.display_name}</PackText> version {u.installed_version} is on
+apps/desktop/src/home.tsx-440-              this device. The pack catalogue lists version {u.available_version}.
+--
+apps/desktop/src/hub.tsx:170:            <p key={u.pack_id} className="pack-version">
+apps/desktop/src/hub.tsx-171-              <PackText tag="strong">{u.display_name}</PackText> version {u.installed_version} is on
+apps/desktop/src/hub.tsx-172-              this device. The pack catalogue lists version {u.available_version}.
+
+-- progress.ts progressLine body:
+apps/desktop/src/progress.ts:32:export function progressLine(p: EngineProgress): string {
+apps/desktop/src/progress.ts-33-  const base = COPY[`${p.operation}.${p.stage}`] ?? "Working";
+apps/desktop/src/progress.ts-34-  const percent = typeof p.percent === "number" && p.percent > 0 ? ` — ${p.percent}% done` : "";
+apps/desktop/src/progress.ts-35-  return `${base}${percent}`;
+apps/desktop/src/progress.ts-36-}
+
+-- settings.tsx raw speech-model id in learner prose (different identifier, out of card kind):
+apps/desktop/src/settings.tsx:263:        ? `Speech model: ${speechModel} is already on this device.`
+apps/desktop/src/settings.tsx:264:        : `Speech model: ${speechModel} is selected but not on this device yet — download it below, or speaking checks abstain.`;
+
+apps/desktop/src/settings.tsx:797:                        {SPEECH_MODEL_LABELS[m.id] ?? m.id}
+apps/desktop/src/settings.tsx:830:                  {SPEECH_MODEL_LABELS[m.id] ?? m.id} — {megabytes(m.size_bytes)} MB,{" "}
+apps/desktop/src/settings.tsx:841:                      aria-label={`Remove ${SPEECH_MODEL_LABELS[m.id] ?? m.id}`}
+apps/desktop/src/settings.tsx:856:                        aria-label={`Download ${SPEECH_MODEL_LABELS[m.id] ?? m.id}, about ${megabytes(m.size_bytes)} megabytes`}
+
+
+== SWEEP 5: reviewed files byte-identical lane tree -> tip ==
+(no commits after the lane touch either file)
+02f56ec1166d0f60924917430bba65abdc0d2b95ebb1f45952c8659252ec731f  - <- lane
+02f56ec1166d0f60924917430bba65abdc0d2b95ebb1f45952c8659252ec731f  - <- tip
+9fa906d51816ca01c241a01df9ed0fb241cfb36c0b5e100d955f7bb5ff3a4cdf  - <- lane
+9fa906d51816ca01c241a01df9ed0fb241cfb36c0b5e100d955f7bb5ff3a4cdf  - <- tip

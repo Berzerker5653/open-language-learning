@@ -1,0 +1,27 @@
+REVIEW-UX-WIREID-PACK-BANNERS-001 - APPROVED both axes (reviewer tip 2b458648)
+
+Reviewed lane: UX-WIREID-PACK-BANNERS-001 (board t_b189b9ee; card-first 30ad8d93,
+ledger flip b494f48d, code 0fe382a5, ledger close 5cad7c0c).
+
+AXIS A SPEC  PASS
+  census re-derived independently -> lane's 4 sites complete, no missed site,
+    no out-of-scope addition (reviewer-sweeps.log SWEEP 1/1b)
+  claims heading + version text untouched (-w diff)
+  re-pins proven from the deleted-line set (exactly 2 lines), zero tests deleted
+  installed/catalog/unknown + landmark coverage adjudicated at fixture level
+  red proof re-run by the reviewer: 6 failed | 16 passed (22), set identical
+
+AXIS B STANDARDS  PASS
+  card-first < code; 2 owned files only; separate ledger commit; evidence paths
+  exist; optional_tasks pairing (yaml load); KANBAN row; validate_handoff exit 0
+  whole test tree (91 files incl journeys) swept: no leftover raw-id pin
+  reviewer machine pass at tip: tsc 0 / vitest 88 files 785 tests 0 /
+    eslint --max-warnings 0 0 / prettier --check 0
+
+DEFECTS: 0 blocking, 0 FIX cards from this card's scope
+OBS-1  ledger prose says 3 re-pinned raw-id pins; base had exactly 2 (the failed
+       banner was EXTENDED, not re-pinned) - live-ledger wording fix only
+OBS-2  UX-WIREID-SPEECH-MODEL-PROSE-001 (settings.tsx:263-264 un-mapped id)
+OBS-3  FIX-WIREID-ENGINE-ERROR-PROSE-001 (engine error strings embed the pack id
+       past the exact-token copy map in app/primitives.ts)
+Reviewer fixed nothing. Oldest recorded review-debt item discharged.

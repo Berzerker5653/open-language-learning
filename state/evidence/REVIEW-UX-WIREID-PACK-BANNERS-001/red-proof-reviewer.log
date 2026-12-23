@@ -1,0 +1,118 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/language.test.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/wt-wireid/apps/desktop
+
+ ❯ |node| src/language.test.tsx (22 tests | 6 failed) 47ms
+   ❯ language panel (22)
+     × renders the cancelled state honestly: nothing installed, retry continues the download 8ms
+     × renders a failed install with the engine's reason and a retry affordance 3ms
+     × names both install banners by the human pack name, never the raw wire id (UX-WIREID-PACK-BANNERS-001) 1ms
+     × falls back to plain copy when no list knows the pack id (UX-WIREID-PACK-BANNERS-001) 1ms
+     × names the claims landmark by the human pack name, never the wire id (UX-WIREID-PACK-BANNERS-001) 2ms
+     × ends a successful install with a receipt naming version, source, sha and declared capabilities 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/language.test.tsx > language panel > renders the cancelled state honestly: nothing installed, retry continues the download
+AssertionError: expected '<section aria-label="Language packs">…' to contain 'Install of Esperanto Community Pack w…'
+
+Expected: "Install of Esperanto Community Pack was cancelled."
+Received: "<section aria-label="Language packs"><h1>Language packs</h1><p><small>This page changes the language you are <em>learning</em>. The app&#x27;s own interface language is separate and unchanged. Installed packs work offline.</small></p><div role="status" aria-live="polite" class="notice"><p>Install of community.example.esperanto was cancelled. Nothing was installed, and installing again continues the download where it stopped.</p><button type="button" class="btn btn--primary">Install again</button></div><h2>Installed packs</h2><ul class="pack-list"><li data-active="yes"><span lang="ja-JP">Japanese (demo lexicon)</span> (ja-JP) — v0.1.0, community<span class="badge badge--active">Learning this language</span></li><li data-active="no"><span lang="eo">Esperanto Community Pack</span> (eo) — v2.1.0, community<button type="button" class="btn btn--quiet">Learn this</button></li></ul><h2>Display settings</h2><div role="group" aria-label="Stress-mark visibility"><p><small>Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints. The current pack&#x27;s data carries no stress marks, so nothing changes until it does.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Automatic</button><button type="button" class="btn btn--quiet" aria-pressed="false">Always highlight</button><button type="button" class="btn btn--quiet" aria-pressed="false">Off</button></div><div role="group" aria-label="Grammar labels"><p><small>Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Shown</button></div><h2>Community catalog</h2><p>offline-cached</p><p><small>Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.</small></p><ul class="pack-list"><li><strong>Esperanto Community Pack</strong> (eo) — community content by Esperanto Volunteers<ul class="meta-list"><li>version 2.2.0</li><li>license: CC-BY-4.0</li><li>size: 3.1 MB</li><li>needs app SDK 0.1.0</li><li>review status (author&#x27;s claim): unreviewed</li></ul><button type="button" class="btn btn--primary">Update to v2.2.0</button></li></ul><h2>Import a pack file</h2><p><small>Choose a <code>.lpk</code> pack archive from this device. It goes through the same validation as catalog installs.</small></p><input type="file" accept=".lpk" aria-label="Import pack file"/></section>"
+
+ ❯ src/language.test.tsx:404:18
+    402|       },
+    403|     });
+    404|     expect(html).toContain("Install of Esperanto Community Pack was ca…
+       |                  ^
+    405|     // UX-WIREID-PACK-BANNERS-001: the banner names the pack by its hu…
+    406|     // display name; the raw wire id never reaches the learner surface.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |node| src/language.test.tsx > language panel > renders a failed install with the engine's reason and a retry affordance
+AssertionError: expected '<section aria-label="Language packs">…' to contain 'Installing Esperanto Community Pack f…'
+
+Expected: "Installing Esperanto Community Pack failed: archive checksum does not match catalog entry"
+Received: "<section aria-label="Language packs"><h1>Language packs</h1><p><small>This page changes the language you are <em>learning</em>. The app&#x27;s own interface language is separate and unchanged. Installed packs work offline.</small></p><div role="alert" aria-live="polite" class="alert"><p>Installing community.example.esperanto failed: archive checksum does not match catalog entry</p><button type="button" class="btn btn--primary">Try again</button></div><h2>Installed packs</h2><ul class="pack-list"><li data-active="yes"><span lang="ja-JP">Japanese (demo lexicon)</span> (ja-JP) — v0.1.0, community<span class="badge badge--active">Learning this language</span></li><li data-active="no"><span lang="eo">Esperanto Community Pack</span> (eo) — v2.1.0, community<button type="button" class="btn btn--quiet">Learn this</button></li></ul><h2>Display settings</h2><div role="group" aria-label="Stress-mark visibility"><p><small>Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints. The current pack&#x27;s data carries no stress marks, so nothing changes until it does.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Automatic</button><button type="button" class="btn btn--quiet" aria-pressed="false">Always highlight</button><button type="button" class="btn btn--quiet" aria-pressed="false">Off</button></div><div role="group" aria-label="Grammar labels"><p><small>Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Shown</button></div><h2>Community catalog</h2><p>offline-cached</p><p><small>Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.</small></p><ul class="pack-list"><li><strong>Esperanto Community Pack</strong> (eo) — community content by Esperanto Volunteers<ul class="meta-list"><li>version 2.2.0</li><li>license: CC-BY-4.0</li><li>size: 3.1 MB</li><li>needs app SDK 0.1.0</li><li>review status (author&#x27;s claim): unreviewed</li></ul><button type="button" class="btn btn--primary">Update to v2.2.0</button></li></ul><h2>Import a pack file</h2><p><small>Choose a <code>.lpk</code> pack archive from this device. It goes through the same validation as catalog installs.</small></p><input type="file" accept=".lpk" aria-label="Import pack file"/></section>"
+
+ ❯ src/language.test.tsx:428:18
+    426|     expect(html).toContain('role="alert"');
+    427|     // UX-WIREID-PACK-BANNERS-001: human display name, never the raw w…
+    428|     expect(html).toContain(
+       |                  ^
+    429|       "Installing Esperanto Community Pack failed: archive checksum do…
+    430|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |node| src/language.test.tsx > language panel > names both install banners by the human pack name, never the raw wire id (UX-WIREID-PACK-BANNERS-001)
+AssertionError: expected '<section aria-label="Language packs">…' to contain 'Install of Japanese (demo lexicon) wa…'
+
+Expected: "Install of Japanese (demo lexicon) was cancelled."
+Received: "<section aria-label="Language packs"><h1>Language packs</h1><p><small>This page changes the language you are <em>learning</em>. The app&#x27;s own interface language is separate and unchanged. Installed packs work offline.</small></p><div role="status" aria-live="polite" class="notice"><p>Install of org.openlanguage.ja-demo was cancelled. Nothing was installed, and installing again continues the download where it stopped.</p><button type="button" class="btn btn--primary">Install again</button></div><h2>Installed packs</h2><ul class="pack-list"><li data-active="yes"><span lang="ja-JP">Japanese (demo lexicon)</span> (ja-JP) — v0.1.0, community<span class="badge badge--active">Learning this language</span></li><li data-active="no"><span lang="eo">Esperanto Community Pack</span> (eo) — v2.1.0, community<button type="button" class="btn btn--quiet">Learn this</button></li></ul><h2>Display settings</h2><div role="group" aria-label="Stress-mark visibility"><p><small>Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints. The current pack&#x27;s data carries no stress marks, so nothing changes until it does.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Automatic</button><button type="button" class="btn btn--quiet" aria-pressed="false">Always highlight</button><button type="button" class="btn btn--quiet" aria-pressed="false">Off</button></div><div role="group" aria-label="Grammar labels"><p><small>Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Shown</button></div><h2>Community catalog</h2><p>offline-cached</p><p><small>Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.</small></p><ul class="pack-list"><li><strong>Esperanto Community Pack</strong> (eo) — community content by Esperanto Volunteers<ul class="meta-list"><li>version 2.2.0</li><li>license: CC-BY-4.0</li><li>size: 3.1 MB</li><li>needs app SDK 0.1.0</li><li>review status (author&#x27;s claim): unreviewed</li></ul><button type="button" class="btn btn--primary">Update to v2.2.0</button></li></ul><h2>Import a pack file</h2><p><small>Choose a <code>.lpk</code> pack archive from this device. It goes through the same validation as catalog installs.</small></p><input type="file" accept=".lpk" aria-label="Import pack file"/></section>"
+
+ ❯ src/language.test.tsx:447:23
+    445|       },
+    446|     });
+    447|     expect(cancelled).toContain("Install of Japanese (demo lexicon) wa…
+       |                       ^
+    448|     expect(cancelled).not.toMatch(/org\.openlanguage\./);
+    449|     // ...and a failed download that never reached the store resolves …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |node| src/language.test.tsx > language panel > falls back to plain copy when no list knows the pack id (UX-WIREID-PACK-BANNERS-001)
+AssertionError: expected '<section aria-label="Language packs">…' to contain 'The install was cancelled.'
+
+Expected: "The install was cancelled."
+Received: "<section aria-label="Language packs"><h1>Language packs</h1><p><small>This page changes the language you are <em>learning</em>. The app&#x27;s own interface language is separate and unchanged. Installed packs work offline.</small></p><div role="status" aria-live="polite" class="notice"><p>Install of org.openlanguage.ru-ru.reference was cancelled. Nothing was installed, and installing again continues the download where it stopped.</p><button type="button" class="btn btn--primary">Install again</button></div><h2>Installed packs</h2><ul class="pack-list"><li data-active="yes"><span lang="ja-JP">Japanese (demo lexicon)</span> (ja-JP) — v0.1.0, community<span class="badge badge--active">Learning this language</span></li><li data-active="no"><span lang="eo">Esperanto Community Pack</span> (eo) — v2.1.0, community<button type="button" class="btn btn--quiet">Learn this</button></li></ul><h2>Display settings</h2><div role="group" aria-label="Stress-mark visibility"><p><small>Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints. The current pack&#x27;s data carries no stress marks, so nothing changes until it does.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Automatic</button><button type="button" class="btn btn--quiet" aria-pressed="false">Always highlight</button><button type="button" class="btn btn--quiet" aria-pressed="false">Off</button></div><div role="group" aria-label="Grammar labels"><p><small>Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Shown</button></div><h2>Community catalog</h2><p>offline-cached</p><p><small>Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.</small></p><ul class="pack-list"><li><strong>Esperanto Community Pack</strong> (eo) — community content by Esperanto Volunteers<ul class="meta-list"><li>version 2.2.0</li><li>license: CC-BY-4.0</li><li>size: 3.1 MB</li><li>needs app SDK 0.1.0</li><li>review status (author&#x27;s claim): unreviewed</li></ul><button type="button" class="btn btn--primary">Update to v2.2.0</button></li></ul><h2>Import a pack file</h2><p><small>Choose a <code>.lpk</code> pack archive from this device. It goes through the same validation as catalog installs.</small></p><input type="file" accept=".lpk" aria-label="Import pack file"/></section>"
+
+ ❯ src/language.test.tsx:471:23
+    469|       outcome: { kind: "cancelled", pack_id: unknown, message: "instal…
+    470|     });
+    471|     expect(cancelled).toContain("The install was cancelled.");
+       |                       ^
+    472|     expect(cancelled).toContain("Nothing was installed");
+    473|     expect(cancelled).not.toContain(unknown);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |node| src/language.test.tsx > language panel > names the claims landmark by the human pack name, never the wire id (UX-WIREID-PACK-BANNERS-001)
+AssertionError: expected '<section aria-label="Language packs">…' to contain 'aria-label="Content claims for Japane…'
+
+Expected: "aria-label="Content claims for Japanese (demo lexicon)""
+Received: "<section aria-label="Language packs"><h1>Language packs</h1><p><small>This page changes the language you are <em>learning</em>. The app&#x27;s own interface language is separate and unchanged. Installed packs work offline.</small></p><h2>Installed packs</h2><ul class="pack-list"><li data-active="yes"><span lang="ja-JP">Japanese (demo lexicon)</span> (ja-JP) — v0.1.0, community<span class="badge badge--active">Learning this language</span><p class="meta pack-posture">AI-generated content · not human-reviewed</p></li><li data-active="no"><span lang="eo">Esperanto Community Pack</span> (eo) — v2.1.0, community<button type="button" class="btn btn--quiet">Learn this</button></li></ul><div class="claims" aria-label="Content claims for org.openlanguage.ja-demo"><h3>What this pack claims (0.1.0)</h3><ul class="meta-list"><li>30 curriculum units</li><li>75 communicative goals</li><li>12 assessment definitions</li><li>3920 lexicon entries</li><li>40 example sentences</li><li>18 grammar concepts</li><li>46 writing-system symbols</li><li>12 kanji entries</li><li>6 sound contrasts</li><li>3 reading stories</li></ul><details class="prose-note"><summary>The pack states these counts itself — they never change what the app does with the pack.</summary><p><small>These numbers are read from the pack&#x27;s own files — they are the pack&#x27;s claims, not our verification. What the app does with the pack stays “community” regardless of these counts.</small></p></details><details class="prose-note"><summary>How reviewed the pack says its own content is.</summary><ul class="meta-list"><li class="posture-row"><span class="posture-label">lexicon</span><span class="posture-value">3918 AI-generated, unreviewed</span></li><li class="posture-row"><span class="posture-label">lexicon</span><span class="posture-value">2 awaiting review</span></li></ul></details><details class="prose-note"><summary>Stated sources and licenses, as the pack reports them.</summary><ul class="meta-list"><li>JF Standard for Japanese-Language Education (framework reference) — CC-BY-NC-ND-4.0 — <a href="https://www.jpf.go.jp/e/jlpt/index.html">source</a> (reference-only)</li></ul><p class="meta">The complete pack-level notice list ships in <code>third-party/notices/NOTICE.md</code>.</p></details></div><h2>Display settings</h2><div role="group" aria-label="Stress-mark visibility"><p><small>Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints. The current pack&#x27;s data carries no stress marks, so nothing changes until it does.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Automatic</button><button type="button" class="btn btn--quiet" aria-pressed="false">Always highlight</button><button type="button" class="btn btn--quiet" aria-pressed="false">Off</button></div><div role="group" aria-label="Grammar labels"><p><small>Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Shown</button></div><h2>Community catalog</h2><p>offline-cached</p><p><small>Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.</small></p><ul class="pack-list"><li><strong>Esperanto Community Pack</strong> (eo) — community content by Esperanto Volunteers<ul class="meta-list"><li>version 2.2.0</li><li>license: CC-BY-4.0</li><li>size: 3.1 MB</li><li>needs app SDK 0.1.0</li><li>review status (author&#x27;s claim): unreviewed</li></ul><button type="button" class="btn btn--primary">Update to v2.2.0</button></li></ul><h2>Import a pack file</h2><p><small>Choose a <code>.lpk</code> pack archive from this device. It goes through the same validation as catalog installs.</small></p><input type="file" accept=".lpk" aria-label="Import pack file"/></section>"
+
+ ❯ src/language.test.tsx:498:18
+    496|   it("names the claims landmark by the human pack name, never the wire…
+    497|     const html = render({ claims: allUnreviewedClaims });
+    498|     expect(html).toContain('aria-label="Content claims for Japanese (d…
+       |                  ^
+    499|     // The whole rendered surface carries no wire id anywhere, prose o…
+    500|     expect(html).not.toMatch(/org\.openlanguage\./);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |node| src/language.test.tsx > language panel > ends a successful install with a receipt naming version, source, sha and declared capabilities
+AssertionError: expected '<section aria-label="Language packs">…' to contain 'Installed <strong>Esperanto Community…'
+
+Expected: "Installed <strong>Esperanto Community Pack</strong> v2.2.0"
+Received: "<section aria-label="Language packs"><h1>Language packs</h1><p><small>This page changes the language you are <em>learning</em>. The app&#x27;s own interface language is separate and unchanged. Installed packs work offline.</small></p><section aria-label="Install receipt" class="receipt"><p role="status">Installed <strong>community.example.esperanto</strong> v2.2.0 — this is what was verified.</p><ul class="meta-list"><li>downloaded from: github.com</li><li>catalog entry: https://github.com/example/eo/releases/download/v2.2.0/eo.lpk</li><li>verified SHA-256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</li><li>size downloaded: 3.1 MB</li><li>capabilities declared by the pack: reading, writing</li></ul></section><h2>Installed packs</h2><ul class="pack-list"><li data-active="yes"><span lang="ja-JP">Japanese (demo lexicon)</span> (ja-JP) — v0.1.0, community<span class="badge badge--active">Learning this language</span></li><li data-active="no"><span lang="eo">Esperanto Community Pack</span> (eo) — v2.1.0, community<button type="button" class="btn btn--quiet">Learn this</button></li></ul><h2>Display settings</h2><div role="group" aria-label="Stress-mark visibility"><p><small>Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints. The current pack&#x27;s data carries no stress marks, so nothing changes until it does.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Automatic</button><button type="button" class="btn btn--quiet" aria-pressed="false">Always highlight</button><button type="button" class="btn btn--quiet" aria-pressed="false">Off</button></div><div role="group" aria-label="Grammar labels"><p><small>Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.</small></p><button type="button" class="btn btn--quiet" aria-pressed="true">Shown</button></div><h2>Community catalog</h2><p>offline-cached</p><p><small>Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.</small></p><ul class="pack-list"><li><strong>Esperanto Community Pack</strong> (eo) — community content by Esperanto Volunteers<ul class="meta-list"><li>version 2.2.0</li><li>license: CC-BY-4.0</li><li>size: 3.1 MB</li><li>needs app SDK 0.1.0</li><li>review status (author&#x27;s claim): unreviewed</li></ul><button type="button" class="btn btn--primary">Update to v2.2.0</button></li></ul><h2>Import a pack file</h2><p><small>Choose a <code>.lpk</code> pack archive from this device. It goes through the same validation as catalog installs.</small></p><input type="file" accept=".lpk" aria-label="Import pack file"/></section>"
+
+ ❯ src/language.test.tsx:526:18
+    524|     // display name (a measured same-kind sibling of the banner leaks …
+    525|     // raw wire id used as the pack's name, folded by the card's same-…
+    526|     expect(html).toContain("Installed <strong>Esperanto Community Pack…
+       |                  ^
+    527|     expect(html).not.toContain("community.example.esperanto");
+    528|     expect(html).toContain("v2.2.0");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 16 passed (22)
+   Start at  01:42:44
+   Duration  237ms (transform 43%, tests 34%, import 20%, worker 2%)
+

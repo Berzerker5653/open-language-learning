@@ -1,0 +1,2 @@
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' --max-warnings 0 apps/desktop/src/language.tsx apps/desktop/src/language.test.tsx
