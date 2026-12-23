@@ -1,0 +1,14 @@
+ru.lex.sup7.molcha
+ru.lex.sup7.oba
+ru.lex.sup7.poyavitsa
+ru.lex.sup7.priezzhat
+ru.lex.sup7.tretiy
+ru.lex.sup7.znyat
+ru.lex.sup7.tihiy
+ru.lex.sup7.troe
+ru.lex.sup7.divan
+ru.lex.sup7.molchat
+ru.lex.sup7.podnyat
+ru.lex.sup7.podpisat
+ru.lex.sup7.polozhit
+ru.lex.sup7.posmotret

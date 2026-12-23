@@ -1,0 +1,214 @@
+{
+ "measured": "2026-12-23",
+ "note": "row POS guard evidence: every primary key top-parses in the row class; molcha carries the measured ADVB/GRND 0.500 tie with ADVB first",
+ "measurements": [
+  {
+   "id": "ru.lex.sup7.molcha",
+   "key": "молча",
+   "row_pos": "adverb",
+   "parses": [
+    {
+     "pos": "ADVB",
+     "score": 0.5,
+     "tag": "ADVB"
+    },
+    {
+     "pos": "GRND",
+     "score": 0.5,
+     "tag": "GRND,impf,intr pres"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.oba",
+   "key": "оба",
+   "row_pos": "numeral",
+   "parses": [
+    {
+     "pos": "NUMR",
+     "score": 0.25,
+     "tag": "NUMR masc,nomn"
+    },
+    {
+     "pos": "NUMR",
+     "score": 0.25,
+     "tag": "NUMR inan,masc,accs"
+    },
+    {
+     "pos": "NUMR",
+     "score": 0.25,
+     "tag": "NUMR neut,nomn"
+    },
+    {
+     "pos": "NUMR",
+     "score": 0.25,
+     "tag": "NUMR inan,neut,accs"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.poyavitsa",
+   "key": "появиться",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,perf,intr"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.priezzhat",
+   "key": "приехать",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,perf,intr"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.tretiy",
+   "key": "третий",
+   "row_pos": "adjective",
+   "parses": [
+    {
+     "pos": "ADJF",
+     "score": 0.7143,
+     "tag": "ADJF,Anum masc,sing,nomn"
+    },
+    {
+     "pos": "ADJF",
+     "score": 0.2857,
+     "tag": "ADJF,Anum inan,masc,sing,accs"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.znyat",
+   "key": "занять",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,perf,tran"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.tihiy",
+   "key": "тихий",
+   "row_pos": "adjective",
+   "parses": [
+    {
+     "pos": "ADJF",
+     "score": 0.6667,
+     "tag": "ADJF,Qual inan,masc,sing,accs"
+    },
+    {
+     "pos": "ADJF",
+     "score": 0.3333,
+     "tag": "ADJF,Qual masc,sing,nomn"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.troe",
+   "key": "трое",
+   "row_pos": "numeral",
+   "parses": [
+    {
+     "pos": "NUMR",
+     "score": 0.6667,
+     "tag": "NUMR,Coll inan,accs"
+    },
+    {
+     "pos": "NUMR",
+     "score": 0.3333,
+     "tag": "NUMR,Coll nomn"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.divan",
+   "key": "диван",
+   "row_pos": "noun",
+   "parses": [
+    {
+     "pos": "NOUN",
+     "score": 0.5,
+     "tag": "NOUN,inan,masc sing,nomn"
+    },
+    {
+     "pos": "NOUN",
+     "score": 0.5,
+     "tag": "NOUN,inan,masc sing,accs"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.molchat",
+   "key": "молчать",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,impf,intr"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.podnyat",
+   "key": "поднять",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,perf,tran"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.podpisat",
+   "key": "подписать",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,perf,tran"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.polozhit",
+   "key": "положить",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,perf,tran"
+    }
+   ]
+  },
+  {
+   "id": "ru.lex.sup7.posmotret",
+   "key": "посмотреть",
+   "row_pos": "verb",
+   "parses": [
+    {
+     "pos": "INFN",
+     "score": 1.0,
+     "tag": "INFN,perf,tran"
+    }
+   ]
+  }
+ ]
+}

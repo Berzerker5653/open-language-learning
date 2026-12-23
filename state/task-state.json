@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-22",
-  "active_task": "FIX-RU-CORE-LEXEME-SUPPLY-002",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6076,13 +6076,27 @@
       ]
     },
     "FIX-RU-CORE-LEXEME-SUPPLY-002": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "opened 2026-12-23 (board t_5ca1a564): batch 2 of the frequency-ranked open-class core-lexeme supply against the standing census target. Base re-measured with tools/vocab_coverage_census.py: open_class 293 types / 344 tokens == the FIX-RU-LEX-MOCH-001 close record (census-before.json banked). Doctrine (moch/est surface-key) studied before picking; 14-row batch planned in state/notes/FIX-RU-CORE-LEXEME-SUPPLY-002.md with per-row Zalizniak lines from the re-cloned pinned c39322c (banked zal-lines-ru7.json), blocked list re-confirmed тот/жизнь/рейс + new метр/недорого (no table placement) + прийтись deferral + показывать foreign-head-family skip.",
+      "notes": "closed 2026-12-23 (board t_5ca1a564, parent FIX-RU-CORE-LEXEME-SUPPLY-001 t_60469cdb): batch 2 of the frequency-ranked open-class core-lexeme supply SHIPPED. Base re-measured open_class 293 types/344 tokens (census-before.json == MOCH close record); moch/est surface-key doctrine studied before picking and applied as a PICKING audit: all 14 keys are the headword itself, every primary key top-parses in the row POS class (pymorphy-parse-measurements.json; молcha carries the measured within-family ADVB/GRND 0.500 tie with ADVB deterministic-first - documented in-row). Shipped shard languages/ru-RU/lexicon/supply-2026-12-23-ru7.jsonl: 14 draft rows ru.lex.sup7.* (молча, оба, появиться, приехать, третий, занять, тихий, трое, диван, молчать, поднять, подписать, положить, посмотреть), Zalizniak line cited by number from re-cloned pinned c39322c (text never reproduced; zal-lines-ru7.json banked), stress from the vendored table, forms ONLY via derive-ru-forms.py --write (entries 4799, --check touched 0, generator+holdouts untouched). 14 piper drill clips ASR-gated on the provisioned BOSGAME lane: 12 first-pass ruslan, трое ladder->irina 0.89, оба ladder ruslan/irina/dmitri/denis MISMATCH -> ruslan reroll PASS 0.75 (short-clip whisper hallucination boundary, piper non-determinism doctrine); media/manifest.jsonl exactly +14 rows, disk sha == manifest sha, words.jsonl untouched. CENSUS 293/344 -> 263/300 (-30 types/-44 tokens); attribution: removed-lemma set == the 14 shipped lemmas plus тихо (taught тихий-family adverb member), added 0, changed 0, no foreign lemma. Skips re-recorded with dates: тот/жизнь/рейс (batch-1 blocked), метр/недорого (NEW: no table placement), прийтись (defective/impersonal deferral), показывать (placement foreign-head нос family - adjudication candidate). 16/16 battery exit 0 incl. validate_handoff exit 0 (base exit 0 banked at 05cc8a2c), media census 6088 rows 0 drift/0 missing/0 orphans, desktop install-path leg green. No publish, no tag, no version bump - rows ride the standing owner-gated republish.",
       "evidence": [
         "state/notes/FIX-RU-CORE-LEXEME-SUPPLY-002.md",
-        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/census-before.json"
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/census-before.json",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/census-after.json",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/census-attribution.json",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/census-attribution.py",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/gates.log",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/exits.tsv",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/battery.sh",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/validate-base-head.log",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/zal-lines-ru7.json",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/pymorphy-parse-measurements.json",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/asr-ruslan.jsonl",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/asr-irina.jsonl",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/asr-dmitri.jsonl",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/asr-denis.jsonl",
+        "state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/asr-reroll.jsonl"
       ]
     }
   },

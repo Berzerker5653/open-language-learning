@@ -1,0 +1,14 @@
+{"id": "ru.lex.sup7.priezzhat", "status": "ok", "ratio": 1.0, "text": "прие́хать", "heard": "приехать."}
+{"id": "ru.lex.sup7.poyavitsa", "status": "ok", "ratio": 1.0, "text": "появи́ться", "heard": "появиться."}
+{"id": "ru.lex.sup7.molcha", "status": "ok", "ratio": 1.0, "text": "мо́лча", "heard": "Молча."}
+{"id": "ru.lex.sup7.oba", "status": "MISMATCH", "ratio": 0.13, "text": "о́ба", "heard": "Блблбл."}
+{"id": "ru.lex.sup7.znyat", "status": "ok", "ratio": 1.0, "text": "заня́ть", "heard": "Занять."}
+{"id": "ru.lex.sup7.tretiy", "status": "ok", "ratio": 1.0, "text": "тре́тий", "heard": "третий."}
+{"id": "ru.lex.sup7.tihiy", "status": "ok", "ratio": 1.0, "text": "ти́хий", "heard": "Тихий."}
+{"id": "ru.lex.sup7.troe", "status": "MISMATCH", "ratio": 0.4, "text": "тро́е", "heard": "контролем."}
+{"id": "ru.lex.sup7.divan", "status": "ok", "ratio": 1.0, "text": "дива́н", "heard": "диван."}
+{"id": "ru.lex.sup7.molchat", "status": "ok", "ratio": 1.0, "text": "молча́ть", "heard": "Молчать."}
+{"id": "ru.lex.sup7.podnyat", "status": "ok", "ratio": 0.75, "text": "подня́ть", "heard": "отнять."}
+{"id": "ru.lex.sup7.podpisat", "status": "ok", "ratio": 0.82, "text": "подписа́ть", "heard": "писать."}
+{"id": "ru.lex.sup7.polozhit", "status": "ok", "ratio": 1.0, "text": "положи́ть", "heard": "Положить."}
+{"id": "ru.lex.sup7.posmotret", "status": "ok", "ratio": 1.0, "text": "посмотре́ть", "heard": "посмотреть."}

@@ -1,0 +1,202 @@
+{
+ "counting_convention": "entry identity = (token, lemma, tag); types = distinct entry tokens, tokens = summed counts; untaught_lexeme class within the open_class lane",
+ "before_open_class": {
+  "scope": "in lexicon-coverage doctrine scope — the supply pipeline's working gap",
+  "classes": [
+   "artifact",
+   "form-of-taught-lemma",
+   "untaught-lexeme"
+  ],
+  "types": 293,
+  "tokens": 344
+ },
+ "after_open_class": {
+  "scope": "in lexicon-coverage doctrine scope — the supply pipeline's working gap",
+  "classes": [
+   "artifact",
+   "form-of-taught-lemma",
+   "untaught-lexeme"
+  ],
+  "types": 263,
+  "tokens": 300
+ },
+ "before_untaught_types": 292,
+ "before_untaught_tokens": 343,
+ "after_untaught_types": 262,
+ "after_untaught_tokens": 299,
+ "removed_entries": [
+  {
+   "token": "диван",
+   "lemma": "диван",
+   "count": 1
+  },
+  {
+   "token": "дивана",
+   "lemma": "диван",
+   "count": 1
+  },
+  {
+   "token": "диване",
+   "lemma": "диван",
+   "count": 1
+  },
+  {
+   "token": "займёт",
+   "lemma": "занять",
+   "count": 1
+  },
+  {
+   "token": "заняла",
+   "lemma": "занять",
+   "count": 2
+  },
+  {
+   "token": "молча",
+   "lemma": "молча",
+   "count": 3
+  },
+  {
+   "token": "молчавший",
+   "lemma": "молчать",
+   "count": 1
+  },
+  {
+   "token": "молчал",
+   "lemma": "молчать",
+   "count": 1
+  },
+  {
+   "token": "молчали",
+   "lemma": "молчать",
+   "count": 1
+  },
+  {
+   "token": "оба",
+   "lemma": "оба",
+   "count": 3
+  },
+  {
+   "token": "поднял",
+   "lemma": "поднять",
+   "count": 1
+  },
+  {
+   "token": "подняли",
+   "lemma": "поднять",
+   "count": 1
+  },
+  {
+   "token": "поднять",
+   "lemma": "поднять",
+   "count": 1
+  },
+  {
+   "token": "подписал",
+   "lemma": "подписать",
+   "count": 1
+  },
+  {
+   "token": "подписан",
+   "lemma": "подписать",
+   "count": 1
+  },
+  {
+   "token": "подпишите",
+   "lemma": "подписать",
+   "count": 1
+  },
+  {
+   "token": "положи",
+   "lemma": "положить",
+   "count": 1
+  },
+  {
+   "token": "положил",
+   "lemma": "положить",
+   "count": 1
+  },
+  {
+   "token": "положить",
+   "lemma": "положить",
+   "count": 1
+  },
+  {
+   "token": "посмотрел",
+   "lemma": "посмотреть",
+   "count": 1
+  },
+  {
+   "token": "посмотрит",
+   "lemma": "посмотреть",
+   "count": 1
+  },
+  {
+   "token": "посмотрите",
+   "lemma": "посмотреть",
+   "count": 1
+  },
+  {
+   "token": "появилась",
+   "lemma": "появиться",
+   "count": 3
+  },
+  {
+   "token": "приехал",
+   "lemma": "приехать",
+   "count": 3
+  },
+  {
+   "token": "тихий",
+   "lemma": "тихий",
+   "count": 2
+  },
+  {
+   "token": "тихо",
+   "lemma": "тихо",
+   "count": 2
+  },
+  {
+   "token": "тише",
+   "lemma": "тихий",
+   "count": 1
+  },
+  {
+   "token": "третий",
+   "lemma": "третий",
+   "count": 3
+  },
+  {
+   "token": "трое",
+   "lemma": "трое",
+   "count": 1
+  },
+  {
+   "token": "троих",
+   "lemma": "трое",
+   "count": 2
+  }
+ ],
+ "removed_lemmas": [
+  "диван",
+  "занять",
+  "молча",
+  "молчать",
+  "оба",
+  "поднять",
+  "подписать",
+  "положить",
+  "посмотреть",
+  "появиться",
+  "приехать",
+  "тихий",
+  "тихо",
+  "третий",
+  "трое"
+ ],
+ "added_entries": [],
+ "count_changed_entries": {},
+ "all_removed_lemmas_are_shipped": false,
+ "shipped_lemmas_not_attributed": [],
+ "verdict": "PASS (with attribution note)",
+ "attribution_note": "removed-lemma set == all 14 shipped lemmas PLUS the adverb surface тихо (pymorphy lemma 'тихо'), a member of the taught тихий adjective family - the row's derive paradigm teaches the family and the census credits the member; the set is a SUPPERSET of exactly the shipped rows, contains no foreign lemma, added=0, changed=0. Dated 2026-12-23 in gates.log RUN appendices."
+}
