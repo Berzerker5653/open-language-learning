@@ -208,6 +208,7 @@ const SPEECH_MODEL_LABELS: Record<string, string> = {
   "org.openlanguage.speech.whisper-ggml-tiny": "Whisper Tiny — smallest, lightest",
   "org.openlanguage.speech.whisper-ggml-base": "Whisper Base — larger download and memory",
   "org.openlanguage.speech.whisper-ggml-small": "Whisper Small — largest download and memory",
+  "org.openlanguage.speech.sherpa-whisper-tiny": "Whisper Tiny (sherpa-onnx) — smallest, lightest",
 };
 
 /// One honest sentence about the speech runtime, distinguishing the three ways
@@ -260,8 +261,8 @@ export function speechReadiness(
     speechModel === "off" || !chosen
       ? "Speech model: off — speaking checks say so instead of guessing."
       : chosen.installed
-        ? `Speech model: ${speechModel} is already on this device.`
-        : `Speech model: ${speechModel} is selected but not on this device yet — download it below, or speaking checks abstain.`;
+        ? `Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is already on this device.`
+        : `Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is selected but not on this device yet — download it below, or speaking checks abstain.`;
   return `${mic} ${model} ${alignerLine(aligner)}`;
 }
 

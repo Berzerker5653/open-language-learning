@@ -295,6 +295,16 @@ describe("settings", () => {
     expect(html).toContain(
       "is selected but not on this device yet — download it below, or speaking checks abstain.",
     );
+    // UX-WIREID-SPEECH-MODEL-PROSE-001: the model is named by its mapped human
+    // label, never the raw wire id. The id legitimately remains in the picker's
+    // option value attributes (plumbing), so the absence check is scoped to the
+    // status-line sentence form, not the whole document.
+    expect(html).toContain(
+      "Whisper Tiny — smallest, lightest is selected but not on this device yet",
+    );
+    expect(html).not.toContain(
+      "org.openlanguage.speech.whisper-ggml-tiny is selected but not on this device yet",
+    );
   });
 
   it("I03: a ready device is reported as ready", () => {
@@ -313,7 +323,13 @@ describe("settings", () => {
       ],
     });
     expect(html).toContain("Microphone: allowed.");
-    expect(html).toContain("org.openlanguage.speech.whisper-ggml-tiny is already on this device.");
+    // UX-WIREID-SPEECH-MODEL-PROSE-001: re-pinned from the superseded
+    // raw-wire-id sentence to the mapped label + scoped raw-id-sentence
+    // absence (the id stays in option value attributes - plumbing).
+    expect(html).toContain("Whisper Tiny — smallest, lightest is already on this device.");
+    expect(html).not.toContain(
+      "org.openlanguage.speech.whisper-ggml-tiny is already on this device.",
+    );
   });
 
   it("the model list carries sizes, licenses, and the detected recommendation", () => {
