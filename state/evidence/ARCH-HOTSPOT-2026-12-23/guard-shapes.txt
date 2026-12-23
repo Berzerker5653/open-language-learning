@@ -1,0 +1,35 @@
+ 24  bare return
+  3  set-state-then-return
+  1  return null
+  1  throw
+TOTAL 29
+
+App.tsx:835  bare return
+App.tsx:1242  bare return
+App.tsx:1250  bare return
+App.tsx:1840  bare return
+app/capture-wiring.ts:202  bare return
+app/capture-wiring.ts:268  set-state-then-return
+app/capture-wiring.ts:308  set-state-then-return
+app/capture-wiring.ts:341  bare return
+app/capture-wiring.ts:425  set-state-then-return
+app/onboarding-slice.ts:131  bare return
+app/onboarding-slice.ts:153  bare return
+app/onboarding-slice.ts:169  bare return
+app/onboarding-slice.ts:203  bare return
+app/onboarding-slice.ts:283  bare return
+app/onboarding-slice.ts:316  bare return
+app/onboarding-slice.ts:361  bare return
+app/onboarding-slice.ts:399  bare return
+app/onboarding-slice.ts:460  bare return
+app/onboarding-slice.ts:474  bare return
+app/pack-wiring.ts:48  bare return
+app/pack-wiring.ts:88  return null
+app/pack-wiring.ts:103  bare return
+app/pack-wiring.ts:131  bare return
+app/pack-wiring.ts:162  bare return
+app/pack-wiring.ts:171  bare return
+app/profile-restore-slice.ts:44  bare return
+app/serve-probe.ts:28  bare return
+app/settings-slice.ts:167  bare return
+app/shadow-wiring.ts:86  throw

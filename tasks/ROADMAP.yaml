@@ -6608,6 +6608,22 @@ tasks:
   - "no test, pin or gate script edited, deleted, weakened or skipped; lane-tier FE gates logged (vacuous-green acceptable when zero code changed)"
   - "the ledger closes - task-state done entry naming the evidence dir, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed; with no code the evidence + ledger commit is the whole delivery"
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-12-23
+  milestone: M11
+  priority: P3
+  title: "architecture hygiene scan of the 14-day hot files - drift-check the banked candidates, the OnboardingProps fixture family is the top new hotspot (planner step 4c)"
+  dependencies: []
+  read_first:
+  - state/notes/ARCH-HOTSPOT-2026-12-23.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-23/gates.log
+  acceptance:
+  - "the 14-day churn ranking is re-run at the worker base and banked in state/evidence/ARCH-HOTSPOT-2026-12-23/gates.log, closed-ladder files (App.tsx, lib.rs, the split wiring/slice modules) skipped by lane ownership and not re-litigated"
+  - "the nullable-invoke guard census is re-measured for DRIFT only with the 2026-12-21 classifier verbatim and the new total banked; the LEAVE-IT adjudication is not re-opened"
+  - "the three OnboardingProps fixture literals in onboarding.test.tsx, onboard-feel.test.tsx and a11y.test.tsx are folded into one shared onboarding-fixture.ts module whose defaults are exactly the shared handler/field core, each test passing only its genuinely-differing fields as explicit call-site overrides, zero assertion lines touched"
+  - "a committed proof script shows for each of the three files that the old fixture literal equals the factory defaults merged with that call site overrides, key by key, and its output is banked"
+  - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with before/after counts, eslint --max-warnings 0 and prettier --check on touched files"
+  - "the non-fixed families are banked with their measurements (byte-exact WRITE_COMMANDS journey pair, indentation-identical tree-walk helper pair, goal-map/home/path-view import cycle with the measured disentangle recipe) so the next planner pass can stock FIX cards with measured premises"
+  required_for_desktop_1_0: false
 - id: REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   milestone: M11
   priority: P3
@@ -7211,4 +7227,5 @@ execution_scope:
   - REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   - CONTENT-SUPPLY-RU-005
   - REVIEW-UX-MYWORDS-ENTER-SUBMIT-001
+  - ARCH-HOTSPOT-2026-12-23
   public_publication_authorized: false

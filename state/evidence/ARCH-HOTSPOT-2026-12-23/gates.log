@@ -1,0 +1,108 @@
+# ARCH-HOTSPOT-2026-12-23 — gates.log (scan record + gates)
+
+Base: b27bb579 (main). Worker: board t_56668e02, profile default.
+Sections §1-§3 are the pre-decision measurement record (written before any
+code edit); §4+ is the lane-tier gate battery appended at close.
+
+## §1 14-day churn re-scan (git log --name-only --since='14 days', product trees apps/ packages/ data-server/)
+
+    18 apps/desktop/src-tauri/src/lib.rs            SKIPPED (SPLIT-RUST-LIBRS-001 closed ladder)
+    17 apps/desktop/src/App.tsx                     SKIPPED (APP-SPLIT-003/SPLIT-REACT-SURFACES closed ladder)
+     4 apps/desktop/src/loading-feel.test.tsx        churn is closed-ladder pure-move fallout (all 4 commits are SPLIT/APP-SPLIT refactors re-pinning the file), not duplication
+     4 apps/desktop/src/app/capture-wiring.ts        SKIPPED (split wiring module)
+     3 apps/desktop/src/words.tsx
+     3 apps/desktop/src-tauri/src/settings.rs        SKIPPED (src-tauri split module)
+     3 apps/desktop/src-tauri/src/scenarios.rs       SKIPPED (src-tauri split module)
+     3 apps/desktop/src-tauri/src/explain.rs         SKIPPED (src-tauri split module)
+     3 apps/desktop/src/home.tsx
+     3 apps/desktop/src/feedback.tsx
+     3 apps/desktop/src/app/settings-audio-wiring.ts SKIPPED (split wiring module; deleted at d00f3967)
+     3 apps/desktop/src/app/explain-wiring.ts        SKIPPED (split wiring module)
+     2 (tail: shadowing.tsx, settings.tsx, onboarding.tsx, mywords-add-hint.test.tsx, language.tsx,
+         journeys x3, home.test.tsx, free-speaking.tsx, explain.tsx, error-review.tsx, src-tauri split modules x6)
+
+No packages/ or data-server/ product file enters the ranking. Pack/media jsonl
+treated as data per the 12-21 convention. styles.css: 0 touches this window
+(the banked CSS-STATE-BLOCK-DEDUP-001 premise stays parked, churn confirms it).
+
+## §2 Nullable-invoke guard census — DRIFT CHECK ONLY
+
+Re-ran state/evidence/ARCH-HOTSPOT-2026-12-21/classify_guard_shapes.py verbatim.
+Output: 24 bare return / 3 set-state-then-return / 1 return null / 1 throw, TOTAL 29.
+Banked copy: guard-shapes.txt (this dir).
+
+    sha256(this run)  d81981ee6074e243c576c85eb172765bdf7a5088b71dd581d6f0341870b3bc8f
+    sha256(2026-12-21) d81981ee6074e243c576c85eb172765bdf7a5088b71dd581d6f0341870b3bc8f
+
+ZERO DRIFT — byte-identical, every site at the same line number. Cause: no
+lane touched a guard site since the 12-21 scan (SPLIT-REACT-SURFACES-001-D and
+the lexeme/content lanes since then shipped no guard-affecting diffs). The
+LEAVE-IT adjudication stands unmodified and is NOT re-opened. Reaffirmed
+residual from 12-21: the real fix remains deps-injected non-null inv; total 0
+is the target.
+
+## §3 Duplication/entanglement scan of the non-skipped hot files
+
+Probes (committed, re-runnable from repo root): dup_probe.py (near-duplicate
+n-gram regions >= 8 normalized lines + import-graph mutual pairs/Tarjan SCC),
+deep_measure.py -> deep-measure.txt (byte/identity census of each family).
+
+Top NEW families (not in the banked list — journeys continueSession FOLDED,
+notice block FOLDED, button row FOLDED, settings-wiring residual CLOSED via
+001-D, nullable-invoke guard LEAVE-IT):
+
+(1) OnboardingProps base-fixture family — THE TOP NEW HOTSPOT (FIXED, §5)
+    - onboarding.test.tsx:34-63  (30 lines, 784 chars)  const base
+    - onboard-feel.test.tsx:39-70 (32 lines, 806 chars)  const base
+    - a11y.test.tsx:94-142        (49 lines, 1150 chars) const onboarding
+    Shared across all three: step:"welcome", selectedPack:null, installed:[],
+    profileName:"", the 15 no-op handlers (onProfileName..onStartSpeech,
+    onContinue, onResume, onCreateNew) = ~22 lines duplicated 3x. Genuinely
+    divergent per test (kept as overrides): notice (3 variants), packs
+    ([jaCandidate] vs two different inline ja-demo objects), speechComponents
+    ([] vs a11y's 2-entry speech-setup fixture). Churn multiplier:
+    OnboardingProps growth requires 3 synchronized edits — the identical
+    premise behind the 2026-12-03 path-node-fixture and 2026-12-14
+    mine-fixture folds, both of which were banked and both of which paid off.
+    Cross-file importers of the fixture: zero (each file spreads its own
+    local const only, at render()/tree() helpers and 3 render sites).
+
+(2) WRITE_COMMANDS journeys pair — BANKED (leave this card)
+    journeys/free-speaking.journey.tsx + journeys/free-writing.journey.tsx
+    declare the const; census tree-wide = exactly 2 declaring files; bodies
+    byte-EXACT (320 chars). Foldable into harness.tsx verbatim (12-20 shape),
+    ~16 lines saved per second copy. Small FIX card material.
+
+(3) childNodes + collectButtons React-tree helper pair — BANKED
+    onboarding.test.tsx:81 (top-level) + home.test.tsx:353 (nested in
+    describe); 659 chars; identical modulo the nesting indentation (verified
+    by the unified diff in deep-measure.txt — every diff line is a leading
+    whitespace change). Shared test-utils module, pure move. Banked below (1)
+    because the helper is growth-stable (a leaf DOM-tree walker, no schema
+    behind it) while the fixture family sits on a growing interface.
+
+(4) IMPORT CYCLE goal-map.tsx <-> home.tsx <-> path-view.tsx — BANKED (the one entanglement finding)
+    Tarjan SCC over relative imports in apps/desktop/src: exactly ONE SCC of
+    size >= 2, and exactly ONE mutual-import pair (goal-map <-> home).
+    Edges (measured, deep-measure.txt §d):
+      home.tsx      -> goal-map  (bandHeader, STATE_LABELS, type GoalCard)
+      home.tsx      -> path-view (offerLabel, PathView, types CapstoneResult/NextOffer/UnitPathNode)
+      path-view.tsx -> goal-map  (BAND_HEADERS, bandHeader)
+      goal-map.tsx  -> home      (modalityLabel)   <-- the ONLY reverse edge into a parent consumer
+    Measured disentangle recipe: modalityLabel is a pure label helper defined
+    in home.tsx and consumed ONLY by goal-map.tsx; move it into goal-map.tsx
+    (which already hosts the label-constants family BAND_HEADERS/bandHeader/
+    STATE_LABELS), drop the goal-map->home edge. SCC then collapses to the DAG
+    home -> {goal-map, path-view} -> goal-map. Cost: one symbol move + import
+    lines in 2 files + re-run tsc/vitest. Next planner pass can stock this as
+    a small FIX card; it is deliberately NOT folded into this card's one fold.
+    Note for the FIX card author: home.test.tsx / a11y.test.tsx import Home
+    and helpers from ./home; verify no test imports modalityLabel from
+    ./home (census at this base: only goal-map.tsx consumes it).
+
+Adjudication: fix family (1) — one PR-sized fold per the card; (2)(3)(4) are
+banked with the measurements above so each can stock a measured FIX card.
+
+## §4 Base gates (measured on the UNTOUCHED tree at b27bb579, before any edit)
+
+(see below — appended by the run)

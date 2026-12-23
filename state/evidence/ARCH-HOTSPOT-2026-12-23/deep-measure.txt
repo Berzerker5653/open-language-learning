@@ -1,0 +1,145 @@
+=== (a) WRITE_COMMANDS const census across journeys ===
+files declaring WRITE_COMMANDS: 2
+  anchor: apps/desktop/src/journeys/free-speaking.journey.tsx sha-len 320
+   apps/desktop/src/journeys/free-writing.journey.tsx EXACT == anchor
+
+=== (b) collectButtons/childNodes helper census ===
+files with both helpers: 2
+  anchor: apps/desktop/src/home.test.tsx:353 chars 659
+   apps/desktop/src/onboarding.test.tsx:81 DIFFERS
+    --- 
+    +++ 
+    @@ -1,19 +1,19 @@
+     function childNodes(el: ReactElement): ReactNode[] {
+    -    const props: unknown = el.props;
+    -    if (props && typeof props === "object" && "children" in props) {
+    -      const kids: unknown = props.children;
+    -      return Array.isArray(kids) ? (kids as ReactNode[]) : [kids as ReactNode];
+    -    }
+    -    return [];
+    +  const props: unknown = el.props;
+    +  if (props && typeof props === "object" && "children" in props) {
+    +    const kids: unknown = props.children;
+    +    return Array.isArray(kids) ? (kids as ReactNode[]) : [kids as ReactNode];
+       }
+    +  return [];
+    +}
+     
+    -  function collectButtons(node: ReactNode, out: ReactElement[] = []): ReactElement[] {
+    -    if (Array.isArray(node)) {
+    -      for (const child of node) collectButtons(child, out);
+    -      return out;
+    -    }
+    -    if (!isElement(node)) return out;
+    -    if (node.type === "button") out.push(node);
+    -    collectButtons(childNodes(node), out);
+    +function collectButtons(node: ReactNode, out: ReactElement[] = []): ReactElement[] {
+    +  if (Array.isArray(node)) {
+    +    for (const child of node) collectButtons(child, out);
+         return out;
+       }
+    +  if (!isElement(node)) return out;
+    +  if (node.type === "button") out.push(node);
+    +  collectButtons(childNodes(node), out);
+    +  return out;
+    +}
+
+=== (c) onboarding props-fixture divergence map ===
+--- apps/desktop/src/onboarding.test.tsx:44 ---
+--- apps/desktop/src/onboard-feel.test.tsx:51 ---
+--- apps/desktop/src/a11y.test.tsx:106 ---
+--- a11y vs onboarding (first 40 lines from selectedPack) ---
+--- onboarding.test
++++ onboard-feel
+@@ -23,18 +23,18 @@
+   return renderToStaticMarkup(<Onboarding {...base} {...overrides} />);
+ }
+ 
+-// vitest runs in node here — this suite has no DOM (see the App.test.tsx
+-// header). So a "click" is the onClick prop on the element tree the
+-// component produced, which is exactly what a browser click would invoke.
+-// The other assertions keep inspecting the rendered markup as before.
+-function tree(overrides: Partial<OnboardingProps>): ReactElement {
+-  // `Onboarding` is presentational and hook-free, so calling it returns the
+-  // element tree a render would produce — which is what the walk below needs.
+-  // Rendering `<Onboarding …/>` instead would yield one opaque element whose
+-  // props carry no children, and the walk would see nothing.
+-  return Onboarding({ ...base, ...overrides });
+-}
++// ---------------------------------------------------------------- stepper
+ 
+-function childNodes(el: ReactElement): ReactNode[] {
+-  const props: unknown = el.props;
+-  if (props && typeof props === "object" && "children" in props) {
++describe("FEEL-ONBOARD-001 stepper done-state (mock: drawn check 300ms, connector fill 250ms, ring 150ms)", () => {
++  it("the completed circle fills ok and suppresses the number", () => {
++    const body = ruleBody(".stepper li.stepper-done::before");
++    expect(body).toContain("background: var(--ok)");
++    expect(body).toContain("border-color: var(--ok-ink)");
++    expect(body).toContain("color: transparent");
++  });
++
++  it("the check draws along its stroke over --dur-slow (300ms, mock legend)", () => {
++    const path = ruleBody(".step-check path");
++    expect(path).toContain("stroke-dasharray");
++    expect(path).toContain("animation: check-draw var(--dur-slow) var(--ease-out)");
++    expect(keyframes("check-draw")).toContain("stroke-dashoffset");
+--- c block first 45 lines ---
+  selectedPack: null,
+  installed: [],
+  profileName: "",
+  onProfileName: () => {},
+  onCreateProfile: () => {},
+  onSelectPack: () => {},
+  onInstall: () => {},
+  onUpdatePack: () => {},
+  onLocatePack: () => {},
+  onSkipPack: () => {},
+  onEnableMic: () => {},
+  onSkipMic: () => {},
+  onInstallSpeech: () => {},
+  onSkipSpeech: () => {},
+  onStartSpeech: () => {},
+  speechComponents: [
+    {
+      id: "tiny",
+      name: "Listening (speech recognition, tiny)",
+      installed: false,
+      installable: true,
+      size_bytes: 77_691_713,
+      role: "recognition",
+    },
+    {
+      id: "asr",
+      name: "Listening (speech recognition, sherpa)",
+      installed: true,
+      installable: true,
+      size_bytes: 43_000_000,
+      role: "recognition",
+    },
+  ],
+  onContinue: () => {},
+  onResume: () => {},
+  onCreateNew: () => {},
+};
+
+/** Every rendered route surface, in one place for the semantic sweep. */
+const surfaces: Record<string, string> = {
+
+=== (d) cycle edges ===
+apps/desktop/src/home.tsx -> ./empty-state
+apps/desktop/src/home.tsx -> ./goal-map
+apps/desktop/src/home.tsx -> ./path-view
+apps/desktop/src/home.tsx -> ./goal-map
+apps/desktop/src/home.tsx -> ./goal-map
+apps/desktop/src/home.tsx -> ./path-view
+apps/desktop/src/home.tsx -> ./path-view
+   names from ./empty-state : EmptyState
+   names from ./goal-map : bandHeader, STATE_LABELS, type GoalCard
+   names from ./path-view : offerLabel, PathView, type CapstoneResult, type NextOffer, type UnitPathNode
+apps/desktop/src/goal-map.tsx -> ./dim-progress
+apps/desktop/src/goal-map.tsx -> ./home
+   names from ./dim-progress : DimProgress
+   names from ./home : modalityLabel
+apps/desktop/src/path-view.tsx -> ./goal-map
+   names from ./goal-map : BAND_HEADERS, bandHeader
