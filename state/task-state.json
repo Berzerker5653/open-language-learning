@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "UX-WIREID-SPEECH-MODEL-PROSE-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6129,12 +6129,20 @@
       ]
     },
     "UX-WIREID-SPEECH-MODEL-PROSE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "opened 2026-12-23 (board t_0760cf89, parent review REVIEW-UX-WIREID-PACK-BANNERS-001 t_707173ed). Premise measured at base a88233cb: settings.tsx speechReadiness() renders the raw model id in BOTH status branches (installed 'is already on this device' and selected 'is selected but not on this device yet') while the four sibling sites use SPEECH_MODEL_LABELS[m.id] ?? m.id; near-misses banked non-learner-prose (installingModelId and recommended_model are comparisons, select/option value attributes are plumbing, alignerLine renders no model id). Map-coverage measurement: catalog.json ships a 4th model org.openlanguage.speech.sherpa-whisper-tiny missing from the map - the siblings already leak the raw id for it - so the map gains that entry too. Decision banked before code: inline SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id in both branches (map stays single source of truth; short-name split rejected - forks label logic), ?? doctrine preserved for future unknown ids. settings.test.tsx:316 is the only superseded pin in the whole tree; re-pin to the mapped label + scoped raw-id-sentence absence in the code commit, extend the :290 tail-only pin with the mapped head, zero coverage deleted.",
+      "notes": "closed 2026-12-23 (board t_0760cf89, parent review REVIEW-UX-WIREID-PACK-BANNERS-001 t_707173ed). Ceremony 70c60f41, code b66ccac6 (exactly the two lane files). Both speechReadiness status branches now render SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id (map stays single source of truth, ?? raw-id doctrine kept for unknown ids). Map extended for org.openlanguage.speech.sherpa-whisper-tiny - measured missing from the map while catalog.json ships it, so the four mapped siblings already leaked the raw id for it too. Near-miss sweep banked in gates.log (installingModelId and recommended_model comparisons; option value attributes plumbing; alignerLine renders no id; speech-readiness.tsx unrelated). Whole-test-tree sweep: exactly one superseded pin (settings.test.tsx:316), re-pinned in the code commit to mapped label + scoped raw-id-sentence absence (whole-doc absence impossible - fixture id legitimately rides option values); the tail-only :290 pin gained the mapped head. Zero it() blocks added or deleted. RED proof: pre-fix tree (sha-guarded swap, sole running worker) exactly the 2 re-wired pins FAIL carrying the raw sentences; green at code tree. Battery green: tsc 0; vitest full 88 files/785 tests 0 (baseline 785 unchanged); eslint --max-warnings 0 0; prettier 0; audit_learner_copy 0 findings; label bytes machine-verified NFC-stable map-vs-pin equality.",
       "evidence": [
-        "state/notes/UX-WIREID-SPEECH-MODEL-PROSE-001.md"
+        "state/notes/UX-WIREID-SPEECH-MODEL-PROSE-001.md",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/gates.log",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/red-proof.log",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/green-filter.log",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/vitest-full.log",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/tsc.log",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/lint-fmt.log",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/audit-learner-copy.log",
+        "state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/validate-ledger-open.log"
       ]
     }
   },

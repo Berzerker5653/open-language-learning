@@ -1,0 +1,10 @@
+== npx eslint src/settings.tsx src/settings.test.tsx --max-warnings 0 ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/settings.tsx src/settings.test.tsx --max-warnings 0
+EXIT=0
+== npx prettier --check src/settings.tsx src/settings.test.tsx ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/settings.tsx src/settings.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0

@@ -1,0 +1,12 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/settings.test.tsx -t I03
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 24 skipped (26)
+   Start at  08:30:47
+   Duration  189ms (transform 64%, import 24%, tests 9%, worker 2%)
+
+VITEST_EXIT=0
