@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "REVIEW-UX-MYWORDS-METER-DAY0-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6158,13 +6158,14 @@
       ]
     },
     "REVIEW-UX-MYWORDS-METER-DAY0-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "IN_PROGRESS 2026-12-23 reviewer run (board t_377a8655). Two-axis Pocock review pairing of UX-MYWORDS-METER-DAY0-001 (lane board t_2a3d7a65; card-first 793ff6d5, ledger flip c00725a9, code 696229e4, close a1d7a762, base fb4effcd) - discharges the oldest carried review-debt item. Reviewer method differs from the lane's markup prints: symbolic evaluation of the meter derivation extracted from home.tsx source over the count domain, tag-stripped learner-visible text asserted by exact equality, full-document byte equality of render(0) vs render(null) for the same-abstain-path claim, per-clause probe at zero with facts; red proof re-run in a --detach worktree. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "DONE 2026-12-23 reviewer run (board t_377a8655; ledger-open aaf1df69, evidence f1d8f82d). Two-axis Pocock review of UX-MYWORDS-METER-DAY0-001 (lane t_2a3d7a65; card-first 793ff6d5, ledger flip c00725a9, code 696229e4, close a1d7a762, base fb4effcd): APPROVED both axes - 0 blocking defects, 0 FIX cards, 3 OBS (redundant != null conjunct after > 0; the computed-text expression is not itself zero-guarded though the single derivation makes 0 unreachable; no journey drives the meter - component tests pin the surface). Oldest carried review-debt item DISCHARGED. SPEC: premise re-derived by methods different from the lane's - symbolic evaluation of the derivation extracted from base home.tsx over the count domain (0 -> 0 at base, the loose != null admits zero; 0 -> null at the tip), the base JSX block banked verbatim (hardcoded plural, no \"form\" token, no === 1), tag-stripped learner-visible text by exact equality (\"My Words 0 forms confirmed\" / \"1 forms confirmed\"), and WHOLE-DOCUMENT byte equality render(0) === render(null) (547 = 547) proving zero takes the pending read's exact abstain path; per-clause holds (at zero with facts the day clause and today-status render while the span is null); WARM-MOMENTS-001 (home.tsx:397-400) and TODAY-SLIM-001 (home.tsx:312-313 + the pinned Worlds-absence at home.test.tsx:1076-1086) precedents read, cited and confirmed; RE-PIN PROVEN from the code commit's deleted-assertion set (exactly 1 deleted line - the defect's own string - replaced in place, 0 it() blocks removed, base carried no zero coverage at all); red proof re-run in a --detach worktree at 696229e4 with base home.tsx: 3 failed | 40 passed (43), failing set name-for-name identical; no out-of-scope addition. STANDARDS: card-first 10:23:46 < code 10:26:47, code/ledger separation, optional_tasks pairing, KANBAN row, evidence paths exist, zero foreign ledger lines swallowed; reviewer battery at the reviewed tip with full un-piped logs - tsc 0, vitest 88 files/785 tests 0 (exact match), eslint --max-warnings 0 0, prettier 0, audit_learner_copy 0 findings, validate_handoff 0 at the close commit and at HEAD; whole test+journey tree swept, no live pin asserts the defective strings; reviewed files byte-identical 696229e4->HEAD (blobs 6511bca0/4886f6de). Reviewer-run errors self-reported in method-and-env.log (a whitespace-sensitive extractor caused 2 false-red probe tests; one accidental base-mode run against tip bytes reddened 5/5 - banked as a non-vacuity control). Reviewer fixed nothing.",
       "evidence": [
         "state/evidence/REVIEW-UX-MYWORDS-METER-DAY0-001/verdicts.md",
-        "state/evidence/REVIEW-UX-MYWORDS-METER-DAY0-001/review-record.jsonl"
+        "state/evidence/REVIEW-UX-MYWORDS-METER-DAY0-001/review-record.jsonl",
+        "state/evidence/REVIEW-UX-MYWORDS-METER-DAY0-001/summary.txt"
       ]
     }
   },
