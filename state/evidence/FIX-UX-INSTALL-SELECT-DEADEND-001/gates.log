@@ -1,0 +1,80 @@
+# gates.log — FIX-UX-INSTALL-SELECT-DEADEND-001
+
+All logs in this directory are full un-piped captures. Commit trail:
+sweep-archive `39d64595` -> card-first ceremony `43b909b6` -> code+test
+`c7387f18`.
+
+## Environment incident (pre-work, disclosed)
+
+The first ~1.5h of this run executed against a phantom view of the repo — a
+foreign checkout whose origin was `Grimmerium/openlanguage-trainer` (a repo
+this run could neither read via API nor find in this object database). None of
+that window's commits (a `74c803e4`-era evidence commit, a `404c0070`-era
+docs(plan) HEAD) exist in the real repo (`Berzerker5653/open-language-learning`,
+base `37a5cc14`); everything below was redone cleanly there. Whether the
+phantom remote exists or should exist is an open owner question; nothing here
+touches it.
+
+## Premise measurement (not assumed)
+
+Re-derived at base `37a5cc14`/`39d64595` — see the notes contract for exact
+lines: `onboarding.tsx:227-228` (canContinue), `:552` (Install onClick, no
+selection), `:625-641` (notice + disabled Continue);
+`app/onboarding-slice.ts:244` `install(id)` never selects, `:282-293`
+`locatePackOnboarding` does (the repo's own "mark Installed AND select" rule).
+Live-app shape banked upstream in the sweep archive:
+`state/evidence/UX-ADVERSARIAL-2026-12-22/sweep/probe1920/probe-continue-after-install-only.json`.
+
+## Red proof (pre-fix code, before the fix patch)
+
+`red-proof.log` — `npx vitest run src/journeys/install-select.journey.tsx` at
+base (exit 1): 2 failed / 2. Both new pins fail on the interactive-element
+assertions, defect shape verbatim from the log:
+
+- `unlocks Continue from the Install click alone — no radio discovery` fails
+  at `expect(jaInput.checked).toBe(true)` (AssertionError: expected false to
+  be true) — the row reached "Installed" (the earlier asserts, including
+  `install_pack { packId: JA }` and the disabled Installed button, passed),
+  but the install never selected the pack, so Continue stayed disabled.
+- `applies the same rule when the Install click re-checks...` fails at the
+  same checked assertion (line 93) — the dup-install branch flipped the row
+  to Installed without selecting.
+
+## Base measurement (detached worktree at `37a5cc14`)
+
+`vitest-base.log` — full `npx vitest run`: **88 files / 785 tests passed,
+exit 0** (measured in `git worktree add --detach 37a5cc14` with the main
+tree's `node_modules` symlinked; the worktree was removed after).
+
+## Green at the code tree (`c7387f18`)
+
+- `green-journey.log` — `npx vitest run` over the new journey + the three
+  pre-existing drivers of this surface (`dup-install`, `first-run`,
+  `onboarding.test`): **4 files / 30 tests passed, exit 0**. No existing
+  assertion changed: the whole test/journey tree was swept for the
+  picker/install shape and the pre-existing drivers stay green untouched
+  (first-run selects the radio explicitly — compatible; dup-install asserts
+  no selection state — unchanged, and the new early-return select matches its
+  contract).
+- `vitest-full.log` — full `npx vitest run` in apps/desktop:
+  **89 files / 787 tests passed, exit 0**. Base 88/785 -> 89/787 = exactly
+  the one new journey file and its two tests; zero tests lost.
+- `tsc.log` — `npx tsc --noEmit`: exit 0.
+- `eslint.log` — `npx eslint . --max-warnings 0`: exit 0.
+- `prettier.log` — `npx prettier --check` on both touched files: exit 0.
+- `audit-learner-copy.log` — `python3 tools/audit_learner_copy.py`:
+  exit 0, 0 findings (v1.7.0, 76 source files / 1872 pack files scanned).
+- `validate-ledger-close.log` —
+  `python3 tools/validate_handoff.py --require-explicit-ledger-records`:
+  exit 0, HANDOFF VALIDATION PASSED (14754 data files checked; the
+  STORY-LISTEN-001 WARN is pre-existing at base).
+
+## Scope honesty
+
+Product code only (`apps/desktop/src/app/onboarding-slice.ts`,
+`apps/desktop/src/journeys/install-select.journey.tsx`) — no harness/config/
+tooling changed, so per the SIM rule this card appends nothing to
+~/.hermes/sim/lts.md. The owner-gated sweep asks (pack vs language/course
+wording, profile-name input cap/truncation) were left untouched. The earlier
+side plan of adding a CDP capture harness was dropped to keep the lane inside
+budget — the journey red/green proof carries the acceptance instead.
