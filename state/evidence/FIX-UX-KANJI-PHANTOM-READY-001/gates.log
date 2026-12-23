@@ -1,0 +1,451 @@
+# FIX-UX-KANJI-PHANTOM-READY-001 — LANE gate log
+#
+# Run 1 (2026-12-23, timed out at the iteration budget) banked the before-census
+# and the ceremony (b2a580cc). Run 2 (this file, 2026-12-23) finished the fix,
+# re-captured the red proof at the final test shape, and ran the lane battery.
+#
+# Base for the change: d95c618f (sibling FIX-UX-INSTALL-SELECT-DEADEND-001
+# already merged). Ceremony commit: b2a580cc. Red proof ran in a detached
+# worktree at b2a580cc with the FINAL post-fix test files copied in, so the red
+# arms are the shipped arms, not an earlier draft.
+#
+# Raw gate logs below are verbatim, un-piped captures (each header carries its
+# own timestamp and exit code). Full-suite transforms/hints are part of the
+# capture and left in.
+
+## Before/after census — sites that read an availability flag before it resolves
+
+Before (raw output in before-census.log, analysis in state/notes/
+FIX-UX-KANJI-PHANTOM-READY-001.md):
+
+FIXED (2 sites, one fact, one shape):
+1. apps/desktop/src/App.tsx — optimistic `useState(true)`, the probe effect
+   re-armed `true` at the start of every [inv, profileId, selectedPack] pass,
+   and its catch mapped a FAILED probe to `true`. Now `useState<boolean | null>(null)`:
+   each pass re-arms UNKNOWN, a refusal lands `false`. The CALL contract is
+   untouched (still exactly one kanji_available per profile/pack change) —
+   journeys/idle-stability.journey.tsx (1 after boot, 1 after idle/typing) and
+   journeys/language-switch.journey.tsx (2 then 3, per-profile args) stayed
+   green and unmodified.
+2. apps/desktop/src/hub.tsx — `kanjiAvailable = true` default + filter
+   `m.id !== "kanji" || kanjiAvailable` read "no answer" as "offered". Now the
+   default is `null` and the filter is `kanjiAvailable === true`.
+
+EXCLUDED BY MEASUREMENT (each already renders unknown as not-offered):
+- App.tsx installedUnknown / packsUnknown / packsPending — hub's empty-state
+  gate requires `activeIds.length === 0 && !packsUnknown && !packsPending`
+  (HOME-FLASH-001); no pack-absent claim while a read is in flight.
+- apps/desktop/src/app/serve-probe.ts serveMicNamesAvailable (boolean | null)
+  + primitives.ts serveDegradedBadge — null and a failed read both render NO badge.
+- App.tsx wordAudioAvailable — derived from already-loaded data; null word or
+  null url renders no audio control (reading.tsx).
+- App.tsx buildIdentity (null -> {version:"unknown"} on failure) — the About
+  panel prints the literal word "unknown"; nothing is advertised.
+- App.tsx memoryStats / alignerStatus / claims — withhold themselves when unknown.
+- App.tsx micEnabled — a persisted learner setting, not a capability probe.
+- apps/desktop/src/app/explain-wiring.ts errorMessage(e) in the unavailable
+  branch — renders a SETTLED failure, not a flag before it resolves; copy policy
+  is pinned (App.test.tsx pins explainPackAbsence("pack not installed") ===
+  "pack not installed"), so out of scope.
+
+After (measured, this run):
+- The two fixed sites are pinned by the new journey + hub.test.tsx pin (see the
+  green capture). Nothing else in the census changed, and the full suite is
+  green, so no excluded site regressed.
+- Premise 2 (raw 422 riding into the learner audio notice) did NOT reproduce at
+  the rendered level at this base (before-census.log: boot census
+  kanji_available=1 pronunciation_demo=0; a forced engine-token rejection
+  renders no notice element and the designed empty state; neither raw token
+  appears in any rendered element). What DID reproduce — a doomed pack-scoped
+  pronunciation_demo for a pack the installed records do not report — is now
+  gated by the derived `selectedPackInstalled`, pinned by two arms (the doomed
+  read never fires; a reported pack still gets exactly one read and its real
+  contrast).
+- Untouched invariants honoured: apps/desktop/src/app/primitives.ts exact-token
+  mapper unmodified; the FIX-ERROR-TEXT-HOME-002 F-1 strip order unmodified;
+  FIX-WIREID-ENGINE-ERROR-PROSE-001's engine-side convergence (6f546de6) not
+  redone or moved. No Rust touched.
+
+## Test-tree sweep and re-pins (acceptance 4)
+
+`grep -rn "kanji_available|kanjiAvailable"` and
+`grep -rn "pronunciation_demo|pronDemo"` over apps/desktop/src + packages:
+- journeys/idle-stability.journey.tsx (counts 1) and
+  journeys/language-switch.journey.tsx (counts 2/3 + per-profile args): the
+  call contract is deliberately unchanged — both files left byte-identical, both green.
+- journeys/kanji-decomp.journey.tsx, journeys/drill-dots.journey.tsx,
+  journeys/pack-install.journey.tsx click the Kanji card. Measured: all three
+  pass WITHOUT edits on the post-fix tree (they already settle between clicks,
+  so the capability answer has landed before the click). No re-pin was needed;
+  the run 1 hypothesis that kanji-decomp would need one did not reproduce.
+- SUPERSEDED PIN, re-pinned in the same commit: session-chrome.test.tsx
+  "every mode card carries a graded/formative badge" rendered PracticeHub with
+  the component's old `kanjiAvailable = true` default to get all ten modes on
+  screen; unknown is no longer an offer, so the yes is now stated explicitly.
+  The assertion itself is unchanged (badges === HUB_MODES.length) — same
+  strength, and hub.test.tsx now additionally pins that the unknown render
+  still badges every card it DOES offer (yes-count minus the one withheld card).
+- Harness addition (test infra, additive only): `holdUntil` + `releaseHeld` on
+  the fake engine. The in-flight arms used `delayOnce`, whose fixed 40 ms timer
+  was outrun by the full suite under load — measured: the arm flaked RED on an
+  otherwise fully green tree. A held read makes the window deterministic
+  instead of load-dependent; the assertion is unchanged.
+
+## Red proof (final test shape against pre-fix code)
+
+Command (detached worktree at b2a580cc = pre-fix code, post-fix test files copied in):
+    cd <worktree>/apps/desktop && npx vitest run src/journeys/kanji-availability.journey.tsx src/hub.test.tsx
+5 arms RED (4 journey + 1 hub pin); the two positive-control arms (card appears
+after a yes; a reported pack still gets its contrast read) PASS at both sides,
+which is what makes the red arms a measurement and not a blackout.
+Full capture: red-proof.log beside this file.
+
+Red-capture notes (same run):
+- The worktree carries b2a580cc PRODUCT code with the FINAL test files copied in
+  (journey, hub.test.tsx, harness.tsx including the new hold lever, and
+  session-chrome.test.tsx), so the red arms are exactly the shipped arms.
+- session-chrome.test.tsx PASSES at pre-fix with its re-pinned explicit
+  `kanjiAvailable` render (all ten modes, badges === HUB_MODES.length) — the
+  re-pin is compatible with both contracts, which is what keeps it a
+  re-expression of the same invariant rather than a loosening.
+- The two positive-control arms (Kanji appears after a yes; a reported pack
+  still gets exactly one contrast read and its real data) PASS at BOTH sides.
+
+## Green (post-fix tree)
+
+Targeted 8-file capture (new journey + hub + session-chrome + the four hub-mode
+journeys + the two call-count journeys), then the full suite.
+
+
+=== green targeted 8 files (verbose names) — post-fix ===
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/kanji-availability.journey.tsx src/hub.test.tsx src/session-chrome.test.tsx src/journeys/idle-stability.journey.tsx src/journeys/language-switch.journey.tsx src/journeys/kanji-decomp.journey.tsx src/journeys/drill-dots.journey.tsx src/journeys/pack-install.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ✓ |node| src/hub.test.tsx > PracticeHub > describes Speaking as read-aloud recognition, never as listening and typing 8ms
+ ✓ |node| src/hub.test.tsx > PracticeHub > describes Writing as the check it actually runs 1ms
+ ✓ |node| src/hub.test.tsx > PracticeHub > offers Kanji only when the active pack has kanji to drill 1ms
+ ✓ |node| src/hub.test.tsx > PracticeHub > offers no Kanji card while the capability answer is unknown (FIX-UX-KANJI-PHANTOM-READY-001) 4ms
+ ✓ |node| src/hub.test.tsx > PracticeHub > names both versions when the catalogue lists a different one, and offers review 2ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > prices the WHOLE queue at session start, so the header opens with a real estimate 9ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > drops completed items as the session advances, keeping the open one priced 1ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > derives to zero for an unpriced queue and the chrome then prints no time, never '0 min left' 1ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > floors a short positive remainder at ~1 minute rather than 0 1ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > shows a progressbar with the true done/total and the n-of-N step 1ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > prints no time figure at all when the engine has no estimate 1ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > marks a paused session as paused and parks the counter at N of N 1ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > never carries XP, streak, or reward language (ADR-0002) 0ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > remainingTimeLabel rounds up to at least one honest minute 0ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > the end card states activities done, measured time, and forms surfaced 2ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > a sub-minute session says under a minute, and no time renders when unknown 1ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > states no plan-priced review line or review count (TODAY-SLIM-001 retired the strip) 0ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > summarizeForms caps the list honestly instead of silently truncating 0ms
+ ✓ |node| src/session-chrome.test.tsx > PracticeHub graded/formative badges (U3) > every mode card carries a graded/formative badge, not prose only 2ms
+ ✓ |node| src/session-chrome.test.tsx > PracticeHub graded/formative badges (U3) > formative modes are badged formative 3ms
+ ✓ |node| src/session-chrome.test.tsx > PracticeHub graded/formative badges (U3) > no formative card promises a score or grade in its own copy 2ms
+ ✓ |node| src/session-chrome.test.tsx > review grade buttons with FSRS interval preview (U6) > each grade button prints the scheduler's predicted next interval 4ms
+ ✓ |node| src/session-chrome.test.tsx > review grade buttons with FSRS interval preview (U6) > buttons stay plain when no prediction is available 1ms
+ ✓ |node| src/session-chrome.test.tsx > review grade buttons with FSRS interval preview (U6) > previewIntervalLabel picks an honest unit and never a bare number 0ms
+ ✓ |node| src/session-chrome.test.tsx > drill context replay (VOCAB-BUILDER-001) > a lookup-mined word replays its context sentence after reveal 1ms
+ ✓ |node| src/session-chrome.test.tsx > drill context replay (VOCAB-BUILDER-001) > a manually mined word states no context it does not have 1ms
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ |dom| src/journeys/drill-dots.journey.tsx > kanji drill shows per-stage step dots (FEEL-DRILL-001) > renders stage dots and advances them meaning -> reading 195ms
+ ✓ |dom| src/journeys/pack-install.journey.tsx > pack install (journey b) > turns an honest refusal into a graded writing target and character cards 206ms
+ ✓ |dom| src/journeys/kanji-decomp.journey.tsx > the kanji drill states the rule behind each element list > frames an element list as a decomposition that may nest 125ms
+ ✓ |dom| src/journeys/kanji-decomp.journey.tsx > the kanji drill states the rule behind each element list > suppresses a list that only repeats the character, with a reason 59ms
+ ✓ |dom| src/journeys/kanji-decomp.journey.tsx > the kanji drill states the rule behind each element list > suppresses a list of writing strokes, with a reason 42ms
+ ✓ |dom| src/journeys/language-switch.journey.tsx > a language change refreshes the learner context (U02) > opens a Russian task, switches to Japanese mid-task, switches back 285ms
+ ✓ |dom| src/journeys/language-switch.journey.tsx > a language change refreshes the learner context (U02) > a running session does not survive the language switch (sweep finding 15) 98ms
+ ✓ |dom| src/journeys/idle-stability.journey.tsx > idle time and interaction issue no repeated native reads (U01) > settles after bootstrap instead of looping the bridge 446ms
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes 464ms
+ ✓ |dom| src/journeys/language-switch.journey.tsx > a language change refreshes the learner context (U02) > an in-flight budget change cannot strand the new pack on the old plan (sweep finding 22) 242ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer 398ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI 397ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > does not aim the phonology contrast read at a pack the installed records do not report 1117ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > still reads the contrast for a pack the device does report (the guard is not a blackout) 1117ms
+
+ Test Files  8 passed (8)
+      Tests  40 passed (40)
+   Start at  16:25:18
+   Duration  4.42s (tests 50%, transform 29%, environment 12%, import 8%)
+
+
+=== RED proof worktree log summary (full bytes banked beside this file as red-proof.log) ===
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/kanji-availability.journey.tsx src/hub.test.tsx src/session-chrome.test.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/kanji-red-wt2/apps/desktop
+
+ ❯ |node| src/hub.test.tsx (5 tests | 1 failed) 26ms
+   ❯ PracticeHub (5)
+     × offers no Kanji card while the capability answer is unknown (FIX-UX-KANJI-PHANTOM-READY-001) 11ms
+ ❯ |dom| src/journeys/kanji-availability.journey.tsx (5 tests | 4 failed) 2726ms
+   ❯ the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) (5)
+     × offers no Kanji card while the capability answer is in flight, and offers it after a yes 86ms
+     × never advertises the drill to a pack that has no kanji, in flight or after the answer 41ms
+     × treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI 387ms
+     × does not aim the phonology contrast read at a pack the installed records do not report 1106ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:91:33
+     89|     // Unknown is not a yes: the drill this pack CAN run is simply not…
+     90|     // yet. Pre-fix this window advertised it optimistically.
+     91|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+     92|
+     93|     engine.releaseHeld("kanji_available");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:110:33
+    108|
+    109|     // The sweep's exact learner: a Russian pack, the probe still runn…
+    110|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+    111|
+    112|     engine.releaseHeld("kanji_available");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:139:33
+    137|     // Pre-fix the catch answered failure with `true`, so this was a P…
+    138|     // phantom rather than a flash.
+    139|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+    140|     // And the refusal stays engine vocabulary: no rendered element ca…
+    141|     for (const token of ENGINE_TOKENS) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > does not aim the phonology contrast read at a pack the installed records do not report
+AssertionError: expected [ { cmd: 'pronunciation_demo', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "args": {
++       "packId": "org.openlanguage.ja-jp.reference",
++     },
++     "cmd": "pronunciation_demo",
++   },
++ ]
+
+ ❯ src/journeys/kanji-availability.journey.tsx:172:23
+    170|     const demoCalls = engine.appCalls().filter((c) => c.cmd === "pronu…
+    171|     // Pre-fix this was a doomed request the engine answered 422.
+    172|     expect(demoCalls).toEqual([]);
+       |                       ^
+    173|     // And no contrast panel is pretended for a pack the device does n…
+    174|     expect(document.querySelector('[aria-label="Pronunciation practice…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |node| src/hub.test.tsx > PracticeHub > offers no Kanji card while the capability answer is unknown (FIX-UX-KANJI-PHANTOM-READY-001)
+AssertionError: expected '<section aria-label="Practice modes">…' not to contain '>Kanji<'
+
+Expected: ">Kanji<"
+Received: "<section aria-label="Practice modes"><h1>Practice</h1><p class="empty">The guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.</p><ul class="pack-list"><li><button type="button" class="btn">Pronunciation</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Hear the difference between similar words; guided feedback on your attempts.</span></li><li><button type="button" class="btn">Speaking</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Read a sentence aloud and see what the local model heard. Guided: nothing is graded.</span></li><li><button type="button" class="btn">Free speaking</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Say the sentence aloud and see which words came through, word by word. Guided: nothing is graded.</span></li><li><button type="button" class="btn">Writing</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Write the answer the pack asks for; a miss shows the form it expected.</span></li><li><button type="button" class="btn">Free writing</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Use today&#x27;s words in your own sentences; a dictionary check shows coverage. Guided: nothing is graded.</span></li><li><button type="button" class="btn">Scenarios</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Guided conversations with support and recovery moves.</span></li><li><button type="button" class="btn">Shadowing</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Speak along with model audio. Formative: nothing is scored or saved.</span></li><li><button type="button" class="btn">Reading</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Stories matched to your level, with tap-to-look-up words. Formative.</span></li><li><button type="button" class="btn">Kanji</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Meaning and reading drills for kanji you have met.</span></li><li><button type="button" class="btn">Placement</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Optional low-stakes check of what you already know.</span></li></ul></section>"
+
+ ❯ src/hub.test.tsx:41:25
+     39|     const explicitNull = renderToStaticMarkup(<PracticeHub onOpen={ope…
+     40|     const yes = renderToStaticMarkup(<PracticeHub onOpen={open} kanjiA…
+     41|     expect(unknown).not.toContain(">Kanji<");
+       |                         ^
+     42|     expect(explicitNull).not.toContain(">Kanji<");
+     43|     expect(yes).toContain(">Kanji<");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 failed | 26 passed (31)
+   Start at  16:28:47
+   Duration  3.49s (tests 74%, transform 16%, environment 5%, import 5%)
+
+
+=== base full-suite totals captured by run 1 at b2a580cc WITH the new journey file (pre-fix code) ===
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ❯ |dom| src/journeys/kanji-availability.journey.tsx (5 tests | 3 failed) 2012ms
+   ❯ the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) (5)
+     × offers no Kanji card while the capability answer is in flight, and offers it after a yes 173ms
+     × treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI 315ms
+     × does not aim the phonology contrast read at a pack the installed records do not report 586ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:77:33
+     75|     // Unknown is not a yes: the drill this pack CAN run is simply not…
+     76|     // yet. Pre-fix this window advertised it optimistically.
+     77|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+     78|
+     79|     await afterDelay(app);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:123:33
+    121|     // Pre-fix the catch answered failure with `true`, so this was a P…
+    122|     // phantom rather than a flash.
+    123|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+    124|     // And the refusal stays engine vocabulary: no rendered element ca…
+    125|     for (const token of ENGINE_TOKENS) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > does not aim the phonology contrast read at a pack the installed records do not report
+AssertionError: expected [ { cmd: 'pronunciation_demo', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "args": {
++       "packId": "org.openlanguage.ja-jp.reference",
++     },
++     "cmd": "pronunciation_demo",
++   },
++ ]
+
+ ❯ src/journeys/kanji-availability.journey.tsx:154:23
+    152|     const demoCalls = engine.appCalls().filter((c) => c.cmd === "pronu…
+    153|     // Pre-fix this was a doomed request the engine answered 422.
+    154|     expect(demoCalls).toEqual([]);
+       |                       ^
+    155|     // And no contrast panel is pretended for a pack the device does n…
+    156|     expect(document.querySelector('[aria-label="Pronunciation practice…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 89 passed (90)
+      Tests  3 failed | 789 passed (792)
+   Start at  16:01:11
+   Duration  9.47s (tests 46%, transform 25%, environment 18%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 5.00s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+=== GATE npx tsc --noEmit (apps/desktop) ===
+### npx tsc --noEmit (apps/desktop) [2026-12-23T16:24:10-07:00]
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+EXIT=0
+
+=== GATE npx vitest run (full suite, apps/desktop) ===
+### npx vitest run (full suite, apps/desktop) [2026-12-23T16:24:11-07:00]
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  90 passed (90)
+      Tests  793 passed (793)
+   Start at  16:24:11
+   Duration  9.85s (tests 43%, transform 28%, environment 18%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 7.16s · 52% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+EXIT=0
+
+=== GATE npx eslint . --max-warnings 0 (repo root) ===
+### npx eslint . --max-warnings 0 (repo root) [2026-12-23T16:24:21-07:00]
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' . --max-warnings 0
+EXIT=0
+
+=== GATE npx prettier --check <touched files> ===
+### npx prettier --check touched files [2026-12-23T16:24:27-07:00]
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/App.tsx apps/desktop/src/hub.tsx apps/desktop/src/hub.test.tsx apps/desktop/src/session-chrome.test.tsx apps/desktop/src/journeys/harness.tsx apps/desktop/src/journeys/kanji-availability.journey.tsx
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0
+
+=== GATE python3 tools/audit_learner_copy.py ===
+### python3 tools/audit_learner_copy.py [2026-12-23T16:24:28-07:00]
+LEARNER COPY AUDIT v1.7.0: 76 source files scanned, 93 test files skipped, 1872 pack files scanned
+findings: 0
+EXIT=0
+
+## Deferred / honest limits
+- The Pronunciation empty state still says "The selected pack declares no
+  pronunciation contrasts yet" for a pack the device does not report. After the
+  fix that path is reached without the doomed 422, but the sentence is still
+  inaccurate for that case; correcting it means authoring new learner copy,
+  which this card does not touch. Recorded as out of scope in the notes contract.
+- No Rust touched, so no cargo legs (lane rule: package-scoped gates for the
+  touched packages only). Pure product code + test infra under apps/ — no SIM entry.

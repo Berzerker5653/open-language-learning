@@ -1,0 +1,73 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ❯ |dom| src/journeys/kanji-availability.journey.tsx (5 tests | 3 failed) 2012ms
+   ❯ the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) (5)
+     × offers no Kanji card while the capability answer is in flight, and offers it after a yes 173ms
+     × treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI 315ms
+     × does not aim the phonology contrast read at a pack the installed records do not report 586ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:77:33
+     75|     // Unknown is not a yes: the drill this pack CAN run is simply not…
+     76|     // yet. Pre-fix this window advertised it optimistically.
+     77|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+     78|
+     79|     await afterDelay(app);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:123:33
+    121|     // Pre-fix the catch answered failure with `true`, so this was a P…
+    122|     // phantom rather than a flash.
+    123|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+    124|     // And the refusal stays engine vocabulary: no rendered element ca…
+    125|     for (const token of ENGINE_TOKENS) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > does not aim the phonology contrast read at a pack the installed records do not report
+AssertionError: expected [ { cmd: 'pronunciation_demo', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "args": {
++       "packId": "org.openlanguage.ja-jp.reference",
++     },
++     "cmd": "pronunciation_demo",
++   },
++ ]
+
+ ❯ src/journeys/kanji-availability.journey.tsx:154:23
+    152|     const demoCalls = engine.appCalls().filter((c) => c.cmd === "pronu…
+    153|     // Pre-fix this was a doomed request the engine answered 422.
+    154|     expect(demoCalls).toEqual([]);
+       |                       ^
+    155|     // And no contrast panel is pretended for a pack the device does n…
+    156|     expect(document.querySelector('[aria-label="Pronunciation practice…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 89 passed (90)
+      Tests  3 failed | 789 passed (792)
+   Start at  16:01:11
+   Duration  9.47s (tests 46%, transform 25%, environment 18%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 5.00s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
