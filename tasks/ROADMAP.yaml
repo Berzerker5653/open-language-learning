@@ -6784,11 +6784,32 @@ tasks:
   - "the doctrine between verb-keyed derivation and surface-keyed adjudicated row content is decided and recorded, the lexeme-walk ban stays respected, derive --check stays green and the holdout machinery is untouched"
   - "one мочь verb row ru.lex.sup5.moch lands in the batch-1 shard with the Zalizniak verb line cited by number from the pinned c39322c table, paradigms through the chosen path, zero surface overlap with ru.lex.sci.smog"
   - "one piper drill clip baked and ASR-gated on the BOSGAME lane, media manifest exactly +1 line, census delta attributed to the мочь family exactly, the ru lane battery green with full un-piped logs, no version bump and no publish"
+- id: REVIEW-FIX-RU-LEX-MOCH-001
+  milestone: M12
+  priority: P3
+  required_for_desktop_1_0: false
+  title: "Two-axis review (Pocock) of FIX-RU-LEX-MOCH-001 - the moch verb/noun homograph adjudication lane (content 75c77c5c), doctrine shape plus the census-attribution proof focused"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-RU-LEX-MOCH-001.md
+  - state/evidence/FIX-RU-LEX-MOCH-001/gates.log
+  - state/notes/REVIEW-FIX-RU-LEX-MOCH-001.md
+  - state/evidence/REVIEW-FIX-RU-LEX-MOCH-001/verdicts.md
+  acceptance:
+  - "axis A (SPEC): the shipped ru.lex.sup5.moch row proven doctrine-(b) shape by measurement, not by reading the lane's prose - keyed by the preterit surface with a single 1.0 VERB,impf parse re-measured in the repo venv, the paradigm proven to be exactly the unchanged generator's lexeme closure, the generator and holdout files byte-untouched, and the refused headword-keyed alternative demonstrated as a counterfactual probe"
+  - "the census attribution claim recomputed by the reviewer at both trees (detached worktree at the content commit's parent and at HEAD) and shown to canonicalise to the banked before/after pair, with the entry-set delta proven to be exactly the moch-family surfaces and the counting convention stated before the delta is accepted"
+  - "the one piper clip checked for a real ladder verdict plus sha consistency between the on-disk wav, the media manifest row and the ladder report, and the zero-surface-overlap claim with ru.lex.sci.smog machine-recomputed"
+  - "out-of-scope additions checked from the full ceremony-to-tip diff - no version bump, no publish, no tag, no words.jsonl change - and the pack-data install-path leg (RU-SENTENCE-CLAIM-001 doctrine) confirmed present in the battery"
+  - "axis B (STANDARDS): repo conventions and the CODING_STANDARDS judgement list walked, ledger hygiene verified (exactly-one in_progress equals active_task at both ends of the lane, task-state evidence paths exist, ROADMAP optional_tasks pairing, KANBAN row), every completed-tense commit claim mapped to a banked gates.log or exits.tsv line, evidence immutability checked from the commit history of the lane evidence dir"
+  - "the non-ASCII trap byte-verified at codepoint level - lexicon reading stress mark against the vendored table position, and the key Cyrillic tokens in the ledger prose against on-disk bytes, never against the rendered view"
+  - "lane gates re-run AT THE TIP by the reviewer with full un-piped logs banked (the lane battery re-run byte-identical in its step commands), verdicts landed as verdicts.md plus review-record.jsonl, and found defects proposed as FIX cards - this review fixes zero product code and zero reviewed-lane ledger lines"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-RU-LEX-MOCH-001
   - FIX-RU-LEX-MOCH-001
   - FIX-REFACTOR-VALIDATE-EVIDENCE-001
   - REVIEW-FIX-RU-LEX-EST-SPLIT-001
