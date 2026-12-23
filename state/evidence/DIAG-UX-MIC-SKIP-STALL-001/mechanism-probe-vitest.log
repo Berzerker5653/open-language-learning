@@ -1,0 +1,11 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/diag-hold-probe.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:40:58
+   Duration  695ms (transform 49%, environment 22%, tests 16%, import 12%)
+

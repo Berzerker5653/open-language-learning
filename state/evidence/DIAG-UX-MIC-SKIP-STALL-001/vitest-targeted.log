@@ -1,0 +1,11 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/mic-skip-advance.journey.tsx src/journeys/diag-hold-probe.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  16:40:42
+   Duration  745ms (transform 48%, environment 21%, tests 19%, import 12%)
+

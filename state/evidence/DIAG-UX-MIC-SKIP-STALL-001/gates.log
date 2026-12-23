@@ -1,0 +1,70 @@
+DIAG-UX-MIC-SKIP-STALL-001 - lane gate log (LTS LANE tier, FE only; no Rust touched)
+Repo /home/hunter/game-dev/LTS, branch main, base at card open = a35a50a1 (FIX-UX-KANJI-PHANTOM-READY-001 ledger close).
+Every number below is copied by this script out of the banked log files in this directory; nothing here was typed from memory.
+
+== BASE totals, measured before the test tree was touched ==
+  cmd: cd apps/desktop && npx vitest run   (exit 0)
+ Test Files  90 passed (90)
+      Tests  793 passed (793)
+   Start at  16:38:11
+   Duration  10.40s (tests 38%, transform 38%, import 12%, environment 11%, worker 1%)
+
+== AFTER totals, with src/journeys/mic-skip-advance.journey.tsx added ==
+  cmd: cd apps/desktop && npx vitest run   (exit 0)
+ Test Files  91 passed (91)
+      Tests  795 passed (795)
+   Start at  16:43:50
+   Duration  10.26s (tests 41%, transform 30%, environment 18%, import 11%, worker 1%)
+  delta vs base: +1 test file, +2 tests, zero failures on either side.
+
+== Targeted run of the new journey (2 tests) ==
+  cmd: npx vitest run src/journeys/mic-skip-advance.journey.tsx src/journeys/diag-hold-probe.journey.tsx   (exit 0)
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  16:40:42
+   Duration  745ms (transform 48%, environment 21%, tests 19%, import 12%)
+
+== npx tsc --noEmit ==
+  exit 0; full output in tsc.log (the file holds the npm banner lines only - tsc printed no diagnostics).
+
+== npx eslint --max-warnings 0 src/journeys/mic-skip-advance.journey.tsx ==
+  exit 0; full output in eslint.log.
+
+== npx prettier --check src/journeys/mic-skip-advance.journey.tsx ==
+  exit 0: "All matched files use Prettier code style!"
+
+== python3 tools/audit_learner_copy.py ==
+  exit 0:
+    LEARNER COPY AUDIT v1.7.0: 76 source files scanned, 94 test files skipped, 1872 pack files scanned
+    findings: 0
+
+== NO cargo legs: this card touched no Rust, no pack data, no generated directory. ==
+== SIM: pure product code under apps/ plus ledger/evidence - no ~/.hermes/sim/lts.md entry. ==
+
+== MECHANISM PROBE + NON-VACUITY CONTROL (temporary file, deleted before the code commit) ==
+  file: src/journeys/diag-hold-probe.journey.tsx (run green, then rm; vitest run log banked as
+  mechanism-probe-vitest.log). vitest 5 suppresses console output of PASSING tests, so the probe
+  measured into mechanism-probe-bank.log with node:fs appendFileSync instead of console.error.
+  The fake engine held complete_onboarding open with the existing holdUntil/releaseHeld lever,
+  which models the one Skip-handler arm that can leave the learner on the mic step: a call that
+  never settles (the handler awaits it before setStep("done")).
+    HELD h1="Microphone (optional)" alert=null skipButtonPresent=true
+    RELEASED practiceH1="Hi Probe" wizardPresent=false
+  Read as: HELD - heading stays "Microphone (optional)", no [role=alert], the Skip button is still
+  present, so a never-answering engine call is indistinguishable from a dead button and shows no
+  message (this is the exact reported symptom, and it is the only arm that can produce it).
+  RELEASED - the same held click resolves and the Practice heading renders ("Hi Probe"), which is
+  the non-vacuity control: the committed journey's assertions do move when the app moves, so they
+  are not a test that can never fail.
+
+== SAFETY (the card's non-negotiable) ==
+  No app binary, Tauri window or serve process was LAUNCHED by this card, so the owner's real
+  profile store at $HOME/.local/share/openlang was never opened by anything in this run. The repro
+  runs are vitest journeys on the fake engine under happy-dom - that path resolves no store at all.
+  Measured at close (not asserted from memory):
+    ls -l --time-style=full-iso ~/.local/share/openlang/profiles.db
+      -rw-r--r-- 1 hunter hunter 262144 2026-12-17 19:55:55.687210645 -0700
+    - mtime predates this card by 6 days, so the store was not written.
+  Pre-existing, deliberately left running and untouched: the owner-facing lts-serve.service
+      PID 1104  STARTED Wed Dec 23 10:46:16 2026  /home/hunter/game-dev/LTS/target/debug/lts-serve 127.0.0.1:17631
+  It started ~6h before this card opened and is the owner's live app surface, not automation.

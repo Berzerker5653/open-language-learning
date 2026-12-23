@@ -110,3 +110,31 @@ contradict the summary line. Measured from `c1920-steps.json`,
 - A pack-not-installed rejection producing silence: that arm shows the banner.
 - The sweep's "junk name" attribution: the pass that reported the stall used the
   name Alex; the junk-named pass never clicked a mic-step Skip.
+
+## MEASURED OUTCOME (2026-12-23, run 1 — card closed not-reproducible)
+
+Nothing reproduced. The two sweep facts above held up under re-measurement, and
+the Skip path advanced on the first click in every shape driven here:
+
+- vitest journey, happy-dom, real buttons, fake engine —
+  `apps/desktop/src/journeys/mic-skip-advance.journey.tsx` (2 tests, code
+  `bd9b446e`): junk profile name (long, nested quotes, `<b>`, guillemets,
+  backslash, pipe, two emoji) → installed pack + Continue → mic step → Skip ×1
+  → Home (`complete_onboarding {profileId:"profile-1", packId:JA,
+  micEnabled:false}`); and the packs-step-Skipped shape → Skip ×1 → Home
+  (`packId: null`). Both assert an ANY-heading change, the button's own absence,
+  and a null `[role="alert"]`.
+- mechanism probe (temporary, deleted before the code commit) with
+  `holdUntil: ["complete_onboarding"]`: heading stayed "Microphone (optional)",
+  no alert, Skip button still present — the one silent arm, demonstrated — and
+  the same held click produced `Hi Probe` on release, which is the non-vacuity
+  control for the journey's assertions.
+- Gates: base 90 files / 793 tests 0 failed → after 91 files / 795 tests 0
+  failed (+1 file, +2 tests), tsc 0, eslint --max-warnings 0 0, prettier 0,
+  audit_learner_copy 0 findings. No Rust, no pack data, no SIM entry.
+
+Deliberately NOT shipped: a busy/disabled affordance on Skip, a timeout, or a
+retry message. None of them answers a witnessed failure; all of them need new
+learner copy, which this card authored none of. If the owner's next report names
+a store-lock or cold-disk context, that is the change to make, and this card's
+`close-note.md` names the repro path.
