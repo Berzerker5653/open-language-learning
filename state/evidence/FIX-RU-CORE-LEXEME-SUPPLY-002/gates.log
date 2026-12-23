@@ -1033,3 +1033,10 @@ FINAL LEDGER-TREE VALIDATE (after census-attribution + close records appended; t
 WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
 HANDOFF VALIDATION PASSED (14726 data files checked)
 validate exit 0
+
+CORRECTION (2026-12-23, same run): the close commit a608cf94 accidentally tracked 14 pre-trim wav copies under
+state/evidence/FIX-RU-CORE-LEXEME-SUPPLY-002/trim/orig/ - wavs are gitignored pack media by
+convention (the manifest row + sha256 is the git artifact). Removed in this correction commit;
+no rewrite of a608cf94 (shared-main rule). Redundancy proof: every trim report line measured
+before_ms == after_ms (0 ms trimmed) for the ruslan pass, so every shipped wav equals its
+render; the trim/orig copies were byte-redundant with on-disk gitignored media by construction.
