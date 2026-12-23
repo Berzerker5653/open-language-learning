@@ -206,7 +206,13 @@ describe("Home session summary card and dues budget (U3/U6)", () => {
 
 describe("PracticeHub graded/formative badges (U3)", () => {
   it("every mode card carries a graded/formative badge, not prose only", () => {
-    const html = renderToStaticMarkup(<PracticeHub onOpen={() => undefined} />);
+    // SUPERSEDED SHAPE (FIX-UX-KANJI-PHANTOM-READY-001): this render relied on
+    // PracticeHub's old `kanjiAvailable = true` default to put all ten modes on
+    // screen. Unknown is no longer an offer, so the yes is stated explicitly —
+    // the pin itself is unchanged and stays as strong: every card in the mode
+    // TABLE, kanji included, carries exactly one badge. The unknown case (nine
+    // cards, each still badged) is pinned in hub.test.tsx.
+    const html = renderToStaticMarkup(<PracticeHub onOpen={() => undefined} kanjiAvailable />);
     const badges = html.match(/data-grade-kind="(graded|formative)"/g) ?? [];
     // SPEAK-PRACTICE-001: the count used to be the literal 8 modes; it now
     // derives from the mode table so every card (including "Free speaking")

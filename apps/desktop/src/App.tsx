@@ -567,10 +567,14 @@ export function App() {
   // I03: the hub advertises the kanji drill only when the active pack has
   // character data. The answer comes from `kanji_available`, never from
   // `kanjiCards`: that list is loaded when the mode opens, so gating on it
-  // hides the card and makes the drill unreachable. Unknown counts as
-  // available — a failed capability read must not quietly delete a mode, and
-  // the mode screen itself reports the real error.
-  const [kanjiAvailable, setKanjiAvailable] = useState(true);
+  // hides the card and makes the drill unreachable.
+  // FIX-UX-KANJI-PHANTOM-READY-001: abstain-first, like the My Words meter on
+  // null and the WARM-MOMENTS-001 zero-days. `null` is NO ANSWER YET and renders
+  // as not-offered; a probe that refuses is likewise not a yes. The pre-fix
+  // optimistic `true` (and its failure arm that answered `true`) advertised a
+  // drill a Russian pack cannot serve - for the whole session when the read
+  // failed - which is what the 2026-12-22 sweep saw.
+  const [kanjiAvailable, setKanjiAvailable] = useState<boolean | null>(null);
 
   // APP-SPLIT-003N: the kanji drill handler bodies moved to
   // ./app/kanji-wiring (pure move, zero behavior change). App() keeps every
@@ -1255,13 +1259,18 @@ export function App() {
 
   // I03: ask the engine whether this profile's pack teaches characters, so the
   // hub can advertise the kanji drill before anything has been opened.
+  // FIX-UX-KANJI-PHANTOM-READY-001: the read makes the answer UNKNOWN again at
+  // the start of every pass and a refusal stays unknown-as-no - no answer is not
+  // a yes. The CALL contract is deliberately untouched (one call per profile/pack
+  // change), which is what journeys/idle-stability.journey.tsx and
+  // journeys/language-switch.journey.tsx pin.
   useEffect(() => {
     if (!inv || !profileId) return;
     let live = true;
-    setKanjiAvailable(true);
+    setKanjiAvailable(null);
     void inv("kanji_available", { profileId })
       .then((v) => live && setKanjiAvailable(Boolean(v)))
-      .catch(() => live && setKanjiAvailable(true));
+      .catch(() => live && setKanjiAvailable(false));
     return () => {
       live = false;
     };
@@ -1835,13 +1844,31 @@ export function App() {
     measure: string | null;
   }
   const [pronDemo, setPronDemo] = useState<PronDemo | null>(null);
+  // FIX-UX-KANJI-PHANTOM-READY-001: `installed` is the engine's own records - the
+  // same read the Settings panel and Home render - so the app never aims a
+  // pack-scoped read at a pack it cannot have on the device (pre-fix that read
+  // was sent anyway and the engine answered 422). A derived boolean, not the
+  // array, so the read does not re-fire on every install refresh;
+  // `installedUnknown` abstains while the read itself has failed.
+  const selectedPackInstalled =
+    selectedPack !== null &&
+    !installedUnknown &&
+    installed.some((record) => record.pack_id === selectedPack);
   useEffect(() => {
     const inv = detectInvoke();
     if (!inv) return;
     let live = true;
+    if (!selectedPackInstalled) {
+      // Nothing to read yet: no demo is pretended, and an old pack's demo does
+      // not linger while the device's contents are unknown.
+      setPronDemo(null);
+      return;
+    }
     // D7: with no active pack there is no phonology to read; the guard
     // refuses and the panel says why, instead of asking the engine for a
-    // default pack.
+    // default pack. `packRequest` still owns that refusal, so its `ok: false`
+    // arm below can only ever carry the honest `NO_ACTIVE_PACK` sentence -
+    // never an engine token (measured, see the card's gates.log census).
     void packRequest<PronDemo>(inv, selectedPack, "pronunciation_demo", {})
       .then((r) => {
         if (!live) return;
@@ -1857,7 +1884,7 @@ export function App() {
     return () => {
       live = false;
     };
-  }, [selectedPack]);
+  }, [selectedPack, selectedPackInstalled]);
 
   // APP-SPLIT-003F: the audio capture & scoring wiring slice (playBlobUrl,
   // the pronunciation/dictation/free-speaking handlers, the mic

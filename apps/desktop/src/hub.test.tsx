@@ -29,6 +29,31 @@ describe("PracticeHub", () => {
     expect(withoutKanji).toContain("Placement");
   });
 
+  it("offers no Kanji card while the capability answer is unknown (FIX-UX-KANJI-PHANTOM-READY-001)", () => {
+    // SUPERSEDED CONTRACT: this component's own `kanjiAvailable` default used to
+    // be `true`, so a caller that had not heard back yet advertised the drill.
+    // The default is now unknown and only an explicit yes offers it; the two
+    // explicit-value assertions above (kanjiAvailable / kanjiAvailable={false})
+    // are unchanged and still hold.
+    const unknown = renderToStaticMarkup(<PracticeHub onOpen={open} />);
+    const explicitNull = renderToStaticMarkup(<PracticeHub onOpen={open} kanjiAvailable={null} />);
+    const yes = renderToStaticMarkup(<PracticeHub onOpen={open} kanjiAvailable />);
+    expect(unknown).not.toContain(">Kanji<");
+    expect(explicitNull).not.toContain(">Kanji<");
+    expect(yes).toContain(">Kanji<");
+    // Unknown is not a blackout: everything else the pack can run stays offered.
+    expect(unknown).toContain("Scenarios");
+    expect(unknown).toContain("Placement");
+    // And withholding one card never loosens the U3 badge contract: every card
+    // still offered carries exactly one graded/formative badge, i.e. the
+    // yes-render's count minus the single withheld Kanji card.
+    const badges = (html: string) =>
+      html.match(/data-grade-kind="(graded|formative)"/g)?.length ?? 0;
+    expect(badges(yes)).toBeGreaterThan(badges(unknown));
+    expect(badges(unknown)).toBe(badges(yes) - 1);
+    expect(badges(explicitNull)).toBe(badges(yes) - 1);
+  });
+
   it("names both versions when the catalogue lists a different one, and offers review", () => {
     const html = renderToStaticMarkup(
       <PracticeHub

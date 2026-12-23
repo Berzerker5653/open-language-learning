@@ -1094,6 +1094,12 @@ type Scenario = {
    * once after: for journeys that race a write against a language
    * switch to pin generation-guard behavior. */
   delayOnce?: string[];
+  /** FIX-UX-KANJI-PHANTOM-READY-001: each listed command does NOT answer
+   * until the journey calls `releaseHeld`. `delayOnce`'s fixed 40 ms timer
+   * is outrunnable under full-suite load, so a journey that asserts what
+   * the UI shows while a read is in flight needs a window the machine
+   * cannot close on its own. */
+  holdUntil?: string[];
   /** FIX-ERR-SRS-LOOP-001-2: when set, the writing_submit fake attaches
    * this per-form review OFFER to a graded miss (mirrors
    * WritingGrade.offer). A review card then exists ONLY once the app
@@ -1198,6 +1204,9 @@ export class LearnerEngine {
   private readonly failedOnce = new Set<string>();
   private readonly delayOnceList: string[] = [];
   private readonly delayedOnce = new Set<string>();
+  private readonly holdList: string[] = [];
+  /** Queued resolvers for held commands, one entry per held call. */
+  private readonly held = new Map<string, (() => void)[]>();
   speechModel = "off";
   models: {
     id: string;
@@ -1224,6 +1233,7 @@ export class LearnerEngine {
   constructor(scenario: Scenario = {}) {
     this.failOnceList = scenario.failOnce ?? [];
     this.delayOnceList = scenario.delayOnce ?? [];
+    this.holdList = scenario.holdUntil ?? [];
     this.scenarioErrorOffer = scenario.errorOffer;
     if (scenario.errorOffer) {
       // The ledger row the verdict's offer points at — the fake's own id,
@@ -1287,7 +1297,27 @@ export class LearnerEngine {
       setTimeout(() => resolve(snapshot), 40);
       return promise;
     }
+    if (this.holdList.includes(cmd)) {
+      // FIX-UX-KANJI-PHANTOM-READY-001: the same dispatch-time snapshot
+      // semantics as `delayOnce`, but it waits for `releaseHeld` instead
+      // of a timer, so an in-flight assertion cannot be outrun by load.
+      const { promise, resolve } = Promise.withResolvers<unknown>();
+      const snapshot = this.answer(cmd, args);
+      const queue = this.held.get(cmd) ?? [];
+      queue.push(() => resolve(snapshot));
+      this.held.set(cmd, queue);
+      return promise;
+    }
     return Promise.resolve(this.answer(cmd, args));
+  }
+
+  /** Resolve held commands: the named one, or every held command when
+   * called with no argument (FIX-UX-KANJI-PHANTOM-READY-001). */
+  releaseHeld(cmd?: string): void {
+    for (const key of cmd === undefined ? [...this.held.keys()] : [cmd]) {
+      for (const release of this.held.get(key) ?? []) release();
+      this.held.delete(key);
+    }
   }
 
   addCallback(callback: (value: unknown) => void, _once = false): number {

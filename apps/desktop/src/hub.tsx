@@ -119,7 +119,7 @@ export const HUB_MODES: {
 
 export function PracticeHub({
   onOpen,
-  kanjiAvailable = true,
+  kanjiAvailable = null,
   updates = [],
   onOpenLanguagePacks,
   noPack = false,
@@ -129,8 +129,12 @@ export function PracticeHub({
    * I03: a mode is only advertised when the active pack can actually run it.
    * Kanji drills come from the pack's own orthography data, so a pack that
    * teaches no kanji must not offer the card at all.
+   * FIX-UX-KANJI-PHANTOM-READY-001: abstain-first - `null`/`undefined` means the
+   * engine has not answered (or refused), and that is NOT an offer. The default
+   * used to be `true`, which advertised a drill a Russian pack cannot serve for
+   * as long as the capability read took, and forever when it failed.
    */
-  kanjiAvailable?: boolean;
+  kanjiAvailable?: boolean | null;
   /// PACK-UPDATE-UX-001: installed packs the pack catalogue lists at a different
   /// version, from the same derivation App.tsx feeds Home and Settings. Empty
   /// means the app and the catalogue agree, and the hub stays silent.
@@ -156,7 +160,7 @@ export function PracticeHub({
       </section>
     );
   }
-  const modes = HUB_MODES.filter((m) => m.id !== "kanji" || kanjiAvailable);
+  const modes = HUB_MODES.filter((m) => m.id !== "kanji" || kanjiAvailable === true);
   return (
     <section aria-label="Practice modes">
       <h1>Practice</h1>
