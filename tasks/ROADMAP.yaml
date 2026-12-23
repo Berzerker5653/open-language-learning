@@ -6925,6 +6925,25 @@ tasks:
   - "settings.test.tsx is re-pinned in the code commit - the superseded raw-id pin asserts the mapped label and the absence of the raw-id sentence form in the status line, the second branch's pin is extended with the mapped head, and no coverage is deleted or weakened"
   - "lane-tier FE gates green at the code tree with full un-piped logs banked - npx tsc --noEmit, full npx vitest run in apps/desktop, eslint --max-warnings 0 and prettier --check on the touched files, python3 tools/audit_learner_copy.py, python3 tools/validate_handoff.py --require-explicit-ledger-records"
   - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
+- id: FIX-UX-INSTALL-SELECT-DEADEND-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Onboarding pack picker dead-ends a first-timer - Install flips the row to Installed while Continue stays disabled until the radio is separately discovered; reuse the app's own import-path select rule"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md
+  - state/evidence/UX-ADVERSARIAL-2026-12-22/FINDINGS.md
+  - apps/desktop/src/onboarding.tsx
+  - apps/desktop/src/app/onboarding-slice.ts
+  acceptance:
+  - "the card premise re-measured at the working base - the canContinue gate, the Install onClick, and the import path that already selects after install are independently re-derived (the sweep's line numbers are a hypothesis, drift allowed) and the decision between selecting on install-success versus treating an installed-unselected row as continuable is stated in the notes contract BEFORE coding, with why the other option is worse"
+  - "a red test lands first - an onboarding test that clicks Install, waits for the Installed state, and asserts Continue is enabled, RED against pre-fix code with the defect strings banked verbatim, GREEN after; assertions ride on interactive ELEMENT properties (the disabled state of the real button), never body innerText, per the sweep lesson"
+  - "zero weakened assertions - the whole test tree is swept for the picker/install shape (journeys included) and any superseded pin is re-pinned in the same commit"
+  - "the picker path reuses the import path's select rule - one rule, not a second special case; the fix names the decision in code comments"
+  - "lane-tier FE gates green at the code tree with full un-piped logs banked into the evidence gates.log - npx tsc --noEmit, full npx vitest run in apps/desktop reported against base totals measured before editing, eslint --max-warnings 0 and prettier --check on the touched files, python3 tools/audit_learner_copy.py"
+  - "out of scope - the learner-copy pack versus language/course wording and any profile-name input cap or truncation policy are owner decisions the sweep asked and the owner has not answered; this card touches no copy"
+  - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
@@ -7302,4 +7321,5 @@ execution_scope:
   - UX-WIREID-SPEECH-MODEL-PROSE-001
   - REVIEW-UX-RUNON-NEXTGOAL-001
   - REVIEW-UX-MYWORDS-METER-DAY0-001
+  - FIX-UX-INSTALL-SELECT-DEADEND-001
   public_publication_authorized: false
