@@ -1,0 +1,35 @@
+STEP 01-first-boot 1366x768 h1="Your data stays on this device" ctrls=3 
+STEP 02-empty-name-click 1366x768 h1="Your data stays on this device" ctrls=3 
+STEP 03-name-typed 1366x768 h1="Your data stays on this device" ctrls=3 
+STEP 04-after-create 1366x768 h1="Choose a language pack" ctrls=10 CONSOLE x1 NETFAIL x1
+STEP 05-packs-untouched 1366x768 h1="Choose a language pack" ctrls=10 
+STEP 06-pack-row-clicked 1366x768 h1="Choose a language pack" ctrls=10 CONSOLE x2 NETFAIL x2
+STEP 07-install-ru 1366x768 h1="Choose a language pack" ctrls=10 
+STEP 08-installed-continue-state 1366x768 h1="Choose a language pack" ctrls=10 
+STEP 09-checkbox-clicked 1366x768 h1="Choose a language pack" ctrls=10 
+STEP 10-continue 1366x768 h1="Microphone (optional)" ctrls=3 CONSOLE x1 NETFAIL x1
+STEP 11-mic-step 1366x768 h1="Microphone (optional)" ctrls=3 
+STEP 12-mic-skip 1366x768 h1="Hi Alex" ctrls=8 
+STEP 13-after-mic-skip 1366x768 h1="Hi Alex" ctrls=8 
+STEP 14-home 1366x768 h1="Hi Alex" ctrls=8 
+STEP 15-tab-practice 1366x768 h1="Practice" ctrls=7 
+STEP 16-tab-mywords 1366x768 h1="My words | Form reviews" ctrls=9 
+STEP 17-tab-progress 1366x768 h1="What you can do now" ctrls=7 
+STEP 18-tab-settings 1366x768 h1="Language packs" ctrls=45 
+STEP 19-settings-scrolled 1366x768 h1="Language packs" ctrls=45 
+STEP 20-back-home 1366x768 h1="Hi Alex" ctrls=8 
+STEP 21-start-session 1366x768 h1="Hi Alex" ctrls=8 
+STEP 22-activity-open 1366x768 h1="Hi Alex" ctrls=8 
+STEP 24-after-answers 1366x768 h1="Hi Alex" ctrls=8 
+STEP 25-escape-mid-session 1366x768 h1="Hi Alex" ctrls=8 
+STEP 26-after-escape 1366x768 h1="Hi Alex" ctrls=8 
+STEP 27-dead-hash 1366x768 h1="Hi Alex" ctrls=8 
+STEP 28-after-dead-hash 1366x768 h1="Hi Alex" ctrls=8 
+STEP 29-reload 1366x768 h1="Welcome back" ctrls=4 
+STEP 30-after-reload 1366x768 h1="Welcome back" ctrls=4 
+STEP 31-double-start 1366x768 h1="Welcome back" ctrls=4 
+STEP 32-after-triple-click 1366x768 h1="Welcome back" ctrls=4 
+STEP 33-home-bottom 1366x768 h1="Welcome back" ctrls=4 
+STEP 34-home-bottom-shot 1366x768 h1="Welcome back" ctrls=4 
+DONE c1366 steps=33 consoleErrors=5 failedRequests=5
+WALK1366_DONE=0

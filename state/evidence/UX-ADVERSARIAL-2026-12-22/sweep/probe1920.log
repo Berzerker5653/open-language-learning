@@ -1,0 +1,22 @@
+STEP p01-boot 1920x1080 h1="Your data stays on this device" ctrls=3 
+STEP p02-name 1920x1080 h1="Your data stays on this device" ctrls=3 
+STEP p03-created 1920x1080 h1="Choose a language pack" ctrls=10 CONSOLE x1 NETFAIL x1
+STEP p04-before-install 1920x1080 h1="Choose a language pack" ctrls=10 
+STEP p05-install-only 1920x1080 h1="Choose a language pack" ctrls=10 
+STEP p06-click-continue-when-disabled 1920x1080 h1="Choose a language pack" ctrls=10 
+STEP p07-sr-only-classify 1920x1080 h1="Choose a language pack" ctrls=10 
+STEP p08-select-ru 1920x1080 h1="Choose a language pack" ctrls=10 CONSOLE x1 NETFAIL x1
+STEP p09-continue-mic 1920x1080 h1="Microphone (optional)" ctrls=3 
+STEP p10-mic-skip 1920x1080 h1="Hi Alex" ctrls=21 CLIPPED-TEXT x12
+STEP p11-home 1920x1080 h1="Hi Alex" ctrls=21 CLIPPED-TEXT x12
+STEP p12-start-pill 1920x1080 h1="Printed Cyrillic: А а, О о, М м, Т т" ctrls=9 
+STEP p13-session-started 1920x1080 h1="Printed Cyrillic: А а, О о, М м, Т т" ctrls=9 
+STEP p15-after-answers 1920x1080 h1="Printed Cyrillic: А а, О о, М м, Т т" ctrls=9 
+STEP p16-reveal 1920x1080 h1="Printed Cyrillic: А а, О о, М м, Т т" ctrls=9 
+STEP p17-after-reveal 1920x1080 h1="Printed Cyrillic: А а, О о, М м, Т т" ctrls=9 
+STEP p18-escape-session 1920x1080 h1="Printed Cyrillic: А а, О о, М м, Т т" ctrls=9 
+STEP p19-after-escape 1920x1080 h1="Printed Cyrillic: А а, О о, М м, Т т" ctrls=9 
+STEP p20-settings-language 1920x1080 h1="Language packs" ctrls=44 
+STEP p21-settings-text 1920x1080 h1="Language packs" ctrls=44 
+DONE probe1920 steps=20 consoleErrors=3 failedRequests=3
+PROBE_DONE=0

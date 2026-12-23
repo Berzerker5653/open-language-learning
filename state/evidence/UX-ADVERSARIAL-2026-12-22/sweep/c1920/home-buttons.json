@@ -1,0 +1,212 @@
+[
+ {
+  "t": "Today",
+  "d": false,
+  "r": [
+   1004,
+   8,
+   68,
+   46
+  ]
+ },
+ {
+  "t": "Practice",
+  "d": false,
+  "r": [
+   1076,
+   8,
+   84,
+   46
+  ]
+ },
+ {
+  "t": "My Words",
+  "d": false,
+  "r": [
+   1164,
+   8,
+   98,
+   46
+  ]
+ },
+ {
+  "t": "Progress",
+  "d": false,
+  "r": [
+   1266,
+   8,
+   89,
+   46
+  ]
+ },
+ {
+  "t": "Settings",
+  "d": false,
+  "r": [
+   1359,
+   8,
+   86,
+   46
+  ]
+ },
+ {
+  "t": "5 min",
+  "d": false,
+  "r": [
+   462,
+   176,
+   73,
+   44
+  ]
+ },
+ {
+  "t": "10 min",
+  "d": false,
+  "r": [
+   535,
+   176,
+   83,
+   44
+  ]
+ },
+ {
+  "t": "20 min",
+  "d": false,
+  "r": [
+   618,
+   176,
+   83,
+   44
+  ]
+ },
+ {
+  "t": "30 min",
+  "d": false,
+  "r": [
+   701,
+   176,
+   83,
+   44
+  ]
+ },
+ {
+  "t": "Jump to my spot",
+  "d": false,
+  "r": [
+   1839,
+   1024,
+   48,
+   48
+  ]
+ },
+ {
+  "t": "Getting started\nPre-A1",
+  "d": false,
+  "r": [
+   461,
+   365,
+   984,
+   76
+  ]
+ },
+ {
+  "t": "Start · 5 activities · ~5 min",
+  "d": false,
+  "r": [
+   587,
+   469,
+   846,
+   44
+  ]
+ },
+ {
+  "t": "+ 9 later units in Getting started",
+  "d": false,
+  "r": [
+   477,
+   1378,
+   952,
+   48
+  ]
+ },
+ {
+  "t": "Beginner\nA1",
+  "d": false,
+  "r": [
+   461,
+   1446,
+   984,
+   76
+  ]
+ },
+ {
+  "t": "+ 91 later units in Beginner",
+  "d": false,
+  "r": [
+   477,
+   1527,
+   952,
+   48
+  ]
+ },
+ {
+  "t": "Elementary\nA2",
+  "d": false,
+  "r": [
+   461,
+   1595,
+   984,
+   76
+  ]
+ },
+ {
+  "t": "+ 103 later units in Elementary",
+  "d": false,
+  "r": [
+   477,
+   1677,
+   952,
+   48
+  ]
+ },
+ {
+  "t": "Intermediate\nB1",
+  "d": false,
+  "r": [
+   461,
+   1745,
+   984,
+   76
+  ]
+ },
+ {
+  "t": "+ 204 later units in Intermediate",
+  "d": false,
+  "r": [
+   477,
+   1826,
+   952,
+   48
+  ]
+ },
+ {
+  "t": "Upper-intermediate\nB2",
+  "d": false,
+  "r": [
+   461,
+   1894,
+   984,
+   76
+  ]
+ },
+ {
+  "t": "+ 404 later units in Upper-intermediate",
+  "d": false,
+  "r": [
+   477,
+   1975,
+   952,
+   48
+  ]
+ }
+]

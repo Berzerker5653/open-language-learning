@@ -1,0 +1,13 @@
+{
+ "before": {
+  "found": true,
+  "disabled": true,
+  "note": "Select an installed pack to continue, or skip this and choose the language later in Settings."
+ },
+ "after": {
+  "found": true,
+  "disabled": true,
+  "note": "Select an installed pack to continue, or skip this and choose the language later in Settings."
+ },
+ "h1": "Choose a language pack"
+}

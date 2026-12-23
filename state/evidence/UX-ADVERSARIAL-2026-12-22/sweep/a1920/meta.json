@@ -1,0 +1,16 @@
+{
+ "display": ":97",
+ "wid": "2097156",
+ "app_pid": 564733,
+ "xvfb_pid": 564712,
+ "want": "1920x1080",
+ "geom": {
+  "WINDOW": "2097156",
+  "X": "0",
+  "Y": "0",
+  "WIDTH": "1920",
+  "HEIGHT": "1080",
+  "SCREEN": "0"
+ },
+ "work": "/home/hunter/.hermes/cache/scratch/ux/a1920"
+}

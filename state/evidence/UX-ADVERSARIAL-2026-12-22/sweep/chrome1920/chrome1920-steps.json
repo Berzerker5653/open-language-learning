@@ -1,0 +1,3246 @@
+[
+ {
+  "step": "01-first-boot",
+  "actionError": null,
+  "shot": "01-first-boot.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "e.g. Alex",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 463,
+     "w": 384,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Create local profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 523,
+     "w": 179,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Type a name for the profile on this device, then Create unlocks it. The name stays on this machine.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nYour data stays on this device\n\nNo account required. Everything stays on this device.\n\nNo account, no sign-up, no network required. Profiles are local.\nYour answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.\nThe microphone is optional. You can skip it now and enable it later; skipping never blocks progress.\nWith the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and see a clear notice on screen.\nYou can export or delete your local profile data at any time.\nYour name (local only)\nCreate local profile\n\nType a name for the profile on this device, then Create unlocks it. The name stays on this machine.",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Your data stays on this device"
+  ]
+ },
+ {
+  "step": "02-name-spaces-only",
+  "actionError": null,
+  "shot": "02-name-spaces-only.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 463,
+     "w": 384,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Create local profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 523,
+     "w": 179,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Type a name for the profile on this device, then Create unlocks it. The name stays on this machine.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nYour data stays on this device\n\nNo account required. Everything stays on this device.\n\nNo account, no sign-up, no network required. Profiles are local.\nYour answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.\nThe microphone is optional. You can skip it now and enable it later; skipping never blocks progress.\nWith the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and see a clear notice on screen.\nYou can export or delete your local profile data at any time.\nYour name (local only)\nCreate local profile\n\nType a name for the profile on this device, then Create unlocks it. The name stays on this machine.",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "input",
+  "hasH1": [
+   "Your data stays on this device"
+  ]
+ },
+ {
+  "step": "03-name-junk-long",
+  "actionError": null,
+  "shot": "03-name-junk-long.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 463,
+     "w": 384,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": "1277>358",
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Create local profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 523,
+     "w": 179,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nYour data stays on this device\n\nNo account required. Everything stays on this device.\n\nNo account, no sign-up, no network required. Profiles are local.\nYour answers, the help you ask for, and how long things take are saved on this device only — nothing is sent anywhere.\nThe microphone is optional. You can skip it now and enable it later; skipping never blocks progress.\nWith the microphone on, audio is handled on this device. Any option that would send audio to another service only turns on after you switch it on yourself and see a clear notice on screen.\nYou can export or delete your local profile data at any time.\nYour name (local only)\nCreate local profile",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "input",
+  "hasH1": [
+   "Your data stays on this device"
+  ]
+ },
+ {
+  "step": "04-after-create-junk",
+  "actionError": null,
+  "shot": "04-after-create-junk.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [
+   {
+    "type": "log",
+    "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+   }
+  ],
+  "newFailedRequests": [
+   {
+    "status": 422,
+    "url": "http://127.0.0.1:18164/api/kanji_available"
+   }
+  ],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 363,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Japanese Reference Pack (ja-JP)",
+    "rect": {
+     "x": 1316,
+     "y": 350,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 432,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Russian Reference Pack (ru-RU)",
+    "rect": {
+     "x": 1316,
+     "y": 419,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 501,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Esperanto — original demo (unreviewed) (eo)",
+    "rect": {
+     "x": 1316,
+     "y": 488,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Locate a language pack file",
+    "ariaLabel": "Locate a language pack file",
+    "rect": {
+     "x": 493,
+     "y": 602,
+     "w": 312,
+     "h": 26
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 708,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Select an installed pack to continue, or skip this and choose the language later in Settings.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 599,
+     "y": 708,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstall\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Choose a language pack"
+  ]
+ },
+ {
+  "step": "05-packs-step",
+  "actionError": null,
+  "shot": "05-packs-step.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 363,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Japanese Reference Pack (ja-JP)",
+    "rect": {
+     "x": 1316,
+     "y": 350,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 432,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Russian Reference Pack (ru-RU)",
+    "rect": {
+     "x": 1316,
+     "y": 419,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 501,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Esperanto — original demo (unreviewed) (eo)",
+    "rect": {
+     "x": 1316,
+     "y": 488,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Locate a language pack file",
+    "ariaLabel": "Locate a language pack file",
+    "rect": {
+     "x": 493,
+     "y": 602,
+     "w": 312,
+     "h": 26
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 708,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Select an installed pack to continue, or skip this and choose the language later in Settings.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 599,
+     "y": 708,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstall\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Choose a language pack"
+  ]
+ },
+ {
+  "step": "06-install-clicked",
+  "actionError": null,
+  "shot": "06-install-clicked.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 363,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Installing…",
+    "ariaLabel": "Installing Japanese Reference Pack",
+    "rect": {
+     "x": 1280,
+     "y": 350,
+     "w": 122,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 432,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Russian Reference Pack (ru-RU)",
+    "rect": {
+     "x": 1316,
+     "y": 419,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 501,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Esperanto — original demo (unreviewed) (eo)",
+    "rect": {
+     "x": 1316,
+     "y": 488,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Locate a language pack file",
+    "ariaLabel": "Locate a language pack file",
+    "rect": {
+     "x": 493,
+     "y": 602,
+     "w": 312,
+     "h": 26
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 708,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Select an installed pack to continue, or skip this and choose the language later in Settings.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 599,
+     "y": 708,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstalling…\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "body",
+  "hasH1": [
+   "Choose a language pack"
+  ]
+ },
+ {
+  "step": "07-install-progress",
+  "actionError": null,
+  "shot": "07-install-progress.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 363,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Installing…",
+    "ariaLabel": "Installing Japanese Reference Pack",
+    "rect": {
+     "x": 1280,
+     "y": 350,
+     "w": 122,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 432,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Russian Reference Pack (ru-RU)",
+    "rect": {
+     "x": 1316,
+     "y": 419,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 501,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Esperanto — original demo (unreviewed) (eo)",
+    "rect": {
+     "x": 1316,
+     "y": 488,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Locate a language pack file",
+    "ariaLabel": "Locate a language pack file",
+    "rect": {
+     "x": 493,
+     "y": 602,
+     "w": 312,
+     "h": 26
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 708,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Select an installed pack to continue, or skip this and choose the language later in Settings.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 599,
+     "y": 708,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstalling…\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "body",
+  "hasH1": [
+   "Choose a language pack"
+  ]
+ },
+ {
+  "step": "08-install-settled",
+  "actionError": null,
+  "shot": "08-install-settled.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 381,
+     "w": 13,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Installed",
+    "ariaLabel": "Installed: Japanese Reference Pack (ja-JP)",
+    "rect": {
+     "x": 786,
+     "y": 369,
+     "w": 104,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 469,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Russian Reference Pack (ru-RU)",
+    "rect": {
+     "x": 1316,
+     "y": 456,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 538,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Esperanto — original demo (unreviewed) (eo)",
+    "rect": {
+     "x": 1316,
+     "y": 525,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Locate a language pack file",
+    "ariaLabel": "Locate a language pack file",
+    "rect": {
+     "x": 493,
+     "y": 640,
+     "w": 312,
+     "h": 26
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 745,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Select an installed pack to continue, or skip this and choose the language later in Settings.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 599,
+     "y": 745,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstalled\n\nVersion 0.4.18 is on this device. That matches the version the catalogue lists.\n\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "body",
+  "hasH1": [
+   "Choose a language pack"
+  ]
+ },
+ {
+  "step": "09-continue",
+  "actionError": null,
+  "shot": "09-continue.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 381,
+     "w": 13,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Installed",
+    "ariaLabel": "Installed: Japanese Reference Pack (ja-JP)",
+    "rect": {
+     "x": 786,
+     "y": 369,
+     "w": 104,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 469,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Russian Reference Pack (ru-RU)",
+    "rect": {
+     "x": 1316,
+     "y": 456,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 538,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Esperanto — original demo (unreviewed) (eo)",
+    "rect": {
+     "x": 1316,
+     "y": 525,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Locate a language pack file",
+    "ariaLabel": "Locate a language pack file",
+    "rect": {
+     "x": 493,
+     "y": 640,
+     "w": 312,
+     "h": 26
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 745,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Select an installed pack to continue, or skip this and choose the language later in Settings.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 599,
+     "y": 745,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstalled\n\nVersion 0.4.18 is on this device. That matches the version the catalogue lists.\n\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "body",
+  "hasH1": [
+   "Choose a language pack"
+  ]
+ },
+ {
+  "step": "10-mic-step",
+  "actionError": null,
+  "shot": "10-mic-step.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 381,
+     "w": 13,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Installed",
+    "ariaLabel": "Installed: Japanese Reference Pack (ja-JP)",
+    "rect": {
+     "x": 786,
+     "y": 369,
+     "w": 104,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 469,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Russian Reference Pack (ru-RU)",
+    "rect": {
+     "x": 1316,
+     "y": 456,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "ariaLabel": null,
+    "rect": {
+     "x": 518,
+     "y": 538,
+     "w": 18,
+     "h": 18
+    },
+    "fontPx": 13.3333,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Install",
+    "ariaLabel": "Install Esperanto — original demo (unreviewed) (eo)",
+    "rect": {
+     "x": 1316,
+     "y": 525,
+     "w": 86,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Locate a language pack file",
+    "ariaLabel": "Locate a language pack file",
+    "rect": {
+     "x": 493,
+     "y": 640,
+     "w": 312,
+     "h": 26
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 745,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": true,
+    "note": "Select an installed pack to continue, or skip this and choose the language later in Settings.",
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 599,
+     "y": 745,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nChoose a language pack\n\nContent note: these language packs were written with AI help, and a fluent human has not reviewed all of them. Some sentences may be wrong or unnatural. Settings states exactly what each installed pack declares about its content.\n\nAvailable packs\nJapanese Reference Pack\n(ja-JP, made by us, still being checked)\nInstalled\n\nVersion 0.4.18 is on this device. That matches the version the catalogue lists.\n\nRussian Reference Pack\n(ru-RU, made by us, still being checked)\nInstall\nEsperanto — original demo (unreviewed)\n(eo, volunteer-made, we have not checked it)\nInstall\nWhat the labels on the pack rows mean\n\nSelect an installed pack to continue, or skip this and choose the language later in Settings.\n\nContinueSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "body",
+  "hasH1": [
+   "Choose a language pack"
+  ]
+ },
+ {
+  "step": "11-mic-skip",
+  "actionError": null,
+  "shot": "11-mic-skip.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "12-home",
+  "actionError": null,
+  "shot": "12-home.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "13-tab-practice",
+  "actionError": null,
+  "shot": "13-tab-practice.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "14-tab-mywords",
+  "actionError": null,
+  "shot": "14-tab-mywords.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "15-tab-progress",
+  "actionError": null,
+  "shot": "15-tab-progress.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "16-tab-settings",
+  "actionError": null,
+  "shot": "16-tab-settings.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "17-back-home",
+  "actionError": null,
+  "shot": "17-back-home.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "18-start-session",
+  "actionError": null,
+  "shot": "18-start-session.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "19-activity-open",
+  "actionError": null,
+  "shot": "19-activity-open.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "23-after-answers",
+  "actionError": null,
+  "shot": "23-after-answers.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "24-escape-mid-session",
+  "actionError": null,
+  "shot": "24-escape-mid-session.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "25-after-escape",
+  "actionError": null,
+  "shot": "25-after-escape.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Enable microphone",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 339,
+     "w": 182,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Skip for now",
+    "ariaLabel": null,
+    "rect": {
+     "x": 683,
+     "y": 339,
+     "w": 131,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome\nLanguage\nMicrophone\nStart\nMicrophone (optional)\n\nSpeaking activities need a microphone, but it is never required. Skip it and everything stays text-only — you can turn the microphone on later in Settings, and skipping never blocks progress. If you turn it on, the next step offers the speech downloads for you, so there is nothing to hunt for yourself.\n\nEnable microphone\nSkip for now",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Microphone (optional)"
+  ]
+ },
+ {
+  "step": "26-history-back",
+  "actionError": "{\"code\":-32000,\"message\":\"Inspected target navigated or closed\"}",
+  "shot": "26-history-back.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [],
+  "clippedTexts": [],
+  "text": "",
+  "title": "",
+  "hash": "",
+  "focus": "body",
+  "hasH1": []
+ },
+ {
+  "step": "27-history-forward",
+  "actionError": null,
+  "shot": "27-history-forward.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": "Continue <img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷",
+    "rect": {
+     "x": 510,
+     "y": 578,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Hide",
+    "ariaLabel": null,
+    "rect": {
+     "x": 624,
+     "y": 578,
+     "w": 72,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Create a new profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 671,
+     "w": 188,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome back\n\nThese profiles live on this device. Pick one to continue.\n\n<S\n<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷\nNo practice recorded yet\n0 items due\nContinue\nHide\nCreate a new profile",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Welcome back"
+  ]
+ },
+ {
+  "step": "28-reload",
+  "actionError": null,
+  "shot": "28-reload.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": "Continue <img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷",
+    "rect": {
+     "x": 510,
+     "y": 578,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Hide",
+    "ariaLabel": null,
+    "rect": {
+     "x": 624,
+     "y": 578,
+     "w": 72,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Create a new profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 671,
+     "w": 188,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome back\n\nThese profiles live on this device. Pick one to continue.\n\n<S\n<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷\nNo practice recorded yet\n0 items due\nContinue\nHide\nCreate a new profile",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Welcome back"
+  ]
+ },
+ {
+  "step": "29-after-reload",
+  "actionError": null,
+  "shot": "29-after-reload.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": "Continue <img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷",
+    "rect": {
+     "x": 510,
+     "y": 578,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Hide",
+    "ariaLabel": null,
+    "rect": {
+     "x": 624,
+     "y": 578,
+     "w": 72,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Create a new profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 671,
+     "w": 188,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome back\n\nThese profiles live on this device. Pick one to continue.\n\n<S\n<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷\nNo practice recorded yet\n0 items due\nContinue\nHide\nCreate a new profile",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Welcome back"
+  ]
+ },
+ {
+  "step": "30-home-bottom",
+  "actionError": null,
+  "shot": "30-home-bottom.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": "Continue <img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷",
+    "rect": {
+     "x": 510,
+     "y": 578,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Hide",
+    "ariaLabel": null,
+    "rect": {
+     "x": 624,
+     "y": 578,
+     "w": 72,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Create a new profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 671,
+     "w": 188,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome back\n\nThese profiles live on this device. Pick one to continue.\n\n<S\n<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷\nNo practice recorded yet\n0 items due\nContinue\nHide\nCreate a new profile",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Welcome back"
+  ]
+ },
+ {
+  "step": "31-home-bottom-shot",
+  "actionError": null,
+  "shot": "31-home-bottom-shot.png",
+  "shotPx": "1920x1080",
+  "newConsoleErrors": [],
+  "newFailedRequests": [],
+  "vw": 1920,
+  "vh": 1080,
+  "docScrollW": 1920,
+  "hOverflow": false,
+  "bodyScrollW": 1920,
+  "scrollHeight": 1080,
+  "controls": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Skip to main content",
+    "ariaLabel": null,
+    "rect": {
+     "x": -1920,
+     "y": 0,
+     "w": 189,
+     "h": 44
+    },
+    "fontPx": 16,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--primary",
+    "text": "Continue",
+    "ariaLabel": "Continue <img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷",
+    "rect": {
+     "x": 510,
+     "y": 578,
+     "w": 106,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Hide",
+    "ariaLabel": null,
+    "rect": {
+     "x": 624,
+     "y": 578,
+     "w": 72,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn--quiet",
+    "text": "Create a new profile",
+    "ariaLabel": null,
+    "rect": {
+     "x": 493,
+     "y": 671,
+     "w": 188,
+     "h": 44
+    },
+    "fontPx": 15,
+    "disabled": false,
+    "note": null,
+    "clippedText": null,
+    "offRight": null,
+    "offTop": null,
+    "belowFold": null
+   }
+  ],
+  "clippedTexts": [],
+  "text": "Skip to main content\nOpen Language Learning Platform\nWelcome back\n\nThese profiles live on this device. Pick one to continue.\n\n<S\n<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷<img src=x onerror=alert(1)> 👍👍👍 𝚠𝚎𝚒𝚛𝚍𝚢 𝙻𝚎𝚊𝚛𝚗𝚎𝚛 ˳̸̢ͯ͝ͅ ̷\nNo practice recorded yet\n0 items due\nContinue\nHide\nCreate a new profile",
+  "title": "Open Language Learning Platform",
+  "hash": "",
+  "focus": "h1",
+  "hasH1": [
+   "Welcome back"
+  ]
+ }
+]

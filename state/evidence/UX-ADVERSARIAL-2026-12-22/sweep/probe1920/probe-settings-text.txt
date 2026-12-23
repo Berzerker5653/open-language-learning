@@ -1,0 +1,161 @@
+Skip to main content
+Open Language Learning Platform
+Today
+Practice
+My Words
+Progress
+Settings
+
+1 of 5 · ~5 min left
+
+Language packs
+
+This page changes the language you are learning. The app's own interface language is separate and unchanged. Installed packs work offline.
+
+Installed packs
+Russian Reference Pack
+(ru-RU) — v0.5.7, community
+Learning this language
+
+AI-generated content · not human-reviewed
+
+What this pack claims (0.5.7)
+818 curriculum units
+60 communicative goals
+240 assessment definitions
+4785 lexicon entries
+1273 example sentences
+169 grammar concepts
+34 writing-system symbols
+8 sound contrasts
+20 reading stories
+The pack states these counts itself — they never change what the app does with the pack.
+How reviewed the pack says its own content is.
+Stated sources and licenses, as the pack reports them.
+Display settings
+
+Some packs mark stressed vowels (e.g. сего́дня). Highlight them in readings and hints.
+
+AutomaticAlways highlightOff
+
+Show compact grammar labels (case and number under nouns, aspect and tense under verbs) under words in graded reading. Only packs that ship label data show them; words without a label stay clean.
+
+Shown
+Community catalog
+
+Community catalog is live.
+
+Community packs are made by their authors, not reviewed by us. They are declarative content only — they never run code. Every install is checksum-verified and validated.
+
+Japanese Reference Pack
+(ja-JP) — community content by Open Language Learning Platform contributors
+version 0.4.18
+license: CC-BY-SA-4.0
+size: 362.0 MB
+needs app SDK 0.1.0
+review status (author's claim): unreviewed
+Install v0.4.18
+Russian Reference Pack
+(ru-RU) — community content by Open Language Learning Platform contributors
+version 0.5.7
+license: CC0-1.0
+size: 322.8 MB
+needs app SDK 0.1.0
+review status (author's claim): unreviewed
+installed (v0.5.7)
+Import a pack file
+
+Choose a .lpk pack archive from this device. It goes through the same validation as catalog installs.
+
+Settings
+Microphone
+AI explanations
+Profile data
+Speech
+Speech runtimes
+Local network
+About this build
+Microphone
+Allow microphone access for speaking activities
+The setting is enforced: while it is off, the app never asks the system for microphone access.
+Microphone to record from
+System default
+Microphone names appear once you allow access; recording from the system default works until then.
+
+Detect microphones
+
+AI explanations
+Instant explanations on exercise cards
+Explanation model base URLModel name
+Save endpoint
+
+The app will ask before sending anything the first time you press Explain.
+
+Explanations are information only — never a grade — and sending only ever goes to the endpoint you typed.
+Profile data
+Export, restore, and switching all live here; an export is a readable JSON file, and no audio is ever part of one.
+Export profile data
+Restore from a backup file
+Check a backup…
+Switch profile…
+Switching deletes nothing: each profile keeps its own data and waits for you in the picker.
+Delete profile data…
+Deleting is final: one explicit confirmation, then all of the profile's local data on this device is gone.
+Speech
+
+Microphone: off — speaking activities abstain and nothing is recorded. Speech model: off — speaking checks say so instead of guessing. Speech runtime: available, but the speech model is switched off in the picker above, so speaking checks abstain until you pick one.
+
+Active speech model
+Off — speaking activities abstain
+org.openlanguage.speech.whisper-ggml-tiny — v1.0.0, MIT (not downloaded)
+org.openlanguage.speech.whisper-ggml-base — v1.0.0, MIT (not downloaded)
+org.openlanguage.speech.whisper-ggml-small — v1.0.0, MIT (not downloaded)
+This is the app's one speech-model preference; the models themselves are listed below with sizes, licenses, and downloads.
+
+Check for newer models New speech models arrive from the model list on the internet — the app checks when it starts, if it hasn't checked in a week, and this button checks right now.
+
+Per-language speech models
+Optional per-language overrides of the active speech model, keyed by what an installed pack teaches — never by the app's interface language.
+Being straight about what these choices do today: the app's built-in listening check always uses the small speech model that ships with the app, per-language picks take effect for what runs installed models, and Off makes speaking sit out.
+ru-RU
+Follow the active speech model
+Off — speaking activities abstain
+Whisper Tiny — smallest, lightest (not downloaded)
+Whisper Base — larger download and memory (not downloaded)
+Whisper Small — largest download and memory (not downloaded)
+Speech recognition & pronunciation
+Optional, fully on-device models: nothing is uploaded, feedback is guided only, and model size never changes pronunciation accuracy.
+Whisper Tiny — smallest, lightest — 74.1 MB, MIT
+Download ~74.1 MB
+Whisper Base — larger download and memory — 141.1 MB, MIT
+Download ~141.1 MB
+Whisper Small — largest download and memory — 465.0 MB, MIT
+recommended for this device
+Download ~465.0 MB
+Playback output
+Device to play audio on
+System default
+No output names revealed yet: playback follows the system sound settings until it does.
+Speech runtimes
+The engines this build ships and can load — honest status, not a choice.
+Local network access
+
+ Allow devices on my home network
+
+plain http on the local network is unencrypted: anyone on this Wi-Fi can read what paired devices send, and the browser blocks the microphone here. The Tailscale path (https) is the private one (docs/22).
+
+Pair this device with a PIN
+
+PIN from the main computer:  Pair
+
+About this build
+
+Version 0.4.3-alpha.1, commit 2b458648 (built from a modified working tree).
+
+When you report a platform problem, quote both lines above.
+
+Browser mode: install progress streams live, the same stages the desktop shows.
+
+needs a secure context (https or localhost); over a plain tailnet http URL the browser blocks mic capture, so scoring features are labeled unavailable
+
+Privacy settings: unchanged — serve mode never rewrites stored mic/privacy settings, it only labels what the browser can do
