@@ -1,0 +1,2 @@
+RUN name=fixed-check-stale qa=stale venv=present script=scripts/provision-asr-lane-bosgame.sh arm=--check rc=1
+  CLAIM OK: STALE copy FAILS CLOSED naming both hashes (box 69902bf3ca475d2d2efd9dc6dc1dd094, repo 97effccf0dce9a80902c0b11549dffe9)

@@ -1,0 +1,2 @@
+STUB REMOTE_CHECK target=stub.invalid argv=stub.invalid bash -s -- 97effccf0dce9a80902c0b11549dffe9
+STUB REMOTE_CHECK_DONE exit=0

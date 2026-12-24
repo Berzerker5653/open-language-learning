@@ -1,0 +1,1 @@
+  CLAIM OK: the bootstrap creates ~/lts-qa/.venv via python3 -m venv

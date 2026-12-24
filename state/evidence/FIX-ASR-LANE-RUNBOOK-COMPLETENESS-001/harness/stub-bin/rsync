@@ -1,0 +1,11 @@
+#!/bin/bash
+# FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 stub rsync. NEVER contacts a network.
+# Logs the attempt; the fake-HOME harness does not need byte moves (the
+# provision-side md5-after-rsync semantics are the pre-existing arm, not under
+# test here); a real move between local paths is still performed for probes
+# that need it (target host is refused instead).
+set -u
+log=${STUB_LOG:?STUB_LOG not set}
+for a in "$@"; do case "$a" in *stub.invalid*) echo "STUB RSYNC argv=[$*] (refused network move, logged)" >> "$log"; exit 0;; esac; done
+echo "STUB RSYNC argv=[$*] (local-only)" >> "$log"
+exit 0

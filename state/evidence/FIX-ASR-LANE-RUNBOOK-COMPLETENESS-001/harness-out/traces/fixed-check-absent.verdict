@@ -1,0 +1,2 @@
+RUN name=fixed-check-absent qa=absent venv=present script=scripts/provision-asr-lane-bosgame.sh arm=--check rc=1
+  CLAIM OK: MISSING lane copy FAILS

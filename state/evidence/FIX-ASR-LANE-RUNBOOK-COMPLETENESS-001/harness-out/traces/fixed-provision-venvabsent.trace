@@ -1,0 +1,72 @@
++ set -uo pipefail
++ BOX=stub.invalid
++ TURBO_SHA=1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
++ JMDICT_MD5=a1a8261c29517738d39d71bdf9012d38
++ MODE=--provision
++ case "$MODE" in
++ mc_gate
++ echo '== MC safety gate (read-only probe of stub.invalid) =='
+== MC safety gate (read-only probe of stub.invalid) ==
++ ssh stub.invalid bash -s
+PASS: mc-occupied free (empty/0)
+WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+PASS: no minecraft process
++ echo 'PASS: MC safety gate (mc-occupied + live-process checks) - stub.invalid free for --provision'
+PASS: MC safety gate (mc-occupied + live-process checks) - stub.invalid free for --provision
++ return 0
++ provision
++ echo '== provisioning lane on stub.invalid (idempotent) =='
+== provisioning lane on stub.invalid (idempotent) ==
++ ssh stub.invalid 'test -x ~/lts-qa/.venv/bin/python'
++ echo '-- creating venv ~/lts-qa/.venv with the pinned freeze (requirement 2)'
+-- creating venv ~/lts-qa/.venv with the pinned freeze (requirement 2)
++ ssh stub.invalid bash -s
++ echo 'PASS: venv ~/lts-qa/.venv created + pinned freeze installed (--check verifies)'
+PASS: venv ~/lts-qa/.venv created + pinned freeze installed (--check verifies)
++ ssh stub.invalid 'command -v espeak-ng >/dev/null || echo "OWNER ACTION: sudo pacman -S --noconfirm espeak-ng"'
++ ssh stub.invalid 'test -x ~/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli'
++ ssh stub.invalid bash -s
++ for m in ggml-large-v3-turbo.bin
++ ssh stub.invalid 'test -f ~/.cache/lts-bench/ggml-large-v3-turbo.bin'
++ echo '-- syncing repo scripts/qa-asr.py -> lane (md5 gate)'
+-- syncing repo scripts/qa-asr.py -> lane (md5 gate)
++ rsync -a scripts/qa-asr.py stub.invalid:lts-qa/scripts/
++ ssh stub.invalid 'test -f ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json'
+++ ssh stub.invalid 'md5sum ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json 2>/dev/null | cut -d" " -f1'
++ md5=d41d8cd98f00b204e9800998ecf8427e
++ '[' d41d8cd98f00b204e9800998ecf8427e = a1a8261c29517738d39d71bdf9012d38 ']'
++ echo 'FAIL: jmdict md5 (d41d8cd98f00b204e9800998ecf8427e != a1a8261c29517738d39d71bdf9012d38)'
+FAIL: jmdict md5 (d41d8cd98f00b204e9800998ecf8427e != a1a8261c29517738d39d71bdf9012d38)
+++ ssh stub.invalid 'sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin 2>/dev/null | cut -d" " -f1'
++ sha=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
++ '[' e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 = 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69 ']'
++ echo 'FAIL: turbo model sha256 (e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 != 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69)'
+FAIL: turbo model sha256 (e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 != 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69)
+++ md5sum scripts/qa-asr.py
+++ cut '-d ' -f1
++ qmd5_local=97effccf0dce9a80902c0b11549dffe9
+++ ssh stub.invalid 'md5sum ~/lts-qa/scripts/qa-asr.py | cut -d" " -f1'
++ qmd5_box=97effccf0dce9a80902c0b11549dffe9
++ '[' 97effccf0dce9a80902c0b11549dffe9 = 97effccf0dce9a80902c0b11549dffe9 ']'
++ echo 'PASS: qa-asr.py md5 gate (97effccf0dce9a80902c0b11549dffe9)'
+PASS: qa-asr.py md5 gate (97effccf0dce9a80902c0b11549dffe9)
++ remote_check
++ '[' '!' -f scripts/qa-asr.py ']'
++ local qa_md5_local
+++ md5sum scripts/qa-asr.py
+++ cut '-d ' -f1
++ qa_md5_local=97effccf0dce9a80902c0b11549dffe9
++ '[' -z 97effccf0dce9a80902c0b11549dffe9 ']'
++ ssh stub.invalid bash -s -- 97effccf0dce9a80902c0b11549dffe9
+PASS: mc-occupied free (empty/0)
+WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+PASS: no minecraft process
+FAIL: venv ~/lts-qa/.venv missing
+FAIL: venv cannot import pykakasi
+PASS: espeak-ng on PATH
+PASS: whisper-cli build present
+PASS: whisper-gate.sh present
+PASS: whisper-cli resolves libs via wrapper LD_LIBRARY_PATH
+PASS: model ggml-large-v3-turbo.bin present
+PASS: lane gate script md5-identical to repo HEAD (97effccf0dce9a80902c0b11549dffe9)
+PASS: jmdict at lane tmp (qa-asr.py __file__-relative)

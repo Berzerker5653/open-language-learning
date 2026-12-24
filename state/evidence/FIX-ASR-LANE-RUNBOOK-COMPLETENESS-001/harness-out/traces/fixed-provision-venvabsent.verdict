@@ -1,0 +1,2 @@
+RUN name=fixed-provision-venvabsent qa=match venv=absent script=scripts/provision-asr-lane-bosgame.sh arm=--provision rc=1
+  CLAIM OK: venv-absent state EMITS the venv bootstrap heredoc

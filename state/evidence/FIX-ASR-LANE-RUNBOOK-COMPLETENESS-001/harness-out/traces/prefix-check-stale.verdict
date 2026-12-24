@@ -1,0 +1,2 @@
+RUN name=prefix-check-stale qa=stale venv=present script=/home/hunter/game-dev/LTS/state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/harness/pre-fix-script.sh arm=--check rc=0
+  CLAIM OK: harness DETECTS DEFECT-3: pre-fix --check held the stale copy green (presence-only, rc as measured)

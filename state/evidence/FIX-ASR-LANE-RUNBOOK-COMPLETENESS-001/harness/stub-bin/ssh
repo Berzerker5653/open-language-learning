@@ -1,0 +1,76 @@
+#!/bin/bash
+# FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 negative-control stub ssh. NEVER opens
+# a network connection. Classifies each runbook ssh attempt:
+#   GATE            - the mc_gate probe (identity marker in stdin) -> canned
+#                     free-state answer (this harness only tests the other
+#                     arms' completeness; MC gate states are the sibling
+#                     card's banked harness territory).
+#   REMOTE_CHECK    - the remote_check() body (marker: jmdict PASS text) ->
+#                     EXECUTED FOR REAL via bash with HOME pointed at the fake
+#                     lane tree $STUB_HOME, so the actual comparison logic
+#                     under test runs (a canned-output stub would prove
+#                     nothing). Positional args are forwarded ($1 = expected
+#                     qa-asr.py md5 from the fixed caller).
+#   VENV_BOOTSTRAP  - stdin carrying 'python3 -m venv' -> LOGGED (full heredoc
+#                     body, incl. the pip pin lines) but NEVER executed: pip
+#                     install must never touch the network from a probe.
+#   WRAPPER_REGEN   - the whisper-gate.sh heredoc -> executed in the fake HOME
+#                     (harmless sandbox writes).
+#   REFUSED_DOWNLOAD- the jmdict curl heredoc -> logged and refused (rc 9):
+#                     never networked, the fake HOME pre-seeds jmdict anyway.
+#   ARGV            - any other single command string -> executed with HOME
+#                     = fake tree (test -x/-f, md5sum/sha256sum on fake files).
+set -u
+log=${STUB_LOG:?STUB_LOG not set}
+fakehome=${STUB_HOME:?STUB_HOME not set}
+fbin=${STUB_FAKE_BIN:?STUB_FAKE_BIN not set}
+target=${1:-}
+argv="$*"
+shift || true
+script=""
+[ -t 0 ] || script=$(cat)
+if [ "$target" != "stub.invalid" ]; then
+  echo "STUB REFUSED_TARGET target=$target argv=$argv" >> "$log"
+  exit 8
+fi
+if printf '%s' "$script" | grep -q 'mc_gate_probe_marker_v1'; then
+  echo "PASS: mc-occupied free (empty/0)"
+  echo "WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate"
+  echo "PASS: no minecraft process"
+  echo "STUB GATE target=$target verdict=PASS exit=0" >> "$log"
+  exit 0
+fi
+if printf '%s' "$script" | grep -q 'jmdict at lane tmp'; then
+  echo "STUB REMOTE_CHECK target=$target argv=$argv" >> "$log"
+  rc=0
+  HOME="$fakehome" PATH="$fbin:$PATH" bash -s "${@:2}" <<<"$script" || rc=$?
+  echo "STUB REMOTE_CHECK_DONE exit=$rc" >> "$log"
+  exit $rc
+fi
+if printf '%s' "$script" | grep -q 'python3 -m venv'; then
+  echo "STUB VENV_BOOTSTRAP target=$target" >> "$log"
+  { printf '%s' "$script"; echo; } | sed 's/^/STUB VENV_HEREDOC: /' >> "$log"
+  exit 0
+fi
+if printf '%s' "$script" | grep -q 'cat > ~/lts-qa/whisper-gate.sh'; then
+  echo "STUB WRAPPER_REGEN target=$target" >> "$log"
+  rc=0
+  HOME="$fakehome" bash -s <<<"$script" || rc=$?
+  exit $rc
+fi
+if printf '%s' "$script" | grep -q 'curl -sLO'; then
+  echo "STUB REFUSED_DOWNLOAD target=$target (never networked)" >> "$log"
+  exit 9
+fi
+if [ -n "$argv" ]; then
+  echo "STUB ARGV target=$target argv=[$argv]" >> "$log"
+  rc=0
+  # NOTE: execute the args AFTER the target was shifted off ("$*" here is the
+  # remote command string; running the pre-shift argv would try to execute the
+  # hostname itself - measured rc=127 in harness run 1, a stub bug not a script bug).
+  HOME="$fakehome" PATH="$fbin:$PATH" bash -c "$*" || rc=$?
+  echo "STUB ARGV_DONE argv=[$argv] exit=$rc" >> "$log"
+  exit $rc
+fi
+echo "STUB UNCLASSIFIED target=$target argv=$argv" >> "$log"
+exit 7

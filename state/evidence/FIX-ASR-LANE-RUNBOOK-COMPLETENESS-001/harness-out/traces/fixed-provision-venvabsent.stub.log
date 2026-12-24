@@ -1,0 +1,26 @@
+STUB GATE target=stub.invalid verdict=PASS exit=0
+STUB ARGV target=stub.invalid argv=[stub.invalid test -x ~/lts-qa/.venv/bin/python]
+STUB ARGV_DONE argv=[stub.invalid test -x ~/lts-qa/.venv/bin/python] exit=1
+STUB VENV_BOOTSTRAP target=stub.invalid
+STUB VENV_HEREDOC: set -eu
+STUB VENV_HEREDOC: mkdir -p ~/lts-qa
+STUB VENV_HEREDOC: python3 -m venv ~/lts-qa/.venv
+STUB VENV_HEREDOC: ~/lts-qa/.venv/bin/pip install pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2
+STUB ARGV target=stub.invalid argv=[stub.invalid command -v espeak-ng >/dev/null || echo "OWNER ACTION: sudo pacman -S --noconfirm espeak-ng"]
+STUB ARGV_DONE argv=[stub.invalid command -v espeak-ng >/dev/null || echo "OWNER ACTION: sudo pacman -S --noconfirm espeak-ng"] exit=0
+STUB ARGV target=stub.invalid argv=[stub.invalid test -x ~/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli]
+STUB ARGV_DONE argv=[stub.invalid test -x ~/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli] exit=0
+STUB WRAPPER_REGEN target=stub.invalid
+STUB ARGV target=stub.invalid argv=[stub.invalid test -f ~/.cache/lts-bench/ggml-large-v3-turbo.bin]
+STUB ARGV_DONE argv=[stub.invalid test -f ~/.cache/lts-bench/ggml-large-v3-turbo.bin] exit=0
+STUB RSYNC argv=[-a scripts/qa-asr.py stub.invalid:lts-qa/scripts/] (refused network move, logged)
+STUB ARGV target=stub.invalid argv=[stub.invalid test -f ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json]
+STUB ARGV_DONE argv=[stub.invalid test -f ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json] exit=0
+STUB ARGV target=stub.invalid argv=[stub.invalid md5sum ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json 2>/dev/null | cut -d" " -f1]
+STUB ARGV_DONE argv=[stub.invalid md5sum ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json 2>/dev/null | cut -d" " -f1] exit=0
+STUB ARGV target=stub.invalid argv=[stub.invalid sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin 2>/dev/null | cut -d" " -f1]
+STUB ARGV_DONE argv=[stub.invalid sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin 2>/dev/null | cut -d" " -f1] exit=0
+STUB ARGV target=stub.invalid argv=[stub.invalid md5sum ~/lts-qa/scripts/qa-asr.py | cut -d" " -f1]
+STUB ARGV_DONE argv=[stub.invalid md5sum ~/lts-qa/scripts/qa-asr.py | cut -d" " -f1] exit=0
+STUB REMOTE_CHECK target=stub.invalid argv=stub.invalid bash -s -- 97effccf0dce9a80902c0b11549dffe9
+STUB REMOTE_CHECK_DONE exit=1

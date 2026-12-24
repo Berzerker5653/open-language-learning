@@ -1,0 +1,2 @@
+RUN name=prefix-provision-venvabsent qa=match venv=absent script=/home/hunter/game-dev/LTS/state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/harness/pre-fix-script.sh arm=--provision rc=1
+  CLAIM OK: harness DETECTS DEFECT-4: pre-fix --provision logged ZERO venv-create/pin commands on a venv-wiped fake lane

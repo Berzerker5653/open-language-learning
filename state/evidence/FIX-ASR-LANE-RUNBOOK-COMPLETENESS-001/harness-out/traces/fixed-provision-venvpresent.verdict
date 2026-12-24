@@ -1,0 +1,2 @@
+RUN name=fixed-provision-venvpresent qa=match venv=present script=scripts/provision-asr-lane-bosgame.sh arm=--provision rc=0
+  CLAIM OK: venv-present state emits NO venv bootstrap (idempotent skip)

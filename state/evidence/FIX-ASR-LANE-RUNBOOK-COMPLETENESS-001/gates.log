@@ -1,0 +1,80 @@
+FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 gates.log — 2026-12-23 (all commands run on GamingPC from repo root; base HEAD 03133af5, ceremony 9f013ce8, code 9415ee24)
+
+Artifact under test: scripts/provision-asr-lane-bosgame.sh
+  sha256 a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce (= committed bytes at code 9415ee24)
+Pre-fix control blob: harness/pre-fix-script.sh (blob at 03133af5, i.e. post-MCGATE,
+  pre-COMPLETENESS) sha256 32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882
+  (pin: harness/pre-fix-script.sha256; sha256 -c verified by the runner each run)
+
+[1] LANE-tier gate: bash -n scripts/provision-asr-lane-bosgame.sh
+    -> OK (BASH_N_OK)
+    exit=0
+
+[2] shellcheck availability: `command -v shellcheck` -> ABSENT on this box
+    (same finding as sibling MCGATE card and review OBS-4; recorded, not installed).
+
+[3] Completeness negative-control harness (committed, never-networked):
+    harness/run-completeness-harness.sh harness-out
+    -> RC=0, 14/14 CLAIM OK / 0 CLAIM FAIL (full log: harness-runner.log,
+       per-run bash -x traces + stub ledgers: harness-out/traces/)
+    SAFETY: every ssh/rsync resolves to harness/stub-bin (PATH identity guard
+    enforced by the runner); ASR_LANE_BOX=stub.invalid; pip-install heredocs are
+    LOGGED, never executed; the jmdict curl heredoc is refused; the real box is
+    never contacted. The stub ssh EXECUTES remote_check bodies for real in a
+    seeded fake HOME (fake lane tree, fake venv/espeak/whisper stubs) so the
+    actual md5-comparison logic runs — canned output would prove nothing.
+    Claims held (fixed artifact):
+      fixed-check-match:      rc=0; PASS names the repo md5 97effccf0dce9a80902c0b11549dffe9;
+                              healthy fake lane tallies exactly 11 PASS + 1 WARN + 0 FAIL
+                              (same shape as the banked live log).
+      fixed-check-stale:      rc=1; FAIL names BOTH hashes
+                              (box 69902bf3ca475d2d2efd9dc6dc1dd094 != repo 97effccf0dce9a80902c0b11549dffe9) — fail closed.
+      fixed-check-absent:     rc=1; FAIL lane gate script missing.
+      fixed-provision-venvabsent: venv bootstrap heredoc emitted: python3 -m venv
+                              ~/lts-qa/.venv + pip install of ALL FOUR pins
+                              (pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2);
+                              first stub call is still the mc_gate probe.
+      fixed-provision-venvpresent: ZERO venv-bootstrap commands (idempotent skip),
+                              explicit skip line on stdout, whole arm rc=0.
+    Non-vacuity controls (pre-fix blob — the harness DETECTS the defects):
+      prefix-check-stale:     pre-fix --check held the STALE lane copy green
+                              (PASS "lane gate script present", rc=0) — DEFECT-3 confirmed present.
+      prefix-provision-venvabsent: pre-fix --provision logged ZERO venv-create/pin
+                              commands on a venv-wiped fake lane — DEFECT-4 confirmed present.
+    Harness honest-log: run 1 (scratch out dir, not banked) produced 12/14 with
+    2 CLAIM FAILs, ROOT-CAUSED IN-SESSION to a stub-bin bug (the ARGV case
+    executed the pre-shift "$*" including the hostname -> rc=127 -> false
+    venv-absent state), fixed in the committed stub with a comment; run 2 14/14,
+    final banked run 3 14/14 (this log). No artifact change between runs
+    (sha a15d4cb7... unchanged).
+
+[4] Sibling MCGATE harness REGRESSION (FIX-ASR-LANE-RUNBOOK-MCGATE-001 P1 fix intact):
+    state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/run-negative-control.sh scripts/provision-asr-lane-bosgame.sh
+    -> RC=0, ALL CLAIMS HOLD (full log: mcgate-harness-regression.log).
+       All four block arms (occupied/process x smoke/provision) rc=1 with ZERO
+       work attempts; free-state complements gate-first-then-work (work=2 now
+       includes the new venv-presence test as the first post-gate step — the
+       harness counts attempts, semantics unchanged); pre-fix non-vacuity
+       correctly self-SKIPs (HEAD blob now carries mc_gate; the pinned
+       pre-COMPLETENESS blob above carries the DEFECT-3/4 controls instead).
+
+[5] LIVE read-only --check against bosgame (the only sanctioned live-box touch on
+    this card; no --provision, no --smoke, no worker compute, no service touches):
+    bash scripts/provision-asr-lane-bosgame.sh --check
+    -> RC=0; 11 PASS + 1 WARN + 0 FAIL (measured by grep -c on the banked log,
+       live-check-2026-12-23.log). The new md5 line on the REAL lane:
+       "PASS: lane gate script md5-identical to repo HEAD (97effccf0dce9a80902c0b11549dffe9)"
+       — the box md5 equals the repo HEAD md5 computed locally on this machine.
+       WARN line unchanged (mc-guard.timer inactive — owner standing finding).
+
+[6] tools/validate_handoff.py --require-explicit-ledger-records (at code 9415ee24)
+    -> HANDOFF VALIDATION PASSED (14758 data files checked), exit=0.
+    7 WARN lines: identical set re-measured in a detached worktree at the
+    sibling's ledger close 85c0f69a (the sibling's prose said "six WARNs" —
+    re-measurement says the same 7 lines exist there; set, not count, matches).
+    Zero WARNs name this card.
+
+OBSERVATIONS (this card):
+- OBS-A: --smoke still runs whatever lane copy exists without an md5 preflight;
+  the card contract fixes --check only. Candidate future card, noted in
+  state/notes/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md.

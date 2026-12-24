@@ -1,0 +1,26 @@
++ set -uo pipefail
++ BOX=stub.invalid
++ TURBO_SHA=1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
++ JMDICT_MD5=a1a8261c29517738d39d71bdf9012d38
++ MODE=--check
++ case "$MODE" in
++ remote_check
++ '[' '!' -f scripts/qa-asr.py ']'
++ local qa_md5_local
+++ md5sum scripts/qa-asr.py
+++ cut '-d ' -f1
++ qa_md5_local=97effccf0dce9a80902c0b11549dffe9
++ '[' -z 97effccf0dce9a80902c0b11549dffe9 ']'
++ ssh stub.invalid bash -s -- 97effccf0dce9a80902c0b11549dffe9
+PASS: mc-occupied free (empty/0)
+WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+PASS: no minecraft process
+PASS: venv ~/lts-qa/.venv exists
+PASS: venv imports pykakasi
+PASS: espeak-ng on PATH
+PASS: whisper-cli build present
+PASS: whisper-gate.sh present
+PASS: whisper-cli resolves libs via wrapper LD_LIBRARY_PATH
+PASS: model ggml-large-v3-turbo.bin present
+FAIL: lane gate script missing at ~/lts-qa/scripts/qa-asr.py
+PASS: jmdict at lane tmp (qa-asr.py __file__-relative)

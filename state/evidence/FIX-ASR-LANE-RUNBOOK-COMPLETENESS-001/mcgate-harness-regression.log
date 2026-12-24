@@ -1,0 +1,32 @@
+stub-PATH active: ssh=/home/hunter/game-dev/LTS/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh rsync=/home/hunter/game-dev/LTS/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+script under test: scripts/provision-asr-lane-bosgame.sh
+sha256: a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce  scripts/provision-asr-lane-bosgame.sh
+== ARTIFACT IDENTITY GUARDS ==
+  CLAIM OK: script-under-test contains mc_gate() (fixed artifact)
+pre-fix blob extracted from git HEAD: /home/hunter/.hermes/cache/scratch/t7b4dfc42-mcgate-regress/prefix-script.sh (sha256 a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce)
+== PRE-FIX NON-VACUITY (defect present) ==
+  SKIP pre-fix non-vacuity: the pre-fix blob already contains mc_gate (control only meaningful pre-merge)
+== FIXED: gate-block arms ==
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+== FIXED: free-state complements (gate passes; not a permanent deny) ==
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+== VERDICT ==
+NEGATIVE-CONTROL HARNESS: ALL CLAIMS HOLD
