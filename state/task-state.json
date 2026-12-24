@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "REVIEW-SPLIT-REACT-SURFACES-001-D",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6248,11 +6248,14 @@
       ]
     },
     "REVIEW-SPLIT-REACT-SURFACES-001-D": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "IN_PROGRESS 2026-12-23 reviewer run (board t_d2348f32). Two-axis Pocock review pairing of SPLIT-REACT-SURFACES-001-D (lane board t_43be8b79; card-first 1a2f6c03, code c22487a2, ledger close fcd670a7, base 36b1cabe) - discharges the oldest carried review-debt item. Reviewer method differs from the lane's transform+containment proof: grep/brace-scan blob counts at base and tip for the ownership + delta claims, a line-multiset + behaviour-token-census byte-identity probe with its own non-vacuity control, the lane runner re-run at both bases with both negative controls in scratch worktrees, and the FE battery at c22487a2 under a faithful pnpm install of the code commit's lockfile. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "CLOSED 2026-12-23 reviewer run (board t_d2348f32): APPROVED both axes - SPEC PASS + STANDARDS PASS, 0 blocking defects, 0 FIX cards, 4 OBS - oldest carried review-debt item DISCHARGED. Reviewed SPLIT-REACT-SURFACES-001-D (lane board t_43be8b79; card-first 1a2f6c03, code c22487a2, ledger close fcd670a7, base 36b1cabe). SPEC: ownership re-derived by grep/brace-scan blob counts (27/27 - trio zero useState left in App.tsx, bundle 36->32, interface 22 own/36 total->18 own/32, useState 138->135); byte-identity re-proven by a different family (order-free line-multiset + string/number-literal census, 8/8) with the reviewer probe's own non-vacuity control (tip=base exit 1); lane runner re-ran ALL CHECKS PASS (22) exit 0 at BOTH bases + both banked negative controls fail name-for-name on the right check; exhaustion half reproduces (read-sets 4/20/23, all delete-deps App/settings-slice owned, export/delete/switch all still exported); journey read in full - both moved runners live. STANDARDS: card-first 3m15s, code/ledger separation, zero foreign ledger lines, pairing + paths + validate_handoff exit 0 at fcd670a7 and HEAD; reviewer battery at c22487a2 with the code commit's own lockfile - tsc 0, vitest 88 files/785 tests (exact match), eslint 0, prettier 0, audit_learner_copy 0. OBS x4 are prose-figure corrections for the planner (gates.log SS6 App.tsx total; task-state 200 vs measured 199; preview-side args seat; lane KANBAN row absent, window-consistent). Reviewer fixed nothing; live tree never mutated. Closeout: ceremony ee36dd77, evidence 479846b8.",
       "evidence": [
+        "state/evidence/REVIEW-SPLIT-REACT-SURFACES-001-D/verdicts.md",
+        "state/evidence/REVIEW-SPLIT-REACT-SURFACES-001-D/verify.log",
+        "state/evidence/REVIEW-SPLIT-REACT-SURFACES-001-D/review-record.jsonl",
         "state/notes/REVIEW-SPLIT-REACT-SURFACES-001-D.md"
       ]
     }

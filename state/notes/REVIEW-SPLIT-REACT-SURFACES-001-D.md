@@ -59,3 +59,32 @@ verdicts.md (AXIS A + AXIS B verdicts), verify.log (reviewer battery +
 runner re-runs + negative controls, full output), the reviewer probes
 (reviewer_r1_counts.py, reviewer_r2_identity.py), the probe logs, and
 review-record.jsonl.
+
+## Close record (2026-12-23, board t_d2348f32)
+
+APPROVED both axes — SPEC PASS + STANDARDS PASS, 0 blocking defects, 0 FIX
+cards, 4 OBS. Oldest carried review-debt item DISCHARGED. Verdict + full
+proof in `state/evidence/REVIEW-SPLIT-REACT-SURFACES-001-D/` (verdicts.md,
+verify.log, review-record.jsonl, reviewer probes + banked logs). Key
+re-measurements: ownership 27/27 (own grep/brace-scan), byte-identity 8/8
+(own line-multiset + behaviour-token-census family) with the reviewer probe's
+non-vacuity control (tip=base ⇒ 4 FAILED exit 1), lane runner ALL CHECKS PASS
+(22) exit 0 at both bases plus both banked negative controls failing
+name-for-name on the right check, FE battery at c22487a2 under a faithful
+pnpm install of the code commit's own lockfile (tsc 0, vitest 88 files/785
+tests exact-match to the lane's totals, eslint --max-warnings 0 0, prettier 0,
+audit_learner_copy 0), validate_handoff exit 0 at the lane close commit
+fcd670a7 and at HEAD. The 4 OBS are prose-figure corrections recommended to
+the planner (gates.log SS6 App.tsx line total 3071→3071 vs measured
+3071→3068; task-state "239→200" vs measured 199; preview-side direct
+invoke-args assertion seat; lane card's missing KANBAN row — window-consistent
+with 001-C). Reviewer fixed nothing; live tree never mutated; all mutation
+probes ran in --detach scratch worktrees.
+
+Remaining review debt for future planner slots: REPROV-BOSGAME-ASR-LANE-001
+(tooling, `e55b92ab`), ARCH-HOTSPOT-2026-12-23 (test code `41fe1970`),
+FIX-WIREID-ENGINE-ERROR-PROSE-001 (`6f546de6`),
+UX-WIREID-SPEECH-MODEL-PROSE-001 (`b66ccac6`), plus the 2026-12-23 closures
+FIX-CI-LEG-RED-A35A50A1-001 (`64890502` + `6abac4f6` + `633a57b5`),
+FIX-UX-KANJI-PHANTOM-READY-001 (`6d952535`),
+FIX-UX-INSTALL-SELECT-DEADEND-001 (`c7387f18`).
