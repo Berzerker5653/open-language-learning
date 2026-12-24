@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": null,
+  "active_task": "ARCH-HOTSPOT-2026-12-24",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6337,9 +6337,16 @@
         "state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001/validate-in-worktrees.log",
         "state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001/validate-at-review-tree.log"
       ]
+    },
+    "ARCH-HOTSPOT-2026-12-24": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-24",
+      "notes": "OPENED 2026-12-24 worker run (board t_0c2ff9e5; base 93a4abb6). Card-first ceremony + pre-decision census banked in state/evidence/ARCH-HOTSPOT-2026-12-24/ (guard re-measure FIRST per card: TOTAL 29, shape census identical to the 12-21 bank - line numbers moved with unrelated churn only - LEAVE-IT reaffirmed, not re-opened). Fold: goal-map<->home<->path-view import cycle (re-proven live at tip via the committed 12-23 dup_probe.py - 1 mutual pair + 1 SCC; sole reverse edge goal-map.tsx:10) via proven pure move of the modality-label closure into new leaf module apps/desktop/src/modality-labels.ts + the existing ./home compat re-export. Deviation from the banked move-into-goal-map recipe MEASURED (goal-map hosting would re-cycle or move an App-level verb contract - see notes contract). WRITE_COMMANDS + tree-walk pairs stay banked.",
+      "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-23T16:55:00-07:00"
+  "updated_at": "2026-12-24T02:45:36-07:00"
 }
