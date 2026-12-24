@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": null,
+  "active_task": "REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6376,6 +6376,15 @@
         "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/scanner-tip.log",
         "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/reviewer-scanner-scan-not-installed.py",
         "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/reviewer-mapper-probe.test.ts"
+      ]
+    },
+    "REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-24",
+      "notes": "review pairing open 2026-12-24 (board t_69b17934) of UX-WIREID-SPEECH-MODEL-PROSE-001 (lane board t_0760cf89; ceremony 70c60f41, code b66ccac6, close 7308af65, base a88233cb; origin OBS-2 of REVIEW-UX-WIREID-PACK-BANNERS-001). Battery per state/notes/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001.md: reviewer static interpolation-classifier census (different method than the lane's prose-tail grep), direct-call exact-equality probe over exported speechReadiness in a detached code-tree worktree as the different-assertion-family red proof, sibling byte-untouched proof, standards axis with deleted-assertion-set re-pin proof and validator re-run. Reviewer fixes nothing.",
+      "evidence": [
+        "state/notes/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001.md"
       ]
     }
   },

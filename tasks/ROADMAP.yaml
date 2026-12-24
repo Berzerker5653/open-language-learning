@@ -7183,11 +7183,31 @@ tasks:
   - "AXIS B: card-first ordering, code/ledger commit separation, every named evidence path exists as written, no pin loosened, no git add -A sweep, no foreign ledger lines swallowed, validator green at tip"
   - "verdicts land in state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/ as verdicts.md + verify.log + review-record.jsonl plus the reviewer battery scripts and raw logs; found defects spawn FIX cards with measured repro - this review lane fixes zero product code"
 
+- id: REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001
+  milestone: M12
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Two-axis Pocock review pairing of UX-WIREID-SPEECH-MODEL-PROSE-001 (speech-model readiness line names the model by its mapped label, code b66ccac6) - discharge the 4b review debt in planner order"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001.md
+  - state/notes/UX-WIREID-SPEECH-MODEL-PROSE-001.md
+  - state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/gates.log
+  - apps/desktop/src/settings.tsx
+  - apps/desktop/src/settings.test.tsx
+  acceptance:
+  - "AXIS A: the speech-model-id-in-learner-prose census over the settings surface is re-derived with a reviewer-authored scanner of a DIFFERENT method than the lane's (static interpolation classifier over every template/JSX render expression resolved against the id-carrying symbols, plus catalog-to-map coverage cross-check and a cross-surface symbol scan over apps/ and packages/) - zero unmapped-id render sites remain at tip"
+  - "the red proof is re-run in a detached scratch worktree at the pinned code tree with a DIFFERENT assertion family than the lane's substring pins - a reviewer direct-call probe over the exported speechReadiness asserting EXACT whole-string equality for both status branches over every catalog id, exact raw-id absence for mapped ids, and the unknown-id ?? fallback proven live - green at the code tree and red against the pre-fix file"
+  - "the ?? raw-id fallback is verified pinned as fallback and not as the primary path, and the four sibling mapped render sites plus alignerLine are proven byte-untouched base to tip"
+  - "AXIS B: card-first ordering from board and git epochs, code/ledger commit separation, all 9 task-state evidence paths exist as written, the re-pin proven from the code commit's deleted-assertion set with zero it() blocks lost, no git add -A sweep, no foreign ledger lines swallowed in either lane ledger commit, validator exit 0 at the review tree"
+  - "verdicts land in state/evidence/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001/ as verdicts.md + verify.log + review-record.jsonl plus raw probe and scanner logs; found defects spawn FIX cards with measured repro - this review lane fixes zero product code"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001
   - REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001
   - REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001
   - REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
