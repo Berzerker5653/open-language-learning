@@ -1,0 +1,82 @@
+FIX-CI-LEG-RED-A35A50A1-001 — gate battery (all runs un-piped, full output; timestamps MST 2026-12-23)
+Base: 04884ffe (working HEAD; failing run 51464440802 headSha a35a50a1 is an ancestor).
+
+== BEFORE — CI (fetched via gh, run 51464440802 / jobs 159037710940,159037710922,159037711108,159037710891,159037710344,159037711047) ==
+
+rust-test (1) tests::current_offer_flips_to_review_first_when_a_review_is_due:
+  thread 'tests::current_offer_flips_to_review_first_when_a_review_is_due' panicked at apps/desktop/src-tauri/src/lib.rs:15209:47:
+  called `Result::unwrap()` on an `Err` value: "pack has 1 validation error(s); fix before build (first: 176 audio-addressable item(s) have no media manifest row, so the app has no audio to play for them and nothing synthesizes at read time (ADR-0024): ru.lex.food.est, ru.lex.sup5.moch, ru.lex.sup6.cp01.blizkiy, ru.lex.sup6.cp01.dlina, ru.lex.sup6.cp01.glubina, ru.lex.sup6.cp01.glubokiy, ru.lex.sup6.cp01.massa, ru.lex.sup6.cp01.nedostatok (first 8 shown); regenerate with scripts/generate-pack-audio.py)"
+
+rust-test (2) tests::beginner_plan_never_serves_a_locked_units_content ... FAILED (lib.rs:20616:49)
+rust-test (3) tests::a_contrast_the_app_cannot_measure_stays_listening_practice ... FAILED (lib.rs:10720:10)
+          and tests::current_offer_rotates_daily_across_review_due_units ... FAILED (lib.rs:15390:47)
+rust-test (4) tests::capstone_node_runs_the_full_ladder_on_the_reference_pack ... FAILED (lib.rs:14609:47)
+  -> all five panics carry the byte-identical 176-row media_asset_missing text (install_reference_pack_fast unwrap).
+
+rust-conformance, step "Pack conformance (ja-JP + ru-RU + example template)", `cargo run -q -p lts-langpack-cli -- validate languages/ru-RU`:
+  error[media_asset_missing] media/manifest.jsonl: 176 audio-addressable item(s) have no media manifest row ... (same ids)
+  validate(scaffold): 1 error(s), 0 warning(s)   -> exit 1
+  The "Restore reference-pack audio (published archives)" step PASSED in the same job.
+
+desktop-smoke: smoke-ok ... route-ms:Reading:64 / route:Reading, then
+  walkthrough-error:Error: hub card "Kanji" missing   -> FAIL: walkthrough reported an error
+  Prior run 51456591722 (d95c618f, pre-Kanji-lane): desktop-smoke SUCCESS. (Kanji-lane bookkeeping.)
+
+security, step "JS dependency audit" (`pnpm install --frozen-lockfile && pnpm audit --audit-level=high`): "1 vulnerabilities found", exit 1.
+  Matching advisory (reproduced locally, pre-fix): GHSA-jg5c-8mvg-5wph, Package pnpm,
+  Vulnerable versions >=12.0.0 <12.10.0, Patched >=12.10.0, Path packageManagerDependencies>pnpm.
+  CI ran pnpm v12.8.1 (the packageManager pin) — "Done in 1.6s using pnpm v12.8.1" (desktop-smoke log).
+
+== BLAME / SCOPE (local, before any edit) ==
+
+1) The card's "test is mainline rot" premise FALSIFIED. With real (gitignored) audio on disk at 04884ffe:
+   $ cargo test -p lts-desktop --lib current_offer_flips_to_review_first_when_a_review_is_due
+   running 1 test
+   test tests::current_offer_flips_to_review_first_when_a_review_is_due ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 306 filtered out; finished in 106.95s
+2) $ cargo run -q -p lts-langpack-cli -- validate languages/ru-RU
+   validate(scaffold): 0 error(s), 0 warning(s)     (exit 0 at HEAD)
+3) The a35a50a1 tree contains the SAME tracked bytes as HEAD (git diff --stat a35a50a1 HEAD -- languages/ru-RU
+   empty; manifest.jsonl 6088 rows at both shas; ru.lex.food.est / ru.lex.sup5.moch /
+   ru.lex.sup6.cp01.blizkiy all present in the manifest AT a35a50a1). CI therefore read a
+   manifest that git does not contain at that sha — the actions/cache "Cache restored
+   pack-audio tree" step restores whole languages/*/media dirs (tracked manifest.jsonl
+   included) under key pack-media-${{ hashFiles('catalog/packs.json') }}; the Dec-22 batch
+   (23020cef 2026-12-22 02:09, f53a0903 2026-12-22 08:24) never touched catalog/packs.json,
+   so the stale cache is keyed as valid. fetch-pack-audio.sh itself never writes the manifest
+   (audited) — the cache is the root, not the script.
+4) Residual: gh release view org.openlanguage.ru-ru.reference-0.5.7 -> createdAt 2026-12-17T04:27:29Z,
+   asset ru-ru-reference-0.5.7.lpk (338473380 B). The 2026-12-22 batch wavs are NOT in that
+   archive, so audio restore cannot satisfy the tracked manifest until a republish.
+   -> OWN CARD: REPUBLISH-RU-058-001 (owner gate O-05 on the upload; RU-0.5.7-PUBLISH precedent).
+
+== AFTER — local gates at 633a57b5 ==
+
+$ pnpm install --frozen-lockfile      (pnpm v12.30.1)
+  Done in 899ms using pnpm v12.30.1 ; exit 0 ; pnpm-lock.yaml rewritten by the new pnpm's own
+  metadata (packageManagerDependencies version record + engines syntax); zero dependency version changes.
+$ pnpm audit --audit-level=high
+  No known vulnerabilities found        exit 0
+
+$ npx tsc --noEmit                     exit 0
+$ npx vitest run   (BASE, before the walkthrough edit)
+  Test Files  91 passed (91)
+       Tests  795 passed (795)
+$ npx vitest run   (AFTER)
+  exit 0 (same 91 files / 795 tests)
+$ npx eslint . --max-warnings 0        exit 0
+$ npx prettier --check apps/desktop/src/app/walkthrough.tsx package.json
+  All matched files use Prettier code style!
+$ python3 tools/audit_learner_copy.py
+  LEARNER COPY AUDIT v1.7.0: 76 source files scanned, 94 test files skipped, 1872 pack files scanned
+  findings: 0
+
+No Rust code touched; cargo gates not applicable to this lane (no crates changed).
+No test, gate script, or audit posture weakened; the superseded walkthrough pin was rewritten
+to assert BOTH arms of the shipped contract (offered iff pack-yes; absent-with-throw otherwise).
+
+== ARBITER ==
+CI run for the pushed close sha decides the three legs: security expected GREEN (audit 0 locally);
+desktop-smoke expected GREEN (walk drills abstain arm); rust-test + rust-conformance expected RED
+until REPUBLISH-RU-058-001 lands — the honest error moves from "no media manifest row" (cache lie)
+to "the archive carries no <clip> matching the manifest row" (missing audio). Recorded, not relaxed.
