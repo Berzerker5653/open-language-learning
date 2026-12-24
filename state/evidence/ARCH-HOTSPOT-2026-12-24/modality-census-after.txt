@@ -1,0 +1,32 @@
+# modality-label closure census AFTER the fold (same shape as modality-census-before.txt; tree = code commit pre-image)
+
+## RUNNABLE_MODALITIES
+apps/desktop/src/journeys/ru-modality.journey.tsx:10: * RUNNABLE_MODALITIES table). The
+apps/desktop/src/journeys/ru-modality.journey.tsx:65:    // The verb names of RUNNABLE_MODALITIES are pinned where the learner
+apps/desktop/src/app/home-wiring.ts:16:  RUNNABLE_MODALITIES,
+apps/desktop/src/app/home-wiring.ts:64:  return item.reason !== "saved-review" && RUNNABLE_MODALITIES[item.modality] !== undefined;
+apps/desktop/src/home.tsx:13:import { modalityLabel, RUNNABLE_MODALITIES } from "./modality-labels";
+apps/desktop/src/home.tsx:30:export { RUNNABLE_MODALITIES } from "./modality-labels";
+apps/desktop/src/home.tsx:719:        .map((d) => RUNNABLE_MODALITIES[d.modality] ?? d.modality),
+apps/desktop/src/App.tsx:31:  RUNNABLE_MODALITIES,
+apps/desktop/src/App.tsx:455:    const verb = RUNNABLE_MODALITIES[item.modality] ?? "more practice";
+apps/desktop/src/modality-labels.ts:7: * measured infeasible - RUNNABLE_MODALITIES is an App-level verb contract
+apps/desktop/src/modality-labels.ts:10: * home.tsx re-exports RUNNABLE_MODALITIES so every existing `./home`
+apps/desktop/src/modality-labels.ts:21:export const RUNNABLE_MODALITIES: Record<string, string> = {
+apps/desktop/src/modality-labels.ts:42:  ...RUNNABLE_MODALITIES,
+
+## MODALITY_LABELS
+apps/desktop/src/modality-labels.ts:41:const MODALITY_LABELS: Record<string, string> = {
+apps/desktop/src/modality-labels.ts:53:  return MODALITY_LABELS[modality.trim().toLowerCase()] ?? modality.replace(/[-_]/g, " ");
+
+## modalityLabel
+apps/desktop/src/home.tsx:13:import { modalityLabel, RUNNABLE_MODALITIES } from "./modality-labels";
+apps/desktop/src/home.tsx:738:                used in practice: {modalities.map(modalityLabel).join(", ")}
+apps/desktop/src/home.tsx:811:                    <td>{modalityLabel(row.dimension)}</td>
+apps/desktop/src/modality-labels.ts:52:export function modalityLabel(modality: string): string {
+apps/desktop/src/goal-map.tsx:6: * exported symbol. The former goal-map/home import cycle (modalityLabel)
+apps/desktop/src/goal-map.tsx:7: * was removed by ARCH-HOTSPOT-2026-12-24: modalityLabel is imported from
+apps/desktop/src/goal-map.tsx:11:import { modalityLabel } from "./modality-labels";
+apps/desktop/src/goal-map.tsx:233:                <span className="meta">{modalityLabel(d.modality)}</span>{" "}
+apps/desktop/src/goal-map.tsx:242:                  ariaLabel={`${modalityLabel(d.modality)} toward “${g.description}”: ${d.progress_pct}% of the gate`}
+apps/desktop/src/goal-map.tsx:278:                        return `${named ? `“${named.description}”` : "another capability"} — ${state} in ${modalityLabel(pre.dimension)}`;

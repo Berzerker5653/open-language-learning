@@ -1,0 +1,47 @@
+# modality-label closure census BEFORE the fold (worker base 93a4abb6, grep -rn over apps/desktop/src, tests included)
+
+## RUNNABLE_MODALITIES (exported const, home.tsx:171)
+apps/desktop/src/journeys/ru-modality.journey.tsx:10: * RUNNABLE_MODALITIES table). The
+apps/desktop/src/journeys/ru-modality.journey.tsx:65:    // The verb names of RUNNABLE_MODALITIES are pinned where the learner
+apps/desktop/src/app/home-wiring.ts:16:  RUNNABLE_MODALITIES,
+apps/desktop/src/app/home-wiring.ts:64:  return item.reason !== "saved-review" && RUNNABLE_MODALITIES[item.modality] !== undefined;
+apps/desktop/src/home.tsx:171:export const RUNNABLE_MODALITIES: Record<string, string> = {
+apps/desktop/src/home.tsx:192:  ...RUNNABLE_MODALITIES,
+apps/desktop/src/home.tsx:759:        .map((d) => RUNNABLE_MODALITIES[d.modality] ?? d.modality),
+apps/desktop/src/App.tsx:31:  RUNNABLE_MODALITIES,
+apps/desktop/src/App.tsx:455:    const verb = RUNNABLE_MODALITIES[item.modality] ?? "more practice";
+
+## MODALITY_LABELS (module-private const, home.tsx:191)
+apps/desktop/src/home.tsx:191:const MODALITY_LABELS: Record<string, string> = {
+apps/desktop/src/home.tsx:203:  return MODALITY_LABELS[modality.trim().toLowerCase()] ?? modality.replace(/[-_]/g, " ");
+
+## modalityLabel (exported fn, home.tsx:202)
+apps/desktop/src/goal-map.tsx:6: * exported symbol. modalityLabel is imported from ./home — a hoisted
+apps/desktop/src/goal-map.tsx:10:import { modalityLabel } from "./home";
+apps/desktop/src/goal-map.tsx:232:                <span className="meta">{modalityLabel(d.modality)}</span>{" "}
+apps/desktop/src/goal-map.tsx:241:                  ariaLabel={`${modalityLabel(d.modality)} toward “${g.description}”: ${d.progress_pct}% of the gate`}
+apps/desktop/src/goal-map.tsx:277:                        return `${named ? `“${named.description}”` : "another capability"} — ${state} in ${modalityLabel(pre.dimension)}`;
+apps/desktop/src/home.tsx:202:export function modalityLabel(modality: string): string {
+apps/desktop/src/home.tsx:778:                used in practice: {modalities.map(modalityLabel).join(", ")}
+apps/desktop/src/home.tsx:851:                    <td>{modalityLabel(row.dimension)}</td>
+
+## import edges among {home, goal-map, path-view}
+from home.tsx:
+  12:import { bandHeader, STATE_LABELS, type GoalCard } from "./goal-map";
+  19:} from "./path-view";
+  28:export { bandHeader, GoalMap } from "./goal-map";
+  29:export type { GoalCard, GoalDimension, GoalPrereq } from "./goal-map";
+  42:} from "./path-view";
+  43:export type { CapstoneResult, NextOffer, UnitPathNode } from "./path-view";
+from goal-map.tsx:
+  10:import { modalityLabel } from "./home";
+from path-view.tsx:
+  9:import { BAND_HEADERS, bandHeader } from "./goal-map";
+
+## external importers of RUNNABLE_MODALITIES via ./home
+apps/desktop/src/App.tsx:31:  RUNNABLE_MODALITIES,
+apps/desktop/src/App.tsx:455:    const verb = RUNNABLE_MODALITIES[item.modality] ?? "more practice";
+apps/desktop/src/app/home-wiring.ts:16:  RUNNABLE_MODALITIES,
+apps/desktop/src/app/home-wiring.ts:64:  return item.reason !== "saved-review" && RUNNABLE_MODALITIES[item.modality] !== undefined;
+
+## test importers of modalityLabel or RUNNABLE_MODALITIES (journeys+tests included): NONE — verified by the greps above (journey hits are prose comments only)

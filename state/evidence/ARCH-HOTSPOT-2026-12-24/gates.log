@@ -1,0 +1,117 @@
+# ARCH-HOTSPOT-2026-12-24 — gates.log (scan record + gates)
+
+Base: 93a4abb6 (main). Worker: board t_0c2ff9e5, profile default.
+Sections S1-S3 are the pre-decision measurement record (files banked before
+any code edit); S4+ is the lane-tier gate battery appended at close.
+
+## S1 14-day churn re-scan (git log --name-only --since='14 days', product trees apps/ packages/ crates/ data-server/)
+
+Full ranking banked: churn-scan.txt.
+
+    19 apps/desktop/src-tauri/src/lib.rs            SKIPPED (SPLIT-RUST-LIBRS-001 closed ladder)
+    18 apps/desktop/src/App.tsx                     SKIPPED (APP-SPLIT-003/SPLIT-REACT-SURFACES closed ladder)
+     4 scenarios.rs / loading-feel.test.tsx / app/capture-wiring.ts   SKIPPED (split modules; test churn is ladder fallout)
+     3 words.tsx, settings.rs, explain.rs, settings.tsx, journeys/harness.tsx, home.tsx,
+       feedback.tsx, app/settings-audio-wiring.ts (deleted at d00f3967), app/explain-wiring.ts
+     2 (tail)
+
+No packages/ or data-server/ product file enters the ranking. Pack/media jsonl
+treated as data per the 12-21 convention.
+
+## S2 Nullable-invoke guard census (card's FIRST step) — DRIFT CHECK ONLY
+
+Re-ran the 2026-12-21 classifier verbatim (copy banked as
+classify_guard_shapes.py). Output guard-shapes-before.txt:
+24 bare return / 3 set-state-then-return / 1 return null / 1 throw, TOTAL 29
+— shape census IDENTICAL to the 12-21 bank (the 12-23 close recorded
+sha256-identical output; this window the shape/line CONTENT drifted in exactly
+two groups and only in LINE NUMBERS: App.tsx 835/1242/1250/1840 ->
+839/1246/1254/1859 and onboarding-slice 283/316/361/399/460/474 ->
+296/329/374/412/473/487, both attributable to unrelated same-window product
+churn in those two files; site set, shapes and total unchanged). The guard
+candidate STILL STANDS at tip. The 12-21 LEAVE-IT adjudication stands
+reaffirmed and is NOT re-opened.
+
+## S3 Duplication/entanglement scan — hotspot choice + measured deviation
+
+Re-ran the committed 2026-12-23 dup_probe.py verbatim at tip BEFORE any edit
+(dup_probe_before.txt): the near-duplicate families and the import-graph
+findings from 12-23 all survive: mutual-import pairs 1 (goal-map <-> home),
+SCCs >= 2: 1 (goal-map, home, path-view). The 12-23 review (OBS-3,
+state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-23/verdicts.md + KANBAN row)
+confirmed none of the three banked residuals has an open board card.
+
+CHOSEN HOTSPOT: the import cycle — the only entanglement-class finding and
+the only cycle in the product import graph. Sole reverse edge:
+goal-map.tsx:10 import { modalityLabel } from "./home".
+
+MEASURED DEVIATION from the banked move-into-goal-map recipe (the reason this
+fold does not execute the 12-23 text literally — census in
+modality-census-before.txt, adjudication in the notes contract):
+
+- the 12-23 census counted only IMPORTERS of modalityLabel and missed that
+  home.tsx itself uses it (home.tsx:778, :851);
+- MODALITY_LABELS (the table modalityLabel reads) SPREADS
+  RUNNABLE_MODALITIES (home.tsx:171) — an exported const with external
+  consumers App.tsx:31/:455 and app/home-wiring.ts:16/:64. Moving the closure
+  into goal-map.tsx would force goal-map to import RUNNABLE_MODALITIES from
+  home (cycle unbroken) or move an App-level verb contract into the goal-map
+  view module (worse coupling than the cycle being fixed).
+
+Executed fold instead: proven pure move of the closure (RUNNABLE_MODALITIES +
+MODALITY_LABELS + modalityLabel, home.tsx 164-204) into a NEW ZERO-IMPORT
+LEAF MODULE apps/desktop/src/modality-labels.ts; home.tsx keeps its public
+surface via one line added to the existing compatibility re-export block
+(the SPLIT-REACT-SURFACES-001 pattern), so App.tsx / app/home-wiring.ts are
+byte-unchanged; goal-map.tsx imports modalityLabel from the leaf and its
+header comment (which documented the cycle as evaluation-safe) is re-pinned.
+
+BANKED UNFIXED (card ceiling = one fold): WRITE_COMMANDS journeys pair
+(unchanged at tip: free-speaking.journey.tsx:17 + free-writing.journey.tsx:20),
+childNodes/collectButtons helper pair (onboarding.test.tsx + home.test.tsx).
+Both measurements stay in the 12-23 gates.log S3.
+
+## S4 Base gates (measured on the UNTOUCHED product tree at 1127332f, before any edit)
+
+    npx tsc --noEmit                      exit 0
+    npx vitest run (apps/desktop)         exit 0 — Test Files 91 passed (91)
+                                           Tests 795 passed (795)
+                                           (91/795 vs the 12-23 bank 88/785:
+                                           sibling lanes added tests since)
+
+## S5 Post-fix lane gates (code commit faa2950e: 3 files +60/-45, zero test edits)
+
+    npx tsc --noEmit                      exit 0
+    npx vitest run (apps/desktop)         Test Files  91 passed (91)
+                                          Tests  795 passed (795)  — IDENTICAL to base
+    npx eslint --max-warnings 0 <3 files> exit 0
+    npx prettier --check <3 files>        All matched files use Prettier code style!
+                                          (prettier --write before commit: all three unchanged)
+
+Committed proof (verify_disentangle.py 93a4abb6, output banked proof-run.txt, exit 0):
+
+    PASS (a) closure byte-identical: 41 base lines (1711 chars) verbatim in modality-labels.ts
+    PASS (b) zero residual definitions in home.tsx; goal-map imports no ./home
+    PASS (c) ./home import sites intact + re-export present
+    PASS (d1) zero mutual-import pairs over 166 modules
+    PASS (d2) zero SCCs of size >= 2
+
+Independent cross-check: the committed 2026-12-23 dup_probe.py re-run at the
+same post-fix tree (dup_probe_after.txt) reports mutual-import pairs 0 / SCCs
+>= 2: 0 — different parser/algorithm family, same verdict.
+
+Negative control (scratch copy under the Hermes scratch dir; live tree never
+touched): re-adding the old goal-map -> ./home import reddens the proof —
+FAIL (b) + FAIL mutual pair + FAIL 3-node SCC (reproducing the original
+cycle exactly), exit 1. The proof is load-bearing, not vacuous.
+
+Post-fold census banked: modality-census-after.txt.
+
+## S6 Card-first ordering + lane hygiene
+
+    chore(ledger) open ceremony   1127332f (before any code)
+    refactor code commit          faa2950e (3 files: new leaf module + 2 edits)
+    evidence + ledger close       this commit
+    No git add -A; foreign untracked dirs (.codegraph/,
+    CONTENT-SUPPLY-RU-005/ear-lomota) left as found. Product-code lane ->
+    no sim entry.

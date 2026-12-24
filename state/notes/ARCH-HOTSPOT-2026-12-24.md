@@ -67,3 +67,13 @@ path-view}, goal-map -> {modality-labels}, path-view -> goal-map.
   zero behavior change, zero test edits.
 - The two remaining banked families stay banked (card ceiling = one fold).
 - Pure product-code lane -> no sim entry.
+
+## Close record
+
+- Card-first `1127332f`, code `faa2950e` (3 files +60/-45, zero test edits),
+  evidence + ledger close in the close commit. Base `93a4abb6`.
+- All acceptance bullets executed as written; the deviation bullet (S3 of
+  gates.log) is the measured infeasibility of the banked goal-map-host
+  recipe. The two remaining banked families stay banked, unfixed.
+- Gates: see `state/evidence/ARCH-HOTSPOT-2026-12-24/gates.log` S4-S5.
+
