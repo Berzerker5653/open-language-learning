@@ -1,0 +1,27 @@
+BARE             apps/desktop/src-tauri/src/ctx.rs:27: pack not installed
+INTERPOLATED     crates/langpack/src/archive.rs:491: version {to:?} is not installed for {pack_id:?}
+TS-BARE          apps/desktop/src/journeys/harness.tsx:1365: pack not installed
+TS-BARE          apps/desktop/src/journeys/harness.tsx:1437: pack not installed
+TS-BARE          apps/desktop/src/journeys/harness.tsx:1439: pack not installed
+TS-BARE          apps/desktop/src/journeys/harness.tsx:2041: pack not installed
+TS-BARE(test)    apps/desktop/src/App.test.tsx:110: pack not installed
+TS-BARE(test)    apps/desktop/src/App.test.tsx:110: pack not installed
+TS-BARE(test)    apps/desktop/src/app/error-message.test.ts:62: word-card failed: pack not installed
+TS-BARE(test)    apps/desktop/src/app/error-message.test.ts:63: The card opened: pack not installed
+TS-BARE(test)    apps/desktop/src/app/wireid-review-probe.test.ts:12: <context>: pack not installed
+TS-BARE(test)    apps/desktop/src/app/wireid-review-probe.test.ts:34: current-plan failed: pack not installed
+TS-BARE(test)    apps/desktop/src/app/wireid-review-probe.test.ts:37: Could not load your plan: pack not installed
+TS-BARE(test)    apps/desktop/src/app/wireid-review-probe.test.ts:40: pack not installed
+TS-BARE(test)    apps/desktop/src/app/wireid-review-probe.test.ts:41: Could not record the section review: pack not installed
+TS-BARE(test)    apps/desktop/src/app/wireid-review-probe.test.ts:55: fetch failed: pack not installed
+TS-BARE(test)    apps/desktop/src/app/wireid-review-probe.test.ts:56: fetch failed: pack not installed
+TS-BARE(test)    apps/desktop/src/onboarding.test.tsx:246: not installed (78 MB
+TS-BARE(test)    apps/desktop/src/onboarding.test.tsx:247: not installed (148 MB
+TS-BARE(test)    apps/desktop/src/path-view.test.tsx:699: pack not installed
+TS-BARE(test)    apps/desktop/src/path-view.test.tsx:703: Could not record the section review: pack not installed
+TS-BARE(test)    apps/desktop/src/speech-readiness.test.tsx:19: pack not installed
+TS-BARE(test)    apps/desktop/src/speech-readiness.test.tsx:19: pack not installed
+TS-BARE(test)    apps/desktop/src/speech-readiness.test.tsx:35: pack not installed
+TS-INTERPOLATED  apps/desktop/src/app/wireid-review-probe.test.ts:25: current-plan failed: pack ${SENTINEL} not installed
+TS-INTERPOLATED  apps/desktop/src/app/wireid-review-probe.test.ts:28: Could not load your plan: pack ${SENTINEL} not installed
+SUMMARY root=/home/hunter/.hermes/cache/scratch/wireid-review/wt-code rust_interpolated=1 ts_interpolated=2 total_findings=26

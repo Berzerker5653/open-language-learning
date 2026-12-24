@@ -1,0 +1,24 @@
+BARE             apps/desktop/src-tauri/src/ctx.rs:27: pack not installed
+INTERPOLATED     apps/desktop/src-tauri/src/explain_pack.rs:81: pack {pack_id} is not installed
+INTERPOLATED     apps/desktop/src-tauri/src/lib.rs:486: pack {pack_id} not installed
+INTERPOLATED     apps/desktop/src-tauri/src/lib.rs:908: pack {pack_id} not installed
+INTERPOLATED     apps/desktop/src-tauri/src/lib.rs:1681: pack {pack_id} not installed
+INTERPOLATED     apps/desktop/src-tauri/src/scenarios.rs:224: pack {pack_id} not installed
+INTERPOLATED     apps/desktop/src-tauri/src/scenarios.rs:774: pack {pack_id} not installed
+INTERPOLATED     crates/langpack/src/archive.rs:491: version {to:?} is not installed for {pack_id:?}
+TS-BARE          apps/desktop/src/journeys/harness.tsx:1365: pack not installed
+TS-BARE          apps/desktop/src/journeys/harness.tsx:1437: pack not installed
+TS-BARE          apps/desktop/src/journeys/harness.tsx:1439: pack not installed
+TS-BARE          apps/desktop/src/journeys/harness.tsx:2041: pack not installed
+TS-BARE(test)    apps/desktop/src/App.test.tsx:110: pack not installed
+TS-BARE(test)    apps/desktop/src/App.test.tsx:110: pack not installed
+TS-BARE(test)    apps/desktop/src/app/error-message.test.ts:62: word-card failed: pack not installed
+TS-BARE(test)    apps/desktop/src/app/error-message.test.ts:63: The card opened: pack not installed
+TS-BARE(test)    apps/desktop/src/onboarding.test.tsx:246: not installed (78 MB
+TS-BARE(test)    apps/desktop/src/onboarding.test.tsx:247: not installed (148 MB
+TS-BARE(test)    apps/desktop/src/path-view.test.tsx:699: pack not installed
+TS-BARE(test)    apps/desktop/src/path-view.test.tsx:703: Could not record the section review: pack not installed
+TS-BARE(test)    apps/desktop/src/speech-readiness.test.tsx:19: pack not installed
+TS-BARE(test)    apps/desktop/src/speech-readiness.test.tsx:19: pack not installed
+TS-BARE(test)    apps/desktop/src/speech-readiness.test.tsx:35: pack not installed
+SUMMARY root=/home/hunter/.hermes/cache/scratch/wireid-review/wt-base rust_interpolated=7 ts_interpolated=0 total_findings=23

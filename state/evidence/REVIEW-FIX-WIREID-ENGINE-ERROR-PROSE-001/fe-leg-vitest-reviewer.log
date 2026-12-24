@@ -1,0 +1,11 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/app/error-message.test.ts src/path-view.test.tsx src/speech-readiness.test.tsx src/app/wireid-review-probe.test.ts
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/wireid-review/wt-code/apps/desktop
+
+
+ Test Files  4 passed (4)
+      Tests  66 passed (66)
+   Start at  02:58:33
+   Duration  233ms (transform 65%, import 18%, tests 14%, worker 3%)
+

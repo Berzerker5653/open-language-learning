@@ -1,0 +1,144 @@
+# REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001 — reviewer battery log (raw excerpts)
+
+Reviewer session 2026-12-24 (MST). Repo /home/hunter/game-dev/LTS @ tip
+f4b4e848 at start. Scratch worktrees (detached):
+~/.hermes/cache/scratch/wireid-review/wt-{base,ceremony,code} — created with
+`git worktree add --detach <path> <sha>`; all three REMOVED after this log's
+measurements (`git worktree remove --force` + `worktree prune`).
+
+## R-NOTES (reviewer-side artifacts, self-reported)
+
+1. First engine-leg dispatch was aborted by the lifecycle guard (a `&`
+   backgrounding in a foreground call — NOTHING executed, including the dist
+   symlink that was earlier in the same chain). The background resend therefore
+   lacked `apps/desktop/dist` (gitignored in a fresh worktree) and both cargo
+   invocations died at tauri's proc-macro 'frontendDist ../dist doesn't
+   exist' — the exact env artifact banked in the lane-commit skill; NOT a lane
+   failure. First log discarded; the green re-runs below are banked.
+2. In that same broken first run, `cargo test ... | tail; echo LIB_EXIT=$?`
+   reported tail's exit (0) over a red compile — the skill's own
+   pipe-exit pitfall, reproduced and self-caught. The banked re-runs capture
+   cargo's exit unpiped.
+3. The scanner run on wt-code self-counted the reviewer's own probe test file
+   (2 TS-INTERPOLATED hits: the `${SENTINEL}` template literals in the P1
+   non-vacuity assertion). No other TS interpolation exists at any tree.
+4. Media for the full --lib run: 12021 gitignored reference-pack wavs
+   hardlinked into wt-code (`cp -al`, count-verified identical to the main
+   tree: 12021 == 12021).
+
+## P01-P03 commit graph / epochs / commit separation
+
+    $ git log --format="%h %p" -1 {713b1c28,6f546de6,a88233cb}
+    713b1c28 b4eda18d | 6f546de6 713b1c28 | a88233cb 6f546de6        (linear)
+    $ git log --format="%h|%ci"
+    713b1c28|2026-12-23 07:55:02 -0700
+    6f546de6|2026-12-23 08:15:26 -0700
+    a88233cb|2026-12-23 08:16:53 -0700
+    board t_ed201403 created_at 1798037051 = 14:44:11 UTC = 07:44:11 MST;
+    completed_at 1798039106 = 08:18:26 MST
+    ORDER: board 07:44:11 < ceremony 07:55:02 < code 08:15:26 < ledger
+    08:16:53 < complete 08:18:26 — monotonic, card-first proven.
+    $ git show --name-status (letters)
+    713b1c28: 1 A + 3 M   6f546de6: 3 M   a88233cb: 12 A + 2 M
+    6f546de6 files: explain_pack.rs, lib.rs, scenarios.rs — ONLY.
+    (primitives.ts / any .ts / lockfile / manifest: zero lane involvement.)
+
+## P04 reviewer scanner (different algorithm family; static lexical)
+
+    $ python3 scan_not_installed.py <tree>   # full text: reviewer-scanner-scan-not-installed.py
+    wt-base    SUMMARY rust_interpolated=7 ts_interpolated=0 total_findings=23
+    wt-ceremony SUMMARY rust_interpolated=7 ts_interpolated=0 total_findings=23
+    wt-code    SUMMARY rust_interpolated=1 ts_interpolated=2 total_findings=26  (see R-note 3)
+    main@tip   SUMMARY rust_interpolated=1 ts_interpolated=0 total_findings=20
+    The 7 = the 6 census sites at the EXACT banked line numbers
+    (lib.rs:486/908/1681, explain_pack.rs:81, scenarios.rs:224/774)
+    + crates/langpack/src/archive.rs:491 (OBS-1).
+    The 1 remaining at code/tip = archive.rs:491 (dev-only, see P11).
+    Every TS hit at every tree is BARE (bare-token pins in journeys harness
+    x4, App.test.tsx:110, error-message.test.ts:62/63, path-view.test.tsx:
+    699/703, speech-readiness.test.tsx:19/35) — no id-bearing pin anywhere;
+    the lane's zero-superseded-pins sweep independently confirmed.
+    Raw per-tree output: scanner-{base,ceremony,code,tip}.log.
+
+## P05-P08 classification adjudication (base tree reads)
+
+    site 3 dead copy: base lib.rs 1680-1684
+        let Ok(version) = lts_langpack::archive::current_version(&pack_id, &data.join("packs"))
+            .ok_or_else(|| format!("pack {pack_id} not installed"))
+        else { continue; };
+      — Result consumed immediately; the format! string NEVER leaves the fn.
+      (The `?` at the build_plan_view call sites 1783/1898/2079/2132 propagate
+      OTHER errors — a naive call-graph grep conflates them; adjudicated by
+      reading the enclosing loop.)
+    sites 1/2 chain: base 1368 `progression_items(...)?;` + 1369-1376
+      `add_new_item_candidates(...)?;` inside build_plan; build_plan_view 1671
+      `build_plan(...)?`; commands at 1783 (inside home_state from 1776),
+      1898, 2079, 2132 (practice_plan) all `?`-to-wire.
+    sites 5/6: lib.rs 8402 scenario_list -> scenarios::list_at; runtime_for
+      `?` at scenarios.rs 771 (inside list_at, fires BEFORE its own 774),
+      960 (start_at), 988 (attempt_at).
+    site 4: explain-wiring.ts:170-185 runPackExplain — `try { inv(
+      "explain_pack_content", ...) } catch { return null; }` — unconditional
+      swallow; message never renders.
+
+## P09 frontend byte-identity
+
+    $ git diff b4eda18d 6f546de6 -- apps/desktop/src/app/primitives.ts | wc -l
+    0
+    $ git diff b4eda18d HEAD -- apps/desktop/src/app/primitives.ts | wc -l
+    0
+
+## P10 OBS-1 site adjudication (archive.rs:491)
+
+    enclosing fn: `pub fn rollback(pack_id: &str, store: &Path, to: Option<&str>)`
+    (crates/langpack/src/archive.rs:465). Callers repo-wide:
+      - apps/desktop/src-tauri/src/packs.rs:708 `let _ =
+        lts_langpack::archive::rollback(&outcome.pack_id, &packs_store, Some(&prev));`
+        — Result DISCARDED (best-effort post-upgrade-failure compensation).
+      - crates/langpack-cli/src/main.rs:1323 — CLI, developer surface.
+      - tests only otherwise.
+    => cannot reach learner failure copy; learner class complete; ledger
+    prose "no 7th site" nevertheless false -> OBS-1 + banked FIX candidate.
+
+## P11 engine leg (detached worktree at 6f546de6, CARGO_TARGET_DIR shared)
+
+    $ cargo test -p lts-desktop not_installed_without_the_pack_id   # SCOPED_EXIT=0
+    test tests::plan_surface_reports_pack_not_installed_without_the_pack_id ... ok
+    test scenarios::tests::scenario_surfaces_report_pack_not_installed_without_the_pack_id ... ok
+    test explain_pack::tests::pack_explain_reports_pack_not_installed_without_the_pack_id ... ok
+    test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 304 filtered out; finished in 0.27s
+    (claim-for-claim identical to the lane's banked test-scoped.log)
+    $ cargo test -p lts-desktop --lib                                # LIB_EXIT=0
+    test result: ok. 305 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 455.43s
+    Full logs: engine-scoped-reviewer-rerun.log, engine-lib-reviewer-rerun.log.
+
+## P12 frontend leg (same worktree; node_modules symlinked to the main tree —
+    legitimate because git diff b4eda18d..6f546de6 over packages/ + pnpm
+    lockfiles is empty, so workspace resolutions are byte-equivalent)
+
+    $ npx vitest run src/app/error-message.test.ts src/path-view.test.tsx \
+        src/speech-readiness.test.tsx src/app/wireid-review-probe.test.ts
+    Test Files  4 passed (4)
+         Tests  66 passed (66)          FE_LEG_EXIT=0
+    Probe pins: P1 id-bearing message keeps the raw id through errorMessage
+    (mapper cannot rescue strategy (b) — engine-side fix non-vacuous);
+    P2 canonical message passes id-free in the pinned context shape;
+    P3 exact-token + F-1 strip-first order intact; P4 hyphen guard intact.
+    Probe source banked: reviewer-mapper-probe.test.ts; raw log
+    fe-leg-vitest-reviewer.log.
+
+## P13 hygiene probes
+
+    $ git merge-base --is-ancestor a88233cb origin/main   -> TRUE (push claim honest)
+    $ git diff b4eda18d 6f546de6 -- packages/ pnpm-lock.yaml apps/desktop/{package,package-lock}.json -> empty
+    ctx token claim "40+ sites": grep -roh PACK_NOT_INSTALLED apps/desktop/src-tauri/src | wc -l = 46
+      (tip); scenarios.rs:1219 at 6f546de6 = `.ok_or(PACK_NOT_INSTALLED)?;` — pre-existing. OK.
+    3 new pins exist at 6f546de6: grep -c by name in each file = 1/1/1. OK.
+    task-state evidence: 5/5 listed paths exist. OK.
+    ceremony+close shared-file diffs: own hunks only (roadmap +19 add-only incl.
+    pairing line; KANBAN own row; task-state '-' lines = header + own entry). OK.
+    code diff '-' lines: exactly the 6 ok_or_else/format! replacements; zero
+    test deletions, zero gate/lockfile touches. OK.
+    $ python3 tools/validate_handoff.py --require-explicit-ledger-records
+    pre-ceremony at f4b4e848: exit 0 (14761 data files, same WARN set)
+    at review tree: exit 0 -> validate-at-review-tree.log
