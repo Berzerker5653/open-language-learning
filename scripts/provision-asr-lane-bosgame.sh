@@ -27,6 +27,11 @@
 #                   non-stdlib import is pykakasi (ja kana fold + homograph
 #                   rescue; ru-only runs tolerate its absence). PINNED freeze:
 #                   pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2
+#                   ENFORCEMENT (FIXED 2026-12-23, FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001):
+#                   --provision bootstraps the venv + installs exactly this
+#                   freeze when ~/lts-qa/.venv/bin/python is absent (idempotent).
+#                   Before that fix the venv rebuild existed ONLY as prose here
+#                   and in the notes + SIM (a venv wipe was not restorable).
 #   3. espeak-ng    binary on PATH (ru_phon IPA fold): Arch package espeak-ng
 #                   (measured 1.52.0-1). Needs sudo -> the script reports it,
 #                   the owner installs: `sudo pacman -S --noconfirm espeak-ng`
@@ -46,6 +51,14 @@
 #   7. gate script  ~/lts-qa/scripts/qa-asr.py md5-IDENTICAL to repo HEAD
 #                   (md5 gate fails closed: a stale campaign copy silently
 #                   re-fails good audio — see lts-pack-audio-qa lessons).
+#                   ENFORCEMENT (FIXED 2026-12-23, FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001):
+#                   BOTH arms now enforce identity: --check compares the box
+#                   md5 against the md5 of scripts/qa-asr.py in the calling
+#                   repo checkout (computed locally, passed into the read-only
+#                   ssh, fail closed on mismatch/missing); --provision syncs
+#                   and re-verifies. Before that fix --check tested PRESENCE
+#                   only, so a stale lane copy passed --check green and
+#                   --smoke silently ran the stale gate.
 #   8. jmdict       qa-asr.py resolves tmp/jmdict/jmdict-eng-3.6.2.json
 #                   RELATIVE TO ITSELF (__file__/../..), so for the lane copy it
 #                   must sit at ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json
@@ -55,6 +68,22 @@
 #                   .jsonl + a mini-pack languages/<pack>/{media/manifest.jsonl,
 #                   media/*.wav}; rsync pack sources with EXPLICIT per-source
 #                   destinations (a multi-source rsync into one dir flattens).
+#
+# MEASUREMENT RECIPE (added 2026-12-23, FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001;
+# OBS-2 of review t_46ad2506: the 2026-12-22 measurement banked ls-SIZES under
+# MODELS_SHA instead of the sha VALUES (values lived only in gates.log) and had
+# no live-process line at all). A future bosgame-measure-*.txt must bank VALUES
+# directly with these commands (all strictly read-only):
+#   ssh bosgame 'sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin ~/.cache/lts-bench/ggml-large-v3.bin'
+#   ssh bosgame 'md5sum ~/lts-qa/scripts/qa-asr.py ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json'
+#   ssh bosgame '~/lts-qa/.venv/bin/pip freeze'
+#   # worker-host safety probe: travels via STDIN, never argv (an argv string
+#   # containing 'minecraft' self-matches the remote pgrep -f — measured 2026-12-23):
+#   ssh bosgame bash -s <<'PROBE_EOF'
+#   pgrep -af 'minecraft|java' || echo no-live-minecraft-or-java
+#   cat ~/mc-occupied 2>/dev/null || echo no_mc_occupied_file
+#   systemctl --user is-active --quiet mc-guard.timer && echo timer-active || echo timer-inactive
+#   PROBE_EOF
 #
 # USAGE (run from the repo root on GamingPC):
 #   scripts/provision-asr-lane-bosgame.sh              # --check: PASS/FAIL per requirement
@@ -101,7 +130,22 @@ GATE_EOF
 }
 
 remote_check() {
-ssh "$BOX" bash -s <<'REMOTE_EOF'
+  # FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (DEFECT-3): the lane gate script must
+  # be md5-IDENTICAL to the repo copy, not merely present. The expected md5 is
+  # computed from THIS checkout (repo-root assumption, same as --smoke) and
+  # travels as a positional to keep the heredoc quoted; fail closed when it
+  # cannot be evaluated.
+  if [ ! -f scripts/qa-asr.py ]; then
+    echo "FAIL: local repo scripts/qa-asr.py missing - run from the repo root; md5 gate cannot evaluate"
+    return 1
+  fi
+  local qa_md5_local
+  qa_md5_local=$(md5sum scripts/qa-asr.py | cut -d' ' -f1)
+  if [ -z "$qa_md5_local" ]; then
+    echo "FAIL: could not compute local md5 of scripts/qa-asr.py; md5 gate cannot evaluate"
+    return 1
+  fi
+ssh "$BOX" bash -s -- "$qa_md5_local" <<'REMOTE_EOF'
 S=0
 f(){ echo "FAIL: $1"; S=1; }
 p(){ echo "PASS: $1"; }
@@ -119,7 +163,23 @@ WB="$HOME/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli"
 [ -x "$HOME/lts-qa/whisper-gate.sh" ] && p "whisper-gate.sh present" || f "whisper-gate.sh missing"
 if [ -x "$WB" ]; then LD_LIBRARY_PATH="$HOME/.cache/lts-bench/whisper.cpp/build/bin" ldd "$WB" 2>/dev/null | grep -q 'not found' && f "whisper-cli has missing libs even with LD_LIBRARY_PATH" || p "whisper-cli resolves libs via wrapper LD_LIBRARY_PATH"; fi
 [ -f "$HOME/.cache/lts-bench/ggml-large-v3-turbo.bin" ] && p "model ggml-large-v3-turbo.bin present" || f "model ggml-large-v3-turbo.bin missing"
-[ -f "$HOME/lts-qa/scripts/qa-asr.py" ] && p "lane gate script present" || f "lane gate script missing"
+# requirement 7 md5-identity gate (FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001):
+# expected md5 arrives as $1 from the caller (computed from the repo checkout);
+# a stale or absent lane copy FAILS CLOSED - the presence-only check this
+# replaces let a stale gate pass green while --smoke silently ran it.
+exp_qa_md5=${1:-}
+if [ -z "$exp_qa_md5" ]; then
+  f "lane gate md5 check cannot evaluate: no expected md5 passed by caller (fail closed)"
+else
+  box_qa_md5=$(md5sum "$HOME/lts-qa/scripts/qa-asr.py" 2>/dev/null | cut -d' ' -f1)
+  if [ -z "$box_qa_md5" ]; then
+    f "lane gate script missing at ~/lts-qa/scripts/qa-asr.py"
+  elif [ "$box_qa_md5" = "$exp_qa_md5" ]; then
+    p "lane gate script md5-identical to repo HEAD ($box_qa_md5)"
+  else
+    f "lane gate script STALE: box md5 $box_qa_md5 != repo HEAD $exp_qa_md5 (fail closed - run --provision)"
+  fi
+fi
 [ -f "$HOME/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json" ] && p "jmdict at lane tmp (qa-asr.py __file__-relative)" || f "jmdict missing at ~/lts-qa/tmp/jmdict/ (ja runs CHECK-ERROR)"
 exit $S
 REMOTE_EOF
@@ -127,6 +187,27 @@ REMOTE_EOF
 
 provision() {
   echo "== provisioning lane on $BOX (idempotent) =="
+  # 2. venv + pinned freeze (FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001, DEFECT-4):
+  #    the notes + SIM claimed this step since 2026-12-22 but no code existed;
+  #    a wiped venv (first casualty of an Arch reinstall) made --check fail
+  #    forever. Idempotent: bootstrap only when the venv python is absent.
+  if ! ssh "$BOX" 'test -x ~/lts-qa/.venv/bin/python'; then
+    echo "-- creating venv ~/lts-qa/.venv with the pinned freeze (requirement 2)"
+    if ssh "$BOX" bash -s <<'VEOF'
+set -eu
+mkdir -p ~/lts-qa
+python3 -m venv ~/lts-qa/.venv
+~/lts-qa/.venv/bin/pip install pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2
+VEOF
+    then
+      echo "PASS: venv ~/lts-qa/.venv created + pinned freeze installed (--check verifies)"
+    else
+      echo "FAIL: venv bootstrap failed on $BOX - provision aborted before further steps"
+      return 1
+    fi
+  else
+    echo "PASS: venv ~/lts-qa/.venv present (skipped)"
+  fi
   # 3. espeak-ng: report-only (sudo is owner domain)
   ssh "$BOX" 'command -v espeak-ng >/dev/null || echo "OWNER ACTION: sudo pacman -S --noconfirm espeak-ng"'
   # 4. whisper.cpp build (rsync from this machine — RPATH requires the wrapper anyway)
