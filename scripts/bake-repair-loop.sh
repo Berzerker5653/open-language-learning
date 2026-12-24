@@ -8,7 +8,7 @@
 # Expects (relative to the repo root it runs from): scripts/qa-asr.py (or
 # scripts/qa_asr.py), scripts/generate-pack-audio.py, and the ASR model at
 # $ASR_MODEL. Whisper binary: $WHISPER (defaults to ~/.cache/lts-bench on
-# GamingPC, ~/whisper.cpp/build/bin on Omarchy).
+# GamingPC, ~/whisper.cpp/build/bin on BOSGAME).
 set -u
 PACK=$1; LANG=$2; IDS=$3; MAXR=${4:-8}
 VENV=${VENV:-$HOME/.venvs/qwen-tts/bin/python}

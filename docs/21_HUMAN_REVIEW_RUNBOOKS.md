@@ -25,7 +25,7 @@ Hosts, named exactly in every step:
 | GamingPC | build machine: cargo, the ~9.7k gitignored pack audio, `.venv`, root `node_modules` |
 | Windows | NVDA + WebView2 + Microsoft IME (bundles produced, never tested — ADR-0015) |
 | macOS | VoiceOver + WKWebView + Japanese input (same untested status) |
-| Omarchy | a lab clone used for remote jobs: `python3`, `git` and `node`/`npm`, no `cargo`, no `pnpm`, and no root `node_modules`/`.venv`/bulk pack media (all gitignored, so absent from job snapshots) |
+| BOSGAME | a lab clone used for remote jobs: `python3`, `git` and `node`/`npm`, no `cargo`, no `pnpm`, and no root `node_modules`/`.venv`/bulk pack media (all gitignored, so absent from job snapshots) |
 
 Every command line carries exactly one label plus its host:
 
@@ -99,7 +99,7 @@ sudo pacman -S --needed orca ibus ibus-anthy espeak-ng speech-dispatcher gnome-s
 
 Re-measured the same day at `9c16cc7` (`pacman -Q`, both lab hosts): GamingPC still
 has **only** `at-spi2-core 2.62.1-1.1` — no `orca`, no `ibus`, no `ibus-anthy`, no
-`espeak-ng`, no `speech-dispatcher`, no `gnome-session`; Omarchy has none of them and
+`espeak-ng`, no `speech-dispatcher`, no `gnome-session`; BOSGAME has none of them and
 sits on `tty` (`XDG_SESSION_TYPE` unset), so it cannot host the pass at all. Two
 things the owner has to decide *before* the run, because they change what the
 environment row says:

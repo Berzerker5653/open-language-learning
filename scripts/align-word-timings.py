@@ -11,7 +11,7 @@ transcription step to mis-hear the clip. The accept score is the mean
 phoneme posterior of the CTC-aligned path, NOT a difflib token ratio
 (card acceptance criterion).
 
-Run on omarchy only (heavyweight model; never GamingPC's GPU, never the TV
+Run on bosgame only (heavyweight model; never GamingPC's GPU, never the TV
 computer). The pack is READ-ONLY: manifest.jsonl and words.jsonl are never
 touched. Output lands in a separate aligner sidecar + a per-clip report;
 merging into words.jsonl is a separate reviewed commit.
@@ -44,7 +44,7 @@ the contrast cross-score matrix (each contrast clip must score better
 against its OWN text than against its twin's — the pack's built-in proof
 that the phoneme path hears the contrast).
 
-Usage (omarchy):
+Usage (bosgame):
   venv/bin/python scripts/align-word-timings.py --pack languages/ja-JP \
     --settled languages/ja-JP/media/words.jsonl \
     --prior state/evidence/WORD-TIMING-002/abstains-ja.jsonl \
