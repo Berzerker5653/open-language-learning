@@ -3,11 +3,12 @@
  * the band header glossary and the GoalMap view. Carved out of home.tsx by
  * SPLIT-REACT-SURFACES-001 phase 1 (review §5): zero behavior change — same
  * code, same semantics, relocated; home.tsx re-exports every previously
- * exported symbol. modalityLabel is imported from ./home — a hoisted
- * function declaration, so the home/goal-map cycle is evaluation-safe.
+ * exported symbol. The former goal-map/home import cycle (modalityLabel)
+ * was removed by ARCH-HOTSPOT-2026-12-24: modalityLabel is imported from
+ * ./modality-labels, a zero-import leaf module.
  */
 import { DimProgress } from "./dim-progress";
-import { modalityLabel } from "./home";
+import { modalityLabel } from "./modality-labels";
 
 export interface GoalDimension {
   modality: string;

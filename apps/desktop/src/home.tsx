@@ -10,6 +10,7 @@
 import { PackText } from "@openlang/ui";
 import { EmptyState } from "./empty-state";
 import { bandHeader, STATE_LABELS, type GoalCard } from "./goal-map";
+import { modalityLabel, RUNNABLE_MODALITIES } from "./modality-labels";
 import {
   offerLabel,
   PathView,
@@ -26,6 +27,7 @@ import {
  * byte-identical; proof runner in state/evidence/SPLIT-REACT-SURFACES-001/).
  */
 export { bandHeader, GoalMap } from "./goal-map";
+export { RUNNABLE_MODALITIES } from "./modality-labels";
 export type { GoalCard, GoalDimension, GoalPrereq } from "./goal-map";
 export {
   PATH_FUTURE_WINDOW,
@@ -159,48 +161,6 @@ const FORMS_CAP = 12;
 export function summarizeForms(forms: string[]): string {
   const head = forms.slice(0, FORMS_CAP).join(", ");
   return forms.length > FORMS_CAP ? `${head}, … (${forms.length} in all)` : head;
-}
-
-/**
- * D2: every modality the engine has a typed practice runner for must be
- * startable from the plan list, or the training the plan schedules is
- * unreachable. Keep in step with the `matches!` guard in `practice_build`
- * (apps/desktop/src-tauri/src/lib.rs); the verb is what the learner will
- * actually do, so the button says so instead of a generic "Start".
- */
-export const RUNNABLE_MODALITIES: Record<string, string> = {
-  "recall-meaning": "Recall",
-  "comprehension-listening": "Listen",
-  "phonological-discrimination": "Hear the difference",
-  "orthography-recognition": "Recognize the script",
-  "production-writing": "Write it",
-  "orthographic-encoding": "Type what you hear",
-  // RU-MODALITY-PRACTICE-001: mirrors the gate's speaking pass — the
-  // guided-speaking runner is startable, but formative only: its card
-  // offers speak-along, never a score, submit, or mastery.
-  "production-speaking": "Say it aloud",
-};
-
-/**
- * UI-HYGIENE-001 (market audit U2): engine dimension names are
- * implementation vocabulary; every learner-facing surface shows a human
- * label. An unrecognised dimension is still readable — the kebab is
- * spaced out rather than shown as a token, so a pack can never put raw
- * jargon on screen by naming a modality we have not met.
- */
-const MODALITY_LABELS: Record<string, string> = {
-  ...RUNNABLE_MODALITIES,
-  "comprehension-reading": "Reading",
-  "recall-form": "Recall the form",
-  listening: "Listening",
-  speaking: "Speaking",
-  reading: "Reading",
-  writing: "Writing",
-  interaction: "Interaction",
-};
-
-export function modalityLabel(modality: string): string {
-  return MODALITY_LABELS[modality.trim().toLowerCase()] ?? modality.replace(/[-_]/g, " ");
 }
 
 /**
