@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": "FIX-UX-SPEECH-PICKER-OPTION-ID-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6146,12 +6146,21 @@
       ]
     },
     "FIX-UX-SPEECH-PICKER-OPTION-ID-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-24",
-      "notes": "OPEN 2026-12-24 (board t_db0095c3) as DEFECT-1 of the APPROVED review REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001 (board t_69b17934). Premise re-measured at base 8f7d9d0f: the GLOBAL Active speech model select (#speech-model, settings.tsx:734-738) renders its option TEXT as {m.id} - the raw wire id as the model's name - while all five sibling sites render SPEECH_MODEL_LABELS[m.id] ?? m.id, and no test anywhere pins this option text (settings-speech-catalog.test.tsx pins VALUE attributes only - plumbing). Decision banked in the notes contract before code: mapped label first, version/license tokens ride after the label in the sibling-consistent order (download-row shape), installed suffix untouched, ?? raw-id doctrine kept for unknown ids. Coverage added (pure addition, zero deletions): scoped #speech-model option-text pin - mapped full option text present, raw id absent from option TEXT, raw id still present in option VALUES (plumbing). Lane-tier FE gates per card.",
+      "notes": "DONE 2026-12-24 (board t_db0095c3) of the DEFECT-1 spawned by review REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001. Ceremony 93b8701a; code e24c00ac (settings.tsx one-line map fix + settings.test.tsx +26-line scoped option-text pin) + test-shape follow-up ec30594b (tsc strict capture extraction; three assertions unchanged in strength); evidence 08c15b58. Premise re-measured at base 8f7d9d0f: #speech-model option TEXT rendered {m.id} while all five siblings render SPEECH_MODEL_LABELS[m.id] ?? m.id; zero pins on the option text anywhere (catalog test pins VALUES arrays only - plumbing). Decision banked before code in the notes contract: mapped label first, version/license tokens ride after the label in the download-row sibling's reading order ({label} - v{version}, {license} + installed suffix), ?? raw-id doctrine kept for unknown ids. RED proof (test first, pre-fix tree, sole worker): exactly the new pin fails 1/27 carrying the raw id; GREEN scoped 27/27 after. Battery green at the committed tree: tsc 0; full vitest 91 files/796 tests (baseline 91/795 = exactly +1 this pin, zero deleted); eslint --max-warnings 0 0; prettier 0; audit_learner_copy 0 findings; validate_handoff exit 0 (14763 files, pre-existing WARN set, none naming this card). Em-dash transport guard: pin literal vs map label machine-verified equal (sha256 d96cb3b8..., U+2014 counts banked). Near-miss banked: language.tsx:399 locale/version claims row is a pack-id class site, not speech-model, untouched.",
       "evidence": [
-        "state/notes/FIX-UX-SPEECH-PICKER-OPTION-ID-001.md"
+        "state/notes/FIX-UX-SPEECH-PICKER-OPTION-ID-001.md",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/gates.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/red-proof.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/green-filter.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/vitest-full.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/tsc.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/lint-fmt.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/audit-learner-copy.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/validate-code-tree.log",
+        "state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/validate-close.log"
       ]
     },
     "REVIEW-UX-RUNON-NEXTGOAL-001": {
