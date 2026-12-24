@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": null,
+  "active_task": "REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6355,6 +6355,15 @@
         "state/evidence/ARCH-HOTSPOT-2026-12-24/verify_disentangle.py",
         "state/evidence/ARCH-HOTSPOT-2026-12-24/proof-run.txt",
         "state/notes/ARCH-HOTSPOT-2026-12-24.md"
+      ]
+    },
+    "REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-24",
+      "notes": "OPENED 2026-12-24 card-first (board t_ed381702): two-axis review pairing of FIX-WIREID-ENGINE-ERROR-PROSE-001 (board t_ed201403; ceremony 713b1c28, code 6f546de6, ledger close a88233cb, base b4eda18d) - oldest unreviewed code-changing lane per planner 4b debt queue 2026-12-24. Axis SPEC: site census re-derived with a reviewer static-interpolation scanner (different family than the lane's runtime pins) at base/ceremony/code/tip; red proof re-run detached; engine leg (3 lane pins + scoped suite at the code tree) and frontend leg (primitives.ts byte-unchanged + reviewer direct-call mapper probe) verified separately; all 6 classifications adjudicated at the base tree. Axis STANDARDS: card-first ordering, commit separation, evidence paths, no pin loosened, no sweeps, no foreign ledger lines, validator at tip. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001.md"
       ]
     }
   },

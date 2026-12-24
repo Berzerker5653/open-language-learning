@@ -7165,11 +7165,30 @@ tasks:
   - "the publish itself (GitHub release upload, catalog/packs.json pin swap, catalog cache-key churn across CI) runs ONLY on an explicit owner grant stamped as a board comment (owner gate O-05), mirroring the RU-0.5.7-PUBLISH precedent"
   - "after the pin swap, a fresh CI run shows scripts/fetch-pack-audio.sh green against the new archive for ru-RU and the rust-test, rust-conformance and desktop-smoke legs green with the fetched job logs banked as evidence"
 
+- id: REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001
+  milestone: M12
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Two-axis Pocock review pairing of FIX-WIREID-ENGINE-ERROR-PROSE-001 (engine not-installed messages never embed the raw pack id, code 6f546de6) - discharge the oldest 4b review debt"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001.md
+  - state/notes/FIX-WIREID-ENGINE-ERROR-PROSE-001.md
+  - state/evidence/FIX-WIREID-ENGINE-ERROR-PROSE-001/gates.log
+  - apps/desktop/src/app/primitives.ts
+  acceptance:
+  - "AXIS A: the site census is re-derived with a reviewer-authored scanner of a DIFFERENT algorithm family than the lane's runtime pins (static lexical scan of every Rust source for not-installed string literals classified by value interpolation), at base b4eda18d, ceremony 713b1c28, code 6f546de6 and tip - exactly the 6 banked id-bearing sites pre-code, zero after, no 7th site"
+  - "the red proof is re-run in a detached scratch worktree and the engine-side leg (the three lane pins plus the scoped cargo suite at the pinned code tree) and the frontend-side leg (primitives.ts byte-unchanged plus a reviewer-authored direct-call probe of the mapper showing id-bearing messages keep the id and canonical messages pass id-free) are verified separately"
+  - "every classification is adjudicated independently at the base tree - the 4 learner-facing sites via the plan/scenario propagation chains and the 2 developer-only sites (the let-else continue dead copy and the runPackExplain swallow)"
+  - "AXIS B: card-first ordering, code/ledger commit separation, every named evidence path exists as written, no pin loosened, no git add -A sweep, no foreign ledger lines swallowed, validator green at tip"
+  - "verdicts land in state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/ as verdicts.md + verify.log + review-record.jsonl plus the reviewer battery scripts and raw logs; found defects spawn FIX cards with measured repro - this review lane fixes zero product code"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001
   - REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001
   - REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
   - REVIEW-ARCH-HOTSPOT-2026-12-23
