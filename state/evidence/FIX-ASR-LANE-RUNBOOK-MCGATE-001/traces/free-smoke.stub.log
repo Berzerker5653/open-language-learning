@@ -1,0 +1,3 @@
+STUB GATE target=stub.invalid state=free verdict=PASS exit=0
+STUB WORK_RSYNC argv=-a /home/hunter/.hermes/cache/scratch/asr-smoke-nejPHd/ stub.invalid:lts-qa/lane-smoke-20261223-224950/
+STUB WORK_SSH target=stub.invalid argv=stub.invalid cd ~/lts-qa && .venv/bin/python scripts/qa-asr.py --pack ~/lts-qa/lane-smoke-20261223-224950 --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper ~/lts-qa/whisper-gate.sh --lang ru --workers 4 --ids ~/lts-qa/lane-smoke-20261223-224950/ids.txt --out ~/lts-qa/lane-smoke-20261223-224950/smoke.jsonl; rc=$?; echo SMOKE_RC=$rc; cat ~/lts-qa/lane-smoke-20261223-224950/smoke.jsonl; exit $rc

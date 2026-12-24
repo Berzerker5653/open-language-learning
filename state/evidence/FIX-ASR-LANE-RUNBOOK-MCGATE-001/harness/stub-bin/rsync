@@ -1,0 +1,6 @@
+#!/bin/bash
+# FIX-ASR-LANE-RUNBOOK-MCGATE-001 negative-control stub. NEVER runs rsync.
+# Any rsync attempt is a worker-touching step: log it and refuse (rc 9).
+set -u
+echo "STUB WORK_RSYNC argv=$*" >> "${STUB_LOG:?STUB_LOG not set}"
+exit 9

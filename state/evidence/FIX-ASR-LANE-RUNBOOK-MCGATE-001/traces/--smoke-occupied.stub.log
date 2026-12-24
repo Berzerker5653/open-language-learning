@@ -1,0 +1,1 @@
+STUB GATE target=stub.invalid state=occupied verdict=BLOCK exit=1

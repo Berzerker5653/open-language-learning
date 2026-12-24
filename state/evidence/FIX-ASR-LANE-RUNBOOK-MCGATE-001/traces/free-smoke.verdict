@@ -1,0 +1,3 @@
+RUN name=free-smoke state=free script=scripts/provision-asr-lane-bosgame.sh arm=--smoke rc=9 gate_probes=1 work_attempts=2
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe

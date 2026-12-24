@@ -1,0 +1,12 @@
+STUB WORK_SSH target=stub.invalid argv=stub.invalid command -v espeak-ng >/dev/null || echo "OWNER ACTION: sudo pacman -S --noconfirm espeak-ng"
+STUB WORK_SSH target=stub.invalid argv=stub.invalid test -x ~/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli
+STUB WORK_RSYNC argv=-a /home/hunter/.cache/lts-bench/whisper.cpp/build stub.invalid:.cache/lts-bench/whisper.cpp/
+STUB WORK_SSH target=stub.invalid argv=stub.invalid bash -s
+STUB WORK_SSH target=stub.invalid argv=stub.invalid test -f ~/.cache/lts-bench/ggml-large-v3-turbo.bin
+STUB WORK_RSYNC argv=-a --info=progress2 /home/hunter/.cache/lts-bench/ggml-large-v3-turbo.bin stub.invalid:.cache/lts-bench/
+STUB WORK_RSYNC argv=-a scripts/qa-asr.py stub.invalid:lts-qa/scripts/
+STUB WORK_SSH target=stub.invalid argv=stub.invalid test -f ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json
+STUB WORK_RSYNC argv=-a tmp/jmdict/jmdict-eng-3.6.2.json stub.invalid:lts-qa/tmp/jmdict/
+STUB WORK_SSH target=stub.invalid argv=stub.invalid md5sum ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json 2>/dev/null | cut -d" " -f1
+STUB WORK_SSH target=stub.invalid argv=stub.invalid sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin 2>/dev/null | cut -d" " -f1
+STUB WORK_SSH target=stub.invalid argv=stub.invalid md5sum ~/lts-qa/scripts/qa-asr.py | cut -d" " -f1

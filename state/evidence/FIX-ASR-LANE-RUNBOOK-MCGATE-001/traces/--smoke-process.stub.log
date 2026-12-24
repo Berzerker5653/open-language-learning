@@ -1,0 +1,1 @@
+STUB GATE target=stub.invalid state=process verdict=BLOCK exit=1

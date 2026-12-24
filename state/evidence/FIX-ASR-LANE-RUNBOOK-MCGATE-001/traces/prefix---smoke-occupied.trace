@@ -1,0 +1,25 @@
++ set -uo pipefail
++ BOX=stub.invalid
++ TURBO_SHA=1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
++ JMDICT_MD5=a1a8261c29517738d39d71bdf9012d38
++ MODE=--smoke
++ case "$MODE" in
++ smoke
++ echo '== 4-clip end-to-end smoke against the live gate =='
+== 4-clip end-to-end smoke against the live gate ==
+++ mktemp -d /home/hunter/.hermes/cache/scratch/asr-smoke-XXXXXX
++ STAGE=/home/hunter/.hermes/cache/scratch/asr-smoke-uo7KuY
++ python3 - /home/hunter/.hermes/cache/scratch/asr-smoke-uo7KuY
+staged:
+  ru.lex.numbers-time.tri
+  ru.lex.pastevents.byl
+  ru.lex.home.more
+  ru.sent.a1.kot-doma.u002
++ '[' 0 -eq 0 ']'
+++ date +%Y%m%d-%H%M%S
++ LANE=lane-smoke-20261223-224949
++ rsync -a /home/hunter/.hermes/cache/scratch/asr-smoke-uo7KuY/ stub.invalid:lts-qa/lane-smoke-20261223-224949/
++ ssh stub.invalid 'cd ~/lts-qa && .venv/bin/python scripts/qa-asr.py --pack ~/lts-qa/lane-smoke-20261223-224949 --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper ~/lts-qa/whisper-gate.sh --lang ru --workers 4 --ids ~/lts-qa/lane-smoke-20261223-224949/ids.txt --out ~/lts-qa/lane-smoke-20261223-224949/smoke.jsonl; rc=$?; echo SMOKE_RC=$rc; cat ~/lts-qa/lane-smoke-20261223-224949/smoke.jsonl; exit $rc'
++ rc=9
++ rm -rf /home/hunter/.hermes/cache/scratch/asr-smoke-uo7KuY
++ return 9

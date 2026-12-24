@@ -1,0 +1,75 @@
+FIX-ASR-LANE-RUNBOOK-MCGATE-001 - gates.log
+Board lts t_5baf14d6, worker run 761 (run 760 crashed pre-work with EOFError, left zero WIP),
+2026-12-23, GamingPC. Base main c3c05d52 (the review's ledger close). Ceremony 03433fe5.
+
+[1] LANE-TIER GATES
+- bash -n scripts/provision-asr-lane-bosgame.sh -> OK (also re-verified after the stub-marker
+  line was added to the gate probe: "bash -n OK (marker included)").
+- shellcheck: NOT installed on this box (command -v shellcheck -> empty). Recorded, not faked
+  (card instruction; same OBS-4 the review itself recorded).
+- tools/validate_handoff.py --require-explicit-ledger-records -> section [6] (appended after
+  ledger close, per placeholder protocol).
+
+[2] BOX STATE AT LANE TIME (read-only probe; no compute)
+ssh bosgame, stdin-heredoc shape: mc-occupied ABSENT; pgrep -f minecraft -> no match;
+mc-guard.timer INACTIVE; load 1.06 (16-day uptime). The mc-guard.timer re-arm remains the
+owner's standing finding (out of this card's scope - no BOSGAME service touched).
+PITFALL measured during this lane: the same probe issued as an ssh ARGV one-liner reports
+mc_procs=1 - a SELF-MATCH of pgrep -f against the probe shell's own argv carrying the word
+'minecraft'. The stdin-heredoc shape (the script's own shape) matches nothing. This is why
+mc_gate() documents that gate probes must never ship the pattern in argv; comment banked
+in the script.
+
+[3] --check ARM REGRESSION (the card's ONLY sanctioned live-box touch: read-only)
+bash scripts/provision-asr-lane-bosgame.sh --check on the FIXED tree -> RC=0, 11 PASS +
+1 WARN (mc-guard.timer inactive), and BYTE-IDENTICAL to the banked
+state/evidence/REPROV-BOSGAME-ASR-LANE-001/runbook-check.log. This also re-confirms the
+review's OBS-1 corrected tally (11+1, not the original 12+1 claim); the dated-correction
+addendum for the old logs stays ordered in FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (t_7b4dfc42).
+No --provision or --smoke run ever targeted the real box in this lane (harness arms hit only
+the never-networked stub; see [5]).
+
+[4] GATE-SEMANTICS SYNC GUARD (mech guard for the sanctioned two-site gate:
+mc_gate() for the worker arms vs remote_check()'s inline gate for --check, which the card
+said stays). awk slice '/^mc_gate\(\)/,/^}/' and '/^remote_check\(\)/,/^}/', grep -cF per
+predicate, required count 1 on BOTH sides - all SYNC-OK, exit 0:
+  occ=$(cat "$HOME/mc-occupied" 2>/dev/null || true)                        SYNC-OK
+  [ -n "$occ" ] && [ "$occ" != 0 ]                                          SYNC-OK
+  systemctl --user is-active --quiet mc-guard.timer 2>/dev/null             SYNC-OK
+  pgrep -f 'minecraft' >/dev/null 2>&1                                      SYNC-OK
+  'MC busy: mc-occupied=$occ - NO compute allowed'                          SYNC-OK
+  'mc-occupied free (empty/0)'                                              SYNC-OK
+  'WARN: mc-guard.timer inactive - flag file not maintained post-reinstall;
+   process check below is the live gate'                                    SYNC-OK
+  'live minecraft process - NO compute allowed'                             SYNC-OK
+
+[5] NEGATIVE-CONTROL HARNESS (harness/run-negative-control.sh; ASR_LANE_BOX=stub.invalid;
+stub ssh+rsync in harness/stub-bin - they NEVER open a network connection and the runner
+FATALs if ssh/rsync resolve anywhere else). Banked run RC=0, 23 CLAIM OK / 0 CLAIM FAIL
+(negative-control.log; per-run stub-call ledgers and full bash -x traces in traces/).
+- Artifact identity guards: fixed script-under-test contains mc_gate() (CLAIM OK); pre-fix
+  blob asserted NOT containing mc_gate before its control runs (skip-guard in place).
+- Artifacts: fixed scripts/provision-asr-lane-bosgame.sh sha256
+  32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882; pre-fix blob (git HEAD
+  @ ceremony, defect present) sha256 2396605870dc731c351d6281f661bf9038fd5c3cc245ef439d33f94aa67c09cf.
+- NON-VACUITY (pre-fix blob): --smoke logged 0 gate probes + 2 work ssh/rsync attempts
+  (rc=9); --provision logged 0 gate probes + 12 work attempts (rc=1). The harness sees the
+  defect; it does not pass vacuously.
+- FIXED BLOCK ARMS (--smoke and --provision x {flag-occupied, live-process-occupied}):
+  all four rc=1; exactly 1 gate probe each; ZERO work ssh/rsync attempts; traces show
+  mc_gate consulted in the dispatch before the arm body.
+- FREE-STATE COMPLEMENTS (--provision: gate=1 work=12; --smoke: gate=1 work=2; the stub
+  refuses the work attempts - rc stays non-zero): the gate is NOT a permanent deny.
+- HONEST RUN LOG: the FIRST harness invocation (not banked) failed on the pre-fix control -
+  a runner bug (the pre-fix block reused the global fixed-script variable instead of the
+  extracted blob). Fixed (per-run script parameter + artifact identity guard), re-ran green;
+  the banked log is the green re-run. Harness bug only; the product claims never depended
+  on the buggy invocation.
+
+[6] validate_handoff --require-explicit-ledger-records (placeholder - filled after ledger
+close by dated APPEND below; never rewrite the sections above)
+
+[ADDENDUM 2026-12-23, same lane] [3] re-run against the FINAL shipped artifact (sha256
+32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882, includes the stub-marker
+line): --check RC=0, byte-identical to the banked runbook-check.log. The sha matches the
+artifact sha recorded by the [5] harness run - [3] and [5] measured the same bytes.

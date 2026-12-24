@@ -1,0 +1,16 @@
++ set -uo pipefail
++ BOX=stub.invalid
++ TURBO_SHA=1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
++ JMDICT_MD5=a1a8261c29517738d39d71bdf9012d38
++ MODE=--smoke
++ case "$MODE" in
++ mc_gate
++ echo '== MC safety gate (read-only probe of stub.invalid) =='
+== MC safety gate (read-only probe of stub.invalid) ==
++ ssh stub.invalid bash -s
+FAIL: MC busy: mc-occupied=1 - NO compute allowed
+WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+PASS: no minecraft process
++ echo 'FAIL: MC safety gate unmet on stub.invalid (or box unreachable - fail closed) - --smoke aborted before any write/compute step'
+FAIL: MC safety gate unmet on stub.invalid (or box unreachable - fail closed) - --smoke aborted before any write/compute step
++ return 1

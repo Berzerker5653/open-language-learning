@@ -1,0 +1,57 @@
++ set -uo pipefail
++ BOX=stub.invalid
++ TURBO_SHA=1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
++ JMDICT_MD5=a1a8261c29517738d39d71bdf9012d38
++ MODE=--provision
++ case "$MODE" in
++ mc_gate
++ echo '== MC safety gate (read-only probe of stub.invalid) =='
+== MC safety gate (read-only probe of stub.invalid) ==
++ ssh stub.invalid bash -s
+PASS: mc-occupied free (empty/0)
+WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+PASS: no minecraft process
++ echo 'PASS: MC safety gate (mc-occupied + live-process checks) - stub.invalid free for --provision'
+PASS: MC safety gate (mc-occupied + live-process checks) - stub.invalid free for --provision
++ return 0
++ provision
++ echo '== provisioning lane on stub.invalid (idempotent) =='
+== provisioning lane on stub.invalid (idempotent) ==
++ ssh stub.invalid 'command -v espeak-ng >/dev/null || echo "OWNER ACTION: sudo pacman -S --noconfirm espeak-ng"'
++ ssh stub.invalid 'test -x ~/.cache/lts-bench/whisper.cpp/build/bin/whisper-cli'
++ echo '-- rsyncing whisper.cpp build'
+-- rsyncing whisper.cpp build
++ rsync -a /home/hunter/.cache/lts-bench/whisper.cpp/build stub.invalid:.cache/lts-bench/whisper.cpp/
++ ssh stub.invalid bash -s
++ for m in ggml-large-v3-turbo.bin
++ ssh stub.invalid 'test -f ~/.cache/lts-bench/ggml-large-v3-turbo.bin'
++ echo '-- rsyncing ggml-large-v3-turbo.bin (~1.6 GB)'
+-- rsyncing ggml-large-v3-turbo.bin (~1.6 GB)
++ rsync -a --info=progress2 /home/hunter/.cache/lts-bench/ggml-large-v3-turbo.bin stub.invalid:.cache/lts-bench/
++ echo '-- syncing repo scripts/qa-asr.py -> lane (md5 gate)'
+-- syncing repo scripts/qa-asr.py -> lane (md5 gate)
++ rsync -a scripts/qa-asr.py stub.invalid:lts-qa/scripts/
++ ssh stub.invalid 'test -f ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json'
++ '[' -f tmp/jmdict/jmdict-eng-3.6.2.json ']'
++ echo '-- rsyncing local jmdict'
+-- rsyncing local jmdict
++ rsync -a tmp/jmdict/jmdict-eng-3.6.2.json stub.invalid:lts-qa/tmp/jmdict/
+++ ssh stub.invalid 'md5sum ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json 2>/dev/null | cut -d" " -f1'
++ md5=
++ '[' '' = a1a8261c29517738d39d71bdf9012d38 ']'
++ echo 'FAIL: jmdict md5 ( != a1a8261c29517738d39d71bdf9012d38)'
+FAIL: jmdict md5 ( != a1a8261c29517738d39d71bdf9012d38)
+++ ssh stub.invalid 'sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin 2>/dev/null | cut -d" " -f1'
++ sha=
++ '[' '' = 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69 ']'
++ echo 'FAIL: turbo model sha256 ( != 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69)'
+FAIL: turbo model sha256 ( != 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69)
+++ md5sum scripts/qa-asr.py
+++ cut '-d ' -f1
++ qmd5_local=97effccf0dce9a80902c0b11549dffe9
+++ ssh stub.invalid 'md5sum ~/lts-qa/scripts/qa-asr.py | cut -d" " -f1'
++ qmd5_box=
++ '[' 97effccf0dce9a80902c0b11549dffe9 = '' ']'
++ echo 'FAIL: qa-asr.py md5 gate local=97effccf0dce9a80902c0b11549dffe9 box='
+FAIL: qa-asr.py md5 gate local=97effccf0dce9a80902c0b11549dffe9 box=
++ exit 1

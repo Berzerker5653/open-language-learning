@@ -1,0 +1,2 @@
+STUB WORK_RSYNC argv=-a /home/hunter/.hermes/cache/scratch/asr-smoke-uo7KuY/ stub.invalid:lts-qa/lane-smoke-20261223-224949/
+STUB WORK_SSH target=stub.invalid argv=stub.invalid cd ~/lts-qa && .venv/bin/python scripts/qa-asr.py --pack ~/lts-qa/lane-smoke-20261223-224949 --model ~/.cache/lts-bench/ggml-large-v3-turbo.bin --whisper ~/lts-qa/whisper-gate.sh --lang ru --workers 4 --ids ~/lts-qa/lane-smoke-20261223-224949/ids.txt --out ~/lts-qa/lane-smoke-20261223-224949/smoke.jsonl; rc=$?; echo SMOKE_RC=$rc; cat ~/lts-qa/lane-smoke-20261223-224949/smoke.jsonl; exit $rc

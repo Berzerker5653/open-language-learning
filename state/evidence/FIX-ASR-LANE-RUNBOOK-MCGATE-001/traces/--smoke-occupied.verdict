@@ -1,0 +1,5 @@
+RUN name=--smoke-occupied state=occupied script=scripts/provision-asr-lane-bosgame.sh arm=--smoke rc=1 gate_probes=1 work_attempts=0
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch

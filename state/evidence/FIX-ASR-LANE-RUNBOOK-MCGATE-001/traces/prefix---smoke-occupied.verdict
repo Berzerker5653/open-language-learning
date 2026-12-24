@@ -1,0 +1,2 @@
+RUN name=prefix---smoke-occupied state=occupied script=/home/hunter/.hermes/cache/scratch/mcgate-23239/prefix-script.sh arm=--smoke rc=9 gate_probes=0 work_attempts=2
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 2 work ssh/rsync attempts logged (rc=9)

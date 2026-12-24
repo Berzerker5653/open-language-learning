@@ -1,0 +1,45 @@
+#!/bin/bash
+# FIX-ASR-LANE-RUNBOOK-MCGATE-001 negative-control stub. NEVER contacts a
+# network. Logs every ssh attempt made by the runbook under test:
+#   GATE      - a read-only MC gate probe (bash -s stdin carrying the probe),
+#               answered with canned state from $STUB_MC_STATE
+#   WORK_SSH  - any other ssh (a write/compute step) -> logged and refused (rc 9)
+# Any target other than the stub host is logged and refused (rc 8).
+set -u
+log=${STUB_LOG:?STUB_LOG not set}
+target=${1:-}
+argv="$*"
+shift || true
+script=""
+[ -t 0 ] || script=$(cat)
+if [ "$target" != "stub.invalid" ]; then
+  echo "STUB REFUSED_TARGET target=$target argv=$argv" >> "$log"
+  exit 8
+fi
+if [ "$#" -ge 2 ] && [ "$1" = bash ] && [ "$2" = -s ] && printf '%s' "$script" | grep -q 'mc_gate_probe_marker_v1'; then
+  case "${STUB_MC_STATE:-occupied}" in
+    occupied)
+      echo "FAIL: MC busy: mc-occupied=1 - NO compute allowed"
+      echo "WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate"
+      echo "PASS: no minecraft process"
+      echo "STUB GATE target=$target state=occupied verdict=BLOCK exit=1" >> "$log"
+      exit 1 ;;
+    process)
+      echo "PASS: mc-occupied free (empty/0)"
+      echo "WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate"
+      echo "FAIL: live minecraft process - NO compute allowed"
+      echo "STUB GATE target=$target state=process verdict=BLOCK exit=1" >> "$log"
+      exit 1 ;;
+    free)
+      echo "PASS: mc-occupied free (empty/0)"
+      echo "WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate"
+      echo "PASS: no minecraft process"
+      echo "STUB GATE target=$target state=free verdict=PASS exit=0" >> "$log"
+      exit 0 ;;
+    *)
+      echo "STUB BAD_STUB_MC_STATE=${STUB_MC_STATE}" >> "$log"
+      exit 7 ;;
+  esac
+fi
+echo "STUB WORK_SSH target=$target argv=$argv" >> "$log"
+exit 9
