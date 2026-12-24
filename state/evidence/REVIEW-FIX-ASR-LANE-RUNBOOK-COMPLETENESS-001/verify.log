@@ -1,0 +1,101 @@
+# REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 verify.log
+Reviewer run 2026-12-24 (board t_3cb2d967). GamingPC, repo /home/hunter/game-dev/LTS.
+Read-only posture: zero worker compute, zero live-box touches (reviewer never
+ran the live --check; every executed --check/--provision went to harness
+stub-bin only). Scratch worktree: ~/.hermes/cache/scratch/review-fix-asr-completeness-001/wt-lts
+(detached @ 712e9553, removed after the run).
+
+## [V1] Artifact identity
+a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce  scripts/provision-asr-lane-bosgame.sh
+  = committed bytes at code 9415ee24 = live-tree bytes (last touch 9415ee24)  [MATCH vs card a15d4cb7...]
+pre-fix control blob:
+  $ git rev-parse 03133af5:scripts/provision-asr-lane-bosgame.sh
+  c1e410a0f5c7f5f18af96130cc5ab3cead737041
+  $ git show 03133af5:scripts/provision-asr-lane-bosgame.sh | sha256sum
+  32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882   [MATCH pinned control_blob_sha256]
+  worktree copy harness/pre-fix-script.sh sha256 = 32fc0605...       [MATCH pin file pre-fix-script.sha256]
+
+## [V2] Commit timing / card-first ordering
+board card t_7b4dfc42 created 1798088113 = Wed Dec 23 09:55:13 PM MST
+9f013ce8 ceremony  2026-12-23T23:44:57-07:00   (ROADMAP+task-state+notes ONLY: 3 files +125/-0)
+9415ee24 code      2026-12-23T23:51:47-07:00   (one file: scripts/provision-asr-lane-bosgame.sh +83/-2)
+5e5c1220 evidence  2026-12-23T23:59:50-07:00   (37 files, ALL under the card evidence dir; grep -v outside-dir | wc -l = 0)
+712e9553 ledger    2026-12-24T00:09:56-07:00   (evidence addenda + own notes/task-state/KANBAN)
+Card (21:55) < ceremony < code < evidence < ledger. Code-vs-ledger separation clean at every commit.
+
+## [V3] AXIS A diff review (git diff 9415ee24^..9415ee24) — regions
+1. header req-2 ENFORCEMENT note (venv bootstrap now enforced; "before that fix" disclosure kept)
+2. header req-7 ENFORCEMENT note (both arms enforce identity now; --check presence-only failure mode disclosed)
+3. header MEASUREMENT RECIPE block (sha256sum/md5sum/pip-freeze/stdin-pgrep probe incl the argv self-match lesson)
+4. remote_check(): local md5 from the calling checkout (local-file-missing fails closed; empty md5 fails closed)
+   -> ssh bash -s -- "$qa_md5_local" <<'REMOTE_EOF'  (heredoc stays quoted; md5 rides as $1)
+   remote 3-way: empty-expected FAIL CLOSED / box-missing FAIL / match PASS names hash / mismatch FAIL names BOTH hashes
+5. provision(): if ! ssh test -x ~/lts-qa/.venv/bin/python -> heredoc {set -eu; mkdir -p ~/lts-qa;
+   python3 -m venv ~/lts-qa/.venv; pip install pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2};
+   bootstrap failure aborts the arm (return 1); present -> "PASS: venv ... present (skipped)"
+Nothing outside these five regions. --smoke body untouched (consistent with OBS-A: contract was --check-only).
+
+## [V4] Sibling-domain non-touch (mc_gate byte-identity)
+awk-extracted mc_gate() body 03133af5 vs 9415ee24: IDENTICAL (32 lines)
+grep mc_gate|MCGATE reference lines (line numbers stripped) pre vs post: IDENTICAL
+dispatch: 290-293 mc_gate && provision && remote_check / mc_gate && smoke — unchanged region.
+
+## [V5] Reviewer re-run of the committed harness (scratch worktree @ 712e9553)
+$ bash state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/harness/run-completeness-harness.sh <scratch-out>
+HARNESS_RC=0; 14 CLAIM OK / 0 CLAIM FAIL; "COMPLETENESS HARNESS: ALL CLAIMS HOLD"
+stub-PATH guard active (ssh+rsync resolve to stub-bin); script sha a15d4cb7; pre-fix pin "pre-fix-script.sh: OK".
+Non-vacuity reproduced IN THIS REVIEWER RUN on the pinned blob:
+  prefix-check-stale rc=0        -> pre-fix --check held the STALE copy green (DEFECT-3 detected)
+  prefix-provision-venvabsent rc=1 -> pre-fix --provision logged ZERO venv/pin commands (DEFECT-4 detected)
+Fixed artifact: fixed-check-match rc=0 (names 97effccf0dce9a80902c0b11549dffe9; tally exactly 11 PASS + 1 WARN + 0 FAIL),
+fixed-check-stale rc=1 (names box 69902bf3ca475d2d2efd9dc6dc1dd094 != repo 97effccf0dce9a80902c0b11549dffe9),
+fixed-check-absent rc=1, venvabsent emits bootstrap + all four pins + venv create + first stub call = STUB GATE,
+venvpresent zero bootstrap + explicit skip line rc=0.
+Banked-vs-reviewer cross-check: verdict files diff = path strings only; per-name OK/FAIL counts and run rcs
+IDENTICAL for all 13 verdict files (see review-record P15). Full banked-vs-mine comparison in this lane's
+harness-reviewer-rerun.log + harness-reviewer-verdicts-diff.txt.
+
+## [V6] Reviewer-authored probe BEYOND the lane harness: local-file-missing fail-closed
+$ cd <empty dir> && ASR_LANE_BOX=stub.invalid PATH=<stub-bin>:$PATH STUB_LOG=... bash <wt>/scripts/provision-asr-lane-bosgame.sh --check
+stdout: FAIL: local repo scripts/qa-asr.py missing - run from the repo root; md5 gate cannot evaluate
+rc=1 (EXPECTED 1). STUB LOG NEVER CREATED -> zero ssh attempts (fail-closed BEFORE any box touch).
+The lane harness never covers this branch; it passes.
+
+## [V7] Sibling MCGATE harness regression at the shipped artifact
+$ bash state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/run-negative-control.sh scripts/provision-asr-lane-bosgame.sh <out>
+RC=0, 21 CLAIM OK / 0 CLAIM FAIL, "NEGATIVE-CONTROL HARNESS: ALL CLAIMS HOLD".
+Claim-line census vs the lane-banked mcgate-harness-regression.log:
+  run 1 (fresh worktree): 19 OK + 2 SKIP — delta = free-smoke SKIP "no live ru-RU media wavs on this tree"
+    (ru-RU media wavs are gitignored; the lane ran in the live tree) => ENVIRONMENT, not artifact.
+  run 2 (media hardlinked via cp -al -n, 6088 wavs): 21 OK + 1 SKIP (same pre-fix self-SKIP as banked);
+    normalized claim lines diff -> IDENTICAL to the lane-banked log.
+
+## [V8] Append-only / immutability proofs (pre-card 03133af5 vs close 712e9553, git blobs)
+REPROV-BOSGAME-ASR-LANE-001/gates.log: 2502 B prefix byte-preserved by cmp, appended 750 B (dated CORRECTION 12-PASS -> 11 PASS + 1 WARN)
+bosgame-measure-2026-12-22.txt: 2863 B prefix byte-preserved, appended 1285 B (dated CORRECTION_RECIPE addendum)
+state/notes/REPROV-BOSGAME-ASR-LANE-001.md: deleted lines = 0 (two dated annotations appended)
+Addendum text verified to carry the card id + review id + provenance chain (banked log, reviewer re-run, sibling regression).
+
+## [V9] Foreign-line audit of shared ledgers (per commit)
+9f013ce8  ROADMAP +19/-0   KANBAN +0/-0   task-state +9/-0
+712e9553  ROADMAP +0/-0    KANBAN +1/-0   task-state +6/-2
+  the 2 deleted task-state lines inspected verbatim = this card's OWN status line + its OWN OPENED notes line.
+  Zero foreign lines anywhere.
+
+## [V10] validate_handoff --require-explicit-ledger-records
+live HEAD 9902cd04 (pre-ceremony): exit 0, HANDOFF VALIDATION PASSED, 0 FAIL, 7 WARN —
+  WARN census: 1 examples/minimal-language-pack fixture + 5 optional-task-no-ledger-record (AI-001, PLAT-002,
+  ADV-001, WEB-001, STORY-LISTEN-001) + scope disclaimers = the pre-existing set; ZERO name this card.
+  (file counter 14759 here vs lane's 14758 = known environment-sensitive counter; set-not-count, per skill.)
+re-run at this review lane's tree banked by the close commit (validator before/after FAIL counts: 0/0).
+
+## [V11] Lane evidence conformance
+task-state: status done, attempts 1, updated 2026-12-23 (date-only), active_task null at close 712e9553;
+  evidence array 5/5 paths EXIST. ROADMAP acceptance 6 bullets mirror the board contract; optional_tasks paired.
+lane gates.log sections: [1] bash -n OK, [2] shellcheck ABSENT recorded, [3] harness 14/14 + honest run-1
+  self-caught stub-bug disclosure (12/14 scratch run not banked), [4] sibling regression, [5] live read-only
+  --check RC=0 11+1+0 with md5 line, [6] validate_handoff 14758 files exit 0.
+live-check-2026-12-23.log recounted: 11 PASS / 1 WARN / 0 FAIL; md5 line names 97effccf0dce9a80902c0b11549dffe9.
+
+## [V12] Reviewer gates
+bash -n on the artifact: OK. shellcheck: ABSENT on review box (recorded, standing OBS-4).

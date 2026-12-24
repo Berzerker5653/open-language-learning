@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": "REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6308,11 +6308,15 @@
       ]
     },
     "REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-24",
-      "notes": "IN PROGRESS 2026-12-24 reviewer run (board t_3cb2d967): two-axis Pocock review of lane FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (board t_7b4dfc42; ceremony 9f013ce8, code 9415ee24, evidence 5e5c1220, close 712e9553, base 03133af5 post-sibling-MCGATE). Reviewer battery in a detached scratch worktree: committed never-networked harness re-run (14/14 incl pre-fix non-vacuity on the pinned 32fc0605 blob), sibling MCGATE harness regression, reviewer-authored local-file-missing fail-closed probe, mc_gate byte-identity, append-only byte-prefix proofs, foreign-line audit, validate_handoff at HEAD. Contract: state/notes/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-24 reviewer run (board t_3cb2d967): AXIS A SPEC PASS + AXIS B STANDARDS PASS - 0 defects, 0 FIX cards, 4 OBS - fourth recorded review-debt item DISCHARGED. Reviewed lane FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (board t_7b4dfc42; ceremony 9f013ce8, code 9415ee24, evidence 5e5c1220, close 712e9553, base 03133af5). SPEC: diff at 9415ee24 exactly the card contract (md5-identity gate in remote_check with both-hashes fail-closed, idempotent venv bootstrap with the exact four pins, MEASUREMENT RECIPE block, four ordered dated ledger corrections); mc_gate body byte-identical to base and reference lines identical; zero out-of-scope additions, zero omissions. STANDARDS: card-first timestamps (board 21:55 < ceremony 23:44 < code 23:51), clean commit separation, append-only byte-prefix proven on both corrected evidence logs (2502->3252 B, 2863->4148 B), 2 deleted shared-ledger lines = own task-state fields only, task-state 5/5 evidence paths + ROADMAP 4/4 read_first + optional_tasks pairing, validate_handoff exit 0 pre-ceremony AND at review tree (0 FAIL, 7 pre-existing WARN, none naming the card). Reviewer battery: committed never-networked harness re-run RC=0 14/14 claim/rc-identical to banked incl BOTH pre-fix non-vacuity controls on the pinned 32fc0605 blob (byte-verified == base script), reviewer-authored local-file-missing probe (rc=1, zero ssh attempts), sibling MCGATE harness regression RC=0 ALL CLAIMS HOLD (claim lines identical once gitignored media hardlinked), live-check log recounted 11 PASS + 1 WARN + 0 FAIL naming 97effccf. OBS-1 --smoke md5 preflight gap (lane-disclosed, recommend planner FIX card), OBS-2 media-hardlink repro note, OBS-3 validator counter drift, OBS-4 shellcheck absent. Reviewer fixed nothing; zero live-box touches.",
+      "evidence": [
+        "state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/verify.log",
+        "state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/review-record.jsonl"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
