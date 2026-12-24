@@ -1,0 +1,51 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-pub-ru058/work (detached at 6b2af2c8f20a5184071f359934fa67ec6c14393a; HELD local chain — origin/main ba065424c9f563d0896ba8179dd577eeca9642c2 is the pushed ancestor)
+HEAD=6b2af2c8f20a5184071f359934fa67ec6c14393a (bump commit 6b2af2c8 on top; publish held under owner gate O-05)
+freeze anchor=18a7be78 (origin/main at dispatch); ru content commits anchor..HEAD besides the bump = 0
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifest as shipped ---
+4c219c8cff87f84fb922723080e96348fb66ed199130304aaaac8a23cdb30f90  languages/ru-RU/manifest.yaml
+version: "0.5.8"
+  content_license: "CC0-1.0"
+VERSION_STAMP_OK 0.5.8
+rc-ru-validate                               exit=0
+rc-ru-lint                                   exit=0
+rc-ru-test                                   exit=0
+rc-ru-audit-curriculum                       exit=0
+rc-ru-audit-lexicon                          exit=0
+rc-ru-audit-licenses                         exit=0
+rc-ru-audit-sources                          exit=0
+rc-build-ru                                  exit=0
+archive: /home/hunter/.hermes/cache/scratch/lts-pub-ru058/work/dist/rc-ru058/ru-ru-reference-0.5.8.lpk
+bytes=347596761
+5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674  /home/hunter/.hermes/cache/scratch/lts-pub-ru058/work/dist/rc-ru058/ru-ru-reference-0.5.8.lpk
+rc-inspect-ru                                exit=0
+archive members=7055 media_members=6088
+manifest_rows=6088 media_members=6088 delta=0
+words_sidecar_member=1
+--- ru-RU: PUBLISHED 0.5.7 (KEEP as rollback) -> CANDIDATE 0.5.8 (bytes + 12-hex hash + path) ---
+published 0.5.7 members = 6876   candidate 0.5.8 members = 7055
+identical (size+hash)   = 6847
+added in 0.5.8:
+10453 9c7e492f4a43 lexicon/greetings.jsonl
+13262 97c2ebf2c5ce lexicon/numbers-time.jsonl
+15199 5817da4df6f1 lexicon/everyday.jsonl
+152444 bd1ce59eb56a media/ru.sent.sup6.wb01.04.wav
+rc-install-ru                                exit=0
+store layout: /home/hunter/.hermes/cache/scratch/lts-pub-ru058/work/dist/rc-ru058/store-ru/org.openlanguage.ru-ru.reference /home/hunter/.hermes/cache/scratch/lts-pub-ru058/work/dist/rc-ru058/store-ru/org.openlanguage.ru-ru.reference/0.5.8 /home/hunter/.hermes/cache/scratch/lts-pub-ru058/work/dist/rc-ru058/store-ru/org.openlanguage.ru-ru.reference/current
+current pointer: 0.5.8
+media files in installed tree: 6088
+sidecar in installed tree: 1
+rows_checked=6088 installed_mismatches=0
+PAYLOAD_ADDED VERIFIED: manifest_ids_added=176 members_added_match=176
+PAYLOAD_REMOVED VERIFIED: manifest_ids_removed=0 stray_members=0
+SPOTCHECK_ADDED_SHA VERIFIED: 10/10
+MEDIA_INVARIANCE FAIL: changed_members=5912
+rc-draft-catalog                             exit=0
+      "pack_id": "org.openlanguage.ru-ru.reference",
+      "sha256": "5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674",
+      "size_bytes": 347596761,
+      "version": "0.5.8"
+install-gate-proof(fetch-script)             exit=0
+5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674  /home/hunter/game-dev/LTS/dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk
+/home/hunter/game-dev/LTS/dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk 347596761
+RC_RU_058_DONE

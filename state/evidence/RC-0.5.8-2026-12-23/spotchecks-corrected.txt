@@ -1,0 +1,38 @@
+# REPUBLISH-RU-058-001 — corrected member accounting (type-consistent parse; supersedes the
+# false FAIL in spotchecks.txt, which stays visible above its own CORRECTION section).
+published 0.5.7 members=6876  candidate 0.5.8 members=7055
+identical=6847  added=179  removed=0  changed=29
+pre-existing wav members byte-identical (size+12hex): 5912/5912
+added: 176 wav (the Dec-22 +176) + non-wav shards: ['lexicon/supply-2026-12-22-ru6.jsonl', 'lexicon/supply-2026-12-23-ru7.jsonl', 'sentences/supply-2026-12-22-ru6.jsonl']
+changed members (all non-wav) with attributing repo commits 0.5.7tag..HEAD:
+  languages/ru-RU/curriculum/units/120-travel-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/curriculum/units/130-services-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/curriculum/units/140-wellbeing-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/curriculum/units/150-work-study-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/curriculum/units/160-social-plans-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/curriculum/units/170-comparisons-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/curriculum/units/180-instructions-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/curriculum/units/190-problems-solutions-01.yaml: 1 commit(s): 768a2a68 feat(languages): RU rolling supply batch 5 content — 112 lex 
+  languages/ru-RU/lexicon/classroom.jsonl: 1 commit(s): ae5cf11d content(ru): CONTENT-SUPPLY-EXPLANATIONS-001 — first pack-exp
+  languages/ru-RU/lexicon/everyday.jsonl: 2 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi | ae5cf11d content(ru): CONTENT-SUPPLY-EXPLANATIONS-001 — first pack-exp
+  languages/ru-RU/lexicon/family.jsonl: 1 commit(s): 634cad75 fix(ru-lex): FIX-RU-LEX-EST-SPLIT-001 half 2 - existential ro
+  languages/ru-RU/lexicon/feelings.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/food.jsonl: 1 commit(s): f53a0903 feat(ru-lex): FIX-RU-LEX-EST-SPLIT-001 half 1 - new EAT row r
+  languages/ru-RU/lexicon/greetings.jsonl: 1 commit(s): ae5cf11d content(ru): CONTENT-SUPPLY-EXPLANATIONS-001 — first pack-exp
+  languages/ru-RU/lexicon/housing.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/instructions.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/neg.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/numbers-time.jsonl: 1 commit(s): ae5cf11d content(ru): CONTENT-SUPPLY-EXPLANATIONS-001 — first pack-exp
+  languages/ru-RU/lexicon/personal.jsonl: 1 commit(s): ae5cf11d content(ru): CONTENT-SUPPLY-EXPLANATIONS-001 — first pack-exp
+  languages/ru-RU/lexicon/routines.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/shopping.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/socialplans.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/stories202611.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/supply-2026-12-14-ru3.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/lexicon/supply-2026-12-16-ru5.jsonl: 1 commit(s): 75c77c5c feat(ru-lexicon): teach the imperfective moch verb family (ru
+  languages/ru-RU/lexicon/timeplans.jsonl: 1 commit(s): ee748e05 feat(ru-lex): ADJUDIC-LEXEME-SIBLINGS-24-001 - per-row adjudi
+  languages/ru-RU/manifest.yaml: 1 commit(s): 6b2af2c8 feat(pack-data): ru reference pack version 0.5.7 -> 0.5.8 (RE
+  languages/ru-RU/media/manifest.jsonl: 4 commit(s): ac0abab5 feat(ru-lexicon): batch 2 core-lexeme supply - 14 draft rows  | 75c77c5c feat(ru-lexicon): teach the imperfective moch verb family (ru
+  languages/ru-RU/orthography/cyrillic.jsonl: 1 commit(s): ae5cf11d content(ru): CONTENT-SUPPLY-EXPLANATIONS-001 — first pack-exp
+UNATTRIBUTED_CHANGED: 0
+VERDICT: MEDIA_INVARIANCE VERIFIED (corrected)

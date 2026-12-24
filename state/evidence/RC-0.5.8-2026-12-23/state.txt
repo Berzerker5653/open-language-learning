@@ -1,0 +1,9 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-pub-ru058/work (detached at 6b2af2c8f20a5184071f359934fa67ec6c14393a; HELD local chain — origin/main ba065424c9f563d0896ba8179dd577eeca9642c2 is the pushed ancestor)
+HEAD=6b2af2c8f20a5184071f359934fa67ec6c14393a (bump commit 6b2af2c8 on top; publish held under owner gate O-05)
+freeze anchor=18a7be78 (origin/main at dispatch); ru content commits anchor..HEAD besides the bump = 0
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifest as shipped ---
+4c219c8cff87f84fb922723080e96348fb66ed199130304aaaac8a23cdb30f90  languages/ru-RU/manifest.yaml
+version: "0.5.8"
+  content_license: "CC0-1.0"
+VERSION_STAMP_OK 0.5.8

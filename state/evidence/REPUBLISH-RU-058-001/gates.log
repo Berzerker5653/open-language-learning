@@ -16,3 +16,30 @@ Cross-checks: `wc -l languages/ru-RU/media/manifest.jsonl` = 6088;
 At the 0.5.7 release tag 1ac141008a63a04861e5fed01e346e397b7ac3d6 the manifest had 5912
 rows -> +176 rows exactly = the Dec-22 supply-batch payload the published archive lacks
 (matches the CI arbiter's '176 manifest row(s) could not be restored').
+
+== GATE 2: RC 0.5.8 full battery (unit lts-rc-ru058, RC-0.5.8-2026-12-23/build-rc-ru-0.5.8.sh) ==
+Built in a detached worktree at held HEAD 6b2af2c8 (media hardlinked from the main tree;
+preflight: manifest_rows=6088 media_wav_files=6088; freeze intact: zero ru content commits
+after anchor 18a7be78 except this card's bump; version stamp 0.5.8 verified in-tree).
+All gate results from SUMMARY.txt (grep exit= lines; no exit=127 PATH-trap rows):
+  validate/lint/test/audit-curriculum/audit-lexicon/audit-licenses/audit-sources  all exit=0
+  rc-build-ru exit=0 | rc-inspect-ru exit=0 | rc-install-ru exit=0 | rc-draft-catalog exit=0
+Archive identity (acceptance bullet 2 — the catalog pin numbers):
+  file:  dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk (durable main-tree copy)
+  size_bytes = 347596761
+  sha256     = 5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674
+Member accounting vs published 0.5.7 (RC-0.5.7-2026-12-16/members-ru.txt):
+  members 6876 -> 7055; added 179 (176 batch wavs + 3 supply shards), removed 0, changed 29
+  (all non-wav, every one attributed to a repo commit in tag..HEAD — see
+  RC-0.5.8-2026-12-23/spotchecks-corrected.txt); 5912/5912 pre-existing wavs byte-identical.
+  The battery's own MEDIA_INVARIANCE line printed a FALSE FAIL (harness int/str parse bug);
+  CORRECTION appended in RC-0.5.8-2026-12-23/spotchecks.txt, corrected matrix beside it.
+Install round-trip: rows_checked=6088 installed_mismatches=0; installed tree holds 6088 wavs
++ words.jsonl sidecar; current pointer 0.5.8.
+PAYLOAD_ADDED VERIFIED 176/176 | PAYLOAD_REMOVED VERIFIED 0/0 | SPOTCHECK_ADDED_SHA 10/10.
+== GATE 3 (THE acceptance proof): install-gate proof — fetch-pack-audio.sh against the RC
+   archive, file:// catalog pin, wav-stripped pack copy (fresh-checkout sim) ==
+  install-gate-proof(fetch-script) exit=0 (RC-0.5.8-2026-12-23/install-gate-proof.txt)
+  -> the exact step that is red on CI today ("176 manifest row(s) could not be restored
+     from ru-ru-reference-0.5.7.lpk") is GREEN against 0.5.8. CI arbiter still owns the
+     live-run proof after the pin lands (acceptance bullet 4).
