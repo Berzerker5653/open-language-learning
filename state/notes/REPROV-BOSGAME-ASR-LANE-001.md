@@ -73,7 +73,12 @@ derived requirement, fails closed on missing pieces), `--provision` (regenerate
 /install ONLY what `--check` misses: venv with pinned freeze, wrapper byte-exact,
 model rsync + sha256 verify, gate rsync + md5 gate, jmdict local-or-download +
 md5 verify; espeak-ng reported for owner sudo), `--smoke` (the 4-clip run above).
-The MC safety gate (flag file + live-process check) aborts before any compute.
+The MC safety gate (flag file + live-process check) aborts before any compute. *(CORRECTED
+2026-12-23 by FIX-ASR-LANE-RUNBOOK-MCGATE-001, review t_46ad2506: as shipped by this card
+the claim was FALSE — the gate lines existed only inside `remote_check()`, so `--check` was
+gated but `--smoke` reached rsync + ssh whisper compute ungated and `--provision` did all
+remote writes before any check (P1 x2). Since that fix the dispatch runs `mc_gate()` FIRST
+in both worker arms, fail closed; proof in `state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/`.)*
 
 ## FOLLOW-UPS
 

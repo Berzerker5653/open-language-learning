@@ -1,4 +1,4 @@
-# FIX-ASR-LANE-RUNBOOK-MCGATE-001 — status: OPEN (2026-12-23, board t_5baf14d6)
+# FIX-ASR-LANE-RUNBOOK-MCGATE-001 — status: CLOSED (2026-12-23, board t_5baf14d6)
 
 P1 follow-up of REVIEW-REPROV-BOSGAME-ASR-LANE-001 (board t_46ad2506, AXIS A REJECT;
 evidence `state/evidence/REVIEW-REPROV-BOSGAME-ASR-LANE-001/verdicts.md` +

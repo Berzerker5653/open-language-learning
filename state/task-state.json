@@ -6272,11 +6272,14 @@
       ]
     },
     "FIX-ASR-LANE-RUNBOOK-MCGATE-001": {
-      "status": "ready",
-      "attempts": 1,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-12-23",
-      "notes": "OPENED 2026-12-23 card-first (board t_5baf14d6, P1 fix off REVIEW-REPROV-BOSGAME-ASR-LANE-001 AXIS A REJECT). Defect measured at HEAD: gate lines exist only inside remote_check(); --smoke dispatch reaches rsync+ssh whisper compute ungated, --provision does all remote writes before any check. Fix contract: one mc_gate() first in --provision/--smoke, fail-closed, negative-control proof via ASR_LANE_BOX stub host, dated overclaim corrections. Contract: state/notes/FIX-ASR-LANE-RUNBOOK-MCGATE-001.md.",
+      "notes": "DONE 2026-12-23 (board t_5baf14d6 run 2; run 1 crashed pre-work on a worker EOFError with zero WIP; ceremony 03433fe5, code 25580269, evidence 8d8da13b). FIX-ASR-LANE-RUNBOOK-MCGATE-001 (P1, off review t_46ad2506 AXIS A REJECT): mc_gate() - read-only mc-occupied flag + live-minecraft pgrep + mc-guard.timer WARN, FAIL CLOSED incl unreachable box, stdin-heredoc probe (pgrep-argv self-match pitfall measured and banked) - now runs FIRST in the --provision/--smoke dispatch; --check keeps its inline gate per card with an 8-predicate banked sync guard. Negative-control harness (committed, never-networked stub-bin ssh/rsync, ASR_LANE_BOX=stub.invalid) RC=0 23/23 claims: pre-fix blob 0 gate probes + 2/12 work attempts (non-vacuity), four fixed block arms rc=1 with ZERO work attempts (flag-busy + live-process), free-state complements not-a-permanent-deny. --check arm regression RC=0 byte-identical to the banked runbook-check.log on the final artifact sha 32fc0605 (11 PASS + 1 WARN; re-confirms OBS-1 - old-log correction addendum stays ordered in P2 card t_7b4dfc42). bash -n OK; shellcheck absent on box (recorded). Overclaim corrected with dated annotations (REPROV notes gate line, script header) + SIM addendum + SIM entry. Live box touched strictly read-only; mc-guard.timer re-arm remains the owner's standing finding (untouched).",
       "evidence": [
+        "state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/gates.log",
+        "state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/negative-control.log",
+        "state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/run-negative-control.sh",
         "state/notes/FIX-ASR-LANE-RUNBOOK-MCGATE-001.md"
       ]
     }
