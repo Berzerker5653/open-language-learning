@@ -1,0 +1,115 @@
+FIX-UX-SPEECH-PICKER-OPTION-ID-001 - LANE gate battery + proofs, 2026-12-24 (board t_db0095c3)
+Repo main. Ceremony 93b8701a; code e24c00ac (settings.tsx +1 line, settings.test.tsx +26);
+test-shape follow-up ec30594b (tsc strict capture extraction, assertions unchanged).
+Working base 8f7d9d0f (review REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001 close).
+
+== Premise re-measurement at base (acceptance 1) ==
+settings.tsx:734-738 (#speech-model option map) rendered '{m.id} - v{m.version}, {m.license_code}'
++ installed suffix: raw wire id as learner-visible option TEXT. All five sibling sites
+(per-locale option 798, download row 831, remove aria 842, download aria 857, readiness 264-265)
+render SPEECH_MODEL_LABELS[m.id] ?? m.id. Reviewer claims reproduced at this base by direct read.
+Coverage sweep at base (acceptance 3): grep -rn option-text shapes across apps/desktop + packages ->
+zero pins on the old option TEXT form; settings-speech-catalog.test.tsx pins option VALUES arrays
+only (plumbing, untouched); {m.version} renders exactly once in apps/ (the fixed site).
+Near-miss banked: language.tsx:399 renders '({i.locale}) - v{i.version}' - a LANGUAGE-PACK claims
+row (locale/version/trust), not a speech-model id; out of this card's census class, untouched.
+
+== RED PROOF (test landed first, pre-fix tree, sole running worker) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/settings.test.tsx
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ❯ |node| src/settings.test.tsx (27 tests | 1 failed) 79ms
+   ❯ settings (23)
+     × names the active speech model in the picker by its mapped label, never the raw wire id 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/settings.test.tsx > settings > names the active speech model in the picker by its mapped label, never the raw wire id
+AssertionError: expected [ …(2) ] to include 'Whisper Tiny — smallest, lightest — v…'
+ ❯ src/settings.test.tsx:353:19
+    351|     // tokens riding after it in the download-row sibling's reading or…
+    352|     // the installed suffix, unchanged.
+    353|     expect(texts).toContain(
+       |                   ^
+    354|       "Whisper Tiny — smallest, lightest — v1.0.0, MIT (not downloaded…
+    355|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  08:58:22
+   Duration  276ms (transform 43%, tests 40%, import 15%, worker 1%)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/settings.test.tsx
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  08:59:17
+   Duration  248ms (transform 44%, tests 39%, import 16%, worker 1%)
+
+vitest-scoped rc=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+tsc rc=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/settings.tsx src/settings.test.tsx --max-warnings 0
+eslint rc=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/settings.tsx src/settings.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+prettier rc=0
+   Start at  08:59:34
+   Duration  9.50s (tests 46%, transform 25%, environment 17%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 5.26s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+vitest-full rc=0
+LEARNER COPY AUDIT v1.7.0: 77 source files scanned, 94 test files skipped, 1872 pack files scanned
+findings: 0
+audit rc=0
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14763 data files checked)
+validate rc=0
+
+== GREEN at code tree ==
+
+== npx tsc --noEmit (apps/desktop) ==
+
+== npx eslint src/settings.tsx src/settings.test.tsx --max-warnings 0 + prettier --check ==
+
+== full npx vitest run (apps/desktop) ==
+
+== python3 tools/audit_learner_copy.py ==
+
+== python3 tools/validate_handoff.py --require-explicit-ledger-records (code tree, task-state in_progress) ==
+
+== Invariants ==
+- vitest baseline before this card: 91 files / 795 tests (ARCH-HOTSPOT-2026-12-24 bank); after: 91 / 796
+  = exactly +1 test, this card's new pin. Zero tests deleted or weakened:
+  git diff HEAD~2 HEAD -- settings.test.tsx | grep -c '^-[^-]' = 0 (code commit adds 26 lines, deletes 0).
+- The earlier tsc/eslint/prettier first pass caught 2 TS2532/TS18048 (noUncheckedIndexedAccess on regex
+  group indexing) + 1 prettier wrap in the NEW TEST ONLY (landed test shape, not the product fix);
+  follow-up ec30594b made the extraction type-safe. Assertions unchanged in strength: the ?? empty-string
+  defaults fail the mapped-label toContain first if extraction ever degrades, so the pin stays non-vacuous.
+- Label byte guard (transport-mangle pitfall): the em-dash (U+2014) bytes in the pin's expected option text
+  map-vs-pin equality machine-verified:
+    map label sha256: d96cb3b8743ac8111b1901ffb8b37ed4f1a75007a6b1a45331c0209e2da818b7
+    pin option-text literal verbatim in test file: True
+    label prefix of pin literal: True
+    U+2014 counts settings.tsx/settings.test.tsx: 67 26

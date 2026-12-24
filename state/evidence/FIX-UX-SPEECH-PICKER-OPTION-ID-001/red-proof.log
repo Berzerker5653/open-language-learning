@@ -1,0 +1,29 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/settings.test.tsx
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+ ❯ |node| src/settings.test.tsx (27 tests | 1 failed) 79ms
+   ❯ settings (23)
+     × names the active speech model in the picker by its mapped label, never the raw wire id 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/settings.test.tsx > settings > names the active speech model in the picker by its mapped label, never the raw wire id
+AssertionError: expected [ …(2) ] to include 'Whisper Tiny — smallest, lightest — v…'
+ ❯ src/settings.test.tsx:353:19
+    351|     // tokens riding after it in the download-row sibling's reading or…
+    352|     // the installed suffix, unchanged.
+    353|     expect(texts).toContain(
+       |                   ^
+    354|       "Whisper Tiny — smallest, lightest — v1.0.0, MIT (not downloaded…
+    355|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  08:58:22
+   Duration  276ms (transform 43%, tests 40%, import 15%, worker 1%)
+
