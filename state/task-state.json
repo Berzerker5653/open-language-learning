@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": null,
+  "active_task": "REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6306,6 +6306,13 @@
         "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-23/verify.log",
         "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-23/review-record.jsonl"
       ]
+    },
+    "REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-24",
+      "notes": "IN PROGRESS 2026-12-24 reviewer run (board t_3cb2d967): two-axis Pocock review of lane FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (board t_7b4dfc42; ceremony 9f013ce8, code 9415ee24, evidence 5e5c1220, close 712e9553, base 03133af5 post-sibling-MCGATE). Reviewer battery in a detached scratch worktree: committed never-networked harness re-run (14/14 incl pre-fix non-vacuity on the pinned 32fc0605 blob), sibling MCGATE harness regression, reviewer-authored local-file-missing fail-closed probe, mc_gate byte-identity, append-only byte-prefix proofs, foreign-line audit, validate_handoff at HEAD. Contract: state/notes/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md.",
+      "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

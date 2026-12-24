@@ -6779,6 +6779,23 @@ tasks:
   - "the prose overclaims are corrected with dated annotations (state/notes/REPROV-BOSGAME-ASR-LANE-001.md gate line and the script header) and a dated SIM addendum records that the gate was --check-only until this fix"
   - "lane-tier gates green: bash -n, shellcheck recorded as absent, a banked sync guard that mc_gate() and remote_check() keep identical gate semantics, tools/validate_handoff.py --require-explicit-ledger-records exit 0"
 
+- id: REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
+  milestone: M12
+  priority: P2
+  title: two-axis Pocock review pairing of FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (md5 identity gate + venv bootstrap, code 9415ee24, base 03133af5) - discharge the review pairing per planner step 4b
+  read_first:
+  - scripts/provision-asr-lane-bosgame.sh
+  - state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/gates.log
+  - state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/harness/run-completeness-harness.sh
+  - state/notes/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md
+  dependencies: []
+  acceptance:
+  - "axis A: the code diff at 9415ee24 is exactly the card contract - DEFECT-3 md5-identity gate in remote_check (local md5 from the calling checkout, single read-only ssh, fail closed on local-missing, remote-missing, mismatch naming both hashes), DEFECT-4 idempotent venv bootstrap with the pinned freeze pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2, the header MEASUREMENT RECIPE block, and the four ordered ledger corrections; mc_gate() body and its gate lines byte-identical against the base blob; zero out-of-scope additions and zero omissions"
+  - "axis A independent probes: a reviewer-authored probe beyond the lane harness for the local-file-missing fail-closed branch (non-repo-root run must rc=1 with zero ssh attempts), plus byte-identity diff of the sibling mc_gate body and reference lines"
+  - "axis B: card-first ordering by timestamps (board card, then ceremony 9f013ce8, then code 9415ee24), separate code vs ledger commits, append-only immutability of the corrected evidence logs verified by byte-prefix against the pre-card blobs, zero foreign lines in the shared-ledger diffs, evidence and read_first paths existing as written, optional_tasks pairing, validate_handoff exit 0 at HEAD with FAIL counts attributed"
+  - "axis B harness proof: reviewer re-run of the committed never-networked harness at the shipped tree in a scratch worktree (stub-bin + ASR_LANE_BOX=stub.invalid + fake-HOME execution) reproducing 14/14 claim-for-claim including both pre-fix non-vacuity controls on the pinned 32fc0605 blob, plus the sibling MCGATE harness regression re-run ALL CLAIMS HOLD"
+  - "verdicts land in state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/ as verdicts.md + verify.log + review-record.jsonl; found defects spawn FIX cards with measured repro - this review lane fixes zero product code and touches zero worker compute"
+  required_for_desktop_1_0: false
 - id: FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
   milestone: M12
   priority: P2
@@ -7117,6 +7134,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
   - REVIEW-ARCH-HOTSPOT-2026-12-23
   - FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
   - FIX-ASR-LANE-RUNBOOK-MCGATE-001
