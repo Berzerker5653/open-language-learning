@@ -1,0 +1,20 @@
+python3 tools/validate_handoff.py --require-explicit-ledger-records, LIVE tree at this review's
+evidence commit (f90487ed) + ceremony (2773c1af), i.e. the review tree itself, run unpiped with the
+exit code captured separately (piping into tail would mask it). Count is 14761 vs 14760
+pre-ceremony because this card's own evidence dir adds data files under state/; the validator
+rglobs schemas/ languages/ examples/ tasks/ state/ and the live checkout also carries other lanes'
+untracked artifacts (see validate-in-worktrees.log for the tracked-only counts 7826/7828).
+WARN lines in this run: 7 (identical pre-existing set: minimal-language-pack fixture,
+AI-001/PLAT-002/ADV-001/WEB-001/STORY-LISTEN-001 optional tasks without explicit ledger records, and
+the scope note). None names this card. FAIL lines: none.
+Command transcript:
+
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14761 data files checked)
+REVIEW_TREE_RC=0

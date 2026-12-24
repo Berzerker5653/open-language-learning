@@ -1,6 +1,6 @@
 # REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001 — review contract + battery snapshot
 
-status: OPEN (2026-12-24, board t_7a40f4c1, reviewer run)
+status: CLOSED (APPROVED both axes — SPEC PASS + STANDARDS PASS, 0 defects, 0 FIX cards, 6 OBS; verdicts `state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001/verdicts.md`) (2026-12-24, board t_7a40f4c1, reviewer run)
 
 Two-axis (Pocock) review pairing for FIX-ASR-LANE-RUNBOOK-MCGATE-001
 (board t_5baf14d6; ceremony 03433fe5, code 25580269, evidence 8d8da13b, ledger
