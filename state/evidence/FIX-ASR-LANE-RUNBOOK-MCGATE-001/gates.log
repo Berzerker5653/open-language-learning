@@ -73,3 +73,10 @@ close by dated APPEND below; never rewrite the sections above)
 32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882, includes the stub-marker
 line): --check RC=0, byte-identical to the banked runbook-check.log. The sha matches the
 artifact sha recorded by the [5] harness run - [3] and [5] measured the same bytes.
+
+[ADDENDUM 2026-12-23, ledger close] [6] python3 tools/validate_handoff.py
+--require-explicit-ledger-records run at HEAD immediately after the ledger commit 85c0f69a:
+HANDOFF VALIDATION PASSED (14758 data files checked), VALIDATOR_RC=0. The six WARNs
+(minimal-language-pack fixture; optional tasks AI-001/PLAT-002/ADV-001/WEB-001/
+STORY-LISTEN-001 without explicit ledger records; scope note) all pre-exist this card
+(same WARN set the review t_46ad2506 recorded at its own close).
