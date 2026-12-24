@@ -1,0 +1,24 @@
+PASS A1 base App.tsx holds the R06 useState block
+PASS A2 block is byte-identical inside the slice
+PASS A3 block removed from App.tsx
+PASS B profileRestorePreview: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestorePreview: old export removed from settings-wiring
+PASS B profileRestoreConfirm: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestoreConfirm: old export removed from settings-wiring
+PASS B comment: R06 runner comment travels above profileRestorePreview
+PASS C settings-wiring: every removed line sanctioned
+PASS C settings-wiring: every added line sanctioned
+PASS D App.tsx: every removed line sanctioned
+PASS D App.tsx: every added line sanctioned
+PASS D App.tsx: the 2 JSX handler props rewired verbatim
+PASS E1 bundle literal 36 -> 32
+PASS E2 bundle diff = exactly the 4 restore fields
+PASS E3 SettingsWiringDeps own 22 -> 18
+PASS E4 interface diff = exactly the 4 restore fields
+PASS E5 SettingsPrimeDeps untouched (14)
+PASS F1 slice deps = exactly the 2 measured cross-slice inputs
+PASS F2 slice return = 7 keys (3 reads, 2 setters, 2 handlers)
+PASS F3 setRestoreChecked stays INTERNAL (not returned)
+PASS G journeys/oracle/component files zero diff at base..HEAD
+
+ALL CHECKS PASS (22)

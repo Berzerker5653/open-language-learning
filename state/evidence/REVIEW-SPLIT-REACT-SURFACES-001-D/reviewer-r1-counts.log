@@ -1,0 +1,31 @@
+PASS R1.0 base equivalence: apps/ identical at 36b1cabe and 1a2f6c03
+PASS R1.1 App.tsx useState decls 138 -> 135  [138 -> 135]
+PASS R1.2 restorePath: 0 useState in App.tsx at c22487a2, present in slice  [app=0 slice=1]
+PASS R1.2 restoreChecked: 0 useState in App.tsx at c22487a2, present in slice  [app=0 slice=1]
+PASS R1.2 restoreOutcome: 0 useState in App.tsx at c22487a2, present in slice  [app=0 slice=1]
+PASS R1.3 slice owns exactly 3 useState  [count=3]
+PASS R1.4 settings-wiring base 239 (lane claim) + tip measured  [measured 239 -> 199]
+CLAIM-MISMATCH settings-wiring tip: task-state/notes/card claim 200, measured 199 (gates.log SS6 says 199)
+PASS R1.5 App.tsx base 3071 (lane claim) + tip measured  [measured 3071 -> 3068]
+CLAIM-MISMATCH App.tsx tip total: gates.log SS6 claims 3071->3071 (net zero), measured 3068 (net -3)
+PASS R1.6 slice file 86 lines  [measured 86]
+PASS R1.7 bundle 36 -> 32 entries  [36 -> 32]
+PASS R1.8 bundle diff = exactly the 4 restore fields  [diff=['restoreChecked', 'restorePath', 'setRestoreChecked', 'setRestoreOutcome']]
+PASS R1.9 SettingsWiringDeps own 22 -> 18 (extends SettingsPrimeDeps/SettingsPrimeDeps)  [22 -> 18]
+PASS R1.10 interface diff = exactly the 4 restore fields  [diff=['restoreChecked', 'restorePath', 'setRestoreChecked', 'setRestoreOutcome']]
+PASS R1.11 SettingsPrimeDeps untouched at 14  [14 -> 14]
+PASS R1.12 totals 36 -> 32  [36 -> 32]
+PASS R1.13 runSettingsPrimes still exported from settings-wiring at c22487a2
+PASS R1.13 runProfileExport still exported from settings-wiring at c22487a2
+PASS R1.13 runProfileDelete still exported from settings-wiring at c22487a2
+PASS R1.13 runProfileSwitch still exported from settings-wiring at c22487a2
+PASS R1.14 runProfileExport read-set = 4 (lane census)  [measured 4]
+PASS R1.14 runProfileDelete read-set = 20 (lane census)  [measured 20]
+PASS R1.14 runProfileSwitch read-set = 23 (lane census)  [measured 23]
+PASS R1.15 every runProfileDelete dep is owned by App state or settings-slice (no cohesive movable family)  [unowned: []]
+PASS R1.16 settingsSwitchArmed state lives in App.tsx at tip; setter still a wiring field (by census design)  [app_state=True iface=True]
+PASS R1.17 zero 'restore' tokens in settings-wiring CODE lines at tip (doc-block mention sanctioned)  [hits=[]]
+PASS R1.18 runRestorePreview: zero refs in apps/ at c22487a2  [files=[]]
+PASS R1.18 runRestoreConfirm: zero refs in apps/ at c22487a2  [files=[]]
+
+REVIEW R1 TOTAL: 27/27 PASS, 0 FAIL

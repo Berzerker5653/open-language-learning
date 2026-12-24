@@ -1,0 +1,10 @@
+PASS R2.a profileRestorePreview: behaviour-token census equal (strings+numbers)
+PASS R2.b profileRestorePreview: line-multiset identity (only declared normalizations)
+PASS R2.a profileRestoreConfirm: behaviour-token census equal (strings+numbers)
+PASS R2.b profileRestoreConfirm: line-multiset identity (only declared normalizations)
+PASS R2.c1 base App.tsx holds the R06 useState block
+PASS R2.c2 state block line-multiset identical in slice
+PASS R2.d R06 runner comment present verbatim above the moved preview body
+PASS R2.e oracle set (journey/settings/fixture) zero diff 1a2f6c03..c22487a2
+
+R2 TOTAL: 0 FAILED

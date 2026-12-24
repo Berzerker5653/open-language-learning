@@ -1,0 +1,49 @@
+c22487a26b4eefe655a3d1e1e0c7a0756c01f5f0
+== [G1] npx tsc --noEmit (apps/desktop) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+TSC_EXIT=0
+== [G2] eslint --max-warnings 0 (touched files) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/App.tsx src/app/settings-wiring.tsx src/app/profile-restore-slice.ts
+ESLINT_EXIT=0
+== [G3] prettier --check (touched files) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/App.tsx src/app/settings-wiring.tsx src/app/profile-restore-slice.ts
+Checking formatting...
+All matched files use Prettier code style!
+PRETTIER_EXIT=0
+== [G4] npx vitest run (apps/desktop full) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/wt-rev-001d/apps/desktop
+
+
+ Test Files  88 passed (88)
+      Tests  785 passed (785)
+   Start at  20:58:57
+   Duration  11.25s (tests 34%, transform 34%, environment 19%, import 12%, worker 1%)
+
+  Transform  |node| transforming modules took 13.42s · 60% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+VITEST_EXIT=0
+== [G5] lane proof runner re-run, base 1a2f6c03, tip=worktree tree ==
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+RUNNER_EXIT=2
+== [G6] lane proof runner re-run, base 36b1cabe (card-stated base) ==
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+RUNNER2_EXIT=2
+== [G7] NEGATIVE CONTROL 1: mutate one moved-body line (mode new -> copy) ==
+mutation applied
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+NEG1_EXIT=2
+restored: 0 dirty files
+== [G8] NEGATIVE CONTROL 2: mutate one owned-state line (useState empty-string) ==
+mutation applied
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+NEG2_EXIT=2
+0
+BATTERY_DONE

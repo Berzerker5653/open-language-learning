@@ -1,0 +1,417 @@
+REVIEW-SPLIT-REACT-SURFACES-001-D — reviewer verify.log (full outputs, no tail windows)
+
+Reviewed: SPLIT-REACT-SURFACES-001-D — ledger-open 1a2f6c03, code c22487a2,
+ledger close fcd670a7, base 36b1cabe. Board t_d2348f32, 2026-12-23.
+
+Reproduction recipe (all mutations in scratch worktrees; live tree never mutated):
+  git worktree add <wt1> --detach c22487a2 && cd <wt1> && pnpm install --frozen-lockfile --prefer-offline
+  git worktree add <wt2> --detach fcd670a7   # apps tree byte-identical to c22487a2 (git diff --quiet c22487a2 fcd670a7 -- apps/)
+  cd <wt1>/apps/desktop && npx tsc --noEmit; npx eslint --max-warnings 0 src/App.tsx src/app/settings-wiring.tsx src/app/profile-restore-slice.ts; npx prettier --check <same 3>; npx vitest run
+  cd <wt2> && LTS_PROOF_ROOT=$PWD python3 state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py 1a2f6c03   # and 36b1cabe; negative controls = mutate the worktree's profile-restore-slice.ts, re-run, git checkout -- restore
+  python3 reviewer_r1_counts.py; python3 reviewer_r2_identity.py; REVIEW_TIP=1a2f6c03 python3 reviewer_r2_identity.py  # non-vacuity
+
+Environment: node v26.15.0, pnpm 12.30.1 (worktree installs used the code
+commit's own pnpm-lock.yaml — faithful pins), Linux 7.3.9-1-cachyos.
+
+HONESTY NOTE: battery sections G5-G8 below are a REVIEWER harness error (the
+lane runner script was only committed at fcd670a7 and so does not exist in a
+c22487a2 worktree — python exited 2). The corrected re-runs follow in section
+2, at the close-commit worktree after proving the apps tree byte-identical.
+The stale outputs are preserved verbatim, never rewritten.
+
+========================================================================
+### SECTION 0 — worktree + dependency setup (faithful lockfile install)
+### source: rev001d-setup.log
+========================================================================
++ WT=/home/hunter/.hermes/cache/scratch/wt-rev-001d
++ cd /home/hunter/game-dev/LTS
++ git worktree remove --force /home/hunter/.hermes/cache/scratch/wt-rev-001d
++ git worktree prune
++ git worktree add /home/hunter/.hermes/cache/scratch/wt-rev-001d --detach c22487a2
+Preparing worktree (detached HEAD c22487a2)
+Updating files:  28% (5034/17407)
+Updating files:  29% (5049/17407)
+Updating files:  30% (5223/17407)
+Updating files:  31% (5397/17407)
+Updating files:  32% (5571/17407)
+Updating files:  33% (5745/17407)
+Updating files:  34% (5919/17407)
+Updating files:  35% (6093/17407)
+Updating files:  36% (6267/17407)
+Updating files:  37% (6441/17407)
+Updating files:  38% (6615/17407)
+Updating files:  39% (6789/17407)
+Updating files:  40% (6963/17407)
+Updating files:  40% (6964/17407)
+Updating files:  41% (7137/17407)
+Updating files:  42% (7311/17407)
+Updating files:  43% (7486/17407)
+Updating files:  44% (7660/17407)
+Updating files:  45% (7834/17407)
+Updating files:  46% (8008/17407)
+Updating files:  46% (8062/17407)
+Updating files:  47% (8182/17407)
+Updating files:  48% (8356/17407)
+Updating files:  49% (8530/17407)
+Updating files:  50% (8704/17407)
+Updating files:  51% (8878/17407)
+Updating files:  52% (9052/17407)
+Updating files:  53% (9226/17407)
+Updating files:  54% (9400/17407)
+Updating files:  54% (9528/17407)
+Updating files:  55% (9574/17407)
+Updating files:  56% (9748/17407)
+Updating files:  57% (9922/17407)
+Updating files:  58% (10097/17407)
+Updating files:  59% (10271/17407)
+Updating files:  60% (10445/17407)
+Updating files:  61% (10619/17407)
+Updating files:  62% (10793/17407)
+Updating files:  63% (10967/17407)
+Updating files:  63% (11029/17407)
+Updating files:  64% (11141/17407)
+Updating files:  65% (11315/17407)
+Updating files:  66% (11489/17407)
+Updating files:  67% (11663/17407)
+Updating files:  68% (11837/17407)
+Updating files:  69% (12011/17407)
+Updating files:  70% (12185/17407)
+Updating files:  71% (12359/17407)
+Updating files:  71% (12416/17407)
+Updating files:  72% (12534/17407)
+Updating files:  73% (12708/17407)
+Updating files:  74% (12882/17407)
+Updating files:  75% (13056/17407)
+Updating files:  76% (13230/17407)
+Updating files:  77% (13404/17407)
+Updating files:  78% (13578/17407)
+Updating files:  79% (13752/17407)
+Updating files:  80% (13926/17407)
+Updating files:  81% (14100/17407)
+Updating files:  81% (14167/17407)
+Updating files:  82% (14274/17407)
+Updating files:  83% (14448/17407)
+Updating files:  84% (14622/17407)
+Updating files:  85% (14796/17407)
+Updating files:  86% (14971/17407)
+Updating files:  87% (15145/17407)
+Updating files:  88% (15319/17407)
+Updating files:  89% (15493/17407)
+Updating files:  90% (15667/17407)
+Updating files:  91% (15841/17407)
+Updating files:  92% (16015/17407)
+Updating files:  93% (16189/17407)
+Updating files:  94% (16363/17407)
+Updating files:  95% (16537/17407)
+Updating files:  96% (16711/17407)
+Updating files:  97% (16885/17407)
+Updating files:  98% (17059/17407)
+Updating files:  99% (17233/17407)
+Updating files: 100% (17407/17407)
+Updating files: 100% (17407/17407), done.
+HEAD is now at c22487a2 refactor(desktop): move the profile-restore flow into useProfileRestoreSlice (SPLIT-REACT-SURFACES-001-D)
++ cd /home/hunter/.hermes/cache/scratch/wt-rev-001d
++ git rev-parse HEAD
+c22487a26b4eefe655a3d1e1e0c7a0756c01f5f0
++ pnpm install --frozen-lockfile --prefer-offline
++ tail -5
++ eslint 10.12.0
++ prettier 3.9.9
++ typescript-eslint 8.71.0
+
+Done in 3s using pnpm v12.8.1
++ echo INSTALL_EXIT=0
+INSTALL_EXIT=0
+
+
+========================================================================
+### SECTION 1 — FE battery at c22487a2 (G1 tsc / G2 eslint / G3 prettier / G4 vitest full / stale G5-G8)
+### source: rev001d-battery.log
+========================================================================
+c22487a26b4eefe655a3d1e1e0c7a0756c01f5f0
+== [G1] npx tsc --noEmit (apps/desktop) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+TSC_EXIT=0
+== [G2] eslint --max-warnings 0 (touched files) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/App.tsx src/app/settings-wiring.tsx src/app/profile-restore-slice.ts
+ESLINT_EXIT=0
+== [G3] prettier --check (touched files) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/App.tsx src/app/settings-wiring.tsx src/app/profile-restore-slice.ts
+Checking formatting...
+All matched files use Prettier code style!
+PRETTIER_EXIT=0
+== [G4] npx vitest run (apps/desktop full) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/wt-rev-001d/apps/desktop
+
+
+ Test Files  88 passed (88)
+      Tests  785 passed (785)
+   Start at  20:58:57
+   Duration  11.25s (tests 34%, transform 34%, environment 19%, import 12%, worker 1%)
+
+  Transform  |node| transforming modules took 13.42s · 60% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+VITEST_EXIT=0
+== [G5] lane proof runner re-run, base 1a2f6c03, tip=worktree tree ==
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+RUNNER_EXIT=2
+== [G6] lane proof runner re-run, base 36b1cabe (card-stated base) ==
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+RUNNER2_EXIT=2
+== [G7] NEGATIVE CONTROL 1: mutate one moved-body line (mode new -> copy) ==
+mutation applied
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+NEG1_EXIT=2
+restored: 0 dirty files
+== [G8] NEGATIVE CONTROL 2: mutate one owned-state line (useState empty-string) ==
+mutation applied
+python3: can't open file '/home/hunter/.hermes/cache/scratch/wt-rev-001d/state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py': [Errno 2] No such file or directory
+NEG2_EXIT=2
+0
+BATTERY_DONE
+
+
+========================================================================
+### SECTION 2 — lane proof runner re-run, CORRECTED worktree, base 1a2f6c03
+### source: runner-base-1a2f6c03-full.log
+========================================================================
+PASS A1 base App.tsx holds the R06 useState block
+PASS A2 block is byte-identical inside the slice
+PASS A3 block removed from App.tsx
+PASS B profileRestorePreview: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestorePreview: old export removed from settings-wiring
+PASS B profileRestoreConfirm: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestoreConfirm: old export removed from settings-wiring
+PASS B comment: R06 runner comment travels above profileRestorePreview
+PASS C settings-wiring: every removed line sanctioned
+PASS C settings-wiring: every added line sanctioned
+PASS D App.tsx: every removed line sanctioned
+PASS D App.tsx: every added line sanctioned
+PASS D App.tsx: the 2 JSX handler props rewired verbatim
+PASS E1 bundle literal 36 -> 32
+PASS E2 bundle diff = exactly the 4 restore fields
+PASS E3 SettingsWiringDeps own 22 -> 18
+PASS E4 interface diff = exactly the 4 restore fields
+PASS E5 SettingsPrimeDeps untouched (14)
+PASS F1 slice deps = exactly the 2 measured cross-slice inputs
+PASS F2 slice return = 7 keys (3 reads, 2 setters, 2 handlers)
+PASS F3 setRestoreChecked stays INTERNAL (not returned)
+PASS G journeys/oracle/component files zero diff at base..HEAD
+
+ALL CHECKS PASS (22)
+
+
+========================================================================
+### SECTION 2b — lane proof runner re-run, base 36b1cabe (card-stated base)
+### source: runner-base-36b1cabe-full.log
+========================================================================
+PASS A1 base App.tsx holds the R06 useState block
+PASS A2 block is byte-identical inside the slice
+PASS A3 block removed from App.tsx
+PASS B profileRestorePreview: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestorePreview: old export removed from settings-wiring
+PASS B profileRestoreConfirm: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestoreConfirm: old export removed from settings-wiring
+PASS B comment: R06 runner comment travels above profileRestorePreview
+PASS C settings-wiring: every removed line sanctioned
+PASS C settings-wiring: every added line sanctioned
+PASS D App.tsx: every removed line sanctioned
+PASS D App.tsx: every added line sanctioned
+PASS D App.tsx: the 2 JSX handler props rewired verbatim
+PASS E1 bundle literal 36 -> 32
+PASS E2 bundle diff = exactly the 4 restore fields
+PASS E3 SettingsWiringDeps own 22 -> 18
+PASS E4 interface diff = exactly the 4 restore fields
+PASS E5 SettingsPrimeDeps untouched (14)
+PASS F1 slice deps = exactly the 2 measured cross-slice inputs
+PASS F2 slice return = 7 keys (3 reads, 2 setters, 2 handlers)
+PASS F3 setRestoreChecked stays INTERNAL (not returned)
+PASS G journeys/oracle/component files zero diff at base..HEAD
+
+ALL CHECKS PASS (22)
+
+
+========================================================================
+### SECTION 3 — reviewer negative control 1: moved-body mutation mode new->copy (expect exit 1 on B)
+### source: neg1.log
+========================================================================
+PASS A1 base App.tsx holds the R06 useState block
+PASS A2 block is byte-identical inside the slice
+PASS A3 block removed from App.tsx
+FAIL B profileRestorePreview: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestorePreview: old export removed from settings-wiring
+PASS B profileRestoreConfirm: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestoreConfirm: old export removed from settings-wiring
+PASS B comment: R06 runner comment travels above profileRestorePreview
+PASS C settings-wiring: every removed line sanctioned
+PASS C settings-wiring: every added line sanctioned
+PASS D App.tsx: every removed line sanctioned
+PASS D App.tsx: every added line sanctioned
+PASS D App.tsx: the 2 JSX handler props rewired verbatim
+PASS E1 bundle literal 36 -> 32
+PASS E2 bundle diff = exactly the 4 restore fields
+PASS E3 SettingsWiringDeps own 22 -> 18
+PASS E4 interface diff = exactly the 4 restore fields
+PASS E5 SettingsPrimeDeps untouched (14)
+PASS F1 slice deps = exactly the 2 measured cross-slice inputs
+PASS F2 slice return = 7 keys (3 reads, 2 setters, 2 handlers)
+PASS F3 setRestoreChecked stays INTERNAL (not returned)
+PASS G journeys/oracle/component files zero diff at base..HEAD
+
+1 FAILED / total checks 22
+
+
+========================================================================
+### SECTION 3b — reviewer negative control 2: owned-state mutation useState empty->space (expect exit 1 on A2)
+### source: neg2.log
+========================================================================
+PASS A1 base App.tsx holds the R06 useState block
+FAIL A2 block is byte-identical inside the slice
+PASS A3 block removed from App.tsx
+PASS B profileRestorePreview: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestorePreview: old export removed from settings-wiring
+PASS B profileRestoreConfirm: body byte-identical under T-H/T-1/T-2/T-I
+PASS B profileRestoreConfirm: old export removed from settings-wiring
+PASS B comment: R06 runner comment travels above profileRestorePreview
+PASS C settings-wiring: every removed line sanctioned
+PASS C settings-wiring: every added line sanctioned
+PASS D App.tsx: every removed line sanctioned
+PASS D App.tsx: every added line sanctioned
+PASS D App.tsx: the 2 JSX handler props rewired verbatim
+PASS E1 bundle literal 36 -> 32
+PASS E2 bundle diff = exactly the 4 restore fields
+PASS E3 SettingsWiringDeps own 22 -> 18
+PASS E4 interface diff = exactly the 4 restore fields
+PASS E5 SettingsPrimeDeps untouched (14)
+PASS F1 slice deps = exactly the 2 measured cross-slice inputs
+PASS F2 slice return = 7 keys (3 reads, 2 setters, 2 handlers)
+PASS F3 setRestoreChecked stays INTERNAL (not returned)
+PASS G journeys/oracle/component files zero diff at base..HEAD
+
+1 FAILED / total checks 22
+
+
+========================================================================
+### SECTION 4 — reviewer probe R1 (ownership + delta counts, grep/brace-scan family, 27 checks)
+### source: r1-counts-v5.log
+========================================================================
+PASS R1.0 base equivalence: apps/ identical at 36b1cabe and 1a2f6c03
+PASS R1.1 App.tsx useState decls 138 -> 135  [138 -> 135]
+PASS R1.2 restorePath: 0 useState in App.tsx at c22487a2, present in slice  [app=0 slice=1]
+PASS R1.2 restoreChecked: 0 useState in App.tsx at c22487a2, present in slice  [app=0 slice=1]
+PASS R1.2 restoreOutcome: 0 useState in App.tsx at c22487a2, present in slice  [app=0 slice=1]
+PASS R1.3 slice owns exactly 3 useState  [count=3]
+PASS R1.4 settings-wiring base 239 (lane claim) + tip measured  [measured 239 -> 199]
+CLAIM-MISMATCH settings-wiring tip: task-state/notes/card claim 200, measured 199 (gates.log SS6 says 199)
+PASS R1.5 App.tsx base 3071 (lane claim) + tip measured  [measured 3071 -> 3068]
+CLAIM-MISMATCH App.tsx tip total: gates.log SS6 claims 3071->3071 (net zero), measured 3068 (net -3)
+PASS R1.6 slice file 86 lines  [measured 86]
+PASS R1.7 bundle 36 -> 32 entries  [36 -> 32]
+PASS R1.8 bundle diff = exactly the 4 restore fields  [diff=['restoreChecked', 'restorePath', 'setRestoreChecked', 'setRestoreOutcome']]
+PASS R1.9 SettingsWiringDeps own 22 -> 18 (extends SettingsPrimeDeps/SettingsPrimeDeps)  [22 -> 18]
+PASS R1.10 interface diff = exactly the 4 restore fields  [diff=['restoreChecked', 'restorePath', 'setRestoreChecked', 'setRestoreOutcome']]
+PASS R1.11 SettingsPrimeDeps untouched at 14  [14 -> 14]
+PASS R1.12 totals 36 -> 32  [36 -> 32]
+PASS R1.13 runSettingsPrimes still exported from settings-wiring at c22487a2
+PASS R1.13 runProfileExport still exported from settings-wiring at c22487a2
+PASS R1.13 runProfileDelete still exported from settings-wiring at c22487a2
+PASS R1.13 runProfileSwitch still exported from settings-wiring at c22487a2
+PASS R1.14 runProfileExport read-set = 4 (lane census)  [measured 4]
+PASS R1.14 runProfileDelete read-set = 20 (lane census)  [measured 20]
+PASS R1.14 runProfileSwitch read-set = 23 (lane census)  [measured 23]
+PASS R1.15 every runProfileDelete dep is owned by App state or settings-slice (no cohesive movable family)  [unowned: []]
+PASS R1.16 settingsSwitchArmed state lives in App.tsx at tip; setter still a wiring field (by census design)  [app_state=True iface=True]
+PASS R1.17 zero 'restore' tokens in settings-wiring CODE lines at tip (doc-block mention sanctioned)  [hits=[]]
+PASS R1.18 runRestorePreview: zero refs in apps/ at c22487a2  [files=[]]
+PASS R1.18 runRestoreConfirm: zero refs in apps/ at c22487a2  [files=[]]
+
+REVIEW R1 TOTAL: 27/27 PASS, 0 FAIL
+
+
+========================================================================
+### SECTION 4b — reviewer probe R2 (line-multiset + behaviour-token census family, 8 checks)
+### source: r2-identity.log
+========================================================================
+PASS R2.a profileRestorePreview: behaviour-token census equal (strings+numbers)
+PASS R2.b profileRestorePreview: line-multiset identity (only declared normalizations)
+PASS R2.a profileRestoreConfirm: behaviour-token census equal (strings+numbers)
+PASS R2.b profileRestoreConfirm: line-multiset identity (only declared normalizations)
+PASS R2.c1 base App.tsx holds the R06 useState block
+PASS R2.c2 state block line-multiset identical in slice
+PASS R2.d R06 runner comment present verbatim above the moved preview body
+PASS R2.e oracle set (journey/settings/fixture) zero diff 1a2f6c03..c22487a2
+
+R2 TOTAL: 0 FAILED
+
+
+========================================================================
+### SECTION 4c — reviewer probe R2 non-vacuity control (REVIEW_TIP=base => 4 FAILED, exit 1)
+### source: r2-neg-control.log
+========================================================================
+FAIL R2 profileRestorePreview: both bodies located  [base=True tip=False]
+FAIL R2 profileRestoreConfirm: both bodies located  [base=True tip=False]
+PASS R2.c1 base App.tsx holds the R06 useState block
+FAIL R2.c2 state block line-multiset identical in slice  [base=9 lines tip=0 lines]
+FAIL R2.d R06 runner comment present verbatim above the moved preview body
+PASS R2.e oracle set (journey/settings/fixture) zero diff 1a2f6c03..1a2f6c03
+
+R2 TOTAL: 4 FAILED
+
+
+========================================================================
+### SECTION 5 — validate_handoff at the lane close commit fcd670a7
+### source: validate-at-fcd670a7.log
+========================================================================
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7749 data files checked)
+
+
+========================================================================
+### SECTION 5b — validate_handoff at HEAD
+### source: validate-at-HEAD.log
+========================================================================
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14756 data files checked)
+
+
+========================================================================
+### SECTION 5c — validate_handoff at this review's ceremony commit
+### source: validate-at-ceremony.log
+========================================================================
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14756 data files checked)
+
+
+========================================================================
+### SECTION 6 — audit_learner_copy at the c22487a2 worktree
+### source: audit-learner-copy.log
+========================================================================
+LEARNER COPY AUDIT v1.7.0: 75 source files scanned, 91 test files skipped, 1869 pack files scanned
+findings: 0
+

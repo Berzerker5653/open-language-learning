@@ -1,0 +1,8 @@
+FAIL R2 profileRestorePreview: both bodies located  [base=True tip=False]
+FAIL R2 profileRestoreConfirm: both bodies located  [base=True tip=False]
+PASS R2.c1 base App.tsx holds the R06 useState block
+FAIL R2.c2 state block line-multiset identical in slice  [base=9 lines tip=0 lines]
+FAIL R2.d R06 runner comment present verbatim above the moved preview body
+PASS R2.e oracle set (journey/settings/fixture) zero diff 1a2f6c03..1a2f6c03
+
+R2 TOTAL: 4 FAILED
