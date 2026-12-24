@@ -6762,6 +6762,25 @@ tasks:
   - "the prose overclaims are corrected with dated annotations (state/notes/REPROV-BOSGAME-ASR-LANE-001.md gate line and the script header) and a dated SIM addendum records that the gate was --check-only until this fix"
   - "lane-tier gates green: bash -n, shellcheck recorded as absent, a banked sync guard that mc_gate() and remote_check() keep identical gate semantics, tools/validate_handoff.py --require-explicit-ledger-records exit 0"
 
+- id: FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
+  milestone: M12
+  priority: P2
+  required_for_desktop_1_0: false
+  title: "the ASR-lane runbook --check gate verifies only that the lane qa-asr.py EXISTS (header promises a fail-closed md5-identity gate) and --provision ships no venv/pinned-freeze code though notes and SIM claim it - close both gaps with stub-proven behavior and bank the ordered ledger corrections"
+  dependencies: []
+  read_first:
+  - scripts/provision-asr-lane-bosgame.sh
+  - state/notes/REPROV-BOSGAME-ASR-LANE-001.md
+  - state/evidence/REVIEW-REPROV-BOSGAME-ASR-LANE-001/verdicts.md
+  - state/notes/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md
+  acceptance:
+  - "the --check arm compares the box md5 of ~/lts-qa/scripts/qa-asr.py against the md5 of the local repo scripts/qa-asr.py (computed locally, passed into the single read-only ssh) and fails closed on mismatch, on a missing lane copy, and on a missing local file; a stale lane copy can no longer pass --check green"
+  - "the --provision arm bootstraps the lane venv idempotently (python3 -m venv ~/lts-qa/.venv plus pip install of the pinned freeze pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2) when the venv is absent and skips creation when present, so the runbook can actually restore a wiped lane and the notes/SIM claim becomes true in code"
+  - "committed negative-control harness banked under state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/ proves with never-networked stub ssh/rsync (ASR_LANE_BOX=stub.invalid) executing the real remote_check body in a sandboxed fake HOME: matching copy PASSes, stale copy FAILS naming both hashes, missing copy FAILS, provision emits venv-create plus all four pins exactly when the venv is absent and none when present; pre-fix blob non-vacuity controls show the old presence-only gate passed a stale copy and old provision logged no venv command"
+  - "the sibling mc_gate() and its gate lines are untouched and its committed MCGATE harness re-runs green against the fixed artifact; the live box is touched by the sanctioned read-only --check run only, zero worker compute"
+  - "ordered ledger corrections banked as dated addenda (never rewriting banked lines): gates.log of REPROV-BOSGAME-ASR-LANE-001 gets the 12-PASS to 11-PASS-plus-1-WARN correction, the measurement file gets a dated recipe addendum (sha256sum/md5sum/pgrep commands so future measures bank values), the REPROV notes get dated annotations, and the SIM entry gets a dated addendum plus this card's entry"
+  - "lane-tier gates green: bash -n, shellcheck availability recorded, tools/validate_handoff.py --require-explicit-ledger-records exit 0"
+
 - id: ADJUDIC-LEXEME-SIBLINGS-24-001
   milestone: M12
   priority: P3
@@ -7081,6 +7100,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
   - FIX-ASR-LANE-RUNBOOK-MCGATE-001
   - REVIEW-REPROV-BOSGAME-ASR-LANE-001
   - DIAG-UX-MIC-SKIP-STALL-001

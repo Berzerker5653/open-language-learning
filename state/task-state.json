@@ -6282,6 +6282,15 @@
         "state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/run-negative-control.sh",
         "state/notes/FIX-ASR-LANE-RUNBOOK-MCGATE-001.md"
       ]
+    },
+    "FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-23",
+      "notes": "OPENED 2026-12-23 card-first (board t_7b4dfc42, P2 fix off REVIEW-REPROV-BOSGAME-ASR-LANE-001 AXIS A REJECT). Defects measured post-sibling-rebase: --check tests lane qa-asr.py PRESENCE only though header req 7 promises a fail-closed md5-identity gate (md5 lived only inside provision after its rsync); --provision had zero venv/pip code though notes:73-74 + SIM claim a pinned-freeze venv rebuild. Fix contract: md5-identity gate in remote_check (local md5 passed into the single read-only ssh, fail closed on mismatch/missing), idempotent venv bootstrap + pinned freeze in provision, stub-harness proof with fake-HOME execution + pre-fix non-vacuity, sibling MCGATE harness regression, ordered dated ledger corrections (12-PASS tally, measurement recipe). Contract: state/notes/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md.",
+      "evidence": [
+        "state/notes/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
