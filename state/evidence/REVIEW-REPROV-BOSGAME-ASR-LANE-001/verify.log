@@ -1,0 +1,40 @@
+REVIEW-REPROV-BOSGAME-ASR-LANE-001 verify.log — reviewer run 2026-12-23 (host GamingPC, repo HEAD e208a59f pre-ceremony + ceremony 26808566; script unchanged since e55b92ab)
+
+== 1. Read-only arm re-run by reviewer, full un-piped output ==
+$ bash scripts/provision-asr-lane-bosgame.sh --check
+PASS: mc-occupied free (empty/0)
+WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+PASS: no minecraft process
+PASS: venv ~/lts-qa/.venv exists
+PASS: venv imports pykakasi
+PASS: espeak-ng on PATH
+PASS: whisper-cli build present
+PASS: whisper-gate.sh present
+PASS: whisper-cli resolves libs via wrapper LD_LIBRARY_PATH
+PASS: model ggml-large-v3-turbo.bin present
+PASS: lane gate script present
+PASS: jmdict at lane tmp (qa-asr.py __file__-relative)
+RC=0
+
+== 2. Reconciliation vs banked state/evidence/REPROV-BOSGAME-ASR-LANE-001/runbook-check.log ==
+IDENTICAL line-for-line (12 lines: 11 PASS + 1 WARN)
+=> gates.log [3] claim '12 PASS + 1 WARN' is a miscount: the banked log AND the reviewer re-run both contain 11 PASS lines (OBS-1)
+
+== 3. Local pin re-verification (no worker touched) ==
+97effccf0dce9a80902c0b11549dffe9  scripts/qa-asr.py
+a1a8261c29517738d39d71bdf9012d38  tmp/jmdict/jmdict-eng-3.6.2.json
+1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69  /home/hunter/.cache/lts-bench/ggml-large-v3-turbo.bin
+=> qa-asr.py md5 == pinned 97effccf0dce9a80902c0b11549dffe9 (repo HEAD == lane copy claim consistent)
+=> jmdict md5 == pinned a1a8261c29517738d39d71bdf9012d38
+=> GamingPC turbo model sha256 == gates.log [6] claimed value 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69 (box side asserted-only, no-worker rule)
+
+== 4. Lane-tier gates ==
+bash -n OK
+shellcheck NOT INSTALLED on review box (OBS-4)
+
+== 5. Structure ==
+623d3b1e evidence(REPROV-BOSGAME-ASR-LANE-001): lane measurement + runbook self-check + double smoke (4/4 ok both runs, CHECK-ERROR=0) - lane found alive, prior card rebuilt it 2026-12-14
+e55b92ab tools(asr-lane): add scripts/provision-asr-lane-bosgame.sh - mechanical runbook for the BOSGAME ~/lts-qa ASR lane (--check/--provision/--smoke, requirements derived from live scripts/qa-asr.py, MC safety gate before any compute)
+5dc1e902 chore(ledger): card-first ceremony for REPROV-BOSGAME-ASR-LANE-001 (BOSGAME ASR-lane re-provision - ROADMAP entry + optional_tasks pairing + task-state + notes contract)
+100755 blob d12ed83caba43f32d31918f1c539ac4d6d2fafc4	scripts/provision-asr-lane-bosgame.sh
+e55b92ab tools(asr-lane): add scripts/provision-asr-lane-bosgame.sh - mechanical runbook for the BOSGAME ~/lts-qa ASR lane (--check/--provision/--smoke, requirements derived from live scripts/qa-asr.py, MC safety gate before any compute)
