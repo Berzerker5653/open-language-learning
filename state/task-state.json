@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "FIX-CI-LEG-RED-A35A50A1-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6220,12 +6220,16 @@
       ]
     },
     "FIX-CI-LEG-RED-A35A50A1-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "opened 2026-12-23 (board t_12928386). All four red jobs of CI run 51464440802 classified with fetched logs + local reproduction (full classification in state/notes/FIX-CI-LEG-RED-A35A50A1-001.md). Card premise falsified for the rust-test leg: current_offer_flips_to_review_first_when_a_review_is_due PASSES locally at the base (test result ok, 1 passed) and languages/ru-RU validates 0 errors locally with bytes identical to a35a50a1 - the CI red is the restored-tree cache (actions/cache paths included the TRACKED media/manifest.jsonl under a key that only pins catalog/packs.json) serving a pre-December-22 manifest over a post-batch checkout: the 176-row media_asset_missing error rides the conformance validate AND all five panicking install tests with byte-identical text. Root fixes: cache scoped to gitignored wav globs + manifest hashes in the key (three jobs), packageManager pnpm@12.8.1 -> >=12.10.0 (GHSA-jg5c-8mvg-5wph is pnpm's OWN advisory via packageManagerDependencies, action-setup v4 reads the pin), and the smoke walkthrough Kanji leg re-pinned to the shipped abstain-first hub contract (both arms asserted). Residual owner-gated: published ru 0.5.7 archive (2026-12-17) predates the 2026-12-22 supply batch, so audio restore from the archive cannot supply ~176 clips until republish - filed as REPUBLISH-RU-058-001.",
+      "notes": "closed 2026-12-23 (board t_12928386). All four red jobs of CI run 51464440802 classified from fetched logs + local reproduction (full classification state/notes/FIX-CI-LEG-RED-A35A50A1-001.md). Card premise FALSIFIED for the rust-test leg: current_offer_flips_to_review_first_when_a_review_is_due PASSES locally at the base (1 passed / 306 filtered) and languages/ru-RU validates 0 errors locally on bytes byte-identical to a35a50a1; the rust-test x4 + rust-conformance red is the restored-tree CI cache (whole languages/*/media dirs incl. the TRACKED media/manifest.jsonl under a catalog-only key) serving a pre-December-22 manifest over a post-batch checkout - the 176-row media_asset_missing rides the conformance validate AND all five panicking install tests with byte-identical text. Shipped: cache scoped to gitignored wav globs with manifest hashes in the key x3 jobs (64890502); packageManager pnpm@12.8.1 -> 12.30.1 for pnpm's OWN advisory GHSA-jg5c-8mvg-5wph via packageManagerDependencies - audit now 'No known vulnerabilities found' (6abac4f6); smoke walkthrough Kanji leg re-pinned to the shipped abstain-first hub contract, both arms asserted, hub-absent:Kanji marker (633a57b5). Gates: tsc 0, vitest base 91 files/795 tests 0 failed -> after identical, eslint 0, prettier 0, audit_learner_copy 0 findings, pnpm install --frozen-lockfile 0 + audit 0. No test or gate weakened. Owner-gated residual filed as REPUBLISH-RU-058-001: the published 0.5.7 archive (2026-12-17T04:27Z) predates the 2026-12-22 supply batch, so audio restore cannot satisfy the tracked manifest until republish (O-05); rust-test + rust-conformance stay red until then with an honest error shape, recorded not relaxed.",
       "evidence": [
-        "state/notes/FIX-CI-LEG-RED-A35A50A1-001.md"
+        "state/notes/FIX-CI-LEG-RED-A35A50A1-001.md",
+        "state/evidence/FIX-CI-LEG-RED-A35A50A1-001/gates.log",
+        ".github/workflows/ci.yml",
+        "package.json",
+        "apps/desktop/src/app/walkthrough.tsx"
       ]
     },
     "REPUBLISH-RU-058-001": {
