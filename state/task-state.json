@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": null,
+  "active_task": "REVIEW-SPLIT-REACT-SURFACES-001-D",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6245,6 +6245,15 @@
         "state/evidence/RC-0.5.8-2026-12-23/SUMMARY.txt",
         "state/evidence/RC-0.5.8-2026-12-23/install-gate-proof.txt",
         "state/evidence/RC-0.5.8-2026-12-23/spotchecks-corrected.txt"
+      ]
+    },
+    "REVIEW-SPLIT-REACT-SURFACES-001-D": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-23",
+      "notes": "IN_PROGRESS 2026-12-23 reviewer run (board t_d2348f32). Two-axis Pocock review pairing of SPLIT-REACT-SURFACES-001-D (lane board t_43be8b79; card-first 1a2f6c03, code c22487a2, ledger close fcd670a7, base 36b1cabe) - discharges the oldest carried review-debt item. Reviewer method differs from the lane's transform+containment proof: grep/brace-scan blob counts at base and tip for the ownership + delta claims, a line-multiset + behaviour-token-census byte-identity probe with its own non-vacuity control, the lane runner re-run at both bases with both negative controls in scratch worktrees, and the FE battery at c22487a2 under a faithful pnpm install of the code commit's lockfile. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-SPLIT-REACT-SURFACES-001-D.md"
       ]
     }
   },

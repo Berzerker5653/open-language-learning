@@ -6593,6 +6593,23 @@ tasks:
   - "No learner-visible behavior change; no test weakened; FE lane tier green at the code commit (tsc --noEmit, full vitest, eslint --max-warnings 0, prettier on touched files)"
   - "Coverage honesty: what journey/test drives the moved (or declined) surface is stated in gates.log"
   required_for_desktop_1_0: false
+- id: REVIEW-SPLIT-REACT-SURFACES-001-D
+  milestone: M11
+  priority: P1
+  title: two-axis Pocock review of the profile-restore slice extraction (SPLIT-REACT-SURFACES-001-D, code c22487a2, base 36b1cabe) - oldest item on the recorded review-debt queue
+  read_first:
+  - state/notes/SPLIT-REACT-SURFACES-001-D.md
+  - state/evidence/SPLIT-REACT-SURFACES-001-D/gates.log
+  - state/evidence/SPLIT-REACT-SURFACES-001-D/verify_pure_move_d.py
+  - state/notes/REVIEW-SPLIT-REACT-SURFACES-001-D.md
+  dependencies: []
+  acceptance:
+  - "axis A: ownership and the bundle/interface deltas re-derived by a different method than the lane's (grep/brace-scan blob counts at base and tip - zero useState left in App.tsx for the owned trio), the lane proof runner re-run by the reviewer at both bases with exit 0 and 22/22 matching the banked count, both negative controls re-run and failing on the right check, and a reviewer-owned byte-identity probe from a different algorithm family (line-multiset + behaviour-token census) with its own non-vacuity control"
+  - "axis A exhaustion half: gates.log Section 2 names the declined surface and its census reproduces under the reviewer's own read-set parse; zero export/delete/switch code was silently moved; zero references to the removed runner names remain in the code tree; the journey live-coverage claim for both moved runners is verified by reading the journey"
+  - "axis B: card-first ordering, code/ledger separation, zero foreign ledger lines swallowed, optional_tasks pairing, task-state evidence paths and ROADMAP read_first entries existing files, validate_handoff exit 0 at the lane's close commit and at HEAD, gate integrity (zero test/journey/fixture touches in the lane range, oracle set zero diff)"
+  - "FE battery re-run by the reviewer AT c22487a2 in a scratch worktree with a faithful pnpm install at the code commit's lockfile - tsc --noEmit, full vitest, eslint --max-warnings 0, prettier --check on the touched files, audit_learner_copy - full un-piped logs banked"
+  - "verdicts land in state/evidence/REVIEW-SPLIT-REACT-SURFACES-001-D/ as verdicts.md + verify.log + review-record.jsonl; found defects spawn FIX cards - this lane fixes zero product code and zero reviewed-lane ledger lines"
+  required_for_desktop_1_0: false
 - id: ARCH-HOTSPOT-2026-12-21
   milestone: M11
   priority: P3
@@ -7405,4 +7422,5 @@ execution_scope:
   - FIX-UX-INSTALL-SELECT-DEADEND-001
   - FIX-CI-LEG-RED-A35A50A1-001
   - REPUBLISH-RU-058-001
+  - REVIEW-SPLIT-REACT-SURFACES-001-D
   public_publication_authorized: false
