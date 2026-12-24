@@ -6284,11 +6284,15 @@
       ]
     },
     "FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001": {
-      "status": "ready",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "OPENED 2026-12-23 card-first (board t_7b4dfc42, P2 fix off REVIEW-REPROV-BOSGAME-ASR-LANE-001 AXIS A REJECT). Defects measured post-sibling-rebase: --check tests lane qa-asr.py PRESENCE only though header req 7 promises a fail-closed md5-identity gate (md5 lived only inside provision after its rsync); --provision had zero venv/pip code though notes:73-74 + SIM claim a pinned-freeze venv rebuild. Fix contract: md5-identity gate in remote_check (local md5 passed into the single read-only ssh, fail closed on mismatch/missing), idempotent venv bootstrap + pinned freeze in provision, stub-harness proof with fake-HOME execution + pre-fix non-vacuity, sibling MCGATE harness regression, ordered dated ledger corrections (12-PASS tally, measurement recipe). Contract: state/notes/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md.",
+      "notes": "DONE 2026-12-23 (board t_7b4dfc42 run 1; ceremony 9f013ce8, code 9415ee24, evidence 5e5c1220). FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (P2, off review t_46ad2506 AXIS A REJECT, DEFECT-3 + DEFECT-4; re-based on sibling MCGATE code 25580269): remote_check now md5-compares ~/lts-qa/scripts/qa-asr.py against the calling repo checkout (local md5 passed as positional into the single read-only ssh; FAIL CLOSED naming both hashes on mismatch/missing either side - the presence-only gate that let a stale lane copy pass green is gone), and provision() gained an idempotent venv bootstrap (test -x guard + python3 -m venv ~/lts-qa/.venv + pip install of the exact pinned freeze pykakasi==2.3.0 Deprecated==3.0.1 jaconv==0.5.0 wrapt==2.5.2, fail the arm on bootstrap error) - the notes/SIM venv claim is now true in code. Header adds req 2/7 enforcement lines + MEASUREMENT RECIPE block (OBS-2). Completeness harness (committed, never-networked stub-bin; real remote_check body executed in seeded fake HOME; pinned pre-COMPLETENESS control blob) RC=0 14/14: match PASSes md5 named, stale FAILS CLOSED (box 69902bf3 != repo 97effccf), missing FAILS, venv commands exactly when absent / zero when present, healthy fake lane 11+1+0, pre-fix non-vacuity DETECTED both defects. Sibling MCGATE harness regression ALL CLAIMS HOLD. Live box touched strictly by the sanctioned read-only --check: RC=0 11 PASS + 1 WARN, new md5 line PASSes on the real lane. Ordered ledger corrections landed append-only (byte-prefix verified): REPROV gates.log 12-PASS -> 11+1 correction, bosgame-measure recipe addendum (sha256sum/md5sum/pip-freeze/stdin pgrep probe), REPROV notes annotations, SIM addendum + entry. bash -n OK; shellcheck absent on box (recorded); validate_handoff PASSED (14758 files; 7 WARN lines identical to the set at sibling close 85c0f69a, zero naming this card). OBS-A banked: --smoke has no md5 preflight (contract was --check-only). mc-guard.timer re-arm remains the owner's standing finding (untouched).",
       "evidence": [
+        "state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/gates.log",
+        "state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/harness-runner.log",
+        "state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/harness/run-completeness-harness.sh",
+        "state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/live-check-2026-12-23.log",
         "state/notes/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md"
       ]
     }

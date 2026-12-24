@@ -106,3 +106,21 @@ asr-ru.jsonl
 ===MC===
 no_mc_occupied_file
 inactive
+
+===CORRECTION_RECIPE 2026-12-23 (FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001, board t_7b4dfc42; review t_46ad2506 OBS-2)===
+The MODELS_SHA section above banks ls -l SIZES, not the sha VALUES (the values lived only in
+gates.log [6]), and there is no live-process (pgrep) line though gates.log [7] asserts one.
+A future bosgame-measure-*.txt must bank VALUES directly with these strictly read-only
+commands (canonical recipe also documented in the scripts/provision-asr-lane-bosgame.sh
+header MEASUREMENT RECIPE block):
+  ssh bosgame 'sha256sum ~/.cache/lts-bench/ggml-large-v3-turbo.bin ~/.cache/lts-bench/ggml-large-v3.bin'
+  ssh bosgame 'md5sum ~/lts-qa/scripts/qa-asr.py ~/lts-qa/tmp/jmdict/jmdict-eng-3.6.2.json'
+  ssh bosgame '~/lts-qa/.venv/bin/pip freeze'
+  # worker-host safety probe must travel via STDIN, never argv (an argv string containing
+  # 'minecraft' self-matches the remote pgrep -f - measured 2026-12-23):
+  ssh bosgame bash -s <<'PROBE_EOF'
+  pgrep -af 'minecraft|java' || echo no-live-minecraft-or-java
+  cat ~/mc-occupied 2>/dev/null || echo no_mc_occupied_file
+  systemctl --user is-active --quiet mc-guard.timer && echo timer-active || echo timer-inactive
+  PROBE_EOF
+Original sections above kept byte-verbatim — evidence logs are immutable; append-only addendum.

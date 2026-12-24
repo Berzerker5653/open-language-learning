@@ -43,3 +43,13 @@ REPROV-BOSGAME-ASR-LANE-001 gates.log — 2026-12-22 (all commands run on Gaming
     ~/mc-occupied on bosgame: absent; mc-guard.timer: inactive (FINDING - flag file dead
     post-reinstall, surfaced to owner in the notes); pgrep minecraft/java: no live server.
     Verdict: box free, compute permitted.
+
+[CORRECTION 2026-12-23 — FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (board t_7b4dfc42; review
+t_46ad2506 OBS-1)]: Section [3] above claims "12 PASS + 1 WARN" for the --check run. That
+tally was a miscount. The banked runbook-check.log holds exactly 11 PASS + 1 WARN + 0 FAIL
+(grep -c on the banked file), the reviewer's independent --check re-run
+(state/evidence/REVIEW-REPROV-BOSGAME-ASR-LANE-001/verify.log) was BYTE-IDENTICAL to it, and
+the sibling FIX-ASR-LANE-RUNBOOK-MCGATE-001 read-only regression re-run 2026-12-23 reproduced
+the same 11 PASS + 1 WARN byte-identically. Notes :65 carried the same wrong tally (dated
+annotation added there). Original lines above kept verbatim — evidence logs are immutable;
+this is an append-only correction.

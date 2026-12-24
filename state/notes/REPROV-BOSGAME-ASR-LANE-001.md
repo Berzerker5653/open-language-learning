@@ -63,6 +63,9 @@ Survival census (all present, all verified, NOTHING had to be re-provisioned):
 ## GATES (`gates.log`)
 
 - `bash -n scripts/provision-asr-lane-bosgame.sh` → OK; `--check` against the live lane → rc=0 (12 PASS + 1 WARN-mc-guard).
+  *(CORRECTED 2026-12-23 by FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001, review t_46ad2506 OBS-1: the
+  banked `runbook-check.log` and the reviewer's independent re-run both hold **11 PASS + 1 WARN** —
+  the "12 PASS" here and in `gates.log` [3] was a miscount; dated correction addendum appended to that gates.log.)*
 - `scripts/test_qa_asr.py` untouched; run as a baseline: 11/11 OK on the repo venv.
 - md5 gate: repo HEAD `scripts/qa-asr.py` `97effccf0dce9a80902c0b11549dffe9` == lane copy.
 
@@ -79,6 +82,15 @@ the claim was FALSE — the gate lines existed only inside `remote_check()`, so 
 gated but `--smoke` reached rsync + ssh whisper compute ungated and `--provision` did all
 remote writes before any check (P1 x2). Since that fix the dispatch runs `mc_gate()` FIRST
 in both worker arms, fail closed; proof in `state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/`.)*
+*(CORRECTED + CLOSED 2026-12-23 by FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001, review t_46ad2506
+DEFECT-3 + DEFECT-4: the "venv with pinned freeze" regenerate-claim above was FALSE as shipped —
+`provision()` contained no venv or pip code at all; and `--check` verified only the PRESENCE of
+the lane `qa-asr.py` despite the script header promising a fail-closed md5-identity gate (identity
+was enforced only inside `provision` after its rsync). Both closed in code: `remote_check` now
+compares the box md5 against the md5 of the calling repo checkout (fails closed on mismatch or
+missing copy), and `provision` bootstraps `~/lts-qa/.venv` + the pinned freeze idempotently — the
+claim above is now true in code. Stub-harness proof (fake-HOME execution, pre-fix non-vacuity) in
+`state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/`.)*
 
 ## FOLLOW-UPS
 
