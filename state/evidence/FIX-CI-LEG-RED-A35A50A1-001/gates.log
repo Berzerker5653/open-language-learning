@@ -80,3 +80,32 @@ CI run for the pushed close sha decides the three legs: security expected GREEN 
 desktop-smoke expected GREEN (walk drills abstain arm); rust-test + rust-conformance expected RED
 until REPUBLISH-RU-058-001 lands — the honest error moves from "no media manifest row" (cache lie)
 to "the archive carries no <clip> matching the manifest row" (missing audio). Recorded, not relaxed.
+
+== APPENDED AT SAME RUN — CI arbiter result, run 51470771990 (headSha d04dcadd, the close sha) ==
+
+Job conclusions: schemas success, rust-static success, web success, platform-compile(windows) success
+(macos cancelled), security FAILURE, rust-test (1..4) FAILURE, rust-conformance FAILURE,
+desktop-smoke FAILURE.
+
+1) PREDICTED-HOLDING: rust-test x4 + rust-conformance + desktop-smoke are all red at the
+   RESTORE step with the honest shape this card predicted, from job 159059075619 (desktop-smoke):
+   fetch-pack-audio: copy: ru.lex.sup7.<many>: the archive carries no <file>.wav matching the manifest row
+   fetch-pack-audio: copy: 176 manifest row(s) could not be restored from ru-ru-reference-0.5.7.lpk
+   -> The stale-cache lie is GONE: CI now reads the tracked manifest (the phantom 176-row
+   media_asset_missing no longer appears anywhere) and fails on the REAL root - the published
+   0.5.7 archive lacking the Dec-22 clips. This is REPUBLISH-RU-058-001 (board t_6122ef3b).
+   The desktop-smoke Kanji re-pin was NOT exercised by this run (restore dies before build);
+   it stays code-verified only until the republish lands.
+
+2) NEW ROOT EXPOSED (root #5): the security job's JS dependency audit step PASSED
+   (the pnpm bump worked - it is no longer the failing step) and its next step, previously
+   silently SKIPPED behind the long-red JS audit, ran for the first time in many runs:
+   security / "Rust advisory audit":
+   error: 1 denied warning found!
+   Crate: tao  Version: 0.37.1  Warning: unsound
+   Title: Null pointer dereference if no X11 display can be opened
+   ID: RUSTSEC-2026-0717  Date: 2026-09-22  Solution: Upgrade to >=0.37.2 (patched)
+   -> Fixed in the same card at its own root: cargo update -p tao (Cargo.lock-only,
+   0.37.1 -> 0.37.3, semver-compatible inside tauri's requirement). Verified locally:
+   cargo audit exit 0 (see below) and cargo check -p lts-desktop --all-targets (see below).
+   No allow-list entry added; CI's --deny-warnings posture unchanged.
