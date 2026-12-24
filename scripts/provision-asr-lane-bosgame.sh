@@ -17,6 +17,12 @@
 #                   2026-12-22: post-Arch-reinstall mc-guard.timer is INACTIVE
 #                   and the flag file is never written, so the script ALSO
 #                   requires zero live java/minecraft processes.
+#                   ENFORCEMENT (FIXED 2026-12-23, FIX-ASR-LANE-RUNBOOK-MCGATE-001
+#                   after review t_46ad2506 measured the claim false): --provision
+#                   and --smoke call mc_gate() FIRST in the dispatch (fail closed,
+#                   incl. an unreachable box); --check gates inline inside its
+#                   single read-only ssh. Before that fix the gate lines existed
+#                   ONLY in remote_check() - see the SIM addendum.
 #   2. Python       system python3 (3.14) + venv ~/lts-qa/.venv. The only
 #                   non-stdlib import is pykakasi (ja kana fold + homograph
 #                   rescue; ru-only runs tolerate its absence). PINNED freeze:
@@ -61,11 +67,46 @@ TURBO_SHA=1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
 JMDICT_MD5=a1a8261c29517738d39d71bdf9012d38
 MODE=${1:---check}
 
+mc_gate() {
+  # FIX-ASR-LANE-RUNBOOK-MCGATE-001: THE single MC safety gate for every arm
+  # that will write to or compute on $BOX. --provision and --smoke call this
+  # FIRST in the dispatch, so gate-unmet short-circuits the WHOLE arm before
+  # its first rsync/ssh work step. FAIL CLOSED: an unreachable box is gate
+  # failure too (no gate evidence means no compute). Strictly read-only probe:
+  # one flag read, one timer query, one pgrep - no writes, no compute.
+  # Gate semantics are identical to the inline gate lines in remote_check()
+  # below (keep both sites in sync): mc-occupied present-and-nonzero FAILS, a
+  # live minecraft process FAILS, an inactive mc-guard.timer is WARN only
+  # (the process check is the live gate until the owner re-arms the timer).
+  # NOTE on shape: the probe travels via stdin (bash -s), never as an ssh
+  # argv string - an argv containing 'minecraft' would make the remote
+  # pgrep -f match the probe shell itself (measured self-match 2026-12-23).
+  echo "== MC safety gate (read-only probe of $BOX) =="
+  if ssh "$BOX" bash -s <<'GATE_EOF'
+# mc_gate_probe_marker_v1 - identity marker for the FIX-ASR-LANE-RUNBOOK-MCGATE-001
+# negative-control stub classifier; a plain comment for the real box.
+occ=$(cat "$HOME/mc-occupied" 2>/dev/null || true)
+if [ -n "$occ" ] && [ "$occ" != 0 ]; then echo "FAIL: MC busy: mc-occupied=$occ - NO compute allowed"; S=1; else echo "PASS: mc-occupied free (empty/0)"; fi
+if systemctl --user is-active --quiet mc-guard.timer 2>/dev/null; then echo "PASS: mc-guard.timer active"; else echo "WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate"; fi
+if pgrep -f 'minecraft' >/dev/null 2>&1; then echo "FAIL: live minecraft process - NO compute allowed"; S=1; else echo "PASS: no minecraft process"; fi
+exit "${S:-0}"
+GATE_EOF
+  then
+    echo "PASS: MC safety gate (mc-occupied + live-process checks) - $BOX free for $MODE"
+    return 0
+  else
+    echo "FAIL: MC safety gate unmet on $BOX (or box unreachable - fail closed) - $MODE aborted before any write/compute step"
+    return 1
+  fi
+}
+
 remote_check() {
 ssh "$BOX" bash -s <<'REMOTE_EOF'
 S=0
 f(){ echo "FAIL: $1"; S=1; }
 p(){ echo "PASS: $1"; }
+# MC gate lines below: keep in sync with mc_gate() (same tests, same message
+# text). FIX-ASR-LANE-RUNBOOK-MCGATE-001 banks a mechanical sync guard.
 occ=$(cat "$HOME/mc-occupied" 2>/dev/null || true)
 if [ -n "$occ" ] && [ "$occ" != 0 ]; then f "MC busy: mc-occupied=$occ - NO compute allowed"; else p "mc-occupied free (empty/0)"; fi
 if systemctl --user is-active --quiet mc-guard.timer 2>/dev/null; then p "mc-guard.timer active"; else echo "WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate"; fi
@@ -165,7 +206,9 @@ PEOF
 
 case "$MODE" in
   --check)     remote_check ;;
-  --provision) provision && remote_check ;;
-  --smoke)     smoke ;;
+  # mc_gate() FIRST (FIX-ASR-LANE-RUNBOOK-MCGATE-001): gate-unmet short-circuits
+  # the arm before its first worker-touching step; never reorder behind the arm.
+  --provision) mc_gate && provision && remote_check ;;
+  --smoke)     mc_gate && smoke ;;
   *) echo "usage: $0 [--check|--provision|--smoke]"; exit 2 ;;
 esac
