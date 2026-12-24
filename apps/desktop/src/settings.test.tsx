@@ -343,16 +343,13 @@ describe("settings", () => {
     const raw = "org.openlanguage.speech.whisper-ggml-tiny";
     const picker = html.match(/<select id="speech-model"[^>]*>([\s\S]*?)<\/select>/);
     expect(picker, "the global #speech-model picker must be rendered").not.toBeNull();
-    const texts = [...picker![1].matchAll(/<option\b[^>]*>([\s\S]*?)<\/option>/g)].map(
-      (t) => t[1],
-    );
-    const values = [...picker![1].matchAll(/<option\b[^>]*value="([^"]+)"/g)].map((v) => v[1]);
+    const body = picker![1] ?? "";
+    const texts = [...body.matchAll(/<option\b[^>]*>([\s\S]*?)<\/option>/g)].map((t) => t[1] ?? "");
+    const values = [...body.matchAll(/<option\b[^>]*value="([^"]+)"/g)].map((v) => v[1] ?? "");
     // Decision (notes contract): mapped label first, then the version/license
     // tokens riding after it in the download-row sibling's reading order, then
     // the installed suffix, unchanged.
-    expect(texts).toContain(
-      "Whisper Tiny — smallest, lightest — v1.0.0, MIT (not downloaded)",
-    );
+    expect(texts).toContain("Whisper Tiny — smallest, lightest — v1.0.0, MIT (not downloaded)");
     expect(texts.some((t) => t.includes(raw))).toBe(false);
     // Plumbing unchanged: the id stays selectable through the value attribute.
     expect(values).toContain(raw);
