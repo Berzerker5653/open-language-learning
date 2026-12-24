@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": "REVIEW-ARCH-HOTSPOT-2026-12-23",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6297,11 +6297,15 @@
       ]
     },
     "REVIEW-ARCH-HOTSPOT-2026-12-23": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-24",
-      "notes": "IN PROGRESS 2026-12-24 reviewer run (board t_d2e8cf0e): two-axis Pocock review of lane ARCH-HOTSPOT-2026-12-23 (board t_56668e02; card-first f7006978, code 41fe1970, close b4eda18d, base b27bb579) - third recorded review-debt item. Reviewer battery at the code commit in detached scratch worktrees (both node_modules levels), committed parity proof re-run + reviewer negative control + assertion-line classification + guard-census sha re-check per state/notes/REVIEW-ARCH-HOTSPOT-2026-12-23.md.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-24 reviewer run (board t_d2e8cf0e): AXIS A SPEC PASS + AXIS B STANDARDS PASS - 0 blocking defects, 0 FIX cards, 3 OBS - third recorded review-debt item DISCHARGED. Reviewed lane ARCH-HOTSPOT-2026-12-23 (board t_56668e02; card-first f7006978, code 41fe1970, close b4eda18d, base b27bb579). SPEC: fold verified exact - scope 4 files zero product; zero leftover fixture literals (no-op core only in the factory); committed parity proof re-run by reviewer at 41fe1970 (20 defaults + 2/2/3 overrides == 22 old keys byte-equal whitespace-normalized, identical to banked parity-proof.txt); reviewer negative control (profileName one-default mutation) reddens all three name-for-name, sha-verified restore, re-proof green; assertion audit machine-classified +10/-66 with ZERO assertion-token diff lines and invariant pre/post counts 133/83/42; guard census re-run TOTAL 29 sha256-identical to both banked guard-shapes.txt (zero drift, LEAVE-IT fresh). STANDARDS: naming/placement beside mine-fixture/path-node-fixture precedent; ledger/code/evidence commit separation; card-first 02:16:44<02:20:07<02:21:52; 8/8 evidence + 2/2 read_first paths exist; optional_tasks pairing via yaml.safe_load; zero foreign ledger lines; base-green claim banked (gates.log S4). Reviewer battery at 41fe1970 (detached worktree, both node_modules levels): tsc 0, vitest 88 files/785 tests exact-match, eslint --max-warnings 0 0, prettier 0; validate_handoff PASSED 14758 files pre-ceremony + green after this card's edits. OBS-1 code-commit message carries literal <sha> placeholder + proof runner landed only at close commit; OBS-2 base vitest baseline via tail -8 (lane self-disclosed); OBS-3 import-cycle residual (plus WRITE_COMMANDS + tree-walk pair) has measured note home but no OPEN board card - next planner pass should stock FIX cards from gates.log S3. Reviewer fixed nothing.",
+      "evidence": [
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-23/verdicts.md",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-23/verify.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-23/review-record.jsonl"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
