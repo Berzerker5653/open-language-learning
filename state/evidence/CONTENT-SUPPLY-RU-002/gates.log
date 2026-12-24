@@ -29,11 +29,11 @@ No audio-exhausted drops (the 5-row frontier slack prepared for them went unused
 
 ## Audio (lane per lts-pack-audio-qa)
 - Sentences (70): qwen3-tts ono_anna (pack narrator per media/narrator.json) on
-  omarchy, generate-pack-audio.py --force --jobs 2 (pilot 1 clip first). 70/70
+  bosgame, generate-pack-audio.py --force --jobs 2 (pilot 1 clip first). 70/70
   generated, 0 refused; tar + per-file sha256 verify against dumped manifest rows;
   70 rows appended.
   First production gate: 66/70 ok; 4 FAILS = 3 duration-suspect (5.52/5.92/6.16s)
-  + 1 vocalization-run. Repair: --force retakes on omarchy; one omarchy-side gate
+  + 1 vocalization-run. Repair: --force retakes on bosgame; one bosgame-side gate
   false-fail (whisper-gate.sh wrapper carried GamingPC absolute paths -> whisper-cli
   rc=127 -> heard=""; gate scripts md5-identical, wrapper fixed) -> 4/4 PASS,
   wavs+rows replaced in place, sha-verified.

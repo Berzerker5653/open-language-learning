@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LEARNER-REVIEW-M12-001 ASR full chain on omarchy (CPU-only, ru then ja).
+# LEARNER-REVIEW-M12-001 ASR full chain on bosgame (CPU-only, ru then ja).
 # No queue legs: nothing else is on the CPU lane. Launch-trap defense:
 # md5 gate at launch, pilot-20 must be check-clean, LANDED marker.
 set -x

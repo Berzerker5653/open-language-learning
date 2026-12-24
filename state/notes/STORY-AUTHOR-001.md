@@ -54,7 +54,7 @@ one narrator per story (pack narrator ono_anna; STORY-LISTEN-001 gate).
 2. New lemmas → `lexicon/stories-2026-11.jsonl`, stress verified via zalizniak-2010
    checkout (c39322c), pymorphy3 for POS/gender (pack convention).
 3. Bake audio via `generate-pack-audio.py --tts qwen3 --speaker ono_anna` (pack
-   narrator; voice gate applies) on omarchy; ASR gate (`qa-asr.py`) + `bake-bestof.py
+   narrator; voice gate applies) on bosgame; ASR gate (`qa-asr.py`) + `bake-bestof.py
    --k 8` for failures; exhausted clips flagged, never shipped garbled.
 4. All content stays `status: draft` — in-app 👍/👎 confirmations (accepted
    CONTENT-CONFIRM-001 mechanic) are the promotion gate; no content gate weakened.
@@ -80,7 +80,7 @@ B1 RESUME RECIPE (next burst; do not re-derive):
 2. Budget-check on GamingPC with ~/.venvs/vocab/bin/python tools/vocab-budget-check.py
    (pymorphy3 now installed there; stories.json input shape = the A2 recipe in the
    mid-flight section below).
-3. Bake on omarchy: copy source files there, then run the loop in a FRESH DIR
+3. Bake on bosgame: copy source files there, then run the loop in a FRESH DIR
    (see gates.log ENV TRIAGE: stale qa-rN.jsonl in ~/LTS root poisons resume)
    with LANG='russian' (generate rejects 'ru'), keep a pristine ids copy
    (the loop rewrites its IDS file in place), fish shell -> launcher script.
@@ -97,7 +97,7 @@ The 13:34 burst drafted the A2 batch then hit its iteration limit mid-verificati
 - Remaining validate errors are ONLY: 6 pre-existing manifest synthesizer 'package' schema rows (older campaign artifacts, not this lane) + media_asset_missing x30 = this lane's unbaked ids.
 
 RESUME ORDER for the next burst (do not re-derive):
-1. Bake 30 clips (26 sentences ru.sent.a2.<slug>.uNNN + 4 lexicon ru.lex.stories202611.{fonar,gitara,lunka,sidene}) on omarchy exactly as the A1 batch did — see state/evidence/STORY-AUTHOR-001/bake.log for the working invocation (`generate-pack-audio.py --tts qwen3 --speaker ono_anna`, voice guard will enforce narrator).
+1. Bake 30 clips (26 sentences ru.sent.a2.<slug>.uNNN + 4 lexicon ru.lex.stories202611.{fonar,gitara,lunka,sidene}) on bosgame exactly as the A1 batch did — see state/evidence/STORY-AUTHOR-001/bake.log for the working invocation (`generate-pack-audio.py --tts qwen3 --speaker ono_anna`, voice guard will enforce narrator).
 2. ASR gate via qa-asr.py round-trip + scripts/bake-repair-loop.sh for failures (soft-sign rules from the R15-R18 native rulings apply to word clips).
 3. Copy manifest rows ONLY back into the pack tree (wavs stay gitignored), re-run `cargo run -p lts-langpack-cli -- validate languages/ru-RU` -> expect only the 6 pre-existing 'package' rows.
 4. Commit as ONE lane: story YAMLs + entries.jsonl (incl. the controller cloze fixes) + lexicon + tool + evidence dir + ledger update (STORY-AUTHOR-001 stays in_progress; B1 batch next).
@@ -106,7 +106,7 @@ RESUME ORDER for the next burst (do not re-derive):
 ## B2 RESUME RECIPE (controller, 2026-11-18 23:30 — the numbered recipe the B1 row references)
 Slate accounting: the slate is **17 stories** (A1 4 + A2 4 + B1 4 + B2 5). 12 landed. B2 is the LAST batch — after it, STORY-AUTHOR-001 content is complete pending owner acceptance; do not invent more stories.
 1. Author the 5 B2 stories per the slate rows above (slugs: aukcion-odnoy-kartiny, perevodchik-vse-pereputal, gorod-bez-karty, dva-bileta-v-odin-teatr, spor-o-budushchem): 8-10 sentences each, participles/gerunds/subjunctive/abstract register, new-lemma budget <=6/story, ids `ru.sent.st.<slug>.NN`, status: draft. Lexicon entries with zalizniak-2010 (c39322c) stress verification; lexicon/sentence ids must be `[a-z0-9._-]` only (romanize, never Cyrillic).
-2. Bake ON OMARCHY ONLY (ssh omarchy, user aih, ~/LTS clone): fresh b2b dir (never reuse dirs), generate-pack-audio qwen3/ono_anna, qa-asr round-trip, bake-repair-loop for failures, bake-bestof --k 8 as last resort; exhausted ids flagged, never shipped. scp wavs back; sha256+bytes must match manifest rows 1:1 before proceeding (~35 clips/hr sustained).
+2. Bake ON OMARCHY ONLY (ssh bosgame, user aih, ~/LTS clone): fresh b2b dir (never reuse dirs), generate-pack-audio qwen3/ono_anna, qa-asr round-trip, bake-repair-loop for failures, bake-bestof --k 8 as last resort; exhausted ids flagged, never shipped. scp wavs back; sha256+bytes must match manifest rows 1:1 before proceeding (~35 clips/hr sustained).
 3. Cloze targets must appear VERBATIM (capitalized forms for capitalized targets) in the sentence text; run vocab-budget-check (exit 0), lts-langpack-cli validate + lint, cargo test -p lts-langpack.
 4. Commit content lane + ledger lane (evidence under state/evidence/STORY-AUTHOR-001/b2-bake/). `python3 tools/validate_handoff.py --require-explicit-ledger-records` MUST PASS un-piped before push. After B2 commits, mark the card review (owner acceptance + 0.4.5 republish are owner-gated, not agent-doable) and promote READER-FLOW-001 into `now`.
 
@@ -114,5 +114,5 @@ Slate accounting: the slate is **17 stories** (A1 4 + A2 4 + B1 4 + B2 5). 12 la
 ## B2 BAKE STATUS (controller, 2026-11-19 01:25 — CLEARED 01:50: chain EXIT-0 clean, controller ran copy-back + commit; B2 is now LANDED)
 - B2 content is DRAFTED in the working tree (5 story yamls, +40 sentences incl. u008 cloze fixed to "написал", +34 lexicon incl. 9 retro glosses; vocab-budget strict all OK; validate = 1 error = the 74 unbaked ids). UNCOMMITTED by design until the bake lands.
 - The 74-clip bake runs ON OMARCHY as systemd user unit `lts-b2b` (dir ~/LTS/b2b, ids b2b/b2ids.txt, 4 rounds, log b2b/b2-loop.log, completion marker b2b/CHAIN.done). Started 01:25, ETA ~03:30-04:00.
-- 03:00 burst: DO NOT start a new bake and DO NOT touch the content lane. If `ssh omarchy test -e ~/LTS/b2b/CHAIN.done` fails, just report "b2 chain running, commit deferred" and end (controller handles copy-back/commit; the controller is watching CHAIN.done).
-- Copy-back after CHAIN.done: scp wavs for the 74 ids + take manifest rows for those ids from omarchy manifest.jsonl; verify sha256+bytes 1:1; append rows to local media/manifest.jsonl; validate/lint 0 errors; cargo test -p lts-langpack; then commit per the recipe (chore tool-fix lane, content lane, ledger lane). Card -> review when done (owner acceptance + 0.4.5 are owner-gated).
+- 03:00 burst: DO NOT start a new bake and DO NOT touch the content lane. If `ssh bosgame test -e ~/LTS/b2b/CHAIN.done` fails, just report "b2 chain running, commit deferred" and end (controller handles copy-back/commit; the controller is watching CHAIN.done).
+- Copy-back after CHAIN.done: scp wavs for the 74 ids + take manifest rows for those ids from bosgame manifest.jsonl; verify sha256+bytes 1:1; append rows to local media/manifest.jsonl; validate/lint 0 errors; cargo test -p lts-langpack; then commit per the recipe (chore tool-fix lane, content lane, ledger lane). Card -> review when done (owner acceptance + 0.4.5 are owner-gated).

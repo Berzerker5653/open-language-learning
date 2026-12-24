@@ -7,9 +7,9 @@ ADR-0024 install-validation defect found in the LEARNER-REVIEW-M10-001 RUN 432 H
 HEAD pack was not app-installable).
 
 ## Lanes
-- Sentences (120, ru.sent.sup.*): baked on omarchy (qwen3-tts ono_anna, pack narrator per
+- Sentences (120, ru.sent.sup.*): baked on bosgame (qwen3-tts ono_anna, pack narrator per
   media/narrator.json), generate-pack-audio.py --force, 2 checkpointed 60-id batches
-  (units supru_s1/s2 pattern, /tmp/supru*.log on omarchy). Transferred tar + per-file
+  (units supru_s1/s2 pattern, /tmp/supru*.log on bosgame). Transferred tar + per-file
   sha256 verify vs dumped rows.
 - Lexicon (140, ru.lex.supply.*): GamingPC piper multi-voice ladder fast lane
   (4 voices + rerolls, early-stop, in-line duration cap 1.3+0.45xvowel-graphemes,
@@ -28,7 +28,7 @@ HEAD pack was not app-installable).
 ## ASR final numbers (authoritative repo-side gate, ggml-large-v3-turbo + whisper-gate.sh)
 - Pass over 259 shipped ids: 258 ok / 1 MISMATCH (ru.sent.sup.problems.07
   duration-suspect 8.96s > 8.50s cap).
-- Repair: bake-bestof K=8 on omarchy (narrator ono_anna) -> solved take@1 (3.28 s);
+- Repair: bake-bestof K=8 on bosgame (narrator ono_anna) -> solved take@1 (3.28 s);
   winner sha-verified back, manifest row replaced in place, re-gate ok
   (asr-p07-repair.jsonl). FINAL: 259/259 ok. 0 rows exhausted among shipped.
 - qa-asr.py summary printout crashes with KeyError 'ratio' on duration-suspect rows

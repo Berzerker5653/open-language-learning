@@ -7,7 +7,7 @@ Frozen monthly contract: read state/notes/LEARNER-REVIEW-M1-001.md first. This l
 - scripts/sim_month1.py --pack <p> --days 360 --from-day 331 --profile-id per pins (RU prof-1a922f83-a38e-4360-9936-05209a85d478, JA prof-eb071f16-c8aa-4fea-b49f-ab4c6c7736f0); practice>0 sanity; run from a clean git worktree at HEAD so served bytes == HEAD.
 - Fidelity selfcheck of the month helper against the M11 official logs (window 301-330) BEFORE trusting any number; --build-worklist then chunker; incremental per-chunk verdict writes; ja/ru disjoint lanes; controller writes the index→lane mapping programmatically and diffs missing verdicts before close.
 - Adjudication rule unchanged (M8 rubric + M4-D-012/M5-D-007 + quote-verbatim programmatic controller check; M11 FP 1/34 under it). Verdict files use LOCAL item numbering (lanes: number positions 1..n within the chunk file; chunk files print global numbers — normalize, 113 files needed it in M11).
-- ASR tail on omarchy ~/lts-qa CPU lane per M9/M10/M11 recipe (md5-gate vs scripts.md5, pilot-20 green gates, then ru full → ja full; verify LANDED ROW COUNTS vs asr-ids line counts + ok rates, not CHAIN_DONE). Launch ASAP once ids exist — the chain survives card death.
+- ASR tail on bosgame ~/lts-qa CPU lane per M9/M10/M11 recipe (md5-gate vs scripts.md5, pilot-20 green gates, then ru full → ja full; verify LANDED ROW COUNTS vs asr-ids line counts + ok rates, not CHAIN_DONE). Launch ASAP once ids exist — the chain survives card death.
 
 ## Headlines this month
 1. **R-15 escalation follow-through**: RU textnew 229 < 550 RE-COLLAPSE (M11). Report M12 textnew against the 550 floor; POOL-DEPTH-AUDIT-001 / escalation card outcome determines whether M12 carries the breach or the recovery.

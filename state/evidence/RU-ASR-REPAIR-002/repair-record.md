@@ -12,7 +12,7 @@ pronunciation side clean). Explicitly NOT re-opened per contract: `ru.lex.family
 (native-approved take) and `cp.p18/p20/p21` (repaired by RU-ASR-REPAIR-001; M7 re-appearances are
 pre-repair snapshot bytes).
 
-## Rung 1 — bake-bestof K=8 on the pack narrator (ono_anna, qwen3-tts) on omarchy
+## Rung 1 — bake-bestof K=8 on the pack narrator (ono_anna, qwen3-tts) on bosgame
 
 Lane `~/lts-qa/ru-asr-repair-002`, scripts md5-matched to repo HEAD, `LD_LIBRARY_PATH` set at launch
 (the RU-ASR-REPAIR-001 false-exhausted pitfall avoided), qwen-tts venv interpreter, jobs=2 (a JA

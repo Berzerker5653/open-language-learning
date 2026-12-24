@@ -91,9 +91,9 @@ start: a18f78bc. All gates are review-tooling gates — no lane gates apply
   DEFECT (M5-D-005 ruling beats lane downgrade).
 - FIX-M3-REVIEW-QUEUE-001: CONFIRMED 4th window (see pass-3).
 
-## ASR subset (omarchy ~/lts-qa/lts-m6, large-v3-turbo judge, CUDA_VISIBLE_DEVICES='')
+## ASR subset (bosgame ~/lts-qa/lts-m6, large-v3-turbo judge, CUDA_VISIBLE_DEVICES='')
 
-- md5 GATE: scripts/qa-asr.py on omarchy == repo (`9b02b51c33bdcf0afedb3a929f30766f`
+- md5 GATE: scripts/qa-asr.py on bosgame == repo (`9b02b51c33bdcf0afedb3a929f30766f`
   both sides) before any row; pack copy rsync-verified byte-identical to repo
   working tree (dry-run itemize = 0 diffs at 20:0x MST); `tmp/jmdict/` sidecar
   synced into the lane (M5 pitfall retired).

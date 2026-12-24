@@ -66,7 +66,7 @@ for M11 with escalation.
   key-conflict + item.shape-drift pairs; M5-M9 posture, no new class).
 - Keys-proof CLEAN: ru **2248** / ja **1934** graded submits; v1/v2/v3
   all empty.
-- ASR (omarchy ~/lts-m10, md5-gate 9b02b51c == HEAD, pilot-20 LANDED
+- ASR (bosgame ~/lts-m10, md5-gate 9b02b51c == HEAD, pilot-20 LANDED
   before full chain): ru **1413/1413 ok (100.0% — first perfect month)**;
   ja **1400/1486 ok (94.2%; 68 ratio + 18 duration flags, stable band
   vs 7.6% M9)**. ja summary-print KeyError('ratio') = known cosmetic

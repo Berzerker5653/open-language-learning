@@ -22,5 +22,5 @@ re-bake queue; bad sentence clips -> re-bake/cut decision.
   9 soft-sign words, best-of via whisper `contains` gate, then one-pager-per-word native re-audition.
 - Sentence-clip verdicts: not collected (she stopped at the word block). R15 sentence round
   (p18/p21/p39/p37/p20/u712/u737/u336) still pending — fold into a later native pass.
-- R16 run: omarchy `~/lts-qa/r16-bake.py` (k=3 bare + k=2 phrase + slow copies;
+- R16 run: bosgame `~/lts-qa/r16-bake.py` (k=3 bare + k=2 phrase + slow copies;
   r16-gate.json + r16-finalists.json).

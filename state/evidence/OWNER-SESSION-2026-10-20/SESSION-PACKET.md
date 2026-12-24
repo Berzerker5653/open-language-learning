@@ -128,23 +128,23 @@ retention suites green in the same CI run.
 
 - [x] I accept the security findings disposition (zero open findings) and give privacy sign-off — signature/date: **owner, 2026-10-21** (signed in the owner session after reviewing the §4 summary: five fresh re-runs at the shipping SHA `7cd1fe4`, all clean). Liability posture noted in-record: app ships Apache-2.0 with §7/§8 warranty/liability disclaimers; free distribution; misuse-of-software exposure governed by the licence, not this internal record.
 
-## 4b. Second perf tier (Omarchy) — ☑ DONE 2026-10-21
+## 4b. Second perf tier (BOSGAME) — ☑ DONE 2026-10-21
 
 **Complete.** Your xvfb install + first `./run.sh` was what surfaced the
 staging bug (bundled-pack resolution needs the cargo `.cargo-lock` marker
 beside a scp'd binary, and the staged pack tree was stale); fixed
 (`ee22703` + fresh re-stage incl. `<exe_dir>/packs/` bundle), and the full
 harness then ran green on the box. Results in
-`state/evidence/PERF-002/omarchy-*`: startup **p50 663 / p95 669 ms**
+`state/evidence/PERF-002/bosgame-*`: startup **p50 663 / p95 669 ms**
 (PASS both lines), 13-route walk `SMOKE OK`, plan10k **p50 60 / p95 61 ms**,
 and the responsiveness probe **passes on this tier**: worst input→paint
 30 ms / worst main-thread block 17 ms during real ggml-tiny inference,
-0 long tasks (`omarchy-2026-10-20.md`). Your subsequent decision — **fix,
+0 long tasks (`bosgame-2026-10-20.md`). Your subsequent decision — **fix,
 not recalibrate** — shipped the same day: the stall was a synchronous
 Tauri command running whisper on the main thread, now offloaded
 (`1348612`); post-fix probes read **17/28 ms (Gaming PC)** and **18/30 ms
-(Omarchy)** during inference (`gamingpc-2026-10-21.md`,
-`omarchy-2026-10-21.md`), and ADR-0041 froze the budgets. No further
+(BOSGAME)** during inference (`gamingpc-2026-10-21.md`,
+`bosgame-2026-10-21.md`), and ADR-0041 froze the budgets. No further
 owner action on this row.
 
 

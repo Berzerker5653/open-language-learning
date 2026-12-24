@@ -66,7 +66,7 @@ offer-strip + drill metrics pass-3.
 Same six bullets as M1-M9 (sim logs 271-300 both packs; mech pass 100%;
 per-chunk verdicts; defect ledger with dispositions; residual manifest +
 LEARNER-REVIEW-M11-001 created with this contract; gates.log under
-state/evidence/LEARNER-REVIEW-M10-001/). ASR tail on omarchy CPU lane
+state/evidence/LEARNER-REVIEW-M10-001/). ASR tail on bosgame CPU lane
 ~/lts-qa per M9 recipe (md5-gate qa-asr.py vs repo HEAD, pilot-20 first,
 verify landed-row count within minutes — never wait on a CHAIN_DONE
 marker alone).
@@ -133,7 +133,7 @@ REMAINING RECIPE (run 2):
    follow-through: RU textnew vs 550 floor after CONTENT-SUPPLY-RU
    supply landed? JA troughs?; ja strip max_run; orth.z trend; R-6
    5th quantification); residual-uncertainty R-1..R-18.
-5. ASR tail on omarchy ~/lts-qa (m9 recipe: md5-gate qa-asr.py 9b02b51c
+5. ASR tail on bosgame ~/lts-qa (m9 recipe: md5-gate qa-asr.py 9b02b51c
    == repo HEAD (re-measure), rsync media trees + ids, CUDA_VISIBLE_
    DEVICES='' , pilot-20, verify landed rows within minutes). ids from
    m10_helpers.py asr-ids.
@@ -157,7 +157,7 @@ RESUME MAP for the closing run (everything else is DONE and committed):
 2. DONE: pass-2 150/150 verdict files (bc45a93a). Lanes R1-R4/J1-J3,
    controller-verified structurally (3587 lines, numbers match chunks,
    quote-verbatim programmatic). 43 fix claims, 547 KL.
-3. DONE: ASR tail — had ALREADY LANDED from run-432 (omarchy ~/lts-m10,
+3. DONE: ASR tail — had ALREADY LANDED from run-432 (bosgame ~/lts-m10,
    CHAIN_DONE_M10): ru 1413/1413 ok (100.0%), ja 1400/1486 ok (94.2%;
    68 ratio-flags + 18 duration-suspects). Rows pulled to sim/. md5 gate
    9b02b51c... == repo HEAD. The ja summary-print KeyError('ratio') is

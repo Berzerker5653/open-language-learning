@@ -1,7 +1,7 @@
 # RU-ASR-REPAIR-002 — one new stable-garbled ru sentence clip + one duration row from the M7 served-audio subset
 
 P2 from LEARNER-REVIEW-M7-001 M7-D-014 (board t_c7e3cf45). The month-7
-served-audio subset (omarchy ~/lts-qa/lts-m7, large-v3-turbo, md5-gated
+served-audio subset (bosgame ~/lts-qa/lts-m7, large-v3-turbo, md5-gated
 qa-asr.py 9b02b51c…, CPU-only, pilot 20/20) audited 1167 ids: 1161 ok /
 6 flags. Double audit (`state/evidence/LEARNER-REVIEW-M7-001/sim/asr-ru-recheck.jsonl`,
 sha256 cd26126c74a6…) — all six stable; four belong to RU-ASR-REPAIR-001's

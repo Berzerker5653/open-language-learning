@@ -23,9 +23,9 @@ RU-REPUBLISH-054-001 owner gate CLEARED (publish 0.5.4 when gates green).
   ono_anna X.XXs" appended to notes; manifest line order preserved (5032).
   Script: (scratch) ru-delivery-001-apply.py; plan in apply-plan.json.
 
-## Residuals (piper-exhausted, 8 ids) — silero lane on omarchy
+## Residuals (piper-exhausted, 8 ids) — silero lane on bosgame
 - silero-residual.py (baya/kseniya, 24 kHz, peak 0.70, repo qa-asr verdict +
-  hard tier cap, gate = omarchy CPU whisper wrapper): 8/8 pass@baya,
+  hard tier cap, gate = bosgame CPU whisper wrapper): 8/8 pass@baya,
   durs 0.44-0.63 s vs caps 1.0-1.45 s. silero-report.jsonl.
 - Applied inline (ru-delivery-001-apply-silero.py): synthesizer
   {runtime: silero-tts, model: silero-tts-v5_6_ru, model_sha256 04cc9b1d...,

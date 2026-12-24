@@ -2,7 +2,7 @@
 
 ## Outcome
 MMS-300m-1130 CTC forced alignment (ungated mirror `MahmoudAshraf/mms-300m-1130-forced-aligner`,
-via ctc-forced-aligner @ git HEAD 7c66b95, py3.12 venv on omarchy, CPU-only) ran over the
+via ctc-forced-aligner @ git HEAD 7c66b95, py3.12 venv on bosgame, CPU-only) ran over the
 **2,210 unsettled ja clips**: **1,997 resolved = 90.36% additional coverage** (acceptance floor 85%).
 All 213 abstains are `low-posterior` (conf 0.067–0.349 < floor 0.35) — zero structural failures
 in the final run. ja word-timing coverage after merge: **4,722/4,935 = 95.7%** of clips.
@@ -53,5 +53,5 @@ span duration distribution sane (median 0.58 s). No media manifest churn. ru unt
 words-aligner2.jsonl stays here as provenance.
 
 ## Compute hygiene
-Everything ran on omarchy (ssh, systemd user units `lts-wt3-probe4/5/6`, `lts-wt3-full1/2`,
+Everything ran on bosgame (ssh, systemd user units `lts-wt3-probe4/5/6`, `lts-wt3-full1/2`,
 OMP_NUM_THREADS=8, ~0.14 s/clip CPU). Zero compute on GamingPC GPU or the TV computer.

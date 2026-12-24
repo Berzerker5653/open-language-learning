@@ -130,7 +130,7 @@ resources-overlay route: the pack-bundled content variant below. The
 The merged bundle build has since been run (2026-10-08): deb
 337.55 MiB, AppImage 428.91 MiB, and the deb's extraction was inspected
 byte-for-byte for the sidecar mapping. A second-machine run followed on
-2026-10-09 (Omarchy, no repo tree): the AppImage initially died because
+2026-10-09 (BOSGAME, no repo tree): the AppImage initially died because
 it bundles `libwebkit2gtk`/`libjavascriptcoregtk` from this machine's
 local `~/.wk41` build, whose helper-process paths are baked in — with
 those two libs removed in favor of the system WebKit the app rendered
@@ -274,8 +274,8 @@ valid fixture staged, overlay JSON gate, idempotent re-stage, refusal
 with nothing staged), run as the "Pack bundle staging script regression
 The merged bundle build has been run here (deb 337.55 MiB, AppImage
 428.91 MiB) and the packaged binary was proven on a second machine
-(Omarchy, no repo tree): it opened `packs/BUNDLED.yaml` from its own
-resources — full write-up in `state/evidence/K59-omarchy-2026-10-09/`.
+(BOSGAME, no repo tree): it opened `packs/BUNDLED.yaml` from its own
+resources — full write-up in `state/evidence/K59-bosgame-2026-10-09/`.
 The AppImage carries an unrelated webkit-bundling defect (K-59-follow).
 Per ADR-0015 platform status still comes only from human runtime reports.
 It interacts with

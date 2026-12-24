@@ -20,7 +20,7 @@ assistive-technology stack is **absent everywhere**.
 | host | session | orca | ibus | ja engine | espeak-ng | speech-dispatcher |
 | --- | --- | --- | --- | --- | --- | --- |
 | GamingPC (gamingpc) | KDE Plasma, Wayland | MISSING | MISSING | MISSING | MISSING | MISSING |
-| Omarchy (aih) | `tty`, no desktop | MISSING | MISSING | MISSING | MISSING | MISSING |
+| BOSGAME (aih) | `tty`, no desktop | MISSING | MISSING | MISSING | MISSING | MISSING |
 | Hermes worker (cachyos-x8664) | `tty`, no desktop | MISSING | MISSING | MISSING | MISSING | MISSING |
 
 `at-spi2-core 2.62.1-1.1` **is** present on GamingPC, and it is the only lab host
@@ -87,7 +87,7 @@ runtime report.
   named tiers **plus an ADR** recording the real provider/model per tier. D9
   confirmed provisional stands. Budgets are not mine to freeze.
 - Declared tiers: `ref-dev` (not a support target), `low`, `typical`, `high`.
-  Evidence on disk is one tier: `state/evidence/PERF-001/tier-omarchy-2026-10-08.md`
+  Evidence on disk is one tier: `state/evidence/PERF-001/tier-bosgame-2026-10-08.md`
   (`typical`), plus ASR/TTS summaries and CI timings. `low` needs a physical
   4c/8t, 8 GB, integrated-graphics machine nobody in the lab has.
 - **Correction to the record** (`KANBAN` row `K-55`, 2026-10-08: "high/GPU is

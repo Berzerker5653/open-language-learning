@@ -1,6 +1,6 @@
 STORY-AUTHOR-001 A2 batch — controller re-verification gates (2026-11-18, ~15:45 MST)
 
-Controller ran every gate personally after the omarchy bake; none of these
+Controller ran every gate personally after the bosgame bake; none of these
 numbers are the bake run's self-report.
 
 LANE CONTENT RE-VERIFIED
@@ -15,7 +15,7 @@ LANE CONTENT RE-VERIFIED
    OK rybalka 2/3 [лунка, река]; OK telefon 1/3 [телефон]. EXIT 0.
 
 2. Bake: scripts/bake-repair-loop.sh languages/ru-RU russian a2ids.txt 4
-   on omarchy (isolated dir ~/LTS/a2b, fresh log names). generate-pack-audio.py
+   on bosgame (isolated dir ~/LTS/a2b, fresh log names). generate-pack-audio.py
    qwen3/ono_anna, jobs=4: 30/30 generated (pack=... assets=4910 generated=30
    refused=0 — narrator guard active). ASR round-trip (qa-asr.py, whisper
    large-v3-turbo): round 1 checked=30 passed=28 MISMATCH=2; round 2 re-bake
@@ -33,7 +33,7 @@ LANE CONTENT RE-VERIFIED
 5. cargo test -p lts-langpack: all test binaries ok, 0 failed.
 
 ENV TRIAGE NOTES (why the first bake attempt was garbage — do not repeat):
-- ~/LTS root on omarchy still holds this morning's ja-campaign qa-rN.*/
+- ~/LTS root on bosgame still holds this morning's ja-campaign qa-rN.*/
   repair-rN.* files; qa-asr.py's resume carried 1627 settled JA rows into
   the new run and the loop then wrote 1455 JA ids into the IDS file.
   ALWAYS run the loop in a fresh directory with fresh log/ids names.
@@ -41,7 +41,7 @@ ENV TRIAGE NOTES (why the first bake attempt was garbage — do not repeat):
   whisper: generate needs the NAME 'russian' ('ru' = language unsupported);
   whisper accepts the name too. Launch: russian.
 - The loop rewrites its IDS file in place; keep a pristine ids copy.
-- Remote launch on omarchy: fish shell — backgrounding needs the launcher
+- Remote launch on bosgame: fish shell — backgrounding needs the launcher
   in a script file (bash a2-launch.sh), not an inline `cmd &` over ssh.
 
 DEFERRED: 0.4.3 pack republish (owner gate, rides the next release action) —

@@ -19,9 +19,9 @@ V2 (takeover-B findings honored): media manifest p34 стои́т aligned, label
 D-013: CONFIRMED intentional (forms=unmarked orthography, readings=marked canonical;
   pack-wide; some cross-topic duplicate lex entries noted as future dedupe candidate).
 
-Audio: 5 x qwen3-tts ono_anna re-bakes (omarchy, --force --only, synced fixed
+Audio: 5 x qwen3-tts ono_anna re-bakes (bosgame, --force --only, synced fixed
   manifest) + 1 x silero v5_6_ru baya baton. Copy-back sha256+bytes verified 1:1
-  against omarchy rows before manifest merge. Old baton piper take kept on omarchy
+  against bosgame rows before manifest merge. Old baton piper take kept on bosgame
   (fixru001b-baton.prev-piper); pack wavs gitignored, recovery= published archives.
 
 === RUN 2 (2026-11-27, board t_24484021) ===

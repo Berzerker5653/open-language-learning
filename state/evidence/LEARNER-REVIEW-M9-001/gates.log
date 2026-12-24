@@ -96,7 +96,7 @@ no lane gates apply (zero product-code files touched).
   sim/asr-ja.jsonl this run). Chain log tail shows RU_DONE 1183 /
   JA_DONE 1684 / CHAIN_DONE_M9; the post-processor's summary print raised
   a KeyError('ratio') on the 23 duration-suspect rows that carry no
-  heard/ratio keys — cosmetic (omarchy-side summary AFTER the rows
+  heard/ratio keys — cosmetic (bosgame-side summary AFTER the rows
   landed), data intact; M10 tail can patch the summary or ignore.
 - RU: 1182 ok / 1 flag (0.08%, best of four months). Double-audit: live
   qa-asr.verdict() re-score + duration recompute (0.50s ≤ 1.00s cap);

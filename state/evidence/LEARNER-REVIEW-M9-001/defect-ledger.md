@@ -98,7 +98,7 @@ claims auto-FP). 133 chunks / 3184 items / 133 verdict files. Lane fix claims
   R-6/R-10 all-hiragana loanword policy, duplicates, bare-mora drill tiles
   — policy classes, no rows.
 
-## Audio (ASR chain omarchy CPU lane, md5-gate 9b02b51c…==HEAD, CUDA='' verified; pilot-20 20/20 landed before full stages)
+## Audio (ASR chain bosgame CPU lane, md5-gate 9b02b51c…==HEAD, CUDA='' verified; pilot-20 20/20 landed before full stages)
 
 - **M9-D-019** [ru] served-audio subset (**1183**): **1182 ok / 1 flagged
   (0.08%)** — M8 0.2%, M7 0.5%: fourth-improvement trend. Double-audit done:

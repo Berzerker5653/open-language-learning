@@ -15,7 +15,7 @@ NOT measured baselines."*
 | --- | --- | --- | --- |
 | `ref-dev` (`:20-27`) | Ryzen 9 5950X 16c/32t, 128 GB, **RTX 5090 32 GB**, NVMe, `pinned: true`, "development-and-baseline-spikes-only — not a support target" | baseline spikes only | this host; the tier row *is* GamingPC |
 | `low` (`:28-35`) | 4c/8t x86-64, 8 GB RAM, integrated graphics, SATA SSD | **no** | no lab machine matches it |
-| `typical` (`:36-42`) | 8 physical cores / 16 GB, integrated or entry discrete | **yes** | `state/evidence/PERF-001/tier-omarchy-2026-10-08.md` (2026-10-08) |
+| `typical` (`:36-42`) | 8 physical cores / 16 GB, integrated or entry discrete | **yes** | `state/evidence/PERF-001/tier-bosgame-2026-10-08.md` (2026-10-08) |
 | `high` (`:43-49`) | 16+ cores, 32 GB, **"discrete GPU with >= 12 GB VRAM, CUDA-capable"** | **no** | — |
 
 Freezing the budgets — which is what makes them pass/fail gates — requires baseline
@@ -24,7 +24,7 @@ tier (`:11-14`). That, not hardware, is what holds `PERF-002` open.
 
 ## 2. What is measured and what is not
 
-- Only `typical` has a real measurement, taken on Omarchy on 2026-10-08.
+- Only `typical` has a real measurement, taken on BOSGAME on 2026-10-08.
 - A stale line in the board (`K-55`) said there is no CUDA device. It is wrong today.
   Measured on GamingPC, 2026-10-18:
 
@@ -84,7 +84,7 @@ this. It does not require any pin change.
 ## 4. What none of the options fixes
 
 The `low` tier (`:28-35`) has no machine anywhere in the lab: it wants a 4-core/8-thread
-x86-64 with 8 GB RAM and a SATA SSD. GamingPC (16c/32t, 128 GB) and Omarchy and Hermes
+x86-64 with 8 GB RAM and a SATA SSD. GamingPC (16c/32t, 128 GB) and BOSGAME and Hermes
 worker all overshoot it. Measuring `low` means borrowing or buying a modest laptop, or
 narrowing that tier — and narrowing it is a *supported-hardware* decision, which is the
 owner's alone.

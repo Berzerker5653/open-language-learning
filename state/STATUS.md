@@ -976,13 +976,13 @@ remote push — the owner keeps distribution private until they say otherwise.
 
 ## 2026-10-09 — walkthrough tranche committed; bundle proves itself on a second machine
 
-Owner authorized committing and testing on Omarchy, with no public
+Owner authorized committing and testing on BOSGAME, with no public
 remote. The K-60…K-68 tranche landed as seven task-scoped commits on
 `main` off `49197b1` (langpack audio; storage capture fix; the engine
 tranche incl. ADR-0020/0021; the desktop UI; K-59 packaging;
 state/preview; smoke assertions). Tree clean; `origin` untouched.
 
-Second-machine test (Omarchy, Arch, no repo tree): the AppImage first
+Second-machine test (BOSGAME, Arch, no repo tree): the AppImage first
 SIGABRTs because linuxdeploy bundled the machine-local `~/.wk41` WebKit
 libs with baked helper paths — a real AppImage-only defect, carded as
 **K-59-follow**. With system WebKit the app rendered the onboarding
@@ -991,15 +991,15 @@ opening `packs/BUNDLED.yaml` from its own resources (fd 33, no abstain
 path) — the K-59 loader works on a clean machine. The wizard click-through
 and the install leg were not exercised remotely (no pointer injection
 without root); ADR-0015 platform status still awaits a human run. Full
-write-up with screenshots: `state/evidence/K59-omarchy-2026-10-09/`.
-The test directory on Omarchy was removed afterwards.
+write-up with screenshots: `state/evidence/K59-bosgame-2026-10-09/`.
+The test directory on BOSGAME was removed afterwards.
 
 K-59-follow closed the same day: `scripts/finalize-appimage.sh` drops
 `libwebkit2gtk-4.1`/`libjavascriptcoregtk-4.1` from the AppDir and
 repacks via linuxdeploy `--exclude-library` (tauri-cli 2.12.1 exposes no
 exclusion knob; the AppDir survives the build, so the recipe is
 scripted). The repacked image (403,438,072 B, zero WebKit files, sidecar
-and 356 MB pack payload intact) ran on Omarchy unmodified — renders,
+and 356 MB pack payload intact) ran on BOSGAME unmodified — renders,
 and the open-trace again caught `packs/BUNDLED.yaml` → fd 33. So the
 AppImage now carries every payload but WebKit, exactly like the deb:
 the target's system webkit2gtk-4.1 is the documented runtime dependency.
@@ -1053,9 +1053,9 @@ runtime-availability line). Nav floor in `scripts/smoke-desktop.sh`
 
 Housekeeping: the pre-outage `models.rs` code had skipped `cargo fmt`
 (K-73/K-74 landed before the gate ran); `cargo fmt --all` normalizes it
-in its own commit. Lab note: Omarchy's endpoint has been down since the
+in its own commit. Lab note: BOSGAME's endpoint has been down since the
 power outage (sshd refuses the tunnel target), so native `task`
-subagents (model role `lab-omarchy`) were unusable; remote slices ran
+subagents (model role `lab-bosgame`) were unusable; remote slices ran
 as `lab_task` jobs on Hermes worker with GamingPC inference
 (model `main`), verified locally after `git apply` every time.
 

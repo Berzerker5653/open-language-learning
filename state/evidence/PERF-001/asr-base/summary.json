@@ -4,7 +4,7 @@
   "dataset": "ja-onramp-synth-0.1.0",
   "machine": {
     "cpu_count": 32,
-    "os": "Linux 7.2.5-3-omarchy",
+    "os": "Linux 7.2.5-3-bosgame",
     "backend": "CPU",
     "threads": 4
   },

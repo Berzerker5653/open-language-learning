@@ -380,7 +380,7 @@ Card: PERF-002. Measures the release desktop binary against the \`app.*\`,
 \`memory.*\` and \`disk.*\` lines of \`docs/performance/BUDGETS.yaml\` (provisional
 targets; this file records measurements only — it does NOT freeze budgets and
 does NOT edit BUDGETS.yaml). Speech lines are excluded: their evidence already
-exists in \`state/evidence/PERF-001/tier-omarchy-2026-10-08.md\` and was not
+exists in \`state/evidence/PERF-001/tier-bosgame-2026-10-08.md\` and was not
 re-run. Harness: \`scripts/perf-app.sh\` (rerunnable, headless).
 
 ## Environment
@@ -553,7 +553,7 @@ need the speech harnesses' RSS deltas plus a paired app run to combine.
     cd <repo>
     scripts/perf-app.sh                     # writes state/evidence/PERF-002/
     # or with a machine label / date override:
-    LTS_PERF_LABEL=omarchy LTS_PERF_DATE=2026-10-20 scripts/perf-app.sh
+    LTS_PERF_LABEL=bosgame LTS_PERF_DATE=2026-10-20 scripts/perf-app.sh
 
 Requirements: built release binary at \`$BIN\` (no cargo invocation by this
 script), built deb at \`$DEB\` (override via \`LTS_PERF_DEB=\`), Xvfb, jq,

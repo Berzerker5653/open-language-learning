@@ -15,5 +15,5 @@ Published-vs-HEAD + live-surface recount (sim/exposure.json, published-archive-p
 ## Journey metrics
 Both packs offers 30/30; RU drill kinds review 915 / introduction 295 (units 13, max unit run 2 — WATCH unit moved to on-ramp.cyrillic-ts-ch-sh); JA review 900 / introduction 300 (units 23, max run 1 GREEN). Due accumulation continues honestly (ru +151, ja +137). Seed-window totals ru 6644 / ja 4988. Path locks ru 823/158, ja 819/203.
 
-## ASR tail (omarchy CPU lane, ~lts-qa per M9/M10 recipe)
+## ASR tail (bosgame CPU lane, ~lts-qa per M9/M10 recipe)
 md5-gate PASS vs scripts.md5, pilot-20 green gates, RU full 1346 ids and JA full 1744 ids landed — landed-row verification by count + ok-rate below in gates.log (verified per contract: rows, not CHAIN_DONE).

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Three-lane ru-RU ASR re-audit: GamingPC (CPU x8) + omarchy (CPU x6) + worker (CPU x2).
+# Three-lane ru-RU ASR re-audit: GamingPC (CPU x8) + bosgame (CPU x6) + worker (CPU x2).
 # Remote lanes run ONLY after a stratified 80-clip identity sample matches GamingPC
 # verdicts (zero fail->ok flips, <=2% total mismatch). Every lane uses the pinned
 # whisper-gate.sh semantics: same binary sha256, same model sha256, -ng forced CPU.
@@ -52,7 +52,7 @@ judge_and_launch() {  # host sample_out shard_ids full_out workers
 }
 
 OM_OK=0; WK_OK=0
-if setup_host omarchy && start_remote omarchy 6 sample-ids.txt sample-omarchy.jsonl; then OM_OK=1; fi
+if setup_host bosgame && start_remote bosgame 6 sample-ids.txt sample-bosgame.jsonl; then OM_OK=1; fi
 if setup_host hermes-worker-lan && start_remote hermes-worker-lan 2 sample-ids.txt sample-worker.jsonl; then WK_OK=1; fi
 
 # local lane starts immediately on the full pack (qa-asr resumes: done ids skipped)
@@ -65,8 +65,8 @@ echo "STARTED local resume lane"
 FALLBACK="$LANES/local-fallback-ids.txt"; : > "$FALLBACK"
 
 if [ $OM_OK -eq 1 ]; then
-  while ! remote_done omarchy sample-omarchy.jsonl.done; do sleep 30; done
-  judge_and_launch omarchy sample-omarchy.jsonl om-ids.txt asr-omarchy.jsonl 6
+  while ! remote_done bosgame sample-bosgame.jsonl.done; do sleep 30; done
+  judge_and_launch bosgame sample-bosgame.jsonl om-ids.txt asr-bosgame.jsonl 6
 fi
 if [ $WK_OK -eq 1 ]; then
   while ! remote_done hermes-worker-lan sample-worker.jsonl.done; do sleep 30; done
@@ -74,7 +74,7 @@ if [ $WK_OK -eq 1 ]; then
 fi
 
 # fallback: if a remote lane was rejected, local picks up its shard (resume-skips overlap)
-if [ $OM_OK -eq 1 ] && ! grep -q ACCEPT "$LANES/LANE-omarchy-VERDICT.txt" 2>/dev/null; then cat "$LANES/om-ids.txt" >> "$FALLBACK"; fi
+if [ $OM_OK -eq 1 ] && ! grep -q ACCEPT "$LANES/LANE-bosgame-VERDICT.txt" 2>/dev/null; then cat "$LANES/om-ids.txt" >> "$FALLBACK"; fi
 if [ $WK_OK -eq 1 ] && ! grep -q ACCEPT "$LANES/LANE-worker-VERDICT.txt" 2>/dev/null; then cat "$LANES/wk-ids.txt" >> "$FALLBACK"; fi
 if [ -s "$FALLBACK" ]; then
   echo "LOCAL_FALLBACK_STARTED for rejected shards"
@@ -87,7 +87,7 @@ fi
 # wait for accepted remote lanes
 while true; do
   ok=1
-  grep -q ACCEPT "$LANES/LANE-omarchy-VERDICT.txt" 2>/dev/null && ! remote_done omarchy asr-omarchy.jsonl.done && ok=0
+  grep -q ACCEPT "$LANES/LANE-bosgame-VERDICT.txt" 2>/dev/null && ! remote_done bosgame asr-bosgame.jsonl.done && ok=0
   grep -q ACCEPT "$LANES/LANE-worker-VERDICT.txt" 2>/dev/null && ! remote_done hermes-worker-lan asr-worker.jsonl.done && ok=0
   [ $ok -eq 1 ] && break
   sleep 60
@@ -95,7 +95,7 @@ done
 echo "ALL_LANES_DONE $(date)"
 
 # collect remote results, merge into the pinned jsonl, then reconcile + fails list
-scp -q omarchy:$RH/lane/asr-omarchy.jsonl "$LANES/" 2>/dev/null
+scp -q bosgame:$RH/lane/asr-bosgame.jsonl "$LANES/" 2>/dev/null
 scp -q hermes-worker-lan:$RH/lane/asr-worker.jsonl "$LANES/" 2>/dev/null
 python3 - "$BASE/asr-ru-RU.jsonl" "$LANES" <<'PYEOF'
 import json, sys, pathlib
@@ -105,7 +105,7 @@ for l in pathlib.Path(base_f).read_text().splitlines():
     if l.strip():
         r = json.loads(l); rows[r['id']] = l; order.append(r['id'])
 conf, added = [], 0
-for f in ['asr-omarchy.jsonl', 'asr-worker.jsonl']:
+for f in ['asr-bosgame.jsonl', 'asr-worker.jsonl']:
     p = lanes / f
     if not p.exists(): continue
     for l in p.read_text().splitlines():

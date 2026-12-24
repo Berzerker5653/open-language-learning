@@ -9,7 +9,7 @@
 2. D-012 gloss rewrites: ru.sent.cp.p36 + ru.sent.a2.avtobus-ne-prishol.u003.
 3. D-013 CONFIRMED intentional (forms=unmarked orthography, readings=marked
    canonical; pack-wide convention; marked form wins — it IS the reading).
-4. Audio re-bake 6 ids (5 qwen3-tts ono_anna omarchy + baton Silero v5_6_ru);
+4. Audio re-bake 6 ids (5 qwen3-tts ono_anna bosgame + baton Silero v5_6_ru);
    ASR 6/6 (asr-rebake.jsonl). Manifest rows hash-verified.
 5. D-004 densify pass 1: 23 a1 units + 128 band-matched cross-claims,
    allowed_vocab mirrored (asserted). On-ramp units untouched.

@@ -94,7 +94,7 @@ REMAINING RECIPE (run 2):
    запчасть [[6]] precedent: impossible placement = table bug, not content bug.
 2. ASR: ids staged `sim/asr-ids-{ru,ja}.txt` (1008 ru / 916 ja); wav file lists
    in `~/.hermes/cache/scratch/m5-asr-files-{ru,ja}.txt` (all 1924 verified
-   present). omarchy lane: `~/lts-qa/lts-m5/{scripts,languages}` — scripts/qa-
+   present). bosgame lane: `~/lts-qa/lts-m5/{scripts,languages}` — scripts/qa-
    asr.py md5 MUST equal repo (repo 19dafbfc3070ae069344815c6e37a5d0; stale
    copies silently re-fail good audio); media NOT yet synced (355M ru + 377M
    ja — rsync the 1924-file list, not whole dirs); pilot 20 ids first (landed
@@ -102,7 +102,7 @@ REMAINING RECIPE (run 2):
    qa-asr.py --pack languages/ru-RU --model ~/.cache/lts-bench/ggml-large-
    v3-turbo.bin --whisper ~/lts-qa/whisper-gate.sh --lang ru --workers 8
    --ids <file> --out asr-ru.jsonl` (ja: same with --lang ja; verify pykakasi
-   in that venv FIRST — old ~/.venvs/lts-qa is gone on omarchy). Merge jsonls
+   in that venv FIRST — old ~/.venvs/lts-qa is gone on bosgame). Merge jsonls
    back to evidence dir as asr-{ru,ja}.jsonl.
 3. Pass-3: `python3 tools/m5_exp_extra.py` (already run once — rerun after any
    log changes), write experience-review.md (novelty chain, offer strip,
@@ -127,13 +127,13 @@ DONE+COMMITTED:
   label misclassifications) / 1 open-low-conf (обслуживать) — FP rate 18/31.
   All served-flagged forms lesson_plan-only; zero audio overlap w/ asr-ids.
 - PASS-3: `experience-review.md` written; m5_exp_extra.py rerun (logs unchanged).
-- ASR PILOT: 20/20 ru pilot rows landed/passed on omarchy (md5-gate re-checked
+- ASR PILOT: 20/20 ru pilot rows landed/passed on bosgame (md5-gate re-checked
   9b02b51c vs repo HEAD; pykakasi verified in ~/lts-qa/.venv).
-RUNNING (do NOT duplicate): omarchy `~/lts-qa/lts-m5` chain
+RUNNING (do NOT duplicate): bosgame `~/lts-qa/lts-m5` chain
 `nohup bash -c qa-asr(ru 1008) then qa-asr(ja 916)` launched ~2026-11-29 16:5x
 local, CUDA_VISIBLE_DEVICES='' per gaming posture, expected logs asr-{ru,ja}-full.log,
 outputs ~/lts-qa/lts-m5/asr-{ru,ja}.jsonl, DONE marker `M5-ASR-DONE` in
-full-chain.log. Monitor: `ssh omarchy pgrep -f qa-asr.py` + jsonl line counts.
+full-chain.log. Monitor: `ssh bosgame pgrep -f qa-asr.py` + jsonl line counts.
 REMAINING RECIPE (run 3 — short):
 1. Wait for M5-ASR-DONE (expect 1008 + 916 rows; audit summary line in each
    *-full.log). scp asr-{ru,ja}.jsonl to state/evidence/LEARNER-REVIEW-M5-001/sim/.

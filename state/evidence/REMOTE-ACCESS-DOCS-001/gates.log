@@ -38,4 +38,4 @@ unstaged; staging was per-file, never `git add -A`.
 
 ## Pass 2 result
 
-HANDOFF VALIDATION PASSED (2186 data files checked) — same pre-existing WARN set only. Dry-run http.server access log corroborates probes: 100.111.14.104 (omarchy tailnet IP) x2 over ts.net proxy, 192.168.4.60 (omarchy LAN) x1 after the temporary firewall rule.
+HANDOFF VALIDATION PASSED (2186 data files checked) — same pre-existing WARN set only. Dry-run http.server access log corroborates probes: 100.111.14.104 (bosgame tailnet IP) x2 over ts.net proxy, 192.168.4.60 (bosgame LAN) x1 after the temporary firewall rule.

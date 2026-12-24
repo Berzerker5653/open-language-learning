@@ -44,7 +44,7 @@ Result: **50/50 `ok`**, zero MISMATCH (`fix2-asr.jsonl`).
 
 ## Word-timing re-alignment (WORD-TIMING-003 contract)
 
-- omarchy align lane (`~/align/fix002`, fresh copy; manifest md5 52d62b82…
+- bosgame align lane (`~/align/fix002`, fresh copy; manifest md5 52d62b82…
   verified equal on both sides): CTC forced aligner
   (`scripts/align-word-timings.py`, py3.12 venv, MMS-300m-1130).
 - Targets selected by settled-file arithmetic (words.jsonl minus the 50 ids →

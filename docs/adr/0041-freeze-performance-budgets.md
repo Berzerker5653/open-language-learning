@@ -20,10 +20,10 @@ desktop 1.0 is Linux x86-64 only) with the harnesses under `scripts/`:
   identity machine, run as a desktop tier):
   `state/evidence/PERF-002/gamingpc-2026-10-21.md` (post-fix) and
   `gamingpc-2026-10-20.md` (pre-fix, the defect record).
-- **Omarchy** (Ryzen AI Max+ 395 "Strix Halo", AVX-512, integrated
+- **BOSGAME** (Ryzen AI Max+ 395 "Strix Halo", AVX-512, integrated
   graphics — `high`-class CPU, no CUDA device; machine identity recorded
   per run, no tier-membership claim):
-  `state/evidence/PERF-002/omarchy-2026-10-21.md`, `omarchy-2026-10-20.md`.
+  `state/evidence/PERF-002/bosgame-2026-10-21.md`, `bosgame-2026-10-20.md`.
 
 Two defects were found by the measurements and fixed the same day, not
 recalibrated away:
@@ -59,7 +59,7 @@ recalibrated away:
    shipped configuration and carries no budget.
 3. **Responsiveness lines stay `all_tiers` 100/50 ms** (input→paint p95 /
    main-thread block p95). Post-fix measurements: Gaming PC 28/17 ms,
-   Omarchy 30/18 ms, during real `pronunciation_check` inference windows
+   BOSGAME 30/18 ms, during real `pronunciation_check` inference windows
    (`perf:` markers in the tier evidence).
 4. **`cancellation.asr_cancel_effect_ms` freezes with its value but is
    not yet measurable**: the shipped whisper-cli invocation has no cancel

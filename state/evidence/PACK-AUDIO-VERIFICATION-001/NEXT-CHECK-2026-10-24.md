@@ -1,6 +1,6 @@
-# Resume check — audio campaign on Omarchy (rewritten 2026-10-23 18:15, after the box reboot)
+# Resume check — audio campaign on BOSGAME (rewritten 2026-10-23 18:15, after the box reboot)
 
-All campaign compute runs on Omarchy (owner needs GamingPC free). Since
+All campaign compute runs on BOSGAME (owner needs GamingPC free). Since
 2026-10-23 18:09 the work is driven by `~/LTS/campaign-chain.sh` under the
 **systemd user unit `lts-campaign.service`** — it survives logout *and* a
 reboot (`Linger=yes` is set on that account), and resumes from the
@@ -64,15 +64,15 @@ manifests; nothing heavy runs there.
   distinct ids (103 lines / 89 ids) because a resume re-bakes ids that
   ended exhausted — fresh K samples can still pass, that is what
   `--skip-done` deliberately does *not* carry over.
-* ru drift check on Omarchy: all **4,856** ru wavs match their manifest
+* ru drift check on BOSGAME: all **4,856** ru wavs match their manifest
   `sha256` (0 mismatch, 0 missing) after the incremental writes. The
-  Omarchy ru manifest is *ahead* of GamingPC (winners land there first) —
+  BOSGAME ru manifest is *ahead* of GamingPC (winners land there first) —
   harvest it back, never overwrite it from GamingPC.
 * Inspect:
 
   ```
-  ssh omarchy 'systemctl --user status lts-campaign.service --no-pager | head -6; tail -5 ~/LTS/campaign-chain.log'
-  ssh omarchy 'cd ~/LTS; grep -aoE "\"result\": \"[a-z@0-9]+\"" bestof-ru.jsonl | sort | uniq -c'
+  ssh bosgame 'systemctl --user status lts-campaign.service --no-pager | head -6; tail -5 ~/LTS/campaign-chain.log'
+  ssh bosgame 'cd ~/LTS; grep -aoE "\"result\": \"[a-z@0-9]+\"" bestof-ru.jsonl | sort | uniq -c'
   ```
 
   Deployed from copies kept in this directory (sha-identical to the box:
@@ -98,9 +98,9 @@ manifests; nothing heavy runs there.
 * ja best-of-K queue: `bestof-ids-ja2.txt` = **1,066 ids**
   (360 asr5b MISMATCH + 632 repair-set MISMATCH + 147 structure FLAG,
   −73 overlap). Every id joins the ja manifest.
-* ja pack parity on Omarchy was **stale** — 1,627 of its 4,902 media rows
+* ja pack parity on BOSGAME was **stale** — 1,627 of its 4,902 media rows
   still pointed at the 2026-10-12 generation (pre-repair). Synced
-  GamingPC→Omarchy (manifest + those 1,627 wavs); Omarchy ja manifest is
+  GamingPC→BOSGAME (manifest + those 1,627 wavs); BOSGAME ja manifest is
   now `0b19d897…` = GamingPC, and all 4,902 ja wavs verify against it
   (0 sha mismatch). The asr5b audit itself is unaffected: those clips are
   disjoint from the 1,627.
@@ -108,7 +108,7 @@ manifests; nothing heavy runs there.
 ## Then (in order)
 
 1. When the ru run exits: harvest `bestof-ru.jsonl` + the winner wavs +
-   manifest rows BACK Omarchy→GamingPC, then byte-resync the drifted
+   manifest rows BACK BOSGAME→GamingPC, then byte-resync the drifted
    manifest rows here (sha-scan snippet in commit `6d22be4` message
    context). Manifests are only ever edited on GamingPC.
 2. ja best-of-K is **already queued as phase 3 of the chain** (K=6,

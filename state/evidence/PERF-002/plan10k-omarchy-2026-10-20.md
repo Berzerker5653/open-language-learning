@@ -1,4 +1,4 @@
-# PERF-002 — app.session_plan_10k_evidence_ms (omarchy, 2026-10-20)
+# PERF-002 — app.session_plan_10k_evidence_ms (bosgame, 2026-10-20)
 
 Corpus: 10000 synthetic evidence_events seeded through the storage
 contract (columns as written by `Store::append_evidence`) into the

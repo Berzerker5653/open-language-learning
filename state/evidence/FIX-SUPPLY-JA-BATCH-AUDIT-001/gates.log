@@ -47,7 +47,7 @@ were accepted as the frozen lane result).
    reading with a different word (家で). Reading restored to
    あめがやむのをおくないでまちました。, romaji regenerated via romaji_gen
    (amegayamunowookunaidemachimashita), wav re-baked on the pack narrator
-   (ono_anna, omarchy qwen3-tts, first-request 17.3s ok) and re-ASR-gated (ok).
+   (ono_anna, bosgame qwen3-tts, first-request 17.3s ok) and re-ASR-gated (ok).
    In-row notes corrected to record the override. M11-D-005 SUPERSEDED as FP —
    planner should not chase it in M12.
 3. sport.08 KEPT as the tree has it (text 一点点→一点, cloze updated, audio
@@ -68,7 +68,7 @@ were accepted as the frozen lane result).
 |---|---|
 | tools/qa_stories.py --pack languages/ja-JP | 3 stories 3 FAIL "unknown_band: ???" — IDENTICAL at pure HEAD (detached worktree) => PRE-EXISTING ja stories band-metadata gap, not lane-introduced; needs its own follow-up card, do not weaken |
 | screen_supply.py over final tree (controller run) | romaji flags 0 (EXACT-equality rule), gloss flags 0 (after shop.03 restore), reading flags 30 — all pykakasi jukujikun/rendaku/homograph FP class per process-memo + verdicts; the 3 scope-ext rows independently re-folded by hand (ゴミ箱/止む/末/一点 jmdict-checked above) |
-| scripts/qa-asr.py --pack languages/ja-JP --lang ja (omarchy ~/lts-qa/fixa2, ggml-large-v3-turbo + whisper-gate.sh, gate script md5 9b02b51c == repo copy) | ALL 28 sha/text-changed media ids: 28/28 ok, 0 MISMATCH/timeout/wav-missing/check-error -> asr-controller.jsonl (supersedes the dead run's 23-row asr-final.jsonl; covers the 3 scope-ext + 2 re-bake ids the dead gate missed; food.02 excluded — audio bytes identical to HEAD) |
+| scripts/qa-asr.py --pack languages/ja-JP --lang ja (bosgame ~/lts-qa/fixa2, ggml-large-v3-turbo + whisper-gate.sh, gate script md5 9b02b51c == repo copy) | ALL 28 sha/text-changed media ids: 28/28 ok, 0 MISMATCH/timeout/wav-missing/check-error -> asr-controller.jsonl (supersedes the dead run's 23-row asr-final.jsonl; covers the 3 scope-ext + 2 re-bake ids the dead gate missed; food.02 excluded — audio bytes identical to HEAD) |
 | wav sha256 vs manifest | 26/26 kana-surface ids matched before controller work; weather.06 re-verified after re-bake (sha 282f1fdb180d..., row synced from bake box) |
 | cargo test -p lts-langpack (post-manifest-rewrite pack-build check) | all targets green, 0 failed |
 | tools/validate_handoff.py --require-explicit-ledger-records | PENDING at commit time — result appended below |

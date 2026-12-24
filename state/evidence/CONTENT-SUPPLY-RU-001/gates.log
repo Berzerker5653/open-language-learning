@@ -41,7 +41,7 @@ repaired, gated, and shipped it.
 
 ## Deferred to the audio lane (this commit is the DATA lane; no completed-
 ## tense claim for audio)
-- 120 ru.sent.sup.* clips: qwen3-TTS ono_anna on omarchy (pack narrator),
+- 120 ru.sent.sup.* clips: qwen3-TTS ono_anna on bosgame (pack narrator),
   ASR-gated (qa-asr v5 + duration cap).
 - 140 ru.lex.supply.* word clips: Piper ladder lane + ASR re-gate.
 - Manifest rows + wavs land as the audio commit on top of this one.

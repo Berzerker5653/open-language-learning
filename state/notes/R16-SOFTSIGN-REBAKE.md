@@ -9,7 +9,7 @@ Gate results: all 9 words have passing takes. Bare passes now on пыль, ес�
 Slow copies regressed on лесть/тень (atempo smears ь -> 'Теянь') — phrase/bare preferred.
 
 Native audition page: 127.0.0.1:8793, 26 clips (word / фраза / медленно per word),
-verdicts -> verdicts-r16.jsonl. omarchy artifacts: ~/lts-qa/r16/ (r16-gate.json,
+verdicts -> verdicts-r16.jsonl. bosgame artifacts: ~/lts-qa/r16/ (r16-gate.json,
 r16-finalists.json, 52 wavs).
 
 ## R17 correction (owner: "fix the issue, not make clips slow")

@@ -40,7 +40,7 @@ the M7 card per the owner's per-month program.
   owner-intent pairs (D-013/M3-D-006/M4-D-007), R-7 dispute tokens now
   learner-visible.
 - ASR posture unchanged (large-v3-turbo judge, ALWAYS `CUDA_VISIBLE_DEVICES=''`;
-  omarchy CPU lane ~/lts-qa; md5-gate qa-asr.py vs repo HEAD; pilot-20;
+  bosgame CPU lane ~/lts-qa; md5-gate qa-asr.py vs repo HEAD; pilot-20;
   sync tmp/jmdict/ alongside). **Launch trap (M7 run 3): launch the actual
   script filename — run-full.log once held only 'No such file or directory'
   for 4 hours while the board waited on its CHAIN_DONE marker. Verify
@@ -102,7 +102,7 @@ DONE + banked this run:
   tiles still served (hira.rya 14 despite aging gate on binary — note).
   R-6/R-10 (r6-quantification.json): M8 **37/3472 = 1.1%** (M7 25/3139 = 0.8%)
   — owner ruling still pending.
-- ASR chain QUEUED on omarchy `~/lts-qa/lts-m8/m8_run_full.sh` (waits for
+- ASR chain QUEUED on bosgame `~/lts-qa/lts-m8/m8_run_full.sh` (waits for
   M7-chain CHAIN_DONE then pilot-20 gate + ru 1211 + ja 1552 ids; media trees
   rsynced from HEAD, tmp/jmdict synced, qa-asr.py md5 gate PASS both sides
   9b02b51c33bdcf0afedb3a929f30766f). Verified queued (set -x log live).
@@ -115,7 +115,7 @@ DONE + banked this run:
 
 REMAINING (RUN 3 recipe — only ASR tail left):
 1. When the wake-cron unblocks this card (CHAIN_DONE_M8 / PILOT_FAIL /
-   QUEUE_TIMEOUT_M7_NOT_DONE marker in omarchy ~/lts-qa/lts-m8/run-full.log):
+   QUEUE_TIMEOUT_M7_NOT_DONE marker in bosgame ~/lts-qa/lts-m8/run-full.log):
    collect `asr-ru.jsonl`, `asr-ja.jsonl`, `asr-ru-pilot.jsonl(+.log)` into
    sim/; append rows to the ledger (M7-D-014/015 shape — next free row ids
    M8-D-025+); double-audit RU flags into asr-ru-recheck.jsonl; stable

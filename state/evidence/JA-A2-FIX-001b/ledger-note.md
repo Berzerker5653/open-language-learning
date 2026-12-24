@@ -12,7 +12,7 @@ ja word-timing coverage: 4,718/4,935 = 95.6% (was 4,660 before this lane).
 Abstained ids: ja.lex.body.junyou, ja.lex.ent.joju, ja.lex.food.tsukemono,
 ja.lex.sports.joutairyoku, ja.sent.explain-grammar (see report.jsonl for scores).
 
-## Run (omarchy, zero GamingPC/TV compute)
+## Run (bosgame, zero GamingPC/TV compute)
 Working copy `~/align/wt3` (WT-3 lane dir); scripts md5-identical to repo
 (fc1296df / 8461fbc9). Synced current `manifest.jsonl` + `words.jsonl` (md5
 6d004fc3 / 889e2889, both sides verified) and the 63 re-baked wavs before the run.

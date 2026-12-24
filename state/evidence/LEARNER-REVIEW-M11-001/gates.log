@@ -17,7 +17,7 @@
 - Controller verification (m11_verify_verdicts.py): 161/161 files, item parity (LOCAL numbering — 113 lane files auto-renumbered global->local, content untouched), quote-verbatim programmatic check; 7 quote-regex artifacts adjudicated manually (5 grep-verified present; ja-041 quote repaired one-mora in-place per M10 precedent; ja-045 2-char label), ja-071/14 surface ABSENT -> rule-1 FP.
 - Adjudication: 34 claims -> 23 rows M11-D-001..023 (20 JA + 3 RU), FP 1/34, NON 10 (9 exact M9-D queue-gap rows, 1 addendum-4 Хорошее утро). review/adjudication.json.
 
-## ASR (omarchy ~/lts-qa/lts-m11, CPU-only)
+## ASR (bosgame ~/lts-qa/lts-m11, CPU-only)
 - md5 gate PASS vs scripts.md5; pilot-20 LANDED 20 CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0.
 - ru full: ids 1346, LANDED 1346/1346 rows, status ok 1344/1346 = 99.9% ({'ok': 1344, 'MISMATCH': 2}).
 - ja full: ids 1744, LANDED 1744/1744 rows, status ok 1627/1744 = 93.3% ({'ok': 1627, 'MISMATCH': 117}).

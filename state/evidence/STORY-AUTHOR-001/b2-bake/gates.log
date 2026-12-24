@@ -13,7 +13,7 @@ Content authored by 00:00 driver burst; bake + copy-back + commit run by control
 - ORPHAN PURGED: ru.lex.stories202611.paknut was a wrong-lemma entry (lexicon record
   for па́хнуть "to smell" filed under пакнут; word appears in NO story; its dict-clip
   bake ran away >4s cap). Entry removed; no manifest row ever added.
-- Bake: omarchy systemd unit lts-b2b, 73 assets (74 minus purged paknut),
+- Bake: bosgame systemd unit lts-b2b, 73 assets (74 minus purged paknut),
   bake-repair-loop 4 rounds -> EXIT-0 (all converged, ASR round-trip + segments +
   phoneme gates); 73/73 wavs sha256+bytes verified 1:1 against manifest rows on
   copy-back; manifest 4945 -> 5018 rows.

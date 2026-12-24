@@ -1,7 +1,7 @@
 # RU-ASR-REPAIR-001 — two stable-garbled ru sentence clips from the M6 ASR subset
 
 P2 from LEARNER-REVIEW-M6-001 M6-D-014. The month-6 served-audio subset
-(omarchy ~/lts-qa/lts-m6, large-v3-turbo, md5-gated qa-asr.py) flagged 4/1060
+(bosgame ~/lts-qa/lts-m6, large-v3-turbo, md5-gated qa-asr.py) flagged 4/1060
 rows. Double audit (re-gate run `asr-ru-recheck.jsonl`, stable ratios — NOT
 whisper jitter) leaves TWO genuine garble candidates:
 

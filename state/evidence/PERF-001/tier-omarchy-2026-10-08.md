@@ -1,13 +1,13 @@
-# PERF-001 — Speech/TTS performance tier measurement (Omarchy)
+# PERF-001 — Speech/TTS performance tier measurement (BOSGAME)
 
 Card: K-55. Purpose: measure this machine's speech/TTS tier so `docs/performance/BUDGETS.yaml` can later be frozen against real evidence. This file records measurements only; it does NOT freeze budgets (that requires a separate ADR).
 
 ## Environment
 
-Measured 2026-10-08 on the Omarchy machine (this workspace's host). Idle load at measurement time: load average 0.00/0.02/0.43.
+Measured 2026-10-08 on the BOSGAME machine (this workspace's host). Idle load at measurement time: load average 0.00/0.02/0.43.
 
-- **OS**: Omarchy 4.0.4 (Arch Linux based, ID_LIKE=arch), BUILD_ID 4.0.4
-- **Kernel**: Linux 7.2.5-3-omarchy x86_64
+- **OS**: BOSGAME 4.0.4 (Arch Linux based, ID_LIKE=arch), BUILD_ID 4.0.4
+- **Kernel**: Linux 7.2.5-3-bosgame x86_64
 - **CPU**: AMD Ryzen AI Max+ 395 w/ Radeon 8060S (Strix Halo), family 26, model 112, stepping 0
   - 16 cores / 32 threads, 1 socket, SMT2
   - Min/max MHz: 625 / 5187.5 (frequency boost enabled)

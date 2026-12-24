@@ -30,7 +30,7 @@ no CUDA toolkit install found
 asr-base
 asr-tiny
 ci-2026-10-02.txt
-tier-omarchy-2026-10-08.md
+tier-bosgame-2026-10-08.md
 tts-20261008T150029Z-summary.json
 
 ### declared tiers vs measured

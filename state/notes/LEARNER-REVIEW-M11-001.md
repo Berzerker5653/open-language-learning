@@ -53,7 +53,7 @@ controller completeness-checker over lanes (catches lane-spec gaps).
 Same six bullets as M1-M10 (sim logs 301-330 both packs; mech pass 100%;
 per-chunk verdicts; defect ledger with dispositions; residual manifest +
 LEARNER-REVIEW-M12-001; gates.log under state/evidence/LEARNER-REVIEW-
-M11-001/). ASR tail on omarchy CPU lane ~/lts-qa per M9/M10 recipe
+M11-001/). ASR tail on bosgame CPU lane ~/lts-qa per M9/M10 recipe
 (md5-gate vs HEAD, pilot-20, verify landed rows).
 
 ## Budget note

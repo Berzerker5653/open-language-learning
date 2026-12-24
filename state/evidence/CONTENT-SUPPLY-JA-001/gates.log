@@ -13,12 +13,12 @@ per run-4 f488752e fix precedent).
   generation_contract.allowed_vocab sentence claims added (install validator rule).
 
 ## Audio ladder (runs 3-5)
-- Bake: omarchy unit lts-supja-bake, 425 ids, LOOP-EXIT-0 — but the loop
+- Bake: bosgame unit lts-supja-bake, 425 ids, LOOP-EXIT-0 — but the loop
   graded with the `japanese` lang-code bug (fake green).
 - Repo-authoritative gate pass 1 (run 4, scripts/qa-asr.py --lang ja,
   whisper-gate.sh, ggml-large-v3-turbo): 350 ok / 75 MISMATCH -> asr-final.jsonl.
 - Repair: unit lts-supja-bestof3, bake-bestof K=8 on all 75 -> settled 75/75
-  (omarchy-side scoring was NOT authoritative: decoder drift + a silent scp
+  (bosgame-side scoring was NOT authoritative: decoder drift + a silent scp
   no-op, both root-caused in run 5; winners re-transferred via tar with
   per-file md5 verify).
 - Run 5 repo-authoritative re-score found a passing take for 65/65 repair ids;

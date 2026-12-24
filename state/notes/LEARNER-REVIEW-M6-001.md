@@ -34,7 +34,7 @@ the M5 card per the owner's per-month program.
   visual pass, R-12 review-budget judgment, R-16 on-ramp labels, residual
   manifest R-1..R-18.
 - ASR posture unchanged (large-v3-turbo judge, ALWAYS `CUDA_VISIBLE_DEVICES=''`;
-  omarchy CPU lane ~/lts-qa; md5-gate qa-asr.py vs repo HEAD before any run;
+  bosgame CPU lane ~/lts-qa; md5-gate qa-asr.py vs repo HEAD before any run;
   pilot-20 rule).
 
 ## Method

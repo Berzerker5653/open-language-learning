@@ -2,7 +2,7 @@
 """CONTENT-SUPPLY-JA-001 merge helper (run 5). Idempotent.
 
 What it does (prints PASS/FAIL per step; exits non-zero on failure):
- 1. Copy back bestof winners (wavs + manifest rows) from omarchy bake lane.
+ 1. Copy back bestof winners (wavs + manifest rows) from bosgame bake lane.
  2. Merge ONLY repaired ids into the repo media manifest (row-level, order
     preserved), verify sha256 of every changed wav against its new row.
  3. Print the per-id repair verdicts from bestof-r3.jsonl + repair-ids.txt
@@ -40,8 +40,8 @@ def main():
     repair_ids = [l.strip() for l in open(REPAIR_IDS) if l.strip()]
     batch_ids = set(l.strip() for l in open(BATCH_IDS) if l.strip())
 
-    # 0. bestof must be finished on omarchy
-    st = sh('ssh', 'omarchy', 'bash -lc',
+    # 0. bestof must be finished on bosgame
+    st = sh('ssh', 'bosgame', 'bash -lc',
             'systemctl --user is-active lts-supja-bestof3 || true').strip()
     print(f'bestof3 unit state: {st!r} (want failed|inactive|failed)')
     if st == 'active':
@@ -49,7 +49,7 @@ def main():
 
     # 1. fetch bestof verdicts + winner artifacts
     os.makedirs(os.path.expanduser('~/.hermes/cache/scratch/supja'), exist_ok=True)
-    sh('scp', '-q', f'omarchy:{OM_BAKE}/bestof-r3.jsonl',
+    sh('scp', '-q', f'bosgame:{OM_BAKE}/bestof-r3.jsonl',
        os.path.expanduser('~/.hermes/cache/scratch/supja/bestof-r3.jsonl'))
     bestof_path = os.path.expanduser('~/.hermes/cache/scratch/supja/bestof-r3.jsonl')
     bestof = {}
@@ -74,7 +74,7 @@ def main():
             chunk = passed[k:k + 50]
             r = subprocess.run(
                 ['scp', '-q'] +
-                [f'omarchy:{OM_BAKE}/languages/ja-JP/media/{i}.wav' for i in chunk] +
+                [f'bosgame:{OM_BAKE}/languages/ja-JP/media/{i}.wav' for i in chunk] +
                 [PACK + '/'], capture_output=True, text=True)
             if r.returncode != 0:
                 sys.exit(f'FAIL scp chunk {k}: {r.stderr[:300]}')
@@ -82,7 +82,7 @@ def main():
 
     # 3. merge manifest rows: replace rows for ids with a bestof record
     #    using the bake lane's row (it was rewritten by bake-bestof)
-    remote_manifest = sh('ssh', 'omarchy', f'cat {OM_BAKE}/languages/ja-JP/media/manifest.jsonl')
+    remote_manifest = sh('ssh', 'bosgame', f'cat {OM_BAKE}/languages/ja-JP/media/manifest.jsonl')
     rows_remote = {}
     for l in remote_manifest.splitlines():
         if l.strip():

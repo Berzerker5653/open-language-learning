@@ -4,12 +4,12 @@
 + `gates.log`). No STATUS BLOCK active; no bake running. The toolchain + runbook below
 remain for future aligner work (e.g. the 213 low-posterior clips, or ru if ever needed).
 
-## Toolchain (omarchy, validated)
+## Toolchain (bosgame, validated)
 - venv `~/align/venv` (py3.12): torch/torchaudio + ctc-forced-aligner @ git HEAD
   (0.3.0 API), pykakasi. Model `MahmoudAshraf/mms-300m-1130-forced-aligner`
   (ungated MMS mirror) cached in ~/.cache/huggingface (facebook original gated).
 - CPU-only (32 cores) — never GamingPC GPU, never TV computer.
-- Lane dir on omarchy: `~/align/wt3/` = scripts/ (this script +
+- Lane dir on bosgame: `~/align/wt3/` = scripts/ (this script +
   word_timing_lib.py), languages/ja-JP/media (rsync of manifest + 4,935 wavs +
   words.jsonl), inputs/abstains-ja.jsonl (prior reasons only).
 
@@ -37,10 +37,10 @@ timings and are TARGETS. Current unsettled = 4,935 - 2,725 = **2,210**
   sanity, with this matrix shipped as honesty evidence, not as a gate.
 
 ## Resume recipe (if this card dies before the lane commits)
-1. `ssh omarchy 'systemctl --user is-active lts-wt3-full1; tail -3 ~/align/wt3/full1.log'`
+1. `ssh bosgame 'systemctl --user is-active lts-wt3-full1; tail -3 ~/align/wt3/full1.log'`
    — if active: report and end (do NOT re-run gates or relaunch).
 2. Done when log tail says `run done: ok=... abstain=...`.
-3. Pull: `rsync -a omarchy:align/wt3/{full-report.jsonl,words-aligner.jsonl,full1.log} state/evidence/WORD-TIMING-003/`
+3. Pull: `rsync -a bosgame:align/wt3/{full-report.jsonl,words-aligner.jsonl,full1.log} state/evidence/WORD-TIMING-003/`
    plus probe6-report.jsonl(+.contrast.json), probe5-report.jsonl (bug history).
 4. Coverage = lines in words-aligner.jsonl / 2,210 (must be >=85%).
 5. Merge: append aligner lines into languages/ja-JP/media/words.jsonl

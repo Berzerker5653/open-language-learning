@@ -1,8 +1,8 @@
 {
   "schema": "perf-app/1.0",
   "collected_utc": "2026-10-21T00:12:28Z",
-  "os": "Omarchy",
-  "kernel": "7.2.5-3-omarchy",
+  "os": "BOSGAME",
+  "kernel": "7.2.5-3-bosgame",
   "cpu": {
     "model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
     "threads": 32,

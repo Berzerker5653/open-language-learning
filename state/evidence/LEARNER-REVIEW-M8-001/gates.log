@@ -71,7 +71,7 @@ touched).
 
 ## ASR chain — QUEUED BEHIND M7 CHAIN (run 1 launch, verified)
 
-- Launch 2026-11-30 ~04:38 MST on omarchy `~/lts-qa/lts-m8/m8_run_full.sh`
+- Launch 2026-11-30 ~04:38 MST on bosgame `~/lts-qa/lts-m8/m8_run_full.sh`
   — launched via the REAL filename (M7 launch-trap lesson), `set -x` log
   live in run-full.log, wait-loop grepping M7 CHAIN_DONE every 300s.
   LAUNCH-TRAP CHECK performed: script identity + live loop output verified
@@ -79,7 +79,7 @@ touched).
 - Posture gates before launch: `CUDA_VISIBLE_DEVICES=''` exported in the
   script; qa-asr.py md5 gate vs repo HEAD PASS **both sides**
   (9b02b51c33bdcf0afedb3a929f30766f); media trees rsynced from HEAD;
-  tmp/jmdict/ synced alongside; judge = large-v3-turbo on omarchy CPU lane
+  tmp/jmdict/ synced alongside; judge = large-v3-turbo on bosgame CPU lane
   (whisper-gate.sh), never GPU, never GamingPC.
 - Queue plan: M7 chain CHAIN_DONE → pilot-20 gate → ru 1211 ids → ja 1552
   ids. ETA depends on the M7 ja chain (~1351 ids, measured ~280 rows/h).
@@ -101,11 +101,11 @@ touched).
 
 ## ASR served-audio gate (RUN 3, 2026-11-30)
 
-- Chain `omarchy ~/lts-qa/lts-m8/m8_run_full.sh` completed overnight behind
+- Chain `bosgame ~/lts-qa/lts-m8/m8_run_full.sh` completed overnight behind
   the M7 queue: markers PILOT_OK 20 -> RU_DONE 1211 -> JA_DONE 1552 ->
   CHAIN_DONE_M8 in run-full.log (row counts live-verified before collection;
   launch-trap recipe from M7 respected).
-- md5 gate: scripts/qa-asr.py == repo working tree == repo HEAD == omarchy
+- md5 gate: scripts/qa-asr.py == repo working tree == repo HEAD == bosgame
   copy = 9b02b51c33bdcf0afedb3a929f30766f. CUDA_VISIBLE_DEVICES='' lane
   (pure CPU, whisper-gate.sh).
 - Pilot gate: 20/20 passed, 0 mismatch/timeout/wav-missing/check-error.
@@ -116,6 +116,6 @@ touched).
   advisory-only per owner JA-audio policy). defect-ledger.md M8-D-026.
 - Artifacts collected to sim/: asr-ru.jsonl (md5 1996a03cfdafc948a3fd7bb4b3a56619),
   asr-ja.jsonl (md5 e333409e33414069f52b32c023b980f8), asr-ru-pilot.jsonl
-  (+ pilot/full/run logs). md5s match omarchy sources byte-for-byte.
+  (+ pilot/full/run logs). md5s match bosgame sources byte-for-byte.
 - Follow-ups: RU-ASR-REPAIR-001 comment with the two duration-suspect ids;
   native spot-review queue += школа/лес (rescued rows). No publish; no tag.

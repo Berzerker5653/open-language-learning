@@ -14,6 +14,6 @@ notes: "ai-drafted content-parity story (2026-10-12); graded reader, sentences r
 generation:
   method: ai-assisted
   tool: omp
-  model: lab-omarchy/qwen3.8-flash-next-iq3_s
+  model: lab-bosgame/qwen3.8-flash-next-iq3_s
   date: '2026-10-12'
   notes: "ai-drafted; human review required"

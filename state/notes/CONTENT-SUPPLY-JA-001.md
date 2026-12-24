@@ -47,7 +47,7 @@ Green gates on the tree WITHOUT audio: `cargo test -p lts-langpack` (all
 targets incl. japanese_seed_is_install_eligible), `tools/audit_learner_copy.py`
 (0 findings), `tools/qa_stories.py` (20 stories 0 FAIL).
 
-AUDIO BAKE IS RUNNING DETACHED on the omarchy bake box — systemd unit
+AUDIO BAKE IS RUNNING DETACHED on the bosgame bake box — systemd unit
 `lts-supja-bake`, workdir `/home/aih/LTS/supja` (pack copy synced from
 `a36acd44`, media excluded; ids = `ids.txt`, 425), driver
 `scripts/bake-repair-loop.sh <pack> japanese ids.txt 8` with
@@ -62,12 +62,12 @@ NOTE: this pack copy started from an EMPTY media manifest; its
 run (verified before merge — if other rows appear, filter by batch ids).
 
 ### MERGE RECIPE (run 3 — finish here; do NOT re-bake, do NOT re-author)
-1. Gate check: `ssh omarchy "bash -lc 'test -e ~/LTS/supja/CHAIN.done && tail -3 ~/LTS/supja/loop.log; for i in 1 2 3 4 5 6 7 8; do [ -f ~/LTS/supja/qa-r$i.jsonl ] && tail -1 ~/LTS/supja/qa-r$i.jsonl | head -c 200; done'"`.
+1. Gate check: `ssh bosgame "bash -lc 'test -e ~/LTS/supja/CHAIN.done && tail -3 ~/LTS/supja/loop.log; for i in 1 2 3 4 5 6 7 8; do [ -f ~/LTS/supja/qa-r$i.jsonl ] && tail -1 ~/LTS/supja/qa-r$i.jsonl | head -c 200; done'"`.
    If the loop exhausted 8 rounds with failures left, run one more round or
    treat the residuals per lts-pack-audio-qa (single-mora lex clips are the
    known failure class; a still-failing row ships text-only ONLY with a
    gates.log entry naming the id — never a manifest row without audio).
-2. Copy back: rsync `omarchy:/home/aih/LTS/supja/languages/ja-JP/media/`
+2. Copy back: rsync `bosgame:/home/aih/LTS/supja/languages/ja-JP/media/`
    (wavs + manifest.jsonl) into `languages/ja-JP/media/` WITHOUT deleting
    existing files; verify every batch id from `ja-batch-ids.txt` has both a
    wav and a manifest row whose sha256 matches the on-disk wav (python pass).
@@ -105,7 +105,7 @@ run (verified before merge — if other rows appear, filter by batch ids).
 
 DONE this run (do NOT redo):
 - Copy-back + sha verify: 425/425 batch wavs+manifest rows verified against
-  omarchy bake (script: state/evidence/CONTENT-SUPPLY-JA-001/merge_helper.py
+  bosgame bake (script: state/evidence/CONTENT-SUPPLY-JA-001/merge_helper.py
   step-4 logic; PITFALL hit: rsync of the bake media dir CLOBBERS the repo
   manifest with the bake's 425-row copy — merge = HEAD manifest + batch rows).
 - Full repo-side ASR pass on all 425 ids: 350 ok / 75 MISMATCH
@@ -134,7 +134,7 @@ DONE this run (do NOT redo):
   gates.log; do not massage it.
 
 IN FLIGHT (wake-cron will fire the card):
-- Audio repair: systemd unit `lts-supja-bestof3` on omarchy, workdir
+- Audio repair: systemd unit `lts-supja-bestof3` on bosgame, workdir
   /home/aih/LTS/supja, bake-bestof K=8 on the 75 failing ids
   (repair-ids.txt), output bestof-r3.jsonl (settled-row counter = progress;
   ~1.5 min/id worst case). The dead unit lts-supja-bestof2 died on a
@@ -145,7 +145,7 @@ IN FLIGHT (wake-cron will fire the card):
   `lts-supja-merge` unblocks + lets the next run do the merge.
 
 RUN 5 = finish here:
-1. Wait check: `ssh omarchy "systemctl --user is-active lts-supja-bestof3"`
+1. Wait check: `ssh bosgame "systemctl --user is-active lts-supja-bestof3"`
    must NOT be active; `wc -l ~/LTS/supja/bestof-r3.jsonl` should be ~75.
 2. Run `python3 state/evidence/CONTENT-SUPPLY-JA-001/merge_helper.py`
    (idempotent: fetches verdicts, copies winner wavs, swaps manifest rows,

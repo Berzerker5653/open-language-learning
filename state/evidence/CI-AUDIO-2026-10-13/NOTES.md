@@ -1,7 +1,7 @@
 # CI-AUDIO 2026-10-13 — restore pack audio into a fresh clone
 
 Delegated job (remote snapshot workspace, execution host: OMP controller
-`linux 7.2.5-3-omarchy`, x64). Goal: a reproducible path for CI and new
+`linux 7.2.5-3-bosgame`, x64). Goal: a reproducible path for CI and new
 contributors to restore the gitignored `languages/*/media/*.wav` from the
 published pack archives so `cargo test --workspace` and
 `scripts/smoke-desktop.sh` pass on a fresh checkout.

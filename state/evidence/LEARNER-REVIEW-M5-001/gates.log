@@ -3,7 +3,7 @@
 Controller-run review card (no product code; ledger/notes/evidence only).
 Board t_851b43f5. RUN 1 (iteration-cap death 80/80) banked the walk + pass-1
 evidence (commits f04691aa + af3a9b1d). RUN 2 banked pass-2/pass-3
-(e3e7a13d + a103304f) and launched the omarchy ASR chain. RUN 3 (this) merges
+(e3e7a13d + a103304f) and launched the bosgame ASR chain. RUN 3 (this) merges
 ASR and ships the ledger/ceremony. All gates are review-tooling gates — no lane
 gates apply (zero product-code files touched).
 
@@ -76,9 +76,9 @@ gates apply (zero product-code files touched).
   26 ja unique units max-run 1; drill RU ceiling 30 persists / JA 12; path
   823/158 + 819/561 static; practice 1200/1197 opens.
 
-## ASR subset (omarchy ~/lts-qa/lts-m5, large-v3-turbo judge, CUDA_VISIBLE_DEVICES='')
+## ASR subset (bosgame ~/lts-qa/lts-m5, large-v3-turbo judge, CUDA_VISIBLE_DEVICES='')
 
-- md5 GATE: `scripts/qa-asr.py` on omarchy == repo HEAD before any run
+- md5 GATE: `scripts/qa-asr.py` on bosgame == repo HEAD before any run
   (9b02b51c-era check, re-checked at repo 9b02b51c/HEAD 2026-11-29); pykakasi
   verified in ~/lts-qa/.venv.
 - PILOT: 20/20 ru pilot rows landed and passed (`asr-ru-pilot.jsonl`, 2026-11-29
@@ -86,7 +86,7 @@ gates apply (zero product-code files touched).
 - FULL CHAIN (launched ~16:47 local, DONE 2026-11-29 ~19:15 local): ru **1008/1008
   rows: 1005 ok / 3 flagged**; ja **916/916 rows: 838 ok / 78 flagged** (837 + 1
   re-check GREEN after syncing the missing `tmp/jmdict/jmdict-eng-3.6.2.json`
-  sidecar to the omarchy lane — tooling artifact, not audio). Final jsonls
+  sidecar to the bosgame lane — tooling artifact, not audio). Final jsonls
   merged here (`asr-ru.jsonl` sha256 8c5bf12c…, `asr-ja.jsonl` sha256 dd3dc18f…,
   retry row spliced in). Flag classification in ledger M5-D-019: all advisory
   classes, 0 confirmed audio↔transcript defects. Both legs exited with the known

@@ -117,7 +117,7 @@ DONE this run (committed in this commit unless marked IN FLIGHT):
   squatting at 27 is the open question for R-16.
   R-6/R-10: **21/3590 = 0.6%** (M8 1.1%, M7 0.8%, M6 0.9% — 4th
   quantification, lowest yet; owner ruling STILL pending).
-- ASR chain QUEUED on omarchy ~/lts-qa/lts-m9/m9_run_full.sh (waits
+- ASR chain QUEUED on bosgame ~/lts-qa/lts-m9/m9_run_full.sh (waits
   CHAIN_DONE_M8 then ids present; pilot-20 -> ru 1183 -> ja 1684; md5 gate
   baked: scripts.md5=9b02b51c33bdcf0afedb3a929f30766f == repo HEAD, verified
   both sides this run; media trees + tmp/jmdict rsynced; CUDA_VISIBLE_DEVICES

@@ -6,7 +6,7 @@ the tailnet already in place, record URLs used (redacted), no secrets in docs.
 ## Setup
 
 - Desktop side: GamingPC (`gamingpc`), tailscale 1.x on /usr/sbin/tailscale.
-  Tailnet devices per `tailscale status`: gamingpc (linux), omarchy (linux,
+  Tailnet devices per `tailscale status`: gamingpc (linux), bosgame (linux,
   active), cachyos-x8664, hunters-s24-ultra (android — **offline at dry-run
   time**), laptop (offline 18d).
 - Stand-in for serve mode: `python3 -m http.server 8788` in a scratch dir
@@ -16,11 +16,11 @@ the tailnet already in place, record URLs used (redacted), no secrets in docs.
 - `sudo tailscale serve --bg --https=443 8788` → serve config active
   (serve config requires root; turned off and verified at the end).
 
-## Probes from the second device (omarchy, active tailnet peer)
+## Probes from the second device (bosgame, active tailnet peer)
 
 | path in the guide | URL used (redacted) | result |
 | --- | --- | --- |
-| ts.net HTTPS (step 5) | `https://gamingpc.taila…d.ts.net/` | 200, exact body match (`curl` from omarchy) |
+| ts.net HTTPS (step 5) | `https://gamingpc.taila…d.ts.net/` | 200, exact body match (`curl` from bosgame) |
 | tailnet IP (sanity) | `http://100.77.9.119:8788/` | 200 |
 | MagicDNS (sanity) | `http://gamingpc:8788/` | 200 (machine has a resolved/NetworkManager health warning — MagicDNS still worked) |
 | LAN fallback | `http://192.168.4.69:8788/` | **000 blocked** (UFW active, default deny; ping OK) |
@@ -43,6 +43,6 @@ the tailnet already in place, record URLs used (redacted), no secrets in docs.
 
 hunters-s24-ultra is enrolled in the tailnet (android, seen 5h prior), proving
 the guide's phone-join steps produce a real device row; it was offline during
-the dry run, so the fetch leg ran from omarchy. This is the one leg a human
+the dry run, so the fetch leg ran from bosgame. This is the one leg a human
 should redo on the physical phone (release-day owner pass), and the guide's
 "verified" section says so in plain words.

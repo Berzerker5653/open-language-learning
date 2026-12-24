@@ -11,9 +11,9 @@ P2 from LEARNER-REVIEW-M6-001 M6-D-014. Contract: `state/notes/RU-ASR-REPAIR-001
 
 ## Rung 1 — bake-bestof K=8 on the pack narrator (ono_anna, qwen3-tts)
 
-Ran on omarchy (`~/lts-qa/ru-asr-repair-001`, current scripts md5-matched to repo).
+Ran on bosgame (`~/lts-qa/ru-asr-repair-001`, current scripts md5-matched to repo).
 Infra incident: bake-bestof's in-process grade spawned `whisper-cli` without
-`LD_LIBRARY_PATH` (omarchy build links `libwhisper.so.1` outside the loader path), so
+`LD_LIBRARY_PATH` (bosgame build links `libwhisper.so.1` outside the loader path), so
 every take graded `heard=""` at ratio 0.0 and p20/p21 were falsely certified exhausted
 (`bestof-ru001.jsonl`). **The take WAVs themselves are valid renders** — the failure is
 grading, not audio. Takes were NOT re-rendered; they were re-scored offline with the
@@ -47,7 +47,7 @@ heard). **Action: keep original, no re-bake.** (Same precedent class as весь
 Winners applied to the pack per manifest schema law (sha256/bytes/sample_rate/
 channels/seconds regenerated from disk truth; synthesizer block unchanged —
 qwen3-tts/ono_anna, no extra keys; best-of-K provenance folded into top-level `notes`).
-Re-gated with production `qa-asr.py --ids` on omarchy: **checked=3 passed=3,
+Re-gated with production `qa-asr.py --ids` on bosgame: **checked=3 passed=3,
 0 MISMATCH** (`final-gate.jsonl`). Sync to repo: scp wavs → local sha256 verify vs lane
 rows → manifest rows replaced in place preserving order (5032 rows). On-disk verification
 grep in `gates.log`. Pack version bumped 0.5.4 → 0.5.5 (manifest.yaml only;

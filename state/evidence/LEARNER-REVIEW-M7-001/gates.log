@@ -89,16 +89,16 @@ apply (zero product-code files touched).
 
 ## ASR chain — COMPLETION + COLLECTION (run 4, 2026-11-30)
 
-- CHAIN_DONE verified live on omarchy (`RU_DONE 1167`, `JA_DONE 1351`,
+- CHAIN_DONE verified live on bosgame (`RU_DONE 1167`, `JA_DONE 1351`,
   `CHAIN_DONE` in run-full.log). Row counts exact vs id lists (ru 1167,
   ja 1351), 0 check-error rows both legs.
-- Collected with sha256 verification both sides (omarchy == local, all
+- Collected with sha256 verification both sides (bosgame == local, all
   byte-identical): asr-ru.jsonl `fa9362537b003b244ac7c2c83ebee16b3d2a748589
   5a020c664a8776c4ef8d91`, asr-ja.jsonl `57801eb226ee7f081fd87da97b3129dec6
   04e86f85b29701ac380336fc59c392`, asr-ru-pilot.jsonl `9ef367addec46d1e2251
   c9e2782918a9a5fa154399a09648d7ad5b25d9d61357` (+ asr-ru/full logs).
 - md5 gate RE-VERIFIED at collection: qa-asr.py `9b02b51c33bdcf0afedb3a929f
-  30766f` repo == omarchy (unchanged since run 3 launch).
+  30766f` repo == bosgame (unchanged since run 3 launch).
 - DOUBLE AUDIT (ru 6 flags -> asr-ru-recheck.jsonl sha256 `cd26126c74a6a50
   582fc5af8b5b51a663b0aef7b9ef635b4b7d287e50e3c4ddb`, same production cmd
   shape, CUDA_VISIBLE_DEVICES='', 6/6 landed): ALL SIX STABLE — ratios
@@ -106,7 +106,7 @@ apply (zero product-code files touched).
   deterministic-recompute (4.32/5.20 s) => not whisper jitter. (qa-asr.py
   summary-print KeyError:'ratio' crash on duration rows is the known
   reporting artifact; per-row jsonl fsynced and complete.)
-- PRE-REPAIR BYTE-IDENTITY PROOF (why p18/p20/p21 re-appear): omarchy
+- PRE-REPAIR BYTE-IDENTITY PROOF (why p18/p20/p21 re-appear): bosgame
   snapshot `ru-RU/media/{ru.sent.cp.p18,ru.sent.cp.p20,ru.sent.cp.p21}.wav`
   sha256 = `da342e98432126e1c609fccdfa1e342a26f53ebe6b7d9e0e527518fa437d610
   8` / `72ce9a5918c8039eeca425badf8f69e3c485d19f08ecef221ea51aa7d7c17dd6` /

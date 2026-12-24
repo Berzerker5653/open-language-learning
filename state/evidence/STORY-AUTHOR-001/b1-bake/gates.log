@@ -28,7 +28,7 @@ LANE CONTENT
       continuation lines glued words together ("сиденьезима",
       "рассказатьрассказывать") so those words silently failed to skip.
 
-2. Bake on omarchy, fresh isolated dir ~/LTS/b1b (fresh ids/log names per the
+2. Bake on bosgame, fresh isolated dir ~/LTS/b1b (fresh ids/log names per the
    A2 ENV-triage rules), launcher script, LANG='russian':
    scripts/bake-repair-loop.sh /home/aih/LTS/languages/ru-RU russian b1ids.txt 4
    - round 1: generated=35 refused=0 (narrator guard active),
@@ -41,7 +41,7 @@ LANE CONTENT
      threshold), not a pronunciation mismatch.
    - single forced re-bake of that id + both gates re-run with fresh names:
      qa-segments 0 FLAG, ASR checked=1 passed=1. 35/35 certified clean.
-   - manifest on omarchy reached 4945 rows (4910 + 35).
+   - manifest on bosgame reached 4945 rows (4910 + 35).
 
 3. Copy-back to GamingPC: 35 manifest rows appended, 35 wavs rsynced,
    per-row byte verification: verified=35 bad=0 missing=0
@@ -53,7 +53,7 @@ LANE CONTENT
 
 5. cargo test -p lts-langpack: every test binary ok, 0 failed.
 
-NOT TOUCHED: 9 pre-existing omarchy manifest rows with sha drift vs the repo
+NOT TOUCHED: 9 pre-existing bosgame manifest rows with sha drift vs the repo
 (narration2/style/study ids) — deliberately not copied back; the bake only
 touched --only ids.
 
