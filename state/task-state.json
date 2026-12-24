@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "REVIEW-REPROV-BOSGAME-ASR-LANE-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6260,11 +6260,16 @@
       ]
     },
     "REVIEW-REPROV-BOSGAME-ASR-LANE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "board t_46ad2506. Review pairing of REPROV-BOSGAME-ASR-LANE-001 (lane board t_3c154775; ceremony 5dc1e902, runbook e55b92ab, evidence 623d3b1e, close b18eba68). Reviewer runs the read-only arm + ledger sweep only; defects spawn FIX cards.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-23 reviewer run (board t_46ad2506): AXIS A REJECT + AXIS B PASS on REPROV-BOSGAME-ASR-LANE-001 (lane board t_3c154775; ceremony 5dc1e902, runbook e55b92ab, evidence 623d3b1e, close b18eba68). AXIS A: falsified dead-lane premise PROVEN re-derived (sibling DONE note 2026-12-14; measure artifacts named with values; qa-asr md5 97effccf==HEAD, jmdict a1a8261c, GamingPC-side turbo sha256 exact) BUT the runbook's advertised MC safety gate is --check-only: DEFECT-1 P1 --smoke arm zero gate before remote whisper compute (:137-163,:169), DEFECT-2 P1 --provision does ~GB of remote writes before any check (:87-135,:168), DEFECT-3 P2 --check presence-not-md5 of the lane gate vs header fail-closed claim (:81 vs :40-42), DEFECT-4 P2 --provision has no venv/pinned-freeze code despite notes:73-74 + SIM claim. Filed FIX-ASR-LANE-RUNBOOK-MCGATE-001 (t_5baf14d6) + FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001 (t_7b4dfc42). AXIS B PASS: commit separation, zero foreign ledger lines, paths+pairing resolve, SIM entry exactly one, header documentation, bash -n + validate_handoff green (shellcheck absent, OBS). OBS-1 gates.log/notes 12-PASS tally wrong - banked log and reviewer re-run both 11 PASS + 1 WARN. Reviewer re-ran the read-only arm RC=0 byte-identical to the banked log; fixed nothing; live tree never mutated. Closeout: ceremony 26808566, evidence 869bc3e5.",
+      "evidence": [
+        "state/evidence/REVIEW-REPROV-BOSGAME-ASR-LANE-001/verdicts.md",
+        "state/evidence/REVIEW-REPROV-BOSGAME-ASR-LANE-001/verify.log",
+        "state/evidence/REVIEW-REPROV-BOSGAME-ASR-LANE-001/review-record.jsonl",
+        "state/notes/REVIEW-REPROV-BOSGAME-ASR-LANE-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
