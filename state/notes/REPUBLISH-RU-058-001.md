@@ -51,3 +51,11 @@ the catalog pin goes live (playbook: bake -> publish -> restore):
 - Archive: `dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk` (durable main-tree copy; scratch prunes 24h).
 - Pin: `state/evidence/REPUBLISH-RU-058-001/repin-catalog.py` (line-surgical, 4-field, 4-line).
 - HARD STOPS honored: no lexicon content touched, no publish, no other pins (ja untouched).
+
+## RUN 1 CLOSED FOR THE DAY (2026-12-23, board block needs_input O-05)
+Pushed (pre-chain, no publish surface): b3424964 ceremony, ba065424 verify-only evidence.
+HELD local chain (rev-list 3): 6b2af2c8 bump -> 511f3eff RC evidence -> 1762d9eb catalog pin.
+Archive: dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk  347596761 B
+  sha256 5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674
+Grant-time publish sequence = the section above; run step 1 first (freeze re-check).
+The 0.5.7 rollback release stays untouched; ja entry byte-identical in the pin.

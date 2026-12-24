@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-23",
-  "active_task": "REPUBLISH-RU-058-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6234,10 +6234,18 @@
       ]
     },
     "REPUBLISH-RU-058-001": {
-      "status": "in_progress",
-      "attempts": 0,
+      "status": "blocked",
+      "attempts": 1,
       "updated": "2026-12-23",
-      "notes": "filed 2026-12-23 by FIX-CI-LEG-RED-A35A50A1-001. The published org.openlanguage.ru-ru.reference 0.5.7 archive was cut 2026-12-17T04:27:29Z; supply batch 5 + est split (23020cef, f53a0903, 2026-12-22) added ~176 manifest rows whose wavs the archive physically lacks, so scripts/fetch-pack-audio.sh fails its copy step for those ids once CI stops being poisoned by the stale tree cache (root fixed in FIX-CI-LEG-RED-A35A50A1-001). Republish 0.5.8 - build + pins are agent-doable; the release upload and catalog pin swap are owner gate O-05 (board-comment grant), mirroring the RU-0.5.7-PUBLISH precedent. RUN 1 (2026-12-23, board t_71b43f60 dispatch of canonical t_6122ef3b): in_progress — verify-only GREEN (6088/6088 rows on disk), RC 0.5.8 battery + manifest bump + catalog pin running as HELD LOCAL commits under owner gate O-05; state/notes/REPUBLISH-RU-058-001.md carries the grant-time publish sequence."
+      "notes": "filed 2026-12-23 by FIX-CI-LEG-RED-A35A50A1-001. The published org.openlanguage.ru-ru.reference 0.5.7 archive was cut 2026-12-17T04:27:29Z; supply batch 5 + est split (23020cef, f53a0903, 2026-12-22) added ~176 manifest rows whose wavs the archive physically lacks, so scripts/fetch-pack-audio.sh fails its copy step for those ids once CI stops being poisoned by the stale tree cache (root fixed in FIX-CI-LEG-RED-A35A50A1-001). Republish 0.5.8 - build + pins are agent-doable; the release upload and catalog pin swap are owner gate O-05 (board-comment grant), mirroring the RU-0.5.7-PUBLISH precedent. RUN 1 (2026-12-23, board t_71b43f60 dispatch of canonical t_6122ef3b): in_progress — verify-only GREEN (6088/6088 rows on disk), RC 0.5.8 battery + manifest bump + catalog pin running as HELD LOCAL commits under owner gate O-05; state/notes/REPUBLISH-RU-058-001.md carries the grant-time publish sequence.",
+      "last_error": "owner gate O-05: release upload + catalog pin push need an explicit grant comment on board t_6122ef3b (mirror RU-0.5.7-PUBLISH). RUN 1 (2026-12-23) shipped everything up to the upload: verify-only green (6088/6088), RC 0.5.8 battery green (dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk 347596761 B sha256 5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674), fetch-pack-audio proof green against the new archive; held local chain bump 6b2af2c8 + evidence 511f3eff + pin 1762d9eb (do not push the pin before the release asset exists). Resume = state/notes/REPUBLISH-RU-058-001.md publish sequence.",
+      "evidence": [
+        "state/evidence/REPUBLISH-RU-058-001/gates.log",
+        "state/evidence/REPUBLISH-RU-058-001/verify-only-manifest.log",
+        "state/evidence/RC-0.5.8-2026-12-23/SUMMARY.txt",
+        "state/evidence/RC-0.5.8-2026-12-23/install-gate-proof.txt",
+        "state/evidence/RC-0.5.8-2026-12-23/spotchecks-corrected.txt"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
