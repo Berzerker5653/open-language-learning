@@ -6727,6 +6727,24 @@ tasks:
   - "two end-to-end smoke runs through the live gate show ok-ratio rows with CHECK-ERROR=0 TIMEOUT=0 WAV-MISSING=0"
   - "scripts/provision-asr-lane-bosgame.sh committed as the mechanical --check/--provision/--smoke runbook and self-verified green against the live lane"
 
+- id: REVIEW-REPROV-BOSGAME-ASR-LANE-001
+  milestone: M12
+  priority: P1
+  title: two-axis Pocock review of the BOSGAME ASR-lane re-provision card (REPROV-BOSGAME-ASR-LANE-001, runbook e55b92ab) - falsified-dead-lane premise re-derivation plus runbook safety-gate audit; second item on the recorded review-debt queue
+  read_first:
+  - state/notes/REPROV-BOSGAME-ASR-LANE-001.md
+  - state/evidence/REPROV-BOSGAME-ASR-LANE-001/gates.log
+  - state/evidence/REPROV-BOSGAME-ASR-LANE-001/bosgame-measure-2026-12-22.txt
+  - scripts/provision-asr-lane-bosgame.sh
+  - state/notes/REVIEW-REPROV-BOSGAME-ASR-LANE-001.md
+  dependencies: []
+  acceptance:
+  - "axis A: falsified-premise claim re-derived from banked evidence (measure-file artifacts named with values; venv/build/wrapper/model-sha/gate-md5 pins re-verified locally where the no-worker-touch rule allows) and the sibling rebuild provenance checked; the runbook read in full with the MC-gate enforcement path per arm NAMED IN CODE - any remote-compute-with-gate-unmet path is a P1 defect; out-of-scope and omission sweeps over the three lane commits; falsified premise recorded in task-state notes, not only prose"
+  - "axis B: AGENTS/CODING_STANDARDS sweep, code-vs-ledger commit separation, task-state evidence paths and ROADMAP read_first entries existing files, optional_tasks pairing by yaml.safe_load, foreign-line adjudication on the lane ledger diffs, SIM entry exactly one with the six fields, script documented (header or docs)"
+  - "reviewer re-runs the read-only arm bash scripts/provision-asr-lane-bosgame.sh --check at HEAD and reconciles line-for-line against the banked runbook-check.log; full un-piped output banked to verify.log; no --provision and nothing that touches the worker"
+  - "verdicts.md names AXIS A and AXIS B PASS/REJECT with reasons; found defects filed as FIX cards with measured repro, never fixed in-card"
+  required_for_desktop_1_0: false
+
 - id: ADJUDIC-LEXEME-SIBLINGS-24-001
   milestone: M12
   priority: P3
@@ -7046,6 +7064,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-REPROV-BOSGAME-ASR-LANE-001
   - DIAG-UX-MIC-SKIP-STALL-001
   - FIX-UX-KANJI-PHANTOM-READY-001
   - FIX-RU-CORE-LEXEME-SUPPLY-002
