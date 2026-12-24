@@ -7201,12 +7201,30 @@ tasks:
   - "the ?? raw-id fallback is verified pinned as fallback and not as the primary path, and the four sibling mapped render sites plus alignerLine are proven byte-untouched base to tip"
   - "AXIS B: card-first ordering from board and git epochs, code/ledger commit separation, all 9 task-state evidence paths exist as written, the re-pin proven from the code commit's deleted-assertion set with zero it() blocks lost, no git add -A sweep, no foreign ledger lines swallowed in either lane ledger commit, validator exit 0 at the review tree"
   - "verdicts land in state/evidence/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001/ as verdicts.md + verify.log + review-record.jsonl plus raw probe and scanner logs; found defects spawn FIX cards with measured repro - this review lane fixes zero product code"
+- id: FIX-UX-SPEECH-PICKER-OPTION-ID-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "The global Active speech model select renders the raw wire id as the option TEXT - map through SPEECH_MODEL_LABELS like its five siblings (DEFECT-1 of review REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001)"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-UX-SPEECH-PICKER-OPTION-ID-001.md
+  - state/evidence/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001/verdicts.md
+  - apps/desktop/src/settings.tsx
+  - apps/desktop/src/settings.test.tsx
+  acceptance:
+  - "the card premise re-measured at the working base - the global picker's option text confirmed to render the raw id while all five sibling sites render the mapped label, and the option value attributes stay plumbing with the raw id"
+  - "the global picker option text renders the mapped label via SPEECH_MODEL_LABELS[m.id] ?? m.id (single source of truth, ?? raw-id doctrine kept for unknown ids), with the version and license tokens decided in the notes contract before code and riding after the label in the sibling-consistent order"
+  - "coverage added in the code commit - a pin asserting the mapped label in the option text and a scoped raw-id absence over the option texts (the id legitimately stays in the value attribute), zero coverage deleted or weakened"
+  - "lane-tier FE gates green with full un-piped logs banked into state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/gates.log - npx tsc --noEmit, full npx vitest run in apps/desktop, eslint --max-warnings 0 and prettier --check on the touched files, python3 tools/audit_learner_copy.py, python3 tools/validate_handoff.py --require-explicit-ledger-records"
+  - "the ledger closes - task-state done entry naming existing evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
 
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-UX-SPEECH-PICKER-OPTION-ID-001
   - REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001
   - REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001
   - REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001
