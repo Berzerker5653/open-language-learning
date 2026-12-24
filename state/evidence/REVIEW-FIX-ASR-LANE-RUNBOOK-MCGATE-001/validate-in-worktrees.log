@@ -1,0 +1,26 @@
+python3 tools/validate_handoff.py --require-explicit-ledger-records in detached scratch worktrees
+at the shipped tree 03133af5 and at the review-tree ancestor 398e5f00. Counts are lower than the
+live-tree runs because a fresh worktree carries only tracked data files (the validator rglobs
+schemas/ languages/ examples/ tasks/ state/ and the live checkout holds untracked lane artifacts).
+
+===== VALIDATOR at 03133af5 (/home/hunter/.hermes/cache/scratch/mcgate-review/wt-03133af5) =====
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7826 data files checked)
+VALIDATOR_RC=0 tree=wt-03133af5
+===== VALIDATOR at 398e5f00 (/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head) =====
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7828 data files checked)
+VALIDATOR_RC=0 tree=wt-head
+VALIDATOR_BATTERY_DONE

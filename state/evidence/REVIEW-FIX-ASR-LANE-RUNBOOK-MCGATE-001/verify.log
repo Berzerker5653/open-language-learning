@@ -1,0 +1,337 @@
+
+==============================================================================
+HEADER
+==============================================================================
+REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001 - reviewer battery transcript (consolidated)
+Reviewed: FIX-ASR-LANE-RUNBOOK-MCGATE-001 (board t_5baf14d6; ceremony 03433fe5, code 25580269,
+  evidence 8d8da13b, ledger close 85c0f69a, validator append 03133af5). Artifact under review:
+  scripts/provision-asr-lane-bosgame.sh @25580269 = sha256 32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882
+Reviewer: fresh-context two-axis review (board t_7a40f4c1), 2026-12-24, GamingPC.
+Safety: every execution below was read-only for the repo and NEVER contacted bosgame/the TV worker;
+  the harness + probe legs ran inside `unshare -rn` (zero network capability) with PATH prefixed by
+  the lane's committed stub-bin and ASR_LANE_BOX=stub.invalid. Reviewer fixed nothing.
+Worktrees: scratch detached worktrees at 03133af5 (x2), 398e5f00; removed and pruned at close.
+
+SECTION INDEX
+ 1. artifact identity + blob shas
+ 2. dispatch-order static proof (P4/P4b)
+ 3. harness re-run at the shipped tree (23/23)
+ 4. reviewer probes: unreachable fail-closed, --check non-target A/B, sync guard, modes (P1/P2/P5/P6)
+ 5. corrected probe leg: pgrep-missing measurement + static proof (P3/P4)
+ 6. tip regression + reproducibility legs (RUN A / RUN B / bare worktree)
+ 7. validator runs
+
+
+==============================================================================
+1. ARTIFACT IDENTITY
+==============================================================================
+$ git show 25580269:scripts/provision-asr-lane-bosgame.sh | sha256sum
+32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882  <-
+$ sha256sum state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/harness/pre-fix-script.sh
+32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882  (the sibling card pins the same blob)
+$ git rev-parse 25580269:scripts/provision-asr-lane-bosgame.sh 25580269^:scripts/provision-asr-lane-bosgame.sh
+c1e410a0f5c7f5f18af96130cc5ab3cead737041   (fixed)
+d12ed83caba43f32d31918f1c539ac4d6d2fafc4   (pre-fix)
+$ git show 25580269^:scripts/provision-asr-lane-bosgame.sh | sha256sum
+2396605870dc731c351d6281f661bf9038fd5c3cc245ef439d33f94aa67c09cf  == gates.log [5] pre-fix artifact
+$ git show 398e5f00:scripts/provision-asr-lane-bosgame.sh | sha256sum
+a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce  (tip, post-sibling; NOT the reviewed artifact)
+$ # mc_gate() body extracted from all three revisions
+mc_gate sha256 a3a3332a6b04f52d... at 25580269, 03133af5, 398e5f00  -> byte-identical
+
+
+==============================================================================
+2. DISPATCH-ORDER STATIC PROOF (see section 5 for the raw leg)
+==============================================================================
+see 'CORRECTED PROBE LEG' below: P4 reports function ranges, an empty top-level box-touch set,
+mc_gate at offset 0 in both worker arms, and exactly one box command inside mc_gate().
+
+
+==============================================================================
+3. HARNESS RE-RUN AT THE SHIPPED TREE 03133af5  [source file: harness-reviewer-rerun-03133af5.log]
+==============================================================================
+REVIEWER re-run of the lane's committed negative-control harness at the shipped MCGATE tree 03133af5
+tree: detached worktree @03133af5 | ASR_LANE_BOX=stub.invalid | PATH prefixed by the lane stub-bin
+envelope: unshare -rn (no network namespace) | PREFIX_SCRIPT=2396605870dc731c... (defect blob from git 25580269^)
+note: the four manifest-picked ru-RU clips were hardlinked into the worktree (see OBS-4)
+
+/usr/sbin/ssh
+/usr/sbin/rsync
+stub-PATH active: ssh=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-03133af5/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh rsync=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-03133af5/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+script under test: scripts/provision-asr-lane-bosgame.sh
+sha256: 32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882  scripts/provision-asr-lane-bosgame.sh
+== ARTIFACT IDENTITY GUARDS ==
+  CLAIM OK: script-under-test contains mc_gate() (fixed artifact)
+pre-fix blob supplied: /home/hunter/.hermes/cache/scratch/mcgate-review/prefix-script.sh (sha256 2396605870dc731c351d6281f661bf9038fd5c3cc245ef439d33f94aa67c09cf)
+== PRE-FIX NON-VACUITY (defect present) ==
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 2 work ssh/rsync attempts logged (rc=9)
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 12 work ssh/rsync attempts logged (rc=1)
+== FIXED: gate-block arms ==
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+== FIXED: free-state complements (gate passes; not a permanent deny) ==
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=12) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+== VERDICT ==
+NEGATIVE-CONTROL HARNESS: ALL CLAIMS HOLD
+HARNESS_RC=0
+
+
+==============================================================================
+4. REVIEWER PROBES (first invocation; P3/P4 reviewer-side bugs visible here)  [source file: reviewer-probes.log]
+==============================================================================
+REVIEWER-PROBE battery, first invocation (P1 unreachable fail-closed, P2 --check non-target A/B,
+P3 probe failure-mode, P4 dispatch-order, P5 independent sync guard, P6 harness file modes).
+Run inside unshare -rn. P3 and P4 record REVIEWER-side script bugs (self-reported, fixed and
+re-banked in reviewer-probes2.log): env -i lacked bash on PATH (rc=127), and a python min()
+type error. Everything after them is the honest first-run output.
+
+== P1 FAIL-CLOSED ON UNREACHABLE BOX (not covered by the banked harness) ==
+  P1 CLAIM OK: --smoke exits non-zero on transport failure (rc=1)
+  P1 CLAIM OK: --smoke logged ZERO work ssh/rsync attempts (gate=1 work=0)
+  P1 CLAIM OK: --smoke prints the fail-closed abort line
+  P1 CLAIM OK: --provision exits non-zero on transport failure (rc=1)
+  P1 CLAIM OK: --provision logged ZERO work ssh/rsync attempts (gate=1 work=0)
+  P1 CLAIM OK: --provision prints the fail-closed abort line
+  P1 CONTROL: same arms with state=free must still reach work (prove P1 is not vacuous):
+  P1 CONTROL OK: --smoke free-state logs 2 work attempts
+  P1 CONTROL OK: --provision free-state logs 12 work attempts
+== P2 NON-TARGET PATH A/B: --check dispatch unchanged (pre-fix blob vs fixed) ==
+  --check[prefix] rc=9 gate=0 work=1
+  --check[fixed] rc=9 gate=0 work=1
+  P2 CLAIM OK: --check arm behavior byte-identical pre-fix vs fixed (rc, local output, stub ledger)
+  P2 CLAIM OK: remote_check body differs from pre-fix ONLY by comment lines
+== P3 PROBE FALSE-PASS MEASUREMENT: gate probe with pgrep unavailable (local, no box) ==
+  P3 probe exit=127 output:
+    | env: ‘bash’: No such file or directory
+== P4 DISPATCH-ORDER STATIC PROOF (mc_gate precedes every worker-touching function) ==
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+TypeError: '<' not supported between instances of 'int' and 'list'
+== P5 GATE-SYNC GUARD, reviewer re-derivation (different algorithm: AST-free line compare) ==
+  SYNC-OK gate=1 check=1  occ=\$\(cat "\$HOME/mc-occupied"
+  SYNC-OK gate=1 check=1  \[ -n "\$occ" \] && \[ "\$occ" != 0 \]
+  SYNC-OK gate=1 check=1  systemctl --user is-active --quiet mc-guard\.timer
+  SYNC-OK gate=1 check=1  pgrep -f 'minecraft' >/dev/null 2>&1
+  SYNC-OK gate=1 check=1  MC busy: mc-occupied=\$occ - NO compute allowed
+  SYNC-OK gate=1 check=1  mc-occupied free \(empty/0\)
+  SYNC-OK gate=1 check=1  WARN: mc-guard\.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+  SYNC-OK gate=1 check=1  live minecraft process - NO compute allowed
+  reviewer sync guard: 8/8 SYNC-OK
+== P6 harness/stub executability as committed ==
+100755 state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/run-negative-control.sh
+100755 state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+100755 state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh
+
+
+==============================================================================
+5. CORRECTED PROBE LEG (P3 pgrep-missing + P4/P4b static proof)  [source file: reviewer-probes2.log]
+==============================================================================
+REVIEWER-PROBE battery, corrected invocation (P3 probe-tool-missing measurement + P4/P4b static
+dispatch-order proof). Run inside unshare -rn.
+
+== P3 GATE-PROBE FALSE-PASS MEASUREMENT: pgrep unavailable on the far side (local only) ==
+  probe body lines: 7
+  farm contents: cat  (pgrep deliberately absent)
+  P3 probe exit=0 output:
+    | PASS: mc-occupied free (empty/0)
+    | WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+    | PASS: no minecraft process
+  P3 MEASURED: with pgrep unavailable the probe prints 'PASS: no minecraft process' and exits 0
+  P3 => the live-process check fails OPEN when its probe tool is missing (OBS: hardening; procps/pgrep ships on Arch, real box unaffected)
+  P3 CONTROL (normal PATH, free box): exit=0 lines: 3 -> PASS: mc-occupied free (empty/0);WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate;PASS: no minecraft process;
+== P4 DISPATCH-ORDER STATIC PROOF ==
+  P4 function line-ranges: {'mc_gate': (70, 101), 'remote_check': (103, 126), 'provision': (128, 176), 'smoke': (178, 205)}
+  P4 top-level ssh/rsync lines before the dispatch: []
+  P4 CLAIM OK: no worker-touching command executes at top level (dispatch at line 207)
+  P4 CLAIM OK: --provision dispatch line 211: mc_gate && provision && remote_check (mc_gate at offset 0, first work token at 11)
+  P4 CLAIM OK: --smoke dispatch line 212: mc_gate && smoke (mc_gate at offset 0, first work token at 11)
+== P4b mc_gate body ordering: probe precedes any decision ==
+  mc_gate box-touching lines: [(16, 'if ssh "$BOX" bash -s <<\'GATE_EOF\'')]
+  P4b CLAIM OK: mc_gate issues exactly one box command, the stdin-heredoc probe
+
+
+==============================================================================
+6a. TIP 398e5f00 RUNS (no-PREFIX reproducibility + full regression)  [source file: tip-harness-reviewer-rerun.log]
+==============================================================================
+REVIEWER re-runs of the same committed harness at the CURRENT tip 398e5f00 (regression: MCGATE
+invariants after the sibling COMPLETENESS change) plus the no-PREFIX_SCRIPT reproducibility leg.
+Both inside unshare -rn.
+
+### RUN A: tip 398e5f00, NO PREFIX_SCRIPT (measures OBS-3: the non-vacuity leg self-skips post-merge)
+stub-PATH active: ssh=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh rsync=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+script under test: scripts/provision-asr-lane-bosgame.sh
+sha256: a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce  scripts/provision-asr-lane-bosgame.sh
+== ARTIFACT IDENTITY GUARDS ==
+  CLAIM OK: script-under-test contains mc_gate() (fixed artifact)
+pre-fix blob extracted from git HEAD: /home/hunter/.hermes/cache/scratch/mcgate-review/head-run-noprefix/prefix-script.sh (sha256 a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce)
+== PRE-FIX NON-VACUITY (defect present) ==
+  SKIP pre-fix non-vacuity: the pre-fix blob already contains mc_gate (control only meaningful pre-merge)
+== FIXED: gate-block arms ==
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+== FIXED: free-state complements (gate passes; not a permanent deny) ==
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+== VERDICT ==
+NEGATIVE-CONTROL HARNESS: ALL CLAIMS HOLD
+RC=0
+
+### RUN B: tip 398e5f00, PREFIX_SCRIPT=2396605870dc731c... -> full 23/23 regression
+stub-PATH active: ssh=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh rsync=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+script under test: scripts/provision-asr-lane-bosgame.sh
+sha256: a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce  scripts/provision-asr-lane-bosgame.sh
+== ARTIFACT IDENTITY GUARDS ==
+  CLAIM OK: script-under-test contains mc_gate() (fixed artifact)
+pre-fix blob supplied: /home/hunter/.hermes/cache/scratch/mcgate-review/prefix-script-head.sh (sha256 2396605870dc731c351d6281f661bf9038fd5c3cc245ef439d33f94aa67c09cf)
+== PRE-FIX NON-VACUITY (defect present) ==
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 2 work ssh/rsync attempts logged (rc=9)
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 12 work ssh/rsync attempts logged (rc=1)
+== FIXED: gate-block arms ==
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+== FIXED: free-state complements (gate passes; not a permanent deny) ==
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+== VERDICT ==
+NEGATIVE-CONTROL HARNESS: ALL CLAIMS HOLD
+RC=0
+
+
+==============================================================================
+6b. BARE WORKTREE RUN AT 03133af5 (OBS-4 measurement)  [source file: bare-worktree-harness.log]
+==============================================================================
+REVIEWER run of the committed harness in a BARE worktree at 03133af5 (gitignored ru-RU clips absent),
+PREFIX_SCRIPT supplied, inside unshare -rn. Measures OBS-4: the runner goes RED (RC=1, 20 OK /
+1 CLAIM FAIL / 1 SKIP) because smoke()'s local clip staging dies before any stub call - an
+environment artifact of the runner, not a gate regression.
+
+stub-PATH active: ssh=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-nowavs/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh rsync=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-nowavs/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+script under test: scripts/provision-asr-lane-bosgame.sh
+sha256: 32fc0605607a4b6c419073c0ce88d3913cb385b43cca99ba09018d6285b87882  scripts/provision-asr-lane-bosgame.sh
+== ARTIFACT IDENTITY GUARDS ==
+  CLAIM OK: script-under-test contains mc_gate() (fixed artifact)
+pre-fix blob supplied: /home/hunter/.hermes/cache/scratch/mcgate-review/prefix-script.sh (sha256 2396605870dc731c351d6281f661bf9038fd5c3cc245ef439d33f94aa67c09cf)
+== PRE-FIX NON-VACUITY (defect present) ==
+  CLAIM FAIL: harness blind: pre-fix run logged gate=0 work=0
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 12 work ssh/rsync attempts logged (rc=1)
+== FIXED: gate-block arms ==
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+== FIXED: free-state complements (gate passes; not a permanent deny) ==
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=12) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+  SKIP free-smoke: no live ru-RU media wavs on this tree (staging would fail before any worker step)
+== VERDICT ==
+NEGATIVE-CONTROL HARNESS: CLAIMS FAILED
+RC=1
+
+
+==============================================================================
+7a. VALIDATOR, LIVE TREE AT 398e5f00 PRE-CEREMONY  [source file: validate-at-HEAD-pre-ceremony.log]
+==============================================================================
+python3 tools/validate_handoff.py --require-explicit-ledger-records, live tree at HEAD 398e5f00,
+immediately before this review's ceremony commit (unpiped).
+
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14760 data files checked)
+LIVE_PRECEREMONY_RC=0
+
+
+==============================================================================
+7b. VALIDATOR IN DETACHED WORKTREES (03133af5, 398e5f00)  [source file: validate-in-worktrees.log]
+==============================================================================
+python3 tools/validate_handoff.py --require-explicit-ledger-records in detached scratch worktrees
+at the shipped tree 03133af5 and at the review-tree ancestor 398e5f00. Counts are lower than the
+live-tree runs because a fresh worktree carries only tracked data files (the validator rglobs
+schemas/ languages/ examples/ tasks/ state/ and the live checkout holds untracked lane artifacts).
+
+===== VALIDATOR at 03133af5 (/home/hunter/.hermes/cache/scratch/mcgate-review/wt-03133af5) =====
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7826 data files checked)
+VALIDATOR_RC=0 tree=wt-03133af5
+===== VALIDATOR at 398e5f00 (/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head) =====
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (7828 data files checked)
+VALIDATOR_RC=0 tree=wt-head
+VALIDATOR_BATTERY_DONE

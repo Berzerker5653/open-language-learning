@@ -1,0 +1,42 @@
+REVIEWER-PROBE battery, first invocation (P1 unreachable fail-closed, P2 --check non-target A/B,
+P3 probe failure-mode, P4 dispatch-order, P5 independent sync guard, P6 harness file modes).
+Run inside unshare -rn. P3 and P4 record REVIEWER-side script bugs (self-reported, fixed and
+re-banked in reviewer-probes2.log): env -i lacked bash on PATH (rc=127), and a python min()
+type error. Everything after them is the honest first-run output.
+
+== P1 FAIL-CLOSED ON UNREACHABLE BOX (not covered by the banked harness) ==
+  P1 CLAIM OK: --smoke exits non-zero on transport failure (rc=1)
+  P1 CLAIM OK: --smoke logged ZERO work ssh/rsync attempts (gate=1 work=0)
+  P1 CLAIM OK: --smoke prints the fail-closed abort line
+  P1 CLAIM OK: --provision exits non-zero on transport failure (rc=1)
+  P1 CLAIM OK: --provision logged ZERO work ssh/rsync attempts (gate=1 work=0)
+  P1 CLAIM OK: --provision prints the fail-closed abort line
+  P1 CONTROL: same arms with state=free must still reach work (prove P1 is not vacuous):
+  P1 CONTROL OK: --smoke free-state logs 2 work attempts
+  P1 CONTROL OK: --provision free-state logs 12 work attempts
+== P2 NON-TARGET PATH A/B: --check dispatch unchanged (pre-fix blob vs fixed) ==
+  --check[prefix] rc=9 gate=0 work=1
+  --check[fixed] rc=9 gate=0 work=1
+  P2 CLAIM OK: --check arm behavior byte-identical pre-fix vs fixed (rc, local output, stub ledger)
+  P2 CLAIM OK: remote_check body differs from pre-fix ONLY by comment lines
+== P3 PROBE FALSE-PASS MEASUREMENT: gate probe with pgrep unavailable (local, no box) ==
+  P3 probe exit=127 output:
+    | env: ‘bash’: No such file or directory
+== P4 DISPATCH-ORDER STATIC PROOF (mc_gate precedes every worker-touching function) ==
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+TypeError: '<' not supported between instances of 'int' and 'list'
+== P5 GATE-SYNC GUARD, reviewer re-derivation (different algorithm: AST-free line compare) ==
+  SYNC-OK gate=1 check=1  occ=\$\(cat "\$HOME/mc-occupied"
+  SYNC-OK gate=1 check=1  \[ -n "\$occ" \] && \[ "\$occ" != 0 \]
+  SYNC-OK gate=1 check=1  systemctl --user is-active --quiet mc-guard\.timer
+  SYNC-OK gate=1 check=1  pgrep -f 'minecraft' >/dev/null 2>&1
+  SYNC-OK gate=1 check=1  MC busy: mc-occupied=\$occ - NO compute allowed
+  SYNC-OK gate=1 check=1  mc-occupied free \(empty/0\)
+  SYNC-OK gate=1 check=1  WARN: mc-guard\.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+  SYNC-OK gate=1 check=1  live minecraft process - NO compute allowed
+  reviewer sync guard: 8/8 SYNC-OK
+== P6 harness/stub executability as committed ==
+100755 state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/run-negative-control.sh
+100755 state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+100755 state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh

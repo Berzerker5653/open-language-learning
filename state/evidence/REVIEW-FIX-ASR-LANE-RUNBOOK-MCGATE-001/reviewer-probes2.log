@@ -1,0 +1,22 @@
+REVIEWER-PROBE battery, corrected invocation (P3 probe-tool-missing measurement + P4/P4b static
+dispatch-order proof). Run inside unshare -rn.
+
+== P3 GATE-PROBE FALSE-PASS MEASUREMENT: pgrep unavailable on the far side (local only) ==
+  probe body lines: 7
+  farm contents: cat  (pgrep deliberately absent)
+  P3 probe exit=0 output:
+    | PASS: mc-occupied free (empty/0)
+    | WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate
+    | PASS: no minecraft process
+  P3 MEASURED: with pgrep unavailable the probe prints 'PASS: no minecraft process' and exits 0
+  P3 => the live-process check fails OPEN when its probe tool is missing (OBS: hardening; procps/pgrep ships on Arch, real box unaffected)
+  P3 CONTROL (normal PATH, free box): exit=0 lines: 3 -> PASS: mc-occupied free (empty/0);WARN: mc-guard.timer inactive - flag file not maintained post-reinstall; process check below is the live gate;PASS: no minecraft process;
+== P4 DISPATCH-ORDER STATIC PROOF ==
+  P4 function line-ranges: {'mc_gate': (70, 101), 'remote_check': (103, 126), 'provision': (128, 176), 'smoke': (178, 205)}
+  P4 top-level ssh/rsync lines before the dispatch: []
+  P4 CLAIM OK: no worker-touching command executes at top level (dispatch at line 207)
+  P4 CLAIM OK: --provision dispatch line 211: mc_gate && provision && remote_check (mc_gate at offset 0, first work token at 11)
+  P4 CLAIM OK: --smoke dispatch line 212: mc_gate && smoke (mc_gate at offset 0, first work token at 11)
+== P4b mc_gate body ordering: probe precedes any decision ==
+  mc_gate box-touching lines: [(16, 'if ssh "$BOX" bash -s <<\'GATE_EOF\'')]
+  P4b CLAIM OK: mc_gate issues exactly one box command, the stdin-heredoc probe

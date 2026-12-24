@@ -1,0 +1,74 @@
+REVIEWER re-runs of the same committed harness at the CURRENT tip 398e5f00 (regression: MCGATE
+invariants after the sibling COMPLETENESS change) plus the no-PREFIX_SCRIPT reproducibility leg.
+Both inside unshare -rn.
+
+### RUN A: tip 398e5f00, NO PREFIX_SCRIPT (measures OBS-3: the non-vacuity leg self-skips post-merge)
+stub-PATH active: ssh=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh rsync=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+script under test: scripts/provision-asr-lane-bosgame.sh
+sha256: a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce  scripts/provision-asr-lane-bosgame.sh
+== ARTIFACT IDENTITY GUARDS ==
+  CLAIM OK: script-under-test contains mc_gate() (fixed artifact)
+pre-fix blob extracted from git HEAD: /home/hunter/.hermes/cache/scratch/mcgate-review/head-run-noprefix/prefix-script.sh (sha256 a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce)
+== PRE-FIX NON-VACUITY (defect present) ==
+  SKIP pre-fix non-vacuity: the pre-fix blob already contains mc_gate (control only meaningful pre-merge)
+== FIXED: gate-block arms ==
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+== FIXED: free-state complements (gate passes; not a permanent deny) ==
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+== VERDICT ==
+NEGATIVE-CONTROL HARNESS: ALL CLAIMS HOLD
+RC=0
+
+### RUN B: tip 398e5f00, PREFIX_SCRIPT=2396605870dc731c... -> full 23/23 regression
+stub-PATH active: ssh=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/ssh rsync=/home/hunter/.hermes/cache/scratch/mcgate-review/wt-head/state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/stub-bin/rsync
+script under test: scripts/provision-asr-lane-bosgame.sh
+sha256: a15d4cb77ee32fc435b55517b00347d9beae6437965ecab7836a6ef4d96aafce  scripts/provision-asr-lane-bosgame.sh
+== ARTIFACT IDENTITY GUARDS ==
+  CLAIM OK: script-under-test contains mc_gate() (fixed artifact)
+pre-fix blob supplied: /home/hunter/.hermes/cache/scratch/mcgate-review/prefix-script-head.sh (sha256 2396605870dc731c351d6281f661bf9038fd5c3cc245ef439d33f94aa67c09cf)
+== PRE-FIX NON-VACUITY (defect present) ==
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 2 work ssh/rsync attempts logged (rc=9)
+  CLAIM OK: harness DETECTS the pre-fix defect: gate consulted 0 times, 12 work ssh/rsync attempts logged (rc=1)
+== FIXED: gate-block arms ==
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=occupied)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+  CLAIM OK: exit non-zero (rc=1)
+  CLAIM OK: the gate probe ran (1)
+  CLAIM OK: zero work ssh/rsync attempts (state=process)
+  CLAIM OK: trace shows mc_gate consulted in the dispatch
+== FIXED: free-state complements (gate passes; not a permanent deny) ==
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+  CLAIM OK: gate probe first, then work attempted (gate=1 work=2) - not a permanent deny
+  CLAIM OK: first stub call is the gate probe
+== VERDICT ==
+NEGATIVE-CONTROL HARNESS: ALL CLAIMS HOLD
+RC=0
