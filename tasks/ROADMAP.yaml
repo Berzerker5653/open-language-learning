@@ -6989,6 +6989,41 @@ tasks:
   - "lane-tier FE gates green with full un-piped logs banked in the evidence gates.log - npx tsc --noEmit, npx vitest run reported against base totals measured before editing, eslint --max-warnings 0, prettier --check on the touched files, python3 tools/audit_learner_copy.py"
   - "the ledger closes - task-state entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, and a board comment naming the exact next input that would make it reproducible"
 
+- id: FIX-CI-LEG-RED-A35A50A1-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "three CI legs red at a35a50a1 (rust-test current_offer review-flip test, rust-conformance, security JS dependency audit) - classify and fix at the root"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-CI-LEG-RED-A35A50A1-001.md
+  - .github/workflows/ci.yml
+  - scripts/fetch-pack-audio.sh
+  - apps/desktop/src/app/walkthrough.tsx
+  acceptance:
+  - "every non-success job of CI run 51464440802 is classified from fetched logs and local reproduction, with the card's own premises treated as hypotheses and falsifications recorded in the notes contract and the ledger"
+  - "the rust-test and rust-conformance shared root is fixed at its source - the CI restored-tree cache carries only gitignored wav bytes and its key pins the tracked manifests those wavs answer to, so a pack-content batch can no longer be served a stale cached media/manifest.jsonl"
+  - "the published-archive residual behind that leg is filed as its own card with the owner gate named, never relaxed away - the security leg gets a real version bump of the packageManager pin that the advisory actually patches, not an audit ignore"
+  - "the desktop-smoke Kanji leg is re-pinned to the shipped abstain-first hub contract in the same commit that supersedes it, asserting both arms (offered iff the pack says yes, absent otherwise) with the superseded phantom contract named in a comment"
+  - "full un-piped gate logs before and after land in state/evidence/FIX-CI-LEG-RED-A35A50A1-001/gates.log, and no test, gate script or audit posture is weakened to manufacture green"
+  - "the ledger closes - task-state done entry naming the evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
+
+- id: REPUBLISH-RU-058-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "republish the ru reference pack (0.5.8) so the published archive carries the December-22 supply-batch audio the tracked manifest already demands"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-CI-LEG-RED-A35A50A1-001.md
+  - scripts/fetch-pack-audio.sh
+  - catalog/packs.json
+  acceptance:
+  - "the current tree's media manifest (6088 rows at close time of FIX-CI-LEG-RED-A35A50A1-001) is audited complete against on-disk wavs with scripts/fetch-pack-audio.sh --verify-only before any archive is built"
+  - "a version bump in languages/ru-RU/manifest.yaml and a rebuilt .lpk archive covering every tracked manifest row is prepared, with the archive's sha256 and size computed for the catalog pin"
+  - "the publish itself (GitHub release upload, catalog/packs.json pin swap, catalog cache-key churn across CI) runs ONLY on an explicit owner grant stamped as a board comment (owner gate O-05), mirroring the RU-0.5.7-PUBLISH precedent"
+  - "after the pin swap, a fresh CI run shows scripts/fetch-pack-audio.sh green against the new archive for ru-RU and the rust-test, rust-conformance and desktop-smoke legs green with the fetched job logs banked as evidence"
+
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -7368,4 +7403,6 @@ execution_scope:
   - REVIEW-UX-RUNON-NEXTGOAL-001
   - REVIEW-UX-MYWORDS-METER-DAY0-001
   - FIX-UX-INSTALL-SELECT-DEADEND-001
+  - FIX-CI-LEG-RED-A35A50A1-001
+  - REPUBLISH-RU-058-001
   public_publication_authorized: false
