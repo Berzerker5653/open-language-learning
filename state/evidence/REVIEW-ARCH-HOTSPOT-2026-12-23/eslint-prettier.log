@@ -1,0 +1,11 @@
+$ npx eslint --max-warnings 0 <4 touched files>
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' --max-warnings 0 apps/desktop/src/onboarding-fixture.ts apps/desktop/src/onboarding.test.tsx apps/desktop/src/onboard-feel.test.tsx apps/desktop/src/a11y.test.tsx
+ESLINT_RC=0
+
+$ npx prettier --check <4 touched files>
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/onboarding-fixture.ts apps/desktop/src/onboarding.test.tsx apps/desktop/src/onboard-feel.test.tsx apps/desktop/src/a11y.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+PRETTIER_RC=0

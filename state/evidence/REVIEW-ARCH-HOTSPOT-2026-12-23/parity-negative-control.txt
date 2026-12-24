@@ -1,0 +1,13 @@
+factory defaults: 20 keys (from apps/desktop/src/onboarding-fixture.ts)
+FAIL apps/desktop/src/onboarding.test.tsx
+   profileName: VALUE DIFFERS
+    old: ""
+    new: "X"
+FAIL apps/desktop/src/onboard-feel.test.tsx
+   profileName: VALUE DIFFERS
+    old: ""
+    new: "X"
+FAIL apps/desktop/src/a11y.test.tsx
+   profileName: VALUE DIFFERS
+    old: ""
+    new: "X"

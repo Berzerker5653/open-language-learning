@@ -1,0 +1,5 @@
+# reviewer re-run at 41fe1970, detached worktree /home/hunter/.hermes/cache/scratch/wt-archhot-41fe (root + apps/desktop node_modules symlinked to main tree; packages/ + pnpm-lock byte-identical b27bb579..41fe1970; note: main-tree lockfile differs 41fe1970..HEAD only in @pnpm/exe platform binaries, app deps identical)
+$ npx tsc --noEmit  (cwd apps/desktop)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+TSC_RC=0

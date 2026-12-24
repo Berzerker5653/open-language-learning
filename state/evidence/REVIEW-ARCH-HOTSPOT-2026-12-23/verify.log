@@ -1,0 +1,112 @@
+# REVIEW-ARCH-HOTSPOT-2026-12-23 — verify.log
+
+Reviewer environment: GamingPC, 2026-12-24 ~00:15-00:35 MST.
+Detached scratch worktrees under /home/hunter/.hermes/cache/scratch:
+  wt-archhot-41fe  (git worktree add --detach 41fe1970; node_modules at
+                    BOTH levels symlinked to the main tree; packages/
+                    and pnpm-lock.yaml proven byte-identical
+                    b27bb579..41fe1970, so workspace symlink resolutions
+                    are faithful; main-tree lockfile drifts
+                    41fe1970..HEAD only in @pnpm/exe platform binaries —
+                    zero app-dependency drift)
+  wt-archhot-mut   (mutation probe only; never the live tree)
+Live tree mutations: only this card's ledger ceremony + evidence files.
+
+────────────────────────────────────────────────────────────────────────
+[S1] Scope — git show --stat 41fe1970
+
+ apps/desktop/src/a11y.test.tsx         | 26 +++----------------
+ apps/desktop/src/onboard-feel.test.tsx | 25 +++---------------
+ apps/desktop/src/onboarding-fixture.ts | 47 ++++++++++++++++++++++++++++++++++
+ apps/desktop/src/onboarding.test.tsx   | 25 +++---------------
+ 4 files changed, 57 insertions(+), 66 deletions(-)
+=> zero product/pack/engine/gate files.
+
+[S2] Leftover-copy greps (HEAD)
+
+$ grep -rn "const base: OnboardingProps\|const onboarding: OnboardingProps" apps/desktop/src --include='*.test.tsx' --include='*.test.ts'
+NONE
+$ grep -rln "onStartSpeech: () =>" apps/desktop/src
+apps/desktop/src/onboarding-fixture.ts          # exactly one file = the factory
+$ grep -rn "onContinue: () =>\|onResume: () =>\|onCreateNew: () =>" apps/desktop/src | head -20
+onboarding-fixture.ts:42/43/44 only
+fixture family dir listing: mine-fixture.ts onboarding-fixture.ts
+path-node-fixture.ts settings-test-fixture.ts   # naming/placement precedent
+
+[S3] Assertion-line classification (programmatic, base vs tip)
+
+apps/desktop/src/onboarding.test.tsx: +3 -22  assertion-token lines: 0
+apps/desktop/src/onboard-feel.test.tsx: +3 -22  assertion-token lines: 0
+apps/desktop/src/a11y.test.tsx: +4 -22  assertion-token lines: 0
+TOTAL diff lines in the 3 consumers: +10 -66
+assertion-token line counts per file, base vs tip (invariant):
+  onboarding.test.tsx     133 / 133
+  onboard-feel.test.tsx    83 /  83
+  a11y.test.tsx            42 /  42
+=> zero assertion lines touched; every changed line import or
+fixture-construction (unclassified-line check printed nothing).
+
+[S4] Parity proof re-run by reviewer (worktree at 41fe1970)
+
+$ python3 <HEAD-runner> b27bb579      # runner committed only at b4eda18d
+factory defaults: 20 keys (from apps/desktop/src/onboarding-fixture.ts)
+PASS apps/desktop/src/onboarding.test.tsx  22 old keys == 20 defaults + 2 overrides, values byte-equal after whitespace normalization
+PASS apps/desktop/src/onboard-feel.test.tsx  22 old keys == 20 defaults + 2 overrides, values byte-equal after whitespace normalization
+PASS apps/desktop/src/a11y.test.tsx  22 old keys == 20 defaults + 3 overrides, values byte-equal after whitespace normalization
+exit 0   (see parity-reviewer.txt; byte-identical to the lane's
+state/evidence/ARCH-HOTSPOT-2026-12-23/parity-proof.txt)
+
+[S5] Negative control (reviewer's own, wt-archhot-mut)
+
+mutation: profileName "" -> "X" (one factory default)
+$ python3 <HEAD-runner> b27bb579   -> exit 1
+FAIL onboarding.test.tsx      profileName: VALUE DIFFERS old: "" new: "X"
+FAIL onboard-feel.test.tsx    profileName: VALUE DIFFERS old: "" new: "X"
+FAIL a11y.test.tsx            profileName: VALUE DIFFERS old: "" new: "X"
+(see parity-negative-control.txt; full diff lines in file)
+restore: git checkout -- <file>; sha256 of restored copy == pristine
+worktree copy: 8587a0054f8f0046d4ddccaa1c1d23fec10a4c37fa419881e24d5a48341502b2
+re-proof after restore: exit 0
+
+[S6] Guard census drift re-measure (reviewer)
+
+$ python3 state/evidence/ARCH-HOTSPOT-2026-12-21/classify_guard_shapes.py   # at 41fe1970
+24 bare return / 3 set-state-then-return / 1 return null / 1 throw, TOTAL 29
+$ sha256sum  (rerun, 12-23 banked, 12-21 banked) — ALL EQUAL:
+d81981ee6074e243c576c85eb172765bdf7a5088b71dd581d6f0341870b3bc8f
+=> zero drift; LEAVE-IT record fresh. (guard-rerun-reviewer.txt)
+
+[S7] Reviewer gate battery at 41fe1970 (full logs in this dir)
+
+npx tsc --noEmit (apps/desktop)             exit 0   tsc-apps-desktop.log
+  (first attempt at repo root exit 1 printing tsc help — no root
+   tsconfig; reviewer harness shape, apps invocation is the project's
+   own typecheck script shape; recorded honestly)
+npx vitest run (apps/desktop)               exit 0   vitest-full.log
+  Test Files  88 passed (88)
+       Tests  785 passed (785)
+  — EXACT match to the lane's post-fix counts and to the §4 base claim
+npx eslint --max-warnings 0 <4 touched>     exit 0   eslint-prettier.log
+npx prettier --check <4 touched>            exit 0   eslint-prettier.log
+
+[S8] Ledger validator
+
+validate_handoff.py --require-explicit-ledger-records at HEAD 712e9553
+(prior to this review card's ceremony): PASSED, 14758 data files, exit 0
+(validate-at-HEAD-pre-ceremony.log)
+re-run with this card's ceremony + evidence + close applied in the
+working tree immediately before the evidence commit: see [S9].
+
+[S9] Foreign-line audit of the lane's ledger commits
+
+f7006978 deleted lines: `-  "active_task": null,` + `-}` — its own
+  ceremony edit (active_task flip + entry insertion). Foreign: 0.
+b4eda18d deleted lines: its own in-progress task-state notes/status/
+  active_task flip + its own KANBAN in-progress row replacement.
+  Foreign: 0.
+
+[S10] Validator re-run with this card ceremony + evidence + close applied (working tree, immediately before the evidence commit):
+    tools/validate_handoff.py --require-explicit-ledger-records  ->  exit 0
+    HANDOFF VALIDATION PASSED (14759 data files checked); lone WARN = pre-existing STORY-LISTEN-001
+    (same WARN set as the two sibling closes). FAILs added by this card: 0.
+    Full tail: validate-at-review-tree.log
