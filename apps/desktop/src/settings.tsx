@@ -733,7 +733,7 @@ export function Settings(p: SettingsProps) {
             <option value="off">Off — speaking activities abstain</option>
             {p.speechModels.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.id} — v{m.version}, {m.license_code}
+                {SPEECH_MODEL_LABELS[m.id] ?? m.id} — v{m.version}, {m.license_code}
                 {m.installed ? " (installed)" : " (not downloaded)"}
               </option>
             ))}

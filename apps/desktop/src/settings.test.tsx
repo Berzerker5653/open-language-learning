@@ -332,6 +332,32 @@ describe("settings", () => {
     );
   });
 
+  // FIX-UX-SPEECH-PICKER-OPTION-ID-001 (DEFECT-1 of the review of the lane above):
+  // the GLOBAL Active speech model picker rendered the raw wire id AS the model's
+  // name in its option TEXT while every sibling renders the mapped label. Option
+  // TEXT is learner-visible prose; the id legitimately stays in the value
+  // attributes (plumbing — settings-speech-catalog.test.tsx pins those), so every
+  // assertion is scoped to the #speech-model select.
+  it("names the active speech model in the picker by its mapped label, never the raw wire id", () => {
+    const html = render();
+    const raw = "org.openlanguage.speech.whisper-ggml-tiny";
+    const picker = html.match(/<select id="speech-model"[^>]*>([\s\S]*?)<\/select>/);
+    expect(picker, "the global #speech-model picker must be rendered").not.toBeNull();
+    const texts = [...picker![1].matchAll(/<option\b[^>]*>([\s\S]*?)<\/option>/g)].map(
+      (t) => t[1],
+    );
+    const values = [...picker![1].matchAll(/<option\b[^>]*value="([^"]+)"/g)].map((v) => v[1]);
+    // Decision (notes contract): mapped label first, then the version/license
+    // tokens riding after it in the download-row sibling's reading order, then
+    // the installed suffix, unchanged.
+    expect(texts).toContain(
+      "Whisper Tiny — smallest, lightest — v1.0.0, MIT (not downloaded)",
+    );
+    expect(texts.some((t) => t.includes(raw))).toBe(false);
+    // Plumbing unchanged: the id stays selectable through the value attribute.
+    expect(values).toContain(raw);
+  });
+
   it("the model list carries sizes, licenses, and the detected recommendation", () => {
     const html = render({
       speechModels: [
