@@ -1,0 +1,18 @@
+# REPUBLISH-RU-058-001 gates.log — run 1 (2026-12-23, board t_71b43f60; canonical t_6122ef3b)
+# Repo base: origin/main = 18a7be7844d8f15cd9ffffea60c585233a5b428a (clean; only foreign
+# untracked junk: .codegraph/, CONTENT-SUPPLY-RU-005/ear-lomota — untouched, not staged).
+# ~/gaming-active absent. Owner gate O-05: NO grant comment exists on t_71b43f60 or
+# t_6122ef3b as of this run -> publish chain HELD as local commits, nothing pushed past
+# the ceremony/evidence commits.
+
+== GATE 1: acceptance bullet 1 — manifest census before any archive is built ==
+$ scripts/fetch-pack-audio.sh --pack-dir languages/ru-RU --verify-only
+  (offline: no network, no cargo; checks every tracked row: file present, sha256, bytes)
+EXIT=0
+summary languages/ru-RU: rows checked=6088 files valid=6088 files restored=0 files already valid=6088 rows failing=0
+Raw output banked: verify-only-manifest.log
+Cross-checks: `wc -l languages/ru-RU/media/manifest.jsonl` = 6088;
+`ls languages/ru-RU/media/*.wav | wc -l` = 6088; media/words.jsonl present (487806 B).
+At the 0.5.7 release tag 1ac141008a63a04861e5fed01e346e397b7ac3d6 the manifest had 5912
+rows -> +176 rows exactly = the Dec-22 supply-batch payload the published archive lacks
+(matches the CI arbiter's '176 manifest row(s) could not be restored').
