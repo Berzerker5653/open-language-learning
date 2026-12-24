@@ -6317,6 +6317,15 @@
         "state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/verify.log",
         "state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/review-record.jsonl"
       ]
+    },
+    "REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-24",
+      "notes": "OPENED 2026-12-24 card-first (board t_7a40f4c1): review pairing of FIX-ASR-LANE-RUNBOOK-MCGATE-001 (board t_5baf14d6; ceremony 03433fe5, code 25580269, evidence 8d8da13b, close 85c0f69a, validator append 03133af5) per planner step 4b - fifth review-debt item. Axis SPEC: the mc_gate() dispatch fix is exactly the card contract (gate first in --provision/--smoke, fail closed incl. unreachable box, semantics preserved at both sites, --check inline gate kept, dated overclaim corrections). Axis STANDARDS: commit separation, append-only evidence discipline (validator placeholder filled by 03133af5), harness safety proven by execution, validator green. Proof bar is independent re-execution, not log-reading: re-run the committed never-networked harness at the shipped tree, add the reviewer arms the lane harness lacks (transport failure/unreachable box), A/B the --check non-target arm pre-fix vs fixed, re-derive the 8-predicate sync guard. Reviewer fixes nothing; zero worker compute and zero live-box touches (the sanctioned read-only --check is deliberately not re-run - the --check non-regression is proven statically and by stub A/B). Contract: state/notes/REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001.md.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

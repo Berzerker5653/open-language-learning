@@ -6762,6 +6762,24 @@ tasks:
   - "verdicts.md names AXIS A and AXIS B PASS/REJECT with reasons; found defects filed as FIX cards with measured repro, never fixed in-card"
   required_for_desktop_1_0: false
 
+- id: REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001
+  milestone: M12
+  priority: P1
+  title: two-axis Pocock review pairing of FIX-ASR-LANE-RUNBOOK-MCGATE-001 (mc_gate() dispatch gate, code 25580269, evidence through 03133af5) - discharge the review pairing per planner step 4b
+  read_first:
+  - scripts/provision-asr-lane-bosgame.sh
+  - state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/gates.log
+  - state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/harness/run-negative-control.sh
+  - state/notes/REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001.md
+  dependencies: []
+  acceptance:
+  - "axis A: the delta at 25580269 is exactly the card contract - one mc_gate() (read-only mc-occupied flag + live-minecraft pgrep + mc-guard.timer WARN, fail closed incl. an unreachable box) called FIRST in the --provision/--smoke dispatch, --check's inline gate kept, gate semantics preserved at both sites, dated overclaim corrections in the header + REPROV notes + SIM addendum/entry; zero out-of-scope additions (no BOSGAME service, no worker compute, DEFECT-3/4 left to the sibling card) and zero omissions"
+  - "axis A independent proofs, not log-reading: reviewer re-run of the lane's committed never-networked harness at the shipped tree reproducing 23/23 claim-for-claim on the pinned defect blob 2396605870dc731c, a reviewer-authored transport-failure (unreachable-box) arm the banked harness never simulates, a pre-fix-vs-fixed --check A/B proving the non-target arm is untouched, a structural dispatch-order proof that no top-level command can reach the box before the gate, and an independent re-derivation of the 8-predicate gate sync guard"
+  - "axis B: card-first ordering by timestamps (board card, ceremony 03433fe5, code 25580269), separate code vs ledger vs evidence commits, append-only evidence discipline (the validator section was a placeholder filled by the dated 03133af5 append, sections 1-5 never rewritten), harness safety proven by execution rather than assertion (stub-bin + ASR_LANE_BOX=stub.invalid + PATH FATAL guard, entire battery re-executed with zero network capability), evidence and read_first paths existing, zero foreign lines in the shared-ledger diffs, validate_handoff exit 0 with FAIL counts attributed before and after"
+  - "axis B at-tip health: the reviewed mc_gate() body byte-identical from 25580269 to the current tip, the MCGATE harness still ALL CLAIMS HOLD at the tip after the sibling COMPLETENESS change, and the runner's reproducibility envelope measured honestly (what a bare checkout does and does not reproduce)"
+  - "verdicts land in state/evidence/REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001/ as verdicts.md + verify.log + review-record.jsonl plus the reviewer battery scripts/logs; found defects spawn FIX cards with measured repro - this review lane fixes zero product code, touches zero worker compute and zero live-box state"
+  required_for_desktop_1_0: false
+
 - id: FIX-ASR-LANE-RUNBOOK-MCGATE-001
   milestone: M12
   priority: P1
@@ -7134,6 +7152,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001
   - REVIEW-FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
   - REVIEW-ARCH-HOTSPOT-2026-12-23
   - FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
