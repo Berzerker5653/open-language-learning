@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": "REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6358,12 +6358,24 @@
       ]
     },
     "REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-24",
-      "notes": "OPENED 2026-12-24 card-first (board t_ed381702): two-axis review pairing of FIX-WIREID-ENGINE-ERROR-PROSE-001 (board t_ed201403; ceremony 713b1c28, code 6f546de6, ledger close a88233cb, base b4eda18d) - oldest unreviewed code-changing lane per planner 4b debt queue 2026-12-24. Axis SPEC: site census re-derived with a reviewer static-interpolation scanner (different family than the lane's runtime pins) at base/ceremony/code/tip; red proof re-run detached; engine leg (3 lane pins + scoped suite at the code tree) and frontend leg (primitives.ts byte-unchanged + reviewer direct-call mapper probe) verified separately; all 6 classifications adjudicated at the base tree. Axis STANDARDS: card-first ordering, commit separation, evidence paths, no pin loosened, no sweeps, no foreign ledger lines, validator at tip. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "closed 2026-12-24 (board t_ed381702): APPROVED both axes - AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 defects, 0 FIX cards, 6 OBS. Oldest 4b review-debt item DISCHARGED; remaining debt: UX-WIREID-SPEECH-MODEL-PROSE-001 (b66ccac6), FIX-UX-INSTALL-SELECT-DEADEND-001 (c7387f18), FIX-UX-KANJI-PHANTOM-READY-001 (6d952535), FIX-CI-LEG-RED-A35A50A1-001 (tooling+FE), DIAG-UX-MIC-SKIP-STALL-001 (test-only, low value). SPEC: reviewer static-interpolation scanner (different family than the lane's runtime pins) at detached worktrees base/ceremony/code + tip reproduced the 6-site census at the EXACT banked line numbers with zero drift and a 7->1 A/B red-proof independence (the single survivor crates/langpack/src/archive.rs:491 rollback is dev-only - Result discarded at packs.rs:708, CLI-only otherwise - so the learner class is complete; OBS-1 refutes the lane's literal 'no 7th site' prose and banks a FIX candidate). Engine leg re-run at the detached code tree: scoped 3 passed/304 filtered claim-for-claim identical + full --lib 305/0/2-ignored exit 0. Frontend leg separately: primitives.ts byte-identical base->tip (0-line diffs), targeted vitest 4 files/66 tests exit 0 at the tree, reviewer direct-call probe proves strategy non-vacuity (id-bearing messages keep the raw id through the mapper - P1) and the pinned invariants (P2 canonical copy shape, P3 exact-token + F-1 order, P4 hyphen guard). All 6 classifications adjudicated at the base tree (site 3 truly dead copy - let-else continue consumes the Result; site 4 swallowed by runPackExplain catch-return-null). STANDARDS: board 07:44:11 < ceremony 07:55:02 < code 08:15:26 < ledger 08:16:53 < complete 08:18:26 MST monotonic; commit separation clean (3 files in the code commit, no sweep, own hunks only); 5/5 evidence paths exist; no pin loosened (only deletions are the 6 site replacements); push claim verified TRUE; validate_handoff exit 0 pre-ceremony AND at review tree (0 FAIL). Reviewer fixed nothing, zero worker compute, zero live-box touches.",
       "evidence": [
-        "state/notes/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001.md"
+        "state/notes/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001.md",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/verify.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/review-record.jsonl",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/engine-scoped-reviewer-rerun.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/engine-lib-reviewer-rerun.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/fe-leg-vitest-reviewer.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/scanner-base.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/scanner-ceremony.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/scanner-code.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/scanner-tip.log",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/reviewer-scanner-scan-not-installed.py",
+        "state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/reviewer-mapper-probe.test.ts"
       ]
     }
   },
