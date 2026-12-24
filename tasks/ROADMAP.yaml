@@ -6641,6 +6641,23 @@ tasks:
   - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with before/after counts, eslint --max-warnings 0 and prettier --check on touched files"
   - "the non-fixed families are banked with their measurements (byte-exact WRITE_COMMANDS journey pair, indentation-identical tree-walk helper pair, goal-map/home/path-view import cycle with the measured disentangle recipe) so the next planner pass can stock FIX cards with measured premises"
   required_for_desktop_1_0: false
+- id: REVIEW-ARCH-HOTSPOT-2026-12-23
+  milestone: M11
+  priority: P2
+  title: two-axis Pocock review of the OnboardingProps base-fixture fold (ARCH-HOTSPOT-2026-12-23, test code 41fe1970, base b27bb579) - third item on the recorded review-debt queue
+  read_first:
+  - state/notes/ARCH-HOTSPOT-2026-12-23.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-23/gates.log
+  - state/evidence/ARCH-HOTSPOT-2026-12-23/verify_fixture_parity.py
+  - state/notes/REVIEW-ARCH-HOTSPOT-2026-12-23.md
+  dependencies: []
+  acceptance:
+  - "axis A: git show --stat at the code commit touches only the named hotspot (three consumer tests plus the new fixture module, zero product/pack/engine/gate files), zero leftover fixture literals in the test tree, the committed parity proof re-run by the reviewer at the code commit reconciled key-by-key against the banked parity-proof.txt, one reviewer-run negative control (one-default mutation reddening all three consumers with a sha-verified restore and green re-proof), and every changed line in the three consumers classified (import or fixture-construction; zero assertion lines touched)"
+  - "axis A drift claim: the committed 2026-12-21 guard census re-run by the reviewer with its sha256 compared against both banked guard-shapes.txt copies, a mismatch flagging the LEAVE-IT record stale rather than accepted; the three banked residuals (WRITE_COMMANDS pair, tree-walk helper pair, goal-map import cycle) confirmed recorded with actionable measurements and the import-cycle board-or-note home stated in the verdict"
+  - "axis B: CODING_STANDARDS judgement list pass, fixture naming and placement consistent with the mine-fixture family, separate code vs ledger commits, card-first ordering by author date, task-state evidence paths and ROADMAP read_first entries existing files at HEAD, optional_tasks pairing verified via yaml.safe_load, zero foreign lines swallowed in both lane ledger commits, and the base-green-before-edit claim confirmed banked not recalled"
+  - "FE battery re-run by the reviewer AT 41fe1970 in a scratch worktree with both node_modules symlink levels - tsc --noEmit, full apps/desktop vitest, eslint --max-warnings 0 and prettier --check on the four touched files - full un-piped logs banked, plus validate_handoff --require-explicit-ledger-records at HEAD with FAIL counts attributed"
+  - "verdicts land in state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-23/ as verdicts.md + verify.log + review-record.jsonl; found defects spawn FIX cards with measured repro - this review lane fixes zero product code"
+  required_for_desktop_1_0: false
 - id: REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   milestone: M11
   priority: P3
@@ -7100,6 +7117,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-ARCH-HOTSPOT-2026-12-23
   - FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001
   - FIX-ASR-LANE-RUNBOOK-MCGATE-001
   - REVIEW-REPROV-BOSGAME-ASR-LANE-001

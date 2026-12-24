@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-23",
-  "active_task": null,
+  "updated": "2026-12-24",
+  "active_task": "REVIEW-ARCH-HOTSPOT-2026-12-23",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6295,6 +6295,13 @@
         "state/evidence/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001/live-check-2026-12-23.log",
         "state/notes/FIX-ASR-LANE-RUNBOOK-COMPLETENESS-001.md"
       ]
+    },
+    "REVIEW-ARCH-HOTSPOT-2026-12-23": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-24",
+      "notes": "IN PROGRESS 2026-12-24 reviewer run (board t_d2e8cf0e): two-axis Pocock review of lane ARCH-HOTSPOT-2026-12-23 (board t_56668e02; card-first f7006978, code 41fe1970, close b4eda18d, base b27bb579) - third recorded review-debt item. Reviewer battery at the code commit in detached scratch worktrees (both node_modules levels), committed parity proof re-run + reviewer negative control + assertion-line classification + guard-census sha re-check per state/notes/REVIEW-ARCH-HOTSPOT-2026-12-23.md.",
+      "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
