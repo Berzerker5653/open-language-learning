@@ -217,6 +217,17 @@ export async function runSmokeHandshake(inv: Invoke, hooks: WalkthroughHooks): P
       // does — the route floor counts modes, not just tabs.
       const practiceTab = navTo("Practice");
       if (!practiceTab) throw new Error("Practice hub tab missing");
+      // FIX-CI-LEG-RED-A35A50A1-001 RE-PIN of the superseded unconditional
+      // eight-card drill: FIX-UX-KANJI-PHANTOM-READY-001 (6d952535) retired the
+      // Kanji phantom - the hub now offers the drill only on an explicit pack
+      // yes (hub.tsx abstain-first; the engine pins the same contract in
+      // the_hub_gate_for_the_kanji_drill_comes_from_the_pack_not_from_the_card_list).
+      // The old pin passed only because the flag defaulted true, so the walk was
+      // drilling a card this pack's engine refuses to serve. Kanji is now
+      // asserted against the same engine truth the hub gate reads: offered iff
+      // kanji_available answers true, and card ABSENT - throwing on presence,
+      // marking hub-absent:Kanji - when the pack says no.
+      const kanjiOn = (await inv("kanji_available", { profileId: p.id })) as boolean;
       for (const mode of [
         "Pronunciation",
         "Speaking",
@@ -232,6 +243,11 @@ export async function runSmokeHandshake(inv: Invoke, hooks: WalkthroughHooks): P
         const card = Array.from(
           document.querySelectorAll('[aria-label="Practice modes"] button'),
         ).find((b) => (b.textContent ?? "").trim() === mode) as HTMLButtonElement | undefined;
+        if (mode === "Kanji" && !kanjiOn) {
+          if (card) throw new Error(`hub card "${mode}" offered without an explicit pack yes`);
+          await inv("smoke_ack", { note: "hub-absent:Kanji" });
+          continue;
+        }
         if (!card) throw new Error(`hub card "${mode}" missing`);
         const started = performance.now();
         card.click();
