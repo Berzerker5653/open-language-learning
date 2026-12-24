@@ -1,0 +1,87 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/reviewer-wireid-probe.test.ts
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-ux-wireid/wt-code/apps/desktop
+
+fallback: unknown id renders raw id exactly in both branches
+off branch: exact equality OK
+static expr: speechModel
+ ❯ |node| src/reviewer-wireid-probe.test.ts (8 tests | 4 failed) 9ms
+   ❯ reviewer probe: speechReadiness exact-equality family (8)
+     × shipped map covers EVERY catalog speech id 5ms
+     × installed branch: EXACT whole-line equality, raw id absent, every catalog id 1ms
+     × selected-not-installed branch: EXACT whole-line equality, raw id absent, every catalog id 1ms
+     × STATIC: both shipped model-branch interpolations route through SPEECH_MODEL_LABELS 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/reviewer-wireid-probe.test.ts > reviewer probe: speechReadiness exact-equality family > shipped map covers EVERY catalog speech id
+AssertionError: map entry for org.openlanguage.speech.sherpa-whisper-tiny: expected undefined to be type of 'string'
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ src/reviewer-wireid-probe.test.ts:62:46
+     60|   it("shipped map covers EVERY catalog speech id", () => {
+     61|     for (const id of speechIds) {
+     62|       expect(MAP[id], `map entry for ${id}`).toBeTypeOf("string");
+       |                                              ^
+     63|     }
+     64|     logline(`map-coverage: catalog ids ${speechIds.length}, all mapped…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| src/reviewer-wireid-probe.test.ts > reviewer probe: speechReadiness exact-equality family > installed branch: EXACT whole-line equality, raw id absent, every catalog id
+AssertionError: expected 'Microphone: allowed. Speech model: or…' to be 'Microphone: allowed. Speech model: Wh…' // Object.is equality
+
+Expected: "Microphone: allowed. Speech model: Whisper Tiny — smallest, lightest is already on this device. Speech runtime: status could not be read."
+Received: "Microphone: allowed. Speech model: org.openlanguage.speech.whisper-ggml-tiny is already on this device. Speech runtime: status could not be read."
+
+ ❯ src/reviewer-wireid-probe.test.ts:71:19
+     69|       const got = speechReadiness(true, id, [{ id, installed: true }],…
+     70|       const want = fullLine(TPL_INSTALLED.head + MAP[id] + TPL_INSTALL…
+     71|       expect(got).toBe(want);
+       |                   ^
+     72|       expect(got.includes(id)).toBe(false);
+     73|       logline(`installed ${id}: exact-equal OK, raw-id present ${Strin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| src/reviewer-wireid-probe.test.ts > reviewer probe: speechReadiness exact-equality family > selected-not-installed branch: EXACT whole-line equality, raw id absent, every catalog id
+AssertionError: expected 'Microphone: allowed. Speech model: or…' to be 'Microphone: allowed. Speech model: Wh…' // Object.is equality
+
+Expected: "Microphone: allowed. Speech model: Whisper Tiny — smallest, lightest is selected but not on this device yet — download it below, or speaking checks abstain. Speech runtime: status could not be read."
+Received: "Microphone: allowed. Speech model: org.openlanguage.speech.whisper-ggml-tiny is selected but not on this device yet — download it below, or speaking checks abstain. Speech runtime: status could not be read."
+
+ ❯ src/reviewer-wireid-probe.test.ts:81:19
+     79|       const got = speechReadiness(true, id, [{ id, installed: false }]…
+     80|       const want = fullLine(TPL_MISSING.head + MAP[id] + TPL_MISSING.t…
+     81|       expect(got).toBe(want);
+       |                   ^
+     82|       expect(got.includes(id)).toBe(false);
+     83|       logline(`missing ${id}: exact-equal OK, raw-id present ${String(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| src/reviewer-wireid-probe.test.ts > reviewer probe: speechReadiness exact-equality family > STATIC: both shipped model-branch interpolations route through SPEECH_MODEL_LABELS
+AssertionError: expected 'speechModel' to contain 'SPEECH_MODEL_LABELS['
+
+Expected: "SPEECH_MODEL_LABELS["
+Received: "speechModel"
+
+ ❯ src/reviewer-wireid-probe.test.ts:110:22
+    108|     for (const t of [TPL_INSTALLED, TPL_MISSING]) {
+    109|       logline(`static expr: ${t.expr}`);
+    110|       expect(t.expr).toContain("SPEECH_MODEL_LABELS[");
+       |                      ^
+    111|       expect(t.expr).toContain("?? chosen.id");
+    112|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  08:49:26
+   Duration  182ms (transform 69%, import 19%, tests 10%, worker 3%)
+

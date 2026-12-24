@@ -1,0 +1,8 @@
+=== deleted lines in code commit over test file ===
+-    expect(html).toContain("org.openlanguage.speech.whisper-ggml-tiny is already on this device.");
+=== it() blocks base vs tip ===
+26
+26
+=== expect() counts base vs tip ===
+148
+151

@@ -1,0 +1,13 @@
+map-coverage: catalog ids 4, all mapped: true
+installed org.openlanguage.speech.whisper-ggml-tiny: exact-equal OK, raw-id present false
+installed org.openlanguage.speech.whisper-ggml-base: exact-equal OK, raw-id present false
+installed org.openlanguage.speech.whisper-ggml-small: exact-equal OK, raw-id present false
+installed org.openlanguage.speech.sherpa-whisper-tiny: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.whisper-ggml-tiny: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.whisper-ggml-base: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.whisper-ggml-small: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.sherpa-whisper-tiny: exact-equal OK, raw-id present false
+fallback: unknown id renders raw id exactly in both branches
+off branch: exact equality OK
+static expr: SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id
+static expr: SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id

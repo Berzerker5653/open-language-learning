@@ -1,0 +1,66 @@
+# REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001 reviewer battery — command/measure ledger
+# All counts below were grep-extracted from the banked raw logs in this dir, never retyped.
+# Reviewer session: board t_69b17934, 2026-12-24 MST. Worktree scratch: /home/hunter/.hermes/cache/scratch/review-ux-wireid/wt-code
+
+[0] orientation
+    ~/gaming-active absent; git remote -v -> origin github.com/Berzerker5653/open-language-learning; HEAD 31c46ecf on main; tree clean
+      except foreign untracked (.codegraph/, CONTENT-SUPPLY-RU-005/ear-lomota) -> left untouched.
+
+[1] validator baseline pre-ceremony at 31c46ecf
+    python3 tools/validate_handoff.py --require-explicit-ledger-records
+    -> exit 0, HANDOFF VALIDATION PASSED (14762 data files checked), 0 FAIL, WARN set pre-existing  (validate-pre-ceremony.log)
+
+[2] lane epochs (board events + git)
+    board created 07:44:08 MST / claimed 08:18:40 / ceremony 70c60f41 08:29:57 / code b66ccac6 08:32:09 / close 7308af65 08:36:26 /
+    complete 08:36:43 MST  -> monotonic; git merge-base --is-ancestor 70c60f41 b66ccac6 TRUE   (epochs.log)
+
+[3] reviewer ceremony d7659bc4 (before any verdict file)
+    ROADMAP card + optional_tasks pairing (yaml.safe_load True for both this and the lane id) + task-state in_progress + notes contract +
+    KANBAN row; shared-ledger diff deletions = own active_task line only; post-ceremony validator exit 0 (14762, WARN set unchanged)
+    (validate-post-ceremony.log)
+
+[4] code-commit shape
+    git show --numstat b66ccac6 -> settings.test.tsx 17+/1-, settings.tsx 3+/2- (exactly the two lane files)
+    git log b66ccac6..HEAD -- <both files> -> EMPTY (byte-identical code->review tip)
+
+[5] worktree harness validity
+    git diff --stat b66ccac6 HEAD -- packages/ -> EMPTY; pnpm-lock diff -> @pnpm/exe.* platform binaries only; package.json diff ->
+    packageManager pnpm@12.8.1->12.30.1 only  => main-tree node_modules symlink farm valid at the detached code tree
+
+[6] battery re-run at detached code tree (git worktree add --detach b66ccac6)
+    npx vitest run                    -> exit 0; "Test Files  88 passed (88)"; "Tests  785 passed (785)"   (battery-vitest-full-codetree.log)
+    npx tsc --noEmit                  -> exit 0, empty output                                        (battery-tsc-codetree.log)
+    npx eslint src/settings.tsx src/settings.test.tsx --max-warnings 0 -> exit 0                       (battery-eslint-codetree.log)
+    npx prettier --check <same files> -> exit 0, "All matched files use Prettier code style!"          (battery-prettier-codetree.log)
+    python3 tools/audit_learner_copy.py -> exit 0, "76 source files scanned, 91 test files skipped, 1872 pack files scanned / findings: 0"
+                                                                                                        (battery-audit-copy-codetree.log)
+
+[7] reviewer census scanner at four epochs (git-blob static interpolation classification + catalog coverage + symbol ledger)
+    scanner-a88233cb.log: catalog speech ids 4; map keys 3; MISSING: sherpa-whisper-tiny; RAW-ID-RENDER count 2
+    scanner-70c60f41.log: catalog 4; map 3; MISSING sherpa; RAW-ID-RENDER 2
+    scanner-b66ccac6.log: catalog 4; map 4; MISSING NONE; RAW-ID-RENDER 0
+    scanner-HEAD.log:     catalog 4; map 4; MISSING NONE; RAW-ID-RENDER 0
+    symbol-ledger adjudication surfaced settings.tsx:736 option TEXT {m.id} — v{m.version}, {m.license_code} -> DEFECT-1 (verdicts.md)
+
+[8] reviewer direct-call probe (different assertion family: exact whole-string toBe over exported speechReadiness)
+    GREEN at code tree: "Tests  8 passed (8)"                                   (probe-vitest-codetree.log, measurements probe-code-tree.log)
+    RED vs pre-fix settings.tsx swapped in: "Tests  4 failed | 4 passed (8)"; failing = map-coverage, installed-equality,
+      not-installed-equality, STATIC interpolation; raw-id occurrences in received lines: 3   (probe-vitest-prefix.log, probe-prefix-swap.log)
+    restored re-run: probe+lane "Tests  34 passed (34)"                          (probe-lane-green-after-restore.log)
+
+[9] lane-pin reproduction in the same pre-fix swap (corroboration, claim-for-claim vs the lane's banked red proof)
+    npx vitest run src/settings.test.tsx -t I03 -> exit 1; "Tests  2 failed | 24 skipped (26)";
+    FAIL I03: readiness is stated before the controls, with the alternative named / FAIL I03: a ready device is reported as ready
+                                                                                                        (lane-pins-prefix.log)
+
+[10] standards ledger
+    commit file sets: 70c60f41 = notes+task-state+KANBAN+ROADMAP; b66ccac6 = the two product files; 7308af65 = 9 evidence + task-state + KANBAN
+      (axisb-commit-filesets.log)
+    deleted-assertion set of the code commit over settings.test.tsx = exactly 1 line (the superseded raw-id toContain);
+      it() blocks 26 base = 26 tip; expect() 148 -> 151                                          (axisb-pin-census.log)
+    task-state evidence paths: 9/9 EXIST                                                         (axisb-evidence-paths.log)
+    foreign-ledger-line adjudication: ceremony deletes 1 own line (active_task); close deletes only own-card lines  (axisb-ledger-foreign-lines.log)
+    sibling/aligner byte-identity base->tip: all True; clause counts equal                        (axisa-sibling-untouched.log)
+    push provenance: git merge-base --is-ancestor {70c60f41,b66ccac6,7308af65} origin/main all TRUE
+    cross-surface raw-id classification at tip: journey engine-state input / loading-feel fixtures / language event subject / catalog VALUES pin /
+      two not.toContain absence pins -> no other learner-text render site

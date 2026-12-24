@@ -1,0 +1,10 @@
+referenced 9 paths; missing: NONE
+EXISTS    6168 state/notes/UX-WIREID-SPEECH-MODEL-PROSE-001.md
+EXISTS   29594 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/gates.log
+EXISTS   24166 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/red-proof.log
+EXISTS     334 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/green-filter.log
+EXISTS     577 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/vitest-full.log
+EXISTS     111 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/tsc.log
+EXISTS     474 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/lint-fmt.log
+EXISTS     160 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/audit-learner-copy.log
+EXISTS     712 state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/validate-ledger-open.log

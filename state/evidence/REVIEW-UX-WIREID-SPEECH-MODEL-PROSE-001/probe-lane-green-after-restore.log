@@ -1,0 +1,24 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/reviewer-wireid-probe.test.ts src/settings.test.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-ux-wireid/wt-code/apps/desktop
+
+map-coverage: catalog ids 4, all mapped: true
+installed org.openlanguage.speech.whisper-ggml-tiny: exact-equal OK, raw-id present false
+installed org.openlanguage.speech.whisper-ggml-base: exact-equal OK, raw-id present false
+installed org.openlanguage.speech.whisper-ggml-small: exact-equal OK, raw-id present false
+installed org.openlanguage.speech.sherpa-whisper-tiny: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.whisper-ggml-tiny: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.whisper-ggml-base: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.whisper-ggml-small: exact-equal OK, raw-id present false
+missing org.openlanguage.speech.sherpa-whisper-tiny: exact-equal OK, raw-id present false
+fallback: unknown id renders raw id exactly in both branches
+off branch: exact equality OK
+static expr: SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id
+static expr: SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id
+
+ Test Files  2 passed (2)
+      Tests  34 passed (34)
+   Start at  08:49:35
+   Duration  265ms (transform 56%, tests 24%, import 18%, worker 2%)
+

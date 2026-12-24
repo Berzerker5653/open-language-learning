@@ -1,0 +1,8 @@
+picker option label: base lines [797, 830, 841, 856], tip lines [798, 831, 842, 857], byte-identical lines: True
+download row label: base lines [830], tip lines [831], byte-identical lines: True
+remove aria-label: base lines [841], tip lines [842], byte-identical lines: True
+download aria-label: base lines [856], tip lines [857], byte-identical lines: True
+alignerLine block byte-identical base->tip: True
+clause lines 'Microphone: allowed.': base 1 tip 1 counts-equal True
+clause lines 'Microphone: off — speaking': base 1 tip 1 counts-equal True
+clause lines 'Speech model: off — speaking checks': base 1 tip 1 counts-equal True

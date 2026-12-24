@@ -1,0 +1,46 @@
+REV HEAD
+catalog speech ids: 4; map keys: 4
+catalog ids MISSING from map: NONE
+map keys not in catalog: NONE
+
+=== template interpolations touching id-carrying symbols ===
+MAPPED         L 264 SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id
+MAPPED         L 265 SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id
+MAPPED         L 842 SPEECH_MODEL_LABELS[m.id] ?? m.id
+MAPPED         L 857 SPEECH_MODEL_LABELS[m.id] ?? m.id
+RAW-ID-RENDER count: 0
+
+=== all lines mentioning id-carrying symbols (classification ledger) ===
+L 132 [speechModel] speechModel: string;
+L 133 [speechModels] speechModels: SpeechModelPref[];
+L 177 [installingModelId] installingModelId?: string | null;
+L 252 [speechModel] speechModel: string,
+L 253 [speechModels] speechModels: { id: string; installed: boolean }[],
+L 259 [speechModel] const chosen = speechModels.find((m) => m.id === speechModel);
+L 261 [speechModel] speechModel === "off" || !chosen
+L 263 [chosen] : chosen.installed
+L 264 [chosen.id] ? `Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is already on this device.`
+L 265 [chosen.id] : `Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is selected but not on this device yet — download it below, or speaking checks abstain.`;
+L 402 [chosen] : "The chosen microphone is stored for this profile, with an honest fallback to the system default."
+L 407 [chosen] : "The choice is stored for this profile. If the chosen microphone is unplugged, the app says so and records from the system default for that one recording inst
+L 724 [speechModel] {speechReadiness(p.microphoneEnabled, p.speechModel, p.speechModels, p.aligner)}
+L 730 [speechModel] value={p.speechModel}
+L 734 [speechModels] {p.speechModels.map((m) => (
+L 735 [m.id] <option key={m.id} value={m.id}>
+L 736 [m.id] {m.id} — v{m.version}, {m.license_code}
+L 778 [chosen] of guessing, and a chosen model is what runs wherever an installed model is used —
+L 796 [speechModels] {p.speechModels.map((m) => (
+L 797 [m.id] <option key={m.id} value={m.id}>
+L 798 [m.id] {SPEECH_MODEL_LABELS[m.id] ?? m.id}
+L 821 [speechModels] {p.speechModels.length > 0 && (
+L 823 [speechModels] {p.speechModels.map((m) => {
+L 827 [m.id] const installing = p.installingModelId === m.id;
+L 828 [installingModelId] const installBusy = p.installingModelId != null;
+L 830 [m.id] <li key={m.id}>
+L 831 [m.id] {SPEECH_MODEL_LABELS[m.id] ?? m.id} — {megabytes(m.size_bytes)} MB,{" "}
+L 834 [m.id] {p.deviceTier?.recommended_model === m.id ? (
+L 841 [m.id] onClick={() => p.onDeleteModel(m.id)}
+L 842 [m.id] aria-label={`Remove ${SPEECH_MODEL_LABELS[m.id] ?? m.id}`}
+L 856 [m.id] onClick={() => p.onInstallModel(m.id)}
+L 857 [m.id] aria-label={`Download ${SPEECH_MODEL_LABELS[m.id] ?? m.id}, about ${megabytes(m.size_bytes)} megabytes`}
+L 907 [chosen] This runtime cannot direct playback to a chosen device, so there is no picker here —

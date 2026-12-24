@@ -1,0 +1,23 @@
+### 70c60f41
+chore(ledger): card-first ceremony UX-WIREID-SPEECH-MODEL-PROSE-001 - ROADMAP+task-state+notes+KANBAN, census and decision banked before code
+A	state/notes/UX-WIREID-SPEECH-MODEL-PROSE-001.md
+M	state/task-state.json
+M	tasks/KANBAN.md
+M	tasks/ROADMAP.yaml
+### b66ccac6
+fix(settings): speech-model readiness line names the model by its mapped label, not the raw wire id (UX-WIREID-SPEECH-MODEL-PROSE-001)
+M	apps/desktop/src/settings.test.tsx
+M	apps/desktop/src/settings.tsx
+### 7308af65
+ledger(UX-WIREID-SPEECH-MODEL-PROSE-001): close - evidence banked (gates.log, red/green proofs, full battery logs), task-state done, active_task null; code b66ccac6, ceremony 70c60f41
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/audit-learner-copy.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/gates.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/green-filter.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/lint-fmt.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/red-proof.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/tsc.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/validate-close.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/validate-ledger-open.log
+A	state/evidence/UX-WIREID-SPEECH-MODEL-PROSE-001/vitest-full.log
+M	state/task-state.json
+M	tasks/KANBAN.md
