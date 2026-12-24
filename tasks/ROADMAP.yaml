@@ -6745,6 +6745,23 @@ tasks:
   - "verdicts.md names AXIS A and AXIS B PASS/REJECT with reasons; found defects filed as FIX cards with measured repro, never fixed in-card"
   required_for_desktop_1_0: false
 
+- id: FIX-ASR-LANE-RUNBOOK-MCGATE-001
+  milestone: M12
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "the ASR-lane runbook scripts/provision-asr-lane-bosgame.sh advertises an MC safety gate before any compute but only --check enforces it - --smoke reaches remote whisper compute and --provision does GB-scale remote writes ungated; fix the gate ordering, prove it with a stub-host negative control, correct the prose overclaim"
+  dependencies: []
+  read_first:
+  - scripts/provision-asr-lane-bosgame.sh
+  - state/notes/REPROV-BOSGAME-ASR-LANE-001.md
+  - state/evidence/REVIEW-REPROV-BOSGAME-ASR-LANE-001/verdicts.md
+  acceptance:
+  - "one gate function runs the mc-occupied flag and live-minecraft-process checks BEFORE the first worker-touching step of every arm that touches the box (--provision, --smoke); --check's own inline gate stays"
+  - "gate-unmet or an unreachable box exits non-zero before any write or compute ssh/rsync attempt reaches the box (fail closed), preserving current semantics: flag present-and-nonzero FAILS, live minecraft process FAILS, inactive mc-guard.timer stays WARN because the process check is the live gate"
+  - "negative-control proof banked under state/evidence/FIX-ASR-LANE-RUNBOOK-MCGATE-001/: with ASR_LANE_BOX pointed at a stub host that cannot reach the real box and simulated occupied states (busy flag, live process), both --smoke and --provision exit non-zero with zero work ssh/rsync attempts logged by the stub, a pre-fix non-vacuity control shows the harness detects the defect, and free-state complements show the gate is not a permanent deny; zero real-worker compute"
+  - "the prose overclaims are corrected with dated annotations (state/notes/REPROV-BOSGAME-ASR-LANE-001.md gate line and the script header) and a dated SIM addendum records that the gate was --check-only until this fix"
+  - "lane-tier gates green: bash -n, shellcheck recorded as absent, a banked sync guard that mc_gate() and remote_check() keep identical gate semantics, tools/validate_handoff.py --require-explicit-ledger-records exit 0"
+
 - id: ADJUDIC-LEXEME-SIBLINGS-24-001
   milestone: M12
   priority: P3
@@ -7064,6 +7081,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-ASR-LANE-RUNBOOK-MCGATE-001
   - REVIEW-REPROV-BOSGAME-ASR-LANE-001
   - DIAG-UX-MIC-SKIP-STALL-001
   - FIX-UX-KANJI-PHANTOM-READY-001
