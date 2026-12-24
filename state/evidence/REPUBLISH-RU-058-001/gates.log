@@ -43,3 +43,22 @@ PAYLOAD_ADDED VERIFIED 176/176 | PAYLOAD_REMOVED VERIFIED 0/0 | SPOTCHECK_ADDED_
   -> the exact step that is red on CI today ("176 manifest row(s) could not be restored
      from ru-ru-reference-0.5.7.lpk") is GREEN against 0.5.8. CI arbiter still owns the
      live-run proof after the pin lands (acceptance bullet 4).
+
+== RUN 1 HELD CHAIN MAP (measured `git rev-list --count origin/main..main` = 3, pushed base ba065424) ==
+  6b2af2c8  bump: languages/ru-RU/manifest.yaml 0.5.7 -> 0.5.8            [HELD, push with step 2]
+  511f3eff  evidence: RC 0.5.8 battery (archive sha/size above)           [HELD, push with step 2]
+  1762d9eb  pin: catalog ru entry 0.5.7 -> 0.5.8 (4-line surgical repin)  [HELD, push ONLY after release exists]
+Archive on disk: dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk  347596761 B
+  sha256 5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674
+Grant-time publish sequence: state/notes/REPUBLISH-RU-058-001.md ("Publish sequence AT GRANT TIME").
+Owner gate O-05: no grant comment exists on board t_6122ef3b/t_71b43f60 at run-1 end -> block
+needs_input. Nothing publish-adjacent was pushed; ceremony+verify-only evidence (b3424964,
+ba065424) were pushed before the chain was created and touch no publish surface.
+
+== HONESTY LEDGER (run 1 harness defects, all caught + corrected in-run, none shipped) ==
+1. battery spotcheck MEDIA_INVARIANCE false FAIL (int-vs-str member size parse) — CORRECTION
+   appended in RC-0.5.8-2026-12-23/spotchecks.txt; corrected matrix spotchecks-corrected.txt.
+2. two ad-hoc shell/py provenance attempts (join/awk misuse; `--format=%h %s` split into two
+   argv entries making git log error to empty stdout) — discarded, replaced by the
+   exit-code-checked matrix in spotchecks-corrected.txt. No number in this lane's evidence
+   was typed from memory; every count traces to a banked log line.
