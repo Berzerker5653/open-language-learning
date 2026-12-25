@@ -1,0 +1,2 @@
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' apps/desktop/src/App.tsx apps/desktop/src/app/walkthrough.tsx --max-warnings 0

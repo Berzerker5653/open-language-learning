@@ -6484,11 +6484,14 @@
       ]
     },
     "REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001": {
-      "status": "ready",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-25",
-      "notes": "opened 2026-12-25 (board t_0c0d2476) as the review pairing for FIX-SMOKE-KANJI-WALKTHROUGH-001 (lane t_65a06500, ceremony 62a19c54, code 92c40b47 + 18da5f2c, close 6d6543c5). Two-axis Pocock review; contract in state/notes/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001.md.",
+      "notes": "CLOSED 2026-12-25 (board t_0c0d2476): APPROVED both axes - AXIS A SPEC PASS (re-arm on BOTH landing paths verified through the serve-probe Tauri listener + step/refused edge; foreign-instance refusal loud; BOTH hub arms drilled live behind the kanji-both-arms hard gate with CI markers re-verified via live gh api at head_sha 18da5f2c; premise re-derived at base engine-side (NO_ACTIVE_PACK refusal in kanji_available_at + sole production active-pack writers complete_onboarding/switch_pack, install never writes it) + FE-structural (base deps exclude install/step edges) + base-tier vitest class-blind 3f/9t green; diff scope exact). AXIS B STANDARDS PASS (epochs topological ceremony<code1<code2<close; 9/9 evidence paths exact; zero foreign ledger lines - the REL-001 dependencies append machine-proven mandatory by counter-test FAIL 'required task ... is not gated by REL-001'; full smoke-script read shows zero weakened gates; reviewer battery re-run at 18da5f2c: tsc 0, vitest 91f/796t 0, eslint 0, prettier 0, bash -n 0; validate_handoff PASS at close sha). 0 blocking defects, 0 FIX cards, 5 OBS (same-second ceremony/code1 timestamps; 18da5f2c code+evidence mix; close evidence+ledger mix; debug-path-only single-instance guard [lane self-filed]; arm-2 comment omits switch_pack as second active-pack writer).",
       "evidence": [
+        "state/evidence/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001/review-record.jsonl",
+        "state/evidence/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001/verify.log",
         "state/notes/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001.md"
       ]
     }

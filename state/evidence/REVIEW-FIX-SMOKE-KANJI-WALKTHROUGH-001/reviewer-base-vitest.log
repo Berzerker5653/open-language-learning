@@ -1,0 +1,8 @@
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-kanji/wt-base/apps/desktop
+
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  05:03:22
+   Duration  4.09s (tests 70%, transform 18%, environment 8%, import 4%)
+

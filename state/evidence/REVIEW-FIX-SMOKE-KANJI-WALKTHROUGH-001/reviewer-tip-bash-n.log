@@ -1,0 +1,13 @@
+--- bash -n ---
+bash-n rc=0
+--- tsc ---
+tsc rc=0
+--- vitest full apps/desktop ---
+vitest rc=0
+--- eslint touched FE files ---
+eslint rc=0
+--- prettier touched files ---
+prettier rc=2
+--- validate_handoff at close sha 6d6543c5 ---
+validate-close rc=0
+REVIEW-GATES DONE

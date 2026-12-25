@@ -1,0 +1,15 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-kanji/wt-code/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  796 passed (796)
+   Start at  04:59:42
+   Duration  10.18s (tests 44%, transform 27%, environment 18%, import 10%, worker 1%)
+
+  Transform  |node| transforming modules took 6.62s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

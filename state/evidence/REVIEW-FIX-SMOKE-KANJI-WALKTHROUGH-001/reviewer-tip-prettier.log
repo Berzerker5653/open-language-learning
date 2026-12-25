@@ -1,0 +1,5 @@
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/App.tsx apps/desktop/src/app/walkthrough.tsx scripts/smoke-desktop.sh
+Checking formatting...
+[error] No parser could be inferred for file "/home/hunter/.hermes/cache/scratch/review-kanji/wt-code/scripts/smoke-desktop.sh".
+Error occurred when checking code style in the above file.

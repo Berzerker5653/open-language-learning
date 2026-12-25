@@ -1,0 +1,26 @@
+# REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001 — verify.log (reviewer battery index)
+
+All reviewer probes ran in detached worktrees under
+~/.hermes/cache/scratch/review-kanji/ (wt-code @ 18da5f2c, wt-close @
+6d6543c5, wt-base @ 62a19c54; root + apps/desktop node_modules symlink farm;
+packages/+pnpm-lock.yaml drift base..18da5f2c proven EMPTY first). The live
+tree was never built in; the lane was never edited.
+
+Worktrees:
+  git -C /home/hunter/game-dev/LTS worktree add .../wt-code 18da5f2c
+  git -C /home/hunter/game-dev/LTS worktree add .../wt-close 6d6543c5
+  git -C /home/hunter/game-dev/LTS worktree add .../wt-base 62a19c54
+
+Gate outputs banked in this dir:
+  reviewer-tip-tsc.log            npx tsc --noEmit                       rc=0
+  reviewer-tip-vitest-full.log    npx vitest run (apps/desktop full)     rc=0  91 files / 796 tests passed
+  reviewer-tip-eslint.log         npx eslint App.tsx walkthrough.tsx --max-warnings 0   rc=0
+  reviewer-tip-prettier.log       npx prettier --check App.tsx walkthrough.tsx          rc=0 (shell: no parser, repo fmt:check excludes scripts/*.sh - lane banked the same note)
+  reviewer-tip-bash-n.log         bash -n scripts/smoke-desktop.sh + full summary     rc=0
+  reviewer-validate-close-sha.log validate_handoff --require-explicit-ledger-records @6d6543c5   PASSED
+  reviewer-base-vitest.log        base-tier journeys (idle-stability, language-switch, kanji-availability) @62a19c54   3 files / 9 tests PASS (class-blind proof)
+  reviewer-ci-live-verify.log     gh api runs/51734416058 (head_sha, conclusion)   live PASS
+  reviewer-rel001-counter-test.log validator re-run @6d6543c5 with the REL-001 dependency line REMOVED -> 'FAIL roadmap: required task ... is not gated by REL-001' (proves the append mandatory)
+
+Probe-by-probe claims/methods/observations: review-record.jsonl (P01-P12).
+Narrative verdicts: verdicts.md.
