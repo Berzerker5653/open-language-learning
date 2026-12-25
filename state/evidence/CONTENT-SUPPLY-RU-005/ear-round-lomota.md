@@ -47,8 +47,25 @@ republish. Native ear verdict CANNOT be self-certified by an agent.
 
 ## VERDICT
 
-**PENDING** (armed 2026-12-22 02:35 MST; reviewer had not clicked at close of the
-arming run). `verdicts.jsonl` is the machine record of the native click.
+**LANDED — BAD** (2026-12-24 18:29:38 MST, native reviewer clicked the phone-served
+audition page). Machine record:
+
+    {"id": "ru.lex.sup6.wb01.lomota", "verdict": "bad", "comment": "", "ts": "2026-12-24T18:29:38-0700"}
+
+Reviewer rationale (comment box unused; relayed verbatim by the owner from the native
+speaker): «Ударение на последний слог» — the stress belongs on the last syllable;
+the shipped kokoro-ru-v2 dima take stresses the word elsewhere.
+
+Doctrine note (honest): this clip had been adjudicated a marked-text reduction
+FALSE-FAIL because turbo and reference large-v3 both transcribed "Ламота.". The
+native ear confirms the take IS mis-stressed — for this clip the fold transcription
+was SIGNAL, not noise. False-fail adjudications elsewhere in the supply batches
+deserve an ear audit before further bake cycles (lesson banked to lts-pack-audio-qa).
+
+Drop-everywhere applied 2026-12-24 per the frozen rule below: lexicon shard row
+(112→111), `140-wellbeing-01.yaml` content_refs + allowed_vocab items (lines 58/88),
+manifest row, media wav. Gates: cargo test -p lts-langpack 8/0; ru frontier
+970→969; zero orphan wavs. See `ear-lomota/gates-verify.log`.
 
 ### Decision rule (frozen, from the card body)
 

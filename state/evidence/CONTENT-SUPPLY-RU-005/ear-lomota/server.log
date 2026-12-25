@@ -1,0 +1,14 @@
+listening http://0.0.0.0:8795/
+17:31:03 "GET / HTTP/1.1" 200 -
+17:31:03 "GET / HTTP/1.1" 200 -
+17:31:03 "GET /a/ru.lex.sup6.wb01.lomota.wav HTTP/1.1" 200 -
+VERDICT {"id": "ru.lex.sup6.wb01.lomota", "verdict": "good", "comment": "LAN pipeline test (will be purged)", "ts": "2026-12-24T17:31:03-0700"}
+17:31:03 "POST /v HTTP/1.1" 200 -
+17:31:37 "GET / HTTP/1.1" 200 -
+17:31:37 "GET /a/ru.lex.sup6.wb01.lomota.wav HTTP/1.1" 206 -
+17:31:37 "GET /favicon.ico HTTP/1.1" 404 -
+18:28:08 "GET /a/ru.lex.sup6.wb01.lomota.wav HTTP/1.1" 206 -
+VERDICT {"id": "ru.lex.sup6.wb01.lomota", "verdict": "bad", "comment": "", "ts": "2026-12-24T18:29:38-0700"}
+18:29:38 "POST /v HTTP/1.1" 200 -
+18:30:22 "GET / HTTP/1.1" 200 -
+18:30:22 "GET /a/ru.lex.sup6.wb01.lomota.wav HTTP/1.1" 206 -

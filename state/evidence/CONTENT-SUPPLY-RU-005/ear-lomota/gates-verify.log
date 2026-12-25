@@ -1,0 +1,17 @@
+EAR-ROUND-RU-LOMOTA-001 gate battery — 2026-12-24 (chat-session close)
+
+== cargo test -p lts-langpack ==
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+   Doc-tests lts_langpack: 0 passed; 0 failed; exit 0
+
+== pool_census (.venv/bin/python tools/pool_census.py . --chain lts-m11) ==
+ru frontier_A1_A2_content_singleband = 969 (pre-drop 970, floor 900)
+
+== drop-everywhere verification ==
+lexicon shard 112 -> 111 rows; yaml hits at lines 58+88 (asserted indices),
+residue 0; manifest row dropped; wav deleted.
+media dir: ORPHAN-WAVS 0; manifest-rows-missing-file 0.
+
+== harness ==
+verdicts.jsonl = the machine record (1 row, BAD, comment empty).
+server.log = harness log incl. VERDICT line (phone submission, LAN bind).
