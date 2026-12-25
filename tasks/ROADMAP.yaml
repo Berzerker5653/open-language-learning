@@ -7328,6 +7328,22 @@ tasks:
   - "the shared module stays test-only: zero importers outside the two test files, and the mobile + history capture-harness vite builds stay green with no bundle carrying the module's token"
   - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with IDENTICAL before/after file and test counts (zero coverage deleted), eslint --max-warnings 0 and prettier --check on the touched files; validate_handoff green"
   required_for_desktop_1_0: false
+- id: FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
+  milestone: M11
+  priority: P2
+  title: "the Pronunciation empty state must stop blaming the pack for a device-absence read the app should never ask for (banked premise from the FIX-UX-KANJI-PHANTOM-READY-001 close)"
+  dependencies:
+  - FIX-UX-KANJI-PHANTOM-READY-001
+  read_first:
+  - state/notes/FIX-UX-KANJI-PHANTOM-READY-001.md
+  - state/notes/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md
+  acceptance:
+  - "both premise legs are re-derived at the worker base before any edit and banked in the card evidence (fake-engine harness request log plus the exact rendered sentence per state); a leg that no longer reproduces closes honestly with the measurement"
+  - "a pinned test proves no pronunciation_demo request fires while the selected pack is not in the installed records (the device-reporting-a-different-pack variant) and that the read still fires when it is"
+  - "the empty-state surface distinguishes not-on-device from pack-declares-none with a pin each, and the unknown/unanswered availability arm claims nothing about the pack; pins query the rendered subtree of the pron section itself, never body-innerText inclusion"
+  - "the explainPackAbsence pin is untouched, superseded pins are re-pinned not deleted, and the full test-tree census for the superseded sentence is recorded"
+  - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with the file/test delta equal to exactly the new pins, eslint --max-warnings 0, prettier --check, python3 tools/audit_learner_copy.py with 0 findings; validate_handoff green"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -7725,4 +7741,5 @@ execution_scope:
   - REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001
   - REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001
   - FIX-TEST-TREEWALK-DEDUPE-001
+  - FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
   public_publication_authorized: false
