@@ -2274,7 +2274,19 @@ export function App() {
             noPack={activeIds.length === 0 && !packsUnknown && !packsPending}
           />
         );
-      case "pronunciation":
+      case "pronunciation": {
+        // FIX-UX-PRON-EMPTY-STATE-ACCURACY-001: three truths reach a null
+        // demo, and the one sentence must name the true one. Only claim the
+        // pack is silent when the device actually holds it and the answered
+        // read still brought no contrast; a pack the installed records do
+        // not report is a device fact with a way out, and an unanswered
+        // installed read claims nothing at all (abstain-first, the Kanji
+        // lane's doctrine).
+        const emptySentence = selectedPackInstalled
+          ? "The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here."
+          : selectedPack !== null && !installedUnknown
+            ? "The selected pack is not on this device yet, so there is nothing to practice here. Install it under Settings → Language packs."
+            : "The app could not check whether the selected pack is on this device, so it says nothing about its contrasts. Nothing was changed — this is an unanswered read, not a silent pack.";
         return (
           <>
             <AudioNotice message={audioMsg} />
@@ -2292,14 +2304,12 @@ export function App() {
             ) : (
               <section aria-label="Pronunciation">
                 <h1>Pronunciation</h1>
-                <p className="empty">
-                  The selected pack declares no pronunciation contrasts yet, so there is nothing to
-                  practice here.
-                </p>
+                <p className="empty">{emptySentence}</p>
               </section>
             )}
           </>
         );
+      }
       case "dictation":
         return (
           <>

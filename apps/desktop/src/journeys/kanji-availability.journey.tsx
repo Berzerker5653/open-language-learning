@@ -21,6 +21,11 @@
  * so that read now waits for the record. Every assertion below rides on rendered
  * interactive/notice ELEMENTS, never `document.body.innerText` (the
  * acceptance-banner trap).
+ *
+ * 2026-12-25 addendum (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001): this file also
+ * hosts that card's Pronunciation empty-state pins, because the shipped
+ * contrast-read gate pins are its premise's first half - helpers reused, no
+ * third copy of the wait/hub-settle pair.
  */
 import { afterEach, describe, expect, it } from "vitest";
 import { JA, RU, LearnerEngine, mountApp, type Mounted } from "./harness";
@@ -195,5 +200,102 @@ describe("the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANT
     expect([...document.querySelectorAll("p.empty")].map((p) => p.textContent ?? "")).not.toEqual(
       expect.arrayContaining([expect.stringContaining("declares no pronunciation contrasts")]),
     );
+  });
+});
+
+/**
+ * FIX-UX-PRON-EMPTY-STATE-ACCURACY-001 - the Pronunciation route's empty
+ * sentence must name the REAL absence. Measured at base c717ed4b
+ * (state/evidence/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/before-measure.log):
+ * the doomed `pronunciation_demo` read no longer fires while the selected
+ * pack is absent from the installed records (the Kanji lane's gate, pinned
+ * above for the empty-records arm), but NOT-ON-DEVICE and UNKNOWN
+ * availability both rendered the pack-declares-none sentence - a device
+ * fact and an unanswered read each blamed on the pack. Every assertion here
+ * reads the pron section's OWN subtree, never body innerText.
+ */
+describe("the Pronunciation empty state names the real absence (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001)", () => {
+  let app: Mounted;
+
+  afterEach(async () => {
+    await app?.unmount();
+  });
+
+  const DECLARES_NONE =
+    "The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.";
+  const NOT_ON_DEVICE =
+    "The selected pack is not on this device yet, so there is nothing to practice here. " +
+    "Install it under Settings → Language packs.";
+  const UNKNOWN =
+    "The app could not check whether the selected pack is on this device, so it says nothing " +
+    "about its contrasts. Nothing was changed — this is an unanswered read, not a silent pack.";
+
+  /** The empty line of the pron route itself - its own rendered subtree. */
+  function pronEmptyLine(): string | null {
+    const p = document.querySelector('[aria-label="Pronunciation"]')?.querySelector("p.empty");
+    return p ? (p.textContent ?? "").replace(/\s+/g, " ").trim() : null;
+  }
+
+  async function enterAndOpenPron(name: string) {
+    await app.click(app.button(app.section("Profiles"), name));
+    await app.click(app.button(app.section("Routes"), "Practice"));
+    await afterDelay(app);
+    expectHubSettledOnAPack(app);
+    await app.click(app.button(app.section("Practice modes"), "Pronunciation"));
+    await afterDelay(app);
+  }
+
+  it("a pack absent from the installed records: the read never fires and the empty line blames the device, not the pack", async () => {
+    const engine = new LearnerEngine({
+      profiles: [{ id: "vex", display_name: "Vex", active: JA }],
+      // The literal premise state: the pack is ACTIVE on the profile, and the
+      // device reports a DIFFERENT pack (the gate pin above covers only the
+      // empty-records arm).
+      installed: [RU],
+    });
+    app = await mountApp(engine);
+    await enterAndOpenPron("Vex");
+
+    expect(engine.appCalls().filter((c) => c.cmd === "pronunciation_demo")).toEqual([]);
+    expect(pronEmptyLine()).toBe(NOT_ON_DEVICE);
+    // The pack-blaming sentence is gone from this state.
+    expect(pronEmptyLine()).not.toContain("declares");
+  });
+
+  it("installed but declaring none: the read fires and the pack's own silence stays worded as the pack's", async () => {
+    const engine = new LearnerEngine({
+      profiles: [{ id: "qui", display_name: "Qui", active: RU }],
+      installed: [RU],
+    });
+    app = await mountApp(engine);
+    await enterAndOpenPron("Qui");
+
+    // Installed means aimed: the read fires and the pack itself refuses.
+    expect(engine.appCalls().filter((c) => c.cmd === "pronunciation_demo")).toHaveLength(1);
+    // Preservation pin: the arm that was already accurate keeps its exact
+    // sentence - the fix distinguishes, it does not rewrite.
+    expect(pronEmptyLine()).toBe(DECLARES_NONE);
+  });
+
+  it("unknown availability abstains: the empty line claims nothing about the pack", async () => {
+    const engine = new LearnerEngine({
+      profiles: [{ id: "zid", display_name: "Zid", active: JA }],
+      installed: [JA],
+    });
+    const orig = engine.run.bind(engine);
+    engine.run = (cmd: string, args: Record<string, unknown> = {}) => {
+      if (cmd === "installed_packs") return Promise.reject(new Error("probe: installed read died"));
+      return orig(cmd, args);
+    };
+    app = await mountApp(engine);
+    await enterAndOpenPron("Zid");
+
+    // An unknown device says nothing to aim at either.
+    expect(engine.appCalls().filter((c) => c.cmd === "pronunciation_demo")).toEqual([]);
+    const line = pronEmptyLine();
+    expect(line).toBe(UNKNOWN);
+    // It claims neither the pack's silence nor a device absence.
+    expect(line).not.toContain("declares");
+    expect(line).not.toContain("not on this device");
   });
 });
