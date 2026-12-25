@@ -57,6 +57,18 @@ if [ ! -x "$BIN" ]; then
   echo "FAIL: $BIN not found after build" >&2
   exit 1
 fi
+# FIX-SMOKE-KANJI-WALKTHROUGH-001: single-instance cross-talk guard. The app
+# ships tauri-plugin-single-instance; a stale lts-desktop left by an earlier
+# killed run swallows the new launch (the newcomer exits 0 without ever
+# loading this build) and the run then measures — or times out waiting for —
+# a stranger, exactly like the vite-port trap this script already refuses.
+# Measured 2026-12-25 on the desktop box after a timeout-killed smoke left
+# its instance alive. The bracket regex stops the pattern from matching this
+# script's own command line.
+if pgrep -f 'target/debug/lts-desk[t]op' >/dev/null 2>&1; then
+  echo "FAIL: a stale lts-desktop instance is running — kill it before re-running" >&2
+  exit 1
+fi
 
 MARKER=$(mktemp -u /tmp/lts-smoke.XXXXXX)
 DATA=$(mktemp -d /tmp/lts-smoke-data.XXXXXX)

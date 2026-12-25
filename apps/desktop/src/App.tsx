@@ -1277,6 +1277,25 @@ export function App() {
     }
   }, [engineProgress]);
 
+  // FIX-SMOKE-KANJI-WALKTHROUGH-001 (arm 2): the active pack is not a fact of
+  // selection or even of installation — `finish_onboarding` (catalog.rs) is
+  // what writes it. Both the wizard's Finish (onboarding-slice:
+  // complete_onboarding RESOLVES, then setStep("done")) and the smoke
+  // handshake (setStep("done") right after the direct call) cross step=="done"
+  // exactly when the store's active pack exists, while every earlier probe
+  // trigger — boot with a profile, radio selection, install — precedes it and
+  // meets the engine's NO_ACTIVE_PACK refusal. That refusal latched the gate
+  // false for the session, and the desktop-smoke arbitration measured the
+  // result: engine yes, hub no card. This re-arm fires ONLY when the last
+  // probe was a refusal: a returning learner's entry answers the probe before
+  // resumeProfile flips step, and journeys/idle-stability +
+  // journeys/language-switch pin one call per profile/pack — an answered probe
+  // is never re-called by this trigger.
+  const kanjiProbeRefused = useRef(false);
+  useEffect(() => {
+    if (step === "done" && kanjiProbeRefused.current) setPackDataRev((n) => n + 1);
+  }, [step]);
+
   // I03: ask the engine whether this profile's pack teaches characters, so the
   // hub can advertise the kanji drill before anything has been opened.
   // FIX-UX-KANJI-PHANTOM-READY-001: the read makes the answer UNKNOWN again at
@@ -1292,8 +1311,16 @@ export function App() {
     let live = true;
     setKanjiAvailable(null);
     void inv("kanji_available", { profileId })
-      .then((v) => live && setKanjiAvailable(Boolean(v)))
-      .catch(() => live && setKanjiAvailable(false));
+      .then((v) => {
+        kanjiProbeRefused.current = false;
+        if (live) setKanjiAvailable(Boolean(v));
+      })
+      .catch(() => {
+        // A refusal is "no answer yet" for the onboarding re-arm: the pack
+        // may simply not be active until complete_onboarding lands.
+        kanjiProbeRefused.current = true;
+        if (live) setKanjiAvailable(false);
+      });
     return () => {
       live = false;
     };

@@ -1,0 +1,77 @@
+== build frontend + native binary (debug, no bundle) ==
+        Info Looking up installed tauri packages to check mismatched versions...
+        Warn The bundle identifier "org.openlanguage.app" set in `"tauri.conf.json" identifier` ends with `.app`. This is not recommended because it conflicts with the application bundle extension on macOS.
+     Running beforeBuildCommand `pnpm build`
+$ vite build
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 86 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:   0.29 kB
+dist/assets/index-M2SQRimY.css   42.02 kB │ gzip:   8.90 kB
+dist/assets/event-B1-tTi7b.js     1.03 kB │ gzip:   0.54 kB
+dist/assets/index-BVewlkTr.js   485.30 kB │ gzip: 142.71 kB
+
+✓ built in 169ms
+   Compiling lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.43s
+       Built application at: /home/hunter/game-dev/LTS/target/debug/lts-desktop
+== launch under Xvfb ==
+smoke-ok home
+smoke-ok progress:prepare:heard
+smoke-ok progress:install:heard
+smoke-ok progress:record:heard
+smoke-ok fresh-plan:5
+smoke-ok first-run:3
+smoke-ok goal-map:77
+goal-map-assert 77
+smoke-ok paint-stall:hub-paint
+smoke-ok paint-stall:Today
+smoke-ok route-ms:Today:3006
+smoke-ok route:Today
+smoke-ok paint-stall:Practice
+smoke-ok route-ms:Practice:3007
+smoke-ok route:Practice
+smoke-ok paint-stall:My Words
+smoke-ok route-ms:My Words:3009
+smoke-ok route:My Words
+smoke-ok paint-stall:Progress
+smoke-ok route-ms:Progress:3006
+smoke-ok route:Progress
+smoke-ok paint-stall:Settings
+smoke-ok route-ms:Settings:3007
+smoke-ok route:Settings
+smoke-ok mic-picker:present
+smoke-ok paint-stall:Today
+smoke-ok paint-stall:Settings
+smoke-ok route-2ms:Settings:3007
+smoke-ok paint-stall:practice-tab
+smoke-ok paint-stall:Pronunciation
+smoke-ok route-ms:Pronunciation:3002
+smoke-ok route:Pronunciation
+smoke-ok paint-stall:practice-tab
+smoke-ok paint-stall:Speaking
+smoke-ok route-ms:Speaking:3004
+smoke-ok route:Speaking
+smoke-ok paint-stall:practice-tab
+smoke-ok paint-stall:Writing
+smoke-ok route-ms:Writing:3004
+smoke-ok route:Writing
+smoke-ok paint-stall:practice-tab
+smoke-ok paint-stall:Scenarios
+smoke-ok route-ms:Scenarios:3004
+smoke-ok route:Scenarios
+smoke-ok paint-stall:practice-tab
+smoke-ok paint-stall:Shadowing
+smoke-ok route-ms:Shadowing:3003
+smoke-ok route:Shadowing
+smoke-ok shadow-buttons:0:0
+smoke-ok paint-stall:practice-tab
+smoke-ok paint-stall:Reading
+smoke-ok route-ms:Reading:3002
+smoke-ok route:Reading
+smoke-ok paint-stall:practice-tab
+smoke-ok walkthrough-error:Error: hub card "Kanji" missing
+FAIL: walkthrough reported an error
+EXIT=1
