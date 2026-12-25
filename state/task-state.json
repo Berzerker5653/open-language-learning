@@ -6457,6 +6457,15 @@
         "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/smoke-run5-swallowed.log",
         "state/notes/FIX-SMOKE-KANJI-WALKTHROUGH-001.md"
       ]
+    },
+    "REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-24",
+      "notes": "opened 2026-12-24 (board t_f9961230) as the review pairing for FIX-UX-INSTALL-SELECT-DEADEND-001 (lane t_56e883f1, code c7387f18) - the oldest standing review-debt item. Two-axis Pocock review; contract in state/notes/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001.md.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

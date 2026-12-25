@@ -7238,6 +7238,24 @@ tasks:
   - "smoke-desktop.sh gains a hard kanji-both-arms marker gate so the switch leg can never silently vanish; no existing smoke check weakened or deleted"
   - "a fresh CI run post-push shows desktop-smoke green with the fetch-pack-audio restore step still green for ru-RU, and the run id plus step tables banked under state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/"
   - "lane-tier FE gates green with full un-piped logs banked - npx tsc --noEmit, full npx vitest run in apps/desktop, prettier on touched files, bash -n, python3 tools/validate_handoff.py --require-explicit-ledger-records, and the local smoke reproduction with the fixed markers"
+- id: REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Two-axis Pocock review pairing of FIX-UX-INSTALL-SELECT-DEADEND-001 (picker install/Continue dead end fixed at c7387f18) - discharge the oldest standing review-debt item"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001.md
+  - state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md
+  - state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/gates.log
+  - apps/desktop/src/app/onboarding-slice.ts
+  acceptance:
+  - "AXIS A - the code diff equals the contract (selection on both install-confirm paths, the rule REUSED not duplicated, no copy drift, no out-of-scope additions) and the defect premise is re-derived at base with methods DIFFERENT from the lane's interactive-element asserts (static byte-slice of the shipped slice plus navigation-outcome probe), with both wrong-mode controls reddening and the lane's red proof re-run matching name-for-name"
+  - "no journey or pin weakened - the whole base..tip diff is enumerated and the deleted-assertion set is empty or fully accounted"
+  - "AXIS B - epochs monotonic (sweep-archive < ceremony < code < evidence < ledger close), commit separation, optional_tasks pairing, evidence paths exist, zero foreign ledger lines in the lane commits, validate_handoff PASS at tip"
+  - "reviewer machine pass at tip in a detached worktree with the full node_modules symlink farm and packages/+pnpm-lock.yaml drift proven empty - full un-piped tsc, full vitest (counts reconciled against the lane's claim), eslint --max-warnings 0, prettier, audit_learner_copy"
+  - "SPECIAL CHECK - byte-level proof that nothing phantom-derived survived into the shipped diff or the evidence dir (foreign origin strings only in disclosure prose, phantom-era shas non-existent in the object DB, no stray evidence files, all sha-like tokens accounted)"
+  - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -7630,4 +7648,5 @@ execution_scope:
   - FIX-CI-LEG-RED-A35A50A1-001
   - REPUBLISH-RU-058-001
   - REVIEW-SPLIT-REACT-SURFACES-001-D
+  - REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001
   public_publication_authorized: false
