@@ -1,0 +1,29 @@
+# REPUBLISH-RU-058-001 — close-sha CI run 51738642200 (ledger commits)
+
+Run at headSha 76185e2a (the ledger-close commit; ancestor commits: evidence caf187af,
+ledger 76185e2a). This run re-validates the ledger/docs edits and the audio legs at the
+commit being closed. Snapshot taken at run time (rust-test (2) still executing — a
+code-unchanged leg; the two commits touch zero Rust).
+
+Whole-matrix acceptance for this card is independently proven on the FIX-SMOKE-KANJI arbiter
+run 51734416058 (headSha 18da5f2c, conclusion success) — see ci-run-51734416058-close-arbiter.txt.
+This close-sha run confirms it at the close sha: schemas GREEN (validate_handoff legal on the
+task-state/KANBAN/docs-13 edits), desktop-smoke GREEN, rust-conformance GREEN, rust-test (1)/(3)/(4)
+GREEN, rust-static/web/security/platform-compile(win+macos) GREEN, rust-test (2) still in_progress
+(the slowest shard; identical bytes to the arbiter run where it passed).
+
+gh run view 51738642200 --json jobs (status/conclusion), captured 2026-12-24:
+
+desktop-smoke	completed	success
+platform-bundles	completed	skipped
+platform-compile (macos-latest)	completed	success
+platform-compile (windows-latest)	completed	success
+rust-conformance	completed	success
+rust-static	completed	success
+rust-test (1)	completed	success
+rust-test (2)	in_progress	-
+rust-test (3)	completed	success
+rust-test (4)	completed	success
+schemas	completed	success
+security	completed	success
+web	completed	success
