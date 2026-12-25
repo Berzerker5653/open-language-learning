@@ -1,0 +1,4 @@
+### reviewer re-run python3 tools/audit_learner_copy.py @a35a50a1 [2026-12-25T11:02:52-07:00]
+LEARNER COPY AUDIT v1.7.0: 76 source files scanned, 93 test files skipped, 1872 pack files scanned
+findings: 0
+EXIT=0

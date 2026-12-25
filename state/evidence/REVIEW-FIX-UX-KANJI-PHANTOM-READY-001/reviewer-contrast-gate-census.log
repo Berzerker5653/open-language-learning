@@ -1,0 +1,71 @@
+REVIEW reviewer arm P6: the phonology contrast-read gate, extracted from bytes and evaluated (no rendering, no vitest)
+selectedPackInstalled expression (verbatim bytes):
+selectedPack !== null &&
+    !installedUnknown &&
+    installed.some((record) => record.pack_id === selectedPack)
+  selectedPack=None                                     installedUnknown=False installedHasPack=False -> readGatedOpen=False
+  selectedPack=None                                     installedUnknown=False installedHasPack=True  -> readGatedOpen=False
+  selectedPack=None                                     installedUnknown=True  installedHasPack=False -> readGatedOpen=False
+  selectedPack=None                                     installedUnknown=True  installedHasPack=True  -> readGatedOpen=False
+  selectedPack=org.openlanguage.ru-ru.reference         installedUnknown=False installedHasPack=False -> readGatedOpen=False
+  selectedPack=org.openlanguage.ru-ru.reference         installedUnknown=False installedHasPack=True  -> readGatedOpen=True
+  selectedPack=org.openlanguage.ru-ru.reference         installedUnknown=True  installedHasPack=False -> readGatedOpen=False
+  selectedPack=org.openlanguage.ru-ru.reference         installedUnknown=True  installedHasPack=True  -> readGatedOpen=False
+
+BASE contrast effect (no gate):
+useEffect(() => {
+    const inv = detectInvoke();
+    if (!inv) return;
+    let live = true;
+    // D7: with no active pack there is no phonology to read; the guard
+    // refuses and the panel says why, instead of asking the engine for a
+    // default pack.
+    void packRequest<PronDemo>(inv, selectedPack, "pronunciation_demo", {})
+      .then((r) => {
+        if (!live) return;
+        if (!r.ok) {
+          setPronDemo(null);
+          setAudioMsg(r.error);
+          return;
+        }
+        setPronDemo(r.value);
+        setAudioMsg((m) => (m === NO_ACTIVE_PACK ? null : m));
+      })
+      .catch(() => live && setPronDemo(null));
+    return () => {
+      live = false;
+    };
+  }, [selectedPack]);
+
+CLOSE contrast effect (gated):
+useEffect(() => {
+    const inv = detectInvoke();
+    if (!inv) return;
+    let live = true;
+    if (!selectedPackInstalled) {
+      // Nothing to read yet: no demo is pretended, and an old pack's demo does
+      // not linger while the device's contents are unknown.
+      setPronDemo(null);
+      return;
+    }
+    // D7: with no active pack there is no phonology to read; the guard
+    // refuses and the panel says why, instead of asking the engine for a
+    // default pack. `packRequest` still owns that refusal, so its `ok: false`
+    // arm below can only ever carry the honest `NO_ACTIVE_PACK` sentence -
+    // never an engine token (measured, see the card's gates.log census).
+    void packRequest<PronDemo>(inv, selectedPack, "pronunciation_demo", {})
+      .then((r) => {
+        if (!live) return;
+        if (!r.ok) {
+          setPronDemo(null);
+          setAudioMsg(r.error);
+          return;
+        }
+        setPronDemo(r.value);
+        setAudioMsg((m) => (m === NO_ACTIVE_PACK ? null : m));
+      })
+      .catch(() => live && setPronDemo(null));
+    return () => {
+      live = false;
+    };
+  }, [selectedPack, selectedPackInstalled]);

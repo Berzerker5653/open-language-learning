@@ -1,0 +1,6 @@
+### reviewer re-run npx prettier --check <lane touched files> @a35a50a1 [2026-12-25T11:02:50-07:00]
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/App.tsx apps/desktop/src/hub.tsx apps/desktop/src/hub.test.tsx apps/desktop/src/session-chrome.test.tsx apps/desktop/src/journeys/harness.tsx apps/desktop/src/journeys/kanji-availability.journey.tsx
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0

@@ -1,0 +1,47 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/__review_kanji_probe.test.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-kanji-phantom/wt-lane/apps/desktop
+
+=== PROBE mode=tip HUB_MODES.length=10
+P1 hub prop default token (from bytes): null
+P1 hub filter predicate body (from bytes): m.id !== "kanji" || kanjiAvailable === true
+P1 prop=undefined -> effective=null predicate returns=false -> OFFERED=false
+P1 prop=null -> effective=null predicate returns=false -> OFFERED=false
+P1 prop=false -> effective=false predicate returns=false -> OFFERED=false
+P1 prop=true -> effective=true predicate returns=true -> OFFERED=true
+P2 App useState initializer raw=null value=null
+P2 executed effect body verbatim:
+
+    if (!inv || !profileId) return;
+    let live = true;
+    setKanjiAvailable(null);
+    void inv("kanji_available", { profileId })
+      .then((v) => live && setKanjiAvailable(Boolean(v)))
+      .catch(() => live && setKanjiAvailable(false));
+    return () => {
+      live = false;
+    };
+    // U02: `selectedPack` changes only when the session's active pack does,
+    // so the probe re-runs exactly once per pack change (U01's acceptance)
+    // and never on typing or unrelated display state.
+  
+P2 arm=never initial=null in-flight=null settled=null | offered in-flight=false offered settled=false
+P2 arm=yes initial=null in-flight=null settled=true | offered in-flight=false offered settled=true
+P2 arm=no initial=null in-flight=null settled=false | offered in-flight=false offered settled=false
+P2 arm=reject initial=null in-flight=null settled=false | offered in-flight=false offered settled=false
+P3 render kanjiAvailable=default kanjiCard=false badges=9 cardsOffered=9 modes=10
+P3 render kanjiAvailable=undefined kanjiCard=false badges=9 cardsOffered=9 modes=10
+P3 render kanjiAvailable=null kanjiCard=false badges=9 cardsOffered=9 modes=10
+P3 render kanjiAvailable=false kanjiCard=false badges=9 cardsOffered=9 modes=10
+P3 render kanjiAvailable=true kanjiCard=true badges=10 cardsOffered=10 modes=10
+P3 tag-stripped learner text (component default): Practice The guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not. Pronunciation Formative — Hear the difference betwe
+P4 packRequest(packId=null) -> {"ok":false,"error":"No pack is active for this profile. Choose one under Settings → Language packs."} inv calls=0
+P4 packRequest(packId=selected) -> "REJECTED:pack not installed" inv calls=1
+P4 the ok:false error arm is a constant, never an engine token: "No pack is active for this profile. Choose one under Settings → Language packs."
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:06:52
+   Duration  173ms (transform 43%, tests 31%, import 23%, worker 2%)
+

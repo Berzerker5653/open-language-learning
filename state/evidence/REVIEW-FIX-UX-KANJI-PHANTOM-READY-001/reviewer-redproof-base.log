@@ -1,0 +1,130 @@
+# reviewer re-run of the lane red proof: code-commit test files overlaid on the base product tree (d95c618f)
+# lane banked 5 red arms + green positive controls (red-proof.log at b2a580cc)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/hub.test.tsx src/session-chrome.test.tsx src/journeys/kanji-availability.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-kanji-phantom/wt-base/apps/desktop
+
+ ✓ |node| src/hub.test.tsx > PracticeHub > describes Speaking as read-aloud recognition, never as listening and typing 6ms
+ ✓ |node| src/hub.test.tsx > PracticeHub > describes Writing as the check it actually runs 1ms
+ ✓ |node| src/hub.test.tsx > PracticeHub > offers Kanji only when the active pack has kanji to drill 1ms
+ × |node| src/hub.test.tsx > PracticeHub > offers no Kanji card while the capability answer is unknown (FIX-UX-KANJI-PHANTOM-READY-001) 7ms
+   → expected '<section aria-label="Practice modes">…' not to contain '>Kanji<'
+ ✓ |node| src/hub.test.tsx > PracticeHub > names both versions when the catalogue lists a different one, and offers review 1ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > prices the WHOLE queue at session start, so the header opens with a real estimate 7ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > drops completed items as the session advances, keeping the open one priced 0ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > derives to zero for an unpriced queue and the chrome then prints no time, never '0 min left' 1ms
+ ✓ |node| src/session-chrome.test.tsx > remainingPlanSeconds (SESSION-TIMER-001 derivation) > floors a short positive remainder at ~1 minute rather than 0 0ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > shows a progressbar with the true done/total and the n-of-N step 0ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > prints no time figure at all when the engine has no estimate 0ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > marks a paused session as paused and parks the counter at N of N 1ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > never carries XP, streak, or reward language (ADR-0002) 0ms
+ ✓ |node| src/session-chrome.test.tsx > SessionChrome (U3 in-session progress bar) > remainingTimeLabel rounds up to at least one honest minute 0ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > the end card states activities done, measured time, and forms surfaced 1ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > a sub-minute session says under a minute, and no time renders when unknown 1ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > states no plan-priced review line or review count (TODAY-SLIM-001 retired the strip) 0ms
+ ✓ |node| src/session-chrome.test.tsx > Home session summary card and dues budget (U3/U6) > summarizeForms caps the list honestly instead of silently truncating 0ms
+ ✓ |node| src/session-chrome.test.tsx > PracticeHub graded/formative badges (U3) > every mode card carries a graded/formative badge, not prose only 1ms
+ ✓ |node| src/session-chrome.test.tsx > PracticeHub graded/formative badges (U3) > formative modes are badged formative 1ms
+ ✓ |node| src/session-chrome.test.tsx > PracticeHub graded/formative badges (U3) > no formative card promises a score or grade in its own copy 1ms
+ ✓ |node| src/session-chrome.test.tsx > review grade buttons with FSRS interval preview (U6) > each grade button prints the scheduler's predicted next interval 2ms
+ ✓ |node| src/session-chrome.test.tsx > review grade buttons with FSRS interval preview (U6) > buttons stay plain when no prediction is available 1ms
+ ✓ |node| src/session-chrome.test.tsx > review grade buttons with FSRS interval preview (U6) > previewIntervalLabel picks an honest unit and never a bare number 0ms
+ ✓ |node| src/session-chrome.test.tsx > drill context replay (VOCAB-BUILDER-001) > a lookup-mined word replays its context sentence after reveal 1ms
+ ✓ |node| src/session-chrome.test.tsx > drill context replay (VOCAB-BUILDER-001) > a manually mined word states no context it does not have 1ms
+ × |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes 71ms
+   → expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ × |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer 32ms
+   → expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ × |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI 384ms
+   → expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ × |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > does not aim the phonology contrast read at a pack the installed records do not report 1104ms
+   → expected [ { cmd: 'pronunciation_demo', …(1) } ] to deeply equal []
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > still reads the contrast for a pack the device does report (the guard is not a blackout) 1102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:91:33
+     89|     // Unknown is not a yes: the drill this pack CAN run is simply not…
+     90|     // yet. Pre-fix this window advertised it optimistically.
+     91|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+     92|
+     93|     engine.releaseHeld("kanji_available");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:110:33
+    108|
+    109|     // The sweep's exact learner: a Russian pack, the probe still runn…
+    110|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+    111|
+    112|     engine.releaseHeld("kanji_available");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI
+AssertionError: expected [ 'Pronunciation', 'Speaking', …(8) ] to not include 'Kanji'
+ ❯ src/journeys/kanji-availability.journey.tsx:139:33
+    137|     // Pre-fix the catch answered failure with `true`, so this was a P…
+    138|     // phantom rather than a flash.
+    139|     expect(modeLabels(app)).not.toContain("Kanji");
+       |                                 ^
+    140|     // And the refusal stays engine vocabulary: no rendered element ca…
+    141|     for (const token of ENGINE_TOKENS) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > does not aim the phonology contrast read at a pack the installed records do not report
+AssertionError: expected [ { cmd: 'pronunciation_demo', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "args": {
++       "packId": "org.openlanguage.ja-jp.reference",
++     },
++     "cmd": "pronunciation_demo",
++   },
++ ]
+
+ ❯ src/journeys/kanji-availability.journey.tsx:172:23
+    170|     const demoCalls = engine.appCalls().filter((c) => c.cmd === "pronu…
+    171|     // Pre-fix this was a doomed request the engine answered 422.
+    172|     expect(demoCalls).toEqual([]);
+       |                       ^
+    173|     // And no contrast panel is pretended for a pack the device does n…
+    174|     expect(document.querySelector('[aria-label="Pronunciation practice…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |node| src/hub.test.tsx > PracticeHub > offers no Kanji card while the capability answer is unknown (FIX-UX-KANJI-PHANTOM-READY-001)
+AssertionError: expected '<section aria-label="Practice modes">…' not to contain '>Kanji<'
+
+Expected: ">Kanji<"
+Received: "<section aria-label="Practice modes"><h1>Practice</h1><p class="empty">The guided path is on Today. These are the self-directed modes — pick whichever you feel like; each keeps its own honesty about what is scored and what is not.</p><ul class="pack-list"><li><button type="button" class="btn">Pronunciation</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Hear the difference between similar words; guided feedback on your attempts.</span></li><li><button type="button" class="btn">Speaking</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Read a sentence aloud and see what the local model heard. Guided: nothing is graded.</span></li><li><button type="button" class="btn">Free speaking</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Say the sentence aloud and see which words came through, word by word. Guided: nothing is graded.</span></li><li><button type="button" class="btn">Writing</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Write the answer the pack asks for; a miss shows the form it expected.</span></li><li><button type="button" class="btn">Free writing</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Use today&#x27;s words in your own sentences; a dictionary check shows coverage. Guided: nothing is graded.</span></li><li><button type="button" class="btn">Scenarios</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Guided conversations with support and recovery moves.</span></li><li><button type="button" class="btn">Shadowing</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Speak along with model audio. Formative: nothing is scored or saved.</span></li><li><button type="button" class="btn">Reading</button><span class="mode-grade-badge mode-grade-badge--formative" data-grade-kind="formative">Formative</span><span class="meta"> — Stories matched to your level, with tap-to-look-up words. Formative.</span></li><li><button type="button" class="btn">Kanji</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Meaning and reading drills for kanji you have met.</span></li><li><button type="button" class="btn">Placement</button><span class="mode-grade-badge mode-grade-badge--graded" data-grade-kind="graded">Graded</span><span class="meta"> — Optional low-stakes check of what you already know.</span></li></ul></section>"
+
+ ❯ src/hub.test.tsx:41:25
+     39|     const explicitNull = renderToStaticMarkup(<PracticeHub onOpen={ope…
+     40|     const yes = renderToStaticMarkup(<PracticeHub onOpen={open} kanjiA…
+     41|     expect(unknown).not.toContain(">Kanji<");
+       |                         ^
+     42|     expect(explicitNull).not.toContain(">Kanji<");
+     43|     expect(yes).toContain(">Kanji<");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 failed | 26 passed (31)
+   Start at  11:07:14
+   Duration  3.28s (tests 79%, transform 12%, environment 4%, import 4%)
+

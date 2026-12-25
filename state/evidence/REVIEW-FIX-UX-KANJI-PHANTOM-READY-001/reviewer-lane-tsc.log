@@ -1,0 +1,4 @@
+### reviewer re-run npx tsc --noEmit (apps/desktop) @a35a50a1 [2026-12-25T11:02:34-07:00]
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+EXIT=0
