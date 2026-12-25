@@ -6677,6 +6677,23 @@ tasks:
   - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with before/after counts, eslint --max-warnings 0 and prettier --check on touched files"
   - "the two remaining banked families (WRITE_COMMANDS journeys pair, childNodes/collectButtons helper pair) stay banked with their measurements for a future measured FIX card, unfixed"
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-12-25
+  milestone: M11
+  priority: P3
+  title: "architecture hygiene scan of the 14-day hot files - the byte-exact WRITE_COMMANDS journeys pair is the chosen duplication hotspot and gets the measured verbatim-fold into journeys/harness.tsx (planner step 4c)"
+  dependencies: []
+  read_first:
+  - state/notes/ARCH-HOTSPOT-2026-12-25.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-23/gates.log
+  acceptance:
+  - "the 14-day churn ranking is re-run at the worker base and banked in state/evidence/ARCH-HOTSPOT-2026-12-25/churn-scan.txt, closed-ladder files (App.tsx, lib.rs, the split wiring/slice modules) skipped by lane ownership and not re-litigated"
+  - "the nullable-invoke guard census is re-measured FIRST with the 2026-12-21 classifier verbatim and banked in state/evidence/ARCH-HOTSPOT-2026-12-25/guard-shapes.txt; the LEAVE-IT adjudication of ARCH-HOTSPOT-2026-12-21 is not re-opened and any line-number drift is attributed to named merged lanes"
+  - "both banked families are re-measured live at tip before the choice; the WRITE_COMMANDS pair is chosen and its site census plus per-copy sha256 are banked in state/evidence/ARCH-HOTSPOT-2026-12-25/write_commands_sites.txt before any edit; the tree-walk helper pair stays banked with its re-measurement (one fold per card)"
+  - "WRITE_COMMANDS moves verbatim into apps/desktop/src/journeys/harness.tsx as an export with the transform set declared exhaustively (export prefix plus the two per-file doc comments generalized into one); both journeys import it from ./harness; zero behavior change and zero test-assertion edits"
+  - "a committed proof script verify_write_commands_fold.py shows the tip harness block byte-identical to both base journey blocks under the declared transform set, zero residual local declarations at tip, and both journeys' usage sites intact; its output is banked and a negative control reddens it"
+  - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with IDENTICAL before/after counts, eslint --max-warnings 0 and prettier --check on the three touched files; validate_handoff green"
+  - "the childNodes/collectButtons helper pair stays banked unfixed with its re-measurement for a future measured FIX card"
+  required_for_desktop_1_0: false
 - id: REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   milestone: M11
   priority: P3
@@ -7658,6 +7675,7 @@ execution_scope:
   - REVIEW-UX-MYWORDS-ENTER-SUBMIT-001
   - ARCH-HOTSPOT-2026-12-23
   - ARCH-HOTSPOT-2026-12-24
+  - ARCH-HOTSPOT-2026-12-25
   - FIX-WIREID-ENGINE-ERROR-PROSE-001
   - UX-WIREID-SPEECH-MODEL-PROSE-001
   - REVIEW-UX-RUNON-NEXTGOAL-001

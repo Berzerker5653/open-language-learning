@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": null,
+  "active_task": "ARCH-HOTSPOT-2026-12-25",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6493,6 +6493,18 @@
         "state/evidence/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001/review-record.jsonl",
         "state/evidence/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001/verify.log",
         "state/notes/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001.md"
+      ]
+    },
+    "ARCH-HOTSPOT-2026-12-25": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-25",
+      "notes": "IN PROGRESS 2026-12-25 worker run (board t_b738b9a5; base cc9ae40a). Planner step 4c hygiene scan. Churn re-measured (App.tsx 20, lib.rs 19 - closed ladders skipped by lane ownership, unchanged convention). Guard census re-measured FIRST with the 12-21 classifier verbatim: TOTAL 29 UNCHANGED, line-only drift attributed to 92c40b47/18da5f2c/6d952535 (App.tsx) + c7387f18 (onboarding-slice) - LEAVE-IT reaffirmed, NOT re-opened. Both 12-23-banked families re-measured live: WRITE_COMMANDS pair byte-exact (both copies sha256 a7b05b1a..., 321 chars) at free-speaking.journey.tsx:17-32 + free-writing.journey.tsx:20-35, 2 declaring files tree-wide; childNodes/collectButtons pair identical-modulo-indentation (onboarding.test.tsx:62-79 raw 626 chars vs home.test.tsx:353-371 raw 662 chars). DECISION: fold (a) WRITE_COMMANDS verbatim into journeys/harness.tsx as an export (transform set: export prefix + two per-file doc comments generalized into one); tree-walk helper pair stays banked (one fold per card ceiling).",
+      "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/churn-scan.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/guard-shapes.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/write_commands_sites.txt",
+        "state/notes/ARCH-HOTSPOT-2026-12-25.md"
       ]
     }
   },

@@ -1,0 +1,21 @@
+free-speaking.journey.tsx:17-32 sha256 a7b05b1a5e65163e82ffedbb14a69bb64bfdeb6386be5c78b8d005f5f8b79cc4
+free-writing.journey.tsx:20-35 sha256 a7b05b1a5e65163e82ffedbb14a69bb64bfdeb6386be5c78b8d005f5f8b79cc4
+byte-exact-equal: True
+
+--- block ---
+const WRITE_COMMANDS = [
+  "practice_submit",
+  "writing_submit",
+  "encounter_complete",
+  "placement_submit",
+  "capstone_complete",
+  "mine_add",
+  "mine_grade",
+  "mine_new",
+  "mine_remove",
+  "error_review_accept",
+  "error_review_grade",
+  "scenario_attempt",
+  "scenario_finish",
+  "scenario_transfer_answer",
+];

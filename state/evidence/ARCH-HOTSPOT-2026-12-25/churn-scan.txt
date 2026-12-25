@@ -1,0 +1,1653 @@
+    198     
+     69 Author: Berzerker5653 <12285165+Berzerker5653@users.noreply.github.com>
+     20 apps/desktop/src/App.tsx
+     19 apps/desktop/src-tauri/src/lib.rs
+      4 apps/desktop/src-tauri/src/scenarios.rs
+      4 apps/desktop/src/settings.tsx
+      4 apps/desktop/src/loading-feel.test.tsx
+      4 apps/desktop/src/home.tsx
+      4 apps/desktop/src/app/capture-wiring.ts
+      3 apps/desktop/src/words.tsx
+      3 apps/desktop/src-tauri/src/settings.rs
+      3 apps/desktop/src-tauri/src/explain.rs
+      3 apps/desktop/src/settings.test.tsx
+      3 apps/desktop/src/journeys/harness.tsx
+      3 apps/desktop/src/feedback.tsx
+      3 apps/desktop/src/app/settings-audio-wiring.ts
+      3 apps/desktop/src/app/explain-wiring.ts
+      2     No publish, no tag, no version bump.
+      2 crates/langpack/tests/explanation.rs
+      2 apps/desktop/src-tauri/src/writing.rs
+      2 apps/desktop/src-tauri/src/speech_models.rs
+      2 apps/desktop/src-tauri/src/packs.rs
+      2 apps/desktop/src-tauri/src/packrows.rs
+      2 apps/desktop/src-tauri/src/home.rs
+      2 apps/desktop/src-tauri/src/explain_pack.rs
+      2 apps/desktop/src-tauri/src/catalog.rs
+      2 apps/desktop/src/shadowing.tsx
+      2 apps/desktop/src/onboarding.tsx
+      2 apps/desktop/src/mywords-add-hint.test.tsx
+      2 apps/desktop/src/language.tsx
+      2 apps/desktop/src/journeys/upperband-sequence.journey.tsx
+      2 apps/desktop/src/journeys/ru-modality.journey.tsx
+      2 apps/desktop/src/home.test.tsx
+      2 apps/desktop/src/goal-map.tsx
+      2 apps/desktop/src/free-speaking.tsx
+      2 apps/desktop/src/explain.tsx
+      2 apps/desktop/src/error-review.tsx
+      2 apps/desktop/src/app/walkthrough.tsx
+      2 apps/desktop/src/app/story-wiring.ts
+      2 apps/desktop/src/app/settings-wiring.tsx
+      2 apps/desktop/src/app/scenario-wiring.ts
+      2 apps/desktop/src/app/route-chrome.tsx
+      2 apps/desktop/src/app/progress-writing-wiring.ts
+      2 apps/desktop/src/app/primitives.ts
+      2 apps/desktop/src/app/onboarding-wiring.ts
+      2 apps/desktop/src/app/onboarding-slice.ts
+      2 apps/desktop/src/app/explain-wiring.test.ts
+      2 apps/desktop/src/app/error-message.test.ts
+      1       zones extend to their subdomains, lookalikes (evilhuggingface.co,
+      1     zero test files edited; no public API renamed (all three components are
+      1     Zero Rust, zero pack/harness/journeys changes.
+      1     zero remaining uses), module doc corrected. newFreePrompt/fetchFreePrompt
+      1     zero pins on the id-bearing forms — nothing re-pinned, zero coverage deleted.
+      1     ZERO mutual pairs + ZERO SCCs >= 2 over 166 modules, independently
+      1     zero line drift vs the lane census; symbol-ledger adjudication surfaced the
+      1     zero foreign ledger lines, 9/9 evidence paths, validator exit 0 both review
+      1       zero failures.
+      1     zero-diff after the carve; `cargo fmt --all --check` exit 0.
+      1     zero behavior change — the contract in state/notes/EXPLAIN-PACK-001.md
+      1       xet-bridge host no exact list can enumerate; provider-controlled
+      1     x4) in mywords-undo.test.tsx, mywords-add-compact.test.tsx,
+      1       wrong-answer feedback template, and three worked examples (letter +
+      1     writing_submit, kanji_list_at, shadowing_items_at, practice_submit_inner);
+      1     WritingMetersStrip / openFreeWriting call site unchanged (same names in
+      1     writing handlers below). Zero behavior change — no executable token touched.
+      1     (writes recording/audioMsg, reads none of the moved state). Suite-verified,
+      1       write_setting_device.
+      1     wrappers are behavior-preserving. Zero test files edited - the existing
+      1     wrapper per handler (sync showWritingHint delegates without await).
+      1     wrapper, buttons, attributes, order and trimmed text); the onClick arrow
+      1     would mean 14 new pass-through Deps interfaces — the exact proliferation
+      1     (world_state_at consumed by lib.rs tests via use super::* (6 call
+      1     Worlds posture). The learner-visible text is one computed JS string
+      1     WorldMissing element type of the pub(crate) WorldEnvironment.missing
+      1     WorldEnvironment.id/.unlocked/.missing); WorldEnvironment.display_name +
+      1     world_config_at + pack_label_index internal-only (measured),
+      1     worktree at this commit exit 0 (moved bodies untouched — the comment sits
+      1     - Word-timing/grammar-label parsing -> timings.rs, re-exported from
+      1     words.tsx (rank 3, the schema owner): every MineItem growth -
+      1     words notice — the re-measured 12-15 residual #4). feedback.tsx NoticeLine
+      1     word_card + story_word_audio) inside that run; eslint + prettier clean on the
+      1     wizard handlers (skipPackChoice, chooseMicrophone). step/profiles/
+      1       with the ledger commit).
+      1       with their I/O contracts and error strings unchanged.
+      1     within the section are defined within it.
+      1     with apps/desktop/src/app/scenario-wiring.ts confirmed in the program; full
+      1     wiring slices) and the serve-pairing `err.message` render route through it, with each
+      1     Windows sets no HOME, and data_dir() fell back to the current working
+      1     - windows: %APPDATA%\org.openlanguage.app, falling back to
+      1     widenings. Public API unchanged via lib.rs re-exports.
+      1       while that read is unknown), so the doomed 422 the sweep saw with curl is no
+      1       while an answered probe (returning-learner entry, every pack switch) is never
+      1     which measures non-identical on every label axis and deliberately does
+      1     where the pack's human name is already on screen. Static census (notes contract)
+      1     where an uppercase pin could validate and then never match the exact
+      1     when the engine wraps it. 8 new pins in app/error-message.test.ts; no test expectation
+      1       when complete_onboarding has landed and the store finally has an active pack,
+      1     What this pins, in the two shapes the sweep actually visited (pack installed
+      1     were the moved siblings). The 003J typeof trap does NOT fire (no `as
+      1     were, sentence text / cloze targets / writing-prompt gloss unfiltered).
+      1     - -webkit-tap-highlight-color: transparent on .btn/.tab/.seg-btn/
+      1     weakened or deleted assertions.
+      1     was touched (+1 file, +2 tests, no other movement); eslint --max-warnings 0 on
+      1     warnings 0, cargo test -p lts-desktop 299 passed / 0 failed / 2 ignored
+      1     warnings 0; cargo fmt --check 0; audit_learner_copy 0 findings;
+      1     WARM-MOMENTS-001 zero-days, TODAY-SLIM-001 zero-signal):
+      1     WARM-MOMENTS-001's silent zero-days clause on the same status line,
+      1     WARM-MOMENTS-001 L1798-1842 = 45 lines / 3 top-level decls, the ONLY section
+      1     - walkthrough.tsx: install THEN select, mirroring onboarding-slice
+      1       vocab + sentence). Preamble gains the co-shipping rule.
+      1     vitest run 88 files / 756 tests passed; prettier --check clean; eslint
+      1     vitest run 88 files / 756 tests passed (baseline totals — zero
+      1     vitest 88 files / 756 tests green (same totals as base, zero regressions),
+      1     vitest 87 files / 747 tests; clippy -p lts-desktop --all-targets -D
+      1     vite history/mobile capture-harness configs) are therefore in this card's gate
+      1     view module. The closure (RUNNABLE_MODALITIES + MODALITY_LABELS +
+      1     version text stay untouched - owner taste, out of scope by card guard.
+      1     version bump.
+      1     verify.rs: is_sha256_hex canonicalized to the STRICTER rule (64
+      1     (verify_pure_move.py <base-sha> -> exit 0 at this lane's base; output
+      1     verify_pure_move.py, base 9da48d8d, 7/7 exact). The bundle sits at the
+      1       verify_pure_move.py at base d9b0292a: exit 0, PURE MOVE PROVEN
+      1     verified between map and pins (NFC-stable). Ledger closes in the next commit.
+      1     Verified at this tree (full un-piped logs in
+      1     Verified at this tree before committing:
+      1     Verified at commit time: committed proof runner
+      1     Verification at this commit: verify_pure_move_k.py (independent algorithm
+      1     Verification (all run at this tree before committing):
+      1     verbatim; the continueSession body lands byte-identical including its in-body
+      1     verbatim-substring implementation (PASS); npx tsc --noEmit exit 0; eslint
+      1     verbatim into learner failure copy on the plan and scenario command paths.
+      1     verbatim into apps/desktop/src-tauri/src/warm_moments.rs behind
+      1     VERBATIM from App (comments travel with their state: F-07 with
+      1       verbatim contiguous substring, rewrites enumerated as exact-line
+      1     value attributes are plumbing (settings-speech-catalog.test.tsx pins the value
+      1       valid-minimal fixture exercises the field through full validation.
+      1       validation), ruled out by measurement; explain.rs settings likewise
+      1     - validate_schema.rs: preamble, schema, engine_compat,
+      1     - validate_media.rs: media_integrity + learner_visible_lexicon
+      1     - validate_ids.rs: ids, declared_unresolved, references, curriculum
+      1     validate_ids (23) / validate_gates (4) / validate_graph (4) / validate_media (1) /
+      1     validate_handoff --require-explicit-ledger-records PASSED.
+      1     validate_handoff after ledger close.
+      1     - validate_gates.rs: environments, unit_gates, promotion_gates,
+      1     - validate() collapses to an ordered call list of 16 check_* families
+      1     validate_audit_lexicon (1) / validate_shipped_packs (5). Shared fixture builders
+      1     - util.rs: dimension_kebab, fnv1a, now_secs, rfc3339_utc (+ the rfc3339
+      1     utilities and the pack goal-map data shapes out of the 26k-line lib.rs into
+      1     use super::*), async fn learning_facts (lts_command_table! definition list),
+      1     uses the name or plain copy ("The install was cancelled." / "Installing the
+      1     useState type), and one delegating async wrapper per handler (startKanji
+      1     useStates (moved verbatim from App's declarations, base L376-390) and the
+      1     useSettingsSlice (app/settings-slice.ts, 324 lines) replaces the
+      1     useServeProbe (setEngineProgress dep) and before every JSX read (003C
+      1     user-visible errors, they never skip-malformed.
+      1     useOnboardingSlice (app/onboarding-slice.ts) replaces the run*(deps)
+      1     unverifiable.
+      1     Untouched invariants: primitives.ts exact-token mapper, the FIX-ERROR-TEXT-HOME-002
+      1       unit lts-s4-workspace-test-685, journal is the log).
+      1     under 100 lines, every adjudicated-out residual reproducing its contract size.
+      1     unconditional-drill contract named in the comment; nothing weakened.
+      1     unchanged, negative pins kept and strengthened. Full-suite red before the
+      1     unchanged. Five pins in mywords-add-hint.test.tsx, each guard proven
+      1       unchanged (deref), for-over-Arc sites moved to .iter(), consuming sites
+      1     typeof` casts in the base bytes - verified); no eslint-disable
+      1     type/field lines): 5 lines - fn learning_facts_at (stay-side tests via
+      1     two touched files.
+      1     two positive-control arms passing on both sides so the red arms are a
+      1     two lane files. No Rust touched.
+      1     twin), e.repeat (a held Enter is one save and never flashes the blank-field
+      1     tsc --noEmit + eslint --max-warnings 0 + prettier green at the final tree
+      1     tsc 0, eslint 0, prettier 0, audit_learner_copy 0 findings); sibling sites and
+      1       trust_promotion (+ gate_reaches, environment_requirement_check).
+      1     true, absent-with-throw + hub-absent:Kanji marker otherwise. Superseded
+      1       (trim, else explicit null) was written twice and now lives once in
+      1     transferAnswerScenario, finishScenario) moves to
+      1     transcribed), dedent 2, per-handler destructures computed from actual
+      1     trackAudioPlayback/wavFacts conventions:
+      1       touched); cargo clippy -p lts-desktop --all-targets -- -D warnings
+      1       to the pre-card path, pinned by an exact-string test; packaged
+      1     to the established 003H shape: wrapper delegation asserted in App.tsx and
+      1     totals, zero regressions), tsc --noEmit exit 0, eslint --max-warnings 0 +
+      1     top-level under the contract's counting convention). The hook returns the
+      1     top-level under the contract's counting convention), destructure + return
+      1     too - so the map gains "Whisper Tiny (sherpa-onnx) - smallest, lightest".
+      1     tolerates media indentation (the motion-contract convention), drill-feel
+      1     Tolerance set actually used (documented in the committed proof runner):
+      1     token ctx::PACK_NOT_INSTALLED ("pack not installed") — the
+      1     to goal-map.tsx; superseded pin documented in the test comment, invariant
+      1     toggles, profile prefs reads, the Settings open prime, microphone/output
+      1     to dedent byte-identically; measured, see gates.log).
+      1     through String(e) at the IPC boundary, which stopped being true in the parent lane.
+      1     through pathview.rs's pub(crate) fn (L121) reached via the crate-root glob
+      1     through export type).
+      1     Three new pins (module-path filter not_installed_without_the_pack_id) assert
+      1     this tree: tsc clean, eslint 0, prettier clean, full desktop vitest
+      1     this commit to the 003K wrapper-plus-new-location shape (loading-feel
+      1     Thirteenth measured pure-move wiring slice of the parked APP-SPLIT-001
+      1     third string, TS-pinned) excluded by measurement and recorded.
+      1       thin caller of it. Never-cache-failures invariant kept; the two invariant
+      1     the world_state_at signature line; lib.rs removal exactness -140+2
+      1       the walk errors if no candidate offers the opposite arm.
+      1     the unknown render still badges every card it does offer.
+      1     The two FEEL-LOADING-001 source pins in loading-feel.test.tsx were re-pinned
+      1     the strip. A token the engine wraps ("story-list failed: no active language pack";
+      1     The story/reader family (openReading, openStory, playSentenceClip,
+      1     The #speech-model option TEXT rendered {m.id} - the wire id as the model's name - while all five sibling sites render SPEECH_MODEL_LABELS[m.id] ?? m.id. Map the label through the same single-source map; the version/license tokens ride after the label in the download-row sibling's reading order (decision banked in state/notes/FIX-UX-SPEECH-PICKER-OPTION-ID-001.md), the installed suffix is untouched, and the ?? raw-id doctrine keeps unknown ids honest. Coverage added in the same commit (pure addition, zero deletions): scoped #speech-model option-text pin - mapped full option text present, raw id absent from option TEXT, raw id still present in option VALUES (plumbing). Red proof: exactly the new pin fails against pre-fix code (1 failed | 26 passed); green 27/27 after.
+      1     the single render home: 89 of the 100 measured non-test `String(e)` lines (App.tsx + the
+      1     these assertions do move when the app moves. The probe was a temporary file,
+      1     the same abstain path as the pending read (the established pattern:
+      1     the same ~22-line block of no-op handler defaults for the growing
+      1     the rust-static leg's `cargo clippy --workspace --all-targets
+      1     The rust-static CI leg has been red on main ever since the SPLIT-RUST-LIBRS-001 slice J
+      1     the RomajiMode specifier; Microphone/SpeakerOutput — measured zero
+      1     The role="alert"/className="alert" learner error paragraph was hand-rolled
+      1     Thermo-review follow-up on EXPLAIN-PACK-001 (code 9f708995): explain.rs
+      1     the reviewer census proves 8 kebab command wrappers do this) missed the token
+      1       the rendered level at this base and is recorded as falsified, with the
+      1     the pre-existing drivers of this surface (first-run.journey.tsx,
+      1     the plan/scenario commands, 2 developer-only: the build_plan_view Result is
+      1     the pins are non-vacuous.
+      1     the per-render deps literal deleted; slice destructure built after
+      1     - The packs resumable path takes the hosts parameter (ALLOWED_HOSTS at
+      1     the pack side so single-pass generation is complete.
+      1     The only SCC in the apps/desktop/src relative-import graph (proven by the
+      1     The one deliberate value difference: source_citation defaults to
+      1     then prettier. App.tsx keeps every hook, all shadowing state
+      1     the new file exit 0; prettier --check exit 0; python3 tools/audit_learner_copy.py
+      1     The move is a pure move: the whole banner range L1798-1842 (45 lines) moves
+      1     The module header line 6 started with '- ', which rustdoc parses as a
+      1     The #mine-add-form keydown had only the blank-field hint branch - a valid
+      1     the meter's own abstain-on-pending rule, TODAY-SLIM-001's zero-signal
+      1       the mask recipe the review suggested — mask-image cannot host an icon on
+      1     the loading/setter invariants asserted at the bodies' new location. No
+      1     The learner status paragraph (<p role="status" className="notice">) had one
+      1     - the learner lands on Home, no [role=alert] banner is rendered, and no
+      1     their shape but move onto the consts; 15 standalone "pack not installed"
+      1     their numbers land with the evidence and ledger commits, not claimed here.
+      1     the injected deps destructure (proven by
+      1     the glob). The lts_command_table! definition and every invocation stay
+      1     the fmt diff (1 line -> 4 lines; 91 -> 102 chars > max_width 100 - the
+      1     The five bodies move to the new apps/desktop/src/app/shadow-wiring.ts
+      1     (the finish/resume home-fill setters + shared pack/lang/error state +
+      1     the file returns nothing; prettier --check, eslint --max-warnings 0, tsc
+      1     the extra quiet play-attempt button with its label, handler and
+      1       the engine's installed records (derived `selectedPackInstalled`, abstaining
+      1     the diff). Same shape as path-node-fixture.ts (2f0d7c4b, this lane's 12-03
+      1     The coupling slice J passed this section over is a settled visibility
+      1       the command-table entry keeps the same name — no frontend/serve change.
+      1     the claims landmark; whole-document negative assertions (/org\.openlanguage\./
+      1     the catalog banner range and move with it (banner range = move unit).
+      1       the call site); the fetch_capped catalog call passes &[] (https-only).
+      1       the bridge's "Next: <verb>" copy, wait the transition out, assert the bridge
+      1     the base-time baseline on the untouched tree at b27bb579; eslint
+      1     the audited per-field fallbacks exactly (status defaults draft, kanji status
+      1     the audio-semantics name is stable at the capture-route call sites.
+      1     the 633a57b5 Kanji re-pin (CI run 51726440726) threw hub card "Kanji"
+      1     - The 5 pairs keep their exact signatures (the lib.rs round-trip test
+      1     the 3 new), eslint --max-warnings 0, prettier --check, audit_learner_copy 0.
+      1     The 2026-12-22 adversarial UX sweep measured the dead end: in the wizard's
+      1     The 2026-12-21 adversarial UX sweep walked the CANCELLED and FAILED install
+      1     The 19 lenient serde_json::Value extractor sites (16 lib.rs + 3 scenarios.rs
+      1     The 14-day duplication scan found the MineItem default-item builder, the DAY
+      1     the 1.1k-line audit impl become small modules with pinned diagnostic
+      1       The 10 tauri command wrappers stay (TS-pinned IPC surface).
+      1     The 003J typeof trap fired twice this slice: openKanji and nextKanji each
+      1     The 001-C residual, adjudicated by measurement (gates.log): the restore trio
+      1     that call site's overrides, key by key (22 old keys = 20 defaults + 2-3
+      1     test --workspace EXIT=0 (detached systemd-run unit).
+      1     - Test-tree sweep: no source-text pin names the moved bodies; nothing
+      1     test tree and journeys were swept for source-text pins over the moved
+      1     test targets). The dash was inline prose ('Pure move - only ...'), never
+      1     Tests (whole-tree sweep found exactly one superseded pin, re-pinned in this
+      1     Tests: three superseded raw-id pins re-pinned to the new contract in this
+      1     Tests: the two packs policy tests move to netfetch (hosts parameter
+      1     Tests stay in lib.rs (slices F-I precedent); command table byte-identical.
+      1     Tests stay in lib.rs per the slices F-J precedent (the learning_facts test
+      1     tests); post-fix tsc 0; vitest 91/795 IDENTICAL; eslint --max-warnings 0
+      1     test(smoke): re-pin the walkthrough Kanji leg to the shipped abstain-first hub contract
+      1     tests, identical to the pure-HEAD 92bd1a8b baseline measured in the same
+      1     tests identical to the pre-change baseline. App.tsx 3339 -> 3297 (-42).
+      1     tests), fields days_active + units_done (read by the stay-side test). No
+      1     - Tests: crates/langpack/tests/explanation.rs — positive shape checks on
+      1       tests are the spec and stay byte-identical, plus one direct helper test
+      1     tests all pass as one checkpoint, incl. the journeys that drive the moved
+      1     test -p lts-langpack 165 passed / 0 failed / 1 ignored (identical to the
+      1     test(langpack): split tests/validate.rs (1163 lines, 52 tests) into per-check-family suites
+      1     test(frontend): pin the mic step leaving on one Skip click, in both sweep shapes (DIAG-UX-MIC-SKIP-STALL-001)
+      1     test(desktop): FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001 - hoist the journeys continueSession helper and the speak-formative abstention block into harness.tsx
+      1     Test-code hygiene (ARCH-HOTSPOT-2026-12-19 residual #2; no product code, no
+      1     Tenth budgeted pure-move wiring slice of the parked APP-SPLIT-001 residual.
+      1     - Templates: AI author prompt, unit brief, example-pack rows, QUICKSTART
+      1     telemetry notes, a control-flow regex test, the two dev capture drivers, the home itself).
+      1     TDZ rule). loading-feel.test.tsx: the two superseded App-wrapper pins
+      1     table, got stripped, and reached the learner as the bare token - the exact dead end
+      1     switch, session-bridge (24) is smaller and already dep-wired.
+      1     switchLearning 90 (single monolith) > kanji 76 > shadowing 49 > openMode
+      1     > switchLearning 90 > kanji 76 > shadowing 49.
+      1     sweep's own committed artifacts refutes it (the pass that reported the stall
+      1     swap, no other lane live; board cap 1, this card is the only running worker)
+      1       swallowed the newcomer): a timed-out smoke poisons every later run on the box.
+      1     surface (progress.journey, free-writing.journey, pack-install.journey).
+      1     surface lose them, the four ../free-writing type imports go (measured
+      1     supportScenario, recoveryScenario, transferScenario,
+      1     Superseded pin re-pinned in this commit: session-chrome.test.tsx's badge-count
+      1     superseded '1 forms confirmed' pin re-pinned to the grammatical label,
+      1     suite + journeys. Gates at this tree state: tsc --noEmit exit 0;
+      1     substring); zero residual definitions at tip; compat re-export present;
+      1       substitutions): PASS. Outputs banked in the evidence dir (committed
+      1     substituted, semantics identical); new pins: the measured HF CDN chain
+      1       subdomain behind a dot boundary): measured 2026-12-16, a
+      1       structural_references, scenario-guarantee helpers).
+      1     structs with per-field #[serde(default)]; the row->entry conversions carry
+      1     struct LearningFactsView (return type of both prefixed fns + read by the
+      1     struct decls (WorldEnvironment return type of the pub(crate) fns +
+      1     stripping rule), with a load-bearing comment at the paragraph. Pins in
+      1     string; the only rendering surface is the review card's "Met in:" notice.
+      1     streams identical).
+      1       stream_download ran plain ureq::get under ureq 2.12.1's default
+      1     (streakClause style, not an inline JSX ternary - JSX text whitespace
+      1     Strategy (a), banked in state/notes/FIX-WIREID-ENGINE-ERROR-PROSE-001.md
+      1     stranded pass sat in):
+      1     storyWiringDeps - the earliest all-in-scope point (playBlobUrl arrives
+      1     StoryWiringDeps. App.tsx keeps every hook, all reader state slots and refs,
+      1     StoryEntry's reader is YAML (stories/*.yaml) — typed via StoryRow +
+      1       still constructs the cross-module struct literals) + parse_dimension,
+      1     still-clean pure-move family at this base (0 hard purity blockers both
+      1     step earlier by the pack-picker Continue dead end shipped in
+      1     stays on "Microphone (optional)" with no alert and the button still present,
+      1     stay-side tests read: WorldMissing.target/.modality/.label +
+      1     stay-side. Hence CARVE, not a forced move and not an exhaustion closure.
+      1     STAY (measured free-speaking next-prompt pair — name trap recorded).
+      1     state (re-measured without pipes). Evidence:
+      1     state/notes/PROGRAM-REVIEW-2026-12-15.md §1 + §4 + Wave B sequencing note).
+      1     state/notes/FIX-UX-KANJI-PHANTOM-READY-001.md and before-census.log): the flag
+      1     state/notes/FIX-DICT-PRON-BTNROW-DEDUPE-001.md every per-site fact is an
+      1     state/evidence/SPLIT-RUST-LIBRS-001/ (slice-a.log, gates.log, carve + proof
+      1     state/evidence/SPLIT-REACT-SURFACES-001/slice-b.log + gates.log (close commit).
+      1     (state/evidence/SPLIT-EXPLAIN-PACK-001/) re-derives both files from base
+      1 state/evidence/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001/reviewer-wireid-probe.test.ts
+      1 state/evidence/REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001/reviewer-mapper-probe.test.ts
+      1 state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-deadend-probe.journey.tsx
+      1     state/evidence/FIX-WIREID-ENGINE-ERROR-PROSE-001/): cargo fmt --all --check
+      1     state/evidence/FIX-UX-KANJI-PHANTOM-READY-001/gates.log.
+      1       state/evidence/FIX-TOUCH-HOVER-LATCH-001/.
+      1     state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py exit 0 (11 String(e) +
+      1     state/evidence/FIX-DICT-PRON-BTNROW-DEDUPE-001/gates.log.
+      1       state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/sweep-base.log is 12/12 exit 0)
+      1     state/evidence/DIAG-UX-MIC-SKIP-STALL-001/ (mechanism-probe-vitest.log,
+      1     state/evidence/ARCH-HOTSPOT-2026-12-23/verify_fixture_parity.py <sha> proves
+      1     state/evidence/ARCH-HOTSPOT-2026-12-14/verify_fixture_parity.py 92bd1a8b
+      1     (state/evidence/APP-SPLIT-003M/verify_pure_move.py <base>, exit 0) plus
+      1     state/evidence/APP-SPLIT-003L/verify_pure_move.py 95356221 re-run at the
+      1     state/evidence/APP-SPLIT-003L/verify_pure_move.py 95356221 exits 0 (4/4 bodies
+      1     state/evidence/APP-SPLIT-003K/verify_pure_move.py at base f55b2739 proves
+      1     state/evidence/APP-SPLIT-003I/verify_pure_move.py against base 85566bcd, 8/8
+      1     started `true`, the probe effect re-armed `true` on every profile/pack pass,
+      1       standard spellings only; HOME is never consulted on windows
+      1     stalls; elsewhere profile data scattered silently. The PLAT-001
+      1       stable). ValidateCtx carries mode/engine_version/v2 + validator cache
+      1     speechReadiness() interpolated the raw model id into learner status prose in
+      1     speech_models.rs behind mod + pub(crate) use speech_models::* at
+      1     SPEECH_MODEL_LABELS - the four mapped siblings already leaked the raw id for it
+      1     (SPEAK-PRACTICE/CONTENT-CONFIRM/K-15/K-43 each dropped by measured
+      1       spdx obligations knowledge becomes named data constants (CC0_IDS +
+      1     span (170 lines) + 5 desktop-only / 112 shared name lists equal.
+      1     so the token cannot live in a shared module - the 12-03 pass made the same
+      1     so the map stays the single source of truth; unknown ids still fall back to the
+      1     so radio-then-install fires the probe against an uninstalled pack, the
+      1     so it gets the same rule). onboarding.tsx is untouched; no copy changes; the
+      1     so every external ./home import site stays byte-unchanged. goal-map.tsx
+      1     socket, NIST vectors + stream==memory. packs keeps its read_capped-
+      1     smoke-run2-arm1.log) still threw hub card "Kanji" missing, because the engine's
+      1     - smoke-desktop.sh: refuse to launch when a stale debug lts-desktop instance is
+      1     - smoke-desktop.sh: hard kanji-both-arms marker gate - the switch leg
+      1     slice) + the 14 wizard/profile/speech handler bodies + the 2 App-local
+      1     slice I; contract state/notes/SPLIT-RUST-LIBRS-001.md). The whole
+      1     slice hook built before progressWritingWiringDeps (003C TDZ rule — that
+      1     slice-G pattern, body byte-identical). Tests stay in lib.rs per slices
+      1     (slice E/H pattern; every prefixed line <= 74 chars, fmt zero-diff).
+      1       "Skip for now" button survives to eat the next click.
+      1     sites); world_state resolved by lts_command_table! through the glob
+      1     site's friendly prefix passed as `context` so the copy stays byte-identical. The home
+      1     sites "below" — both false in this file (it is progress-writing-wiring and has
+      1     sites (12 lib.rs + packs.rs/catalog.rs/scenarios.rs) move onto
+      1     since the 003M close): kanji won at 76 statement lines (switchLearning 88
+      1     signature re-wraps; removal exactness; command-table 169-line span +
+      1     signature (1 line -> 4 lines); the body is byte-identical. cargo fmt --all
+      1     sibling render sites already map through SPEECH_MODEL_LABELS. Both branches now
+      1     shipped "...on sight.Getting started..." as a run-on sentence a beginner
+      1     shares stay-side helpers and reaches the moved items through use super::* +
+      1     - Shared reference machinery (references/RefCollector/array) stays in
+      1     Shared blocks (measured at base e0e5c633; the card's AudioNotice/recordOn
+      1       shape — recorded in the notes file.
+      1     (shadowItems/shadowIdx/shadowError/shadowTime/shadowClipRef) and the
+      1     (shadowing panel, practice arm, the retained-playback handler) unchanged.
+      1       shadowing_items + speech_audio; kept state/bundle/JSX STAYS present).
+      1     settings-wiring.tsx (239 lines — SettingsPrimeDeps 14 +
+      1     SettingsWiringDeps) is the boot-prime/export/restore/delete/switch
+      1     settings-slice.ts, loading-feel.test.tsx); prettier --check exit 0.
+      1     - settings.rs: read_setting_str/write_setting_str (+bool/device variants)
+      1     settings.rs (717 lines): the whole banner range — 39 fns (microphone/
+      1     settings/microphone/output state, the shared saveSetting helper and the
+      1       settings_microphone_and_romaji_round_trip 1/1 + settings:: 1/1.
+      1     settingsExportPath, settingsError, settingsLoading) + 15 handler
+      1     + setSettingsError (settings-slice return) + setProfiles + inv. The new slice
+      1     session; prettier + eslint clean; audit_learner_copy 0 findings;
+      1     sessionBridge/practiceTarget/Home state arms) -> renderRoute() switch: arm
+      1     session-bridge 25) - re-confirming 003M's recorded runner-up figure.
+      1     serve walk test passed; validate_handoff passed. Workspace tests running.
+      1     serve.rs crate:: route + stay-side test use super::*). Re-wrap set EMPTY
+      1     serve mode reuses this one).
+      1     serde_yaml::from_str, the one non-JSONL member of the slice. Three strict
+      1     separately discovers the radio. The app's own pack-import path
+      1     selector, expected value, error message or timeout changed.
+      1     - Select chevron: currentColor 45-degree linear-gradient bands instead of
+      1       select box). The old data-URI actually rendered a giant teal arrow
+      1     sees the stripped message; the duplicated caught-unknown normalizer became one
+      1       section + the 13 pack pins + the inlined seed helper) under a //!
+      1     Second slice of the phase-3 ladder: useCaptureWiring stops being a pure
+      1     second id-shaped rewrite rule. The id adds nothing for the learner (the copy
+      1     scripts, test logs).
+      1     script; prettier after. 003C TDZ: the bundle sits directly after the
+      1     (script, never hand-transcribed): dedent(2), per-handler destructure
+      1     scoped writing tests 8/8 passed. Ledger ceremony lands in the same
+      1     - schemas/v0.2: optional `explanation` string (minLength 1) on
+      1     - scenario_surfaces_report_pack_not_installed_without_the_pack_id
+      1     scenario session family (openScenarios, startScenario, attemptScenario,
+      1     saveSetting family. The slice OWNS the 12 settings/audio useStates
+      1     rustfmt-sorted positions. Prefix set = all 4 decls (available_models/
+      1     rustfmt re-wrap set MEASURED {learning_facts_at}: the prefixed signature
+      1     rustdoc parsed it as a Markdown list item, and lines 8-10 became unindented lazy
+      1     ru-RU: the three FIX-M11-CONTENT-RU-001 re-take rows are recorded here
+      1     ru-placement.journey.tsx genuinely drives all three moved bodies).
+      1     runPackExplain swallows the resolver's rejection into the AI fallthrough) is
+      1     runOpenProgress` claimed the export/restore/delete/switch handler bodies live
+      1       running. Measured twice on the desktop box (run3 exit 143 left its instance
+      1     runners, slice-a.log, gates.log). Ladder continues: 001-B route view map +
+      1     runner bodies (verbatim under T-H/T-1/T-2/T-I, detectInvoke local per the T3
+      1     run*(deps) pass-through. New app/free-writing-slice.ts OWNS the 10 fw*
+      1     run*(deps) pass-through module settings-audio-wiring.ts (278 lines,
+      1     Run 664 authored the diff (iteration budget exhausted pre-commit); run 665
+      1     ru-modality.journey.tsx and upperband-sequence.journey.tsx lose their local
+      1     Route ternary (measured 2521-3269 at base: 14 route arms + practiceTarget/
+      1     route-leave effect.
+      1     (route arms keep precedence over the state arms), call site {renderRoute()}
+      1     riding INSIDE the destructure block above the specifier, inside the proof's
+      1     Reviewer battery banked: 4-epoch census scanner (static interpolation
+      1     review §5 complains about; slice hooks (which OWN state) are the right home.
+      1     Review §4 (PROGRAM-REVIEW-2026-12-15.md): the 846-line validate() and
+      1     Review §1 lib.rs decomposition ladder, slice A. Carves the shared leaf
+      1       (Result<Arc<Vec<T>>, String>); ~31 call sites audited: read-only sites
+      1     (restorePath/restoreChecked/restoreOutcome) is the one cohesive state group
+      1     restored); cargo test --workspace 681 passed / 0 failed / 3 ignored
+      1     resolver first — 8x E0425 "cannot find function resolve_data_dir",
+      1     resolver:
+      1     - resolve_data_dir(os, env): a pure resolver (os string + injected
+      1     residual. Pick by measurement at the worker base d9b0292a (App.tsx
+      1     residual. Pick-by-measurement at base 312b1356 (App.tsx 3339, unchanged
+      1     residual. Family re-ranked mechanically at base
+      1       require the engine's kanji_available to answer the OPPOSITE arm,
+      1     --require-explicit-ledger-records exit 0. Battery log:
+      1     required, sound falls back to reading, empty-string filters stay where they
+      1     republish stays an owner decision (REL-001 posture).
+      1     re-probe + shipped install->select order). The local arbitration measured that
+      1     - repo-wide static scan of all 147 tracked .rs files: 1 instance at the pre-fix tree
+      1     reported the mic step's "Skip for now" doing nothing once; re-reading the
+      1     Replaced with a comment true in its new location (runOpenProgress is the 003L
+      1     Re-pinned three superseded CSS-shape pins in the same commit (pin
+      1     re-pinned into the slice at the same strength.
+      1     re-pin: 1 failed / 755 passed; after: 756/756.
+      1     render - the fixture id legitimately rides option value attributes - so the
+      1     render SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id - the same inline doctrine,
+      1     renders nothing; 20 sites folded, the 2 Retry-button-composing sites stay
+      1     render relied on the old `kanjiAvailable = true` default; the assertion
+      1     Rendered markup unchanged, falsy message renders nothing (same observable
+      1     Rendered markup and observable behavior are unchanged per screen (same
+      1     re-measured at the same base, verified the migration, ran the gates, and
+      1     re-measured at 3097 lines, never recalled): the shadowing family is the
+      1     remaining uses in App).
+      1     Remaining on the settings surface (measured, recorded in the close):
+      1     releaseShadowClip() -> runReleaseShadowClip(deps) in openShadowing and
+      1     regressions); eslint --max-warnings 0 + prettier clean on touched files.
+      1     regressions); eslint --max-warnings 0 exit 0 (App.tsx,
+      1     Regression net for a repro-or-close diagnosis. The 2026-12-22 lts-ux-sweep
+      1       registration order are untouched.
+      1       registers no listener without Tauri/serve bridge, so journeys never
+      1     refused one both offered Kanji, the refusal case for the whole session, and for
+      1     refusal latches false, and install never touches selectedPack - a real
+      1       refusal lands `false`. The probe's CALL contract is untouched - still exactly
+      1     refreshInstalled() confirms the pack, install(id) calls setSelectedPack(id),
+      1     REFACTOR-VALIDATE-TESTS-001 slice-2 residual: pure move of the validator
+      1     refactor(speech-ui): fold the hand-rolled recording button-rows into one shared RecordButtonRow (FIX-DICT-PRON-BTNROW-DEDUPE-001)
+      1     REFACTOR-RUST-INFRA-001 S5 preamble constant already used
+      1     refactor(langpack,REFACTOR-PACK-VALIDATE-001): split Pack::validate() into 16 ordered check families; audit.rs three-way; timings.rs carve
+      1     refactor(journeys): ARCH-HOTSPOT-2026-12-20 - hoist the guided-speaking card-shape block and the record-then-dictation_check block into harness.tsx as expectGuidedSpeakingCard + expectRecordedDictationCheck, moved VERBATIM and parametrized only on each journey's own sentence constant (the measured delta); ru-modality + upperband-sequence consume them with no local copies; pack pin stays RU as measured; expect( census journeys tree 549->537 (-12 = the duplicated copy written once), vitest 88 files/775 tests green unchanged
+      1     refactor(desktop-tests): fold the 3x-duplicated OnboardingProps base fixture into one onboarding-fixture.ts (ARCH-HOTSPOT-2026-12-23)
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice K - carve WARM-MOMENTS gentle-facts into warm_moments.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice J - carve SPEECH-003 model manager into speech_models.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice I — carve GAME-001 capability-driven world layer into world.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice H — carve PROGRESS-STATS memory stats strip into stats.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice G — carve WRITE-001 production-writing section into writing.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice F — carve UNIT-CAPSTONE-001 section-capstone section into capstone.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice E — carve PATH-VIEW-001 unit-path section into pathview.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice D — carve UX-001+catalog banner family into onboarding.rs + catalog.rs
+      1     refactor(desktop): SPLIT-RUST-LIBRS-001 slice C — carve UX-002 home section into home.rs
+      1     refactor(desktop,SPLIT-RUST-LIBRS-001): slice B — extract settings.rs from lib.rs (pure move)
+      1     refactor(desktop,SPLIT-RUST-LIBRS-001): slice A — extract util.rs + packdata.rs from lib.rs (pure move)
+      1     refactor(desktop,SPLIT-REACT-SURFACES-001): slice 001-C/4 — settings slice hook owns the settings/audio-device state (review §5 phase 3)
+      1     refactor(desktop,SPLIT-REACT-SURFACES-001): slice 001-C/3 — onboarding slice hook owns the speech/mic/profileName state (review §5 phase 3)
+      1     refactor(desktop,SPLIT-REACT-SURFACES-001): slice 001-C/2 — capture-wiring owns recording/attemptUrl/clipPlaying (review §5 phase 3)
+      1     refactor(desktop,SPLIT-REACT-SURFACES-001): slice 001-C/1 — useFreeWritingSlice owns the fw* state (review §5 phase 3)
+      1     refactor(desktop,SPLIT-REACT-SURFACES-001): slice 001-B — shared blocks extracted by measurement + route ternary -> renderRoute() switch (review §5 phase 2)
+      1     refactor(desktop,SPLIT-REACT-SURFACES-001): slice 001A — path-view.tsx + goal-map.tsx carved from home.tsx (review §5 phase 1)
+      1     refactor(desktop): SPLIT-EXPLAIN-PACK-001 — move pack path from explain.rs into explain_pack
+      1     refactor(desktop,REFACTOR-RUST-INFRA-001): slice S2 — packrows.rs read_jsonl + typed row structs (review §2)
+      1     refactor(desktop,REFACTOR-RUST-INFRA-001): slice S1 — netfetch.rs + verify.rs (review §2 security hygiene)
+      1     refactor(desktop): REFACTOR-RUST-INFRA-001 S5 — Ctx::open collapses the active-pack preamble
+      1     refactor(desktop): REFACTOR-RUST-INFRA-001 S4 — settings read/write helpers collapse the *_at pairs
+      1     refactor(desktop): REFACTOR-RUST-INFRA-001 S3 — cached<T> helper + cache-statics migration + Arc-returning loaders
+      1     refactor(desktop): one NoticeLine home for the learner status paragraph (ARCH-HOTSPOT-2026-12-19)
+      1     refactor(desktop): one ErrorAlert home for the learner alert block (ARCH-HOTSPOT-2026-12-15)
+      1     refactor(desktop): move the profile-restore flow into useProfileRestoreSlice (SPLIT-REACT-SURFACES-001-D)
+      1     refactor(desktop): move story/reader wiring out of App.tsx (APP-SPLIT-003J)
+      1     refactor(desktop): move scenario wiring out of App.tsx (APP-SPLIT-003I)
+      1     refactor(desktop): extract settings/audio-device wiring slice pure-move from App.tsx (APP-SPLIT-003K)
+      1     refactor(desktop): extract progress+writing wiring slice pure-move from App.tsx (APP-SPLIT-003L)
+      1     refactor(desktop): disentangle the goal-map/home/path-view import cycle - modality-label closure moves to a zero-import leaf module (ARCH-HOTSPOT-2026-12-24)
+      1     refactor(desktop): dedupe the My Words test fixture into one shared module (ARCH-HOTSPOT-2026-12-14)
+      1     refactor(app-split-003o): move the shadowing wiring slice out of App.tsx (pure move, zero behavior change)
+      1     refactor(app-split-003n): move the kanji wiring slice out of App.tsx (pure move, zero behavior change)
+      1     refactor(app-split-003m): move the placement wiring slice out of App.tsx (pure move, zero behavior change)
+      1     re-export, #[tauri::command] attribute moved with the section), 2
+      1     re-exports; only deviation = the pub(crate) visibility the module
+      1     reduces to 3 fields (profileId/selectedPack/setRoute).
+      1     red proof with a different assertion family (direct-call exact whole-string
+      1     RED PROOF (non-vacuity): against pre-fix settings.tsx (sha-guarded in-tree
+      1     Red proof landed first: journeys/install-select.journey.tsx fails 2/2 at
+      1       redirects:5 with zero per-hop validation; both now run redirects(0)
+      1     Red-first: the 7 platform tests were run against the tree WITHOUT the
+      1     re-derived from the committed dup_probe.py (which agrees 0/0). Negative
+      1     RED 5/5 at pre-fix b2a580cc with these exact test files, GREEN after, with the
+      1     (recording/attemptUrl/setClipPlaying/setRecording/setAttemptUrl; 34 -> 29
+      1     (recording/attemptUrl/clipPlaying) + the R14 revokeObjectURL effect move
+      1     recorded; the row carries the successful 15:08 retry (1.36 s, note
+      1     recorded its own first click landing, and the junk-named pass was stranded one
+      1     - record closures x4 + capture prop bundle x4 sites -> app/capture-wiring.ts:
+      1     RecordButtonRow lands in feedback.tsx beside ErrorAlert/NoticeLine (the
+      1       re-called by this trigger - the pinned vitest call counts stay exact
+      1     reads the merged session selector, settings-feel asserts the new chevron
+      1     reads literally. The separator is now a real rendered space - a {" "}
+      1     reads it, so there is no TDZ race. App.tsx 3592 -> 3521 lines (-71).
+      1     reads). App.tsx keeps every hook, all placement state, and one
+      1     reads; App-side wrappers + import + deps bundle emitted by the same
+      1     read kanjiCards only via `as typeof kanjiCards`. Both specifiers are
+      1       read-back. Both error strings byte-identical ("romaji-mode must be
+      1     raw id honestly per the existing ?? rule.
+      1     question, not an entanglement: learning_facts_at's unit_path_at call resolves
+      1     Pure move, zero behavior change (review §1 lib.rs decomposition ladder
+      1     — pure move, zero behavior change. App.tsx keeps owning every hook, all
+      1     Pure move proven (verify_pure_move_b.py 208080b4, exit 0): 42 decls
+      1     Pure move: only the pub(crate) visibility the module boundary requires was
+      1     Pure move: lib.rs L8645-8708 (64 lines, 4 top-level fn decls) ->
+      1     Pure move: lib.rs 24,351 -> 23,631 lines (wc -l; -724 family +4 glue).
+      1     Pure move: lib.rs 23,625 -> 23243 lines (wc -l; -384 section +2 glue). pathview.rs (399) behind mod declaration + glob re-export; unit_path stays registered (the #[tauri::command] attribute moved byte-identical with the section). Proof verify_pure_move_e.py base ab44550b exit 0: 4/4 decls (UnitPathNodeView, unit_kind, unit_path_at, unit_path) byte-identical after the sanctioned pub(crate) prefix, empty re-wrap set, lts_command_table! macro definition byte-identical.
+      1     Pure move: lib.rs 23,243 -> 22967 lines (wc -l; -278 section +2 glue). capstone.rs (293) behind mod declaration + glob re-export; capstone_plan/capstone_complete stay registered (the #[tauri::command] attributes moved byte-identical with the section). Per-item prefix set (slice-F deviation from slice E's blanket transform): 8 of 11 decls gain pub(crate) (pathview.rs consumes band_key/capstone_pool across the sibling boundary; lib.rs tests consume capstone_plan_at/capstone_complete_at/capstone_passes + read CapstoneResultView fields; lts_command_table! resolves the two commands through the glob re-export); capstone_select + the two consts are internal-only and stay byte-identical private. Proof verify_pure_move_f.py base 553c0766 exit 0: whole-section identity + 11/11 decls byte-identical, empty re-wrap set, lts_command_table! macro definition byte-identical (119 lines).
+      1     Pure move: lib.rs 22,967 -> 22,739 lines (wc -l; -228 = 230-line carve + 2 glue). writing.rs (248) behind mod declaration + glob re-export; writing_task/writing_submit stay registered (the #[tauri::command] attributes moved byte-identical with the section; lts_command_table! resolves the bare names through the glob re-export). Per-item prefix set: 3 of 6 decls gain pub(crate) (writing_tasks consumed by onboarding.rs across the sibling boundary + lib.rs tests via use super::*; writing_task/writing_submit resolved by lts_command_table! through the glob re-export); WRITING_CACHE + writing_tasks_for_profile + build_writing_tasks are internal-only and stay byte-identical private. Re-wrap set {writing_task} (signature 99 -> 110 chars over the prefix; rustfmt 3-line wrap; body byte-identical). Proof verify_pure_move_g.py base ec86b15e exit 0: whole-section identity (rewrap-aware alignment) + 6/6 decls, lts_command_table! macro definition byte-identical (119 lines), writing_task/writing_submit still listed.
+      1     Pure move: lib.rs 22,739 -> 22,597 lines (wc -l; -142 = 144-line carve + 2 glue). stats.rs (158) behind mod declaration + glob re-export; memory_stats stays registered (the #[tauri::command] attribute moved byte-identical with the section; lts_command_table! resolves the bare name through the glob re-export). Per-item prefix set: 12 sanctioned prefixed lines — 2 fn decls (memory_stats_at consumed by lib.rs tests via use super::*; memory_stats resolved by lts_command_table! through the glob re-export), 3 struct decls (element/return types of the pub(crate) items + test-read fields, slice-F CapstoneResultView precedent), 7 field lines (exactly the lines the stay-side tests read: MemoryStats.due_today/.est_minutes/.band_retention/.activity_days, BandRetention.retention_pct, ActivityDay.date/.events); BandRetention.band + BandRetention.scheduled_items are internal-only and stay byte-identical private. Re-wrap set EMPTY (max prefixed width 93 <= 100; cargo fmt --all zero-diff on both files). Proof verify_pure_move_h.py base b7de0c42 exit 0: whole-section identity EXACT (136 item lines; rewrap tolerance never exercised) + 5/5 decls byte-identical after the sanctioned strip + positive prefix assertions (negative controls 2/2 detected), lts_command_table! macro definition byte-identical (119 lines), memory_stats still listed.
+      1     Pure move, byte-identity PROVEN: verify_pure_move.py exit 0 at base
+      1     Pure move: App.tsx keeps every hook and all scenario state; the eight moved
+      1     Pure move: 29 top-level declarations carved into home.rs (525 lines). lib.rs
+      1       pseudo-elements; a label::after hook cannot track the intrinsic-width
+      1     proven red on a planted raw site. Ledger, evidence and the F-3 docs correction
+      1     proven by the committed runner (state/evidence/APP-SPLIT-003J/
+      1       property-overlap analysis in the card's gates.log). The
+      1     Proof: verify_pure_move_c.py exit 0 (PURE MOVE PROVEN). Command-table span
+      1     Proof (state/evidence/ARCH-HOTSPOT-2026-12-24/verify_disentangle.py
+      1     Proof (journeys/kanji-availability.journey.tsx, 5 arms; hub.test.tsx pin):
+      1       .progress-zero-ring left alone (test-only, self-acknowledged).
+      1     ProgressWritingWiringDeps — pure move, zero behavior change. App.tsx keeps
+      1     `progressWritingWiringDeps` at the wrapper call site, same for the three
+      1     progress read-ladder body moved out of App(); App passes
+      1     progress-feel.test.tsx re-pinned in the same commit (moved-surface pin
+      1     Program review 2026-12-15 §6 (Wave A UI polish batch) in
+      1     Program review 2026-12-15 §5 tail. `errorMessage(e, context?)` in app/primitives.ts is now
+      1     profile_import_path_must_live_inside_the_data_dir (byte-for-byte). lib.rs
+      1     profile - and '1 forms confirmed' broke the plural. Zero now maps to
+      1     private-field literal-construction coupling; UX-003/PRACTICE-GATE over the
+      1     prettier green on the touched files.
+      1     prettier clean, tsc 0, vitest 87 files / 746 tests green.
+      1     prettier --check clean on the 2 touched files, audit_learner_copy 0 findings.
+      1     preserved.
+      1     pre-fix code on the interactive-element assertions (radio checked=false,
+      1     pre-existing ones, verified by name). Gates at this commit: fmt --all
+      1     precedent); SettingsWiringDeps 36 -> 32 (zero dead fields, verified);
+      1     preamble, plus the two pack-absence error strings defined once as consts
+      1     Post-fix gates at this tree: cargo fmt --all --check exit 0; the exact
+      1     positions. lib.rs 22,397 -> 22,354 (-45 +2).
+      1       poison-tolerant lock/check/compute/insert memo pattern; entry() is now a
+      1     pnpm fmt:check (prettier 3.9.9) flags exactly these 3 product files at
+      1     plus three hand-rolled copies (shadowing audioMsg, error-review notice,
+      1     plus the prefixed wrapper shape.
+      1     plus a new zero-abstention pin (per-clause: status line still renders)
+      1     playStoryAudio, openStoryWordCard, playStoryWordAudio, closeStoryWordCard)
+      1     playback/romaji/kana families, profile bundle export/import/preview/delete,
+      1     - plan_surface_reports_pack_not_installed_without_the_pack_id
+      1     placement single-flight flag), same strength, nothing weakened.
+      1     placementCoverage declaration); no boot effect reads it.
+      1     pins fail against pre-fix home.tsx, the other 40 in-file green.
+      1     pins (dictation/pronunciation static-markup label pins, the two journeys
+      1       pin; both files stay byte-identical and green.
+      1     pickMicrophoneSetting stays inline (its 5 body lines are prettier-impossible
+      1     picker follow the same rule instead of inventing a second one: after
+      1     pick-by-measurement + measured-exhaustion clause. Measured at base ee56ba16
+      1     Pick by measurement at base dfe3897e: the notes' "UX-001 (723 lines)"
+      1     Pick by measurement at base 208080b4: SETTINGS-001 banner section (lib.rs
+      1     Pick-by-measurement at base 08555a05: UX-002 home (lib.rs 826-1325, 500 lines)
+      1     phrase 'forms confirmed' stays verbatim above one. Tests: the
+      1     Per-item prefix set (measured consumption, slice-F/H/I precedent for the
+      1     Per-item prefix policy: 10 sanctioned prefixed lines - 2 fn decls
+      1     per-concept modules, behind pub(crate) re-exports so every bare reference,
+      1     paused lane. Evidence: SLOP-REVIEW-2026-12-11 (incl. ja2-lane-record.md
+      1     path-view line, goal-map gloss rows) measured already separated - untouched.
+      1     pathSections/PathView reach BAND_HEADERS/bandHeader from goal-map;
+      1     pass-through module onboarding-wiring.ts (deleted). The slice OWNS the
+      1     passes only its genuinely-differing fields as explicit overrides. notice and
+      1     passed, ui 10/10, shared 2/2.
+      1     passed, 1 pre-existing ignored perf gate; the 1,163-line validate suite
+      1     passed / 0 failed / 3 ignored (sibling baseline 654 + 7 new = 661,
+      1       PASS (0 warnings); cargo test -p lts-desktop
+      1     pass).
+      1     parse through one read_jsonl<T: DeserializeOwned> contract + typed row
+      1       parse_state.
+      1     parity research flagged this as the top runtime-parity finding.
+      1       palette by owner convention).
+      1       pack-switch leg - install + switch_pack to the next bundled candidate,
+      1     pack step, clicking Install flips the row to "Installed" while Continue stays
+      1       pack so every existing path resolves unchanged. The yaml-depth guard
+      1     packs" catalog banner (L524-829, 303 body lines, 21 decls) - the largest
+      1     packs are REQUIRED override keys - the factory deliberately carries no
+      1       pack.rs — crate-shared API (audit_sources consumes references).
+      1     pack.rs (1845 -> 742 lines):
+      1     pack_root} is the one home of the Store::open + current_version + active_pack
+      1       .pack-posture-badge, .notice-line, .plan-due-budget (0 live refs).
+      1     PACK_NOT_INSTALLED — zero literals remain in prod code. first_run_steps_at
+      1     pack_label_index, world_state_at) moves verbatim into world.rs (160
+      1     pack failed: ..." / "Installed v0.5.7 - this is what was verified." /
+      1     - pack_explain_reports_pack_not_installed_without_the_pack_id
+      1     - packdata.rs: PackGoals/PackGoal/PackPrereq (fields pub(crate) so scenarios.rs
+      1     PackCopyIndex.load, measured at base 5c3d28ef; the review counted 13) now
+      1       PACK_CONTENT, CLAIM, MEDIA_IDS, WRITING, UNIT, ASSESSMENT, WRITING_LEX
+      1     - packcache.rs: cached<T: Clone>(cache, root, load) is the one home of the
+      1       packcache 3/3 (invariant spec + helper test).
+      1     packages/ui/src/styles.css — CSS only, zero component tsx:
+      1     OWNS the trio (3 useStates moved verbatim with the R06 comment) and the two
+      1     owning every hook, all progress/writing state, and one delegating hoisted
+      1       owner's pedagogical stage rule (alphabet stage: learner-language sound
+      1     owner-gated wording/truncation questions from the sweep stay open.
+      1     overrides, values whitespace-normalized equal); negative control: mutating
+      1     over and invisible to its String(e) instrument. All three render errorMessage(e)
+      1     outside the proof's carve).
+      1     outran under load (measured: it flaked red on an otherwise green tree).
+      1     output as the {msg && ...} guards replaced for string | null | undefined);
+      1     - orth/kanji/contrast/story/grammar loaders are Arc-returning
+      1       original report),
+      1     openShadowing 11, shadowClipUrl 17, playShadowModel 9, playShadowWord
+      1     (openSettings settingsLoading discipline, saveSetting confirm, the
+      1     openPlacement/answerPlacement/nextPlacement move to
+      1     openKanji/startKanji/chooseKanji/nextKanji move to
+      1     (onToggle / onRotate / onPair), the same shape the parent lane converted one file
+      1       on non-UTF-8 paths.
+      1     only via `as typeof placementItems` in openPlacement, so it is
+      1     only these 3 modified. Gates: pnpm fmt:check exit 0; npx tsc --noEmit
+      1       ONLY IF the last probe ended in a refusal. step=="done" is crossed exactly
+      1     only from cfg(test) code). lib.rs 25,503 -> 24,833 lines (wc -l).
+      1     only exact tokens, so these messages rode the raw reverse-DNS wire id
+      1     (--only batch ids per the 12-13 incident rule); media manifest now 5,540 rows
+      1     on lib.rs; cargo clippy -p lts-desktop --all-targets -- -D warnings
+      1     onInstallCatalog(outcome.pack_id), invoke payloads). The claims heading and its
+      1     one symbol: goal-map.tsx imported modalityLabel from ./home. The 2026-12-23
+      1     One source-text pin went red at the first checkpoint and is re-pinned in
+      1     One shared module now holds the defaults (mineItemFixture, emptyMineDraft,
+      1       one selector (the sheet's ARCH-HOTSPOT convention).
+      1       one `kanji_available` per profile/pack change, which is what
+      1     one factory default reddens all three files.
+      1     One dead App-side import removed as a mechanical consequence:
+      1     (one Cargo.lock line).
+      1     One capped-GET-with-redirect-policy home + one sha256/hex/stream-verify
+      1     once. Guards keep half-typed words out of the engine: isComposing (OS-IME
+      1     OnboardingWiringDeps 38 -> OnboardingSliceDeps 26 cross-slice inputs
+      1     onboarding.test.tsx / onboard-feel.test.tsx / a11y.test.tsx each hand-rolled
+      1     onboarding.rs (438) + catalog.rs (322) behind mod declarations + glob
+      1     OnboardingProps interface - every new required field was a synchronized
+      1     onboardError stay App-owned — settings-wiring, walkthrough and the boot
+      1     on a one-byte corruption. home.tsx 2,026 -> 841 lines; path-view.tsx 945;
+      1     of the contract.
+      1     [object Object].
+      1     npx vitest run full 88 files / 756 tests green (base totals, zero
+      1     npx tsc --noEmit exit 0; npx vitest run 88 files/785 tests exit 0;
+      1     - npx tsc --noEmit: exit 0.
+      1     - npx prettier --check: clean.
+      1     - npx eslint --max-warnings 0 on both touched files: exit 0.
+      1     now, keeping the non-Error fallback literals so an object throw cannot print
+      1       no version bump (decision record: state/notes/PACK-SPEC-EXPLAIN-001.md).
+      1       no .verdict, and the mastery footnote is present.
+      1     noUncheckedIndexedAccess flags the raw regex-group indexing; the assertions are unchanged in strength - same three arms (mapped option text present, raw id absent from option TEXT, raw id present in option VALUES), each indexed group now defaults to the empty string which still fails the mapped-label toContain first, so non-vacuity is preserved. tsc 0, eslint --max-warnings 0 0, prettier 0, scoped vitest 27/27.
+      1     noun agreeing with the count; the ACCUMULATION-METERS-001 plural
+      1     - notice block x3 + nav 11-term route chain x1 -> new app/route-chrome.tsx:
+      1     No test touched: journeys/export-restore.journey.tsx drives every moved runner
+      1     not consume the component), and the optional playAttempt object carries
+      1     NOT byte-identical (card-classified phase 3): safety net = the full
+      1     NOT byte-identical (card-classified phase 3) — rendered output pinned:
+      1     NOT byte-identical (card-classified phase 3).
+      1     not by eye.
+      1     Not a pure move (card-classified): rendered output stays pinned — full
+      1     no such call site). The block rode in verbatim with the handler body under the
+      1     No push (owner gate). state/evidence/ADVERSARIAL-UX-2026-12-12/ intentionally
+      1     Non-vacuity measured, not asserted: with the fake engine's existing
+      1     non-blank word + Enter was a dead key (adversarial UX sweep 2026-12-21).
+      1       no move needed.
+      1     --noEmit exit 0; vitest full desktop suite 88 files / 756 tests passed;
+      1     --no-default-features -- -D warnings` failed with exactly 4
+      1     no call-rewrite tolerance used), cross-checked by an independent contiguous
+      1     No boot/mount effect calls any of these handlers, so the 003C TDZ rule cannot
+      1     (NO_ACTIVE_PACK = "no active language pack", PACK_NOT_INSTALLED = "pack not
+      1     NO_ACTIVE_PACK exists to close. The strip now runs first and explainPackAbsence
+      1     Ninth budgeted pure-move slice of the parked APP-SPLIT-001 residual: the
+      1     New packDisplayName(packId, installed, catalog) resolves the human name from
+      1     New module ctx.rs: Ctx::open(data, profile_id) -> {store, pack_id, version,
+      1     new leaf module modality-labels.ts (zero own imports); home.tsx imports it
+      1       new CaptureRoute type, recordOn(route) closure factory, captureAttemptProps(route)
+      1     netfetch.rs (from packs.rs, hosts parameterized per the card):
+      1     negative control (probe error TS2322 -> exit 1; clean tree -> exit 0),
+      1       (negative control), 0 at this tree
+      1     negative control.
+      1     needed editing. The 11 remaining `String(e)` occurrences are documented keeps (engine
+      1     Near-miss sweep of settings.tsx (full classification in the card gates.log):
+      1     names were placeholders — zero hits repo-wide):
+      1       Name/shape coordinated with EXPLAIN-PACK-001 (explanation-first,
+      1     mywords-add-hint.test.tsx and mywords-feel.test.tsx. That is the churn
+      1     multiset + test-name set identity vs dede8884); no production file touched.
+      1     multiplier behind mywords-add-hint.test.tsx (rank 2 of the window) and
+      1       moves with its section). Per-file impl Pack.
+      1     moves out of App() into apps/desktop/src/app/story-wiring.ts behind
+      1     moves. eslint --max-warnings 0 green proves both directives load-bearing.
+      1     move once to tests/common/mod.rs (family-private builders stay with their
+      1     move: every handler calls detectInvoke() locally, so FreeWritingSliceDeps
+      1     moved code was sliced out of the source by script, never retyped: the abstention
+      1     Moved blocks are byte-identical to base bcdb022e: verify_pure_move.py
+      1     `mod warm_moments;` + `pub(crate) use warm_moments::*;` at rustfmt-sorted
+      1       modulo the hosts parameter; ALLOWED_HOSTS stays packs-side.
+      1       (mod-tests, String-keyed, Vec<u8>) measured and ruled out of the helper
+      1     - models.rs gains the policy it never had: refresh_remote_catalog and
+      1     model, org.openlanguage.speech.sherpa-whisper-tiny, missing from
+      1     MODALITY_LABELS spreads RUNNABLE_MODALITIES, an exported App-level verb
+      1     modalityLabel, home.tsx 164-204) therefore moves as a PROVEN PURE MOVE into
+      1     missing on a ja-JP profile - the card legitimately exists there, so the
+      1     missing). bangou disposition: the 15:03 duration-cap reject was never
+      1     - Migrated all 10 production LazyLock cache statics onto cached(): LEXICON,
+      1       (microphone_enabled, microphone_device, playback_device, romaji_mode,
+      1       micEnabled false) and the junk display name reaches the engine verbatim,
+      1     - Merged the byte-identical .session-summary/.session-panel blocks into
+      1       .memory-cal-cell hover+focus-visible combo is split: hover half guarded,
+      1     mechanism-probe-bank.log).
+      1     measures 101 chars over the 100-char max_width, so rustfmt splits the
+      1       measurement, rather than fixed by guesswork.
+      1     measurement, not a blackout. In-flight arms use a new `holdUntil`/`releaseHeld`
+      1     - Measurement (base aa883e7f, recorded in the notes): the review-era
+      1     measured rather than assumed.
+      1     Measured couplings (contract: state/notes/SPLIT-REACT-SURFACES-001.md):
+      1     --max-warnings 0 green = the directive is load-bearing). 003C TDZ:
+      1     --max-warnings 0 exit 0; prettier clean; full desktop vitest 88 files / 756
+      1     --max-warnings 0 exit 0; prettier --check clean. Committed proof
+      1     --max-warnings 0 and prettier --check clean on both touched files.
+      1     --max-warnings 0 0, prettier clean, full desktop vitest 88 files / 756
+      1     markSettingsSaved path, and one delegating hoisted wrapper per handler;
+      1     Markdown list item; lines 6-9 became unindented lazy continuations, and
+      1     Map coverage measurement (per the card's acceptance): catalog.json ships a 4th
+      1       manifest_scripts, manifest_world (+ compat_requirement).
+      1     - macos: ~/Library/Application Support/org.openlanguage.app.
+      1     lts_security::digests (the review counted two) — verify.rs re-exports
+      1     lts-s5-workspace-test-c8227015, exit 0). Evidence + ledger in the follow-up
+      1     - lts_langpack::audit::AttributionEntry unchanged via root re-export.
+      1       LTS_DATA_DIR wins on every platform (serve mode pins it).
+      1       lts_command_table! contents, wire_commands/wire_serve_commands, and command
+      1     lowercase comparison at download time. stream_sha256/hash_matches move
+      1     lowercase chars) — removes the packs-validate/models-verify case split
+      1       loops through url_policy (MODEL_CATALOG_HOSTS / MODEL_PAYLOAD_HOSTS)
+      1     + lookalikes, empty-allowlist https-only, read_capped cap/cancel,
+      1       longer requested. The raw 422 reaching the learner notice did NOT reproduce at
+      1     (locatePackOnboarding) already marks Installed AND selects - this makes the
+      1     (locals -> ValidateCtx fields), fn signatures/wrappers, and visibility
+      1       LOCALAPPDATA then %USERPROFILE%\AppData\Roaming. Windows env lookup
+      1     loading-feel.test.tsx re-pinned across the seam at the same strength
+      1     load-bearing by a mutation probe reddening exactly its own pin. Gates: tsc
+      1       lives, what makes a good explanation (wrong-answer side first), the
+      1     live. Gates: tsc 0; vitest 88 files/785 tests green (test tree untouched);
+      1     lists identical base vs head). Gates green: cargo fmt --all --check, cargo
+      1     - linux (and unknown os): $HOME/.local/share/openlang — byte-identical
+      1     lines post-fmt) behind mod world; + pub(crate) use world::*;. lib.rs
+      1     lines and diffs; exit 0 = proven. Gates: fmt --check 0, clippy -D
+      1     Line counts: ru-modality 215 -> 191, upperband-sequence 344 -> 322,
+      1     (lib.rs), the scenario command surfaces (list_at + runtime_for), and the pack
+      1     - lib.rs: `mod packdata;`/`mod util;` + `pub(crate) use` re-exports.
+      1     - lib.rs: mod explain_pack + use explain_pack::explain_pack_content;
+      1     (lib.rs L41), so the carved module imports it with ZERO changes to the
+      1     lib.rs holds the repo's only data_dir definition (crates/ has none —
+      1       (lib.rs), COPY (scenarios.rs), PACK_GOALS (settings.rs). ARCHIVE_CACHE
+      1     lib.rs 22,459 -> 22,397.
+      1       lexicon-entry, sentence, orthography-unit, kanji — additive in 0.2,
+      1     "lesson-first" where the copies said "ru.lesson.first". The learner-copy
+      1     Lenient-parse tests are the spec and stay green: workspace 661 passed /
+      1     (lenient-by-design, owner 2026-10-12) and active_pack_id (the long-variant
+      1     left unstaged (foreign WIP).
+      1     left in App's settings-wiring hand-off — its two runners read exactly the trio
+      1     LEARNER-REVIEW-M12-001.
+      1     learner loses the Kanji card for the session. The smoke walkthrough
+      1     largest still-pure-moveable cohesive cluster - 49 non-blank non-comment
+      1     (langpack); cargo check --workspace; cargo test -p lts-langpack (154
+      1     Lane-tier gates green at this tree, full un-piped logs banked in the evidence
+      1     Lanes: tsc 0; full vitest 90 files / 793 tests, 0 failed (base with the new
+      1     lane battery re-run claim-for-claim at the detached code tree (88f/785t exit 0,
+      1     ladder, openWriting task fetch, showWritingHint scaffold reveal, submitWriting
+      1     L430-523, incl. the WRITE-PRACTICE-001 doc comment). Measured at the
+      1     L11 precedent set, zero new plumbing.
+      1     keep the class invariant grep-scannable.
+      1     keeps mod settings; + pub(crate) use settings::*; (glob keeps the 0-warning
+      1       keep per-call clones (card-sanctioned); ContrastEntry/ContrastItem gained
+      1     Kanji missing' - the pin had been passing on the phantom. Kanji is now asserted
+      1     kanjiAvailable declaration, the earliest all-in-scope point; only event
+      1       kana_keyboard) each carried: resume_profile_at + Store::open +
+      1     JSX strips whitespace-only children containing a newline, so the paragraph
+      1       journeys/idle-stability.journey.tsx and journeys/language-switch.journey.tsx
+      1     journeys/harness.tsx gains two exported helpers beside the existing
+      1     journey file was 90 / 792 with 3 failed - the red arms); eslint --max-warnings 0
+      1     Japanese learner gets no Kanji card until they reload.
+      1     ja-JP: 190 supply-2026-12-03-ja2 clips baked via BOSGAME scoped offload
+      1     It now names errorMessage as the render path and keeps the D7 rationale.
+      1     It gains `import { expect } from "vitest"`; the two non-vitest consumers of
+      1     it and the desktop crate gains the lts-security workspace dependency
+      1     is unchanged, the duplication is what goes away.
+      1     is unaltered:
+      1     is the spec). cargo test --workspace + pre/post CLI-validate parity
+      1     is the clean runner-up with ZERO hard purity blockers. All structs constructed
+      1       is the character pack), switch back so later legs keep the plan pack;
+      1     is pack-independent); classification of all six sites (4 learner-facing via
+      1     is now the single generic expression beside ErrorAlert (12-15 precedent);
+      1     is exactly the one new journey file and its two tests); eslint --max-warnings 0
+      1     is exactly six sites — lib.rs 486/908/1681, explain_pack.rs 81, scenarios.rs
+      1       is case-insensitive at the OS level, so the resolver matches the
+      1     is a single-handler monolith, shadowing 46, openMode 32 single,
+      1       is already adjacent to parse_document — recorded in the contract,
+      1     [inv, profileId, selectedPack]; the wizard pack radio is never disabled,
+      1     (inventory_k.py + inventory-k.txt, banked in the next evidence commit):
+      1     intra-cluster calls. The 003J typeof trap fires: placementItems is read
+      1     into the hook's declaration order cannot interact with the cancel effect
+      1     in the card's evidence dir at ledger close.
+      1     interpolation arm; lane pins reproduced claim-for-claim 2-failed name-for-name);
+      1     internal-only item in this section.
+      1     internally and adds one line to its existing compatibility re-export block,
+      1       instance of the class; the base per-package sweep over the other 12 members in
+      1     install_pack). Proof verify_pure_move_d.py dfe3897e exit 0: 39/39 decls
+      1     install_model/delete_model via lts_command_table!, install_model_at via
+      1     installingModelId and recommended_model are comparisons only, select/option
+      1       install() (FIX-UX-INSTALL-SELECT-DEADEND-001's order); new live
+      1     Installed <strong>{receipt.pack_id}</strong> - folded under the card rule.
+      1     installed" / right "pack not installed" (explain: "...is not installed") —
+      1     installed-only resolution, catalog-only resolution, unknown-id fallback and
+      1     installed entries first, catalog second, null when unknown; every site then
+      1     installed") — byte-identical pins, TS side untouched.
+      1     INSIDE the destructure block above the specifier (eslint
+      1       in sibling modules; the call order IS the contract (final sort is
+      1     inline by design. Net -67 lines, zero behavior change, zero test edits.
+      1       in ink that themes with currentColor. Before/after headless renders in
+      1     in home.tsx; measured readers: kept-core ProgressView + pathSections).
+      1       Independent different-algorithm cross-check (per-line-strict dedent +
+      1       incl. span forwarding; engine-command count accounting exact for
+      1     in both the fresh-success path and the dup-install already-on-device branch
+      1     in ./app/settings-wiring and that App() passes `settingsWiringDeps` at call
+      1     in-app kana layer's commit Enter stays inside the field, journeys/kana-kbd
+      1     in a detached worktree at the ceremony tree: 88 files / 785 tests - the delta
+      1     imports it directly); eslint --max-warnings 0 enforces it.
+      1     ImportPreview/ImportOutcome (fields pub(crate)) + the moved test
+      1     implementation in route-chrome.tsx (AudioNotice, the three capture routes)
+      1       + id state (defined/checked/unit_ids/declared_unresolved).
+      1       (idle-stability 1x, language-switch 2->3).
+      1     identity: its two conditionals are the recording-state branch (same at
+      1     identifiers: none exist, so nothing was re-pinned and no pin was weakened.
+      1     identical); serve-walk every_serve_command_name_resolves_through_the_wiring
+      1     identical markup (optional data-testid passed through), falsy message
+      1     identical, longest doc line 75 chars, dash-led doc lines 1 -> 0), no
+      1     identical at all three sites; the variant axis lives at practice.tsx,
+      1       huggingface.co resolve URL 302s to us.aws.cdn.hf.co — a regional
+      1       huggingface.co.evil.example) fail.
+      1     - hub.tsx: the prop default is `null` and the filter requires `=== true`.
+      1     hub side failed. Measured shipped defect: App's kanjiAvailable cache
+      1       hub-gate test and the 633a57b5 vitest arms untouched.
+      1     HTML; at this tree they pass. Battery green at this tree: tsc 0, vitest full
+      1     host would either re-cycle back into home or relocate that contract into a
+      1     - Host matching is suffix-aware (host == entry, or a .{entry}
+      1     home.tsx keeps the session/plan core and re-exports every previously
+      1     home.test.tsx cover both levels - static markup (space present, glued form
+      1     ./home import site resolves unchanged (verbatimModuleSyntax: interfaces go
+      1     home for the desktop crate's artifact fetches.
+      1     holdUntil/releaseHeld lever holding complete_onboarding open, the same walk
+      1     hint under the fresh word). Blank-value Enter keeps the existing inline hint
+      1     here is formatter-reflow-fragile per UX-RUNON-NEXTGOAL-001) with the
+      1     HEAD (reproduced locally 2026-12-19): apps/desktop/src/app/explain-wiring.test.ts,
+      1       heading change plus the button's own absence from the DOM, never a fixed
+      1       header naming the one contract both modules share.
+      1     header comment re-pinned: the old text documented the cycle as
+      1       header bullet reworded to point at the companion module.
+      1     have NOT been used to write this message.
+      1     harness.tsx (src/history-screens.tsx, src/mobile-screens.tsx, built by the
+      1     harness 2977 -> 3026. No test deleted, skipped, focused or loosened; no
+      1     harness 0 -> 8. Each journey stops inlining the same 8 assertions and the tree
+      1     handlers touch it.
+      1     green on this tree; bash -n 0; prettier 0 on the touched parseable files.
+      1       green in the full suite).
+      1       graph, migrated prerequisites (+ register, collect_ids,
+      1     graded submit) moved to apps/desktop/src/app/progress-writing-wiring.ts behind
+      1     goal-map.tsx 290. Moved bodies byte-identical modulo the two module-boundary
+      1     goal-map <-> home + 1 SCC {goal-map, home, path-view}) existed solely for
+      1     goal-lock family + PACK_GOALS_CACHE physically inside the range) +
+      1     GoalBandList reaches modalityLabel from home (hoisted function declaration —
+      1     glued DOM verbatim. Sibling Next up surfaces (ProgressView diary paragraph,
+      1       gloss fallback).
+      1     global picker option-text raw-id site = DEFECT-1); detached code-tree A/B
+      1       get_setting/set_setting + read-back. The device Null-clearing rule
+      1     gate untouched, nothing outside writing.rs.
+      1     Gates: tsc 0, vitest 88 files/783 tests, eslint --max-warnings 0 and
+      1     Gates run at this commit: npx tsc --noEmit exit 0; full desktop vitest one
+      1     Gates run at this commit (full un-piped logs in the same evidence dir, indexed
+      1     Gates (one checkpoint): tsc exit 0; eslint 0 errors; prettier --check clean;
+      1     Gates (lane tier; no Rust touched, so no cargo gate): npx tsc --noEmit exit 0
+      1     Gates (LANE tier FE): tsc exit 0; vitest 88 files / 785 tests - identical to
+      1     Gates (LANE tier, FE): tsc exit 0; eslint --max-warnings 0 exit 0 on the
+      1     Gates LANE tier FE: base-green before edit (tsc 0; vitest 91 files/795
+      1     Gates: hover/hex-stroke greps 0/0 (checker kept in the evidence dir),
+      1     Gates green (runs 666-667): fmt --check; cargo check + --features serve
+      1     Gates green: fmt --all; check + clippy --all-targets -D warnings
+      1     Gates (full logs in state/evidence/SLOP-REVIEW-2026-12-11/):
+      1     Gates: fmt --check / clippy -D warnings (0 warnings) / ctx:: 3/3 / pin 1/1 /
+      1     Gates: fmt --check clean; cargo check + cargo check --features serve 0 errors;
+      1     Gates (FE lane tier, re-run at the final tree state): tsc --noEmit exit 0;
+      1     Gates (FE lane tier; no Rust touched): tsc exit 0; vitest 87 files / 747
+      1     Gates (FE lane tier, at this tree state): npx tsc --noEmit exit 0;
+      1     Gates: cargo test -p lts-desktop --lib full suite 278 passed / 0
+      1     Gates: cargo fmt --all --check zero-diff; cargo check (default) +
+      1     - Gates: cargo fmt --all --check PASS; cargo clippy -p lts-desktop
+      1     Gates: cargo fmt --all --check PASS; cargo check -p lts-desktop
+      1     Gates at this tree state: full vitest 88 files/756 tests green (base
+      1     Gates at this tree (lane tier): grep for settings-wiring|settingsWiringDeps in
+      1     Gates at this commit: tsc 0; full vitest 91 files/796 tests green
+      1     Gates at this commit: npx tsc --noEmit 0; full vitest 91 files / 796 tests
+      1     Gates at this checkpoint: tsc --noEmit exit 0; full desktop vitest 87 files /
+      1     - Gates at commit time: cargo fmt --all --check PASS (only settings.rs
+      1     Gate lane: fmt --all --check; clippy -p lts-langpack --all-targets -D warnings;
+      1     GAME-001 banner range (lib.rs L2859-2998, 140 lines: 6-line banner WITH
+      1     gains exactly one shared copy of them - the executed per-journey assertion list
+      1     gained it). Four signatures re-wrapped by rustfmt after the prefix (token
+      1     full vitest 88 files/756 tests green (base totals, zero regressions,
+      1     Full-suite smoke arbitration (local + fresh CI run) banks at card close.
+      1     - Full desktop vitest run (one checkpoint): 88 files / 775 tests passed,
+      1     full desktop vitest 87 files / 747 tests green (identical counts to the
+      1     Frontend untouched: the exact-token mapper and the FIX-ERROR-TEXT-HOME-002
+      1     frontend failure-copy mapper (apps/desktop/src/app/primitives.ts) translates
+      1     from useCaptureWiring above); the bundle is never read during render.
+      1     from the raw-id sentence to the mapped label plus a scoped raw-id-sentence
+      1     from models.rs. hex_sha256: measured a THIRD byte-identical copy in
+      1     free-writing precedent). App.tsx: 10 useStates + 16 hoisted wrappers +
+      1     free-writing journey drives the live DOM), tsc --noEmit exit 0 with
+      1     free-speaking.tsx each rendered the same recording button-row JSX by hand.
+      1     four touched files; prettier --check clean; vitest desktop 88 files /
+      1     Fourteenth measured pure-move wiring slice of the parked APP-SPLIT-001
+      1     Fourteen engine-backed settings handlers (budget, stress/grammar display
+      1     Four progress/WRITE-001-writing handlers (openProgress capability-page read
+      1     found one more same-kind site the walk never reached - the install receipt,
+      1     forwards card, chooseKanji forwards index). No intra-cluster calls: zero
+      1       for UTF-8 values, the change only removes a needless cwd fallback
+      1     for the whole session. That is the shipped learner-visible defect: a first-run
+      1     for the raw diffs), so they hoist verbatim with no parametrization invented.
+      1     Formatting only, zero behavior change; git status after --write shows
+      1     forensics + full gate logs), ADVERSARIAL-UX-2026-11-29/-30,
+      1     for each file that the old literal equals the factory defaults merged with
+      1     follow in the next commit. No publish, no tag, no version bump.
+      1       flash doubled the real pressed states).
+      1     fix(writing): re-wrap the module-header doc comment - silences 4x doc_lazy_continuation (FIX-CI-RUST-STATIC-DOCWRAP-001)
+      1     FIX-UX-KANJI-PHANTOM-READY-001 (6d952535) made the hub offer Kanji only on an
+      1     FIX-UX-INSTALL-SELECT-DEADEND-001). Nothing in the Skip path is changed by this
+      1     fix(ui): one errorMessage home for learner copy, raw engine text killed at the source (FIX-ERROR-TEXT-HOME-001)
+      1     fix(ui): hover-latch guard, tap-highlight reset, dead-rule deletion, chevron theming (FIX-TOUCH-HOVER-LATCH-001)
+      1     Fix = the FIX-CI-RUST-STATIC-DOCWRAP-001 shape (writing.rs, 95c18446): move the line
+      1     FIX-SMOKE-KANJI-WALKTHROUGH-001 follow-up to 92c40b47 (arm 1: install-record
+      1     FIX-SMOKE-KANJI-WALKTHROUGH-001. First live desktop-smoke arbitration of
+      1     fix(settings): speech-model readiness line names the model by its mapped label, not the raw wire id (UX-WIREID-SPEECH-MODEL-PROSE-001)
+      1     fix(onboarding): a confirmed install selects the pack, unlocking Continue from the Install click alone (FIX-UX-INSTALL-SELECT-DEADEND-001)
+      1     FIX-M11-CONTENT-RU-001, LEARNER-REVIEW-M10-001/sim/raw-seed,
+      1     fix(frontend): the hub offers the kanji drill only on an explicit yes, and never probes a pack the device lacks (FIX-UX-KANJI-PHANTOM-READY-001)
+      1     fix(engine): engine not-installed messages never embed the raw pack id — converge 6 sites onto the canonical ctx token (FIX-WIREID-ENGINE-ERROR-PROSE-001)
+      1     fix(desktop): type-safe capture extraction in the FIX-UX-SPEECH-PICKER-OPTION-ID-001 pin (tsc strict follow-up to e24c00ac)
+      1     fix(desktop): translate the pack-absence token AFTER the command-id strip (FIX-ERROR-TEXT-HOME-002 F-1, F-2)
+      1     fix(desktop): Today's next-up line puts a real space between the goal description and the band gloss (UX-RUNON-NEXTGOAL-001)
+      1     fix(desktop): the hub's Kanji gate re-arms when onboarding lands; smoke refuses a foreign instance
+      1     fix(desktop): the hub's Kanji gate re-arms when an install lands; the smoke walkthrough drives the shipped order and drills BOTH hub arms live
+      1     fix(desktop): re-wrap the speech_models.rs module header so no doc line starts a bullet (FIX-CI-RUST-STATIC-SPEECH-MODELS-001)
+      1     fix(desktop): My Words meter abstains at zero and says '1 form confirmed' (UX-MYWORDS-METER-DAY0-001)
+      1     fix(desktop): install banners, receipt and the claims landmark name the pack by human display name, never the raw wire id (UX-WIREID-PACK-BANNERS-001)
+      1     fix(desktop): global Active speech model picker names models by mapped label, not the raw wire id (FIX-UX-SPEECH-PICKER-OPTION-ID-001)
+      1     fix(desktop): data_dir() resolves a per-platform profile dir; Windows no longer lands profiles in cwd (DATA-DIR-WIN-001)
+      1     (FIX-CI-LEG-RED-A35A50A1-001)
+      1     FIX-APP-SPLIT-003L-STALE-CMT-001 (finding F-1 of REVIEW-APP-SPLIT-003L,
+      1     five setters); superseded pins documented in the test comments.
+      1     First slice of the phase-3 ladder: the free-writing surface stops being a
+      1       fire the re-arm (idle-stability 1x, language-switch 2->3 re-verified
+      1     fire (the bundle is read only at handler call time).
+      1     Final slice of the mechanical carve ladder, run under the card's
+      1     filtered); cargo clippy -p lts-desktop --all-targets -- -D warnings exit 0;
+      1       filling the select height; the bands restore the intended 12x8 chevron
+      1     files.
+      1     file-private caughtMessage. Zero call-site churn; the 8 existing pins are untouched
+      1     file authors no learner-facing copy.
+      1     Fifteenth measured pure-move wiring slice of the parked APP-SPLIT-001
+      1     field, private_interfaces), 6 field lines (exactly the lines the
+      1     F/G/H precedent. External deps resolve with the home.rs L10 / stats.rs
+      1       fetch_capped, read_capped and MAX_REDIRECT_HOPS move byte-identical
+      1     feat(pack-spec): explanation content — schema field, contract section, templates (PACK-SPEC-EXPLAIN-001)
+      1     feat(desktop): EXPLAIN-PACK-001 — explain renders pack-authored content first; AI stays optional fallback
+      1     feat(desktop): Enter in the My Words add form saves like the button (UX-MYWORDS-ENTER-SUBMIT-001)
+      1     family). Test bodies byte-identical (proof runner: verify_split.py, segment
+      1     family from the carve script) plus the lane gate battery - the banked logs and
+      1     family, a separate wiring module not carved by this slice.
+      1     false against the pre-fix markup and true after, and the red proof shows the
+      1     fake-engine lever instead of `delayOnce`'s 40 ms timer, which the full suite
+      1       (failure caches nothing; a hit shares one value without re-running load).
+      1     failed against base 90 files / 793 tests 0 failed measured before the test tree
+      1     failed / 2 ignored; data_dir filter 7/7; rustfmt (edition 2024) clean
+      1     fail-closed readers ("bad contrasts.jsonl" x2, "contrast missing id" x2,
+      1     F-4 (P3): the PACK_ABSENCE_TOKENS comment asserted every route renders its failure
+      1     F-2 (P2): the LAN-access settings panel still rendered raw e.message at three sites
+      1     F-1 strip order are pinned invariants; this commit changes no mapper
+      1     F-1 strip order, and FIX-WIREID-ENGINE-ERROR-PROSE-001's engine-side convergence
+      1     F-1 (P1, learner-visible): errorMessage composed
+      1     (external writers measured) — SettingsSliceDeps = the 10 genuine
+      1     expression after the strong (a literal JSX text space would die by the same
+      1     export keywords the carve needs (STATE_LABELS, BAND_HEADERS — both private
+      1     exported symbol (42 exports, same kinds — proof check E), so every existing
+      1     explicit prop - recordLabel/stopLabel carry the label copy (measured
+      1     explicit pack yes; the walk still drilled all eight cards unconditionally, so
+      1     (explicitly, per planner directive — row-level proof on board t_e05278ca);
+      1     - explain.rs: 1173 -> 567 lines; G4 AI path + its 10 tests untouched;
+      1     - explain_pack.rs (new, 625 lines): the offline pack path (production
+      1     explainPackAbsence(e).replace(ENGINE_COMMAND_NOISE, ""), so translation ran BEFORE
+      1     - expectSpeakingAbstention(speaking) - the guided-speaking card's formative
+      1       expected title - that probe weakness is exactly what manufactured the
+      1     exits 0 (value-identical move, one documented token change).
+      1     exit 101, logged in the card's evidence — then made green.
+      1     exit 101). Card premise re-measured at base 5ca2b511 before editing: scoped
+      1     exit 0; vitest 88 files/780 tests (HEAD 775 + the 5 new pins); eslint
+      1     exit 0; the scoped run passes 3/3 with all three names in the run list (304
+      1     exit 0; scoped vitest (explain-wiring.test.ts) 28/28 passed.
+      1     exit 0; prettier --check clean. Zero test edits, zero behavior change.
+      1       example-pack, valid-minimal, ja-JP, ru-RU (existing packs unchanged).
+      1     exactly the 2 re-pinned tests FAIL showing the raw-id sentences in the received
+      1     exact). Evidence: state/evidence/REFACTOR-RUST-INFRA-001/gates.log
+      1     exact), and App keeps exactly one delegating hoisted wrapper per handler. The
+      1     - Evidence: state/evidence/PACK-SPEC-EXPLAIN-001/gates.log — fmt,
+      1     evidence(REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001): two-axis verdicts - AXIS A SPEC PASS with 1 DEFECT + AXIS B STANDARDS PASS; DEFECT-1 spawns FIX-UX-SPEECH-PICKER-OPTION-ID-001 (board t_db0095c3)
+      1     evidence(REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001): two-axis verdicts APPROVED both axes - SPEC PASS + STANDARDS PASS, 0 defects, 0 FIX cards, 6 OBS; oldest 4b review-debt item discharged; reviewer scanner (static-interpolation family) reproduced the 6-site census at the exact banked line numbers with zero drift and proved 7->1 A/B red-independence; engine leg re-run at the detached code tree (scoped 3/304 claim-for-claim + full --lib 305/0/2-ignored); frontend leg separately (primitives.ts byte-identical base->tip + 66/66 targeted vitest + reviewer direct-call probe proving strategy non-vacuity P1 and the pinned mapper invariants P2-P4); all 6 classifications adjudicated at the base tree; archive.rs:491 = the lane's "no 7th site" claim refuted but dev-only (OBS-1, banked FIX candidate); reviewer fixed nothing
+      1     evidence+ledger(REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001): verdicts APPROVED both axes - 0 defects 0 FIX cards 4 OBS; reviewer battery at tip d95c618f exact-match; phantom special check clean; oldest standing review debt DISCHARGED
+      1     every site) and render-if-present for the optional button.
+      1     evaluation-safe cycle) + DimProgress; PathView is the sole react-hook
+      1     "evaluation-safe".
+      1     eslint --max-warnings 0 + prettier on touched files; proof runner exit 0 with
+      1     eslint --max-warnings 0 + prettier --check green on the three touched
+      1     equality probe: 8/8 green at b66ccac6, 4/8 red vs pre-fix incl. the static
+      1     equal. All 29 carved definitions gone from head lib.rs. Neighbours stay.
+      1     epochs, push provenance TRUE). Reviewer fixed nothing.
+      1       env lookup), unit-testable for every platform from any host.
+      1       enum validated BEFORE the write, filtered enum + default on read,
+      1     Enter with a valid word now runs the same p.onAdd the button calls, exactly
+      1     engine's kebab-case command ids (`story-audio failed: `, 28 spawn-blocking wrappers) - that
+      1     emission order. Pure move — bodies carved verbatim from line ranges
+      1     effect write them too — so the slice borrows their setters.
+      1     Effect-order note: the revoke effect is the only effect whose dep array
+      1     earliest point where every referenced binding is in scope (playBlobUrl only
+      1     -D warnings PASS; cargo test -p lts-desktop 285 passed / 0 failed /
+      1     dup-install.journey.tsx, onboarding.test.tsx) stay green unchanged - zero
+      1     drove exactly that racy order and additionally exercised only one arm
+      1     drop region, so the bodies stay byte-identical and the tolerance set never
+      1     driving the live buttons) pass unedited.
+      1     driven progress/cancel tests via a test-module import.
+      1     drift. Pack version 0.4.17 -> 0.4.18.
+      1       dogfood profiles stay put, no migration.
+      1     documents retry-1 runaway-length). 141 sha-changed core/a2sup rows trace to
+      1     - docs/PACK_AUTHORING_CONTRACT.md: new §Explanations — where the field
+      1     docs(app-split-003l): correct the stale 003B settings-wiring comment above runOpenProgress
+      1     doc_lazy_continuation errors (writing.rs 6:5, 7:5, 8:5, 9:5; lib + lib
+      1     doc-comment line starts with '- '. Zero content change, no #[allow],
+      1     - Disclosure chevron: mask-image + currentColor (was a hardcoded-brown
+      1     disabled ("Select an installed pack to continue...") until the learner
+      1     dir: npx tsc --noEmit 0; npx vitest run 89 files / 787 tests 0 (base measured
+      1     directory: under Program Files the write is denied and onboarding
+      1     directives exist. 003C TDZ: shadowingWiringDeps built directly after
+      1     directions, measured). Profile-lifecycle commands live physically inside
+      1     diff: evidence unit, state/evidence/REFACTOR-PACK-VALIDATE-001/.
+      1       different shape: panel props, bare onRecord, no route stamp).
+      1     dictation.tsx, pronunciation.tsx and (measured byte-identical third site)
+      1     device." / "...is selected but not on this device yet...") while its four
+      1     device discovery, romaji/kana/explain toggles) moved to
+      1     detectInvoke() locally (the free-writing precedent), so inv is not a
+      1     detached worktree at the ceremony commit with the six string sites reverted:
+      1     destructured with the cast kept plain and an eslint-disable riding
+      1     destructured with the cast kept plain and an eslint-disable-next-line
+      1     destructure by the committed proof runner
+      1     desktop-smoke failed at the first bundled (non-kanji) pack with 'hub card
+      1     desktop npx vitest run 87 files / 747 tests passed as one checkpoint (same
+      1       #[derive(Clone)] for the one consuming caller (5664).
+      1       deps gained one read field (recording). Shadowing NOT folded (measured
+      1     dep. micEnabled/display/settingsDeleteArmed/route/notice path/
+      1     - Deleted the orphan prefers-color-scheme dark shadow rule (light-only
+      1       deleted or re-pinned. No journey drives the shadowing surface (honest
+      1     - Deleted controller-verified dead rules .badge--mono,
+      1     deleted before this commit; both logs are banked in
+      1     deleted) and absorbs the App-inline pickMicrophoneSetting + shared
+      1     delegating async wrapper per handler. Zero call-rewrite tolerance - no
+      1       Deferred: cargo test --workspace tallied at card close (detached
+      1     defaults for the fields that differ per test, so no test can inherit them by
+      1     dedent + destructure-drop + THREE fixed intra-cluster call rewrites -
+      1     decls world_config_at, WorldMissing, WorldEnvironment, world_state,
+      1     DAY); the four tests alias their local names through two lines each, so no
+      1     Day one announced '0 forms confirmed' - pure noise to a brand-new
+      1 Date:   Wed Dec 23 17:10:51 2026 -0700
+      1 Date:   Wed Dec 23 16:45:21 2026 -0700
+      1 Date:   Wed Dec 23 16:30:20 2026 -0700
+      1 Date:   Wed Dec 23 15:44:13 2026 -0700
+      1 Date:   Wed Dec 23 08:32:09 2026 -0700
+      1 Date:   Wed Dec 23 08:15:26 2026 -0700
+      1 Date:   Wed Dec 23 02:20:07 2026 -0700
+      1 Date:   Wed Dec 16 23:57:30 2026 -0700
+      1 Date:   Wed Dec 16 23:18:40 2026 -0700
+      1 Date:   Wed Dec 16 23:08:14 2026 -0700
+      1 Date:   Wed Dec 16 14:05:28 2026 -0700
+      1 Date:   Wed Dec 16 07:58:11 2026 -0700
+      1 Date:   Wed Dec 16 07:51:30 2026 -0700
+      1 Date:   Wed Dec 16 01:33:46 2026 -0700
+      1 Date:   Wed Dec 16 01:19:56 2026 -0700
+      1 Date:   Tue Dec 22 02:30:35 2026 -0700
+      1 Date:   Tue Dec 15 21:23:39 2026 -0700
+      1 Date:   Tue Dec 15 17:45:16 2026 -0700
+      1 Date:   Tue Dec 15 17:29:02 2026 -0700
+      1 Date:   Tue Dec 15 00:40:51 2026 -0700
+      1 Date:   Thu Dec 24 22:47:09 2026 -0700
+      1 Date:   Thu Dec 24 22:26:27 2026 -0700
+      1 Date:   Thu Dec 24 08:59:26 2026 -0700
+      1 Date:   Thu Dec 24 08:58:41 2026 -0700
+      1 Date:   Thu Dec 24 08:52:28 2026 -0700
+      1 Date:   Thu Dec 24 03:09:28 2026 -0700
+      1 Date:   Thu Dec 24 02:48:07 2026 -0700
+      1 Date:   Thu Dec 17 21:05:28 2026 -0700
+      1 Date:   Thu Dec 17 20:20:27 2026 -0700
+      1 Date:   Thu Dec 17 20:02:13 2026 -0700
+      1 Date:   Thu Dec 17 19:57:01 2026 -0700
+      1 Date:   Thu Dec 17 13:16:40 2026 -0700
+      1 Date:   Thu Dec 17 07:43:24 2026 -0700
+      1 Date:   Thu Dec 17 07:24:38 2026 -0700
+      1 Date:   Thu Dec 17 02:12:39 2026 -0700
+      1 Date:   Thu Dec 17 01:47:44 2026 -0700
+      1 Date:   Thu Dec 17 01:14:55 2026 -0700
+      1 Date:   Thu Dec 17 01:09:47 2026 -0700
+      1 Date:   Thu Dec 17 00:23:03 2026 -0700
+      1 Date:   Thu Dec 17 00:20:57 2026 -0700
+      1 Date:   Thu Dec 17 00:12:27 2026 -0700
+      1 Date:   Thu Dec 17 00:05:57 2026 -0700
+      1 Date:   Sun Dec 20 16:37:09 2026 -0700
+      1 Date:   Sun Dec 20 03:46:04 2026 -0700
+      1 Date:   Sun Dec 20 03:31:02 2026 -0700
+      1 Date:   Sun Dec 13 17:06:48 2026 -0700
+      1 Date:   Sun Dec 13 16:09:28 2026 -0700
+      1 Date:   Sat Dec 19 21:26:57 2026 -0700
+      1 Date:   Sat Dec 19 21:21:25 2026 -0700
+      1 Date:   Sat Dec 19 15:22:15 2026 -0700
+      1 Date:   Sat Dec 19 09:00:23 2026 -0700
+      1 Date:   Sat Dec 19 08:54:07 2026 -0700
+      1 Date:   Sat Dec 19 03:30:43 2026 -0700
+      1 Date:   Sat Dec 19 03:06:38 2026 -0700
+      1 Date:   Sat Dec 19 02:42:57 2026 -0700
+      1 Date:   Sat Dec 19 02:28:47 2026 -0700
+      1 Date:   Mon Dec 21 20:01:44 2026 -0700
+      1 Date:   Mon Dec 21 19:37:00 2026 -0700
+      1 Date:   Mon Dec 21 10:26:47 2026 -0700
+      1 Date:   Mon Dec 21 10:19:21 2026 -0700
+      1 Date:   Mon Dec 21 10:11:29 2026 -0700
+      1 Date:   Mon Dec 21 10:02:19 2026 -0700
+      1 Date:   Mon Dec 14 18:56:18 2026 -0700
+      1 Date:   Mon Dec 14 12:26:51 2026 -0700
+      1 Date:   Mon Dec 14 12:10:55 2026 -0700
+      1 Date:   Fri Dec 25 00:00:06 2026 -0700
+      1 Date:   Fri Dec 18 08:09:15 2026 -0700
+      1 Date:   Fri Dec 18 02:08:08 2026 -0700
+      1 Date:   Fri Dec 18 01:52:00 2026 -0700
+      1 Date:   Fri Dec 11 08:43:07 2026 -0700
+      1       data-URI stroke; now theme- and forced-colors-safe).
+      1     - data_dir() wires the resolver to consts::OS + var_os and keeps
+      1     (d2) and reproduces the original 3-node cycle.
+      1     cross-slice inputs (SettingsAudioWiringDeps 24 -> 10 top-level).
+      1     crossed the 1k decomposition threshold (562 -> 1173 lines). Pure move,
+      1       create_dir_all unchanged. One subtle ride-along: HOME/LTS_DATA_DIR
+      1 crates/langpack/tests/validate_shipped_packs.rs
+      1 crates/langpack/tests/validate_schema.rs
+      1 crates/langpack/tests/validate.rs
+      1 crates/langpack/tests/validate_media.rs
+      1 crates/langpack/tests/validate_ids.rs
+      1 crates/langpack/tests/validate_graph.rs
+      1 crates/langpack/tests/validate_gates.rs
+      1 crates/langpack/tests/validate_audit_lexicon.rs
+      1 crates/langpack/tests/common/mod.rs
+      1 crates/langpack/src/validate_schema.rs
+      1 crates/langpack/src/validate_media.rs
+      1 crates/langpack/src/validate_ids.rs
+      1 crates/langpack/src/validate_gates.rs
+      1 crates/langpack/src/timings.rs
+      1 crates/langpack/src/pack.rs
+      1 crates/langpack/src/lib.rs
+      1 crates/langpack/src/audit.rs
+      1 crates/langpack/src/audit/audit_media.rs
+      1 crates/langpack/src/audit/audit_licenses.rs
+      1 crates/langpack/src/audit/audit_lexicon.rs
+      1     crate:: path, and the tests-mod `use super::*` resolve unchanged.
+      1       coverage statement in state/evidence/APP-SPLIT-003O/gates.log).
+      1     counts as the 003H baseline, no test lost); eslint and prettier clean on the
+      1     copies and consume the shared helpers (one call each, same call sites). The
+      1       conversion test, moved with its subject).
+      1     controls 2/2 detected - over-prefix + missing-prefix each exit 1, tree
+      1     control: re-adding the old import to a scratch copy reddens checks (b)+(d1)+
+      1     contract with consumers in App.tsx and app/home-wiring.ts, so a goal-map
+      1       contract: the notice abstains and names aligner-unavailable, no match verdict,
+      1     Contract: state/notes/SPLIT-RUST-LIBRS-001.md (parent contract:
+      1     contracts (gradient+currentColor / mask+currentColor).
+      1     - continueSession(app, nextVerb) - the session's own leg: click continue, pin
+      1     Continue disabled=true after the row reads Installed) with the defect strings
+      1     continuations - three clippy::doc_lazy_continuation errors at speech_models.rs
+      1     contiguous-substring cross-check PASS). Gates (lane tier): tsc 0, eslint
+      1     context_sentence_id / context_sentence under VOCAB-BUILDER-001 - has to be
+      1       .contents-chip and the :active-drawing path-* controls (the gray UA tap
+      1     content(lanes): close paused 12-03 lanes — bake ja2 media (190 clips), record ru re-takes, bump ja 0.4.18; code deslop + review evidence [JA-MEDIA-BAKE-001]
+      1     content-confirm journey drives the moved reader surface (word taps through
+      1     "Content claims for this pack"). The raw id stays only in plumbing (React keys,
+      1     content change (doc token sequence 85 -> 85 identical, whitespace-normalised prose
+      1     contains attemptUrl, and its cleanup reads only attemptUrl — moving it
+      1     consumer in the file, so home.tsx drops its react import entirely.
+      1     consumed by a let-else continue and never surfaces, and explain-wiring.ts
+      1     `const url = await shadowClipUrl(item);` ->
+      1     `const url = await runShadowClipUrl(deps, item);` in BOTH playShadowModel
+      1     constant and the empty MineDraft byte-identical (builder sha256 6a665e1f233e
+      1     conformance suite mirroring the shipped src split - validate_schema (14) /
+      1     computed from what each body reads, App-side wrappers + import block,
+      1     composition-commit never submits, S-D1 precedent), defaultPrevented (the
+      1       (composite 4-key struct, URL normalization, &Store signature).
+      1     composes `explainPackAbsence` (token -> honest sentence) with a new rule that strips the
+      1     - complete_onboarding is dispatched with the right args (packId JA / null,
+      1     complete) meets NO_ACTIVE_PACK, and the refusal latched kanjiAvailable=false
+      1     Community packs could ship glosses but nothing for the Explain button:
+      1     commit, zero coverage deleted): settings.test.tsx "a ready device" pin moves
+      1     commit - there is no witnessed defect to fix, and a speculative guard would be
+      1     committed 2026-12-23 dup_probe.py re-run at 93a4abb6: exactly 1 mutual pair
+      1 commit ff18cc087c23aa24b6a38bccf7457eee56e1a6ea
+      1 commit fd33a4021ac3f3e430da0072fb4fc9d05baec01b
+      1 commit faa2950e4ca09b10f3586f777e3829e6a8a75c64
+      1 commit f22796baa518d34cbb54a01dbf01074020126c55
+      1 commit ec30594befd71d4338ed6ae078dce00bb70d6709
+      1 commit ebd8beed9d004689559e5acf6b99285b13922402
+      1 commit e585ac283abccd0417d08fda50bd19b6232548d5
+      1 commit e30882efedb718a99f3ffbeafb44d88c68007eae
+      1 commit e24c00acc45fa0b51619d5ec26c91a878ad00f5d
+      1 commit dafa67579575e8648bded60cb445e42efe83b3e7
+      1 commit da72d9030d3c7904271d4cff59f60685cca7adcb
+      1 commit d2203df0c473ccd32a0575f649dda125d85abdf6
+      1 commit d00f39678dc00938e299b0eadc21130f45bf639a
+      1 commit cfdd2125e33133f975f3f5813b69064c092e46ad
+      1     commit (cancelled banner, failed banner, receipt) + three new pins covering
+      1 commit c7387f18216941cde2d3f0166ee71a45666f883b
+      1 commit c22487a26b4eefe655a3d1e1e0c7a0756c01f5f0
+      1 commit c1a2874292dfa0e459f28612b031757b7afef66f
+      1 commit bd9b446e54a6b7e2aa3972eb744d19abcea534dc
+      1 commit bc9eae8fc6650fdc577e8664ea86d48f8c2965f4
+      1 commit b66ccac6feea04446502e63bcd535637cc6e2631
+      1 commit b5d8b660c30a7570498e8596735cff15bfecd86c
+      1 commit b2fd4f7b58d0c0834a470c571714936e1d15c2d5
+      1 commit aac340889736bd8003fbeac5c4b704d7b29c0b21
+      1 commit a3f4683cdd31e6b5b895c24ce8b2dfe5f0ae993c
+      1 commit 9f708995eaef9a7aab5f016511cc3cbd546c7252
+      1 commit 9f55612a92aa80b83b3e6f68d612942bb7814e33
+      1 commit 9a4f91490814e9144d9bbf93d991f38ab50bf6fe
+      1 commit 9a46faf7cccdcf69ae95365e3e7c8fb80d4f71ac
+      1 commit 98c3508135e7185a963d73f57c1775019235c6a0
+      1 commit 989c8493f78c1863bd2d6950a0ec576249f1794f
+      1 commit 98170c7cf872fb0dca0fe6843fb1baf2dfa73915
+      1 commit 95c184469485c1ef52189a4d71d6f63363f0b43f
+      1 commit 94fedce5555af9795b341ee0eceb93f9d85c6893
+      1 commit 94779b1a63ad0801e91abab66dfbcd93c6f3ddda
+      1 commit 92c40b472eae06afd3eefd67cf091cfc8f5ae691
+      1 commit 8d7fff63d7fa3193dc5a3f45bda268ebf8f6d1bb
+      1 commit 83bde00688eddffd708e0ea74fbd74d101d50088
+      1 commit 7fdfac10cf639de1db0517888de66c3f85bd9156
+      1 commit 7b8842f56cbaf2271f9b2067dd958165623c8798
+      1 commit 7a1827545c43abab005a452e1ee59295b66a0d35
+      1 commit 7125b0dad4915231f63d6871c3fe104be1b3f2e8
+      1 commit 6f546de66b8557fed6fb503f00d4c22b73cdd21a
+      1 commit 6ed9decad4151a29c1a58accb82587cd42a310c1
+      1 commit 6e5069202261d5b1df79f30a41a42800254fee05
+      1 commit 6d95253587ec77693645a6315649cc821f157fd4
+      1 commit 69b0f01c0f1268260424c3f11fea8ece025c83c9
+      1 commit 696229e4d88656ee2f8ce98110d5d3d9009126ed
+      1 commit 663105db9340b7b95944300ae5539cfc879977b1
+      1 commit 633a57b5aac1a75578aab461a4147b0a81c7160c
+      1 commit 61398a2d5568367adc71bc67217635feedbd4628
+      1 commit 5c1bbb0e83047478e8214e47e85cf7f38fff4e17
+      1 commit 54742d7b6f80ef219597c1e0c47ddf02c9e95839
+      1 commit 4f51610314adcded49a1b40f5a667098a72a3627
+      1 commit 4e51ee1add57428e07a94f99c64f7d1bfaaa4260
+      1 commit 4d93162567ced4f447a545ce1ae33e5194098cea
+      1 commit 41fe19703aae401a0c5d566cbe9d16eb6a3908ff
+      1 commit 329f13043f830ac03d768808a2a9fd259d1bc078
+      1 commit 3020523c4a617f1bfc70174a790e8ddc4e227498
+      1 commit 2d6655d55a92c1814634778327da46fbe49cc4b8
+      1 commit 2a3c0b52294d3cd379907aec5fa7ba4ac51b9c6e
+      1 commit 2903a50592fc9c5f84b6fa2008fa5db38bfc163f
+      1 commit 2872cdbbf49e5ee3911916af23b6a96bf2bcd67b
+      1 commit 2805ba6027978b29a1645813a918c57161c854fc
+      1 commit 1aa8113d908839e5d46668dc8cf70d45e6aa8fe8
+      1 commit 18da5f2c77c136992a5f7cbda455cc2d2d66f17b
+      1 commit 135ca3b5adcfe311fb06462439668183a6107fc3
+      1 commit 0fe382a5f4f2fbc28f78d514000813cd828f4aa6
+      1 commit 0b7641db5248fa252f0bd30e1d6d8624d532c490
+      1 commit 0798d8eddfa28ba78f869e2cc75028b2593fa17e
+      1 commit 03e23dfd75b1b968a9ba512e7f421ffc591134d1
+      1     commit.
+      1     comment.
+      1     code-style drift, not ignore drift (none is covered by .prettierignore).
+      1     Code: explain.rs / speech-readiness.tsx / word-timing.ts deslop from the
+      1     Co-Authored-By: Claude <noreply@anthropic.com>
+      1     cluster (the 003L handoff's recorded runner-up).
+      1     Cluster picked by re-measurement at this run's base 95356221 (ranking in the
+      1     closing separator + blank + 132 item lines + trailing blank; 6 top-level
+      1     closed the slice.
+      1     (close commit).
+      1       clippy, langpack+cli suites, and validate/lint/install-test green on
+      1     clipPlaying, R14 with the effect); CaptureWiringDeps drops the 5 fields
+      1     clean on the touched files; successor keep-list checker
+      1     clean on the five touched files; vitest desktop 88 files / 775 tests
+      1     clean. Evidence: state/evidence/SPLIT-REACT-SURFACES-001/ (carve + proof
+      1     clean; cargo check -p lts-desktop --features serve clean; grep proves
+      1     class): its DimProgress text-scan pin followed the goal-dimension call site
+      1     classified measured-exhaustion for this card (ownership census in the notes).
+      1     classification + catalog coverage + symbol ledger; template RAW-ID-RENDER 2->0,
+      1     CI step (workspace clippy, same flags) exit 0 with 0 errors/warnings;
+      1     chore(fmt): prettier --write the 3 explain-family files flagged by fmt:check
+      1     chore(deslop): lint-clean UX audit scripts (unused vars, &&-expression), drop dead readFileB64 import from App.tsx
+      1     checkpoint = 88 files / 756 tests passed, exit 0 (the parent lane 754 + this
+      1     check (default + --features serve), cargo test --workspace (69 binaries /
+      1     --check, clippy -p lts-desktop --all-targets -D warnings (0 warnings),
+      1     chased into four copies.
+      1       CC suffix markers); parsing logic unchanged.
+      1     (catalog.rs) writes it. Every probe the shipped wizard or the walk can fire
+      1     catalog-host sync, stream_download start-host refusal before any
+      1     carve (f22796ba) merged: rustfmt's wrap of inline prose put a leading `- ` on doc line 7,
+      1     cargo test --workspace exit 0 (lts-desktop --lib 278 passed / 0 failed /
+      1     cargo test --workspace 681 passed / 0 failed / 3 ignored (detached unit
+      1     `cargo test -p lts-desktop --lib` and the CI watch of this commit's own run are recorded
+      1     - cargo fmt --all --check exit 0
+      1     `cargo clippy --workspace --all-targets --no-default-features -- -D warnings` exit 101,
+      1     - cargo clippy --workspace --all-targets --no-default-features -- -D warnings exit 0 with
+      1     `cargo clippy -p lts-desktop --all-targets -- -D warnings` exit 101 and the exact CI step
+      1     - cargo clippy -p lts-desktop --all-targets -- -D warnings exit 0
+      1     cargo check --features serve 0 errors / 0 warnings; verify_pure_move_i.py
+      1     card's next commit.
+      1     card's gates.log): progress+writing 103 movable statement lines > placement 96
+      1     cards 2 pins); targeted error-message suite 10/10; prettier --check and eslint
+      1     Card FIX-CI-REDS-2026-12-19-001 (board t_581a1d73), leg 2.
+      1     Card: APP-SPLIT-003I (board t_861e19da). No publish, no tag, no version bump.
+      1     capture-wiring: CaptureWiringDeps drops the 13 fw* fields (47 -> 34
+      1     canRouteOutput, romajiMode, kanaKeyboard, explainSettings,
+      1     cannot serve. Measured at base d95c618f (census banked in
+      1       can never silently vanish. No existing check weakened; the Rust
+      1     candidate is the family spanning the UX-001 onboarding banner (L106-523,
+      1     - CANCELLED, the redirects(0) agent, next_hop/checked_start/url_policy,
+      1     call-site-computed disabled value. The component holds no screen
+      1     call site changed and no assertion line was touched (zero `expect(` lines in
+      1     call-rewrite tolerance, the strictest pure-move contract.
+      1     call for unit_id ("unit-test-node" over "ru.unit.x"). No assertion reads the
+      1     byte-pinned; lts_command_table! 119 lines byte-identical; negative
+      1     byte-ident modulo tolerance, removal exactness byte-pinned, command-table
+      1     - Byte-identity proof runner state/evidence/APP-SPLIT-003O/
+      1     Byte-identity proof is committed in state/evidence/APP-SPLIT-003N/
+      1     Byte-identity: committed proof runner
+      1     Byte-identity: all 3 bodies proven byte-identical modulo dedent + deps
+      1     byte-identical; pathview.rs and the PATH-WHATSNEXT section are untouched.
+      1     byte-identical NO prefix. Re-wrap set {world_state_at} measured from
+      1     byte-identical modulo the pub(crate) prefix + exactly six known rustfmt
+      1     byte-identical modulo dedent(2) + deps destructure; no intra-cluster calls, so
+      1     by one independent shell/awk implementation (14/14, zero diffs).
+      1     by gates.log): npx tsc --noEmit exit 0; npx vitest run 91 files / 795 tests 0
+      1     by 2; per-handler destructure computed from what each body actually
+      1     bundle reads setFwMeters from the slice); FreeWritingPanel props /
+      1     bundle built at the earliest full-scope point (after the
+      1     (budget, micDevice/micDevices, playbackDevice/playbackOutputs,
+      1     break so the prose dash ends the previous line. Two lines of the doc comment changed, zero
+      1     boundary requires + the two known rustfmt re-wraps (resolve_data_dir,
+      1     boundary requires (7 structs already had it; functions and DisplaySettings
+      1     both with the same three locations.
+      1     both the canonical token and pack-id absence at the plan build_plan entry
+      1     both branches ("Speech model: org.openlanguage.speech.<id> is already on this
+      1     BOSGAME unit lts-ja2-refix (exit 0, note refix-141 post-audit wave
+      1     bookkeeping, no assertion weakened): button-affordance ruleBody now
+      1     body statement lines across five decls (releaseShadowClip 3,
+      1     bodies + the internal saveSetting path; every handler calls
+      1     bodies moved VERBATIM by the mechanical runner, ternary order preserved
+      1     Bodies carved mechanically out of the base file (script, never hand-
+      1     (bodies carved mechanically from App.tsx, never hand-transcribed; dedent
+      1     bodies are byte-identical to their originals modulo the uniform dedent and
+      1     (board t_ed201403, card-first 713b1c28). The census measured at base b4eda18d
+      1     Board t_4fc53fdb.
+      1     board t_06c1a6ac): the 5-line block above `export async function
+      1       block pins them, green unedited) and their per-key semantics: strict
+      1     block dedents exactly two spaces and its 5 expect() lines + throw guard land
+      1     behavior. Whole-test-tree sweep (frontend incl. journeys, and Rust) found
+      1     BEFORE this code: converge every site onto the existing canonical id-free
+      1     before-run at dede8884 in a detached worktree).
+      1     before onboarding completes (boot with a fresh profile, radio select, install
+      1     battery, before and after, so the test-only dependency in a shared module is
+      1     bash -n 0; validate_handoff exit 0. Local + CI smoke arbitration banked
+      1     base. switchLearning (88) is the deferred single-handler monolith
+      1     (baseline parity; the 13 pack pins green under explain_pack::tests::).
+      1     (baseline-identical count, zero deleted); prettier 0 on touched files;
+      1     Base f71b770c repro: scoped clippy exit 101, 4 errors (lib + lib test).
+      1     bar — an explicit 42-name list warned unused because 21 names are referenced
+      1     banners and the claims-block aria-label printing org.openlanguage.ru-ru.reference
+      1     banked verbatim in the evidence dir; the same file is green at this tree, and
+      1     banked recipe (move into goal-map itself) measured INFEASIBLE at tip -
+      1     Banked OBS-3 from the APPROVED review REVIEW-UX-WIREID-PACK-BANNERS-001
+      1     banked in the evidence gates.log; both developer-only sites convert anyway to
+      1     banked beside it, including an independent different-algorithm
+      1     "bad sentences entries") measured OUT of scope: they map_err/ok_or into
+      1     (badges === HUB_MODES.length) is unchanged and hub.test.tsx now also pins that
+      1       auto, always, or off", "kana-keyboard must be off or romaji-kana").
+      1 Author: Hermes <hermes@lab>
+      1     audit.rs (1293 -> 16-line root + three surfaces):
+      1     audit_learner_copy findings 0; validate_handoff PASSED. Red-proof in a
+      1     - audit/audit_licenses.rs: sources + licenses + attribution report;
+      1     - audit/audit_lexicon.rs, audit/audit_media.rs (lemmas-sidecar test
+      1     audit (a CI gate) scans every non-*.test.* source and flags dotted pack ids,
+      1     AudioNotice stays as a named re-export of it, so App.tsx is untouched and
+      1       AudioNotice + PRACTICE_MODE_ROUTES.
+      1     audioFailureMessage was consumed ONLY by the moved bodies (the module
+      1     at the same DOM position. Route "practice" falls through to the state arms
+      1       at the former first-hover site, so every :active / [aria-pressed] /
+      1     at 40+ sites including scenarios.rs 1219 — instead of teaching the frontend a
+      1     at 22 JSX sites across 11 screens. feedback.tsx ErrorAlert renders byte-
+      1     as they complete in state/evidence/FIX-CI-RUST-STATIC-SPEECH-MODELS-001/gates.log; they
+      1       assert the hub card matches (drill walked by click if the switch pack
+      1       asserts the renderer hears) bumps packDataRev and re-arms the probe;
+      1     assertion weakened; no pin deleted.
+      1     assertion weakened). Both duplicated blocks measured byte-identical at base
+      1     assertions; whole-section 131/132 EXACT + sanctioned rewrap at exactly
+      1     assertion set = exactly the 1 superseded pin, it() 26=26, expect 148->151,
+      1     Assertion census (expect() occurrences): ru 43 -> 35, upperband 50 -> 42,
+      1     a spec-built pack would lag the app the moment Explain landed. This adds
+      1       a second unguarded :focus-visible scale keeps the keyboard behavior.
+      1     as before. Per-route wrapper modules deliberately deferred to 001-C: they
+      1     a Russian pack always.
+      1     arrives from the capture wiring just above — the 003C rule); no boot effect
+      1     array - unaffected), alignerLine renders no model id.
+      1     arm 1 alone is NOT sufficient: smoke-run2 (scratch log banked here as
+      1       [aria-current] source-order tie keeps resolving as before (pair-by-pair
+      1       are the one home of the settings skeleton the five per-profile pairs
+      1       are now read with var_os (was var); resolved paths are identical
+      1     - a real click on the real button changes the heading (measured as an ANY
+      1     ARCH-HOTSPOT-2026-12-14 / -12-03). The shared 20-key core now lives once in
+      1     App useState 138 -> 135. export/delete/switch + settingsSwitchArmed are
+      1     - App.tsx: the phonology contrast read waits until the selected pack appears in
+      1     App.tsx keeps every hook, all kanji state (incl. the kanjiCards multi-line
+      1     - App.tsx: `kanjiAvailable` is `boolean | null`; each pass re-arms unknown and a
+      1     - App.tsx: install-pack's terminal record stage (the same stage K-62
+      1     App.tsx drops the 3 now-unused import lines (ExplainSettingsView;
+      1     - App.tsx (arm 2): the probe effect re-arms when step crosses "done" IF AND
+      1     App.tsx 3658 -> 3592 lines (-66); new module 237 lines.
+      1     App.tsx 3461 -> 3401 lines (-60). No publish, no tag, no version bump.
+      1     App.tsx 3401 -> 3339. No Rust, no pack data, no publish, no tag, no
+      1     App.tsx 3097 -> 3071 (-26). No publish, no tag, no version bump.
+      1     App-state pass-through for its own capture surface. The 3 useStates
+      1 apps/desktop/src/word-timing.ts
+      1 apps/desktop/src-tauri/src/world.rs
+      1 apps/desktop/src-tauri/src/warm_moments.rs
+      1 apps/desktop/src-tauri/src/verify.rs
+      1 apps/desktop/src-tauri/src/util.rs
+      1 apps/desktop/src-tauri/src/stats.rs
+      1 apps/desktop/src-tauri/src/pathview.rs
+      1 apps/desktop/src-tauri/src/packdata.rs
+      1 apps/desktop/src-tauri/src/packcache.rs
+      1 apps/desktop/src-tauri/src/onboarding.rs
+      1 apps/desktop/src-tauri/src/netfetch.rs
+      1 apps/desktop/src-tauri/src/models.rs
+      1 apps/desktop/src-tauri/src/ctx.rs
+      1 apps/desktop/src-tauri/src/capstone.rs
+      1 apps/desktop/src/speech-readiness.tsx
+      1 apps/desktop/src/settings-feel.test.tsx
+      1 apps/desktop/src/session-chrome.test.tsx
+      1 apps/desktop/src/scenario.tsx
+      1 apps/desktop/src/reading.tsx
+      1 apps/desktop/src/pronunciation.tsx
+      1 apps/desktop/src/progress-feel.test.tsx
+      1 apps/desktop/src/path-view.tsx
+      1 apps/desktop/src/onboarding.test.tsx
+      1     apps/desktop/src/onboarding-fixture.ts; each test keeps its local name and
+      1 apps/desktop/src/onboarding-fixture.ts
+      1 apps/desktop/src/onboard-feel.test.tsx
+      1 apps/desktop/src/mywords-undo.test.tsx
+      1 apps/desktop/src/mywords-feel.test.tsx
+      1 apps/desktop/src/mywords-add-compact.test.tsx
+      1 apps/desktop/src/modality-labels.ts
+      1 apps/desktop/src/mine-fixture.ts
+      1 apps/desktop/src/language.test.tsx
+      1 apps/desktop/src/journeys/mic-skip-advance.journey.tsx
+      1 apps/desktop/src/journeys/kanji-availability.journey.tsx
+      1 apps/desktop/src/journeys/install-select.journey.tsx
+      1 apps/desktop/src/hub.tsx
+      1 apps/desktop/src/hub.test.tsx
+      1 apps/desktop/src/free-writing.tsx
+      1 apps/desktop/src/explain.test.tsx
+      1 apps/desktop/src/drill-feel.test.ts
+      1 apps/desktop/src/dictation.tsx
+      1 apps/desktop/src/button-affordance.test.ts
+      1 apps/desktop/src/app/shadow-wiring.ts
+      1 apps/desktop/src/app/settings-slice.ts
+      1     apps/desktop/src/app/settings-audio-wiring.ts behind SettingsAudioWiringDeps
+      1     apps/desktop/src/app/scenario-wiring.ts behind a ScenarioWiringDeps bundle.
+      1 apps/desktop/src/app/profile-restore-slice.ts
+      1 apps/desktop/src/app/practice-wiring.ts
+      1     apps/desktop/src/app/placement-wiring.ts behind PlacementWiringDeps
+      1 apps/desktop/src/app/placement-wiring.ts
+      1 apps/desktop/src/app/pack-wiring.ts
+      1 apps/desktop/src/app/mine-wiring.ts
+      1     apps/desktop/src/app/kanji-wiring.ts behind KanjiWiringDeps (14 deps).
+      1 apps/desktop/src/app/kanji-wiring.ts
+      1 apps/desktop/src/app/home-wiring.ts
+      1 apps/desktop/src/app/free-writing-slice.ts
+      1     apps/desktop/src/app/explain-wiring.ts, apps/desktop/src/explain.tsx -
+      1 apps/desktop/src/a11y.test.tsx
+      1     App scope).
+      1     applyPlan/profileId/packSwitchGen/primeSettingsReads stay App-owned
+      1     app-internal). Gates (LANE tier, FE): tsc --noEmit exit 0; prettier --check
+      1     App: 10 useStates + 13 deps-literal lines + 3 destructure names dropped;
+      1     (an Install click that re-checks and finds the pack ends on the same surface,
+      1     an independent verbatim-contiguous-substring cross-check; proof output
+      1     and the same scoped absence. Whole-document id-absence is not possible in this
+      1     and the moment the held call is released the Practice heading renders - so
+      1     and playShadowWord. shadowClipUrl keeps NO App wrapper (its only callers
+      1     and one delegating hoisted wrapper per handler; the reader JSX is untouched.
+      1       and lesson card are gone, hand back the Practice section.
+      1     and its catch mapped a FAILED probe to `true` too - so an unanswered read AND a
+      1     and green, 2 new pins cover the story-list / word-card / story-view wrapper shapes
+      1     and gates log ride the evidence commit that follows this one. Gates at
+      1     and Continue'd; packs step Skipped with no active pack, which is the state the
+      1     and a new singular/plural boundary pin. Red proof: exactly those 3
+      1       anchors, never unreadable target-language reference words), the
+      1     (anchor-asserted); the only transformations are asserted renames
+      1     An availability flag that guessed yes advertised a drill the learner's pack
+      1     also un-hides the `media-asset-missing` sentence from `audioFailureMessage`/`isMediaMissing`
+      1     all three tests FAIL with left "pack org.openlanguage.wireid-probe not
+      1       --all-targets -- -D warnings PASS (0 warnings); cargo test -p lts-desktop
+      1     --all-targets 0 warnings; cargo clippy -p lts-desktop --all-targets
+      1     `#[allow(clippy::doc_lazy_continuation)]`, no gate change, nothing outside this file.
+      1       all four content types, malformed-shape rejection, fixture pin.
+      1       all carry explanation slots so a cold LLM fills them unprompted.
+      1     All 7 moved bodies are byte-identical modulo the dedent + deps destructure,
+      1     all 3 re-take wav bytes present and sha-verified; pack version 0.5.6 ->
+      1     - All 11 :hover rules hoisted into ONE @media (hover: hover) guard placed
+      1       alive; run4/run5 then exited 0 with no marker as tauri-plugin-single-instance
+      1     alignerLine byte-identical base->tip; standards ledger (filesets, deleted-
+      1       (a Git Bash/MSYS HOME no longer drags the path off APPDATA).
+      1     against the same kanji_available engine truth the hub gate reads: offered iff
+      1       adoption.
+      1     added; item bodies are byte-identical (verify_pure_move.py exits 0 at base
+      1     ACTIVE pack is written by neither install_pack nor selection - finish_onboarding
+      1     across 70 binaries (detached serial unit, slice-F/G/H baseline
+      1       a content element (it masks the select's text/borders; selects host no
+      1       a composite (two keys + computed pack_has_stress, no resume
+      1     accident. Zero assertion lines touched.
+      1     a bullet: move the line break so 'Pure move -' ends line 5 and no
+      1       abstain-first untouched. Pinned vitest counts hold: serve-probe
+      1     Abstain-first, matching the repo's posture (My Words meter on null,
+      1     (abstain-first, FIX-UX-KANJI-PHANTOM-READY-001) was re-read only on
+      1     absent). Gates at this tree: tsc 0, vitest 88 files / 783 tests (HEAD 780 +
+      1     absent) and the tag-stripped text the learner hears; all three pins measured
+      1     absence; the "readiness is stated" test's tail-only pin gains the mapped head
+      1     absence pins are scoped to the status-line sentence form.
+      1     9) - re-confirming the 003M/003N handoff's recorded next slice at this
+      1     9c0d9f26353c63d348cb0374b31fe5d97543a470 (App.tsx 3401): placement 96 >
+      1     93a4abb6, exit 0): 41-line closure byte-identical (1711 chars, exact
+      1     8e0f4201 (9 checks), with a negative control demonstrating the proof fails
+      1     88 files/785 tests exit 0 (baseline count unchanged), eslint --max-warnings 0
+      1     88 files / 756 tests (identical to the pre-change baseline;
+      1     8:5, 9:5, 10:5 under `-D warnings` (`could not compile lts-desktop (lib)` / `(lib test)`,
+      1     775 tests passed, ui 2/10, shared 1/2; validate_handoff
+      1     747 tests green (one checkpoint, identical counts to the 003I baseline) — the
+      1       "6 pairs + 12 wrappers" included the home.rs display-settings pair —
+      1     6 free-writing handler bodies (moved verbatim from capture-wiring base
+      1     (6f546de6) - none redone or moved. No new learner copy authored. No Rust touched.
+      1     6 App callbacks); `inv` dropped via local detectInvoke() (the
+      1     654 tests / 0 failed), serve walk-test, validate_handoff. Evidence:
+      1       5-prop bundle; the captureRouteRef stamp rides inside the module that owns it.
+      1     5 preamble sites with a store in-body migrate to Ctx::open (practice_queue_at,
+      1     5 desktop-only / 111 shared name lists byte-identical; registration order
+      1       (5/5 handlers exact modulo the tolerance set; wrapper delegation exact
+      1     = 5,540 wavs on disk, every pair sha256-verified (0 drift / 0 orphan / 0
+      1     460398fd (see state/evidence/FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001/measurement.md
+      1     415 body lines, 18 decls) AND the adjacent un-ID'd "Community language
+      1     3 reads — App destructures them at the same call site; JSX readers
+      1     3 new ctx tests; the TS-pinned content_confirmations test green unedited.
+      1     3 ignored (69 binaries, detached serial unit); serve walk-test 1 passed;
+      1     3-file edit (the mine-fixture / path-node-fixture churn multiplier,
+      1     32 > session-bridge 25; placement picked as the largest still-pure-move
+      1     2 ignored (pre-existing); cargo test --workspace 69 binaries / 661
+      1     2 ignored; 654 passed workspace-wide, zero FAILED lines); tsc --noEmit 0;
+      1     2903a505 precedent). Per the props audit in
+      1     24836 → 24338 lines. Only edit: 'pub(crate)' visibility prefix the module
+      1     22,597 -> 22,459 (-140 +2 wc -l).
+      1     224/774 — each emitting format!("pack {pack_id} [is] not installed"). The
+      1     2026-12-13); artifact-verified: 0 sha mismatch, 0 synthesizer-identity
+      1     1 instanceof-message sites, every one a documented keep) with its failure path
+      1     169 lines byte-identical. Desktop-only (5) + shared (111) ordered name lists
+      1     ~1.5k cap with no sub-banners; UX-002 home 488/0-blockers = clean runner-up).
+      1     14/14 bodies byte-identical modulo dedent + deps destructure; cross-checked
+      1     1312-1952, 641 lines) — largest section with zero hard purity blockers
+      1     12 skeleton sites (11 no-store + the listening_audio_at 2-line variant) keep
+      1     (129 lines) behind ShadowWiringDeps (12 deps), carved mechanically
+      1     1/0 (test-serve-walk-slice-i.log).
+      1     10 speech/mic/profileName useStates (measured: no writer outside the
+      1     1082ded7; command-table span 169 lines + 5 desktop-only / 111 shared name
+      1     0; prettier --check on both touched files 0; audit_learner_copy.py 0 findings.
+      1     0; prettier --check 0; tools/audit_learner_copy.py 0. Logs:
+      1     0, prettier --check 0, audit_learner_copy 0 findings, label bytes machine-
+      1     0 findings. No Rust, no pack data, no generated directories touched; the new
+      1     0 failed / 3 ignored (identical to the S1 baseline; the ignores are the
+      1       0 error/warning lines (a green full-workspace lint cannot coexist with a second
+      1     (0 errors 0 warnings); cargo test --workspace 661 passed / 0 failed /
+      1     0a1ccaf3 exit 0 (independent reverse-direction strip + positive prefix
+      1     0.5.7. Published ru archive still carries pre-retake bytes for these ids —
+      1     (003N: cohesion must be re-decided), openMode (32) is a single router
+      1     003L byte-identity carve: correct for the proof, wrong as documentation.
+      1     003I/003J baseline). App.tsx 3521 -> 3477 lines.
+      1     001-C slice hooks (recipes in state/notes/SPLIT-REACT-SURFACES-001.md).
