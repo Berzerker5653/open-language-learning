@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { isValidElement as isElement, type ReactElement, type ReactNode } from "react";
+import { type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
   CanDoSummary,
@@ -15,6 +15,8 @@ import {
 } from "./home";
 // ARCH-HOTSPOT-2026-12-03: shared default node (was a copy in each path test).
 import { pathNodeFixture } from "./path-node-fixture";
+// FIX-TEST-TREEWALK-DEDUPE-001: shared tree-walk helpers (test-only module).
+import { childNodes, collectButtons } from "./test-tree-walk";
 
 const plan: SessionPlan = {
   items: [
@@ -350,26 +352,6 @@ describe("home", () => {
   // No DOM in this suite (see the header note in onboarding.test.tsx): a
   // "click" is the onClick prop on the element tree the component returned.
   // Home is presentational and hook-free, so calling it gives that tree.
-  function childNodes(el: ReactElement): ReactNode[] {
-    const props: unknown = el.props;
-    if (props && typeof props === "object" && "children" in props) {
-      const kids: unknown = props.children;
-      return Array.isArray(kids) ? (kids as ReactNode[]) : [kids as ReactNode];
-    }
-    return [];
-  }
-
-  function collectButtons(node: ReactNode, out: ReactElement[] = []): ReactElement[] {
-    if (Array.isArray(node)) {
-      for (const child of node) collectButtons(child, out);
-      return out;
-    }
-    if (!isElement(node)) return out;
-    if (node.type === "button") out.push(node);
-    collectButtons(childNodes(node), out);
-    return out;
-  }
-
   function buttonLabeled(
     root: ReactElement,
     label: string,

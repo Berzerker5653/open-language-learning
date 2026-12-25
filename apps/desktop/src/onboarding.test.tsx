@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { isValidElement as isElement, type ReactElement, type ReactNode } from "react";
+import { type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Onboarding, type OnboardingProps, type PackCandidate } from "./onboarding";
 import { onboardingPropsFixture } from "./onboarding-fixture";
 import type { InstalledPack } from "./language";
+// FIX-TEST-TREEWALK-DEDUPE-001: shared tree-walk helpers (test-only module).
+import { childNodes, collectButtons } from "./test-tree-walk";
 
 // A pack already on this device, in the shape `installed_packs` reports. The
 // wizard used to keep its own list of ids, which is how Home, the wizard and
@@ -57,26 +59,6 @@ function tree(overrides: Partial<OnboardingProps>): ReactElement {
   // Rendering `<Onboarding …/>` instead would yield one opaque element whose
   // props carry no children, and the walk would see nothing.
   return Onboarding({ ...base, ...overrides });
-}
-
-function childNodes(el: ReactElement): ReactNode[] {
-  const props: unknown = el.props;
-  if (props && typeof props === "object" && "children" in props) {
-    const kids: unknown = props.children;
-    return Array.isArray(kids) ? (kids as ReactNode[]) : [kids as ReactNode];
-  }
-  return [];
-}
-
-function collectButtons(node: ReactNode, out: ReactElement[] = []): ReactElement[] {
-  if (Array.isArray(node)) {
-    for (const child of node) collectButtons(child, out);
-    return out;
-  }
-  if (!isElement(node)) return out;
-  if (node.type === "button") out.push(node);
-  collectButtons(childNodes(node), out);
-  return out;
 }
 
 function buttonLabeled(
