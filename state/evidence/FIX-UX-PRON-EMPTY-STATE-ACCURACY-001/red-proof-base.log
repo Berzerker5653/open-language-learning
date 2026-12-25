@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/lts-pron-red-base/apps/desktop
+
+ ❯ |dom| src/journeys/kanji-availability.journey.tsx (8 tests | 2 failed) 5632ms
+   ❯ the Pronunciation empty state names the real absence (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) (3)
+     × a pack absent from the installed records: the read never fires and the empty line blames the device, not the pack 746ms
+     × unknown availability abstains: the empty line claims nothing about the pack 739ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  11:32:03
+   Duration  6.29s (tests 91%, transform 6%, environment 2%, import 1%)
+

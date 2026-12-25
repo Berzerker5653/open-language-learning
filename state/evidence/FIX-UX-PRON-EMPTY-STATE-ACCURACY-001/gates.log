@@ -1,0 +1,41 @@
+FIX-UX-PRON-EMPTY-STATE-ACCURACY-001 - LANE-tier FE gate log (worker run, 2026-12-25)
+base c717ed4b; ceremony 6f78db0c; code 2f0aeb9e. All commands run in the live tree unless stated.
+
+[1] MEASURE (premise re-derivation at base, before any edit)
+  probe: temp journey (deleted pre-ceremony) over the fake-engine harness, 3 rendered states;
+  raw JSON lines banked in before-measure.log:
+    absent-JA-on-RU-device: demo_calls=0 p.empty=['The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.']
+    declares-none-RU-installed: demo_calls=1 p.empty=['The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.']
+    unknown-installed-read-rejected hubSettled=true: demo_calls=0 p.empty=['The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.']
+  verdict: leg1 (doomed read) NO LONGER REPRODUCES (gate shipped 6d952535); leg2 (single
+  pack-blaming sentence in absent+unknown states) REPRODUCES, worse than banked.
+
+[2] RED PROOF (new pins vs BASE product tree; scratch worktree at c717ed4b, live tree never
+    mutated; node_modules symlinked both levels; worktree removed after): red-proof-base.log
+    Test Files  1 failed (1)
+    Tests  2 failed | 6 passed (8)
+    failing set = the 2 arms encoding new behavior (absent, unknown); the declares-none
+    preservation pin and all 5 legacy kanji pins PASS at the base tree by design.
+
+[3] GATES at the code tree (live tree, apps/desktop):
+    npx tsc --noEmit                      -> exit 0 (tsc.log, empty = no diagnostics)
+    npx eslint . --max-warnings 0         -> exit 0 (eslint.log, empty)
+    npx prettier --check <2 touched files> -> exit 0 (prettier.log):
+      npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+      npm notice run 'prettier' --check src/App.tsx src/journeys/kanji-availability.journey.tsx
+      Checking formatting...
+      All matched files use Prettier code style!
+    npx vitest run (full desktop suite)  -> exit 0 (vitest-full.log):
+      Test Files  91 passed (91)
+      Tests  799 passed (799)
+    delta vs base battery (treewalk lane banked 91 files/796 tests green at c717ed4b):
+      files +0, tests +3 == exactly the 3 new pins; zero files/tests removed or weakened.
+    python3 tools/audit_learner_copy.py   -> exit 0 (audit-learner-copy.log):
+      findings: 0
+    validate_handoff.py --require-explicit-ledger-records -> see [4] below.
+
+[4] SUPERSEDED-PIN CENSUS + ledger:
+    tree-wide grep for the old sentence + pron surface: only harness.tsx demofail (fake engine's
+    own refusal string, not the FE surface) and kanji-availability.journey.tsx not-contains pin
+    (panel arm, stays green). Nothing superseded; nothing deleted; explainPackAbsence pin
+    App.test.tsx untouched (git show 2f0aeb9e --stat = 2 files). No SIM entry (pure product FE).

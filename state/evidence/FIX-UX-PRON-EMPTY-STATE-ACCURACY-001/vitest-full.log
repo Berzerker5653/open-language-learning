@@ -1,0 +1,15 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/game-dev/LTS/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  799 passed (799)
+   Start at  11:32:27
+   Duration  9.47s (tests 47%, transform 25%, environment 17%, import 10%, worker 1%)
+
+  Transform  |node| transforming modules took 5.37s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
