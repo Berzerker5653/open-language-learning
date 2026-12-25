@@ -7238,6 +7238,24 @@ tasks:
   - "smoke-desktop.sh gains a hard kanji-both-arms marker gate so the switch leg can never silently vanish; no existing smoke check weakened or deleted"
   - "a fresh CI run post-push shows desktop-smoke green with the fetch-pack-audio restore step still green for ru-RU, and the run id plus step tables banked under state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/"
   - "lane-tier FE gates green with full un-piped logs banked - npx tsc --noEmit, full npx vitest run in apps/desktop, prettier on touched files, bash -n, python3 tools/validate_handoff.py --require-explicit-ledger-records, and the local smoke reproduction with the fixed markers"
+- id: REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Two-axis Pocock review pairing of FIX-SMOKE-KANJI-WALKTHROUGH-001 (Kanji hub gate re-arm + smoke both-arms leg, code 92c40b47 + 18da5f2c) - discharge the lane's review debt"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001.md
+  - state/notes/FIX-SMOKE-KANJI-WALKTHROUGH-001.md
+  - state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/gates.log
+  - apps/desktop/src/App.tsx
+  - scripts/smoke-desktop.sh
+  acceptance:
+  - "AXIS A - the combined code diff does exactly what the lane asked (gate re-arm on BOTH landing paths, foreign-instance refusal, both hub arms drilled live behind a hard smoke marker), with no out-of-scope product changes and the two-commit pair coherent despite mid-lane scope discovery"
+  - "the defect premise is re-derived at base with methods DIFFERENT from the lane's live-smoke evidence - engine-side Rust derivation (NO_ACTIVE_PACK refusal + the production active-pack writers) plus FE structural derivation (probe effect deps at base) plus a base-tier vitest run showing the suite class-blind"
+  - "AXIS B - card-first epochs hold in the DAG, commit separation assessed against the repo's code/evidence/ledger convention with deviations recorded, all nine task-state evidence paths exist by exact name, zero foreign ledger lines in the ceremony and close commits, the FULL smoke script read at the shipped tip shows zero weakened or deleted gates"
+  - "reviewer battery re-run at 18da5f2c in a detached worktree (tsc, full vitest reconciled against the lane's 91/796 claim, eslint, prettier, bash -n) plus validate_handoff PASS at the close sha and an independent live GitHub-API re-verification of CI arbiter run 51734416058"
+  - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
 - id: REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001
   milestone: M8
   priority: P1
@@ -7649,4 +7667,5 @@ execution_scope:
   - REPUBLISH-RU-058-001
   - REVIEW-SPLIT-REACT-SURFACES-001-D
   - REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001
+  - REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001
   public_publication_authorized: false

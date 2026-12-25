@@ -6482,6 +6482,15 @@
         "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-tip-validate-handoff.log",
         "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/validate-at-review-tree.log"
       ]
+    },
+    "REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001": {
+      "status": "ready",
+      "attempts": 1,
+      "updated": "2026-12-25",
+      "notes": "opened 2026-12-25 (board t_0c0d2476) as the review pairing for FIX-SMOKE-KANJI-WALKTHROUGH-001 (lane t_65a06500, ceremony 62a19c54, code 92c40b47 + 18da5f2c, close 6d6543c5). Two-axis Pocock review; contract in state/notes/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001.md.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
