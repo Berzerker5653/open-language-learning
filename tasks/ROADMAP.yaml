@@ -7291,11 +7291,34 @@ tasks:
   - "reviewer machine pass at tip in a detached worktree with the full node_modules symlink farm and packages/+pnpm-lock.yaml drift proven empty - full un-piped tsc, full vitest (counts reconciled against the lane's claim), eslint --max-warnings 0, prettier, audit_learner_copy"
   - "SPECIAL CHECK - byte-level proof that nothing phantom-derived survived into the shipped diff or the evidence dir (foreign origin strings only in disclosure prose, phantom-era shas non-existent in the object DB, no stray evidence files, all sha-like tokens accounted)"
   - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
+- id: REVIEW-FIX-UX-KANJI-PHANTOM-READY-001
+  milestone: M8
+  priority: P1
+  required_for_desktop_1_0: false
+  title: "Two-axis Pocock review pairing of FIX-UX-KANJI-PHANTOM-READY-001 (Kanji abstain-first availability lane, code 6d952535) - discharge the first standing review-debt item"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001.md
+  - state/notes/FIX-UX-KANJI-PHANTOM-READY-001.md
+  - state/evidence/FIX-UX-KANJI-PHANTOM-READY-001/gates.log
+  - state/evidence/FIX-UX-KANJI-PHANTOM-READY-001/before-census.log
+  - apps/desktop/src/App.tsx
+  - apps/desktop/src/hub.tsx
+  acceptance:
+  - "AXIS A - the diff at 6d952535 is exactly the contract: abstain-first at both App.tsx sites (state initializer, probe effect and its catch) and both hub.tsx sites (prop default, filter), plus the phonology contrast-read gate, with zero out-of-scope additions and the Pronunciation empty-state surface proven untouched"
+  - "nothing-less half measured, not asserted: the unknown flag truly renders the Kanji card absent from the hub, and the shipped probe-effect bytes no longer map a failed read to true"
+  - "the phantom premise is re-derived at base d95c618f with methods DIFFERENT from the lane's full-App journey probes - symbolic extraction and domain evaluation of the shipped hub predicate, plus execution of the shipped probe-effect source text against stubbed invoke answers, plus a direct component render probe at both trees"
+  - "the falsification claim is verified honestly: before-census.log exists with the cited numbers, and the no-doomed-422 half is independently re-derived by exercising packRequest's own guard at base rather than rendering the app"
+  - "the re-pinned badge-count pin asserts the SAME invariant (re-pinned, not weakened) and the deleted-assertion set of the code commit contains nothing beyond that one re-pin"
+  - "AXIS B - card-first epochs ceremony < code < evidence < close, commit separation (ceremony vs code vs evidence vs ledger), every task-state evidence path exists by exact name, zero foreign ledger lines in the ceremony and close commits, optional_tasks pairing present, validate_handoff --require-explicit-ledger-records green at close"
+  - "battery claims re-run claim-for-claim in a detached worktree at the shipped tree with full un-piped logs to this card's evidence dir - tsc, full vitest reconciled against the 90 files / 793 tests claim, eslint --max-warnings 0, prettier, audit_learner_copy"
+  - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-UX-KANJI-PHANTOM-READY-001
   - FIX-UX-SPEECH-PICKER-OPTION-ID-001
   - REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001
   - REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001
