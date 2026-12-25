@@ -70,3 +70,15 @@ The 0.5.7 rollback release stays untouched; ja entry byte-identical in the pin.
   upload; delete at card close (bytes re-derivable from pre-drop tree if ever needed).
 - Publish order: evidence push -> gh release create -> read-back (non-draft, non-prerelease,
   digest == 346bb373...) -> pin commit + push -> CI watch -> ledger close.
+
+## RUN 3 RESULT (2026-12-25): PUBLISHED + PINNED; last CI clause dependency-blocked
+- Release LIVE: org.openlanguage.ru-ru.reference-0.5.8 (tag 174b420a), asset digest
+  sha256:346bb373... == pin; catalog pushed 1a3b0c78->9bc9ec9d->174b420a->bc031df8->12188d5b.
+- CI 51726440726: restore step green x6, fetch summary restored=6087, rust-test x4 +
+  rust-conformance GREEN; desktop-smoke red POST-restore (Kanji walkthrough leg) ->
+  FIX-SMOKE-KANJI-WALKTHROUGH-001 (board t_65a06500). Card blocked kind=dependency on it.
+- CLEANUP DONE (was "delete at card close"): dead dist/rc-0.5.8/ archive REMOVED; both RC
+  scratch worktrees removed+pruned. Resume recipe unchanged: when t_65a06500 is done, watch
+  the newest CI run (desktop-smoke green + fetch-pack-audio still green), bank its step table
+  in state/evidence/REPUBLISH-RU-058-001/ci/, then ledger close: task-state done + KANBAN.md
+  row + docs/13 provenance paragraph (0.5.7 paragraph style) as separate commits.
