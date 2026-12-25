@@ -348,6 +348,25 @@ const RU_MEDIA_WAV_B64 = (() => {
   return btoa(String.fromCharCode(...Array.from(bytes8)));
 })();
 
+// Commands that would move scheduler, mastery, plan, mined, or error-ledger
+// state. Free-practice flows may not invoke ANY of them.
+export const WRITE_COMMANDS = [
+  "practice_submit",
+  "writing_submit",
+  "encounter_complete",
+  "placement_submit",
+  "capstone_complete",
+  "mine_add",
+  "mine_grade",
+  "mine_new",
+  "mine_remove",
+  "error_review_accept",
+  "error_review_grade",
+  "scenario_attempt",
+  "scenario_finish",
+  "scenario_transfer_answer",
+];
+
 type Call = { cmd: string; args: Record<string, unknown> };
 
 interface Word {

@@ -10,26 +10,15 @@
  *     denylisting every state-changing practice verb in the call log.
  */
 import { afterEach, describe, expect, it } from "vitest";
-import { JA, RU, LearnerEngine, grantMicrophone, mountApp, type Mounted } from "./harness";
-
-// Commands that would move scheduler, mastery, plan, mined, or error-ledger
-// state. The free-speaking flow may not invoke ANY of them.
-const WRITE_COMMANDS = [
-  "practice_submit",
-  "writing_submit",
-  "encounter_complete",
-  "placement_submit",
-  "capstone_complete",
-  "mine_add",
-  "mine_grade",
-  "mine_new",
-  "mine_remove",
-  "error_review_accept",
-  "error_review_grade",
-  "scenario_attempt",
-  "scenario_finish",
-  "scenario_transfer_answer",
-];
+import {
+  JA,
+  RU,
+  LearnerEngine,
+  WRITE_COMMANDS,
+  grantMicrophone,
+  mountApp,
+  type Mounted,
+} from "./harness";
 
 async function openFreeSpeaking(app: Mounted): Promise<HTMLElement> {
   await app.click(app.button(app.section("Routes"), "Practice"));

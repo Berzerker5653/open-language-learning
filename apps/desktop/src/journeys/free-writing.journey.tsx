@@ -13,26 +13,7 @@
  *     the journal.
  */
 import { afterEach, describe, expect, it } from "vitest";
-import { RU, LearnerEngine, mountApp, type Mounted } from "./harness";
-
-// Commands that would move scheduler, mastery, plan, mined, or error-ledger
-// state. The free-writing flow may not invoke ANY of them.
-const WRITE_COMMANDS = [
-  "practice_submit",
-  "writing_submit",
-  "encounter_complete",
-  "placement_submit",
-  "capstone_complete",
-  "mine_add",
-  "mine_grade",
-  "mine_new",
-  "mine_remove",
-  "error_review_accept",
-  "error_review_grade",
-  "scenario_attempt",
-  "scenario_finish",
-  "scenario_transfer_answer",
-];
+import { RU, LearnerEngine, WRITE_COMMANDS, mountApp, type Mounted } from "./harness";
 
 async function openFreeWriting(app: Mounted): Promise<HTMLElement> {
   await app.click(app.button(app.section("Routes"), "Practice"));
