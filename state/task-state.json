@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-25",
-  "active_task": null,
+  "active_task": "FIX-TEST-TREEWALK-DEDUPE-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6534,6 +6534,15 @@
         "state/evidence/ARCH-HOTSPOT-2026-12-25/vitest-base.log",
         "state/evidence/ARCH-HOTSPOT-2026-12-25/vitest-post.log",
         "state/notes/ARCH-HOTSPOT-2026-12-25.md"
+      ]
+    },
+    "FIX-TEST-TREEWALK-DEDUPE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-25",
+      "notes": "IN PROGRESS 2026-12-25 worker run (board t_5a53126c; base f56d4795). Card-first ceremony. Premise re-measured at base BEFORE edit: onboarding.test.tsx:62-80 (625 chars) vs home.test.tsx:353-371 (661 chars), byte-identical under per-line 2-space dedent (both normalized sha256 e7a550dec0e2d91f...), declaration census 2 declaring files tree-wide - fold proceeds into new test-only module apps/desktop/src/test-tree-walk.ts with declared transform set (dedent-2 + export prefix); zero test-assertion edits.",
+      "evidence": [
+        "state/notes/FIX-TEST-TREEWALK-DEDUPE-001.md"
       ]
     }
   },
