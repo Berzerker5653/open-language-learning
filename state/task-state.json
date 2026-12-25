@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-25",
-  "active_task": "REVIEW-FIX-UX-KANJI-PHANTOM-READY-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6221,11 +6221,26 @@
       ]
     },
     "REVIEW-FIX-UX-KANJI-PHANTOM-READY-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-25",
-      "notes": "opened 2026-12-25 (board t_f2ff83da) as planner step-4b pairing of FIX-UX-KANJI-PHANTOM-READY-001 (lane board t_47f12dd5; base d95c618f, ceremony b2a580cc, code 6d952535, evidence 98dad5a3, close a35a50a1) - first standing review-debt item in the KANBAN review-debt queue. Reviewer contract in state/notes/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001.md: AXIS A spec (abstain-first at both App.tsx sites and both hub.tsx sites plus the contrast-read gate, nothing more/less, Pronunciation empty-state untouched) with the phantom premise re-derived at base by DIFFERENT methods than the lane's full-App journey probes (symbolic hub-predicate extraction over the domain, execution of the shipped probe-effect source text against stubbed invoke answers, direct component render probes); AXIS B standards (epochs, commit separation, evidence paths, zero foreign ledger lines, optional_tasks pairing, validate_handoff at close, battery re-run claim-for-claim in a detached worktree with full un-piped logs). Reviewer fixes nothing; found defects become FIX cards.",
+      "notes": "closed 2026-12-25 (board t_f2ff83da) - APPROVED both axes: AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards, 5 OBS. First standing review-debt item DISCHARGED; remaining debt for future planner slots: FIX-CI-LEG-RED-A35A50A1-001 (tooling+FE), DIAG-UX-MIC-SKIP-STALL-001 (test-only, low value). AXIS A: the diff at 6d952535 is exactly the contract (App.tsx + hub.tsx at the four sites, proof code only otherwise; primitives.ts, idle-stability and language-switch journeys and the Pronunciation empty-state region proven byte-identical base->code). The phantom premise was re-derived at base d95c618f with methods DIFFERENT from the lane's full-App journey probes - symbolic extraction plus domain evaluation of the shipped hub default and filter (base default token = true), EXECUTION of the shipped probe-effect source text against stubbed invoke answers (base: every arm in-flight true and the REJECT arm settles true; shipped: null in flight, false on refusal, true only on yes), and a direct renderToStaticMarkup probe (base default = Kanji + 10 badges, shipped default = no Kanji + 9 badges); the same probe file reddens 2/3 in base mode at the shipped tree (non-vacuity). The falsification is honest: before-census.log holds the cited shape (kanji_available=1 pronunciation_demo=0) and the shipped packRequest guard exercised directly makes ZERO invoke calls for a null pack with its own learner sentence as error, while the engine pack-not-installed token arrives as a REJECTION - no raw 422 could reach the notice. The contrast-read gate was extracted from bytes and evaluated over its 8-row truth table (opens in exactly 1 row). Re-pin proven a re-pin: 12 deleted lines in the code commit with ZERO assertion tokens, the badge test's only non-comment change is an explicit prop on the render call, expect(badges).toHaveLength(HUB_MODES.length) byte-identical, measured badges 10=HUB_MODES.length for the explicit-yes render at both trees and 9 at the shipped unknown render. The lane's red proof re-ran by a different harness shape (code-commit test files over the base product tree) 5 failed | 26 passed (31), totals identical and failing set name-for-name. AXIS B: epochs 15:57:28<16:30:20<16:31:25<16:32:59, file sets 5/6/3/2 no overlap, 6/6 evidence paths, zero foreign ledger lines, optional_tasks paired, validate_handoff PASS (7822 files) at the close tree with the repo venv, battery re-run claim-for-claim at a35a50a1 (tsc 0, vitest 90 files/793 tests 0 failed exact-match, eslint 0, prettier 0, audit_learner_copy 0). OBS-1 stale notes sentence (No harness change was needed vs the shipped holdUntil lever), OBS-2 base already withheld on explicit null (archive colour), OBS-3 now-unreachable ok:false arm kept deliberately, OBS-4 the out-of-scope empty-state inaccuracy is live and no ROADMAP card names it, OBS-5 reviewer run errors self-reported. Reviewer fixed nothing.",
       "evidence": [
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/review-record.jsonl",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-kanji-probe.test.tsx",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-contrast-gate-census.py",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-lane-tsc.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-lane-vitest-full.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-lane-eslint.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-lane-prettier.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-lane-audit-copy.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-lane-validate-close.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-probe-base.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-probe-tip.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-probe-control-base-at-tip.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-redproof-base.log",
+        "state/evidence/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001/reviewer-contrast-gate-census.log",
         "state/notes/REVIEW-FIX-UX-KANJI-PHANTOM-READY-001.md"
       ]
     },
@@ -6524,5 +6539,5 @@
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-25T11:03:50-07:00"
+  "updated_at": "2026-12-25T11:12:51-07:00"
 }
