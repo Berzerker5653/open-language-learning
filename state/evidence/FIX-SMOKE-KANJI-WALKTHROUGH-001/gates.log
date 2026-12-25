@@ -1,0 +1,52 @@
+FIX-SMOKE-KANJI-WALKTHROUGH-001 — gates + CI arbitration (card close, run 2, 2026-12-25 MST)
+
+== LANE gates at the fix commit 18da5f2c (arm 2; arm 1 was 92c40b47) ==
+npx tsc --noEmit                                  exit 0
+npx vitest run (apps/desktop, full)               91 files / 796 tests, all passed, 11.80s
+                                                  (baseline-identical count vs run 1's pre-fix 91/796; zero deleted;
+                                                  pinned probe counts held: idle-stability 1x, language-switch 2->3)
+bash -n scripts/smoke-desktop.sh                  exit 0
+npx prettier --check (touched parseable files)    0 (App.tsx, notes)
+                                                  (scripts/*.sh has no prettier parser — repo fmt:check excludes shell)
+python3 tools/validate_handoff.py ...             see ledger commit (run at close)
+
+== Local smoke history (logs banked beside this file) ==
+smoke-run1-baseline.log   pre-fix repro of the CI red: smoke-ok walkthrough-error:Error: hub card "Kanji" missing
+smoke-run2-arm1.log       arm 1 only (install-record re-probe + shipped install->select order): STILL throws
+                          -> measured proof that the ACTIVE pack is written by neither install nor selection
+                          (finish_onboarding in catalog.rs is the writer); every earlier probe meets NO_ACTIVE_PACK.
+                          This measurement is what produced the step=="done" re-arm in App.tsx (arm 2).
+smoke-run3-timeout-killed.log   a timeout-killed run (exit 143) left its lts-desktop instance alive
+smoke-run4-swallowed.log / smoke-run5-swallowed.log   "FAIL: smoke marker not written (exit 0)" —
+                          tauri-plugin-single-instance swallowed each newcomer; the runs measured nothing.
+                          Fixed the class for the debug lane: smoke-desktop.sh now refuses to launch when a
+                          stale target/debug/lts-desktop instance is running.
+Local arbitration of arm 2 was not re-run on this box: a sibling lane's release-profile instance
+(~/.hermes/cache/scratch/lts-ux24/.../lts-desktop) held the single-instance lock through the push window.
+The card's acceptance arbiter is a fresh CI run anyway — banked below. (OBS for the planner: the new guard
+matches debug paths only; a foreign release instance can still swallow a local run silently.)
+
+== paint-stall classification (card asked: second defect or consequence?) ==
+Neither — env artifact of this desktop box's Xvfb, NOT shipped behavior:
+CI run 51726440726 (the red arbitration) desktop-smoke job: ZERO paint-stall lines (all routes 51-484ms).
+CI run 51734416058 (this fix): paint-stall count in the fetched job log = 0. The local box's Xvfb stalls rAF
+after the walk's route legs; smoke-desktop.sh hard-gates on it, which is why local runs exit red at that gate
+even when the walkthrough itself completed (SMOKE OK, 13 routes walked).
+
+== CI ARBITER: run 51734416058, headSha 18da5f2c, conclusion success (whole matrix) ==
+Job conclusions: rust-conformance success; web success; rust-static success; rust-test 1/2/3/4 success;
+schemas success; security success; platform-compile windows-latest + macos-latest success;
+desktop-smoke success; platform-bundles skipped (non-release push, normal).
+desktop-smoke step table (job 159930727301) banked in ci-run-51734416058-desktop-smoke-steps.md:
+  step 10 Restore reference-pack audio (published archives) = success — the ru-RU audio leg stays green:
+    fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=0 files already valid=6087 rows failing=0
+    fetch-pack-audio: summary languages/ja-JP: rows checked=5933 files valid=5933 files restored=0 files already valid=5933 rows failing=0
+  step 11 Run ./scripts/smoke-desktop.sh = success
+Marker stream banked in ci-run-51734416058-smoke-markers.log (fetched bytes, ANSI stripped):
+  walkthrough-error occurrences in the full job log: 0
+  SMOKE OK (13 routes walked)
+  smoke-ok route-ms:Kanji:65 / smoke-ok route:Kanji                     <- drill arm walked on ja-JP (loop pack)
+  smoke-ok hub-absent:Kanji                                             <- abstain arm verified on the switched pack
+  smoke-ok kanji-both-arms:loop=drill,switch=abstain                    <- the hard gate smoke-desktop.sh fails the run without
+The shipped abstain-first hub contract is now arbitrated LIVE on both arms: engine answer drives the card,
+and the hub card matches the engine on install, onboarding completion, and a live pack switch.

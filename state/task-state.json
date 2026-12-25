@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": "FIX-SMOKE-KANJI-WALKTHROUGH-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6440,10 +6440,21 @@
       ]
     },
     "FIX-SMOKE-KANJI-WALKTHROUGH-001": {
-      "status": "in_progress",
-      "attempts": 1,
+      "status": "done",
+      "attempts": 2,
       "updated": "2026-12-25",
-      "notes": "Filed by REPUBLISH-RU-058-001 after CI run 51726440726 headSha bc031df8 gave the 633a57b5 Kanji re-pin its first live desktop-smoke arbitration: hub card Kanji missing at walkthrough.tsx:251. Board t_65a06500. Measured at the live smoke profile: bundled[0]=ja-JP (goal-map 77) so Kanji legitimately EXISTS - the hub side failed, not the pack side. Shipped defect: the kanjiAvailable FE cache (App.tsx, abstain-first per FIX-UX-KANJI-PHANTOM-READY-001) was only re-read on [inv, profileId, selectedPack]; the wizard radio is never disabled, so radio-then-install fires the probe pre-install, the refusal latches false, and install never changes selectedPack - a Japanese learner loses the Kanji card for the session. The smoke walkthrough drove exactly that racy order (setSelectedPack before install_pack, shipped install() selects after) and additionally covered only one arm. Fix: install-pack record stage re-arms the probe (packDataRev), walkthrough mirrors the shipped install-then-select order and adds a live pack-switch leg exercising the OPPOSITE arm, smoke-desktop.sh gates on the kanji-both-arms marker. CI marker audit: the run-51726440726 desktop-smoke job carried ZERO paint-stall lines (routes 51-484ms) - the all-routes paint-stall is this desktop box's local Xvfb env artifact, banked separately, not shipped behavior."
+      "notes": "CLOSED 2026-12-25 run 2 (board t_65a06500). Arm 1 (92c40b47: install-record re-probe + shipped install-then-select order + both-arms switch leg + smoke kanji-both-arms marker gate) was measured INSUFFICIENT by the local arbitration smoke-run2: the engine ACTIVE pack is written by finish_onboarding (catalog.rs), so boot/radio/install probes all meet NO_ACTIVE_PACK and the refusal latched the FE gate false for the session. Arm 2 (18da5f2c): App re-probes when step crosses done iff the last probe was a refusal (pinned vitest counts hold: idle-stability 1x, language-switch 2->3; full suite 91f/796t green); smoke-desktop.sh refuses to launch into a stale debug instance (killed runs poisoned the box twice). CI arbiter run 51734416058 (headSha 18da5f2c): whole matrix success; desktop-smoke step 10 ru-RU restore rows checked=6087 files valid=6087 rows failing=0; step 11 smoke green with kanji-both-arms:loop=drill,switch=abstain, hub-absent:Kanji on the switched pack, SMOKE OK (13 routes walked), zero walkthrough-error, zero paint-stall. paint-stall in the card body = local Xvfb artifact, not shipped behavior. Run-1 measurement (unchanged): bundled[0]=ja-JP so Kanji legitimately exists; the hub side was the defect.",
+      "evidence": [
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/gates.log",
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/ci-run-51734416058-desktop-smoke-steps.md",
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/ci-run-51734416058-smoke-markers.log",
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/smoke-run1-baseline.log",
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/smoke-run2-arm1.log",
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/smoke-run3-timeout-killed.log",
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/smoke-run4-swallowed.log",
+        "state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/smoke-run5-swallowed.log",
+        "state/notes/FIX-SMOKE-KANJI-WALKTHROUGH-001.md"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

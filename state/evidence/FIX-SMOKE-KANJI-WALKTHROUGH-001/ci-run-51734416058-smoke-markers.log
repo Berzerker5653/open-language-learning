@@ -1,0 +1,67 @@
+# CI run 51734416058 job 159930727301 ./scripts/smoke-desktop.sh marker stream
+# Fetched via gh api .../actions/jobs/159930727301/logs (ANSI stripped, timestamps verbatim).
+# walkthrough-error count in the full job log: 0. paint-stall count in the full job log: 0.
+# kanji-both-arms marker present: loop=drill (ja-JP pack), switch=abstain (hub-absent:Kanji on the switched pack).
+2026-12-25T05:51:44.8269267Z fetch-pack-audio: summary languages/ja-JP: rows checked=5933 files valid=5933 files restored=0 files already valid=5933 rows failing=0
+2026-12-25T05:52:54.0984100Z fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=0 files already valid=6087 rows failing=0
+2026-12-25T05:59:06.0991726Z smoke-ok home-rendered
+2026-12-25T05:59:06.1022180Z smoke-ok home
+2026-12-25T05:59:06.1030628Z smoke-ok progress:prepare:heard
+2026-12-25T05:59:06.1031143Z smoke-ok progress:install:heard
+2026-12-25T05:59:06.1031606Z smoke-ok progress:record:heard
+2026-12-25T05:59:06.1032174Z smoke-ok fresh-plan:5
+2026-12-25T05:59:06.1033030Z smoke-ok first-run:3
+2026-12-25T05:59:06.1033424Z smoke-ok goal-map:77
+2026-12-25T05:59:06.1034212Z smoke-ok route-ms:Today:71
+2026-12-25T05:59:06.1034630Z smoke-ok route:Today
+2026-12-25T05:59:06.1035049Z smoke-ok route-ms:Practice:52
+2026-12-25T05:59:06.1035627Z smoke-ok route:Practice
+2026-12-25T05:59:06.1036040Z smoke-ok route-ms:My Words:57
+2026-12-25T05:59:06.1036463Z smoke-ok route:My Words
+2026-12-25T05:59:06.1036870Z smoke-ok route-ms:Progress:65
+2026-12-25T05:59:06.1037506Z smoke-ok route:Progress
+2026-12-25T05:59:06.1037974Z smoke-ok route-ms:Settings:504
+2026-12-25T05:59:06.1038412Z smoke-ok route:Settings
+2026-12-25T05:59:06.1038816Z smoke-ok mic-picker:present
+2026-12-25T05:59:06.1039259Z smoke-ok route-2ms:Settings:124
+2026-12-25T05:59:06.1039719Z smoke-ok route-ms:Pronunciation:96
+2026-12-25T05:59:06.1040324Z smoke-ok route:Pronunciation
+2026-12-25T05:59:06.1040770Z smoke-ok route-ms:Speaking:112
+2026-12-25T05:59:06.1041188Z smoke-ok route:Speaking
+2026-12-25T05:59:06.1041593Z smoke-ok route-ms:Writing:96
+2026-12-25T05:59:06.1042001Z smoke-ok route:Writing
+2026-12-25T05:59:06.1042421Z smoke-ok route-ms:Scenarios:563
+2026-12-25T05:59:06.1042842Z smoke-ok route:Scenarios
+2026-12-25T05:59:06.1043270Z smoke-ok route-ms:Shadowing:80
+2026-12-25T05:59:06.1043719Z smoke-ok route:Shadowing
+2026-12-25T05:59:06.1044294Z smoke-ok shadow-buttons:0:0
+2026-12-25T05:59:06.1044897Z smoke-ok route-ms:Reading:64
+2026-12-25T05:59:06.1045305Z smoke-ok route:Reading
+2026-12-25T05:59:06.1045703Z smoke-ok route-ms:Kanji:65
+2026-12-25T05:59:06.1046098Z smoke-ok route:Kanji
+2026-12-25T05:59:06.1046516Z smoke-ok route-ms:Placement:119
+2026-12-25T05:59:06.1046930Z smoke-ok route:Placement
+2026-12-25T05:59:06.1047350Z smoke-ok hub-absent:Kanji
+2026-12-25T05:59:06.1047856Z smoke-ok kanji-both-arms:loop=drill,switch=abstain
+2026-12-25T05:59:06.1048386Z smoke-ok call-ms:installed_packs:3
+2026-12-25T05:59:06.1048879Z smoke-ok call-ms:pack_claims:3
+2026-12-25T05:59:06.1049591Z smoke-ok call-ms:catalog_packs:12
+2026-12-25T05:59:06.1050245Z smoke-ok call-ms:available_models:1
+2026-12-25T05:59:06.1050702Z smoke-ok call-ms:aligner_status:0
+2026-12-25T05:59:06.1051149Z smoke-ok call-ms:scenario_list:23
+2026-12-25T05:59:06.1051601Z smoke-ok call-ms:home_state:247
+2026-12-25T05:59:06.1052040Z smoke-ok call-ms:active_pack:1
+2026-12-25T05:59:06.1052481Z smoke-ok call-ms:placement_plan:25
+2026-12-25T05:59:06.1052914Z smoke-ok call-ms:kanji_list:5
+2026-12-25T05:59:06.1053352Z smoke-ok call-ms:goal_map:17
+2026-12-25T05:59:06.1053944Z smoke-ok call-ms:unit_path:307
+2026-12-25T05:59:06.1054397Z smoke-ok call-ms:practice_plan:223
+2026-12-25T05:59:06.1054859Z smoke-ok call-ms:writing_task:28
+2026-12-25T05:59:06.1055313Z smoke-ok call-ms:build_identity:0
+2026-12-25T05:59:06.1055883Z smoke-ok scenario-started:ja.scenario.first-meeting.greeting
+2026-12-25T05:59:06.1056585Z smoke-ok scenario-step:ja.scenario.first-meeting.greeting:not-satisfied
+2026-12-25T05:59:06.1057306Z smoke-ok scenario-support:ja.scenario.first-meeting.greeting:consumed
+2026-12-25T05:59:06.1058047Z smoke-ok scenario-transfer:ja.scenario.first-meeting.greeting:none-offered
+2026-12-25T05:59:06.1058660Z smoke-ok aligner:no:speech-model-off
+2026-12-25T05:59:06.1059114Z smoke-ok routes-complete:5
+2026-12-25T05:59:06.1408990Z SMOKE OK (13 routes walked)
