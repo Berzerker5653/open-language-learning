@@ -82,3 +82,19 @@ The 0.5.7 rollback release stays untouched; ja entry byte-identical in the pin.
   the newest CI run (desktop-smoke green + fetch-pack-audio still green), bank its step table
   in state/evidence/REPUBLISH-RU-058-001/ci/, then ledger close: task-state done + KANBAN.md
   row + docs/13 provenance paragraph (0.5.7 paragraph style) as separate commits.
+
+## RUN 4 (CLOSE, 2026-12-24) — DONE
+t_65a06500 (FIX-SMOKE-KANJI-WALKTHROUGH-001) completed; card auto-resumed from the dependency
+block. Executed the resume recipe verbatim — NO republish/rebuild (the 0.5.8 release + catalog
+pin were already live from RUN 3).
+- Live release re-read via gh: org.openlanguage.ru-ru.reference-0.5.8 non-draft/non-prerelease/
+  isImmutable, asset 347564947 B digest sha256:346bb373...d7288 == the bc031df8 catalog pin.
+- CI arbiter run 51734416058 (headSha 18da5f2c; carries the 0.5.8 pin; ancestor of main tip
+  6d6543c5): WHOLE matrix success. desktop-smoke ru restore green (rows checked=6087
+  files valid=6087 failing=0) -> SMOKE OK (13 routes walked) with hub-absent:Kanji +
+  kanji-both-arms markers, zero walkthrough-error. rust-test x4 + rust-conformance green.
+  Step table banked: state/evidence/REPUBLISH-RU-058-001/ci/ci-run-51734416058-close-arbiter.txt.
+- Ledger close (this commit): task-state REPUBLISH-RU-058-001 -> done (summary + RUN 4 note +
+  new evidence path), KANBAN.md CLOSED row, docs/13 0.5.8 provenance paragraph (0.5.7 style),
+  gates.log RUN 4 arbiter section.
+HARD STOPS honored: no publish (done in RUN 3), no lexicon content touched, no cache-bug reopen.

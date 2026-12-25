@@ -791,6 +791,32 @@ from the PUBLISHED asset (4-line surgical repin; ja-JP entry untouched), and
 0.5.6 was marked SUPERSEDED via release-body edit — kept published as the
 rollback target. Desktop dev-pack install tests: 83 + 1 passed, 0 failed.
 
+**ru-RU 0.5.8 published 2026-12-24** (REPUBLISH-RU-058-001, board t_6122ef3b; owner grant
+O-05 recorded verbatim on the board card — "Publish it."). Republished because the 0.5.7
+archive (cut 2026-12-17T04:27:29Z, tag 1ac14100) predates the December-22 supply batch 5 +
+est split (`23020cef`, `f53a0903`) — 176 tracked manifest rows whose wavs the archive
+physically lacked, so every CI `Restore reference-pack audio` leg failed with
+`176 manifest row(s) could not be restored from ru-ru-reference-0.5.7.lpk` once the
+stale-tree cache was scoped (`64890502`, FIX-CI-LEG-RED-A35A50A1-001). The archive was
+REBUILT from post-drop public main (main `1a3b0c78`, after the EAR-ROUND-RU-LOMOTA-001
+native-ear-BAD drop of `ru.lex.sup6.wb01.lomota`), so 0.5.8 carries the batch audio
+WITHOUT the rejected clip. Battery `state/evidence/RC-0.5.8-2026-12-24/` (unit
+lts-rc-ru058r2): all gates exit=0; install round-trip 6087 rows / 0 mismatches and
+DROP_ABSENT VERIFIED per `member-change-attribution.txt` (dropped id in neither manifest,
+store, nor archive). Release org.openlanguage.ru-ru.reference-0.5.8 (tag 174b420a):
+draft=false, prerelease=false, isImmutable=true; asset ru-ru-reference-0.5.8.lpk
+347,564,947 B sha256 `346bb373a0e6b4810fa9e3e3f63ec8b0d2e291091c0c56b49b8de88dbb3d7288`
+— GitHub asset digest == the catalog pin (re-read live via gh 2026-12-24). Catalog repin
+`bc031df8` surgical 4-line (sha256 / size_bytes / url / version → 0.5.8; ja-JP entry
+byte-identical). CI arbiter run 51726440726 (pin push): ru restore green in all 6 jobs
+(`summary languages/ru-RU: rows checked=6087 files valid=6087 rows failing=0`),
+rust-test x4 + rust-conformance GREEN; desktop-smoke went green only after the audio-free
+Kanji-walkthrough fix FIX-SMOKE-KANJI-WALKTHROUGH-001 (board t_65a06500) — run
+51734416058 (headSha 18da5f2c) `SMOKE OK (13 routes walked)` with markers
+`hub-absent:Kanji` + `kanji-both-arms:loop=drill,switch=abstain`, zero `walkthrough-error`.
+The dead run-1 archive (sha 5086d73b, contained the dropped word) was never uploaded and
+deleted; the 0.5.7 archive stays published as the rollback target.
+
 **ja-JP 0.4.13 published 2026-12-01** (JA-REPUBLISH-013-001, board t_42794c24;
 owner grant 2026-12-01 "Publish both now", recorded verbatim on the board card
 and in `state/evidence/RC-0.4.13-2026-12-01/publish-summary.md`). The catalog
