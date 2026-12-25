@@ -1,0 +1,5 @@
+Thu Dec 24 11:52:36 PM MST 2026
+CMD: npx eslint . --max-warnings 0 (whole repo, tip worktree)
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' . --max-warnings 0
+EXIT_CODE=0

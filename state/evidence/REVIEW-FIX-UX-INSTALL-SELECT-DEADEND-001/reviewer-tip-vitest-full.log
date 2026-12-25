@@ -1,0 +1,18 @@
+Thu Dec 24 11:52:24 PM MST 2026
+CMD: npx vitest run (full suite, cwd apps/desktop, tip d95c618f worktree)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-deadend-tip/apps/desktop
+
+
+ Test Files  89 passed (89)
+      Tests  787 passed (787)
+   Start at  23:52:25
+   Duration  11.23s (transform 33%, tests 29%, environment 26%, import 12%, worker 1%)
+
+  Transform  |node| transforming modules took 5.67s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+EXIT_CODE=0

@@ -1,0 +1,59 @@
+REVIEWER RED-PROOF RERUN (lane's own journey file at base tree 43b909b6)
+Thu Dec 24 11:54:46 PM MST 2026
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/install-select.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-deadend-base/apps/desktop
+
+ ❯ |dom| src/journeys/install-select.journey.tsx (2 tests | 2 failed) 96ms
+   ❯ installing from the picker selects the pack (FIX-UX-INSTALL-SELECT-DEADEND-001) (2)
+     × unlocks Continue from the Install click alone — no radio discovery 65ms
+     × applies the same rule when the Install click re-checks and finds the pack already on the device 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/install-select.journey.tsx > installing from the picker selects the pack (FIX-UX-INSTALL-SELECT-DEADEND-001) > unlocks Continue from the Install click alone — no radio discovery
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/journeys/install-select.journey.tsx:63:29
+     61|     // One rule with the import path: a confirmed install marks the row
+     62|     // Installed AND selects it, so Continue is live without any secon…
+     63|     expect(jaInput.checked).toBe(true);
+       |                             ^
+     64|     expect(app.button(wizard, "Continue").disabled).toBe(false);
+     65|     expect(document.querySelector("#packs-continue-note")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/journeys/install-select.journey.tsx > installing from the picker selects the pack (FIX-UX-INSTALL-SELECT-DEADEND-001) > applies the same rule when the Install click re-checks and finds the pack already on the device
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/journeys/install-select.journey.tsx:93:29
+     91|
+     92|     // Installed-confirmed is Installed: select it, unlock Continue.
+     93|     expect(jaInput.checked).toBe(true);
+       |                             ^
+     94|     expect(app.button(wizard, "Continue").disabled).toBe(false);
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  23:54:47
+   Duration  738ms (transform 49%, environment 24%, tests 15%, import 12%)
+
+EXIT_CODE=1

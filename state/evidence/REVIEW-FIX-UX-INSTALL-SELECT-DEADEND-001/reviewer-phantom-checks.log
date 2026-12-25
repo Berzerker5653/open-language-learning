@@ -1,0 +1,73 @@
+Thu Dec 24 11:53:29 PM MST 2026
+=== PHANTOM CHECK 1: strings in the LANE COMMIT CONTENT (diff only, messages excluded) ===
+--- 43b909b6 ---
+21:+`Grimmerium/openlanguage-trainer` instead of the real
+138:+      "notes": "opened 2026-12-23 (board t_56e883f1) from the 2026-12-22 lts-ux-sweep install/Continue dead end. Premise re-measured at base 39d64595: onboarding.tsx canContinue :227-228 requires selectedPack in installed; picker Install onClick :552 never selects; onboarding-slice install() refreshes installed without selecting; locatePackOnboarding :282-293 IS the repo's own rule (import marks Installed AND selects). Decision (a) select-on-confirmed-install (both fresh-success and dup-install already-on-device branches) banked in state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md before coding; option (b) rejected - second Continue meaning + ambiguous pack with multiple installs + state/surface disagreement. Sweep archive evidence commit 39d64595 landed before any code per step 0. Environment incident disclosed in notes: this run's first ~1.5h executed against a phantom repo view (origin Grimmerium/openlanguage-trainer); nothing from it landed in the real repo - all work redone cleanly at 39d64595.",
+--- c7387f18 ---
+(no hits)
+--- 2be5ce56 ---
+32:+foreign checkout whose origin was `Grimmerium/openlanguage-trainer` (a repo
+--- d95c618f ---
+42:-      "notes": "opened 2026-12-23 (board t_56e883f1) from the 2026-12-22 lts-ux-sweep install/Continue dead end. Premise re-measured at base 39d64595: onboarding.tsx canContinue :227-228 requires selectedPack in installed; picker Install onClick :552 never selects; onboarding-slice install() refreshes installed without selecting; locatePackOnboarding :282-293 IS the repo's own rule (import marks Installed AND selects). Decision (a) select-on-confirmed-install (both fresh-success and dup-install already-on-device branches) banked in state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md before coding; option (b) rejected - second Continue meaning + ambiguous pack with multiple installs + state/surface disagreement. Sweep archive evidence commit 39d64595 landed before any code per step 0. Environment incident disclosed in notes: this run's first ~1.5h executed against a phantom repo view (origin Grimmerium/openlanguage-trainer); nothing from it landed in the real repo - all work redone cleanly at 39d64595.",
+43:+      "notes": "opened 2026-12-23 (board t_56e883f1) from the 2026-12-22 lts-ux-sweep install/Continue dead end. Premise re-measured at base 39d64595: onboarding.tsx canContinue :227-228 requires selectedPack in installed; picker Install onClick :552 never selects; onboarding-slice install() refreshes installed without selecting; locatePackOnboarding :282-293 IS the repo's own rule (import marks Installed AND selects). Decision (a) select-on-confirmed-install (both fresh-success and dup-install already-on-device branches) banked in state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md before coding; option (b) rejected - second Continue meaning + ambiguous pack with multiple installs + state/surface disagreement. Sweep archive evidence commit 39d64595 landed before any code per step 0. Environment incident disclosed in notes: this run's first ~1.5h executed against a phantom repo view (origin Grimmerium/openlanguage-trainer); nothing from it landed in the real repo - all work redone cleanly at 39d64595. CLOSED 2026-12-23 (board t_56e883f1). Trail: sweep-archive 39d64595 (step 0, before any code), ceremony 43b909b6, code+test c7387f18, evidence 2be5ce56. Decision (a) shipped: install() calls setSelectedPack(id) after refreshInstalled() confirms the pack, in both the fresh-success and dup-install already-on-device branches; onboarding.tsx untouched. RED 2/2 at base on the element assertions (checked=false/Continue disabled after the row reads Installed), GREEN 4 files/30 tests with dup-install+first-run+onboarding.test unchanged; full vitest base 88f/785t -> 89f/787t exit 0; tsc/eslint --max-warnings 0/prettier/audit_learner_copy all exit 0; validate PASS at ceremony and at close. Zero assertions weakened; owner-gated wording/truncation asks untouched. Pure product code - no SIM entry.",
+75:+| install-select-deadend | learner UX | **FIX-UX-INSTALL-SELECT-DEADEND-001 CLOSED 2026-12-23** (board `t_56e883f1`; sweep-archive `39d64595` banked before any code, ceremony `43b909b6`, code `c7387f18`, evidence `2be5ce56`): shipped decision (a) - `install(id)` selects the pack on every confirmed install (fresh success + dup-install already-on-device branch), reusing `locatePackOnboarding`'s mark-Installed-AND-select rule; picker copy untouched. RED 2/2 at base on interactive-element asserts, GREEN 30/30 with the three pre-existing drivers unchanged; base 88f/785t -> 89f/787t exit 0; tsc/eslint/prettier/audit all 0; validate PASS at ceremony and close. Disclosed in notes + gates.log: this run's first ~1.5h executed against a phantom repo view (origin Grimmerium/openlanguage-trainer); nothing landed from it; all work redone clean at `37a5cc14` (board `t_56e883f1`): onboarding Install/Continue dead end from the 2026-12-22 adversarial UX sweep (archive banked `state/evidence/UX-ADVERSARIAL-2026-12-22/`, commit `39d64595` before any code) - the picker Install click marks the row Installed without selecting the pack, so Continue stays disabled until the radio is discovered; fix reuses the import path's rule (confirmed install selects) | board `t_56e883f1` |
+
+=== PHANTOM CHECK 2: where the strings legitimately live at tip (disclosure prose only) ===
+  d95c618f:state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/gates.log
+  d95c618f:state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md
+  d95c618f:state/task-state.json
+  d95c618f:tasks/KANBAN.md
+
+=== PHANTOM CHECK 3: phantom shas must NOT exist in the object DB ===
+  74c803e4: fatal: Not a valid object name 74c803e4
+  404c0070: fatal: Not a valid object name 404c0070
+
+=== PHANTOM CHECK 5: evidence dir content at tip (the 10 claimed files only?) ===
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/audit-learner-copy.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/eslint.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/gates.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/green-journey.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/prettier.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/red-proof.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/tsc.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/validate-ledger-close.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/vitest-base.log
+state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/vitest-full.log
+
+=== PHANTOM CHECK 6: A-status paths in the lane commits ===
+  43b909b6 A	state/notes/FIX-UX-INSTALL-SELECT-DEADEND-001.md
+  c7387f18 A	apps/desktop/src/journeys/install-select.journey.tsx
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/audit-learner-copy.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/eslint.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/gates.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/green-journey.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/prettier.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/red-proof.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/tsc.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/validate-ledger-close.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/vitest-base.log
+  2be5ce56 A	state/evidence/FIX-UX-INSTALL-SELECT-DEADEND-001/vitest-full.log
+
+=== PHANTOM CHECK 7: working-tree evidence dirs clean (no stray scratch) ===
+(empty = clean)
+
+=== PHANTOM CHECK 8: cited sweep artifact exists at tip ===
+OK sweep probe exists
+
+=== SPEC CHECK: existing drivers + onboarding.tsx byte-identity base..tip ===
+(empty = all four byte-identical)
+
+=== KANBAN row: tip vs HEAD (broken seam still live?) ===
+IDENTICAL (row as shipped; OBS still live at HEAD)
+
+=== ledger line ownership: deleted lines in lane commits must be this card's own ===
+--- 43b909b6 deleted ledger lines ---
+-  "active_task": null,
+-  "updated_at": "2026-12-23T08:40:30-07:00"
+--- d95c618f deleted ledger lines ---
+-  "active_task": "FIX-UX-INSTALL-SELECT-DEADEND-001",
+-      "status": "in_progress",
+-      "notes": "opened 2026-12-23 (board t_56e883f1) from the 2026-12-22 lts-ux-sweep install/Continue dead end. Premise re-measured at bas
+-        "state/evidence/UX-ADVERSARIAL-2026-12-22/FINDINGS.md"
+-  "updated_at": "2026-12-23T15:42:45-07:00"
+-| install-select-deadend | learner UX | **FIX-UX-INSTALL-SELECT-DEADEND-001 OPEN 2026-12-23** (board `t_56e883f1`): onboarding Install/Cont

@@ -1,0 +1,16 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/reviewer-deadend-probe.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-deadend-tip/apps/desktop
+
+MODE=tip install-body: setSelectedPack=2 locate-body(rule source): setSelectedPack=1
+MODE=tip branch placement OK: dup-select=733 fresh-select=2094
+MODE=tip fresh-arm: h1="Microphone (optional)" note-present=false
+MODE=tip dup-arm: h1="Microphone (optional)"
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:54:10
+   Duration  761ms (transform 50%, environment 23%, tests 16%, import 11%)
+
+RUN3_EXIT=0

@@ -1,0 +1,75 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/reviewer-deadend-probe.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-deadend-tip/apps/desktop
+
+MODE=base install-body: setSelectedPack=2 locate-body(rule source): setSelectedPack=1
+MODE=base fresh-arm: h1="Microphone (optional)" note-present=false
+MODE=base dup-arm: h1="Microphone (optional)"
+ ❯ |dom| src/journeys/reviewer-deadend-probe.journey.tsx (3 tests | 3 failed) 232ms
+   ❯ REVIEWER static probe: install() selection wiring (byte-slice, no render) (1)
+     × install body vs the import-path rule source (mode base) 11ms
+   ❯ REVIEWER behavioral probe: Continue as a navigation outcome (mode base) (2)
+     × fresh Install click then Continue — where does the wizard end up? 136ms
+     × dup-install Install click then Continue — where does the wizard end up? 84ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/reviewer-deadend-probe.journey.tsx > REVIEWER static probe: install() selection wiring (byte-slice, no render) > install body vs the import-path rule source (mode base)
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ src/journeys/reviewer-deadend-probe.journey.tsx:62:28
+     60|     if (MODE === "base") {
+     61|       // Premise, mechanism form: the picker install path never select…
+     62|       expect(selInInstall).toBe(0);
+       |                            ^
+     63|     } else {
+     64|       // Fix shape: BOTH confirm-branches select via the SAME setter s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/journeys/reviewer-deadend-probe.journey.tsx > REVIEWER behavioral probe: Continue as a navigation outcome (mode base) > fresh Install click then Continue — where does the wizard end up?
+AssertionError: expected 'Microphone (optional)' to be 'Choose a language pack' // Object.is equality
+
+Expected: "Choose a language pack"
+Received: "Microphone (optional)"
+
+ ❯ src/journeys/reviewer-deadend-probe.journey.tsx:111:18
+    109|     if (MODE === "base") {
+    110|       // The dead end as the learner met it: installed, still stuck, s…
+    111|       expect(h1).toBe("Choose a language pack");
+       |                  ^
+    112|       expect(note).toBe(true);
+    113|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| src/journeys/reviewer-deadend-probe.journey.tsx > REVIEWER behavioral probe: Continue as a navigation outcome (mode base) > dup-install Install click then Continue — where does the wizard end up?
+AssertionError: expected 'Microphone (optional)' to be 'Choose a language pack' // Object.is equality
+
+Expected: "Choose a language pack"
+Received: "Microphone (optional)"
+
+ ❯ src/journeys/reviewer-deadend-probe.journey.tsx:129:18
+    127|     logline("MODE=" + MODE + " dup-arm: h1=" + JSON.stringify(h1));
+    128|     if (MODE === "base") {
+    129|       expect(h1).toBe("Choose a language pack");
+       |                  ^
+    130|     } else {
+    131|       expect(h1).toBe("Microphone (optional)");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  23:54:12
+   Duration  2.22s (transform 51%, environment 25%, tests 12%, import 11%, worker 1%)
+
+RUN4_EXIT=1

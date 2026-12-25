@@ -1,0 +1,53 @@
+# verify.log — commands and trees (REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001)
+
+Reviewer session 2026-12-24 MST, board t_f9961230. Reviewer fixed nothing;
+all commands read-only against frozen shas (worktrees + probes only).
+Repo: /home/hunter/game-dev/LTS origin Berzerker5653/open-language-learning
+(origin verified at first step; gaming guard: ~/gaming-active absent; tree
+clean except untracked .codegraph/ — left untouched).
+
+Trees used:
+- base  43b909b6 (code parent; product tree == 39d64595) ->
+  worktree ~/.hermes/cache/scratch/review-deadend-base (detached, node_modules
+  symlink farm: repo-root + apps/desktop + packages/{learner-ui,scenario-ui,
+  schemas,shared,ui})
+- tip   d95c618f -> worktree ~/.hermes/cache/scratch/review-deadend-tip
+  (same farm). Farm built only after `git diff --name-only 43b909b6 d95c618f
+  -- packages/ pnpm-lock.yaml` returned EMPTY (drift proven).
+
+Command manifest (full un-piped outputs beside this file in this dir):
+1.  git remote -v / git status --short                      — phantom guard, clean
+2.  git log --format=%ad -s for the five lane shas; rev-parse parents — P01 epochs
+3.  git show c7387f18 -- onboarding-slice.ts                 — P03 diff read
+4.  git show d95c618f:apps/desktop/src/app/onboarding-slice.ts (setter map + install/locate bodies) — P04 context
+5.  git show 43b909b6:apps/desktop/src/onboarding.tsx grep canContinue/onClick — handler wiring (OBS-3)
+6.  git diff 39d64595 d95c618f --stat                        — 16-file lane census
+7.  git diff --name-only 39d64595 d95c618f -- onboarding.tsx first-run dup-install onboarding.test — EMPTY (P05/P11)
+8.  ceremony/close ledger diffs + python deleted-line enumeration — P14 (see reviewer-phantom-checks.log tail)
+9.  python3 yaml.safe_load ROADMAP membership — P12; python3 evidence-path existence at tip — P13
+10. bash review-deadend-battery.sh (tip worktree):
+    npx tsc --noEmit                                  -> reviewer-tip-tsc.log EXIT_CODE=0
+    npx vitest run  (full; 89 files / 787 tests)      -> reviewer-tip-vitest-full.log EXIT_CODE=0
+    npx eslint . --max-warnings 0                     -> reviewer-tip-eslint.log EXIT_CODE=0
+    npx prettier --check .                            -> reviewer-tip-prettier.log EXIT_CODE=0
+    python3 tools/audit_learner_copy.py               -> reviewer-tip-audit-learner-copy.log EXIT_CODE=0
+    python3 tools/validate_handoff.py --require-explicit-ledger-records -> reviewer-tip-validate-handoff.log EXIT_CODE=0
+11. reviewer-deadend-probe.journey.tsx (source committed beside this log):
+    RUN 1 base worktree PROBE_EXPECT=base  -> reviewer-probe-base-run.log             3 passed  EXIT=0   (P06/P07)
+    RUN 2 base worktree PROBE_EXPECT=tip   -> reviewer-probe-control-base-tree-tip-mode.log 3 failed EXIT=1 (P09 control)
+    RUN 3 tip   worktree PROBE_EXPECT=tip  -> reviewer-probe-tip-run.log               3 passed  EXIT=0   (P08)
+    RUN 4 tip   worktree PROBE_EXPECT=base -> reviewer-probe-control-tip-tree-base-mode.log 3 failed EXIT=1 (P09 control)
+    P-lines measurement files: reviewer-probe-P-lines-{base,tip,control-base-tipmode,control-tip-base-mode}.log
+    (vitest suppresses passing-test console output; measurements ride the file sink per the reviewer-probe harness recipe)
+12. lane red-proof rerun: git show c7387f18:install-select.journey.tsx copied into base worktree,
+    npx vitest run -> reviewer-red-proof-rerun-base.log  2 failed (2) EXIT=1, sites :63:29 / :93:29 (P10)
+13. bash review-deadend-phantom.sh -> reviewer-phantom-checks.log (P18/P19; grep hits, phantom-sha cat-file misses,
+    A-status enumeration, evidence-dir listing, working-tree status, sweep JSON exists, driver byte-identity,
+    KANBAN tip-vs-HEAD row identity, deleted-ledger-line ownership)
+14. python3 sha-token sweep over 11 lane evidence/notes files (P20): misses = 74c803e4, 404c0070 (disclosed
+    phantom ids), 172669da5894 -> adjudicated via notes context + `hermes cron list` (active job id of lts-ux-sweep).
+15. validators for this review card's own ledger: validate-at-review-tree.log (pre-flip), validate-post-flip.log (post-flip).
+
+Lane logs re-read (not re-run): red-proof.log (56 lines, the 2-fail shape quoted in verdicts), green-journey.log
+(4 files / 30 tests — the 'GREEN 30/30' claim = the scoped 4-file driver set), vitest-base.log (88/785),
+vitest-full.log (89/787), validate-ledger-close.log.

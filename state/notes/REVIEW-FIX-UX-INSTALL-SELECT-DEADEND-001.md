@@ -60,3 +60,16 @@ APPROVED both axes. AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking
 defects, 0 FIX cards, 4 OBS. Full verdicts:
 `state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/verdicts.md`.
 Oldest standing review-debt item DISCHARGED. Reviewer fixed nothing.
+
+## Delivered (2026-12-24)
+
+Trail: ledger ceremony `8f2ea35d` -> evidence + close (this-row commit).
+Reviewer machine pass at tip `d95c618f` (detached worktree, full symlink
+farm, packages/+lock drift proven empty): tsc 0, full vitest 89f/787t exit 0
+(exact match to the lane), eslint/prettier whole-repo 0, audit 0 findings,
+validate_handoff PASS. Premise re-derived at base with two different method
+families (static byte-slice + navigation outcome), 4/4 probe runs with both
+wrong-mode controls red, lane red proof re-run name-for-name. Special phantom
+check clean byte-level. SIM: one sim-log entry (review-pairing precedent per
+REVIEW-FIX-ASR-LANE-RUNBOOK-MCGATE-001 / REVIEW-FIX-WIREID-ENGINE-ERROR-PROSE-001).
+

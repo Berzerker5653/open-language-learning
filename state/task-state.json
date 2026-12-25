@@ -6459,12 +6459,28 @@
       ]
     },
     "REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001": {
-      "status": "ready",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-24",
-      "notes": "opened 2026-12-24 (board t_f9961230) as the review pairing for FIX-UX-INSTALL-SELECT-DEADEND-001 (lane t_56e883f1, code c7387f18) - the oldest standing review-debt item. Two-axis Pocock review; contract in state/notes/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001.md.",
+      "notes": "closed 2026-12-24 (board t_f9961230): APPROVED both axes - AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards, 4 OBS. Oldest standing review-debt item DISCHARGED; remaining debt: FIX-UX-KANJI-PHANTOM-READY-001 (6d952535), FIX-CI-LEG-RED-A35A50A1-001 (tooling+FE), DIAG-UX-MIC-SKIP-STALL-001 (test-only, low value). SPEC: premise re-derived at base 43b909b6 with different method families than the lane's interactive-element asserts - static byte-slice of onboarding-slice.ts (base install-body setSelectedPack=0 vs rule-source 1; tip 2, both branch placements order-asserted) + navigation-outcome probe (base: fresh+dup arms stuck on 'Choose a language pack' with #packs-continue-note present; tip: both arms land on 'Microphone (optional)' note gone); 4/4 probe runs incl. both wrong-mode controls red (non-vacuity); lane's own red proof re-run at the reviewer base worktree 2/2 failing name-for-name (:63:29/:93:29). Rule REUSED not duplicated (same setSelectedPack setter as locatePackOnboarding:306); onboarding.tsx byte-identical base..tip (zero copy drift); deleted-assertion set empty (only deleted product line = the replaced dup-guard return); drivers byte-identical. STANDARDS: epochs monotonic 15:40:08<15:44:00<15:44:13<15:45:22<15:46:33; commit separation exact; optional_tasks paired; 12/12 evidence paths exist; zero foreign ledger lines; validator PASS at tip; reviewer battery at tip (detached worktree d95c618f, full symlink farm, packages/+lock drift proven empty) - tsc 0, full vitest 89f/787t exit 0 EXACT-match to the lane's claim, eslint/prettier whole-repo 0, audit_learner_copy 0 findings. SPECIAL phantom check PASS byte-level: foreign origin strings in disclosure prose only (code commit zero hits), phantom shas 74c803e4/404c0070 non-existent in the object DB, evidence dir exactly 10 lane files, every sha-like token resolved (the odd 172669da5894 = live lts-ux-sweep cron job id, measured). OBS-1 KANBAN row splice seam (duplicated true prose, cosmetic); OBS-2 validator counter env-sensitivity; OBS-3 Continue gate is the disabled attribute alone (defense-in-depth note, not a defect); OBS-4 dup-branch select polarity on failed re-check is correct. Reviewer fixed nothing.",
       "evidence": [
-        "state/notes/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001.md"
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/review-record.jsonl",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/verify.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-phantom-checks.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-deadend-probe.journey.tsx",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-probe-base-run.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-probe-tip-run.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-probe-control-base-tree-tip-mode.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-probe-control-tip-tree-base-mode.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-red-proof-rerun-base.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-tip-tsc.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-tip-vitest-full.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-tip-eslint.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-tip-prettier.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-tip-audit-learner-copy.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/reviewer-tip-validate-handoff.log",
+        "state/evidence/REVIEW-FIX-UX-INSTALL-SELECT-DEADEND-001/validate-at-review-tree.log"
       ]
     }
   },

@@ -1,0 +1,5 @@
+Thu Dec 24 11:52:24 PM MST 2026
+CMD: npx tsc --noEmit (cwd apps/desktop, tip d95c618f worktree)
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+EXIT_CODE=0

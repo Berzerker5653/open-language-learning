@@ -1,0 +1,15 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/reviewer-deadend-probe.journey.tsx
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/review-deadend-base/apps/desktop
+
+MODE=base install-body: setSelectedPack=0 locate-body(rule source): setSelectedPack=1
+MODE=base fresh-arm: h1="Choose a language pack" note-present=true
+MODE=base dup-arm: h1="Choose a language pack"
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:53:35
+   Duration  769ms (transform 50%, environment 23%, tests 15%, import 11%)
+
+EXIT_CODE=0
