@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": null,
+  "active_task": "FIX-SMOKE-KANJI-WALKTHROUGH-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6438,6 +6438,12 @@
         "state/evidence/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001/verify.log",
         "state/evidence/REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001/validate-post-flip.log"
       ]
+    },
+    "FIX-SMOKE-KANJI-WALKTHROUGH-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-25",
+      "notes": "Filed by REPUBLISH-RU-058-001 after CI run 51726440726 headSha bc031df8 gave the 633a57b5 Kanji re-pin its first live desktop-smoke arbitration: hub card Kanji missing at walkthrough.tsx:251. Board t_65a06500. Measured at the live smoke profile: bundled[0]=ja-JP (goal-map 77) so Kanji legitimately EXISTS - the hub side failed, not the pack side. Shipped defect: the kanjiAvailable FE cache (App.tsx, abstain-first per FIX-UX-KANJI-PHANTOM-READY-001) was only re-read on [inv, profileId, selectedPack]; the wizard radio is never disabled, so radio-then-install fires the probe pre-install, the refusal latches false, and install never changes selectedPack - a Japanese learner loses the Kanji card for the session. The smoke walkthrough drove exactly that racy order (setSelectedPack before install_pack, shipped install() selects after) and additionally covered only one arm. Fix: install-pack record stage re-arms the probe (packDataRev), walkthrough mirrors the shipped install-then-select order and adds a live pack-switch leg exercising the OPPOSITE arm, smoke-desktop.sh gates on the kanji-both-arms marker. CI marker audit: the run-51726440726 desktop-smoke job carried ZERO paint-stall lines (routes 51-484ms) - the all-routes paint-stall is this desktop box's local Xvfb env artifact, banked separately, not shipped behavior."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

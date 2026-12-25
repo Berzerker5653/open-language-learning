@@ -1704,6 +1704,7 @@ tasks:
   - PATH-STUB-DIR-001
   - REVIEW-COUNT-CONSISTENCY-001
   - PROGRESS-DEPTH-001
+  - FIX-SMOKE-KANJI-WALKTHROUGH-001
   read_first:
   - docs/09_TESTING_AND_ACCEPTANCE.md
   - docs/13_RELEASE_AND_DISTRIBUTION.md
@@ -7218,7 +7219,25 @@ tasks:
   - "coverage added in the code commit - a pin asserting the mapped label in the option text and a scoped raw-id absence over the option texts (the id legitimately stays in the value attribute), zero coverage deleted or weakened"
   - "lane-tier FE gates green with full un-piped logs banked into state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/gates.log - npx tsc --noEmit, full npx vitest run in apps/desktop, eslint --max-warnings 0 and prettier --check on the touched files, python3 tools/audit_learner_copy.py, python3 tools/validate_handoff.py --require-explicit-ledger-records"
   - "the ledger closes - task-state done entry naming existing evidence, this card paired into execution_scope.optional_tasks, notes contract, KANBAN row closed, code and ledger as separate commits"
-
+- id: FIX-SMOKE-KANJI-WALKTHROUGH-001
+  milestone: M8
+  priority: P0
+  required_for_desktop_1_0: true
+  title: "desktop-smoke walkthrough throws hub card Kanji missing - first live arbitration of the re-pin 633a57b5 fails the shipped abstain-first hub contract"
+  dependencies: []
+  read_first:
+  - state/notes/FIX-SMOKE-KANJI-WALKTHROUGH-001.md
+  - state/evidence/REPUBLISH-RU-058-001/ci/smoke-local-repro-post-pin.log
+  - apps/desktop/src/app/walkthrough.tsx
+  - apps/desktop/src/App.tsx
+  - scripts/smoke-desktop.sh
+  acceptance:
+  - "the shipped side is decided from the live smoke profile, not guessed - which pack onboarding installs (bundled[0] is ja-JP, goal-map 77) and whether Kanji legitimately exists there; the card's two decision arms are each measured before code"
+  - "the product defect that made the hub answer diverge from the engine truth is fixed on the hub side (the kanjiAvailable cache re-arms when install-pack reaches its terminal record stage), abstain-first preserved, the Rust hub-gate test and the 633a57b5 vitest arms untouched"
+  - "the walkthrough drives onboarding in the shipped order (install then select, mirroring onboarding-slice install()) and asserts the NEW live contract with BOTH arms drilled or covered in one run - installed pack's arm plus a live pack-switch leg to a candidate answering the opposite - and errors if no candidate offers the opposite arm"
+  - "smoke-desktop.sh gains a hard kanji-both-arms marker gate so the switch leg can never silently vanish; no existing smoke check weakened or deleted"
+  - "a fresh CI run post-push shows desktop-smoke green with the fetch-pack-audio restore step still green for ru-RU, and the run id plus step tables banked under state/evidence/FIX-SMOKE-KANJI-WALKTHROUGH-001/"
+  - "lane-tier FE gates green with full un-piped logs banked - npx tsc --noEmit, full npx vitest run in apps/desktop, prettier on touched files, bash -n, python3 tools/validate_handoff.py --require-explicit-ledger-records, and the local smoke reproduction with the fixed markers"
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
