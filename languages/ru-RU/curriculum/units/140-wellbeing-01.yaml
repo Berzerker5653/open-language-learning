@@ -55,7 +55,6 @@ activities:
   - ru.lex.sup6.wb01.potlivost
   - ru.lex.sup6.wb01.davlenie
   - ru.lex.sup6.wb01.privkus
-  - ru.lex.sup6.wb01.lomota
   - ru.lex.sup6.wb01.osiplost
   - ru.lex.sup6.wb01.vospalenie
   - ru.lex.sup6.wb01.vyalost
@@ -85,7 +84,6 @@ generation_contract:
   - ru.lex.sup6.wb01.potlivost
   - ru.lex.sup6.wb01.davlenie
   - ru.lex.sup6.wb01.privkus
-  - ru.lex.sup6.wb01.lomota
   - ru.lex.sup6.wb01.osiplost
   - ru.lex.sup6.wb01.vospalenie
   - ru.lex.sup6.wb01.vyalost
