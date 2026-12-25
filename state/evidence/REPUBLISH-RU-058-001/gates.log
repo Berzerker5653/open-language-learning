@@ -104,3 +104,29 @@ Member accounting vs published 0.5.7 (see member-change-attribution.txt): comm 2
   paths; every hash-changed path attributed to a repo commit in tag..HEAD (unattributed=[]); all
   changed paths non-wav (wav bytes vs published 0.5.7: zero drift - MEDIA_INVARIANCE changed_members=0).
   Delta vs run 1 (176->175 wavs, changed 29->35): the native-ear drop 0a6680fe. Measured, not assumed.
+
+== GATE RUN 3 CI ARBITER (run 51726440726, headSha bc031df8, the catalog-pin push) ==
+Job conclusions (verbatim step tables + per-job fetch summaries banked: ci/ci-run-51726440726-audio-jobs.txt):
+  rust-test (1) success | rust-test (2) success | rust-test (3) success | rust-test (4) success
+  rust-conformance success | desktop-smoke FAILURE (step 11 Run ./scripts/smoke-desktop.sh; step 10
+  Restore reference-pack audio (published archives) = success in ALL 6 jobs)
+Acceptance bullet 4 AUDIO LEG PROVEN GREEN LIVE on the pinned sha - every rust job's restore step
+carries verbatim: "fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087
+files restored=6087" (5x banked; the 6th job = desktop-smoke, whose step table shows the same step
+success). The origin lane's red shape ("176 manifest row(s) could not be restored") is GONE.
+
+CLASSIFICATION of the surviving desktop-smoke red (NOT republish, NOT audio):
+  Verbatim failure (CI log, identical in a fresh local reproduction on this box with the dev tree
+  and NO catalog involvement - ci/smoke-local-repro-post-pin.log):
+    smoke-ok paint-stall:practice-tab
+    smoke-ok walkthrough-error:Error: hub card "Kanji" missing
+    FAIL: walkthrough reported an error
+  Deterministic on two machines. The walkthrough FE leg throws at apps/desktop/src/app/
+  walkthrough.tsx:251; the hub-gate contract ("the hub advertises a mode only when the pack can
+  run it") is pinned by the Rust test the_hub_gate_for_the_kanji_drill_comes_from_the_pack_not_from_the_card_list
+  (apps/desktop/src-tauri/src/lib.rs ~20392). This is the FIRST LIVE ARBITRATION of the Kanji
+  re-pin 633a57b5 (FIX-CI-LEG-RED-A35A50A1-001, recorded there as "stays code-verified until the
+  republish") - it fails against the shipped abstain-first hub contract on the live UI. Republish
+  unblocked the step; the step's own pin is stale. Filed as FIX-SMOKE-KANJI-WALKTHROUGH-001 with
+  the full recipe; REPUBLISH-RU-058-001 blocked on it (kind dependency) for acceptance bullet 4's
+  last clause (desktop-smoke green). Every other bullet + every other audio leg is green.

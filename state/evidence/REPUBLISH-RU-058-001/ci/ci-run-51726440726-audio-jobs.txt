@@ -1,0 +1,124 @@
+CI run 51726440726 (headSha bc031df80c0c00445b050d18f4e3c1d2fd3c4632) - job step tables, fetched via gh api at ledger-close time
+
+
+desktop-smoke id=159905196357 status=completed conclusion=failure ==
+  1 completed success :: Set up job
+  2 completed success :: Run actions/checkout@v5
+  3 completed success :: Install Tauri system dependencies
+  4 completed success :: Run pnpm/action-setup@v4
+  5 completed success :: Run actions/setup-node@v5
+  6 completed success :: Run dtolnay/rust-toolchain@1.97.1
+  7 completed success :: Run Swatinem/rust-cache@v2
+  8 completed success :: Cache published pack archives
+  9 completed success :: Cache restored pack-audio tree
+  10 completed success :: Restore reference-pack audio (published archives)
+  11 completed failure :: Run ./scripts/smoke-desktop.sh
+  17 completed skipped :: Post Cache restored pack-audio tree
+  18 completed skipped :: Post Cache published pack archives
+  19 completed skipped :: Post Run Swatinem/rust-cache@v2
+  20 completed skipped :: Post Run actions/setup-node@v5
+  21 completed success :: Post Run pnpm/action-setup@v4
+  22 completed success :: Post Run actions/checkout@v5
+  23 completed success :: Complete job
+  smoke-failure-lines:
+    2026-12-25T04:52:53.8972623Z smoke-ok route:Practice
+    2026-12-25T04:52:53.8973103Z smoke-ok route:My Words
+    2026-12-25T04:52:53.8974083Z smoke-ok route:Progress
+    2026-12-25T04:52:53.8974553Z smoke-ok route:Settings
+    2026-12-25T04:52:53.8975481Z smoke-ok route:Pronunciation
+    2026-12-25T04:52:53.8975958Z smoke-ok route:Speaking
+    2026-12-25T04:52:53.8976362Z smoke-ok route:Writing
+    2026-12-25T04:52:53.8976809Z smoke-ok route:Scenarios
+    2026-12-25T04:52:53.8977257Z smoke-ok route:Shadowing
+    2026-12-25T04:52:53.8977963Z smoke-ok route:Reading
+    2026-12-25T04:52:53.8978277Z smoke-ok walkthrough-error:Error: hub card "Kanji" missing
+    2026-12-25T04:52:53.8978691Z FAIL: walkthrough reported an error
+
+== JOB rust-conformance id=159905196172 status=completed conclusion=success ==
+  1 completed success :: Set up job
+  2 completed success :: Run actions/checkout@v5
+  3 completed success :: Run dtolnay/rust-toolchain@1.97.1
+  4 completed success :: Run Swatinem/rust-cache@v2
+  5 completed success :: Cache published pack archives
+  6 completed success :: Cache restored pack-audio tree
+  7 completed success :: Restore reference-pack audio (published archives)
+  8 completed success :: Pack conformance (ja-JP + ru-RU + example template)
+  9 completed success :: Pack conformance for the generated proofs (eo-community, ar-ma)
+  15 completed success :: Post Cache restored pack-audio tree
+  16 completed success :: Post Cache published pack archives
+  17 completed success :: Post Run Swatinem/rust-cache@v2
+  18 completed success :: Post Run actions/checkout@v5
+  19 completed success :: Complete job
+  fetch-summary: 2026-12-25T04:47:56.4319072Z fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=6087 files already valid=0 rows failing=0
+
+== JOB rust-test (1) id=159905196502 status=completed conclusion=success ==
+  1 completed success :: Set up job
+  2 completed success :: Run actions/checkout@v5
+  3 completed success :: Install Tauri system dependencies
+  4 completed success :: Run dtolnay/rust-toolchain@1.97.1
+  5 completed success :: Run Swatinem/rust-cache@v2
+  6 completed success :: Cache published pack archives
+  7 completed success :: Cache restored pack-audio tree
+  8 completed success :: Restore reference-pack audio (published archives)
+  9 completed success :: Install cargo-nextest (prebuilt, pinned)
+  10 completed success :: cargo nextest run --workspace (partition 1/4)
+  17 completed success :: Post Cache restored pack-audio tree
+  18 completed success :: Post Cache published pack archives
+  19 completed success :: Post Run Swatinem/rust-cache@v2
+  20 completed success :: Post Run actions/checkout@v5
+  21 completed success :: Complete job
+  fetch-summary: 2026-12-25T04:48:03.4660206Z fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=6087 files already valid=0 rows failing=0
+
+== JOB rust-test (2) id=159905196667 status=completed conclusion=success ==
+  1 completed success :: Set up job
+  2 completed success :: Run actions/checkout@v5
+  3 completed success :: Install Tauri system dependencies
+  4 completed success :: Run dtolnay/rust-toolchain@1.97.1
+  5 completed success :: Run Swatinem/rust-cache@v2
+  6 completed success :: Cache published pack archives
+  7 completed success :: Cache restored pack-audio tree
+  8 completed success :: Restore reference-pack audio (published archives)
+  9 completed success :: Install cargo-nextest (prebuilt, pinned)
+  10 completed success :: cargo nextest run --workspace (partition 2/4)
+  17 completed success :: Post Cache restored pack-audio tree
+  18 completed success :: Post Cache published pack archives
+  19 completed success :: Post Run Swatinem/rust-cache@v2
+  20 completed success :: Post Run actions/checkout@v5
+  21 completed success :: Complete job
+  fetch-summary: 2026-12-25T04:48:11.8059530Z fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=6087 files already valid=0 rows failing=0
+
+== JOB rust-test (3) id=159905196418 status=completed conclusion=success ==
+  1 completed success :: Set up job
+  2 completed success :: Run actions/checkout@v5
+  3 completed success :: Install Tauri system dependencies
+  4 completed success :: Run dtolnay/rust-toolchain@1.97.1
+  5 completed success :: Run Swatinem/rust-cache@v2
+  6 completed success :: Cache published pack archives
+  7 completed success :: Cache restored pack-audio tree
+  8 completed success :: Restore reference-pack audio (published archives)
+  9 completed success :: Install cargo-nextest (prebuilt, pinned)
+  10 completed success :: cargo nextest run --workspace (partition 3/4)
+  17 completed success :: Post Cache restored pack-audio tree
+  18 completed success :: Post Cache published pack archives
+  19 completed success :: Post Run Swatinem/rust-cache@v2
+  20 completed success :: Post Run actions/checkout@v5
+  21 completed success :: Complete job
+  fetch-summary: 2026-12-25T04:48:50.1163826Z fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=6087 files already valid=0 rows failing=0
+
+== JOB rust-test (4) id=159905196474 status=completed conclusion=success ==
+  1 completed success :: Set up job
+  2 completed success :: Run actions/checkout@v5
+  3 completed success :: Install Tauri system dependencies
+  4 completed success :: Run dtolnay/rust-toolchain@1.97.1
+  5 completed success :: Run Swatinem/rust-cache@v2
+  6 completed success :: Cache published pack archives
+  7 completed success :: Cache restored pack-audio tree
+  8 completed success :: Restore reference-pack audio (published archives)
+  9 completed success :: Install cargo-nextest (prebuilt, pinned)
+  10 completed success :: cargo nextest run --workspace (partition 4/4)
+  17 completed success :: Post Cache restored pack-audio tree
+  18 completed success :: Post Cache published pack archives
+  19 completed success :: Post Run Swatinem/rust-cache@v2
+  20 completed success :: Post Run actions/checkout@v5
+  21 completed success :: Complete job
+  fetch-summary: 2026-12-25T04:50:04.2120857Z fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=6087 files already valid=0 rows failing=0
