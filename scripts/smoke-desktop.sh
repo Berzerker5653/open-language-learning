@@ -186,4 +186,15 @@ for stage in prepare install record; do
     exit 1
   fi
 done
+# FIX-SMOKE-KANJI-WALKTHROUGH-001: the hub gate is abstain-first, and the
+# re-pinned Kanji leg promised BOTH arms live: the installed pack's pack truth
+# is drilled-or-abstained, and a second bundled pack must answer the opposite
+# with the hub card asserted to match it (walkthrough.tsx pack-switch leg).
+# This marker is the machine gate for that promise — deleting or skipping the
+# switch leg turns the run red, which is the point.
+if ! grep -q '^smoke-ok kanji-both-arms:' "$MARKER"; then
+  echo "FAIL: the walkthrough never witnessed both hub-gate arms (loop + pack-switch)" >&2
+  exit 1
+fi
+echo "kanji hub arms: $(grep '^smoke-ok kanji-both-arms:' "$MARKER" | sed 's/^smoke-ok //')"
 echo "SMOKE OK ($NROUTES routes walked)"

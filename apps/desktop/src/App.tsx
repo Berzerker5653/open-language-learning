@@ -1257,13 +1257,36 @@ export function App() {
       .catch(() => setBuildIdentity({ version: "unknown", commit: "unknown", dirty: false }));
   }, [inv]);
 
+  // FIX-SMOKE-KANJI-WALKTHROUGH-001: install completion must re-arm the hub
+  // gate. The wizard's pack radio is never disabled (FIX-UX-INSTALL-SELECT-
+  // DEADEND-001 only made the Install button and the Continue path honest), so
+  // a learner who taps the radio of an uninstalled pack and installs second
+  // fires the probe below against bytes the engine has not installed yet; the
+  // refusal latched "not offered" for the whole session — the inverse of the
+  // phantom the 2026-12-22 sweep filed, found by the first live desktop-smoke
+  // arbitration of the 633a57b5 Kanji re-pin (CI run 51726440726: a fresh
+  // `kanji_available` engine read answered yes while the hub still showed no
+  // card). The engine's terminal install stage — `install-pack.record`, the
+  // same stage K-62 asserts the renderer hears — is the declarative signal
+  // that pack data changed under this profile: answer UNKNOWN again and re-
+  // read. Abstain-first is preserved: a probe that has not answered is no.
+  const [packDataRev, setPackDataRev] = useState(0);
+  useEffect(() => {
+    if (engineProgress?.operation === "install-pack" && engineProgress.stage === "record") {
+      setPackDataRev((n) => n + 1);
+    }
+  }, [engineProgress]);
+
   // I03: ask the engine whether this profile's pack teaches characters, so the
   // hub can advertise the kanji drill before anything has been opened.
   // FIX-UX-KANJI-PHANTOM-READY-001: the read makes the answer UNKNOWN again at
   // the start of every pass and a refusal stays unknown-as-no - no answer is not
   // a yes. The CALL contract is deliberately untouched (one call per profile/pack
-  // change), which is what journeys/idle-stability.journey.tsx and
-  // journeys/language-switch.journey.tsx pin.
+  // change AND per install completion), which is what journeys/idle-stability
+  // .journey.tsx and journeys/language-switch.journey.tsx pin — the fake-engine
+  // harness never carries an engine-progress event (serve-probe registers no
+  // listener without Tauri or the serve bridge), so the re-arm never fires in
+  // vitest and the pinned counts hold.
   useEffect(() => {
     if (!inv || !profileId) return;
     let live = true;
@@ -1276,8 +1299,10 @@ export function App() {
     };
     // U02: `selectedPack` changes only when the session's active pack does,
     // so the probe re-runs exactly once per pack change (U01's acceptance)
-    // and never on typing or unrelated display state.
-  }, [inv, profileId, selectedPack]);
+    // and never on typing or unrelated display state. `packDataRev` is the
+    // install-completion re-arm above: pack truth changed with the selected
+    // pack unchanged, the exact shape of the wizard radio-then-install race.
+  }, [inv, profileId, selectedPack, packDataRev]);
 
   // SPLIT-REACT-SURFACES-001-C: the settings/audio-device handler bodies moved
   // to the useSettingsSlice hook (app/settings-slice.ts), which OWNS the

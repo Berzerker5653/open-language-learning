@@ -121,8 +121,15 @@ export async function runSmokeHandshake(inv: Invoke, hooks: WalkthroughHooks): P
       const bundled = (await inv("available_packs")) as PackCandidate[];
       const packId = bundled[0]?.pack_id;
       if (!packId) throw new Error("no bundled pack is available to install");
-      hooks.setSelectedPack(packId);
+      // FIX-SMOKE-KANJI-WALKTHROUGH-001: drive onboarding in the order the
+      // shipped product does — install, THEN select. The wizard's install()
+      // selects only after install_pack resolves (FIX-UX-INSTALL-SELECT-
+      // DEADEND-001); selecting first fires the hub's kanji_available probe
+      // against an uninstalled pack, whose refusal used to latch the gate at
+      // "not offered" for the session — so the walk drilled (or abstained)
+      // against a stale answer instead of the engine's live one.
       await inv("install_pack", { packId });
+      hooks.setSelectedPack(packId);
       // K-62: the owner's complaint was an install that gives back no
       // sign of life. The stages are only worth asserting if the renderer
       // really heard them, so the smoke run reports each stage by name as
@@ -269,6 +276,77 @@ export async function runSmokeHandshake(inv: Invoke, hooks: WalkthroughHooks): P
           });
         }
       }
+      // FIX-SMOKE-KANJI-WALKTHROUGH-001: the loop above drilled exactly ONE
+      // arm of the shipped abstain-first hub contract — whatever the installed
+      // pack's engine answer says. The other arm is exercised live here:
+      // install the next bundled candidate, switch the profile to it (the
+      // learner's own Settings -> "Learn this" path: switch_pack + the
+      // selection change that re-arms the probe), and require the hub card to
+      // match the OPPOSITE engine answer before switching back. The walk ends
+      // on the loop's pack, so every leg after this one (scenario walk, warm
+      // reads) still runs on the pack the plan markers assert. smoke-desktop.sh
+      // fails the run without the kanji-both-arms marker, so this leg can
+      // never silently vanish.
+      const findMode = (mode: string) =>
+        Array.from(document.querySelectorAll('[aria-label="Practice modes"] button')).find(
+          (b) => (b.textContent ?? "").trim() === mode,
+        );
+      const hubCardMatches = async (mode: string, present: boolean) => {
+        // sweep-walkthrough-stall: never a bare frame wait — a frozen rAF
+        // must name itself instead of parking the leg unmarked.
+        const settled = await Promise.race([
+          waitUntil(() => !!findMode(mode) === present, 240).then(() => true),
+          after(8000, false),
+        ]);
+        if (!settled) {
+          throw new Error(
+            `hub card "${mode}" never settled to ${present ? "present" : "absent"} — stalled frames or a gate that ignores the engine`,
+          );
+        }
+      };
+      const backToHub = async () => {
+        practiceTab.click();
+        await paintedOrStall("practice-tab");
+      };
+      let switchArm: string | null = null;
+      for (const other of bundled.filter((c) => c.pack_id !== packId)) {
+        await inv("install_pack", { packId: other.pack_id });
+        await inv("switch_pack", { profileId: p.id, packId: other.pack_id });
+        hooks.setSelectedPack(other.pack_id);
+        const otherOn = (await inv("kanji_available", { profileId: p.id })) as boolean;
+        if (otherOn === kanjiOn) continue; // same arm — the next candidate may differ
+        await backToHub();
+        await hubCardMatches("Kanji", otherOn);
+        await inv("smoke_ack", {
+          note: otherOn ? "hub-switch-present:Kanji" : "hub-absent:Kanji",
+        });
+        if (otherOn) {
+          // The drill arm on a pack the loop never drilled: walk the card the
+          // way the loop did, so no pack ordering can drill-free Kanji.
+          const card = findMode("Kanji") as HTMLButtonElement;
+          const started = performance.now();
+          card.click();
+          await paintedOrStall("Kanji");
+          await inv("smoke_ack", {
+            note: `route-ms:Kanji:${Math.round(performance.now() - started)}`,
+          });
+          await inv("smoke_ack", { note: `route:Kanji` });
+        }
+        await inv("switch_pack", { profileId: p.id, packId });
+        hooks.setSelectedPack(packId);
+        await backToHub();
+        await hubCardMatches("Kanji", kanjiOn);
+        switchArm = otherOn ? "drill" : "abstain";
+        break;
+      }
+      if (!switchArm) {
+        throw new Error(
+          `no bundled candidate offered the opposite kanji hub arm (installed pack answered ${kanjiOn ? "drill" : "abstain"})`,
+        );
+      }
+      await inv("smoke_ack", {
+        note: `kanji-both-arms:loop=${kanjiOn ? "drill" : "abstain"},switch=${switchArm}`,
+      });
       // K-63: route switching was reported as feeling dead. Split the cost
       // into the commands a route runs and the paint that follows, because
       // the fix differs by half. These are warm calls: the state a learner
