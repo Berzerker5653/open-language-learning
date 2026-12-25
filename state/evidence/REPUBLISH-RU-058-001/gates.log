@@ -62,3 +62,45 @@ ba065424) were pushed before the chain was created and touch no publish surface.
    argv entries making git log error to empty stdout) — discarded, replaced by the
    exit-code-checked matrix in spotchecks-corrected.txt. No number in this lane's evidence
    was typed from memory; every count traces to a banked log line.
+
+== GATE RUN 3 (GRANT RUN, 2026-12-24): owner gate O-05 GRANTED (owner word on t_6122ef3b:
+   "Publish it." 2026-12-24 desktop chat, comment 430) -> rebuild per card comment 429.
+   The run-1/2 archive (dist/rc-0.5.8/, sha 5086d73b...) contained the adjudicated-BAD clip
+   dropped in 0a6680fe and is DEAD - never uploaded. Grant-time freeze re-check: HEAD == origin/main
+   at 9bc9ec9d, PUBLISH SURFACE byte-identical to freeze 1a3b0c78 (languages/ru-RU tree +
+   catalog/packs.json tree-hashes equal), last ru-content commit == drop 0a6680fe. PASS.
+   Battery: unit lts-rc-ru058r2, script RC-0.5.8-2026-12-24/build-rc-ru-0.5.8-r2.sh (run-1
+   battery re-anchored to public main; run-1 MEDIA_INVARIANCE int/str harness defect FIXED,
+   gate semantics unchanged/stricter; added DROP_ABSENT check). Verbatim SUMMARY lines: ==
+  | rc-ru-validate                               exit=0
+  | rc-ru-lint                                   exit=0
+  | rc-ru-test                                   exit=0
+  | rc-ru-audit-curriculum                       exit=0
+  | rc-ru-audit-lexicon                          exit=0
+  | rc-ru-audit-licenses                         exit=0
+  | rc-ru-audit-sources                          exit=0
+  | rc-build-ru                                  exit=0
+  | rc-inspect-ru                                exit=0
+  | archive members=7054 media_members=6087
+  | manifest_rows=6087 media_members=6087 delta=0
+  | rc-install-ru                                exit=0
+  | rows_checked=6087 installed_mismatches=0
+  | PAYLOAD_ADDED VERIFIED: manifest_ids_added=175 members_added_match=175
+  | PAYLOAD_REMOVED VERIFIED: manifest_ids_removed=0 stray_members=0
+  | DROP_ABSENT VERIFIED: in_manifest=False in_store=False in_archive=False
+  | SPOTCHECK_ADDED_SHA VERIFIED: 10/10
+  | MEDIA_INVARIANCE VERIFIED: changed_members=0
+  | rc-draft-catalog                             exit=0
+  | install-gate-proof(fetch-script)             exit=0
+  | verify-only-post-drop                        exit=0
+  | /home/hunter/game-dev/LTS/dist/rc-0.5.8-r2/ru-ru-reference-0.5.8.lpk 347564947
+  | RC_RU_058_R2_DONE
+Archive identity (catalog pin numbers, run 3):
+  file:     dist/rc-0.5.8-r2/ru-ru-reference-0.5.8.lpk (durable main-tree copy; NEW dir, old dir quarantined)
+  sha256:   346bb373a0e6b4810fa9e3e3f63ec8b0d2e291091c0c56b49b8de88dbb3d7288 (re-hashed independently in-session)
+  bytes:    347564947
+Member accounting vs published 0.5.7 (see member-change-attribution.txt): comm 213 new-list / 35
+  old-list lines = 178 truly-added paths (175 wav + 3 supply shards) + 35 hash-changed paths, 0 removed
+  paths; every hash-changed path attributed to a repo commit in tag..HEAD (unattributed=[]); all
+  changed paths non-wav (wav bytes vs published 0.5.7: zero drift - MEDIA_INVARIANCE changed_members=0).
+  Delta vs run 1 (176->175 wavs, changed 29->35): the native-ear drop 0a6680fe. Measured, not assumed.

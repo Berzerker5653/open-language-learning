@@ -1,0 +1,4 @@
+CMD: cargo run -q -p lts-langpack-cli -- build languages/ru-RU -o /home/hunter/.hermes/cache/scratch/lts-pub-ru058-r2/work/dist/rc-ru058-r2/ru-ru-reference-0.5.8.lpk
+built /home/hunter/.hermes/cache/scratch/lts-pub-ru058-r2/work/dist/rc-ru058-r2/ru-ru-reference-0.5.8.lpk (347564947 bytes)
+sha256 346bb373a0e6b4810fa9e3e3f63ec8b0d2e291091c0c56b49b8de88dbb3d7288
+EXIT=0

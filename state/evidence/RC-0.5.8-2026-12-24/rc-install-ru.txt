@@ -1,0 +1,3 @@
+CMD: cargo run -q -p lts-langpack-cli -- install /home/hunter/.hermes/cache/scratch/lts-pub-ru058-r2/work/dist/rc-ru058-r2/ru-ru-reference-0.5.8.lpk --store /home/hunter/.hermes/cache/scratch/lts-pub-ru058-r2/work/dist/rc-ru058-r2/store-ru
+installed org.openlanguage.ru-ru.reference v0.5.8 at /home/hunter/.hermes/cache/scratch/lts-pub-ru058-r2/work/dist/rc-ru058-r2/store-ru/org.openlanguage.ru-ru.reference/0.5.8
+EXIT=0

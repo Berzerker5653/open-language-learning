@@ -1,0 +1,3 @@
+CMD: /home/hunter/game-dev/LTS/scripts/fetch-pack-audio.sh --pack-dir /home/hunter/game-dev/LTS/languages/ru-RU --verify-only
+fetch-pack-audio: summary /home/hunter/game-dev/LTS/languages/ru-RU: rows checked=6087 files valid=6087 files restored=0 files already valid=6087 rows failing=0
+EXIT=0

@@ -59,3 +59,14 @@ Archive: dist/rc-0.5.8/ru-ru-reference-0.5.8.lpk  347596761 B
   sha256 5086d73bd84c27a4501628c2bf58f14e556a52248a11e0e9bf59cfdecf3c9674
 Grant-time publish sequence = the section above; run step 1 first (freeze re-check).
 The 0.5.7 rollback release stays untouched; ja entry byte-identical in the pin.
+
+## RUN 3 (GRANT RUN, 2026-12-24) — state
+- O-05 grant stamped on t_6122ef3b (owner: "Publish it."). Executing comment-429 sequence.
+- Rebuild battery green (RC-0.5.8-2026-12-24/, unit lts-rc-ru058r2): all gates exit=0,
+  6087/6087 rows, DROP_ABSENT VERIFIED, install-gate proof green, verify-only green.
+- NEW archive: dist/rc-0.5.8-r2/ru-ru-reference-0.5.8.lpk  347564947 B
+  sha256 346bb373a0e6b4810fa9e3e3f63ec8b0d2e291091c0c56b49b8de88dbb3d7288
+- OLD archive dist/rc-0.5.8/ (sha 5086d73b...) is DEAD (contains the dropped clip): never
+  upload; delete at card close (bytes re-derivable from pre-drop tree if ever needed).
+- Publish order: evidence push -> gh release create -> read-back (non-draft, non-prerelease,
+  digest == 346bb373...) -> pin commit + push -> CI watch -> ledger close.

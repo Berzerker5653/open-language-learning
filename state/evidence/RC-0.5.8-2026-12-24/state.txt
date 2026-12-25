@@ -1,0 +1,9 @@
+worktree=/home/hunter/.hermes/cache/scratch/lts-pub-ru058-r2/work (detached at 1a3b0c7868037f480fa22211f8034830fa812e86 == origin/main == HEAD; grant-time rebuild from the PUBLISHED tree)
+HEAD=9bc9ec9d87537b8f9be2d6adb477b02d51b7185f (post-drop tree: bump 6b2af2c8 + drop 0a6680fe landed, catalog pin reverted 1a3b0c78)
+last ru-content commit = 0a6680fe4b27f5d2c0f0871f49cdcc9f9991bd4c (EAR-ROUND-RU-LOMOTA-001 drop — verified equals 0a6680fe4b27f5d2c0f0871f49cdcc9f9991bd4c)
+media hardlinked from /home/hunter/game-dev/LTS (gitignored bytes; manifest tracked at HEAD)
+--- manifest as shipped ---
+4c219c8cff87f84fb922723080e96348fb66ed199130304aaaac8a23cdb30f90  languages/ru-RU/manifest.yaml
+version: "0.5.8"
+  content_license: "CC0-1.0"
+VERSION_STAMP_OK 0.5.8

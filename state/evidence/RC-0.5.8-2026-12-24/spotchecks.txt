@@ -1,0 +1,6 @@
+== card payload spot checks (REPUBLISH-RU-058-001 run 3 rebuild) ==
+PAYLOAD_ADDED VERIFIED: manifest_ids_added=175 members_added_match=175
+PAYLOAD_REMOVED VERIFIED: manifest_ids_removed=0 stray_members=0
+DROP_ABSENT VERIFIED: in_manifest=False in_store=False in_archive=False
+SPOTCHECK_ADDED_SHA VERIFIED: 10/10
+MEDIA_INVARIANCE VERIFIED: changed_members=0
