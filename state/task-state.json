@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-25",
-  "active_task": "FIX-TEST-TREEWALK-DEDUPE-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6537,11 +6537,18 @@
       ]
     },
     "FIX-TEST-TREEWALK-DEDUPE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-25",
-      "notes": "IN PROGRESS 2026-12-25 worker run (board t_5a53126c; base f56d4795). Card-first ceremony. Premise re-measured at base BEFORE edit: onboarding.test.tsx:62-80 (625 chars) vs home.test.tsx:353-371 (661 chars), byte-identical under per-line 2-space dedent (both normalized sha256 e7a550dec0e2d91f...), declaration census 2 declaring files tree-wide - fold proceeds into new test-only module apps/desktop/src/test-tree-walk.ts with declared transform set (dedent-2 + export prefix); zero test-assertion edits.",
+      "notes": "DONE 2026-12-25 worker run (board t_5a53126c; card-first 7beb74e6, code 9510b950, evidence dfee3bab, base f56d4795). The ARCH-HOTSPOT 12-23/12-24/12-25 banked tree-walk residual folded. Premise re-measured at base BEFORE edit: onboarding.test.tsx:62-80 (625 chars) vs home.test.tsx:353-371 (661 chars) byte-identical under per-line 2-space dedent (both normalized sha256 e7a550dec0e2d91f...; 36-char delta = 18 non-blank lines x 2 nest spaces exactly), declaration census 2 declaring files tree-wide - matches the 12-25 bank, zero drift. Pair moved VERBATIM into new test-only module apps/desktop/src/test-tree-walk.ts; declared transform set (dedent-2 + export prefix) exhausts the diff; test files change imports only (react import narrows to type ReactElement - isElement/ReactNode zero remaining uses post-fold); zero test-assertion edits, 42+/42- across 3 files. Proof verify_treewalk_fold.py f56d4795 exit 0 (span sha 372998d6... base-vs-tip, 1 declaration each tree-wide, both imports + 1+1 usage sites) + negative control (one-token body mutation in a scratch worktree, live tree never mutated) reddens check b; 2 first-run proof FAILs were probe-side only (disclosed gates.log S4). Test-only proven: exactly 2 importers (both test files, themselves imported by nothing), capture-harness vite builds green with module token absent from both bundles. Gates LANE tier FE: base-green before edit (tsc 0, vitest 91 files/796 tests); post-fold tsc 0, vitest 91/796 IDENTICAL, eslint --max-warnings 0 0, prettier clean; validate_handoff PASSED. Test-only lane, no sim entry.",
       "evidence": [
+        "state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/gates.log",
+        "state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/verify_treewalk_fold.py",
+        "state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/proof-run.txt",
+        "state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/negative-control.log",
+        "state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/vitest-base.log",
+        "state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/vitest-post.log",
+        "state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/harness-builds.log",
         "state/notes/FIX-TEST-TREEWALK-DEDUPE-001.md"
       ]
     }
