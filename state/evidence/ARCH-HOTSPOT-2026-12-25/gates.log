@@ -1,0 +1,94 @@
+# ARCH-HOTSPOT-2026-12-25 — gates.log
+
+Base: cc9ae40a (board t_b738b9a5). LANE tier FE only (no Rust touched).
+All measurements taken at the base/tip named in each section, this worker run,
+2026-12-25 MST.
+
+## S1 — 14-day churn re-scan (churn-scan.txt)
+
+Top of the live ranking (planner lead CONFIRMED):
+    20  apps/desktop/src/App.tsx
+    19  apps/desktop/src-tauri/src/lib.rs
+     4  apps/desktop/src-tauri/src/scenarios.rs
+     4  apps/desktop/src/settings.tsx
+     4  apps/desktop/src/loading-feel.test.tsx
+     4  apps/desktop/src/home.tsx
+     4  apps/desktop/src/app/capture-wiring.ts
+
+App.tsx / lib.rs are closed ladders skipped by lane ownership
+(SPLIT-RUST-LIBRS-001 / APP-SPLIT-003) — unchanged convention from the
+12-21/12-23/12-24 passes. (Raw scan also carries the git-log author/blank
+noise lines at the top of churn-scan.txt; the ranking above starts below them.)
+
+## S2 — nullable-invoke guard census, run FIRST (guard-shapes.txt)
+
+2026-12-21 classifier re-run verbatim at tip. Shape census:
+TOTAL 29, 24 bare return / 3 set-state-then-return / 1 return null / 1 throw
+— per-site shape census IDENTICAL to the 12-21 and 12-23 banks.
+Whole-file sha256 differs from the 12-23 bank (8c68990a... vs d81981ee...):
+the site SET is unchanged, ONLY line numbers moved —
+  App.tsx 835->839, 1242->1246, 1250->1254, 1840->1911
+  onboarding-slice.ts 283->296, 316->329, 361->374, 399->412, 460->473, 474->487
+Cause attributed to merged lanes after 12-23: 92c40b47 / 18da5f2c / 6d952535
+(kanji hub, App.tsx) and c7387f18 (install-select deadend, onboarding-slice).
+LEAVE-IT adjudication of ARCH-HOTSPOT-2026-12-21 (t_b0dc2da2) is reaffirmed,
+NOT re-opened (card directive).
+
+## S3 — hotspot choice, both 12-23-banked families re-measured live
+
+(a) CHOSEN: WRITE_COMMANDS denylist pair — byte-EXACT duplicates.
+    free-speaking.journey.tsx:17-32 sha256 a7b05b1a5e65163e... (321 chars incl.
+      trailing newline of the block text)
+    free-writing.journey.tsx:20-35  sha256 a7b05b1a5e65163e... (identical)
+    declaring files tree-wide: exactly 2 (census write_commands_sites.txt).
+    (12-23 banked 320 chars — same block; that count excluded the trailing
+    newline, this count includes it. Byte-identity is the load-bearing claim
+    and both copies agree exactly.)
+(b) DEFERRED (one fold per card): childNodes + collectButtons tree-walk
+    helpers — onboarding.test.tsx:62-80 (625 chars, top level) vs
+    home.test.tsx:353-371 (661 chars, nested in describe), identical after
+    per-line strip of indentation and blank lines. Not journey-only helpers
+    (two unrelated test files), so harness.tsx would be the wrong home;
+    fold = a shared test-utils module. Stays banked for a future card.
+    (The notes contract's pre-close figures 62-79/626 and 353-371/662 came
+    from the first extraction which included a trailing newline; the S3
+    figures above are the exact-span re-measure at close.)
+
+## S4 — fold + proof (proof-run.txt)
+
+Code commit f0b4ecfe (3 files, +29/-40). Block moved mechanically
+(apply-time driver asserted both base copies byte-equal BEFORE editing).
+verify_write_commands_fold.py cc9ae40a exit 0 —
+  base blocks: free-speaking 16 lines sha256 a7b05b1a5e65163e,
+               free-writing   16 lines sha256 a7b05b1a5e65163e
+  tip harness block: 16 lines, stripped-of-`export `-prefix sha256
+               a7b05b1a5e65163e  -> byte-identical to BOTH base copies
+  exactly one `const WRITE_COMMANDS = [` declaration under apps/desktop/src
+  (in harness.tsx); both journeys import it from ./harness; each carries
+  its 2 usage sites (`WRITE_COMMANDS.includes(c.cmd)`) untouched.
+  negative control: single-entry tamper of the harness copy REDDENED the
+  byte check (negcontrol OK).
+Proof-script first run reported 2 FAILs that were the PROBE's own bugs
+(`git grep` pattern treated `... = [` as a regex character class -> false
+zero declarations; one-line import probe blind to prettier's wrapped import).
+Byte-identity checks (a0-a2) and usage counts (c2) passed on both runs;
+the fixes are probe-detection only (git grep -F, multi-line import regex),
+zero product code between the runs.
+
+## S5 — LANE-tier gates (vitest-base.log, vitest-post.log)
+
+Base tree, untouched, BEFORE the first edit:
+  tsc --noEmit                     exit 0
+  vitest run (apps/desktop)        exit 0  Test Files 91 passed / Tests 796 passed
+Post-fold (committed tree):
+  tsc --noEmit                     exit 0
+  vitest run (apps/desktop)        exit 0  Test Files 91 passed / Tests 796 passed  (IDENTICAL to base)
+  eslint --max-warnings 0 (3 touched files)  exit 0
+  prettier --check (3 touched files)         exit 0  "All matched files use Prettier code style!"
+
+## S6 — ledger validation
+
+validate_handoff --require-explicit-ledger-records: exit code + counts
+appended below at close commit.
+
+validate_handoff.py --require-explicit-ledger-records at the close tree: exit 0, HANDOFF VALIDATION PASSED (14766 data files checked), 7 WARNs - all pre-existing (manifest fixture, 5 optional-task no-ledger, scope), none naming ARCH-HOTSPOT-2026-12-25

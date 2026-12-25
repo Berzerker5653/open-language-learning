@@ -78,13 +78,38 @@ tsc 0, vitest with IDENTICAL before/after file+test counts,
 ## Residuals carried (filed, not acted)
 
 - (b) `childNodes` + `collectButtons` test-helper pair, re-measured at this
-  tip: `onboarding.test.tsx:62-79` (top level, 626 raw chars) vs
-  `home.test.tsx:353-371` (nested in a describe, 662 raw chars), identical
-  after per-line strip of indentation and blank lines. Fold = a shared
-  test-utils module (they are not journey-only, so harness.tsx is the wrong
-  home for them). Left for a future card: one fold per card.
+  tip: `onboarding.test.tsx:62-80` (top level, 625 chars exact span) vs
+  `home.test.tsx:353-371` (nested in a describe, 661 chars exact span),
+  identical after per-line strip of indentation and blank lines. Fold = a
+  shared test-utils module (they are not journey-only, so harness.tsx is the
+  wrong home for them). Left for a future card: one fold per card.
 
 ## Close record
 
-(Filled at close: card-first/code/close shas, guard-census drift result,
-proof outcome, gate numbers.)
+Card-first `6b4d8d6d` (before any code edit; pre-decision banks churn-scan /
+guard-shapes / write_commands_sites committed inside it so the BEFORE-any-edit
+claim is auditable in git), code `f0b4ecfe` (3 files +29/-40, zero test-assertion
+edits), evidence + ledger close in this close commit. Base `cc9ae40a`.
+
+- Guard re-measure done FIRST per card: TOTAL 29 unchanged; per-site shape
+  census 24/3/1/1 identical to the 12-21/12-23 banks; whole-file sha differs
+  only by line-number drift attributed to 92c40b47/18da5f2c/6d952535 (App.tsx)
+  + c7387f18 (onboarding-slice). LEAVE-IT reaffirmed, not re-opened.
+- Fold: the byte-exact (both copies sha256 `a7b05b1a5e65163e…`) WRITE_COMMANDS
+  pair moved verbatim into `journeys/harness.tsx` as `export const`; declared
+  transform set (export prefix + one generalized doc comment) exhausts the
+  diff; the 4 usage sites untouched.
+- Proof: `verify_write_commands_fold.py cc9ae40a` exit 0 (tip block
+  byte-identical to BOTH base copies; exactly one declaration tree-wide in
+  harness.tsx; both imports + 2 usage sites each) + negative control reddens.
+  The proof script's first run had 2 probe-side FAILs (git grep `[` treated as
+  a regex class; one-line import probe vs prettier's wrapped import) —
+  probe-detection fixes only, zero product code between runs; disclosed in
+  gates.log S4.
+- Gates LANE tier FE: base-green before edit (tsc 0, vitest 91 files/796
+  tests); post-fix tsc 0, vitest 91/796 IDENTICAL, eslint --max-warnings 0 0,
+  prettier --check clean. gates.log S5.
+- The `childNodes`/`collectButtons` helper pair stays banked with its
+  re-measurement (exact spans in S3; the contract body's first-extraction
+  figures were refined at close — recorded there, not papered over).
+- Pure test-harness product-code lane: no sim entry.

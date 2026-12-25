@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-24",
-  "active_task": "ARCH-HOTSPOT-2026-12-25",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6496,14 +6496,19 @@
       ]
     },
     "ARCH-HOTSPOT-2026-12-25": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-25",
-      "notes": "IN PROGRESS 2026-12-25 worker run (board t_b738b9a5; base cc9ae40a). Planner step 4c hygiene scan. Churn re-measured (App.tsx 20, lib.rs 19 - closed ladders skipped by lane ownership, unchanged convention). Guard census re-measured FIRST with the 12-21 classifier verbatim: TOTAL 29 UNCHANGED, line-only drift attributed to 92c40b47/18da5f2c/6d952535 (App.tsx) + c7387f18 (onboarding-slice) - LEAVE-IT reaffirmed, NOT re-opened. Both 12-23-banked families re-measured live: WRITE_COMMANDS pair byte-exact (both copies sha256 a7b05b1a..., 321 chars) at free-speaking.journey.tsx:17-32 + free-writing.journey.tsx:20-35, 2 declaring files tree-wide; childNodes/collectButtons pair identical-modulo-indentation (onboarding.test.tsx:62-79 raw 626 chars vs home.test.tsx:353-371 raw 662 chars). DECISION: fold (a) WRITE_COMMANDS verbatim into journeys/harness.tsx as an export (transform set: export prefix + two per-file doc comments generalized into one); tree-walk helper pair stays banked (one fold per card ceiling).",
+      "notes": "DONE 2026-12-25 worker run (board t_b738b9a5; card-first 6b4d8d6d, code f0b4ecfe, base cc9ae40a). Option (a) small fix shipped: the byte-exact WRITE_COMMANDS denylist pair (both copies sha256 a7b05b1a5e65163e..., 321 chars; free-speaking.journey.tsx:17-32 + free-writing.journey.tsx:20-35, 2 declaring files tree-wide) moved verbatim into journeys/harness.tsx as export const; declared transform set (export prefix + one generalized doc comment) exhausts the diff; 4 usage sites untouched; zero test-assertion edits. Guard re-measure FIRST per card: TOTAL 29 unchanged, shape census 24/3/1/1 identical to the 12-21/12-23 banks, whole-file sha differs only by line drift attributed to 92c40b47/18da5f2c/6d952535 (App.tsx) + c7387f18 (onboarding-slice) - LEAVE-IT reaffirmed, not re-opened. Proof verify_write_commands_fold.py cc9ae40a exit 0 (tip block byte-identical to BOTH base copies, 1 declaration tree-wide, imports + 2+2 usage sites) + negative control reddens; 2 first-run FAILs were probe-side only (disclosed gates.log S4). Gates LANE tier FE: base-green before edit (tsc 0, vitest 91 files/796 tests); post-fix tsc 0, vitest 91/796 IDENTICAL, eslint --max-warnings 0 0, prettier clean. childNodes/collectButtons helper pair stays banked with re-measurement (card ceiling one fold). Product-code lane, no sim entry.",
       "evidence": [
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/gates.log",
         "state/evidence/ARCH-HOTSPOT-2026-12-25/churn-scan.txt",
         "state/evidence/ARCH-HOTSPOT-2026-12-25/guard-shapes.txt",
         "state/evidence/ARCH-HOTSPOT-2026-12-25/write_commands_sites.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/verify_write_commands_fold.py",
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/proof-run.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/vitest-base.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-25/vitest-post.log",
         "state/notes/ARCH-HOTSPOT-2026-12-25.md"
       ]
     }

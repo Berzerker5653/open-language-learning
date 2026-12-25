@@ -1,0 +1,4 @@
+base blocks: free-speaking 16 lines sha256 a7b05b1a5e65163e, free-writing 16 lines sha256 a7b05b1a5e65163e
+tip harness block: 16 lines, stripped sha256 a7b05b1a5e65163e
+negcontrol OK: single-entry tamper of the harness copy reddens the byte check
+PASS (0 problem(s))
