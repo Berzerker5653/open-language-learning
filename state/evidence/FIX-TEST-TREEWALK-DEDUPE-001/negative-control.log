@@ -1,0 +1,9 @@
+# negative control: the module copy in a SCRATCH WORKTREE at 9510b950 mutated by ONE token (the only occurrence of the string literal "button" -> "pushbutton"); the live tree was never mutated.
+$ python3 state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/verify_treewalk_fold.py f56d4795 <scratch-worktree>
+exit code: 1
+
+base spans: onboarding 19 lines sha256 372998d6a4487067, home-dedented 19 lines sha256 372998d6a4487067
+tip module span: 19 lines, export-stripped sha256 d2c7d5260d43902b
+negcontrol OK: one-token body mutation of the module copy reddens the byte check
+FAIL (1 problem(s))
+ - b: tip module span NOT byte-identical to the base onboarding copy

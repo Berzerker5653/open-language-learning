@@ -1,0 +1,3 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' --max-warnings 0 src/onboarding.test.tsx src/home.test.tsx
+eslint exit=0

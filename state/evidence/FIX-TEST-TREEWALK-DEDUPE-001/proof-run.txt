@@ -1,0 +1,7 @@
+$ python3 state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/verify_treewalk_fold.py f56d4795
+exit code: 0
+
+base spans: onboarding 19 lines sha256 372998d6a4487067, home-dedented 19 lines sha256 372998d6a4487067
+tip module span: 19 lines, export-stripped sha256 372998d6a4487067
+negcontrol OK: one-token body mutation of the module copy reddens the byte check
+PASS (0 problem(s))

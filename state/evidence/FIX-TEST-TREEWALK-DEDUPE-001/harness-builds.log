@@ -1,0 +1,38 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vite' build --config vite.mobile-harness.config.ts
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-mobile/mobile-harness.html                   0.59 kB │ gzip:   0.39 kB
+dist-mobile/assets/mobile-harness-Co_ChhKG.css   42.01 kB │ gzip:   8.90 kB
+dist-mobile/assets/event-CnypoizZ.js              1.04 kB │ gzip:   0.54 kB
+dist-mobile/assets/mobile-harness-eAWkKtuB.js   537.26 kB │ gzip: 157.97 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 195ms
+mobile build exit=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vite' build --config vite.history-harness.config.ts
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-history/history-harness.html                   0.60 kB │ gzip:   0.40 kB
+dist-history/assets/history-harness-Co_ChhKG.css   42.01 kB │ gzip:   8.90 kB
+dist-history/assets/event-ia3h2v3W.js               1.04 kB │ gzip:   0.55 kB
+dist-history/assets/history-harness-CXFy9d27.js   534.83 kB │ gzip: 157.14 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 207ms
+history build exit=0

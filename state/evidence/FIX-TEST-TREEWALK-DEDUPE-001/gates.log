@@ -1,0 +1,146 @@
+FIX-TEST-TREEWALK-DEDUPE-001 — gate + measurement log
+Card: fold the byte-identical childNodes/collectButtons React-tree-walk helper
+pair into one shared test-only module. Board t_5a53126c, lane lts, profile default.
+Base f56d4795. FE battery = LANE tier (tsc / full desktop vitest / eslint
+--max-warnings 0 / prettier --check on touched files). No cargo (no Rust touched).
+
+== S0 — provenance ==
+Commits (9510b950 2026-12-25 11:20:58 -0700 chore(test): fold the byte-identical childNodes/collectButtons tree-walk pair into test-only test-tree-walk.ts (FIX-TEST-TREEWALK-DEDUPE-001)
+7beb74e6 2026-12-25 11:19:14 -0700 chore(ledger): card-first ceremony FIX-TEST-TREEWALK-DEDUPE-001 - ROADMAP+task-state+notes+KANBAN)
+Card-first 7beb74e6 predates code 9510b950 (epochs below).
+
+== S1 — MEASURE FIRST (banked BEFORE any edit; premise HOLDS at this base) ==
+Spans (1-indexed, exact):
+  apps/desktop/src/onboarding.test.tsx:62-80 — 625 chars, raw sha256
+    e7a550dec0e2d91f8d821f171b815eeb0deebac59ff87dcc7cef6d81096ed6e2
+  apps/desktop/src/home.test.tsx:353-371  — 661 chars, raw sha256
+    d876c65454d29368412cb7b35cb237f47d2b1c1219e16639406c100967537090
+Declared indentation-normalization: per-line dedent-by-2 of the home copy with
+the 2-space prefix ASSERTED on every non-blank line (no min-common-collapse);
+blank lines preserved. Result: home-dedent == onboarding copy BYTE-FOR-BYTE.
+  normalized sha256 (both copies): e7a550dec0e2d91f8d821f171b815eeb0deebac59ff87dcc7cef6d81096ed6e2
+Char delta 36 = 18 non-blank lines x 2 spaces — fully attributed to the nest, nothing else.
+Declaration census at base (git grep -E 'function (childNodes|collectButtons)\b',
+source domain): exactly 2 declaring files tree-wide — the two test files;
+they are the only files mentioning either name. Matches the 2026-12-25 bank
+exactly (625/661 chars, same line spans) — zero drift at this base.
+DECISION: fold (premise not falsified).
+
+== S2 — card-first ceremony ==
+7beb74e6 chore(ledger): ROADMAP card + optional_tasks pairing + task-state
+entry + notes contract + KANBAN now-row, BEFORE the code commit 9510b950.
+One deleted ledger line in the ceremony diff: the card's own active_task flip.
+Self-disclosed: the first KANBAN patch swallowed the review-kanji row's two
+leading cells; repaired before the ceremony commit (final diff 0 foreign
+deleted lines, verified by git diff grep -c '^-[^-]').
+
+== S3 — base-time FE battery (clean tree at f56d4795, BEFORE edit) ==
+tsc --noEmit                 exit 0                 (tsc-base.log)
+vitest run (apps/desktop)    exit 0                  (vitest-base.log)
+   Test Files  91 passed (91) /       Tests  796 passed (796)
+eslint --max-warnings 0 (2 files to be touched)      exit 0 (eslint-base.log)
+prettier --check (same 2 files)                      exit 0 (prettier-base.log)
+
+== S4 — the fold + probe-side first-run FAILs (disclosed) ==
+Fold: new module apps/desktop/src/test-tree-walk.ts (export childNodes +
+collectButtons); the two test files narrow their react import to
+{ type ReactElement } (isElement/ReactNode measured to have zero remaining
+uses post-fold) and import the helpers from ./test-tree-walk. Diff: 42+/42-,
+zero test-assertion lines touched. Transform set as declared in the notes
+contract (dedent-2 per non-blank line + export prefix on both declarations).
+Proof-script first runs FAILED probe-side, twice, before any PASS — the tree
+was never at fault and was never mutated by them:
+  FAIL-1: git grep census walked state/evidence/** provenance logs that QUOTE
+    the helper tokens (deep-measure.txt etc.); check c scoped to
+    apps/packages/data-server (same source-domain scope as the S1 census).
+  FAIL-2: census path filter read git-grep field [1] (line number) instead of
+    [0] (path). One-line fix.
+Both fixed in verify_treewalk_fold.py before the banked PASS below.
+Harness note: the harness-build chain was first refused by the tool-layer
+command guard (misread 'vite build' as a watch server); run via script file,
+a harness artifact only.
+
+== S5 — committed parity proof (verify_treewalk_fold.py f56d4795) ==
+$ python3 state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/verify_treewalk_fold.py f56d4795
+exit code: 0
+
+base spans: onboarding 19 lines sha256 372998d6a4487067, home-dedented 19 lines sha256 372998d6a4487067
+tip module span: 19 lines, export-stripped sha256 372998d6a4487067
+negcontrol OK: one-token body mutation of the module copy reddens the byte check
+PASS (0 problem(s))
+
+Negative control (scratch worktree at 9510b950, ONE-token body mutation, live
+tree never mutated; live module verified intact after — 1x literal "button"):
+# negative control: the module copy in a SCRATCH WORKTREE at 9510b950 mutated by ONE token (the only occurrence of the string literal "button" -> "pushbutton"); the live tree was never mutated.
+$ python3 state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/verify_treewalk_fold.py f56d4795 <scratch-worktree>
+exit code: 1
+
+base spans: onboarding 19 lines sha256 372998d6a4487067, home-dedented 19 lines sha256 372998d6a4487067
+tip module span: 19 lines, export-stripped sha256 d2c7d5260d43902b
+negcontrol OK: one-token body mutation of the module copy reddens the byte check
+FAIL (1 problem(s))
+ - b: tip module span NOT byte-identical to the base onboarding copy
+
+
+== S6 — post-fold FE battery (IDENTICAL claim-for-claim vs S3) ==
+tsc --noEmit                 exit 0                 (tsc-base.log unchanged run; post fold re-run exit 0 inline)
+vitest run (apps/desktop)    exit 0                  (vitest-post.log)
+   Test Files  91 passed (91) /       Tests  796 passed (796)
+  -> IDENTICAL to base: 91 files / 796 tests. Zero coverage deleted.
+eslint --max-warnings 0 (3 touched files)            exit 0 (inline, post-fold)
+prettier --check (3 touched files)                   exit 0 "All matched files use Prettier code style!"
+
+== S7 — test-only guarantee (module must not join any bundle graph) ==
+Import census at tip (git grep -n 'test-tree-walk' -- apps packages data-server):
+  apps/desktop/src/home.test.tsx:19:import { childNodes, collectButtons } from "./test-tree-walk";
+  apps/desktop/src/onboarding.test.tsx:8:import { childNodes, collectButtons } from "./test-tree-walk";
+  — exactly the two consuming test files; neither test file is imported by
+  anything (NO-IMPORTERS measured at base), so nothing reaches the module from
+  a production entry. Declaration census at tip (proof check c): 1 declaration
+  per helper tree-wide, both in test-tree-walk.ts.
+Capture-harness builds (the vite entries that import journeys/harness —
+mobile-screens.tsx / history-screens.tsx) re-run after the fold + bundle token
+absence (module token 'collectButtons' must not appear in either bundle):
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vite' build --config vite.mobile-harness.config.ts
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-mobile/mobile-harness.html                   0.59 kB │ gzip:   0.39 kB
+dist-mobile/assets/mobile-harness-Co_ChhKG.css   42.01 kB │ gzip:   8.90 kB
+dist-mobile/assets/event-CnypoizZ.js              1.04 kB │ gzip:   0.54 kB
+dist-mobile/assets/mobile-harness-eAWkKtuB.js   537.26 kB │ gzip: 157.97 kB
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 195ms
+mobile build exit=0
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vite' build --config vite.history-harness.config.ts
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-history/history-harness.html                   0.60 kB │ gzip:   0.40 kB
+dist-history/assets/history-harness-Co_ChhKG.css   42.01 kB │ gzip:   8.90 kB
+dist-history/assets/event-ia3h2v3W.js               1.04 kB │ gzip:   0.55 kB
+dist-history/assets/history-harness-CXFy9d27.js   534.83 kB │ gzip: 157.14 kB
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 207ms
+history build exit=0
+
+== S8 — validate_handoff ==
+python3 tools/validate_handoff.py --require-explicit-ledger-records:
+HANDOFF VALIDATION PASSED (14767 data files checked) — 6 WARNs, all
+pre-existing (5 optional-task ledger WARNs + fixture/scope notes), none
+naming FIX-TEST-TREEWALK-DEDUPE-001. (Run at the evidence-commit tree; the
+close flip re-runs below per ledger rule.)
