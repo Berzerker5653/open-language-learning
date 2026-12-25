@@ -1,0 +1,49 @@
+# REPUBLISH-RU-058-001 — close CI arbiter (banked 2026-12-24 23:16:58 MST)
+# This run carries BOTH the 0.5.8 catalog pin (bc031df8 ancestor) AND the FIX-SMOKE-KANJI-WALKTHROUGH-001 fix.
+# It is the arbiter for acceptance bullet 4's final clause: desktop-smoke green WITH fetch-pack-audio green.
+
+== gh run view 51734416058 --json headSha,status,conclusion,workflowName ==
+{"conclusion":"success","headSha":"18da5f2c77c136992a5f7cbda455cc2d2d66f17b","status":"completed","workflowName":"CI"}
+
+== job conclusions (gh run view --json jobs) ==
+desktop-smoke	completed	success
+platform-bundles	completed	skipped
+platform-compile (macos-latest)	completed	success
+platform-compile (windows-latest)	completed	success
+rust-conformance	completed	success
+rust-static	completed	success
+rust-test (1)	completed	success
+rust-test (2)	completed	success
+rust-test (3)	completed	success
+rust-test (4)	completed	success
+schemas	completed	success
+security	completed	success
+web	completed	success
+
+== desktop-smoke job: ru-RU restore + SMOKE markers (gh run view --log, desktop-smoke only) ==
+##[group]Run ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+^[[36;1m./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio^[[0m
+^[[36;1m./scripts/fetch-pack-audio.sh --pack-dir languages/ru-RU --work-dir tmp/pack-audio^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+  CARGO_HOME: /home/runner/.cargo
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+  CACHE_ON_FAILURE: false
+##[endgroup]
+fetch-pack-audio: restoring org.openlanguage.ja-jp.reference 0.4.18 audio into languages/ja-JP (archive ja-jp-reference-0.4.18.lpk)
+fetch-pack-audio: archive already present in tmp/pack-audio; re-verifying before use
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ja-jp.reference v0.4.18 at tmp/pack-audio/store/org.openlanguage.ja-jp.reference/0.4.18
+fetch-pack-audio: summary languages/ja-JP: rows checked=5933 files valid=5933 files restored=0 files already valid=5933 rows failing=0
+fetch-pack-audio: restoring org.openlanguage.ru-ru.reference 0.5.8 audio into languages/ru-RU (archive ru-ru-reference-0.5.8.lpk)
+fetch-pack-audio: archive already present in tmp/pack-audio; re-verifying before use
+fetch-pack-audio: unpacking through: cargo run -q -p lts-langpack-cli -- install
+installed org.openlanguage.ru-ru.reference v0.5.8 at tmp/pack-audio/store/org.openlanguage.ru-ru.reference/0.5.8
+fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087 files restored=0 files already valid=6087 rows failing=0
+smoke-ok hub-absent:Kanji
+smoke-ok kanji-both-arms:loop=drill,switch=abstain
+kanji hub arms: kanji-both-arms:loop=drill,switch=abstain
+SMOKE OK (13 routes walked)
+== end ==

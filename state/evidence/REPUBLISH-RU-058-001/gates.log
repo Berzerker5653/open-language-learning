@@ -130,3 +130,35 @@ CLASSIFICATION of the surviving desktop-smoke red (NOT republish, NOT audio):
   unblocked the step; the step's own pin is stale. Filed as FIX-SMOKE-KANJI-WALKTHROUGH-001 with
   the full recipe; REPUBLISH-RU-058-001 blocked on it (kind dependency) for acceptance bullet 4's
   last clause (desktop-smoke green). Every other bullet + every other audio leg is green.
+
+== RUN 4 (CLOSE, 2026-12-24) — desktop-smoke clause cleared by FIX-SMOKE-KANJI-WALKTHROUGH-001 ==
+Card auto-resumed from the dependency block (kind=dependency on board t_65a06500) once
+FIX-SMOKE-KANJI-WALKTHROUGH-001 landed. NO republish/rebuild performed — the 0.5.8 release +
+catalog pin were already live from RUN 3; this run verifies the last acceptance clause against CI
+from source and closes the ledger.
+
+VERIFIED LIVE FROM SOURCE (gh — not the handoff):
+- Live release org.openlanguage.ru-ru.reference-0.5.8: isDraft=false, isPrerelease=false,
+  isImmutable=true; asset ru-ru-reference-0.5.8.lpk size 347564947,
+  digest sha256:346bb373a0e6b4810fa9e3e3f63ec8b0d2e291091c0c56b49b8de88dbb3d7288 — equal to the
+  catalog/packs.json pin landed in bc031df8 (4-line surgical repin: sha256, size_bytes, url->0.5.8,
+  version->0.5.8; ja entry untouched).
+- CI arbiter run 51734416058 (headSha 18da5f2c = the FIX-SMOKE-KANJI code+onboarding fix; carries
+  the 0.5.8 pin — bc031df8 is an ancestor — and 18da5f2c is an ancestor of main tip 6d6543c5, the
+  Kanji ledger close): conclusion success across the WHOLE matrix (desktop-smoke, rust-conformance,
+  rust-test 1-4, security, web, schemas, rust-static, platform-compile win+macos all success;
+  platform-bundles skipped — normal for this workflow).
+- desktop-smoke job verbatim (banked ci/ci-run-51734416058-close-arbiter.txt):
+    installed org.openlanguage.ru-ru.reference v0.5.8 at tmp/pack-audio/store/.../0.5.8
+    fetch-pack-audio: summary languages/ru-RU: rows checked=6087 files valid=6087
+      files restored=0 files already valid=6087 rows failing=0
+    smoke-ok hub-absent:Kanji
+    smoke-ok kanji-both-arms:loop=drill,switch=abstain
+    SMOKE OK (13 routes walked)
+  -> acceptance bullet 4 FINAL clause (desktop-smoke green) MET, WITH fetch-pack-audio green for ru
+     in the SAME job. The RUN 3 desktop-smoke red ('hub card "Kanji" missing', walkthrough.tsx:251)
+     is GONE. The 176-row restore red stays gone.
+- rust-test x4 + rust-conformance green on the same run.
+
+CLOSE: task-state done + KANBAN row + docs/13 provenance paragraph (ledger commit). No code touched
+(RUN 3 shipped the release+pin; FIX-SMOKE-KANJI-WALKTHROUGH-001 shipped the smoke fix).
