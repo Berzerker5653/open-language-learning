@@ -1,0 +1,37 @@
+# reviewer A1 run v2 (resolver hardened: ?query stripped, .js->ts(x) resolution)
+### sha=93a4abb6 prefix='<repo-wide>'
+commit 93a4abb6
+modules 180 edges 359
+mutual-pairs 1
+  MUTUAL apps/desktop/src/goal-map.tsx <-> apps/desktop/src/home.tsx
+SCCs-size>=2 1
+  SCC ['apps/desktop/src/goal-map.tsx', 'apps/desktop/src/home.tsx', 'apps/desktop/src/path-view.tsx']
+unresolved-relative-specs 1
+  UNRESOLVED apps/desktop/src/a11y.test.tsx -> ../../../packages/ui/src/styles.css?raw
+rc=0
+### sha=93a4abb6 prefix='apps/desktop/src'
+commit 93a4abb6
+modules 165 edges 353
+mutual-pairs 1
+  MUTUAL apps/desktop/src/goal-map.tsx <-> apps/desktop/src/home.tsx
+SCCs-size>=2 1
+  SCC ['apps/desktop/src/goal-map.tsx', 'apps/desktop/src/home.tsx', 'apps/desktop/src/path-view.tsx']
+unresolved-relative-specs 1
+  UNRESOLVED apps/desktop/src/a11y.test.tsx -> ../../../packages/ui/src/styles.css?raw
+rc=0
+### sha=faa2950e prefix='<repo-wide>'
+commit faa2950e
+modules 181 edges 360
+mutual-pairs 0
+SCCs-size>=2 0
+unresolved-relative-specs 1
+  UNRESOLVED apps/desktop/src/a11y.test.tsx -> ../../../packages/ui/src/styles.css?raw
+rc=0
+### sha=faa2950e prefix='apps/desktop/src'
+commit faa2950e
+modules 166 edges 354
+mutual-pairs 0
+SCCs-size>=2 0
+unresolved-relative-specs 1
+  UNRESOLVED apps/desktop/src/a11y.test.tsx -> ../../../packages/ui/src/styles.css?raw
+rc=0

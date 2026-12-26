@@ -1,0 +1,13 @@
+base block lines 164-204 (41 lines, 1711 chars) sha256 c9ee8faec502f42d387afc730102940e4573edd74f1efa4aa9ff11bd2276770b
+leaf block lines 14-54 (41 lines, 1711 chars) sha256 c9ee8faec502f42d387afc730102940e4573edd74f1efa4aa9ff11bd2276770b
+PASS (a) closure BYTE-IDENTICAL (sha256 match, no dedent needed)
+PASS (b) modality-labels.ts is a zero-import leaf module
+tip home.tsx: compat re-export count=1; lines referencing ./modality-labels=2; residual closure definitions=0
+   home.tsx: import { modalityLabel, RUNNABLE_MODALITIES } from "./modality-labels";
+   home.tsx: export { RUNNABLE_MODALITIES } from "./modality-labels";
+PASS (c) exactly ONE compat re-export line + one internal import line, zero residual definitions
+PASS (d) goal-map imports the leaf and no "./home"
+PASS (e) byte-unchanged base..tip: apps/desktop/src/App.tsx blob df4c8eac
+PASS (e) byte-unchanged base..tip: apps/desktop/src/app/home-wiring.ts blob e38da78d
+PASS (f) base..tip touches EXACTLY the three named src files: ['apps/desktop/src/goal-map.tsx', 'apps/desktop/src/home.tsx', 'apps/desktop/src/modality-labels.ts']
+TOTAL PASS
