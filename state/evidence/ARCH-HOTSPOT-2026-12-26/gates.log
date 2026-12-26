@@ -1,0 +1,131 @@
+# ARCH-HOTSPOT-2026-12-26 — gates.log
+
+Base: 075c7388 (board t_ad764afe, profile default). Code cadcc1f5.
+LANE tier FE only (no Rust, no config touched). All measurements taken at the
+base/tip named in each section, this worker run, 2026-12-26 MST.
+
+## S1 — 14-day churn ranking (churn-scan.txt, git log --name-only --since='14 days')
+
+Raw scan tops out at the bookkeeping trio (state/task-state.json 247,
+tasks/KANBAN.md 216, tasks/ROADMAP.yaml 120 — ledgers, not code). Product-code
+head:
+
+    20  apps/desktop/src/App.tsx                 SKIPPED (APP-SPLIT-003 closed ladder, owned decision)
+    19  apps/desktop/src-tauri/src/lib.rs        SKIPPED (SPLIT-RUST-LIBRS-001 closed ladder, owned decision)
+     6  scripts/data/ru-stress-verified.jsonl    data
+     4  scripts x4, scenarios.rs / settings.tsx / loading-feel.test.tsx /
+        journeys/harness.tsx / home.tsx / app/capture-wiring.ts   (split modules / ladder fallout / scripts)
+     3  words.tsx, settings.rs, explain.rs, settings.test.tsx, home.test.tsx,
+        feedback.tsx, app/settings-audio-wiring.ts, app/explain-wiring.ts
+     1  the mywords test family: add-compact 1, add-hint 2, feel 1, undo 1
+
+Pack/media jsonl treated as data per the 2026-12-21 convention. The mywords
+files are mid-tail by raw churn — the choice below is by measured duplication
+(family size x declaring-file count x growth coupling), which is the card's
+question, not by raw churn.
+
+## S2 — nullable-invoke guard census, run FIRST (guard-shapes.txt)
+
+2026-12-21 classifier re-run verbatim at tip. Shape census TOTAL 29,
+24 bare return / 3 set-state-then-return / 1 return null / 1 throw.
+Whole-file sha256 8c68990a8de38a36f2bca730a23730a09632b4394d53b743d6eee71d570df5d1
+— IDENTICAL (sha-level, zero drift) to the 12-25 bank. Per card directive the
+12-21 LEAVE-IT adjudication is reaffirmed, NOT re-opened.
+
+## S3 — duplication/entanglement scan: committed 12-23 dup_probe.py verbatim at tip (dup-probe-tip.txt)
+
+Import graph: mutual-import pairs 0, SCCs >= 2: 0 — the 12-23/12-24 banked
+cycle is folded and nothing new appeared. The three folded residuals
+(WRITE_COMMANDS pair f0b4ecfe, tree-walk pair 9510b950, cycle faa2950e) do not
+re-appear as families. The largest regions reported (34/29/26/18/14/13/13/10
+lines, settings-slice/capture-wiring/onboarding-slice/free-writing-slice/
+progress-writing-wiring/placement-wiring <-> App.tsx) are the destructure
+blocks between App and the split slice/wiring modules — adjudicated
+APP-SPLIT-003 residuals (003P measured exhaustion), named and NOT re-litigated.
+
+CHOSEN HOTSPOT: the MyWordsPanel base-props stub — the
+`review: null / error: null / notice: null / draft + 8 no-op handlers`
+12-line core. Pre-edit census (sites.txt):
+
+    declaring files tree-wide (git grep -l 'onStartNewReview: () => undefined'
+      over apps/ packages/ data-server/): exactly 4 — the mywords test quartet
+    mywords-undo.test.tsx:28-39           raw sha 109566163feda41c (12 lines, 353 chars)
+    mywords-add-compact.test.tsx:33-44    raw sha 109566163feda41c (raw-identical to undo)
+    mywords-feel.test.tsx:49-60           stripped sha d0c4a6ac6220bbbd (same core, nested indent)
+    mywords-add-hint.test.tsx:47-63       17-line superset; shared subset 9 lines
+                                          (3 nulls + 6 noop handlers) — its draft/
+                                          kanaInput/onDraftChange/onAdd are local overrides
+
+Growth coupling (the 12-14/12-23 fold premise): every MyWordsPanelProps handler
+addition forces 4 synchronized fixture edits. This is the layer directly above
+the 12-14 mine-fixture.ts fold (whose header comment anticipated it).
+
+DEFERRED (card ceiling: one fold) — banked here DATED 2026-12-26 for a later
+pass, all measured from dup-probe-tip.txt at tip this run:
+(a) ScenarioPanelProps `base` fixture pair — scenario.test.tsx:67 <->
+    a11y.test.tsx:77, 12 shared normalized lines, 2 declaring files;
+(b) settings.test.tsx:336 speechModels block vs settings-test-fixture.ts:32,
+    9 lines — parity DRIFT of the 12-14 fixture module: adjudicate against
+    state/evidence/ARCH-HOTSPOT-2026-12-14/verify_fixture_parity.py before
+    folding (the copy may be a deliberate divergence);
+(c) fake-engine bootstrap pair history-screens.tsx:97 <-> mobile-screens.tsx:229,
+    10 lines, 2 files (capture-harness tree, still product code);
+(d) empty-state.tsx:20 <-> onboarding.tsx:384 dashed-circle <circle> SVG,
+    10 lines, 2 files — smallest; a shared glyph component would be a design
+    call, not a pure move.
+
+## S4 — fold + proof (proof-run.txt, negative-control.txt)
+
+Code commit cadcc1f5 (5 files, +41/-66 product lines; diffstat vs base across
+both lane commits: 13 files +5085/-67 — the +5085 is the committed evidence
+dir bytes, the product diff is the 5-file +/- 41/66). Applied by the committed
+driver apply_fold.py: every edit an exact-string replacement asserted BEFORE
+any write (the successful run proves the base core spans were byte-exact as
+declared). Transform set T1-T5 declared up front in
+state/notes/ARCH-HOTSPOT-2026-12-26.md; one measured correction disclosed:
+T1 additionally carries an `items: [] as MyWordsPanelProps["items"]` anchor
+default — tsc reddened with TS 2352 on the relocated cast (a literal missing a
+required property is a "conversion mistake"); every call site overrides items
+in its own spread (4/4 files verified at (c) below), so the empty default is
+never observable. The apply driver's T1 string was updated to the final shape
+so a replay from base reproduces the shipped tree.
+
+verify_mine_panel_fold.py 075c7388 -> exit 0, 22 PASS:
+  (a) every base core line survives in the tip fixture default block modulo
+      strip, per file (12/12/12/10 lines; declared mapping draft, -> draft:
+      emptyMineDraft,);
+  (b) noop-handler declaration census tree-wide 4 -> exactly 1
+      (mine-fixture.ts), fixture carries all 8 handlers;
+  (c) all 4 files import minePanelStubProps; per-file item() lines verbatim
+      (3/4/1/1); add-hint's stateful onDraftChange/onAdd bodies, local draft,
+      kanaInput and addCalls counter survive verbatim;
+  (d) zero test-assertion touches: expect( count identical base vs tip per
+      file (13/40/15/21).
+Two first-run FAILs were PROBE-side only (add-hint core extraction took the
+17-line superset instead of the 9-line shared subset; a leftover call-site arg)
+— zero product code changed between runs; the fixes match the sites.txt
+census semantics.
+Negative control (scratch worktree at cadcc1f5, live tree never mutated): one
+tamper of the fixture (`onReveal: () => undefined` -> `() => null`) reddened
+the verifier exit to 1 with 5 FAILs naming exactly the tampered default.
+
+## S5 — LANE-tier gates (vitest-base.log, vitest-post.log)
+
+Base tree, detached scratch worktree at 075c7388 (node_modules symlink farm),
+BEFORE any live-tree edit:
+  npx tsc --noEmit               exit 0
+  npx vitest run (apps/desktop)  exit 0   Test Files 91 passed (91) / Tests 799 passed (799)
+Post-fold (committed tree cadcc1f5, live tree clean):
+  npx tsc --noEmit               exit 0
+  npx vitest run (apps/desktop)  exit 0   Test Files 91 passed (91) / Tests 799 passed (799)  IDENTICAL
+  eslint --max-warnings 0 (5 touched files)  exit 0
+  prettier --check  (5 touched files)        exit 0  "All matched files use Prettier code style!"
+(The first base vitest launch was tail-truncated and lost the summary lines;
+the logged re-run above is the banked measurement — full log committed.)
+
+## S6 — ledger validation
+
+validate_handoff --require-explicit-ledger-records appended at the close
+commit.
+
+validate_handoff.py --require-explicit-ledger-records at the close tree: exit 0, HANDOFF VALIDATION PASSED (14770 data files checked), 7 WARNs - all pre-existing (manifest fixture, optional-task no-ledger, scope), none naming ARCH-HOTSPOT-2026-12-26

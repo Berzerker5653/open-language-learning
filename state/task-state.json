@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": "ARCH-HOTSPOT-2026-12-26",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6635,12 +6635,23 @@
       ]
     },
     "ARCH-HOTSPOT-2026-12-26": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-26",
-      "notes": "OPEN 2026-12-26 worker run (board t_ad764afe, base 075c7388). Duplication/entanglement scan of the 14-day hot files; card-first ceremony this commit. Measurements banked before any edit: guard census sha-identical to 12-25 bank (8c68990a..., TOTAL 29, 24/3/1/1) so LEAVE-IT stands not re-opened; committed 12-23 dup_probe verbatim: import graph 0 pairs/0 SCCs, App.tsx destructure regions = adjudicated APP-SPLIT-003 residuals not re-litigated. Chosen hotspot: MyWordsPanel base-props stub (3 nulls + draft + 8 no-op handlers), 12-line core normalized-identical (stripped sha d0c4a6ac6220bbbd) declared in exactly 4 mywords test files (census 4 hits tree-wide); fold into mine-fixture.ts per transform set T1-T5 declared up front in state/notes/ARCH-HOTSPOT-2026-12-26.md.",
+      "notes": "CLOSED 2026-12-26 worker run (board t_ad764afe; card-first 1e3bce32, code cadcc1f5, base 075c7388). Option (a) fold shipped. Guard re-measure FIRST per card: sha-identical to the 12-25 bank (8c68990a..., TOTAL 29, 24/3/1/1) - LEAVE-IT reaffirmed, not re-opened. Committed 12-23 dup_probe verbatim at tip: import graph 0 pairs / 0 SCCs; App.tsx destructure regions named as adjudicated APP-SPLIT-003 residuals, not re-litigated. Chosen hotspot: the MyWordsPanel base-props stub - 12-line core normalized-identical (stripped sha d0c4a6ac6220bbbd, undo==add-compact raw-identical 109566163feda41c) declared in exactly 4 mywords test files; folded into mine-fixture.ts as minePanelStubProps (driver apply_fold.py, transform set T1-T5 declared up front plus the disclosed tsc items-anchor correction, never observable); proof verify_mine_panel_fold.py 075c7388 exit 0 (22 PASS incl. census 4->1 and expect-count parity 13/40/15/21) + negative control reddens (exit 1, 5 FAILs). Gates LANE FE: base re-measured in detached worktree (tsc 0, vitest 91/799), tip IDENTICAL 91/799, eslint 0, prettier 0. Four further families banked dated in gates.log (ScenarioPanelProps pair, settings.test fixture-parity drift, fake-engine bootstrap pair, dashed-circle SVG). Product-code lane, no sim entry.",
       "evidence": [
-        "state/notes/ARCH-HOTSPOT-2026-12-26.md"
+        "state/notes/ARCH-HOTSPOT-2026-12-26.md",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/gates.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/churn-scan.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/guard-shapes.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/dup-probe-tip.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/sites.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/apply_fold.py",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/verify_mine_panel_fold.py",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/proof-run.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/negative-control.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-base.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-post.log"
       ]
     }
   },
