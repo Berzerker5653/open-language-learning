@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": "REVIEW-DIAG-UX-MIC-SKIP-STALL-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6614,12 +6614,24 @@
       ]
     },
     "REVIEW-DIAG-UX-MIC-SKIP-STALL-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-26",
-      "notes": "opened 2026-12-26 (board t_3ef17b08), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of DIAG-UX-MIC-SKIP-STALL-001 (lane board t_4cf91425, closed 2026-12-23 NOT REPRODUCIBLE WITH EVIDENCE; base a35a50a1, ceremony 3f824308, code bd9b446e test-only single journey file, evidence 34b91f4f). Next standing review-debt item per tasks/KANBAN.md newest closed review rows. The card body's retired NO-ROADMAP clause is unsatisfiable with the validator (three predecessor reviews banked it), so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-DIAG-UX-MIC-SKIP-STALL-001.md. AXIS A re-derives the negative verdict from the raw sweep JSON bytes by pointer-based extraction + driver provenance (lane used a generated matrix, never an input here), re-enumerates the finishOnboarding handler arms and the missing busy affordance, and re-runs the holdUntil HELD/RELEASED non-vacuity control in a scratch worktree. AXIS B re-runs the battery claim-for-claim at bd9b446e in a detached worktree (tsc, full vitest 91/795 vs independently re-measured base 90/793, eslint --max-warnings 0, prettier, audit_learner_copy) + ledger censuses + validator at close. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "opened 2026-12-26 (board t_3ef17b08), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of DIAG-UX-MIC-SKIP-STALL-001 (lane board t_4cf91425, closed 2026-12-23 NOT REPRODUCIBLE WITH EVIDENCE; base a35a50a1, ceremony 3f824308, code bd9b446e test-only single journey file, evidence 34b91f4f). Next standing review-debt item per tasks/KANBAN.md newest closed review rows. The card body's retired NO-ROADMAP clause is unsatisfiable with the validator (three predecessor reviews banked it), so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-DIAG-UX-MIC-SKIP-STALL-001.md. AXIS A re-derives the negative verdict from the raw sweep JSON bytes by pointer-based extraction + driver provenance (lane used a generated matrix, never an input here), re-enumerates the finishOnboarding handler arms and the missing busy affordance, and re-runs the holdUntil HELD/RELEASED non-vacuity control in a scratch worktree. AXIS B re-runs the battery claim-for-claim at bd9b446e in a detached worktree (tsc, full vitest 91/795 vs independently re-measured base 90/793, eslint --max-warnings 0, prettier, audit_learner_copy) + ledger censuses + validator at close. Reviewer fixes nothing; defects spawn FIX cards. | CLOSED 2026-12-26 APPROVED both axes - AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards, 3 OBS. Negative verdict re-derived from raw sweep bytes by pointer extraction + attempts-schema diff (lane's matrix not an input; superseded-revision schema proof: {attempt,advanced}/{attempt,viaEnter} cannot come from the committed {h0,h1,changed} driver). HELD/RELEASED non-vacuity re-run in scratch worktree with the release arm decided by an any-heading expression. Handler arms re-enumerated at shipped tree incl. the missing busy affordance. Battery claim-for-claim at bd9b446e: base independently re-measured 90/793, tip 91/795, tsc/eslint/prettier/audit_learner_copy all 0, targeted journey 2/2 green; validator green pre-ceremony (d4b048b3) and at close. Reviewer fixed nothing; live tree never built in.",
       "evidence": [
-        "state/notes/REVIEW-DIAG-UX-MIC-SKIP-STALL-001.md"
+        "state/notes/REVIEW-DIAG-UX-MIC-SKIP-STALL-001.md",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/verdicts.md",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-vitest-base.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-vitest-tip.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-journey-targeted-tip.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-tsc.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-eslint.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-prettier.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-audit-learner-copy.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-nonvacuity-probe-vitest.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/rev-mic-skip-nonvacuity-probe.tsx",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-validator-pre-ceremony.log",
+        "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-validator-at-close.log"
       ]
     }
   },

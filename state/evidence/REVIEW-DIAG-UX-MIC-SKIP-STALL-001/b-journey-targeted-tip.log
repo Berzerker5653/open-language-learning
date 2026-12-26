@@ -1,0 +1,13 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/mic-skip-advance.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-mic-skip/wt-tip/apps/desktop
+
+ ✓ |dom| src/journeys/mic-skip-advance.journey.tsx > the mic step leaves on one Skip click (DIAG-UX-MIC-SKIP-STALL-001) > advances with a junk profile name and an installed pack 100ms
+ ✓ |dom| src/journeys/mic-skip-advance.journey.tsx > the mic step leaves on one Skip click (DIAG-UX-MIC-SKIP-STALL-001) > advances with a junk profile name and no pack chosen — the shape the stranded sweep pass sat in 40ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  05:27:31
+   Duration  750ms (transform 46%, environment 22%, tests 21%, import 11%)
+

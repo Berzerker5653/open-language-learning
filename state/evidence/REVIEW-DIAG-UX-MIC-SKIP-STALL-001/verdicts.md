@@ -186,7 +186,7 @@ onboarding walk (name → packs-step Skip → mic step):
 | `npx eslint --max-warnings 0 src/journeys/mic-skip-advance.journey.tsx` exit 0 | exit 0 | `b-eslint.log` |
 | `npx prettier --check src/journeys/mic-skip-advance.journey.tsx` exit 0 | exit 0 | `b-prettier.log` |
 | `python3 tools/audit_learner_copy.py` findings 0 (76 scanned / 94 skipped / 1872 pack) | **findings 0, 76 / 94 / 1872** | `b-audit-learner-copy.log` |
-| targeted journey+probe run 2 files / 3 tests | superseded control: lane's probe was deleted pre-commit (nothing to byte-match); reviewer re-proved the same property with its own probe (1 test, exit 0) and the committed journey's 2 tests ran green inside the full tip suite | `b-nonvacuity-probe-vitest.log`, `b-vitest-tip.log` |
+| targeted journey+probe run 2 files / 3 tests | superseded control: lane's probe was deleted pre-commit (nothing to byte-match); reviewer re-proved the same property with its own probe (1 test, exit 0) and the committed journey's 2 tests re-run green targeted at `bd9b446e` (both test names in the log) and ran inside the full 795-test tip suite | `b-nonvacuity-probe-vitest.log`, `b-journey-targeted-tip.log`, `b-vitest-tip.log` |
 | no cargo legs / no SIM entry | agreed: pure FE test lane; this review lane likewise touched no harness/config/skills/tooling — no `~/.hermes/sim/lts.md` entry per the SIM rule | — |
 
 ## OBS (non-blocking)
