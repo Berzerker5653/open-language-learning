@@ -1,0 +1,27 @@
+REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 validate_handoff --require-explicit-ledger-records at reviewer close; full un-piped; 2026-12-25 23:25:18 MST
+
+== RUN 1: close tree. Note: the shell redirect that captures this log pre-creates verify.log on
+disk, so the self-referential existence gate (this file is named by the done entry's evidence list)
+is already satisfied and RUN 1 passes outright - unlike the prior review lane, which built its log
+by append and ate the expected chicken-and-egg FAIL there. Two runs kept for the identical-tree
+repeat datum:
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14770 data files checked)
+exit=0
+
+== RUN 2: same tree, verify.log present:
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14770 data files checked)
+exit=0

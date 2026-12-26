@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-25",
-  "active_task": "REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6592,12 +6592,25 @@
       ]
     },
     "REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-25",
-      "notes": "opened 2026-12-25 (board t_9a0287aa), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-UX-SPEECH-PICKER-OPTION-ID-001 (lane board t_db0095c3, working base 8f7d9d0f; ceremony 93b8701a, code e24c00ac (settings.tsx one-line SPEECH_MODEL_LABELS map + scoped settings.test.tsx option-text pin), test-shape follow-up ec30594b (tsc-strict capture extraction, assertions unchanged), evidence 08c15b58). DEFECT-1 of review REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001 (t_69b17934): the global #speech-model select rendered the raw wire id as option TEXT. Next standing review-debt item per tasks/KANBAN.md newest closed review rows. Card body said NO ROADMAP entry; unsatisfiable with the validator's unknown-task + active_task rules and contradicted by every precedent review lane (last review banked this as OBS-5), so the ROADMAP entry + optional_tasks pairing ships with the precedent (disclosed in state/notes/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001.md). AXIS A re-derives the interpolation census with a brace-matched scanner (lane used option-text greps) + red-proof A/B swap at the FINAL shipped test shape; AXIS B re-runs the battery claim-for-claim at shipped tree ec30594b in a detached worktree (tsc, full vitest 91/796 vs independently re-measured base 91/795, eslint, prettier, audit_learner_copy) + ledger censuses + validator at close. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "CLOSED 2026-12-25 (board t_9a0287aa): APPROVED both axes - AXIS A SPEC PASS (interpolation census re-derived by a full TSX AST parse via typescript@6.0.3 - different method than the lane's option-text greps - base shows exactly 1 unmapped learner-visible site L736 = DEFECT-1, tip 0, mapped lines 6->7, plumbing/comparison sites line-for-line identical, settings.tsx diff 1 hunk 1 line so all five siblings byte-identical; ?? polarity 7/7 mapped expressions '<map>[key] ?? <raw>' with catalog.json 4 ids == map keys 4 measured live; pin scoping proven by select-id census + closing-quote regex discrimination; non-vacuity re-run as a byte-verified base-swap A/B at the FINAL shipped test shape: 1 failed | 26 passed pre-fix with probe data banking the received option text literally carrying the raw id, 27/27 green) + AXIS B STANDARDS PASS (epochs 08:57:55<08:58:41<08:59:26<09:00:57 strictly monotonic with ancestry chain + card-first; 10/10 lane evidence paths; deleted-line census of the only ledger-touching lane commit = exactly its own active_task flip; optional_tasks pairing yaml-verified; battery claim-for-claim in a detached worktree at ec30594b ALL exit 0 - tsc 0, full vitest 91 files/796 tests EXACT against an INDEPENDENTLY RE-MEASURED base 91/795 at 8f7d9d0f = delta exactly +1, eslint 0, prettier 0, audit_learner_copy 0 findings, lane validate x2 logs PASSED). 0 blocking defects, 0 FIX cards, 4 OBS (shared node_modules .bin shim poison with lts-ux24 hardcoded paths - impact-proved and repaired by reviewer via pnpm install --frozen-lockfile, not attributable to the lane; lane gates.log cosmetic empty section headers; pin-fixture token coupling note; planner NO-ROADMAP clause persists - precedent ROADMAP+pairing shipped again as a4da8ba7). Reviewer fixed nothing in the lane. Next standing review-debt items per the planner queue: DIAG-UX-MIC-SKIP-STALL-001 (test-only, low value), ARCH-HOTSPOT-2026-12-24, ARCH-HOTSPOT-2026-12-25, FIX-TEST-TREEWALK-DEDUPE-001, FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.",
       "evidence": [
-        "state/notes/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001.md"
+        "state/notes/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001.md",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/review-record.jsonl",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/verify.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/a-census.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/a34-scope-arms.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/b-ledger.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/red-proof-reviewer.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/probe-texts.jsonl",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/battery-tip.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/battery-tip-correction.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/battery-base-vitest.log",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/reviewer-ast-census.mjs",
+        "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/reviewer-probe__revprobe.test.tsx"
       ]
     }
   },
