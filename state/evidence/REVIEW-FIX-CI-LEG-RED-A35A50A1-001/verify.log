@@ -1,0 +1,17 @@
+REVIEW-FIX-CI-LEG-RED-A35A50A1-001 validate_handoff at close; runs un-piped; 2026-12-25 17:16:25 MST
+
+== RUN 1: tree at close commit 3c148419, verify.log not yet created (the done entry references this file - existence gate fires on this file only):
+FAIL REVIEW-FIX-CI-LEG-RED-A35A50A1-001/evidence: missing/unsafe file 'state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/verify.log'
+HANDOFF VALIDATION FAILED (14768 data files checked)
+exit=1 - chicken-and-egg on this file itself, no other FAIL
+
+== RUN 2: same tree + verify.log present:
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14768 data files checked)
+exit=0
