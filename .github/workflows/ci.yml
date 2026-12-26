@@ -436,6 +436,12 @@ jobs:
       # Stdlib-only, so it runs before the audit steps behind it.
       - run: python scripts/check_ci_step_inventory.py
       - run: python scripts/test_check_ci_step_inventory.py
+      # FIX-PNPM-BIN-SHIM-POISON-GUARD-001: hermetic tempfile-tree pins for
+      # the node_modules/.bin shim-integrity guard (tools/check-node-shims.py).
+      # The poison class is CI-invisible by construction (clean checkout), so
+      # CI pins the guard's decision logic over synthetic trees; the live-tree
+      # scan runs by hand (incident: REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 OBS-1).
+      - run: python scripts/test_check_node_shims.py
       # FIX-CI-DRIFT-GUARD-001: READER-FLOW-001 off-pack steps that ran ONLY
       # in scripts/ci.sh (the local-only drift direction); mirrored verbatim.
       - run: python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'

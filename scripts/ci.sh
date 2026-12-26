@@ -197,6 +197,13 @@ fi
 "$VENV/bin/python" tools/test_word_timing.py
 # The drift guard's own pin (R1-R5 classes; live-tree test included).
 "$VENV/bin/python" scripts/test_check_ci_step_inventory.py
+# FIX-PNPM-BIN-SHIM-POISON-GUARD-001: hermetic tempfile-tree pins for the
+# node_modules/.bin shim-integrity guard (tools/check-node-shims.py). The
+# poison class is structurally CI-invisible (CI checks out clean), so what
+# both enumerations pin is the guard's decision logic over synthetic trees;
+# the live-tree scan runs by hand when a lane's npx tsc/vitest go
+# MODULE_NOT_FOUND (incident: REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 OBS-1).
+"$VENV/bin/python" scripts/test_check_node_shims.py
 
 # The advisory gate below fails closed: any finding outside the allow-list in
 # .cargo/audit.toml exits non-zero. The secret scan mirrors the CI gitleaks job.
