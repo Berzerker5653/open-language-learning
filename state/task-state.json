@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-25",
-  "active_task": "REVIEW-FIX-CI-LEG-RED-A35A50A1-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6570,11 +6570,24 @@
       ]
     },
     "REVIEW-FIX-CI-LEG-RED-A35A50A1-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-25",
-      "notes": "opened 2026-12-25 (board t_cab5555a), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-CI-LEG-RED-A35A50A1-001 (lane board t_12928386, base 04884ffe; ceremony 1af2cfe5, code 64890502 + 6abac4f6 + 633a57b5, evidence 27d5c4a9, close d04dcadd, post-close lock-only tao bump 3b0e01a9 for RUSTSEC-2026-0717 exposed by the arbiter's previously-skipped Rust advisory step). OLDEST standing review-debt item per tasks/KANBAN.md newest closed review rows. Card body said NO ROADMAP entry; that is unsatisfiable with the validator's unknown-task rule + the same card's validate_handoff-green requirement, so the ROADMAP entry + optional_tasks pairing ships with the precedent lanes (disclosed in state/notes/REVIEW-FIX-CI-LEG-RED-A35A50A1-001.md). AXIS A re-derives the cache-lie falsification via gh-api step tables (51464440802 phantom-in-validate-with-restore-green vs 51470771990 honest restore failure) + pure-git key-collision proof; AXIS B re-runs the battery claim-for-claim at shipped tree 3b0e01a9 in a detached worktree. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "CLOSED 2026-12-25 (board t_cab5555a): APPROVED both axes - AXIS A SPEC PASS (cache-lie falsification re-derived with methods different from the lane's: gh-api per-step tables - run 51464440802 conformance job restore-SUCCESS + validate-FAIL phantom 176-row media_asset_missing vs run 51470771990 all audio legs dying IN the restore step with the honest 'archive carries no X.wav matching the manifest row' and the phantom gone - plus a pure-git key-collision proof (catalog/packs.json byte-identical pre-batch->a35a50a1 while the cached whole-dir payload contained the +176-line ru manifest under the catalog-only key); cache fix scoped to gitignored wav globs + both manifest hashes in the key over exactly rust-test/rust-conformance/desktop-smoke, zero cacheable tracked files; restore gate untouched and two-sided live witness REFUSE@d04dcadd / ACCEPT@51734416058; smoke re-pin additive-only 16+/0- asserting BOTH arms via the engine kanji_available truth + hub-absent:Kanji marker; GHDB-confirmed GHSA-jg5c-8mvg-5wph first_patched 12.10.0 with the pin move 12.8.1->12.30.1 via packageManager (no ignores); tao 3b0e01a9 Cargo.lock-only 10/10 zero source lines, CI security green at descendants 51475872086/51734416058). AXIS B STANDARDS PASS (epochs ceremony 17:07:23 < code x3 17:10:51 < evidence < close < post-close lock-only+append pair cleanly separated; zero foreign ledger lines; 6/6 evidence paths; optional_tasks paired; reviewer battery claim-for-claim at shipped tip 3b0e01a9 ALL exit 0 with vitest 91 files/795 tests exact AND base 04884ffe identical 91/795). 0 blocking defects, 0 FIX cards, 5 OBS (dangling 'see below' cargo logs in the lane gates.log - reviewer battery covers the substance; close-commit-precedes-shipped-code posture deviation, disclosed in-lane; evidence list mixes repo paths; same-second code cluster; planner-template NO-ROADMAP clause unsatisfiable with the validator). Reviewer fixed nothing. OLDEST standing review-debt item DISCHARGED; remaining queue per the 12-25 planner row: DIAG-UX-MIC-SKIP-STALL-001 (test-only low value), FIX-UX-SPEECH-PICKER-OPTION-ID-001, ARCH-HOTSPOT-2026-12-24/25, FIX-TEST-TREEWALK-DEDUPE-001, FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.",
       "evidence": [
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/review-record.jsonl",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/verify.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/battery-after.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/battery-base-vitest.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a1-ci-step-tables.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a1b-before.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a1d-texts.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a2-key-collision.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a2b-cache-shape.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a46-diffs.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a5-ghsa.log",
+        "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/b-census.log",
         "state/notes/REVIEW-FIX-CI-LEG-RED-A35A50A1-001.md"
       ]
     }
