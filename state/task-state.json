@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": "REVIEW-ARCH-HOTSPOT-2026-12-24",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6667,11 +6667,26 @@
       ]
     },
     "REVIEW-ARCH-HOTSPOT-2026-12-24": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-26",
-      "notes": "opened 2026-12-26 (board t_e6d44f51), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-24 (lane board t_0c2ff9e5, CLOSED 2026-12-24; base 93a4abb6, ceremony 1127332f, code faa2950e three-file disentangle, evidence dir state/evidence/ARCH-HOTSPOT-2026-12-24/, ledger close f4b4e848). HEAD of the standing review-debt queue per tasks/KANBAN.md newest closed review rows. The retired NO-ROADMAP clause is unsatisfiable with the validator (three predecessor reviews banked it), so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md. AXIS A re-derives the import-graph SCC claim with a reviewer scanner over tracked .ts/.tsx from git objects + Kosaraju SCC (lane used working-tree Tarjan), proves the 41-line pure move by sha256 block equality + per-path diffs, re-counts the RUNNABLE_MODALITIES consumers behind the banked deviation, re-runs the committed guard classifier at faa2950e vs the 12-21 bank, and censuses the one-fold ceiling. AXIS B re-runs the FE battery claim-for-claim at faa2950e in a scratch worktree (tsc, full vitest 91/795 vs independently re-measured base 93a4abb6, eslint --max-warnings 0, prettier) + epochs, evidence-path existence, foreign-line census, pairing, validate_handoff at f4b4e848. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "opened 2026-12-26 (board t_e6d44f51), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-24 (lane board t_0c2ff9e5, CLOSED 2026-12-24; base 93a4abb6, ceremony 1127332f, code faa2950e three-file disentangle, evidence dir state/evidence/ARCH-HOTSPOT-2026-12-24/, ledger close f4b4e848). HEAD of the standing review-debt queue per tasks/KANBAN.md newest closed review rows. The retired NO-ROADMAP clause is unsatisfiable with the validator (three predecessor reviews banked it), so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md. AXIS A re-derives the import-graph SCC claim with a reviewer scanner over tracked .ts/.tsx from git objects + Kosaraju SCC (lane used working-tree Tarjan), proves the 41-line pure move by sha256 block equality + per-path diffs, re-counts the RUNNABLE_MODALITIES consumers behind the banked deviation, re-runs the committed guard classifier at faa2950e vs the 12-21 bank, and censuses the one-fold ceiling. AXIS B re-runs the FE battery claim-for-claim at faa2950e in a scratch worktree (tsc, full vitest 91/795 vs independently re-measured base 93a4abb6, eslint --max-warnings 0, prettier) + epochs, evidence-path existence, foreign-line census, pairing, validate_handoff at f4b4e848. Reviewer fixes nothing; defects spawn FIX cards. | CLOSED 2026-12-26 APPROVED both axes - AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards, 3 OBS; standing review-debt queue head DISCHARGED. A1: graph re-derived by reviewer scanner (git-object clause scan + Kosaraju; lane used working-tree Tarjan) - base exactly 1 mutual pair + 1 SCC {goal-map,home,path-view}, tip 0/0 repo-wide 181 modules and 166-module subset, resolver hardened (?query, .js->ts(x)) with verdicts unchanged. A2: closure sha256-identical (41 lines 1711 chars, c9ee8fae...), zero-import leaf, home.tsx exactly 1 compat re-export 0 residuals, App.tsx+home-wiring.ts blob-identical, exactly 3 files. A3: deviation premise CONFIRMED (RUNNABLE_MODALITIES spread home:192 + consumers App.tsx:31/:455 home-wiring:16/:64; home itself uses modalityLabel :778/:851). A4: guard re-measure TOTAL 29 24-3-1-1, byte-identical site list vs lane bank incl line numbers, (file,shape) multiset == 12-21 bank - LEAVE-IT stands. A5: one-fold ceiling held, both other pairs banked unfixed. B: epochs board 02:39:42<ceremony 1127332f<code faa2950e<ledger f4b4e848, 11/11 evidence paths, zero foreign ledger lines, pairing in f4b4e848 tree, validator exit 0 (7 pre-existing WARNs) at close and on review tree, battery claim-for-claim at faa2950e (tsc 0; vitest 91/795 vs independent base 91/795 IDENTICAL; eslint 0; prettier 0) full un-piped logs banked, symlink fidelity precondition drift-0 proven. Reviewer fixed nothing; no sim entry (ledger/evidence-only).",
       "evidence": [
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verdicts.md",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/a1-import-graph.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/a2-pure-move.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/a3-consumers-at-base.txt",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/a4-guard-shapes-tip-faa2950e.txt",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/b-validate-at-f4b4e848.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/b-validate-at-review-tree.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/battery-drift-check.txt",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/reviewer_import_graph.py",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/reviewer_pure_move.py",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-vitest-tip-faa2950e.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-vitest-base-93a4abb6.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-tsc-tip.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-eslint-tip.log",
+        "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-prettier-tip.log",
         "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md"
       ]
     }
