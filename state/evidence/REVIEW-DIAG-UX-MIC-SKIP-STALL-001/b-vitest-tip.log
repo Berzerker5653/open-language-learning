@@ -1,0 +1,15 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-mic-skip/wt-tip/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  795 passed (795)
+   Start at  05:25:02
+   Duration  9.48s (tests 46%, transform 25%, environment 17%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 4.81s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

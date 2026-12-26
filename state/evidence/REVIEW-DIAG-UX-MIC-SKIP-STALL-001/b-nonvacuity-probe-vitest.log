@@ -1,0 +1,12 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/rev-mic-skip-nonvacuity.probe.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-mic-skip/wt-tip/apps/desktop
+
+ ✓ |dom| src/journeys/rev-mic-skip-nonvacuity.probe.journey.tsx > reviewer held-call control for the mic Skip arm > HELD keeps the mic step silent; RELEASED advances by ANY-heading change 79ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:25:23
+   Duration  655ms (transform 51%, environment 24%, tests 14%, import 12%)
+
