@@ -1,0 +1,38 @@
+REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 - AXIS A3 pin scoping + A4 assertion-arm census
+date: 2026-12-25T23:21:19-07:00
+
+== A3 select-id census in settings.tsx (tip) ==
+  <select> id = mic-device
+  <select> id = speech-model
+  <select> id = speech-model-${locale}
+  <select> id = playback-device
+
+  rendered-id line: case "speech-model-off":
+  rendered-id line: <label key={locale} htmlFor={`speech-model-${locale}`}>
+  rendered-id line: id={`speech-model-${locale}`}
+
+== A3 regex discrimination (python-equiv of the JS regex; closing quote required) ==
+synthetic html with global + 2 per-locale siblings; global match captured options:
+  matched block option texts = ['Off', 'X']
+  sibling option 'none'/'y' leaked into match: False
+RESULT: pattern requires the closing quote speech-model" -> per-locale siblings cannot match; extraction is scoped.
+Pin queries the extracted option TEXTS/VALUES only (code visible in settings.test.tsx); no innerText/page-level query.
+
+== A4 assertion-arm census of the pinned it() block ==
+e24c00ac shape: expect-call lines=4; ec30594b shape: 4
+e24c00ac arms:
+  expect(picker, "the global #speech-model picker must be rendered").not.toBeNull();
+  expect(texts).toContain(
+  expect(texts.some((t) => t.includes(raw))).toBe(false);
+  expect(values).toContain(raw);
+ec30594b arms:
+  expect(picker, "the global #speech-model picker must be rendered").not.toBeNull();
+  expect(texts).toContain("Whisper Tiny — smallest, lightest — v1.0.0, MIT (not downloaded)");
+  expect(texts.some((t) => t.includes(raw))).toBe(false);
+  expect(values).toContain(raw);
+  literal '"Whisper Tiny — smallest, lightest — v1.0.0, MIT (not downlo': present in BOTH shapes byte-equal: True
+  literal '"org.openlanguage.speech.whisper-ggml-tiny"': present in BOTH shapes byte-equal: True
+  literal '"the global #speech-model picker must be rendered"': present in BOTH shapes byte-equal: True
+  literal 'toBe(false)': present in BOTH shapes byte-equal: True
+four assertion arms both shapes (not.toBeNull, toContain(mapped full text), some(raw).toBe(false), toContain(raw) on VALUES);
+extraction shape only changed (regex-group indexing -> ?? defaults per noUncheckedIndexedAccess); assertions unchanged in strength.

@@ -1,0 +1,66 @@
+REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 - AXIS B reviewer battery, claim-for-claim at shipped tree ec30594b (detached worktree, full un-piped logs)
+worktree: /home/hunter/.hermes/cache/scratch/rev-speech-picker/wt-tip @ ec30594befd71d4338ed6ae078dce00bb70d6709; node_modules symlink farm; drift proof packages/+pnpm-lock 8f7d9d0f..ec30594b empty (drift-check.log)
+date: 2026-12-25T23:16:04-07:00
+
+== npx tsc --noEmit (apps/desktop) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module '/home/hunter/.hermes/cache/scratch/lts-ux24/wt/apps/desktop/node_modules/typescript/bin/tsc'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.15.0
+tsc rc=1
+
+== npx vitest run (apps/desktop, FULL) ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+node:internal/modules/cjs/loader:1607
+  throw err;
+  ^
+
+Error: Cannot find module '/home/hunter/.hermes/cache/scratch/lts-ux24/wt/apps/desktop/node_modules/vitest/vitest.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+    at Module._load (node:internal/modules/cjs/loader:1370:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.15.0
+vitest-full rc=1
+
+== npx eslint src/settings.tsx src/settings.test.tsx --max-warnings 0 ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'eslint' src/settings.tsx src/settings.test.tsx --max-warnings 0
+eslint rc=0
+
+== npx prettier --check src/settings.tsx src/settings.test.tsx ==
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --check src/settings.tsx src/settings.test.tsx
+Checking formatting...
+All matched files use Prettier code style!
+prettier rc=0
+
+== python3 tools/audit_learner_copy.py (wt-tip root) ==
+LEARNER COPY AUDIT v1.7.0: 77 source files scanned, 94 test files skipped, 1872 pack files scanned
+findings: 0
+audit rc=0

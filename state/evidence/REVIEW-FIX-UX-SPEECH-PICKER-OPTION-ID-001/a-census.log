@@ -1,0 +1,72 @@
+REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 - AXIS A1/A2 AST census (reviewer method, different from lane's greps)
+Method: full TSX parse via typescript@6.0.3 (pnpm store, the version typescript-eslint pins) in reviewer-ast-census.mjs;
+innermost token-bearing JsxExpression/Template containers classified by syntactic context.
+(An earlier naive brace-scanner was discarded: string-skipping poisoned on JSX prose apostrophes - the AST parse with 0 parse
+diagnostics over 5060 nodes is the authoritative version.)
+date: 2026-12-25T23:20:03-07:00
+
+== BASE 8f7d9d0f (93b8701a^) ==
+{"line":264,"ctx":"CODE/PROSE-EXPR","mapped":true,"text":"`Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is already on this device.`"}
+{"line":265,"ctx":"CODE/PROSE-EXPR","mapped":true,"text":"`Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is selected but not on this device yet — download it below"}
+{"line":735,"ctx":"ATTR:key","mapped":false,"text":"{m.id}"}
+{"line":735,"ctx":"ATTR:value","mapped":false,"text":"{m.id}"}
+{"line":736,"ctx":"JSX-CHILD","mapped":false,"text":"{m.id}"}
+{"line":797,"ctx":"ATTR:key","mapped":false,"text":"{m.id}"}
+{"line":797,"ctx":"ATTR:value","mapped":false,"text":"{m.id}"}
+{"line":798,"ctx":"JSX-CHILD","mapped":true,"text":"{SPEECH_MODEL_LABELS[m.id] ?? m.id}"}
+{"line":830,"ctx":"ATTR:key","mapped":false,"text":"{m.id}"}
+{"line":831,"ctx":"JSX-CHILD","mapped":true,"text":"{SPEECH_MODEL_LABELS[m.id] ?? m.id}"}
+{"line":834,"ctx":"JSX-CHILD","mapped":false,"text":"{p.deviceTier?.recommended_model === m.id ? ( <span className=\"badge\">recommended for this device</span> ) : null}"}
+{"line":841,"ctx":"ATTR:onClick","mapped":false,"text":"{() => p.onDeleteModel(m.id)}"}
+{"line":842,"ctx":"ATTR:aria-label","mapped":true,"text":"`Remove ${SPEECH_MODEL_LABELS[m.id] ?? m.id}`"}
+{"line":856,"ctx":"ATTR:onClick","mapped":false,"text":"{() => p.onInstallModel(m.id)}"}
+{"line":857,"ctx":"ATTR:aria-label","mapped":true,"text":"`Download ${SPEECH_MODEL_LABELS[m.id] ?? m.id}, about ${megabytes(m.size_bytes)} megabytes`"}
+ALL-INNERMOST-COUNT 15
+
+== TIP ec30594b ==
+{"line":264,"ctx":"CODE/PROSE-EXPR","mapped":true,"text":"`Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is already on this device.`"}
+{"line":265,"ctx":"CODE/PROSE-EXPR","mapped":true,"text":"`Speech model: ${SPEECH_MODEL_LABELS[chosen.id] ?? chosen.id} is selected but not on this device yet — download it below"}
+{"line":735,"ctx":"ATTR:key","mapped":false,"text":"{m.id}"}
+{"line":735,"ctx":"ATTR:value","mapped":false,"text":"{m.id}"}
+{"line":736,"ctx":"JSX-CHILD","mapped":true,"text":"{SPEECH_MODEL_LABELS[m.id] ?? m.id}"}
+{"line":797,"ctx":"ATTR:key","mapped":false,"text":"{m.id}"}
+{"line":797,"ctx":"ATTR:value","mapped":false,"text":"{m.id}"}
+{"line":798,"ctx":"JSX-CHILD","mapped":true,"text":"{SPEECH_MODEL_LABELS[m.id] ?? m.id}"}
+{"line":830,"ctx":"ATTR:key","mapped":false,"text":"{m.id}"}
+{"line":831,"ctx":"JSX-CHILD","mapped":true,"text":"{SPEECH_MODEL_LABELS[m.id] ?? m.id}"}
+{"line":834,"ctx":"JSX-CHILD","mapped":false,"text":"{p.deviceTier?.recommended_model === m.id ? ( <span className=\"badge\">recommended for this device</span> ) : null}"}
+{"line":841,"ctx":"ATTR:onClick","mapped":false,"text":"{() => p.onDeleteModel(m.id)}"}
+{"line":842,"ctx":"ATTR:aria-label","mapped":true,"text":"`Remove ${SPEECH_MODEL_LABELS[m.id] ?? m.id}`"}
+{"line":856,"ctx":"ATTR:onClick","mapped":false,"text":"{() => p.onInstallModel(m.id)}"}
+{"line":857,"ctx":"ATTR:aria-label","mapped":true,"text":"`Download ${SPEECH_MODEL_LABELS[m.id] ?? m.id}, about ${megabytes(m.size_bytes)} megabytes`"}
+ALL-INNERMOST-COUNT 15
+
+== adjudication ==
+base unmapped learner-visible sites (JSX-CHILD/aria/prose): 1 -> L736 (DEFECT-1). tip: 0.
+mapped learner-visible lines: base 6 (L264,265 readiness-branch[1 site, 2 lines] + L798,831 option/row + L842,857 aria) -> tip 7 (+L736).
+plumbing raw-id sites L735/797 (key+value) + L830 (key) and comparison/callback sites L834/841/856: line-for-line identical base->tip.
+?? polarity: all 7 tip mapped expressions carry the '<map>[key] ?? <raw>' fallback shape (visible above) - raw id reachable only on map miss (unknown ids).
+
+== settings.tsx base->tip byte diff (sibling non-regression) ==
+ apps/desktop/src/settings.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+@@ -736 +736 @@ export function Settings(p: SettingsProps) {
+-                {m.id} — v{m.version}, {m.license_code}
++                {SPEECH_MODEL_LABELS[m.id] ?? m.id} — v{m.version}, {m.license_code}
+
+== A2 map-key coverage vs shipped catalog ==
+const SPEECH_MODEL_LABELS: Record<string, string> = {
+  "org.openlanguage.speech.whisper-ggml-tiny": "Whisper Tiny — smallest, lightest",
+  "org.openlanguage.speech.whisper-ggml-base": "Whisper Base — larger download and memory",
+  "org.openlanguage.speech.whisper-ggml-small": "Whisper Small — largest download and memory",
+  "org.openlanguage.speech.sherpa-whisper-tiny": "Whisper Tiny (sherpa-onnx) — smallest, lightest",
+};
+
+apps/desktop/src/journeys/free-speaking.journey.tsx:87:    engine.speechModel = "org.openlanguage.speech.whisper-ggml-tiny";
+apps/desktop/src/journeys/harness.tsx:1241:      id: "org.openlanguage.speech.whisper-ggml-tiny",
+apps/desktop/src-tauri/src/lib.rs:3754:            default_model: "org.openlanguage.speech.whisper-ggml-tiny".into(),
+apps/desktop/src-tauri/src/lib.rs:8653:        "org.openlanguage.speech.whisper-ggml-tiny"
+apps/desktop/src-tauri/src/lib.rs:12269:            "org.openlanguage.speech.whisper-ggml-tiny",
+apps/desktop/src-tauri/src/lib.rs:12293:            "org.openlanguage.speech.whisper-ggml-tiny",
+apps/desktop/src-tauri/src/lib.rs:12319:            "org.openlanguage.speech.whisper-ggml-tiny",
+apps/desktop/src-tauri/src/lib.rs:12331:            "org.openlanguage.speech.whisper-ggml-tiny",

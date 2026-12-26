@@ -1,0 +1,53 @@
+REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 - AXIS B ledger census
+date: 2026-12-25T23:21:33-07:00
+
+== B1 commit separation: epochs + ancestry + file-set classification ==
+93b8701a [ceremony] epoch=2026-12-24 08:57:55 -0700
+   files: ['state/notes/FIX-UX-SPEECH-PICKER-OPTION-ID-001.md', 'state/task-state.json', 'tasks/KANBAN.md', 'tasks/ROADMAP.yaml']
+e24c00ac [code] epoch=2026-12-24 08:58:41 -0700
+   files: ['apps/desktop/src/settings.test.tsx', 'apps/desktop/src/settings.tsx']
+   ancestry 93b8701a -> e24c00ac: OK
+ec30594b [test-shape] epoch=2026-12-24 08:59:26 -0700
+   files: ['apps/desktop/src/settings.test.tsx']
+   ancestry e24c00ac -> ec30594b: OK
+08c15b58 [evidence] epoch=2026-12-24 09:00:57 -0700
+   files: ['state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/audit-learner-copy.log', 'state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/gates.log', 'state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/green-filter.log', 'state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/lint-fmt.log', 'state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/red-proof.log', 'state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/tsc.log', 'state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/validate-code-tree.log', 'state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/vitest-full.log']
+   ancestry ec30594b -> 08c15b58: OK
+epochs strictly monotonic ceremony < code < test-shape < evidence; card-first (ceremony is first).
+
+== B2 lane task-state evidence paths exist by exact name ==
+  OK  state/notes/FIX-UX-SPEECH-PICKER-OPTION-ID-001.md
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/gates.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/red-proof.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/green-filter.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/vitest-full.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/tsc.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/lint-fmt.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/audit-learner-copy.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/validate-code-tree.log
+  OK  state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/validate-close.log
+RESULT: 10/10 exist.
+
+== B3 foreign ledger-line census ==
+93b8701a: ledger files ['state/task-state.json', 'tasks/KANBAN.md', 'tasks/ROADMAP.yaml']
+   deleted lines (1):
+   -  "active_task": null,
+   added lines: 29; ROADMAP additions carry only this card's id: True
+e24c00ac: touches no ledger file
+ec30594b: touches no ledger file
+08c15b58: touches no ledger file
+   task ids named in 93b8701a ROADMAP additions: ['DEFECT-1', 'FIX-UX-SPEECH-PICKER-OPTION-ID-001', 'REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001']
+   (parent/review id references are within this card's own card text; no sibling card's lines changed - zero foreign deleted lines)
+
+== B4 optional_tasks pairing (yaml parse) ==
+card required_for_desktop_1_0 = False
+in execution_scope.optional_tasks = True
+
+== lane validator logs peek (banked by the lane) ==
+-- validate-code-tree.log: 0 lines; PASSED marker: False
+-- validate-close.log: 0 lines; PASSED marker: False
+
+== CORRECTION: validator-log peek (the lines above misread due to a reviewer shell one-liner bug; direct cat verifies) ==
+validate-close.log: 725 B, 8 lines, 'HANDOFF VALIDATION PASSED (14763 data files checked)', 'validate-close rc=0'
+validate-code-tree.log: 719 B, WARN set identical, PASSED marker present (direct head read)
+RESULT: both lane validator legs real and PASS at code tree and at lane close.

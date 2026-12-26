@@ -1,0 +1,28 @@
+
+== CORRECTION SECTION (appended; harness artifact, NOT a lane failure) ==
+First tsc/vitest legs above died with MODULE_NOT_FOUND: the pnpm cmd-shims at
+apps/desktop/node_modules/.bin/{tsc,vitest} in the MAIN TREE hardcode absolute targets under
+~/.hermes/cache/scratch/lts-ux24/wt/ (a deleted scratch worktree of a 2026-12-25 lane - shim
+poison leaked to shared node_modules). Main-tree probe: 'cd apps/desktop && npx tsc --noEmit'
+reproduces the same MODULE_NOT_FOUND (grep count 2); root node_modules/.bin poison count 0;
+eslint/prettier shims clean (rc=0 above stands). Reviewer workaround: invoke the REAL package
+entry points directly with node. Filed as review OBS (shared-engine hazard for future lanes).
+
+== npx tsc --noEmit (apps/desktop) - direct entry point ==
+tsc rc=0
+
+== npx vitest run (apps/desktop, FULL @ ec30594b) - direct entry point ==
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-speech-picker/wt-tip/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  796 passed (796)
+   Start at  23:16:47
+   Duration  9.52s (tests 45%, transform 26%, environment 17%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 5.27s · 49% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+vitest-full rc=0

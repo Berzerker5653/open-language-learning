@@ -1,0 +1,16 @@
+REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 - AXIS B base vitest, detached worktree @ 8f7d9d0f (independent re-measure of the lane's 91/795 baseline claim; direct entry-point shape per battery-tip-correction.log)
+date: 2026-12-25T23:17:03-07:00
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-speech-picker/wt-base/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  795 passed (795)
+   Start at  23:17:03
+   Duration  9.54s (tests 46%, transform 26%, environment 17%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 4.80s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+vitest-base rc=0

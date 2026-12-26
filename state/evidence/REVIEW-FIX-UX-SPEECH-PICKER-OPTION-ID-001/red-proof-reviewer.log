@@ -1,0 +1,55 @@
+REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001 - AXIS A reviewer red proof (A/B swap at shipped test shape)
+Method DIFFERENT from the lane's in-tree test-first run: detached worktree wt-tip @ ec30594b holds the
+FINAL shipped settings.test.tsx (post test-shape commit ec30594b); settings.tsx is swapped to the
+PRE-FIX bytes from 8f7d9d0f; the swap is byte-verified against git cat-file first. Restoring via
+git checkout re-proves the green arm at the shipped bytes. Lane claim: 1 failed | 26 passed pre-fix, 27/27 post.
+date: 2026-12-25T23:17:22-07:00
+
+== swap-in byte equality: git blob 8f7d9d0f:settings.tsx vs worktree file ==
+swap-in byte-identical to 8f7d9d0f blob
+
+== vitest run src/settings.test.tsx against PRE-FIX settings.tsx (shipped FINAL pin) ==
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-speech-picker/wt-tip/apps/desktop
+
+ ❯ |node| src/settings.test.tsx (27 tests | 1 failed) 75ms
+   ❯ settings (23)
+     × names the active speech model in the picker by its mapped label, never the raw wire id 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/settings.test.tsx > settings > names the active speech model in the picker by its mapped label, never the raw wire id
+AssertionError: expected [ …(2) ] to include 'Whisper Tiny — smallest, lightest — v…'
+ ❯ src/settings.test.tsx:352:19
+    350|     // tokens riding after it in the download-row sibling's reading or…
+    351|     // the installed suffix, unchanged.
+    352|     expect(texts).toContain("Whisper Tiny — smallest, lightest — v1.0.…
+       |                   ^
+    353|     expect(texts.some((t) => t.includes(raw))).toBe(false);
+    354|     // Plumbing unchanged: the id stays selectable through the value a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  23:17:22
+   Duration  272ms (transform 44%, tests 40%, import 16%, worker 1%)
+
+red-swap rc=1
+
+== raw-id visibility in the received option texts (non-vacuity datum) ==
+(grep of the failure output above is banked separately: red-proof-received-grep.log)
+
+== restore shipped bytes, byte-verify, re-run scoped (green arm) ==
+restore byte-identical to ec30594b blob
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-speech-picker/wt-tip/apps/desktop
+
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  23:17:24
+   Duration  258ms (transform 44%, tests 38%, import 17%, worker 1%)
+
+green-restore rc=0
