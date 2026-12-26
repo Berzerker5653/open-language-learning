@@ -1,0 +1,6 @@
+check-node-shims: root=/home/hunter/game-dev/LTS
+check-node-shims: .bin dirs scanned: 38
+check-node-shims: shim entries scanned: 82
+check-node-shims: targets checked: 323
+check-node-shims: problems: 0
+check-node-shims: OK - 82 shim entries in 38 .bin dirs under /home/hunter/game-dev/LTS all resolve inside the root and exist

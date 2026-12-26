@@ -1,0 +1,76 @@
+== FIX-PNPM-BIN-SHIM-POISON-GUARD-001 gates.log ==
+worker run 788 (board t_eb7a8af7), base 20949910, ceremony 03693a02, code 975e2ff4
+date: 2026-12-26 05:48 MST
+
+== S1 STEP-1 LIVE MEASUREMENT (BEFORE guard landed; run from scratch with the same logic) ==
+command: python3 /home/hunter/.hermes/cache/scratch/shim-guard/tools/check-node-shims.py --root /home/hunter/game-dev/LTS --verbose
+exit code: 0
+full per-dir listing banked at step1-livescan-at-base.txt; summary:
+  check-node-shims: root=/home/hunter/game-dev/LTS
+  check-node-shims: .bin dirs scanned: 38
+  check-node-shims: shim entries scanned: 82
+  check-node-shims: targets checked: 323
+  check-node-shims: problems: 0
+  check-node-shims: OK - 82 shim entries in 38 .bin dirs under /home/hunter/game-dev/LTS all resolve inside the root and exist
+
+First scratch scan iteration measured 12 FALSE POISONED lines from the .pnpm store concatenated shape
+("$basedir_abs"/../../../../... - the concatenation slash read as absolute); fixed by normalizing any
+token starting /../ to basedir-relative before the committed run. The live tree carried 0 real poison
+(consistent with the 2026-12-25 reviewer repair), so the card's stop-and-report branch did not fire.
+
+== S2 guard green on live tree via COMMITTED path ==
+command: python3 tools/check-node-shims.py --root .
+exit=0
+  check-node-shims: root=/home/hunter/game-dev/LTS
+  check-node-shims: .bin dirs scanned: 38
+  check-node-shims: shim entries scanned: 82
+  check-node-shims: targets checked: 323
+  check-node-shims: problems: 0
+  check-node-shims: OK - 82 shim entries in 38 .bin dirs under /home/hunter/game-dev/LTS all resolve inside the root and exist
+
+command: .venv/bin/python tools/check-node-shims.py --root .
+exit=0
+  check-node-shims: OK - 82 shim entries in 38 .bin dirs under /home/hunter/game-dev/LTS all resolve inside the root and exist
+
+== S3 hermetic test green under ALL THREE interpreters ==
+(first loop iteration had a harness bug: interpreter paths used inside log
+filenames -> shell redirect died before the test ran; exit=1 lines were the
+redirect, not the test. Corrected verbatim run below; harness fixed with
+sanitized log names.)
+
+== S4 discover lines quoted from BOTH enumerations ==
+scripts/ci.sh:
+  206:"$VENV/bin/python" scripts/test_check_node_shims.py
+.github/workflows/ci.yml (schemas job):
+  444:      - run: python scripts/test_check_node_shims.py
+
+== S5 wiring/static gates ==
+CI step inventory: 28 test files, 37 CI steps, 35 local steps; drift: 0
+check_ci_step_inventory exit=0
+Checking formatting...
+All matched files use Prettier code style!
+prettier exit=0
+validate_handoff exit=0
+  HANDOFF VALIDATION PASSED (14770 data files checked)
+
+== S6 DEFERRED: CI step-table excerpt of the close commit's own run ==
+(fill after the run at the evidence-commit sha completes; never rewrite the sections above)
+command: gh api repos/Berzerker5653/open-language-learning/actions/runs/<run_id>/jobs --jq '.jobs[]|select(.name=="schemas")|.steps[]|"\(.number) \(.status) \(.conclusion // "-") :: \(.name)"'
+cmd: .venv/bin/python scripts/test_check_node_shims.py
+exit=0
+  Ran 6 tests in 0.224s
+  
+  OK
+
+cmd: .venv-py312/bin/python scripts/test_check_node_shims.py
+exit=0
+  Ran 6 tests in 0.135s
+  
+  OK
+
+cmd: python3 scripts/test_check_node_shims.py
+exit=0
+  Ran 6 tests in 0.238s
+  
+  OK
+

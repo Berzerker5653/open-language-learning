@@ -1,0 +1,11 @@
+test_broken_symlink_outside_root_is_named (__main__.CheckNodeShimsTest.test_broken_symlink_outside_root_is_named) ... ok
+test_healthy_tree_exits_zero_with_counts (__main__.CheckNodeShimsTest.test_healthy_tree_exits_zero_with_counts) ... ok
+test_missing_target_inside_root_is_named (__main__.CheckNodeShimsTest.test_missing_target_inside_root_is_named) ... ok
+test_poisoned_absolute_target_outside_root_is_named (__main__.CheckNodeShimsTest.test_poisoned_absolute_target_outside_root_is_named) ... ok
+test_repair_restores_green (__main__.CheckNodeShimsTest.test_repair_restores_green) ... ok
+test_targetless_entry_is_refused_not_skipped (__main__.CheckNodeShimsTest.test_targetless_entry_is_refused_not_skipped) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.135s
+
+OK

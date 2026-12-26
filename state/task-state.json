@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": "FIX-PNPM-BIN-SHIM-POISON-GUARD-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6655,11 +6655,16 @@
       ]
     },
     "FIX-PNPM-BIN-SHIM-POISON-GUARD-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-26",
-      "notes": "OPENED 2026-12-26 worker run (board t_eb7a8af7). Step-1 MEASURED FIRST at base 20949910 BEFORE landing the guard: live node_modules/.bin scan exit 0 - 82 shim entries in 38 dirs, 323 targets checked, 0 poisoned (consistent with the 2026-12-25 reviewer repair); the report-poison-without-deleting branch did not fire. Pitfall banked pre-ship: pnpm 10 cmd-shims attach the relative target TWO ways - quoted and concatenated ($basedir_abs\"/../../../../...); a naive absolute-token scan reads the concatenation slash in and false-POISONs 12 store bins; a token starting /../ is always basedir-relative concatenation.",
-      "evidence": []
+      "notes": "CLOSED 2026-12-26 worker run 788 (board t_eb7a8af7; base 20949910, ceremony 03693a02, code 975e2ff4). Step-1 MEASURED FIRST at base BEFORE landing the guard: live .bin scan exit 0 - 82 shim entries in 38 dirs, 323 targets checked, 0 poisoned (the 2026-12-25 reviewer repair holds); stop-and-report-poison branch did not fire. Landed tools/check-node-shims.py (stdlib-only, never mutates; resolves cmd-shim-target marker + quoted/concatenated relative segments + bare absolutes + symlink link targets; exit 1 names every out-of-root or missing target; refuses silent skips: unreadable entry, targetless entry, symlinked .bin, subdir under .bin) and hermetic scripts/test_check_node_shims.py (tempfile-only synthetic trees: healthy quoted+concatenated+symlink, poisoned absolute OUTSIDE via separate tempdir, missing-target, targetless, repair-to-green; asserts exit code AND offender naming). 6/6 green under .venv/bin/python, CI-pinned .venv-py312/bin/python, and system python3. Wired into BOTH enumerations (scripts/ci.sh:206 + ci.yml:444 schemas job); check_ci_step_inventory 0 drift, prettier 0, validate_handoff 0. Pre-ship pitfall banked in gates.log S1: pnpm 10 shims attach targets quoted AND concatenated; a naive absolute-token scan false-POISONs 12 store bins - token starting /../ is basedir-relative concatenation. DEFERRED: CI step-table excerpt of the close run appended to gates.log S6 when the schemas job at the evidence commit completes (immutable-append rule).",
+      "evidence": [
+        "state/notes/FIX-PNPM-BIN-SHIM-POISON-GUARD-001.md",
+        "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/gates.log",
+        "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/live-scan.txt",
+        "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/step1-livescan-at-base.txt"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
