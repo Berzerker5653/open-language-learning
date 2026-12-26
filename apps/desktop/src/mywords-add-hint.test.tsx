@@ -26,7 +26,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { useState } from "react";
 import { MyWordsPanel, type MineDraft } from "./words";
-import { DAY, emptyMineDraft, mineItemFixture } from "./mine-fixture";
+import { DAY, emptyMineDraft, mineItemFixture, minePanelStubProps } from "./mine-fixture";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -42,11 +42,8 @@ function Host({ initial, kana }: { initial: MineDraft; kana?: boolean }) {
   const [draft, setDraft] = useState(initial);
   return (
     <MyWordsPanel
-      {...{
+      {...minePanelStubProps({
         items: [item({ id: "a", due_at: new Date(Date.now() + 3 * DAY).toISOString() })],
-        review: null,
-        error: null,
-        notice: null,
         draft,
         kanaInput: kana === true,
         onDraftChange: (field: keyof MineDraft, value: string) =>
@@ -55,13 +52,7 @@ function Host({ initial, kana }: { initial: MineDraft; kana?: boolean }) {
           addCalls += 1;
           setDraft(emptyDraft);
         },
-        onRemove: () => undefined,
-        onGrade: () => undefined,
-        onReviewNow: () => undefined,
-        onStartNewReview: () => undefined,
-        onStartReview: () => undefined,
-        onReveal: () => undefined,
-      }}
+      })}
     />
   );
 }

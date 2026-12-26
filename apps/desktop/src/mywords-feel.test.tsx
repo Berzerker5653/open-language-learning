@@ -14,12 +14,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MyWordsPanel, relativeDueLabel, type MyWordsPanelProps } from "./words";
-import { DAY, emptyMineDraft, mineItemFixture } from "./mine-fixture";
+import { MyWordsPanel, relativeDueLabel } from "./words";
+import { DAY, mineItemFixture, minePanelStubProps } from "./mine-fixture";
 
-const panel = (over: Record<string, unknown> = {}) => (
-  <MyWordsPanel {...(panelProps(over) as MyWordsPanelProps)} />
-);
+const panel = (over: Record<string, unknown> = {}) => <MyWordsPanel {...panelProps(over)} />;
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const css = readFileSync(repoRoot + "packages/ui/src/styles.css", "utf8");
@@ -37,29 +35,16 @@ function ruleBody(selector: string): string {
 }
 
 const item = mineItemFixture;
-const draft = emptyMineDraft;
 
 function panelProps(over: Record<string, unknown> = {}) {
-  return {
+  return minePanelStubProps({
     items: [
       item({ id: "a", due_at: new Date(Date.now() + 3 * DAY).toISOString() }),
       item({ id: "b", due_at: new Date(Date.now() + DAY).toISOString() }),
       item({ id: "c", due_at: null }),
     ],
-    review: null,
-    error: null,
-    notice: null,
-    draft,
-    onDraftChange: () => undefined,
-    onAdd: () => undefined,
-    onRemove: () => undefined,
-    onGrade: () => undefined,
-    onReviewNow: () => undefined,
-    onStartNewReview: () => undefined,
-    onStartReview: () => undefined,
-    onReveal: () => undefined,
     ...over,
-  };
+  });
 }
 
 describe("relativeDueLabel (friendly dates replace the ISO slice)", () => {

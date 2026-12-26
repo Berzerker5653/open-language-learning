@@ -9,36 +9,23 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MyWordsPanel, type MyWordsPanelProps } from "./words";
-import { DAY, emptyMineDraft, mineItemFixture } from "./mine-fixture";
+import { MyWordsPanel } from "./words";
+import { DAY, mineItemFixture, minePanelStubProps } from "./mine-fixture";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
 const item = mineItemFixture;
-const draft = emptyMineDraft;
 
 const panel = (over: Record<string, unknown> = {}) => (
   <MyWordsPanel
-    {...({
+    {...minePanelStubProps({
       items: [
         item({ id: "a", due_at: new Date(Date.now() + 3 * DAY).toISOString() }),
         item({ id: "b", due_at: new Date(Date.now() + DAY).toISOString() }),
         item({ id: "c", due_at: null }),
       ],
-      review: null,
-      error: null,
-      notice: null,
-      draft,
-      onDraftChange: () => undefined,
-      onAdd: () => undefined,
-      onRemove: () => undefined,
-      onGrade: () => undefined,
-      onReviewNow: () => undefined,
-      onStartNewReview: () => undefined,
-      onStartReview: () => undefined,
-      onReveal: () => undefined,
       ...over,
-    } as MyWordsPanelProps)}
+    })}
   />
 );
 

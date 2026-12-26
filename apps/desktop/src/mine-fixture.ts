@@ -7,13 +7,42 @@
 // mywords-add-hint.test.tsx sitting #2 on the hot-file ranking). One shared
 // default now lives here; the tests alias the local names and spread their
 // own overrides. Same shape as path-node-fixture.ts (ARCH-HOTSPOT-2026-12-03).
-import type { MineDraft, MineItem } from "./words";
+import type { MineDraft, MineItem, MyWordsPanelProps } from "./words";
 
 /// One day in milliseconds, as the due-date math in the My Words suite spells it.
 export const DAY = 86_400_000;
 
 /// The add form before the learner has typed anything — the draft App wires.
 export const emptyMineDraft: MineDraft = { surface: "", reading: "", gloss: "", source: "" };
+
+/// The panel's default test props: the null review/error/notice trio, the
+/// empty draft and the eight no-op handlers. Each mywords test file used to
+/// hand-build this stub (ARCH-HOTSPOT-2026-12-26: 12 normalized-identical
+/// lines in 4 declaring files); each test keeps only the items array and the
+/// pins under test, which ride in via `over` and WIN — the spread order
+/// mirrors every base wrapper's. The cast is the base undo panel's own escape
+/// hatch: `over` is an untyped bag and `items` is required, so the completed
+/// props object is asserted once here instead of once per call site. The
+/// `items: []` anchor makes that cast legal (TS 2352 refuses a literal missing
+/// a required property); every call site overrides items in its own spread,
+/// so the empty default is never observable in any test.
+export const minePanelStubProps = (over: Record<string, unknown> = {}): MyWordsPanelProps =>
+  ({
+    items: [] as MyWordsPanelProps["items"],
+    review: null,
+    error: null,
+    notice: null,
+    draft: emptyMineDraft,
+    onDraftChange: () => undefined,
+    onAdd: () => undefined,
+    onRemove: () => undefined,
+    onGrade: () => undefined,
+    onReviewNow: () => undefined,
+    onStartNewReview: () => undefined,
+    onStartReview: () => undefined,
+    onReveal: () => undefined,
+    ...over,
+  }) as MyWordsPanelProps;
 
 /// A mined word with every field defaulted; call sites pass `id`, `due_at`
 /// and whatever state the pin under test needs.
