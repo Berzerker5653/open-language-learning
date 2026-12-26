@@ -7364,6 +7364,26 @@ tasks:
   - "battery claims re-run claim-for-claim in a detached worktree at the shipped tree with full un-piped logs to this card's evidence dir - pnpm install --frozen-lockfile, tsc, full vitest reconciled against the 91 files / 795 tests base-to-after identity claim, eslint --max-warnings 0, prettier, audit_learner_copy, pnpm audit, cargo audit"
   - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
   required_for_desktop_1_0: false
+- id: REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001
+  milestone: M8
+  priority: P1
+  title: "Two-axis Pocock review pairing of FIX-UX-SPEECH-PICKER-OPTION-ID-001 (global speech-model picker mapped-label lane, code e24c00ac + test-shape ec30594b) - discharge the next standing review-debt item"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001.md
+  - state/notes/FIX-UX-SPEECH-PICKER-OPTION-ID-001.md
+  - state/evidence/FIX-UX-SPEECH-PICKER-OPTION-ID-001/gates.log
+  - apps/desktop/src/settings.tsx
+  - apps/desktop/src/settings.test.tsx
+  acceptance:
+  - "AXIS A - the settings.tsx interpolation census is re-derived at base 8f7d9d0f and tip ec30594b by a brace-matched static interpolation scanner (different method than the lane's option-text grep and version-token count): every interpolation touching m.id or SPEECH_MODEL_LABELS classified TEXT-MAPPED / TEXT-RAW / ATTRIBUTE-PLUMBING / COMPARISON, base shows exactly 1 TEXT-RAW (the select option), tip zero, TEXT-MAPPED 5 to 6, plumbing invariant, and the settings.tsx base-to-tip byte diff is exactly one hunk one line so all five siblings are byte-identical"
+  - "the ?? fallback polarity is adjudicated at every mapped site (raw id reachable only for unknown ids), map keys cover the shipped catalog, and option VALUES still carry the raw id in code and in the pin"
+  - "the pin is scoped to the select's own option text, not page innerText (regex scoping proven against the select-id census), and non-vacuous - the lane red proof re-run with the FINAL shipped test shape against pre-fix bytes: exactly 1 failed 26 passed with the raw id visible in the received option texts, 27/27 at the shipped tree"
+  - "zero out-of-scope additions across e24c00ac and ec30594b, the diff is exactly the DEFECT-1 contract, and the test-shape follow-up keeps all four assertion arms with byte-equal literals (unchanged in strength)"
+  - "AXIS B - commit separation ceremony < code < test-shape < evidence with card-first monotonic epochs, all 10 lane evidence paths exist by exact name, zero foreign ledger lines in the lane commits, optional_tasks pairing present"
+  - "battery claims re-run claim-for-claim in a detached worktree at the shipped tree with full un-piped logs into this card's evidence dir - tsc 0, full vitest 91 files/796 tests against an independently re-measured base 91/795, eslint --max-warnings 0 on the claim paths, prettier 0, audit_learner_copy 0 findings; validate_handoff --require-explicit-ledger-records green at close"
+  - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -7763,4 +7783,5 @@ execution_scope:
   - FIX-TEST-TREEWALK-DEDUPE-001
   - FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
   - REVIEW-FIX-CI-LEG-RED-A35A50A1-001
+  - REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001
   public_publication_authorized: false

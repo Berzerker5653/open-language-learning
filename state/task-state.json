@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-25",
-  "active_task": null,
+  "active_task": "REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6589,6 +6589,15 @@
         "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/a5-ghsa.log",
         "state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/b-census.log",
         "state/notes/REVIEW-FIX-CI-LEG-RED-A35A50A1-001.md"
+      ]
+    },
+    "REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-25",
+      "notes": "opened 2026-12-25 (board t_9a0287aa), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-UX-SPEECH-PICKER-OPTION-ID-001 (lane board t_db0095c3, working base 8f7d9d0f; ceremony 93b8701a, code e24c00ac (settings.tsx one-line SPEECH_MODEL_LABELS map + scoped settings.test.tsx option-text pin), test-shape follow-up ec30594b (tsc-strict capture extraction, assertions unchanged), evidence 08c15b58). DEFECT-1 of review REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001 (t_69b17934): the global #speech-model select rendered the raw wire id as option TEXT. Next standing review-debt item per tasks/KANBAN.md newest closed review rows. Card body said NO ROADMAP entry; unsatisfiable with the validator's unknown-task + active_task rules and contradicted by every precedent review lane (last review banked this as OBS-5), so the ROADMAP entry + optional_tasks pairing ships with the precedent (disclosed in state/notes/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001.md). AXIS A re-derives the interpolation census with a brace-matched scanner (lane used option-text greps) + red-proof A/B swap at the FINAL shipped test shape; AXIS B re-runs the battery claim-for-claim at shipped tree ec30594b in a detached worktree (tsc, full vitest 91/796 vs independently re-measured base 91/795, eslint, prettier, audit_learner_copy) + ledger censuses + validator at close. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001.md"
       ]
     }
   },
