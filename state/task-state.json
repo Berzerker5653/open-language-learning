@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": null,
+  "active_task": "ARCH-HOTSPOT-2026-12-26",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6632,6 +6632,15 @@
         "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/rev-mic-skip-nonvacuity-probe.tsx",
         "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-validator-pre-ceremony.log",
         "state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/b-validator-at-close.log"
+      ]
+    },
+    "ARCH-HOTSPOT-2026-12-26": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-26",
+      "notes": "OPEN 2026-12-26 worker run (board t_ad764afe, base 075c7388). Duplication/entanglement scan of the 14-day hot files; card-first ceremony this commit. Measurements banked before any edit: guard census sha-identical to 12-25 bank (8c68990a..., TOTAL 29, 24/3/1/1) so LEAVE-IT stands not re-opened; committed 12-23 dup_probe verbatim: import graph 0 pairs/0 SCCs, App.tsx destructure regions = adjudicated APP-SPLIT-003 residuals not re-litigated. Chosen hotspot: MyWordsPanel base-props stub (3 nulls + draft + 8 no-op handlers), 12-line core normalized-identical (stripped sha d0c4a6ac6220bbbd) declared in exactly 4 mywords test files (census 4 hits tree-wide); fold into mine-fixture.ts per transform set T1-T5 declared up front in state/notes/ARCH-HOTSPOT-2026-12-26.md.",
+      "evidence": [
+        "state/notes/ARCH-HOTSPOT-2026-12-26.md"
       ]
     }
   },

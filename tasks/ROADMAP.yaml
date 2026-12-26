@@ -6694,6 +6694,24 @@ tasks:
   - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with IDENTICAL before/after counts, eslint --max-warnings 0 and prettier --check on the three touched files; validate_handoff green"
   - "the childNodes/collectButtons helper pair stays banked unfixed with its re-measurement for a future measured FIX card"
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-12-26
+  milestone: M11
+  priority: P3
+  title: "architecture hygiene scan of the 14-day hot files - the MyWordsPanel base-props stub family across four mywords test files is the chosen duplication hotspot and gets the measured fold into mine-fixture.ts (planner step 4c)"
+  dependencies: []
+  read_first:
+  - state/notes/ARCH-HOTSPOT-2026-12-26.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-23/gates.log
+  acceptance:
+  - "the 14-day churn ranking is re-run at the worker base and banked in state/evidence/ARCH-HOTSPOT-2026-12-26/churn-scan.txt, closed-ladder files (App.tsx, lib.rs, the split wiring/slice modules) skipped by lane ownership and not re-litigated"
+  - "the nullable-invoke guard census is re-measured FIRST with the 2026-12-21 classifier verbatim and banked in state/evidence/ARCH-HOTSPOT-2026-12-26/guard-shapes.txt; the sha-identical result leaves the 12-21 LEAVE-IT adjudication untouched and not re-opened"
+  - "the committed 12-23 dup probe is re-run verbatim at tip and banked in state/evidence/ARCH-HOTSPOT-2026-12-26/dup-probe-tip.txt; the import graph shows zero mutual pairs and zero SCCs, the three banked residuals are folded and not re-filed, and the App.tsx destructure regions are named as adjudicated closed-ladder residuals"
+  - "the chosen hotspot is the MyWordsPanel base-props stub (review/error/notice nulls plus draft plus the eight no-op handlers) declared in exactly four mywords test files tree-wide; its per-file spans, normalized identity and declaring-file census are banked in state/evidence/ARCH-HOTSPOT-2026-12-26/sites.txt before any edit"
+  - "the shared stub moves into apps/desktop/src/mine-fixture.ts as an exported builder with the transform set declared exhaustively up front in the notes contract (indent-normalized verbatim core move, per-file wrapper collapse, the mechanically-forced cast relocation); zero behavior change and zero test-assertion edits"
+  - "a committed proof script verify_mine_panel_fold.py shows every base core line surviving in the tip fixture default block modulo strip, the single tip declaration tree-wide, intact per-file items and override content and usage sites; its output is banked and a negative control reddens it in a scratch worktree"
+  - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with IDENTICAL before/after counts against an independent base re-measure, eslint --max-warnings 0 and prettier --check on the touched files; validate_handoff green"
+  - "any further candidate family survives as a dated banked note in gates.log for a later pass; the card ships at most one fold"
+  required_for_desktop_1_0: false
 - id: REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   milestone: M11
   priority: P3
@@ -7409,6 +7427,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - ARCH-HOTSPOT-2026-12-26
   - REVIEW-FIX-UX-KANJI-PHANTOM-READY-001
   - FIX-UX-SPEECH-PICKER-OPTION-ID-001
   - REVIEW-UX-WIREID-SPEECH-MODEL-PROSE-001

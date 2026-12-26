@@ -1,0 +1,340 @@
+files scanned: 167
+=== TOP near-duplicate regions (>= 8 shared normalized lines) ===
+
+### 34 lines  apps/desktop/src/app/settings-slice.ts:271  <->  apps/desktop/src/App.tsx:612
+    budget,
+    micDevice,
+    micDevices,
+    playbackDevice,
+    playbackOutputs,
+    canRouteOutput,
+    romajiMode,
+    kanaKeyboard,
+    explainSettings,
+    settingsExportPath,
+    settingsError,
+    settingsLoading,
+    setMicDevice,
+    setPlaybackDevice,
+    ... (20 more lines)
+
+### 29 lines  apps/desktop/src/app/capture-wiring.ts:96  <->  apps/desktop/src/App.tsx:1871
+    inv,
+    profileId,
+    selectedPack,
+    route,
+    step,
+    installed,
+    pronDemo,
+    micEnabled,
+    micDevice,
+    playbackDevice,
+    dictTarget,
+    dictOffset,
+    freeOffset,
+    freePrompt,
+    ... (15 more lines)
+
+### 26 lines  apps/desktop/src/app/onboarding-slice.ts:509  <->  apps/desktop/src/App.tsx:968
+    profileName,
+    micChosen,
+    speechModels,
+    installingSpeechModel,
+    speechModel,
+    speechPref,
+    catalogBusy,
+    deviceTier,
+    speechComponents,
+    speechInstalling,
+    setProfileName,
+    installSpeechModel,
+    deleteSpeechModel,
+    refreshSpeech,
+    ... (12 more lines)
+
+### 18 lines  apps/desktop/src/mywords-undo.test.tsx:20  <->  apps/desktop/src/mywords-feel.test.tsx:39
+    items: [
+    item({ id: "a", due_at: new Date(Date.now() + 3 * DAY).toISOString() }),
+    item({ id: "b", due_at: new Date(Date.now() + DAY).toISOString() }),
+    item({ id: "c", due_at: null }),
+    ],
+    review: null,
+    error: null,
+    notice: null,
+    draft,
+    onDraftChange: () => undefined,
+    onAdd: () => undefined,
+    onRemove: () => undefined,
+    onGrade: () => undefined,
+    onReviewNow: () => undefined,
+    ... (4 more lines)
+
+### 18 lines  apps/desktop/src/app/onboarding-slice.ts:80  <->  apps/desktop/src/App.tsx:995
+    profileId,
+    selectedPack,
+    setStep,
+    setProfiles,
+    setOnboardError,
+    setProfileId,
+    setDisplayName,
+    setInstalled,
+    setPacks,
+    setSelectedPack,
+    setInstallingPack,
+    setEngineProgress,
+    setLangError,
+    setNextGoal,
+    ... (4 more lines)
+
+### 15 lines  apps/desktop/src/journeys/ru-modality.journey.tsx:22  <->  apps/desktop/src/journeys/upperband-sequence.journey.tsx:29
+    */
+    import { afterEach, describe, expect, it } from "vitest";
+    import { RUNNER_LABEL } from "../lesson";
+    import {
+    RU,
+    LearnerEngine,
+    continueSession,
+    expectGuidedSpeakingCard,
+    expectRecordedDictationCheck,
+    expectSpeakingAbstention,
+    grantMicrophone,
+    mountApp,
+    trackAudioPlayback,
+    type Mounted,
+    ... (1 more lines)
+
+### 14 lines  apps/desktop/src/app/free-writing-slice.ts:135  <->  apps/desktop/src/App.tsx:900
+    fwPrompt,
+    fwPromptError,
+    fwText,
+    fwResult,
+    fwSubmitting,
+    fwCheckError,
+    fwJournal,
+    fwJournalError,
+    fwMeters,
+    setFwText,
+    setFwMeters,
+    openFreeWriting,
+    newWritingPrompt,
+    submitFreeWriting,
+
+### 13 lines  apps/desktop/src/mywords-undo.test.tsx:25  <->  apps/desktop/src/mywords-add-compact.test.tsx:30
+    review: null,
+    error: null,
+    notice: null,
+    draft,
+    onDraftChange: () => undefined,
+    onAdd: () => undefined,
+    onRemove: () => undefined,
+    onGrade: () => undefined,
+    onReviewNow: () => undefined,
+    onStartNewReview: () => undefined,
+    onStartReview: () => undefined,
+    onReveal: () => undefined,
+    ...over,
+
+### 13 lines  apps/desktop/src/mywords-add-compact.test.tsx:30  <->  apps/desktop/src/mywords-feel.test.tsx:44
+    review: null,
+    error: null,
+    notice: null,
+    draft,
+    onDraftChange: () => undefined,
+    onAdd: () => undefined,
+    onRemove: () => undefined,
+    onGrade: () => undefined,
+    onReviewNow: () => undefined,
+    onStartNewReview: () => undefined,
+    onStartReview: () => undefined,
+    onReveal: () => undefined,
+    ...over,
+
+### 13 lines  apps/desktop/src/app/onboarding-slice.ts:93  <->  apps/desktop/src/App.tsx:1008
+    setNextGoal,
+    setFirstRunSteps,
+    setPathNodes,
+    setNextOffer,
+    setEnvironments,
+    setDisplay,
+    setPacksPending,
+    applyPlan,
+    loadProfilePrefs,
+    refreshMine,
+    refreshLanguages,
+    refreshInstalled,
+    markSettingsSaved,
+
+### 12 lines  apps/desktop/src/scenario.test.tsx:67  <->  apps/desktop/src/a11y.test.tsx:77
+    lastStep: null,
+    outcome: null,
+    error: null,
+    onStart: () => {},
+    onAttempt: () => {},
+    onSupport: () => {},
+    onRecovery: () => {},
+    onTransfer: () => {},
+    onTransferAnswer: () => {},
+    onFinish: () => {},
+    onBack: () => {},
+    };
+
+### 10 lines  apps/desktop/src/reading.test.tsx:149  <->  apps/desktop/src/journeys/harness.tsx:1976
+    lemma: null,
+    surface: null,
+    reading: null,
+    gloss: null,
+    status: null,
+    in_pack: false,
+    aux_word: null,
+    aux_gloss: null,
+    aux_pos: null,
+    aux_source: null,
+
+### 10 lines  apps/desktop/src/history-screens.tsx:97  <->  apps/desktop/src/mobile-screens.tsx:229
+    (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = {
+    invoke: (cmd: string, args?: Record<string, unknown>) => engine.run(cmd, args ?? {}),
+    transformCallback: (callback: (value: unknown) => void, once?: boolean) =>
+    engine.addCallback(callback, once),
+    };
+    (window as unknown as Record<string, unknown>).__TAURI_EVENT_PLUGIN_INTERNALS__ = {
+    unregisterListener: (event: string, eventId: number) =>
+    engine.unregisterListener(event, eventId),
+    };
+    createRoot(host).render(<App />);
+
+### 10 lines  apps/desktop/src/empty-state.tsx:20  <->  apps/desktop/src/onboarding.tsx:384
+    <circle
+    cx="16"
+    cy="16"
+    r="11"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeDasharray="3 4"
+    strokeLinecap="round"
+    />
+
+### 10 lines  apps/desktop/src/app/settings-slice.ts:50  <->  apps/desktop/src/App.tsx:647
+    profileId,
+    packSwitchGen,
+    applyPlan,
+    primeSettingsReads,
+    setRoute,
+    display,
+    setDisplay,
+    setMicEnabled,
+    setSettingsDeleteArmed,
+    markSettingsSaved,
+
+### 10 lines  apps/desktop/src/app/progress-writing-wiring.ts:123  <->  apps/desktop/src/App.tsx:932
+    setWritingDraft,
+    setWritingError,
+    setWritingExpected,
+    setWritingGraded,
+    setWritingHintKind,
+    setWritingLoaded,
+    setWritingOffer,
+    setWritingScaffold,
+    setWritingTask,
+    setWritingUsedHint,
+
+### 10 lines  apps/desktop/src/app/progress-writing-wiring.ts:70  <->  apps/desktop/src/App.tsx:921
+    inv,
+    profileId,
+    setFwMeters,
+    setGoals,
+    setLearningFacts,
+    setMemoryStats,
+    setProgress,
+    setProgressError,
+    setProgressLoading,
+    setRoute,
+
+### 10 lines  apps/desktop/src/app/placement-wiring.ts:65  <->  apps/desktop/src/App.tsx:529
+    setPlacementCoverage,
+    setPlacementError,
+    setPlacementFinished,
+    setPlacementGraded,
+    setPlacementHits,
+    setPlacementIdx,
+    setPlacementItems,
+    setPlacementLoading,
+    setPlacementTask,
+    setRoute,
+
+### 9 lines  apps/desktop/src/settings-test-fixture.ts:32  <->  apps/desktop/src/settings.test.tsx:336
+    speechModels: [
+    {
+    id: "org.openlanguage.speech.whisper-ggml-tiny",
+    version: "1.0.0",
+    license_code: "MIT",
+    installed: false,
+    installable: true,
+    size_bytes: 77691713,
+    },
+
+### 9 lines  apps/desktop/src/hub.test.tsx:64  <->  apps/desktop/src/home.test.tsx:365
+    />,
+    );
+    expect(html).toContain("Japanese");
+    expect(html).toContain("version 0.4.0 is on this device.");
+    expect(html).toContain("The pack catalogue lists version 0.4.1.");
+    expect(html).toContain("Review pack updates");
+    // The app may be packaged against a newer pack than the catalogue
+    // lists, so the copy names both versions and claims no ordering.
+    expect(html).not.toMatch(/newer|latest|out of date|up to date/i);
+
+### 9 lines  apps/desktop/src/app/capture-wiring.ts:58  <->  apps/desktop/src/journeys/harness.tsx:410
+    short_unit: string;
+    long_unit: string;
+    short_text: string;
+    long_text: string;
+    contrast_id: string;
+    feature_id: string;
+    description: string;
+    measure: string | null;
+    } | null;
+
+### 8 lines  apps/desktop/src/writing.test.tsx:128  <->  apps/desktop/src/dictation.test.tsx:147
+    const OFFER = {
+    ledger_id: "err-1",
+    expected: "книги",
+    produced: "книгу",
+    lemma: "книга",
+    error_class: "case" as const,
+    context_sentence_id: "ru.sentence.p1",
+    };
+
+### 8 lines  apps/desktop/src/writing.test.tsx:10  <->  apps/desktop/src/a11y.test.tsx:314
+    draft=""
+    graded={false}
+    correct={false}
+    onDraft={() => {}}
+    onSubmit={() => {}}
+    onHint={() => {}}
+    />,
+    );
+
+### 8 lines  apps/desktop/src/lesson.test.tsx:129  <->  apps/desktop/src/journeys/harness.tsx:788
+    },
+    {
+    activity_id: "ru.activity.b2.u818-speak",
+    activity_type: "retrieval",
+    stage_kind: "independent",
+    runner: "guided-speaking",
+    modality: "speaking",
+    support_level: 0,
+
+### 8 lines  apps/desktop/src/lesson.test.tsx:120  <->  apps/desktop/src/journeys/harness.tsx:774
+    },
+    {
+    activity_id: "ru.activity.b2.u818-listen",
+    activity_type: "listen-and-choose",
+    stage_kind: "scaffolded",
+    runner: "comprehension-listening",
+    modality: "listening",
+    support_level: 1,
+
+=== import graph ===
+mutual-import pairs: 0
+SCCs of size >= 2: 0

@@ -1,0 +1,17 @@
+DECLARING-FILE CENSUS tree-wide (git grep -l 'onStartNewReview: () => undefined' apps/ packages/ data-server/):
+  apps/desktop/src/mywords-add-compact.test.tsx
+  apps/desktop/src/mywords-add-hint.test.tsx
+  apps/desktop/src/mywords-feel.test.tsx
+  apps/desktop/src/mywords-undo.test.tsx
+
+apps/desktop/src/mywords-undo.test.tsx:28-39  12 lines, 353 raw chars
+  raw sha256   = 109566163feda41c
+  stripped sha = d0c4a6ac6220bbbd
+apps/desktop/src/mywords-feel.test.tsx:49-60  12 lines, 329 raw chars
+  raw sha256   = 0672cf308dcbd78c
+  stripped sha = d0c4a6ac6220bbbd
+apps/desktop/src/mywords-add-compact.test.tsx:33-44  12 lines, 353 raw chars
+  raw sha256   = 109566163feda41c
+  stripped sha = d0c4a6ac6220bbbd
+apps/desktop/src/mywords-add-hint.test.tsx:47-63  17 lines (superset block; shared subset = 3 nulls + 6 noop handlers, draft/kanaInput/onDraftChange/onAdd are local overrides)
+  shared-subset 9 lines, stripped sha = f8d62fc359588569
