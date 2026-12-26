@@ -7437,11 +7437,33 @@ tasks:
   - "both python-leg enumerations carry one discover line for the test each - scripts/ci.sh and the ci.yml schemas job - with scripts/check_ci_step_inventory.py staying green"
   - "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/gates.log banks the live scan, the quoted discover lines, and the CI step-table excerpt of the close commit's own run showing the new step executed green"
   required_for_desktop_1_0: false
+- id: REVIEW-ARCH-HOTSPOT-2026-12-24
+  milestone: M12
+  priority: P1
+  title: "Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-24 (import-cycle disentangle fold, code faa2950e) - discharge the head of the standing review-debt queue"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md
+  - state/notes/ARCH-HOTSPOT-2026-12-24.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-24/gates.log
+  - apps/desktop/src/modality-labels.ts
+  - apps/desktop/src/home.tsx
+  - apps/desktop/src/goal-map.tsx
+  acceptance:
+  - "AXIS A - the import-graph claim is independently re-derived with a method DIFFERENT from the lane's verify_disentangle.py and dup_probe.py: a reviewer scanner over all tracked .ts/.tsx modules read from git objects at base 93a4abb6 and tip faa2950e (clause regex over import/export-from/bare/dynamic imports, extension AND index resolution, Kosaraju SCC over the graph and its reverse), base shows exactly one SCC {goal-map, home, path-view} and exactly one mutual pair, tip shows zero mutual pairs and zero SCCs of size >= 2"
+  - "the pure move is proven - the 41-line closure (RUNNABLE_MODALITIES + MODALITY_LABELS + modalityLabel) of base home.tsx is byte-identical (sha256 of the two extracted blocks) inside modality-labels.ts, home.tsx at tip keeps exactly one compat re-export line with zero other residuals, and per-path git diff base..tip shows App.tsx and app/home-wiring.ts byte-unchanged"
+  - "the measured deviation premise is re-counted at base - RUNNABLE_MODALITIES is spread by MODALITY_LABELS and consumed outside home.tsx (enumerated file:line sites) while home.tsx itself uses modalityLabel, so a goal-map host would keep or re-create a cycle and the 12-23 census missed home's own uses"
+  - "guard re-measure - the committed classify_guard_shapes.py re-run at faa2950e reproduces TOTAL 29 with shape census 24-3-1-1 identical to the 12-21 bank (line-number-only drift acceptable); shape drift flips the LEAVE-IT adjudication into a defect"
+  - "one-fold ceiling - faa2950e touches exactly the three named files and the WRITE_COMMANDS journeys pair and the tree-walk helper pair are still present unfixed at tip"
+  - "AXIS B - commit separation ceremony 1127332f < code faa2950e < ledger f4b4e848 with the board-card epoch preceding the ceremony, every evidence path in the lane's task-state record exists by exact name, zero foreign ledger lines across the three lane commits, optional_tasks pairing present, validate_handoff --require-explicit-ledger-records green at f4b4e848"
+  - "battery claims re-run claim-for-claim at tip in a scratch worktree with full un-piped logs into this card's evidence dir - tsc 0, full vitest 91 files/795 tests against an independently re-measured base at 93a4abb6 (expect identical 91/795), eslint --max-warnings 0, prettier; the ledger closes - verdicts banked under state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-ARCH-HOTSPOT-2026-12-24
   - FIX-PNPM-BIN-SHIM-POISON-GUARD-001
   - ARCH-HOTSPOT-2026-12-26
   - REVIEW-FIX-UX-KANJI-PHANTOM-READY-001

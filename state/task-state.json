@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": null,
+  "active_task": "REVIEW-ARCH-HOTSPOT-2026-12-24",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6664,6 +6664,15 @@
         "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/gates.log",
         "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/live-scan.txt",
         "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/step1-livescan-at-base.txt"
+      ]
+    },
+    "REVIEW-ARCH-HOTSPOT-2026-12-24": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-26",
+      "notes": "opened 2026-12-26 (board t_e6d44f51), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-24 (lane board t_0c2ff9e5, CLOSED 2026-12-24; base 93a4abb6, ceremony 1127332f, code faa2950e three-file disentangle, evidence dir state/evidence/ARCH-HOTSPOT-2026-12-24/, ledger close f4b4e848). HEAD of the standing review-debt queue per tasks/KANBAN.md newest closed review rows. The retired NO-ROADMAP clause is unsatisfiable with the validator (three predecessor reviews banked it), so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md. AXIS A re-derives the import-graph SCC claim with a reviewer scanner over tracked .ts/.tsx from git objects + Kosaraju SCC (lane used working-tree Tarjan), proves the 41-line pure move by sha256 block equality + per-path diffs, re-counts the RUNNABLE_MODALITIES consumers behind the banked deviation, re-runs the committed guard classifier at faa2950e vs the 12-21 bank, and censuses the one-fold ceiling. AXIS B re-runs the FE battery claim-for-claim at faa2950e in a scratch worktree (tsc, full vitest 91/795 vs independently re-measured base 93a4abb6, eslint --max-warnings 0, prettier) + epochs, evidence-path existence, foreign-line census, pairing, validate_handoff at f4b4e848. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md"
       ]
     }
   },
