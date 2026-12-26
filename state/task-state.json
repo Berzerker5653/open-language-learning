@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": null,
+  "active_task": "FIX-PNPM-BIN-SHIM-POISON-GUARD-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6653,6 +6653,13 @@
         "state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-base.log",
         "state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-post.log"
       ]
+    },
+    "FIX-PNPM-BIN-SHIM-POISON-GUARD-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-26",
+      "notes": "OPENED 2026-12-26 worker run (board t_eb7a8af7). Step-1 MEASURED FIRST at base 20949910 BEFORE landing the guard: live node_modules/.bin scan exit 0 - 82 shim entries in 38 dirs, 323 targets checked, 0 poisoned (consistent with the 2026-12-25 reviewer repair); the report-poison-without-deleting branch did not fire. Pitfall banked pre-ship: pnpm 10 cmd-shims attach the relative target TWO ways - quoted and concatenated ($basedir_abs\"/../../../../...); a naive absolute-token scan reads the concatenation slash in and false-POISONs 12 store bins; a token starting /../ is always basedir-relative concatenation.",
+      "evidence": []
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

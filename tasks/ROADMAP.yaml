@@ -7422,11 +7422,27 @@ tasks:
   - "lane battery claims re-run claim-for-claim in a detached worktree at the shipped tree with full un-piped logs into this card's evidence dir - tsc 0, full vitest 91 files/795 tests against an independently re-measured base 90/793, eslint --max-warnings 0, prettier, audit_learner_copy 0 findings; validate_handoff --require-explicit-ledger-records green at close"
   - "the ledger closes - verdicts banked under state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
   required_for_desktop_1_0: false
+- id: FIX-PNPM-BIN-SHIM-POISON-GUARD-001
+  milestone: M12
+  priority: P2
+  title: Land a hermetic node_modules/.bin shim-integrity guard so a scratch-worktree pnpm run that bakes absolute targets into shared bin shims fails loud instead of silently killing npx tsc/vitest in the main tree
+  dependencies: []
+  read_first:
+  - state/notes/FIX-PNPM-BIN-SHIM-POISON-GUARD-001.md
+  - state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/verdicts.md
+  acceptance:
+  - "the live tree was measured FIRST at base 20949910 with the guard logic and banked clean in state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/live-scan.txt - exit 0, 82 shim entries in 38 node_modules/.bin dirs, 323 targets checked, 0 poisoned, so the report-poison-without-deleting branch did not fire"
+  - "tools/check-node-shims.py is stdlib-only and never mutates, takes --root PATH, resolves each shim's actually-invoked target (cmd-shim-target marker, quoted/concatenated relative segments, bare absolutes, symlink link targets), exits 1 naming every entry whose target lies outside the root or does not exist, exits 0 with the scanned count when clean, and refuses to silently skip unreadable entries, targetless entries, symlinked .bin dirs, or subdirs under .bin"
+  - "scripts/test_check_node_shims.py builds synthetic trees under tempfile only (healthy inside-root shim, poisoned shim with a nonexistent absolute target outside the root, missing-target case, plus symlink and concatenated-relative shapes), asserts exit code AND that the failure names the offender, and never touches the real tree's node_modules; green under the repo venv and system python3"
+  - "both python-leg enumerations carry one discover line for the test each - scripts/ci.sh and the ci.yml schemas job - with scripts/check_ci_step_inventory.py staying green"
+  - "state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/gates.log banks the live scan, the quoted discover lines, and the CI step-table excerpt of the close commit's own run showing the new step executed green"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-PNPM-BIN-SHIM-POISON-GUARD-001
   - ARCH-HOTSPOT-2026-12-26
   - REVIEW-FIX-UX-KANJI-PHANTOM-READY-001
   - FIX-UX-SPEECH-PICKER-OPTION-ID-001
