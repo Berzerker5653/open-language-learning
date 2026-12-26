@@ -1,0 +1,40 @@
+1 completed success :: Set up job
+2 completed success :: Run actions/checkout@v5
+3 completed success :: Run actions/setup-python@v6
+4 completed success :: Run python -m pip install -r tools/requirements.txt
+5 completed success :: Run python tools/validate_handoff.py --require-explicit-ledger-records
+6 completed success :: Run python -m unittest discover -s tools -p 'test_validate_handoff.py'
+7 completed success :: Run python scripts/test_generate_pack_audio.py
+8 completed success :: Run python scripts/test_voice_guard.py
+9 completed success :: Run python scripts/test_fetch_pack_audio.py
+10 completed success :: Run python scripts/test_renormalize_pack_audio.py
+11 completed success :: Run python scripts/test_qa_asr.py
+12 completed success :: Run python scripts/test_check_ru_stress_paradigm.py
+13 completed success :: Run python -m unittest discover -s scripts -p 'test_new_pack.py'
+14 completed success :: Run python scripts/check_ja_lexicon.py
+15 completed success :: Run python -m unittest discover -s scripts -p 'test_ja_lexicon_check.py'
+16 completed success :: Run python -m unittest discover -s scripts -p 'test_qa_stories.py'
+17 completed success :: Run python scripts/check_ci_step_inventory.py
+18 completed success :: Run python scripts/test_check_ci_step_inventory.py
+19 completed success :: Run python scripts/test_check_node_shims.py
+20 completed success :: Run python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
+21 completed success :: Run python -m unittest discover -s scripts -p 'test_build_aux_lexicon.py'
+22 completed success :: Run python scripts/build-aux-lexicon.py --check
+23 completed success :: Run ./scripts/test-finalize-deb.sh
+24 completed success :: Run ./scripts/test-finalize-appimage.sh
+25 completed success :: Run python tools/audit_content_templates.py languages/ja-JP languages/ru-RU
+26 completed success :: Run python -m unittest discover -s tools -p 'test_audit_content_templates.py'
+27 completed success :: Run python tools/audit_learner_copy.py
+28 completed success :: Run python -m unittest discover -s tools -p 'test_audit_learner_copy.py'
+29 completed success :: Run python state/evidence/FIX-ERROR-TEXT-HOME-002/keep_list_check.py
+30 completed success :: Run python scripts/test_bake_bestof.py
+31 completed success :: Run python scripts/test_build_morphology_table.py
+32 completed success :: Run python scripts/test_check_ja_reading_punct.py
+33 completed success :: Run python scripts/test_fix_pack_transliterations.py
+34 completed success :: Run python scripts/test_grammar_labels.py
+35 completed success :: Run python tools/test_qa_stories.py
+36 completed success :: Run python tools/test_readability_gate.py
+37 completed success :: Run python tools/test_word_timing.py
+73 completed success :: Post Run actions/setup-python@v6
+74 completed success :: Post Run actions/checkout@v5
+75 completed success :: Complete job

@@ -74,3 +74,15 @@ exit=0
   
   OK
 
+
+== S6 FILL (2026-12-26, after the close run completed) ==
+close commit 51fc26c1 (the ledger/evidence commit); CI run 51950233539 (head_sha 51fc26c1e1cb9ce1b520b716fd4801b1b8fb60ee, gh run list re-resolved after push, no superseded-run cancellation applied); schemas job conclusion: completed success.
+STEP 19 'Run python scripts/test_check_node_shims.py' = completed success - the new step EXECUTED and went green, and steps 20-37 behind it also all completed success (nothing shadowed by fail-fast).
+full step table banked verbatim at ci-step-table-51950233539.txt (37 steps + set-up/post, all completed success):
+  17 completed success :: Run python scripts/check_ci_step_inventory.py
+  18 completed success :: Run python scripts/test_check_ci_step_inventory.py
+  19 completed success :: Run python scripts/test_check_node_shims.py
+  20 completed success :: Run python -m unittest discover -s scripts -p 'test_derive_kanji_radicals.py'
+
+== CORRECTION (dated, appended not rewritten) ==
+commit 51fc26c1 subject carried a 'LEGACY-' prefix inside the evidence(...) label ('evidence(LEGACY-FIX-PNPM-...') - a corrupted token in the authored message, no such hook exists in .git/hooks; the commit content is exactly this card's evidence + ledger close, intended label evidence(FIX-PNPM-BIN-SHIM-POISON-GUARD-001). Not amended (shared-main no-rewrite rule); recorded here and in the KANBAN-adjacent ledger prose as discovered.
