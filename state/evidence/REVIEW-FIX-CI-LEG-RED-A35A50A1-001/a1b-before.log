@@ -1,0 +1,68 @@
+== A1b: security step tables at descendant runs of the tao fix
+--- run 51475872086
+step 1 success :: Set up job
+step 2 success :: Run actions/checkout@v5
+step 3 success :: Secret scan (gitleaks)
+step 4 success :: Run pnpm/action-setup@v4
+step 5 success :: Run actions/setup-node@v5
+step 6 success :: JS dependency audit
+step 7 success :: Run dtolnay/rust-toolchain@1.97.1
+step 8 success :: Rust advisory audit
+step 9 success :: SBOM (CycloneDX 1.5, Rust + npm)
+step 10 success :: Run actions/upload-artifact@v4
+step 18 success :: Post Run actions/setup-node@v5
+step 19 success :: Post Run pnpm/action-setup@v4
+step 20 success :: Post Run actions/checkout@v5
+step 21 success :: Complete job
+--- run 51473775245
+step 1 success :: Set up job
+step 2 success :: Run actions/checkout@v5
+step 3 success :: Secret scan (gitleaks)
+step 4 success :: Run pnpm/action-setup@v4
+step 5 success :: Run actions/setup-node@v5
+step 6 success :: JS dependency audit
+step 7 success :: Run dtolnay/rust-toolchain@1.97.1
+step 8 success :: Rust advisory audit
+step 9 success :: SBOM (CycloneDX 1.5, Rust + npm)
+step 10 success :: Run actions/upload-artifact@v4
+step 18 success :: Post Run actions/setup-node@v5
+step 19 success :: Post Run pnpm/action-setup@v4
+step 20 success :: Post Run actions/checkout@v5
+step 21 success :: Complete job
+--- run 51734416058
+step 1 success :: Set up job
+step 2 success :: Run actions/checkout@v5
+step 3 success :: Secret scan (gitleaks)
+step 4 success :: Run pnpm/action-setup@v4
+step 5 success :: Run actions/setup-node@v5
+step 6 success :: JS dependency audit
+step 7 success :: Run dtolnay/rust-toolchain@1.97.1
+step 8 success :: Rust advisory audit
+step 9 success :: SBOM (CycloneDX 1.5, Rust + npm)
+step 10 success :: Run actions/upload-artifact@v4
+step 18 success :: Post Run actions/setup-node@v5
+step 19 success :: Post Run pnpm/action-setup@v4
+step 20 success :: Post Run actions/checkout@v5
+step 21 success :: Complete job
+== A1c: BEFORE phantom text (run 51464440802, rust-conformance job): step table + failing lines
+job 159037710344
+step 1 success :: Set up job
+step 2 success :: Run actions/checkout@v5
+step 3 success :: Run dtolnay/rust-toolchain@1.97.1
+step 4 success :: Run Swatinem/rust-cache@v2
+step 5 success :: Cache published pack archives
+step 6 success :: Cache restored pack-audio tree
+step 7 success :: Restore reference-pack audio (published archives)
+step 8 failure :: Pack conformance (ja-JP + ru-RU + example template)
+step 9 skipped :: Pack conformance for the generated proofs (eo-community, ar-ma)
+step 15 skipped :: Post Cache restored pack-audio tree
+step 16 skipped :: Post Cache published pack archives
+step 17 skipped :: Post Run Swatinem/rust-cache@v2
+step 18 success :: Post Run actions/checkout@v5
+step 19 success :: Complete job
+rust-test (1)	Restore reference-pack audio (published archives)	﻿2026-12-23T23:34:43.5072096Z ##[group]Run ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+rust-test (1)	Restore reference-pack audio (published archives)	2026-12-23T23:34:43.5072727Z ^[[36;1m./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio^[[0m
+rust-test (1)	Restore reference-pack audio (published archives)	2026-12-23T23:34:43.5073242Z ^[[36;1m./scripts/fetch-pack-audio.sh --pack-dir languages/ru-RU --work-dir tmp/pack-audio^[[0m
+rust-test (1)	Restore reference-pack audio (published archives)	2026-12-23T23:34:43.5116651Z shell: /usr/bin/bash -e {0}
+-- which job was rust-conformance?
+159037710344

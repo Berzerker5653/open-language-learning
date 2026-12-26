@@ -1,0 +1,84 @@
+== A1d: BEFORE phantom error text (rust-conformance job 159037710344, run 51464440802)
+rust-conformance	Restore reference-pack audio (published archives)	﻿2026-12-23T23:34:18.3792461Z ##[group]Run ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+rust-conformance	Restore reference-pack audio (published archives)	2026-12-23T23:34:18.3793070Z ^[[36;1m./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio^[[0m
+rust-conformance	Restore reference-pack audio (published archives)	2026-12-23T23:34:18.3793575Z ^[[36;1m./scripts/fetch-pack-audio.sh --pack-dir languages/ru-RU --work-dir tmp/pack-audio^[[0m
+rust-conformance	Restore reference-pack audio (published archives)	2026-12-23T23:34:18.3834139Z shell: /usr/bin/bash -e {0}
+rust-conformance	Restore reference-pack audio (published archives)	2026-12-23T23:34:18.3834391Z env:
+rust-conformance	Restore reference-pack audio (published archives)	2026-12-23T23:34:18.3834585Z   CARGO_HOME: /home/runner/.cargo
+rust-conformance	Restore reference-pack audio (published archives)	2026-12-23T23:34:18.3834832Z   CARGO_INCREMENTAL: 0
+rust-conformance	Restore reference-pack audio (published archives)	2026-12-23T23:34:18.3835048Z   CARGO_TERM_COLOR: always
+== rust-test (1) job 159037710940 phantom panic line
+rust-test (1)	cargo nextest run --workspace (partition 1/4)	2026-12-23T23:37:51.4396028Z ^[[31;1m        FAIL^[[0m [   1.736s] ( 54/172) ^[[35;1mlts-desktop^[[0m ^[[36mtests^[[0m^[[36m::^[[0m^[[34;1mcurrent_offer_flips_to_review_first_when_a_review_is_due^[[0m
+rust-test (1)	cargo nextest run --workspace (partition 1/4)	2026-12-23T23:37:51.4403644Z     test tests::current_offer_flips_to_review_first_when_a_review_is_due ... FAILED
+== AFTER honest restore failure text (desktop-smoke job 159059075619, run 51470771990)
+desktop-smoke	Restore reference-pack audio (published archives)	2026-12-24T00:16:44.5538137Z fetch-pack-audio: copy: ru.lex.sup6.tr01.zaderzhka: the archive carries no ru.lex.sup6.tr01.zaderzhka.wav matching the manifest row
+desktop-smoke	Restore reference-pack audio (published archives)	2026-12-24T00:16:44.5539867Z fetch-pack-audio: copy: ru.lex.sup6.tr01.otmena: the archive carries no ru.lex.sup6.tr01.otmena.wav matching the manifest row
+desktop-smoke	Restore reference-pack audio (published archives)	2026-12-24T00:16:44.5542105Z fetch-pack-audio: copy: ru.lex.sup6.tr01.raspechatka: the archive carries no ru.lex.sup6.tr01.raspechatka.wav matching the manifest row
+desktop-smoke	Restore reference-pack audio (published archives)	2026-12-24T00:16:44.5543988Z fetch-pack-audio: copy: ru.lex.sup6.tr01.elektronnyy: the archive carries no ru.lex.sup6.tr01.elektronnyy.wav matching the manifest row
+== A3: restore-gate honesty in scripts/fetch-pack-audio.sh at shipped tree (mismatch = refusal):
+13-#
+14-# Flow: read pack_id+version from <pack-dir>/manifest.yaml, resolve the
+15:# pinned entry (url/size_bytes/sha256) in catalog/packs.json, download the
+16-# archive (file:// URLs are local copies — offline mirrors and hermetic
+17-# tests only), verify exact size + SHA-256 against the catalog pin, unpack
+18-# through the langpack CLI's install gate into a throwaway store, then copy
+19-# the manifest's media/*.wav rows into <pack-dir>/media/. A .wav whose hash
+20-# already matches its manifest row is never deleted or overwritten, so the
+21-# script is idempotent. Nothing here enters git: the restored .wav files
+--
+23-#
+24-# --verify-only makes NO network calls and runs NO cargo: it only checks
+25:# every manifest row (file present, sha256 match, byte length match) and
+26-# names the offending ids. The archive in a reused --work-dir is re-verified
+27-# against the catalog pins on every run, so --work-dir doubles as a download
+28-# cache (CI wraps it in actions/cache).
+29-#
+30-# Paths are resolved from the repo root (the script cd's there first, like
+31-# the other scripts). LTS_LANGPACK_CLI overrides the install command
+--
+106-}
+107-
+108:sha_of() { sha256sum < "$1" | cut -d' ' -f1; }
+109-size_of() { wc -c < "$1" | tr -d '[:space:]'; }
+110-
+111:# manifest_rows: TSV "id<TAB>file<TAB>sha256<TAB>bytes" per manifest row,
+112-# A malformed row aborts the pass (jq error), never a silent skip.
+113-manifest_rows() {
+114:  jq -r '[.id, .file, .sha256, (.bytes|tostring)] | @tsv' \
+115-    "$PACK_DIR/media/manifest.jsonl"
+116-}
+117-
+118-# safe_row_path FILE: manifest rows may only name a flat media/<name>.wav.
+119-safe_row_path() {
+120-  local f=$1
+--
+122-}
+123-
+124:# verify_pack: check EVERY tracked manifest row — file present, sha256
+125-# match, byte length match. Prints the summary line, then the offenders,
+126-# and returns non-zero if any row failed.
+127-verify_pack() {
+128-  local manifest="$PACK_DIR/media/manifest.jsonl"
+129-  if [[ ! -f $manifest ]]; then
+130-    say "no media manifest at $manifest; nothing to verify"
+--
+140-    if [[ -z $file || $file == null || -z $want_sha || $want_sha == null \
+141-        || -z $want_bytes || $want_bytes == null || $want_bytes =~ [^0-9] ]]; then
+142:      bad=$((bad + 1)); printf 'fetch-pack-audio: %s: %s: row is missing required keys (file/sha256/bytes)\n' "$PACK_DIR" "$id" >&2
+143-      continue
+144-    fi
+145-    if ! safe_row_path "$file"; then
+146-      bad=$((bad + 1)); printf 'fetch-pack-audio: %s: %s: refusing unsafe manifest path "%s"\n' "$PACK_DIR" "$id" "$file" >&2
+147-      continue
+148-    fi
+--
+157-    fi
+158-    if [[ $(sha_of "$target") != "$want_sha" ]]; then
+159:      bad=$((bad + 1)); printf 'fetch-pack-audio: %s: %s: sha256 does not match manifest (%s)\n' "$PACK_DIR" "$id" "$file" >&2
+160-      continue
+== A1c-add: phantom validate text (conformance job 159037710344, targeted)
+rust-conformance	Pack conformance (ja-JP + ru-RU + example template)	2026-12-23T23:36:43.2363526Z validate(scaffold): 0 error(s), 0 warning(s)
+rust-conformance	Pack conformance (ja-JP + ru-RU + example template)	2026-12-23T23:36:50.7519669Z error[media_asset_missing] media/manifest.jsonl: 176 audio-addressable item(s) have no media manifest row, so the app has no audio to play for them and nothing synthesizes at read time (ADR-0024): ru.lex.food.est, ru.lex.sup5.moch, ru.lex.sup6.cp01.blizkiy, ru.lex.sup6.cp01.dlina, ru.lex.sup6.cp01.glubina, ru.lex.sup6.cp01.glubokiy, ru.lex.sup6.cp01.massa, ru.lex.sup6.cp01.nedostatok (first 8 shown); regenerate with scripts/generate-pack-audio.py
+rust-conformance	Pack conformance (ja-JP + ru-RU + example template)	2026-12-23T23:36:50.7526698Z validate(scaffold): 1 error(s), 0 warning(s)
+== A1d-add: 176-row summary line at 51470771990 desktop-smoke
+desktop-smoke	Restore reference-pack audio (published archives)	2026-12-24T00:16:44.5777815Z fetch-pack-audio: copy: 176 manifest row(s) could not be restored from ru-ru-reference-0.5.7.lpk (see above)

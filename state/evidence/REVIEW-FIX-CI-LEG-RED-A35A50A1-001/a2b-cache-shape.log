@@ -1,0 +1,134 @@
+== A2b: new cache shape at 64890502 and job coverage ==
+commit 648905022131b00d284edfd00f5b19d92281cbd8
+Author: Berzerker5653 <12285165+Berzerker5653@users.noreply.github.com>
+Date:   Wed Dec 23 17:10:51 2026 -0700
+
+    fix(ci): restored pack-audio tree cache carries only gitignored wav bytes, key pins the tracked manifests
+    
+    The old path cached whole languages/*/media dirs - including the TRACKED
+    media/manifest.jsonl - under a key hashing only catalog/packs.json, so the
+    2026-12-22 ru supply batch (23020cef, f53a0903) met stale cached manifests
+    and rust-conformance plus all five install_reference_pack tests failed the
+    phantom '176 audio-addressable item(s) have no media manifest row'.
+    (FIX-CI-LEG-RED-A35A50A1-001)
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index e96bf286..b43a9a04 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -101,13 +101,22 @@ jobs:
+       # too, keyed on the same catalog pins; the script stamps the tree with
+       # the catalog hash and skips (exit 0) only when the stamp matches.
+       # Catalog change => new key + stamp mismatch => full verified restore.
++      # FIX-CI-LEG-RED-A35A50A1-001: cache the gitignored wav BYTES only, never
++      # the media/ directory. The old path cached the whole dir - including the
++      # TRACKED media/manifest.jsonl - under a key that hashed only
++      # catalog/packs.json, so the 2026-12-22 ru supply batch (23020cef,
++      # f53a0903) without a catalog change served every job a stale cached
++      # manifest, and conformance plus every install_reference_pack test failed
++      # the phantom "176 audio-addressable item(s) have no media manifest row".
++      # Paths are wav globs now; the key also pins the manifests the wavs answer
++      # to, so re-baked content can never pair with a previous wav set.
+       - name: Cache restored pack-audio tree
+         uses: actions/cache@v4
+         with:
+           path: |
+-            languages/ja-JP/media
+-            languages/ru-RU/media
+-          key: pack-media-${{ hashFiles('catalog/packs.json') }}
++            languages/ja-JP/media/*.wav
++            languages/ru-RU/media/*.wav
++          key: pack-media-${{ hashFiles('catalog/packs.json', 'languages/ja-JP/media/manifest.jsonl', 'languages/ru-RU/media/manifest.jsonl') }}
+       - name: Restore reference-pack audio (published archives)
+         run: |
+           ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+@@ -150,13 +159,22 @@ jobs:
+         with:
+           path: tmp/pack-audio
+           key: pack-audio-${{ hashFiles('catalog/packs.json') }}
++      # FIX-CI-LEG-RED-A35A50A1-001: cache the gitignored wav BYTES only, never
++      # the media/ directory. The old path cached the whole dir - including the
++      # TRACKED media/manifest.jsonl - under a key that hashed only
++      # catalog/packs.json, so the 2026-12-22 ru supply batch (23020cef,
++      # f53a0903) without a catalog change served every job a stale cached
++      # manifest, and conformance plus every install_reference_pack test failed
++      # the phantom "176 audio-addressable item(s) have no media manifest row".
++      # Paths are wav globs now; the key also pins the manifests the wavs answer
++      # to, so re-baked content can never pair with a previous wav set.
+       - name: Cache restored pack-audio tree
+         uses: actions/cache@v4
+         with:
+           path: |
+-            languages/ja-JP/media
+-            languages/ru-RU/media
+-          key: pack-media-${{ hashFiles('catalog/packs.json') }}
++            languages/ja-JP/media/*.wav
++            languages/ru-RU/media/*.wav
++          key: pack-media-${{ hashFiles('catalog/packs.json', 'languages/ja-JP/media/manifest.jsonl', 'languages/ru-RU/media/manifest.jsonl') }}
+       - name: Restore reference-pack audio (published archives)
+         run: |
+           ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+@@ -233,13 +251,22 @@ jobs:
+         with:
+           path: tmp/pack-audio
+           key: pack-audio-${{ hashFiles('catalog/packs.json') }}
++      # FIX-CI-LEG-RED-A35A50A1-001: cache the gitignored wav BYTES only, never
++      # the media/ directory. The old path cached the whole dir - including the
++      # TRACKED media/manifest.jsonl - under a key that hashed only
++      # catalog/packs.json, so the 2026-12-22 ru supply batch (23020cef,
++      # f53a0903) without a catalog change served every job a stale cached
++      # manifest, and conformance plus every install_reference_pack test failed
++      # the phantom "176 audio-addressable item(s) have no media manifest row".
++      # Paths are wav globs now; the key also pins the manifests the wavs answer
++      # to, so re-baked content can never pair with a previous wav set.
+       - name: Cache restored pack-audio tree
+         uses: actions/cache@v4
+         with:
+           path: |
+-            languages/ja-JP/media
+-            languages/ru-RU/media
+-          key: pack-media-${{ hashFiles('catalog/packs.json') }}
++            languages/ja-JP/media/*.wav
++            languages/ru-RU/media/*.wav
++          key: pack-media-${{ hashFiles('catalog/packs.json', 'languages/ja-JP/media/manifest.jsonl', 'languages/ru-RU/media/manifest.jsonl') }}
+       - name: Restore reference-pack audio (published archives)
+         run: |
+           ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+== cache steps at shipped tree 3b0e01a9:
+113:      - name: Cache restored pack-audio tree
+114-        uses: actions/cache@v4
+115-        with:
+116-          path: |
+117-            languages/ja-JP/media/*.wav
+118-            languages/ru-RU/media/*.wav
+119-          key: pack-media-${{ hashFiles('catalog/packs.json', 'languages/ja-JP/media/manifest.jsonl', 'languages/ru-RU/media/manifest.jsonl') }}
+120-      - name: Restore reference-pack audio (published archives)
+121-        run: |
+122-          ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+--
+171:      - name: Cache restored pack-audio tree
+172-        uses: actions/cache@v4
+173-        with:
+174-          path: |
+175-            languages/ja-JP/media/*.wav
+176-            languages/ru-RU/media/*.wav
+177-          key: pack-media-${{ hashFiles('catalog/packs.json', 'languages/ja-JP/media/manifest.jsonl', 'languages/ru-RU/media/manifest.jsonl') }}
+178-      - name: Restore reference-pack audio (published archives)
+179-        run: |
+180-          ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+--
+263:      - name: Cache restored pack-audio tree
+264-        uses: actions/cache@v4
+265-        with:
+266-          path: |
+267-            languages/ja-JP/media/*.wav
+268-            languages/ru-RU/media/*.wav
+269-          key: pack-media-${{ hashFiles('catalog/packs.json', 'languages/ja-JP/media/manifest.jsonl', 'languages/ru-RU/media/manifest.jsonl') }}
+270-      - name: Restore reference-pack audio (published archives)
+271-        run: |
+272-          ./scripts/fetch-pack-audio.sh --pack-dir languages/ja-JP --work-dir tmp/pack-audio
+== check-ignore (wav GLOB vs tracked manifest):
+.gitignore:26:languages/*/media/*.wav	languages/ru-RU/media/hypothetical.wav
+.gitignore:26:languages/*/media/*.wav	languages/ja-JP/media/hypothetical.wav
+NO-MATCH manifest (GOOD: tracked)
+both manifests TRACKED

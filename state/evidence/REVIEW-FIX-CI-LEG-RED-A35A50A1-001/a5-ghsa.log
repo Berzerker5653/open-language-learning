@@ -1,0 +1,1 @@
+{"cve":null,"ghsa":"GHSA-jg5c-8mvg-5wph","severity":"critical","summary":"pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store","vulns":[{"ecosystem":null,"first_patched":"12.10.0","pkg":"pnpm","range":"\u003e= 12.0.0, \u003c 12.10.0"}]}

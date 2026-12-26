@@ -1,0 +1,28 @@
+== cache-step census old vs new:
+old(04884ffe): 3  new(3b0e01a9): 3
+== any TRACKED files matching the cached wav globs (want none):
+0
+== jobs owning the 3 cache steps (shipped tree):
+113: rust-test:
+171: rust-conformance:
+263: desktop-smoke:
+== run(s) around the tao fix (2026-12-24T00:30-01:30Z):
+run 51475872086 @ ba065424 failure 2026-12-24T00:44:53Z
+run 51473775245 @ 18a7be78 cancelled 2026-12-24T00:31:34Z
+== foreign-ledger census (deleted lines in ledger files per lane commit):
+--- 1af2cfe5: 3 ledger file(s)
+-  "active_task": null,
+-}
+--- 64890502: 0 ledger file(s)
+--- 6abac4f6: 0 ledger file(s)
+--- 633a57b5: 0 ledger file(s)
+--- 27d5c4a9: 0 ledger file(s)
+--- d04dcadd: 2 ledger file(s)
+-  "active_task": "FIX-CI-LEG-RED-A35A50A1-001",
+-      "status": "in_progress",
+-      "notes": "opened 2026-12-23 (board t_12928386). All four red jobs of CI run 51464440802 classified with fetched l
+-        "state/notes/FIX-CI-LEG-RED-A35A50A1-001.md"
+-}
+-| ci-leg-red-a35a50a1 | CI integrity | **FIX-CI-LEG-RED-A35A50A1-001** (board `t_12928386`, base `04884ffe`) - the four
+--- 3b0e01a9: 0 ledger file(s)
+--- 3c844576: 0 ledger file(s)

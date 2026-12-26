@@ -1,0 +1,105 @@
+2026-12-25 17:09:36 BATTERY AFTER-TREE @ 3b0e01a9 (tao tip; FE files byte-identical to 633a57b5, drift proven empty)
+
+### pnpm version
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: pnpm --version
+12.30.1
+EXIT=0
+2026-12-25 17:09:36 done: pnpm version
+
+### pnpm install --frozen-lockfile
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: pnpm install --frozen-lockfile
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/hunter/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 150, reused 150, downloaded 0, added 150, done
+Packages: +150 (100% reused)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 211ms using pnpm v12.30.1
+EXIT=0
+2026-12-25 17:09:36 done: pnpm install --frozen-lockfile
+
+### tsc --noEmit (apps/desktop)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after/apps/desktop cmd: npx tsc --noEmit
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'tsc' --noEmit
+EXIT=0
+2026-12-25 17:09:37 done: tsc --noEmit (apps/desktop)
+
+### vitest run AFTER (apps/desktop)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after/apps/desktop cmd: npx vitest run
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-cileg/wt-after/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  795 passed (795)
+   Start at  17:09:38
+   Duration  12.43s (transform 37%, tests 30%, environment 19%, import 12%, worker 1%)
+
+  Transform  |node| transforming modules took 22.17s · 61% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+EXIT=0
+2026-12-25 17:09:51 done: vitest run AFTER (apps/desktop)
+
+### eslint . --max-warnings 0
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: npx eslint . --max-warnings 0
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' . --max-warnings 0
+EXIT=0
+2026-12-25 17:09:59 done: eslint . --max-warnings 0
+
+### prettier --check . (repo-wide superset)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: npx prettier --check .
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check .
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0
+2026-12-25 17:10:13 done: prettier --check . (repo-wide superset)
+
+### prettier --check (lane claim paths)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: npx prettier --check apps/desktop/src/app/walkthrough.tsx package.json
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/app/walkthrough.tsx package.json
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0
+2026-12-25 17:10:14 done: prettier --check (lane claim paths)
+
+### audit_learner_copy
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: python3 tools/audit_learner_copy.py
+LEARNER COPY AUDIT v1.7.0: 76 source files scanned, 94 test files skipped, 1872 pack files scanned
+findings: 0
+EXIT=0
+2026-12-25 17:10:17 done: audit_learner_copy
+
+### pnpm audit --audit-level=high (lane claim)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: pnpm audit --audit-level=high
+No known vulnerabilities found
+EXIT=0
+2026-12-25 17:10:17 done: pnpm audit --audit-level=high (lane claim)
+
+### pnpm audit (bare, any-severity)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: pnpm audit
+No known vulnerabilities found
+EXIT=0
+2026-12-25 17:10:18 done: pnpm audit (bare, any-severity)
+
+### cargo audit (tree @ 3b0e01a9, post tao bump)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-after cmd: cargo audit
+    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+      Loaded 1691 security advisories (from /home/hunter/.cargo/advisory-db)
+    Updating crates.io index
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+EXIT=0
+2026-12-25 17:10:21 done: cargo audit (tree @ 3b0e01a9, post tao bump)
+2026-12-25 17:10:21 AFTER-DONE

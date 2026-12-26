@@ -1,0 +1,62 @@
+== tao commit stat (want Cargo.lock only) ==
+3b0e01a9 fix(deps): bump tao 0.37.1 -> 0.37.3 (RUSTSEC-2026-0717 unsound: null deref when no X11 display)
+
+ Cargo.lock | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+== gates.log history (who amended 82->111) ==
+3c844576 2026-12-23 17:30:42 -0700 evidence(FIX-CI-LEG-RED-A35A50A1-001): close-run CI arbiter results appended - cache fix verified, honest restore shape, exposed RUSTSEC-2026-0717
+27d5c4a9 2026-12-23 17:11:14 -0700 evidence(FIX-CI-LEG-RED-A35A50A1-001): fetched CI panics + before/after gate battery - cache-lie falsification of the test-rot premise, local greens, republish residual
+== 3b0e01a9 full name-only ==
+3b0e01a9
+
+Cargo.lock
+== walkthrough diff 633a57b5 ==
+commit 633a57b5aac1a75578aab461a4147b0a81c7160c
+Author: Berzerker5653 <12285165+Berzerker5653@users.noreply.github.com>
+Date:   Wed Dec 23 17:10:51 2026 -0700
+
+    test(smoke): re-pin the walkthrough Kanji leg to the shipped abstain-first hub contract
+    
+    FIX-UX-KANJI-PHANTOM-READY-001 (6d952535) made the hub offer Kanji only on an
+    explicit pack yes; the walk still drilled all eight cards unconditionally, so
+    desktop-smoke failed at the first bundled (non-kanji) pack with 'hub card
+    Kanji missing' - the pin had been passing on the phantom. Kanji is now asserted
+    against the same kanji_available engine truth the hub gate reads: offered iff
+    true, absent-with-throw + hub-absent:Kanji marker otherwise. Superseded
+    unconditional-drill contract named in the comment; nothing weakened.
+    (FIX-CI-LEG-RED-A35A50A1-001)
+
+diff --git a/apps/desktop/src/app/walkthrough.tsx b/apps/desktop/src/app/walkthrough.tsx
+index e074cda6..198ae483 100644
+--- a/apps/desktop/src/app/walkthrough.tsx
++++ b/apps/desktop/src/app/walkthrough.tsx
+@@ -217,6 +217,17 @@ export async function runSmokeHandshake(inv: Invoke, hooks: WalkthroughHooks): P
+       // does — the route floor counts modes, not just tabs.
+       const practiceTab = navTo("Practice");
+       if (!practiceTab) throw new Error("Practice hub tab missing");
++      // FIX-CI-LEG-RED-A35A50A1-001 RE-PIN of the superseded unconditional
++      // eight-card drill: FIX-UX-KANJI-PHANTOM-READY-001 (6d952535) retired the
++      // Kanji phantom - the hub now offers the drill only on an explicit pack
++      // yes (hub.tsx abstain-first; the engine pins the same contract in
++      // the_hub_gate_for_the_kanji_drill_comes_from_the_pack_not_from_the_card_list).
++      // The old pin passed only because the flag defaulted true, so the walk was
++      // drilling a card this pack's engine refuses to serve. Kanji is now
++      // asserted against the same engine truth the hub gate reads: offered iff
++      // kanji_available answers true, and card ABSENT - throwing on presence,
++      // marking hub-absent:Kanji - when the pack says no.
++      const kanjiOn = (await inv("kanji_available", { profileId: p.id })) as boolean;
+       for (const mode of [
+         "Pronunciation",
+         "Speaking",
+@@ -232,6 +243,11 @@ export async function runSmokeHandshake(inv: Invoke, hooks: WalkthroughHooks): P
+         const card = Array.from(
+           document.querySelectorAll('[aria-label="Practice modes"] button'),
+         ).find((b) => (b.textContent ?? "").trim() === mode) as HTMLButtonElement | undefined;
++        if (mode === "Kanji" && !kanjiOn) {
++          if (card) throw new Error(`hub card "${mode}" offered without an explicit pack yes`);
++          await inv("smoke_ack", { note: "hub-absent:Kanji" });
++          continue;
++        }
+         if (!card) throw new Error(`hub card "${mode}" missing`);
+         const started = performance.now();
+         card.click();

@@ -1,0 +1,45 @@
+2026-12-25 17:10:30 BATTERY BASE-TREE @ 04884ffe (lane vitest BASE claim: 91 files / 795 tests)
+
+### pnpm install --frozen-lockfile (base lock, pnpm by packageManager pin)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-base cmd: pnpm install --frozen-lockfile
+Scope: all 7 workspace projects
+? Verifying lockfile against supply-chain policies (211 entries)...
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/hunter/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+✓ Lockfile passes supply-chain policies (211 entries in 3.9s)
+Lockfile is up to date, resolution step is skipped
+Packages: +150
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 150, reused 150, downloaded 0, added 150, done
+
+devDependencies:
++ @eslint/js 10.0.1
++ eslint 10.12.0
++ prettier 3.9.9
++ typescript-eslint 8.71.0
+
+Done in 4.3s using pnpm v12.8.1
+EXIT=0
+2026-12-25 17:10:35 done: pnpm install --frozen-lockfile (base lock, pnpm by packageManager pin)
+
+### vitest run BASE (apps/desktop)
+cwd=/home/hunter/.hermes/cache/scratch/rev-cileg/wt-base/apps/desktop cmd: npx vitest run
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-cileg/wt-base/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  795 passed (795)
+   Start at  17:10:35
+   Duration  9.97s (tests 42%, transform 32%, environment 14%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 24.08s · 61% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+EXIT=0
+2026-12-25 17:10:45 done: vitest run BASE (apps/desktop)
+2026-12-25 17:10:45 BASE-DONE

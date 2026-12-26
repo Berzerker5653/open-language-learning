@@ -1,0 +1,49 @@
+== A1: CI step tables (gh api, machine-fetched 2026-12-26 00:11:59Z) ==
+### run 51464440802
+head_sha=a35a50a1ecdcbaa1fcd156526dc28ba832658f45 title=CI conclusion=failure created=2026-12-23T23:33:10Z
+null rust-conformance :: failure
+null web :: success
+null security :: failure
+null rust-static :: success
+null rust-test (4) :: failure
+null rust-test (2) :: failure
+null rust-test (1) :: failure
+null schemas :: success
+null platform-compile (macos-latest) :: success
+null platform-compile (windows-latest) :: success
+null desktop-smoke :: failure
+null rust-test (3) :: failure
+null platform-bundles :: skipped
+---- steps:
+rust-conformance | step 8 failure :: Pack conformance (ja-JP + ru-RU + example template)
+security | step 6 failure :: JS dependency audit
+rust-test (4) | step 10 failure :: cargo nextest run --workspace (partition 4/4)
+rust-test (2) | step 10 failure :: cargo nextest run --workspace (partition 2/4)
+rust-test (1) | step 10 failure :: cargo nextest run --workspace (partition 1/4)
+desktop-smoke | step 11 failure :: Run ./scripts/smoke-desktop.sh
+rust-test (3) | step 10 failure :: cargo nextest run --workspace (partition 3/4)
+### run 51470771990
+head_sha=d04dcadd8f9d91a7c4e32a4b8b8a336185bffb6f title=CI conclusion=failure created=2026-12-24T00:12:37Z
+null web :: success
+null security :: failure
+null rust-static :: success
+null platform-compile (macos-latest) :: cancelled
+null platform-compile (windows-latest) :: success
+null rust-test (4) :: failure
+null rust-conformance :: failure
+null desktop-smoke :: failure
+null schemas :: success
+null rust-test (1) :: failure
+null rust-test (2) :: failure
+null rust-test (3) :: failure
+null platform-bundles :: skipped
+---- steps:
+security | step 8 failure :: Rust advisory audit
+rust-test (4) | step 8 failure :: Restore reference-pack audio (published archives)
+rust-conformance | step 7 failure :: Restore reference-pack audio (published archives)
+desktop-smoke | step 10 failure :: Restore reference-pack audio (published archives)
+rust-test (1) | step 8 failure :: Restore reference-pack audio (published archives)
+rust-test (2) | step 8 failure :: Restore reference-pack audio (published archives)
+rust-test (3) | step 8 failure :: Restore reference-pack audio (published archives)
+### run @ 3b0e01a9 (tao fix arbiter):
+none-by-full-sha

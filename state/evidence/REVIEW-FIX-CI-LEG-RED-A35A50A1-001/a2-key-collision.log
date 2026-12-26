@@ -1,0 +1,49 @@
+== A2: key-collision proof (pure git) ==
+--- old cache step at base 04884ffe:
+101-      # too, keyed on the same catalog pins; the script stamps the tree with
+102-      # the catalog hash and skips (exit 0) only when the stamp matches.
+103-      # Catalog change => new key + stamp mismatch => full verified restore.
+104:      - name: Cache restored pack-audio tree
+105-        uses: actions/cache@v4
+106-        with:
+107-          path: |
+108-            languages/ja-JP/media
+109-            languages/ru-RU/media
+110-          key: pack-media-${{ hashFiles('catalog/packs.json') }}
+111-      - name: Restore reference-pack audio (published archives)
+112-        run: |
+--
+150-        with:
+151-          path: tmp/pack-audio
+152-          key: pack-audio-${{ hashFiles('catalog/packs.json') }}
+153:      - name: Cache restored pack-audio tree
+154-        uses: actions/cache@v4
+155-        with:
+156-          path: |
+157-            languages/ja-JP/media
+158-            languages/ru-RU/media
+159-          key: pack-media-${{ hashFiles('catalog/packs.json') }}
+160-      - name: Restore reference-pack audio (published archives)
+161-        run: |
+--
+233-        with:
+234-          path: tmp/pack-audio
+235-          key: pack-audio-${{ hashFiles('catalog/packs.json') }}
+236:      - name: Cache restored pack-audio tree
+237-        uses: actions/cache@v4
+238-        with:
+239-          path: |
+240-            languages/ja-JP/media
+241-            languages/ru-RU/media
+242-          key: pack-media-${{ hashFiles('catalog/packs.json') }}
+243-      - name: Restore reference-pack audio (published archives)
+244-        run: |
+--- catalog/packs.json pre-batch(23020cef^) vs a35a50a1 (want EMPTY => same cache key):
+exit=0 empty-stat-means-identical
+--- tracked ru manifest pre-batch vs a35a50a1 (want NON-EMPTY => changed payload under identical key):
+ languages/ru-RU/media/manifest.jsonl | 176 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 176 insertions(+)
+--- ja manifest sanity:
+--- old cache path covered tracked manifest? whole-dir glob:
+85:      # CI-AUDIO 2026-10-13: the .wav bytes under languages/*/media/ are
+184:      # languages/*/media), so install mode is gated on a fresh checkout with no
