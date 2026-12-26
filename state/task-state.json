@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-25",
-  "active_task": null,
+  "updated": "2026-12-26",
+  "active_task": "REVIEW-DIAG-UX-MIC-SKIP-STALL-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6611,6 +6611,15 @@
         "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/battery-base-vitest.log",
         "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/reviewer-ast-census.mjs",
         "state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/reviewer-probe__revprobe.test.tsx"
+      ]
+    },
+    "REVIEW-DIAG-UX-MIC-SKIP-STALL-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-26",
+      "notes": "opened 2026-12-26 (board t_3ef17b08), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of DIAG-UX-MIC-SKIP-STALL-001 (lane board t_4cf91425, closed 2026-12-23 NOT REPRODUCIBLE WITH EVIDENCE; base a35a50a1, ceremony 3f824308, code bd9b446e test-only single journey file, evidence 34b91f4f). Next standing review-debt item per tasks/KANBAN.md newest closed review rows. The card body's retired NO-ROADMAP clause is unsatisfiable with the validator (three predecessor reviews banked it), so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-DIAG-UX-MIC-SKIP-STALL-001.md. AXIS A re-derives the negative verdict from the raw sweep JSON bytes by pointer-based extraction + driver provenance (lane used a generated matrix, never an input here), re-enumerates the finishOnboarding handler arms and the missing busy affordance, and re-runs the holdUntil HELD/RELEASED non-vacuity control in a scratch worktree. AXIS B re-runs the battery claim-for-claim at bd9b446e in a detached worktree (tsc, full vitest 91/795 vs independently re-measured base 90/793, eslint --max-warnings 0, prettier, audit_learner_copy) + ledger censuses + validator at close. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-DIAG-UX-MIC-SKIP-STALL-001.md"
       ]
     }
   },

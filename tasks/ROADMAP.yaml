@@ -7384,6 +7384,26 @@ tasks:
   - "battery claims re-run claim-for-claim in a detached worktree at the shipped tree with full un-piped logs into this card's evidence dir - tsc 0, full vitest 91 files/796 tests against an independently re-measured base 91/795, eslint --max-warnings 0 on the claim paths, prettier 0, audit_learner_copy 0 findings; validate_handoff --require-explicit-ledger-records green at close"
   - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
   required_for_desktop_1_0: false
+- id: REVIEW-DIAG-UX-MIC-SKIP-STALL-001
+  milestone: M8
+  priority: P1
+  title: "Two-axis Pocock review pairing of DIAG-UX-MIC-SKIP-STALL-001 (mic-step Skip repro-or-close diagnosis, test-only code bd9b446e) - discharge the next standing review-debt item"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-DIAG-UX-MIC-SKIP-STALL-001.md
+  - state/notes/DIAG-UX-MIC-SKIP-STALL-001.md
+  - state/evidence/DIAG-UX-MIC-SKIP-STALL-001/close-note.md
+  - apps/desktop/src/journeys/mic-skip-advance.journey.tsx
+  - apps/desktop/src/journeys/harness.tsx
+  acceptance:
+  - "AXIS A - the NEGATIVE verdict is re-derived from the raw committed sweep JSON bytes with a method DIFFERENT from the lane's generated matrix (direct pointer-based extraction of the 12-mic-skip step record and the per-attempt record schemas + git provenance of the ux_walk.mjs waitH1 decision logic), never reusing sweep-artifact-matrix.json as input: click 1 ok:true hit the Skip button while clicks 2-3 report no visible match, the same record's heading read is the Home heading, and the advanced:null readings are schema-provably from a superseded driver revision whose committed successor decides on any h1 change"
+  - "the Skip handler arms are re-enumerated in the shipped code: every failure arm either advances or renders the error banner on the mic step, and the one silent arm (a never-settling local store call whose Rust side is a Store::open plus settings writes with a single error arm) leaves the button without any busy or disabled affordance while in flight"
+  - "non-vacuity re-run in a scratch worktree - with complete_onboarding held the click keeps the mic heading, no alert, and the button present; on release the app advances, decided by ANY heading change plus the button's own absence; the committed journey re-runs green at the shipped tree and decides its outcome without a fixed expected-title list"
+  - "the test-only claim holds - the code commit touched no product file, and a repro-or-close card that ships only a regression pin plus evidence is the correct net"
+  - "AXIS B - commit separation ceremony 3f824308 < code bd9b446e < evidence 34b91f4f with card-first monotonic epochs, every evidence path in the lane's task-state record exists by exact name, zero foreign ledger lines across the three lane commits, and the optional_tasks pairing is present"
+  - "lane battery claims re-run claim-for-claim in a detached worktree at the shipped tree with full un-piped logs into this card's evidence dir - tsc 0, full vitest 91 files/795 tests against an independently re-measured base 90/793, eslint --max-warnings 0, prettier, audit_learner_copy 0 findings; validate_handoff --require-explicit-ledger-records green at close"
+  - "the ledger closes - verdicts banked under state/evidence/REVIEW-DIAG-UX-MIC-SKIP-STALL-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -7784,4 +7804,5 @@ execution_scope:
   - FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
   - REVIEW-FIX-CI-LEG-RED-A35A50A1-001
   - REVIEW-FIX-UX-SPEECH-PICKER-OPTION-ID-001
+  - REVIEW-DIAG-UX-MIC-SKIP-STALL-001
   public_publication_authorized: false
