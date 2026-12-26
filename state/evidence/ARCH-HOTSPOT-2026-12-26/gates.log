@@ -129,3 +129,11 @@ validate_handoff --require-explicit-ledger-records appended at the close
 commit.
 
 validate_handoff.py --require-explicit-ledger-records at the close tree: exit 0, HANDOFF VALIDATION PASSED (14770 data files checked), 7 WARNs - all pre-existing (manifest fixture, optional-task no-ledger, scope), none naming ARCH-HOTSPOT-2026-12-26
+
+## S7 - replay verification (post-close addendum, 2026-12-26)
+
+The committed driver, run from a fresh detached worktree at base 075c7388
+(pre-assertions all exact) + the declared prettier step, reproduces the SHIPPED
+tree byte-exact: all 5 touched files sha256-IDENTICAL to HEAD at the close commit
+(replay-check.txt). The driver lives in the close commit, so the replay runs it by
+absolute path from the main repo - the base worktree predates it.

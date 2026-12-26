@@ -1,0 +1,5 @@
+IDENTICAL mine-fixture.ts
+IDENTICAL mywords-undo.test.tsx
+IDENTICAL mywords-feel.test.tsx
+IDENTICAL mywords-add-compact.test.tsx
+IDENTICAL mywords-add-hint.test.tsx
