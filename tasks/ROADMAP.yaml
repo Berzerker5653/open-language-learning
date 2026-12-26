@@ -7344,6 +7344,26 @@ tasks:
   - "the explainPackAbsence pin is untouched, superseded pins are re-pinned not deleted, and the full test-tree census for the superseded sentence is recorded"
   - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with the file/test delta equal to exactly the new pins, eslint --max-warnings 0, prettier --check, python3 tools/audit_learner_copy.py with 0 findings; validate_handoff green"
   required_for_desktop_1_0: false
+- id: REVIEW-FIX-CI-LEG-RED-A35A50A1-001
+  milestone: M8
+  priority: P1
+  title: "Two-axis Pocock review pairing of FIX-CI-LEG-RED-A35A50A1-001 (CI cache-scope + pnpm advisory + smoke re-pin lane, code 64890502 + 6abac4f6 + 633a57b5 + lock-only 3b0e01a9) - discharge the oldest standing review-debt item"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-CI-LEG-RED-A35A50A1-001.md
+  - state/notes/FIX-CI-LEG-RED-A35A50A1-001.md
+  - state/evidence/FIX-CI-LEG-RED-A35A50A1-001/gates.log
+  - .github/workflows/ci.yml
+  - apps/desktop/src/app/walkthrough.tsx
+  acceptance:
+  - "AXIS A - the cache-lie falsification is re-derived with methods DIFFERENT from the lane's local reproduction: gh-api per-step tables across the red run 51464440802 (phantom media_asset_missing in the validate step while the restore step PASSED) and the close-run arbiter 51470771990 @ d04dcadd (the legs die IN the restore step with the honest 176-row archive-mismatch and the phantom is gone), plus a pure-git key-collision proof that the old catalog-only key was identical across the 2026-12-22 batch while the cached payload contained the tracked manifests"
+  - "the cache edit scopes ONLY gitignored wav globs (git check-ignore per glob) and the new key hashes both tracked media manifests across all three consuming jobs, without weakening the audio-restore gate - the restore still refuses an archive/manifest mismatch, witnessed live by the d04dcadd honest failure and the REPUBLISH-RU-058-001 green close on 2026-12-24"
+  - "the smoke re-pin 633a57b5 asserts BOTH arms of the shipped abstain-first hub contract with the hub-absent:Kanji marker and its deleted-line set carries zero assertion tokens (re-pinned, never weakened)"
+  - "the pnpm move 6abac4f6 is to the GHSA-jg5c-8mvg-5wph fixed release via the packageManager pin (advisory fetched from the GitHub advisory API, not only from a local audit), and the in-card tao bump 3b0e01a9 is Cargo.lock-only with zero source lines"
+  - "AXIS B - commit separation across ceremony/code/evidence/close plus the post-close lock-only commit, every evidence path referenced by the lane's task-state record exists by exact name, zero foreign ledger lines in the lane commits, optional_tasks pairing present, validate_handoff --require-explicit-ledger-records green at close"
+  - "battery claims re-run claim-for-claim in a detached worktree at the shipped tree with full un-piped logs to this card's evidence dir - pnpm install --frozen-lockfile, tsc, full vitest reconciled against the 91 files / 795 tests base-to-after identity claim, eslint --max-warnings 0, prettier, audit_learner_copy, pnpm audit, cargo audit"
+  - "the ledger closes - verdicts banked under state/evidence/REVIEW-FIX-CI-LEG-RED-A35A50A1-001/, this card paired into execution_scope.optional_tasks, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
@@ -7742,4 +7762,5 @@ execution_scope:
   - REVIEW-FIX-SMOKE-KANJI-WALKTHROUGH-001
   - FIX-TEST-TREEWALK-DEDUPE-001
   - FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
+  - REVIEW-FIX-CI-LEG-RED-A35A50A1-001
   public_publication_authorized: false

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-25",
-  "active_task": null,
+  "active_task": "REVIEW-FIX-CI-LEG-RED-A35A50A1-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6567,6 +6567,15 @@
         "state/evidence/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/vitest-full.log",
         "state/evidence/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/audit-learner-copy.log",
         "state/notes/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md"
+      ]
+    },
+    "REVIEW-FIX-CI-LEG-RED-A35A50A1-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-25",
+      "notes": "opened 2026-12-25 (board t_cab5555a), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-CI-LEG-RED-A35A50A1-001 (lane board t_12928386, base 04884ffe; ceremony 1af2cfe5, code 64890502 + 6abac4f6 + 633a57b5, evidence 27d5c4a9, close d04dcadd, post-close lock-only tao bump 3b0e01a9 for RUSTSEC-2026-0717 exposed by the arbiter's previously-skipped Rust advisory step). OLDEST standing review-debt item per tasks/KANBAN.md newest closed review rows. Card body said NO ROADMAP entry; that is unsatisfiable with the validator's unknown-task rule + the same card's validate_handoff-green requirement, so the ROADMAP entry + optional_tasks pairing ships with the precedent lanes (disclosed in state/notes/REVIEW-FIX-CI-LEG-RED-A35A50A1-001.md). AXIS A re-derives the cache-lie falsification via gh-api step tables (51464440802 phantom-in-validate-with-restore-green vs 51470771990 honest restore failure) + pure-git key-collision proof; AXIS B re-runs the battery claim-for-claim at shipped tree 3b0e01a9 in a detached worktree. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-CI-LEG-RED-A35A50A1-001.md"
       ]
     }
   },
