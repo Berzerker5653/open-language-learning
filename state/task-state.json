@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-26",
-  "active_task": null,
+  "active_task": "REVIEW-ARCH-HOTSPOT-2026-12-25",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6688,6 +6688,15 @@
         "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-eslint-tip.log",
         "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-prettier-tip.log",
         "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md"
+      ]
+    },
+    "REVIEW-ARCH-HOTSPOT-2026-12-25": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-26",
+      "notes": "opened 2026-12-26 (board t_a004d5ed), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-25 (lane board t_b738b9a5, CLOSED 2026-12-25; base cc9ae40a, ceremony 6b4d8d6d, code f0b4ecfe three-file journeys fold +29/-40, evidence dir state/evidence/ARCH-HOTSPOT-2026-12-25/ exactly 8 files, ledger close ecd228f0). HEAD of the standing review-debt queue per tasks/KANBAN.md newest closed review rows. The retired NO-ROADMAP clause is unsatisfiable with the validator (three predecessor reviews banked it), so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-ARCH-HOTSPOT-2026-12-25.md. AXIS A independently re-measures the byte-exact WRITE_COMMANDS pair at base from git blobs (sha/length/declaration-census claims), proves the verbatim move with a DIFFERENT algorithm (bracket-depth span extraction + JSON-level element/order equality vs BOTH base copies under only the declared transform set, reviewer-side tamper negative control; the lane used line-prefix slicing + byte sha), re-counts the 4 usage sites byte-untouched + zero assertion tokens in the deleted-line set + exactly 1 declaration tree-wide at tip, re-runs the committed 12-21 guard classifier at f0b4ecfe vs the lane and 12-21/12-23/12-24 banks, and censuses the one-fold ceiling AT the code commit (tree-walk pair unfixed at f0b4ecfe; 9510b950 not lane-attributable). AXIS B re-runs the FE battery claim-for-claim at f0b4ecfe in scratch worktrees with symlinked node_modules (tsc 0, full vitest vs independent base re-measure at cc9ae40a expect identical 91/796, eslint --max-warnings 0, prettier) + epochs, 8/8 evidence paths, zero foreign ledger lines, pairing, validate_handoff at ecd228f0, and adjudicates the negative-control evidence-completeness question. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-25.md"
       ]
     }
   },
