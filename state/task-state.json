@@ -6690,6 +6690,26 @@
         "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md"
       ]
     },
+    "REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001": {
+      "title": "Two-axis Pocock review of FIX-PNPM-BIN-SHIM-POISON-GUARD-001 implementation 975e2ff4",
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-27",
+      "notes": "Planner-stocked review-debt card t_ac968556; reviewer fixes nothing and found defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001.md"
+      ]
+    },
+    "ARCH-HOTSPOT-2026-12-27": {
+      "title": "Measure and address one FE duplication or entanglement hotspot",
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-27",
+      "notes": "Planner-stocked architecture hygiene card t_e20082ab after the 24-hour cooldown; re-measure the banked candidate pool and choose one FE hotspot.",
+      "evidence": [
+        "state/notes/ARCH-HOTSPOT-2026-12-27.md"
+      ]
+    },
     "REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001": {
       "status": "ready",
       "attempts": 0,
