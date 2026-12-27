@@ -1,0 +1,5 @@
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'prettier' --check apps/desktop/src/journeys/harness.tsx apps/desktop/src/journeys/free-speaking.journey.tsx apps/desktop/src/journeys/free-writing.journey.tsx
+Checking formatting...
+All matched files use Prettier code style!
+EXIT=0

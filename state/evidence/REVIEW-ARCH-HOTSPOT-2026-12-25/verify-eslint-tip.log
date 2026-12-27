@@ -1,0 +1,3 @@
+npm notice run open-language-learning-platform@0.1.0 npx
+npm notice run 'eslint' apps/desktop/src/journeys/harness.tsx apps/desktop/src/journeys/free-speaking.journey.tsx apps/desktop/src/journeys/free-writing.journey.tsx --max-warnings 0
+EXIT=0

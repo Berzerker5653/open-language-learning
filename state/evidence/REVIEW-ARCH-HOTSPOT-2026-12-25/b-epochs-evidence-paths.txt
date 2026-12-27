@@ -1,0 +1,37 @@
+== B1 commit-separation epochs + B2 evidence-path existence (reviewer run 2026-12-26) ==
+board t_b738b9a5 created         1798199833  2026-12-25 04:57:13
+ceremony 6b4d8d6d                1798200728  2026-12-25 05:12:08
+code f0b4ecfe                    1798200836  2026-12-25 05:13:56
+ledger close ecd228f0            1798200982  2026-12-25 05:16:22
+strictly increasing: True
+
+lane task-state status: done attempts: 1
+evidence paths in lane record: 9
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/gates.log (tree:True disk:True)
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/churn-scan.txt (tree:True disk:True)
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/guard-shapes.txt (tree:True disk:True)
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/write_commands_sites.txt (tree:True disk:True)
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/verify_write_commands_fold.py (tree:True disk:True)
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/proof-run.txt (tree:True disk:True)
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/vitest-base.log (tree:True disk:True)
+EXISTS state/evidence/ARCH-HOTSPOT-2026-12-25/vitest-post.log (tree:True disk:True)
+EXISTS state/notes/ARCH-HOTSPOT-2026-12-25.md (tree:True disk:True)
+missing: []
+== B3 zero-foreign-ledger-lines census for ceremony 6b4d8d6d and close ecd228f0 ==
+--- 6b4d8d6d ---
+added lines:   31
+deleted lines: 1
+-- deleted lines (each must belong to ARCH-HOTSPOT-2026-12-25) --
+-  "active_task": null,
+-- added lines mentioning a DIFFERENT task id (foreign additions scan) --
+(none)
+--- ecd228f0 ---
+added lines:   9
+deleted lines: 4
+-- deleted lines (each must belong to ARCH-HOTSPOT-2026-12-25) --
+-  "active_task": "ARCH-HOTSPOT-2026-12-25",
+-      "status": "in_progress",
+-      "notes": "IN PROGRESS 2026-12-25 worker run (board t_b738b9a5; base cc9ae40a). Planner step 4c hygiene scan. Churn re-measured (App.tsx 20, lib.rs 19 - closed ladders skipped by lane ownership, unchanged convention). Guard census re-measured FIRST with the 12-21 classifier verbatim: TOTAL 29 UNCHANGED, line-only drift attributed to 92c40b47/18da5f2c/6d952535 (App.tsx) + c7387f18 (onboarding-slice) - LEAVE-IT reaffirmed, NOT re-opened. Both 12-23-banked families re-measured live: WRITE_COMMANDS pair byte-exact (both copies sha256 a7b05b1a..., 321 chars) at free-speaking.journey.tsx:17-32 + free-writing.journey.tsx:20-35, 2 declaring files tree-wide; childNodes/collectButtons pair identical-modulo-indentation (onboarding.test.tsx:62-79 raw 626 chars vs home.test.tsx:353-371 raw 662 chars). DECISION: fold (a) WRITE_COMMANDS verbatim into journeys/harness.tsx as an export (transform set: export prefix + two per-file doc comments generalized into one); tree-walk helper pair stays banked (one fold per card ceiling).",
+-| arch-hotspot-2026-12-25 | code quality | **ARCH-HOTSPOT-2026-12-25 IN PROGRESS 2026-12-25** (board `t_b738b9a5`; base `cc9ae40a`) — planner step 4c hygiene scan. Churn re-measured (App.tsx 20 / lib.rs 19 closed ladders skipped by lane ownership); guard census TOTAL 29 line-only drift (92c40b47/18da5f2c/6d952535 App.tsx + c7387f18 onboarding-slice), LEAVE-IT reaffirmed not re-opened. Fold chosen by measurement: the byte-exact (sha `a7b05b1a…`, 321 chars both copies) `WRITE_COMMANDS` pair in `journeys/free-speaking.journey.tsx:17-32` + `journeys/free-writing.journey.tsx:20-35` moves verbatim into `journeys/harness.tsx` as an export; `childNodes`/`collectButtons` pair re-measured and stays banked (one fold per card). | `ARCH-HOTSPOT-2026-12-25` |
+-- added lines mentioning a DIFFERENT task id (foreign additions scan) --
+(none)

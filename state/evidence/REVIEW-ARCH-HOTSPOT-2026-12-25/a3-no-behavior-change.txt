@@ -1,0 +1,82 @@
+== A3 no-behavior-change re-checks (reviewer run 2026-12-26) ==
+-- usage-site churn: per-path diff cc9ae40a..f0b4ecfe, every +/- line mentioning includes(c.cmd) --
+usage-site +/- hits: 0 (expect 0)
+-- usage-site counts per file at base vs tip (git blobs) --
+cc9ae40a apps/desktop/src/journeys/free-speaking.journey.tsx : 2
+cc9ae40a apps/desktop/src/journeys/free-writing.journey.tsx : 2
+f0b4ecfe apps/desktop/src/journeys/free-speaking.journey.tsx : 2
+f0b4ecfe apps/desktop/src/journeys/free-writing.journey.tsx : 2
+-- assertion-token census in the code commit deleted-line set --
+deleted lines total: 40
+deleted lines containing assertion tokens: 0
+-- deleted lines listing (full, for audit) --
+-import { JA, RU, LearnerEngine, grantMicrophone, mountApp, type Mounted } from "./harness";
+-
+-// Commands that would move scheduler, mastery, plan, mined, or error-ledger
+-// state. The free-speaking flow may not invoke ANY of them.
+-const WRITE_COMMANDS = [
+-  "practice_submit",
+-  "writing_submit",
+-  "encounter_complete",
+-  "placement_submit",
+-  "capstone_complete",
+-  "mine_add",
+-  "mine_grade",
+-  "mine_new",
+-  "mine_remove",
+-  "error_review_accept",
+-  "error_review_grade",
+-  "scenario_attempt",
+-  "scenario_finish",
+-  "scenario_transfer_answer",
+-];
+-import { RU, LearnerEngine, mountApp, type Mounted } from "./harness";
+-
+-// Commands that would move scheduler, mastery, plan, mined, or error-ledger
+-// state. The free-writing flow may not invoke ANY of them.
+-const WRITE_COMMANDS = [
+-  "practice_submit",
+-  "writing_submit",
+-  "encounter_complete",
+-  "placement_submit",
+-  "capstone_complete",
+-  "mine_add",
+-  "mine_grade",
+-  "mine_new",
+-  "mine_remove",
+-  "error_review_accept",
+-  "error_review_grade",
+-  "scenario_attempt",
+-  "scenario_finish",
+-  "scenario_transfer_answer",
+-];
+
+== A5 one-fold ceiling AT THE CODE COMMIT f0b4ecfe ==
+-- f0b4ecfe file set + stat --
+ .../desktop/src/journeys/free-speaking.journey.tsx | 29 +++++++---------------
+ apps/desktop/src/journeys/free-writing.journey.tsx | 21 +---------------
+ apps/desktop/src/journeys/harness.tsx              | 19 ++++++++++++++
+ 3 files changed, 29 insertions(+), 40 deletions(-)
+-- tree-walk pair presence AT f0b4ecfe (blobs) --
+apps/desktop/src/onboarding.test.tsx childNodes: 3  collectButtons: 4
+71:function collectButtons(node: ReactNode, out: ReactElement[] = []): ReactElement[] {
+73:    for (const child of node) collectButtons(child, out);
+78:  collectButtons(childNodes(node), out);
+86:  const found = collectButtons(root).find((el) =>
+apps/desktop/src/home.test.tsx childNodes: 3  collectButtons: 4
+362:  function collectButtons(node: ReactNode, out: ReactElement[] = []): ReactElement[] {
+364:      for (const child of node) collectButtons(child, out);
+369:    collectButtons(childNodes(node), out);
+377:    const found = collectButtons(root).find((el) =>
+-- 9510b950 postdates the lane and is not lane-attributable --
+9510b950 2026-12-25 11:20:58 -0700 chore(test): fold the byte-identical childNodes/collectButtons tree-walk pair into test-only test-tree-walk.ts (FIX-TEST-TREEWALK-DEDUPE-001)
+f0b4ecfe IS an ancestor of 9510b950 (later fold postdates the lane)
+9510b950 NOT in the cc9ae40a..ecd228f0 lane range (correct)
+lane range commit: ecd228f0 ledger(ARCH-HOTSPOT-2026-12-25): close DONE - WRITE_COMMANDS journeys-pair fold shipped - guard census re-measured FIRST (TOTAL 29, per-site shape census 24/3/1/1 identical to the 12-21/12-23 banks, whole-file sha differs only by line-number drift attributed to 92c40b47/18da5f2c/6d952535 App.tsx + c7387f18 onboarding-slice, LEAVE-IT reaffirmed not re-opened); byte-exact pair (both copies sha256 a7b05b1a5e65163e..., 321 chars; free-speaking.journey.tsx:17-32 + free-writing.journey.tsx:20-35, 2 declaring files tree-wide) moved VERBATIM into journeys/harness.tsx as export const, declared transform set (export prefix + one generalized doc comment) exhausts the diff, 4 usage sites untouched, zero test-assertion edits; card-first 6b4d8d6d, code f0b4ecfe, base cc9ae40a; proof verify_write_commands_fold.py cc9ae40a exit 0 (tip block byte-identical to BOTH base copies, exactly 1 declaration tree-wide in harness.tsx, both imports + 2+2 usage sites) + negative control (single-entry tamper) reddens, 2 first-run FAILs probe-side only disclosed in gates.log S4; gates LANE tier FE base-green before edit (tsc 0, vitest 91 files/796 tests) post-fix IDENTICAL 91/796 + tsc 0 + eslint --max-warnings 0 0 + prettier clean; childNodes/collectButtons tree-walk pair re-measured (onboarding.test.tsx:62-80 625 chars vs home.test.tsx:353-371 661 chars, identical modulo indentation) stays banked unfixed (card ceiling one fold); active_task null; validate_handoff exit 0 (14766 files, 7 pre-existing WARNs, none naming this card); product-code lane no sim entry
+lane range commit: f0b4ecfe chore(arch): dedupe the byte-exact WRITE_COMMANDS journeys pair into journeys/harness.tsx as a proven verbatim move (ARCH-HOTSPOT-2026-12-25)
+lane range commit: 6b4d8d6d chore(ledger): card-first ceremony ARCH-HOTSPOT-2026-12-25 - WRITE_COMMANDS journeys-pair fold (ROADMAP card + optional_tasks pairing + task-state entry + notes contract + KANBAN row + pre-decision evidence banks)
+-- the later fold at 9510b950 (audit trail only; not credited/charged) --
+ apps/desktop/src/home.test.tsx       | 24 +++---------------------
+ apps/desktop/src/onboarding.test.tsx | 24 +++---------------------
+ apps/desktop/src/test-tree-walk.ts   | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 42 insertions(+), 42 deletions(-)

@@ -1,0 +1,58 @@
+== A4 guard re-measure: committed 12-21 classifier re-run VERBATIM at f0b4ecfe in a scratch worktree
+   (battery.sh line: cd wt-tip && python3 state/evidence/ARCH-HOTSPOT-2026-12-21/classify_guard_shapes.py; EXIT=0)
+   vs the lane bank and the 12-21/12-23/12-24 banks ==
+reviewer run @f0b4ecfe: TOTAL 29, shape census {'bare return': 24, 'set-state-then-return': 3, 'return null': 1, 'throw': 1}, sites 29
+lane 12-25 bank            TOTAL 29 census {'bare return': 24, 'set-state-then-return': 3, 'return null': 1, 'throw': 1}  census==mine: True  (file,shape)-multiset==mine: True  exact-sites(+lines)==mine: True
+12-21 bank                 TOTAL 29 census {'bare return': 24, 'set-state-then-return': 3, 'return null': 1, 'throw': 1}  census==mine: True  (file,shape)-multiset==mine: True  exact-sites(+lines)==mine: False
+   line-only drift (file, bank-line -> mine-line): [('App.tsx', 1840, 1911), ('app/onboarding-slice.ts', 474, 487)]
+12-23 bank                 TOTAL 29 census {'bare return': 24, 'set-state-then-return': 3, 'return null': 1, 'throw': 1}  census==mine: True  (file,shape)-multiset==mine: True  exact-sites(+lines)==mine: False
+   line-only drift (file, bank-line -> mine-line): [('App.tsx', 1840, 1911), ('app/onboarding-slice.ts', 474, 487)]
+12-24 reviewer @faa2950e   TOTAL 29 census {'bare return': 24, 'set-state-then-return': 3, 'return null': 1, 'throw': 1}  census==mine: True  (file,shape)-multiset==mine: True  exact-sites(+lines)==mine: False
+   line-only drift (file, bank-line -> mine-line): [('App.tsx', 1859, 1911)]
+whole-file sha16 lane bank: 8c68990a8de38a36 | reviewer run (site section):
+reviewer body sha16: 8c68990a8de38a36 identical-to-lane-bank: True
+-- attribution re-derivation: the four named merged lanes are the only commits touching the site files between the 12-23 bank and f0b4ecfe --
+apps/desktop/src/App.tsx:
+apps/desktop/src/app/onboarding-slice.ts:
+
+== CORRECTION: per-occurrence line-number drift (the section above collapsed multiple
+   sites per file through a file-keyed dict; pairing by (file, shape, occurrence) below) ==
+12-21 bank           sites=29  line-identical=19  line-drifted=10
+   App.tsx                      bare return            835 -> 839
+   App.tsx                      bare return            1242 -> 1246
+   App.tsx                      bare return            1250 -> 1254
+   App.tsx                      bare return            1840 -> 1911
+   app/onboarding-slice.ts      bare return            283 -> 296
+   app/onboarding-slice.ts      bare return            316 -> 329
+   app/onboarding-slice.ts      bare return            361 -> 374
+   app/onboarding-slice.ts      bare return            399 -> 412
+   app/onboarding-slice.ts      bare return            460 -> 473
+   app/onboarding-slice.ts      bare return            474 -> 487
+12-23 bank           sites=29  line-identical=19  line-drifted=10
+   App.tsx                      bare return            835 -> 839
+   App.tsx                      bare return            1242 -> 1246
+   App.tsx                      bare return            1250 -> 1254
+   App.tsx                      bare return            1840 -> 1911
+   app/onboarding-slice.ts      bare return            283 -> 296
+   app/onboarding-slice.ts      bare return            316 -> 329
+   app/onboarding-slice.ts      bare return            361 -> 374
+   app/onboarding-slice.ts      bare return            399 -> 412
+   app/onboarding-slice.ts      bare return            460 -> 473
+   app/onboarding-slice.ts      bare return            474 -> 487
+12-24 reviewer bank  sites=29  line-identical=28  line-drifted=1
+   App.tsx                      bare return            1859 -> 1911
+-- commits touching the site files from the 12-23 bank era to base cc9ae40a (attribution re-derivation) --
+App.tsx:
+  18da5f2c 12-24 22:47 fix(desktop): the hub's Kanji gate re-arms when onboarding lands; smoke refuses a foreign instance
+  92c40b47 12-24 22:26 fix(desktop): the hub's Kanji gate re-arms when an install lands; the smoke walkthrough drives the shipped order and drills BOTH hub arms live
+onboarding-slice.ts:
+
+== attribution addendum (clean re-derivation; replaces the malformed inner query above) ==
+92c40b47  2026-12-24 22:26:27 -0700  apps/desktop/src/App.tsx [ancestor of base cc9ae40a]
+18da5f2c  2026-12-24 22:47:09 -0700  apps/desktop/src/App.tsx [ancestor of base cc9ae40a]
+6d952535  2026-12-23 16:30:20 -0700  apps/desktop/src/App.tsx [ancestor of base cc9ae40a]
+c7387f18  2026-12-23 15:44:13 -0700  apps/desktop/src/app/onboarding-slice.ts [ancestor of base cc9ae40a]
+12-23 guard bank committed:
+  f7006978 2026-12-23 02:16:44 -0700 chore(ledger): card-first ceremony ARCH-HOTSPOT-2026-12-23 - ROADMAP+task-state+notes+KANBAN + pre-decision scan banked
+=> all four named lanes land AFTER the 12-23 bank and BEFORE base, touching exactly the files
+   whose lines drifted; site SETS and shapes are unchanged everywhere - LEAVE-IT stands.

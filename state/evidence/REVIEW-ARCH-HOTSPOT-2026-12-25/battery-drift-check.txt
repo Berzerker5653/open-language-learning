@@ -1,0 +1,7 @@
+== battery symlink-farm fidelity precondition: dependency-surface drift (reviewer run) ==
+command: git diff --name-only <range> -- packages/ pnpm-lock.yaml apps/desktop/package.json
+range cc9ae40a..f0b4ecfe drift-lines: 0
+range cc9ae40a..d2f36477 drift-lines: 0
+drift 0 over cc9ae40a..f0b4ecfe proves the lane claim; drift 0 over cc9ae40a..HEAD additionally
+proves the node_modules symlink farm (main tree at HEAD) is byte-equivalent for both worktree runs:
+workspace package sources + lockfile + apps/desktop/package.json identical at base, tip, and main tree.
