@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-27",
-  "active_task": "REVIEW-FIX-TEST-TREEWALK-DEDUPE-001",
+  "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6691,12 +6691,39 @@
       ]
     },
     "REVIEW-FIX-TEST-TREEWALK-DEDUPE-001": {
-      "status": "in_progress",
+      "status": "done",
       "attempts": 1,
       "updated": "2026-12-27",
-      "notes": "opened 2026-12-27 (board t_016e1c77), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-TEST-TREEWALK-DEDUPE-001 (lane board t_5a53126c, CLOSED 2026-12-25; base f56d4795, ceremony 7beb74e6, code 9510b950 exactly three test files +42/-42, evidence dfee3bab, ledger close c717ed4b). HEAD of the standing review-debt queue. The retired NO-ROADMAP clause is unsatisfiable with the validator, so ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001.md. AXIS A independently re-measures the base duplication premise, proves the verbatim move with a different parser/token algorithm and scratch negative control, checks zero assertion/usage changes and test-only reachability. AXIS B checks epochs, evidence paths, foreign lines, optional pairing, validator, and the full FE battery against an independent base. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "opened 2026-12-27 (board t_016e1c77), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-TEST-TREEWALK-DEDUPE-001 (lane board t_5a53126c, CLOSED 2026-12-25; base f56d4795, ceremony 7beb74e6, code 9510b950 exactly three test files +42/-42, evidence dfee3bab, ledger close c717ed4b). HEAD of the standing review-debt queue. The retired NO-ROADMAP clause is unsatisfiable with the validator, so ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001.md. AXIS A independently re-measures the base duplication premise, proves the verbatim move with a different parser/token algorithm and scratch negative control, checks zero assertion/usage changes and test-only reachability. AXIS B checks epochs, evidence paths, foreign lines, optional pairing, validator, and the full FE battery against an independent base. Reviewer fixes nothing; defects spawn FIX cards. | CLOSED 2026-12-27 APPROVED both axes - AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards, 2 OBS; evidence commit 3b47e505. A1 independent git-blob region/token proof PASS; A2 one-token mutation negative control exit 1 as intended; A3 assertions and all actual buttonLabeled call sites unchanged; A4 only the two expected test imports and no harness tokens. B epochs/evidence/pairing/foreign census/validator PASS; battery 91 files/796 tests identical at base and tip, tsc/eslint/prettier/harness builds green. Reviewer fixed nothing; no sim entry (ledger/evidence-only).",
       "evidence": [
-        "state/notes/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001.md"
+        "state/notes/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001.md",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a1-independent-premise.txt",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a2-independent-move-proof.py",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a2-move-proof.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a2-mutation.diff",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a2-negative-control.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a3-no-behavior-change.txt",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a4-test-only-imports.txt",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/b-axis-b-static-audit.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/b-epochs-evidence-paths.txt",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/b-foreign-line-census.txt",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/b-validate-at-c717ed4b.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/b-validate-at-review-tree.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/battery-drift-check.txt",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/battery-exit-status.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/fe-battery-rerun-status.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-eslint-base.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-eslint-tip.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-harness-builds-base.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-harness-builds-tip.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-harness-builds.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-prettier-base.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-prettier-tip.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-tsc-base.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-tsc-tip.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-vitest-base.log",
+        "state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/verify-vitest-tip.log"
       ]
     },
     "REVIEW-ARCH-HOTSPOT-2026-12-25": {
