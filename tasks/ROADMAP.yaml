@@ -7516,7 +7516,7 @@ tasks:
 - id: ARCH-HOTSPOT-2026-12-27
   milestone: M12
   priority: P2
-  title: Measure and address one FE duplication or entanglement hotspot
+  title: Measure and address one FE duplication or entanglement hotspot - ScenarioPanelProps fixture fold shipped
   dependencies: []
   read_first:
     - state/notes/ARCH-HOTSPOT-2026-12-27.md

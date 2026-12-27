@@ -6709,13 +6709,27 @@
       ]
     },
     "ARCH-HOTSPOT-2026-12-27": {
-      "title": "Measure and address one FE duplication or entanglement hotspot",
-      "status": "ready",
-      "attempts": 0,
+      "title": "Measure and address one FE duplication or entanglement hotspot - ScenarioPanelProps fixture fold shipped",
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-27",
-      "notes": "Planner-stocked architecture hygiene card t_e20082ab after the 24-hour cooldown; re-measure the banked candidate pool and choose one FE hotspot.",
+      "notes": "Closed t_e20082ab: selected the exact 11-line ScenarioPanelProps inert-props pair from the fresh census; folded it into scenario-test-fixture.ts without changing call-site values or assertions. Code 52009046; evidence f56c27be; full vitest 91 files/799 tests at base and tip; tsc, ESLint, Prettier, move proof, and validator passed.",
       "evidence": [
-        "state/notes/ARCH-HOTSPOT-2026-12-27.md"
+        "state/notes/ARCH-HOTSPOT-2026-12-27.md",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/gates.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/sites.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/churn-scan.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/dup-probe-base.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/dup-probe-tip.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/verify_scenario_fixture_fold.py",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/proof-run.txt",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/vitest-base.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/vitest-tip.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/tsc-tip.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/eslint-tip.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/prettier-tip.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/validate-pre-ledger.log",
+        "state/evidence/ARCH-HOTSPOT-2026-12-27/validate-close.log"
       ]
     },
     "REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001": {
