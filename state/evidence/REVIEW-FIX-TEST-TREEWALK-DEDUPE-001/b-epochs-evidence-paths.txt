@@ -1,0 +1,16 @@
+AXIS B - EPOCHS, EVIDENCE PATHS, AND OPTIONAL-TASK PAIRING
+Strictly increasing commit epochs: True
+  f56d47956b3e584e9cb037bd4f5daee5d0a21081 epoch=1798222445
+  7beb74e636d3ef48b690842b464920e2176d4b4d epoch=1798222754
+  9510b9506ca2e92b1a5686cbd1c684c8203b245d epoch=1798222858
+  dfee3bab3674853fe07c0242cdaf3e0f6b4db8d0 epoch=1798223000
+  c717ed4b3b8866a41cb3a5b2236aab729d3ed648 epoch=1798223028
+Lane task-state status at close: done
+Lane evidence paths checked at close: 8
+Missing lane evidence paths: []
+Optional tasks pairing contains REVIEW-FIX-TEST-TREEWALK-DEDUPE-001 at review tree 3ad6b490: True
+  (the lane close correctly contains only the implementation-lane pairing; the review ceremony adds the review-card pairing).
+validate_handoff at c717ed4b: PASS; see b-validate-at-c717ed4b.log
+validate_handoff at review tree 3ad6b490: PASS; see b-validate-at-review-tree.log
+Both validator logs contain the same seven pre-existing WARN lines; they are not counted as clean.
+Foreign ledger census and semantic task-state comparison: see b-foreign-line-census.txt (AXIS_B_STATIC_PASS, zero foreign records).

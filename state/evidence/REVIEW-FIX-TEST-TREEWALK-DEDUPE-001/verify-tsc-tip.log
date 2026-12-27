@@ -1,0 +1,3 @@
+cwd: /home/hunter/.hermes/cache/scratch/rev-treewalk/tip/apps/desktop
+command: /home/hunter/.hermes/cache/scratch/rev-treewalk/tip/apps/desktop/node_modules/.bin/tsc --noEmit
+

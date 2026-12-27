@@ -1,0 +1,12 @@
+AXIS A4 - TEST-ONLY REACHABILITY AT 9510b9506ca2e92b1a5686cbd1c684c8203b245d
+Tracked JS/TS source files scanned: 243
+Actual shared-module import references: [["apps/desktop/src/home.test.tsx", 19, "import { childNodes, collectButtons } from \"./test-tree-walk\";"], ["apps/desktop/src/onboarding.test.tsx", 8, "import { childNodes, collectButtons } from \"./test-tree-walk\";"]]
+Actual imports of either test file from another source file: []
+Only the two expected test files import test-tree-walk; neither test file has an importer.
+Built-output scan (JS/HTML/CSS; tokens collectButtons, childNodes, test-tree-walk, pushbutton):
+  base dist-mobile: files=4 token_hits=[]
+  base dist-history: files=4 token_hits=[]
+  tip dist-mobile: files=4 token_hits=[]
+  tip dist-history: files=4 token_hits=[]
+Both mobile and history harness builds exit 0 at base and tip; see verify-harness-builds.log and the individual raw logs.
+RESULT: PASS - shared module is test-only and absent from both capture harness bundles.

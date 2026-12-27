@@ -1,0 +1,13 @@
+diff --git a/apps/desktop/src/test-tree-walk.ts b/apps/desktop/src/test-tree-walk.ts
+index 20167872..e27d4b10 100644
+--- a/apps/desktop/src/test-tree-walk.ts
++++ b/apps/desktop/src/test-tree-walk.ts
+@@ -30,7 +30,7 @@ export function collectButtons(node: ReactNode, out: ReactElement[] = []): React
+     return out;
+   }
+   if (!isElement(node)) return out;
+-  if (node.type === "button") out.push(node);
++  if (node.type === "pushbutton") out.push(node);
+   collectButtons(childNodes(node), out);
+   return out;
+ }

@@ -1,0 +1,27 @@
+AXIS A3 - NO BEHAVIOR / ASSERTION CHANGE
+code commit: 9510b9506ca2e92b1a5686cbd1c684c8203b245d
+code-commit numstat (not base..tip, which also contains the card ceremony):
+3	21	apps/desktop/src/home.test.tsx
+3	21	apps/desktop/src/onboarding.test.tsx
+36	0	apps/desktop/src/test-tree-walk.ts
+The independent region/token reconstruction in a2-move-proof.log reports assertionAndBodyBytesUnchanged: true.
+Counts below are measured from the base and tip git blobs; line positions may shift, token/call counts may not.
+apps/desktop/src/home.test.tsx
+  base counts: {"ReactNode_tokens": 5, "buttonLabeled_tokens": 2, "expect_calls": 199, "isElement_tokens": 2, "it_calls": 43}
+  tip counts:  {"ReactNode_tokens": 0, "buttonLabeled_tokens": 2, "expect_calls": 199, "isElement_tokens": 0, "it_calls": 43}
+  tip buttonLabeled occurrences (declaration plus calls):
+    355: function buttonLabeled(
+    399: buttonLabeled(home, "Review pack updates").props.onClick?.();
+  tip React import: import { type ReactElement } from "react";
+apps/desktop/src/onboarding.test.tsx
+  base counts: {"ReactNode_tokens": 5, "buttonLabeled_tokens": 3, "expect_calls": 101, "isElement_tokens": 2, "it_calls": 25}
+  tip counts:  {"ReactNode_tokens": 0, "buttonLabeled_tokens": 3, "expect_calls": 101, "isElement_tokens": 0, "it_calls": 25}
+  tip buttonLabeled occurrences (declaration plus calls):
+    64: function buttonLabeled(
+    307: const skip = buttonLabeled(tree({ step: "packs", onSkipPack: skipPack }), "Skip for now");
+    344: const update = buttonLabeled(tree({ ...step, onUpdatePack }), "Update to v");
+  tip React import: import { type ReactElement } from "react";
+Result: home 43 it()/199 expect() and onboarding 25 it()/101 expect() are unchanged.
+All three actual buttonLabeled call sites remain (one home, two onboarding); the declaration is also unchanged.
+Tip isElement and ReactNode token counts are zero in both test files; the React import narrowing is therefore the declared import-only change.
+The exact reconstructed tip test-file SHA256 values are recorded in a2-move-proof.log.

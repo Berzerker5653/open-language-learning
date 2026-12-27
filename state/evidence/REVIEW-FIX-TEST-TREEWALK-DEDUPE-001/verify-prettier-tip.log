@@ -1,0 +1,5 @@
+cwd: /home/hunter/.hermes/cache/scratch/rev-treewalk/tip
+command: /home/hunter/.hermes/cache/scratch/rev-treewalk/tip/node_modules/.bin/prettier --check apps/desktop/src/home.test.tsx apps/desktop/src/onboarding.test.tsx apps/desktop/src/test-tree-walk.ts
+
+Checking formatting...
+All matched files use Prettier code style!

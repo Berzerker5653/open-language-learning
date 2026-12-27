@@ -1,0 +1,17 @@
+cwd: /home/hunter/.hermes/cache/scratch/rev-treewalk/base/apps/desktop
+command: /home/hunter/.hermes/cache/scratch/rev-treewalk/base/apps/desktop/node_modules/.bin/vitest run --passWithNoTests
+
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/rev-treewalk/base/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  796 passed (796)
+   Start at  01:00:23
+   Duration  9.52s (tests 45%, transform 26%, environment 17%, import 11%, worker 1%)
+
+  Transform  |node| transforming modules took 5.43s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             on CI this only helps when the cache directory is persisted between runs
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

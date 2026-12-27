@@ -1,0 +1,26 @@
+AXIS B BATTERY / DEPENDENCY DRIFT CHECK
+Base worktree HEAD: f56d47956b3e584e9cb037bd4f5daee5d0a21081
+Tip worktree HEAD: 9510b9506ca2e92b1a5686cbd1c684c8203b245d
+Root and apps/desktop node_modules paths were verified as symlinks by run_fe_battery_rerun.py before each run.
+Dependency diff base..tip (packages/, pnpm-lock.yaml, apps/desktop/package.json):
+''
+Dependency diff base..HEAD (packages/, pnpm-lock.yaml, apps/desktop/package.json):
+''
+Raw runner exit-status log follows verbatim:
+base verify-tsc-base exit=0 head=f56d47956b3e584e9cb037bd4f5daee5d0a21081 log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-tsc-base.log
+base verify-vitest-base exit=0 head=f56d47956b3e584e9cb037bd4f5daee5d0a21081 log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-vitest-base.log
+base verify-eslint-base exit=0 head=f56d47956b3e584e9cb037bd4f5daee5d0a21081 log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-eslint-base.log
+base verify-prettier-base exit=0 head=f56d47956b3e584e9cb037bd4f5daee5d0a21081 log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-prettier-base.log
+base harness_builds exit=0/0 log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-harness-builds-base.log
+tip verify-tsc-tip exit=0 head=9510b9506ca2e92b1a5686cbd1c684c8203b245d log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-tsc-tip.log
+tip verify-vitest-tip exit=0 head=9510b9506ca2e92b1a5686cbd1c684c8203b245d log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-vitest-tip.log
+tip verify-eslint-tip exit=0 head=9510b9506ca2e92b1a5686cbd1c684c8203b245d log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-eslint-tip.log
+tip verify-prettier-tip exit=0 head=9510b9506ca2e92b1a5686cbd1c684c8203b245d log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-prettier-tip.log
+tip harness_builds exit=0/0 log=/home/hunter/.hermes/cache/scratch/rev-treewalk/verify-harness-builds-tip.log
+BATTERY_RERUN_DONE failures={}
+Vitest summaries:
+  base: Test Files  91 passed (91)
+  base: Tests  796 passed (796)
+  tip: Test Files  91 passed (91)
+  tip: Tests  796 passed (796)
+RESULT: all 12 runner checks/harness legs exit 0; failures={}.

@@ -1,0 +1,2 @@
+{"function": "childNodes", "homeSpan": [353, 360], "normalizedLength": 293, "normalizedSha256": "9e25f94d41bc50a7c3d33ac2d5b5b0d4561b10573e95b0617e57f39938b2330f", "onboardingSpan": [62, 69], "rawLengths": [293, 309, 300], "tipSpan": [18, 25], "tokenSha256": "d47959bd860529ee09da1d41b3b1409f51fa9583b32a148ba799dc984b22930a", "transforms": ["home: remove exactly two leading spaces from each nonblank line", "tip: remove one export prefix"]}
+REVIEW_PROOF_FAIL: collectButtons: base and tip bytes differ after declared transforms
