@@ -7496,11 +7496,28 @@ tasks:
   - "AXIS B - verify commit epochs, all lane evidence paths by exact name, zero foreign ledger lines, optional_tasks pairing, validator green at c717ed4b with pre-existing WARNs named, and rerun the full desktop FE battery against an independent base at f56d4795 with both node_modules symlink farms and empty dependency drift"
   - "Close the ledger honestly with reviewer verdicts under state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/, task-state done, and the stocked KANBAN row closed; found defects spawn FIX cards and the reviewer fixes nothing"
   required_for_desktop_1_0: false
+- id: REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
+  milestone: M12
+  priority: P1
+  title: "Two-axis Pocock review pairing of FIX-UX-PRON-EMPTY-STATE-ACCURACY-001 (Pronunciation empty-state accuracy lane, code 2f0aeb9e) - discharge the review-debt queue head"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md
+  - state/notes/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md
+  - state/evidence/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/gates.log
+  - apps/desktop/src/App.tsx
+  - apps/desktop/src/journeys/kanji-availability.journey.tsx
+  acceptance:
+  - "AXIS A - independently re-derive the base premise from git blobs and a scratch probe, prove the two-file three-arm diff and request gating, validate the three new subtree pins and legacy positive/legacy pins, reproduce the base red proof, and census the whole test tree for superseded surfaces"
+  - "AXIS B - verify commit epochs and every lane evidence path by exact name, census ceremony/evidence/close ledger diffs for foreign lines, verify optional_tasks pairing and validate_handoff with the repo venv, and rerun the FE battery at the shipped tip against an independent base with both node_modules farms and empty dependency drift"
+  - "Close honestly with verdicts under state/evidence/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/, task-state done, and the stocked KANBAN row closed; found defects spawn FIX cards and the reviewer fixes nothing"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
   - REVIEW-FIX-TEST-TREEWALK-DEDUPE-001
   - REVIEW-ARCH-HOTSPOT-2026-12-25
   - REVIEW-ARCH-HOTSPOT-2026-12-24
