@@ -8,7 +8,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AppShell } from "@openlang/ui";
 import { CanDoSummary, Home, ProgressView, type SessionPlan } from "./home";
 import { PracticeRunner, type PracticeRunnerProps } from "./practice";
-import { ScenarioPanel, type ScenarioPanelProps, type ScenarioView } from "./scenario";
+import { ScenarioPanel, type ScenarioView } from "./scenario";
+import { scenarioPanelStubProps } from "./scenario-test-fixture";
 import { PronunciationPractice, EMPTY_PITCH } from "./pronunciation";
 import { WritingPractice } from "./writing";
 import { Onboarding } from "./onboarding";
@@ -65,7 +66,7 @@ const active: ScenarioView = {
   support_used: [],
 };
 
-const scenario: ScenarioPanelProps = {
+const scenario = scenarioPanelStubProps({
   scenarios: [
     {
       scenario_id: "ja.scenario.demo.sc",
@@ -79,18 +80,7 @@ const scenario: ScenarioPanelProps = {
     },
   ],
   active,
-  lastStep: null,
-  outcome: null,
-  error: null,
-  onStart: () => {},
-  onAttempt: () => {},
-  onSupport: () => {},
-  onRecovery: () => {},
-  onTransfer: () => {},
-  onTransferAnswer: () => {},
-  onFinish: () => {},
-  onBack: () => {},
-};
+});
 
 const onboarding = onboardingPropsFixture({
   notice: { title: "Data notice", points: ["Local by default."] },

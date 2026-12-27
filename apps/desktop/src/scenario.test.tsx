@@ -6,6 +6,7 @@ import {
   type ScenarioSummaryView,
   type ScenarioView,
 } from "./scenario";
+import { scenarioPanelStubProps } from "./scenario-test-fixture";
 
 const active: ScenarioView = {
   scenario_id: "ja.scenario.demo.first-meeting",
@@ -64,22 +65,11 @@ const lockedScenario: ScenarioSummaryView = {
   unlocks: ["practice ja.lex.demo.konnichiwa to supported (recall-meaning)"],
 };
 
-const base: ScenarioPanelProps = {
+const base = scenarioPanelStubProps({
   // The order the native side sends: playable, then near, then later.
   scenarios: [openScenario, lockedScenario],
   active: null,
-  lastStep: null,
-  outcome: null,
-  error: null,
-  onStart: () => {},
-  onAttempt: () => {},
-  onSupport: () => {},
-  onRecovery: () => {},
-  onTransfer: () => {},
-  onTransferAnswer: () => {},
-  onFinish: () => {},
-  onBack: () => {},
-};
+});
 
 function render(overrides: Partial<ScenarioPanelProps>) {
   return renderToStaticMarkup(<ScenarioPanel {...base} {...overrides} />);
