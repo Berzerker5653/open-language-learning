@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-26",
-  "active_task": null,
+  "updated": "2026-12-27",
+  "active_task": "REVIEW-FIX-TEST-TREEWALK-DEDUPE-001",
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
       "status": "done",
@@ -6688,6 +6688,15 @@
         "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-eslint-tip.log",
         "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-24/verify-prettier-tip.log",
         "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-24.md"
+      ]
+    },
+    "REVIEW-FIX-TEST-TREEWALK-DEDUPE-001": {
+      "status": "in_progress",
+      "attempts": 1,
+      "updated": "2026-12-27",
+      "notes": "opened 2026-12-27 (board t_016e1c77), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-TEST-TREEWALK-DEDUPE-001 (lane board t_5a53126c, CLOSED 2026-12-25; base f56d4795, ceremony 7beb74e6, code 9510b950 exactly three test files +42/-42, evidence dfee3bab, ledger close c717ed4b). HEAD of the standing review-debt queue. The retired NO-ROADMAP clause is unsatisfiable with the validator, so ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001.md. AXIS A independently re-measures the base duplication premise, proves the verbatim move with a different parser/token algorithm and scratch negative control, checks zero assertion/usage changes and test-only reachability. AXIS B checks epochs, evidence paths, foreign lines, optional pairing, validator, and the full FE battery against an independent base. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001.md"
       ]
     },
     "REVIEW-ARCH-HOTSPOT-2026-12-25": {

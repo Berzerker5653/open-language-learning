@@ -7479,11 +7479,29 @@ tasks:
   - "AXIS B - commit separation board-card creation < ceremony 6b4d8d6d < code f0b4ecfe < ledger ecd228f0, every evidence path in the lane's task-state record exists by exact name (8 evidence files + the notes contract), zero foreign ledger lines in the ceremony and close commits, execution_scope.optional_tasks pairing present in the close tree, validate_handoff --require-explicit-ledger-records green at ecd228f0 with the repo venv with pre-existing WARNs named not counted as clean"
   - "battery claims re-run claim-for-claim at f0b4ecfe in a scratch worktree with both node_modules symlink farms and packages/ + pnpm-lock.yaml drift proven empty over base..tip - tsc --noEmit 0, full desktop vitest against an independent base re-measurement at cc9ae40a (expect identical 91 files / 796 tests on both sides), eslint --max-warnings 0 and prettier --check on the three touched files, full un-piped logs banked; the evidence-completeness question on the negative control (claimed in the lane's gates.log, no standalone output file in the lane dir) is adjudicated honestly as OBS or DEFECT; the ledger closes - verdicts under state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-25/, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
   required_for_desktop_1_0: false
+- id: REVIEW-FIX-TEST-TREEWALK-DEDUPE-001
+  milestone: M12
+  priority: P1
+  title: "Two-axis Pocock review pairing of FIX-TEST-TREEWALK-DEDUPE-001 (test tree-walk helper fold, code 9510b950) - discharge the head of the standing review-debt queue"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001.md
+  - state/notes/FIX-TEST-TREEWALK-DEDUPE-001.md
+  - state/evidence/FIX-TEST-TREEWALK-DEDUPE-001/gates.log
+  - apps/desktop/src/test-tree-walk.ts
+  - apps/desktop/src/home.test.tsx
+  - apps/desktop/src/onboarding.test.tsx
+  acceptance:
+  - "AXIS A - independently re-measure the base duplication premise from git blobs with a method different from the lane proof, prove the verbatim move against both base copies and the tip module under only the declared dedent/export transforms, run a scratch-worktree one-token negative control, and prove zero assertion or usage changes plus test-only reachability"
+  - "AXIS B - verify commit epochs, all lane evidence paths by exact name, zero foreign ledger lines, optional_tasks pairing, validator green at c717ed4b with pre-existing WARNs named, and rerun the full desktop FE battery against an independent base at f56d4795 with both node_modules symlink farms and empty dependency drift"
+  - "Close the ledger honestly with reviewer verdicts under state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/, task-state done, and the stocked KANBAN row closed; found defects spawn FIX cards and the reviewer fixes nothing"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-FIX-TEST-TREEWALK-DEDUPE-001
   - REVIEW-ARCH-HOTSPOT-2026-12-25
   - REVIEW-ARCH-HOTSPOT-2026-12-24
   - FIX-PNPM-BIN-SHIM-POISON-GUARD-001
