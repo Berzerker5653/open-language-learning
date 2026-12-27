@@ -1,0 +1,89 @@
+REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001 independent reviewer gates
+Date: 2026-12-27
+Reviewer worktrees: base=20949910, impl=975e2ff4, close=51fc26c1, tip=4d747090 under /home/hunter/.hermes/cache/scratch/rev-pnpm-shim/.
+No product implementation files were edited. Foreign untracked WIP in the shared main tree was left untouched.
+
+== G1 STATIC CENSUS ==
+See implementation-census.txt for the exact commit/path/ancestry census.
+Implementation diff from ceremony 03693a02: 4 files, 403 insertions.
+AST import audit of tools/check-node-shims.py: __future__, argparse, os, sys.
+AST write-call audit: no write_text, write_bytes, mkdir, unlink, remove, rename, or replace calls.
+
+== G2 COMMITTED TEST SUITE AT IMPLEMENTATION 975e2ff4 ==
+Command: /home/hunter/game-dev/LTS/.venv/bin/python scripts/test_check_node_shims.py
+Exit: 0
+Ran 6 tests in 0.228s
+OK
+
+Command: /home/hunter/game-dev/LTS/.venv-py312/bin/python scripts/test_check_node_shims.py
+Exit: 0
+Ran 6 tests in 0.136s
+OK
+
+Command: python3 scripts/test_check_node_shims.py
+Exit: 0
+Ran 6 tests in 0.232s
+OK
+
+Command: /usr/bin/python3 scripts/test_check_node_shims.py
+Exit: 0
+Ran 6 tests in 0.226s
+OK
+Explicit system interpreter: Python 3.14.10.
+
+== G3 INDEPENDENT ADVERSARIAL PROBE ==
+Command: /usr/bin/python3 reviewer-probe.py impl/tools/check-node-shims.py
+Exit: 0
+Eight cases passed: healthy shapes; bare absolute missing; bare absolute existing outside root; multiple offenders named; unreadable entry; symlinked .bin; subdirectory under .bin; targetless entry.
+Full output: reviewer-probe.log.
+The probe uses tempfile-only synthetic trees and does not touch the real node_modules.
+
+== G4 LIVE READ-ONLY SCAN ==
+See live-scan-review.txt.
+Explicit /usr/bin/python3 and repo venv both exited 0 with 38 .bin dirs, 82 entries, 323 targets, 0 problems.
+
+== G5 CI STEP INVENTORY ==
+Command at implementation: python3 scripts/check_ci_step_inventory.py
+Command at implementation with repo venv: /home/hunter/game-dev/LTS/.venv/bin/python scripts/check_ci_step_inventory.py
+Command at addendum tip: python3 scripts/check_ci_step_inventory.py
+All exited 0 with: CI step inventory: 28 test files, 37 CI steps, 35 local steps; drift: 0
+
+== G6 LIVE CI STEP TABLE ==
+GitHub run 51950233539 live step table was written to ci-step-table-live-51950233539.txt and diffed against the committed excerpt at 4d747090: diff exit 0, byte-identical.
+The schemas job completed success; step 19 completed success; steps 20-37 completed success.
+Run 51950233539 is overall cancelled after the later addendum push. Addendum run 51951888989 at 4d747090 is overall success; schemas steps 17-20, including step 19, completed success.
+See ci-run-status.txt for the independently fetched status fields.
+
+== G7 HANDOFF VALIDATOR AT PARENT ADDENDUM TIP ==
+Command: python3 tools/validate_handoff.py --require-explicit-ledger-records
+Worktree: 4d747090
+Exit: 0
+HANDOFF VALIDATION PASSED (7839 data files checked)
+Pre-existing warnings were the minimal-pack notice and six optional-task explicit-record warnings; no FAIL was reported.
+The parent banked 14770 files in the full main environment; the worktree count is environment-sensitive, so the exit code and FAIL set are authoritative.
+
+== G8 PARENT EVIDENCE PATHS ==
+At 4d747090, all four task-state evidence paths exist: notes contract, gates.log, live-scan.txt, and step1-livescan-at-base.txt.
+The review card's current task-state evidence path also exists in the shared main tree: state/notes/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001.md.
+
+== G9 DIFF CHECK OBSERVATION ==
+git diff --check 20949910 4d747090 exited 2 only for parent gates.log trailing whitespace at lines 62, 68, and 74; git show --check also reported a blank line at EOF in 51fc26c1.
+This is immutable evidence-log whitespace, recorded as OBS-1; no parent file was edited and no FIX card was spawned.
+
+== G10 FINAL REVIEW TREE VALIDATOR ==
+Command: python3 tools/validate_handoff.py --require-explicit-ledger-records
+Worktree: shared main with this review's evidence and ledger close applied
+Exit: 0
+WARN examples/minimal-language-pack: manifest-only onboarding fixture; no instructional content or full pack conformance
+WARN task-state: optional task AI-001 has no explicit ledger record
+WARN task-state: optional task PLAT-002 has no explicit ledger record
+WARN task-state: optional task ADV-001 has no explicit ledger record
+WARN task-state: optional task WEB-001 has no explicit ledger record
+WARN task-state: optional task STORY-LISTEN-001 has no explicit ledger record
+WARN scope: handoff structure checked; SDK completeness, linguistic correctness, source rights, calibration quality, build/install/runtime/UX/privacy/security remain unverified
+HANDOFF VALIDATION PASSED (14770 data files checked)
+
+== G11 BANKED ARTIFACT RECHECK ==
+The committed reviewer-probe.py was rerun from the review evidence path with /usr/bin/python3: exit 0, REVIEWER PROBE PASS.
+The banked live CI excerpt diffed against the parent committed excerpt: exit 0, byte-identical.
+JSON semantic diff against HEAD changed only the review card entry; KANBAN changed only line 14 (the review card row).

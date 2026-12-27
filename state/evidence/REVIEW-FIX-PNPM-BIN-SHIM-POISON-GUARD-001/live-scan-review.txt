@@ -1,0 +1,11 @@
+Live scan command: /usr/bin/python3 <tip>/tools/check-node-shims.py --root /home/hunter/game-dev/LTS
+Interpreter: Python 3.14.10
+Exit: 0
+check-node-shims: root=/home/hunter/game-dev/LTS
+check-node-shims: .bin dirs scanned: 38
+check-node-shims: shim entries scanned: 82
+check-node-shims: targets checked: 323
+check-node-shims: problems: 0
+check-node-shims: OK - 82 shim entries in 38 .bin dirs under /home/hunter/game-dev/LTS all resolve inside the root and exist
+
+The same counts and exit 0 were reproduced with the repo venv and with PATH python3. PATH python3 resolves to /home/hunter/.hermes/installs/72e5556139380b3c/environments/340cc59f40b24205959f6675c2cf8084/venv/bin/python3; the explicit /usr/bin/python3 run is the system-interpreter check.

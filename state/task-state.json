@@ -6692,12 +6692,20 @@
     },
     "REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001": {
       "title": "Two-axis Pocock review of FIX-PNPM-BIN-SHIM-POISON-GUARD-001 implementation 975e2ff4",
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-27",
-      "notes": "Planner-stocked review-debt card t_ac968556; reviewer fixes nothing and found defects spawn FIX cards.",
+      "notes": "opened 2026-12-27 (board t_ac968556); planner-stocked two-axis review with ROADMAP + optional_tasks pairing, task-state, notes, and KANBAN ceremony. Reviewed FIX-PNPM-BIN-SHIM-POISON-GUARD-001 (board t_eb7a8af7): base 20949910, ceremony 03693a02, implementation 975e2ff4, evidence 51fc26c1, addendum 4d747090. | CLOSED 2026-12-27 APPROVED both axes - AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards, 3 OBS. Implementation census: exactly four tooling/CI files, +403 lines, no apps/packages/data-server changes. Independent gates: six committed tests green under repo venv, CI-pinned venv, PATH python3, and explicit /usr/bin/python3; eight-case adversarial reviewer probe PASS; live scan 38 dirs/82 entries/323 targets/0 problems; CI inventory 28 files/37 CI steps/35 local steps/drift 0; live GitHub step table byte-identical to committed excerpt, schemas step 19 executed success and steps 20-37 unshadowed; addendum run 51951888989 overall success. Parent addendum validator exit 0. OBS: immutable parent evidence-log whitespace, LEGACY prefix corrected by append-only addendum, and close run 51950233539 later cancelled overall despite schemas success. Reviewer fixed nothing; no sim entry (ledger/evidence-only).",
       "evidence": [
-        "state/notes/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001.md"
+        "state/notes/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001.md",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/verdicts.md",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/gates.log",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/implementation-census.txt",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/reviewer-probe.py",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/reviewer-probe.log",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/ci-run-status.txt",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/ci-step-table-live-51950233539.txt",
+        "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/live-scan-review.txt"
       ]
     },
     "ARCH-HOTSPOT-2026-12-27": {

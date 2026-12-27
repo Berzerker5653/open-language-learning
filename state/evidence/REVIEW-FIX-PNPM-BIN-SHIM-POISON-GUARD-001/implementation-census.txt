@@ -1,0 +1,47 @@
+REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001 independent implementation census
+
+base: 20949910
+ceremony: 03693a02 (parent of implementation)
+implementation: 975e2ff4f96c0ee42c1e1fb251c0fea8319e3072
+evidence close: 51fc26c1e1cb9ce1b520b716fd4801b1b8fb60ee
+addendum: 4d7470907f1104882a9621659befe2d49496d5b6
+
+IMPLEMENTATION COMMIT
+975e2ff4 parent 03693a0222988daf67d2a8b25cd19d84a31c332c
+M .github/workflows/ci.yml
+M scripts/ci.sh
+A scripts/test_check_node_shims.py
+A tools/check-node-shims.py
+
+CODE DIFF STAT FROM CEREMONY
+4 files changed, 403 insertions(+)
+6 .github/workflows/ci.yml
+7 scripts/ci.sh
+154 scripts/test_check_node_shims.py
+236 tools/check-node-shims.py
+
+CEREMONY PATHS
+A state/notes/FIX-PNPM-BIN-SHIM-POISON-GUARD-001.md
+M state/task-state.json
+M tasks/KANBAN.md
+M tasks/ROADMAP.yaml
+
+EVIDENCE CLOSE PATHS
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/gates.log
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/live-scan-venv.txt
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/live-scan.txt
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/step1-livescan-at-base.txt
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/test-_venv-py312_bin_python.log
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/test-_venv_bin_python.log
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/test-python3.log
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/validate.log
+M state/task-state.json
+M tasks/KANBAN.md
+
+ADDENDUM PATHS
+A state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/ci-step-table-51950233539.txt
+M state/evidence/FIX-PNPM-BIN-SHIM-POISON-GUARD-001/gates.log
+
+PRODUCT PATH DIFF base..addendum (apps packages data-server): empty
+ANCESTRY: 20949910 -> 975e2ff4 -> 51fc26c1 -> 4d747090 verified
+ORIGIN: origin/main=12b72a27870593e0c6d72eb2c4fbff6915c5e0be; implementation, evidence, and addendum are ancestors (merge-base exit 0)

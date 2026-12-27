@@ -1,0 +1,22 @@
+Live GitHub CI status independently re-read on 2026-12-27.
+
+run 51950233539
+head_sha: 51fc26c1e1cb9ce1b520b716fd4801b1b8fb60ee
+status: completed
+conclusion: cancelled
+createdAt: 2026-12-26T12:50:54Z
+updatedAt: 2026-12-26T13:06:11Z
+schemas job: completed / success
+schemas steps 1-37 and setup/post: completed / success (see ci-step-table-live-51950233539.txt)
+step 19: completed / success :: Run python scripts/test_check_node_shims.py
+other jobs: rust-test (1), (2), (3), and (4) cancelled; platform-bundles skipped; the other listed jobs completed / success. No whole-run green claim is made from this run.
+
+run 51951888989
+head_sha: 4d7470907f1104882a9621659befe2d49496d5b6
+status: completed
+conclusion: success
+schemas job: completed / success
+schemas steps 17, 18, 19, and 20: completed / success
+step 19: completed / success :: Run python scripts/test_check_node_shims.py
+
+Committed excerpt vs live step table for run 51950233539: diff exit 0 (byte-identical).

@@ -1,0 +1,9 @@
+healthy shapes: rc=0 expected=0 match=True PASS=True
+bare absolute missing: rc=1 expected=1 match=True PASS=True
+bare absolute existing outside: rc=1 expected=1 match=True PASS=True
+multiple offenders named: rc=1 PASS=True
+unreadable entry: rc=1 expected=1 match=True PASS=True
+symlinked .bin: rc=1 expected=1 match=True PASS=True
+subdirectory under .bin: rc=1 expected=1 match=True PASS=True
+targetless entry: rc=1 expected=1 match=True PASS=True
+REVIEWER PROBE PASS
