@@ -1,0 +1,33 @@
+ARCH-HOTSPOT-2026-12-27 — fresh candidate measurements
+Base: 033356544adb5117faaf29e0b68510b49d8ca4d0
+
+14-day churn: 606 commits, 4612 unique paths, 104 product paths (scratch census; raw log banked as churn-scan.txt).
+Committed dup_probe.py verbatim: 167 files scanned; mutual-import pairs 0; SCCs of size >= 2: 0 (raw log banked as dup-probe-base.txt).
+
+The probe reports normalized-list coordinates. The measurements below use physical source lines from git blobs at the base sha and compare whitespace-stripped, blank-dropped lines exactly.
+
+(a) ScenarioPanelProps inert props — CHOSEN
+  apps/desktop/src/scenario.test.tsx:71-81 <-> apps/desktop/src/a11y.test.tsx:82-92
+  11/11 physical lines, 11/11 normalized lines, exact normalized match = true
+  normalized sha256: 0b2eed69cdb5c28e0a17decb88c7aa887969d6dfb3362511c423a3cd9822d970
+  Tree-wide declaration census: exactly two test files contain the core (lastStep/outcome/error plus eight no-op handlers). The scenarios and active values are different and stay at each call site.
+
+(b) settings speechModels override — not chosen
+  apps/desktop/src/settings-test-fixture.ts:33-41 <-> apps/desktop/src/settings.test.tsx:360-368
+  9/9 physical lines, 9/9 normalized lines, exact normalized match = true
+  normalized sha256: 8eaf75267fa58cc3fe2a1df7b6dced95fc04e10ad9d7d9a637494a5e08c1204d
+  The settings.test.tsx copy is the first entry of an explicit three-model override at lines 360-385, not a drifted default. The older ARCH-HOTSPOT-2026-12-14 verify_fixture_parity.py proves a different MineItem fixture fold and does not adjudicate this settings data.
+
+(c) fake-engine Tauri bridge — not chosen
+  apps/desktop/src/history-screens.tsx:105-114 <-> apps/desktop/src/mobile-screens.tsx:241-250
+  10/10 physical lines, 10/10 normalized lines, exact normalized match = true
+  normalized sha256: 6fb7e217a0e5a5ccd035decc7018dd618ec2449cc8f3215fa5b1bdea68019bf8
+  Engine construction differs (Dana/JA versus seeded shape-dependent profiles); only the bridge/render tail is shared.
+
+(d) dashed-circle SVG — not chosen
+  apps/desktop/src/empty-state.tsx:21-30 <-> apps/desktop/src/onboarding.tsx:401-410
+  10/10 physical lines, 10/10 normalized lines, exact normalized match = true
+  normalized sha256: a6235b0505fe9bb3b9dd77df058c22432cbeff2eb8203645c7faf02e1b6f1c22
+  This remains a shared visual design decision, not the selected pure test-fixture move.
+
+Selection: fold only (a) into a new test-only scenario-test-fixture.ts. Leave (b), (c), and (d) banked with the exact spans above; do not widen into a refactor.

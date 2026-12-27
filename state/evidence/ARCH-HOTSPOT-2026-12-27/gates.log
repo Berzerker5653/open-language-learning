@@ -1,0 +1,30 @@
+ARCH-HOTSPOT-2026-12-27 gates and decision record
+Base: 033356544adb5117faaf29e0b68510b49d8ca4d0
+
+S1 — fresh census (before edits)
+- 14-day git log scan: 606 commits, 4612 unique paths, 104 product paths. Raw log: churn-scan.txt.
+- Committed state/evidence/ARCH-HOTSPOT-2026-12-23/dup_probe.py run verbatim at base: 167 files scanned, mutual-import pairs 0, SCCs of size >= 2: 0. Raw log: dup-probe-base.txt.
+- Physical-line measurements for all four banked candidates are in sites.txt. The ScenarioPanelProps inert core is an exact 11-line normalized match in exactly two test files; it is the selected single hotspot.
+
+S2 — implementation
+- Added apps/desktop/src/scenario-test-fixture.ts with scenarioPanelStubProps(props: Pick<ScenarioPanelProps, "scenarios" | "active">).
+- scenario.test.tsx and a11y.test.tsx now call that builder; their scenarios/active values and every expect(...) line are unchanged.
+- The other three candidates remain banked unfixed: the settings speechModels block is an explicit three-model override, the fake-engine files construct different engines, and the dashed circle is a shared visual design decision.
+
+S3 — move proof
+- Command: python3 state/evidence/ARCH-HOTSPOT-2026-12-27/verify_scenario_fixture_fold.py 033356544adb5117faaf29e0b68510b49d8ca4d0
+- Exit 0; proof-run.txt contains five PASS lines and PROVEN.
+- The proof checks the verbatim 11-line core, unchanged call-site content, one builder call per test, no residual core copies, and byte-identical expect(...) lines.
+
+S4 — FE lane gates
+- Base full suite: npx vitest run, exit 0, 91 test files / 799 tests passed (vitest-base.log).
+- Tip full suite: npx vitest run, exit 0, 91 test files / 799 tests passed (vitest-tip.log); counts identical to base.
+- Tip typecheck: npx tsc --noEmit, exit 0 (tsc-tip.log).
+- Tip lint: npx eslint --max-warnings 0 src/scenario-test-fixture.ts src/scenario.test.tsx src/a11y.test.tsx, exit 0 (eslint-tip.log).
+- Tip formatting: npx prettier --check src/scenario-test-fixture.ts src/scenario.test.tsx src/a11y.test.tsx, exit 0 (prettier-tip.log).
+- Tip dup_probe.py: 168 files scanned (the new fixture is included), mutual-import pairs 0, SCCs of size >= 2: 0; the former ScenarioPanelProps 12-line normalized region is absent (dup-probe-tip.txt).
+- Pre-ledger validator: .venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records, exit 0 (validate-pre-ledger.log).
+
+S5 — scope and SIM
+- One fold only; no product behavior or test assertion changed; no cargo or release-tier sweep run.
+- Pure test-fixture change under apps/: no sim-changelog entry required.

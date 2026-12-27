@@ -1,0 +1,5 @@
+PASS base cores identical; tip fixture contains the same 11 normalized lines
+PASS both call-site scenarios/active sections are unchanged
+PASS exactly one shared-builder call site per test; no inert-core copies remain
+PASS every expect(...) line is byte-identical in both test files
+PROVEN: value-preserving two-file ScenarioPanelProps fixture fold

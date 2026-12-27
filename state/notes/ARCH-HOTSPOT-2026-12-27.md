@@ -22,3 +22,9 @@ Acceptance:
 - This card's task-state, ROADMAP, and KANBAN records are closed honestly.
 - kanban_complete names the actual commit shas and gates.
 - If budget is exhausted, a numbered resume recipe is committed and the card blocks with exactly: partial - resume recipe committed.
+
+## Outcome
+
+The fresh census selected the ScenarioPanelProps inert-props pair: an exact 11-line normalized match in `scenario.test.tsx:71-81` and `a11y.test.tsx:82-92` at base `033356544adb5117faaf29e0b68510b49d8ca4d0`. The pair was folded into `scenario-test-fixture.ts` as `scenarioPanelStubProps`; call-site scenarios/active values and all test assertions are unchanged. The settings override, fake-engine bootstrap, and dashed-circle SVG remain banked with exact spans in `state/evidence/ARCH-HOTSPOT-2026-12-27/sites.txt`.
+
+Code commit: `52009046`. Full desktop vitest was 91 files / 799 tests at both base and tip; tsc, ESLint, Prettier, the move proof, and the pre-ledger handoff validator all passed. See `state/evidence/ARCH-HOTSPOT-2026-12-27/gates.log`.
