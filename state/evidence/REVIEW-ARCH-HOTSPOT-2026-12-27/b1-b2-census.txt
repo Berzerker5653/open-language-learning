@@ -1,0 +1,46 @@
+== B1 epochs (committer time)
+bda552f3 planner ceremony rows: epoch 1798401876 (2026-12-27 13:04:36 -0700)
+03335654 base: epoch 1798403887 (2026-12-27 13:38:07 -0700)
+52009046 code: epoch 1798405177 (2026-12-27 13:59:37 -0700)
+f56c27be evidence: epoch 1798405611 (2026-12-27 14:06:51 -0700)
+64f6ebf1 ledger close: epoch 1798405808 (2026-12-27 14:10:08 -0700)
+monotonic: True
+ancestor bda552f3: True
+ancestor 03335654: True
+ancestor 52009046: True
+ancestor f56c27be: True
+ancestor 64f6ebf1: True
+
+== B1 14 evidence paths at close tree 64f6ebf1 (exact names)
+count at close tree: 14
+OK   churn-scan.txt
+OK   dup-probe-base.txt
+OK   dup-probe-tip.txt
+OK   eslint-tip.log
+OK   gates.log
+OK   prettier-tip.log
+OK   proof-run.txt
+OK   sites.txt
+OK   tsc-tip.log
+OK   validate-close.log
+OK   validate-pre-ledger.log
+OK   verify_scenario_fixture_fold.py
+OK   vitest-base.log
+OK   vitest-tip.log
+churn-scan.txt committed blob c7ccead85c69 size 449383 bytes; HEAD blob size 449383 bytes
+
+== B2 foreign-ledger-line census (ROADMAP/KANBAN/task-state per lane commit)
+52009046 code: ledger-files touched=False, deleted=0, added=0
+f56c27be evidence: ledger-files touched=False, deleted=0, added=0
+64f6ebf1 close: ledger-files touched=True, deleted=8, added=22
+  DEL -      "title": "Measure and address one FE duplication or entanglement hotspot",
+  DEL -      "status": "ready",
+  DEL -      "attempts": 0,
+  DEL -      "notes": "Planner-stocked architecture hygiene card t_e20082ab after the 24-hour cooldown; re-measure the banked candidate pool and choose one FE hotspot.",
+  DEL -      "evidence": [
+  DEL -        "state/notes/ARCH-HOTSPOT-2026-12-27.md"
+  DEL -| arch-hotspot-2026-12-27 | code quality | **ARCH-HOTSPOT-2026-12-27 stocked ready 2026-12-27 12:26 planner pass** (board `t_e20082ab`, priority 10; planner step 4c - 24
+  DEL -  title: Measure and address one FE duplication or entanglement hotspot
+bda552f3 planner ceremony: ledger-files touched=True, deleted=0, added=54
+
+optional_tasks pairing at close tree contains ARCH-HOTSPOT-2026-12-27: True

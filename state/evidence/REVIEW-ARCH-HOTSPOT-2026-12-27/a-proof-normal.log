@@ -1,0 +1,26 @@
+== blob pins (git rev-parse sha:path)
+base apps/desktop/src/scenario.test.tsx bc93dad327b99eee8ebefe87d14d8a6b4d1ba899
+base apps/desktop/src/a11y.test.tsx 9d7c09244d11caca93c4d9965893717aa44c06f0
+PASS: fixture apps/desktop/src/scenario-test-fixture.ts ABSENT at base (new file at tip)
+tip  apps/desktop/src/scenario.test.tsx 9f47f06023cd6b69c42b29c3af6f4c037b8c649b
+tip  apps/desktop/src/a11y.test.tsx ec5a0453c9c45967a7b1fe8f8f1e83e72d2a58bb
+tip  apps/desktop/src/scenario-test-fixture.ts (blob c4f1f2f04892aa37f040876b67b9c28122ca5003; source: blob)
+PASS: exactly 3 files touched: ['apps/desktop/src/a11y.test.tsx', 'apps/desktop/src/scenario-test-fixture.ts', 'apps/desktop/src/scenario.test.tsx']
+PASS: +28/-27 holds: +28/-27
+PASS: fixture exports scenarioPanelStubProps(Pick<ScenarioPanelProps, scenarios|active>): ScenarioPanelProps
+PASS: fixture return literal spreads 'props' first, defaults after
+PASS: fixture defaults are exactly the 11 inert keys in order
+PASS: no spread inside apps/desktop/src/scenario.test.tsx call-site argument
+PASS: apps/desktop/src/scenario.test.tsx effective key ORDER identical base vs tip (13 keys)
+PASS: apps/desktop/src/scenario.test.tsx per-key effective-props equivalence (13/13 keys identical value text)
+PASS: apps/desktop/src/scenario.test.tsx every changed line classified (no stray): {'import': 1, 'decl-head': 2, 'inert-delete': 11, 'closer': 2}
+PASS: apps/desktop/src/scenario.test.tsx assertion multiset identical base vs tip (87 lines)
+PASS: apps/desktop/src/scenario.test.tsx exactly one shared-builder call, no inert residue
+PASS: no spread inside apps/desktop/src/a11y.test.tsx call-site argument
+PASS: apps/desktop/src/a11y.test.tsx effective key ORDER identical base vs tip (13 keys)
+PASS: apps/desktop/src/a11y.test.tsx per-key effective-props equivalence (13/13 keys identical value text)
+PASS: apps/desktop/src/a11y.test.tsx every changed line classified (no stray): {'import': 3, 'decl-head': 2, 'inert-delete': 11, 'closer': 2}
+PASS: apps/desktop/src/a11y.test.tsx assertion multiset identical base vs tip (25 lines)
+PASS: apps/desktop/src/a11y.test.tsx exactly one shared-builder call, no inert residue
+PASS: fixture declares each default exactly once
+PROVEN

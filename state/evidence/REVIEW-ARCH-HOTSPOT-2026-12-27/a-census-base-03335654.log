@@ -1,0 +1,16 @@
+== declaration-shaped census at 03335654
+criterion: every module-level 'const NAME: TYPE = {' in a
+git-blob .ts/.tsx under apps/desktop/src whose TYPE contains
+'Props' (string/comment-aware bracket-depth literal parse); inert
+subset = keys whose normalized value is 'null' or an arrow stub
+starting '() =>'; duplicate group = same (TYPE, inert-pair set)
+declared in >= 2 files.
+decl apps/desktop/src/a11y.test.tsx :: const practice: PracticeRunnerProps :: 7 keys, 2 inert
+decl apps/desktop/src/a11y.test.tsx :: const scenario: ScenarioPanelProps :: 13 keys, 11 inert
+decl apps/desktop/src/explain.test.tsx :: const base: ExplainViewProps :: 7 keys, 3 inert
+decl apps/desktop/src/loading-feel.test.tsx :: const settingsBase: SettingsProps :: 4 keys, 1 inert
+decl apps/desktop/src/practice.test.tsx :: const base: PracticeRunnerProps :: 6 keys, 2 inert
+decl apps/desktop/src/scenario.test.tsx :: const base: ScenarioPanelProps :: 13 keys, 12 inert
+TYPE-CORE type=ScenarioPanelProps decls=2 common_inert_core=11 files=['apps/desktop/src/a11y.test.tsx', 'apps/desktop/src/scenario.test.tsx']
+DUPLICATE-GROUP type=PracticeRunnerProps inert_keys=2 files=['apps/desktop/src/a11y.test.tsx', 'apps/desktop/src/practice.test.tsx']
+duplicate_groups=1

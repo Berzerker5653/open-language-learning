@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/hunter/.hermes/cache/scratch/lane-verifier-wt.py", line 80, in <module>
+    assert fixture_core == scenario_core, "tip fixture core is not a verbatim move"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: tip fixture core is not a verbatim move
+lane-red rc=1
+LIVE-TREE-UNTOUCHED

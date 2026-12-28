@@ -1,0 +1,11 @@
+== B3 battery summary (measured from the banked logs in this directory)
+03335654..52009046: 0 changed paths under packages/, pnpm-lock.yaml, apps/desktop/package.json
+03335654..63f9c836: 0 changed paths under packages/, pnpm-lock.yaml, apps/desktop/package.json
+tsc tip: tsc-tip exit 0
+tsc base: tsc-base exit 0
+eslint tip: eslint-tip exit 0
+prettier tip: prettier-tip exit 0
+audit_learner_copy: findings: 0 | audit exit 0
+vitest tip: Test Files  91 passed (91) | Tests  799 passed (799) | vitest-tip exit 0
+vitest base: Test Files  91 passed (91) | Tests  799 passed (799) | vitest-base exit 0
+proof: PROVEN (rc=0; 19 PASS lines, grep -c)
