@@ -6881,6 +6881,21 @@
         "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/gates.log"
       ],
       "last_error": "partial - A5 dependency-blocked: Secret scan + JS audit green in CI run 52261415127; Rust advisory audit fails on its own pre-existing red (board t_bebbfd0e); close recipe in gates.log RESUME POINT"
+    },
+    "LEDGER-OPTIONAL-RECORDS-001": {
+      "task_id": "LEDGER-OPTIONAL-RECORDS-001",
+      "status": "ready",
+      "attempts": 0,
+      "title": "Adjudicate the five optional ROADMAP tasks missing explicit task-state ledger records (AI-001, PLAT-002, ADV-001, WEB-001, STORY-LISTEN-001) so the validate_handoff ledger WARNs go quiet without weakening the rule",
+      "activity": "idle",
+      "summary": "Validator before/after logs banked; each of the five ids gets an honest validator-legal task-state record (or a documented refusal), evidence pointing at existing files only; active_task stays null; docs/ledger only.",
+      "notes": "Planner-stocked 2026-12-28 01:15 (board t_bac376bd, priority 4). Five of the seven standing --require-explicit-ledger-records WARNs are closable ledger debt; the two structural WARNs (examples/minimal fixture, handoff-scope notice) stay and are out of scope. Contract state/notes/LEDGER-OPTIONAL-RECORDS-001.md.",
+      "dependencies": [],
+      "evidence": [
+        "state/notes/LEDGER-OPTIONAL-RECORDS-001.md",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/validator-before.log"
+      ],
+      "updated": "2026-12-28"
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",

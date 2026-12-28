@@ -7605,11 +7605,37 @@ tasks:
   - "acceptance is proven from the CI security job STEP TABLE at the close commit, showing Secret scan success AND the steps behind it executed rather than skipped, with the run id and step table banked in this card's evidence dir"
   - "card-first ceremony green with validate_handoff --require-explicit-ledger-records at exit 0 and a deleted-line census proving zero foreign ledger lines were touched"
   required_for_desktop_1_0: false
+- id: LEDGER-OPTIONAL-RECORDS-001
+  milestone: M12
+  priority: P3
+  title: Adjudicate the five optional ROADMAP tasks missing explicit task-state ledger
+    records (AI-001, PLAT-002, ADV-001, WEB-001, STORY-LISTEN-001) so the validate_handoff
+    ledger WARNs go quiet without weakening the rule
+  dependencies: []
+  read_first:
+  - state/notes/LEDGER-OPTIONAL-RECORDS-001.md
+  - tools/validate_handoff.py
+  - tasks/KANBAN.md
+  acceptance:
+  - "the validator before-log with the repo venv unpiped shows exactly the five task-state
+    WARNs plus the two structural WARNs at base 37ec2110 and is banked in state/evidence/LEDGER-OPTIONAL-RECORDS-001/"
+  - "each of the five ids has an honest schema-valid task-state record with validator-legal
+    status, dated one-line reason, and evidence paths that exist as files, and no record
+    invents owner-granted forward motion - STORY-LISTEN-001 and ADV-001 carry the
+    2026-12-15 Japanese-PARK provenance"
+  - "the validator after-log with the repo venv exits 0 with the five task-state WARNs
+    gone and only the two structural WARNs remaining"
+  - "the tools/test_validate_handoff.py pin stays green with the repo venv"
+  - "git diff proves zero deleted foreign lines in state/task-state.json and only this
+    card's hunks in tasks/ROADMAP.yaml"
+  - "docs/ledger only - no code, pack data, CI, or publish touched"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - LEDGER-OPTIONAL-RECORDS-001
   - FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001
   - REVIEW-ARCH-HOTSPOT-2026-12-27
   - REVIEW-ARCH-HOTSPOT-2026-12-26
