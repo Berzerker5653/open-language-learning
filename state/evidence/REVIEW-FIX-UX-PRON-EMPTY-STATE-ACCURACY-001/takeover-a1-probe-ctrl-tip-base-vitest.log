@@ -1,0 +1,63 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/reviewer-pron-arms-probe.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/revpron/tip/apps/desktop
+
+{"step":"hub","name":"Rvx1","hubEmptyShown":false,"modes":10}
+{"label":"absent","expect":"base","demoCalls":0,"sentence":"The selected pack is not on this device yet, so there is nothing to practice here. Install it under Settings → Language packs.","hasLegacy":false,"hasDevice":true}
+ × |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > absent arm: active pack missing from installed records 791ms
+   → expected false to be true // Object.is equality
+{"step":"hub","name":"Rvy2","hubEmptyShown":false,"modes":9}
+{"label":"declares-none","expect":"base","demoCalls":1,"sentence":"The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.","hasLegacy":true,"hasDevice":false}
+ ✓ |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > declares-none arm: installed pack whose read answers with no contrast 751ms
+{"step":"hub","name":"Rvz3","hubEmptyShown":false,"modes":10}
+{"label":"unknown","expect":"base","demoCalls":0,"sentence":"The app could not check whether the selected pack is on this device, so it says nothing about its contrasts. Nothing was changed — this is an unanswered read, not a silent pack.","hasLegacy":false,"hasDevice":false}
+ × |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > unknown arm: installed read itself rejected 743ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > absent arm: active pack missing from installed records
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/journeys/reviewer-pron-arms-probe.journey.tsx:91:74
+     89|     expect(m.demoCalls).toBe(0); // gating invariant, both modes
+     90|     if (EXPECT === "base") {
+     91|       expect(m.sentence !== null && m.sentence.indexOf(LEGACY_SUB) >= …
+       |                                                                          ^
+     92|       expect(m.sentence !== null && m.sentence.indexOf(DEVICE_SUB) >= …
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > unknown arm: installed read itself rejected
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/journeys/reviewer-pron-arms-probe.journey.tsx:131:74
+    129|     expect(m.demoCalls).toBe(0); // gating invariant, both modes
+    130|     if (EXPECT === "base") {
+    131|       expect(m.sentence !== null && m.sentence.indexOf(LEGACY_SUB) >= …
+       |                                                                          ^
+    132|     }
+    133|     if (EXPECT === "tip") {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  19:18:49
+   Duration  2.90s (tests 81%, transform 11%, environment 5%, import 3%)
+

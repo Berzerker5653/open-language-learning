@@ -1,0 +1,153 @@
+REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001 — takeover controller gate log (run 797, 2026-12-27)
+
+TAKEOVER lineage: board t_4cd56afb takes over t_4ed5fe3f (circuit-brake-parked; runs 793/794
+crashed on model output-token exhaustion with no resume recipe). The card-first ceremony
+(ROADMAP entry + optional_tasks pairing + task-state record + this notes contract + KANBAN row)
+was committed by run 793 at d1f367e1 BEFORE any evidence work — ceremony-before-evidence
+ordering holds; disclosed as a lineage deviation in state/notes/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md.
+Card is a pure review/ledger/evidence lane: no product code, no harness changes -> NO SIM entry.
+
+All commands run in scratch worktrees or the live tree for read-only analysis; the live tree was
+never built in. Worktrees: ~/.hermes/cache/scratch/revpron/{base,tip,red} (git worktree add --detach
+at c717ed4b / 2f0aeb9e / c717ed4b), node_modules symlinked at BOTH levels (repo root + apps/desktop)
+from the main tree; pnpm install NEVER run in a worktree.
+
+[0] PRECONDITIONS
+  gaming guard: /home/hunter/gaming-active absent. origin = Berzerker5653/open-language-learning,
+  branch main, HEAD e332d422 (= planner stock commit). No gaming-active, no phantom: remote matches.
+  Pre-existing untracked dirs .codegraph/ and artifacts/ left untouched per card body.
+  Drift proof BEFORE any worktree run (symlink fidelity condition):
+    git diff --stat c717ed4b 2f0aeb9e -- packages/ pnpm-lock.yaml apps/desktop/package.json   -> EMPTY
+    git diff --stat c717ed4b HEAD        -- packages/ pnpm-lock.yaml apps/desktop/package.json -> EMPTY
+
+[1] AXIS A - GIT-BLOB RE-DERIVATION (A1, A2, A3) - read-only, live tree
+  git show c717ed4b:apps/desktop/src/App.tsx:
+    line 1905: const selectedPackInstalled = selectedPack !== null && !installedUnknown &&
+               installed.some((record) => record.pack_id === selectedPack);
+    pron wiring effect (lines ~1909-1939): `if (!selectedPackInstalled) { setPronDemo(null); return; }`
+    sits BEFORE `void packRequest<PronDemo>(inv, selectedPack, "pronunciation_demo", {})`
+    -> absent and unknown arms cannot fire the read; only the installed arm can.
+  git log -S "selectedPackInstalled" --oneline --reverse -- apps/desktop/src/App.tsx | head -1
+    -> 6d952535 (2026-12-23 16:30:20, FIX-UX-KANJI-PHANTOM-READY-001) = first adder. Premise
+       "leg 1 already gated since 6d952535" CONFIRMED FROM BLOBS, independent of lane prose.
+  git show c717ed4b:apps/desktop/src/App.tsx (pron case): single unconditional
+    <p className="empty">The selected pack declares no pronunciation contrasts yet...</p>
+    in the pronDemo === null arm -> all three arms rendered the identical pack-blaming sentence.
+  git diff --numstat c717ed4b 2f0aeb9e:
+    15  5   apps/desktop/src/App.tsx
+    102 0   apps/desktop/src/journeys/kanji-availability.journey.tsx
+    -> exactly the two named files, total +117/-5 as claimed.
+  The App.tsx diff touches ONLY the `case "pronunciation":` render arm (emptySentence
+    three-arm ternary + the <p> render + block-scope brace). The contrast-read wiring
+    effect appears in NO hunk -> request gating byte-unchanged by this commit.
+  The journey diff is a 5-line header doc-comment + one appended describe block -> pure
+    addition; no legacy pin deleted or weakened. New pins use
+    document.querySelector('[aria-label="Pronunciation"]')?.querySelector("p.empty")
+    (scoped subtree, never body.innerText) with exact whole-string toBe equality; absent arm
+    also asserts `pronunciation_demo` calls == [] and not-toContain("declares"); declares-none
+    asserts exactly one call + verbatim preservation; unknown asserts no call + abstention that
+    contains neither the pack-blame nor the device claim.
+
+[2] AXIS A - INDEPENDENT BASE PREMISE PROBE (A1, non-vacuity controlled)
+  Probe: takeover-a1-probe.journey.tsx (reviewer-authored; sha256 of the byte-identical copies
+  placed in base+tip worktrees a03935bb1b003abb0b097da1101e233a571c624a22750cbcf94e5ee760c0b7fc).
+  Three arms (absent: active JA + installed [RU]; declares-none: RU installed; unknown:
+  installed_packs rejected at engine.run), measurements to PROBE_OUT files + stdout
+  (vitest suppresses passing-test console output). ASCII-substring structural assertions;
+  full sentences banked verbatim (non-ASCII literals avoided in probe code by design).
+  RUN 1  base tree PROBE_EXPECT=base  -> 3 passed; demoCalls 0/1/0; all three sentences the
+         identical pack-blaming line (takeover-a1-probe-measure-base.log). EXIT=0.
+  RUN 2  tip tree  PROBE_EXPECT=tip   -> 3 passed; demoCalls 0/1/0 (gating UNCHANGED at tip);
+         absent=device copy (hasDevice true), declares-none=legacy verbatim, unknown=abstention
+         (neither blame) (takeover-a1-probe-measure-tip.log). EXIT=0.
+  CTRL 3 base tree PROBE_EXPECT=tip   -> 2 failed | 1 passed, EXIT=1. Failing arms: absent,
+         unknown. (declares-none preservation arm passes by design.) PROVES the probe detects
+         the fix; the base-contract bank is non-vacuous.
+  CTRL 4 tip tree  PROBE_EXPECT=base  -> 2 failed | 1 passed, EXIT=1 (mirror control).
+  Dead-run claims under this dir (a1-base-premise.log, a1-base-premise-vitest.log,
+  a4-red-proof-base.log) were treated as claims and falsified, not trusted: their shape
+  (0/1/0 calls, single base sentence, 2F|6P red proof) is INDEPENDENTLY REPRODUCED by the
+  files above. Per end-of-session WIP triage they are superseded dead-run scratch and were
+  removed from the untracked tree by this takeover; the takeover-* files are the committed record.
+
+[3] AXIS A - RED PROOF REPRODUCTION (A4) + TEST-TREE SWEEP
+  Red worktree: base c717ed4b checkout + ONLY apps/desktop/src/journeys/kanji-availability.journey.tsx
+  overwritten from tip (dirty-file proof in takeover-red-worktree-dirty.log: exactly that one file
+  modified, plus the two untracked node_modules symlinks).
+  npx vitest run src/journeys/kanji-availability.journey.tsx --reporter=verbose  -> EXIT=1
+    Test Files 1 failed (1); Tests 2 failed | 6 passed (8). Matches the expected battery exactly.
+    Failing test names (enumerated):
+      x "a pack absent from the installed records: the read never fires and the empty line
+         blames the device, not the pack"
+      x "unknown availability abstains: the empty line claims nothing about the pack"
+    Passing at base: the 5 legacy kanji pins (offers-no-Kanji-in-flight, never-advertises-no-kanji,
+    failed-probe-not-a-yes, does-not-aim-contrast-read, still-reads-contrast-positive) +
+    "installed but declaring none: the read fires and the pack's own silence stays worded as
+    the pack's" (preservation pin passes by construction).
+  Whole-tree sweep for "declares no pronunciation contrasts" (excluding .git/node_modules/target/
+  dist/venvs and evidence logs), every remaining occurrence classified:
+    apps/desktop/src/journeys/harness.tsx:2784  fake engine's own rejection throw ("this pack
+      declares no pronunciation contrasts") - engine vocabulary inside the fake engine, not the
+      FE surface. KEEP (never was the learner-visible sentence).
+    apps/desktop/src/journeys/kanji-availability.journey.tsx:201  legacy POSITIVE pin's negative
+      assertion (no p.empty carries the sentence while the contrast panel renders). STAYS GREEN
+      and meaningful; superseded-pin census agrees with the lane.
+    apps/desktop/src/journeys/kanji-availability.journey.tsx:225  the new declares-none pin's own
+      preservation constant. KEEP by design.
+    apps/desktop/src/App.tsx:2286  the shipped installed-arm sentence (verbatim preservation).
+      KEEP by design - the whole point of the preservation pin.
+    dist-mobile/dist-history bundles  NOT git-tracked (git ls-files -> 0; check-ignore confirms)
+      - stale build bundles, out of scope.
+    state/notes/*, tasks/KANBAN.md, state/task-state.json  prose records. Immutable history kept.
+  explainPackAbsence: git show --stat 2f0aeb9e = exactly 2 files -> App.test.tsx pins and
+  app/error-message.test.ts pins byte-untouched. Confirmed.
+
+[4] AXIS B - EPOCHS / ANCESTRY / EVIDENCE PATHS (B1)
+  Board t_6db3d93b created 2026-12-25 11:00:29 MST (board DB) < ceremony 6f78db0c 11:30:47 <
+  code 2f0aeb9e 11:32:48 < evidence 2fde3ea0 = close eb54437e (both 11:34:19, same-second pair;
+  order established topologically: 2fde3ea0 is the parent-side ancestor of eb54437e - OBS-1).
+  git merge-base --is-ancestor <sha> HEAD -> OK for 6f78db0c 2f0aeb9e 2fde3ea0 eb54437e 6d952535 c717ed4b.
+  Lane task-state evidence: 9/9 paths EXIST by exact name (8 evidence-dir files + the notes
+  contract). Note: the card body says "lane evidence dir has exactly 9 files" - MEASURED the dir
+  holds 8 files; the 9th task-state path is state/notes/FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md
+  (OBS-2).
+
+[5] AXIS B - LEDGER FOREIGN-LINE CENSUS + PAIRING + VALIDATOR (B2)
+  git show <sha> -- <file> deleted-line census ('^-[^-]'):
+    6f78db0c: ROADMAP +17/-0 (own new entry); KANBAN +1/-0 (own new row);
+              task-state +12/-2 = ONLY active_task:null + updated_at lines (own slot flips).
+    2fde3ea0: +0/-0 in all three ledger files (evidence-only commit).
+    eb54437e: task-state +11/-4 = own card's active_task/status/notes/updated_at lines only;
+              KANBAN +1/-1 = the same card's row rewritten. ZERO foreign ledger lines.
+  optional_tasks pairing: REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001 present in
+    execution_scope.optional_tasks and required_for_desktop_1_0: false on its ROADMAP entry.
+  .venv/bin/python tools/validate_handoff.py --require-explicit-ledger-records
+    at the close sha (detached worktree at eb54437e): EXIT=0,
+    "HANDOFF VALIDATION PASSED (7836 data files checked)". WARNs are the pre-existing set named
+    in every recent review bank (AI-001/PLAT-002/ADV-001/WEB-001/STORY-LISTEN-001 no explicit
+    ledger record; examples/minimal-language-pack fixture note; scope disclaimer) - named here,
+    NOT converted into new defects.
+  Full validator log: takeover-validator-close.log.
+
+[6] AXIS B - FE BATTERY, CLAIM-FOR-CLAIM (B3)  [full unpiped outputs banked as takeover-*.log]
+  base c717ed4b worktree:
+    npx vitest run                     -> EXIT 0   Test Files 91 passed (91); Tests 796 passed (796)
+    npx tsc --noEmit                   -> EXIT 0   takeover-tsc-base.log
+    npx eslint . --max-warnings 0      -> EXIT 0   takeover-eslint-base.log
+    python3 tools/audit_learner_copy.py-> EXIT 0   findings: 0 (takeover-audit-learner-copy-base.log)
+  tip 2f0aeb9e worktree:
+    npx vitest run                     -> EXIT 0   Test Files 91 passed (91); Tests 799 passed (799)
+    npx tsc --noEmit                   -> EXIT 0   takeover-tsc-tip.log
+    npx eslint . --max-warnings 0      -> EXIT 0   takeover-eslint-tip.log
+    npx prettier --check src/App.tsx src/journeys/kanji-availability.journey.tsx -> EXIT 0
+    python3 tools/audit_learner_copy.py-> EXIT 0   findings: 0 (takeover-audit-learner-copy-tip.log)
+  Battery delta vs independent base re-measurement: files +0, tests +3 == exactly the 3 new pins.
+  Expected battery claim (91/796 base, 91/799 tip, audit 0 findings) REPRODUCED EXACTLY;
+  no count or failure-set drift to investigate. Worktree suite runs used warm shared transform
+  caches through the symlinked node_modules (OBS-4); non-vacuity self-evident: the two trees
+  report different totals and the red proof fails on the base tree.
+
+[7] VERDICT
+  AXIS A (SPEC): PASS. AXIS B (STANDARDS): PASS. Blocking defects: 0. FIX cards spawned: 0.
+  OBS list (non-blocking): see takeover-review-record.md OBS-1..OBS-5.
+  Reviewer fixed nothing in the reviewed lane.

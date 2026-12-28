@@ -1,0 +1,4 @@
+=== red WT dirty files (must be exactly the journey) ===
+ M apps/desktop/src/journeys/kanji-availability.journey.tsx
+?? apps/desktop/node_modules
+?? node_modules

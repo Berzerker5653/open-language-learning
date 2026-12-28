@@ -1,0 +1,6 @@
+{"step":"hub","name":"Rvx1","hubEmptyShown":false,"modes":10}
+{"label":"absent","expect":"tip","demoCalls":0,"sentence":"The selected pack is not on this device yet, so there is nothing to practice here. Install it under Settings → Language packs.","hasLegacy":false,"hasDevice":true}
+{"step":"hub","name":"Rvy2","hubEmptyShown":false,"modes":9}
+{"label":"declares-none","expect":"tip","demoCalls":1,"sentence":"The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.","hasLegacy":true,"hasDevice":false}
+{"step":"hub","name":"Rvz3","hubEmptyShown":false,"modes":10}
+{"label":"unknown","expect":"tip","demoCalls":0,"sentence":"The app could not check whether the selected pack is on this device, so it says nothing about its contrasts. Nothing was changed — this is an unanswered read, not a silent pack.","hasLegacy":false,"hasDevice":false}

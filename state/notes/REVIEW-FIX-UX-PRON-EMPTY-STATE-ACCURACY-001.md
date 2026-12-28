@@ -97,6 +97,27 @@ symlink fidelity is conditioned on empty drift for `packages/`,
 `a4-red-proof-names.log`, `b-epochs-evidence-paths.log`,
 `b-foreign-line-census.log`, `b-validate-at-close.log`,
 `battery-drift-check.log`, `verify-tsc-base.log`, `verify-vitest-base.log`,
-`verify-tsc-tip.log`, `verify-vitest-tip.log`, `verify-eslint-tip.log`,
-`verify-prettier-tip.log`, `verify-audit-learner-copy.log`, and any probe or
+`verify-tsc-tip.log`, `verify-vitest-tip.log`, `verify-eslint-tip.log`, `verify-prettier-tip.log`, `verify-audit-learner-copy.log`, and any probe or
 scratch-log files needed to make the verdict reproducible.
+
+## Takeover addendum (2026-12-27, board `t_4cd56afb`, run 797)
+
+Lineage: this contract and the whole card-first ceremony (ROADMAP entry + optional_tasks
+pairing + task-state record + KANBAN row) were committed by run 793 at `d1f367e1` immediately
+before its output-token crash; the takeover executes the frozen contract on a fresh budget and
+does not re-derive scope. Deviation from the evidence plan above: the takeover banks under a
+`takeover-` prefix instead of the planned names (verdict doc = `takeover-review-record.md`,
+controller log = `takeover-gates.log`, battery logs = `takeover-{vitest,tsc,eslint}-{base,tip}.log`,
+`takeover-prettier-tip.log`, `takeover-audit-learner-copy-{base,tip}.log`, probe =
+`takeover-a1-probe.journey.tsx` with measurement banks `takeover-a1-probe-measure-{base,tip}.log`
+and four run/control vitest logs, red proof = `takeover-a4-red-proof.log`, validator =
+`takeover-validator-close.log`, identity = `takeover-sha256.txt`). The dead runs' untracked
+a1/a4 leftovers were independently falsified (claims reproduced in shape) and removed as
+superseded scratch; nothing from them was trusted as proof.
+
+Verdicts shipped: AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards,
+5 non-blocking OBS (see the review record). Independent base 91 files/796 tests, tip 91/799
+(delta exactly the 3 new pins), tsc/eslint/prettier/audit all green on both trees, red proof
+2 failed | 6 passed with the failing set exactly the two new-behavior arms, validator PASS at
+the close sha with only the 7 pre-existing WARNs. Reviewer fixed nothing. No SIM entry
+(ledger/evidence-only).

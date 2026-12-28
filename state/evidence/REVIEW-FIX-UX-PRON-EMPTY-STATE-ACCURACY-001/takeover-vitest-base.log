@@ -1,0 +1,16 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/revpron/base/apps/desktop
+
+
+ Test Files  91 passed (91)
+      Tests  796 passed (796)
+   Start at  19:17:18
+   Duration  9.88s (tests 38%, transform 35%, environment 17%, import 10%, worker 1%)
+
+  Transform  |node| transforming modules took 10.68s · 64% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+VITEST_BASE_EXIT=0

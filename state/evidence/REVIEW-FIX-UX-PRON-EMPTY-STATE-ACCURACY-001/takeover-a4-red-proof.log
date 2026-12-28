@@ -1,0 +1,105 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/kanji-availability.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/revpron/red/apps/desktop
+
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer
+An update to App inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > offers no Kanji card while the capability answer is in flight, and offers it after a yes 541ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > never advertises the drill to a pack that has no kanji, in flight or after the answer 424ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > treats a failed capability probe as not-a-yes, and keeps the engine token out of the UI 384ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > does not aim the phonology contrast read at a pack the installed records do not report 1102ms
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the kanji drill is offered only on an explicit yes (FIX-UX-KANJI-PHANTOM-READY-001) > still reads the contrast for a pack the device does report (the guard is not a blackout) 1110ms
+ × |dom| src/journeys/kanji-availability.journey.tsx > the Pronunciation empty state names the real absence (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > a pack absent from the installed records: the read never fires and the empty line blames the device, not the pack 756ms
+   → expected 'The selected pack declares no pronunc…' to be 'The selected pack is not on this devi…' // Object.is equality
+ ✓ |dom| src/journeys/kanji-availability.journey.tsx > the Pronunciation empty state names the real absence (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > installed but declaring none: the read fires and the pack's own silence stays worded as the pack's 753ms
+ × |dom| src/journeys/kanji-availability.journey.tsx > the Pronunciation empty state names the real absence (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > unknown availability abstains: the empty line claims nothing about the pack 749ms
+   → expected 'The selected pack declares no pronunc…' to be 'The app could not check whether the s…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the Pronunciation empty state names the real absence (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > a pack absent from the installed records: the read never fires and the empty line blames the device, not the pack
+AssertionError: expected 'The selected pack declares no pronunc…' to be 'The selected pack is not on this devi…' // Object.is equality
+
+Expected: "The selected pack is not on this device yet, so there is nothing to practice here. Install it under Settings → Language packs."
+Received: "The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here."
+
+ ❯ src/journeys/kanji-availability.journey.tsx:260:29
+    258|
+    259|     expect(engine.appCalls().filter((c) => c.cmd === "pronunciation_de…
+    260|     expect(pronEmptyLine()).toBe(NOT_ON_DEVICE);
+       |                             ^
+    261|     // The pack-blaming sentence is gone from this state.
+    262|     expect(pronEmptyLine()).not.toContain("declares");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/journeys/kanji-availability.journey.tsx > the Pronunciation empty state names the real absence (FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > unknown availability abstains: the empty line claims nothing about the pack
+AssertionError: expected 'The selected pack declares no pronunc…' to be 'The app could not check whether the s…' // Object.is equality
+
+Expected: "The app could not check whether the selected pack is on this device, so it says nothing about its contrasts. Nothing was changed — this is an unanswered read, not a silent pack."
+Received: "The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here."
+
+ ❯ src/journeys/kanji-availability.journey.tsx:296:18
+    294|     expect(engine.appCalls().filter((c) => c.cmd === "pronunciation_de…
+    295|     const line = pronEmptyLine();
+    296|     expect(line).toBe(UNKNOWN);
+       |                  ^
+    297|     // It claims neither the pack's silence nor a device absence.
+    298|     expect(line).not.toContain("declares");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  19:17:08
+   Duration  9.43s (tests 63%, transform 30%, environment 4%, import 3%)
+
+A4_RED_PROOF_EXIT=1

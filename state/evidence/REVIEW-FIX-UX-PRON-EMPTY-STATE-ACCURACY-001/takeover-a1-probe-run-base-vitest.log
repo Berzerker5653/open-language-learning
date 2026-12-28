@@ -1,0 +1,20 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'vitest' run src/journeys/reviewer-pron-arms-probe.journey.tsx --reporter=verbose
+
+ RUN  v5.0.3 /home/hunter/.hermes/cache/scratch/revpron/base/apps/desktop
+
+{"step":"hub","name":"Rvx1","hubEmptyShown":false,"modes":10}
+{"label":"absent","expect":"base","demoCalls":0,"sentence":"The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.","hasLegacy":true,"hasDevice":false}
+ ✓ |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > absent arm: active pack missing from installed records 788ms
+{"step":"hub","name":"Rvy2","hubEmptyShown":false,"modes":9}
+{"label":"declares-none","expect":"base","demoCalls":1,"sentence":"The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.","hasLegacy":true,"hasDevice":false}
+{"step":"hub","name":"Rvz3","hubEmptyShown":false,"modes":10}
+{"label":"unknown","expect":"base","demoCalls":0,"sentence":"The selected pack declares no pronunciation contrasts yet, so there is nothing to practice here.","hasLegacy":true,"hasDevice":false}
+ ✓ |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > declares-none arm: installed pack whose read answers with no contrast 753ms
+ ✓ |dom| src/journeys/reviewer-pron-arms-probe.journey.tsx > reviewer probe: pron empty-state arms (REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001) > unknown arm: installed read itself rejected 747ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:18:32
+   Duration  2.91s (tests 81%, transform 11%, environment 5%, import 3%)
+
