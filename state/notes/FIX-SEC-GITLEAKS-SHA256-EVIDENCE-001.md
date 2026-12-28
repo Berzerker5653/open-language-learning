@@ -160,3 +160,19 @@ scope; `LEDGER-OPTIONAL-RECORDS-001` owns five of them).
 
 Harness/config change (not product code) → one append-only entry in
 `~/.hermes/sim/lts.md` per the sim-changelog skill.
+
+---
+
+## Run 2 addendum (2026-12-28) - A5 CI resolution + dependency block
+
+A5 ran to its honest limit: CI run 52261415127 (head 68d678f1) shows Secret scan
+(gitleaks) SUCCESS and JS dependency audit executed GREEN - the card's own defect
+(secret-scan red shadowing the tail) is cleared and verified in CI. The step behind
+the former shadow, Rust advisory audit, now fails on its own pre-existing red
+(zbus RUSTSEC-2026-0724 + field-offset 0.3.6 yanked; Cargo.lock byte-identical to
+the last-green run's for both crates) and keeps SBOM skipped. That red is outside
+this lane's scope (config hygiene only; no dependency changes), so it is filed as
+FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001 and this card dependency-blocks on it;
+the step-table re-check and ledger close follow the RESUME POINT in
+state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/gates.log. No evidence log was
+rewritten; gates.log stays append-only.

@@ -1,0 +1,106 @@
+CI security-job STEP-TABLE proof - FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001, contract A5
+Collected 2026-12-28 (run 2 takeover lane) with gh api / gh run view against the
+completed run below; assembled mechanically from the banked JSON + full job log.
+
+Run id      : 52261415127
+Head sha    : 68d678f10f1b9e2a7645c4c41e496c1adcbc5465  (contains this card's fix commits 8ff99c17 + 8b7fb100)
+Created     : 2026-12-28T08:58:28Z   Updated: 2026-12-28T09:22:04Z
+Run status  : completed / conclusion: failure
+Security job: completed / conclusion: failure  (job url: https://github.com/Berzerker5653/open-language-learning/actions/runs/52261415127/job/161616091446)
+
+All jobs in the run (proves this was the ONLY failing job):
+  desktop-smoke                          completed   success
+  platform-bundles                       completed   skipped
+  platform-compile (macos-latest)        completed   success
+  platform-compile (windows-latest)      completed   success
+  rust-conformance                       completed   success
+  rust-static                            completed   success
+  rust-test (1)                          completed   success
+  rust-test (2)                          completed   success
+  rust-test (3)                          completed   success
+  rust-test (4)                          completed   success
+  schemas                                completed   success
+  security                               completed   failure
+  web                                    completed   success
+
+security job STEP TABLE (numbers/status/conclusion :: name):
+   1 completed success   :: Set up job
+   2 completed success   :: Run actions/checkout@v5
+   3 completed success   :: Secret scan (gitleaks)
+   4 completed success   :: Run pnpm/action-setup@v4
+   5 completed success   :: Run actions/setup-node@v5
+   6 completed success   :: JS dependency audit
+   7 completed success   :: Run dtolnay/rust-toolchain@1.97.1
+   8 completed failure   :: Rust advisory audit
+   9 completed skipped   :: SBOM (CycloneDX 1.5, Rust + npm)
+  10 completed skipped   :: Run actions/upload-artifact@v4
+  18 completed skipped   :: Post Run actions/setup-node@v5
+  19 completed success   :: Post Run pnpm/action-setup@v4
+  20 completed success   :: Post Run actions/checkout@v5
+  21 completed success   :: Complete job
+
+Verdict on the card's own defect (steps 1-8 relevant):
+  Step 3 Secret scan (gitleaks) = success. The five generic-api-key sha256 false
+    positives AND the private-key match on the scanner's own source are cleared.
+  Step 6 JS dependency audit = success. Previously SKIPPED (shadowed by the
+    secret-scan red in run 52210842553); EXECUTED GREEN for the first time.
+  Step 8 Rust advisory audit (cargo audit) = failure -> NEW red, not this card's
+    defect: it was SKIPPED in every run since the shadowing began, and now that the
+    shadow is gone it fails on its own (excerpt below). RustSec advisory
+    RUSTSEC-2026-0724 was published 2026-12-26, i.e. AFTER the tree of the last green
+    run 52031794510 @ 12b72a27 (fetched 2026-12-27T00:30Z).
+  Step 9 SBOM = skipped, now behind step 8 instead of behind step 3.
+
+cargo audit failing-step excerpt (from the full security-job log, ANSI stripped,
+timestamps kept verbatim; the step installs cargo-audit 0.23.0 then scans the lock):
+  2026-12-28T09:05:30.5130944Z Crate:     zbus
+  2026-12-28T09:05:30.5131602Z Version:   5.19.0
+  2026-12-28T09:05:30.5132746Z Title:     A message with an unknown header field can cut a program off from D-Bus
+  2026-12-28T09:05:30.5133734Z Date:      2026-12-26
+  2026-12-28T09:05:30.5134447Z ID:        RUSTSEC-2026-0724
+  2026-12-28T09:05:30.5135444Z URL:       https://rustsec.org/advisories/RUSTSEC-2026-0724
+  2026-12-28T09:05:30.5136330Z Severity:  5.5 (medium)
+  2026-12-28T09:05:30.5137249Z Solution:  Upgrade to >=6.9.0 (patched)
+  2026-12-28T09:05:30.5137739Z Crate:     field-offset
+  2026-12-28T09:05:30.5138482Z Version:   0.3.6
+  2026-12-28T09:05:30.5139228Z Warning:   yanked
+  2026-12-28T09:05:30.5264203Z ##[error]Process completed with exit code 1.
+
+Local reproduction at this HEAD (gitleaks fix tree), same live advisory DB (1695
+advisories), command `cargo audit --no-fetch --deny warnings`, exit code at the tail:
+  |       Loaded 1695 security advisories (from /home/hunter/.cargo/advisory-db)
+  |     Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+  | Crate:     zbus
+  | Version:   5.19.0
+  | Title:     A message with an unknown header field can cut a program off from D-Bus
+  | Date:      2026-12-26
+  | ID:        RUSTSEC-2026-0724
+  | URL:       https://rustsec.org/advisories/RUSTSEC-2026-0724
+  | Severity:  5.5 (medium)
+  | Solution:  Upgrade to >=6.9.0
+  | 
+  | Crate:     field-offset
+  | Version:   0.3.6
+  | Warning:   yanked
+  | 
+  | error: 1 vulnerability found!
+  | error: 1 denied warning found!
+  | LOCAL_EXIT=1
+
+Dependency-blocker classification (measured at this tree, cargo tree --workspace -i):
+  zbus 5.19.0        <- tauri-plugin-single-instance 2.5.2 <- lts-desktop (Linux-only).
+  field-offset 0.3.6 <- gtk 0.18.2 <- muda/tao/tauri/webkit2gtk (Linux-only gtk stack).
+  Cargo.lock diff 12b72a27..HEAD for both crates = EMPTY (no line changed): the red is
+  advisory-publication timing + an upstream yank event, NOT any tree change in the
+  regression window. Sparse index (2026-12-28): field-offset 0.3.2-0.3.7 YANKED,
+  0.3.8 clean (semver-compatible bump available); zbus 6.9.0 is the patched line the
+  advisory names; 5.19.1 was published after 6.9.0 and is NOT marked patched by the
+  advisory; tauri-plugin-single-instance latest 2.5.5 (and 3.0.0-alpha.3) still
+  require zbus ^5.9, so zbus >= 6.9 is NOT reachable through the plugin chain today.
+
+=> This card's A5 acceptance is MET for Secret scan (success) and JS dependency audit
+(executed, success); the Rust advisory audit / SBOM steps are blocked by a DISTINCT
+pre-existing red that this card's contract forbids it to touch (lane scope: CI
+secret-scan configuration hygiene ONLY). Follow-up board card:
+FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001. Resume recipe: state/evidence/FIX-SEC-
+GITLEAKS-SHA256-EVIDENCE-001/gates.log, section 'RESUME POINT'.

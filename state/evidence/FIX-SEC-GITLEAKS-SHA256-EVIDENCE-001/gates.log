@@ -204,3 +204,62 @@ commits); the post-remediation window is 13,173 lines with the same 0 verdict.
 (`2934897f`) completed **cancelled** (cancel-in-progress) — so the last real
 signal before this lane was the failing `52210842553`. The remediation run is
 resolved after push and read per-step, same as A5.
+
+---
+
+## RUN 2 (takeover board run 801, 2026-12-28) - CI step-table resolution (A5)
+
+Run 1 died at the 80/80 iteration cap with all five lane commits already on main and
+pushed (e1010aef ceremony, 8ff99c17 fix, 2f4b99fa evidence, 8b7fb100 remediation,
+68d678f1 evidence). Run 2 verified provenance first: HEAD 68d678f1, `git rev-list
+--count origin/main..HEAD` = 0, clean tree (only the standing untracked .codegraph/
+and artifacts/), origin = Berzerker5653/open-language-learning (no phantom).
+
+- Local gitleaks 8.30.1 `detect --source . --redact` re-run at HEAD 68d678f1:
+  2157 commits, ~5,761,277,496 bytes, 2m35s, **exit 0, "no leaks found"** - the
+  evidence commit 68d678f1 did NOT re-arm a finding (its probe scripts keep PEM
+  literals fragmented per the 8b7fb100 rule).
+- CI run 52261415127 (head 68d678f1, created 2026-12-28T08:58:28Z, updated
+  09:22:04Z): the ONLY failing job is security; full job + STEP TABLE banked
+  unpiped in ci-security-steps.txt. Step 3 **Secret scan (gitleaks) = success**;
+  step 6 **JS dependency audit = success** (executed green for the first time -
+  it had been shadow-skipped in every run since the secret-scan red landed); step 8
+  **Rust advisory audit = failure**; step 9 SBOM = skipped behind step 8.
+- Step 8 root cause, measured (excerpt + local reproduction banked in
+  ci-security-steps.txt): `cargo audit --deny warnings` exits 1 with 1 vulnerability
+  zbus 5.19.0 RUSTSEC-2026-0724 (published 2026-12-26, severity 5.5 medium, patched
+  only in >=6.9.0) + 1 denied warning field-offset 0.3.6 yanked. Local
+  `cargo audit --no-fetch --deny warnings` at this HEAD reproduces byte-similarly
+  (same DB, 1695 advisories, same two findings, exit 1).
+- Pre-existing, not lane- and not tree-caused: `git diff 12b72a27..HEAD -- Cargo.lock`
+  contains ZERO lines touching zbus or field-offset (both crates resolve identically
+  in the last-green run's tree). The red appeared when the advisory was published
+  and when upstream yanked field-offset releases, after the last green run.
+- Chain + release state measured for the follow-up (ci-security-steps.txt
+  "Dependency-blocker classification"): zbus <- tauri-plugin-single-instance 2.5.2
+  <- lts-desktop (Linux-only); field-offset <- gtk 0.18.2 (Linux-only). field-offset
+  0.3.2-0.3.7 all yanked, 0.3.8 clean. tauri-plugin-single-instance 2.5.5 and
+  3.0.0-alpha.3 still require zbus ^5.9, so the advisory-patched zbus >= 6.9.0 is
+  NOT reachable via the plugin chain today; zbus 5.19.1 exists (published after
+  6.9.0) and needs a backport check.
+
+**A5 verdict on THIS card:** Secret scan success = met; JS dependency audit executed
+= met; Rust advisory audit executed (with a real conclusion, failure) = met for
+"executed rather than skipped", but the step is red on its own defect and SBOM stays
+skipped behind it. That red is outside this card's contract ("CI secret-scan
+configuration hygiene ONLY - no product code..."), and the card body itself forbids
+reordering CI around it. Follow-up card created and parent-linked per the sibling-card
+doctrine.
+
+## RESUME POINT - close this card when FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001 lands
+
+Commands (the fix card completes -> this card auto-promotes from todo):
+1. `gh run list --repo Berzerker5653/open-language-learning --workflow=ci.yml --limit 1 --json databaseId,headSha,status` - resolve the run at the fix card's close sha.
+2. `gh api repos/Berzerker5653/open-language-learning/actions/runs/<id>/jobs --jq '.jobs[]|select(.name=="security")|.steps[]|"\(.number) \(.status) \(.conclusion // "-") :: \(.name)"'` - require steps Secret scan, JS dependency audit, Rust advisory audit ALL success and SBOM executed with a conclusion (not skipped).
+3. Append that step table to ci-security-steps.txt under a dated addendum header (append-only; never rewrite earlier sections).
+4. task-state: status done, attempts 2, append the close sentence to notes, extend
+   `evidence` with ci-security-steps.txt + gates.log; flip the tasks/KANBAN.md row
+   phrase from the dependency-blocked wording to CLOSED with the run id + shas.
+5. `python3 tools/validate_handoff.py --require-explicit-ledger-records` exit 0,
+   commit as `ledger(FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001): close DONE ...`, push,
+   `hermes kanban --board lts complete t_d66471a7 --result "..."` naming shas + run id.
