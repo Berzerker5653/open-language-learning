@@ -34,3 +34,37 @@ useDefault = true
 description = "FIX-CI-GITLEAKS-REGRESSION-001 (2026-12-17): generic-api-key false positives on RU-VOICE-SWEEP-001 voice-sweep evidence - machine-generated JSONL/JSON records whose key field carries dot-separated pack content ids (clip/lexicon identifiers); 12456/12456 values verified content-id shaped, zero credential-format hits in files or window diff; review by 2026-03-17"
 targetRules = ["generic-api-key"]
 paths = ['''state/evidence/RU-VOICE-SWEEP-001/.*''']
+
+# FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001 (2026-12-28): a second generic-api-key
+# false-positive family landed in the Dec-27 tree-walk review lane's own proof
+# logs. The CI security job went red on 5 findings (run 52210842553 @ 778c4f92;
+# local CI-equivalent repro with the CI-pinned 8.30.1: 2152 commits, 5.76 GB,
+# 2m37s, 5 findings, exit 1), all one rule (generic-api-key), all in ONE
+# directory (state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/), all
+# introduced by one commit (3b47e505). The matched values are the reviewer's own
+# sha256 digests of source-token strings inside machine-generated proof records:
+# every matched span measured 64 chars, charset lower-hex-only, behind the JSON
+# key `tokenSha256`, and only 2 distinct values repeat across the 5 findings. A
+# credential-shape sweep (38 patterns: GitHub PAT families, OpenAI, Stripe, AWS,
+# Slack, PEM/OpenSSH/PGP headers, long Bearer, GitLab, Google, npm, JWT,
+# Telegram, Tailscale, generic secret assignment and more) over the 3 flagged
+# files, all 27 files of that directory, and the 12,441 added lines of the
+# 12b72a27..HEAD regression-window diff found ZERO credential-shaped hits - zero
+# real secrets, so no rotation and no history rewrite. The banked logs are
+# immutable evidence, so the gate, not the evidence, is what changes.
+#
+# Same mechanism as the entry above and for the same reasons: ONE rule, ONE
+# card-specific evidence directory. Every other rule still scans that directory;
+# this rule still scans everything else. Path-scoping is deliberately chosen
+# over a content regex, which would apply repo-wide and could blind a future
+# real secret sitting next to the same key. No rule disabled, no history
+# rewrite, the entry above untouched, no CI workflow change.
+#
+# Review by: 2026-06-28 (quarterly, same cadence as the entry above). If this
+# directory ever carries a genuine credential shape, re-scope this entry - do not
+# widen it.
+
+[[allowlists]]
+description = "FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001 (2026-12-28): generic-api-key false positives on tree-walk review-lane proof logs - machine-generated reviewer records whose tokenSha256 field carries sha256 digests of source-token strings; 5/5 findings verified 64-char lower-hex digests, zero credential-format hits across 27 files and a 12441-line window diff; review by 2026-06-28"
+targetRules = ["generic-api-key"]
+paths = ['''state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/.*''']
