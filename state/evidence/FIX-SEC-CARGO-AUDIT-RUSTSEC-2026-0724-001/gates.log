@@ -1,0 +1,100 @@
+# gates.log — FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001 (run 1, 2026-12-28, base c6f75f11)
+
+## A1 — re-derivation at base (ALL MEASURED, unpiped logs in this dir)
+
+- `cargo audit --no-fetch --deny warnings` at c6f75f11: **exit 1**, `error: 1
+  vulnerability found!` zbus 5.19.0 RUSTSEC-2026-0724 (5.5 medium) + `error: 1 denied
+  warning found!` field-offset 0.3.6 yanked. 1695 advisories, 572 crate deps.
+  Matches the CI step-8 excerpt byte-similarly → `audit-before.log`.
+- Pre-existing claim CONFIRMED independently: `git diff 12b72a27..HEAD -- Cargo.lock`
+  = **0 lines total** (whole lock identical between the last-green tree and base);
+  zero hits for zbus/field-offset. The red is advisory-publication timing (2026-12-26)
+  + an upstream yank event, not any tree change.
+- Chains before: field-offset 0.3.6 ← gtk 0.18.2 ← muda/tao/tauri(-runtime/-wry)/
+  webkit2gtk/wry ← lts-desktop; zbus 5.19.0 ← tauri-plugin-single-instance 2.5.2 ←
+  lts-desktop → `tree-census-before.log`. Both Linux-only (audit.toml header doctrine).
+
+## A2 — field-offset 0.3.6 → 0.3.8 (DONE)
+
+- Sparse index (index.crates.io/fi/el/field-offset, measured 2026-12-28):
+  0.3.2–0.3.7 YANKED, **0.3.8 clean** (0.1.0–0.3.1 clean). 0.3.8 is the newest
+  semver-compatible (^0.3.x from gtk's `field-offset 0.3` requirement) clean release.
+- `cargo update -p field-offset --precise 0.3.8`: lock delta = field-offset block
+  version/checksum + drops its `rustc_version` dependency line. No other owners in
+  the field-offset-only delta except one cargo re-resolution re-pin (`syn 3.0.6` →
+  `syn 2.0.119` in one proc-macro consumer at old-line 857) which the zbus update in
+  the same session resolved back — the FINAL combined delta below contains no syn line.
+- Chain after (`tree-census-after.log`): gtk 0.18.2 chain unchanged, field-offset 0.3.8.
+
+## A3 — zbus (BUMP LANDED; GATE GREEN NOT AGENT-REACHABLE; owner decision required)
+
+- Option (1) backport check: **CONFIRMED — zbus 5.19.1 contains the RUSTSEC-2026-0724
+  fix.** Upstream tag `zbus-5.19.1` published 2026-12-28T01:00:06Z (gh api
+  repos/z-galaxy/zbus/releases/tags/zbus-5.19.1) — release notes, verbatim under
+  "🔒️ Security": "Ignore header fields with unknown codes, as the D-Bus specification
+  requires, rather than reject the message and stop reading from the connection
+  (RUSTSEC-2026-0724). … Code 0, which isn't a valid one, is still an error. #2264"
+  plus the unknown-message-flags fix. `cargo update -p zbus --precise 5.19.1` applied
+  (satisfies the plugin's ^5.9 pin; zbus clean on the sparse index).
+- **Gate-mechanics measurement (the decisive one, `audit-after-fetch.log`)**: after
+  both bumps, `cargo audit --deny warnings` WITH live advisory fetch (CI shape):
+  **exit 1**, field-offset finding GONE, RUSTSEC-2026-0724 STILL FIRES against
+  `zbus 5.19.1` — `Solution: Upgrade to >=6.9.0`. Root cause measured at the source:
+  the live advisory-db file crates/zbus/RUSTSEC-2026-0724.md has
+  `patched = [">= 6.9.0"]` ONLY and exactly ONE upstream commit (a2b2d223,
+  2026-12-27T00:01:30Z, the original assignment) — RustSec has not yet amended the
+  patched set for the 2026-12-28 backport. cargo-audit evaluates affected = all \
+  patched, so any 5.x — including the actually-fixed 5.19.1 — keeps failing the gate
+  until RustSec (or the plugin chain moving to zbus 6) changes that upstream data.
+- Option (2) plugin reachability, re-measured 2026-12-28 from
+  index.crates.io/ta/ur/tauri-plugin-single-instance: every release 2.2.1→2.5.5 and
+  3.0.0-alpha.3 pins zbus `^5`/`^5.9` (cfg linux) → zbus >= 6.9 NOT reachable via the
+  chain today (consistent with the 2026-10-17 and 2026-12-28 audit.toml/SEC-001 records).
+- Option (3) per the contract: the ONLY remaining local mechanism is an
+  `.cargo/audit.toml` ignore for RUSTSEC-2026-0724. NOT added — a medium-severity
+  advisory with a patched line is outside the doctrine for self-certified ignores
+  (existing 7 ids are all unmaintained/no-patch/not-applicable classes). BLOCKED
+  needs_input with the decision framed in state/notes/<CARD>.md.
+
+## Lock delta census (combined, deterministic — byte-identical across two runs)
+
+`git diff -- Cargo.lock` = 13 insert / 14 delete. Owners of every changed line:
+- intended: field-offset 0.3.6→0.3.8 (− rustc_version), zbus 5.19.0→5.19.1,
+  zbus_macros 5.19.0→5.19.1 (required: zbus 5.19.1 depends zbus_macros ^5.19.1)
+- cargo re-resolution re-pins (semver-compatible, all to versions already present in
+  the lock; disclosed transitive shuffling): errno / rustix / rustls-platform-verifier
+  / tempfile / winapi-util: windows-sys 0.52.0→0.59.0; tempfile: getrandom 0.3.4→0.4.3;
+  num_enum_derive: proc-macro-crate 3.5.0→1.3.1
+- ZERO other packages, zero new/removed lock entries. Full raw diff: lock-delta.log.
+
+## A4 — post-lock gates
+
+- `cargo audit --deny warnings` (live fetch): **exit 1**, exactly one finding
+  RUSTSEC-2026-0724 @ zbus 5.19.1 (notation lag, see A3) → audit-after-fetch.log.
+- `cargo fmt --all --check`: **exit 0**. Run and logged, not silently skipped; honest
+  note: this lane touched zero first-party source files (Cargo.lock-only), so fmt has
+  nothing of ours to reformat and clippy over unchanged sources would measure the tree,
+  not this diff — lane-tier rule per the contract's "say so honestly" clause.
+- `cargo check -p lts-desktop --lib` (compiles the Linux zbus/plugin path on this
+  x86_64-linux host): → appended below on completion.
+
+## A5 — CI proof
+
+NOT ATTEMPTED — requires the step to pass, which is gated on the owner decision above.
+When the decision lands (ignore entry OR RustSec amendment OR plugin move), the step
+table for the first full CI run at the resolving sha closes the SBOM-executed leg here
+(recipe: state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/gates.log RESUME POINT).
+
+## A6 — ledger
+
+Ceremony commit 75d35db0 (validator --require-explicit-ledger-records exit 0, before
+and after; deleted-line census zero foreign lines; ROADMAP+optional_tasks pairing,
+task-state ready record, notes contract, KANBAN row). Fix commit 6db3d617
+(Cargo.lock-only). Ledger blocked-flip commit follows this evidence commit.
+SIM: one entry in ~/.hermes/sim/lts.md (tooling/security posture card).
+
+## A4 addendum — compile gate result
+
+- `cargo check -p lts-desktop --lib` at the bumped lock: **CHECK_EXIT=0** (full
+  unpiped log in this dir: `cargo-check.log`). The Linux zbus 5.19.1 /
+  tauri-plugin-single-instance path compiles on this x86_64-linux host.

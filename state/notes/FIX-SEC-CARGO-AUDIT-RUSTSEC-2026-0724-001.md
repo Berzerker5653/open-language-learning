@@ -93,3 +93,42 @@ shipped binary regardless of how the ignore decision lands.
   bump still ships the real fix. Handled per A3(3): block needs_input rather than
   self-certify the ignore. The clean green path is upstream (RustSec amends `patched`,
   or the plugin moves to zbus 6) — both owner-visible options in the block.
+
+## OWNER DECISION OPTIONS (block 2026-12-28, run 1)
+
+State on the table: the shipped code now contains the upstream RUSTSEC-2026-0724
+backport (zbus 5.19.1, lock commit 6db3d617, compile-checked); the security job stays
+red ONLY because RustSec's `patched` set still says `>= 6.9.0` while the backport is
+5.x. Reachability of the flaw in this app (pre-bump): Linux session-bus only, via the
+tauri-plugin-single-instance handshake — a local peer can cut the single-instance
+focus path off (DoS of the handshake), no data-path or remote exposure.
+
+- Option R1 (recommended, reversible): add `.cargo/audit.toml` ignore
+  RUSTSEC-2026-0724 with the dated doctrine comment — "installed 5.19.1 is the
+  upstream backport of this very advisory (release notes cite the id, fix #2264);
+  ignore records the advisory-db patched-set lag, NOT accepted vulnerable code;
+  removable when RustSec lists 5.19.1 or the plugin moves to zbus >= 6". One worker
+  pass lands it + proves the CI step table green (SBOM executes) + closes this and
+  `t_d66471a7`. The doctrine's self-cert bar (accepting real exposure) is not being
+  crossed, but it is an ignore entry, so it ships only on owner go.
+- Option R2: do nothing locally; ask/PR upstream RustSec to add `= 5.19.1` to the
+  advisory's patched set (external contact — owner gate; I can draft the patch text
+  on request). CI stays red until that merges.
+- Option R3: wait for tauri-plugin-single-instance to move to zbus >= 6 (re-measure
+  cadence already in audit.toml doctrine). CI stays red meanwhile; also clears three
+  older ignores (0370/0371/0372) as a bonus.
+
+## RESUME POINT (any follow-up run)
+
+1. Read this section + `state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/gates.log`.
+2. On owner go for R1: patch `.cargo/audit.toml` (append one commented id inside the
+   existing `ignore = [` list, doctrine format of neighbours), run
+   `cargo audit --deny warnings` (expect exit 0, then prove the id load-bearing with
+   a scratch-copy drop test), commit `fix(sec): record the RUSTSEC-2026-0724 backport
+   ignore ...`, push.
+3. CI step-table proof at the close sha per card A5 (gh api jobs step table; require
+   Secret scan / JS dependency audit / Rust advisory audit success + SBOM executed),
+   bank under this evidence dir, then close THIS card and walk the RESUME POINT of
+   `state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/gates.log` to close `t_d66471a7`.
+4. Ledger for the close: task-state this-card done (evidence paths exist), KANBAN row
+   CLOSED, SIM entry, validator exit 0.

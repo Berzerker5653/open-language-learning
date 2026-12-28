@@ -1,0 +1,18 @@
+# cargo tree -i census AFTER bumps (measured 2026-12-28)
+## field-offset
+ Downloading crates ...
+  Downloaded field-offset v0.3.8
+  Downloaded zbus_macros v5.19.1
+  Downloaded zbus v5.19.1
+field-offset v0.3.8
+└── gtk v0.18.2
+    ├── muda v0.20.0
+    │   └── tauri v2.12.1
+    │       ├── lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    │       └── tauri-plugin-single-instance v2.5.2
+    │           └── lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    ├── tao v0.37.3
+## zbus
+zbus v5.19.1
+└── tauri-plugin-single-instance v2.5.2
+    └── lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
