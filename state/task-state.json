@@ -6884,16 +6884,23 @@
     },
     "LEDGER-OPTIONAL-RECORDS-001": {
       "task_id": "LEDGER-OPTIONAL-RECORDS-001",
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "title": "Adjudicate the five optional ROADMAP tasks missing explicit task-state ledger records (AI-001, PLAT-002, ADV-001, WEB-001, STORY-LISTEN-001) so the validate_handoff ledger WARNs go quiet without weakening the rule",
-      "activity": "idle",
+      "activity": "closed 2026-12-28 (board t_bac376bd run 803)",
       "summary": "Validator before/after logs banked; each of the five ids gets an honest validator-legal task-state record (or a documented refusal), evidence pointing at existing files only; active_task stays null; docs/ledger only.",
-      "notes": "Planner-stocked 2026-12-28 01:15 (board t_bac376bd, priority 4). Five of the seven standing --require-explicit-ledger-records WARNs are closable ledger debt; the two structural WARNs (examples/minimal fixture, handoff-scope notice) stay and are out of scope. Contract state/notes/LEDGER-OPTIONAL-RECORDS-001.md.",
+      "notes": "Planner-stocked 2026-12-28 01:15 (board t_bac376bd, priority 4). Five of the seven standing --require-explicit-ledger-records WARNs are closable ledger debt; the two structural WARNs (examples/minimal fixture, handoff-scope notice) stay and are out of scope. Contract state/notes/LEDGER-OPTIONAL-RECORDS-001.md. CLOSED 2026-12-28: 5/5 ids recorded blocked with per-id decision docs (none is started work; ready would have invented owner-scope the directive/selection_policy never granted). Validator before (7 WARNs incl. the 5) and after (2 structural WARNs only) both exit 0 with the repo venv; tools/test_validate_handoff.py pin OK exit 0. Ceremony f91b9983, records fe0fbd30.",
       "dependencies": [],
       "evidence": [
         "state/notes/LEDGER-OPTIONAL-RECORDS-001.md",
-        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/validator-before.log"
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/validator-before.log",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/validator-after.log",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/validator-pin-unittest.log",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-AI-001.md",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-PLAT-002.md",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-ADV-001.md",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-WEB-001.md",
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-STORY-LISTEN-001.md"
       ],
       "updated": "2026-12-28"
     },

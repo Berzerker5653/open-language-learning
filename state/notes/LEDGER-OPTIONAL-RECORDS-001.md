@@ -63,4 +63,19 @@ int >= 0). `updated` bare ISO dates only. `active_task` stays null; no `in_progr
 2. Ceremony: ROADMAP entry (append before `execution_scope:`), `optional_tasks` insert,
    task-state record (status ready), this file, KANBAN row already stocked.
 3. Add the five blocked records via the json round-trip + decision docs (content above).
-4. Re-run validator + pin with `.venv/bin/python`, bank logs, close per the board body.
+4. Re-run the validator + pin with `.venv/bin/python`, bank logs, close per the board
+   body.
+
+## CLOSE 2026-12-28 (board t_bac376bd run 803)
+
+5/5 records landed, all `blocked` (none is started work; `ready` would have invented
+owner scope the selection_policy / Japanese-PARK directive never granted). Shas:
+ceremony `f91b9983`, records+decision docs+validator logs `fe0fbd30`, close (task-state
+done flip + KANBAN row) this commit. Validator with the repo venv: before 7 WARNs
+(5 closable + 2 structural) exit 0 -> after 2 structural WARNs only exit 0; re-run at
+the close tree exit 0 with the same 2 WARNs. Pin `tools/test_validate_handoff.py` OK
+exit 0 (banked). Foreign-ledger-line census: 0 at every commit (the close diff's 5
+deleted lines are all within this card's own record fields — hunk inspected). SIM: one
+entry in `~/.hermes/sim/lts.md` (ledger-hygiene class per the card's anything-beyond-
+product-code clause).
+
