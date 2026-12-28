@@ -6836,6 +6836,15 @@
         "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-26.md"
       ]
     },
+    "REVIEW-ARCH-HOTSPOT-2026-12-27": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-28",
+      "notes": "opened 2026-12-28 (board t_cf56a49e), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-27 (lane board t_e20082ab, CLOSED 2026-12-27 14:12; planner ceremony epoch bda552f3, base 03335654, code 52009046 three-file ScenarioPanelProps fixture fold +28/-27, evidence f56c27be 14 files at the close tree, ledger close 64f6ebf1). Standing review-debt queue head per tasks/KANBAN.md; no queue items recorded after it. The retired NO-ROADMAP clause is unsatisfiable with validate_handoff, so the ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-ARCH-HOTSPOT-2026-12-27.md, as does the planner pre-stamping the KANBAN row with the board id. AXIS A re-derives the inert-props pair premise from git blobs by a declaration-shaped bracket-depth census (the lane used normalized declared line spans), proves effective-props equivalence by an algorithm DIFFERENT from the lane verify_scenario_fixture_fold.py (blob-vs-blob sha-pinned extraction, bracket-depth object-literal parse, per-key effective merge under the fixture spread order, exhaustive changed-line classification), reproduces the lane verifier green-at-tip and red-under-tamper in a scratch worktree, and holds the one-fold ceiling. AXIS B re-checks epochs, 14/14 evidence paths by exact name, zero foreign ledger lines, optional_tasks pairing, validate_handoff at the close sha with the repo venv, and re-runs the FE battery claim-for-claim at 52009046 in scratch worktrees with both node_modules farms (lane claims 91 files / 799 tests identical base to tip) with full un-piped logs. Reviewer fixes nothing; defects spawn FIX cards.",
+      "evidence": [
+        "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-27.md"
+      ]
+    },
     "FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001": {
       "status": "blocked",
       "attempts": 2,

@@ -6712,6 +6712,27 @@ tasks:
   - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with IDENTICAL before/after counts against an independent base re-measure, eslint --max-warnings 0 and prettier --check on the touched files; validate_handoff green"
   - "any further candidate family survives as a dated banked note in gates.log for a later pass; the card ships at most one fold"
   required_for_desktop_1_0: false
+- id: REVIEW-ARCH-HOTSPOT-2026-12-27
+  milestone: M12
+  priority: P1
+  title: "Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-27 (ScenarioPanelProps inert fixture fold into scenario-test-fixture.ts, code 52009046) - discharge the standing review-debt queue head"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-ARCH-HOTSPOT-2026-12-27.md
+  - state/notes/ARCH-HOTSPOT-2026-12-27.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-27/gates.log
+  - apps/desktop/src/scenario-test-fixture.ts
+  - apps/desktop/src/scenario.test.tsx
+  - apps/desktop/src/a11y.test.tsx
+  acceptance:
+  - "AXIS A - the duplication premise is re-derived at base 03335654 from git blobs by the reviewer's own declaration-shaped census (type-annotated props-object declarations extracted by bracket-depth literal parse over the apps/desktop test tree; not a naive tree-wide grep and not the lane prose): the inert core is identical across scenario.test.tsx and a11y.test.tsx and the declaring-file census counts exactly 2 files at base"
+  - "the fold is a pure move proven by an algorithm different from the lane verify_scenario_fixture_fold.py (which reads the tip from the working tree) - blob-vs-blob sha-pinned extraction, bracket-depth object-literal parsing, per-key effective-props equivalence under the fixture spread merge, exhaustive classification of every changed line into the declared transform classes, zero call-site and zero assertion change, exactly 3 files touched (+28/-27)"
+  - "non-vacuity - a reviewer tamper on one fixture default reddens the reviewer proof and names the broken key, and the lane verifier is reproduced green at tip and red under one tamper in a scratch worktree with the live main-tree file sha-verified untouched"
+  - "one-fold ceiling - exactly one fold landed and every other duplication the reviewer census sees at tip is banked-unfixed per sites.txt, not silently folded"
+  - "AXIS B - epochs bda552f3 < 52009046 < f56c27be < 64f6ebf1 monotonic with every cited sha an ancestor of HEAD, all 14 lane evidence paths exist by exact name in the close tree with the churn-scan.txt size named honestly, zero foreign ledger lines in the ceremony/evidence/close diffs, execution_scope.optional_tasks pairing present in the close tree, validate_handoff --require-explicit-ledger-records exit 0 at the close sha with the repo venv and on the review tree with the 7 pre-existing WARNs named not counted as clean"
+  - "battery claims re-run claim-for-claim at 52009046 in a scratch worktree with both node_modules symlink farms and packages/, pnpm-lock.yaml and apps/desktop/package.json drift proven empty over base..tip and base..HEAD - tsc --noEmit 0, full desktop vitest at tip and an independent base re-measurement (lane claims identical 91 files / 799 tests - investigate drift, never force), eslint --max-warnings 0 and prettier --check on the three touched files, tools/audit_learner_copy.py, full un-piped logs banked"
+  - "the ledger closes - verdicts under state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-27/, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
+  required_for_desktop_1_0: false
 - id: REVIEW-ARCH-HOTSPOT-2026-12-26
   milestone: M12
   priority: P1
@@ -7590,6 +7611,7 @@ execution_scope:
   required_flag: required_for_desktop_1_0
   optional_tasks:
   - FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001
+  - REVIEW-ARCH-HOTSPOT-2026-12-27
   - REVIEW-ARCH-HOTSPOT-2026-12-26
   - REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001
   - ARCH-HOTSPOT-2026-12-27
