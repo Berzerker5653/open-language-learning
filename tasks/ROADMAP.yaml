@@ -6712,6 +6712,30 @@ tasks:
   - "lane-tier FE gates green and logged - tsc --noEmit, full desktop vitest with IDENTICAL before/after counts against an independent base re-measure, eslint --max-warnings 0 and prettier --check on the touched files; validate_handoff green"
   - "any further candidate family survives as a dated banked note in gates.log for a later pass; the card ships at most one fold"
   required_for_desktop_1_0: false
+- id: REVIEW-ARCH-HOTSPOT-2026-12-26
+  milestone: M12
+  priority: P1
+  title: "Two-axis Pocock review pairing of ARCH-HOTSPOT-2026-12-26 (MyWordsPanel base-props stub fold into mine-fixture.ts, code cadcc1f5) - discharge the standing review-debt queue head"
+  dependencies: []
+  read_first:
+  - state/notes/REVIEW-ARCH-HOTSPOT-2026-12-26.md
+  - state/notes/ARCH-HOTSPOT-2026-12-26.md
+  - state/evidence/ARCH-HOTSPOT-2026-12-26/gates.log
+  - apps/desktop/src/mine-fixture.ts
+  - apps/desktop/src/mywords-undo.test.tsx
+  - apps/desktop/src/mywords-feel.test.tsx
+  - apps/desktop/src/mywords-add-compact.test.tsx
+  - apps/desktop/src/mywords-add-hint.test.tsx
+  acceptance:
+  - "AXIS A - the duplication premise is re-derived at base 075c7388 from git blobs by a bracket-depth props-object parse (the lane used declared line spans): the stub core (review/error/notice nulls, draft, eight () => undefined handlers) is indent-normalized-identical across the quartet, the 12-line spans and their char counts reproduce, and the tree-wide declaring-file census counts exactly 4 files"
+  - "the fold is confined - git diff --name-status 075c7388..cadcc1f5 names exactly the five shipped files, every changed line in each test file classifies into the declared transform set T1-T5, per-file expect counts are base-equal (13/40/15/21) with zero assertion tokens in the deleted-line set, and the closed ladders (App.tsx, src-tauri/src/lib.rs, the split slice/wiring modules) are untouched across the whole lane range"
+  - "behavior equivalence is proven by a reviewer algorithm different from the lane verifier - effective props objects (fixture defaults union call-site literal, later key wins, matching the JS spread order) compared key-by-key on normalized value text for all four call sites; non-vacuity proven in a dedicated scratch worktree where a one-default tamper reddens both the reviewer proof and the lane verifier and a restore greens them"
+  - "the four S3-banked families (ScenarioPanelProps pair, settings speechModels block vs settings-test-fixture.ts, fake-engine bootstrap pair, dashed-circle SVG pair) are still present and UN-folded at cadcc1f5 - the one-fold ceiling held"
+  - "the committed replay driver reproduces the shipped tree - apply_fold.py run in a fresh detached worktree at 075c7388 plus the declared prettier step yields all five files sha256-identical to the cadcc1f5 tree"
+  - "guard re-measure - the committed 2026-12-21 classify_guard_shapes.py re-run at cadcc1f5 reproduces TOTAL 29 with shape census 24 bare return / 3 set-state-then-return / 1 return null / 1 throw and agrees with the lane and 12-25 banks (shape drift flips the LEAVE-IT adjudication into a defect)"
+  - "AXIS B - epochs ceremony 1e3bce32 < code cadcc1f5 < close 69dbe409 < addendum 20949910 with every cited sha an ancestor of HEAD, all 12 lane evidence paths exist by exact name in the close tree and at HEAD, zero foreign ledger lines in the ceremony/close/addendum diffs, execution_scope.optional_tasks pairing present in the close tree, validate_handoff --require-explicit-ledger-records green at 69dbe409 with the repo venv and pre-existing WARNs named not counted as clean"
+  - "battery claims re-run claim-for-claim at cadcc1f5 in a scratch worktree with both node_modules symlink farms and packages/, pnpm-lock.yaml, apps/desktop/package.json and package.json drift proven empty over base..tip and base..HEAD - tsc --noEmit 0, full desktop vitest against an independent base re-measure at 075c7388 (lane claims identical 91 files / 799 tests on both sides), eslint --max-warnings 0 and prettier --check on the five touched files, tools/audit_learner_copy.py, full un-piped logs banked; the ledger closes - verdicts under state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-26/, task-state done, KANBAN row closed; found defects filed as FIX cards; reviewer fixes nothing"
+  required_for_desktop_1_0: false
 - id: REVIEW-FIX-JOURNEYS-CONTINUESESSION-DEDUPE-001
   milestone: M11
   priority: P3
@@ -7547,6 +7571,7 @@ execution_scope:
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - REVIEW-ARCH-HOTSPOT-2026-12-26
   - REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001
   - ARCH-HOTSPOT-2026-12-27
   - REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
