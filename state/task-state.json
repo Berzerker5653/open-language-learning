@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "active_task": null,
   "tasks": {
     "CONTENT-SUPPLY-EXPLANATIONS-001": {
@@ -6835,9 +6835,23 @@
         "state/evidence/REVIEW-ARCH-HOTSPOT-2026-12-26/verify-vitest-tip-cadcc1f5.log",
         "state/notes/REVIEW-ARCH-HOTSPOT-2026-12-26.md"
       ]
+    },
+    "FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-28",
+      "blocker": null,
+      "summary": "OPEN 2026-12-28 (board t_d66471a7, planner-stocked 01:15 pass, priority 10): the CI security job is red at main and fail-fast hides the rest of the security tail behind the Secret scan step. Independently reproduced with the CI-pinned gitleaks 8.30.1 (detect --source . --redact over full history, exit 1): 5 findings, ALL rule generic-api-key, ALL in state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/ (a1-independent-premise.txt x2, a2-move-proof.log x2, a2-negative-control.log x1), ALL introduced by 3b47e505 (the Dec-27 tree-walk review lane banking its own proof logs); 2152 commits, 5.76 GB, 2m37s. Every matched span measured 64 chars lower-hex-only behind the JSON key tokenSha256 - sha256 digests of source-token strings used to prove a byte-identical test-tree move, 2 distinct values across the 5 findings. Own 38-pattern credential-shape sweep over the 3 flagged files, all 27 files of the evidence dir and the 12,441 added lines of the 12b72a27..HEAD window diff: ZERO credential-shaped hits, so zero real secrets, no rotation, no history rewrite (the contract's stop-branch was not triggered). Fix = the narrowest documented mechanism per precedent 76ab0a8f: one extra [[allowlists]] entry in .gitleaks.toml, targetRules [generic-api-key] + paths scoped to that one evidence directory, defaults extended not replaced, dated rationale with review-by 2026-06-28. Evidence logs stay immutable, no rule disabled, the RU-VOICE-SWEEP-001 entry untouched, no CI workflow change.",
+      "notes": "Card-first ceremony: ROADMAP entry + execution_scope.optional_tasks pairing + this record + contract state/notes/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001.md. Ceremony deviation disclosed in the contract: the planner pass authored and committed this card's tasks/KANBAN.md row itself in 2934897f before the lane woke (the row already names board t_d66471a7), so the lane verifies that row instead of authoring it. Acceptance = A1 independent reproduction + A2 own credential sweep + A3 narrowest mechanism + A4 gate proven still ARMED (scratch config without the new entry still fires the same 5, live config exit 0, negative-control probe shows a planted real-credential shape inside the scoped dir and a matched shape outside it both still fire) + A5 the CI security job STEP TABLE at the close commit showing Secret scan success AND the JS/Rust/SBOM steps executed rather than skipped. Harness/config change, so one append-only entry in ~/.hermes/sim/lts.md.",
+      "evidence": [
+        "state/notes/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001.md",
+        "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/gitleaks-before.log",
+        "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-shape-sweep.json",
+        "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py"
+      ]
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
   "current_release_candidate": "ru-RU 0.5.4 + ja-JP 0.4.7 PUBLISHED and catalog-pinned 2026-11-29 (gh release list + catalog/packs.json measured: ru tag org.openlanguage.ru-ru.reference-0.5.4 sha256 cc3c6343... 282,019,810 B; ja tag org.openlanguage.ja-jp.reference-0.4.7 sha256 884411d6... 298,023,239 B); both pass the pinned-catalog install test",
-  "updated_at": "2026-12-27T19:29:27-07:00"
+  "updated_at": "2026-12-28T01:27:12-07:00"
 }

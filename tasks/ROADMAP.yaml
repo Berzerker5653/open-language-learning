@@ -7566,11 +7566,30 @@ tasks:
   - "AXIS B - verify commit epochs and every lane evidence path by exact name, census ceremony/evidence/close ledger diffs for foreign lines, verify optional_tasks pairing and validate_handoff with the repo venv, and rerun the FE battery at the shipped tip against an independent base with both node_modules farms and empty dependency drift"
   - "Close honestly with verdicts under state/evidence/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/, task-state done, and the stocked KANBAN row closed; found defects spawn FIX cards and the reviewer fixes nothing"
   required_for_desktop_1_0: false
+- id: FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001
+  milestone: M12
+  priority: P1
+  title: CI security job red at main on five generic-api-key gitleaks findings over banked sha256 token digests in review-lane proof logs - classify real-vs-false-positive and clear the security tail with the narrowest documented exclusion
+  dependencies: []
+  read_first:
+  - state/notes/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001.md
+  - .gitleaks.toml
+  - state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a1-independent-premise.txt
+  - state/evidence/FIX-CI-GITLEAKS-REGRESSION-001/findings-classification.md
+  acceptance:
+  - "the five findings are reproduced independently with the CI-pinned gitleaks 8.30.1, named by rule, file and introducing commit in an unpiped banked log, and the matched-value shape claim is proven (length and charset only, never the value itself)"
+  - "an independent credential-shape sweep over the flagged files, the whole flagged evidence directory and the regression-window diff returns zero credential-shaped hits; any credential-shaped value stops the lane and escalates rotation to the owner instead of widening an exclusion"
+  - "the exclusion is the narrowest documented mechanism per precedent 76ab0a8f - ONE targetRule plus ONE card-specific evidence path with a dated rationale and review-by comment, defaults extended not replaced, no rule disabled, the existing RU-VOICE-SWEEP-001 entry untouched, no evidence log redacted or rewritten, no CI workflow edit"
+  - "the gate is proven still ARMED after the change - a scratch config without the new entry still fires the same five findings, the live config returns zero findings with exit 0, and a negative-control probe shows a planted real-credential shape inside the scoped directory and a matched shape outside it both still fire"
+  - "acceptance is proven from the CI security job STEP TABLE at the close commit, showing Secret scan success AND the steps behind it executed rather than skipped, with the run id and step table banked in this card's evidence dir"
+  - "card-first ceremony green with validate_handoff --require-explicit-ledger-records at exit 0 and a deleted-line census proving zero foreign ledger lines were touched"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001
   - REVIEW-ARCH-HOTSPOT-2026-12-26
   - REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001
   - ARCH-HOTSPOT-2026-12-27
