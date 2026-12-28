@@ -7002,17 +7002,24 @@
       "blocker": "Parked under the owner Japanese-PARK directive 2026-12-15: not in the owner's RU feed queue and no owner scope for narration work; deps done do not make it dispatchable."
     },
     "FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "blocked",
+      "attempts": 1,
       "updated": "2026-12-28",
       "dependencies": [],
       "evidence": [
         "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/audit-before.log",
         "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/validator-before.log",
-        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/tree-census-before.log"
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/tree-census-before.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/audit-after-fetch.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/lock-delta.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/tree-census-after.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/cargo-check.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/gates.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/validator-after-blocked.log"
       ],
-      "summary": "OPEN 2026-12-28 (board t_bebbfd0e, priority 10): the CI security job step 8 Rust advisory audit executes red for the first time since the gitleaks shadow cleared (run 52261415127 @ 68d678f1): zbus 5.19.0 RUSTSEC-2026-0724 (medium DoS, published 2026-12-26) + field-offset 0.3.6 yanked, keeping step 9 SBOM skipped. Pre-existing/environmental: Cargo.lock census 12b72a27..HEAD = 0 lines for both crates; local cargo audit --no-fetch --deny warnings reproduces identically (exit 1).",
-      "notes": "Contract state/notes/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001.md. Follow-up filed by FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001 run 2 per the sibling-card doctrine; closing this card releases that card (board t_d66471a7) from dependency-block. Key measured fact at open: upstream zbus-5.19.1 (published 2026-12-28T01:00Z) explicitly lists the RUSTSEC-2026-0724 fix in its release notes, but the live RustSec advisory-db patched set is still only '>= 6.9.0' (single assignment commit 2026-12-27T00:01Z, no update since), so gate behaviour on a 5.19.1 bump must be measured, not assumed."
+      "summary": "RUN 1 2026-12-28 (board t_bebbfd0e): ceremony 75d35db0, lock fix 6db3d617. A1 re-derived (exit-1 audit + zero-line Cargo.lock census vs 12b72a27). A2 done: field-offset 0.3.6 (yanked) -> 0.3.8 (only clean release in range, sparse-index measured); yanked warning GONE from the gate. A3 done to the agent-safe wall: zbus 5.19.1 confirmed as the upstream RUSTSEC-2026-0724 backport (release notes cite the advisory id, fix #2264) and bumped in the lock; with a LIVE advisory fetch the advisory still fires against the patched 5.19.1 because RustSec patched set lags the backport; tauri-plugin-single-instance 2.5.5 still pins zbus ^5.9 so >= 6.9 is unreachable; the only local mechanism is an ignore entry - NOT self-certified, blocked needs_input. A4: audit exit 1 with the single notation-lag finding; fmt exit 0; cargo check -p lts-desktop --lib exit 0. A5 not reachable until the decision lands. Board blocked needs_input.",
+      "notes": "Contract state/notes/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001.md (OWNER DECISION OPTIONS R1/R2/R3 + RESUME POINT). Lock delta fully attributed with disclosed cargo re-resolution re-pins (windows-sys 0.52->0.59 x5 crates, getrandom 0.3.4->0.4.3, proc-macro-crate 3.5.0->1.3.1 - all to versions already in the lock, deterministic). Closing this card releases FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001 (board t_d66471a7).",
+      "blocker": "needs_input 2026-12-28 (run 1, board t_bebbfd0e): owner security decision - the zbus 5.19.1 backport of RUSTSEC-2026-0724 is LANDED and compile-checked (lock commit 6db3d617) and the field-offset yanked warning is cleared by 0.3.8, but cargo audit still fires the advisory because RustSec's live patched set is only '>= 6.9.0' (advisory-db unamended for the 2026-12-28 5.x backport; one upstream commit a2b2d223). Options R1/R2/R3 + full resume recipe: state/notes/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001.md sections OWNER DECISION OPTIONS and RESUME POINT; measurements: state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/gates.log."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
