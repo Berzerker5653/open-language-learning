@@ -1,13 +1,65 @@
 {
   "base": "12b72a27",
-  "head": "2934897f9d7d8f8b99fbd73e4167b69934698eba",
+  "head": "2f4b99fafb19f391c531b98abdb19ddb34edbf71",
   "patterns_checked": 38,
   "files_scanned": {
     "flagged_files": 3,
     "evidence_dir": 27,
-    "window_diff_added_lines": 12441
+    "window_diff_added_lines": 13173
   },
   "credential_shaped_hits": 0,
   "hits": [],
-  "note": "values are never recorded by design; only corpus/path/line/pattern/length"
+  "self_reference_matches": 7,
+  "self_reference": [
+    {
+      "corpus": "window_diff",
+      "path": "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py",
+      "line": 25,
+      "pattern": "github-oauth/refresh/install/app",
+      "match_length": 4
+    },
+    {
+      "corpus": "window_diff",
+      "path": "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py",
+      "line": 25,
+      "pattern": "github-oauth/refresh/install/app",
+      "match_length": 4
+    },
+    {
+      "corpus": "window_diff",
+      "path": "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py",
+      "line": 25,
+      "pattern": "github-oauth/refresh/install/app",
+      "match_length": 4
+    },
+    {
+      "corpus": "window_diff",
+      "path": "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py",
+      "line": 25,
+      "pattern": "github-oauth/refresh/install/app",
+      "match_length": 4
+    },
+    {
+      "corpus": "window_diff",
+      "path": "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py",
+      "line": 36,
+      "pattern": "pem-private-key-header",
+      "match_length": 35
+    },
+    {
+      "corpus": "window_diff",
+      "path": "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py",
+      "line": 36,
+      "pattern": "openssh-private-key-header",
+      "match_length": 35
+    },
+    {
+      "corpus": "window_diff",
+      "path": "state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py",
+      "line": 37,
+      "pattern": "pgp-private-block",
+      "match_length": 37
+    }
+  ],
+  "note": "values are never recorded by design; only corpus/path/line/pattern/length. self_reference entries are matches on this scanner's own pattern definitions: reported, never counted as credential-shaped evidence."
 }

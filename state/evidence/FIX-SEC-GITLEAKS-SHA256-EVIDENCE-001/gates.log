@@ -132,3 +132,75 @@ renamed or deleted; `.github/workflows/ci.yml` and `scripts/ci.sh` untouched.
   is the CI `security` job STEP TABLE at the close sha, banked in
   `ci-security-steps.txt` (filled from the fetched run, run id + step numbers +
   conclusions, never from memory).
+
+---
+
+## REMEDIATION ADDENDUM 2026-12-28 01:57 MST (appended; nothing above rewritten)
+
+**Push of `2f4b99fa` did NOT clear CI. This lane reddened CI itself, and the
+card's own acceptance leg caught it.** CI run `52258008140` (head `2f4b99fa`):
+security job = failure, step 3 `Secret scan (gitleaks)` = failure, steps 4-10
+still skipped, log line `2153 commits scanned` / `leaks found: 1`.
+
+**Root cause (measured, mine):** the one remaining finding was rule
+`private-key` in `state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/cred-sweep.py`
+— THIS card's own credential-shape scanner. The rule matched a 114-char span of
+that file's SOURCE: the consecutive PEM-header pattern literals
+(`-----BEGIN [A-Z ]*(RSA|...)? ?PRIVATE KEY-----` and friends) get joined into
+one BEGIN..KEY..----- match. Measured properties of the match: length 114,
+starts and ends with five dashes, contains `BLOCK`, contains no `[A-Z` (so it
+starts at the OPENSSH/PGP literals, not the bracketed one). No key material
+exists in the file — the "secret" was a detector definition. Reproduced locally
+with `gitleaks detect --no-git` over a copy of the file (1 finding), and the
+earlier `gitleaks-after.log` green scan predated the evidence commit, which is
+why local said 0 while CI said 1.
+
+**Two-part fix, gate never weakened:**
+
+1. *Source:* the three PEM patterns in `cred-sweep.py` are now assembled from
+   fragments (`_DASH = chr(45) * 5`) so no contiguous PEM literal exists in the
+   file. The rewrite is proven not to weaken the detector: `cred-sweep.py
+   --self-test` asserts the assembled regexes are byte-identical to the regexes
+   the literals produced AND that every real PEM header shape (RSA/EC/DSA/
+   OPENSSH/ENCRYPTED/PGP-BLOCK) still matches; `main()` runs the self-test and
+   returns non-zero if it fails, so the sweep can never run disarmed. The
+   self-test earned its keep immediately — the first draft used `_DASH * 2`
+   (ten dashes) and the self-test failed 10 checks before anything was
+   committed. After the fix, `gitleaks detect --no-git` over a copy of the file:
+   0 findings.
+2. *Gate:* the blob introduced by `2f4b99fa` is immutable history and history
+   rewrite on shared main is forbidden, so the historical match needs an entry.
+   Deliberately NOT path-scoped this time: a THIRD `[[allowlists]]` entry with
+   `targetRules = ["private-key"]` and a CONTENT regex
+   (`re[.]compile[(][^)]*PRIVATE KEY`) that requires Python regex-source syntax
+   inside the match — a real PEM block can never contain it. Proven in
+   `probe_privatekey.py` (scratch repo): a byte-copy of the offending source
+   lines is ALLOWED while a synthetic real-shaped PEM block in the same repo
+   STILL fires `private-key`; the same script asserts the fragmented detectors
+   still match all five real header shapes. The landed `.gitleaks.toml` was
+   written from the probe's config constant and byte-compared against the
+   probe-validated file (`live config == probe-validated config bytes: True`).
+   `tomllib` now reports 3 entries: rule `generic-api-key` + RU-VOICE-SWEEP
+   path, rule `generic-api-key` + tree-walk path, rule `private-key` + content
+   regex. Dated rationale with the same 2026-06-28 review-by.
+
+**Sweep re-measured after the fix** (`cred-shape-sweep.json`, head `2f4b99fa`,
+38 patterns): `credential_shaped_hits: 0`, exit 0, corpora unchanged
+(3 flagged files, 27 evidence files, 13,173 added lines of `12b72a27..HEAD`).
+The window now contains this card's own commits, so the sweep gained
+`self_reference_matches: 7` — all 7 are matches on this scanner's own pattern
+definitions (line 25 `gh_` alternation x4, lines 36/37 PEM literals x3 in the
+version `2f4b99fa` committed). They are REPORTED, never counted as
+credential-shaped evidence, and the earlier aggregate blob was replaced with
+per-file attribution precisely so this self-reference is attributable instead
+of hidden. Note the honest consequence: the 12,441-line figure in the A2
+section above is the pre-remediation window (it did not yet contain this card's
+commits); the post-remediation window is 13,173 lines with the same 0 verdict.
+
+**Full-history scan at the remediated tree** (`gitleaks-after-remediation.log`):
+`exit 0`, `2155 commits scanned`, `no leaks found`.
+
+**Newest-green check before re-push:** `gh run list` shows `52255774070`
+(`2934897f`) completed **cancelled** (cancel-in-progress) — so the last real
+signal before this lane was the failing `52210842553`. The remediation run is
+resolved after push and read per-step, same as A5.
