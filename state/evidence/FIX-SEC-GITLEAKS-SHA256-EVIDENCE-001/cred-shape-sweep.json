@@ -1,0 +1,13 @@
+{
+  "base": "12b72a27",
+  "head": "2934897f9d7d8f8b99fbd73e4167b69934698eba",
+  "patterns_checked": 38,
+  "files_scanned": {
+    "flagged_files": 3,
+    "evidence_dir": 27,
+    "window_diff_added_lines": 12441
+  },
+  "credential_shaped_hits": 0,
+  "hits": [],
+  "note": "values are never recorded by design; only corpus/path/line/pattern/length"
+}

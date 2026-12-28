@@ -1,0 +1,10 @@
+probe config := byte-copy of the live repo .gitleaks.toml
+gitleaks exit: 1 | findings: 2
+   ('generic-api-key', 'src/out-of-scope.txt')
+   ('github-pat', 'state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/probe-planted-pat.txt')
+checks: {
+  "in_scope_tokensha_allowed": true,
+  "in_scope_planted_pat_still_fires": true,
+  "out_of_scope_generic_still_fires": true
+}
+VERDICT: PASS

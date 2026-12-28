@@ -1,0 +1,134 @@
+# FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001 — gates.log
+
+Lane tier only. This card touches `.gitleaks.toml` plus ledger/evidence
+markdown + JSON: no Rust, no frontend, no pack data — so no `cargo` and no
+release-tier sweep, per the card's step 5. Every number below was read off the
+tool output of this session, never recalled.
+
+Lanes' shared-tree discipline: first action was `git log -5` + `git status
+--short` + `git remote -v` (origin = the real repo, HEAD = the planner-stocked
+`778c4f92`, no phantom workspace). The tree was dirty with the planner's own
+uncommitted stock rows in `tasks/KANBAN.md`; they were left untouched and landed
+as the planner's own `2934897f`. Staged only this card's explicit paths — never
+`git add -A`. Pre-existing untracked `.codegraph/` and `artifacts/` left alone.
+
+## A1 — independent reproduction (base `778c4f92`)
+
+    $ gitleaks version
+    8.30.1
+    $ gitleaks detect --source . --redact --report-format json --report-path <f>
+    exit 1
+    INF 2152 commits scanned.
+    INF scanned ~5761217684 bytes (5.76 GB) in 2m37s
+    WRN leaks found: 5
+
+Banner log (unpiped): `gitleaks-before.log`.
+
+Per-finding table — values never recorded, per the contract:
+
+| # | rule | file | line | commit | entropy |
+| --- | --- | --- | --- | --- | --- |
+| 1 | generic-api-key | REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a2-negative-control.log | 1 | 3b47e505 | 3.794256 |
+| 2 | generic-api-key | REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a2-move-proof.log | 1 | 3b47e505 | 3.794256 |
+| 3 | generic-api-key | REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a2-move-proof.log | 2 | 3b47e505 | 3.8024187 |
+| 4 | generic-api-key | REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a1-independent-premise.txt | 1 | 3b47e505 | 3.794256 |
+| 5 | generic-api-key | REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/a1-independent-premise.txt | 2 | 3b47e505 | 3.8024187 |
+
+(Paths abbreviated; all are `state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/…`.)
+
+Value shape, computed in-process from the flagged files and never printed:
+each matched span is `length 64`, `charset lower-hex-only`,
+`regex [0-9a-f]{64}` true, and sits behind the JSON key `"tokenSha256"` inside
+a machine-generated reviewer record (`{"...": [...], "rawLengths": [...],
+"tipSpan": [...], "tokenSha256": "<64 hex>", "transforms": [...]}`). Distinct
+values across the 5 findings: **2**.
+
+Card premise CONFIRMED independently — nothing to correct.
+
+## A2 — credential-shape sweep (`cred-sweep.py`, output `cred-shape-sweep.json`)
+
+38 patterns (GitHub classic/fine-grained/oauth/serverless PAT families,
+OpenAI/Anthropic, Stripe, AWS access-key id + secret assignment, Slack
+token/config/webhook, PEM + OpenSSH + PGP private-key headers, long Bearer in
+headers and code, GitLab, Google API key / OAuth refresh / service-account JSON,
+npm, JFrog, Twilio, SendGrid, Mailgun, Heroku, JWT, Discord, Telegram,
+Hugging Face, Grafana, webhook secret, Tailscale, docker `auth` base64,
+password-in-URL, generic secret assignment). Reports only
+corpus/path/line/pattern/length — never a value.
+
+| corpus | size | credential-shaped hits |
+| --- | --- | --- |
+| the 3 flagged files | 3 files | 0 |
+| whole flagged evidence directory | 27 files | 0 |
+| `git diff --unified=0 12b72a27..HEAD`, added lines only | 12,441 lines | 0 |
+
+`sweep exit 0` → **false positives confirmed by measurement**. The contract's
+stop-branch (credential-shaped value → STOP + `needs_input` + owner decides
+rotation) was NOT triggered. No rotation, no history rewrite, no owner gate.
+
+## A3 — narrowest mechanism
+
+`.gitleaks.toml` gained exactly one `[[allowlists]]` entry
+(`targetRules = ["generic-api-key"]`,
+`paths = ['''state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/.*''']`) with a
+dated rationale comment (review by 2026-06-28). `git show 8ff99c17 --stat` = 1
+file, +35/-1 (the single changed line is the pre-existing entry's final `paths`
+line gaining the newline separator; its content is byte-identical — verified by
+`tomllib`: both entries print `targetRules= ['generic-api-key']` with their
+original `paths`).
+
+Config parse gate (touched-config check):
+
+    $ python3 -c "import tomllib; …"
+    TOML parses OK; extend = {'useDefault': True} ; allowlists = 2
+      entry targetRules= ['generic-api-key'] paths= ['state/evidence/RU-VOICE-SWEEP-001/.*']
+      entry targetRules= ['generic-api-key'] paths= ['state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/.*']
+
+Not done (contract): no rule disabled; the RU-VOICE-SWEEP-001 entry not widened
+or reordered; no section reordered; no file under
+`state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/` redacted, rewritten,
+renamed or deleted; `.github/workflows/ci.yml` and `scripts/ci.sh` untouched.
+
+## A4 — the gate stays ARMED
+
+1. **armed** (`armed-without-new-entry.log`): same tree, `--config` pointing at
+   `git show HEAD:.gitleaks.toml` (the config without this card's entry; the
+   live file was never mutated for the probe) — `exit 1`, `leaks found: 5`,
+   rules `['generic-api-key']`, the same 3 files, commit `['3b47e505']`.
+2. **green** (`gitleaks-after.log`): live config, same command as CI — `exit 0`,
+   `INF 2153 commits scanned`, `scanned ~5761231775 bytes (5.76 GB) in 2m31s`,
+   `INF no leaks found`, JSON report length 0. (2153 vs A1's 2152: this lane's
+   own ceremony commit is the extra commit — the history grew, the finding set
+   did not.)
+3. **not blinded** (`negative-control.log`, `probe_config.py`,
+   `probe_live_config.py`): scratch git repo carrying a byte-copy of the SHIPPED
+   config. Synthetic planted probes, values never printed.
+   `gitleaks exit 1 | findings: 2` →
+   `('generic-api-key', 'src/out-of-scope.txt')` (a key-shaped 64-hex value
+   OUTSIDE the scoped dir still fires) and
+   `('github-pat', 'state/evidence/REVIEW-FIX-TEST-TREEWALK-DEDUPE-001/probe-planted-pat.txt')`
+   (a planted GitHub-PAT-shaped credential INSIDE the scoped dir still fires —
+   the directory is not blinded);
+   `in_scope_tokensha_allowed: true` (the `tokenSha256`-shaped digest is the
+   only thing suppressed). `VERDICT: PASS`.
+
+## Ledger hygiene
+
+- `git diff tasks/ROADMAP.yaml state/task-state.json | grep -c '^-[^-]'` → 2,
+  and both deleted lines are this lane's own top-level timestamps
+  (`"updated"`, `"updated_at"`). Zero foreign ledger lines touched.
+- `tasks/KANBAN.md`: the planner authored this card's row in `2934897f`; the row
+  already names board `t_d66471a7`, verified rather than re-authored
+  (deviation disclosed in the notes contract).
+- `python3 tools/validate_handoff.py --require-explicit-ledger-records` at the
+  ceremony tree `e1010aef` → exit 0, `HANDOFF VALIDATION PASSED`, 7 pre-existing
+  WARNs unchanged (minimal fixture, AI-001, PLAT-002, ADV-001, WEB-001,
+  STORY-LISTEN-001, scope note). Not chased — `LEDGER-OPTIONAL-RECORDS-001`
+  owns five of them.
+
+## Deferred at the fix commit — then closed
+
+- The fix commit `8ff99c17` deliberately claims no CI result. Acceptance per A5
+  is the CI `security` job STEP TABLE at the close sha, banked in
+  `ci-security-steps.txt` (filled from the fetched run, run id + step numbers +
+  conclusions, never from memory).
