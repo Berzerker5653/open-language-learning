@@ -6733,12 +6733,14 @@
       ]
     },
     "REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001": {
-      "status": "ready",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "updated": "2026-12-27",
-      "notes": "opened 2026-12-27 (board t_4ed5fe3f), reviewer ledger-open per precedent review lanes. Two-axis Pocock review pairing of FIX-UX-PRON-EMPTY-STATE-ACCURACY-001 (lane board t_6db3d93b, CLOSED 2026-12-25; base c717ed4b, ceremony 6f78db0c, code 2f0aeb9e, evidence 2fde3ea0, ledger close eb54437e). The retired NO-ROADMAP clause is unsatisfiable with the validator, so ROADMAP entry + optional_tasks pairing ships per precedent a4da8ba7, disclosed in state/notes/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md. AXIS A independently re-derives the base premise, proves the two-file three-arm diff and request gating, validates the three new subtree pins and legacy coverage, reproduces the base red proof, and censuses the whole test tree. AXIS B checks epochs, evidence paths, foreign lines, optional pairing, validator, and the FE battery against an independent base. Reviewer fixes nothing; defects spawn FIX cards.",
+      "notes": "DONE 2026-12-27 takeover run 797 (board t_4cd56afb of parked parent t_4ed5fe3f; card-first ceremony shipped by run 793 at d1f367e1). Two-axis review of FIX-UX-PRON-EMPTY-STATE-ACCURACY-001 (base c717ed4b, code 2f0aeb9e, close eb54437e): AXIS A SPEC PASS + AXIS B STANDARDS PASS, 0 blocking defects, 0 FIX cards, 5 non-blocking OBS. Everything independently re-derived (dead-run leftovers falsified, not trusted): git-blob gate proof (6d952535 first-adder), reviewer probe with cross-mode non-vacuity controls (base demo calls 0/1/0 + single pack-blaming sentence in all arms; tip three distinct truthful arms, gating unchanged), red proof reproduced 2 failed | 6 passed with the failing set exactly the two new-behavior arms, FE battery claim-for-claim (independent base 91 files/796 tests, tip 91/799, delta exactly the 3 new pins; tsc/eslint/prettier/audit all green on both trees), ledger foreign-line census zero, validate_handoff PASSED at the close sha with only the 7 pre-existing WARNs. Reviewer fixed nothing; no SIM entry (ledger/evidence-only).",
       "evidence": [
-        "state/notes/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md"
+        "state/notes/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001.md",
+        "state/evidence/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/takeover-review-record.md",
+        "state/evidence/REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001/takeover-gates.log"
       ]
     },
     "REVIEW-FIX-TEST-TREEWALK-DEDUPE-001": {
