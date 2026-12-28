@@ -7630,11 +7630,30 @@ tasks:
     card's hunks in tasks/ROADMAP.yaml"
   - "docs/ledger only - no code, pack data, CI, or publish touched"
   required_for_desktop_1_0: false
+- id: FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001
+  milestone: M12
+  priority: P1
+  title: Shadow-cleared cargo audit step runs and fails red on zbus RUSTSEC-2026-0724 plus the yanked field-offset 0.3.6 - clear the Rust advisory audit leg so the SBOM step executes behind it
+  dependencies: []
+  read_first:
+  - state/notes/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001.md
+  - .cargo/audit.toml
+  - state/evidence/FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001/ci-security-steps.txt
+  - state/evidence/SEC-001/cargo-audit-posture.md
+  acceptance:
+  - "both findings are re-derived locally at the base commit with an unpiped banked log, and the pre-existing claim is independently confirmed by a Cargo.lock diff census against 12b72a27 showing zero lines touching zbus or field-offset"
+  - "field-offset moves 0.3.6 to the newest clean semver-compatible release with the yank flags measured from the sparse index, and the Cargo.lock delta is exactly that crate plus any disclosed transitive shuffling with before/after cargo tree -i censuses banked"
+  - "the zbus path follows the contract priority order - check whether 5.19.1 carries the RUSTSEC-2026-0724 backport, check for a tauri-plugin-single-instance release reaching zbus >= 6.9, and where no agent-safe mechanism clears the gate block with kind needs_input presenting reachability evidence rather than self-certifying an ignore for a real medium-severity vulnerability"
+  - "after any lock change cargo audit --deny warnings runs locally with its real exit code and full findings banked unpiped, cargo check -p lts-desktop --lib is green, and cargo fmt/clippy are honestly recorded as untouched by a lock-only change rather than silently skipped"
+  - "on a full green the CI security job step table at the close sha shows Secret scan, JS dependency audit and Rust advisory audit all success and SBOM executed with a conclusion, banked in this card's evidence dir"
+  - "card-first ceremony green with validate_handoff --require-explicit-ledger-records at exit 0, a KANBAN row, a sim entry in the personal sim log, and a deleted-line census proving zero foreign ledger lines were touched"
+  required_for_desktop_1_0: false
 execution_scope:
   default_goal: desktop-1.0-release-candidate
   completion_task: REL-001
   required_flag: required_for_desktop_1_0
   optional_tasks:
+  - FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001
   - LEDGER-OPTIONAL-RECORDS-001
   - FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001
   - REVIEW-ARCH-HOTSPOT-2026-12-27

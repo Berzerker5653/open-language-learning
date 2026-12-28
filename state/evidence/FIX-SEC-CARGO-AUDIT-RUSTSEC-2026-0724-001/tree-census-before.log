@@ -1,0 +1,28 @@
+# cargo tree -i census BEFORE any change (measured 2026-12-28 at HEAD c6f75f11, cargo 1.97.1)
+## cargo tree --workspace -i field-offset
+field-offset v0.3.6
+└── gtk v0.18.2
+    ├── muda v0.20.0
+    │   └── tauri v2.12.1
+    │       ├── lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    │       └── tauri-plugin-single-instance v2.5.2
+    │           └── lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)
+    ├── tao v0.37.3
+    │   └── tauri-runtime-wry v2.12.1
+    │       └── tauri v2.12.1 (*)
+    ├── tauri v2.12.1 (*)
+    ├── tauri-runtime v2.12.1
+    │   ├── tauri v2.12.1 (*)
+    │   └── tauri-runtime-wry v2.12.1 (*)
+    ├── tauri-runtime-wry v2.12.1 (*)
+    ├── webkit2gtk v2.0.2
+    │   ├── tauri v2.12.1 (*)
+    │   ├── tauri-runtime v2.12.1 (*)
+    │   ├── tauri-runtime-wry v2.12.1 (*)
+    │   └── wry v0.57.0
+    │       └── tauri-runtime-wry v2.12.1 (*)
+    └── wry v0.57.0 (*)
+## cargo tree --workspace -i zbus
+zbus v5.19.0
+└── tauri-plugin-single-instance v2.5.2
+    └── lts-desktop v0.4.3-alpha.1 (/home/hunter/game-dev/LTS/apps/desktop/src-tauri)

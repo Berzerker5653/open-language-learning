@@ -1,0 +1,17 @@
+      Loaded 1695 security advisories (from /home/hunter/.cargo/advisory-db)
+    Scanning Cargo.lock for vulnerabilities (572 crate dependencies)
+Crate:     zbus
+Version:   5.19.0
+Title:     A message with an unknown header field can cut a program off from D-Bus
+Date:      2026-12-26
+ID:        RUSTSEC-2026-0724
+URL:       https://rustsec.org/advisories/RUSTSEC-2026-0724
+Severity:  5.5 (medium)
+Solution:  Upgrade to >=6.9.0
+
+Crate:     field-offset
+Version:   0.3.6
+Warning:   yanked
+
+error: 1 vulnerability found!
+error: 1 denied warning found!

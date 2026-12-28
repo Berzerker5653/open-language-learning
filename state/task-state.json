@@ -7000,6 +7000,19 @@
       ],
       "updated": "2026-12-28",
       "blocker": "Parked under the owner Japanese-PARK directive 2026-12-15: not in the owner's RU feed queue and no owner scope for narration work; deps done do not make it dispatchable."
+    },
+    "FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001": {
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-28",
+      "dependencies": [],
+      "evidence": [
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/audit-before.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/validator-before.log",
+        "state/evidence/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001/tree-census-before.log"
+      ],
+      "summary": "OPEN 2026-12-28 (board t_bebbfd0e, priority 10): the CI security job step 8 Rust advisory audit executes red for the first time since the gitleaks shadow cleared (run 52261415127 @ 68d678f1): zbus 5.19.0 RUSTSEC-2026-0724 (medium DoS, published 2026-12-26) + field-offset 0.3.6 yanked, keeping step 9 SBOM skipped. Pre-existing/environmental: Cargo.lock census 12b72a27..HEAD = 0 lines for both crates; local cargo audit --no-fetch --deny warnings reproduces identically (exit 1).",
+      "notes": "Contract state/notes/FIX-SEC-CARGO-AUDIT-RUSTSEC-2026-0724-001.md. Follow-up filed by FIX-SEC-GITLEAKS-SHA256-EVIDENCE-001 run 2 per the sibling-card doctrine; closing this card releases that card (board t_d66471a7) from dependency-block. Key measured fact at open: upstream zbus-5.19.1 (published 2026-12-28T01:00Z) explicitly lists the RUSTSEC-2026-0724 fix in its release notes, but the live RustSec advisory-db patched set is still only '>= 6.9.0' (single assignment commit 2026-12-27T00:01Z, no update since), so gate behaviour on a 5.19.1 bump must be measured, not assumed."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
