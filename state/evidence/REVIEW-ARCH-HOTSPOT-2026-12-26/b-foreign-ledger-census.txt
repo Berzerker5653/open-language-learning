@@ -1,0 +1,33 @@
+B2 - foreign-ledger-line census of every lane commit (tasks/ROADMAP.yaml, tasks/KANBAN.md, state/task-state.json)
+
+--- 1e3bce32  chore(ledger): card-first ceremony ARCH-HOTSPOT-2026-12-26 - ROADMAP+o
+10	1	state/task-state.json
+1	0	tasks/KANBAN.md
+19	0	tasks/ROADMAP.yaml
+    deleted lines in the shared ledgers:
+    -  "active_task": null,
+    (deleted lines above are adjudicated: ceremony = its own active_task flip; close = its own card status/notes/evidence/active_task + its own KANBAN row; code and addendum = zero ledger lines)
+
+--- cadcc1f5  test(desktop): fold the four hand-built MyWordsPanel prop stubs into m
+    deleted lines in the shared ledgers:
+    (deleted lines above are adjudicated: ceremony = its own active_task flip; close = its own card status/notes/evidence/active_task + its own KANBAN row; code and addendum = zero ledger lines)
+
+--- 69dbe409  ledger(ARCH-HOTSPOT-2026-12-26): close DONE - fold shipped, guard LEAV
+16	5	state/task-state.json
+1	1	tasks/KANBAN.md
+    deleted lines in the shared ledgers:
+    -  "active_task": "ARCH-HOTSPOT-2026-12-26",
+    -      "status": "in_progress",
+    -      "notes": "OPEN 2026-12-26 worker run (board t_ad764afe, base 075c7388). Duplication/entanglement scan of the 14-day hot files; card-first cerem
+    -      "evidence": [
+    -        "state/notes/ARCH-HOTSPOT-2026-12-26.md"
+    -| arch-hotspot-2026-12-26 | code quality | **ARCH-HOTSPOT-2026-12-26 in progress 2026-12-26** (board `t_ad764afe`, base `075c7388`) — scan measured F
+    (deleted lines above are adjudicated: ceremony = its own active_task flip; close = its own card status/notes/evidence/active_task + its own KANBAN row; code and addendum = zero ledger lines)
+
+--- 20949910  evidence(ARCH-HOTSPOT-2026-12-26): replay verification - committed dri
+    deleted lines in the shared ledgers:
+    (deleted lines above are adjudicated: ceremony = its own active_task flip; close = its own card status/notes/evidence/active_task + its own KANBAN row; code and addendum = zero ledger lines)
+
+optional_tasks pairing adjudicated in the CLOSE tree (yaml.safe_load):
+  ARCH-HOTSPOT-2026-12-26 paired in close-tree optional_tasks: True
+  required_for_desktop_1_0 false tasks missing from the pairing at the close tree: []

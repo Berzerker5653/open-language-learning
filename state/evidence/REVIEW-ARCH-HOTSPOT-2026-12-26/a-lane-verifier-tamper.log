@@ -1,0 +1,23 @@
+FAIL (a) mywords-undo.test.tsx: 12 core lines all survive in fixture defaults ['onReveal: () => undefined,']
+FAIL (a) mywords-feel.test.tsx: 12 core lines all survive in fixture defaults ['onReveal: () => undefined,']
+FAIL (a) mywords-add-compact.test.tsx: 12 core lines all survive in fixture defaults ['onReveal: () => undefined,']
+FAIL (a) mywords-add-hint.test.tsx: 10 core lines all survive in fixture defaults ['onReveal: () => undefined,']
+PASS (b) noop-handler declaration census == 1 file (mine-fixture.ts) ['apps/desktop/src/mine-fixture.ts']
+FAIL (b2) fixture carries all 8 noop handlers 
+PASS (c) mywords-undo.test.tsx: imports minePanelStubProps 
+PASS (c) mywords-undo.test.tsx: items item() lines verbatim (3) 
+PASS (c) mywords-feel.test.tsx: imports minePanelStubProps 
+PASS (c) mywords-feel.test.tsx: items item() lines verbatim (4) 
+PASS (c) mywords-add-compact.test.tsx: imports minePanelStubProps 
+PASS (c) mywords-add-compact.test.tsx: items item() lines verbatim (1) 
+PASS (c) mywords-add-hint.test.tsx: imports minePanelStubProps 
+PASS (c) mywords-add-hint.test.tsx: items item() lines verbatim (1) 
+PASS (c) add-hint keeps `setDraft((d) => ({ ...d, [fi...` 
+PASS (c) add-hint keeps `addCalls += 1;...` 
+PASS (c) add-hint keeps `setDraft(emptyDraft);...` 
+PASS (c) add-hint keeps `kanaInput: kana === true,...` 
+PASS (d) mywords-undo.test.tsx: expect( count base==tip (13) 
+PASS (d) mywords-feel.test.tsx: expect( count base==tip (40) 
+PASS (d) mywords-add-compact.test.tsx: expect( count base==tip (15) 
+PASS (d) mywords-add-hint.test.tsx: expect( count base==tip (21) 
+RESULT: 5 FAIL(S)

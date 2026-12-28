@@ -1,0 +1,11 @@
+B3 - dependency-drift precondition for the symlinked node_modules farms
+packages/, pnpm-lock.yaml, apps/desktop/package.json, package.json over base..tip:
+  (empty == zero drift)
+same over base..HEAD:
+  (empty == zero drift)
+
+node_modules symlinked into both worktrees:
+lrwxrwxrwx 1 hunter hunter 51 Dec 27 19:28 $S/base/apps/desktop/node_modules -> /home/hunter/game-dev/LTS/apps/desktop/node_modules
+lrwxrwxrwx 1 hunter hunter 38 Dec 27 19:28 $S/base/node_modules -> /home/hunter/game-dev/LTS/node_modules
+lrwxrwxrwx 1 hunter hunter 51 Dec 27 19:27 $S/tip/apps/desktop/node_modules -> /home/hunter/game-dev/LTS/apps/desktop/node_modules
+lrwxrwxrwx 1 hunter hunter 38 Dec 27 19:27 $S/tip/node_modules -> /home/hunter/game-dev/LTS/node_modules

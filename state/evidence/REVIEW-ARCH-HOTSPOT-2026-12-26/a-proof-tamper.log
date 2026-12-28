@@ -1,0 +1,38 @@
+== A1 duplication premise at base 075c7388 (bracket-depth props parse) ==
+  apps/desktop/src/mywords-undo.test.tsx: 13 props keys [draft, error, items, notice, onAdd, onDraftChange, onGrade, onRemove, onReveal, onReviewNow, onStartNewReview, onStartReview, review] all-12-core-present
+  apps/desktop/src/mywords-feel.test.tsx: 13 props keys [draft, error, items, notice, onAdd, onDraftChange, onGrade, onRemove, onReveal, onReviewNow, onStartNewReview, onStartReview, review] all-12-core-present
+  apps/desktop/src/mywords-add-compact.test.tsx: 13 props keys [draft, error, items, notice, onAdd, onDraftChange, onGrade, onRemove, onReveal, onReviewNow, onStartNewReview, onStartReview, review] all-12-core-present
+  apps/desktop/src/mywords-add-hint.test.tsx: 14 props keys [draft, error, items, kanaInput, notice, onAdd, onDraftChange, onGrade, onRemove, onReveal, onReviewNow, onStartNewReview, onStartReview, review] all-12-core-present
+
+== A1b sites.txt span reproduction (12 core lines = the 12 keys minus items) ==
+  apps/desktop/src/mywords-undo.test.tsx: core_lines=12 raw_chars=352 (with trailing EOL, the sites.txt convention: 353) raw_sha(nl)=109566163feda41c raw_sha(no-nl)=e42034a1ddd7fe64 strip_sha(nl)=d0c4a6ac6220bbbd
+  apps/desktop/src/mywords-feel.test.tsx: core_lines=12 raw_chars=328 (with trailing EOL, the sites.txt convention: 329) raw_sha(nl)=0672cf308dcbd78c raw_sha(no-nl)=d2a68b8eb62a1475 strip_sha(nl)=d0c4a6ac6220bbbd
+  apps/desktop/src/mywords-add-compact.test.tsx: core_lines=12 raw_chars=352 (with trailing EOL, the sites.txt convention: 353) raw_sha(nl)=109566163feda41c raw_sha(no-nl)=e42034a1ddd7fe64 strip_sha(nl)=d0c4a6ac6220bbbd
+  apps/desktop/src/mywords-add-hint.test.tsx: core_lines=12 raw_chars=393 (with trailing EOL, the sites.txt convention: 394) raw_sha(nl)=5a3e9cff284bc864 raw_sha(no-nl)=61661fb350b27038 strip_sha(nl)=7f607443309e58e2
+
+== A1c indent-normalized core identity across the quartet ==
+  IDENTICAL core (normalized value text) apps/desktop/src/mywords-undo.test.tsx == apps/desktop/src/mywords-feel.test.tsx
+  IDENTICAL core (normalized value text) apps/desktop/src/mywords-undo.test.tsx == apps/desktop/src/mywords-add-compact.test.tsx
+  DIFF apps/desktop/src/mywords-undo.test.tsx vs apps/desktop/src/mywords-add-hint.test.tsx: {'onAdd': ('() => undefined', '() => { addCalls += 1; setDraft(emptyDraft); }'), 'onDraftChange': ('() => undefined', '(field: keyof MineDraft, value: string) => setDraft((d) => ({ ...d, [field]: value }))')}
+
+== A1d declaring-file census (git grep onStartNewReview: () => undefined) ==
+  base 075c7388: 4 ['apps/desktop/src/mywords-add-compact.test.tsx', 'apps/desktop/src/mywords-add-hint.test.tsx', 'apps/desktop/src/mywords-feel.test.tsx', 'apps/desktop/src/mywords-undo.test.tsx']
+  tip  cadcc1f5: 1 ['apps/desktop/src/mine-fixture.ts']
+
+== A3 effective props maps: base literal  vs  (fixture defaults <- call-site literal) ==
+  signature: export const minePanelStubProps = (over: Record<string, unknown> = {})
+  fixture defaults: 13 keys [draft, error, items, notice, onAdd, onDraftChange, onGrade, onRemove, onReveal, onReviewNow, onStartNewReview, onStartReview, review] spreads=1 last_entry='...over'
+PASS A3 fixture carries all 12 core defaults + an items anchor (items anchor present)
+  apps/desktop/src/mywords-undo.test.tsx: base keys=13 tip keys=13 call-site overrides=[items]
+PASS A3 apps/desktop/src/mywords-undo.test.tsx: effective props maps IDENTICAL key-by-key (13 keys) base literal vs fixture+call-site
+  apps/desktop/src/mywords-feel.test.tsx: base keys=13 tip keys=13 call-site overrides=[items]
+PASS A3 apps/desktop/src/mywords-feel.test.tsx: effective props maps IDENTICAL key-by-key (13 keys) base literal vs fixture+call-site
+  apps/desktop/src/mywords-add-compact.test.tsx: base keys=13 tip keys=13 call-site overrides=[items]
+PASS A3 apps/desktop/src/mywords-add-compact.test.tsx: effective props maps IDENTICAL key-by-key (13 keys) base literal vs fixture+call-site
+  apps/desktop/src/mywords-add-hint.test.tsx: base keys=14 tip keys=14 call-site overrides=[draft, items, kanaInput, onAdd, onDraftChange]
+PASS A3 apps/desktop/src/mywords-add-hint.test.tsx: effective props maps IDENTICAL key-by-key (14 keys) base literal vs fixture+call-site
+
+== TAMPER CONTROL: fixture default onReveal mutated to `() => null` ==
+  REDDENS as required: ['onReveal'] {'onReveal': ('() => undefined', '() => null')}
+
+RESULT: PROVEN (exit 0)

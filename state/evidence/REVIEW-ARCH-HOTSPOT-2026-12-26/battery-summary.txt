@@ -1,0 +1,14 @@
+tsc-tip exit=0
+vitest-tip exit=0
+tsc-base exit=0
+vitest-base exit=0
+eslint-tip exit=0
+prettier-tip exit=2
+guard-classifier exit=0
+BATTERY_DONE
+lane_verifier_tip_exit=0
+lane_verifier_tamper_exit=1
+tamper_FAIL_count=5
+replay_apply_exit=0
+replay_prettier_exit=0
+REPLAY_DONE

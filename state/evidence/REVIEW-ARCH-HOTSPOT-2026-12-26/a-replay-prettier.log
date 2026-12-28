@@ -1,0 +1,7 @@
+npm notice run @openlang/desktop@0.4.3-alpha.1 npx
+npm notice run 'prettier' --write src/mine-fixture.ts src/mywords-undo.test.tsx src/mywords-feel.test.tsx src/mywords-add-compact.test.tsx src/mywords-add-hint.test.tsx
+src/mine-fixture.ts 44ms
+src/mywords-undo.test.tsx 26ms (unchanged)
+src/mywords-feel.test.tsx 21ms
+src/mywords-add-compact.test.tsx 14ms (unchanged)
+src/mywords-add-hint.test.tsx 23ms (unchanged)

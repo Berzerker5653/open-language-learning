@@ -1,0 +1,38 @@
+B1 - commit epochs, ancestry, and lane evidence-path existence (measured by the reviewer)
+
+epochs:
+  1e3bce32  2026-12-26 05:34:31 -0700  chore(ledger): card-first ceremony ARCH-HOTSPOT-2026-12-26 - ROADMAP+optional_tas
+  cadcc1f5  2026-12-26 05:36:51 -0700  test(desktop): fold the four hand-built MyWordsPanel prop stubs into mine-fixture
+  69dbe409  2026-12-26 05:39:23 -0700  ledger(ARCH-HOTSPOT-2026-12-26): close DONE - fold shipped, guard LEAVE-IT reaffi
+  20949910  2026-12-26 05:40:04 -0700  evidence(ARCH-HOTSPOT-2026-12-26): replay verification - committed driver reprodu
+
+ancestry of every cited sha in HEAD:
+  075c7388  ANCESTOR-OK
+  1e3bce32  ANCESTOR-OK
+  cadcc1f5  ANCESTOR-OK
+  69dbe409  ANCESTOR-OK
+  20949910  ANCESTOR-OK
+
+lane chain (each lane commit parented on the previous):
+  20949910  parent=69dbe409  evidence(ARCH-HOTSPOT-2026-12-26): replay verification - committed driver reprodu
+  69dbe409  parent=cadcc1f5  ledger(ARCH-HOTSPOT-2026-12-26): close DONE - fold shipped, guard LEAVE-IT reaffi
+  cadcc1f5  parent=1e3bce32  test(desktop): fold the four hand-built MyWordsPanel prop stubs into mine-fixture
+  1e3bce32  parent=075c7388  chore(ledger): card-first ceremony ARCH-HOTSPOT-2026-12-26 - ROADMAP+optional_tas
+
+12/12 lane evidence paths by exact name (git cat-file -e at the close tree 69dbe409 and in HEAD):
+  task-state evidence count: 12
+  EXISTS at close / EXISTS at HEAD  state/notes/ARCH-HOTSPOT-2026-12-26.md
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/gates.log
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/churn-scan.txt
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/guard-shapes.txt
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/dup-probe-tip.txt
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/sites.txt
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/apply_fold.py
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/verify_mine_panel_fold.py
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/proof-run.txt
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/negative-control.txt
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-base.log
+  EXISTS at close / EXISTS at HEAD  state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-post.log
+
+lane evidence dir file count at the close tree:
+11

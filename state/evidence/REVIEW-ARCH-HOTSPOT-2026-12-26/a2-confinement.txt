@@ -1,0 +1,77 @@
+A2 - confinement of the shipped fold (measured at base 075c7388 / tip cadcc1f5)
+
+git diff --name-status 075c7388..cadcc1f5 (the CODE commit's own tree range includes the ceremony's evidence/ledger files):
+M	apps/desktop/src/mine-fixture.ts
+M	apps/desktop/src/mywords-add-compact.test.tsx
+M	apps/desktop/src/mywords-add-hint.test.tsx
+M	apps/desktop/src/mywords-feel.test.tsx
+M	apps/desktop/src/mywords-undo.test.tsx
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/churn-scan.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/dup-probe-tip.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/guard-shapes.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/sites.txt
+A	state/notes/ARCH-HOTSPOT-2026-12-26.md
+M	state/task-state.json
+M	tasks/KANBAN.md
+M	tasks/ROADMAP.yaml
+
+the code commit cadcc1f5 itself:
+  cadcc1f5 test(desktop): fold the four hand-built MyWordsPanel prop stubs into mine-fixture.ts (ARCH-HOTSPOT-2026-12-26)
+30	1	apps/desktop/src/mine-fixture.ts
+3	16	apps/desktop/src/mywords-add-compact.test.tsx
+3	12	apps/desktop/src/mywords-add-hint.test.tsx
+5	20	apps/desktop/src/mywords-feel.test.tsx
+4	17	apps/desktop/src/mywords-undo.test.tsx
+
+whole lane range base..addendum (nothing outside the lane appears):
+M	apps/desktop/src/mine-fixture.ts
+M	apps/desktop/src/mywords-add-compact.test.tsx
+M	apps/desktop/src/mywords-add-hint.test.tsx
+M	apps/desktop/src/mywords-feel.test.tsx
+M	apps/desktop/src/mywords-undo.test.tsx
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/apply_fold.py
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/churn-scan.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/dup-probe-tip.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/gates.log
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/guard-shapes.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/negative-control.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/proof-run.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/replay-check.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/sites.txt
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/verify_mine_panel_fold.py
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-base.log
+A	state/evidence/ARCH-HOTSPOT-2026-12-26/vitest-post.log
+A	state/notes/ARCH-HOTSPOT-2026-12-26.md
+M	state/task-state.json
+M	tasks/KANBAN.md
+M	tasks/ROADMAP.yaml
+
+closed ladders touched in the whole lane range (empty == untouched, not re-litigated):
+  (end of list)
+
+per-file expect( counts base vs tip:
+  mywords-undo.test.tsx  base=13  tip=13
+  mywords-feel.test.tsx  base=40  tip=40
+  mywords-add-compact.test.tsx  base=15  tip=15
+  mywords-add-hint.test.tsx  base=21  tip=21
+
+assertion-token census over the code commit's whole deleted-line set (0 == zero assertion tokens deleted):
+0
+
+the four gates.log S3-banked families at cadcc1f5 (files outside the shipped diff == cannot have been folded):
+  apps/desktop/src/scenario.test.tsx  touched_by_lane_diff=0
+  apps/desktop/src/a11y.test.tsx  touched_by_lane_diff=0
+  apps/desktop/src/settings.test.tsx  touched_by_lane_diff=0
+  apps/desktop/src/settings-test-fixture.ts  touched_by_lane_diff=0
+  apps/desktop/src/history-screens.tsx  touched_by_lane_diff=0
+  apps/desktop/src/mobile-screens.tsx  touched_by_lane_diff=0
+  apps/desktop/src/empty-state.tsx  touched_by_lane_diff=0
+  apps/desktop/src/onboarding.tsx  touched_by_lane_diff=0
+
+live witnesses that the families still exist duplicated at cadcc1f5:
+cadcc1f5:apps/desktop/src/a11y.test.tsx:2
+cadcc1f5:apps/desktop/src/scenario.test.tsx:3
+cadcc1f5:apps/desktop/src/empty-state.tsx:28:            strokeDasharray="3 4"
+cadcc1f5:apps/desktop/src/onboarding.tsx:408:                        strokeDasharray="3 4"
+cadcc1f5:apps/desktop/src/settings-test-fixture.ts:1
+cadcc1f5:apps/desktop/src/settings.test.tsx:4

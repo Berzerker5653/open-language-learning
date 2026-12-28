@@ -1,0 +1,5 @@
+IDENTICAL  src/mine-fixture.ts  0610bf748f67228d5aa6c297804558cc06307af42a6b6ba98fbc513f9f108d24
+IDENTICAL  src/mywords-undo.test.tsx  c572bfe8fd6126bb642d8222af5f24529d2b85a026d3b421d066eba785917ddf
+IDENTICAL  src/mywords-feel.test.tsx  850097a965a0a6adca4908833c4de28201e4935bb54a42d5b6c30fb636e5b326
+IDENTICAL  src/mywords-add-compact.test.tsx  47fc663804042f2b94edf9f527c9463848d2672111ac5838d7f57fac614c80da
+IDENTICAL  src/mywords-add-hint.test.tsx  8536e2977efa7b0d0f57b93edaafb448d118f7bc6b79ded5e711ebc66017ff20
