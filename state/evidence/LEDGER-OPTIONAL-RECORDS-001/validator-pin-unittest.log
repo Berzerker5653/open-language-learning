@@ -1,0 +1,44 @@
+test_active_task_consistency (test_validate_handoff.HandoffMutationTests.test_active_task_consistency) ... ok
+test_bare_date_rejected (test_validate_handoff.HandoffMutationTests.test_bare_date_rejected) ... ok
+test_baseline_passes_with_explicit_scope_warnings (test_validate_handoff.HandoffMutationTests.test_baseline_passes_with_explicit_scope_warnings) ... ok
+test_corrupt_jsonl_fails (test_validate_handoff.HandoffMutationTests.test_corrupt_jsonl_fails) ... ok
+test_deleted_tracked_evidence_file_fails (test_validate_handoff.HandoffMutationTests.test_deleted_tracked_evidence_file_fails) ... ok
+test_done_evidence_must_exist (test_validate_handoff.HandoffMutationTests.test_done_evidence_must_exist) ... ok
+test_done_requires_evidence (test_validate_handoff.HandoffMutationTests.test_done_requires_evidence) ... ok
+test_duplicate_json_key_fails (test_validate_handoff.HandoffMutationTests.test_duplicate_json_key_fails) ... ok
+test_duplicate_jsonl_key_fails (test_validate_handoff.HandoffMutationTests.test_duplicate_jsonl_key_fails) ... ok
+test_duplicate_yaml_key_fails (test_validate_handoff.HandoffMutationTests.test_duplicate_yaml_key_fails) ... ok
+test_false_trust_promotion_fails (test_validate_handoff.HandoffMutationTests.test_false_trust_promotion_fails) ... ok
+test_goal_review_status_required (test_validate_handoff.HandoffMutationTests.test_goal_review_status_required) ... ok
+test_invalid_engine_version_fails (test_validate_handoff.HandoffMutationTests.test_invalid_engine_version_fails) ... ok
+test_invalid_lexicon_record_fails (test_validate_handoff.HandoffMutationTests.test_invalid_lexicon_record_fails) ... ok
+test_invalid_locale_fails (test_validate_handoff.HandoffMutationTests.test_invalid_locale_fails) ... ok
+test_invalid_semver_leading_zero_fails (test_validate_handoff.HandoffMutationTests.test_invalid_semver_leading_zero_fails) ... ok
+test_invalid_task_state_status_fails (test_validate_handoff.HandoffMutationTests.test_invalid_task_state_status_fails) ... ok
+test_malformed_data_shapes_fail_cleanly (test_validate_handoff.HandoffMutationTests.test_malformed_data_shapes_fail_cleanly) ... ok
+test_missing_license_file_fails (test_validate_handoff.HandoffMutationTests.test_missing_license_file_fails) ... ok
+test_missing_read_first_fails (test_validate_handoff.HandoffMutationTests.test_missing_read_first_fails) ... ok
+test_missing_required_pack_file_fails (test_validate_handoff.HandoffMutationTests.test_missing_required_pack_file_fails) ... ok
+test_missing_required_schema_fails (test_validate_handoff.HandoffMutationTests.test_missing_required_schema_fails) ... ok
+test_nonfinite_json_fails (test_validate_handoff.HandoffMutationTests.test_nonfinite_json_fails) ... ok
+test_optional_scope_must_match_flags (test_validate_handoff.HandoffMutationTests.test_optional_scope_must_match_flags) ... ok
+test_pack_path_traversal_fails (test_validate_handoff.HandoffMutationTests.test_pack_path_traversal_fails) ... ok
+test_read_first_traversal_fails (test_validate_handoff.HandoffMutationTests.test_read_first_traversal_fails) ... ok
+test_ready_task_requires_done_dependencies (test_validate_handoff.HandoffMutationTests.test_ready_task_requires_done_dependencies) ... ok
+test_required_flag_must_be_boolean (test_validate_handoff.HandoffMutationTests.test_required_flag_must_be_boolean) ... ok
+test_required_task_must_gate_release (test_validate_handoff.HandoffMutationTests.test_required_task_must_gate_release) ... ok
+test_reversed_engine_range_fails (test_validate_handoff.HandoffMutationTests.test_reversed_engine_range_fails) ... ok
+test_roadmap_cycle_fails (test_validate_handoff.HandoffMutationTests.test_roadmap_cycle_fails) ... ok
+test_strict_data_preflight_blocks_experimental_seed (test_validate_handoff.HandoffMutationTests.test_strict_data_preflight_blocks_experimental_seed) ... ok
+test_unknown_roadmap_dependency_fails (test_validate_handoff.HandoffMutationTests.test_unknown_roadmap_dependency_fails) ... ok
+test_unknown_task_state_id_fails (test_validate_handoff.HandoffMutationTests.test_unknown_task_state_id_fails) ... ok
+test_unsupported_schema_version_fails (test_validate_handoff.HandoffMutationTests.test_unsupported_schema_version_fails) ... ok
+test_updated_must_be_iso_date (test_validate_handoff.HandoffMutationTests.test_updated_must_be_iso_date) ... ok
+test_valid_semver_combination_passes (test_validate_handoff.HandoffMutationTests.test_valid_semver_combination_passes) ... ok
+test_yaml_aliases_rejected (test_validate_handoff.HandoffMutationTests.test_yaml_aliases_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 436.054s
+
+OK
+pin_exit=0

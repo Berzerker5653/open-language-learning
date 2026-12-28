@@ -6896,6 +6896,103 @@
         "state/evidence/LEDGER-OPTIONAL-RECORDS-001/validator-before.log"
       ],
       "updated": "2026-12-28"
+    },
+    "AI-001": {
+      "task_id": "AI-001",
+      "status": "blocked",
+      "attempts": 0,
+      "title": "Optional constrained AI conversation/explanation provider",
+      "activity": "idle",
+      "summary": "Core app works with provider disabled.; Provider receives explicit privacy/config consent.; Scored advancement does not depend on unvalidated free-form AI judgment.",
+      "notes": "Ledger record opened 2026-12-28 by LEDGER-OPTIONAL-RECORDS-001 (previously ROADMAP-only, the exact docs/15 derivation trap recorded for PLAT-001 on 2026-10-15). Honest state: parked roadmap intention - optional constrained AI provider, dependencies JA-A2-002 and ARCH-001 done, but the ROADMAP selection_policy requires explicit owner scope for optional work and no owner grant exists. Never attempted (attempts 0). Decision doc state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-AI-001.md.",
+      "dependencies": [
+        "JA-A2-002",
+        "ARCH-001"
+      ],
+      "evidence": [
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-AI-001.md",
+        "tasks/ROADMAP.yaml",
+        "tasks/KANBAN.md"
+      ],
+      "updated": "2026-12-28",
+      "blocker": "Not started by owner decision-by-omission: optional post-1.0 capability awaiting explicit owner scope (ROADMAP selection_policy); recording ready would invent forward motion the owner did not grant."
+    },
+    "PLAT-002": {
+      "task_id": "PLAT-002",
+      "status": "blocked",
+      "attempts": 0,
+      "title": "Android/iOS feasibility and implementation milestone",
+      "activity": "idle",
+      "summary": "Mobile build, permissions, storage, model memory/latency, and critical learning path are tested.; If release quality is not yet feasible, exact blockers become follow-up tasks without blocking desktop 1.0.",
+      "notes": "Ledger record opened 2026-12-28 by LEDGER-OPTIONAL-RECORDS-001. Dependency PLAT-001 is blocked in this same file (Windows/macOS parity parked in-house indefinitely by the owner 2026-11-06; community-report driven via GitHub issue #5), so ready is validator-illegal and untrue. Mobile (Android/iOS) is post-desktop-1.0 (desktop 1.0 is Linux x86-64 only per ADR-0039) and has never been owner-scoped or attempted. Decision doc state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-PLAT-002.md.",
+      "dependencies": [
+        "PLAT-001"
+      ],
+      "evidence": [
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-PLAT-002.md",
+        "tasks/ROADMAP.yaml",
+        "tasks/KANBAN.md"
+      ],
+      "updated": "2026-12-28",
+      "blocker": "Blocked on PLAT-001 (blocked) and unscoped: post-1.0 mobile milestone; no owner scope, no feasibility pass ever run."
+    },
+    "ADV-001": {
+      "task_id": "ADV-001",
+      "status": "blocked",
+      "attempts": 0,
+      "title": "Plan and extend Japanese C1/C2-capable content architecture",
+      "activity": "idle",
+      "summary": "Advanced goals cover nuanced/specialized discourse and high-density authentic input without fake completeness.; Additional source/review requirements are documented.",
+      "notes": "Ledger record opened 2026-12-28 by LEDGER-OPTIONAL-RECORDS-001. Double-blocked: dependency REL-001 is blocked, and ADV-001 is named by id inside the owner Japanese-PARK directive of 2026-12-15 (tasks/KANBAN.md owner-directive row plus the suspended JA cadence row: do NOT stock any further JA card, 'supply, fixes, ADV-001 included', until the owner explicitly resumes Japanese). Never attempted (attempts 0). Decision doc state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-ADV-001.md.",
+      "dependencies": [
+        "REL-001"
+      ],
+      "evidence": [
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-ADV-001.md",
+        "tasks/ROADMAP.yaml",
+        "tasks/KANBAN.md"
+      ],
+      "updated": "2026-12-28",
+      "blocker": "Parked by the owner Japanese-PARK directive 2026-12-15 (ADV-001 named by id) and blocked on REL-001; un-park requires explicit owner resumption of Japanese."
+    },
+    "WEB-001": {
+      "task_id": "WEB-001",
+      "status": "blocked",
+      "attempts": 0,
+      "title": "Optional web/PWA capability subset",
+      "activity": "idle",
+      "summary": "Browser build clearly reports unavailable local-native capabilities rather than silently switching privacy modes.; Core reading/listening content remains usable where technically appropriate.",
+      "notes": "Ledger record opened 2026-12-28 by LEDGER-OPTIONAL-RECORDS-001. Dependency REL-001 is blocked, so ready is validator-illegal. Not to be confused with the shipped web-adjacent infrastructure cards WEB-SERVE-001/WEB-PROGRESS-001/WEB-HISTORY-001 (done, serve/harness lane): WEB-001 is the learner-facing browser product subset and has never been owner-scoped or attempted. Decision doc state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-WEB-001.md.",
+      "dependencies": [
+        "REL-001"
+      ],
+      "evidence": [
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-WEB-001.md",
+        "tasks/ROADMAP.yaml",
+        "tasks/KANBAN.md"
+      ],
+      "updated": "2026-12-28",
+      "blocker": "Blocked on REL-001 (blocked, release-candidate gate) and unscoped: optional post-1.0 web/PWA subset awaiting owner scope."
+    },
+    "STORY-LISTEN-001": {
+      "task_id": "STORY-LISTEN-001",
+      "status": "blocked",
+      "attempts": 0,
+      "title": "Listen mode — continuous story narration in one narrator's voice, separate from the reading exercise",
+      "activity": "idle",
+      "summary": "one explicit listen control per story plays the whole story as continuous audio; one narrator per story, enforced by the bake voice gate; leaving listen mode returns to the paragraph reader; lookups made while reading and while listening both log to the vocabulary builder",
+      "notes": "Ledger record opened 2026-12-28 by LEDGER-OPTIONAL-RECORDS-001. Dependencies VOICE-CONSISTENCY-001 and STORY-AUTHOR-001 are done, but the card sits inside the owner Japanese-PARK directive of 2026-12-15 (tasks/KANBAN.md owner-directive row: Japanese pack PARKED, RU is the lock-in target, feed RU work only - the listen-mode narration card is not in the owner's RU feed queue, and the board body of LEDGER-OPTIONAL-RECORDS-001 requires this record to read parked/blocked, never ready). Never attempted (attempts 0). Decision doc state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-STORY-LISTEN-001.md.",
+      "dependencies": [
+        "VOICE-CONSISTENCY-001",
+        "STORY-AUTHOR-001"
+      ],
+      "evidence": [
+        "state/evidence/LEDGER-OPTIONAL-RECORDS-001/decision-STORY-LISTEN-001.md",
+        "tasks/ROADMAP.yaml",
+        "tasks/KANBAN.md"
+      ],
+      "updated": "2026-12-28",
+      "blocker": "Parked under the owner Japanese-PARK directive 2026-12-15: not in the owner's RU feed queue and no owner scope for narration work; deps done do not make it dispatchable."
     }
   },
   "note": "Tasks absent from this map derive readiness from in-scope ROADMAP dependencies as defined in docs/15. Out-of-scope optional tasks are deferred. Explicit ready/retryable never bypass dependencies; done requires acceptance evidence. Since 2026-10-16 (ADR-0033, queue item D5b) CI validates that derivation for the release path: every task flagged required_for_desktop_1_0 must carry an explicit record here, and absence fails the build instead of deriving readiness.",
