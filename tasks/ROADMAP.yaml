@@ -7558,6 +7558,21 @@ tasks:
     - Verdicts commit under state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/
     - Found defects spawn FIX cards and the reviewer fixes nothing
   required_for_desktop_1_0: false
+- id: ARCH-HOTSPOT-2026-12-28
+  milestone: M12
+  priority: P2
+  title: Measure and address one FE duplication or entanglement hotspot - error-offer fixture family candidate
+  dependencies: []
+  read_first:
+    - state/notes/ARCH-HOTSPOT-2026-12-28.md
+    - state/evidence/ARCH-HOTSPOT-2026-12-28/planner-measurement.txt
+    - state/evidence/ARCH-HOTSPOT-2026-12-23/dup_probe.py
+    - state/evidence/ARCH-HOTSPOT-2026-12-27/sites.txt
+  acceptance:
+    - Re-measures the 14-day churn, duplication census, candidate family, and banked pool before choosing
+    - Selects one measured FE hotspot and lands a small fix or a note with exact file and line evidence; a measured LEAVE-IT close is valid
+    - Runs FE lane-tier gates if code changes and commits evidence under state/evidence/ARCH-HOTSPOT-2026-12-28/
+  required_for_desktop_1_0: false
 - id: ARCH-HOTSPOT-2026-12-27
   milestone: M12
   priority: P2
@@ -7659,6 +7674,7 @@ execution_scope:
   - REVIEW-ARCH-HOTSPOT-2026-12-27
   - REVIEW-ARCH-HOTSPOT-2026-12-26
   - REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001
+  - ARCH-HOTSPOT-2026-12-28
   - ARCH-HOTSPOT-2026-12-27
   - REVIEW-FIX-UX-PRON-EMPTY-STATE-ACCURACY-001
   - REVIEW-FIX-TEST-TREEWALK-DEDUPE-001

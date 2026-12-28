@@ -1,0 +1,29 @@
+ARCH-HOTSPOT-2026-12-28 planner measurement
+Date: 2026-12-28
+HEAD at measurement: c4aa7e93
+Checkout: /home/hunter/game-dev/LTS
+Origin: https://github.com/Berzerker5653/open-language-learning.git
+
+Command run from repo root:
+python3 state/evidence/ARCH-HOTSPOT-2026-12-23/dup_probe.py
+
+Observed output summary:
+files scanned: 168
+mutual-import pairs: 0
+SCCs of size >= 2: 0
+
+The largest near-duplicate regions are the already-adjudicated App.tsx destructure residuals and are not re-opened by this card.
+
+New candidate family measured with a separate read-only Python probe:
+- apps/desktop/src/writing.test.tsx:133-140
+- apps/desktop/src/dictation.test.tsx:160-167
+Both blocks: 8 normalized nonblank lines, 161 chars, normalized-equal: True
+sha256: 81bf1f01773cb38a11ceec46544faf4047c2567a91697331b5c1b8c2afc2e23c
+- apps/desktop/src/error-review.test.tsx:19-26 declares the same six offer values with a type annotation (error_class written without `as const`).
+
+Token census under apps/desktop/src:
+- `context_sentence_id: "ru.sentence.p1"`: 4 hits — dictation.test.tsx:166, writing.test.tsx:139, error-review.test.tsx:25, error-review.test.tsx:41
+- `ledger_id: "err-1"`: 4 hits — dictation.test.tsx:161, writing.test.tsx:134, error-review.test.tsx:20, error-review.test.tsx:37
+- `error_class: "case" as const`: 2 hits — dictation.test.tsx:165, writing.test.tsx:138
+
+This is a candidate for the card worker to re-measure, not a planner-authored fix. The planner made no repository code or ledger changes as part of this measurement.

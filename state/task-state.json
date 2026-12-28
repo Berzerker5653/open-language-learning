@@ -6708,6 +6708,17 @@
         "state/evidence/REVIEW-FIX-PNPM-BIN-SHIM-POISON-GUARD-001/live-scan-review.txt"
       ]
     },
+    "ARCH-HOTSPOT-2026-12-28": {
+      "title": "Measure and address one FE duplication or entanglement hotspot - error-offer fixture family candidate",
+      "status": "ready",
+      "attempts": 0,
+      "updated": "2026-12-28",
+      "notes": "opened 2026-12-28 (board t_a74949c6), planner step 4c. Ready queue is under 4 and the previous ARCH-HOTSPOT-2026-12-27 card closed on 2026-12-27. Planner dup_probe census scanned 168 frontend files with 0 mutual-import pairs and 0 SCCs; new candidate family is the repeated error-offer fixture in writing.test.tsx, dictation.test.tsx, and error-review.test.tsx. Worker must re-measure and either fold one shared fixture verbatim or file an exact LEAVE-IT/note close.",
+      "evidence": [
+        "state/notes/ARCH-HOTSPOT-2026-12-28.md",
+        "state/evidence/ARCH-HOTSPOT-2026-12-28/planner-measurement.txt"
+      ]
+    },
     "ARCH-HOTSPOT-2026-12-27": {
       "title": "Measure and address one FE duplication or entanglement hotspot - ScenarioPanelProps fixture fold shipped",
       "status": "done",
